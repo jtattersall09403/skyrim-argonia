@@ -1,0 +1,84 @@
+{
+ "quest": "quest.main.mn09",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn09.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn08/20261118T160518Z-designed/notes.md",
+ "created": "20261129T171012Z",
+ "stages": [
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, a thief of Nesh-Deeka house. Hums-the-Long-Note told me the keystone opens the knight-captain tomb at Eurydike, and the Unbound were asking Gideon diggers about it. Nesh-Deeka paid me and sent me to get there first. The Unbound have already arrived, and the knights dead walk the barracks wing. The knights were the last guards of the kings road to the Root; I do not yet know exactly why the tomb matters or what is in it. 2. Search the Unbound packs by their fire in the barracks wing of Eurydike, on the way to the tomb (marker: Unbound Pack). Then open the knight-captain tomb with the keystone. 3. There is a Restless Knight and an Unbound Digger here, and both sides attack whoever they see. I could go straight for the pack, possibly fight them or let them fight each other. The tomb door is locked and the keystone should open it. I do not see another choice yet. 4. I do not know what the Unbound want, what the Root is, or what is inside the tomb. The keystone and the Kothringi are only partly clear to me. I may learn from the packs, the journal, the tomb itself, or Nesh-Deeka.",
+  "go Unbound Pack",
+  "take Unbound Pack",
+  "use Unbound Pack",
+  "take Grey Seal",
+  "answer 1. I am Tarin of Nesh-Deeka house, sent to open the knight-captain tomb at Eurydike with the keystone before the Unbound, who got here first. In their packs I found the grey paste they call the seal: a paralysis poison that numbs a tree scar shut. The Unbound drain a tree and then poison it, and I do not know why they seal trees instead of killing them. 2. Open the knight-captain tomb door with the keystone and search the chest inside (markers: Door to Knight-Captain Tomb, Knight-Captain Tomb Chest), here at Eurydike. 3. Use the locked door with the keystone. The restless knight and the Unbound digger are hostile to anyone who sees them, so I could fight them or try to get past. I see no other choice yet. I now carry three bottles of Grey Seal. 4. I do not understand why the Unbound drain and seal trees, what is drained from them, who the Unbound really are, or what the Root is. The tomb, or later Nesh-Deeka or Hums-the-Long-Note, may tell me.",
+  "use Door to Knight-Captain's Tomb",
+  "use Knight-Captain's Tomb Chest",
+  "take Knight-Captain's Bronze Disc",
+  "answer 1. I work for Nesh-Deeka house. I reached Eurydike, found the Unbound grey seal paste (a paralysis poison used to seal drained trees), and opened the knight-captain tomb with the keystone. In it was a bronze disc stamped with a mine mark, a pick crossed with a tower. I do not know yet why it matters. 2. Bring the bronze disc to Nesh-Deeka in Helstrom (marker: Nesh-Deeka). 3. Leave the tomb through its door and travel to Nesh-Deeka. I see no choice offered at this point. 4. I do not know whose mine mark the pick and tower is or why the knights had it, why the Unbound drain and seal trees, or what the Root is. Nesh-Deeka should know the mark, so I will ask her.",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 2",
+  "say 1",
+  "answer 1. I work for Nesh-Deeka house. We are hunting the Eye of Argonia, a jewel the old priest-kings cut from Hist amber (sap the trees no longer make). It lies at the Root, under the sea where all Hist roots meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound drain sap for a draught strong enough to kill the beast guarding the Root, so they mean to get there first. I opened the knight-captain tomb at Eurydike, found the bronze disc and the Unbound grey seal (paralysis poison). Nesh-Deeka says the pick-and-tower mark is Vicrium, an old ochre and alum mine where the knights kept a strongbox. She already knew the Unbound had been at Eurydike (we listen) and paid me 100 gold. The Knights Tomb quest is complete. 2. The journal shows the quest complete and has given no new objective. The lead points to Vicrium, in the clay country behind Seafalls, in Okuwun Rahei in the east, presumably for the knights strongbox, but I have not been told to go. 3. I could ask Nesh-Deeka more, or head toward Vicrium. No choice has been put in front of me. 4. I do not know why the Unbound seal trees they drain (Nesh-Deeka does not know either and says it does not matter), how she knew about Eurydike beyond we listen, what is in the Vicrium strongbox, what the guardian beast is, or where the Root gate is exactly. Vicrium, further talk, and people such as Hums-the-Long-Note might answer these.",
+  "answer You are Tarin, thief of Nesh-Deeka house in Helstrom. The Knights Tomb quest is done. Goal of the wider hunt: the Eye of Argonia, a jewel the old priest-kings cut from Hist amber, which lies at the Root (under the sea, where all Hist roots meet) behind a gate the last king sealed. Used where it sits, it can heal every sick tree. Our order wants to find the Root first and have you use the Eye in place. The Unbound drain tree sap for a draught to kill the beast guarding the Root. In their packs at Eurydike was the grey seal, a paralysis poison that numbs a tree scar shut; nobody has explained why they seal trees they drain (Nesh-Deeka does not know and says it does not matter), so keep that question open. The tomb held a bronze disc with a pick crossed with a tower: Vicrium, an old ochre and alum mine in the clay country behind Seafalls in Okuwun Rahei, east, where the knights kept a strongbox. No new objective given yet, but Vicrium is the obvious lead. Nesh-Deeka already knew the Unbound had been at Eurydike (we listen) and did not say how. Earlier: Hums-the-Long-Note of Toklea told you about the keystone and tomb in exchange for her family grave-stake from drowned Zul-Etha. You have about 650 gold plus 100 paid by Nesh-Deeka twice as told (the latest 100 added now), the Kothringi Keystone, Old Silver Setting, lockpick, Voh-Vastei armour, Grey Seal x3, and the bronze disc unless it was handed over (not checked). Still unknown: Cuts-the-Old-Knot, Xeech-Leel, Umbriel, Collector Ennodius Vanin."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0906171,
+ "minutes": 0.8,
+ "turns": 17,
+ "tokens": {
+  "input_tokens": 34,
+  "output_tokens": 4379,
+  "cache_read_input_tokens": 111431,
+  "cache_creation_input_tokens": 8904
+ }
+}

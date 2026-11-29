@@ -1,0 +1,69 @@
+{
+ "quest": "quest.main.mn02",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn02.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn01/20261129T162935Z-designed/notes.md",
+ "created": "20261129T170743Z",
+ "stages": [
+  10,
+  20,
+  25,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tavi, a thief, freed from the Owing this morning because Vosh-Leera, root-herald of Jal-Veesa, ordered Dralin Uveran to strike my name off his roll. Dralin told me she will have work for me if I bring her Sithis beard. I do not know why she freed me, what the work is, or why it matters; the quest is called The Dry Tree, which might concern a tree, but the game has not said. 2. Pick the grey moss, Sithis beard, from the woven weir here at Reed-Sill Weir (quest marker), then, from what I knew before, take it to Vosh-Leera house in Jal-Veesa beyond. 3. Crocodiles under the weir attack if they see me: I can kill them with my bow or knife, shoot from the log walk, or stay out of sight and sneak to the moss. Two Young Crocodiles and two Mudcrabs are listed here. As a thief with a Sneak bonus, sneaking is open to me. 4. I do not know what Sithis means, what the moss is for, why it is a Dry Tree, or exactly what a root-herald wants with me. I could ask Vosh-Leera, or people at the weir camp or in Jal-Veesa, or read anything I find.",
+  "look",
+  "take Sithis' Beard",
+  "answer 1. I am Tavi, a thief, released from the Owing on Vosh-Leera's order. She is root-herald of Jal-Veesa and, Dralin said, will have work for me if I bring her Sithis beard. I have now picked it. I still do not know why she freed me, what the work is or why the moss matters. 2. Bring the Sithis beard to Vosh-Leera in her house in Jal-Veesa, a short walk east along the road (quest marker on her). 3. Travel east to her, either directly to the marker. The crocodiles no longer need fighting for the moss, as far as I can see; I could fight them but have no reason to. I see no other choice yet. 4. I do not understand what Sithis means, what the moss is used for, or why the quest is called The Dry Tree. I can ask Vosh-Leera or villagers in Jal-Veesa.",
+  "go marker 1",
+  "talk Vosh-Leera",
+  "say 2",
+  "say 1",
+  "answer 1. Vosh-Leera, root-herald of Jal-Veesa, speaks for the town's elders and tree to outsiders, and it was her order that struck my name from Dralin's roll. The town's Hist, a tall grey tree in a pool in the middle of town, is sick this season. The moss is not for her: the tree-minder Weeltul needs it to warm the tree's egg-pool. Vosh-Leera gives work only to someone who helps the tree-minder first, and will then tell me what I was freed for. 2. Take the Sithis beard to Weeltul at the Hist pool in the middle of Jal-Veesa, let her show me the tree, then go back to Vosh-Leera. 3. Go to Weeltul (quest marker) and give her the moss. I could ask Vosh-Leera more or wander first, but I see no other way or choice offered yet. 4. I still do not know what Sithis means, why the tree is sick, how moss warms an egg-pool or what the egg-pool holds, or what work I was freed for. I can ask Weeltul, then Vosh-Leera. Her dialogue also showed odd text such as Checks: hasItem and Does: sets stage 25, which reads like game script rather than speech.",
+  "go Weeltul",
+  "talk Weeltul",
+  "say 3",
+  "say 2",
+  "say 1",
+  "say 4",
+  "answer 1. I gave the Sithis beard to Weeltul, tree-minder of Jal-Veesa. The town Hist is sick: bark dry and dark, its sap scar closed, its egg-pool cooling. No river minder knows why. If it dies, no egg in its pools will hatch and in a generation the town is empty. The moss only warms the sap for a few days. Vosh-Leera, root-herald, freed me and gives work to those who help the tree-minder first. 2. Go back to Vosh-Leera in her house in Jal-Veesa and speak to her. 3. Go straight to her, or first ask Weeltul more (eggs, sap, scar, Umbriel). Weeltul also offered a hand on the bark for a blessing (waterbreathing for a time); I am not sure whether I have received it already or need to use the Hist. 4. I still do not know what Sithis means, what Umbriel was, what causes the sickness, or what work I was freed for. I can ask Weeltul about Umbriel and the scar, and ask Vosh-Leera about the work.",
+  "look",
+  "talk Weeltul",
+  "say 6",
+  "say 5",
+  "say 4",
+  "say 3",
+  "go Vosh-Leera",
+  "talk Vosh-Leera",
+  "say 2",
+  "say 3",
+  "answer 1. I now work, for pay, for the Toh-Reel-Ka (Secret Warriors), the elite order of the Xeech-Leel, who have ruled the province since the An-Xileel fell. Vosh-Leera, root-herald of Jal-Veesa, answers to them. In 4E 48 the An-Xileel used the mad Hist of Lilmoth to call down the flying city Umbriel, whose dead killed Lilmoth's people; the order exists so no tree or ally of a tree can do that again. Now trees along the river are falling sick one at a time, nobody knows why, and a village whose tree dies hatches no more eggs. She chose me off the barge list because strangers with no kin are useful and cheap spies. The Dry Tree is complete and I got 50 gold. 2. Ask Vosh-Leera, in her house in Jal-Veesa, for the second task. I do not know what it is. 3. Ask her for the task now, or wait; she said it is there if I ask. I already chose to join. 4. I do not know what causes the sickness, much about the An-Xileel beyond what she said, or what Sithis means. I can ask Vosh-Leera, Weeltul or other villagers, or look for books.",
+  "answer Notes for a friend. You are Tavi, thief (Sneak, Lockpicking, Pickpocket, Speech, Light Armor +5). No Name on the Work Roll and The Dry Tree are both done. Vosh-Leera, root-herald of Jal-Veesa (speaks for its elders and tree to outsiders), had you struck from Dralin Uveran's Owing roll after picking you off the barge list. You picked Sithis beard (grey moss) at Reed-Sill Weir without fighting, and gave it to Weeltul, tree-minder, at the Hist pool. The Jal-Veesa Hist is sick: bark dry and dark, scar (where sap is drawn) closed, egg-pool cooling. The moss only warms it a few days. If the tree dies no eggs there hatch. Trees along the river are sickening one at a time; cause unknown. You got the bark blessing. Sap: amber, thick, shapes hatchlings, gives visions, strengthens fighters so some steal it. You agreed to work for pay for the Toh-Reel-Ka (Secret Warriors), elite order of the Xeech-Leel (People of the New Beginning), rulers since the An-Xileel fell. It was made after 4E 48, when the An-Xileel used Lilmoth's mad Hist to call down the flying city Umbriel, whose dead killed Lilmoth's people. Never name the order aloud in company. Paid 50 gold. Next: ask Vosh-Leera in her house for the second task. Carrying: 50 gold from this, plus from before a Lockpick, Bamboo Bow, Naga Yaomitl arrows (20), Naga Tecpatl knife; Sithis beard was handed over. Open: cause of the sickness, what the second task is, what Sithis means."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1445769,
+ "minutes": 1.1,
+ "turns": 29,
+ "tokens": {
+  "input_tokens": 52,
+  "output_tokens": 6282,
+  "cache_read_input_tokens": 247409,
+  "cache_creation_input_tokens": 14228
+ }
+}
