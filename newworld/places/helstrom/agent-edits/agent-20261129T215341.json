@@ -1,0 +1,100 @@
+{
+ "save_id": "agent-20261129T215341",
+ "place_id": "helstrom",
+ "name": "the two lamp posts' lights back at the height the game carries them over their lanterns",
+ "at": "2026-11-29T21:53:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAPL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63778.42,
+     -624177.81,
+     1094.888
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122SWAP",
+     "dz": 71.3
+    }
+   },
+   "after": {
+    "pos": [
+     -63778.42,
+     -624177.81,
+     1032.488
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122SWAP",
+     "dz": 8.9
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:53:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK162SWAPL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -39979.84,
+     -625930.82,
+     974.008
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK162SWAP",
+     "dz": 71.3
+    }
+   },
+   "after": {
+    "pos": [
+     -39979.84,
+     -625930.82,
+     911.608
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK162SWAP",
+     "dz": 8.9
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T21:53:41Z"
+  }
+ ]
+}
