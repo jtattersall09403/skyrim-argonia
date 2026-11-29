@@ -48,6 +48,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   machine stays spot. Every job resumes from where it got to after an interruption (decision 0037).
 - Agents may always start and stop the game machines; a stop is never a reason to wait (2026-10-30).
 - The game machine runs Windows (the licence cost is approved); the build VM stays Linux.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): beds without fur are our own copies of the held
+  beds with the fur covers repainted in cloth we already hold. Rich homes get the Xanmeer stone bed under a burgundy,
+  green or blue blanket. Ordinary homes get King of the Murkmire's log or plank beds under a plain blanket (the
+  Ashlander mat's cloth, or natural, green, burgundy or blue burlap). The poorest get the bare frame with its straw
+  mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
+  Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
+  like hides.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not

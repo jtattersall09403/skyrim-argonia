@@ -140,15 +140,23 @@ Our own bases (`tools/places/own_bases.py`, key `ArgoniaOwn.esp:...`) are copies
 draft places them by key, the build (`plan_own`, `Own.cs`) gives each place its own copy and swaps the refs' base. Each
 is proven once, then copied by adding a row to its table.
 
+### The cloth bed
+
+A held bed whose cover is pelt parts (King of the Murkmire's single, double, rustic and Xanmeer beds) becomes a bed
+without fur by a copy of its furniture record whose model's alternate textures point those parts at a texture set of a
+held cloth with the cloth's own normal map (`own_bases.BEDS`, written by `Own.cs` like the Hist's state statics). The
+copy keeps every other field (markers, keywords, flags, sleep interaction); `own_bases.furniture_check()` proves it
+field by field. No mesh is edited and no texture is made. Which bed for which household: `place-adapt`, the swap pass.
+
 ### The hammock bed
 
 A held hammock (Black Marsh North `01hammock`, Journey to Baan Malur `SOMRHammock`) is a static with no sleep marker.
 Place the hammock static as the look and `ArgoniaHammockBed` (`own_bases.HAMMOCK_BED`) at the hammock's origin, same
-rotation. The bed is a copy of Journey to Baan Malur's `SOMRHammockLeft` (one sleeper, vanilla `commonbed01` markers);
-a second sleeper is a second ref of the bed turned half a metre aside. Precedent: that mod places exactly this pair
-(a hammock static and a bed furniture); vanilla puts invisible furniture in odd frames (`DA11AltarInvisibleBed`,
-`InvisibleChair*`). If the bed's own mesh shows through the net, swap its model for the invisible
-`furniture/invisible/laydownmarker01.nif` in the table. Owner check: stand at one placed hammock, press activate, and
+rotation. The bed is a copy of Journey to Baan Malur's `SOMRHammockLeft` (one sleeper) with its model set to vanilla's
+invisible `furniture/invisible/laydownmarker01.nif`, which has the same single sleep marker as the mod's `commonbed01`
+(a fur bed that would show inside the net). A second sleeper is a second ref of the bed turned half a metre aside.
+Precedent: that mod places exactly this pair (a hammock static and a bed furniture), and vanilla puts invisible
+furniture in odd frames (`DA11AltarInvisibleBed`, `InvisibleChair*`). Owner check: stand at one placed hammock, press activate, and
 the player lies down in the net.
 
 ### The weathered twin
