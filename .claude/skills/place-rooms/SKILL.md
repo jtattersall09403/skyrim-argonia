@@ -79,7 +79,7 @@ furniture on the same spots).
 3. **The furnishing.** Then furnish it by hand, inside the room, looking: `place-dressing`, Furnishing a room.
 
 The shell stays as carried: its walls, doors and arrivals, its floor (the navmesh rests on it) and every ref a
-person, a quest or a promise names (a swapped or moved one is re-pointed). A room that cannot be made to fit its
+person, a quest or a promise names (a swapped piece keeps its id; a moved one is re-pointed). A room that cannot be made to fit its
 household within its shell takes another carried room by step 1.
 
 ## Fitting the building outside

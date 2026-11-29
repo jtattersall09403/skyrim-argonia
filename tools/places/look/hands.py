@@ -280,20 +280,3 @@ def cuts_into(sc, r: dict, nr: dict, margin: float = 6.0) -> list[dict]:
     return sorted(got, key=lambda x: -x["depth"])[:8]
 
 
-def named_by(sc, ref_id: str) -> list[str]:
-    """The place files besides the space's refs that name a ref id (a person's bed or work spot, a quest spot, a
-    promise's evidence, a door's pair): each is re-pointed at the new id after a swap."""
-    from pathlib import Path
-    from tools.places import formids
-    from tools.places.look.scene import PLACES
-    d = Path(PLACES) / sc.place_id
-    out = []
-    for f in sorted(d.glob("*.jsonl")) + sorted(d.glob("*.json")) + sorted(d.glob("spaces/*/space.json")):
-        if formids.is_part(f.name):   # the id ledger, not a use
-            continue
-        try:
-            if ref_id in f.read_text(encoding="utf-8"):
-                out.append(str(f.relative_to(d)))
-        except OSError:
-            continue
-    return out

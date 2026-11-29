@@ -41,7 +41,10 @@ need = 10000 if big else 3000 if (COMPILE or LIGHT or any(k in line for k in GAT
 # docs/phases/owner-108.md; the table in docs/machine-moves.md, "What the heavy tools need"): peak memory with
 # headroom; only what still peaks above about 6 GB takes the whole-world turn
 MEASURED = (("tools.places check", 3000), ("tools.places build", 5000), ("draft_check", 3000), ("tools.places draft check", 3000),
-            ("questform-read", 4000), ("questcheck", 5000), ("pg-test", 8000))
+            ("questform-read", 4000), ("questcheck", 5000), ("pg-test", 8000),
+            # the world file's own writer and the world rebuild load the whole province (not yet measured to a
+            # number: seen above 5 GB and rising two minutes in): they take the whole-world turn
+            ("world.sh", 10000), ("rebuild.sh", 10000), ("newworld write", 10000))
 if not COMPILE and not LIGHT:
     for k, mb in MEASURED:
         if k in line:

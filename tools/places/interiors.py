@@ -69,6 +69,14 @@ def soft(p: dict) -> bool:
     return bool(SOFT.search(_edid(p)))
 
 
+FRAME = re.compile(r"doorway|doorframe|door_?frame|frame", re.I)
+
+
+def in_its_frame(a: dict, b: dict) -> bool:
+    """A door set in a doorway or door frame: the door sits inside its frame by design, as Skyrim sets every door."""
+    return any(x.get("kind") == "door" and FRAME.search(_edid(y)) for x, y in ((a, b), (b, a)))
+
+
 def _xy(p) -> tuple[float, float]:
     return float(p["m"][0][3]), float(p["m"][1][3])
 
@@ -153,7 +161,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     for a in hard:
         pa = shape.posed(a)
         for b in hard + walls:
-            if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen:
+            if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen or in_its_frame(a, b):
                 continue
             seen.add(frozenset((a["id"], b["id"])))
             pb = shape.posed(b)
@@ -475,11 +483,15 @@ def _door_in(sc) -> dict | None:
 
 def hand_made(sc, also: set | None = None) -> set[str]:
     """The ids a hand placed, moved or swapped in the space: rows with a reason or a tier (added), a room's own
-    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`)."""
-    ids = {r["id"] for r in sc.refs.values() if r.get("why") or r.get("tier") or ".LOOK" in r["id"]}
+    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`); a piece swapped
+    back to the source's own base is the source's arrangement again, not the hand's."""
+    def back(r):   # swapped and swapped back to the source's own piece: the source's arrangement again
+        return r.get("swapped_from") and r.get("swapped_from") == r.get("base")
+    ids = {r["id"] for r in sc.refs.values() if (r.get("why") or r.get("tier") or ".LOOK" in r["id"]) and not back(r)}
     if sc.space != "exterior":
-        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or [] if r.get("pos") and not r.get("removed")}
-    return ids | (also or set())
+        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
+                if r.get("pos") and not r.get("removed") and not back(r)}
+    return ids | ({i for i in (also or set()) if not back(sc.refs.get(i) or {})})
 
 
 SHELL_WORDS = re.compile(r"wall|floor|interior|shell|ceiling|roof|corner|platform|plank|hut|house|room|cave", re.I)

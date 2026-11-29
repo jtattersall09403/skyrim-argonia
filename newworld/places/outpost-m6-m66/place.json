@@ -276,7 +276,10 @@
   "agent-20261124T201930",
   "agent-20261124T203550",
   "agent-20261129T131935",
-  "agent-20261129T132921"
+  "agent-20261129T132921",
+  "agent-20261129T164634",
+  "agent-20261129T195601",
+  "agent-20261129T200343"
  ],
  "sap": {
   "added": [
@@ -327,5 +330,67 @@
   },
   "added": [],
   "missing": []
- }
+ },
+ "agent_answers": [
+  {
+   "save": "agent-20261129T195601",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T195601",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG"
+   ]
+  },
+  {
+   "save": "agent-20261129T200343",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T200343",
+   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.LOOK015PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T200343",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T200343",
+   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.LOOK016PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T200343",
+   "stroke": 3,
+   "answers": "lead-agent-20261129T200343",
+   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.LOOK017PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T200343",
+   "stroke": 4,
+   "answers": "lead-agent-20261129T200343",
+   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.LOOK018PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T200343",
+   "stroke": 5,
+   "answers": "lead-agent-20261129T200343",
+   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.LOOK019PLACE"
+   ]
+  }
+ ]
 }

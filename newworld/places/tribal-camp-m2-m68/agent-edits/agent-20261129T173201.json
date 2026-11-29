@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261129T173201",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the cellar's loose crate taken away: wedged between the cave rocks and the trapdoor ladder, it fit nowhere it was moved",
+ "at": "2026-11-29T17:32:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0EBA07",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:0EBA07",
+    "edid": null,
+    "base": "Skyrim.esm:0C2C05",
+    "kind": "clutter",
+    "pos": [
+     164.069,
+     -1128.198,
+     305.946
+    ],
+    "rot": [
+     0,
+     0,
+     1.5000001
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:0EBA07",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:32:01Z"
+  }
+ ]
+}

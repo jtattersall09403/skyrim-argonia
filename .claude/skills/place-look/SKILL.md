@@ -60,13 +60,16 @@ code changes.
    accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart, drawn without red.
 2. For each fault a `section` through it; `pick` anything in the image the probe did not name.
 3. `snapshot <name>`; act with a hand and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
-   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its pose, owner and seat, its new mesh's underside where the old one's was; the answer lists what the new mesh cuts into and the files naming the old id: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
+   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its id, pose, owner and seat, its new mesh's underside where the old one's was; the session's views draw it as its new model at once, so swap, look and decide in one sitting and commit only what you keep; the answer lists what the new mesh cuts into: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
    stop short, a ramp to an added door; when a mound would need more, bring the unit down instead; `land <x,y>
    <radius> --level <z>` makes the inner part level at z for a square, eased back at the radius). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
    is never moved without its deck unless `--piece` is given; `move` and
-   `sink` answer with each deck's height over the ground before and after, which is the number to judge. A copy
+   `sink` answer with each deck's height over the ground before and after, which is the number to judge; a move's
+   after tile is the same camera carried with the thing, so it shows the thing at its new spot. After every move,
+   look at the thing where it now is (`at <thing>` from two sides) and `probe` its height over the real ground
+   there: a move keeps the height it had. A copy
    is seated where it stands and carries the reason you give it. `steps` lays one flight of the place's own kit
    from the deck edge facing the point down to the ground. Seat by sinking; never stretch.
 4. `probe <thing>` to prove it held, and `survey <place> --changed` after every structure placed or changed

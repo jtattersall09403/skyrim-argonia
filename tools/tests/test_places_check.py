@@ -106,6 +106,7 @@ def test_the_good_fixture_passes_every_check():
 def with_links(c, door_link=True, room_location=True):
     """The fixture as a dump that reads door links and room locations: each door names its own side's navmesh."""
     d = c["dump"]
+    c["plan"]["interiors"] = [{"fk": k(70), "space": "house"}]
     d["cells"] = [{"fk": k(0x100, W), "edid": None, "space": "exterior", "grid": [0, 0], "override": True, "navm": [k(0x600, W)],
                    "location": k(0x700, W)},
                   {"fk": k(70), "edid": "house", "space": "house", "grid": None, "override": False, "navm": [k(50)],
@@ -128,6 +129,16 @@ def test_a_door_without_its_navmesh_link_fails():
 def test_a_room_without_a_location_fails():
     bad = C.check_doors(with_links(ctx(), room_location=False))
     assert bad == ["room house: no location (no door from the ground leads to it)"]
+
+
+def test_another_places_room_and_a_teleport_marker_are_not_charged():
+    c = with_links(ctx(), room_location=False)
+    c["plan"]["interiors"] = []                       # the room without a location is not this place's
+    for r in c["dump"]["refs"]:
+        if r.get("door"):
+            r["base_edid"] = "PrisonMarker"           # a jail's teleport marker (a door record that is no door)
+            r["door"].pop("navlink", None)
+    assert C.check_doors(c) == []
 
 
 def test_an_interior_door_linked_to_another_space_fails():
@@ -716,3 +727,21 @@ def test_two_states_of_one_thing_on_one_enable_parent_may_stand_in_each_other():
     assert not CK.never_together({"id": "a"}, {"id": "b"})
     built = {"id": "f1", "enable_parent": "000801:P.esp", "enable_parent_flags": opp}     # a build row's shape
     assert CK.never_together(built, {"id": "f2", "enable_parent": "000801:P.esp"})
+
+
+def test_two_quest_states_no_state_shows_together_may_stand_in_each_other():
+    """The sick Hist's fouled pool and the healed one's amber pool, each on its own state marker: no state of the
+    place enables both markers, so the pair never shows together; a third thing shown in the sick state does."""
+    from tools.places import check as CK
+    sts = [{"id": "sick", "default": True, "parents": {"p.SICK": True, "p.HEALED": False}},
+           {"id": "healed", "parents": {"p.SICK": False, "p.HEALED": True}},
+           {"id": "dead", "parents": {"p.SICK": False, "p.HEALED": False}}]
+    foul = {"id": "p.FOUL", "enable_parent": {"ref": "p.SICK", "flags": "0"}}
+    amber = {"id": "p.AMBER", "enable_parent": {"ref": "p.HEALED", "flags": "0"}}
+    assert CK.never_together(foul, amber, sts) and not CK.never_together(foul, amber)
+    assert not CK.never_together(foul, {"id": "p.leaf", "enable_parent": {"ref": "p.SICK", "flags": "0"}}, sts)
+    assert not CK.never_together(foul, {"id": "p.rock"}, sts)
+    box = [-50, -50, 0, 50, 50, 20]
+    rows = [dict(r, kind="static", space="exterior", pos=[0.0, 0.0, 5.0], rot=[0, 0, 0], scale=1.0, bounds=box)
+            for r in (foul, amber)]
+    assert CK.overlap_pairs(rows, states=sts) == [] and CK.overlap_pairs(rows)

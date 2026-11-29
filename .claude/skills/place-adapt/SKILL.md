@@ -36,10 +36,11 @@ that fit who lives here. It is judgement, done looking, never a table or a scrip
    (King of the Murkmire's rustic set for a camp or a poor hut, its finer set for a rich house, a paper or woven
    lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll).
 4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
-   The new piece keeps the old one's pose, owner, flags and seat; its mesh's underside is set where the old one's
-   was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till nothing
-   is listed), the place files that name the old id (a bed a person sleeps in, a work spot, a quest spot: re-point
-   each), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at once.
+   The piece keeps its id, so whatever names it (a bed a person sleeps in, a work spot, a quest spot, the owner's
+   open session) stays right, and its pose, owner, flags and seat; the new mesh's underside is set where the old
+   one's was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till
+   nothing is listed), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at
+   once.
 5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
 
 **Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's
