@@ -7,7 +7,7 @@
     "interior": false,
     "x": 5200.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK001PLACE",
@@ -16,7 +16,7 @@
     "interior": false,
     "x": 5350.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 218.9,
     "rz": 0.0
    }
   },
@@ -26,7 +26,7 @@
     "interior": false,
     "x": 5600.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 224.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK002PLACE",
@@ -35,7 +35,7 @@
     "interior": false,
     "x": 5750.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 219.5,
     "rz": 0.0
    }
   },
@@ -45,7 +45,7 @@
     "interior": false,
     "x": 6000.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 224.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK003PLACE",
@@ -54,7 +54,7 @@
     "interior": false,
     "x": 6150.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 218.9,
     "rz": 0.0
    }
   },
@@ -64,7 +64,7 @@
     "interior": false,
     "x": 6400.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 224.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK004PLACE",
@@ -73,7 +73,7 @@
     "interior": false,
     "x": 6550.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    }
   },
@@ -83,7 +83,7 @@
     "interior": false,
     "x": 6800.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK005PLACE",
@@ -92,7 +92,7 @@
     "interior": false,
     "x": 6950.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 210.9,
     "rz": 0.0
    }
   },
@@ -102,7 +102,7 @@
     "interior": false,
     "x": 7200.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK006PLACE",
@@ -111,7 +111,7 @@
     "interior": false,
     "x": 7350.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    }
   },
@@ -121,7 +121,7 @@
     "interior": false,
     "x": 7600.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK007PLACE",
@@ -130,7 +130,7 @@
     "interior": false,
     "x": 7750.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    }
   },
@@ -140,7 +140,7 @@
     "interior": false,
     "x": 8000.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK008PLACE",
@@ -149,7 +149,7 @@
     "interior": false,
     "x": 8150.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 207.2,
     "rz": 0.0
    }
   },
@@ -159,7 +159,7 @@
     "interior": false,
     "x": 8400.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK009PLACE",
@@ -168,7 +168,7 @@
     "interior": false,
     "x": 8550.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 204.7,
     "rz": 0.0
    }
   },
@@ -178,7 +178,7 @@
     "interior": false,
     "x": 8800.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 206.0,
     "rz": 0.0
    },
    "marker": "proving-ground.LOOK010PLACE",
@@ -187,121 +187,7 @@
     "interior": false,
     "x": 8950.0,
     "y": -469550.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "21": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 5200.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK037PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 5350.0,
-    "y": -470510.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "22": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 6000.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK039PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 6150.0,
-    "y": -470510.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "23": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 6800.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK041PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 6950.0,
-    "y": -470510.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "24": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 7600.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK043PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 7750.0,
-    "y": -470510.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "25": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 8400.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK045PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 8550.0,
-    "y": -470510.0,
-    "z": 0.0,
-    "rz": 0.0
-   }
-  },
-  "26": {
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 9200.0,
-    "y": -470800.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
-   "marker": "proving-ground.LOOK047PLACE",
-   "things": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 9350.0,
-    "y": -470510.0,
-    "z": 0.0,
+    "z": 200.0,
     "rz": 0.0
    }
   },
@@ -358,6 +244,157 @@
     "z": 5868.0,
     "rz": 6.0453
    }
+  },
+  "18": {
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7100.0,
+    "y": -4160.0,
+    "z": 5868.0,
+    "rz": 1.2194
+   }
+  },
+  "21": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 5200.0,
+    "y": -470800.0,
+    "z": 201.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK037PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 5350.0,
+    "y": -470510.0,
+    "z": 222.4,
+    "rz": 0.0
+   }
+  },
+  "22": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6000.0,
+    "y": -470800.0,
+    "z": 232.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK039PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6150.0,
+    "y": -470510.0,
+    "z": 224.0,
+    "rz": 0.0
+   }
+  },
+  "23": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6800.0,
+    "y": -470800.0,
+    "z": 224.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK041PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6950.0,
+    "y": -470510.0,
+    "z": 224.0,
+    "rz": 0.0
+   }
+  },
+  "24": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7600.0,
+    "y": -470800.0,
+    "z": 216.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK043PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7750.0,
+    "y": -470510.0,
+    "z": 216.0,
+    "rz": 0.0
+   }
+  },
+  "25": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8400.0,
+    "y": -470800.0,
+    "z": 216.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK045PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8550.0,
+    "y": -470510.0,
+    "z": 208.5,
+    "rz": 0.0
+   }
+  },
+  "26": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 9200.0,
+    "y": -470800.0,
+    "z": 208.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK047PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 9350.0,
+    "y": -470510.0,
+    "z": 216.0,
+    "rz": 0.0
+   }
+  },
+  "27": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10000.0,
+    "y": -470800.0,
+    "z": 248.0,
+    "rz": 0.0
+   },
+   "marker": "proving-ground.LOOK049PLACE",
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10150.0,
+    "y": -470510.0,
+    "z": 266.4,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10200.0,
+    "y": -470800.0,
+    "z": 260.5,
+    "rz": 0.0
+   }
   }
  },
  "trigger_ground": {
@@ -367,7 +404,7 @@
    "interior": false,
    "x": 7200.0,
    "y": -470800.0,
-   "z": 0.0,
+   "z": 216.0,
    "rz": 0.0
   },
   "radius": 200,
@@ -380,10 +417,22 @@
    "interior": false,
    "x": 7600.0,
    "y": -470800.0,
-   "z": 0.0,
+   "z": 216.0,
    "rz": 0.0
   },
   "radius": 600,
   "why": "open, flat ground with walking mesh round post 24"
+ },
+ "room_for": {
+  "post": 28,
+  "at": {
+   "cell": "000800:ArgoniaNewWorld.esm",
+   "interior": false,
+   "x": 10800.0,
+   "y": -470800.0,
+   "z": 306.0,
+   "rz": 0.0
+  },
+  "why": "the second row has room for a post 28, 800 east of post 27 on the same walk (ground rising gently, about 5 degrees)"
  }
 }
