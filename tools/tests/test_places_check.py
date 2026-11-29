@@ -103,6 +103,39 @@ def test_the_good_fixture_passes_every_check():
     assert not any(res.values()), res
 
 
+def with_links(c, door_link=True, room_location=True):
+    """The fixture as a dump that reads door links and room locations: each door names its own side's navmesh."""
+    d = c["dump"]
+    d["cells"] = [{"fk": k(0x100, W), "edid": None, "space": "exterior", "grid": [0, 0], "override": True, "navm": [k(0x600, W)],
+                   "location": k(0x700, W)},
+                  {"fk": k(70), "edid": "house", "space": "house", "grid": None, "override": False, "navm": [k(50)],
+                   "location": k(0x700, W) if room_location else None}]
+    for r in d["refs"]:
+        if r.get("door") and door_link:
+            r["door"]["navlink"] = [k(0x600, W) if r["space"] == "exterior" else k(50), 0]
+    return c
+
+
+def test_door_links_and_room_locations_pass_when_written():
+    assert C.check_doors(with_links(ctx())) == []
+
+
+def test_a_door_without_its_navmesh_link_fails():
+    bad = C.check_doors(with_links(ctx(), door_link=False))
+    assert len(bad) == 2 and all("no navmesh door link" in b for b in bad)
+
+
+def test_a_room_without_a_location_fails():
+    bad = C.check_doors(with_links(ctx(), room_location=False))
+    assert bad == ["room house: no location (no door from the ground leads to it)"]
+
+
+def test_an_interior_door_linked_to_another_space_fails():
+    c = with_links(ctx())
+    next(r for r in c["dump"]["refs"] if r["fk"] == k(3))["door"]["navlink"] = [k(0x600, W), 0]
+    assert any("no navmesh of its own space" in b for b in C.check_doors(c))
+
+
 def with_jail(c):
     """The fixture's town with a jail as vanilla's holds have one: the crime faction names the exterior prison marker
     (JAIL, WAIT) and two evidence chests in the house (STOL, PLCN); the markers' teleports lead to each other."""

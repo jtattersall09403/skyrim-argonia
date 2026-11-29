@@ -51,7 +51,8 @@ a shape no walk has proven is named with the station to walk, and once the prove
 3. `python3 -m tools.questform diff out/<lane>/questform/<quest>.json out/<lane>/built/<quest>.json` for each quest,
    to zero differences. A difference means the build or the design is wrong: fix the one that is, never both.
 4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`: 0 failures
-   (every quest's stages, starts, endings, offers and doors; every person on navmesh and not inside a static, every
+   (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
+   a quest teaches free of conditions tied to its own quest; every person on navmesh and not inside a static, every
    thing resting on its surface).
 5. `bash tools/ArgoniaPlugin/plugin.sh inspect silent`: every person the plugin places has a line.
 
@@ -61,7 +62,9 @@ The scripts in `papyrus/` (`ARG_QuestStages`, `ARG_Effects`, `ARG_LineEffects`, 
 quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. Recompile only
 when a `.psc` changed (a new operation, a fix): `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
-an unchanged set. A changed script drops every shape built from it out of the proven set; the stations
+an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
+non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
+code and property values. A changed script also drops every shape built from it out of the proven set; the stations
 that cover those shapes are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
 uses it before the owner has walked that station. Never compile or deploy while the owner streams.

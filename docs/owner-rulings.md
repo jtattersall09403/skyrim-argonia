@@ -1325,3 +1325,18 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of
   the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you
   there but the stations' own bandit and mudcrab.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
+  toolkits (docs/research/modding-skills/AUDIT.md):
+  - Every person's slot in a quest accepts a dead person, so a quest whose person died before it began still starts
+    and moves on.
+  - Every load door of ours names the walking mesh beside it, as Skyrim's doors do, so people can path through it.
+  - Every carried room takes the location of the ground it opens onto.
+  - Text the player reads is plain ASCII: no curly quotes, long dashes or one-character ellipsis.
+  - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
+  - The world's origin is the owner's call, after a short in-game test
+    (docs/research/modding-skills/WORLD-ORIGIN.md).
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): a fight that ends in a yield is built as
+  Skyrim builds its brawl. The fight's own quest makes the opponent and the player Essential, but only while the fight
+  runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
+  is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
+  fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
