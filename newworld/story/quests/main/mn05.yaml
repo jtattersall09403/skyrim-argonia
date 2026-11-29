@@ -435,17 +435,11 @@ stages:
 - id: 20
   place: helstrom
   journal: text.journal.mn05.20
-  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber.
-    It lies at the Root, where every tree's roots meet under the sea, behind a gate the old kings sealed, and no living
-    diver has found it. The old songs say a beast keeps the Root, and nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she
-    wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge with two hired men. I
-    can lift it from his pack on the crates behind them while they are not looking, buy it for a hundred gold, or fight
-    the three of them for it, which the levy will not count as a crime. If they catch me at the pack, all three will
-    fight me. She wants the jar brought to her."
+  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate the old kings sealed, and no living diver has found it. The old songs say a beast keeps the Root, and nobody living has seen it. I said the draught must be to kill that beast, and she agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge with two hired men. He keeps it in his pack at the lodge, with his two hired men beside him, and will part with it for a hundred gold. She wants the jar brought to her."
   objectives:
   - id: jar
     text: text.objective.mn05.jar
-    objectiveText: Get Keel-Raa's jar of sap at the Boatmen's Lodge (from his pack unseen, for 100 gold, or by a fight).
+    objectiveText: "Get Keel-Raa's jar of sap at the Boatmen's Lodge, where his two hired men guard him."
     target: npc.mn.keel-raa, thing.mn05.keel-raa-pack
     completeWhen:
       questStage:

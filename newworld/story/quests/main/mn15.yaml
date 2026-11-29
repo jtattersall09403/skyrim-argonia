@@ -228,9 +228,7 @@ stages:
 - id: 10
   place: gemin
   journal: text.journal.mn15.10
-  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead
-    walk the vaults and a wraith guards the last hall, and Unbound may be searching there; all of them attack whoever
-    they see. I need to go down and take it. I can fight through, slip past them or turn the dead with Restoration."
+  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead walk the vaults and a wraith guards the last hall, and Unbound may be searching there; all of them attack whoever they see. I need to go down and take it."
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -330,16 +328,13 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: I took the second seal-stone from the drowned hall of Gemin. The other two stones, in Blackrose Prison
-    and the deepest hall of Vorannuhl, stay marked on my map while I do not hold them. With all three in hand I bring them to
-    Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
+  journalText: "I took the seal-stone from the drowned lowest hall of Gemin. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The
-      other two stones, in Blackrose Prison and the deepest hall of Vorannuhl, stay marked on my map while I do not hold
-      them. With all three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her
-      orders said.
+    going: I took the seal-stone from the drowned lowest hall of Gemin. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:

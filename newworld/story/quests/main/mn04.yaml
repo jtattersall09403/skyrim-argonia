@@ -488,9 +488,7 @@ stages:
 - id: 15
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.15
-  journalText: "At Karsh-Naal Camp I saw someone locked in a cage at the camp's west edge, away from the guards at the
-    fire. A prisoner of the Naga may know where the jars go. I should get to the cage and speak to them, quietly past
-    the guards or by fighting them first."
+  journalText: "At Karsh-Naal Camp I saw someone locked in a cage at the camp's west edge, away from the guards at the fire. A prisoner of the Naga may know where the jars go. I should get to the cage and speak to them, though the guards at the fire will attack if they catch me at the cage."
   objectives:
   - id: prisoner
     text: text.objective.mn04.prisoner
@@ -541,14 +539,11 @@ stages:
 - id: 20
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.20
-  journalText: "A Naga woman named Sesk is caged at the camp's edge. She says she will tell me everything about the sap if I
-    get her out. The key is on Jeeta-Sakka, the big guard at the fire, and the lock is a poor one; the guards never look
-    her way. I can pick the lock, lift the key from him or fight the four guards. If they catch me at the cage or in
-    Jeeta-Sakka's pouch, they will all attack."
+  journalText: "A Naga woman named Sesk is caged at the camp's edge. She says she will tell me everything about the sap if I get her out. The key is on Jeeta-Sakka, the big guard at the fire, and the lock is a poor one. Four guards stand at the fire, and they will all attack if they catch me at the cage."
   objectives:
   - id: cage
     text: text.objective.mn04.cage
-    objectiveText: Open Sesk's cage (a Novice lock, or the key on Jeeta-Sakka) and speak to her.
+    objectiveText: "Open Sesk's cage at Karsh-Naal Camp (the key is on Jeeta-Sakka) and speak to her."
     target: thing.mn04.cage, npc.mn04.jeeta-sakka
     completeWhen:
       questStage:

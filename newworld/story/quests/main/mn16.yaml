@@ -251,9 +251,7 @@ stages:
 - id: 10
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.10
-  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick
-    will open. Sarpa raiders shelter in the outer yard, and one of them, Hesh-Var, carries the bronze key. I can lift
-    it from him unseen, or kill him and take it; if the raiders catch me at his belt, they all attack."
+  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick will open. Sarpa raiders shelter in the outer yard, and one of them, Hesh-Var, carries the bronze key. The raiders will all attack if they see me."
   objectives:
   - id: key
     text: text.objective.mn16.key
@@ -329,9 +327,7 @@ stages:
 - id: 20
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.20
-  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls, and their
-    lord, a wraith, guards the vault; they attack whoever they see. Down there the key opens the vault and the stone. I
-    can fight, slip past or turn the dead with Restoration."
+  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls, and their lord, a wraith, guards the vault; they attack whoever they see. Down there the key opens the vault and the stone."
   objectives:
   - id: stone
     text: text.objective.mn16.stone
@@ -406,15 +402,13 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "I took the third seal-stone from the vault of Vorannuhl. The other two stones, in Blackrose Prison and the
-    flooded vaults of Gemin, stay marked on my map while I do not hold them. With all three in hand I bring them to
-    Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said."
+  journalText: "I took the seal-stone from the vault of Vorannuhl. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the third seal-stone from the vault of Vorannuhl. The other two stones, in Blackrose Prison and the
-      flooded vaults of Gemin, stay marked on my map while I do not hold them. With all three in hand I bring them to
-      Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
+    going: I took the seal-stone from the vault of Vorannuhl. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:

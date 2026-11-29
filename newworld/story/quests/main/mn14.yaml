@@ -386,10 +386,7 @@ stages:
 - id: 10
   place: blackrose-prison
   journal: text.journal.mn14.10
-  journalText: "Never-Writes-Twice sent me after the three seal-stones. The thief's stone lies in the warden's vault at
-    Blackrose Prison, whose people, the Blackguards' heirs, attack strangers on sight. Their gate-captain stands
-    outside the gate. I can go in as a guest past him (a toll, words or a duel), slip in unseen, where any guard who
-    sees me will attack, or fight my way in."
+  journalText: "Never-Writes-Twice sent me after the three seal-stones. The thief's stone lies in the warden's vault at Blackrose Prison, whose people, the Blackguards' heirs, attack strangers on sight. Their gate-captain stands outside the gate. I need to get in past him."
   objectives:
   - id: gate
     text: text.objective.mn14.gate
@@ -554,11 +551,7 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now.
-    The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. I can buy the key from him for 1,000 gold, lift it
-    from his belt, or pick the vault's Expert lock at night when the hall is quiet; a theft that is seen turns the
-    garrison on me. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver
-    helps a hand at locks and pockets, but a dead man gives no errands."
+  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's lock is an Expert one. The garrison watches the hall. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:
@@ -680,13 +673,11 @@ stages:
 - id: 25
   place: blackrose-prison
   journal: text.journal.mn14.25
-  journalText: "I got into the raj-kaal's hall without the gate-captain's leave. If a guard sees me, the whole garrison
-    will attack. The vault's key is on Okaz-Teel, the Naga raj-kaal. I can lift the key from him or pick the vault's
-    Expert lock unseen, or fight him and take the key from his body."
+  journalText: "I got into the raj-kaal's hall without the gate-captain's leave. If a guard sees me, the whole garrison will attack. The vault's key is on Okaz-Teel, the Naga raj-kaal. The vault's lock is an Expert one."
   objectives:
   - id: stone25
     text: text.objective.mn14.stone25
-    objectiveText: Take the seal-stone from the Warden's Vault unseen, or by force.
+    objectiveText: "Take the seal-stone from the Warden's Vault at Blackrose Prison, which is locked, while the garrison will attack if it sees me."
     target: thing.mn14.vault-door, npc.mn.okaz-teel
     completeWhen:
       questStage:
@@ -743,9 +734,7 @@ stages:
 - id: 30
   place: blackrose-prison
   journal: text.journal.mn14.30
-  journalText: "Corvus Ulvius is dead, and the Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the
-    Naga raj-kaal, in his hall across the yard. Either I fight through to him and take the key from his body, or I pick
-    the vault's Expert lock."
+  journalText: "Corvus Ulvius is dead, and the Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the Naga raj-kaal, in his hall across the yard. The vault's lock is an Expert one."
   objectives:
   - id: stone30
     text: text.objective.mn14.stone30
@@ -783,15 +772,13 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the thief's seal-stone from the warden's vault in Blackrose Prison. The other two stones, in the
-    flooded vaults of Gemin and the deepest hall of Vorannuhl, stay marked on my map while I do not hold them. With all
-    three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said."
+  journalText: "I took the seal-stone from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the thief's seal-stone from the warden's vault in Blackrose Prison. The other two stones, in the
-      flooded vaults of Gemin and the deepest hall of Vorannuhl, stay marked on my map while I do not hold them. With all
-      three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
+    going: I took the seal-stone from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
