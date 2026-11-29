@@ -57,18 +57,18 @@ Project Tamriel's map; index = a sample or row counted from a stored origin.
 | Terrain build (base) | `out/newworld/terrain/build.json` | units | `origin_world_x/y`. Its id and sha256 stay, because the heightmap is untouched |
 | Heightmap and water rasters (base) | `terrain/*.npy, *.png`, `water_*.json/png`, `places_terrain.json`, `roads_terrain.json` | index, px | nothing |
 | Landcover (base) | `landcover/legend.json`, `*.npy` | units, index | `origin_world`; the rasters stay |
-| Land (base) | `plugin/land/manifest.json`, `cy+NNN.bin` | units, cell rows | grid origin, `cx0 cx1 cy_top cy_bottom`, the start marker, the shard names; the shards are renamed with their bytes kept |
-| Paint (base) | `plugin/tex/manifest.json`, `cy+NNN.bin/.json`, `check.json` | cell rows | shard names and shards renamed; `check.json`'s `*_at` cells |
-| Cells (base) | `plugin/cells.json` | `"cx,cy"` | keys. Cell form ids are by grid index (`idspace.py`), so they stay |
+| Land (base) | `out/newworld/plugin/land/manifest.json`, `cy+NNN.bin` | units, cell rows | grid origin, `cx0 cx1 cy_top cy_bottom`, the start marker, the shard names; the shards are renamed with their bytes kept |
+| Paint (base) | `out/newworld/plugin/tex/manifest.json`, `cy+NNN.bin/.json`, `check.json` | cell rows | shard names and shards renamed; `check.json`'s `*_at` cells |
+| Cells (base) | `out/newworld/plugin/cells.json` | `"cx,cy"` | keys. Cell form ids are by grid index (`idspace.py`), so they stay |
 | Scope, margin, regions by cell (base) | `scope_cells.json`, `margin_cells.json`, `cell_region.json` | map cells | `(dx/2, dy/2)` |
 | Flow cells (base) | `water_flow_cells.json` | cell | `cell` |
 | Base pin | `newworld/sources/ground_base.json` | output digests | `pin-base --moved-by`: re-pinned only when the moved base, moved back in scratch, is the old pin to the byte; the offset and the old outputs are recorded |
 | Database | `newworld/story/data/db/`: place, road_vertex, road_node, border_vertex, cell, place_encounter, terrain_build, map_frame | ids | `world_x/y`, map-cell `cell_x/y` and `x/y`, `origin_world_x/y`, the frame's origin pixel; prose stays |
-| Placed and edited refs | `plugin/placed/flora/`, `plugin/refs/flora/` (`cy+NNN.jsonl`, `counts.json`, `edits.json`, manifests) | cell rows | `x`, `y`, `pos`, `cell`; renamed; `counts` keys; `shard_sha256` remade |
-| Mist, creatures, critters, harvest, dressing | `plugin/refs/mist/`, `plugin/ecology/{,critters/,harvest/}`, `plugin/dressing/` | cell rows | `x`, `y`, `cell`; renamed; manifests' `shard_sha256` remade |
-| Patched land | `plugin/patch/land/` | cell rows | as the land |
-| Map, markers, teleports | `plugin/map/map.json`, `markers.json`, `teleports.json` | cells, units | boxes of cells; the LOD grid made again by `mapdata.lod_settings` from the moved bounds; `x`, `y`, `cell`, `place_cell` |
-| Navmesh | `plugin/navmesh/build.json`, `check.json`, `navm/cy+NNN.jsonl.gz`, `navi.json` | cells, units, encoded records | relabelled by the move (box and spots; each NVNM's cell, vertices and grid bounds (float32 nearest the moved value), each NVMI's location and pathing cell; renamed; `sha256` remade. Its working files (`in/` rasters, `rows/`, `cache/`, `stitch/`) are removed), then the `navmesh` stage remakes the whole at the moved origin (below) |
+| Placed and edited refs | `out/newworld/plugin/placed/flora/`, `out/newworld/plugin/refs/flora/` (`cy+NNN.jsonl`, `counts.json`, `edits.json`, manifests) | cell rows | `x`, `y`, `pos`, `cell`; renamed; `counts` keys; `shard_sha256` remade |
+| Mist, creatures, critters, harvest, dressing | `out/newworld/plugin/refs/mist/`, `out/newworld/plugin/ecology/{,critters/,harvest/}`, `out/newworld/plugin/dressing/` | cell rows | `x`, `y`, `cell`; renamed; manifests' `shard_sha256` remade |
+| Patched land | `out/newworld/plugin/patch/land/` | cell rows | as the land |
+| Map, markers, teleports | `out/newworld/plugin/map/map.json`, `markers.json`, `teleports.json` | cells, units | boxes of cells; the LOD grid made again by `mapdata.lod_settings` from the moved bounds; `x`, `y`, `cell`, `place_cell` |
+| Navmesh | `out/newworld/plugin/navmesh/build.json`, `check.json`, `navm/cy+NNN.jsonl.gz`, `navi.json` | cells, units, encoded records | relabelled by the move (box and spots; each NVNM's cell, vertices and grid bounds (float32 nearest the moved value), each NVMI's location and pathing cell; renamed; `sha256` remade. Its working files (`in/` rasters, `rows/`, `cache/`, `stitch/`) are removed), then the `navmesh` stage remakes the whole at the moved origin (below) |
 | Held ground | `newworld/sources/terrain_held.json` | place, cells | `cells`; the npz cache under `out/newworld/terrain_held/` is cut again |
 | Ground patches | `newworld/sources/ground_patches.jsonl` | cell | `cell`; the `verts` are cell-local |
 | Place needs, ways owed | `newworld/sources/needs/*.json`, `newworld/places/ways_owed.jsonl` | place | `near.pos`, `at` |
@@ -78,7 +78,7 @@ Project Tamriel's map; index = a sample or row counted from a stored origin.
 | The owner's autosave | `out/places/autosave/<place>.json` | place | as the saves (`--autosave`). His studio tabs are closed first |
 | Walk and travel spots, the small world's block | `tools/newworld/teleports.py` (`WALK`, `SPOTS`), `tools/newworld/small/__init__.py` (`BLOCK`) | cells | written in the map's numbering and made the world's through the origin |
 | Travel network, quests, talk | `newworld/sources/travel/`, `newworld/story/quests/`, `talk/` | place ids, anchors | nothing: no positions |
-| The world file and its map data | `plugin/ArgoniaNewWorld.esm`, its stamp, checks, `.lod` | records | written again by the `esm` stage from the relabelled outputs |
+| The world file and its map data | `out/newworld/plugin/ArgoniaNewWorld.esm`, its stamp, checks, `.lod` | records | written again by the `esm` stage from the relabelled outputs |
 | Place builds | `out/places/bundles`, `shards/*/plan.json`, `nav/` | cells, units | made again: the ground bundles extracted from the moved world file, then each place built from its moved files |
 | Atlas, story explorer | `out/newworld/map/`, the explorer | px, units | made again and republished |
 | LOD | play machine `infra/gpu-box/lod.sh` | cells | made again whole from the moved world file |

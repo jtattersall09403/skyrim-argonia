@@ -207,7 +207,7 @@ def _grid(e, g, path):
             e.num(g[k], "cy", f"{path}.{k}")
 
 
-def m_land(e, d, path):             # plugin/land/manifest.json
+def m_land(e, d, path):             # out/newworld/plugin/land/manifest.json
     _grid(e, d["grid"], path + ".grid")
     mk = d.get("marker")
     if isinstance(mk, dict):
@@ -216,18 +216,18 @@ def m_land(e, d, path):             # plugin/land/manifest.json
         _pair(e, mk.get("cell"), path + ".marker.cell", ("cx", "cy"))
 
 
-def m_patched(e, d, path):          # plugin/patch/land/manifest.json: the cells the patches reach (patches.py)
+def m_patched(e, d, path):          # out/newworld/plugin/patch/land/manifest.json: the cells the patches reach (patches.py)
     for c in d.get("cells") or []:
         _pair(e, c, path + ".cells[]", ("cx", "cy"))
 
 
-def m_texcheck(e, d, path):         # plugin/tex/check.json: where each worst case lies, [cx, cy(, k)]
+def m_texcheck(e, d, path):         # out/newworld/plugin/tex/check.json: where each worst case lies, [cx, cy(, k)]
     for k, v in d.items():
         if k.endswith("_at") or k.endswith("_at_cell"):
             _pair(e, v, f"{path}.{k}", ("cx", "cy"))
 
 
-def m_cells(e, d, path):            # plugin/cells.json: "cx,cy" -> the cell's water and region
+def m_cells(e, d, path):            # out/newworld/plugin/cells.json: "cx,cy" -> the cell's water and region
     for k in d["cells"]:
         e.key(k, ("cx", "cy"), path + ".cells")
 
@@ -357,7 +357,7 @@ def lod_of(bounds: list[int]) -> tuple:
     return mapdata.lod_settings(g)
 
 
-def m_map(e, d, path):              # plugin/map/map.json: its boxes of cells, and the LOD grid made again from them
+def m_map(e, d, path):              # out/newworld/plugin/map/map.json: its boxes of cells, and the LOD grid made again from them
     for k, kinds in (("land_cells", ("cx", "cx", "cy", "cy")), ("province_cells", ("cx", "cx", "cy", "cy")),
                      ("bounds", ("cx", "cy", "cx", "cy")), ("nw", ("cx", "cy")), ("se", ("cx", "cy"))):
         for n, kind in zip(d.get(k) or [], kinds):
