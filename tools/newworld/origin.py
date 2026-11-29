@@ -216,6 +216,11 @@ def m_land(e, d, path):             # plugin/land/manifest.json
         _pair(e, mk.get("cell"), path + ".marker.cell", ("cx", "cy"))
 
 
+def m_patched(e, d, path):          # plugin/patch/land/manifest.json: the cells the patches reach (patches.py)
+    for c in d.get("cells") or []:
+        _pair(e, c, path + ".cells[]", ("cx", "cy"))
+
+
 def m_texcheck(e, d, path):         # plugin/tex/check.json: where each worst case lies, [cx, cy(, k)]
     for k, v in d.items():
         if k.endswith("_at") or k.endswith("_at_cell"):
@@ -393,14 +398,6 @@ def m_nav_report(e, d, path):       # the navmesh's build.json and check.json: i
             m_nav_report(e, v, p)
 
 
-def m_nav_grid(e, d, path):         # navmesh/in/grid.json: the grid's corner in units, its box of cells
-    e.num(d["x0"], "x", path + ".x0")
-    e.num(d["ytop"], "y", path + ".ytop")
-    if isinstance(d.get("cells"), list) and len(d["cells"]) == 4:
-        for a, kind in zip(d["cells"], ("cx", "cy", "cx", "cy")):
-            e.num(a, kind, path + ".cells")
-
-
 # ---- the encoded navmesh: NAVM records (NVNM) and the NAVI (NVMI) in base64 --------------------------------------
 
 def _f32_moved(a, off):
@@ -539,7 +536,7 @@ STORES = (
     Store("regions by cell", O, "cell_region.json", m_mapcell_keys, how='"mx,my" keys'),
     Store("flow cells", O, "water_flow_cells.json", m_flow, how="cell [cx, cy]"),
     # the stages after the base: their outputs relabelled, so the rebuild has nothing to place again
-    Store("patched land", O, "plugin/patch/land/manifest.json", m_land, made=True, how="as the land manifest"),
+    Store("patched land", O, "plugin/patch/land/manifest.json", m_patched, made=True, how="the patched cells; the shard names"),
     Store("patched land rows", O, "plugin/patch/land/cy*.bin", rows=True, made=True, how="renamed, bytes kept"),
     Store("placed refs", O, "plugin/placed/flora/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True,
           how="x, y, pos, cell; renamed"),
@@ -558,7 +555,6 @@ STORES = (
     Store("teleports", O, "plugin/map/teleports.json", m_refs, made=True, how="x, y, cell, place cell"),
     Store("navmesh build", O, "plugin/navmesh/build.json", m_nav_report, made=True, how="box, spots"),
     Store("navmesh check", O, "plugin/navmesh/check.json", m_nav_report, made=True, how="box, spots"),
-    Store("navmesh grid", O, "plugin/navmesh/in/grid.json", m_nav_grid, made=True, how="corner, box"),
     Store("navmeshes", O, "plugin/navmesh/navm/cy*.jsonl.gz", raw=t_navm_rows, rows=True, made=True,
           how="NVNM cell, vertices, bounds; renamed"),
     Store("navmesh index", O, "plugin/navmesh/navi.json", raw=t_navi, made=True, how="NVMI location and pathing cell"),
@@ -588,8 +584,7 @@ STORES = (
 # the navmesh's working files (its raw cells, rasters and caches) are not relabelled: the move removes them, so a
 # later navmesh run makes them again from the moved world instead of reading a stale row
 NAV_WORK = ("plugin/navmesh/in", "plugin/navmesh/rows", "plugin/navmesh/cache", "plugin/navmesh/stitch",
-            "plugin/navmesh/navm/manifest.json")
-NAV_KEEP = ("plugin/navmesh/in/grid.json",)
+            "plugin/navmesh/navm/rows.json")
 # Made again by the rebuild or the place builds, never moved (docs/design/world-origin.md): the database (from the
 # map frame), the map and teleports, the world file, out/places bundles, shards and plans, the held-ground cache,
 # the Atlas, the story explorer and the LOD.
@@ -767,8 +762,6 @@ def apply(rt: dict, shift: Shift, made: bool = True) -> dict:
                 p.unlink()
             if p.is_dir():
                 for q in sorted(p.rglob("*"), reverse=True):
-                    if str(q.relative_to(rt["out"])) in NAV_KEEP:
-                        continue
                     q.unlink() if q.is_file() else (q.rmdir() if not any(q.iterdir()) else None)
     return n
 
@@ -1105,9 +1098,13 @@ def prove(rt: dict, shift: Shift, scratch: Path, made: bool = True) -> int:
 
 
 # the stages whose outputs the move relabels, re-recorded once proven; every other stage the rebuild runs again
+# The navmesh alone is made again: a place's build makes the world's navmesh again round the place and joins its own
+# to it edge for edge, and its vertices made at the moved numbers are the float32 nearest those, which a relabel of
+# the old float32 vertices is not always; made again, the world's navmesh is the same triangles and links moved (the
+# world file's comparer proves it), and no stage but the world file and the read-back reads it.
 RESTAMP = ("db", "db-water", "needs", "landings", "relief", "place", "edits", "ground-patch", "mist", "atmosphere",
-           "height-fog", "navmesh", "map", "ecology", "dressing", "smithing")
-RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits", "ground-patch", "mist", "navmesh", "map",
+           "height-fog", "map", "ecology", "dressing", "smithing")
+RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits", "ground-patch", "mist", "map",
                  "ecology", "dressing", "smithing")
 
 
@@ -1204,13 +1201,33 @@ def _load(p: Path):
     return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
 
 
+NAV_REPORTS = ("plugin/navmesh/build.json", "plugin/navmesh/check.json")
+
+
+def _encoded_moved(u: str, v: str, shift: Shift, path: str) -> bool:
+    """An encoded NAVM or NAVI `v` is `u` moved: the relabel exactly, or the navmesh made again at the moved
+    numbers (the same triangles and links, each vertex within a float32 step)."""
+    import base64
+    import struct
+    from tools.navmesh import esm as E
+    if (navm_moved if path.endswith(".navm") else navi_moved)(u, shift) == v:
+        return True
+    a, b = base64.b64decode(u)[24:], base64.b64decode(v)[24:]
+    if path.endswith(".navi"):
+        head = struct.pack("<4sIIIIHH", b"NAVI", len(a), 0, 0, 0, 0, 0)
+        want = base64.b64decode(navi_moved(base64.b64encode(head + a).decode(), shift))[24:]
+        return _navi_close(want, b, 1.0)
+    pa, pb = dict(E.subrecords(a)).get(b"NVNM"), dict(E.subrecords(b)).get(b"NVNM")
+    return pa is not None and pb is not None and _nvnm_moved_ok(pa, pb, shift, 0.07) is None
+
+
 def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", "cut.json", "holds.json")) -> dict:
     """Two builds of one world, `b` made from `a`'s stores moved by `shift`: every file of `a` is in `b` under its
     moved name, every binary file is byte-identical, and in every JSON file every number is the same or differs by
     exactly the offset (a world x or y, a cell, a map cell), every "x,y" key is the same or moved, and nothing else
     differs. Returns {"files", "same", "faults": [...], "moved": {path pattern: count}}."""
     offsets = {shift.by(k): k for k in ("x", "y", "cx", "cy", "mx", "my", "px", "py")}
-    res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0, "stamps": 0}
+    res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0, "stamps": 0, "remade": []}
 
     def note(path, kind):
         pat = re.sub(r"\[\d+\]", "[]", path)
@@ -1254,14 +1271,15 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
                 return
             d = v - u
             k = next((kind for off, kind in offsets.items() if off and abs(d - off) <= 1e-6 * max(1.0, abs(off))), None)
-            if k is None:
+            if k is None and rel in NAV_REPORTS:    # the navmesh made again: its check's own figures
+                res["remade"].append(f"{rel}: {path} {u} -> {v}")
+            elif k is None:
                 res["faults"].append(f"{rel}: {path} {u} -> {v} (by {d})")
             else:
                 note(path, k)
         elif isinstance(u, str) and isinstance(v, str) and _row_moved(u, shift.dy) == v:
             note(path, "row name")
-        elif isinstance(u, str) and path.endswith((".navm", ".navi")) and \
-                (navm_moved if path.endswith(".navm") else navi_moved)(u, shift) == v:
+        elif isinstance(u, str) and path.endswith((".navm", ".navi")) and _encoded_moved(u, v, shift, path):
             note(path, "encoded record")
         elif u != v:
             res["faults"].append(f"{rel}: {path} {str(u)[:60]!r} -> {str(v)[:60]!r}")
@@ -1306,6 +1324,26 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
     return res
 
 
+def _navi_close(a: bytes, b: bytes, tol: float) -> bool:
+    """Two NAVI records the same but for each NVMI's approximate location, within `tol` (a navmesh made again at the
+    moved numbers: its vertices, and so their mean, each the float32 nearest the moved value)."""
+    import struct
+    from tools.navmesh import esm as E
+    sa, sb = list(E.subrecords(a)), list(E.subrecords(b))
+    if [s for s, _ in sa] != [s for s, _ in sb]:
+        return False
+    for (sig, p), (_, q) in zip(sa, sb):
+        if sig != b"NVMI":
+            if p != q:
+                return False
+            continue
+        if len(p) != len(q) or p[:8] != q[:8] or p[20:] != q[20:]:
+            return False
+        if any(abs(u - v) > tol for u, v in zip(struct.unpack_from("<3f", p, 8), struct.unpack_from("<3f", q, 8))):
+            return False
+    return True
+
+
 def _nvnm_moved_ok(p0: bytes, p1: bytes, shift: Shift, tol: float) -> str | None:
     """Why NVNM `p1` is not `p0` moved: its cell by (dx, dy), its vertices and its grid's bounds in x and y by the
     offset (within a float32 step), everything else identical."""
@@ -1317,15 +1355,25 @@ def _nvnm_moved_ok(p0: bytes, p1: bytes, shift: Shift, tol: float) -> str | None
     for va, vb in ((a.verts, b.verts), (np.asarray(a.bounds).reshape(2, 3), np.asarray(b.bounds).reshape(2, 3))):
         d = np.asarray(vb, np.float64) - np.asarray(va, np.float64)
         if va.shape != vb.shape or not (np.abs(d[:, 0] - shift.by("x")) <= tol).all() \
-                or not (np.abs(d[:, 1] - shift.by("y")) <= tol).all() or not (d[:, 2] == 0).all():
+                or not (np.abs(d[:, 1] - shift.by("y")) <= tol).all() or not (np.abs(d[:, 2]) <= tol).all():
             return "a vertex or its grid's bounds moved by other than the offset"
     for f in ("tris", "links", "doors", "cover"):
         if not np.array_equal(np.asarray(getattr(a, f)), np.asarray(getattr(b, f))):
             return f"its {f}"
     if (a.world, a.divisor, a.version, a.crc) != (b.world, b.divisor, b.version, b.crc) or \
-            not np.array_equal(a.cell_size, b.cell_size) or \
-            [np.asarray(c).tobytes() for c in a.grid] != [np.asarray(c).tobytes() for c in b.grid]:
-        return "its header or its lookup grid's cells"
+            not np.array_equal(a.cell_size, b.cell_size) or len(a.grid) != len(b.grid):
+        return "its header or its lookup grid's size"
+    # the lookup grid files each triangle under the buckets it reaches: a vertex a float32 step over a bucket's line
+    # files its triangle one bucket on; every triangle must still be filed, and only beside where it was
+    ga, gb = [set(np.asarray(c).tolist()) for c in a.grid], [set(np.asarray(c).tolist()) for c in b.grid]
+    if set().union(*ga) != set().union(*gb):
+        return "its lookup grid lost a triangle"
+    d = int(round(len(ga) ** 0.5))
+    for i, (x, y) in enumerate(zip(ga, gb)):
+        for t in x ^ y:
+            near = {j for j in range(len(gb)) if abs(j // d - i // d) <= 1 and abs(j % d - i % d) <= 1}
+            if not any(t in (gb[j] if t in x else ga[j]) for j in near):
+                return "its lookup grid filed a triangle away from where it was"
     return None
 
 
@@ -1369,7 +1417,7 @@ def compare_esm(a: Path, b: Path, shift: Shift, tol: float = 0.07) -> dict:
             import base64
             head = struct.pack("<4sIIIIHH", b"NAVI", len(x.data), 0, x.fid, x.vcs1, x.version, x.vcs2)
             want = base64.b64decode(navi_moved(base64.b64encode(head + x.data).decode(), shift))[24:]
-            if want == y.data:
+            if want == y.data or _navi_close(want, y.data, 1.0):   # an approximate location: the mean of float32 vertices
                 res["moved"]["NAVI.NVMI"] = res["moved"].get("NAVI.NVMI", 0) + 1
             else:
                 res["faults"].append(f"NAVI {key[1]:08X}: not the old NAVI moved")
@@ -1439,6 +1487,8 @@ def main(argv=None) -> int:
         r = compare_builds(Path(a.before), Path(a.after), sh, skip=("rebuild/", "verify/", "cut.json", "holds.json",
                                                                     "plugin/ArgoniaNewWorld.esm"))
         print(f"files {r['files']}: {r['same_bytes']} byte-identical; {r['numbers']} numbers compared; {r['stamps']} stage keys and times passed over")
+        for x in r["remade"][:20]:
+            print("  navmesh made again:", x)
         for k, n in sorted(r["moved"].items()):
             print(f"  moved {n:8d}  {k}")
         faults = list(r["faults"])
