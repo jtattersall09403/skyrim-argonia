@@ -105,6 +105,16 @@ cast:
 - id: npc.mn.jal-veesa-minder
   name: Weeltul
 things:
+- id: thing.mn.seal-stone-thief
+  kind: item
+  name: Seal-Stone of Blackrose
+  source: 'stated alike in MN14 to MN17: from Blackrose Prison (MN14); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-deep
+  kind: item
+  name: Seal-Stone of Vorannuhl
+  source: 'stated alike in MN14 to MN17: from Vorannuhl (MN16); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-vault
   kind: item
   name: Seal-Stone of Gemin

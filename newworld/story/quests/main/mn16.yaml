@@ -103,6 +103,16 @@ cast:
 - id: npc.mn.noota-nara-hunter
   name: Noota Nara Hunter
 things:
+- id: thing.mn.seal-stone-thief
+  kind: item
+  name: Seal-Stone of Blackrose
+  source: 'stated alike in MN14 to MN17: from Blackrose Prison (MN14); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-vault
+  kind: item
+  name: Seal-Stone of Gemin
+  source: 'stated alike in MN14 to MN17: from Gemin (MN15); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-deep
   kind: item
   name: Seal-Stone of Vorannuhl

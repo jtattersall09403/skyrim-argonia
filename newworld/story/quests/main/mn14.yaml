@@ -176,6 +176,16 @@ cast:
 - id: npc.mn.never-writes-twice
   name: Never-Writes-Twice
 things:
+- id: thing.mn.seal-stone-vault
+  kind: item
+  name: Seal-Stone of Gemin
+  source: 'stated alike in MN14 to MN17: from Gemin (MN15); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-deep
+  kind: item
+  name: Seal-Stone of Vorannuhl
+  source: 'stated alike in MN14 to MN17: from Vorannuhl (MN16); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
