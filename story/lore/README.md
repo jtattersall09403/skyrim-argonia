@@ -77,7 +77,7 @@ everything below the eight majors, plus the canon adjacency graph)
 ## The extrapolation workstream
 
 Fills the gap between what canon says and what the game needs to know
-(charter: [docs/world/45-lore-extrapolation.md](../../../docs/world/45-lore-extrapolation.md)).
+(charter: [docs/world/45-lore-extrapolation.md](../design/world/45-lore-extrapolation.md)).
 
 | File | Purpose |
 |---|---|

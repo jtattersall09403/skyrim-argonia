@@ -1,6 +1,6 @@
 # Lore-extrapolation workstream — PROGRESS
 
-Workstream charter: [docs/world/45-lore-extrapolation.md](../../../../docs/world/45-lore-extrapolation.md).
+Workstream charter: [docs/world/45-lore-extrapolation.md](../../design/world/45-lore-extrapolation.md).
 Run in packets; update this file at the end of every packet so any future agent
 resumes cleanly. **This workstream never commits** — the main line reviews.
 

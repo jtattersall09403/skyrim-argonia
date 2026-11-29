@@ -1,9 +1,9 @@
 # Spell sellers in Morrowind and Skyrim: how many spells, chosen how
 
 Why this dossier exists: lane 2.9xi had to size a spell seller's stock
-(decision [0148](../../../../docs/decisions/0148-spell-sellers-carry-a-sheet-not-the-catalogue.md))
+(decision 0148)
 after the owner found a 244-spell list "crazy long". These are game-system
-facts, not province lore. Era policy [0002](../../../../docs/decisions/0002-era-and-source-confidence.md):
+facts, not province lore. Era policy 0002:
 Morrowind's and Skyrim's own data, read from UESP. We copy the shape, not the
 content.
 

@@ -1,7 +1,7 @@
 <!-- imported unchanged from elder-souls-argonia docs/world/45-lore-extrapolation.md @ b581910f0f87d8da88eaa9876d238cdc5d709e78 (0.1 §f) -->
 # Part IVb — Lore extrapolation loop
 
-> Module of the world-generation master plan — see [README](README.md) for the
+> Module of the world-generation master plan — see README for the
 > router. This defines the standing workstream that fills the canon gap
 > between "what sources say about Black Marsh" and "what the game needs to
 > know about Argonia in 4E 201".

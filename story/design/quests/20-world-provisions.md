@@ -24,7 +24,7 @@ During world generation, preserve:
 - stable semantic IDs for every required city district, settlement, interior, dungeon, water body, route and portal;
 - causal location records explaining why each place exists;
 - danger tier and traversal capability assumptions, each hard-to-reach
-  spot paying for its effort ([world/20 §12.3b](../world/20-province-design.md));
+  spot paying for its effort (world/20 §12.3b);
 - alternate approaches for stealth, water, climbing, boats, combat or social access where specified;
 - named-NPC home/work/scene sockets without finalising the NPC dialogue;
 - evidence, document, container, corpse and fixed-loot sockets;

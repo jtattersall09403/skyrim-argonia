@@ -387,7 +387,7 @@ had the most reason to feel vindicated afterwards.
 
 Each entry: **condition · who runs it · what it lives on · who lives there ·
 posture to outsiders**. Tiers inline. Demographic notes reconcile canon against
-the quest plan's community priors ([docs/quests/10-political-frame.md](../../../../docs/quests/10-political-frame.md) §9).
+the quest plan's community priors (docs/quests/10-political-frame.md §9).
 
 ### Helstrom — the interior capital
 

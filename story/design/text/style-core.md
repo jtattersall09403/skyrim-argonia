@@ -3,7 +3,7 @@
 
 The rules a prose reviewer holds, in one file. Writers read the full
 [style guide](style-guide.md); its sections and the
-[banned-constructions table](../../quests/60-writing-and-lore.md) (§45e.1)
+[banned-constructions table](../quests/60-writing-and-lore.md) (§45e.1)
 carry the evidence and the worked examples. Where this file and the guide
 differ, the guide wins and this file is fixed.
 
@@ -153,7 +153,7 @@ For each sentence, ask what else it is doing; any answer is a finding.
   way their personality does it. Anyone may explain a thing in their own
   words, as helpful as their personality, faction and race make them; no
   one repeats another speaker's wording
-  ([0143](../../old-decisions/0143-anyone-may-explain-restatement-is-near-verbatim-only.md)).
+  (0143).
   Topic answers are written by the
   [dialogue-write](../../../.claude/skills/dialogue-write/SKILL.md) skill,
   which holds the rules, their measured reasons and the tells list; the

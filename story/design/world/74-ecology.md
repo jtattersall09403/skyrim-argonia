@@ -3,7 +3,7 @@
 
 The province ecology table and the rules that place creatures. Every
 creature in Black Marsh has one row here. The same row lives as data
-in [creatures.json](../../../world/sources/registries/creatures.json) (the
+in creatures.json (the
 home table; this doc is its design and its readable view). The table is
 province-wide; 2.4 places only the slice's places, routes and the wild
 between them. Every other wilderness is a Part 4 packet that reads the
@@ -14,12 +14,12 @@ same table. Decisions 0004
 ## Sources
 
 Every row stands on a lore dossier:
-[fauna and hazards](../../../world/sources/lore/topics/fauna-hazards.md) and
-[ecology, encounters and loot](../../../world/sources/lore/topics/ecology-encounters-loot.md),
+[fauna and hazards](../../lore/topics/fauna-hazards.md) and
+[ecology, encounters and loot](../../lore/topics/ecology-encounters-loot.md),
 both UESP extracts under the era policy (0002). The UESP pages a row
 names are the ones those dossiers record. What can be shown is bounded by
 creature asset availability
-and the [Murkmire adoption plan](../research/placement-settlements/king-of-the-murkmire-adoption-plan.md)
+and the Murkmire adoption plan
 §3.7 keep list. Counts, notice ranges, day patterns and the
 Fight/Flee/Alarm values are design numbers set from the dossiers'
 behaviour lines (`EXTRAPOLATED`); presence, region and behaviour come from the dossiers.
@@ -218,7 +218,7 @@ Each kind has a row, and a test fails on a kind with none:
   second pack 15 m away stays calm. `breakAtFallen` is the count of fallen
   members that breaks the pack (the bog dog's two).
 
-The leader walks the hunt round ([72](72-navigation-ai.md) § The day), and
+The leader walks the hunt round (72 § The day), and
 its followers walk the same round lagged on their ring, each snapped to its
 own nav class. At the den, the members stand round it on the spread rings.
 The people layer draws creatures on their species' model set, the nearest 24

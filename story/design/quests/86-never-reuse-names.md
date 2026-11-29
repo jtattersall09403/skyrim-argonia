@@ -7,7 +7,7 @@ names that the same mod also uses (UESP has a page) stay ours to use.
 
 | Set | Count | Source | Reason |
 |---|---|---|---|
-| King of the Murkmire place names | 19 | KotM (Nexus SSE 190459) plugin LCTN/CELL names; [adoption plan](../research/placement-settlements/king-of-the-murkmire-adoption-plan.md) § 3.8 | no UESP page: the mod's own inventions |
+| King of the Murkmire place names | 19 | KotM (Nexus SSE 190459) plugin LCTN/CELL names; adoption plan § 3.8 | no UESP page: the mod's own inventions |
 | King of the Murkmire NPC names | 261 | the plugin's own NPC_ full names, extracted 2026-09-24 (vault `derived/text/king-of-the-murkmire/npc_names.txt`) | the mod's cast; 0 overlap with our roster on 2026-09-24 |
 
 The NPC set includes generic labels (for example "An-Xileel Guard", "Alit"). The ban covers

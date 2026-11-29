@@ -16,7 +16,7 @@ Every narrative datum should use the existing source-confidence categories:
 | **Project-original** | New offices, people, events and mechanisms must fill a real gap, respect known history and avoid pretending to be canon. |
 | **Community inspiration** | Credit named fan contributors/projects and identify what was adapted. |
 
-**King of the Murkmire (KotM) text** ([KotM plan](../research/placement-settlements/king-of-the-murkmire-adoption-plan.md) § 3.8): its dialogue, books and names are a register reference for Saxhleel speech, never a source; cite UESP for canon books. The extracted corpus lives in the vault (`elder-scrolls-asset-pipeline/derived/text/king-of-the-murkmire/`), never in the repo. Never reuse its invented names: [86-never-reuse-names.md](86-never-reuse-names.md).
+**King of the Murkmire (KotM) text** (KotM plan § 3.8): its dialogue, books and names are a register reference for Saxhleel speech, never a source; cite UESP for canon books. The extracted corpus lives in the vault (`elder-scrolls-asset-pipeline/derived/text/king-of-the-murkmire/`), never in the repo. Never reuse its invented names: [86-never-reuse-names.md](86-never-reuse-names.md).
 
 The Xeech-Leel, the Toh-Reel-Ka, the Unbound and the Root of Accord are project-original. The Eye of Argonia, Hist, Sithis, Nisswo, An-Xileel, Shadowscales, Duskfall, Xanmeers, Lilmoth/Umbriel and Black Marsh cities are grounded in established lore.
 
@@ -27,7 +27,7 @@ races in the proportions in [world/92 §82](../world/92-demographics.md), and a
 Khajiit, a Dunmer or a Nord living in the marsh does **not** speak like a
 Saxhleel. Every speaker's voice is composed from four layers — race +
 upbringing + region + faction — per
-[text/culture-registers.md](../standards/text/culture-registers.md) §0, which is the
+[text/culture-registers.md](../text/culture-registers.md) §0, which is the
 binding model; this section is just its Argonian race row in full.
 
 Canon Argonian speech habits: the full set lives in the lore dossier — read it
@@ -111,8 +111,8 @@ the line.
 
 **All three stages below are built** (decision
 0043): the research
-pass is done, the rulebook is [docs/standards/text/](../standards/text/README.md), and the reviewer's
-brief is [docs/standards/text/review-process.md](../standards/text/review-process.md). Writers read
+pass is done, the rulebook is [docs/standards/text/](../text/README.md), and the reviewer's
+brief is [docs/standards/text/review-process.md](../text/review-process.md). Writers read
 that shelf; **this section keeps the banned-constructions table below**, which is
 the single place new rows are added.
 
@@ -130,7 +130,7 @@ Three stages, and this is a *requirement on writing*, not a cleanup afterwards:
    written text against the rulebook and proposes the specific edit.
 
 Engineering standard 4 (one keyed text catalogue,
-[../engineering-standards.md](../standards/engineering.md)) is what makes stage
+../engineering-standards.md) is what makes stage
 3 mechanical: the reviewer sweeps one catalogue instead of hunting through code.
 
 ### 45e.1 Banned constructions (grows — add on sight)
@@ -272,7 +272,7 @@ provenance voice, hedged-adverb formulas — and counts the density of *the
 only*, *never*, the flat and-pair and the withheld-secret beat. It runs over
 the place catalogue in `npm test` (`--strict`) and over any markdown you pass
 with `--md`. It is a floor, not the review: the shape tests in
-[docs/standards/text/review-process.md](../standards/text/review-process.md) §3 still run by eye.
+[docs/standards/text/review-process.md](../text/review-process.md) §3 still run by eye.
 
 ## 46. Dialogue model
 
@@ -306,7 +306,7 @@ Every C1 and C2 gets a one-page voice sheet before any dialogue is written,
 carrying exactly six things:
 
 1. **Their four layers, named explicitly** — **race**, **upbringing**,
-   **region** and **faction** ([text/culture-registers.md](../standards/text/culture-registers.md)
+   **region** and **faction** ([text/culture-registers.md](../text/culture-registers.md)
    §0). All four fields are mandatory, even when one is "none" (no faction) or
    "default for their race". A sheet missing a layer produces a character who
    defaults to the province's majority voice, which is the exact failure the
@@ -411,7 +411,7 @@ They may inspect capabilities and knowledge to offer routes:
 - stealth;
 - **speechcraft and standing** — the persuasion score (Speechcraft + Personality
   + evidence + standing) crossing an authored threshold, never a roll and never
-  skill alone (world [76 §125](../world/76-stats-progression.md); speech is an ending-grade system here, so it belongs on this
+  skill alone (world 76 §125; speech is an ending-grade system here, so it belongs on this
   list);
 - faction standing;
 - spells;

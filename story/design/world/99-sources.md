@@ -1,8 +1,8 @@
 <!-- imported unchanged from elder-souls-argonia docs/world/99-sources.md @ b581910f0f87d8da88eaa9876d238cdc5d709e78 (0.1 §f) -->
 # Source register (footnote citations [^..] used across all modules)
 
-> Module of the world-generation master plan — see [README](README.md) for the router
-> and [00-core.md](00-core.md) for the universal principles. Section numbers (§NN)
+> Module of the world-generation master plan — see README for the router
+> and 00-core.md for the universal principles. Section numbers (§NN)
 > preserved from the original plan; cross-doc references resolve via the README map.
 
 # Source register

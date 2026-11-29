@@ -1,7 +1,7 @@
 # Magic as it is practised in Black Marsh
 
 Why this dossier exists: workstream S (character systems, world module
-[76](../../../../docs/world/76-stats-progression.md) §123) had to decide which
+76 §123) had to decide which
 schools of magic exist in our era, what magic *looks like* in this province,
 and what the levelling currency is called in-game. Those are lore decisions, so
 they are recorded here rather than in the design doc.

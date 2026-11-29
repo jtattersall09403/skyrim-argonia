@@ -5,7 +5,7 @@
 ## Sourcing note
 
 Every line is taken from a UESP page extract (`action=query&prop=extracts&explaintext=1`, recipe in `extrapolation/PROGRESS.md`), the page named on each line. Tiers: `CANON_EXPLICIT` (stated on the page) and `CANON_DERIVED` (a direct count or combination of stated facts). Nothing here is `EXTRAPOLATED` or `AGENT_INVENTED`.
-Era policy ([0002](../../../../docs/decisions/0002-era-and-source-confidence.md)): the production era is 4E 201. Earlier eras are history, in the past tense; ESO (2E 582) events appear only as dated history, never as present political state. Lilmoth is in the past: Umbriel destroyed it in 4E 48.
+Era policy (0002): the production era is 4E 201. Earlier eras are history, in the past tense; ESO (2E 582) events appear only as dated history, never as present political state. Lilmoth is in the past: Umbriel destroyed it in 4E 48.
 Open doubt: `fact.shadowscales-4e201` rests on one Shadowscale's words in Skyrim; re-verify before quest or dialogue use.
 
 ## Geography and waters

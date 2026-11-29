@@ -1,6 +1,6 @@
 # Ingredients and alchemy
 
-Status: `CANON_EXPLICIT` for the Morrowind table; `CANON_DERIVED` for the slice choices. Era policy: [0002](../../../../docs/decisions/0002-era-and-source-confidence.md); Morrowind (3E 427) supplies the effect vocabulary and the formula, Skyrim (4E 201) the records our ingredient rows come from.
+Status: `CANON_EXPLICIT` for the Morrowind table; `CANON_DERIVED` for the slice choices. Era policy: 0002; Morrowind (3E 427) supplies the effect vocabulary and the formula, Skyrim (4E 201) the records our ingredient rows come from.
 
 Source: UESP [Morrowind:Ingredients](https://en.uesp.net/wiki/Morrowind:Ingredients), Tribunal:Ingredients and Bloodmoon:Ingredients, fetched 2026-10-20 through the API (`action=parse`, rendered tables; the wikitext holds only templates). Skyrim ingredient effects: UESP Skyrim:Ingredients.
 

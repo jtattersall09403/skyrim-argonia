@@ -1,8 +1,8 @@
 <!-- imported unchanged from elder-souls-argonia docs/world/92-demographics.md @ b581910f0f87d8da88eaa9876d238cdc5d709e78 (0.1 §f) -->
 # Part XII — Demographics and community expectations (§81–84)
 
-> Module of the world-generation master plan — see [README](README.md) for the router
-> and [00-core.md](00-core.md) for the universal principles. Section numbers (§NN)
+> Module of the world-generation master plan — see README for the router
+> and 00-core.md for the universal principles. Section numbers (§NN)
 > preserved from the original plan; cross-doc references resolve via the README map.
 
 ## 81. Demographic fields
@@ -161,7 +161,7 @@ decision 0041).
 
 How many people the province holds, set against the base games (the
 numbers and their UESP pages are in the dossier
-[population-and-creature-parity](../../../world/sources/lore/topics/population-and-creature-parity.md)).
+[population-and-creature-parity](../../lore/topics/population-and-creature-parity.md)).
 Fish, insects and birds are ambient scenery, never counted.
 
 | Scope | People |

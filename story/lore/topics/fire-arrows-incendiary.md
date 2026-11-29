@@ -1,6 +1,6 @@
 # Fire arrows and the incendiary: Fire Salts
 
-Status: `CANON_EXPLICIT` for the Morrowind and Skyrim ingredient records and the Dawnguard recipe; `CANON_DERIVED` for the slice choice (Fire Salts as the incendiary of crafted fire arrows). Era policy: [0002](../../../../docs/decisions/0002-era-and-source-confidence.md); Morrowind (3E 427) supplies the effect vocabulary, Skyrim (4E 201) the record our row comes from.
+Status: `CANON_EXPLICIT` for the Morrowind and Skyrim ingredient records and the Dawnguard recipe; `CANON_DERIVED` for the slice choice (Fire Salts as the incendiary of crafted fire arrows). Era policy: 0002; Morrowind (3E 427) supplies the effect vocabulary, Skyrim (4E 201) the record our row comes from.
 
 Sources, all fetched 2026-10-24 through the UESP API (`action=parse`, wikitext): Morrowind:Fire Salts; Skyrim:Fire Salts; Skyrim:Ammunition; Skyrim:Steel (Steel Smithing table); Skyrim:Dwarven (Dwarven Smithing table); Skyrim:Ancient Technology; searched with no hit for fire salts, fire arrows or atronach: Lore:Argonian, Lore:Black Marsh, Lore:Hist.
 

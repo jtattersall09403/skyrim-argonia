@@ -3,7 +3,7 @@
 Why this dossier exists: 2.9's Soultrap seam needs a soul value per slice
 creature, and the disease seam needs to know which bite carries one. Both are
 lore-grounded numbers, recorded here before `packages/magic/src/data/creatures.json`
-reads them (era policy: [0002](../../../../docs/decisions/0002-era-and-source-confidence.md)).
+reads them (era policy: 0002).
 
 Sources (UESP API, fetched 2026-10-20): `Morrowind:Soul_Gems`, the `{{soul|N}}`
 field on each `Morrowind:<creature>` page, `Oblivion:Will-o-the-Wisp` and

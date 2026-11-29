@@ -4,7 +4,7 @@
 > Module of the quest/narrative master plan (see README).
 > Established by decision
 > 0042;
-> engineering standard 1 in [engineering-standards.md](../standards/engineering.md).
+> engineering standard 1 in engineering-standards.md.
 
 **This is the only language a quest may gate or change the world in.** Every
 stage requirement, dialogue availability, faction check, reward grant, journal
