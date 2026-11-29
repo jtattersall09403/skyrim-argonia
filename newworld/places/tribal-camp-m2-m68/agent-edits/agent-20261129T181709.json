@@ -1,0 +1,542 @@
+{
+ "save_id": "agent-20261129T181709",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "every longhouse bed a plain cloth sleeping mat on its low frame, one kind in every alcove (the Orcish beds and King of the Murkmire's are fur-covered; the owner asked for no fur beds): seven singles and two side by side for the couple, Hesseth on the second",
+ "at": "2026-11-29T18:17:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E49",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B67",
+    "pos": [
+     649.707,
+     -12.858,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's bed: the rustic bed does not fit between the dresser and the next bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     649.707,
+     -12.858,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4A",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B02",
+    "pos": [
+     571.22,
+     56.889,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's bed: the rustic bed does not fit beside its end table and the next bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:0000CC",
+    "pos": [
+     571.22,
+     56.889,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B02",
+    "pos": [
+     776.846,
+     -153.92,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's bed: the rustic bed does not fit its alcove between the dresser, the chest and the next bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:0000CC",
+    "pos": [
+     776.846,
+     -153.92,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4B",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     877.31445,
+     -257.09546,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     877.31445,
+     -257.09546,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4C",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     260,
+     -268,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     260,
+     -268,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4D",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     477.0,
+     -317.0,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     477.0,
+     -317.0,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E51",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     944.33704,
+     -496.11014,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:0000CC",
+    "pos": [
+     944.33704,
+     -496.11014,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame, the same in every alcove: no fur bed in a marsh camp (the Orcish and the held Argonian beds are fur-covered)",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E32",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042AC7",
+    "pos": [
+     -757.057,
+     -332.768,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's double bed: the rustic one does not fit between the chest at its foot, the end table and the chair",
+    "swapped_from": "Skyrim.esm:042AC7"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -757.057,
+     -332.768,
+     2.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat for the couple's alcove, a second beside it: no fur bed in a marsh camp",
+    "swapped_from": "Skyrim.esm:042AC7"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DushnikhYalLonghouse",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK0230000",
+    "edid": null,
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     -724.057,
+     -362.768,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     0.7330383
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "Skyrim.esm:0284B1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:042AC7",
+    "why": "the second cloth sleeping mat of the couple's alcove (Hesseth's; Ozhi-Rak sleeps on the first), side by side where the double bed stood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 6,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E32",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -757.057,
+     -332.768,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     0.7330383
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -790.057,
+     -302.768,
+     2.543
+    ],
+    "rot": [
+     0,
+     0,
+     0.7330383
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-11-29T18:17:09Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
+    "name": "Hesseth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "tribal-camp-m2-m68.LOOK0230000",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -11423,
+      -554132
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "tribal-camp-m2-m68.LOOK0230000",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
+    "name": "Hesseth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E32",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -11423,
+      -554132
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E32",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "space": "DushnikhYalLonghouse",
+   "call": "fault",
+   "n": 11,
+   "stroke": 8,
+   "at": "2026-11-29T18:17:09Z"
+  }
+ ]
+}
