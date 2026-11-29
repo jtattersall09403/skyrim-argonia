@@ -113,8 +113,7 @@
    {"glob": "tools/tests/test_newworld_consistency.py", "why": "the check's fixtures"}
   ],
   "owed": [
-   {"glob": "plugin/questform-formids.json", "why": "the seed's form id map of the same quests, rewritten by the next quest build"},
-   {"glob": "docs/research/skyrim/argonia-esp-records.md", "why": "the built plugin's record listing, rewritten by make plugin-check after the next quest build"}
+   {"glob": "plugin/questform-formids.json", "why": "the seed's form id map of the same quests, rewritten by the next quest build"}
   ]
  }
 }
