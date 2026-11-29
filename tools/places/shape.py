@@ -230,25 +230,27 @@ def model(name: str | None, lo=None, hi=None) -> Model:
         key, why = _glb_key(k)
         if key:
             f = cache_dir() / f"{key}.npz"
-            if f.exists():
-                z = np.load(f)
-                m = Model(None, None, float(z["s"]), True, z["C"],
-                          load=lambda z=z: (z["DP"], z["DN"].astype(np.float32) / 127.0), hull=z["H"])
-                m._D = None
-                m._Dload = m._load
-            else:
+            if not f.exists():
                 from tools.places.look import outline
                 T = outline.model_tris(k)
                 if T is not None and len(T):
                     P, N, s = cloud(T)
                     f.parent.mkdir(parents=True, exist_ok=True)
                     tmp = f.with_suffix(f".{os.getpid()}.tmp.npz")
-                    m = Model(P, N, s, True)
-                    DP, DN = m.D
-                    np.savez_compressed(tmp, s=np.float32(s), C=m.cols, DP=DP, DN=np.round(DN * 127).astype(np.int8), H=m.hull)
+                    fresh = Model(P, N, s, True)
+                    DP, DN = fresh.D
+                    np.savez_compressed(tmp, s=np.float32(s), C=fresh.cols, DP=DP, DN=np.round(DN * 127).astype(np.int8), H=fresh.hull)
                     os.replace(tmp, f)
                 else:
                     why = "the converted model has no triangles"
+            if f.exists():
+                # a model is always read back from its kept file, the first time as every later one: the thinned cloud
+                # and the normals as stored (a run that built it would otherwise judge by the full cloud)
+                z = np.load(f)
+                m = Model(None, None, float(z["s"]), True, z["C"],
+                          load=lambda z=z: (z["DP"], z["DN"].astype(np.float32) / 127.0), hull=z["H"])
+                m._D = None
+                m._Dload = m._load
     if m is None and k:
         _UNREAD[k] = why or "unreadable"
     if m is None:
