@@ -22,7 +22,7 @@ URL = "https://claude.ai/artifact/TSNTV8nfnLwojg5Xv2g1va"
 BUCKET = "s3://argonia-private-050977237313"
 E = html.escape
 PERIOD_LABEL = {"dawn": "Dawn", "morning": "Morning", "day": "Day", "evening": "Evening", "dusk": "Dusk", "night": "Night"}
-LAYER_LABEL = {"bed": "Bed", "rain": "Rain", "insects": "Insects", "frogs": "Frogs", "birds": "Birds", "far": "Far creatures"}
+LAYER_LABEL = {"bed": "Bed", "rain": "Rain", "insects": "Insects", "frogs": "Frogs", "birds": "Birds", "shore": "Shore", "far": "Far creatures"}
 EXTRA_CSS = """<style>
 .region{padding-block:1rem;border-top:1px solid var(--line)}
 .region h3{margin-bottom:.4rem}
@@ -85,8 +85,10 @@ def sound_section(sp, sc, regs) -> tuple[str, list[str]]:
            'contain Skyrim\'s and the mods\' own sounds, which we never put on an outside page.</p>',
            '<h3 style="margin-top:1rem">Alarm calls</h3><p class="feel">When a predator is close and no fight has started, the '
            'animals near it raise the alarm from its side: marsh birds squawk and lift off, jungle birds mob and scold, shore birds '
-           'pipe and fly, a goat snorts in the hills, and at night the frogs break off and splash away. Each predator calls it '
-           f'once in {sc["alarm"]["cooldown_s"]} seconds.</p><ol class="tracks">']
+           'pipe and fly, a goat snorts in the hills, and at night the frogs break off and splash away. A hunter in the air gets '
+           'a thin, high whistle instead. Each predator calls it once in '
+           f'{sc["alarm"]["cooldown_s"]} seconds, and the frogs and insects near it fall quiet for {sc["alarm"]["hush_s"]} seconds, '
+           'fading out and back.</p><ol class="tracks">']
     for p in (q for q in sp["pieces"] if q["layer"] == "alarm"):
         out.append(f'<li class="track"><div class="head"><h3>{E(p["voice"].title())}</h3><span class="meta">alarm</span></div>'
                    f'<p class="ref">{E(p["prompt"])}</p>' + (f'<audio controls preload="none" src="{p["id"]}.mp3"></audio>' if not p.get("pending") else "") + "</li>")
