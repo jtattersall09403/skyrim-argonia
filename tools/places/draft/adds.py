@@ -201,17 +201,27 @@ def settle(rows: list[dict], others: list[dict], bases: dict, G, norm: float, lo
 
 
 def room(place_id: str, door: dict, spec: dict, src, replace: dict, nordic: set, G,
-         arrival: list | None = None, parent: str = "exterior") -> tuple[str, dict, list[dict]]:
+         arrival: list | None = None, parent: str = "exterior",
+         added: dict | None = None) -> tuple[str, dict, list[dict]]:
     """The copied room a door of ours leads into: (space id, space.json, refs of our changes). Sets the door's own
     `door`: into the room, and its `arrival` outside (`arrival` when the streets stage has placed it, else the row's).
     `spec`: copy_of, door (the way out), space, arrival, drop ({source ref: why}), strip ({base editor id: why}: every
     ref of that base goes), whole, and cut ({"box": [x1, y1, x2, y2]}: only the part of the source cell inside the
-    box is copied, its way out any load door inside it; the build meshes the cut room's navmesh from what it keeps)."""
+    box is copied, its way out any load door inside it; {"empty": true}: a room made new, the source cell's header
+    and none of its refs; the build meshes a cut room's navmesh from what it keeps and what is laid in it).
+    `door` may name an added door standing in the room (its id or its `key`, among `added`: {id or key: (space,
+    row)}) instead of a source door: the room's way out is ours, paired with this door as a back door is."""
     cell = spec["copy_of"].split("/", 1)[1]
     sp = src.spaces.get(cell)
     if sp is None:
         raise ValueError(f"draft.add {door['id']}: room {spec['copy_of']}: the source bundle has no space {cell}")
     sid = spec.get("space") or cell
+    ours = (added or {}).get(spec.get("door")) if spec.get("door") is not None else None
+    if ours is not None:
+        return _room_by_added_door(place_id, door, spec, sp, src, ours, sid, G, arrival, parent)
+    if (spec.get("cut") or {}).get("empty"):
+        raise ValueError(f"draft.add {door['id']}: room {spec['copy_of']} is made new (cut empty): its `door` must "
+                         f"name an added door standing in {sid}")
     ways = sorted((r for r in sp.refs if (r.get("door") or {}).get("to_space") == "exterior"), key=lambda r: r["id"])
     cut = spec.get("cut")
     # a cut copy's way out may be any load door inside the cut (one wing of a hall entered by its own door)
@@ -259,6 +269,60 @@ def room(place_id: str, door: dict, spec: dict, src, replace: dict, nordic: set,
     if cut:
         info["cut"] = cut
     return sid, info, out
+
+
+def _arrival(spec: dict, door: dict, G, arrival: list | None, parent: str) -> list:
+    """Where one steps out of a room by the door: the streets stage's (`arrival`), else the row's, on the ground
+    outside (a given height: a deck), whole inside a room."""
+    if arrival is not None:
+        return list(arrival)
+    if parent != "exterior":
+        return [float(v) for v in spec["arrival"][:3]]
+    ax, ay = (float(v) for v in spec["arrival"][:2])
+    h = float(spec["arrival"][2]) if len(spec["arrival"]) > 2 else G.height(ax, ay)
+    return [round(ax, 2), round(ay, 2), round(h if h is not None else door["pos"][2], 2)]
+
+
+def _room_by_added_door(place_id: str, door: dict, spec: dict, sp, src, ours: tuple, sid: str, G,
+                        arrival: list | None, parent: str) -> tuple[str, dict, list[dict]]:
+    """A room whose way out is an added door of ours standing in it: the door pair set both ways (into the room a
+    step in front of the inner door, facing away from it; out to the outer door's arrival), both persistent. The
+    copy keeps what its cut keeps (none of the source's refs when it is made new); every source load door kept is
+    taken out (one way in: ours)."""
+    import math
+    isid, inner, row = ours
+    if isid != sid:
+        raise ValueError(f"draft.add {door['id']}: room {sid}: its door {inner['id']} stands in {isid}, not in the room")
+    inner["kind"] = "door"
+    out_at = _arrival(spec, door, G, arrival, parent)
+    rz = inner["rot"][2]
+    front = [round(inner["pos"][0] - 128.0 * math.sin(rz), 2), round(inner["pos"][1] - 128.0 * math.cos(rz), 2),
+             inner["pos"][2]]
+    if row.get("arrival"):     # where one lands in the room, given on its floor
+        front = [float(v) for v in row["arrival"][:2]] + [float(row["arrival"][2]) if len(row["arrival"]) > 2
+                                                         else inner["pos"][2]]
+    # one lands facing away from the door, toward the arrival
+    face = math.atan2(front[0] - inner["pos"][0], front[1] - inner["pos"][1]) % (2 * math.pi)
+    door["door"] = {"to_space": sid, "to_ref": inner["id"], "to_pos": front,
+                    "to_rot": [0.0, 0.0, round(face, 5)], "flags": "0", "arrival": list(out_at)}
+    inner["door"] = {"to_space": parent, "to_ref": door["id"], "to_pos": list(out_at),
+                     "to_rot": [0.0, 0.0, door["rot"][2]], "flags": "0"}
+    for x in (door, inner):
+        x["flags"] = sorted(set(x.get("flags") or []) | {"persistent"})
+    cut = spec.get("cut")
+    keep = interiors.kept(spec["copy_of"], None, cut)
+    refs = []
+    for r in sorted(sp.refs, key=lambda r: r["id"]):
+        if r.get("kind") == "actor" or (keep is not None and r["id"] not in keep):
+            continue
+        if (r.get("door") or {}).get("to_space") is not None or r["id"] in (spec.get("drop") or {}) \
+                or (src.bases.get(r.get("base")) or {}).get("edid") in (spec.get("strip") or {}):
+            refs.append({"id": io.mint(place_id, sid, r["id"]), "src": r["id"], "removed": True})
+    info = {"space_id": sid, "copy_of": spec["copy_of"], "name": sp.meta.get("name"), "door_from": door["id"],
+            "parent": parent, "room": None, "added": True, "door_in": inner["id"]}
+    if cut:
+        info["cut"] = cut
+    return sid, info, refs
 
 
 def pair(st, want: list[tuple[str, dict]], adds: list[dict], standing: dict) -> None:
@@ -347,6 +411,9 @@ def apply(st, log=print) -> None:
     replace = io.replacements(dec, st.bases)
     review = io.nordic_review()
     standing = {r["id"]: r for r in st.files["spaces"]["exterior"]["refs"]}
+    added = {}       # an added door named as a room's way out, by its id or its key
+    for (sid, r), a in zip(want, adds):
+        added[r["id"]] = added[str(a["key"])] = (sid, r, a)     # pin() gave every row its key
     for (sid, r), a in zip(want, adds):
         if not a.get("room"):
             continue
@@ -357,7 +424,7 @@ def apply(st, log=print) -> None:
         keys = {x["base"] for x in (src.spaces[cell].refs if cell in src.spaces else [])}
         nordic = room_nordic(keys, io.catalogue_bases(keys), review)
         moved = ((standing.get(r["id"]) or {}).get("door") or {}).get("arrival")
-        rid, info, refs = room(st.place_id, r, a["room"], src, replace, nordic, st.G, moved, sid)
+        rid, info, refs = room(st.place_id, r, a["room"], src, replace, nordic, st.G, moved, sid, added)
         have = (st.files["spaces"].get(rid) or {}).get("space")
         if (have is not None and not have.get("added")) or rid in rooms:
             raise ValueError(f"draft.add {r['id']}: room {rid} is already a space of the place: give the room a `space`")

@@ -92,6 +92,23 @@ def _plan(p: dict) -> float:
     return max(p["hi"][0] - p["lo"][0], p["hi"][1] - p["lo"][1]) * s
 
 
+KIT_PLAN = 256.0     # a kit hall or chamber (a room built from a kit): at least this wide in plan ...
+KIT_HEIGHT = 200.0   # ... and floor-to-ceiling tall is a piece of the room's shell, as a wider whole shell is
+
+
+def shell(p: dict) -> bool:
+    """Whether a piece inside a room is the room's own shell, never a blocker: a building or static wider than
+    ROOM_SHELL (a carried room's walls, a cave mound round it), or a kit hall or chamber (a room built from a kit is
+    all shell pieces, each about 512 a side)."""
+    if p.get("kind") not in ("building", "static") or not p.get("model"):
+        return False
+    plan = _plan(p)
+    if plan > ROOM_SHELL:
+        return True
+    s = float(np.linalg.norm(np.asarray(p["m"], float)[:3, 2])) or 1.0
+    return plan >= KIT_PLAN and (p["hi"][2] - p["lo"][2]) * s >= KIT_HEIGHT
+
+
 def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = False,
                   crowns_cut: float | None = None) -> str | None:
     """Why the camera stands where it cannot see: under the ground, or inside a piece's box (a tree's: its crown,
@@ -105,7 +122,7 @@ def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = 
             continue
         if not point_in_piece(p, pos, 4.0):
             continue
-        if room and p.get("kind") in ("building", "static") and _plan(p) > ROOM_SHELL:   # the room's own shell or
+        if room and shell(p):                                                    # the room's own shell or
             continue                                                             # a cave mound round it: the room itself
         if p.get("kind") == "building" and not enclosed(p, pos):   # under a porch or an eave: its box, not its walls
             continue

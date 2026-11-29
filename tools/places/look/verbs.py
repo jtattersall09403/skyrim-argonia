@@ -349,9 +349,13 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         n = int(o.get("n", 6)) if "n" in o else 6
         tw, thh = w, h
         tiles, caps, rms = [], [], []
-        for i, (p, dv) in enumerate(geom.stations(way, n)):
+        sts = geom.stations(way, n)
+        if inside:   # in a room the walk stops at its last walkable point: no station off the room's floor
+            sts = [(p, dv) for p, dv in sts if sc.ground.height(p[0], p[1]) is not None] or sts
+            n = len(sts)
+        for i, (p, dv) in enumerate(sts):
             # a person's eye on the walkable ground or a deck at the station, stepped aside out of any piece
-            st = framing.stand(p, [-dv[0], -dv[1]], 60.0, floor_fn(sc, place, inside), framing.blocker(sc.everything(), sc.ground),
+            st = framing.stand(p, [-dv[0], -dv[1]], 60.0, floor_fn(sc, place, inside), framing.blocker(sc.everything(), None if inside else sc.ground),
                                scales=(1.0, 0.0, 2.0, 3.0), turns=(0, 90, -90, 180))
             eye = st["pos"] if st else [p[0], p[1], _floor_at(sc, p[0], p[1]) + geom.EYE]
             c = {"pos": eye, "target": [p[0] + dv[0] * 800, p[1] + dv[1] * 800, eye[2] - geom.EYE * 0.3],
@@ -531,10 +535,9 @@ def lens_distance(p: dict, pos) -> float:
 
 
 def room_shells(sc) -> set:
-    """The ids of a room's own shell: buildings and statics wider than capture.ROOM_SHELL (the walls, a cave mound)."""
+    """The ids of a room's own shell (capture.shell: the walls, a cave mound, a kit room's halls and chambers)."""
     if not hasattr(sc, "_shells"):
-        sc._shells = {p["id"] for p in sc.pieces if p.get("model") and p.get("kind") in ("building", "static")
-                      and capture._plan(p) > capture.ROOM_SHELL}
+        sc._shells = {p["id"] for p in sc.pieces if capture.shell(p)}
     return sc._shells
 
 

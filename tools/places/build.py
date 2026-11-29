@@ -837,9 +837,12 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
 
 def in_cut(cut: dict | None, pos) -> bool:
     """Whether a source position lies inside a copy's cut ({"box": [x1, y1, x2, y2]} in the source cell's units; no
-    cut: everywhere): a room copied as only one part of its source cell."""
+    cut: everywhere; {"empty": true}: nowhere): a room copied as only one part of its source cell, or a room made new
+    (the source cell's header, its lighting, sound and flags, and none of its refs)."""
     if not cut:
         return True
+    if cut.get("empty"):
+        return False
     x1, y1, x2, y2 = cut["box"]
     return min(x1, x2) <= pos[0] <= max(x1, x2) and min(y1, y2) <= pos[1] <= max(y1, y2)
 

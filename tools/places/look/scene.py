@@ -211,7 +211,9 @@ class Scene:
             x1, y1, x2, y2 = cut["box"]
             self.plan_box = [max(min(x1, x2), self.plan_box[0]), max(min(y1, y2), self.plan_box[1]),
                              min(max(x1, x2), self.plan_box[2]), min(max(y1, y2), self.plan_box[3])]
-        if floor:
+        if cut and cut.get("empty"):   # a room made new: its floor is what is laid, never its source cell's mesh
+            self.ground = room.pieces_floor(self.pieces)
+        elif floor:
             self.ground = room.floor_of(floor[0] / "spaces" / floor[1] / "navmesh.jsonl", cut, self.plan_box)
         else:
             self.ground = room.flat_floor(float(lo[2]))
