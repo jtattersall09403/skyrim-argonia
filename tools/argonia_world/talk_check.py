@@ -1,4 +1,4 @@
-"""Talk read-back (docs/design/talk.md): out/Argonia.esp against the talk tables, after `plugin.sh check` built it.
+"""Talk read-back (docs/archive/talk.md): out/Argonia.esp against the talk tables, after `plugin.sh check` built it.
 
 For every talker with written lines: each of their topics has one INFO gated GetIsReference to their placed ref (and
 no other topic is), the two greetings gated on GetRelationshipRank with the player (< 1 a stranger, >= 1 a friend,
@@ -235,6 +235,38 @@ def check_names(w, settlements: list[str]) -> int:
     return bad
 
 
+def check_place_names(place_id: str) -> int:
+    """The names rules (rule 4) over one drafted place of the new world: its people source's names."""
+    from tools.argonia_world.talk_place import Place
+    pl = Place(place_id)
+    banned, canon = never_reuse(), CANON | lore_names()
+    people = [p for p in pl.people if p.get("name")]
+    bad = 0
+    vn = [p["name"] for p in people if VERB_NOUN.match(p["name"])]
+    if len(vn) * 3 > len(people):
+        bad += 1
+        print(f"NAMES {place_id}: {len(vn)} of {len(people)} Verb-the-Noun (max a third): {vn}")
+    seen: dict[str, str] = {}
+    for p in people:
+        name, why = p["name"], []
+        if name.lower() in banned:
+            why.append("on the never-reuse list")
+        if name.lower() in canon and not p.get("cast"):
+            why.append("a canon name")
+        if NORDIC.search(name):
+            why.append("Nordic element")
+        for img, rx in IMAGES.items():
+            if re.search(rf"(?i)(^|-)({rx})", name):
+                if img in seen:
+                    why.append(f"image '{img}' already in {seen[img]}")
+                seen.setdefault(img, name)
+        if why:
+            bad += 1
+            print(f"NAME {place_id} {p['id']} {name}: {'; '.join(why)}")
+    print(f"talk_check names {place_id}: {bad} problems")
+    return bad
+
+
 def check_rumours(w, pl, recs) -> int:
     """Each quest rumour (a talk.rumours fact whose source is 'quest ARG_X stage N; giver ...'): the quest is in the
     plugin, Start Game Enabled with N its start-up stage; the giver's opening INFO (a topic of the quest's own gated
@@ -314,7 +346,10 @@ def main() -> int:
     ap.add_argument("--lines-only", action="store_true", help="only the data checks (lines, facts, names; no ESP)")
     ap.add_argument("--settlement", action="append", help="the settlements whose facts and names are checked "
                     "(default: every settlement with a talker)")
+    ap.add_argument("--place", action="append", help="a drafted place of the new world: its people's names")
     a = ap.parse_args()
+    if a.place:
+        return 1 if sum(check_place_names(p) for p in a.place) else 0
     w = db.open()
     sets = a.settlement or sorted({w.get("bmv_talker", t.id).settlement for t in w.rows("talker")} - {None})
     nlines = check_lines(w) + check_facts(w, sets) + check_names(w, sets)

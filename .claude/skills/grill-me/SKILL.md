@@ -13,7 +13,7 @@ are already settled.
 
 Finding facts is our job, never the owner's. Before each question, look for the answer in the repo:
 
-- `docs/owner-brief.md` and `docs/inherited-rulings.md`: rulings the owner has already made.
+- `docs/owner-rulings.md`: rulings the owner has already made.
 - `docs/decisions/README.md` and the decision records it indexes.
 - `docs/research/`, `story/` (its README), other READMEs, and owner issues and replies (`tooling/owner_inbox.py`, `gh issue`).
 
@@ -44,5 +44,5 @@ again for anything the answer newly makes findable, then ask the next single que
 
 The session is done when the frontier is empty: every branch visited, nothing silently assumed. Give a short
 summary of what was settled (by the owner, or by the repo with its source) and ask the owner to confirm.
-Do not act on it until they confirm. Once confirmed, record each ruling in `docs/owner-brief.md` and the
+Do not act on it until they confirm. Once confirmed, record each ruling in `docs/owner-rulings.md` and the
 decision it belongs to, per CLAUDE.md.

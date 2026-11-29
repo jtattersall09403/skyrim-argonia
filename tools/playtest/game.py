@@ -21,7 +21,7 @@ UNITS_PER_M = 70.0
 NEAR = 1500.0
 SPEAKS_FIRST_NEAR = 1500.0
 MAX_COMMANDS = 60
-# The message on a must-live death, by the quest's kind (docs/research/morrowind-level-scripting.md section 5, the
+# The message on a must-live death, by the quest's kind (docs/research/writing/morrowind-level-scripting.md section 5, the
 # recommended text; the builder's message boxes carry the same words).
 MESSAGES = {
     "main": "With this death the root of what was to come is cut: the main story can no longer be finished. Load an "

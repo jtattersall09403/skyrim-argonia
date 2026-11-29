@@ -5,7 +5,7 @@
 
 A term is matched against mod names (wildcard) and against descriptions (whole words), in both game domains, most
 endorsed first; translations dropped. A mod of the 2011 game (`skyrim:` ids) needs its meshes converted before
-Special Edition can use them. The method this serves: docs/research/creature-mod-search.md. Key from
+Special Edition can use them. The method this serves: docs/research/mods/creature-mod-search.md. Key from
 ~/.argonia/secrets.env (NEXUS_API_KEY)."""
 import json
 import re

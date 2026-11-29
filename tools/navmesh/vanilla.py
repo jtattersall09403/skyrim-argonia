@@ -1,5 +1,5 @@
 """How Bethesda's hand-made navmesh treats placed natural objects (decision 0034): the measurements behind the
-navmesh's rule for what is placed (docs/research/nw-02-walk5-navmesh.md).
+navmesh's rule for what is placed (docs/research/world/nw-02-walk5-navmesh.md).
 
     python -m tools.navmesh.vanilla [--world 0x3C] [--every N] [--out FILE.json]     objects against the navmesh
     python -m tools.navmesh.vanilla islands [--world 0x3C] [--out FILE.json]         the navmesh's own cut-off pieces

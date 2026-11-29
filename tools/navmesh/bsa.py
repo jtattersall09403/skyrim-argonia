@@ -1,8 +1,8 @@
 """Read named files out of a Skyrim SE BSA (version 105, LZ4 frames; 104, zlib), through a byte-range reader.
 
-The reader is `read(offset, length) -> bytes`: a local file (`local(path)`) or a range copied off the game machine
-(infra/gpu-box/mesh_extract.py), so only the directory and the wanted files ever move, never the archive. The layout
-is UESP's `Skyrim_Mod:Archive_File_Format` (tools/immersion/bsa.py lists names the same way). Extracted files stay
+The reader is `read(offset, length) -> bytes`: a local file (`local(path)`) or a range copied off the game machine,
+so only the directory and the wanted files ever move, never the archive. The layout
+is UESP's `Skyrim_Mod:Archive_File_Format` (infra/gpu-box/bsa.py reads one file the same way). Extracted files stay
 in $ARGONIA_PRIVATE and are never committed (decision 0003).
 """
 from __future__ import annotations

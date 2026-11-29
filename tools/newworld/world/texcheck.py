@@ -15,7 +15,7 @@ textures the NewWorld profile resolves (6 repeats per cell edge); `tex_overview.
 A step is the change of a weight between two vertices that share a triangle edge, per vertex spacing (1.83 m): the
 diagonal's, which is 1.41 spacings long, is divided by 1.41.
 
-Rows (PASS limits; the measured references are in docs/research/nw-02-walk5-ground.md):
+Rows (PASS limits; the measured references are in docs/research/world/nw-02-walk5-ground.md):
   layers: no quadrant over six textures; seams: a vertex shared by quadrants reads the same from each (<= 3/255).
   overbright: a vertex's alpha opacities sum past 1.05 at most 1.8% of land vertices, p99 <= 1.13 (Skyrim.esm, 3,000
     LAND sampled; BM&V never past 1.00): past 1 the engine adds more than one whole texture, a lit square that ends

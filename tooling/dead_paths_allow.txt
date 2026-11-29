@@ -1,0 +1,29 @@
+# Paths (or folder prefixes ending in /) that comments and docs name on purpose without the tree holding them:
+# generated output, files a test or a skill makes, files said to be gone. One per line; `file::path` allows the path
+# in that one file only.
+# the world build's generated output (out/newworld/plugin/...) and the Papyrus build's output
+plugin/dressing/
+plugin/ecology/
+plugin/refs/
+papyrus/generated/
+# made by the cost-review skill on its first run
+docs/research/agent-ops/cost-reviews.md
+# an example path in the gate's own docstring; a file the test writes into its scratch folder
+tooling/gate.py::story/data/x.json
+tools/tests/test_places_finalise.py::newworld/sources/people/fixture.json
+# the retired BM&V history this file says it is gone (the lead's progress file)
+docs/PROGRESS.md::docs/design/talk.md
+docs/PROGRESS.md::docs/phases/new-worldspace-plan/
+# job_guard's `=pick` mode names the pool script; the script is not in the tree (reported to the lead, row A4)
+tooling/job_guard.sh::infra/gpu-box/pool.py
+# files whose whole bytes are inside a build key or a built place's code key: a comment edit would make built places
+# and stages stale, so their old research paths wait for the one rebuild (then: the path moved to docs/research/world/
+# for nw-02-walk5-*.md; the retired seat research is gone)
+tools/newworld/place/place.py::docs/research/nw-02-walk5-navmesh.md
+tools/newworld/place/audit.py::docs/phases/new-worldspace-plan/walk2/seat.md
+tools/navmesh/placed.py::docs/research/nw-02-walk5-navmesh.md
+tools/navmesh/solid.py::docs/research/nw-02-walk5-navmesh.md
+tools/newworld/world/mist.py::docs/research/nw-02-walk5-atmosphere.md
+tools/newworld/atmosphere.py::docs/research/nw-02-walk5-atmosphere.md
+tools/newworld/world/roadpaint.py::docs/research/nw-02-walk5-ground.md
+tools/newworld/world/texture.py::docs/research/nw-02-walk5-ground.md

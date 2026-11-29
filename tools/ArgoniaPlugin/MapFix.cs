@@ -3,7 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-// The world map (docs/phases/4-first-act-built.md W-wrld-map): BM&V's four worlds carry MNAM with every cell
+// The world map (W-wrld-map): BM&V's four worlds carry MNAM with every cell
 // coordinate zero, so the map camera has no area to pan. Each gets an override from the load order's winner with only
 // MNAM's north-west and south-east cells set (the camera heights and pitch kept). Bethesda's convention, measured:
 // usable dimensions 0,0 in Tamriel and Solstheim, and the NW/SE box is the camera's pan area inside the land, not

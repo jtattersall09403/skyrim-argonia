@@ -4,7 +4,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
 // gives <plugins in load order...>: what Skyrim's places give the player, counted from the load order's winners
-// (docs/research/new-world-place-gives.md). Prints aggregate counts only ("section<TAB>key<TAB>count"); no game text
+// (docs/research/world/new-world-place-gives.md). Prints aggregate counts only ("section<TAB>key<TAB>count"); no game text
 // is read (strings are never loaded) and nothing is written (decision 0003).
 static class GiveStudy
 {

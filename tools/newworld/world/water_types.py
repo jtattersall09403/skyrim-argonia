@@ -1,7 +1,7 @@
 """The new world's water types: one WATR of our own per kind (and per flow heading for running water), and per region
 a variant of each kind that takes the region's water look.
 
-How Skyrim makes water read as its kind (measured, docs/research/nw-02-walk5-water.md):
+How Skyrim makes water read as its kind (measured, docs/research/world/nw-02-walk5-water.md):
 - Colour and clarity are the record's shallow, deep and reflection colours, opacity and fog distances.
 - A river reads as running one way through its three noise layers: each layer's wind direction is the bearing the
   ripples come FROM (compass degrees, 0 north, 90 east) and they drift toward that + 180 at the layer's wind speed

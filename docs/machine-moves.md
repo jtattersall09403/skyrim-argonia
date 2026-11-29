@@ -101,7 +101,7 @@ Jobs on one machine take its lock in `.seq` order, so the queue's order holds.
 
 **What a job must be.** A relaunched job starts again from its first line, so every job must be idempotent: a rerun
 skips the steps that finished (step markers, checkpoints) and only waits where the wait is already satisfied.
-Already so: `tooling/lod.sh run` (per-step markers per ArgoniaWorld sha), the terrain build (resumes from an
+Already so: `infra/gpu-box/lod.sh run` (per-step markers per ArgoniaWorld sha), the terrain build (resumes from an
 interrupted `land.tmp-*` with equal inputs, 3a36981), `~/.argonia/scripts/up_until.sh` (bringing a machine up twice
 is harmless), the chains in `~/.argonia/scripts/` built on it. A job that is not (one that appends, pushes or sends
 on every run) must check for its own output first, or not be run under job_guard.

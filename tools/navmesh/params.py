@@ -1,7 +1,7 @@
-"""The navmesh job's numbers, each with where it comes from (docs/research/journals/navmesh.md).
+"""The navmesh job's numbers, each with where it comes from (docs/research/skyrim/navmesh.md).
 
 Units are Skyrim units unless named. The CK's own generator defaults are tes4skyrim's reading of the CK's
-`[Recast]` settings (docs/commentary/ck_navmesh_generation.md, commit 2abe3ce); the vanilla figures are measured on
+`[Recast]` settings (commit 2abe3ce); the vanilla figures are measured on
 Skyrim.esm by `python -m tools.navmesh vanilla`.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ OBJECT_AGENT_RADIUS = 16.0  # the erosion in a cell that holds placed collision:
 # away and the door is cut off (measured on Claywater, lane nav-walk); 16 keeps it. Ground-only cells keep 32.
 HOLE_MIN = 0.85  # the least share of placed things taller than an actor that the navmesh is cut round: Skyrim's own
 # hand-made navmesh cuts round 0.97 of its trees whatever the trunk (0.95 at a radius of 8 to 12) and 0.87 of its
-# rocks that top 128; lower things it mostly leaves on the mesh (tools/navmesh/vanilla.py, docs/research/nw-02-walk5-navmesh.md)
+# rocks that top 128; lower things it mostly leaves on the mesh (tools/navmesh/vanilla.py, docs/research/world/nw-02-walk5-navmesh.md)
 PLACED_SOME = 1000  # a build with this many placed references and none fed is a fault
 TOLERANCE_Z = 32.0  # L1: a vertex within this of the ground (two detail errors), or of the water surface
 SEAM_DZ = 64.0  # a cross-cell edge pair links when both its ends are within this height

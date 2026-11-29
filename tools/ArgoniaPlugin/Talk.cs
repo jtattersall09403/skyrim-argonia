@@ -6,7 +6,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
-// Talk (docs/design/talk.md, block W-talk): BM&V's people given topics of their own, from the story data's talk tables
+// Talk (docs/archive/talk.md, block W-talk): BM&V's people given topics of their own, from the story data's talk tables
 // (story/data/db: talk_topic, talker, talk_line). One running quest ARG_Talk holds one top-level player topic per
 // topic kind (its prompt is the menu choice); each talker's reply is one INFO under it, gated GetIsReference to the
 // talker's placed reference (BM&V bases are shared: one base stands in sixteen places). A talker with no voice type

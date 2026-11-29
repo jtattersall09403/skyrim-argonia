@@ -1,6 +1,6 @@
 """NVNM, the navmesh geometry subrecord of a Skyrim SE NAVM, and NVMI, its entry in the NAVI: the codec.
 
-The layout is the one in docs/research/journals/navmesh.md (xEdit's `wbNVNM`, tes4skyrim's `from_pgrd.py` and
+The layout is the one in docs/research/skyrim/navmesh.md (xEdit's `wbNVNM`, tes4skyrim's `from_pgrd.py` and
 `edge_links.py`, checked byte for byte against Skyrim.esm by `python -m tools.navmesh vanilla`). Every array has
 a u32 count; integers little-endian:
 

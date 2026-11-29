@@ -8,7 +8,7 @@ the game shows, every LAND decoded as the game decodes VHGT), never on the write
   drift convention itself on Update.esm's directional river and creek records;
 - still water's current; the look's step at every edge between two water cells;
 - land vertices against the water plane.
-How each threshold was set: docs/research/nw-02-walk5-water.md.
+How each threshold was set: docs/research/world/nw-02-walk5-water.md.
 """
 from __future__ import annotations
 

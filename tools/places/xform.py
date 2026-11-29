@@ -9,7 +9,7 @@ Skyrim's convention, proven on real data by `python -m tools.places xform prove 
 - world = pos + scale * R . local.
 
 `matrix` gives a 4x4 row-major list for column vectors; `decompose` inverts it. The JavaScript mirror
-(`tools/places/studio/web/xform.js`) is tested against `xform_vectors.json`; nothing else does this maths.
+(`tools/places/studio/web/js/xform.js`) is tested against `xform_vectors.json`; nothing else does this maths.
 """
 from __future__ import annotations
 

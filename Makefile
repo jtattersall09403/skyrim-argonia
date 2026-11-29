@@ -18,6 +18,7 @@ check-all: full-why guard lint unit adaptation questtext questform reach storyex
 
 guard:
 	@python3 tooling/guards/no_assets.py --tree
+	@python3 tooling/dead_paths.py
 
 lint:
 	@$(RUFF) check -q tooling tools infra .claude
