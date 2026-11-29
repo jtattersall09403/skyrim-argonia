@@ -1,6 +1,6 @@
 # Terrain measurements (nw-01 step 4, nw-02 step 4)
 
-Measured 2026-11-08 from LAND records (VHGT decoded as in `tools/bmv_map/build.py`, cells stitched, scipy distance
+Measured 2026-11-08 from LAND records (VHGT decoded as in `tools/newworld/source_land.py`, cells stitched, scipy distance
 transforms); metres, 70 units = 1 m, 1.83 m per vertex. Skyrim.esm only (no Update.esm overrides).
 
 ## Skyrim roads (365 Road meshes, cells -32..0 x 0..32; all Tamriel, 1571 meshes, in brackets)

@@ -45,7 +45,7 @@ REFS = {"skyrim": ("tamriel", "Skyrim.esm + Update.esm, Tamriel"),
 def decode_refs() -> None:
     """Stitch the winning LAND of each reference worldspace into a north-up float32 grid (units) with its water."""
     from tools.argonia_world.bmv_census import DIR, MASTERS, Load
-    from tools.bmv_map.build import lands
+    from tools.newworld.source_land import lands
     REF.mkdir(parents=True, exist_ok=True)
 
     def stitch(cells):

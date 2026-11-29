@@ -49,6 +49,17 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
+**Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths
+wait for the rebuild. In one commit: in `tools/newworld/place/place.py`, `tools/navmesh/placed.py` and
+`tools/navmesh/solid.py` point the old path of `nw-02-walk5-navmesh.md` at its home in `docs/research/world/`;
+in `tools/newworld/world/mist.py` and `tools/newworld/atmosphere.py` point the old path of `nw-02-walk5-atmosphere.md`
+at `docs/research/world/`; in `tools/newworld/world/roadpaint.py` and `tools/newworld/world/texture.py` point
+the old path of `nw-02-walk5-ground.md` at `docs/research/world/`; in `tools/newworld/place/audit.py` drop the
+retired walk-2 `seat.md` research path. Delete those eight lines of `tooling/dead_paths_allow.txt`
+and run `python3 tooling/dead_paths.py` (0). Then rebuild. The rebuild and deploy for rows A1 to A6 also include:
+the Argonia plugin built (`plugin.sh build`), `ARG_QF_MQ101.pex` compiled, the .esp, SEQ file and scripts deployed,
+the Sunshine app list (deploy.sh replaces it), and `tools/newworld/start_check.py` after the rebuild.
+
 ## The owner's text
 
 Deliver all of the below. They cut across multiple issues; update those issues as appropriate for record keeping and paper trail.

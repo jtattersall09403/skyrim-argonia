@@ -12,8 +12,6 @@ docs/research/agent-ops/cost-reviews.md
 tooling/gate.py::story/data/x.json
 tools/tests/test_places_finalise.py::newworld/sources/people/fixture.json
 # the retired BM&V history this file says it is gone (the lead's progress file)
-docs/PROGRESS.md::docs/design/talk.md
-docs/PROGRESS.md::docs/phases/new-worldspace-plan/
 # job_guard's `=pick` mode names the pool script; the script is not in the tree (reported to the lead, row A4)
 tooling/job_guard.sh::infra/gpu-box/pool.py
 # files whose whole bytes are inside a build key or a built place's code key: a comment edit would make built places

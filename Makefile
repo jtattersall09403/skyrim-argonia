@@ -5,7 +5,7 @@
 PY := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/python) python3)
 RUFF := $(firstword $(wildcard $(HOME)/.argonia/venv/bin/ruff) $(shell command -v ruff) python3 -m ruff)
 
-.PHONY: atlas storyexplorer consistency check check-all full-why guard lint unit adaptation questtext questform reach hooks deploy plugin plugin-check plugin-seed map
+.PHONY: atlas storyexplorer consistency check check-all full-why guard lint unit adaptation questtext questform reach hooks deploy plugin plugin-check plugin-seed
 
 check:
 	@GATE_PY=$(PY) $(PY) tooling/gate.py run $(if $(GATE_BASE),--base $(GATE_BASE)) $(GATE_PATHS)
@@ -76,10 +76,6 @@ plugin-seed:
 # Our plugin and compiled scripts onto the play machine (infra/gpu-box/deploy.sh); run under tooling/job_guard.sh.
 deploy:
 	@bash infra/gpu-box/deploy.sh $(DEPLOY_ARGS)
-
-# The offline BM&V map (tools/bmv_map): out/bmv-map/index.html from Black Marsh.esm's LAND and the census; never committed.
-map:
-	@$(PY) -m tools.bmv_map.build build && $(PY) -m tools.bmv_map.build verify
 
 # Every saved edits file and notes file parses and has its fields (tools/places/edits_valid.py).
 editsvalid:
