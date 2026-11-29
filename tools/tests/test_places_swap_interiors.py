@@ -80,6 +80,9 @@ def test_bleeder_is_a_hard_thing_cut_into_another_and_soft_things_give():
     assert [(b["id"], b["into"]) for b in got] == [("c", "t")]
     apart = piece("c", "Chest", "container", 400, 0, size=(80, 60, 60), edid="ChestSmall01")
     assert interiors.bleeders([table, apart]) == []
+    frame = piece("f", "Frame", "static", 1000, 0, size=(160, 60, 260), edid="MudHutDoorway02B")
+    door = piece("d", "Door", "door", 1000, 0, size=(120, 20, 240), edid="ThatchHutDoor01")
+    assert interiors.bleeders([frame, door]) == [], "a door sits in its own doorway"
 
 
 def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():
