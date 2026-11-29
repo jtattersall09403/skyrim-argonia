@@ -78,7 +78,10 @@ def test_eggs_lie_in_a_sap_pool_and_in_their_nest():
     egg = {"id": "p.EGG", "base": "K:egg", "kind": "static", "space": "exterior", "pos": [20.0, 0.0, 0.0], "rot": [0, 0, 0],
            "bounds": [-12, -15, -12, 12, 16, 12]}
     assert C.overlap_pairs([egg, pool]) == []
-    nest = {"id": "p.NEST", "base": "K:nest", "kind": "static", "space": "exterior", "pos": [500.0, 0.0, 0.0],
+    from tools.places.own_bases import FOUL_POOL   # a sick Hist's fouled pool holds the same eggs in its edge
+    foul = {**pool, "id": "p.STATE.SICKPOOL", "base": FOUL_POOL}
+    assert C.overlap_pairs([egg, foul]) == [] and C.overlap_pairs([egg, {**foul, "base": "K:rock"}])
+    nest ={"id": "p.NEST", "base": "K:nest", "kind": "static", "space": "exterior", "pos": [500.0, 0.0, 0.0],
             "rot": [0, 0, 0], "bounds": [-40, -40, -20, 40, 40, 20]}
     on = {"mode": "on", "on": "p.NEST", "dz": 7.0}
     e1 = {**egg, "id": "p.E1", "pos": [500.0, 0.0, 7.0], "seat": on}

@@ -702,9 +702,11 @@ def in_pool(a: dict, b: dict) -> bool:
     """`a` lies in `b`, a pool of Hist sap: the pool is water, not a solid, so what is laid in it (eggs in the sap's
     shallow edge, a root) stands in it as things stand in any water."""
     from tools.places.draft import sap
+    from tools.places.own_bases import FOUL_POOL
 
-    def pool(t):   # the sap stage's pool by its id (the plugin's read-back keeps the row's id), a hand pool by its base
-        return t.get("base") in sap.POOLS or ".sap." in str(t.get("id") or "")
+    def pool(t):   # the sap stage's pool by its id (the plugin's read-back keeps the row's id), a hand pool by its base,
+        # and a sick Hist's fouled pool, which holds the same eggs in its edge
+        return t.get("base") in (*sap.POOLS, FOUL_POOL) or ".sap." in str(t.get("id") or "")
 
     def small(t):  # a thing laid in it (an egg, a jar), never a tree or a building: another Hist under a pool still faults
         bb = t.get("bounds")
