@@ -359,8 +359,8 @@ class Form:
         elif "carried_by" in extra:
             r["placement"] = {"base": {"kind": base_kind, "id": base}, "carried_by": extra.pop("carried_by")}
         else:
-            at = _spot_of(self.qid, rid) or _spot(extra.pop("post", self.st["post"]), inside, dx, dy, thing=kind != "person",
-                                                     side=extra.pop("side", None))
+            post, side = extra.pop("post", self.st["post"]), extra.pop("side", None)
+            at = _spot_of(self.qid, rid) or _spot(post, inside, dx, dy, thing=kind != "person", side=side)
             if at is not None:
                 r["at"] = at
             if inside:
