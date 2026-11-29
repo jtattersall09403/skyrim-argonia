@@ -129,6 +129,10 @@ RESULT_ARGS = {
     "add_perk": {"perk": PERK}, "remove_perk": {"perk": PERK}, "mark_on_map": {"ref": DOOR},
     "set_bounty": {"faction": FAC, "amount": 40}, "own_room": {"cell": CELL}, "raise_skill": {"skill": "Sneak", "by": 4},
     "open_recipe": {"item": "item.x", "at": "cookpot", "needs": [{"item": "item.y", "count": 2}]}, "learn_ingredient": {"item": "item.y"},
+    "kill": {"ref": CONTACT}, "fade": {"to": "black"}, "character_menu": {},
+    "choice": {"text": "Pick.", "buttons": [{"label": "A", "stage": 20, "conditions": []},
+                                            {"label": "B", "stage": 30, "conditions": []}]},
+    "fight_to_yield": {"ref": CONTACT}, "learn_power": {"spell": SPELL},
 }
 
 

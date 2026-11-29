@@ -50,16 +50,14 @@ OP_OF = {
     "learnIngredient": "learn_ingredient", "giveHome": "own_room", "raiseSkill": "raise_skill",
     "expel": "leave_faction", "makeEnemy": "make_enemy", "makePeace": "make_peace", "showMessage": "show_message",
     "messages": "show_message",
-    # the owed blocks a record names (blocks.md "Blocks owed"): shapes of their own, built when the block is
-    "showChoice": "owed.choice_box", "setPlayerName": "owed.set_player_name", "killNpc": "owed.kill_npc",
-    "fadeToBlack": "owed.fade_gone", "endingScene": "owed.ending_scene",
+    "showChoice": "choice", "setPlayerName": "character_menu", "killNpc": "kill", "fadeToBlack": "fade",
 }
 REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownership", "mark_on_map", "change_regard",
-           "owed.kill_npc"}
+           "kill"}
 GATE_OF = {"questStage": "gate.stage", "stageEverReached": "gate.stage", "flag": "gate.number",
            "counterAtLeast": "gate.number", "factionRankAtLeast": "gate.rank", "hasItem": "gate.item",
            "goldAtLeast": "gate.gold", "skillAtLeast": "gate.skill", "npcAlive": "gate.alive",
-           "dispositionAtLeast": "gate.regard", "raceIs": "gate.race", "sexIs": "gate.sex"}
+           "dispositionAtLeast": "gate.regard", "raceIs": "gate.race", "sexIs": "gate.sex", "spellCastNear": "gate.cast"}
 
 
 def _one(c):
@@ -122,7 +120,7 @@ class Quest:
             how = "read:book" if hook == "read" else self.of(thing)
             return [(f"trigger.use:{how}@{self.where(thing)}", thing)]
         if term == "placeEntered":
-            return [("owed.hidden_marker", None)]   # the owed "no marker until found": arriving moves it
+            return [("trigger.arrive:marker@outside", None)]   # the arrival's trigger box at the place
         return []
 
     def _hook(self, flag: str) -> tuple[str | None, str | None]:
@@ -149,7 +147,7 @@ class Quest:
 
     def result(self, act) -> tuple[str, str | None] | None:
         if "endingScene" in act:              # the main quest's one staged ending (its messages and switches inside)
-            return "owed.ending_scene", None
+            return "result.ending_scene", None
         term, a = _one(act)
         if term == "setDoorAccess":
             op = "lock_door" if a[1] == "locked" else "unlock_door" if a[1] == "unlocked" else "refused.door_access"
@@ -174,8 +172,9 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
         rec = yaml.safe_load(f.read_text())
         q, code = Quest(rec), rec.get("code") or f.stem
         sw = rec.get("startWhen")
+        found = {"hasItem": "start.found:take", "not": "start.found:death"}
         start = "start.game" if sw is None else ("start.quest_stage" if _one(sw)[0] in ("questStage", "any") else
-                                                 "start." + _one(sw)[0])
+                                                 found.get(_one(sw)[0], "start." + _one(sw)[0]))
         shapes[start].add(code)
         into: dict[int, set] = defaultdict(set)
         outof: dict[int, list] = defaultdict(list)

@@ -104,7 +104,7 @@
     "interior": false,
     "x": 8800.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 206.0,
     "rz": 0.0
    },
    "name": "Keeper 10"
@@ -128,7 +128,7 @@
     "interior": false,
     "x": 9000.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    },
    "name": "Proving Witness"

@@ -1,0 +1,7 @@
+station pg24a ARG_PG_PG24A Station 27: A quest found by a take or a death
+step 1 take the book by post 27: a quest starts with no giver
+when stage ARG_PG_PG24A >= 10
+expect objective ARG_PG_PG24A 10 shown
+step 2 tell Keeper 27
+when stage ARG_PG_PG24A >= 20
+expect quest ARG_PG_PG24A completed
