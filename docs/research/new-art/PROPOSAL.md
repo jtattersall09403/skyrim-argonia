@@ -17,6 +17,16 @@ that sets our models beside the game's own. A reader agent: a cheap reviewing ag
 The record names in the tables (such as mn19, the main quest's 19th record, or plum, the Three Waters Tribe's culture)
 are our own file names, given so each need can be traced.
 
+## What changed on 29 November (second pass)
+
+A recheck of the Nexus searches found that "nowhere to source it" was too absolute for three small pieces. Plain
+hanging sign boards (Jokerine's Misc Resources), an Imperial lamp post (Lamp Posts of Cyrodil) and a second banner
+pack (Incaendo's Banner Resource 2) can be sourced; section 4 has each with its link and what its description says of
+permissions. This changes no score and no total: the signs were already planned as our trade marks painted onto
+existing boards, which these boards now supply without conversion; the lamp post is a swap, and the banner emblems
+are still ours to paint. Bells and Argonian-style signs still have no source anywhere. The programme stays nine steps,
+about $32 of Fal fees and about 15 looks from you, and the chart is unchanged.
+
 ## 1. The answer in short
 
 1. **We need much less new art than we thought.** A full read of every place record, every main-quest record, every story
@@ -131,10 +141,24 @@ authors and the modders' resources category; every find with its link, terms and
   sap lamp exists anywhere.
 - **Bedrolls:** Ash Nomad Dunmeri Bedrolls (mods/184382) is cloth, but it is a mod, not a stated resource; the held
   Ashlander sleeping mat does the same job. No reed or straw mat exists.
-- **Signs:** only blank boards (Hanas Blank Roadsigns, https://www.nexusmods.com/skyrim/mods/33392; a signs resource
-  pack, https://www.nexusmods.com/skyrimspecialedition/mods/124315, CC BY; blank sign textures, mods/112902). The
-  board is not the gap: the painted trade marks on it are, and painting them is new art. So candidate 2 is "our marks
-  on held or free blank boards", as cheap as the emblems.
+- **Signs:** hanging shop and tavern sign boards can be sourced, so no sign model is made. The nearest are Jokerine's
+  Misc Resources (https://www.nexusmods.com/skyrimspecialedition/mods/801, its "Only Signs v2" file; the description
+  says the pieces are "free to use"), Signs - A Resource Pack (https://www.nexusmods.com/skyrimspecialedition/mods/124315,
+  CC BY 4.0, credit each author) and Hanas Blank Roadsigns (https://www.nexusmods.com/skyrim/mods/33392, older Skyrim,
+  needs conversion). None is Argonian in style; all are plain wooden boards. The board is not the gap: the painted
+  trade marks on it are, and painting them is new art. Jokerine's plain boards repainted by the emblem route (our mark
+  painted onto the board's texture) do the job, because an Argonian trade sign reads by its mark, not by the shape of
+  the board, so candidate 2 stays "our marks on sourced boards", as cheap as the emblems, and no new sign is modelled.
+- **Lamp posts:** Lamp Posts of Cyrodil (https://www.nexusmods.com/skyrimspecialedition/mods/26700) gives an Imperial
+  lamp post for the Imperial towns, in place of Solitude's Nordic one; its description takes its terms from Beyond
+  Skyrim: Bruma ("free to distribute altered/new versions of the resources"). Argonian places keep Baan Malur's and
+  Solstheim's wooden light post with the Argonian cage lantern (above). It is a swap, not art.
+- **Banners:** Incaendo's Banner Resource, which we hold (59 banners), and its second pack
+  (https://www.nexusmods.com/skyrimspecialedition/mods/94919, 163 banners, "a modder's resource that contains new
+  banners that you can use for your mods"; its page says some were made with AI image generators, which is no bar for
+  us) give the banner cloths. The emblems painted on them (candidate 1) are still ours to make.
+- **Bells:** still nothing. Only wind chimes exist (https://www.nexusmods.com/skyrimspecialedition/mods/122963); no
+  bronze, temple or ship's bell and no gong is on Nexus, so the two bells stay candidate 3.
 - **Tableware:** nothing for a marsh people. Gourdeous (mods/75911) has gourd vessels; the held gourd and baskets
   already cover the need.
 - **Woven furniture:** Garnet's Wicker Set (https://www.nexusmods.com/skyrim/mods/66282, a free resource with credit,
@@ -188,7 +212,7 @@ step (C9) covers.
 | Step | What | Fal | Agent days | Your looks | Why here |
 |---|---|---|---|---|---|
 | 1 | Faction emblems (seven factions, plus two scratched marks) on held banner, flag and tapestry models | $2 | 1 | 1 | The most needed and the cheapest: flat pictures, no 3D, on models already in the game |
-| 2 | Shop and trade signs (eight boards) | $2 | 1 | 1 | The one test-b gap; flat boards on a held frame |
+| 2 | Shop and trade signs (eight boards) | $2 | 1 | 1 | The one test-b gap; our marks painted on Jokerine's sourced boards |
 | 3 | Two bells | $2 | 1 | 1 | Five quest hooks name a bell |
 | 4 | The Eye of Argonia, setting, plinth and glass copy | $3 | 2 | 3 | The main quest's title object; the piece you most want |
 | 5 | The whip | $1.50 | 1 | 1 | A tribe's signature weapon with no stand-in |

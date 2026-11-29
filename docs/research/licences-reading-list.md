@@ -41,6 +41,7 @@
 | [Fourth Era Spell-Crafting](https://www.nexusmods.com/skyrimspecialedition/mods/157287?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Harvest Overhaul Redone](https://www.nexusmods.com/skyrimspecialedition/mods/2398?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/2504?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Lamp Posts of Cyrodil](https://www.nexusmods.com/skyrimspecialedition/mods/26700?tab=description) | docs/research/new-art/need/nexus-test-b.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Flawn's Argonian Overlays](https://www.nexusmods.com/skyrimspecialedition/mods/33883?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Elemental Destruction Magic Redux](https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [BeastHHBB - Khajiit and Argonian content - player character and NPC replacer - Adoptable Children - Interesting npcs - Fangs](https://www.nexusmods.com/skyrimspecialedition/mods/38480?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
@@ -52,7 +53,9 @@
 | [Apothecary - An Alchemy Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/52130?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Kabu's Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/65428?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Hana's Basic Beards - Argonian - SE](https://www.nexusmods.com/skyrimspecialedition/mods/71274?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Jokerine's Misc Resources (sign boards)](https://www.nexusmods.com/skyrimspecialedition/mods/801?tab=description) | docs/research/new-art/need/nexus-test-b.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Better Argonian Horns](https://www.nexusmods.com/skyrimspecialedition/mods/80568?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Incaendo's Banner Resource 2](https://www.nexusmods.com/skyrimspecialedition/mods/94919?tab=description) | docs/research/new-art/need/nexus-test-b.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Aquatic Elegance - Argonian Koi Whisker Addons](https://www.nexusmods.com/skyrimspecialedition/mods/97363?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 
 ---
@@ -146,15 +149,17 @@ Below this line nothing needs reading now.
 | https://www.nexusmods.com/skyrimspecialedition/mods/69873?tab=description | docs/design/appearances.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/29655?tab=description | docs/design/appearances.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/30893?tab=description | docs/design/appearances.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/801?tab=description | docs/research/new-art/need/nexus-test-b.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/4736?tab=description | docs/research/new-art/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/124315?tab=description | docs/research/new-art/PROPOSAL.md |
+| https://www.nexusmods.com/skyrim/mods/33392?tab=description | docs/research/new-art/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/122963?tab=description | docs/research/new-art/PROPOSAL.md |
+| https://www.nexusmods.com/skyrim/mods/66282?tab=description | docs/research/new-art/PROPOSAL.md |
 | https://www.nexusmods.com/skyrim/mods/53022?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/184320?tab=description | docs/research/new-art/need/nexus-test-b.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/26700?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrim/mods/58921?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/112572?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/10495?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/122963?tab=description | docs/research/new-art/need/nexus-test-b.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/94919?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrim/mods/87257?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/4736?tab=description | docs/research/new-art/need/nexus-test-b.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/110646?tab=description | docs/research/new-art/need/nexus-test-b.md |

@@ -207,7 +207,7 @@ LIST = REPO / "docs" / "research" / "licences-reading-list.md"
 FIRST = ["king-of-the-murkmire", "bmv", "tropical-skyrim-sse", "gkb-green-trees", "journey-to-baan-malur",
          "xanmeer-tileset", "nyhus", "wyrmstooth", "morrowind-hlaalu-architecture", "ayleid-ruins-building-kit",
          "htbm", "ships-and-boats-of-tamriel", "incaendo-banner-resource", "harvestables", "tropical-lands-assets"]
-CANDIDATE_DOCS = ["docs/research/magic/PROPOSAL.md", "docs/design/appearances.md",
+CANDIDATE_DOCS = ["docs/research/magic/PROPOSAL.md", "docs/design/appearances.md", "docs/research/new-art/PROPOSAL.md",
                   "docs/research/new-art/need/nexus-test-b.md"]
 # The candidates the proposals would adopt ({"game/id": name}), read now; the rest when a candidate is chosen.
 ADOPT_FILE = REPO / "docs" / "research" / "licences-adopt.json"
