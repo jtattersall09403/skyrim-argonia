@@ -41,7 +41,7 @@ code changes.
 | Judge a structure from every side at once | `survey <place> [<structure or unit> ...]`, `survey <place> --changed`, `survey <place> --all` (every unit in one call); a sheet that runs past its time budget fails the tiles it did not reach, said so: the sheet is the index; read each tile in `survey/<structure>/tiles/` (1280x960, listed with its score in `table.txt`) for detail |
 | One more look at a structure | `at <thing> [--from n..nw] [--eye\|--high\|--top]` (1920x1440; `--grid` adds the ground grid, off by default), `orbit <thing>` (each panel its own file); `at <thing> --stand x,y[,z]` when the automatic camera lands in a roof: the eye at that point, over the deck under it |
 | The numbers of every house, deck, door, tree and loose piece | `measure` |
-| See what stands under trees | any view with `--no-canopy` (from high or above it is cut by itself when the canopy hides most of the subject) |
+| See what stands under trees | any view with `--no-canopy` (from high or above it is cut by itself when the canopy hides most of the subject; the subject itself, a Hist looked at, keeps its crown, and a sap pool is never cut) |
 | Is the way open | `walk <from> <to>` |
 | How a player meets the place, walking it | `playwalk` (the tour), `playwalk <from> <to>`, `playwalk --rooms`; after every change to a stair, bridge, door or street, `playwalk` across it |
 | Where to look next | `overview` |
@@ -57,7 +57,7 @@ code changes.
    accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart, drawn without red.
 2. For each fault a `section` through it; `pick` anything in the image the probe did not name.
 3. `snapshot <name>`; act with a hand and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
-   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
+   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its pose, owner and seat, its new mesh's underside where the old one's was; the answer lists what the new mesh cuts into and the files naming the old id: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
    stop short, a ramp to an added door; when a mound would need more, bring the unit down instead). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
@@ -84,7 +84,9 @@ A stage run rewrites the rows it owns: commit the look session first.
 ## Inside a room
 
 `look <place> in <room> <verb> ...` runs every verb inside a room, named by its space id or the name its door
-shows; `door` names its way out. The room is drawn in its own light; `--lit` adds a neutral fill for judging shape.
+shows; `door` names its way out. The room is drawn with a neutral fill for judging layout and
+furnishing (`--own-light` draws it in its own light); its shell (walls, a cave dome round it) is the backdrop, never a
+blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
 1. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height.
 2. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
@@ -93,6 +95,9 @@ shows; `door` names its way out. The room is drawn in its own light; `--lit` add
    seen only from floor behind a closed door is one the player meets only by opening it: say which.
 3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
+5. `python -m tools.places interiors <place> check --space <room> --session`: floaters, hard things cut into
+   another or into a wall, loose things alone and ruled rows, of what the hands placed, moved or swapped (`--all`
+   reads the source's own too); `interiors <place> alike` for rooms that are near copies (`place-rooms`).
 
 ## The hand-over look
 

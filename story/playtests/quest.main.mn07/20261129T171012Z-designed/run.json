@@ -1,0 +1,77 @@
+{
+ "quest": "quest.main.mn07",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn07.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn06/20261118T160514Z-designed/notes.md",
+ "created": "20261129T171012Z",
+ "stages": [
+  10,
+  20,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Voh-Vastei, working for Nesh-Deeka of Helstrom, following the trail of the Eye. The one sold in Gideon was glass. The silver setting had Pale Harvest scratched inside: a Company freighter sunk in Hatandros Bight with a Gideon dealer's whole stock. An Imperial relic-hunter, Ennodius Vanin (the Collector), has also chased the Eye for twenty years, and two Unbound asked after the glass Eye, so others want it. Nesh-Deeka has now sent me to this wreck. 2. Get into the hold of the wreck and open the captain's strongbox. The captain, who is drowned, carries the key. The markers show the Drowned Captain and the Strongbox inside The Pale Harvest, through the door here, plus Ysan Jetty at Ysan, a short swim away. 3. Go through the door to the wreck. The drowned attack whoever they see, so I could fight the captain for the key, perhaps pickpocket it unseen, or try picking the strongbox lock with my lockpick. Ysan Jetty is also an option, maybe to ask people about the wreck first. I do not yet know which of these the game allows. I see no moral choice yet. 4. I do not know what the drowned are or why they walk, or what the jetty marker is for (asking at Ysan might tell me). Larger unknowns remain: the seal, what guards the Root, Cuts-the-Old-Knot, the Xeech-Leel, Umbriel. I may learn of them from Nesh-Deeka, the strongbox contents, or people along the way.",
+  "go Ysan Jetty",
+  "go marker 3",
+  "go Door to The Pale Harvest",
+  "go marker 1",
+  "look",
+  "pickpocket Drowned Captain win",
+  "use Captain's Strongbox",
+  "take Kothringi Keystone",
+  "answer 1. I work for Nesh-Deeka of Helstrom, tracing the Eye (the one sold in Gideon was glass; the old silver setting led to the sunken Pale Harvest). In the wreck I lifted the key from the Drowned Captain, opened his strongbox and took a keystone on a chain, called the Kothringi Keystone, carved in a style I do not know. It is not the Eye, as far as I can see, and I do not yet know why it matters. 2. Bring the keystone to Nesh-Deeka in Helstrom (marker: Nesh-Deeka). 3. Travel to Nesh-Deeka by the marker and hand it over or talk to her. The journal shows no other route or choice. The drowned are still in the hold, but I see no need to fight them. 4. I do not know what Kothringi means, what the keystone opens or does, or whether it relates to the Eye or the Root. The seal, Cuts-the-Old-Knot, the Xeech-Leel and Umbriel are still unknown too. I would ask Nesh-Deeka, or look for books or people who know old carvings.",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 4",
+  "say 2",
+  "say 3",
+  "say 1",
+  "answer 1. I work for Nesh-Deeka of Helstrom, whose order hunts the Eye of Argonia: a jewel of Hist amber that, used where it sits at the Root under the sea behind a sealed gate, can heal every sick tree. The Unbound drain sap for a draught to kill the beast guarding the Root and mean to get there first. I brought her the keystone from the Pale Harvest. She did not know it, but the carving is Kothringi. She said the Unbound lost the trail at Gideon and had not been to the wreck, without saying how she knows. She paid 100 gold and the quest is complete. 2. The lead is Toklea, a town on the river fork in the Tulmek Washes, where the Chime-Keepers keep Kothringi lore and their elder, in the old Kothringi greathouse, should know the keystone. The completion entry does not set a new objective. 3. I could go to Toklea and see the elder, or ask Nesh-Deeka more first, including how she knows where the Unbound are (I had no topic for that in the menu when I last saw it). I see no other choice yet. 4. I do not know what the keystone opens or does, how Nesh-Deeka knows about the Unbound (her We listen answer, if asked, would explain little), who Cuts-the-Old-Knot or the Xeech-Leel are, what Umbriel is, what the beast guarding the Root is, or what the seal on the gate is. I could find out from the Toklea elder, Nesh-Deeka, or later quests. Also, several of her replies read as a summary or notes about what she tells (with lines such as Does: nothing, and sets stage 90) rather than her speech.",
+  "answer Notes for Voh-Vastei (Toh-Reel-Ka, working for Nesh-Deeka in Helstrom). DONE: The Pale Harvest quest. I lifted the strongbox key from the Drowned Captain without a fight, opened the box, took the Kothringi Keystone (a keystone on a chain) and brought it to Nesh-Deeka, who paid 100 gold. The completion message did not say whether she kept the keystone or gave it back; check the journal inventory. HAVE (from earlier plus now, not rechecked): the old silver setting, the Collectors note, armour, a lockpick, about 530 gold; the Pale Harvest key was also picked up. KNOW: The hunt is for the Eye of Argonia, Hist amber cut by the old priest-kings, which can heal every sick tree if used at the Root, under the sea where all Hist roots meet, behind a gate the last king sealed. The Unbound drain sap for a draught to kill the beast guarding the Root and want to get there first. The glass Eye was sold by Ovinius Calo in Gideon. The Collector, Ennodius Vanin, has chased the Eye for twenty years. Nesh-Deeka says the Unbound lost the trail at Gideon and never reached the wreck; she knew this and earlier knew of two Unbound asking about the glass Eye, and has not said how (I did not ask). The Kothringi were silver-skinned marsh people, all killed by the Knahaten Flu in the Second Era. NEXT: Toklea, a town on the river fork in the Tulmek Washes. The Chime-Keepers there keep Kothringi lore; see their elder in the old Kothringi greathouse about the keystone. UNKNOWN: what the keystone does, the seal, what the guardian beast is, who Cuts-the-Old-Knot is, the Xeech-Leel, Umbriel. ODDITY: Nesh-Deeka's replies showed as writer-style summaries (Tells:, Does: nothing, sets stage 90, only if the player asks...) instead of spoken lines, and I saw no menu option to ask how she knows about the Unbound."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.10128480000000001,
+ "minutes": 1.0,
+ "turns": 19,
+ "tokens": {
+  "input_tokens": 38,
+  "output_tokens": 4929,
+  "cache_read_input_tokens": 130788,
+  "cache_creation_input_tokens": 9710
+ }
+}

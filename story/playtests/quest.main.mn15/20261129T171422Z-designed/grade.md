@@ -1,0 +1,3 @@
+# Grade: quest.main.mn15 (RUN MISS: stage 90 notes)
+1. Stage 10: pass. Lowest hall of Gemin, stone and tablet; enemies named.
+2. Stage 90: MISS (notes). The player took the stone and left without reading the Tablet of the Kings, so the notes lack its fact (lifting the Eye cuts every tree off and the weak die), which the later choice rests on; the stage-90 entry does not mention it. Lack: a carrier on the path. Channel: the stage-90 entry (or its objective) names the tablet, "a tablet beside the stone, which I have not read", or the tablet's fact is said by the Warden or on the stone's own message when taken. The journal is not otherwise vague.

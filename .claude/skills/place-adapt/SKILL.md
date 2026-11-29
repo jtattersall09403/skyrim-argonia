@@ -1,6 +1,6 @@
 ---
 name: place-adapt
-description: Adapt a carried source place to what our record says the place is - relabel what serves a new use, prune what only makes sense for the source's kind, move what belongs elsewhere on our ground (boats to our real water), and add what the record and stories need that the source lacks (a building with its rooms from one other source, placed where it can be walked to). Use after the baseline is laid and whenever a source thing does not fit the record.
+description: Adapt a carried source place to what our record says the place is - first a like-for-like swap pass by hand (pieces plainly of another culture swapped for held ones that fit the place, found by the piece index and judged by eye), then relabel what serves a new use, prune what only makes sense for the source's kind, move what belongs elsewhere on our ground (boats to our real water), and add what the record and stories need that the source lacks (a building with its rooms from one other source, placed where it can be walked to). Use after the baseline is laid and whenever a source thing does not fit the record.
 ---
 
 # Adapt to the record
@@ -16,6 +16,38 @@ Write the reason per group in the place's notes.
 Work from the promise list (`promises.jsonl`, made by `place-plan`): each row shown `kept`, `relabelled` or
 `added` is delivered here, and its `verdict` turns `built` with the refs that show it.
 
+## First: the swap pass
+
+The first thing done to a carried source, outside and in every room, before any other verdict: pieces that plainly
+belong to another culture than this place's (Nordic, Imperial, Orcish, Dwemer: fur beds and fur-covered bedrolls,
+Nordic furniture, banners, some torches, lanterns and lamp posts) are swapped by hand for pieces we already hold
+that fit who lives here. It is judgement, done looking, never a table or a script run over the place.
+
+1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), its people and
+   their wealth (`place-people`). A Naga camp, a forest-green market town and an Imperial levy post want different
+   pieces.
+2. Survey: `python -m tools.places swap <place> survey [--space <room>] [--sheet]` lists every base with its count,
+   kind, size and the culture it reads as, foreign ones first, and draws them on one contact sheet. Look at the
+   suspects in place: `look <place> [in <room>] at <piece> --eye`.
+3. For each piece that is plainly wrong, the candidates: `python -m tools.places swap <place> candidates <piece>
+   [--space <room>] [--text "<what it should be>"] [--tol 0.6] --sheet` gives the held pieces of the same function
+   (a bed for a bed, a bedroll for a bedroll, a light for a light, a basket for a basket) and like size, native
+   first, never a foreign culture, on one sheet beside the original. Read the sheet; choose by eye for this place
+   (King of the Murkmire's rustic set for a camp or a poor hut, its finer set for a rich house, a paper or woven
+   lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll).
+4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
+   The new piece keeps the old one's pose, owner, flags and seat; its mesh's underside is set where the old one's
+   was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till nothing
+   is listed), the place files that name the old id (a bed a person sleeps in, a work spot, a quest spot: re-point
+   each), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at once.
+5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
+
+Keep what is nearly fine; prefer a Tropical Skyrim version where there is one; take an easy swap; never laboriously
+replace (decision 0006). A Nordic sign (a Doomstone, a word wall, a shrine of Talos) always goes. The swaps a new
+place's baseline seeded from `newworld/sources/dressing/swaps.json` (`place-plan`) are looked at in place like any
+other piece and reverted where they do not fit. A swap that would serve every place goes into that table with what
+was seen.
+
 ## The verdicts
 
 - **Keep as built**: what the record's look and promises name, or what such a place plainly has. Most of the source.
@@ -27,10 +59,8 @@ Work from the promise list (`promises.jsonl`, made by `place-plan`): each row sh
   footprint or a prune left out (a gate with no fence or wall either side, a gatepost, a hitching rail with no road,
   a sign for a pruned shop). `look delete <thing>`; a whole structure goes with its doors, rooms and what hangs on it.
   After each prune, look at what stood with it for such orphans.
-- **Swap**: keep what is nearly fine and take an easy swap of a Nordic piece for a held native one of like size and
-  function: the baseline's `draft.replace` already holds the swap table's rows (`swaps.json`, seeded by `place-plan`);
-  a boat stop's boats are the travel network's native ones (`io.stop_boats <place>`: reed-covered plank river boats,
-  the 25 m barge for a ferry or freight stop); add a row to the table when a swap serves every place, never laboriously replace a piece.
+- **Swap**: done first, by the swap pass above; a boat stop's boats are the travel network's native ones
+  (`io.stop_boats <place>`: reed-covered plank river boats, the 25 m barge for a ferry or freight stop).
 - **Move**: what belongs on our ground somewhere else in the place: boats, jetty and weirs to our creek; a shell that
   hides the Hist's pool. A unit moves whole (`look move <unit> dx dy dz`), then is seated (`place-site`).
 - **Add**: what the record and stories need that the source lacks: a building and its rooms, a cage, a jar stack, a
@@ -40,10 +70,14 @@ Work from the promise list (`promises.jsonl`, made by `place-plan`): each row sh
   makes of several models (a ship's hull and its masts and rigging) is added as the source sets it: every model at
   the source's offsets turned with the first, and moved as one after (`draft check` holds them together).
 
-Loose things keep a relation to what they serve, seen at eye level: a wood pile against a tent's back or by the
-fire or chopping block it feeds, a bedroll inside its tent or laid square beside it, crates and barrels in a group
-against a wall or stall, never scattered across open ground or a way. When a unit moves, its loose things go with it
-by the same shift and turn, and are looked at again after.
+Loose things are placed by relation, never by coordinates: each stands against, on or under what it belongs to,
+seen at eye level. A wood pile against a tent's back or by the fire or chopping block it feeds; a bedroll inside its
+tent or under its fly; reed bundles heaped against the shed or stall where they are loaded, crates and barrels in a
+group against a wall. A heap is made by hand: each piece its own turn, some leaning on or laid over another (`look
+place --within <the one under it>`), never a row at even spacing with one turn, and never alone on open ground or
+in a way. `python -m tools.places interiors <place> check --session` names every loose thing standing alone
+(nothing within about a metre, fewer than three together) and every ruled row of one base; mend each, then look
+again. When a unit moves, its loose things go with it by the same shift and turn, and are looked at again after.
 
 Every keep, move and addition stands off the world's road and the place's walks (`place-streets`, Walks first):
 what the source pitched on a line our road now takes moves off it as the unit it is; an addition is sited beside a

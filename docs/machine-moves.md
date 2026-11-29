@@ -16,9 +16,40 @@ was terminated with its disk and nothing the new goal needs was lost, for that r
 ## The build VM's disk
 
 The owner pays for the build VM's disk by its size (120 GB gp3, about $11 a month), so it must never need to grow.
-`tooling/disk.sh report` shows what fills it, by kind. Kept on purpose: the staged mods (`~/.argonia/stack`, what
-stack push sends), the owner's Skyrim SE install (`~/games/skyrimse`, read for vanilla records) and the main tree's
-`out/` (the current build).
+`tooling/disk.sh report` shows what fills it, by kind. Where every gigabyte is (measured 2026-11-29, 116 GB disk;
+unique bytes, a hard link counted once):
+
+| What | GB | Needed because | Kept lean by |
+|---|---|---|---|
+| Staged mod packs (`~/.argonia/stack/MO2/mods`, 137 rows; 14.4 of their own, the rest shared with the asset folders by hard link; BM&V alone 18.6 before the cut) | 41 → 27 | the studio, the asset pool, the place sources, the checks and the world build read what the records reach; `stack.py push` sends them | `tooling/pack_cut.py`: a model or texture no record reaches goes (13.7 GB on 2026-11-29, 11.7 of it BM&V) |
+| The owner's Skyrim SE install (`~/games/skyrimse/Data`) | 16 | vanilla records and the archives every texture, model and sound check resolves against | nothing to cut: the checks read every archive |
+| The new world's asset-only folders (`~/games/skyrimse/newworld-assets`) | 2.6 unique (16 shared with the stack by hard link) | the asset pool's rows that are not staged | a proper stage moves a row into the stack; its copy here then goes |
+| The main tree's `out/` | 20 → 9.4 | the current world file (2.3), place assets as models for the studio (2.4), landcover (0.6), the studio's search, shapes and caches (1.2), terrain references for the checks (0.4), the Atlas, each place's built check | navmesh input rasters (300 MB per build) go once the build ended; the art workshop (3.1) moved to the bucket |
+| Lane worktrees | 6.1 | 18 live lanes; each goes when it lands | the worktree tidy |
+| Studio compressed copies (`~/.argonia/cache/studio-z`) | 3.9 → 1.6 | served faster | capped at its newest 1.5 GB |
+| Tools, venvs, models, dotnet, Claude, VS Code, caches | about 9 | running builds and sessions | the existing rules (pip, Claude versions, VS Code servers, transcripts) |
+| The system (`/usr`, `/var`) | 5 | the OS | — |
+
+The bucket `s3://argonia-private-050977237313` (2026-11-29): `mods/` 22.2 GB in 215 archives (the only copy of the
+mod cache we fetch from: never pruned), `nw/` 4.9 GB (LOD 3.5, world files 0.6, terrain 0.3, music 0.15; pruned to
+what is referenced or newest), `shadercache/` 0.1, `places/` 0.001; about $0.60 a month. No machine images and no
+EBS snapshots exist. Incomplete multipart uploads and versioning cannot be listed by the build VM's role.
+
+**The owed stage, run at the final deploy.** 72 rows of `mods/dependencies.json` (the armour and weapon packs adopted
+on 2026-11-24, and five asset packs laid by hand in `~/games/skyrimse/newworld-assets`) have no stage record
+(`stack.py plan` lists them). The deploy runs, from a tree level with `origin/main`:
+`tooling/job_guard.sh run stage -- ~/.argonia/venv/bin/python infra/gpu-box/stack.py stage`, then
+`stack.py push`, then the rebuild stages the new mod list makes stale (`tools/newworld/rebuild.sh` decides). It
+fetches each row from the bucket one at a time and unpacks it beside its staged copy: about 2.4 GB lands, with a
+peak of about 1 GB more per row, and it refuses to start under 10 GB free (`--reserve-gb`, never under 3). After
+the push the copies of those five rows under `newworld-assets` are duplicates and go, and the next tidy cuts the
+new rows to what the records reach.
+
+**Rows laid only to be pushed.** A row the build VM's tools never read (frameworks, animations, the HUD, shader
+mods) need not stay here between deploys: `stack.py stage` lays any row whose folder is missing again from the
+local archive or the bucket, and `push` sends only rows whose record changed. Measured 2026-11-29 these rows hold
+under 1 GB together (the packs' 26 GB of their own bytes is 18.6 GB BM&V, a place source), so the cut works at the
+grain of files, not rows.
 
 ## Tidying is automatic
 
@@ -64,7 +95,16 @@ manifest's hash first; `stack.py fetch` takes it back in minutes). Also: subagen
 same test (top-level session transcripts are never touched); VS Code CLI servers (`~/.vscode/cli/servers/Stable-*`)
 but the newest and any a running process uses; Claude CLI versions (`~/.local/share/claude/versions`) but the one
 `claude` resolves to, the newest other and any a process runs; and the pip cache (`~/.cache/pip`) once it passes
-200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts.
+200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts. Also: the navmesh tool's input
+rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) untouched
+for two days, since every build writes them whole; the studio's compressed copies cut to their newest 1.5 GB
+(`TIDY_ZCACHE_GB`); and the models and textures of the staged mod packs that no record reaches (`tooling/pack_cut.py`): a model
+reached by a plugin (any staged mod's, the game's, our built world's and places'), a config, the asset catalogue,
+an engine folder or another reached model stays, and so does a texture such a model, a plugin or a config names by
+its exact path, one an archive holds, a map of a kept texture, one in a folder the engine reads by name, our own
+rows (`argonia-*`) and any mod with its own archive; only rows staged under their key and already pushed are cut.
+Its reference scan is cached by what is staged and by its own rules, so it costs minutes only after a stage;
+`--dry-run` lists what goes and `--listed` deletes exactly that list; a restage lays a row whole and the next tidy cuts it again.
 
 **Bucket** (`s3://argonia-private-050977237313`). Things are deleted only under `nw/terrain/`, `nw/plugin/` and
 `nw/lod/`, and there only a build that no reference names, that is not the newest, and that is over a day old.
@@ -105,3 +145,25 @@ Already so: `infra/gpu-box/lod.sh run` (per-step markers per ArgoniaWorld sha), 
 interrupted `land.tmp-*` with equal inputs, 3a36981), `~/.argonia/scripts/up_until.sh` (bringing a machine up twice
 is harmless), the chains in `~/.argonia/scripts/` built on it. A job that is not (one that appends, pushes or sends
 on every run) must check for its own output first, or not be run under job_guard.
+
+## For the owner: what "staging" is (#98, #108)
+
+The mods we use arrive as downloaded archives (zip, 7z or rar files), which the game cannot read as they are.
+Staging is the step that unpacks each archive into its own folder on the build machine, applies the install options
+we chose for it, and writes the list of which mods load and in what order. The build machine's tools (the studio,
+the asset pool, the checks and the world build) read those unpacked folders, and `stack.py push` copies them to
+the play machine, so staging is how a downloaded mod becomes something we can build with and play. "A hand-merged
+list, not a proper re-stage" meant that 72 packs adopted on 2026-11-24 were unpacked by hand beside the stack and
+added to its file list by hand, instead of being staged by the tool that records exactly what each pack laid. The
+proper stage needs about 13 GB free while the other work runs; it is owed, and until then the hand-laid copies work.
+
+On 2026-11-29 the disk was 95% full, with 6.7 GB free; after the clear-out it has 27 GB free while 18 lanes
+work, and more once they land. What was deleted: 13.7 GB of models and textures inside the mod packs that no
+record in any plugin reaches (11.7 GB of it from Black Marsh & Valenwood; the play machine keeps every file, and a
+restage lays a pack whole again), 7.5 GB of temporary navmesh files left by finished builds, 2.3 GB of the
+studio's compressed copies, 0.5 GB of old renders and the npm cache. The art workshop's 3.1 GB of generations, the
+only copy of paid work, moved to the bucket (`archive/newart-workshop/`), checked file by file. What the disk now
+holds: the mod packs (27 GB, half of it shared with the asset folders), the owner's Skyrim install (16 GB), the
+current build outputs (9.4 GB), the lanes' worktrees (6.1 GB), tools and environments (about 9 GB) and the system
+(5 GB). The tidy now removes each class of rubbish by itself. This note is kept here, not as an issue comment,
+because an agent's comment on an issue wakes the build machine as if the owner had replied.

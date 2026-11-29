@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261129T151115",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the west corner's column raised onto the new corner piece's floor, at the height of the other three corners' columns (it had been sunk to the ground where the corner was missing)",
+ "at": "2026-11-29T15:11:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.GBGGKGMNQMM14MCMRK41WN1KBY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -12515.2,
+     -553051.0,
+     185.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -12515.2,
+     -553051.0,
+     257.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T15:11:15Z"
+  }
+ ]
+}

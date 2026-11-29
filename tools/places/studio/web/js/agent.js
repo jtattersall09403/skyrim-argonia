@@ -3,6 +3,7 @@
 // own edit log, and draw one shot from a camera the tool chose (game coordinates, Z up) into a PNG.
 import * as THREE from 'three';
 import { pendingModels, drainAll } from './objects.js';
+import { cutsCanopy } from './canopy.js';
 import { findState, defaultState } from './states.js';
 
 const css = `html.agent body > *:not(#stage) { display: none !important; }
@@ -13,12 +14,13 @@ html.agent dialog, html.agent .toast, html.agent .sheet, html.agent .panel { dis
 
 const tick = () => new Promise((r) => setTimeout(r, 30));
 
-// The canopy over a height: every model whose name says tree, Hist, moss, vine or canopy (roots kept) clipped at z
-// for one shot through its own materials (local clipping); returns the undo.
-const CANOPY = /tree|hist|canopy|moss|vine|willow|mangrove|palm|fern|hanging|leaves|branch/i, ROOTS = /root|stump|log/i;
+// The canopy over a height: every model whose name says tree, Hist, moss, vine or canopy (roots and a Hist's sap pool
+// kept) clipped at z for one shot through its own materials (local clipping), never the shot's own subject (a Hist
+// looked at keeps its crown); returns the undo.
 // A tree's materials are shared with every model drawn with the same texture (objects.js plainMaterial: a dome given a
 // tree's bark by its alternate textures): the cut goes on the tree's own copies of them, never on the shared ones.
-function canopyCut(view, c, o) {
+export function canopyCut(view, c, o, subject = null) {
+  const own = subject?.length ? new Set(subject) : null;
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), c.z - o[2]), undo = [], copies = new Map();
   const cutOf = (mat) => {
     if (!mat) return mat;
@@ -27,8 +29,7 @@ function canopyCut(view, c, o) {
   };
   view.renderer.localClippingEnabled = true;
   for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
-    const name = `${g.base?.edid || ''} ${g.base?.model || ''}`;
-    if (!(g.kind === 'tree' || CANOPY.test(name)) || ROOTS.test(g.base?.edid || '')) continue;
+    if (!cutsCanopy(g, own)) continue;
     for (const m of g.full || []) {
       undo.push([m, m.material]);
       m.material = Array.isArray(m.material) ? m.material.map(cutOf) : cutOf(m.material);
@@ -323,12 +324,20 @@ export function install(studio) {
       }
       for (const lay of view.objects || []) lay.cull(c);
       // the canopy cut once every model the shot draws has arrived (one cut before would miss those loaded here)
-      const cut = cam.canopy ? canopyCut(view, cam.canopy, o) : null;
+      const cut = cam.canopy ? canopyCut(view, cam.canopy, o, cam.subject) : null;
       // what the game never draws stays out of the picture unless the helpers are asked for
       const hidden = [];
       if (!cam.helpers) for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
         if (!isHelper(g)) continue;
         for (const m of g.full || []) if (m.visible) { m.visible = false; hidden.push(m); }
+      }
+      // cam.hide: bases left out of this shot (a room's own shell over its plan view: a cave dome hides the room)
+      if (cam.hide?.length) {
+        const off = new Set(cam.hide);
+        for (const lay of view.objects || []) for (const [k, g] of lay.groups || []) {
+          if (!off.has(String(k).split('|')[0])) continue;
+          for (const m of g.full || []) if (m.visible) { m.visible = false; hidden.push(m); }
+        }
       }
       const counts = census(studio.ours.place);
       const tw = performance.now();
@@ -341,9 +350,12 @@ export function install(studio) {
       if (keep) { hemi.color.setRGB(0.55, 0.55, 0.55); hemi.groundColor.setRGB(0.35, 0.35, 0.35); hemi.intensity = Math.PI; }
       if (keepSun) { sun.color.setRGB(1, 1, 1); sun.intensity = 1.0; }
       // drawn into a target without the canvas's multisampling (in software it costs most of a large shot), then read back
+      // cam.nofog: a room's plan view from far above, without the room's fog washing it out
+      const fogOff = cam.nofog ? view.scene.fog : null; if (fogOff) view.scene.fog = null;
       const rt = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.SRGBColorSpace });
       r.setRenderTarget(rt); r.clear(); r.render(view.scene, c);
       const pix = new Uint8Array(w * h * 4); r.readRenderTargetPixels(rt, 0, 0, w, h, pix); r.setRenderTarget(null); rt.dispose();
+      if (fogOff) view.scene.fog = fogOff;
       if (keep) [hemi.color, hemi.groundColor, hemi.intensity] = keep;
       if (keepSun) [sun.color, sun.intensity] = keepSun;
       r.getContext().finish();

@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261129T131935",
+ "place_id": "outpost-m6-m66",
+ "name": "the three sap-takers south of the reed hide, 10 to 12 m from the note's crate with the hide and its reeds between, facing away from it; a bank of reeds on the creek's edge 10 m east of them to shoot from (the owner's note n3)",
+ "at": "2026-11-29T13:19:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -43000,
+     -543120,
+     35.5
+    ],
+    "rot": [
+     0,
+     0,
+     4.71
+    ],
+    "why": "by hand: sitting on the open ground south of the reed hide, facing west, the hide and its reeds between him and the note's crate (11 m), the creek's reeds 10 m to his east"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -42800.0,
+     -542300.0,
+     112.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.056
+    ],
+    "drafted": true,
+    "why": "by hand: sitting on the reed hide's east side, facing the weir"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:35Z"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-2",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-2",
+    "space": "exterior",
+    "pos": [
+     -43010,
+     -543300,
+     15.9
+    ],
+    "rot": [
+     0,
+     0,
+     2.36
+    ],
+    "why": "by hand: standing south of the hide, watching the creek's ford to the south-east, his back to the hide and the note"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-2",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-2",
+    "space": "exterior",
+    "pos": [
+     -43150.0,
+     -542080.0,
+     152.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.184
+    ],
+    "drafted": true,
+    "why": "by hand: standing at the lone dead tree by the hide, watching the weir"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:35Z"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -43160,
+     -543240,
+     52.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "why": "by hand: asleep on the ground south of the hide beside the other two, 12 m from the note's crate"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -43230.0,
+     -542330.0,
+     136.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.712
+    ],
+    "drafted": true,
+    "why": "by hand: asleep at the mouth of the hide's lean-to, on its open west side"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:35Z"
+  }
+ ]
+}

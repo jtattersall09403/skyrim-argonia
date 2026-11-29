@@ -11,6 +11,7 @@ words: ids and codes are turned into names.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from collections import defaultdict
 
 import numpy as np
@@ -323,6 +324,34 @@ def water_shapes(rows: list) -> dict:
     return out
 
 
+def place_maps() -> dict:
+    """Each drafted place's map, drawn afresh from the place's committed files (tools/places/placemap.py) and the studio's code that
+    draws it, copied beside the page: places/<id>.json, js/placemap.js, css/placemap.css. The page loads a map only
+    when it is opened. {place_id: {file, built, key}}."""
+    import shutil
+    from tools.places import draft_bundle, placemap
+    out = {}
+    for d in ("places", "js", "css"):
+        shutil.rmtree(OUT / d, ignore_errors=True)
+        (OUT / d).mkdir(parents=True)
+    web = f.REPO / "tools" / "places" / "studio" / "web"
+    shutil.copy(web / "js" / "placemap.js", OUT / "js" / "placemap.js")
+    shutil.copy(web / "css" / "placemap.css", OUT / "css" / "placemap.css")
+    # the drafted places as committed (a place with its draft ledger), never what out/ happens to hold a bundle for
+    places = f.REPO / "newworld" / "places"
+    for pid in sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and (p / "ledger.jsonl").exists()):
+        if "@" in pid:
+            continue
+        draft_bundle.build(pid)   # the draft bundle of the place as committed (keyed on its committed tree)
+        got = placemap.ensure(pid, force=True)   # drawn afresh from it, never whatever out/ held
+        if not got.get("path"):
+            continue
+        m = json.loads(Path(got["path"]).read_text())
+        shutil.copy(got["path"], OUT / "places" / f"{pid}.json")
+        out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"]}
+    return out
+
+
 def main() -> None:
     import shutil
     Image.MAX_IMAGE_PIXELS = None
@@ -353,6 +382,7 @@ def main() -> None:
         (OUT / "water_arrows.json").write_text(json.dumps(
             [[round(x * SCALE, 1), round(y * SCALE, 1), deg, k] + [round(c * SCALE, 1) for c in pts]
              for x, y, deg, k, *pts in arrows], separators=(",", ":")))
+    d["placeMaps"] = place_maps()
     html = html.replace("/*__DATA__*/null", json.dumps(d, separators=(",", ":")))
     (OUT / "index.html").write_text(html)
     files = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and p.name != "index.html")

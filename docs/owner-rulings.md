@@ -48,6 +48,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   machine stays spot. Every job resumes from where it got to after an interruption (decision 0037).
 - Agents may always start and stop the game machines; a stop is never a reason to wait (2026-10-30).
 - The game machine runs Windows (the licence cost is approved); the build VM stays Linux.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
+  something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
+  build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
+  grown: the cut and the tidy freed what was needed.
 - Tidy up: delete temporary files, captures and anything we will never need, on the VM and in the bucket; never
   archive rubbish "to be safe" (2026-11-02). Claude usage is reported as a percentage of the weekly allowance
   (about 1% per $19), never in dollars.
@@ -162,6 +166,32 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the proving ground (the place where you walk each quest building block's station) stands on dry, flat ground in the Valley of Storms about 590 metres north of Stormhold. It was first put a little further north, but that ground lies in the band outside the province's edge where the world has no walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you there but the stations' own bandit and mudcrab.
+- 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
+  Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
+  you tapped, Services, Ways in and Layers; a second rail button, Services, lists the services in the side panel.
+  A tap on the map shows what a thing is; a double tap, or the Go button on any row, moves the 3D camera there and
+  closes the map. The minimap sits at the lower right of Our place, can be switched off under the map's Layers tab,
+  and a tap on it moves the camera. A road's way in counts as designed when one of the place's own streets or walks
+  ends within about ten metres of where the road arrives; otherwise the Ways in list says plainly that no street
+  meets the road there. On the Atlas, a drafted place's panel has an Open the place map button showing the same map,
+  drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
+  reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
+  at that spot.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the main quest's records were put inside what the
+  quest builder can make, changing how steps move and never the story. At Karsh-Naal Camp (quest 4) the step that moves
+  when the player reaches the camp stays: it is the approved block "an objective with no marker until found", and your
+  ruling of 2026-11-19 asks for exactly that (the journal says someone is in the cage and the marker moves to it). The
+  barge hold's door (quest 1) and the Kings' Gate (quest 18) were written as "open"; both lead into another space, so
+  they are unlocked. In the opening, after naming five skills the player says "That is all five" to Okeeh and the bar
+  lifts. Each seal-stone quest (14, 15, 16) ends one way, when its stone is taken, saying where the other stones lie
+  and that all three go to Never-Writes-Twice; quest 17 shows "bring the stones to her" when the last stone quest ends.
+  Quests 12 and 13 each end one way instead of two. In quest 12 the cellar errand ends when the player, having seen the
+  jars, tries the inner door. In quest 13, if the steward dies the head diver names the tower; if he dies, the divers
+  left at the station do. In quest 14 Corvus's yield line opens once he yields. In quest 18 the stones go into the
+  gate's crystal sockets and the gate is then used to go through; whether Cuts-the-Old-Knot stands in the hall is set
+  when the player believes her in quest 17, out of sight behind the shut gate. In quest 19 the choice box shows Give,
+  and the Use that kills her, only while she lives. The order's ranks are numbers, Voh-Vastei 0 to Toh-Nassa 4; the
+  Unbound's Knot-Breaker is their rank 0, the one rank of theirs the main quest gives.
 
 ## The game
 
@@ -1221,3 +1251,42 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   change to the builder or a generic script sends its shapes back to their station. The check only reports until
   the owner's first walk is recorded, and refuses from then on. The fifteen blocks not yet built have their stations
   written and are added the day each block is. The old test on Lilmoth's dock is removed.
+- **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The
+  first step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt):
+  pieces plainly of another culture are found with the piece index and swapped after looking at them in place and at
+  the candidates side by side. The easy-swap table still seeds a new place's swaps, but each seeded swap is looked
+  at in place and kept or reverted. In a carried interior the drafter keeps the shell, its doors, its floor and every
+  thing a person, quest or promise names, and freely moves, swaps, removes and adds furniture and clutter for the
+  household that lives there; where more than three buildings of a place share one source interior (Helstrom's
+  eighteen houses are one interior today), the others get a different carried interior that fits the building, and
+  every house's rooms are used differently by who lives there. No two rooms may be near copies.
+- **2026-11-29 (in session), journals.** A journal entry does not list the ways to do a thing ("fight them, shoot
+  them from the bank, or sneak up and take the note" is "too much hand holding"): it says what must be got, where
+  from, and that it is guarded; "players will know for their build what their preferred approach will be". Not too
+  vague either: the thing, the place and the obstacle are named. To be fixed "everywhere in quests". He also
+  confirmed that the Eye and the Root are not to be explained again in every quest's journal. In the
+  [owner-bar](../story/design/owner-bar.md).
+- **2026-11-29 (in session), the tick.** The tick is the lead "talking to the lane agents and finding out what
+  patterns and approaches they are using", reasoning about whether any are slower than they could be, and guiding
+  them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
+  the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
+  slots ("sounds like an arbitrary number").
+- **2026-11-29 (in session), later the same day.**
+  - Journals, refined: "without listing the ways" is broadly right, but where a quest has an alternative route the
+    journal may say there is one "without totally spelling it all out"; and the journal "just records things you've
+    been told or found out or seen", it is never where something is learnt first.
+  - Places are built by hand: "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by
+    blind script. That goes for the street network/town planning too. Previous attempts at place building by script
+    were a disaster ... The by hand approach has been way way better so far; not perfect but better, and I am hoping
+    to get to perfect by us gradually improving the skills and recipes over time."
+  - Helstrom: "you can move them, I'm not wedded to any of the specific house placements in Helstrom currently";
+    his one placement edit there is a boat at the landing that clipped another (his note).
+  - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
+    out of scope)"; a room made new from a kit is to be built.
+  - The modding skills: he is "not totally convinced" by the rejections; the sources are to be gone through in
+    detail, item by item, against our own skills, tools and approaches, for what they know about implementing
+    quests, scripts and the rest correctly (row D3).
+  - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
+    decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
+    milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
+

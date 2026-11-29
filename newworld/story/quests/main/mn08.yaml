@@ -306,9 +306,7 @@ stages:
 - id: 20
   place: abandoned-village-m4-m109
   journal: text.journal.mn08.20
-  journalText: "Hums-the-Long-Note knows the keystone, and named her price. Her family's carved grave-stake lies in a chest in the drowned street of Zul-Etha, and she wants it raised. Crocodiles lie on the roof peaks above it. She
-    said I may kill them from a roof or from range, calm them with Illusion, or swim under them unseen to the chest; if
-    they see me in the water, they will come for me. The chest is not locked."
+  journalText: "Hums-the-Long-Note knows the keystone, and named her price. Her family's carved grave-stake lies in a chest in the drowned street of Zul-Etha, and she wants it raised. Crocodiles lie on the roof peaks above it. She said they will come for me if they see me. The chest is not locked."
   directions: Take a boat from Blackrose to Mir-Xal's river quay, then walk south-east into the washes to three roof peaks
     standing out of green water; the chest lies in the street below them.
   objectives:

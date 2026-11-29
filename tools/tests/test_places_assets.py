@@ -86,6 +86,25 @@ def test_level_one_simplifies_heavy_mesh_only():
     assert nifglb.build({"shapes": [small]}, 1)[1]["tris"] == 2
 
 
+def test_level_one_keeps_cut_out_and_two_sided_cards_whole():
+    """A tree's leaf, vine and moss cards are cut out by their texture's alpha: the light model never thins them
+    (thinning tears the plane into shards), only the opaque trunk."""
+    n = 60
+    xs, ys = np.meshgrid(np.arange(n), np.arange(n))
+    P = np.stack([xs.ravel(), ys.ravel(), np.sin(xs.ravel() / 5.0) * 3], 1).astype(np.float32)
+    T = [[y * n + x, y * n + x + 1, y * n + x + n] for y in range(n - 1) for x in range(n - 1)]
+    T += [[y * n + x + 1, y * n + x + n + 1, y * n + x + n] for y in range(n - 1) for x in range(n - 1)]
+    trunk = shape("trunk", verts=P, tris=T, N=None)
+    leaves = shape("leaves", verts=P, tris=T, N=None, alpha={"flags": 4844, "threshold": 128})
+    vines = shape("vines", verts=P, tris=T, N=None)
+    vines["shader"] = dict(vines["shader"], two_sided=True)
+    j, b = glb.read(nifglb.build({"shapes": [trunk, leaves, vines]}, 1)[0])
+    counts = {m["name"]: j["accessors"][m["primitives"][0]["indices"]]["count"] // 3 for m in j["meshes"]}
+    assert counts["leaves"] == counts["vines"] == len(T)
+    assert counts["trunk"] < len(T)
+    assert nifglb.simplifiable(trunk) and not nifglb.simplifiable(leaves) and not nifglb.simplifiable(vines)
+
+
 def test_placeholder_is_a_flagged_box_of_the_bounds():
     data, meta = nifglb.placeholder([[-10, -20, 0], [10, 20, 30]], "why")
     j, b = glb.read(data)

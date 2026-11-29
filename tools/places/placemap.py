@@ -1,0 +1,763 @@
+"""A place's map, `out/places/maps/<place_id>.json`: what the studio's Map, its minimap, the Services tab and the
+Ways in list draw (docs/design/place-studio.md, Place maps). Built from the place's draft bundle (its committed files
+resolved) and the new world's database, keyed so it is rebuilt only when one of them changes, in a second or two.
+
+What it holds, every position in game units:
+
+- `models`: each structure model's plan FOOTPRINT in its own frame, traced from its real triangles (tools/places/shape:
+  the model-frame columns of its mesh, 8 units square), as outline rings. The page turns, scales and moves each to the
+  pose its ref has in the session, so a moved or added house is drawn where it now stands at once.
+- `structures`: per structure ref, what it is: its rooms (each with the doors to walk through from outside), who
+  lives and works there, the services in it.
+- `doors`, `notable` (the Hist, sap pools, crafting stations, map markers, shrines), `quests` (each quest spot).
+- `people`: each person's name, role, home, bed and work spot.
+- `services`: traders, inn rooms, trainers, boats, rootworms and coaches (with their routes, fares and hours), the
+  crafting stations and the place's law.
+- `roads`: the world's roads near the place; `ways_in`: where each road and water route comes into the place, with
+  the place's own street it meets (or plainly none).
+
+  python -m tools.places placemap <place_id>... [--all] [--force]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+try:
+    import numpy as np
+except ImportError:   # the Atlas's check reads only the keys (tools/newworld/atlas_state.py, system python)
+    np = None
+
+ROOT = Path(__file__).resolve().parents[2]
+VERSION = "placemap v1"
+FP_VERSION = 1                 # the footprint tracing: a change rebuilds every model's outline
+NEAR_ROAD = 6000.0             # world roads drawn this far beyond the place's built extent
+REACH = 900.0                  # a road this near a structure has come into the place
+WAY_GAP = 1600.0               # two ways in nearer than this are one
+STREET_MEET = 700.0            # a street end this near a way in is the street it leads into
+STRUCT_KINDS = {"building", "static", "furniture", "activator", "container", "door", "rock"}
+MIN_AREA = {"building": 0.0, "static": 4000.0, "furniture": 9000.0, "activator": 9000.0, "container": 1e12,
+            "door": 1e12, "rock": 40000.0}
+SERVICE_WORD = {"trader-general": "General goods", "trader-apothecary": "Apothecary", "trader-blacksmith": "Smith",
+                "trader-innkeeper": "Food and drink", "trader-spells": "Spells", "trader-fletcher": "Fletcher",
+                "trader-tailor": "Clothier", "trader-jeweller": "Jeweller", "trader-fence": "Fence",
+                "inn-room": "Room for the night", "trainer": "Trainer", "boat-stop": "Boat",
+                "coach-stop": "Coach", "rootworm-stop": "Rootworm", "healer": "Healer", "shrine": "Shrine"}
+STATION_WORD = {"alchemy-lab": "Alchemy lab", "anvil": "Anvil", "arcane-enchanter": "Enchanter",
+                "armour-workbench": "Workbench", "cooking-pot": "Cooking pot", "forge": "Forge",
+                "grindstone": "Grindstone", "shrine": "Shrine", "smelter": "Smelter", "tanning-rack": "Tanning rack"}
+
+
+def tree_root(sub: str) -> Path:
+    """This tree's out/places/<sub>, else the nearest enclosing tree's (a lane's worktree has no bundles)."""
+    for r in (ROOT, *ROOT.parents):
+        if (r / "out" / "places" / "bundles").is_dir():
+            return r / "out" / "places" / sub
+    return ROOT / "out" / "places" / sub
+
+
+BUNDLES = Path(os.environ["PLACES_BUNDLES"]) if os.environ.get("PLACES_BUNDLES") else tree_root("bundles")
+MAPS = Path(os.environ["PLACES_MAPS"]) if os.environ.get("PLACES_MAPS") else tree_root("maps")
+DB = Path(os.environ.get("NEWWORLD_DB") or ROOT / "newworld" / "story" / "data" / "db")
+DB_FILES = ("place", "road", "road_vertex", "road_node", "travel_stop", "travel_route", "travel_operator")
+PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")
+
+
+def jsonl(p: Path) -> list[dict]:
+    if not p.is_file():
+        return []
+    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def r1(v: float) -> float:
+    return round(float(v), 1)
+
+
+# ---------- footprints ----------------------------------------------------------------------------------------------
+
+def trace(occ: np.ndarray, x0: float, y0: float, cell: float, tol: float) -> list[list[list[float]]]:
+    """The outline rings of a boolean grid (occ[i, j] is the cell at x0 + i * cell, y0 + j * cell), each ring's
+    corners on the cells' edges, simplified to `tol`: outer rings anticlockwise, holes clockwise."""
+    ni, nj = occ.shape
+    pad = np.zeros((ni + 2, nj + 2), bool)
+    pad[1:-1, 1:-1] = occ
+    nxt: dict[tuple[int, int], list[tuple[int, int]]] = {}
+
+    def edge(a, b):
+        nxt.setdefault(a, []).append(b)
+    ii, jj = np.nonzero(occ)
+    for i, j in zip(ii.tolist(), jj.tolist()):
+        p, q = i + 1, j + 1
+        if not pad[p, q - 1]:
+            edge((i, j), (i + 1, j))          # south edge, eastward
+        if not pad[p + 1, q]:
+            edge((i + 1, j), (i + 1, j + 1))  # east edge, northward
+        if not pad[p, q + 1]:
+            edge((i + 1, j + 1), (i, j + 1))  # north edge, westward
+        if not pad[p - 1, q]:
+            edge((i, j + 1), (i, j))          # west edge, southward
+    rings = []
+    while nxt:
+        start = next(iter(nxt))
+        ring, cur, prev = [start], start, None
+        while True:
+            outs = nxt.get(cur)
+            if not outs:
+                break
+            if len(outs) > 1 and prev is not None:   # a pinch: keep turning left
+                dx, dy = cur[0] - prev[0], cur[1] - prev[1]
+                outs.sort(key=lambda o: -((dx * (o[1] - cur[1]) - dy * (o[0] - cur[0]))))
+            nx = outs.pop(0)
+            if not outs:
+                del nxt[cur]
+            prev, cur = cur, nx
+            if cur == start:
+                break
+            ring.append(cur)
+        if len(ring) >= 4:
+            pts = np.array(ring, float)
+            rings.append(simplify([[x0 + a * cell, y0 + b * cell] for a, b in pts], tol))
+    return [r for r in rings if len(r) >= 3]
+
+
+def simplify(pts: list[list[float]], tol: float) -> list[list[float]]:
+    """A closed ring by Douglas-Peucker, split at its two farthest-apart corners."""
+    if len(pts) < 5:
+        return pts
+    P = np.asarray(pts, float)
+    a = 0
+    b = int(np.argmax(((P - P[0]) ** 2).sum(1)))
+
+    def dp(Q):
+        if len(Q) < 3:
+            return list(range(len(Q)))
+        s, e = Q[0], Q[-1]
+        d = e - s
+        n = math.hypot(*d) or 1.0
+        dist = np.abs(d[0] * (Q[:, 1] - s[1]) - d[1] * (Q[:, 0] - s[0])) / n
+        k = int(np.argmax(dist))
+        if dist[k] <= tol:
+            return [0, len(Q) - 1]
+        left, right = dp(Q[:k + 1]), dp(Q[k:])
+        return left[:-1] + [i + k for i in right]
+    first = [a + i for i in dp(P[a:b + 1])]
+    second = [b + i for i in dp(np.vstack([P[b:], P[:1]]))]
+    keep = first[:-1] + [i % len(P) for i in second[:-1]]
+    return [[r1(P[i][0]), r1(P[i][1])] for i in keep]
+
+
+def footprint(model: str) -> dict | None:
+    """The model's plan footprint in its own frame from its mesh's columns: {rings, area, z: [low, high], mesh},
+    cached on disk by the model's shape key. A model with no readable mesh has none (never its box)."""
+    from tools.places import shape
+    name = str(model or "").lower()
+    if not name:
+        return None
+    key = shape._index().get(name)
+    cache = MAPS / "footprints" / f"v{FP_VERSION}"
+    if key:
+        f = cache / f"{key}.json"
+        try:
+            return json.loads(f.read_text())
+        except (OSError, ValueError):
+            pass
+    m = shape.model(name)
+    if not m.mesh or not len(m.cols):
+        return None
+    key = shape._index().get(name) or hashlib.sha256(name.encode()).hexdigest()
+    C = np.asarray(m.cols, float)
+    cell = shape.COL
+    I = np.floor(C[:, 0] / cell).astype(int)
+    J = np.floor(C[:, 1] / cell).astype(int)
+    i0, j0 = int(I.min()), int(J.min())
+    occ = np.zeros((int(I.max()) - i0 + 1, int(J.max()) - j0 + 1), bool)
+    occ[I - i0, J - j0] = True
+    occ = close(occ)
+    tol = max(4.0, min(24.0, math.sqrt(occ.sum()) * cell / 60))
+    rings = trace(occ, i0 * cell, j0 * cell, cell, tol)
+    out = {"rings": rings, "area": r1(occ.sum() * cell * cell),
+           "z": [r1(np.nanmin(C[:, 2])), r1(np.nanmax(C[:, 3]))]}
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+        tmp = cache / f".{key}.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps(out))
+        os.replace(tmp, cache / f"{key}.json")
+    except OSError:
+        pass
+    return out
+
+
+def close(occ: np.ndarray) -> np.ndarray:
+    """Fill one-cell gaps between a model's columns (a plank floor's seams, a lattice wall) so its outline is one
+    shape: a dilation then an erosion by one cell."""
+    def grow(a):
+        p = np.pad(a, 1)
+        return p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+
+    def shrink(a):
+        p = np.pad(a, 1, constant_values=True)
+        return p[1:-1, 1:-1] & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    g = grow(np.pad(occ, 1))
+    return shrink(g)[1:-1, 1:-1] | occ
+
+
+def to_world(ring, pos, rz, scale):
+    """Model-frame plan points to the world by Skyrim's yaw (clockwise seen from above), as web/js/bundle.js."""
+    c, s = math.cos(rz), math.sin(rz)
+    return [(pos[0] + scale * (u * c + v * s), pos[1] + scale * (-u * s + v * c)) for u, v in ring]
+
+
+class Outline:
+    """A posed structure's outline rings in the world, with its box and segments for fast nearness tests."""
+    def __init__(self, rings):
+        self.rings = rings
+        P = np.array([p for g in rings for p in g], float)
+        self.box = (P[:, 0].min(), P[:, 1].min(), P[:, 0].max(), P[:, 1].max())
+        A = np.vstack([np.roll(np.asarray(g, float), 1, axis=0) for g in rings])
+        B = np.vstack([np.asarray(g, float) for g in rings])
+        self.A, self.D = A, B - A
+        self.L = np.maximum((self.D ** 2).sum(1), 1e-9)
+
+    def far(self, pt, limit) -> bool:
+        x0, y0, x1, y1 = self.box
+        return pt[0] < x0 - limit or pt[0] > x1 + limit or pt[1] < y0 - limit or pt[1] > y1 + limit
+
+    def holds(self, pt) -> bool:
+        x, y = pt
+        A, D = self.A, self.D
+        y1, y2 = A[:, 1], A[:, 1] + D[:, 1]
+        c = (y1 > y) != (y2 > y)
+        xs = A[c, 0] + D[c, 0] * (y - y1[c]) / np.where(D[c, 1] == 0, 1e-9, D[c, 1])
+        return int((x < xs).sum()) % 2 == 1
+
+    def dist(self, pt, limit=math.inf) -> float:
+        """Distance from a point to the outline (0 inside); `limit` or more when the box is already farther."""
+        if self.far(pt, limit):
+            return limit
+        if self.holds(pt):
+            return 0.0
+        q = np.asarray(pt[:2], float) - self.A
+        t = np.clip((q * self.D).sum(1) / self.L, 0, 1)
+        return float(np.sqrt(((q - t[:, None] * self.D) ** 2).sum(1)).min())
+
+
+def ring_dist(pt, outline, limit=math.inf) -> float:
+    return outline.dist(pt, limit)
+
+
+def seg_dist(p, a, b) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = dx * dx + dy * dy
+    t = 0.0 if not L else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+# ---------- the key ---------------------------------------------------------------------------------------------------
+
+def code_hash() -> str:
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+
+
+def db_hash() -> str:
+    h = hashlib.sha256()
+    for n in DB_FILES:
+        p = DB / f"{n}.jsonl"
+        h.update(n.encode() + (str(p.stat().st_size).encode() + str(p.stat().st_mtime_ns).encode() if p.exists() else b"-"))
+    return h.hexdigest()[:16]
+
+
+def stock_hash(pid: str) -> str:
+    p = ROOT / "newworld" / "sources" / "stock" / "places" / f"{pid.split('@')[0]}.json"
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else "-"
+
+
+def key(pid: str, bundles: Path | None = None) -> str | None:
+    """The map's key: the draft bundle's own key (the place's committed files and its source and ground), the
+    database tables it reads, the stock source and this code. None when the place has no draft bundle."""
+    bj = (bundles or BUNDLES) / f"draft.{pid}" / "bundle.json"
+    try:
+        dk = json.loads(bj.read_text())["stamp"]["key"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return hashlib.sha256(f"{VERSION}|{code_hash()}|{dk}|{db_hash()}|{stock_hash(pid)}".encode()).hexdigest()[:24]
+
+
+def path_of(pid: str, maps: Path | None = None) -> Path:
+    return (maps or MAPS) / f"{pid}.json"
+
+
+def current_key(pid: str, maps: Path | None = None) -> str | None:
+    try:
+        with open(path_of(pid, maps), encoding="utf-8") as f:
+            head = f.read(200)
+        m = re.search(r'"key":\s*"([0-9a-f]+)"', head)
+        return m.group(1) if m else None
+    except OSError:
+        return None
+
+
+def ensure(pid: str, bundles: Path | None = None, maps: Path | None = None, force: bool = False) -> dict:
+    """Build the map when its key moved; {path, key, rebuilt, seconds}."""
+    t0 = time.time()
+    k = key(pid, bundles)
+    if k is None:
+        return {"path": None, "key": None, "rebuilt": False, "why": "no draft bundle"}
+    p = path_of(pid, maps)
+    if not force and current_key(pid, maps) == k and p.exists():
+        return {"path": str(p), "key": k, "rebuilt": False, "seconds": 0.0}
+    data = build(pid, k, bundles)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    os.replace(tmp, p)
+    return {"path": str(p), "key": k, "rebuilt": True, "seconds": round(time.time() - t0, 2)}
+
+
+# ---------- the map -------------------------------------------------------------------------------------------------
+
+def build(pid: str, k: str, bundles: Path | None = None) -> dict:
+    bdir = (bundles or BUNDLES) / f"draft.{pid}"
+    meta = json.loads((bdir / "bundle.json").read_text(encoding="utf-8"))
+    bases = {b["key"]: b for b in jsonl(bdir / "bases.jsonl")}
+    gdir = (bundles or BUNDLES) / f"ground.{pid.split('@')[0]}"
+    if (gdir / "bases.jsonl").exists():
+        for b in jsonl(gdir / "bases.jsonl"):
+            bases.setdefault(b["key"], b)
+    spaces = {}
+    for sd in sorted((bdir / "spaces").iterdir()):
+        info = json.loads((sd / "space.json").read_text(encoding="utf-8")) if (sd / "space.json").exists() else {}
+        spaces[sd.name] = {"info": info, "refs": jsonl(sd / "refs.jsonl")}
+    ext = spaces.get("exterior", {"refs": []})["refs"]
+    byid = {r["id"]: (sid, r) for sid, s in spaces.items() for r in s["refs"]}
+    place_rows = {r["id"]: r for r in jsonl(DB / "place.jsonl")}
+    rid = pid.split("@")[0]
+    rec = place_rows.get(rid, {})
+    people = jsonl(bdir / "people.jsonl")
+    pj = PLACES / pid / "place.json"
+    place = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
+
+    # structures and their footprints
+    models, posed = {}, []
+    for r in ext:
+        b = bases.get(r.get("base")) or {}
+        kind = r.get("kind")
+        if kind not in STRUCT_KINDS or not b.get("model"):
+            continue
+        fp = footprint(b["model"])
+        if not fp or not fp["rings"]:
+            continue
+        sc = float(r.get("scale") or 1)
+        if fp["area"] * sc * sc < MIN_AREA.get(kind, 1e12):
+            continue
+        mk = b["model"].lower()
+        models[mk] = {"rings": fp["rings"], "area": fp["area"], "z": fp["z"]}
+        rings = [to_world(g, r["pos"], (r.get("rot") or [0, 0, 0])[2], sc) for g in fp["rings"]]
+        posed.append((r, Outline(rings), fp["area"] * sc * sc))
+    buildings = [(r, g, a) for r, g, a in posed if r["kind"] == "building"]
+    if not buildings:   # a camp of platforms and huts carried as statics: its bigger statics are its buildings
+        buildings = [(r, g, a) for r, g, a in posed if r["kind"] == "static" and a >= 20000]
+
+    def home_of(pt, space=None):
+        """The structure a point stands in: a building whose outline holds it, else the nearest within 250."""
+        best, bd = None, 250.0
+        for r, g, a in buildings:
+            d = ring_dist(pt, g, bd + 1)
+            if d < bd or (d == 0 and best is not None and a < best[2]):
+                best, bd = (r, g, a), d
+        return best[0]["id"] if best else None
+
+    # doors: each exterior door's structure (the one it is seated on, else the one it stands at) and its rooms
+    doors, door_of_space = [], {}
+    for r in ext:
+        d = r.get("door")
+        if not d or not d.get("to_space") or d["to_space"] == "exterior":
+            continue
+        on = (r.get("seat") or {}).get("on")
+        s = on if on and any(on == x[0]["id"] for x in buildings) else home_of(r["pos"][:2])
+        doors.append({"id": r["id"], "pos": [r1(v) for v in r["pos"]], "to": d["to_space"], "structure": s,
+                      "arrival": [r1(v) for v in (d.get("arrival") or r["pos"])]})
+        door_of_space.setdefault(d["to_space"], r["id"])
+    # every room with the chain of doors to walk through from outside
+    chain = {sid: [did] for sid, did in door_of_space.items()}
+    frontier = list(chain)
+    while frontier:
+        sid = frontier.pop(0)
+        for r in spaces.get(sid, {}).get("refs", []):
+            to = (r.get("door") or {}).get("to_space")
+            if to and to != "exterior" and to not in chain and to in spaces:
+                chain[to] = chain[sid] + [r["id"]]
+                frontier.append(to)
+    room_names = {sid: (s["info"].get("name") or sid) for sid, s in spaces.items() if sid != "exterior"}
+
+    def outside_door(sid):
+        c = chain.get(sid)
+        return c[0] if c else None
+
+    def ref_pos(spot):
+        """An exterior point for a spot {space, pos|ref}: a room's spot stands at the door outside."""
+        if not spot:
+            return None, None
+        sp = spot.get("space") or "exterior"
+        if sp == "exterior":
+            if spot.get("ref") and spot["ref"] in byid:
+                return [r1(v) for v in byid[spot["ref"]][1]["pos"]], "exterior"
+            if spot.get("pos"):
+                return [r1(v) for v in spot["pos"]], "exterior"
+            return None, "exterior"
+        did = outside_door(sp)
+        if did and did in byid:
+            return [r1(v) for v in byid[did][1]["pos"]], sp
+        return None, sp
+
+    struct_of_space = {}
+    for d in doors:
+        struct_of_space.setdefault(d["to"], d["structure"])
+    for sid in chain:
+        if sid not in struct_of_space:
+            struct_of_space[sid] = struct_of_space.get(spaces.get(sid, {}).get("info", {}).get("parent"))
+        if not struct_of_space.get(sid):
+            first = next((d for d in doors if d["id"] == chain[sid][0]), None)
+            struct_of_space[sid] = first["structure"] if first else None
+
+    def struct_at(spot):
+        pos, sp = ref_pos(spot)
+        if sp and sp != "exterior":
+            return struct_of_space.get(sp)
+        return home_of(pos[:2]) if pos else None
+
+    # people
+    pout = []
+    for p in people:
+        bed_pos, bed_sp = ref_pos(p.get("bed"))
+        work_pos, work_sp = ref_pos(p.get("work"))
+        hours = [(e["start"], e["hours"]) for e in p.get("routine") or [] if e.get("kind") == "work"]
+        pout.append({"id": p["id"], "name": p.get("name"), "role": p.get("role"),
+                     "home": p.get("home"), "home_name": room_names.get(p.get("home")) if p.get("home") != "exterior" else None,
+                     "home_structure": struct_at({"space": p.get("home")}) if p.get("home") and p.get("home") != "exterior" else struct_at(p.get("bed")),
+                     "bed": bed_pos, "bed_space": bed_sp, "work": work_pos, "work_space": work_sp,
+                     "work_structure": struct_at(p.get("work")), "hours": hours,
+                     "services": [s.get("kind") for s in p.get("services") or []]})
+
+    # services
+    stops = {(r["place_id"], r["travel_mode_id"]): r for r in jsonl(DB / "travel_stop.jsonl")}
+    routes = jsonl(DB / "travel_route.jsonl")
+    services = []
+    for p, po in zip(people, pout):
+        for s in p.get("services") or []:
+            kind = s.get("kind") or ""
+            row = {"kind": kind, "word": SERVICE_WORD.get(kind, kind.replace("-", " ").capitalize()),
+                   "detail": s.get("detail"), "who": p.get("name"), "person": p["id"], "role": p.get("role"),
+                   "pos": po["work"], "space": po["work_space"], "structure": po["work_structure"],
+                   "door": outside_door(po["work_space"]) if po["work_space"] not in (None, "exterior") else None,
+                   "hours": po["hours"]}
+            if kind.endswith("-stop"):
+                mode = kind[:-5]
+                stop = stops.get((rid, mode)) or {}
+                row["operator"] = stop.get("travel_operator_id")
+                dests = []
+                for rt in routes:
+                    if rt["travel_mode_id"] != mode or rid not in (rt["from_place_id"], rt["to_place_id"]):
+                        continue
+                    other = rt["to_place_id"] if rt["from_place_id"] == rid else rt["from_place_id"]
+                    if any(x["to"] == other for x in dests):
+                        continue
+                    o = place_rows.get(other, {})
+                    dests.append({"to": other, "name": o.get("name") or other, "fare": rt.get("fare"),
+                                  "hours": rt.get("hours"), "km": round((rt.get("distance_m") or 0) / 1000, 1),
+                                  "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
+                for name in s.get("destinations") or []:
+                    if not any(x["to"] == name for x in dests):
+                        o = place_rows.get(name, {})
+                        dests.append({"to": name, "name": o.get("name") or name, "fare": None, "hours": None, "km": None,
+                                      "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
+                row["destinations"] = dests
+            services.append(row)
+    for kind, ids in ((place.get("stations") or {}).get("found") or {}).items():
+        for i in ids:
+            sid, r = byid.get(i, (None, None))
+            if not r:
+                continue
+            pos = r["pos"] if sid == "exterior" else ref_pos({"space": sid})[0]
+            services.append({"kind": "station", "station": kind, "word": STATION_WORD.get(kind, kind.replace("-", " ").capitalize()),
+                             "ref": i, "space": sid, "pos": [r1(v) for v in pos] if pos else None,
+                             "structure": home_of(r["pos"][:2]) if sid == "exterior" else struct_of_space.get(sid),
+                             "door": outside_door(sid) if sid != "exterior" else None})
+    law = []
+    for f in place.get("factions") or []:
+        if f.get("kind") != "crime":
+            continue
+        ow = f.get("owing") or {}
+        jail = f.get("jail")
+        row = {"kind": "law", "word": "Law", "law": f.get("law") or ("jail" if jail else "native"),
+               "detail": f.get("law_why") or (f"a jail at {room_names.get(jail, jail)}" if jail else "the native Owing: work owed, not a cell"),
+               "work_at": ow.get("work_at"), "spots": {}}
+        for part in ("work", "return", "bed", "stolen"):
+            sid, r = byid.get(ow.get(part), (None, None))
+            if r:
+                pos = r["pos"] if sid == "exterior" else ref_pos({"space": sid})[0]
+                row["spots"][part] = {"ref": r["id"], "space": sid, "pos": [r1(v) for v in pos] if pos else None,
+                                      "door": outside_door(sid) if sid != "exterior" else None}
+        if jail:
+            row["jail"] = {"space": jail, "name": room_names.get(jail, jail), "door": outside_door(jail)}
+        law.append(row)
+        first = next(iter(row["spots"].values()), None)
+        row["pos"], row["space"], row["door"] = (first or {}).get("pos"), (first or {}).get("space"), (first or {}).get("door")
+        services.append(row)
+
+    # notable things
+    notable = []
+    sap = {x["id"] for x in (place.get("sap") or {}).get("added") or []}
+    for sid, s in spaces.items():
+        for r in s["refs"]:
+            b = bases.get(r.get("base")) or {}
+            words = f"{b.get('edid') or ''} {b.get('model') or ''}"
+            what = None
+            if re.search(r"histtree|hist trees/histtree", words, re.I) and r["kind"] in ("static", "tree"):
+                what = "hist-dead" if re.search(r"dead", b.get("edid") or "", re.I) else "hist"
+            elif r["id"] in sap or re.search(r"HistSapPool", b.get("edid") or ""):
+                what = "sap-pool"
+            elif re.search(r"^MapMarker$", b.get("edid") or ""):
+                what = "map-marker"
+            elif re.search(r"shrine|altar", words, re.I) and r["kind"] in ("activator", "static", "furniture"):
+                what = "shrine"
+            if what:
+                notable.append({"what": what, "ref": r["id"], "space": sid, "name": b.get("name") or b.get("edid"),
+                                "pos": [r1(v) for v in r["pos"]], "door": outside_door(sid) if sid != "exterior" else None})
+
+    # quest spots
+    quests = []
+    for q in jsonl(PLACES / pid / "quests.jsonl"):
+        if not q.get("pos"):
+            continue
+        sp = q.get("space") or "exterior"
+        quests.append({"id": q["id"], "quest": q.get("quest"), "thing": q.get("ref"), "space": sp,
+                       "pos": [r1(v) for v in q["pos"]], "why": q.get("why"),
+                       "door": outside_door(sp) if sp != "exterior" else None,
+                       "outside": ref_pos({"space": sp})[0] if sp != "exterior" else None})
+
+    # structures: what each is
+    st = {}
+    for r, g, a in posed:
+        b = bases.get(r["base"]) or {}
+        st[r["id"]] = {"kind": r["kind"], "area": r1(a), "rooms": [], "people": [], "workers": [], "services": [],
+                       "name": b.get("name")}
+    for d in doors:
+        if d["structure"] in st:
+            for sid, c in chain.items():
+                if c[0] == d["id"]:
+                    st[d["structure"]]["rooms"].append({"space": sid, "name": room_names.get(sid, sid), "doors": c})
+    for po in pout:
+        if po["home_structure"] in st:
+            st[po["home_structure"]]["people"].append(po["id"])
+        if po["work_structure"] in st and po["work_structure"] != po["home_structure"] and po["services"]:
+            st[po["work_structure"]]["workers"].append(po["id"])
+    for i, s in enumerate(services):
+        if s.get("structure") in st:
+            st[s["structure"]]["services"].append(i)
+    for sid, s in st.items():
+        s["rooms"].sort(key=lambda x: len(x["doors"]))
+        s["label"] = label_of(s, {p["id"]: p for p in pout}, services)
+
+    # roads and the ways in
+    pts = [r["pos"][:2] for r, _, _ in posed if r["kind"] == "building"] or [r["pos"][:2] for r in ext if r.get("kind") in STRUCT_KINDS]
+    centre = [float(np.mean([p[0] for p in pts])), float(np.mean([p[1] for p in pts]))] if pts else [rec.get("world_x", 0), rec.get("world_y", 0)]
+    corners = [(x, y) for _, g, _ in posed for x in (g.box[0], g.box[2]) for y in (g.box[1], g.box[3])] or pts
+    extent = max(1000.0, max((math.hypot(p[0] - centre[0], p[1] - centre[1]) for p in corners), default=2000.0))
+    roads, ways = roads_near(centre, extent, posed, place_rows, rid)
+    streets = jsonl(bdir / "paths.jsonl")
+    for w in ways:
+        meet = None
+        for s in streets:
+            P = s.get("points") or []
+            for end in (P[:1] + P[-1:]):
+                d = math.hypot(end[0] - w["at"][0], end[1] - w["at"][1])
+                if d < STREET_MEET and (meet is None or d < meet[1]):
+                    meet = (s, d)
+            for q in range(1, len(P)):
+                d = seg_dist(w["at"], P[q - 1], P[q])
+                if d < STREET_MEET / 2 and (meet is None or d < meet[1]):
+                    meet = (s, d)
+        w["street"] = meet[0]["id"] if meet else None
+        w["street_name"] = (meet[0].get("name") or meet[0].get("why") or "") if meet else None
+        w["designed"] = bool(meet)
+    for s in services:
+        if s["kind"] in ("boat-stop", "rootworm-stop") and s.get("pos"):
+            look = [centre[0] - s["pos"][0], centre[1] - s["pos"][1]]
+            ways.append({"id": f"{s['kind']}:{s['person']}", "kind": "water" if s["kind"] == "boat-stop" else "rootworm",
+                         "at": s["pos"][:2], "look": unit(look), "from": [x["name"] for x in s.get("destinations") or []],
+                         "label": ("By boat" if s["kind"] == "boat-stop" else "By rootworm") + " at " + (s.get("detail") or "the landing"),
+                         "designed": True, "street": None, "space": s.get("space"), "door": s.get("door")})
+
+    xs = [v for r, g, a in posed for v in (g.box[0], g.box[2])] or [centre[0]]
+    # what a reader with no studio needs (the Atlas): the structures' poses, the streets and the ground under them
+    keep = {n["ref"] for n in notable}
+    refs = [{"id": r["id"], "kind": r["kind"], "base": r["base"], "pos": [r1(r["pos"][0]), r1(r["pos"][1])],
+             "rot": [0, 0, round(float((r.get("rot") or [0, 0, 0])[2]), 4)], "scale": r.get("scale") or 1} for r, _, _ in posed]
+    have = {x["id"] for x in refs}
+    refs += [{"id": r["id"], "kind": r["kind"], "base": r.get("base"), "pos": [r1(r["pos"][0]), r1(r["pos"][1])], "rot": [0, 0, 0],
+              "scale": r.get("scale") or 1} for r in ext if r["id"] not in have and (r.get("kind") in ("door", "tree") or r["id"] in keep)]
+    model_of = {r["base"]: (bases.get(r["base"]) or {}).get("model", "").lower() for r, _, _ in posed}
+    paths = [{"id": q["id"], "kind": q.get("kind"), "width": q.get("width") or 160,
+              "points": [[r1(v[0]), r1(v[1])] for v in q.get("points") or []]} for q in streets]
+    ys = [v for r, g, a in posed for v in (g.box[1], g.box[3])] or [centre[1]]
+    return {"key": k, "version": VERSION, "place_id": pid, "title": rec.get("name") or pid,
+            "kind": rec.get("place_kind_id"), "centre": [r1(centre[0]), r1(centre[1])], "extent": r1(extent),
+            "bounds": [r1(min(xs)), r1(min(ys)), r1(max(xs)), r1(max(ys))],
+            "anchor": meta.get("anchor"), "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "models": models, "structures": st, "doors": doors, "rooms": {s: {"name": room_names[s], "doors": c} for s, c in chain.items()},
+            "people": pout, "services": services, "notable": notable, "quests": quests,
+            "roads": roads, "ways_in": ways, "refs": refs, "base_models": model_of, "paths": paths,
+            "ground": ground_grid(gdir, centre, extent)}
+
+
+def ground_grid(gdir: Path, centre, extent, n: int = 128) -> dict | None:
+    """The ground round the place as a small grid for a reader with no terrain of its own (the Atlas): heights and
+    water levels in game units, int16 little-endian, base64, rows from the south. The place's own land patches are
+    not in it."""
+    import base64
+    try:
+        from tools.places.bundle import Bundle
+        t = Bundle(gdir).space("exterior").terrain
+    except Exception:  # noqa: BLE001 - no ground bundle: the reader draws plain land
+        return None
+    half = 2 * extent + 4000.0
+    x0, y0, step = centre[0] - half, centre[1] - half, 2 * half / n
+    H = np.zeros((n, n), np.int16)
+    W = np.full((n, n), -32768, np.int16)
+    for j in range(n):
+        for i in range(n):
+            x, y = x0 + (i + 0.5) * step, y0 + (j + 0.5) * step
+            h = t.height_at(x, y)
+            H[j, i] = int(max(-32000, min(32000, h))) if h is not None else -32000
+            w = t.water_at(x, y)
+            if w and w.get("height") is not None and abs(w["height"]) < 3e7:
+                W[j, i] = int(max(-32000, min(32000, w["height"])))
+
+    def enc(a):
+        return base64.b64encode(a.astype("<i2").tobytes()).decode()
+    return {"x0": r1(x0), "y0": r1(y0), "step": r1(step), "n": n, "h": enc(H), "w": enc(W)}
+
+
+def unit(v):
+    n = math.hypot(*v) or 1.0
+    return [round(v[0] / n, 4), round(v[1] / n, 4)]
+
+
+def label_of(s, people, services) -> dict:
+    """A structure's label: its first room's name (a house named for its head), else its people, else nothing."""
+    title = s["rooms"][0]["name"] if s["rooms"] else None
+    if not title and s["people"]:
+        names = [people[p]["name"] for p in s["people"][:2]]
+        title = " and ".join(names) + ("'s" if len(s["people"]) == 1 else "") + (" home" if len(s["people"]) == 1 else "")
+    icons = sorted({services[i]["kind"] if services[i]["kind"] != "station" else "station" for i in s["services"]})
+    return {"title": title, "icons": icons}
+
+
+def roads_near(centre, extent, posed, place_rows, rid):
+    """The world's roads within NEAR_ROAD of the built extent, and the points where each comes into the place: walking
+    a road from its far end inward, the first point within REACH of a structure, looking along the road inward;
+    named for the first place along the road outward."""
+    R = extent + NEAR_ROAD
+    nodes = {n["id"]: n for n in jsonl(DB / "road_node.jsonl")}
+    verts: dict[str, list] = {}
+    for v in jsonl(DB / "road_vertex.jsonl"):
+        verts.setdefault(v["road_id"], []).append(v)
+    roads_db = {r["id"]: r for r in jsonl(DB / "road.jsonl")}
+    struct_pts = [(r, g) for r, g, a in posed if r["kind"] in ("building", "static")]
+    out, ways = [], []
+
+    def near_struct(p):
+        if math.hypot(p[0] - centre[0], p[1] - centre[1]) > extent + REACH:
+            return False
+        return any(ring_dist(p, g, REACH) < REACH for _, g in struct_pts)
+    adj: dict[str, list] = {}
+    for r in roads_db.values():
+        adj.setdefault(r["from_node_id"], []).append((r["to_node_id"], r))
+        adj.setdefault(r["to_node_id"], []).append((r["from_node_id"], r))
+
+    def named_from(node_id, seen):
+        """The first place node along the road graph from node_id, away from the place (breadth first)."""
+        q, seen = [node_id], set(seen)
+        while q:
+            n = q.pop(0)
+            if n in seen:
+                continue
+            seen.add(n)
+            nd = nodes.get(n, {})
+            if nd.get("kind") == "place" and nd.get("place_id") != rid:
+                return nd.get("place_id")
+            q += [m for m, _ in adj.get(n, [])]
+        return None
+    for rid_, V in verts.items():
+        V.sort(key=lambda v: v["seq"])
+        P = [(v["world_x"], v["world_y"]) for v in V]
+        if not any(math.hypot(p[0] - centre[0], p[1] - centre[1]) < R for p in P):
+            continue
+        rd = roads_db.get(rid_, {})
+        keep = [i for i, p in enumerate(P) if math.hypot(p[0] - centre[0], p[1] - centre[1]) < R]
+        a, b = max(0, keep[0] - 1), min(len(P), keep[-1] + 2)
+        out.append({"id": rid_, "class": rd.get("road_class_id"), "pts": [[r1(x), r1(y)] for x, y in P[a:b]]})
+        for seq, far in ((P, rd.get("from_node_id")), (P[::-1], rd.get("to_node_id"))):
+            if near_struct(seq[0]):
+                continue
+            for k in range(1, len(seq)):
+                if near_struct(seq[k]):
+                    at = seq[k]
+                    back = seq[max(0, k - 3)]
+                    look = unit([at[0] - back[0], at[1] - back[1]])
+                    frm = named_from(far, {rd.get("to_node_id") if far == rd.get("from_node_id") else rd.get("from_node_id")})
+                    ways.append({"id": f"road:{rid_}:{len(ways)}", "kind": "road", "class": rd.get("road_class_id"),
+                                 "at": [r1(at[0]), r1(at[1])], "look": look, "road": rid_,
+                                 "from": [place_rows.get(frm, {}).get("name") or frm] if frm else [],
+                                 "label": f"The {rd.get('road_class_id') or 'world'} road" + (f" from {place_rows.get(frm, {}).get('name') or frm}" if frm else "")})
+                    break
+    merged = []
+    for w in ways:
+        if any(math.hypot(w["at"][0] - m["at"][0], w["at"][1] - m["at"][1]) < WAY_GAP for m in merged):
+            continue
+        merged.append(w)
+    return out, merged
+
+
+def drafted(places: Path = PLACES, bundles: Path | None = None) -> list[str]:
+    return sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and ((bundles or BUNDLES) / f"draft.{p.name}" / "bundle.json").exists())
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tools.places placemap", description=__doc__.split("\n\n")[0])
+    ap.add_argument("place", nargs="*")
+    ap.add_argument("--all", action="store_true", help="every place with a draft bundle")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args(argv)
+    ids = drafted() if a.all else a.place
+    if not ids:
+        ap.error("name a place or --all")
+    rc = 0
+    for pid in ids:
+        from tools.places import draft_bundle
+        try:
+            if BUNDLES.is_relative_to(ROOT):   # this tree's bundles: bring the draft bundle level first
+                draft_bundle.build(pid, PLACES, BUNDLES)
+        except Exception as e:  # noqa: BLE001 - the last good draft bundle still maps
+            print(f"{pid}: draft bundle not rebuilt ({e})", file=sys.stderr)
+        got = ensure(pid, force=a.force)
+        if not got.get("path"):
+            print(f"{pid}: no map ({got.get('why')})")
+            rc = 1
+            continue
+        d = json.loads(Path(got["path"]).read_text())
+        print(f"{pid}: {'built' if got['rebuilt'] else 'current'} in {got.get('seconds', 0)} s: {len(d['structures'])} structures, "
+              f"{len(d['services'])} services, {len(d['ways_in'])} ways in ({sum(1 for w in d['ways_in'] if w['designed'])} meet a street), "
+              f"{len(d['roads'])} roads, {len(d['quests'])} quest spots")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

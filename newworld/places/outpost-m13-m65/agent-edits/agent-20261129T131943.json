@@ -1,0 +1,1153 @@
+{
+ "save_id": "agent-20261129T131943",
+ "place_id": "outpost-m13-m65",
+ "name": "the small tent's tree taken into its unit and the tent moved and sunk where he set it, with its people's spots, walk and quest spot, delivered on the draft",
+ "at": "2026-11-29T13:19:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.LOOK023PLACE",
+   "before": {
+    "pos": [
+     -101189.22,
+     -527968.19,
+     170.257
+    ],
+    "rot": [
+     0,
+     0,
+     3.0369
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "above",
+     "dz": -5.09
+    }
+   },
+   "after": {
+    "pos": [
+     -101249.25,
+     -527830.87,
+     97.61
+    ],
+    "rot": [
+     0,
+     0,
+     3.0369
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "above",
+     "dz": -65.17
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.XZJNPRG9PXTX4NCX2A1J4J6ZVQ",
+   "before": {
+    "pos": [
+     -99412.31,
+     -529284.56,
+     358.826
+    ],
+    "rot": [
+     0,
+     0,
+     -2.4277
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -28.19
+    }
+   },
+   "after": {
+    "pos": [
+     -99526.27,
+     -529045.8,
+     268.7
+    ],
+    "rot": [
+     0,
+     0,
+     -2.4277
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -88.27
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.2GF6DG8940PXABKHCXY4FTDFCK",
+   "before": {
+    "pos": [
+     -100606.83,
+     -528343.13,
+     242.964
+    ],
+    "rot": [
+     0,
+     0,
+     -2.7053
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -100720.79,
+     -528104.37,
+     155.39
+    ],
+    "rot": [
+     0,
+     0,
+     -2.7053
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -60.08
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.36Q2R7JSWMCTMA5YNSMDH92TH3",
+   "before": {
+    "pos": [
+     -100955.86,
+     -528020.88,
+     180.164
+    ],
+    "rot": [
+     0,
+     0,
+     0.9947
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -15.4
+    }
+   },
+   "after": {
+    "pos": [
+     -101069.82,
+     -527782.12,
+     98.04
+    ],
+    "rot": [
+     0,
+     0,
+     0.9947
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -75.48
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.6BMSTT3XV9Y0C3F852XCR1VSWH",
+   "before": {
+    "pos": [
+     -100790.3,
+     -528264.13,
+     205.623
+    ],
+    "rot": [
+     0,
+     0,
+     0.9947
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -16.0
+    }
+   },
+   "after": {
+    "pos": [
+     -100904.26,
+     -528025.37,
+     122.99
+    ],
+    "rot": [
+     0,
+     0,
+     0.9947
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -76.08
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ",
+   "before": {
+    "pos": [
+     -100777.76,
+     -528259.71,
+     221.854
+    ],
+    "rot": [
+     0,
+     0.099999994,
+     -2.1323
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -100891.72,
+     -528020.95,
+     139.5
+    ],
+    "rot": [
+     0,
+     0.1,
+     -2.1323
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -60.08
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+   "before": {
+    "pos": [
+     -99953.34,
+     -528273.44,
+     259.98
+    ],
+    "rot": [
+     0,
+     0,
+     2.9322
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -100067.3,
+     -528034.68,
+     177.86
+    ],
+    "rot": [
+     0,
+     0,
+     2.9322
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.FNJXG1T0FK1CBHCK987JYDZ8ZY",
+   "before": {
+    "pos": [
+     -99995.58,
+     -528558.63,
+     274.88
+    ],
+    "rot": [
+     0,
+     0,
+     -1.8501
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -100109.54,
+     -528319.87,
+     192.76
+    ],
+    "rot": [
+     0,
+     0,
+     -1.8501
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.PWV25FM26EJC5BFHN4B4RAWN2T",
+   "before": {
+    "pos": [
+     -99814.29,
+     -528227.66,
+     402.67
+    ],
+    "rot": [
+     0.023128279,
+     -0.020667367,
+     2.7424
+    ],
+    "scale": 1.68,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -99928.25,
+     -527988.9,
+     320.55
+    ],
+    "rot": [
+     0.0231,
+     -0.0207,
+     2.7424
+    ],
+    "scale": 1.68,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC",
+   "before": {
+    "pos": [
+     -100942.31,
+     -528018.27,
+     196.248
+    ],
+    "rot": [
+     0,
+     0,
+     -2.1415
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -101056.27,
+     -527779.51,
+     114.12
+    ],
+    "rot": [
+     0,
+     0,
+     -2.1415
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "ground",
+     "dz": -60.08
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.W4EPQBA8Y0SQYBBRVAJQARDRZ7",
+   "before": {
+    "pos": [
+     -100099.44,
+     -528109.44,
+     290.44
+    ],
+    "rot": [
+     0,
+     0,
+     -2.5705
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -100213.4,
+     -527870.68,
+     208.32
+    ],
+    "rot": [
+     0,
+     0,
+     -2.5705
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "walk.edit",
+   "walk": {
+    "by": "agent",
+    "id": "outpost-m13-m65.walk.east-tent",
+    "kind": "walk",
+    "note": "the floor of the small tent by the bank where Chee-jeem sleeps, walked out east of its mouth to the open ground: the tent cut the mesh under its canvas",
+    "outline": [
+     [
+      -101175.96,
+      -527869.24,
+      109.13
+     ],
+     [
+      -100675.96,
+      -527869.24,
+      143.5
+     ],
+     [
+      -100675.96,
+      -527689.24,
+      132.26
+     ],
+     [
+      -101175.96,
+      -527689.24,
+      101
+     ]
+    ],
+    "space": "exterior"
+   },
+   "before": {
+    "by": "agent",
+    "id": "outpost-m13-m65.walk.east-tent",
+    "kind": "walk",
+    "note": "the floor of the small tent by the bank where Chee-jeem sleeps, walked out east of its mouth to the open ground: the tent cut the mesh under its canvas",
+    "outline": [
+     [
+      -101062.0,
+      -528108.0,
+      191.25
+     ],
+     [
+      -100562.0,
+      -528108.0,
+      225.62
+     ],
+     [
+      -100562.0,
+      -527928.0,
+      214.38
+     ],
+     [
+      -101062.0,
+      -527928.0,
+      183.12
+     ]
+    ],
+    "space": "exterior"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
+    "name": "Mee-shei",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -101045.9,
+      -527413.74
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -99932.98,
+        -528093.19,
+        236.74
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -101045.9,
+        -527413.74,
+        90.44
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -99924.17,
+        -528155.32,
+        249.21
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -101230,
+        -527760
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
+    "name": "Mee-shei",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -100931.94,
+      -527652.5
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -99932.98,
+        -528093.19,
+        236.74
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -100931.94,
+        -527652.5,
+        172.56
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -99924.17,
+        -528155.32,
+        249.21
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -101230,
+        -527760
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
+    "name": "Xil-neeus",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -101309.22,
+      -527892.48
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "pos": [
+        -99932.98,
+        -528093.19,
+        236.74
+       ]
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -101309.22,
+        -527892.48,
+        160.35
+       ],
+       "radius": 384
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "pos": [
+        -99924.17,
+        -528155.32,
+        249.21
+       ]
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -100736.5,
+        -527021.9,
+        64.55
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.tent-c",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
+    "name": "Xil-neeus",
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -101309.22,
+      -527892.48
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "pos": [
+        -99932.98,
+        -528093.19,
+        236.74
+       ]
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -101309.22,
+        -527892.48,
+        160.35
+       ],
+       "radius": 384
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "radius": 256,
+       "pos": [
+        -99924.17,
+        -528155.32,
+        249.21
+       ]
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -100622.54,
+        -527260.66,
+        146.67
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.tent-c",
+     "relation": "lodger"
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.WK1KGY0SYBD7XZBVZSDYW54QTZ",
+   "before": {
+    "pos": [
+     -98980.88,
+     -527813.68,
+     208.67
+    ],
+    "rot": [
+     6.27472,
+     6.27025,
+     2.85397
+    ],
+    "scale": 0.88,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -99094.84,
+     -527574.92,
+     126.55
+    ],
+    "rot": [
+     -0.0085,
+     -0.0129,
+     2.854
+    ],
+    "scale": 0.88,
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "walk.edit",
+   "walk": {
+    "by": "agent",
+    "id": "outpost-m13-m65.walk.bank-tent-south",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -101011.96,
+      -528081.24,
+      133.63
+     ],
+     [
+      -100511.96,
+      -528081.24,
+      171
+     ],
+     [
+      -100511.96,
+      -527961.24,
+      159.5
+     ],
+     [
+      -101011.96,
+      -527961.24,
+      128.26
+     ]
+    ],
+    "note": "the floor of the second small tent by the bank where Ee-wulm sleeps, walked out east of its mouth to the open ground: the tent cut the mesh under its canvas"
+   },
+   "before": {
+    "by": "agent",
+    "id": "outpost-m13-m65.walk.bank-tent-south",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -100898,
+      -528320,
+      215.75
+     ],
+     [
+      -100398,
+      -528320,
+      253.12
+     ],
+     [
+      -100398,
+      -528200,
+      241.62
+     ],
+     [
+      -100898,
+      -528200,
+      210.38
+     ]
+    ],
+    "note": "the floor of the second small tent by the bank where Ee-wulm sleeps, walked out east of its mouth to the open ground: the tent cut the mesh under its canvas"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn01/marker.mn01.ashgate-landing",
+    "quest": "quest.main.mn01",
+    "ref": "marker.mn01.ashgate-landing",
+    "space": "exterior",
+    "pos": [
+     -101243.49,
+     -527571.54,
+     87.55
+    ],
+    "rot": [
+     0,
+     0,
+     -1.5732
+    ],
+    "drafted": true,
+    "why": "set by hand on the bank at the landing's land end, where the barge is boarded and the camp's path begins"
+   },
+   "before": {
+    "id": "quest.main.mn01/marker.mn01.ashgate-landing",
+    "quest": "quest.main.mn01",
+    "ref": "marker.mn01.ashgate-landing",
+    "space": "exterior",
+    "pos": [
+     -101150.0,
+     -527760.0,
+     165.25
+    ],
+    "rot": [
+     0,
+     0,
+     4.71
+    ],
+    "drafted": true,
+    "why": "set by hand on the bank at the landing's land end, where the barge is boarded and the camp's path begins"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:43Z",
+   "answers": "g16"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g16",
+   "text": "Was intersecting another tree and base of trunk was hovering",
+   "at": "2026-11-29T13:19:43Z",
+   "by": "owner"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261129T131938",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the Xanmeer ruin's missing west corner piece (floor and sides) laid like its three others (the owner's note n1)",
+ "at": "2026-11-29T13:19:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK004PLACE",
+    "base": "King of the Murkmire.esp:5E2492",
+    "kind": "building",
+    "pos": [
+     -12536.0,
+     -552960.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ruin top's west corner wall, the fourth of its kit's four corners (the other three stand), closing the hollow corner with its floor and sides (the owner's note n1)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:38Z"
+  }
+ ]
+}

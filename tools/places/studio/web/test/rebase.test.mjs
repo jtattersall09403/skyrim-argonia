@@ -111,3 +111,15 @@ test('his changes with no note are answered as unnoted, an add included', () => 
   assert.equal(log.load([{ n: 1, op: 'ref.add', space: 'exterior', ref: torch }]), null);
   assert.ok(m.spaces.exterior.refs.get('fx.torch'));
 });
+
+test('his clearing of a world plant an answer to his note already cleared replays as no change', () => {
+  const { files } = drafted();
+  const plant = { base: 'Skyrim.esm:000BEE', pos: [10, 20, 30] };
+  files.clear = [...(files.clear || []), { ...plant, by: 'agent' }];   // the answer to g8 moved his hand-moved tree again
+  const m = modelFromFiles(files), log = new EditLog(m);
+  assert.equal(log.load([{ n: 1, op: 'veg.clear', space: 'exterior', note_group: 'g8', items: [plant] }], [{ id: 'g8', text: 'fix it' }]), null);
+  assert.equal(log.ops.length, 1, 'his op stays in his history');
+  const other = new EditLog(modelFromFiles(files));
+  assert.ok(other.load([{ n: 1, op: 'veg.clear', space: 'exterior', note_group: 'g9', items: [plant] }], [{ id: 'g9', text: 'x' }]),
+    'a clear of an unanswered note still stops the load');
+});

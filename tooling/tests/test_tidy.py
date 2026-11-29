@@ -418,3 +418,53 @@ def test_tidy_disk_applies_the_four_rules(tmp_path, monkeypatch):
     assert not (home / ".vscode/cli/servers/Stable-a").exists() and (home / ".vscode/cli/servers/Stable-b").exists()
     assert not (home / ".local/share/claude/versions/1").exists()
     assert any("subagent transcripts" in l for l in lines)
+
+
+def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
+    old = tmp_path / "out/places/draft_check/p/navmesh/in/height.f32"
+    nested = tmp_path / "out/places/draft_check/p/navmesh/p/in/water.f32"
+    new = tmp_path / "out/newworld/navmesh-samples/marsh/in/water.f32"
+    keep = tmp_path / "out/places/draft_check/p/navmesh/in/cells.json"
+    world = tmp_path / "out/newworld/plugin/navmesh/in/height.f32"
+    for f in (old, nested, new, keep, world):
+        write(f, "x")
+    for f in (old, nested, keep, world):
+        _age(f, 9)
+    got = [p for p, _ in tidy.navmesh_rasters([tmp_path], time.time())]
+    assert got == [old, nested]  # a recent build's rasters, the json beside them and the world's own navmesh stay
+
+
+def test_capped_cache_keeps_the_newest(tmp_path):
+    for n, d in (("a", 9), ("b", 5), ("c", 1)):
+        write(tmp_path / "z" / n, "x" * 1000)
+        _age(tmp_path / "z" / n, d)
+    assert [p.name for p, _ in tidy.capped_cache(tmp_path / "z", 2000 / 2**30)] == ["a"]
+    assert tidy.capped_cache(tmp_path / "none", 1) == []
+
+
+def test_pack_cut_keeps_what_anything_names(tmp_path):
+    import pack_cut
+    mods = tmp_path / "mods"
+    t = mods / "m" / "Textures" / "arch"
+    for n in ("wall.dds", "wall_n.dds", "orphan.dds", "vanilla.dds"):
+        write(t / n, "x")
+    write(mods / "m" / "textures" / "terrain" / "w" / "tile.dds", "x")
+    write(mods / "packed" / "a.bsa", "x")
+    write(mods / "packed" / "textures" / "orphan2.dds", "x")
+    write(mods / "skip" / "textures" / "orphan3.dds", "x")
+    path = b"textures\\arch\\wall.dds"
+    nif = b"\x00" + len(path).to_bytes(4, "little") + path
+    assert pack_cut.names(nif, True) == {"textures\\arch\\wall.dds"}
+    refs = {pack_cut.norm(x) for x in pack_cut.names(nif, True)}
+    write(mods / "m" / "meshes" / "arch" / "wall.nif", "x")
+    write(mods / "m" / "meshes" / "arch" / "lost.nif", "x")
+    write(mods / "m" / "meshes" / "actors" / "c" / "skeleton.nif", "x")
+    refs.add("arch\\wall.nif")
+    got = pack_cut.unused(mods, refs, {"arch\\vanilla.dds"}, rows={"m", "packed"})
+    # named, its map, a replacer, the engine's folder, a mod with its own archive and an unpushed row all stay
+    assert sorted(p.name for p in got) == ["lost.nif", "orphan.dds"]
+    plug = b"MODL" + b"\x10\x00" + b"Arch\\Wall.nif\x00" + b"x\\y.dds\x00"
+    assert {pack_cut.norm(x) for x in pack_cut.names(plug)} == {"arch\\wall.nif", "x\\y.dds"}
+    odd = b"\x00" + "dishes°.nif".encode("cp1252") + b"\x00" + b'{"model": "22mjymeshes/b1.nif"}'
+    assert {pack_cut.norm(x) for x in pack_cut.names(odd)} == {"dishes°.nif", "22mjymeshes\\b1.nif"}
+    assert pack_cut.plan(tmp_path / "nostack") == []  # nothing pushed: nothing cut, no scan

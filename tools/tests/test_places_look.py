@@ -541,7 +541,7 @@ def test_a_hand_places_any_base_and_a_studio_op_as_one_stroke(tmp_path):
         verbs._hand(sc, "place", ["B:pole", "1,2,300"], sess)          # no reason, no piece
     f = tmp_path / "op.json"
     f.write_text('[{"op": "path.add", "path": {"id": "w1", "kind": "walkway", "points": [[0, 0], [1, 1]]}}]')
-    (po,) = verbs._hand(sc, "op", [str(f)], sess)
+    (po,) = verbs.hand(sc, "op", [str(f)], sess)
     assert po["op"] == "path.add" and po["space"] == "exterior" and po["call"] == "fault"
 
 # ---------- sections by the mesh's outline (outline.py) ----------

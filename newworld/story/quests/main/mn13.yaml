@@ -195,15 +195,10 @@ stages:
   - to: 20
     when:
       topicHeardFrom: [topic.mn13-which-tower, npc.mn.meer-tasi]
-  - to: 20
-    when:
-      topicHeardFrom: [topic.mn13-diver-tower, npc.mn.bell-diver]
   failForward:
-  - to: 15
+  - to: 11
     when:
-      all:
-      - not: {npcAlive: npc.mn.meer-tasi}
-      - not: {npcAlive: npc.mn.bell-diver}
+      not: {npcAlive: npc.mn.meer-tasi}
   - to: 95
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
@@ -218,11 +213,40 @@ stages:
     - {know: hunt vs own errand, both open, by: [journal]}
     - {know: where Bell Station is, by: [journal, 'marker:marker.mn13.bell-station']}
     - {know: ask the steward, Meer-Tasi, by: [journal, objective, 'marker:npc.mn.meer-tasi', 'name:npc.mn.meer-tasi']}
+- id: 11
+  place: bell-station
+  journal: text.journal.mn13.11
+  journalText: "Meer-Tasi, the steward of Bell Station, is dead. Her head diver, Sees-Below, knows the drowned towers as
+    well as she did; I should show him the marker stone and ask which tower it
+    shows."
+  objectives:
+  - id: diver
+    text: text.objective.mn13.diver
+    objectiveText: Ask Sees-Below, Bell Station's head diver, which tower the marker stone shows.
+    target: npc.mn.bell-diver
+    completeWhen:
+      questStage: [quest.main.mn13, ≥, 15]
+  successors:
+  - to: 20
+    when:
+      topicHeardFrom: [topic.mn13-diver-tower, npc.mn.bell-diver]
+  failForward:
+  - to: 15
+    when:
+      not: {npcAlive: npc.mn.bell-diver}
+  - to: 95
+    when:
+      not: {npcAlive: npc.mn.never-writes-twice}
+  information:
+    going: The steward who would have named the tower is dead.
+    next: Ask Sees-Below, the head diver, at Bell Station.
+    ways: One way, his answer.
+    carriers:
+    - {know: the steward is dead and the head diver knows the towers, by: [journal, objective, 'marker:npc.mn.bell-diver']}
 - id: 15
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.15
-  journalText: "Bell Station's steward Meer-Tasi and its head diver Sees-Below are both dead. The divers left at the
-    station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate nobody
+  journalText: "Meer-Tasi, the steward of Bell Station, and Sees-Below, her head diver, are both dead. The divers left at the station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate nobody
     has forced; the dive is long, and the potions of waterbreathing are in the steward's chest. I should dive to
     Teku-Sul and find the gate; the attendants in its east halls attack whoever they see."
   onEnter:
@@ -277,10 +301,7 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
-  journalText: "The steward, Meer-Tasi, knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate her divers have never forced. The dive is long. I need a Hist's blessing, a spell or potion of
-    waterbreathing (she sells them) or an enchantment, unless I am Argonian; inside the tower there is air. Next I need
-    to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls and attack whoever
-    they see; I may fight them, turn them with Restoration or slip past."
+  journalText: "At Bell Station they knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate the divers have never forced. The dive is long, and I need waterbreathing for it; the station keeps potions of it. Inside the tower there is air. Next I need to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls and attack whoever they see."
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
   objectives:
@@ -347,14 +368,7 @@ stages:
   successors:
   - to: 90
     when:
-      all:
-      - topicHeardFrom: [topic.mn13-report, npc.mn.never-writes-twice]
-      - not: {questStage: [quest.main.mn12, ≥, 90]}
-  - to: 91
-    when:
-      all:
-      - topicHeardFrom: [topic.mn13-report, npc.mn.never-writes-twice]
-      - questStage: [quest.main.mn12, ≥, 90]
+      topicHeardFrom: [topic.mn13-report, npc.mn.never-writes-twice]
   failForward:
   - to: 95
     when:
@@ -375,12 +389,13 @@ stages:
   place: helstrom
   journal: text.journal.mn13.90
   journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order, and gave me its heavier armour, three
-    hundred gold and a free bed in every Archwarden fort. Her orders are to take all three seal-stones before the
+    hundred gold and, as one of the Toh-Reel-Ka, a free bed in any fort of the Archwardens, the soldiers who man
+    the old forts. Her orders are to take all three seal-stones before the
     Unbound do, from Blackrose Prison, Gemin and Vorannuhl in any order and bring them to her before anyone goes near
     the gate; all three are marked, Blackrose the least
-    dangerous and Vorannuhl the worst. My own errand to Fort Chalkmoth is still open."
+    dangerous and Vorannuhl the worst."
   onEnter:
-  - setFactionRank: [faction.toh-reel-ka, reel-ka]
+  - setFactionRank: [faction.toh-reel-ka, 2]
   - giveItem: [thing.mn13.reelka-cuirass, 1]
   - giveItem: [thing.mn13.reelka-helm, 1]
   - {giveGold: 300}
@@ -393,38 +408,10 @@ stages:
   endingId: e-reel-ka
   information:
     going: I am a Reel-Ka; the order wants all three seal-stones before the Unbound.
-    next: 'Take the three stones from Blackrose Prison, Gemin and Vorannuhl, in any order (MN14 to MN16); Fort Chalkmoth
-      is open too, my own errand.'
+    next: Take the three stones from Blackrose Prison, Gemin and Vorannuhl, in any order (MN14 to MN16).
     ways: Any order; the journal ranks them by danger.
     carriers:
     - {know: the rank and its rewards, by: [journal, 'line:topic.mn13-report']}
-    - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.gemin', 'marker:marker.mn13.vorannuhl']}
-    - {know: Chalkmoth still open, by: [journal]}
-- id: 91
-  place: helstrom
-  journal: text.journal.mn13.91
-  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order, and gave me its heavier armour, three
-    hundred gold and a free bed in every Archwarden fort. Her orders are to take all three seal-stones before the
-    Unbound do, from Blackrose Prison, Gemin and Vorannuhl in any order and bring them to her before anyone goes near
-    the gate; all three are marked, Blackrose the least
-    dangerous and Vorannuhl the worst."
-  onEnter:
-  - setFactionRank: [faction.toh-reel-ka, reel-ka]
-  - giveItem: [thing.mn13.reelka-cuirass, 1]
-  - giveItem: [thing.mn13.reelka-helm, 1]
-  - {giveGold: 300}
-  - setFlag: [flag.mn13.archwarden-beds, true]
-  - grantMapMarker: marker.mn13.blackrose-prison
-  - grantMapMarker: marker.mn13.gemin
-  - grantMapMarker: marker.mn13.vorannuhl
-  learns: [fact.mn13.orders]
-  ending: complete
-  endingId: e-reel-ka
-  information:
-    going: As at 90; the Chalkmoth errand is done.
-    next: Take the three stones, in any order (MN14 to MN16).
-    ways: Any order.
-    carriers:
     - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.gemin', 'marker:marker.mn13.vorannuhl']}
 - id: 95
   place: helstrom
@@ -443,11 +430,8 @@ endings:
   when: the player reported the ghost's words to Never-Writes-Twice
   world:
   - {setFlag: [flag.mn13.done, true]}
-  seen: 'MN14, MN15 and MN16 start together (startWhen quest.main.mn13 at 90 or 91); the steward''s side quest opens
+  seen: 'MN14, MN15 and MN16 start together (startWhen quest.main.mn13 at 90); the steward''s side quest opens
     (plot §6)'
-  rewards:
-  - setFactionRank: [faction.toh-reel-ka, reel-ka]
-  - {giveGold: 300}
 - id: e-officer-dead
   when: Never-Writes-Twice died
   world:
@@ -485,11 +469,9 @@ topics:
 - id: topic.mn13-diver-tower
   label: Which tower does this stone show?
   person: npc.mn.bell-diver
-  stages: [10]
+  stages: [11]
   essential: true
-  when:
-    not: {npcAlive: npc.mn.meer-tasi}
-  intent: 'Sees-Below, head diver, only while the steward is dead. Tells: the same as the steward: Teku-Sul, the nearest
+  intent: 'Sees-Below, head diver, once the steward is dead. Tells: the same as the steward: Teku-Sul, the nearest
     drowned tower, its sealed gate, the long dive and what keeps a diver breathing; the potions are in the steward''s
     chest now. Checks: nothing. Does: sets stage 20.'
   uses: [fact.mn13.teku-sul, fact.mn13.dive]
@@ -497,7 +479,7 @@ topics:
 - id: topic.mn13-buy-potion
   label: I'll buy potions of waterbreathing.
   person: npc.mn.meer-tasi
-  stages: [10, 20, 30, 90, 91]
+  stages: [10, 20, 30, 90]
   essential: false
   intent: 'Meer-Tasi. Tells: she opens her stock; a potion of waterbreathing lasts long enough for the dive down if the
     diver does not dawdle; take two. Checks: nothing. Does: opens her trade.'
@@ -506,7 +488,7 @@ topics:
 - id: topic.mn13-steward-who
   label: Who are you?
   person: npc.mn.meer-tasi
-  stages: [10, 20, 30, 90, 91]
+  stages: [10, 20, 30, 90]
   essential: false
   intent: 'Meer-Tasi. Tells: steward of Bell Station for Lilmoth''s merchant council; her crew dive the drowned spires
     and she weighs every find and sets aside the council''s share. Checks: nothing. Does: nothing.'
@@ -515,7 +497,7 @@ topics:
 - id: topic.mn13-teku-sul
   label: Tell me about Teku-Sul.
   person: npc.mn.meer-tasi
-  stages: [20, 30, 90, 91]
+  stages: [20, 30, 90]
   essential: false
   intent: 'Meer-Tasi. Tells: the spires stand on the sea floor of Benthic Yobesh, towers of the land that sank before
     the kings fell; Teku-Sul is the nearest to Lilmoth; the drowned priests'' attendants still walk its east halls and
@@ -525,7 +507,7 @@ topics:
 - id: topic.mn13-diver-who
   label: Who are you?
   person: npc.mn.bell-diver
-  stages: [10, 20, 30, 90, 91]
+  stages: [10, 20, 30, 90]
   essential: false
   intent: 'Sees-Below. Tells: the station''s head diver; he has touched Teku-Sul''s gate and would give a year''s share to
     see it open. Checks: nothing. Does: nothing.'
@@ -548,7 +530,7 @@ topics:
 - id: topic.mn13-ghost-eye
   label: What is the Eye that sits at the Root?
   person: npc.mn.priest-ghost
-  stages: [15, 20, 30, 90, 91]
+  stages: [15, 20, 30, 90]
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: the Eye of Argonia is the jewel the kings had cut from Hist amber, the hard sap
     the trees no longer make; it sits at the Root, where the roots of every Hist meet, and is the knot that ties them all;
@@ -559,7 +541,7 @@ topics:
 - id: topic.mn13-stone-places
   label: Tell me again where the stones lie.
   person: npc.mn.priest-ghost
-  stages: [30, 90, 91]
+  stages: [30, 90]
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: Blackrose Prison, in the warden''s vault; Gemin, in its drowned lowest hall;
     Vorannuhl, behind a bronze-locked door in its deepest hall. Checks: nothing. Does: nothing.'
@@ -568,7 +550,7 @@ topics:
 - id: topic.mn13-ghost-who
   label: Who are you?
   person: npc.mn.priest-ghost
-  stages: [10, 15, 20, 30, 90, 91]
+  stages: [10, 15, 20, 30, 90]
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: a priest of the old kings, who served in this tower when it stood in air; he
     stands before the gate until all three stones come back. Checks: nothing. Does: nothing.'
@@ -580,17 +562,17 @@ topics:
   stages: [30]
   essential: true
   intent: 'Never-Writes-Twice. Tells: she makes the player a Reel-Ka, "Warrior", the order''s third rank, and gives the
-    order''s heavier cuirass and helm, three hundred gold and a free bed in every Archwarden fort; with the three stones the order
+    order''s heavier cuirass and helm, three hundred gold and a free bed in any fort of the Archwardens, the soldiers who man the old forts, who take in the
+    Toh-Reel-Ka as the Xeech-Leel''s own; with the three stones the order
     can open the gate to the Root and use the Eye of Argonia where it sits; her orders are to take all three stones before
     the Unbound do and bring them to her before anyone goes near the gate; she marks Blackrose Prison, Gemin and Vorannuhl and says to take them in any
-    order, Blackrose the least dangerous and Vorannuhl the worst. Checks: nothing. Does: sets stage 90 (91 if Fort Chalkmoth
-    is done).'
+    order, Blackrose the least dangerous and Vorannuhl the worst. Checks: nothing. Does: sets stage 90.'
   uses: [fact.mn13.orders]
   new: true
 - id: topic.mn-ranks
   label: What does Reel-Ka mean?
   person: npc.mn.never-writes-twice
-  stages: [90, 91]
+  stages: [90]
   essential: false
   intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: Reel-Ka is "Warrior";
     above it are Ka-Deelith, "War-Teacher", and Toh-Nassa, "Leader of the Secret". Checks: nothing. Does: nothing.'
@@ -599,7 +581,7 @@ topics:
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
-  stages: [10, 20, 30, 90, 91]
+  stages: [10, 20, 30, 90]
   essential: false
   intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the marker stone points to a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
   uses: []

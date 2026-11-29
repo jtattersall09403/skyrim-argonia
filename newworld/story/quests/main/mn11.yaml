@@ -266,9 +266,7 @@ stages:
 - id: 10
   place: peak-39-m79
   journal: text.journal.mn11.10
-  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the
-    Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what
-    they found in the Grey Tooth Cave. I may fight them or slip past them; if they see me, they will fight."
+  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what they found in the Grey Tooth Cave. If they see me, they will fight."
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -323,13 +321,11 @@ stages:
     - {know: go to the cave and find what they found, by: [objective, 'marker:door.mn11.tooth-cave', 'marker:thing.mn.collector-rubbing',
         'name:door.mn11.tooth-cave']}
     - {know: how to get there, by: [journal, 'ask:topic.mn11-errand']}
-    - {know: fight or sneak, by: [journal]}
+    - {know: who attacks on sight, by: [journal]}
 - id: 20
   place: shipwreck-36-m82
   journal: text.journal.mn11.20
-  journalText: "In the Grey Tooth Cave I found an empty niche and the Collector's rubbing of a sailor's scratch above it. The stone was carried off to the Stormwidow by her captain's order. The Stormwidow lies beached on the
-    south-west shore of Skeith Isle, and the Collector has sold her name to someone who will dig for him. Her hold is
-    where I should search for the stone. Whoever is there will fight me if they see me; I may fight them or slip past."
+  journalText: "In the Grey Tooth Cave I found an empty niche and the Collector's rubbing of a sailor's scratch above it. The stone was carried off to the Stormwidow by her captain's order. The Stormwidow lies beached on the south-west shore of Skeith Isle, and the Collector has sold her name to someone who will dig for him. Her hold is where I should search for the stone. Whoever is there will fight me if they see me."
   onEnter:
   - grantMapMarker: marker.mn11.stormwidow
   objectives:
@@ -373,7 +369,7 @@ stages:
     - {know: where the wreck is, by: [journal, 'marker:marker.mn11.stormwidow', 'read:thing.mn.collector-rubbing']}
     - {know: the stone is in the hold's crates, by: [objective, 'marker:door.mn11.stormwidow-hold', 'marker:thing.mn.ballast-crate',
         'name:thing.mn.ballast-crate']}
-    - {know: fight or sneak, by: [journal]}
+    - {know: who attacks on sight, by: [journal]}
 - id: 30
   place: shipwreck-36-m82
   journal: text.journal.mn11.30

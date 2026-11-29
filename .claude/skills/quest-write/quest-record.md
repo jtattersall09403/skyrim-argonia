@@ -10,8 +10,10 @@ lookup value or failing named check), and `quest_record export <quest id>` rebui
 Every YAML path maps to one column or child table (`tools/argonia_world/quest_view.json`). Conditions and actions
 are written only in the terms the compiler accepts: [quest-form](../../../docs/design/quest-form.md) "Compiling a
 quest record" lists each with what it becomes, and every other term (`condition_term` holds more, explained in
-`story/design/quests/85-condition-vocabulary.md`) is refused as outside the ceiling. A gate on a person dead is
-`{not: {npcAlive: <npc>}}`, the one `not` a gate may carry.
+`story/design/quests/85-condition-vocabulary.md`) is refused as outside the ceiling. A gate is never negated but in
+two cases: a person dead, `{not: {npcAlive: <npc>}}`, and a counter below a number, `{not: {counterAtLeast: [<counter>,
+<n>]}}`; a flag not set is `{flag: [<flag>, false]}` (a bare `{flag: <flag>}` is the flag set). A door's access is `locked` or `unlocked`, never `open` (a door seen standing open is a shut and an open door swapped by
+`enableRef` and `disableRef`).
 
 **Using or reading a thing** moves a stage through a hook: a row in `story/data/db/thing_hook.jsonl`
 (`quest_id`, `thing_id`, `hook` `activate` or `read`, `sets_flag`), and a successor whose `when` is that `flag`; the
@@ -133,10 +135,14 @@ and the place's build takes each `need` as a promise. Its people are `npc.<line>
 marked `invented` until the place's people source holds them. A person placed at a place in a role its drafted people
 have (its cook, its gang-master) is that place's person, one person: the place's people source gives the row of that
 role `cast: <the placement's ref>` and the record's name (the skill `place-people`). Its use and read triggers are listed under `hooks`
-(`{thing, hook: activate | read, setsFlag}`), the rows `thing_hook` gets when it is imported. A stage that moves when the player arrives somewhere (what they plainly see there is then recorded, the
-block "an objective with no marker until found") has the successor `placeEntered: <new-world place id>`. The paper player plays
-it directly (quest-playtest §2). It is
-imported, compiled and checked when its places are in the story database.
+(`{thing, hook: activate | read, setsFlag}`), the rows `thing_hook` gets when it is imported. Its conditions and
+actions are the compiler's terms like any record's. A stage that moves when the player reaches a place (what they
+plainly see there is then recorded, and the marker moves to it) has the successor `placeEntered: <new-world place id>`,
+the term of the block owed "an objective with no marker until found". `python3 -m tools.questform compile
+<view.yaml>` compiles it as far as it can be before its places are built and prints every term it refuses; what only
+the built places give (a placement's form row, a place's name) waits for them, and a term of a block owed
+(blocks.md) is listed as owed. The paper player plays it directly (quest-playtest §2). It is imported and checked as a
+whole set when its places are in the story database.
 
 ## 3. How the record becomes the game
 

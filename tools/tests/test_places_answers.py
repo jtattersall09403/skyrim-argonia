@@ -255,3 +255,15 @@ def test_his_changes_with_no_note_are_answered_as_unnoted(fx):
     out = edits.apply_save(files, session)
     got = {r["id"]: r for r in out["spaces"]["exterior"]["refs"]}
     assert "fx.torch" in got and abs(got[a_id]["pos"][0] - (ra["pos"][0] + 30.0)) < 1e-6
+
+
+def test_his_clear_of_a_plant_an_answer_to_his_note_already_cleared_is_no_change():
+    """A world tree he moved by hand (a clear and an add), which an agent's answer to his note moved again: the plant
+    the answer cleared replays as no change for that note, and still conflicts for any other."""
+    plant = {"base": "Skyrim.esm:000BEE", "pos": [10.0, 20.0, 30.0]}
+    files = {"spaces": {"exterior": {"refs": []}}, "clear": [dict(plant, by="agent")],
+             "place": {"agent_answers": [{"save": "agent-a", "stroke": 1, "answers": "g3", "rows": ["x"]}]}}
+    op = {"n": 1, "op": "veg.clear", "space": "exterior", "note_group": "g3", "items": [plant]}
+    assert edits._rebased(files, op, edits._answered(files))["items"] == []
+    other = dict(op, note_group="g9")
+    assert edits._rebased(files, other, edits._answered(files)) == other

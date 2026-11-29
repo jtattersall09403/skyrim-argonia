@@ -40,13 +40,14 @@ record or asset content into a place file.
 | 1 | The place's record: what it is, what it promises, its danger | `place-research` |
 | 2 | Read the record as the brief; make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
-| 4 | Adapt to the record: relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
-| 5 | Rooms: carried, added from one other source, inner doors, names; a copied room grown from a kit | `place-rooms`; `place-kit-rooms` |
+| 4 | Adapt to the record: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
+| 5 | Rooms: carried, added from one other source, inner doors, names; a copied room grown from a kit; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 6 | The walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them; the sight test; each quest state built and checkable | `place-story` |
-| 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes | `place-dressing` |
+| 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
+| 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
@@ -64,6 +65,7 @@ Which skill for a common job:
 | A first draft | `place-plan`, then 3 to 11 in order |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
+| A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, hall or chamber no source cell holds as it is | `place-kit-rooms` |

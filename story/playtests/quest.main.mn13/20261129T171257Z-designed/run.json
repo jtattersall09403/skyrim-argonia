@@ -1,0 +1,109 @@
+{
+ "quest": "quest.main.mn13",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn13.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn12/20261129T165046Z-designed/notes.md",
+ "created": "20261129T171257Z",
+ "stages": [
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. From the journal and my notes: I am working with Never-Writes-Twice (met in Helstrom), who says the tower marked on the Kings Marker Stone I handed over is one of the drowned spires off Lilmoth, and the divers of Bell Station will know which. I am now at Bell Station, an islet east of Lilmoth. Why it matters is only partly clear to me: the new quest is called The Kings Gate, and my notes have open threads about the Eye of Argonia, the Unbound draining trees, and a prisoner in Fort Chalkmoth who seems to be fed Hist sap, which Never-Writes-Twice appears to be hiding. 2. Ask Meer-Tasi, steward of Bell Station, which tower the marker stone shows. She or he is here, with a quest marker. 3. I can talk to Meer-Tasi now; Sees-Below also carries the marker and may be another way to learn it. My Fort Chalkmoth errand can wait or be done first. I do not yet see any other choice. 4. I do not know who Meer-Tasi or Sees-Below are beyond name and role (Sees-Below has no role shown), what the Kings Gate is, or what the drowned tower holds. I also still do not know where the Eye of Argonia lies or what it does here. I can find out by talking to the two people and reading my journal.",
+  "look",
+  "talk Meer-Tasi",
+  "say 3",
+  "say 1",
+  "answer 1. I am following up with Never-Writes-Twice about the tower on the Kings Marker Stone. Meer-Tasi, steward of Bell Station for the Lilmoth merchant council, identified it as Teku-Sul Spire, west of the station on the sea floor. Past its east halls is a great gate with three empty sockets that nobody has forced, and divers say a priest ghost stands before it. 2. Dive to Teku-Sul and find the great gate deep inside (markers: Door to Teku-Sul East Halls, Door to Teku-Sul Halls, Ghost of Sul-Xeeth). 3. I need to breathe on the long dive: a Hist blessing, a waterbreathing spell or potion (Meer-Tasi sells potions), an enchantment, or natural water breathing. She will not send a diver with me. Inside there is air, and drowned priests attendants in the east halls attack on sight, so I may have to fight or avoid them. I could also talk to Sees-Below first. 4. I do not know who Sul-Xeeth or the drowned priests are, what fits the three sockets (I carry a keystone, Eye Setting and bronze disc, but nothing shown says they fit), or what lies past the gate. Sees-Below, the ghost and anything readable in the tower may explain.",
+  "talk Sees-Below",
+  "say 1",
+  "journal",
+  "talk Meer-Tasi",
+  "say 2",
+  "say 1",
+  "look",
+  "take potion of waterbreathing",
+  "journal",
+  "go Teku-Sul",
+  "answer 1. I am looking into the Kings Gate for Never-Writes-Twice. Before the gate in Teku-Sul Spire, the ghost of Sul-Xeeth, a priest of the last king, told me that when the king fell his priests sealed the lowest halls, the way to the Root (where the roots of every Hist meet under the sea and the Eye sits). Three seal-stones open the gate, all three or nothing: one went with a masked thief who died in Blackrose Prison and is in the warden vault, one is in the flooded vaults of Gemin, one in the deepest hall of Vorannuhl. This answers where the Eye of Argonia lies. 2. Go to Never-Writes-Twice in Nesh-Deekas House in Helstrom and tell what the ghost said. 3. Travel to Helstrom now. I could first look around the spire, talk to the ghost again or go through the east or other halls doors, with drowned attendants present. Later I have three stones to recover, in an order I have not been told. 4. I do not know what Blackrose, Gemin or Vorannuhl are like or how to get in, who the masked thief was, why the Eye is wanted, or whether my Keystone relates to these seals. Never-Writes-Twice, the ghost, or the places themselves may explain.",
+  "talk Ghost of Sul-Xeeth",
+  "say 1",
+  "go Never-Writes-Twice",
+  "talk Never-Writes-Twice",
+  "say 2",
+  "say 1",
+  "answer 1. I serve the Archwarden order (Toh-Reel-Ka) under Never-Writes-Twice, and she just made me a Reel-Ka, its third-rank Warrior (the game also says I am now 2 of Toh-Reel-Ka; I am unsure how that number fits). The Eye of Argonia, a jewel of Hist amber, sits at the Root under the sea where all Hist roots meet; used there it can heal every tree. The Unbound, led by Cuts-the-Old-Knot, drain sap for a draught to kill the Root guardian and want the Eye. The order says it means to heal the trees and stop them. The Kings Gate quest is complete. 2. Take the three seal-stones from Blackrose Prison, Gemin and Vorannuhl before the Unbound do, and bring them to her before anyone goes near the gate. 3. Any order; Blackrose is least dangerous and Vorannuhl worst. My own Fort Chalkmoth matter is also open. Later I could choose whether to hand the stones to her as ordered, given that the ghost says the kings sealed the Eye so no one hand would hold it, and that she seems to be hiding the sap-fed prisoner. 4. I do not know who is behind the Chalkmoth cellar door or why they get sap, what the Root guardian is, how to get into the three sites, or what the order really intends with the Eye. The sites, Gaoler Tsleel-Vaku, and further talk with Never-Writes-Twice may tell me.",
+  "answer Notes: The Cellar Door and The Kings Gate are done. THIS QUEST: Meer-Tasi (steward, Bell Station, sells waterbreathing potions; I saw no item or gold change after opening her trade) named the tower Teku-Sul Spire. Sees-Below is the head diver, who has touched the gate. The ghost of Sul-Xeeth, a priest of the last king, said the gate to the Root needs all three seal-stones. The Eye of Argonia is a Hist amber jewel at the Root where all Hist roots meet; a hand on it there can send strength down every root, and the kings sealed it so no one hand would hold it. Never-Writes-Twice says used in place it heals every tree; the Unbound under Cuts-the-Old-Knot drain sap to make a draught to kill the Root guardian and want the Eye. She made me Reel-Ka (third rank, game shows 2 of Toh-Reel-Ka), gave Reel-Ka Cuirass and Helm, 300 gold, free bed in Archwarden forts. ORDERS: get all three stones before the Unbound, bring them to her before anyone goes near the gate. All marked, any order: Blackrose Prison warden vault (least dangerous; a masked thief took it there), flooded vaults of Gemin, deepest hall of Vorannuhl (worst). OPEN FROM EARLIER: Fort Chalkmoth cellar prisoner behind a key-locked door, apparently fed Hist sap in jars tied with the Jal-Veesa tree-minder knot; Gaoler Tsleel-Vaku says Never-Writes-Twice keeps the key; she called the fort ordinary, so she may be hiding it. Speech 50 failed, Illusion and lockpick untried; I did not kill the three Sarpa raiders for captain Sakeeus-Wan. I did not ask her about this. Teku-Sul has drowned attendants, east halls and other halls doors, unexplored. I CARRY: 2 lockpicks, 3 paralysis poison, Rapier, Naga-Cuauololli, Unbound note, Voh-Vastei armour, Eye Setting, keystone, Grave Stake, bronze disc, parchment map, Keep-Key (I have not tried it on the cellar door and do not know what it opens), Reel-Ka Cuirass and Helm; 1350 gold by my count (1050 plus 300)."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1392529,
+ "minutes": 1.1,
+ "turns": 26,
+ "tokens": {
+  "input_tokens": 50,
+  "output_tokens": 6105,
+  "cache_read_input_tokens": 226709,
+  "cache_creation_input_tokens": 13858
+ }
+}

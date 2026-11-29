@@ -298,6 +298,11 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
             shutil.rmtree(old, ignore_errors=True)
         elif time.time() - old.lstat().st_mtime > 3600:  # left by a build that died: no live build takes an hour
             shutil.rmtree(old, ignore_errors=True) if old.is_dir() and not old.is_symlink() else old.unlink(missing_ok=True)
+    try:   # the place's map follows its draft bundle (tools/places/placemap.py, keyed): a change the map shows redraws it
+        from tools.places import placemap
+        placemap.ensure(place_id, bundles, bundles.parent / "maps")
+    except Exception as e:  # noqa: BLE001 - the studio asks for the map again and says why it has none
+        print(f"place map {place_id}: {e!r}", file=sys.stderr)
     return {"bundle_id": f"draft.{place_id}", "key": k, "rebuilt": True, "refs": counts, "missing_bases": missing}
 
 

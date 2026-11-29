@@ -352,10 +352,7 @@ stages:
 - id: 10
   place: outpost-m11-m63
   journal: text.journal.mn02.10
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work
-    for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir. Crocodiles lie
-    under the weir; he said I can kill them, shoot them from the log walk on top of the weir, or keep out of their
-    sight, and if they see me they will come for me. First I need to pick the moss."
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard, a grey moss hanging on the woven weir at Reed-Sill Weir. Crocodiles lie under the weir; they will come for me if they see me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -393,7 +390,7 @@ stages:
       - objective
       - marker:thing.mn02.sithis-beard
       - name:thing.mn02.sithis-beard
-    - know: the crocodiles and the three ways past them
+    - know: the crocodiles in the way
       by:
       - journal
       - look:npc.mn02.crocodile-1

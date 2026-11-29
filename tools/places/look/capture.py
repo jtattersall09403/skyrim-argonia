@@ -82,6 +82,16 @@ def point_in_piece(p: dict, pt, pad: float = 0.0) -> bool:
     return bool(np.all(loc >= lo) and np.all(loc <= hi))
 
 
+ROOM_SHELL = 600.0   # inside a room, a building or static wider than this in plan is the room's shell, never a blocker
+
+
+def _plan(p: dict) -> float:
+    """A piece's larger plan extent in the world (its box, scaled)."""
+    m = np.asarray(p["m"], float)
+    s = float(np.linalg.norm(m[:3, 0])) or 1.0
+    return max(p["hi"][0] - p["lo"][0], p["hi"][1] - p["lo"][1]) * s
+
+
 def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = False,
                   crowns_cut: float | None = None) -> str | None:
     """Why the camera stands where it cannot see: under the ground, or inside a piece's box (a tree's: its crown,
@@ -95,6 +105,8 @@ def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = 
             continue
         if not point_in_piece(p, pos, 4.0):
             continue
+        if room and p.get("kind") in ("building", "static") and _plan(p) > ROOM_SHELL:   # the room's own shell or
+            continue                                                             # a cave mound round it: the room itself
         if p.get("kind") == "building" and not enclosed(p, pos):   # under a porch or an eave: its box, not its walls
             continue
         if p.get("kind") == "rock" and not in_rock(p, pos):   # over a mound or beside a boulder: its box, not its stone
@@ -236,8 +248,9 @@ def _size(p: dict) -> float:
 
 def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict | None, names: dict,
           inside: str | None = None, ground_needed: bool = True, part: bool = False, near: dict | None = None,
-          on_subject: str | None = None) -> dict:
-    """The capture's score. names: ref id -> {edid, kind} for the occluder list. part: the view frames a part of its
+          on_subject: str | None = None, backdrop: set | None = None) -> dict:
+    """The capture's score. backdrop: ids drawn behind everything as the room itself (a room's shell, a cave mound
+    round it), never counted as covering the lens. names: ref id -> {edid, kind} for the occluder list. part: the view frames a part of its
     subject (a tall thing's base), so what is seen is measured against the subject inside the frame. near: ref id ->
     its distance from the camera, for the pieces that cover the frame. on_subject: why the camera stands on or in its
     subject."""
@@ -272,6 +285,8 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
         total = wide.get("in_frame") if part else wide.get("total")
         total, in_frame = total or 0.0, wide.get("in_frame", 0)
     seen = min(1.0, subj / total) if total else 0.0
+    for b in backdrop or ():
+        by.pop(b, None)
     occ = sorted(by.items(), key=lambda kv: -kv[1])[:3]
     res = {
         "subject_seen": round(seen, 3),

@@ -1,0 +1,98 @@
+{
+ "quest": "quest.main.mn15",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn15.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn14/20261129T171423Z-designed/notes.md",
+ "created": "20261129T172539Z",
+ "stages": [
+  10,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn14.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 2,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am gathering the Seal-Stones of the Kings for Never-Writes-Twice, who wants all three brought to her at Nesh-Deekas House in Helstrom before anyone goes near the gate; I should get them before the Unbound do. I already have the first (Blackrose). The second lies in the flooded lowest hall of the Vaults of Gemin, where the dead walk, a wraith guards the last hall and Unbound may be searching. 2. Go down into the drowned lowest hall of Gemin, take the Seal-Stone of Gemin and read the Tablet of the Kings beside it (both marked). 3. I see an Unbound Rearguard, Restless Dead and a Warden of the Vaults here. The journal says dead, wraith and Unbound attack on sight, so fighting is one way; travelling straight to the marker may be possible. I do not yet know whether there is a way to sneak past, or whether the Warden of the Vaults is hostile or can be talked to. Order of reading the tablet and taking the stone is open. 4. I do not know what the Tablet of the Kings says, who the Warden of the Vaults is or what the wraith is. I do not fully know what the stones do at the gate or what the Root is. Looking around, reading the tablet and asking Never-Writes-Twice should tell me.",
+  "look",
+  "talk Warden of the Vaults",
+  "go marker 1",
+  "read Tablet of the Kings",
+  "take Seal-Stone of Gemin",
+  "answer 1. I work for Never-Writes-Twice, collecting the Seal-Stones of the Kings before the Unbound do. I now have two (Blackrose and Gemin). The Tablet of the Kings says the last king's servants set a stone apart so the gate stays shut; under Teku-Sul all Hist roots meet and the Eye binds them: touching it where it sits strengthens every tree, lifting it cuts every tree off for good and the weak die alone. 2. Get the third stone from the deepest hall of Vorannuhl, then bring all three to Never-Writes-Twice at Nesh-Deekas House in Helstrom, before anyone goes near the gate. 3. Go to Vorannuhl, marked on the map (said to be the worst). First or along the way I can take up open threads: read the note Vanin left in Gideon, his optional riddle errand, the Fort Chalkmoth prisoner and asking Never-Writes-Twice about the key, and unexplored Teku-Sul halls. A later choice seems to be what to do with the Eye: use it in place or lift it; the Unbound want it. 4. I do not fully understand what the gate is, who sealed it against what, what the Root and its guard are, or why the tablet calls this stone set apart from its brothers. I do not know what the Keep-Key opens. I can ask Never-Writes-Twice, read Vanin's note and explore.",
+  "answer The Vault's Stone is complete: I took the Seal-Stone of Gemin, so I hold two of three (Blackrose and Gemin). I read the Tablet of the Kings first; I fought nobody and picked nothing. The Unbound Rearguard, Restless Dead and Warden of the Vaults were listed there, no attack was shown, I saw no wraith by name, and the Warden had nothing to say. Tablet: servants of the last king set this stone apart so the gate stays shut; under Teku-Sul all Hist roots meet and the Eye binds them. A hand on it where it sits sends strength to every tree; lifting it cuts every tree off from every other for good, and the weak die alone. Next: the third stone in the deepest hall of Vorannuhl (said to be the worst), then bring all three to Never-Writes-Twice at Nesh-Deekas House in Helstrom before anyone goes near the gate. Gold: I expect about 350 (1350 after the Blackrose toll, less 1000 for the key; not rechecked). Carry, from before plus this: both Seal-Stones, Warden Vault Key, 2 lockpicks, 3 paralysis poison, Rapier, Naga-Cuauololli, Unbound note, Voh-Vastei armour, Eye Setting, keystone, Grave Stake, bronze disc, parchment map, Keep-Key (use unknown), Reel-Ka Cuirass and Helm. Friendly: Blackguards heirs. Open: Collector Ennodius Vanin in the hall offers an optional riddle errand for a reward made for whatever guards the Root (not accepted, I saw no topic for it), wears a Kothringi silver ring that helps locks and pockets (not for sale), and says he left me a note in Gideon. Fort Chalkmoth cellar prisoner is behind a locked door, apparently fed Hist sap in jars with the Jal-Veesa knot; Gaoler Tsleel-Vaku says Never-Writes-Twice keeps the key, though she called the fort ordinary; I have not asked her. Teku-Sul has unexplored halls. She says the Eye used in place heals every tree, which matches the tablet; the Unbound want it."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0628379,
+ "minutes": 0.5,
+ "turns": 9,
+ "tokens": {
+  "input_tokens": 18,
+  "output_tokens": 3154,
+  "cache_read_input_tokens": 49099,
+  "cache_creation_input_tokens": 6588
+ }
+}

@@ -82,14 +82,15 @@ def stand(target, away, want: float, floor, blocked, scales=(1.0, 0.8, 1.25, 0.6
 
 
 def blocker(pieces: list[dict], ground) -> callable:
-    """blocked(eye): why a camera there cannot see (capture.camera_inside), over the pieces near it."""
+    """blocked(eye): why a camera there cannot see (capture.camera_inside), over the pieces near it; with no ground
+    the pieces are a room's, and the room's own shell never blocks."""
     boxes = [(p, *geom.aabb(p)) for p in pieces if p.get("model")]
 
     def blocked(eye, crowns_cut=None):
         near = [p for p, lo, hi in boxes if lo[0] - 8 <= eye[0] <= hi[0] + 8 and lo[1] - 8 <= eye[1] <= hi[1] + 8
                 and lo[2] - 8 <= eye[2] <= hi[2] + 8]
         g = ground.height(eye[0], eye[1]) if ground is not None else None
-        return capture.camera_inside(eye, near, g, crowns_cut=crowns_cut)
+        return capture.camera_inside(eye, near, g, room=ground is None, crowns_cut=crowns_cut)
     return blocked
 
 

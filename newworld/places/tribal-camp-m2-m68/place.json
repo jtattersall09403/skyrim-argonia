@@ -124,6 +124,14 @@
    {
     "check": "overlap",
     "ids": [
+     "tribal-camp-m2-m68.GBGGKGMNQMM14MCMRK41WN1KBY",
+     "tribal-camp-m2-m68.LOOK004PLACE"
+    ],
+    "why": "The ruin top's west corner column stands in its corner piece's socket, as the column of each of the other three corners stands in its own (the same kit pieces at the same offsets from the platform's middle); seen from the west at eye level after the column was raised onto the piece (151115168-0001), it reads as the other corners do."
+   },
+   {
+    "check": "overlap",
+    "ids": [
      "tribal-camp-m2-m68.3FRCMMZ748NN1B7AGZ3GW8F3JG",
      "tribal-camp-m2-m68.FDBBBWQBFAWT4Y8Y6MJ15F7MR3"
     ],
@@ -280,6 +288,9 @@
   "agent-20261121T165244",
   "agent-20261121T214342",
   "agent-20261123T000044",
-  "agent-20261124T202800"
+  "agent-20261124T202800",
+  "agent-20261129T131938",
+  "agent-20261129T142909",
+  "agent-20261129T151115"
  ]
 }

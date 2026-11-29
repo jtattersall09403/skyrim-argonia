@@ -9,8 +9,8 @@ You decide what each thing is and why, from the tools' measurements. Everything 
 `newworld/sources/stock/places/<place_id>.json`. Who each person is comes from the skill `place-people`
 (`newworld/sources/people/<place_id>.json`); you read it and never rewrite it here.
 The contract (file shapes, tables, what the build and its check do) is `docs/design/place-studio.md`, section Stock.
-Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) stays as
-the source has it; everything significant is authored here. Never write mod record content into a source: ids, counts
+Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) is placed
+by hand in the scene for each household (`place-dressing`, Furnishing a room); everything significant is authored here. Never write mod record content into a source: ids, counts
 and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
 
 ## Inputs

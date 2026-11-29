@@ -16,6 +16,14 @@ of it (the quests' rooms, things and persons at the place). In the database (`db
 `place_give`, `place_source` (rank 0 the allocated source, 1 to 3 the next most similar), `source_place`. Skyrim's
 town rules: `docs/research/skyrim/town-life.md`.
 
+Judge the site before anything is chosen or drafted: `python -m tools.places site <place_id> [--radius <units>]`
+reads the built world in game units (70 to the metre) and fails a cell in the province's margin band (no walking mesh
+is built there), a dry cell with no world navmesh, another place nearer than both footprints and a gap, an inland
+footprint under the sea, ground steeper than the walks allow, and a hostile creature in the footprint; it says the
+nearest places and road, the water bodies, the relief, the plants on the footprint and the wild round it. A fault is
+mended in the record (`place-research`: the place moves to the nearest site that passes, `--at x,y` to try one), never
+in the draft. Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
+
 ## 2. Make the promise list
 
 Before any source is looked at, list everything the place is promised to be: `newworld/places/<place_id>/promises.jsonl`
@@ -70,6 +78,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    The first `draft wholesale` of a new place seeds `draft.replace` from the easy-swap table
    (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers, doors and the Talos shrine swapped for held native
    pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
+   Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
 7. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
    fresh from the new source: `source_id` set to the mark's, the mark removed, then this skill and `place-site` from
    the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.

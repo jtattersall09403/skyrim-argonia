@@ -16,7 +16,7 @@ from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview")
-HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "steps", "place", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -161,6 +161,9 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
+        if vw and verb == "swap":   # the after view looks at the piece that now stands where the old one did
+            moved = {s["old"]: s["new"] for s in res.get("swaps") or []}
+            vw = [moved.get(w, w) for w in vw]
         if vw:
             after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
             p = _out(place, f"{verb}-before-after")
@@ -219,9 +222,9 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     pos, o = _opts(args, {"from": True, "eye": False, "high": False, "top": False, "plain": False, "size": True,
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
-                          "once": False, "grid": False, "distance": True, "stand": True})
+                          "once": False, "grid": False, "distance": True, "stand": True, "own-light": False})
     d.helpers = bool(o.get("helpers"))
-    d.fill = bool(o.get("lit"))
+    d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
     faults = {x["id"] for x in sc.faults()}
     plain = bool(o.get("plain"))
@@ -506,7 +509,8 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
             if np.all(pos[:2] >= lo[:2]) and np.all(pos[:2] <= hi[:2]) and lo[2] <= pos[2] <= hi[2] + capture.ON_SUBJECT * geom.EYE:
                 on = "the camera stands on or inside its own subject"
     s = capture.score(scored, r["table"], r["id0"], subj, r.get("wide"), sc._names, ins,
-                      ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on)
+                      ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on,
+                      backdrop=room_shells(sc) if inside else None)
     return s, ids
 
 
@@ -524,6 +528,21 @@ def lens_distance(p: dict, pos) -> float:
                  (np.array([lo[0], lo[1], zc]), hi)]
     scale = float(np.linalg.norm(m[:3, 0])) or 1.0
     return min(float(np.linalg.norm(np.maximum(0, np.maximum(a - loc, loc - b)))) for a, b in boxes) * scale
+
+
+def room_shells(sc) -> set:
+    """The ids of a room's own shell: buildings and statics wider than capture.ROOM_SHELL (the walls, a cave mound)."""
+    if not hasattr(sc, "_shells"):
+        sc._shells = {p["id"] for p in sc.pieces if p.get("model") and p.get("kind") in ("building", "static")
+                      and capture._plan(p) > capture.ROOM_SHELL}
+    return sc._shells
+
+
+def lit_fill(inside: bool, o: dict) -> bool:
+    """Whether a view adds the neutral fill light: always with --lit; inside a room by default, so a room's layout
+    and furnishing are judged in a readable picture (the game lights the room otherwise; light is never judged
+    here), unless --own-light asks for the room's own lighting."""
+    return bool(o.get("lit")) or (inside and not o.get("own-light"))
 
 
 def _blocker(sc, inside):
@@ -684,6 +703,66 @@ def _ceiling(sc, o, over: float = 0.0) -> list | None:
     return [0.0, 0.0, -1.0, top]
 
 
+def covers_room(sc, p, cut: float) -> bool:
+    """Whether a shell piece of a room has surface over the room's furnishing, higher than the furnishing and under
+    the plan cut (a cave dome lower than the cut): it is left out of the plan view, which then shows the furnishing."""
+    from tools.places import interiors, shape
+    things = interiors.furnishing(sc.pieces)
+    if not things:
+        return False
+    tops: dict = {}
+    for t in things:
+        c = (int(np.floor(t["m"][0][3] / 48.0)), int(np.floor(t["m"][1][3] / 48.0)))
+        tops[c] = max(tops.get(c, -1e9), float(t["m"][2][3]))
+    P = shape.posed(p).P
+    for (a, b), z in zip(np.floor(P[:, :2] / 48.0).astype(int), P[:, 2]):
+        t = tops.get((int(a), int(b)))
+        if t is not None and t + 40 < z < cut:
+            return True
+    return False
+
+
+def furnished_box(sc, box, pad: float = 300.0) -> tuple:
+    """A room's plan box narrowed to where its furnishing stands (pad round it): one room of a shared cell carries the
+    whole cell's floor and the cave round it, and a frame on that shows the room as a speck."""
+    from tools.places import interiors
+    xy = np.array([[p["m"][0][3], p["m"][1][3]] for p in interiors.furnishing(sc.pieces)] or [[0.0, 0.0]])
+    if len(xy) < 3:
+        return box
+    x1, y1, x2, y2 = box
+    n = (max(x1, float(xy[:, 0].min()) - pad), max(y1, float(xy[:, 1].min()) - pad),
+         min(x2, float(xy[:, 0].max()) + pad), min(y2, float(xy[:, 1].max()) + pad))
+    return n if n[0] < n[2] and n[1] < n[3] else box
+
+
+def low_ceiling(sc, margin: float = 10.0) -> float:
+    """How high over the floor a room's plan view is cut: the room's ceiling height (room.CEILING), or lower where the
+    room's shell (a building or static wider than capture.ROOM_SHELL, a cave mound) comes down over its furnishing,
+    so a low cave roof never hides the room from above. Never under a person's height."""
+    from tools.places import interiors
+    from tools.places.look import capture
+    f = sc.ground.floor
+    shells = [p for p in sc.pieces if p.get("model") and p.get("kind") in ("building", "static")
+              and capture._plan(p) > capture.ROOM_SHELL]
+    things = interiors.furnishing(sc.pieces)
+    if not shells or not things:
+        return room.CEILING
+    from tools.places import shape
+    xy = np.array([[p["m"][0][3], p["m"][1][3]] for p in things])
+    low = room.CEILING
+    for p in shells:
+        P = shape.posed(p).P
+        P = P[P[:, 2] > f + geom.PERSON]
+        if not len(P):
+            continue
+        cells = {(int(a), int(b)) for a, b in np.floor(xy / 48.0)}   # the 48-unit squares the things stand in
+        k = np.floor(P[:, :2] / 48.0).astype(int)
+        over = P[np.fromiter(((int(a), int(b)) in cells for a, b in k), bool, len(k)), 2]
+        if len(over):
+            low = min(low, float(over.min()) - f - margin)
+    return max(low, geom.PERSON)
+
+
 def room_cam(sc, th, side, height, w, h, o) -> dict:
     """A framed look at a thing inside a room: from the eye, the camera stands on the room's floor no further than the
     floor goes (a wall behind it is never in the way); from above, the ceiling is cut away."""
@@ -712,11 +791,13 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
         C = sc.ground.centres()
         x1, y1 = max(x1, float(C[:, 0].min()) - 300), max(y1, float(C[:, 1].min()) - 300)
         x2, y2 = min(x2, float(C[:, 0].max()) + 300), min(y2, float(C[:, 1].max()) + 300)
+    x1, y1, x2, y2 = furnished_box(sc, (x1, y1, x2, y2))
     f = sc.ground.floor
     lo, hi = [x1, y1, f], [x2, y2, f + 200]
     top = geom.frame(lo, hi, "s", "top", w, h, fill=0.95)
-    clip = _ceiling(sc, o)
-    top |= {"clip": [clip], "ceiling": clip[3] - f, "box": [lo, hi], "space": sc.space}
+    clip = _ceiling(sc, o) if "ceiling" in o else [0.0, 0.0, -1.0, f + low_ceiling(sc)]
+    top |= {"clip": [clip], "ceiling": clip[3] - f, "box": [lo, hi], "space": sc.space, "nofog": True,
+            "hide": sorted({sc.by_id[i]["base"] for i in room_shells(sc) if covers_room(sc, sc.by_id[i], clip[3])})}
     door = None
     try:
         door = sc.resolve("door")["pieces"][0]
@@ -1039,13 +1120,14 @@ def hand(sc, verb, args, sess) -> list[dict]:
     """One stroke's ops, in the space the scene is of."""
     ops = _hand(sc, verb, args, sess)
     for op in ops:
-        op["space"] = sc.space
+        if verb != "op" or not op.get("space"):   # a raw op keeps the space it names (a room's row from his session)
+            op["space"] = sc.space
     return ops
 
 
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
-                          "kind": True, "depth": True, "force": False, "scale": True, "within": True})
+                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1099,6 +1181,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         if ops:
             ops[0]["_dz"] = round(dz, 1)
         return ops
+    if verb == "swap":
+        return _swap(sc, rows, pos, o, sess)
     if verb == "delete":
         return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": copy.deepcopy(r)} for r in rows]
     if verb == "duplicate":   # each copy its own seat where it stands and its own reason
@@ -1113,6 +1197,54 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             ops[0]["_seats"] = [nr["seat"] for nr in new][:8]
         return ops
     raise ValueError(verb)
+
+
+def _swap(sc, rows, pos, o, sess) -> list[dict]:
+    """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
+    like-for-like swap pass, place-adapt): one ref.remove and one ref.add per piece, the new row keeping the old one's
+    pose, scale, seat, ownership, flags and door, at a height that puts the new mesh's underside where the old one's
+    was (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
+    gives each swap's footprint before and after, what the new mesh cuts into, and the place files that name the old
+    id (a bed a person sleeps in, a quest spot) so they are re-pointed."""
+    why = str(o.get("why") or "").strip()
+    if len(pos) < 2 or not why:
+        raise ValueError('swap <piece> <base> [--same] --why "<why the new piece fits this place>"')
+    new_base = pos[1]
+    if o.get("same"):
+        b0 = {r["base"] for r in rows}
+        rows = [r for r in (sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values())
+                if r.get("base") in b0 and not r.get("removed")]
+    elif len(rows) != 1:
+        raise ValueError(f"{pos[0]} has {len(rows)} pieces: swap one piece (its id), or every piece of its base with --same")
+    if sc.piece({"id": "_", "base": new_base, "pos": [0, 0, 0]}).get("missing"):
+        raise ValueError(f"{new_base} is not in the catalogue (`python -m tools.places swap <place> candidates <piece>`)")
+    ops, report = [], []
+    for r in rows:
+        n = next_n(sc, sess, "SWAP")
+        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
+        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        dz, fp = hands.reseat_dz(sc, r, nr)
+        nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
+        if (nr.get("seat") or {}).get("mode", "free") != "free":
+            nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
+        ops.append({"op": "ref.remove", "space": sc.space, "id": r["id"], "call": "fault", "before": copy.deepcopy(r)})
+        ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": nr})
+        from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
+        lit = light_row(nr, f"{nr['id']}L", sc.space == "exterior")
+        kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
+            (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
+        if lit and not kept:
+            ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": lit})
+        from tools.places import swap as swap_tool
+        mo = swap_tool.markers((sc.piece(r) or {}).get("model")) if r.get("kind") == "furniture" else None
+        mn = swap_tool.markers((sc.piece(nr) or {}).get("model")) if r.get("kind") == "furniture" else None
+        report.append({"old": r["id"], "new": nr["id"], "dz": round(dz, 1), **fp,
+                       **({"markers_before": mo, "markers_after": mn, "keeps_use": swap_tool.keeps_markers(mo, mn)}
+                          if r.get("kind") == "furniture" else {}),
+                       "bleeds_into": hands.cuts_into(sc, r, nr), "named_by": hands.named_by(sc, r["id"])})
+    if ops:
+        ops[0]["_swaps"] = report[:12]
+    return ops
 
 
 def next_n(sc, sess, suffix: str) -> int:
@@ -1221,7 +1353,8 @@ def land_ops(files: dict, ground, pos, o) -> list[dict]:
 
 def _raw_ops(pos) -> list[dict]:
     """`op <file.json>`: one stroke of the studio's own ops (a list, or one op), as the owner's studio writes them
-    (people's spots, paths, quest spots, rows of any kind); `edits.apply` checks them at commit."""
+    (people's spots, paths, quest spots, rows of any kind), each in the space it names, else the scene's; `edits.apply`
+    checks them at commit."""
     import json
     got = json.loads(Path(pos[0]).read_text())
     ops = got if isinstance(got, list) else [got]
@@ -1229,7 +1362,6 @@ def _raw_ops(pos) -> list[dict]:
         if "op" not in op:
             raise ValueError(f"an op needs its kind: {op}")
         op.setdefault("call", "fault")
-        op.setdefault("space", "exterior")
     return ops
 
 

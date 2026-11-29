@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""The tick's evidence: every job of the last hours with its result, how long it ran, how long it waited for a heavy
+slot, and what the kernel killed. A lane that committed lately may still be losing most of its time here.
+
+    python3 tooling/tick_jobs.py [hours]      (default 3)
+
+Read it for: the same step failing again and again (a family with several non-zero results); a job with no result
+that is not alive (killed: see the kernel lines); long waits against short runs (the queue is too tight) or kills
+(it is too loose, or a step needs too much memory); one step run many times where one batch would do.
+"""
+import collections
+import glob
+import os
+import re
+import subprocess
+import sys
+import time
+
+JOBS = os.path.expanduser("~/.argonia/jobs")
+hours = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
+now = time.time()
+rows = {}
+for cmdf in glob.glob(f"{JOBS}/*.cmd"):
+    n = os.path.basename(cmdf)[:-4]
+    start = os.path.getmtime(cmdf)
+    if now - start > hours * 3600:
+        continue
+    rcf, logf, pidf = (f"{JOBS}/{n}.{x}" for x in ("rc", "log", "pid"))
+    rc = open(rcf).read().strip() if os.path.exists(rcf) else None
+    pid = open(pidf).read().strip() if os.path.exists(pidf) else ""
+    alive = bool(pid) and os.path.exists(f"/proc/{pid}")
+    end = os.path.getmtime(rcf) if rc is not None else (now if alive else os.path.getmtime(logf) if os.path.exists(logf) else start)
+    text = open(logf, errors="ignore").read() if os.path.exists(logf) else ""
+    wait = sum(int(x) for x in re.findall(r"heavy: (?:slot \d+|the one big-memory slot) after (\d+)s", text))
+    cmd = open(cmdf, "rb").read().replace(b"\0", b" ").decode(errors="ignore")
+    rows[n] = (start, rc if rc is not None else ("run" if alive else "KILLED?"), int(end - start), wait, cmd[:64])
+print(f"{'job':24}{'result':>8}{'secs':>7}{'wait':>6}  command")
+for n, (st, rc, secs, wait, cmd) in sorted(rows.items(), key=lambda kv: kv[1][0]):
+    print(f"{n[:24]:24}{rc:>8}{secs:>7}{wait:>6}  {cmd}")
+bad = collections.Counter(re.sub(r"[-_]?\d+[a-z]?$", "", n) for n, r in rows.items() if r[1] not in ("0", "run"))
+print("\nnot green, by family:", dict(bad) or "none")
+print(f"waiting for a slot: {sum(r[3] for r in rows.values())} s; running: {sum(r[2] for r in rows.values())} s")
+try:
+    k = subprocess.run("sudo -n dmesg -T | grep -i 'Killed process' | tail -5", shell=True, capture_output=True, text=True).stdout
+    print("\nkilled by the kernel for memory (latest):\n" + (k.strip() or "none"))
+except Exception:
+    pass
+m = open("/proc/meminfo").read()
+g = lambda k: int(re.search(rf"{k}:\s+(\d+)", m).group(1)) // 1024
+print(f"\nmemory available {g('MemAvailable')} MB, swap free {g('SwapFree')} of {g('SwapTotal')} MB, load {os.getloadavg()[0]:.1f}")

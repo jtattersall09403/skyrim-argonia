@@ -228,6 +228,8 @@ def manifest(place_id: str, out: Path, places: Path, web: Path, asset, saves: li
         add(u, 0, "api")
     for u in ("stock", "needs", "quests", "nav", "notes", "saves"):
         add(f"/api/place/{place_id}/{u}", 0, "api")
+    if (out / "maps" / f"{place_id}.json").exists():   # its map (tools/places/placemap.py), when it has one
+        add(f"/api/place/{place_id}/map", 0, "api")
     for sid in saves:
         add(f"/api/place/{place_id}/saves/{enc(sid)}", 0, "api")
     for bid in B.ids():

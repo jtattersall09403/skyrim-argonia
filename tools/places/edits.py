@@ -764,6 +764,8 @@ def _rebased(files, op, answered: dict):
     answer, made over his edit, stands and his op is kept as no change. Any other op is as given."""
     if op["op"] == "unit.move":
         return _rebased_unit(files, op, answered)
+    if op["op"] == "veg.clear":
+        return _rebased_clear(files, op)
     if op["op"] in ROW_EDITS:
         return _rebased_row(files, op, answered)
     rid = op.get("id")
@@ -787,6 +789,17 @@ def _rebased(files, op, answered: dict):
 
 
 ROW_EDITS = ("person.edit", "quest.edit", "walk.edit", "path.edit")
+
+
+def _rebased_clear(files, op):
+    """His clearing of a world plant that an agent's answer to the same note has already cleared (a tree he moved by
+    hand, which the answer moved again): that plant is left out, as no change; the others are cleared as given."""
+    notes = {a.get("answers") for a in (files.get("place") or {}).get("agent_answers") or []}
+    if _note_of(op) not in notes:
+        return op
+    have = {_veg_key(c) for c in files.get("clear") or []}
+    items = [it for it in op["items"] if _veg_key(it) not in have]
+    return op if len(items) == len(op["items"]) else dict(op, items=items)
 
 
 def _rebased_row(files, op, answered: dict, note=None):

@@ -912,6 +912,7 @@ try { studio = new Studio(); } catch (e) { if (!e?.noWebGL) throw e; noGraphics(
 if (studio) {
   window.studio = studio; window.THREE = THREE;
   if (AGENT) import('./agent.js').then((m) => m.install(studio));
+  else import('./placemap.js').then((m) => m.install(studio));   // the place map, its minimap, Services and Ways in
   const boot = () => studio.start().catch((e) => { console.error(e); studio.loadFailed(e.message, boot); });
   boot();
 }

@@ -1,6 +1,6 @@
 ---
 name: place-rooms
-description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, inner and back doors, cuts and strips, locks and the name each room's door shows. Use when the baseline's rooms are carried, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
+description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
 ---
 
 # Rooms
@@ -48,10 +48,36 @@ A ruin, a hall or a chamber that no source cell holds as it is: a copied cell of
 - A door's own lock is its row's `lock` ({level, key, flags}) and a room's own owner its space's `owner`: either one
   set by hand stands over the rule. A container's key keeper is a stock row (`place-stock`).
 
+## Each household its own room
+
+A carried room is the source's, made for the source's people; ours live there now. No two rooms of a place, and
+no room and the source's own, are left near copies: `python -m tools.places interiors <place> alike [--with
+<place> ...]` names every pair that holds nearly the same things on nearly the same spots: half or more of their
+furnishing by base (0.5) and three tenths or more of the furniture on the same spots from the way in (0.3). Each
+named pair is redone until it passes. Skyrim reuses one floor plan for up to about three buildings of a town and never their
+furnishing (Windhelm's Argonian Assemblage, warehouse and Shatter-Shield office: one shell, at most a tenth of the
+furniture on the same spots).
+
+1. **The plan.** Where more than three buildings of a place share one source interior, give the others a different
+   carried room from what we hold (`place-plan`'s candidates and `look --source <source> at` to see them): one that
+   fits the building outside, its footprint and door side judged from the real meshes of both (`look at <building>`,
+   `section`, `in <room> overview`), and copied by `draft add` with its door pair (above). Choose before furnishing.
+2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
+   (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
+   which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
+   holds her stock nearest the door; a large household sleeps three to a room on mats; a poor one cooks where it
+   sleeps.
+3. **The furnishing.** Then furnish it by hand, inside the room, looking: `place-dressing`, Furnishing a room.
+
+The shell stays as carried: its walls, doors and arrivals, its floor (the navmesh rests on it) and every ref a
+person, a quest or a promise names (a swapped or moved one is re-pointed). A room that cannot be made to fit its
+household within its shell takes another carried room by step 1.
+
 ## Look inside
 
 Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe
---all` (an opening onto the void is closed with the kit's own piece), `playwalk --rooms`.
+--all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`,
+`playwalk --rooms`.
 
 ## Room names
 

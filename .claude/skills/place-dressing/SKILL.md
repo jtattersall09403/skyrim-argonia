@@ -1,9 +1,9 @@
 ---
 name: place-dressing
-description: A place's dressing - lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool, crafting stations added by their workers, a promised shrine's Hist, and the source's collision boxes and triggers. Use when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
+description: A place's dressing - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool, crafting stations added by their workers, a promised shrine's Hist, and the source's collision boxes and triggers. Use when a room is furnished or refurnished, and when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
 ---
 
-# Lights, lanterns, sap and stations
+# Furnishing, lights, lanterns, sap and stations
 
 Step 9 of the place path ([place-system](../place-system/SKILL.md)). Stages: `lights`, `hang`, `sap`, `stations`,
 `primitives`. Each runs on the place as it stands (`draft <stage> <place_id>`) and is then looked at; what the
@@ -83,6 +83,43 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
   a room. Look at each (`stations.added`); move one with `draft.add` and `draft.roles`.
 - A promised shrine blessing is carried by the source's Hist or shrine, a Hist placed by hand, else a young Hist the
   tools add in the town's middle; look at it.
+
+## Furnishing a room
+
+Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye
+level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
+(`move`, `turn`, `tilt`, `roll`, `sink`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
+
+1. **Who lives here decides it.** Read the household's people (`place-people`): trade, wealth band, culture, the
+   line of story. Lay the large furniture first, to set each part's use (beds or mats, the hearth and its pot, the
+   table, the workbench, the store); then the small things on the surfaces; then a vignette or two that tells
+   something of them (a net half mended over a stool, two cups and a bowl for a visitor, a sick child's mat by the
+   fire). The furniture says who sleeps here: one bed and two mats is a mother and her young.
+2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason
+   (a trader's one foreign piece, a servant's cot in a rich house). Marsh households sleep on mats, hay and
+   hammocks in a hut or on a stilt deck, beds in a richer house; tableware runs from wood, gourd and clay (poor)
+   through glazed pottery (middle) to fine glazed and metal ware (rich); food is the marsh's own (fish, eggs, roots,
+   saltrice, sap) with traded goods in a trader's house. One to three books in a home, never a series or two of one.
+3. **Things stand by something.** Floor-standing things stand against a wall or furniture (within about a metre, as
+   96% do in Skyrim's houses); small things go in groups of three or more on a surface or a shelf; nothing stands
+   alone in the middle of the floor or in a way. Stacks lean and vary: shelved books at different depths, some
+   leaning, some laid flat; a heap of baskets each turned its own way.
+4. **Seat each thing on the real surface.** `look place <base> <x,y,z> --within <what it rests on>`, then `probe` it:
+   its feet meet the surface with neither gap nor cut; on a sloped or uneven top, `tilt` and `roll` in small steps
+   until it sits flat, then turn it freely. A soft thing (a sack, a pillow, clothing, a rug, a pelt, a reed bundle)
+   may sink a little into what it lies on, never its seam, and never showing an untextured underside; nothing on a
+   rug sinks into it, and furniture stands wholly on or wholly off a rug. A picked-up thing keeps scale 1; crates,
+   barrels and chests are never scaled; furniture not under 0.9.
+5. **Keep it walkable and lit.** The way from the door to every bed, seat and work spot stays open (`in <room> walk
+   door <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again
+   (`place-streets`). Each added light source carries its light (above); light itself is the owner's in-game call.
+6. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+   floater, every hard thing cut into another or into a wall, every loose thing alone and every ruled row; mend
+   each. `interiors <place> alike` confirms the room is no copy of another. Then the before and after from the way
+   in, and from the far side; commit the session (`look commit`) room by room.
+
+Never copy a whole arrangement from another room or source (take single pieces, never a set laid out); clutter
+only as the household needs, judged by eye, never to a count.
 
 ## Collision boxes and triggers
 

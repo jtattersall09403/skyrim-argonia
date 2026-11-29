@@ -74,8 +74,9 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   this is a pointless 'choice', you are just always going to use the ring" (OR 2026-11-16, story explorer notes).
 - A skill way in an early quest can be done by a level-one character who chose that skill: the lock is easy, the
   pocket is easy, and the player starts with a lockpick or two (OR 2026-11-16, story explorer notes).
-- A sneak way is truly possible: guards few enough and far enough from what the player must reach; the journal says
-  the player may fight or sneak; markers show the key and the cage (OR 2026-11-16, story explorer notes).
+- A sneak way is truly possible: guards few enough and far enough from what the player must reach; markers show
+  the key and the cage (OR 2026-11-16, story explorer notes). The journal does not list the ways (OR 2026-11-29,
+  below).
 - Every faction's line climbs "an objective hardness ladder in terms of what they *require*, regardless of the
   player's level": skill levels asked, danger bands of the places visited. Nothing is levelled to the player.
   Rewards get "progressively better in proportion (and be hand authored, not random)" (OR 2026-11-16, story explorer notes).
@@ -149,6 +150,17 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   saw or overheard, "sometimes with a little more detail, and always with a call to action"; the player "should never
   actually learn something *from* the journal". Every journal fact has a carrier in the world (OR 2026-11-18, story
   explorer notes).
+- A journal entry does not spell out the approaches: never "fight them, shoot them from the bank, or sneak up and
+  take the note". "This is too much hand holding. It should just say you have to get the note and where from and
+  that it's guarded. Players will know for their build what their preferred approach will be." Say what must be
+  got or done, where, and what stands in the way (guarded, locked, watched, deep water). "But also don't go *too*
+  far the other way and make them *too* vague either": the thing, the place and the obstacle are always named. A
+  way the player could not guess (a back door, a key someone carries) is still learnt from a person or seen in the
+  world and recorded once, as a fact, not as a menu (OR 2026-11-29, in session).
+- Where a quest really has another route or way, the journal may say that there is one, "without totally spelling
+  it all out", and only once the player has been told it, found it or seen it: "the journal just records things
+  you've been told or found out or seen or whatever, it shouldn't *be* where something is learned first, it's a
+  journal right, it is a record of things you've found out in game" (OR 2026-11-29, in session).
 - The call to action varies: "I'm to" is "overused"; "I should, I need to, she/he asked me to, I was told to, I was
   told that I should", and more; "I'm to" at most once a quest record (lint B19) (OR 2026-11-18, story explorer notes).
 - Out of sequence and too soon: "your quest writing process needs to work through these edge cases": for every person

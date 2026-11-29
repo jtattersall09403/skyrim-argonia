@@ -251,3 +251,21 @@
   detect: (?i)\bI(?:'|’)m\s+to\b|\bI\s+am\s+to\b
   max_per_file: 1
   severity: warn
+- id: B22-approach-menu
+  rule: 'A journal entry never lists the ways through ("fight them, shoot them from the bank, or sneak up and take the
+    note"). It says what must be got or done, where, and what stands in the way (guarded, locked, watched, deep
+    water), naming the thing, the place and the obstacle; the player picks the way for their build. A way they could
+    not guess (a back door, a key someone carries) is recorded once as a fact they learnt ("the key is on
+    Jeeta-Sakka"). Where the quest has another route (a back way in, a second entrance, a person who could be asked),
+    the entry may say once that there is one, without the how, when the player was told it, saw it or found it first:
+    the journal records, it is never where a thing is first learned. A person may still name ways in dialogue.'
+  bad:
+  - I can fight the guards, shoot them from the bank, or sneak up and take the note.
+  - I may fight my way through or slip past them unseen.
+  - Either I pick the lock or I lift the key from his belt.
+  good:
+  - I need the note from the hide on the far bank, and the hide is guarded.
+  - The key to the cage is on Jeeta-Sakka, the big guard by the fire.
+  - Ah-Zish spoke of an old adit into the lower galleries.
+  detect: (?i)\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk)\w*\b[^.;]{0,90}\bor\b[^.;]{0,50}\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk|force|unseen)\w*\b
+  severity: warn

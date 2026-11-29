@@ -1,0 +1,87 @@
+{
+ "quest": "quest.main.mn08",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn08.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn07/20261118T160516Z-designed/notes.md",
+ "created": "20261129T171012Z",
+ "stages": [
+  10,
+  20,
+  30,
+  40,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, Voh-Vastei of the Toh-Reel-Ka. Nesh-Deeka paid me and sent me on with the Kothringi Keystone, which I took from the strongbox on the Pale Harvest wreck. She did not know it, but the Chime-Keepers of Toklea keep what Kothringi lore survives. I do not know what the keystone does or why it matters beyond being Kothringi and something others (the Unbound, a collector linked to Ennodius Vanin) seem to have an interest in. 2. Show the keystone to the elder of the Chime-Keepers, Hums-the-Long-Note, in the Kothringi Greathouse here in Toklea. 3. The only way I can see is to go through the door to the Kothringi Greathouse and talk to the elder. I have not been offered any choice yet. 4. I do not know what the keystone does, who or what the Chime-Keepers are beyond lore-keepers, who Cuts-the-Old-Knot is, what seal paste is, or what Xeech-Leel or Umbriel mean. The quest title, The Drowned Street, is also unexplained. I could ask the elder, read anything I find, and watch the journal.",
+  "go marker 1",
+  "talk Hums-the-Long-Note",
+  "say 1",
+  "say 2",
+  "answer 1. I am Tarin, Voh-Vastei of the Toh-Reel-Ka. Nesh-Deeka sent me with the Kothringi Keystone to the Chime-Keepers of Toklea. Their elder, Hums-the-Long-Note, knows the keystone but will only tell me about it once I pay her price: her family carved grave-stake, lost in the drowned village of Zul-Etha. I still do not know what the keystone does. 2. Go to Zul-Etha, reached from Mir-Xal quay by walking south-east, and raise the grave-stake from the chest in the drowned street (marker: Drowned Chest), then presumably bring it back to her. The chest is not locked. 3. Crocodiles and an old bull lie on three roof peaks above the chest and will attack if they see me. She listed: kill them from a roof or with arrows, calm them with Illusion, or swim under them unseen. Which to use is my choice. I see no other way to get her knowledge. 4. I do not know what the keystone does. Umbriel was mentioned as a flying city whose dead came down here and set the chimes ringing for days, but I know no more than that. Cuts-the-Old-Knot, seal paste and Xeech-Leel are still unknown. I could ask the elder again after returning the stake, ask others, or read what I find.",
+  "look",
+  "go marker 1",
+  "journal",
+  "use Drowned Chest",
+  "take Carved Grave-Stake",
+  "answer 1. I am Tarin, working on from Nesh-Deeka sending me to the Chime-Keepers with the Kothringi Keystone. Their elder Hums-the-Long-Note knows it and asked for her family grave-stake as payment. I have now raised the Carved Grave-Stake from the chest in drowned Zul-Etha. I still do not know what the keystone does. 2. Bring the grave-stake to Hums-the-Long-Note in the Kothringi Greathouse in Toklea (marker: Hums-the-Long-Note). 3. Travel back and give it to her, which should get me what she knows. The crocodiles do not need to be fought now that I have the stake, and I see no other choice offered. 4. I do not know what the keystone does, more about Umbriel beyond being a flying city whose dead came here, or anything of Cuts-the-Old-Knot, seal paste or Xeech-Leel. I expect to ask the elder once the stake is delivered.",
+  "go marker 1",
+  "talk Hums-the-Long-Note",
+  "say 2",
+  "answer 1. I am Tarin, working for Nesh-Deeka. I gave Hums-the-Long-Note her family grave-stake, and she told me the keystone opens the tomb of the knight-captain at Eurydike, a roofless Kothringi hall a short walk north of Gideon. The Kothringi knights of Gideon were the last to guard the old kings road to the Root, and their captain was buried with what marked the way. So the keystone seems to lead toward the road to the Root, though I do not know exactly what lies in the tomb. 2. Go to Nesh-Deeka in Helstrom and tell her what the keystone opens (marker: Nesh-Deeka). 3. The journal only asks me to report to her. Eurydike is a place I now know of, but I have not been told to go there yet, and I see no other choice offered. 4. I do not know what the Root is, what the kings road to it is, or what marked the way. Umbriel is only partly explained, and Cuts-the-Old-Knot, seal paste and Xeech-Leel remain unknown. I could ask Nesh-Deeka, or later look in the tomb at Eurydike.",
+  "go marker 1",
+  "talk Nesh-Deeka",
+  "say 2",
+  "say 1",
+  "answer 1. I am Tarin, working for Nesh-Deeka and her order. We are hunting the Eye of Argonia, a jewel the old priest-kings cut from Hist amber. It lies at the Root, under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound drain sap for a draught to kill the beast guarding the Root and want to get there first. The keystone opens the knight-captain tomb at Eurydike, near Gideon. The Drowned Street is complete and I was paid 100 gold. Nesh-Deeka says the Unbound have been asking Gideon diggers about Eurydike, and does not say how she knows. 2. Hurry, evidently to the tomb at Eurydike, a short walk north of Gideon, with the keystone. The finished journal only says she told me to hurry and gives no new objective or marker. 3. I could head to Eurydike now, or ask Nesh-Deeka how she knows (she would only say We listen). No other choice has been shown. 4. I do not know how Nesh-Deeka knows what the Unbound are doing, what exactly marked the way in the tomb, what the guardian beast is, or who Cuts-the-Old-Knot is, what seal paste is, or Xeech-Leel. Umbriel I only know as a flying city whose dead came here. I could ask around, search Eurydike, and read what I find.",
+  "answer Notes for a friend: You are Tarin, Voh-Vastei of the Toh-Reel-Ka. The Drowned Street is complete. Hums-the-Long-Note (elder of the Chime-Keepers, Kothringi Greathouse, Toklea) was paid with her family grave-stake, which I raised from the chest in drowned Zul-Etha (crocodiles on the roofs). She said the keystone opens the knight-captain tomb at Eurydike, a roofless Kothringi hall a short walk north of Gideon. The Kothringi knights of Gideon were the last to guard the old kings road to the Root, and the captain was buried with what marked the way. The hunt: the Eye of Argonia, cut from Hist amber, lies at the Root under the sea where all Hist roots meet, behind a gate the last king sealed; used there it heals every sick tree. The Unbound drain sap for a draught to kill the guardian beast and mean to get there first. Nesh-Deeka says they have been asking Gideon diggers about Eurydike and to hurry; she did not say how she knows (if asked, I understand it is only We listen). Next: Eurydike, though I saw no new objective yet. You have the keystone, the Eye setting, the Unbound note, lockpicks x2, Naga-Cuauololli, Voh-Vastei armour, and about 650 gold (the journal showed 550 before her 100 payment). Still unknown: Cuts-the-Old-Knot, seal paste, Xeech-Leel, what exactly lies in the tomb, and Umbriel beyond a flying city whose dead came down here."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.11465730000000002,
+ "minutes": 1.2,
+ "turns": 23,
+ "tokens": {
+  "input_tokens": 46,
+  "output_tokens": 5334,
+  "cache_read_input_tokens": 177293,
+  "cache_creation_input_tokens": 10874
+ }
+}

@@ -66,6 +66,13 @@ saves in the studio as places and chooses with "Use this version". `python -m to
 never reaches the built plugin or a gate count. A second way of drafting a place for him to compare is made as a
 variant, never over the place.
 
+## The place's map follows by itself
+
+The studio's Map, minimap, Services and Ways in are drawn from the session's place as it stands (every move shows at
+once) and from the place's map file (`tools/places/placemap.py`), which is rebuilt with the draft bundle when the
+committed files change. Nothing is run by hand for it; `python3 -m tools.places placemap <place_id>` prints what it
+holds when a change of rooms, people, services or streets needs reading back.
+
 ## A hand's placement is authoritative
 
 - A row a committed agent edit (`agent-edits/`, place.json `agent_saves_applied`) or an owner's finalised save

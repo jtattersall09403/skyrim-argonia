@@ -241,3 +241,58 @@ def deck_of(sc, th, near_xy) -> dict:
         raise ValueError(f"{th['name']} has no deck piece to lay steps from")
     w = _walk()
     return min(ds, key=lambda t: math.dist(w.to_world(t[0], (t[2][0] + t[2][2]) / 2, (t[2][1] + t[2][3]) / 2), near_xy[:2]))[0]
+
+
+# ---------- a swap (the like-for-like swap pass, place-adapt) ----------
+def reseat_dz(sc, r: dict, nr: dict) -> tuple[float, dict]:
+    """How far the new row must rise (+) or drop so its mesh's underside stands where the old mesh's did, and both
+    footprints (the meshes' plan extents in metres: width, depth, height) at the same pose."""
+    from tools.places import shape
+    pa, pb = shape.posed(sc.piece(r)), shape.posed(sc.piece(dict(nr, pos=r["pos"])))
+
+    def fp(p):
+        return [round(float(p.hi[i] - p.lo[i]) / geom.UNITS_PER_M, 2) for i in range(3)]
+    return float(pa.low() - pb.low()), {"footprint_before": fp(pa), "footprint_after": fp(pb),
+                                        "mesh": bool(pa.mesh and pb.mesh)}
+
+
+def cuts(sc, row: dict, skip: set, margin: float = 6.0) -> dict[str, dict]:
+    """What a row's mesh cuts into by more than margin: {id: {id, edid, depth}}. A thing resting on it, or it resting
+    on a thing, is no cut (shape.overlap counts only crossing height spans)."""
+    from tools.places import shape
+    me = shape.posed(sc.piece(row))
+    out = {}
+    for p in sc.pieces:
+        if p["id"] in skip or p["id"] == row["id"] or p.get("kind") in ("marker", "light", "other"):
+            continue
+        hit = shape.overlap(me, shape.posed(p), margin)
+        if hit:
+            out[p["id"]] = {"id": p["id"], "edid": p.get("edid"), "depth": hit["depth"]}
+    return out
+
+
+def cuts_into(sc, r: dict, nr: dict, margin: float = 6.0) -> list[dict]:
+    """What the new piece cuts into that the old one did not, or cuts deeper (a shell both stand in by the same
+    depth is no new cut): [{id, edid, depth}], deepest first."""
+    old = cuts(sc, r, {nr["id"]}, margin)
+    new = cuts(sc, nr, {r["id"]}, margin)
+    got = [c for k, c in new.items() if k not in old or c["depth"] > old[k]["depth"] + margin]
+    return sorted(got, key=lambda x: -x["depth"])[:8]
+
+
+def named_by(sc, ref_id: str) -> list[str]:
+    """The place files besides the space's refs that name a ref id (a person's bed or work spot, a quest spot, a
+    promise's evidence, a door's pair): each is re-pointed at the new id after a swap."""
+    from pathlib import Path
+    from tools.places.look.scene import PLACES
+    d = Path(PLACES) / sc.place_id
+    out = []
+    for f in sorted(d.glob("*.jsonl")) + sorted(d.glob("*.json")) + sorted(d.glob("spaces/*/space.json")):
+        if f.name == "formids.json":   # the id ledger, not a use
+            continue
+        try:
+            if ref_id in f.read_text(encoding="utf-8"):
+                out.append(str(f.relative_to(d)))
+        except OSError:
+            continue
+    return out

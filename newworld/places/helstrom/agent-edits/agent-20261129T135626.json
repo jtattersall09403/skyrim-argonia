@@ -1,0 +1,4366 @@
+{
+ "save_id": "agent-20261129T135626",
+ "place_id": "helstrom",
+ "name": "the 28 rope sconces that hang from nothing (no limb, roof or beam at the top of the rope, measured on the meshes) taken away with their candle lanterns and lights: a Nordic ruin's ceiling rope carried from the source over open docks, water and ground; the 60 that hang from a tree's limbs are kept (the owner's note n1)",
+ "at": "2026-11-29T13:56:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "id": "helstrom.18XTTMJ8RP9FBARNCRR3YN9GFW",
+   "before": {
+    "id": "helstrom.18XTTMJ8RP9FBARNCRR3YN9GFW",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -45406.84,
+     -613222.39,
+     1080.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D913C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.AS6D7Q8ZS04H3ZY96KKF8HN6H1",
+   "before": {
+    "id": "helstrom.AS6D7Q8ZS04H3ZY96KKF8HN6H1",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45345.83,
+     -613262.75,
+     1068.21
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9147",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FA13TCBQ64H60Q8WZSPP44SFSC",
+   "before": {
+    "id": "helstrom.FA13TCBQ64H60Q8WZSPP44SFSC",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45475.07,
+     -613188.35,
+     1021.08
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FSPX06AJSWSCSTGC0AM5442GZD",
+   "before": {
+    "id": "helstrom.FSPX06AJSWSCSTGC0AM5442GZD",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45475.63,
+     -613185.81,
+     1068.21
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9146",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.HFKG21SMDCPPPTN4TGHB8M2JFD",
+   "before": {
+    "id": "helstrom.HFKG21SMDCPPPTN4TGHB8M2JFD",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45334.07,
+     -613260.35,
+     1021.08
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.1R36N9K90WN6ARJ9RJ4MCC28N4",
+   "before": {
+    "id": "helstrom.1R36N9K90WN6ARJ9RJ4MCC28N4",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -54513.11,
+     -613491.65,
+     1212.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s76"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.5GT71A1ANQ4C3ESE2CTAJ12143",
+   "before": {
+    "id": "helstrom.5GT71A1ANQ4C3ESE2CTAJ12143",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -54580.23,
+     -613452.67,
+     1146.78
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9831",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s76"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8YZGF73THBHND07QZGBSR8H5JT",
+   "before": {
+    "id": "helstrom.8YZGF73THBHND07QZGBSR8H5JT",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -54451.09,
+     -613553.39,
+     1190.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9832",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s76"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CE5HAF6W5S7MYQ7KBCT5BF5CN2",
+   "before": {
+    "id": "helstrom.CE5HAF6W5S7MYQ7KBCT5BF5CN2",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -54416.09,
+     -613542.47,
+     1159.53
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s76"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PMY8EZSMVF5W7XT1X05EMAT72A",
+   "before": {
+    "id": "helstrom.PMY8EZSMVF5W7XT1X05EMAT72A",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -54583.13,
+     -613459.01,
+     1190.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9830",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s76"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.2XV9KV54JJGW63MGWPKW4QNQCX",
+   "before": {
+    "id": "helstrom.2XV9KV54JJGW63MGWPKW4QNQCX",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -67639.8,
+     -614404.6,
+     615.94
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004B1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s108"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8SS6W3M0156W5G990AJNYCMQHH",
+   "before": {
+    "id": "helstrom.8SS6W3M0156W5G990AJNYCMQHH",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -67593.78,
+     -614330.16,
+     593.16
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004C4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s108"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.MJGS5Q9ZB2XAG2VF29SE0W9AES",
+   "before": {
+    "id": "helstrom.MJGS5Q9ZB2XAG2VF29SE0W9AES",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -67662.5,
+     -614478.82,
+     549.91
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004E0",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s108"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QTZSGNHV5NVQ840V8ED9Q5T7QT",
+   "before": {
+    "id": "helstrom.QTZSGNHV5NVQ840V8ED9Q5T7QT",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -67655.67,
+     -614480.2,
+     593.16
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004BF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s108"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QWXH5X047ZQY3PVZM819SBEYT5",
+   "before": {
+    "id": "helstrom.QWXH5X047ZQY3PVZM819SBEYT5",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -67612.36,
+     -614298.56,
+     562.66
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004B7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s108"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3E0F1T05F3W0M5QBM073VD80NJ",
+   "before": {
+    "id": "helstrom.3E0F1T05F3W0M5QBM073VD80NJ",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -30621.8,
+     -621255.04,
+     8.53
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016EB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s164"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8H0ZPKV8ZHCGMCHB7G7VMMS050",
+   "before": {
+    "id": "helstrom.8H0ZPKV8ZHCGMCHB7G7VMMS050",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30571.62,
+     -621314.24,
+     -57.5
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20171C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s164"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.E6G490HR8DXQTFND5JH4RJR814",
+   "before": {
+    "id": "helstrom.E6G490HR8DXQTFND5JH4RJR814",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30659.57,
+     -621176.1,
+     -14.25
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20171D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s164"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.Z2E9GRFBSGASJCPPC0SG0KMAQ3",
+   "before": {
+    "id": "helstrom.Z2E9GRFBSGASJCPPC0SG0KMAQ3",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30566.77,
+     -621309.24,
+     -14.25
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016E5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s164"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3TT39TV8ZCEEQTR3737HFNFFT0",
+   "before": {
+    "id": "helstrom.3TT39TV8ZCEEQTR3737HFNFFT0",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -57122.37,
+     -628366.9,
+     286.61
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20097F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s142"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.A4RX3BZ3CF69264RXN83YXMZ0W",
+   "before": {
+    "id": "helstrom.A4RX3BZ3CF69264RXN83YXMZ0W",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -57072.2,
+     -628426.1,
+     220.58
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20098F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s142"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.BFTBCSNKW43DXZH1NWECCV5NHX",
+   "before": {
+    "id": "helstrom.BFTBCSNKW43DXZH1NWECCV5NHX",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -57160.14,
+     -628287.96,
+     263.83
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2009A6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s142"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.N5HWEXC30Y8VK1ZY0T24E3P3S8",
+   "before": {
+    "id": "helstrom.N5HWEXC30Y8VK1ZY0T24E3P3S8",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -57067.34,
+     -628421.1,
+     263.83
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200993",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s142"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.XMHFR79E8YVE90RBD1SDQFC5BN",
+   "before": {
+    "id": "helstrom.XMHFR79E8YVE90RBD1SDQFC5BN",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -57196.78,
+     -628286.52,
+     233.33
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2009A2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s142"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3Z59VNH6Y79GT9B8XTR9T2TZEJ",
+   "before": {
+    "id": "helstrom.3Z59VNH6Y79GT9B8XTR9T2TZEJ",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -45833.55,
+     -610740.15,
+     784.02
+    ],
+    "rot": [
+     6.28318,
+     0.0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9155",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w06"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.0HAXQM1Y5TC60WSWRXZ6NBK4EP",
+   "before": {
+    "id": "helstrom.0HAXQM1Y5TC60WSWRXZ6NBK4EP",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45761.24,
+     -610787.79,
+     730.74
+    ],
+    "rot": [
+     3.09099,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9156",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w06"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.282BR0WANXYTE59HPHD7K6T9YC",
+   "before": {
+    "id": "helstrom.282BR0WANXYTE59HPHD7K6T9YC",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45900.66,
+     -610701.18,
+     717.99
+    ],
+    "rot": [
+     3.09099,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9158",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w06"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QN5SKEBHHT3ANYWAD9MJCG6SF9",
+   "before": {
+    "id": "helstrom.QN5SKEBHHT3ANYWAD9MJCG6SF9",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45903.56,
+     -610707.51,
+     761.25
+    ],
+    "rot": [
+     6.28318,
+     0.0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9157",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w06"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.VS6NHFH6ER656F0XNR8FHBVESS",
+   "before": {
+    "id": "helstrom.VS6NHFH6ER656F0XNR8FHBVESS",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45762.99,
+     -610789.56,
+     761.25
+    ],
+    "rot": [
+     6.28318,
+     0.0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9159",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w06"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.5GG4V0NXGZ903RW6DRXQY12DJ4",
+   "before": {
+    "id": "helstrom.5GG4V0NXGZ903RW6DRXQY12DJ4",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -28761.38,
+     -632557.6,
+     304.78
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.4V7JJV4S97A4QF7V68CV680GX2",
+   "before": {
+    "id": "helstrom.4V7JJV4S97A4QF7V68CV680GX2",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -28811.18,
+     -632617.11,
+     238.75
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.7JFCYHFQCHVAA6RWXPP2GMZR5X",
+   "before": {
+    "id": "helstrom.7JFCYHFQCHVAA6RWXPP2GMZR5X",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -28694.82,
+     -632470.63,
+     251.5
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.KNK05VWY7Z1385358VXN1MJWXZ",
+   "before": {
+    "id": "helstrom.KNK05VWY7Z1385358VXN1MJWXZ",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -28690.0,
+     -632506.98,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.R1T1J97A6SEVYHQHCH7C2SBN58",
+   "before": {
+    "id": "helstrom.R1T1J97A6SEVYHQHCH7C2SBN58",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -28805.44,
+     -632621.05,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.5Q5S8CNFK1C9EZCRA5HCPE0SEN",
+   "before": {
+    "id": "helstrom.5Q5S8CNFK1C9EZCRA5HCPE0SEN",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -44768.85,
+     -612050.09,
+     1658.04
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9825",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.5KAYXMAFEWPF1KVRJ95605PYE1",
+   "before": {
+    "id": "helstrom.5KAYXMAFEWPF1KVRJ95605PYE1",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44829.5,
+     -612098.52,
+     1592.01
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9827",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.B8PJ4DPFVPKTD4DARRCMZJ1TKK",
+   "before": {
+    "id": "helstrom.B8PJ4DPFVPKTD4DARRCMZJ1TKK",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44686.33,
+     -611978.08,
+     1604.76
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9824",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.J39Z0WVNBYK3NBDRD1HKYNNX71",
+   "before": {
+    "id": "helstrom.J39Z0WVNBYK3NBDRD1HKYNNX71",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44824.64,
+     -612103.53,
+     1635.26
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9826",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.SC2TE7C1VMF2NXE5WF6W95FH85",
+   "before": {
+    "id": "helstrom.SC2TE7C1VMF2NXE5WF6W95FH85",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44688.85,
+     -612014.66,
+     1635.26
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9828",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.6Z4T8V42FPK3XR6Z95YNK5DJJV",
+   "before": {
+    "id": "helstrom.6Z4T8V42FPK3XR6Z95YNK5DJJV",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -29000.6,
+     -634080.68,
+     304.78
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEA7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.0BX9VN8NKYN9WYCC7BRA2N0NGV",
+   "before": {
+    "id": "helstrom.0BX9VN8NKYN9WYCC7BRA2N0NGV",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -28957.43,
+     -634144.74,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     9.11918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEA8",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.9QWCSFVYWWGG5SFGCSB239DZ78",
+   "before": {
+    "id": "helstrom.9QWCSFVYWWGG5SFGCSB239DZ78",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -29021.92,
+     -633995.82,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     9.11918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEA9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.DDAQBF1A6840VJDRGJ2YS662EE",
+   "before": {
+    "id": "helstrom.DDAQBF1A6840VJDRGJ2YS662EE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -28963.18,
+     -634148.66,
+     238.75
+    ],
+    "rot": [
+     3.16991,
+     0.05109,
+     0.50632
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEA5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.F2GWVSPHBHCQ4EPW8ADB78N0WC",
+   "before": {
+    "id": "helstrom.F2GWVSPHBHCQ4EPW8ADB78N0WC",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -29057.54,
+     -633987.13,
+     251.5
+    ],
+    "rot": [
+     3.16991,
+     0.05109,
+     0.50632
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEA6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8Q8S7EZC3E4Z8DFYVVXVV8XMRF",
+   "before": {
+    "id": "helstrom.8Q8S7EZC3E4Z8DFYVVXVV8XMRF",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -48504.25,
+     -611658.1,
+     986.14
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b21"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3DJ5BGQKH4SDRMW2EJB32SYC7Y",
+   "before": {
+    "id": "helstrom.3DJ5BGQKH4SDRMW2EJB32SYC7Y",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -48442.23,
+     -611719.84,
+     963.37
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b21"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CB8T9QMXK3SSA4ZJXXR876X5TW",
+   "before": {
+    "id": "helstrom.CB8T9QMXK3SSA4ZJXXR876X5TW",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -48571.36,
+     -611619.12,
+     920.11
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b21"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.KHARXWSSPA4TJ5VMFJRB3HQ8KW",
+   "before": {
+    "id": "helstrom.KHARXWSSPA4TJ5VMFJRB3HQ8KW",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -48407.22,
+     -611708.92,
+     932.87
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9829",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b21"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QHEFX0RYNDK7SHX4QJR5XD0EQG",
+   "before": {
+    "id": "helstrom.QHEFX0RYNDK7SHX4QJR5XD0EQG",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -48574.27,
+     -611625.45,
+     963.37
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E982B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b21"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8QSPGHPBP791J1R2JP0GBAGH03",
+   "before": {
+    "id": "helstrom.8QSPGHPBP791J1R2JP0GBAGH03",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -45550.63,
+     -614395.45,
+     2099.0
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9816",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.MX1YTDP6WJCP63GP0R801AE4M9",
+   "before": {
+    "id": "helstrom.MX1YTDP6WJCP63GP0R801AE4M9",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45488.61,
+     -614457.19,
+     2076.23
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9819",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.TVMP0G68XXRY9M0TVFX3H2QBHS",
+   "before": {
+    "id": "helstrom.TVMP0G68XXRY9M0TVFX3H2QBHS",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45617.74,
+     -614356.47,
+     2032.98
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9818",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.W4XH3AJ1XVS5X3YXHAWQQ8JMAY",
+   "before": {
+    "id": "helstrom.W4XH3AJ1XVS5X3YXHAWQQ8JMAY",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45620.65,
+     -614362.8,
+     2076.23
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9817",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.WH6K9D2MQ7CJWP1158H1RXZC47",
+   "before": {
+    "id": "helstrom.WH6K9D2MQ7CJWP1158H1RXZC47",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45453.6,
+     -614446.27,
+     2045.73
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9815",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8XT2M15H3RW39F8FXR310G6CHH",
+   "before": {
+    "id": "helstrom.8XT2M15H3RW39F8FXR310G6CHH",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -42290.84,
+     -619911.55,
+     -377.76
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9173",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b23"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.9EYSYTDQ1FJQ5JEKP07BY74C4F",
+   "before": {
+    "id": "helstrom.9EYSYTDQ1FJQ5JEKP07BY74C4F",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -44417.09,
+     -614338.36,
+     2464.35
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b25"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.117N148X542YFVTHTSZE6FXPX8",
+   "before": {
+    "id": "helstrom.117N148X542YFVTHTSZE6FXPX8",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44334.57,
+     -614266.34,
+     2411.08
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b25"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.N9KCYVZWY72NADADHY08T2AM3G",
+   "before": {
+    "id": "helstrom.N9KCYVZWY72NADADHY08T2AM3G",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44477.74,
+     -614386.78,
+     2398.32
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b25"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.T0MNFSKV0YM1GD4Z1XVCRY51AP",
+   "before": {
+    "id": "helstrom.T0MNFSKV0YM1GD4Z1XVCRY51AP",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44337.08,
+     -614302.93,
+     2441.58
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b25"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.XJP0RQ2AX5KXZYVB3YMR4ASA9G",
+   "before": {
+    "id": "helstrom.XJP0RQ2AX5KXZYVB3YMR4ASA9G",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44472.88,
+     -614391.79,
+     2441.58
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b25"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.A2M5JRXKPCWZTS4Q2CK2D36T9H",
+   "before": {
+    "id": "helstrom.A2M5JRXKPCWZTS4Q2CK2D36T9H",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -52768.76,
+     -605884.23,
+     538.49
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9169",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.G0DJT0CS6H90JN0KSHSE6ANC48",
+   "before": {
+    "id": "helstrom.G0DJT0CS6H90JN0KSHSE6ANC48",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -52743.71,
+     -605803.48,
+     485.22
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D916A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PATCD82ET3FH5TM2J4V1PKEQX1",
+   "before": {
+    "id": "helstrom.PATCD82ET3FH5TM2J4V1PKEQX1",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -52791.47,
+     -605958.44,
+     472.47
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D916C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PQJDBDCCBQK2X6FVRD4M3AFAEQ",
+   "before": {
+    "id": "helstrom.PQJDBDCCBQK2X6FVRD4M3AFAEQ",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -52743.21,
+     -605798.72,
+     515.72
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D916D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.RCZE11RNMZSTSDN8RYBD9G9RMT",
+   "before": {
+    "id": "helstrom.RCZE11RNMZSTSDN8RYBD9G9RMT",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -52784.64,
+     -605959.83,
+     515.72
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D916B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.AC1SGRX2JC6NN0ZCQFSSKSRG53",
+   "before": {
+    "id": "helstrom.AC1SGRX2JC6NN0ZCQFSSKSRG53",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -64845.42,
+     -619375.19,
+     1026.38
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200643",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s126"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CZF36ZDHEQWD58K8A3DGR8VN3Q",
+   "before": {
+    "id": "helstrom.CZF36ZDHEQWD58K8A3DGR8VN3Q",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -64883.19,
+     -619296.25,
+     1003.61
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200675",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s126"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.M66NX37GV8F81W1JYAN5ZJZVPZ",
+   "before": {
+    "id": "helstrom.M66NX37GV8F81W1JYAN5ZJZVPZ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -64795.25,
+     -619434.39,
+     960.35
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200674",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s126"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.WERWYK8Z3PQTE3GJ8767S77BQ4",
+   "before": {
+    "id": "helstrom.WERWYK8Z3PQTE3GJ8767S77BQ4",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -64790.39,
+     -619429.39,
+     1003.61
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20063D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s126"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CYZECDNMB41MS3J5TBWP038JRQ",
+   "before": {
+    "id": "helstrom.CYZECDNMB41MS3J5TBWP038JRQ",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -45308.78,
+     -614066.33,
+     1185.38
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D913D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.6RFV5WVAPE76BRBMXAG2C3T8FT",
+   "before": {
+    "id": "helstrom.6RFV5WVAPE76BRBMXAG2C3T8FT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45254.07,
+     -614100.31,
+     1117.75
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.KSGB5GPV97A774Z1H5V3TVZV89",
+   "before": {
+    "id": "helstrom.KSGB5GPV97A774Z1H5V3TVZV89",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45388.68,
+     -614030.37,
+     1117.75
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.WJ93SS07RA5BKG8FPNGGJNMZE5",
+   "before": {
+    "id": "helstrom.WJ93SS07RA5BKG8FPNGGJNMZE5",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45247.73,
+     -614095.45,
+     1168.46
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9140",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.X5WM856JJCNC2X58CSZGJ6JK8A",
+   "before": {
+    "id": "helstrom.X5WM856JJCNC2X58CSZGJ6JK8A",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45378.68,
+     -614031.86,
+     1168.46
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9141",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.EPMTDGVDYBQZTB70H8R9CF0NDK",
+   "before": {
+    "id": "helstrom.EPMTDGVDYBQZTB70H8R9CF0NDK",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -31585.25,
+     -631570.08,
+     383.02
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE9B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.5DKDBSD6FJ2TTKH4AYXN2W7588",
+   "before": {
+    "id": "helstrom.5DKDBSD6FJ2TTKH4AYXN2W7588",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -31516.67,
+     -631616.91,
+     360.25
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE9D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.H7E8VF4J7RC6VPZ9Y1K0HMZ0GM",
+   "before": {
+    "id": "helstrom.H7E8VF4J7RC6VPZ9Y1K0HMZ0GM",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -31488.23,
+     -631620.89,
+     329.74
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE9A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.VQZW0AHEGAX7HE6GPTFC5NR40C",
+   "before": {
+    "id": "helstrom.VQZW0AHEGAX7HE6GPTFC5NR40C",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -31655.26,
+     -631537.45,
+     360.25
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE9C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.XN6CX75K4Z2GW07P1H38YXZWRF",
+   "before": {
+    "id": "helstrom.XN6CX75K4Z2GW07P1H38YXZWRF",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -31652.36,
+     -631531.11,
+     316.99
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE99",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.F33E4YZMKF6FNM0VXZRWGHEF57",
+   "before": {
+    "id": "helstrom.F33E4YZMKF6FNM0VXZRWGHEF57",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -44795.93,
+     -610028.31,
+     591.78
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF0D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w16"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.016EV1QAK4M31W61ETV9S6FC66",
+   "before": {
+    "id": "helstrom.016EV1QAK4M31W61ETV9S6FC66",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44865.95,
+     -609995.67,
+     569.01
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF0E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w16"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3GD7PTXGN7MQAHZG3Q39MVCMGT",
+   "before": {
+    "id": "helstrom.3GD7PTXGN7MQAHZG3Q39MVCMGT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44698.91,
+     -610079.12,
+     538.5
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF0C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w16"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3YPSCFJP3H69AZ3EFFWN0FS79X",
+   "before": {
+    "id": "helstrom.3YPSCFJP3H69AZ3EFFWN0FS79X",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44733.91,
+     -610090.05,
+     569.01
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF0F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w16"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.MP24WVBX94G0QMCZ0B8SYKQDW6",
+   "before": {
+    "id": "helstrom.MP24WVBX94G0QMCZ0B8SYKQDW6",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44863.04,
+     -609989.34,
+     525.75
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF0B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w16"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FP4R210JAM5JZEF1VN708BBKFJ",
+   "before": {
+    "id": "helstrom.FP4R210JAM5JZEF1VN708BBKFJ",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -55457.11,
+     -614804.54,
+     1977.03
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E983E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.1CR2XK54A29NFW8W95GMY6HKXG",
+   "before": {
+    "id": "helstrom.1CR2XK54A29NFW8W95GMY6HKXG",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -55512.91,
+     -614857.97,
+     1954.25
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E983F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.G5HRH01HTKNSJ73V8BGG2008KV",
+   "before": {
+    "id": "helstrom.G5HRH01HTKNSJ73V8BGG2008KV",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -55377.11,
+     -614769.11,
+     1954.25
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9841",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.MTDH5ADKGTE64XE91JW6TT11K1",
+   "before": {
+    "id": "helstrom.MTDH5ADKGTE64XE91JW6TT11K1",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -55374.6,
+     -614732.52,
+     1923.75
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E983D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.RJJ83D3T9ECSYHGKB40GGV7PTT",
+   "before": {
+    "id": "helstrom.RJJ83D3T9ECSYHGKB40GGV7PTT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -55517.77,
+     -614852.96,
+     1911.0
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9840",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s61"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FZ18F4NPKYCGD35RGKYARF5PF9",
+   "before": {
+    "id": "helstrom.FZ18F4NPKYCGD35RGKYARF5PF9",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -30665.64,
+     -630606.9,
+     304.78
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE95",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.2K6SXZM63FCQZM1ADFQVJE0A7Q",
+   "before": {
+    "id": "helstrom.2K6SXZM63FCQZM1ADFQVJE0A7Q",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30732.75,
+     -630567.93,
+     238.75
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE93",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.61KJZ8A3JW6SDZ17DD1X5WR9KX",
+   "before": {
+    "id": "helstrom.61KJZ8A3JW6SDZ17DD1X5WR9KX",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30603.62,
+     -630668.64,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE97",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.B5MG7CD3V2J7PMP39V381DWVGB",
+   "before": {
+    "id": "helstrom.B5MG7CD3V2J7PMP39V381DWVGB",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30735.66,
+     -630574.27,
+     282.01
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE96",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.XP2R1E0TW9TD72H1D92TDZJP1F",
+   "before": {
+    "id": "helstrom.XP2R1E0TW9TD72H1D92TDZJP1F",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30568.62,
+     -630657.71,
+     251.5
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEE94",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.J2WZM4C113YGW03DEGJT3VGZZ5",
+   "before": {
+    "id": "helstrom.J2WZM4C113YGW03DEGJT3VGZZ5",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -66911.15,
+     -613248.54,
+     380.39
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004FB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s113"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.C4VF4YDW2JG1YXBSC9YF9PFWG0",
+   "before": {
+    "id": "helstrom.C4VF4YDW2JG1YXBSC9YF9PFWG0",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -66927.04,
+     -613324.13,
+     357.62
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004F5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s113"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.GAAYSMVRD5KXTFYQ89TPRGND4J",
+   "before": {
+    "id": "helstrom.GAAYSMVRD5KXTFYQ89TPRGND4J",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -66865.14,
+     -613174.12,
+     357.62
+    ],
+    "rot": [
+     0,
+     0,
+     9.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20052D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s113"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.N8A1WH2A3DY978C8H9WYM22NYB",
+   "before": {
+    "id": "helstrom.N8A1WH2A3DY978C8H9WYM22NYB",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -66933.86,
+     -613322.75,
+     314.37
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20052C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s113"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.NHCWJN9ERYHWT9QDTP8QMJPXBF",
+   "before": {
+    "id": "helstrom.NHCWJN9ERYHWT9QDTP8QMJPXBF",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -44829.58,
+     -614458.35,
+     2107.24
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9807",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.93SA78W6VWH0F9PS8BKXG1D0TT",
+   "before": {
+    "id": "helstrom.93SA78W6VWH0F9PS8BKXG1D0TT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44747.06,
+     -614386.33,
+     2053.96
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9806",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.G1JY7A0W7QPGCM4NZ23Q8S7CGC",
+   "before": {
+    "id": "helstrom.G1JY7A0W7QPGCM4NZ23Q8S7CGC",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44749.57,
+     -614422.92,
+     2084.47
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E980A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.HW51DYQYGT39XZXN2H446WSYT7",
+   "before": {
+    "id": "helstrom.HW51DYQYGT39XZXN2H446WSYT7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44890.22,
+     -614506.78,
+     2041.21
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9809",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.TBJYZBY3JM3VD22WBPTMBJRHCJ",
+   "before": {
+    "id": "helstrom.TBJYZBY3JM3VD22WBPTMBJRHCJ",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44885.37,
+     -614511.78,
+     2084.47
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9808",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QT8HXVGP45MVD8TJTKACFVWTCP",
+   "before": {
+    "id": "helstrom.QT8HXVGP45MVD8TJTKACFVWTCP",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -30000.66,
+     -624162.16,
+     1191.06
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016C5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w41"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.117XGEAFEST2G74SXGVXDXMCNN",
+   "before": {
+    "id": "helstrom.117XGEAFEST2G74SXGVXDXMCNN",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30038.43,
+     -624083.22,
+     1168.29
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016C7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w41"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.YGET2EGKBHPK3VVM55AHQJ46E4",
+   "before": {
+    "id": "helstrom.YGET2EGKBHPK3VVM55AHQJ46E4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30075.07,
+     -624081.77,
+     1137.79
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016A2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w41"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.SN41KJA3HWMVE218JNKDK8TNVS",
+   "before": {
+    "id": "helstrom.SN41KJA3HWMVE218JNKDK8TNVS",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -30604.22,
+     -631742.62,
+     675.98
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9187",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.3TFMBXZETSQPW5JXN4HVT5MJ1H",
+   "before": {
+    "id": "helstrom.3TFMBXZETSQPW5JXN4HVT5MJ1H",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30516.81,
+     -631814.39,
+     622.71
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9188",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.BB24098F8ZGBG8C52621PEJE3S",
+   "before": {
+    "id": "helstrom.BB24098F8ZGBG8C52621PEJE3S",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30542.2,
+     -631804.36,
+     653.21
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D918B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.DYHXG1ZDPYS6F83Z0CZRTMPDED",
+   "before": {
+    "id": "helstrom.DYHXG1ZDPYS6F83Z0CZRTMPDED",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -30671.32,
+     -631703.66,
+     609.95
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D918A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PGFGHDC2K5KDJHKDS0KEQW5035",
+   "before": {
+    "id": "helstrom.PGFGHDC2K5KDJHKDS0KEQW5035",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -30674.23,
+     -631709.99,
+     653.21
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9189",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.V5S634WE0DX4J9C5W8MWH9X7HD",
+   "before": {
+    "id": "helstrom.V5S634WE0DX4J9C5W8MWH9X7HD",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -44903.28,
+     -614270.06,
+     1066.11
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D913B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8HDJND5H90VWSECE6AFHG7Y50V",
+   "before": {
+    "id": "helstrom.8HDJND5H90VWSECE6AFHG7Y50V",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44830.98,
+     -614306.59,
+     1041.65
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9143",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.HRBBV0KWDPZCW8R2T9N5Z5GJ7B",
+   "before": {
+    "id": "helstrom.HRBBV0KWDPZCW8R2T9N5Z5GJ7B",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44827.08,
+     -614303.9,
+     984.46
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9148",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.M6M414P833P7XWS9Y8N0FPR5PP",
+   "before": {
+    "id": "helstrom.M6M414P833P7XWS9Y8N0FPR5PP",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44967.22,
+     -614230.62,
+     1041.65
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9142",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PPTASS73A0H4AQJY9Z0H4DKZNH",
+   "before": {
+    "id": "helstrom.PPTASS73A0H4AQJY9Z0H4DKZNH",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44951.63,
+     -614210.94,
+     955.79
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9149",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.XBAG304W65YGB3DQ9YHVAHM3Y8",
+   "before": {
+    "id": "helstrom.XBAG304W65YGB3DQ9YHVAHM3Y8",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -45063.51,
+     -612628.89,
+     974.69
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D913A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8GNAGVV07KYCG9QNT9209T2YN9",
+   "before": {
+    "id": "helstrom.8GNAGVV07KYCG9QNT9209T2YN9",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44966.48,
+     -612679.7,
+     921.41
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.8VC7HH27ER87XGQGFSCPCQCN9Q",
+   "before": {
+    "id": "helstrom.8VC7HH27ER87XGQGFSCPCQCN9Q",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45133.52,
+     -612596.25,
+     951.91
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9144",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.PYFAF9G5R6KS4ECRB9XQ6PCGRG",
+   "before": {
+    "id": "helstrom.PYFAF9G5R6KS4ECRB9XQ6PCGRG",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -45001.48,
+     -612690.62,
+     951.91
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9145",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.Y29QJKN4GVFFWEJJCJF06M4DSJ",
+   "before": {
+    "id": "helstrom.Y29QJKN4GVFFWEJJCJF06M4DSJ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -45130.61,
+     -612589.92,
+     908.66
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D914E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.YJPPV9RS13CQ3A1Z292DFTTC3C",
+   "before": {
+    "id": "helstrom.YJPPV9RS13CQ3A1Z292DFTTC3C",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -36504.13,
+     -628313.3,
+     593.29
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEECB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.975PVYP93YS9CJFTRWA4VQSWQ7",
+   "before": {
+    "id": "helstrom.975PVYP93YS9CJFTRWA4VQSWQ7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -36571.24,
+     -628274.33,
+     527.26
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEC9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.BFTFSNTR4FHT8NA39B2WYT72QD",
+   "before": {
+    "id": "helstrom.BFTFSNTR4FHT8NA39B2WYT72QD",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -36562.66,
+     -628305.56,
+     540.46
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E422E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.F4NK4Q842JQJ1SN23ZWPM0PDHH",
+   "before": {
+    "id": "helstrom.F4NK4Q842JQJ1SN23ZWPM0PDHH",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -36442.11,
+     -628375.04,
+     570.51
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEECD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.GT0TRWF09PVYHKHKEMK7P5VAX1",
+   "before": {
+    "id": "helstrom.GT0TRWF09PVYHKHKEMK7P5VAX1",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -36407.11,
+     -628364.11,
+     540.01
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEECA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.KGYQMJGRMF0H3D7HDDYJZJ5C30",
+   "before": {
+    "id": "helstrom.KGYQMJGRMF0H3D7HDDYJZJ5C30",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -36574.15,
+     -628280.67,
+     570.51
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEECC",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s10"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.ZS2YAZWPNENQXWZ6QFVG48ZKHD",
+   "before": {
+    "id": "helstrom.ZS2YAZWPNENQXWZ6QFVG48ZKHD",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -54274.06,
+     -614923.82,
+     2522.57
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9843",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CY9QR4M9JM6A7YD8HDW0NZTMTS",
+   "before": {
+    "id": "helstrom.CY9QR4M9JM6A7YD8HDW0NZTMTS",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -54329.85,
+     -614977.25,
+     2499.79
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9844",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FX0KVZDTF99R6Q4NZR0DJHNZ8R",
+   "before": {
+    "id": "helstrom.FX0KVZDTF99R6Q4NZR0DJHNZ8R",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -54191.54,
+     -614851.8,
+     2469.29
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9842",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.J856WTVFH20TMZJ2ZM6S7EX1A4",
+   "before": {
+    "id": "helstrom.J856WTVFH20TMZJ2ZM6S7EX1A4",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -54194.06,
+     -614888.38,
+     2499.79
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9846",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.JG0TPZB5WB8G2NVKQ7WZVCS5AD",
+   "before": {
+    "id": "helstrom.JG0TPZB5WB8G2NVKQ7WZVCS5AD",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -54334.71,
+     -614972.24,
+     2456.54
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9845",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-11-29T13:56:26Z"
+  }
+ ]
+}

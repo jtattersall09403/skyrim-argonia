@@ -1,0 +1,60 @@
+{
+ "save_id": "agent-20261129T140503",
+ "place_id": "jal-veesa",
+ "name": "the elders' guest mat off the wall where he set it, delivered on the draft",
+ "at": "2026-11-29T14:05:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "id": "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017",
+   "before": {
+    "pos": [
+     8300.0,
+     -3150.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8270.53,
+     -3130.28,
+     6799
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "space": "SeekhatEldersHut",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T14:05:03Z",
+   "answers": "g3"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g3",
+   "text": "Bedroll clipped wall",
+   "at": "2026-11-29T14:05:03Z",
+   "by": "owner"
+  }
+ ]
+}

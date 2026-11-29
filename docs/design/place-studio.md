@@ -1402,6 +1402,46 @@ free disk. iPad Safari (16.4 and later) has service workers, the Cache API and I
 storage after seven days without a visit unless the studio is added to the home screen: on an iPad the studio is
 added to the home screen, and a held place is updated before going offline.
 
+## Place maps
+
+Every drafted place has a drawn map in the studio: `tools/places/placemap.py` writes `out/places/maps/<place_id>.json`
+(derived, never committed) from the place's draft bundle and the database (place, road, road_vertex, road_node,
+travel_stop, travel_route) and the place's stock source, keyed over the draft bundle's key, those tables, the stock
+source and its own code: an unchanged place answers at once, a changed one is rebuilt in a second or two (a model
+seen first costs its footprint once, cached under `out/places/maps/footprints/`). The draft bundle's build runs it
+after each rebuild, and `GET /api/place/<id>/map` brings it level before serving (`tools/places/studio/map_api.py`).
+
+- Footprints: each structure model's plan outline traced from its mesh's model-frame columns (`tools/places/shape`,
+  8 units square), one-cell gaps closed, never its box. `GET /api/footprint?model=` gives one for a model added in the
+  session. The page poses each by the ref as it stands in the session, so moves and adds show at once.
+- Structures: each building's rooms (with the chain of doors from outside), who lives there (home or bed), who works
+  there, and its services; its label is its first room's name, else its people's names.
+- Services: each person's services with their spot (a room's spot stands at its door outside), hours from the
+  routine's work, a stop's routes with fares and hours from the travel network; crafting stations from place.json
+  `stations.found`; the law (jail, or the native Owing's spots).
+- Ways in: walking each world road from its far end inward, the first point within 900 units of a structure, looking
+  inward, named by the first place along the road graph outward; it is designed when a street or walk of the place
+  ends within 700 units of it. Boat and rootworm stops are ways in by water and by root. A place with no road says so.
+
+The front end (`web/js/placemap.js`, `web/css/placemap.css`, installed over the studio by one line in main.js):
+Map (rail) opens the map over the views: ground and water shaded from the land, the world's roads, walks and
+streets, footprints, names, service icons, doors, the Hist and notable things, people's work spots, quest spots and
+ways in as switchable layers; drag, pinch and wheel; a tap shows what a thing is (a building's rooms each jump into
+the room, its people with their work spots drawn), a double tap or Go takes the 3D view there. Services (rail) lists
+them by kind in the panel with Services and Ways in tabs; a row shows the thing on the minimap and Go takes the
+camera to it (a way in stands the camera on the road, low, looking in). The minimap in Our place draws the camera and
+the way it looks, follows it, and a tap there moves the camera. Colours are the `--map-*` tokens, light and dark.
+The Atlas (tools/newworld/map_page.py) carries the same maps: at each build it draws every drafted place's map
+afresh from its committed files and copies the map files and `web/js/placemap.js` and `web/css/placemap.css` beside the page (places/<id>.json,
+js/, css/); a place's panel offers Open the place map, loaded only when opened and drawn by the same module's
+`reader()` from the file alone (the file carries the structures' poses, the streets and a small grid of the ground
+for this), with the date it was drawn; each row's Open in the studio opens the studio at that spot (`?place=<id>`
+with `&at=x,y`, `&room=<space>` or `&way=<n>`). The Atlas is behind (`tools/newworld/atlas_state.py`) only when a
+committed input changes: a place's committed folder or the map code at HEAD, never the generated maps under out/ or
+uncommitted edits; at each build the maps are drawn afresh from the committed place files. A published Artifact cannot read the studio's
+signed-in server, so the maps travel with the page.
+Tests: `tools/tests/test_places_placemap.py`.
+
 ## Quest states in the studio
 
 A place with `states.jsonl` (carried in the draft bundle) shows a **Quest state** switch in Our place's view bar,
