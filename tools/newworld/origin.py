@@ -1008,21 +1008,41 @@ def _is_main(rt: dict) -> bool:
     return any(v is not None and v.resolve() in {m.resolve() for m in main if m.exists()} for v in rt.values())
 
 
-def _link_copy(rt: dict, scratch: Path, made: bool = True) -> dict:
-    """A copy of every store under `scratch`, by hard link (the move replaces files, never writes into one)."""
+def _written(rt: dict, made: bool = True) -> list[Path]:
+    """Every file a move may write: each store's file and each manifest whose shard digest it makes again."""
+    out = [u.path for u in units(rt, Shift(0, 0), made)]
+    if made and rt.get("out") is not None:
+        out += [p for p in digests_fixed_paths(rt) if p.exists()]
+    return out
+
+
+def shared(rt: dict, made: bool = True) -> list[Path]:
+    """The files a move may write that another name shares (a hard link: a lane's or a rehearsal's copy of a
+    build). The move writes by replacing and never into a file, but a store it changes must be one file alone:
+    it refuses while any is shared, naming them."""
+    return [p for p in _written(rt, made) if p.stat().st_nlink > 1]
+
+
+def _copy(rt: dict, scratch: Path, made: bool = True) -> dict:
+    """A copy of every file a move may write, under `scratch`: real copies, never links (a rehearsal works on
+    copies of anything a tool can write)."""
     copy = {k: (scratch / k if base is not None else None) for k, base in rt.items()}
-    for u in units(rt, Shift(0, 0), made):
-        q = copy[u.store.root] / u.path.relative_to(rt[u.store.root])
+    for p in _written(rt, made):
+        root = next(k for k, base in rt.items() if base is not None and p.is_relative_to(base))
+        q = copy[root] / p.relative_to(rt[root])
         q.parent.mkdir(parents=True, exist_ok=True)
         if not q.exists():
-            os.link(u.path, q)
-    for mf in ("plugin/placed/flora/manifest.json", "plugin/refs/flora/manifest.json", "plugin/ecology/manifest.json",
-               "plugin/ecology/harvest/manifest.json", "plugin/dressing/manifest.json"):
-        if made and rt.get("out") is not None and (rt["out"] / mf).exists():
-            (copy["out"] / mf).parent.mkdir(parents=True, exist_ok=True)
-            if not (copy["out"] / mf).exists():
-                os.link(rt["out"] / mf, copy["out"] / mf)
+            shutil.copy2(p, q)
     return copy
+
+
+def refuse_shared(rt: dict, made: bool = True) -> bool:
+    got = shared(rt, made)
+    for p in got[:10]:
+        print(f"origin: {p} is shared with another name (a hard link); copy it, never link it", file=sys.stderr)
+    if got:
+        print(f"origin: {len(got)} files the move would write are shared; nothing moved", file=sys.stderr)
+    return bool(got)
 
 
 def verify_move(rt_before: dict, rt_after: dict, shift: Shift, made: bool = True) -> tuple[list[str], dict]:
@@ -1050,7 +1070,9 @@ def prove(rt: dict, shift: Shift, scratch: Path, made: bool = True) -> int:
     if scratch.exists():
         shutil.rmtree(scratch)
     t0 = time.time()
-    copy = _link_copy(rt, scratch, made)
+    if refuse_shared(rt, made):
+        return 2
+    copy = _copy(rt, scratch, made)
     box = box_check(copy, made)
     print("field rules against the data: every world y is moved, nothing else" if not box else
           f"field rules against the data: {len(box)} faults")
@@ -1107,6 +1129,8 @@ def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -
         if state != "current":
             print(f"origin: {name} is {state} ({why}): run the rebuild first, then move", file=sys.stderr)
             return 2
+    if refuse_shared(rt):
+        return 2
     box = box_check(rt)
     if box:
         for b in box[:20]:
@@ -1115,7 +1139,7 @@ def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -
         return 2
     if scratch.exists():
         shutil.rmtree(scratch)
-    was = _link_copy(rt, scratch)
+    was = _copy(rt, scratch)
     n = apply(rt, shift)
     t1 = time.time()
     bad, c = verify_move(was, rt, shift)
@@ -1453,6 +1477,8 @@ def main(argv=None) -> int:
     if False:
         print("origin: this is the main tree's build, sources or places; the move is the owner's call "
               "(add --the-owner-said-go only on his word)", file=sys.stderr)
+        return 2
+    if refuse_shared(rt):
         return 2
     print(json.dumps(apply(rt, shift)))
     return 0

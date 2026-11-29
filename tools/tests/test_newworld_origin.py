@@ -312,6 +312,15 @@ def test_the_move_never_writes_into_a_file_a_copy_shares(tmp_path):
     assert all(q.read_bytes() == b for q, b in held.items())     # every old file stands, though its name moved on
 
 
+def test_a_store_shared_by_a_hard_link_is_refused(tmp_path, capsys):
+    import os
+    rt = _small_build(tmp_path)
+    os.link(rt["out"] / "plugin/placed/flora/manifest.json", tmp_path / "a lane's link")
+    assert o.prove(rt, S, tmp_path / "scratch") == 2
+    assert "is shared with another name" in capsys.readouterr().err
+    assert not (tmp_path / "scratch").exists()
+
+
 def test_prove_covers_the_stages_outputs_and_the_database(tmp_path, capsys):
     rt = _small_build(tmp_path)
     assert o.prove(rt, S, tmp_path / "scratch") == 0
@@ -322,7 +331,7 @@ def test_prove_covers_the_stages_outputs_and_the_database(tmp_path, capsys):
 
 def test_a_store_moved_wrongly_is_caught(tmp_path):
     rt = _small_build(tmp_path)
-    was = o._link_copy(rt, tmp_path / "was")
+    was = o._copy(rt, tmp_path / "was")
     o.apply(rt, S)
     p = rt["out"] / "plugin/placed/flora/cy-005.jsonl"
     p.write_text(p.read_text().replace('"z": 3.0', '"z": 4.0', 1))

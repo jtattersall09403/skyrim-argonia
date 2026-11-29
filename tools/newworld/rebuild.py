@@ -1545,7 +1545,7 @@ def pin_moved(tree: Tree, dx: int, dy: int) -> str:
                 q = back / p.relative_to(tree.out)
                 q.parent.mkdir(parents=True, exist_ok=True)
                 if not q.exists():          # a folder's spec and its files' specs name one file twice
-                    os.link(p, q)           # the move back replaces files, never writes into one
+                    shutil.copy2(p, q)      # a copy, never a link, of what the move back writes
         origin.apply({"out": back / "newworld", "repo": Path(tmp) / "repo", "autosave": None}, origin.Shift(-dx, -dy))
         t = Tree(repo=tree.repo, out=back, state=Path(tmp) / "state", pin_path=Path(tmp) / "pin.json")
         t.fresh = True

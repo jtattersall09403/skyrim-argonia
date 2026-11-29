@@ -293,6 +293,11 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   what the lane reads. So a file a lane's run rewrites is copied first (`cp --remove-destination`), never linked;
   in a worktree `rebuild.sh run` refuses, no stage tool is run on its default paths, and nothing is driven through
   `tools.newworld.rebuild` from Python.
+- A rehearsal, or any run of a tool that can write (the world file's writer, a place build, a move of the origin),
+  works on real copies, never links, of everything that tool can write. Its reports and digests are writes too:
+  `world.sh write` writes `water_blend.json` beside the world file, and a tool's digest of its own shards rewrites its
+  manifest. Which files a tool writes is found by reading the tool, never assumed. `python -m tools.newworld.origin`
+  copies what it moves and refuses a store that another name shares.
 - What may run in a worktree: `tools/newworld/rebuild.sh plan` (it writes nothing there), `tools/newworld/rebuild.sh
   small` (it reads the main tree's build and writes `out/newworld-small/`; it needs no link), and a tool told to
   write to another folder (`--out`, `--plugin`).
