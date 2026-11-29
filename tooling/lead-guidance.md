@@ -1,0 +1,31 @@
+# How the lead guides its lanes
+
+The lead is the most capable agent in the stack. It spends that on the lanes' hard calls, throughout their work,
+without redoing what a lane is doing and without burning the owner's allowance.
+
+**Which lanes.** The complicated ones: design, proposals, new mechanisms, anything where a wrong early choice is
+costly. Simple lanes (a fix, a setting, a clean-up) get the tick and the landing read only.
+
+**In the brief.** Every complicated lane's brief says:
+- When your research has become a design, and before you write the long text or build in bulk, commit a short
+  design note (the shape chosen and why, what was rejected, one or two fully worked examples, and whatever calls
+  are still open, each with your leaning) and send the lead one line with its path. Keep working meanwhile on what
+  the answer cannot change.
+- After that, come back with a few lines at any point where you are choosing between approaches, where a call
+  would be costly to reverse, where something measured surprises you, or where a draft table of the whole (all the
+  rows, before the prose is polished) is ready.
+
+**What the lead does with a note.** Reads it whole and answers the same hour: a ruling on each open call, the
+flaws in the design (a contradiction, a requirement of the owner's not answered, a cheaper way, how Bethesda does
+it), and what to bring back next. It asks for as many open calls as there are, never a fixed number. It writes
+nothing the lane is writing.
+
+**Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
+finished output critically before landing it; a shortfall goes straight back to the same agent.
+
+**What the lead keeps for itself.** The piece of a job that most needs judgement across lanes (a design that
+several lanes feed, the overall story) is the lead's own work, started when the lanes' findings arrive.
+
+**Cost.** A note is tens of lines and an answer a dozen; the lead never opens a lane's transcript and never
+re-runs its research. Where a blocker is the owner's (a credit, a call), the lead posts the owner issue at once
+and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.
