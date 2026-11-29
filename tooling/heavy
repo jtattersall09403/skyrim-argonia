@@ -10,6 +10,19 @@ def slots():
         return int(os.environ.get("HEAVY_SLOTS", "3"))
 d = os.path.expanduser("~/.argonia/locks")
 t0 = time.time(); held = None
+# Memory: a command that loads the whole world or the plugin through dotnet takes 7 to 10 GB on this 15 GB machine,
+# so only one of those runs at a time (two at once and the kernel kills one, and its lane runs it again).
+BIG = ("tools.places check", "tools.places build", "tools.places draft", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
+       "dotnet", "checks.sh", "pg-test", "questform")
+big = None
+if os.environ.get("HEAVY_BIG") != "0" and any(k in " ".join(sys.argv[1:]) for k in BIG):
+    big = open(f"{d}/heavy.big", "w")
+    while True:
+        try:
+            fcntl.flock(big, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+        except OSError:
+            time.sleep(3)
+    print(f"heavy: the one big-memory slot after {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
 while held is None:
     for i in range(slots()):
         f = open(f"{d}/heavy.{i}", "w")
