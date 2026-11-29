@@ -48,6 +48,7 @@ CX, CY = 7200.0, -469700.0
 PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
 CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the builder gives each its own exact contents
+TRAPDOOR = "0E9E07:Skyrim.esm"                 # a trapdoor (FarmBTrapdoor01): station 5's own door to unlock
 LEVER = "0F13AC:Skyrim.esm"                    # a lever (defaultPuzzleLever01NoFurn)
 MARKER = "00003B:Skyrim.esm"                   # an XMarker
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
@@ -115,7 +116,7 @@ STATIONS = [
                 "result.open_recipe + trigger.take:thing@inside",
                 "trigger.take:thing@outside > trigger.line:topic:person@inside"]},
     {"id": "pg06", "post": 5, "title": "Unlock the hall door and go in",
-     "why": "an unlock result opening the door that the next stage's use trigger waits on",
+     "why": "an unlock result opening the door (a trapdoor of the station's own) that the next stage's use trigger waits on",
      "covers": ["result.unlock_door:door@outside", "trigger.use:door@inside", "trigger.use:door@outside",
                 "trigger.take:thing@inside", "trigger.use:activator@outside > trigger.use:door@outside",
                 "objective.marker:door", "result.unlock_door:door@outside + trigger.use:door@outside",
@@ -265,6 +266,62 @@ def _formid(key: str) -> str | None:
     return None if local is None else f"{local:06X}:ArgoniaNWPlaces.esp"
 
 
+def place_ref(key: str) -> dict | None:
+    """The place's own row (spaces/<space>/refs.jsonl) of the thing its formids.json `key` names, with its space."""
+    d = tl.REPO / "newworld/places" / PLACE
+    try:
+        ids = json.loads((d / "formids.json").read_text())
+    except (OSError, ValueError):
+        return None
+    want = ids.get(key)
+    rid = next((k[4:] for k, v in ids.items() if v == want and k.startswith("ref:") and k != key), None)
+    for f in sorted((d / "spaces").glob("*/refs.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln.strip() and json.loads(ln).get("id") == rid:
+                return json.loads(ln) | {"space": f.parent.name}
+    return None
+
+
+def _row_at(row: dict) -> dict | None:
+    x, y, z = (float(v) for v in row["pos"])
+    if row["space"] == "exterior":
+        return {"cell": NW_WORLD, "interior": False, "x": x, "y": y, "z": z, "rz": float(row.get("rot", [0, 0, 0])[2])}
+    cell = _formid(f"space:{row['space']}")
+    return {"cell": cell, "interior": True, "x": x, "y": y, "z": z, "rz": float(row.get("rot", [0, 0, 0])[2])} if cell else None
+
+
+def existing_faults() -> list[str]:
+    """Every station form's use of a thing the place stands (an `existing` placement) against the place's own row:
+    the same spot (within 2 units) and the same lock. A form that guesses a door's place or gives it a lock of its
+    own would build a door that differs from the one the player meets, and a lock one station sets binds every
+    station that walks through it."""
+    d = tl.REPO / "newworld/places" / PLACE
+    try:
+        ids = json.loads((d / "formids.json").read_text())
+    except (OSError, ValueError):
+        return []
+    by_id = {f"{v:06X}:ArgoniaNWPlaces.esp": k for k, v in ids.items() if not k.startswith("ref:")}
+    out = []
+    import math
+    for f in sorted(FORMS.glob("*.json")):
+        form = json.loads(f.read_text())
+        for r in form["refs"]:
+            key = by_id.get((r["placement"] or {}).get("existing", ""))
+            if key is None:
+                continue
+            row = place_ref(key)
+            if row is None:
+                out.append(f"{f.name}: {r['id']} names {key}, which the place has no row for")
+                continue
+            at, want = r.get("at"), _row_at(row)
+            if not at or not want or math.dist((at["x"], at["y"], at["z"]), (want["x"], want["y"], want["z"])) > 2:
+                out.append(f"{f.name}: {r['id']} stands at {at and (at['x'], at['y'], at['z'])}, the place's {key} at "
+                           f"{want and (want['x'], want['y'], want['z'])}")
+            if (r.get("lock") or None) != (row.get("lock") or None):
+                out.append(f"{f.name}: {r['id']} has lock {r.get('lock')}, the place's {key} {row.get('lock')}")
+    return out
+
+
 def _room_cell() -> str | None:
     return _formid("space:hall")
 
@@ -308,11 +365,16 @@ class Form:
         return self.existing(rid, "door", key, inside, **extra)
 
     def existing(self, rid, kind, key, inside, **extra):
-        """A thing the place's draft stands there (its formids.json `key`), used by the station as it is."""
+        """A thing the place's draft stands there (its formids.json `key`), used by the station as it is: its spot
+        and its lock are the place's own row's (place_ref), never a station's guess, so no station locks a door
+        another station walks through."""
         r = {"id": rid, "kind": kind, "enabled": True, "placement": {"existing": _formid(key) or UNDRAFTED}, **extra}
-        at = _spot_of(self.qid, rid) or _spot(self.st["post"], inside, 200.0)
+        row = place_ref(key)
+        at = _row_at(row) if row else None
         if at is not None:
             r["at"] = at
+        if row and row.get("lock"):
+            r["lock"] = row["lock"]
         if inside:
             self.inside.add(rid)
         self.form["refs"].append(r)
@@ -535,27 +597,31 @@ def _pg05(st):
 def _pg06(st):
     f = Form(st); k = f.keeper()
     lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, dx=-150)
-    d = f.door(f"door.{f.sid}.hall-door", "door:hall", False, lock={"level": "key"})
+    h = f.ref(f"door.{f.sid}.trapdoor", "door", "existing_base", TRAPDOOR, dx=150, lock={"level": "key"})
+    d = f.door(f"door.{f.sid}.hall-door", "door:hall", False)
     d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
     item = ITEMS["salt"]
     t = f.ref(f"thing.{f.sid}.salt", "thing", "item", item, True, dx=60)
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 5 says the lever by his post unlocks the hall door.")
-    f.stage(20, "I pulled the lever, and the hall door is unlocked.", [{"do": "unlock_door", "ref": d}])
-    f.stage(30, "I went into the hall.", [_held(item, 40)])
-    f.stage(40, "I took the salt pile in the hall. I should go back out.")
-    f.stage(50, "I came back out of the hall.", ending="completed")
+    f.stage(10, "Keeper 5 says the lever by his post unlocks the trapdoor beside it.")
+    f.stage(20, "I pulled the lever, and the trapdoor is unlocked.", [{"do": "unlock_door", "ref": h}])
+    f.stage(30, "I opened the trapdoor. Keeper 5 left a salt pile in the hall.")
+    f.stage(40, "I went into the hall.", [_held(item, 50)])
+    f.stage(50, "I took the salt pile in the hall. I should go back out.")
+    f.stage(60, "I came back out of the hall.", ending="completed")
     f.objective(10, "Pull the lever by Keeper 5's post.", [10], [20], [lv])
-    f.objective(20, "Go into the hall.", [20], [30], [d])
-    f.objective(30, "Take the salt pile by the door.", [30], [40], [t])
-    f.objective(40, "Leave the hall by its door.", [40], [50], [d2])
-    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("use", d, 20, 30); f.trigger("take", t, 30, 40)
-    f.trigger("use", d2, 40, 50)
+    f.objective(20, "Open the trapdoor.", [20], [30], [h])
+    f.objective(30, "Go into the hall.", [30], [40], [d])
+    f.objective(40, "Take the salt pile by the door.", [40], [50], [t])
+    f.objective(50, "Leave the hall by its door.", [50], [60], [d2])
+    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("use", h, 20, 30); f.trigger("use", d, 30, 40)
+    f.trigger("take", t, 40, 50); f.trigger("use", d2, 50, 60)
     f.step("ask Keeper 5 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("pull the lever", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
-    f.step("go in by the hall door", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 30 shown"])
-    f.step("take the salt pile", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
-    f.step("leave by the door", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
+    f.step("open the trapdoor", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 30 shown"])
+    f.step("go in by the hall door", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 50"], [f"items player {item} >= 1"])
+    f.step("leave by the door", [f"stage {f.edid} >= 60"], [f"quest {f.edid} completed"])
     return [f]
 
 
@@ -1068,7 +1134,7 @@ def faults() -> list[str]:
     cov = coverage()
     out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
     out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
-    return out + site_faults() + base_faults()
+    return out + site_faults() + base_faults() + existing_faults()
 
 
 def _draft_spots() -> None:
