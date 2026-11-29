@@ -106,8 +106,11 @@ def follow(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str], tur
         ox, oy = offset(by_src[lid], by_src[fid], turn_of(f.get("cluster")))
         sx, sy = plan_shift(f)
         x, y = round(f["pos"][0] - sx + ox, 2), round(f["pos"][1] - sy + oy, 2)
-        if abs(x - row["pos"][0]) > 0.011 or abs(y - row["pos"][1]) > 0.011:
+        z = round(f["pos"][2] + by_src[lid]["pos"][2] - by_src[fid]["pos"][2], 2)   # a raised fixture lifts its light
+        if abs(x - row["pos"][0]) > 0.011 or abs(y - row["pos"][1]) > 0.011 or abs(z - row["pos"][2]) > OFFSET_TOL:
             row["pos"][0], row["pos"][1] = x, y
+            if abs(z - row["pos"][2]) > OFFSET_TOL:
+                row["pos"][2] = z
             n += 1
     return n
 
