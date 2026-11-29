@@ -61,7 +61,11 @@ furniture on the same spots).
 1. **The plan.** Where more than three buildings of a place share one source interior, give the others a different
    carried room from what we hold (`place-plan`'s candidates and `look --source <source> at` to see them): one that
    fits the building outside, its footprint and door side judged from the real meshes of both (`look at <building>`,
-   `section`, `in <room> overview`), and copied by `draft add` with its door pair (above). Choose before furnishing.
+   `section`, `in <room> overview`), and copied by `draft add` with its door pair (above). Choose before furnishing,
+   one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
+   in the place's notes; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
+   choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
+   an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's

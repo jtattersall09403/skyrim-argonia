@@ -1,6 +1,6 @@
 ---
 name: place-streets
-description: A place's walking - the world's road and every walk kept clear, the source's own walking mesh carried by the build, what each hand change (delete, move, add, land brush) does to it, spurs and flights to what is added, carried walks and patrols, and how to read a streets, doors, navmesh or reach failure. Use when a walk, door arrival or patrol is judged, when something stands in a road or a walk, when a streets, doors or navmesh check fails, and when something added needs a way to it.
+description: A place's walking - a town's plan (ways in from the world's roads, a main street, lanes to every porch, real squares), the world's road and every walk kept clear, the source's own walking mesh carried by the build, what each hand change (delete, move, add, land brush) does to it, spurs and flights to what is added, carried walks and patrols, and how to read a streets, doors, navmesh or reach failure. Use when a walk, door arrival or patrol is judged, when something stands in a road or a walk, when a streets, doors or navmesh check fails, and when something added needs a way to it.
 ---
 
 # Walks and the walking mesh
@@ -46,6 +46,48 @@ side of its deck").
 - A way over a ship's rail, a jetty's end or a stair keeps the walk the source gives it (a jetty laid level with a
   ship's rail as the source moors it); where a source's own pieces stand at a way's edge (posts either side of a
   jetty), they are allowed on the path with that reason.
+
+## A town's plan: ways in, streets, lanes and squares
+
+A town or city is laid out as a person would walk it: from each way in along a main street to its centre, with
+lanes off it to every house and open places where people gather. It is designed by hand and by eye, a stretch at a
+time, looking and adjusting; the tools measure and check, they never choose a line. Skyrim's own towns are the
+measure (Riverwood): each road's arrival is marked on the road's line, the world's road goes on as the main street,
+houses front it five to nine metres from its line with their doors facing it or a short lane, and no door faces the
+back of another building.
+
+1. **Read the plan.** `python -m tools.places planview <place> [--working] [--box=x0,y0,x1,y1]` draws the ground,
+   every footprint from its mesh, the world's roads, the place's walks by level, every porch with its front (green on
+   a walk, red off one; a doorless house's porch counts, its front learned from the doored copies of its model),
+   the ways in and the open spaces. The studio's Ways in list and `placemap <place>` say which way in no street meets.
+2. **Ways in.** Every world road that reaches the place, and the place's own road node where roads meet away from
+   its houses, gets a designed arrival: the street continues the road into the place (a street row from the
+   arrival, never a gap), and the arrival is marked on the street's line with the place's own culture's pieces either
+   side (a carved totem and a banner on its pole for the Root-Folk, a lamp post), with room to stand and a clear
+   sightline in. A channel or a creek on the way is crossed by a bridge of the culture's kit (a rope bridge of King of
+   the Murkmire's cypress stockade), landing on both banks. Boat and rootworm arrivals are their landings.
+3. **The main street and the rest by level.** One main street: the world's road where it runs through, carried on
+   to the centre by a painted street (`kind` street, `style` street, 256 wide). A second street is narrower and
+   lighter (192, `style` path). Lanes are 192, painted as paths, and each serves several houses; a door's or an
+   outlier's own walk is 128, trodden. Where two streets meet, make the junction deliberate (a widening, a lamp
+   post). A street is laid a stretch at a time on the plan, then `look <place> probe --all` says what stands in it,
+   then `look <place> along <street> [--no-plants]` shows it end to end at eye height.
+4. **Nothing on the road.** No building stands on the world road's painted bed: move it off to front the road (by
+   the least shift that clears the bed and the street's shoulder, then seat it and look); a rock on a city's road
+   goes. The ways check misses this where the walking mesh goes round the house; the streets check does not.
+5. **Every porch on a walk.** A house whose porch faces a bank, a wall or the back of another building is turned or
+   moved to face a street or lane, rather than a lane bent round to its back; a cluster gets one lane with a small
+   shared yard its porches face; a house standing alone keeps its own short walk. Door walks end on their street.
+6. **Squares are places.** The centre the record implies (its tree, hall or market), a market, a landing: each a
+   `draft.squares` row {name, at, r, why}, on level ground (`look <place> land <x,y> <r> --level <z>` only where it is
+   not), surfaced in the road's own material with a sharp edge (`look <place> paint "mud track" --polygon ...
+   --softness 0.15`), cleared (the clearance stage clears the plants inside it), and dressed at its edge facing in
+   (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth. Look from where a
+   player arrives, by day.
+
+Enforced by the streets check (`tools/places/townplan.py`, `python -m tools.places townplan <place>`): no building
+on the world road's bed (and in a city no rock); in a city every road's way in met by a street and every porch
+within 300 units of a walk.
 
 ## The source's mesh is the place's
 

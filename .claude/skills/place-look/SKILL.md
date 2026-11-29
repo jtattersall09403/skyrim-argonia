@@ -43,6 +43,9 @@ code changes.
 | The numbers of every house, deck, door, tree and loose piece | `measure` |
 | See what stands under trees | any view with `--no-canopy` (from high or above it is cut by itself when the canopy hides most of the subject; the subject itself, a Hist looked at, keeps its crown, and a sap pool is never cut) |
 | Is the way open | `walk <from> <to>` |
+| A street or lane judged end to end | `along <path id or name \| x,y x,y ...> [--n 3]`: standing on it at eye height looking along it; a stop under a crown steps a pace on or back, then lowers the eye |
+| The built town in a forest | any view with `--no-plants` (trees, plants and ground cover left out, as the studio's hide-plants switch); the hand-over looks with plants on, by day |
+| A town's plan from above | `python -m tools.places planview <place> [--working]` (footprints, walks by level, porch fronts, ways in, squares) |
 | How a player meets the place, walking it | `playwalk` (the tour), `playwalk <from> <to>`, `playwalk --rooms`; after every change to a stair, bridge, door or street, `playwalk` across it |
 | Where to look next | `overview` |
 | What is at a pixel | `pick <png> <px> <py>`: what is drawn there, then what lies behind it |
@@ -60,7 +63,8 @@ code changes.
    [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its pose, owner and seat, its new mesh's underside where the old one's was; the answer lists what the new mesh cuts into and the files naming the old id: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
-   stop short, a ramp to an added door; when a mound would need more, bring the unit down instead). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
+   stop short, a ramp to an added door; when a mound would need more, bring the unit down instead; `land <x,y>
+   <radius> --level <z>` makes the inner part level at z for a square, eased back at the radius). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
    is never moved without its deck unless `--piece` is given; `move` and
    `sink` answer with each deck's height over the ground before and after, which is the number to judge. A copy
    is seated where it stands and carries the reason you give it. `steps` lays one flight of the place's own kit
