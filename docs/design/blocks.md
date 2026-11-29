@@ -148,13 +148,19 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `Show()` waits for the player and returns the pressed button's number in the record's list; the row that shows it
   is followed by one SetStage per button. It is shown from a stage's rows once the line that leads to it has ended,
   never from inside a conversation. `Debug.MessageBox` is not a choice: it does not wait and returns nothing.
-- **A fight that ends in a yield.** Skyrim's brawl, as its own records build it (the recipe's measured fields are in
-  [AUDIT](../research/modding-skills/AUDIT.md), "the brawl"): the opponent joins the brawl's faction for the fight,
-  fists only (a drawn weapon or a spell turns it into an assault and a crime), and yields when badly hurt instead of
-  dying; the yield is the stage the fight sets. Only an opponent whose voice type is in the brawl's voice list says
-  the challenge and the yield, so our opponent is given a voice of that list, and the victory reply is our own line
-  for our opponent (vanilla's names only its own people). Nobody is made essential for it: the yield is the brawl's,
-  not a flag on the person, so the person can still die in any other fight.
+- **A fight that ends in a yield.** Skyrim's brawl, as Skyrim.esm builds it (`DGIntimidateQuest`, measured): a
+  quest of its own (priority 90) whose opponent alias joins the brawl faction (`DGIntimidateFaction`, 04CFA6) and
+  carries `DGIntimidateAliasScript` with the unarmed weapon, and whose player alias carries `DGIntimidatePlayerScript`.
+  Both aliases are Essential while the fight runs: a beaten opponent drops to bleedout instead of dying, and that
+  bleedout is the yield, which sets the fight's stage; the fight quest stops at the yield, its aliases clear, and the
+  person is mortal again. Fists only: a drawn weapon or a spell turns it into an assault. Only an opponent whose voice
+  type is in the brawl's voice list (`VoicesBrawling`, 19 voice types) says the challenge and the yield, so our
+  opponent is given a voice of that list, and the victory reply is our own line for our opponent (vanilla's names only
+  its own people). The Essential flag lives on the fight's own alias, never on the person, and only for the fight:
+  in any other fight the person can die. This is not an exception to "nobody is essential", which is about the people
+  the story lets the player kill: the flag is the brawl's mechanism for the fight's length. `questcheck`'s `mortal`
+  rule refuses an Essential alias on any quest of ours; the fight quest's two aliases are the one shape it allows,
+  and only on a quest whose every ending and yield stage stops it.
 - **An ending scene.** A Scene record owned by the quest: its actors are the quest's aliases by alias number, its
   phases run in order, its actions name an actor by alias number and a topic of the Scene subtype (SCEN) whose one
   response carries that speaker's condition. It is started from a stage's rows (`Start()`), never "Begin on Quest

@@ -1256,3 +1256,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
   - The world's origin is the owner's call, after a short in-game test
     (docs/research/modding-skills/WORLD-ORIGIN.md).
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): a fight that ends in a yield is built as
+  Skyrim builds its brawl. The fight's own quest makes the opponent and the player Essential, but only while the fight
+  runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
+  is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
+  fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
