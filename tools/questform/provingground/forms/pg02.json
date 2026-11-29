@@ -97,7 +97,7 @@
    "placement": {
     "base": {
      "kind": "template_person",
-     "id": "74476D:King of the Murkmire.esp"
+     "id": "01412F:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -107,8 +107,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -38464.0,
-    "y": -522240.0,
+    "x": 8640.0,
+    "y": -460800.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -121,7 +121,7 @@
    "placement": {
     "base": {
      "kind": "template_person",
-     "id": "74476D:King of the Murkmire.esp"
+     "id": "01412F:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",

@@ -12,8 +12,19 @@ another, and the recorder records only on a new game, where no old script instan
 built on a block still owed (blocks.md "Blocks owed") has its steps and expected state now and is built the day
 its block is (`owed`).
 
+What the place must have standing (its draft, by the place skills; the stations place everything else themselves):
+- a path past posts 1 to 10 outside, about 400 units apart west to east, each post marked (a stake or lantern), and
+  a clear arrival point for the travel power at post 1;
+- one hall (a room of one carried hut) by the path, its door the hall's only way in: formids.json keys `space:hall`
+  (its cell), `door:hall` (the outer face) and `door:hall-in` (the inner face); posts 11 to 13 along its walls;
+- at post 9, a young Hist and its dead twin on one enable parent (the living one enabled by it, the dead one its
+  opposite), as the Hist places' living and dead states are made (place-story), the parent's formids.json key
+  `ref:hist-parent`; station 12 switches the parent off;
+- open ground about 1,800 units north of post 6 (station 6's bandit and mudcrab) with navmesh to it.
+
     python3 -m tools.questform.provingground.stations write
     python3 -m tools.questform.provingground.stations check
+    python3 -m tools.questform.provingground.stations ready <dir>   the forms whose things all have spots
 """
 from __future__ import annotations
 
@@ -30,9 +41,10 @@ EXPECT = HERE / "expect"
 PLACE = "proving-ground"
 PLUGIN = "ArgoniaProvingGround.esp"
 NW_WORLD = "000800:ArgoniaNewWorld.esm"
-# the proving ground's cell (-10, -128), dry ground about 12 km west of Stormhold, 3.7 km from any place
-CX, CY = -38912.0 + 2048.0, -524288.0 + 2048.0
-PERSON = "74476D:King of the Murkmire.esp"     # an Argonian commoner base the new world's places already use
+# the proving ground's game cell (2, -113) in the Valley of Storms: dry flat ground about 720 m north of Stormhold
+# and 500 m from any place (measured on the world's heights)
+CX, CY = 10240.0, -460800.0
+PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
 CHEST = "0F8E9C:Skyrim.esm"                    # an empty chest base (no respawn)
 LEVER = "0D2C7B:Skyrim.esm"                    # a pull lever activator
@@ -253,7 +265,11 @@ class Form:
         return rid
 
     def door(self, rid, key, inside, **extra):
-        r = {"id": rid, "kind": "door", "enabled": True, "placement": {"existing": _formid(key) or UNDRAFTED}, **extra}
+        return self.existing(rid, "door", key, inside, **extra)
+
+    def existing(self, rid, kind, key, inside, **extra):
+        """A thing the place's draft stands there (its formids.json `key`), used by the station as it is."""
+        r = {"id": rid, "kind": kind, "enabled": True, "placement": {"existing": _formid(key) or UNDRAFTED}, **extra}
         at = _spot_of(self.qid, rid) or _spot(self.st["post"], inside, 200.0)
         if at is not None:
             r["at"] = at
@@ -602,7 +618,7 @@ def _pg11(st):
 
 def _pg12(st):
     f = Form(st); k = f.keeper(inside=True)
-    parent = f.ref(f"marker.{f.sid}.hist-parent", "marker", "existing_base", MARKER, dx=400)
+    parent = f.existing(f"marker.{f.sid}.hist-parent", "marker", "ref:hist-parent", False)
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 9 says the young tree by post 9 dies when she gives the word.")
     f.stage(20, "The young tree by post 9 is dead.", [{"do": "switch_off", "ref": parent}], ending="completed")
@@ -707,6 +723,13 @@ def _draft_spots() -> None:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def placed(form: dict) -> bool:
+    """Every ref of the form has its spot (or lies in a container or on a person), and no form id waits on the
+    place's draft."""
+    return UNDRAFTED not in json.dumps(form) and all(
+        "at" in r or "container" in r["placement"] or "carried_by" in r["placement"] for r in form["refs"])
+
+
 def write() -> int:
     for d in (FORMS, EXPECT):
         d.mkdir(exist_ok=True)
@@ -725,8 +748,16 @@ def write() -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["write", "check"])
+    ap.add_argument("cmd", choices=["write", "check", "ready"])
+    ap.add_argument("out", nargs="?")
     a = ap.parse_args(argv)
+    if a.cmd == "ready":     # the forms whose every thing has its spot (the hall's wait on the place's draft)
+        out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+        ready = [f for f in sorted(FORMS.glob("*.json")) if placed(json.loads(f.read_text()))]
+        for f in ready:
+            (out / f.name).write_text(f.read_text())
+        print(f"stations: {len(ready)} of {len(list(FORMS.glob('*.json')))} forms placed: {', '.join(f.stem for f in ready)}")
+        return 0
     bad = faults()
     for b in bad:
         print(b, file=sys.stderr)

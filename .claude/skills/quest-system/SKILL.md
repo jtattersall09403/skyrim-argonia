@@ -36,6 +36,11 @@ see it; no music or weather; nothing built or moved in the world; no script of a
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
 the way each such dramatic job is done inside the ceiling.
 
+**Every block is proven in the engine at the proving ground** ([block-test](../../../docs/design/block-test.md)):
+a small station for each shape a quest uses, walked by the owner on a new game, its steps recorded. A quest is built
+only from proven shapes (`python3 -m tools.questform proven`), and a changed builder or script sends its shapes back
+to their station.
+
 **Fifteen added blocks, open to any quest** once each is proven ([blocks](../../../docs/design/blocks.md),
 "Blocks owed"):
 

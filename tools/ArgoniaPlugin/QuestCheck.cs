@@ -5,7 +5,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
 // questcheck <Argonia.esp> <papyrus dir> <plugins in load order...>: one read-back over every quest of ours (ARG_*, bar
-// ARG_BlockTest* and ARG_Opening) in the built plugin, asking not "is it what the builder meant" but "can it happen".
+// ARG_PG_* (the proving ground's stations) and ARG_Opening) in the built plugin, asking not "is it what the builder meant" but "can it happen".
 // The loader builds a plain model (quests, stages, objectives, aliases, packages, zones, refs, navmeshes, INFOs and the
 // Papyrus SOURCE of every script: papyrus/*.psc and papyrus/generated/*.psc, since the .pex are compiled elsewhere);
 // each rule is one pure function over that model, unit-tested on hand-made models by `questcheck --selftest`.
@@ -704,7 +704,7 @@ static partial class QuestCheck
     {
         var e = q.EditorID ?? "";
         var res = new Q { Key = q.FormKey.ToString(), Edid = e, RunOnce = q.Flags.HasFlag(Quest.Flag.RunOnce), StartGame = q.Flags.HasFlag(Quest.Flag.StartGameEnabled),
-            Check = e.StartsWith("ARG_") && !e.StartsWith("ARG_BlockTest") && e != "ARG_Opening" && !IsFormBuilt(q)
+            Check = e.StartsWith("ARG_") && !e.StartsWith("ARG_PG_") && e != "ARG_Opening" && !IsFormBuilt(q)
                 && q.Stages.Any(s => s.Index > 0) }; // a story quest; a dialogue-only quest (ARG_Talk) has no stage but 0
         foreach (var s in q.Stages)
             res.Stages.Add(new St { Index = s.Index, StartUp = s.Flags.HasFlag(QuestStage.Flag.StartUpStage),

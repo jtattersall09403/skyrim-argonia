@@ -312,9 +312,9 @@ quest never moves another's id: `quest:<quest>`, `ref:<ref>`, `npc:<ref>`, `dial
 `pack:<quest>:<line>`, `msg:<quest>:<hash>`, `glob:<number>`, `fac:<faction>`, `watch`, `watchmsg:<kind>`.
 
 **How the seed gets the forms.** `plugin.sh seed` compiles every quest record that fits to `out/questform`
-(`compile --all --owed-ok`) and builds those forms; `seed --blocktest` (`QUESTFORM_BLOCKTEST=1`) adds
-`tools/questform/blocktest/*.json`, the agents' diagnostic, which never ships ([block-test](block-test.md));
-`QUESTFORM_DIRS` overrides the directories. Every quest of ours is built from its form; no quest has a builder of its own. A refused form is left
+(`compile --all --owed-ok`) and builds those forms; `QUESTFORM_DIRS` overrides the directories. The proving ground's
+stations ([block-test](block-test.md)) are seeded alone over the new world by `seed-forms` (`plugin.sh pg-test`)
+and never ship. Every quest of ours is built from its form; no quest has a builder of its own. A refused form is left
 out (found by a trial build on a copy of the plugin, so a form that fails for want of it is left out too) and listed
 only when its quest is on the seed's short list of quests being rewritten whole (`rewriting` in `plugin.sh`); any
 other refusal fails the seed, so no quest is dropped silently. `plugin.sh seed --refused-ok` leaves out every refused
@@ -327,7 +327,7 @@ stage) asks for. A quest's people answer "Who are you?" from the form's own line
 
 **The reader and the tests.** `plugin.sh questform-read <dir>` turns every form-built quest of the built plugin back
 into its form from the records alone (a record the form cannot say fails the read). `plugin.sh questform-test` seeds the
-block test and the example into a scratch plugin, reads it back, compares it with the forms and runs the gate's quest
+example into a scratch plugin, reads it back, compares it with the forms and runs the gate's quest
 rules on it. `ArgoniaPlugin questform --selftest` (`tools/tests/test_questform_build.py`) proves each refusal on
 hand-made forms with no game data.
 
@@ -404,7 +404,8 @@ world entries they name, the walk's settings and the walker's code, so only what
 ## The gate
 
 `make check` runs the form's unit tests and `python3 -m tools.questform gate`: the example
-(`tools/questform/examples/opening.json`) and the block test (`tools/questform/blocktest/`, also as a set) pass, the
+(`tools/questform/examples/opening.json`) and the proving ground's stations (`tools/questform/provingground/forms/`,
+also as a set, held to the tally of shapes) pass, the
 forms of every record that fits pass as a set, and every quest record with stages is compiled and checked against
 `story/data/questform_owed.json`, which lists each quest that does not fit with its refused terms (a failed rule is
 `check:<rule>`). The gate fails on a quest that does not fit and is not listed, on a listed quest that now fits, and
