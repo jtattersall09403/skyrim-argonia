@@ -5,12 +5,15 @@ expect objective ARG_PG_PG06 10 shown
 step 2 pull the lever
 when stage ARG_PG_PG06 >= 20
 expect objective ARG_PG_PG06 20 shown
-step 3 go in by the hall door
+step 3 open the trapdoor
 when stage ARG_PG_PG06 >= 30
 expect objective ARG_PG_PG06 30 shown
-step 4 take the salt pile
+step 4 go in by the hall door
 when stage ARG_PG_PG06 >= 40
-expect items player 034CDF:Skyrim.esm >= 1
-step 5 leave by the door
+expect objective ARG_PG_PG06 40 shown
+step 5 take the salt pile
 when stage ARG_PG_PG06 >= 50
+expect items player 034CDF:Skyrim.esm >= 1
+step 6 leave by the door
+when stage ARG_PG_PG06 >= 60
 expect quest ARG_PG_PG06 completed

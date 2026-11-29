@@ -74,7 +74,7 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 3 | Take a thing outside and hand it in | the take alias in the open; a line gated on holding the thing |
 | 4 | Open a chest outside, take from it, tell the hall | a use and a take on a container outside, then a line inside |
 | 11 | The hall | a chest, a thing and a book inside; ownership given; a room of your own; a recipe opened |
-| 5 | Unlock the hall door and go in | an unlock that opens the door the next trigger waits on; in and out by the door |
+| 5 | Unlock a trapdoor, then the hall | an unlock that opens the door the next trigger waits on (a trapdoor of its own, so no other station waits on its key); in and out by the hall door |
 | 12 | A creature let loose in the hall | a creature switched on across the door, killed, its body searched |
 | 6 | A bandit who speaks first and draws | a spell taught from the load order; people switched on outside from the hall; a speaker turned hostile; deaths outside |
 | 13 | A lever, and a person in the hall | an activator inside; a person switched on inside and killed |
