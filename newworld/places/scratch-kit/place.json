@@ -354,19 +354,19 @@
     "why": "scratch proof, kit piece: the crossing's south alcove (a dead end)"
    },
    {
-    "base": "King of the Murkmire.esp:0942CA",
+    "base": "King of the Murkmire.esp:01A8A6",
     "kind": "static",
     "space": "ScratchKitNew",
     "pos": [
      1312,
-     3568,
-     96
+     3504,
+     -224
     ],
-    "rot_z": 1.5708,
+    "rot_z": 4.71239,
     "tier": "AGENT_INVENTED",
     "key": "n5",
     "scale": 1.0,
-    "why": "scratch proof, kit piece: the burial room's hall, north of the crossing"
+    "why": "scratch proof, kit piece: the stair down from the crossing into the sunken burial room"
    },
    {
     "base": "King of the Murkmire.esp:01A89E",
@@ -375,13 +375,13 @@
     "pos": [
      1312,
      3952,
-     96
+     -224
     ],
     "rot_z": 4.71239,
     "tier": "AGENT_INVENTED",
     "key": "n6",
     "scale": 1.0,
-    "why": "scratch proof, kit piece: the burial room's catacomb wall, closing it at the north"
+    "why": "scratch proof, kit piece: the burial room's catacomb wall, its niches at the foot of the stair"
    },
    {
     "base": "King of the Murkmire.esp:50E7A4",
@@ -399,34 +399,34 @@
     "why": "scratch proof, kit piece: the gate frame between the crossing and the shrine"
    },
    {
-    "base": "King of the Murkmire.esp:4F9FE3",
+    "base": "King of the Murkmire.esp:01A8A6",
     "kind": "static",
     "space": "ScratchKitNew",
     "pos": [
-     2272,
+     2336,
      2992,
      96
     ],
-    "rot_z": 0.0,
+    "rot_z": 3.14159,
     "tier": "AGENT_INVENTED",
     "key": "n8",
     "scale": 1.0,
-    "why": "scratch proof, kit piece: the shrine's hall"
+    "why": "scratch proof, kit piece: the stair up past the gate to the raised shrine"
    },
    {
-    "base": "King of the Murkmire.esp:50E79E",
+    "base": "King of the Murkmire.esp:4F9FE3",
     "kind": "static",
     "space": "ScratchKitNew",
     "pos": [
      2784,
      2992,
-     96
+     416
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
     "key": "n9",
     "scale": 1.0,
-    "why": "scratch proof, kit piece: the shrine's dead end, closing it at the east"
+    "why": "scratch proof, kit piece: the shrine's hall, raised over the crossing"
    },
    {
     "base": "King of the Murkmire.esp:03B49B",
@@ -447,6 +447,21 @@
      404
     ],
     "why": "scratch proof: the ruin's way out, an Ayleid door at the top of the entrance stair where KotM sets it"
+   },
+   {
+    "base": "King of the Murkmire.esp:50E79E",
+    "kind": "static",
+    "space": "ScratchKitNew",
+    "pos": [
+     3296,
+     2992,
+     416
+    ],
+    "rot_z": 0.0,
+    "tier": "AGENT_INVENTED",
+    "key": "n10",
+    "scale": 1.0,
+    "why": "scratch proof, kit piece: the shrine's dead end, closing it at the east"
    }
   ]
  },
