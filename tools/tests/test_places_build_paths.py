@@ -169,3 +169,11 @@ def test_two_clear_rows_naming_one_world_ref_are_named_plainly(monkeypatch):
     out = build.plan_clear([{"id": "a", "base": "W:000001", "pos": [10.0, 10.0, 0.0], "by": "agent"},
                             {"id": "b", "base": "W:000001", "pos": [12.0, 10.0, 0.0], "ref": "W:AAAA", "by": "draft"}], facts)
     assert len(out) == 1 and len(probs) == 1 and "two rows clear one world ref" in probs[0]
+
+
+def test_a_cleared_world_creature_is_marked_so_the_walking_mesh_does_not_look_for_its_mesh():
+    crab = {"base": "W:000002", "fk": "W:BBBB", "pos": [50.0, 10.0, 0.0], "actor": True}
+    tree = {"base": "W:000001", "fk": "W:AAAA", "pos": [10.0, 10.0, 0.0]}
+    facts = {"by_cell": {build.cell_of(10.0, 10.0): {"refs": [tree, crab]}}}
+    out = build.plan_clear([{"base": "W:000001", "pos": [10.0, 10.0, 0.0]}, {"base": "W:000002", "pos": [50.0, 10.0, 0.0]}], facts)
+    assert [r.get("actor", False) for r in out] == [False, True]

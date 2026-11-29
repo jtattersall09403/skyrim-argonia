@@ -5,6 +5,10 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
+   "shape": "trigger.take:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
    "shape": "trigger.take:thing@outside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
@@ -269,7 +273,7 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "result.unlock_door:door@inside",
+   "shape": "result.unlock_door:door@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
@@ -307,7 +311,7 @@
  ],
  "adjacencies": [
   {
-   "pair": "trigger.use:container@inside > trigger.take:thing@inside",
+   "pair": "trigger.use:container@inside > trigger.take:container@inside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -387,7 +391,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "pair": "result.unlock_door:door@inside + trigger.use:door@inside",
+   "pair": "result.unlock_door:door@outside + trigger.use:door@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {

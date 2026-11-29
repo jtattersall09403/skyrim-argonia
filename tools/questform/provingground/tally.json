@@ -605,7 +605,7 @@
     "the opening: teach a load-order spell (blocks.md teach_spell; MN01)"
    ]
   },
-  "result.unlock_door:door@inside": {
+  "result.unlock_door:door@outside": {
    "used_by": [],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
@@ -728,6 +728,12 @@
    ]
   },
   "trigger.quest_stage": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:container@inside": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -891,7 +897,7 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "result.unlock_door:door@inside + trigger.use:door@inside": {
+  "result.unlock_door:door@outside + trigger.use:door@outside": {
    "used_by": [],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
@@ -1096,7 +1102,7 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "trigger.use:container@inside > trigger.take:thing@inside": {
+  "trigger.use:container@inside > trigger.take:container@inside": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"

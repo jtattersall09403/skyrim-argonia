@@ -47,11 +47,11 @@ NW_WORLD = "000800:ArgoniaNewWorld.esm"
 CX, CY = 7200.0, -469700.0
 PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
-CHEST = "0F8E9C:Skyrim.esm"                    # an empty chest base (no respawn)
-LEVER = "0D2C7B:Skyrim.esm"                    # a pull lever activator
+CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the builder gives each its own exact contents
+LEVER = "0F13AC:Skyrim.esm"                    # a lever (defaultPuzzleLever01NoFurn)
 MARKER = "00003B:Skyrim.esm"                   # an XMarker
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
-         "garlic": "034D22:Skyrim.esm", "note": "0F0B1C:Skyrim.esm",
+         "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm"}
 # the names the player sees of the items a station gives, takes or asks for (the reader names them from the game)
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic"}
@@ -100,21 +100,22 @@ STATIONS = [
                 "trigger.line:topic:person@outside > trigger.line:topic:person@inside"]},
     {"id": "pg05", "post": 11, "title": "The hall: a chest, a thing, a book, a recipe and a room of your own",
      "why": "the same blocks in an interior cell, where the builder lays aliases and markers in another cell",
-     "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:thing@inside",
+     "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:container@inside",
                 "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.own_room",
                 "result.open_recipe", "objective.marker:book",
                 "trigger.line:topic:person@inside > trigger.line:topic:person@inside",
                 "trigger.line:topic:person@inside > trigger.take:container@outside",
                 "trigger.line:topic:person@inside > trigger.take:thing@outside",
-                "trigger.use:container@inside > trigger.take:thing@inside",
+                "trigger.use:container@inside > trigger.take:container@inside",
                 "trigger.take:thing@inside > trigger.use:container@inside",
                 "trigger.take:thing@inside > trigger.use:read:book@inside",
                 "result.open_recipe + trigger.take:thing@inside",
                 "trigger.take:thing@outside > trigger.line:topic:person@inside"]},
     {"id": "pg06", "post": 5, "title": "Unlock the hall door and go in",
      "why": "an unlock result opening the door that the next stage's use trigger waits on",
-     "covers": ["result.unlock_door:door@inside", "trigger.use:door@inside", "trigger.use:door@outside",
-                "objective.marker:door", "result.unlock_door:door@inside + trigger.use:door@inside",
+     "covers": ["result.unlock_door:door@outside", "trigger.use:door@inside", "trigger.use:door@outside",
+                "trigger.take:thing@inside",
+                "objective.marker:door", "result.unlock_door:door@outside + trigger.use:door@outside",
                 "trigger.line:topic:person@outside > trigger.use:door@outside",
                 "trigger.use:door@inside > trigger.take:thing@inside",
                 "trigger.take:thing@inside > trigger.use:door@inside"]},

@@ -19,7 +19,7 @@ STATES = "the place quest states: the Hist's living and dead enable-parent swap 
 
 SHAPES = {
     FACTIONS: [
-        "trigger.take:thing@inside", "trigger.take:thing@outside", "trigger.use:door@inside", "trigger.use:door@outside",
+        "trigger.take:thing@inside", "trigger.take:container@inside", "trigger.take:thing@outside", "trigger.use:door@inside", "trigger.use:door@outside",
         "trigger.use:container@inside", "trigger.use:container@outside", "trigger.use:read:book@inside",
         "trigger.use:activator@inside", "trigger.use:activator@outside", "trigger.death:person@inside",
         "trigger.death:person@outside", "trigger.death:creature@inside", "trigger.death:creature@outside",
@@ -37,7 +37,7 @@ SHAPES = {
     ],
     MAGIC: [
         "owed.learn_power", "owed.start_found:take", "owed.start_found:death", "owed.yield_fight", "owed.spell_test",
-        "owed.potion_handin", "owed.choice_box", "result.open_recipe", "result.unlock_door:door@inside",
+        "owed.potion_handin", "owed.choice_box", "result.open_recipe", "result.unlock_door:door@outside",
         "result.switch_on:creature@inside", "result.give_item", "trigger.take:thing@outside",
         "trigger.use:activator@outside", "trigger.death:creature@outside", "trigger.death:creature@inside",
     ],
@@ -47,7 +47,7 @@ SHAPES = {
 
 ADJACENCIES = {
     FACTIONS: [
-        "trigger.use:container@inside > trigger.take:thing@inside",
+        "trigger.use:container@inside > trigger.take:container@inside",
         "trigger.death:person@outside > trigger.take:thing@outside",
         "trigger.death:creature@inside > trigger.take:thing@inside",
         "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside",
@@ -69,7 +69,7 @@ ADJACENCIES = {
         "start.line > trigger.line:topic:person@outside",
     ],
     MAGIC: [
-        "result.unlock_door:door@inside + trigger.use:door@inside",
+        "result.unlock_door:door@outside + trigger.use:door@outside",
         "result.switch_on:creature@inside + trigger.death:creature@inside",
         "owed.start_found:take > trigger.line:topic:person@outside",
         "owed.start_found:death > trigger.line:topic:person@outside",

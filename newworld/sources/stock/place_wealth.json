@@ -2410,13 +2410,13 @@
    "id": "proving-ground",
    "name": "Proving Ground",
    "disposition_id": "abandoned",
-   "reward_band_id": "D1",
-   "danger_tier": "T1",
+   "reward_band_id": "D2",
+   "danger_tier": "T2",
    "wealth_score": null,
    "band": null,
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "abandoned: no residents' wealth; the reward band D1 sets it (T1 at the hardest spot, T1 along the way)",
+   "ceiling_tier": "T2",
+   "why": "abandoned: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
    "owner": null
   },
   {

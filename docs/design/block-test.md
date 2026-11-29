@@ -45,7 +45,7 @@ that stage, for example an unlock and then the use of that door.
   proposal, the opening's spell taught from the load order, and the Hist's living and dead states. Each row cites
   where it is planned.
 
-Today the tally holds 98 shapes and 51 adjacencies. A record term that the form refuses is not a shape. The record
+Today the tally holds 99 shapes and 51 adjacencies. A record term that the form refuses is not a shape. The record
 is rewritten instead (quest-write).
 
 ## The proving ground

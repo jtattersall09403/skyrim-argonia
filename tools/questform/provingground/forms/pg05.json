@@ -60,7 +60,7 @@
    "results": [
     {
      "do": "own_room",
-     "cell": "000000:ArgoniaNWPlaces.esp"
+     "cell": "0400B0:ArgoniaNWPlaces.esp"
     },
     {
      "do": "open_recipe",
@@ -137,6 +137,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7170.0,
+    "y": -3960.0,
+    "z": 5868.0,
+    "rz": 1.5708
+   },
    "name": "Keeper 11"
   },
   {
@@ -146,12 +154,20 @@
    "placement": {
     "base": {
      "kind": "existing_base",
-     "id": "0F8E9C:Skyrim.esm"
+     "id": "06B30E:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7260.0,
+    "y": -4230.0,
+    "z": 5868.0,
+    "rz": 0.0
    },
    "contents": [],
    "owner": "person.pg05.keeper"
@@ -176,12 +192,20 @@
    "placement": {
     "base": {
      "kind": "item",
-     "id": "0F0B1C:Skyrim.esm"
+     "id": "0E1640:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7640.0,
+    "y": -4030.0,
+    "z": 5948.0,
+    "rz": 0.0
    },
    "name": "Proving Notes",
    "text": "Station 5: you read the notes."

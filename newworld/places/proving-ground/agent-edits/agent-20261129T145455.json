@@ -1,0 +1,438 @@
+{
+ "save_id": "agent-20261129T145455",
+ "place_id": "proving-ground",
+ "name": "post banners, the young Hist with its dead twin and their parent",
+ "at": "2026-11-29T14:54:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK001PLACE",
+    "base": "ArgoniaOwn.esp:00C038",
+    "kind": "static",
+    "pos": [
+     5200.0,
+     -469520.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 1's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK002PLACE",
+    "base": "ArgoniaOwn.esp:00C039",
+    "kind": "static",
+    "pos": [
+     5600.0,
+     -469520.0,
+     196.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 2's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK003PLACE",
+    "base": "ArgoniaOwn.esp:00C03A",
+    "kind": "static",
+    "pos": [
+     6000.0,
+     -469520.0,
+     203.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 3's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK004PLACE",
+    "base": "ArgoniaOwn.esp:00C03B",
+    "kind": "static",
+    "pos": [
+     6400.0,
+     -469520.0,
+     214.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 4's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK005PLACE",
+    "base": "ArgoniaOwn.esp:00C03C",
+    "kind": "static",
+    "pos": [
+     6800.0,
+     -469520.0,
+     215.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 5's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK006PLACE",
+    "base": "ArgoniaOwn.esp:00C03D",
+    "kind": "static",
+    "pos": [
+     7200.0,
+     -469520.0,
+     216.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 6's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK007PLACE",
+    "base": "ArgoniaOwn.esp:00C03E",
+    "kind": "static",
+    "pos": [
+     7600.0,
+     -469520.0,
+     215.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 7's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK008PLACE",
+    "base": "ArgoniaOwn.esp:00C03F",
+    "kind": "static",
+    "pos": [
+     8000.0,
+     -469520.0,
+     216.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 8's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK009PLACE",
+    "base": "ArgoniaOwn.esp:00C040",
+    "kind": "static",
+    "pos": [
+     8400.0,
+     -469520.0,
+     208.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 9's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK010PLACE",
+    "base": "ArgoniaOwn.esp:00C041",
+    "kind": "static",
+    "pos": [
+     8800.0,
+     -469520.0,
+     203.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "post 10's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK011PLACE",
+    "base": "King of the Murkmire.esp:0D72B8",
+    "kind": "tree",
+    "pos": [
+     8400.0,
+     -469200.0,
+     208.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "station 9 (the Hist's two states): the young Hist, living, shown with its enable parent; station 12 switches the parent off and it goes",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "proving-ground.LOOK013PLACE",
+     "flags": "0"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK012PLACE",
+    "base": "King of the Murkmire.esp:551538",
+    "kind": "tree",
+    "pos": [
+     8400.0,
+     -469200.0,
+     208.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "station 9 (the Hist's two states): the same young Hist dead (King of the Murkmire's HistTree04Dead, the build's bleached copy) in its pose, shown only when station 12 switches the parent off",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "proving-ground.LOOK013PLACE",
+     "flags": "SetEnableStateToOppositeOfParent"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-11-29T14:54:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK013PLACE",
+    "base": "Skyrim.esm:00003B",
+    "kind": "marker",
+    "pos": [
+     8400.0,
+     -468950.0,
+     206.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Hist's enable parent (formids ref:hist-parent): on at the start, station 12 switches it off",
+    "tier": "AGENT_INVENTED",
+    "formid_key": "hist-parent",
+    "edid": "ANWProvingGroundHistParent"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-11-29T14:54:55Z"
+  }
+ ]
+}

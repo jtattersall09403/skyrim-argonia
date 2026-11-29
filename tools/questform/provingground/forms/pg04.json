@@ -34,7 +34,7 @@
     {
      "do": "set_stage",
      "stage": 30,
-     "if_held": "0F0B1C:Skyrim.esm"
+     "if_held": "0E1640:Skyrim.esm"
     }
    ],
    "journal": "I opened the chest by Keeper 4's post."
@@ -114,7 +114,7 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": 6400.0,
-    "y": -469700.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -134,6 +134,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7540.0,
+    "y": -3800.0,
+    "z": 5868.0,
+    "rz": 3.927
+   },
    "name": "Hall Keeper 4"
   },
   {
@@ -143,7 +151,7 @@
    "placement": {
     "base": {
      "kind": "existing_base",
-     "id": "0F8E9C:Skyrim.esm"
+     "id": "06B30E:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -153,10 +161,10 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6700.0,
-    "y": -469700.0,
+    "x": 6550.0,
+    "y": -469540.0,
     "z": 0.0,
-    "rz": 0.0
+    "rz": 3.1416
    },
    "contents": []
   },
@@ -167,7 +175,7 @@
    "placement": {
     "base": {
      "kind": "item",
-     "id": "0F0B1C:Skyrim.esm"
+     "id": "0E1640:Skyrim.esm"
     },
     "container": "thing.pg04.chest"
    }

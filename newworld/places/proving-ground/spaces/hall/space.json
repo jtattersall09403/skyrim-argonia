@@ -1,0 +1,8 @@
+{
+ "space_id": "hall",
+ "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
+ "name": "Proving Hall",
+ "parent": "exterior",
+ "room": null,
+ "door_from": "proving-ground.T4F2W2M4GXA2094NMB2THCY89C"
+}

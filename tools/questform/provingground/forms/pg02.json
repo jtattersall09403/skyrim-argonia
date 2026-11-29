@@ -108,7 +108,7 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": 5600.0,
-    "y": -469700.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -127,6 +127,14 @@
      "place": "proving-ground",
      "rule": "navmesh"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7250.0,
+    "y": -3820.0,
+    "z": 5868.0,
+    "rz": 2.3562
    },
    "name": "Hall Keeper 2"
   }

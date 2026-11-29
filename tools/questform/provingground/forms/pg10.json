@@ -146,6 +146,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7400.0,
+    "y": -3960.0,
+    "z": 5868.0,
+    "rz": 3.1416
+   },
    "name": "Keeper 7"
   },
   {
@@ -165,8 +173,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7400.0,
-    "y": -469700.0,
+    "x": 7600.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -179,7 +187,7 @@
    "placement": {
     "base": {
      "kind": "item",
-     "id": "0F0B1C:Skyrim.esm"
+     "id": "0E1640:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -189,8 +197,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7850.0,
-    "y": -469700.0,
+    "x": 7750.0,
+    "y": -469550.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -204,7 +212,7 @@
    "placement": {
     "base": {
      "kind": "existing_base",
-     "id": "0F8E9C:Skyrim.esm"
+     "id": "06B30E:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -214,10 +222,10 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8000.0,
-    "y": -469700.0,
+    "x": 7880.0,
+    "y": -469540.0,
     "z": 0.0,
-    "rz": 0.0
+    "rz": 3.1416
    },
    "contents": []
   },
@@ -241,7 +249,7 @@
    "placement": {
     "base": {
      "kind": "existing_base",
-     "id": "0D2C7B:Skyrim.esm"
+     "id": "0F13AC:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -251,10 +259,10 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8150.0,
-    "y": -469700.0,
+    "x": 7450.0,
+    "y": -469540.0,
     "z": 0.0,
-    "rz": 0.0
+    "rz": 3.1416
    }
   }
  ],
