@@ -3,6 +3,7 @@
 // own edit log, and draw one shot from a camera the tool chose (game coordinates, Z up) into a PNG.
 import * as THREE from 'three';
 import { pendingModels, drainAll } from './objects.js';
+import { cutsCanopy } from './canopy.js';
 import { findState, defaultState } from './states.js';
 
 const css = `html.agent body > *:not(#stage) { display: none !important; }
@@ -13,12 +14,13 @@ html.agent dialog, html.agent .toast, html.agent .sheet, html.agent .panel { dis
 
 const tick = () => new Promise((r) => setTimeout(r, 30));
 
-// The canopy over a height: every model whose name says tree, Hist, moss, vine or canopy (roots kept) clipped at z
-// for one shot through its own materials (local clipping); returns the undo.
-const CANOPY = /tree|hist|canopy|moss|vine|willow|mangrove|palm|fern|hanging|leaves|branch/i, ROOTS = /root|stump|log/i;
+// The canopy over a height: every model whose name says tree, Hist, moss, vine or canopy (roots and a Hist's sap pool
+// kept) clipped at z for one shot through its own materials (local clipping), never the shot's own subject (a Hist
+// looked at keeps its crown); returns the undo.
 // A tree's materials are shared with every model drawn with the same texture (objects.js plainMaterial: a dome given a
 // tree's bark by its alternate textures): the cut goes on the tree's own copies of them, never on the shared ones.
-function canopyCut(view, c, o) {
+export function canopyCut(view, c, o, subject = null) {
+  const own = subject?.length ? new Set(subject) : null;
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), c.z - o[2]), undo = [], copies = new Map();
   const cutOf = (mat) => {
     if (!mat) return mat;
@@ -27,8 +29,7 @@ function canopyCut(view, c, o) {
   };
   view.renderer.localClippingEnabled = true;
   for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
-    const name = `${g.base?.edid || ''} ${g.base?.model || ''}`;
-    if (!(g.kind === 'tree' || CANOPY.test(name)) || ROOTS.test(g.base?.edid || '')) continue;
+    if (!cutsCanopy(g, own)) continue;
     for (const m of g.full || []) {
       undo.push([m, m.material]);
       m.material = Array.isArray(m.material) ? m.material.map(cutOf) : cutOf(m.material);
@@ -323,7 +324,7 @@ export function install(studio) {
       }
       for (const lay of view.objects || []) lay.cull(c);
       // the canopy cut once every model the shot draws has arrived (one cut before would miss those loaded here)
-      const cut = cam.canopy ? canopyCut(view, cam.canopy, o) : null;
+      const cut = cam.canopy ? canopyCut(view, cam.canopy, o, cam.subject) : null;
       // what the game never draws stays out of the picture unless the helpers are asked for
       const hidden = [];
       if (!cam.helpers) for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
