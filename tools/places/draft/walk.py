@@ -1187,6 +1187,7 @@ def _join(place_id: str, places: Path = io.PLACES, out: Path | None = None, log=
         io.write_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl", rows)
         done += len(over)
     settle()
+    laid = 0   # rounds that laid the streets (keep_laying)
     for rnd in range(JOIN_ROUNDS):
         # the last round adds no pieces: it lays the streets and stops on the network as built, so a place whose
         # flights and joins outrun the rounds still has every street laid on its floor
@@ -1272,10 +1273,24 @@ def _join(place_id: str, places: Path = io.PLACES, out: Path | None = None, log=
         done += got + moved
         if got or moved:
             settle()
-        if not got:
+        laid += 1
+        if not keep_laying(laid, got):
+            if got:
+                log(f"join {place_id}: the streets were laid {laid} times and still move ({got} changes): left as "
+                    f"laid; the build's streets check judges them")
             break
         # the streets mark the mesh's road triangles: the next round proves the new lines on the mesh built with them
     return done
+
+
+STREET_ROUNDS = 2   # the streets laid once, then once more on the mesh built with them: each round is a whole build
+
+
+def keep_laying(laid: int, got: int) -> bool:
+    """Whether another build round is worth it after the streets were laid `laid` times, the last changing `got`
+    rows: only while they still move, and never past STREET_ROUNDS (a lay that does not settle in two will not in
+    six, and each round costs a whole build of the place)."""
+    return bool(got) and laid < STREET_ROUNDS
 
 
 STEP_FLUSH = 64.0      # a flight whose top tread stands no further than this off its deck's height is hung flush on it

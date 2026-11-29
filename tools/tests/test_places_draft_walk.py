@@ -735,6 +735,12 @@ def test_rehome_never_moves_one_of_a_household_alone(tmp_path, monkeypatch):
     assert any("rehouse" in m for m in said)
 
 
+def test_the_streets_are_laid_at_most_twice():
+    assert walk.keep_laying(1, 5)          # laid once and moved: prove them on the mesh built with them
+    assert not walk.keep_laying(1, 0)      # settled
+    assert not walk.keep_laying(2, 3)      # laid twice and still moving: no third whole build
+
+
 def test_the_streets_stage_refuses_to_change_who_lives_where(tmp_path, monkeypatch):
     import pytest
     p = tmp_path / "p"
