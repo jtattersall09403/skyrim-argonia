@@ -49,6 +49,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import frame as _frame
+
 from tools.newworld.ecology import toughness
 
 REPO = Path(__file__).resolve().parents[3]
@@ -162,7 +164,7 @@ def held_cells(out: Path) -> set:
 def flora_near(out: Path) -> dict:
     """(cx, cy) -> {"bush": [(x, y)], "tree": [(x, y)]} from the placed flora."""
     res: dict = defaultdict(lambda: {"bush": [], "tree": []})
-    for f in sorted((out / "refs/flora").glob("cy*.jsonl")):
+    for f in sorted((out / "refs/flora").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
                 continue
@@ -351,7 +353,7 @@ def build(out: Path) -> dict:
             if not c or c.get("margin") or not c.get("danger_band_id") or (cx, cy) in held:
                 continue
             band, reg = c["danger_band_id"], c["region_id"]
-            rng = np.random.default_rng((0xEC0, cx & 0xFFFF, cy & 0xFFFF))
+            rng = np.random.default_rng((0xEC0, *_frame.seed_cell(cx, cy)))
             cv = Cellview(sl, i, legend, flora[(cx, cy)], origin, north)
             cl = cv.cls()
             placed = []
@@ -392,14 +394,14 @@ def build(out: Path) -> dict:
                     placed += spot(cv, row, 1, band, True, rng, cx, cy, kind=kind, size="npc",
                                    rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else ""), people=True,
                                    gear=tier[gi] if gi >= 0 else None)
-            for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, cx & 0xFFFF, cy & 0xFFFF)),
+            for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
                               g["water"], cexpect, ckind_expect, reg):
-                p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{cx},{cy}/critter/{p['kind']}/{len(clines)}")
+                p.update(region=reg, cell=[cx, cy], cls=cl, id=f"{_frame.source_key(cx, cy)}/critter/{p['kind']}/{len(clines)}")
                 clines.append(json.dumps(p, sort_keys=True))
                 ctally[(reg, p["kind"], cl)] += 1
             ordinal = Counter()
             for p in placed[:CAP[band]]:
-                ident = f"{cx},{cy}/{p['kind']}/{ordinal[p['kind']]}"
+                ident = f"{_frame.source_key(cx, cy)}/{p['kind']}/{ordinal[p['kind']]}"
                 ordinal[p["kind"]] += 1
                 lines.append(actor_line(p, band, reg, cl, cx, cy, ident))
                 per_cell[(cx, cy)] += 1
@@ -422,7 +424,7 @@ def build(out: Path) -> dict:
                     ctally[(p["region"], p["kind"], p["cls"])] += 1
                 else:
                     c = cells[(cx // 2, cy // 2)]
-                    ident = f"{cx},{cy}/spot/{p['kind']}/{per_cell[(cx, cy)]}"
+                    ident = f"{_frame.source_key(cx, cy)}/spot/{p['kind']}/{per_cell[(cx, cy)]}"
                     out_lines[cy].append(actor_line(p, c["danger_band_id"], c["region_id"], p.pop("cls"), cx, cy, ident))
                     per_cell[(cx, cy)] += 1
                 have.append((kind, p["x"], p["y"]))
@@ -436,7 +438,7 @@ def build(out: Path) -> dict:
     res = summary(tally, expect, man["build_id"])
     res["critters"] = critter_summary(ctally, cexpect, ckind_expect)
     h = hashlib.sha256()
-    for f in sorted([*d.glob("cy*.jsonl"), *cdir.glob("cy*.jsonl")]):
+    for f in sorted([*d.glob("cy*.jsonl"), *cdir.glob("cy*.jsonl")], key=_frame.source_path_key):
         h.update(f.name.encode() + f.read_bytes())
     res["shard_sha256"] = h.hexdigest()
     (d / "manifest.json").write_text(json.dumps(res, indent=1, sort_keys=True))
@@ -507,7 +509,7 @@ def promise_kind(kind: str, sx: float, sy: float, reach: float, g: dict, cells: 
         sl, north = row_slice(cy)
         cv = Cellview(sl, cx - g["cx0"], legend, flora[(cx, cy)], origin, north)
         near = cv.within(sx, sy, reach)
-        rng = np.random.default_rng((0xEC2, cx & 0xFFFF, cy & 0xFFFF, int(hashlib.sha256(kind.encode()).hexdigest()[:6], 16)))
+        rng = np.random.default_rng((0xEC2, *_frame.seed_cell(cx, cy), int(hashlib.sha256(kind.encode()).hexdigest()[:6], 16)))
         cl = cv.cls()
         if kind == "people":
             if not groups.get(reg) or band not in NPC_SIZE or per_cell[(cx, cy)] >= CAP[band]:
@@ -539,7 +541,7 @@ def promise_kind(kind: str, sx: float, sy: float, reach: float, g: dict, cells: 
                 p = {"base": b["critter"], "kind": kind, "fn": b["function"], "time": b["time"], "row_time": crit_row["time"],
                      "hab": crit_row["habitat"], "x": round(x, 1), "y": round(y, 1), "z": round(z, 1),
                      "rz": round(float(rng.uniform(0, 2 * math.pi)), 3), "region": reg, "cell": [cx, cy], "cls": cl,
-                     "id": f"{cx},{cy}/spot-critter/{kind}/{len(res)}"}
+                     "id": f"{_frame.source_key(cx, cy)}/spot-critter/{kind}/{len(res)}"}
                 res.append((p, json.dumps(p, sort_keys=True), True))
             continue
         if not row or per_cell[(cx, cy)] >= CAP[band] or not SIZE_WEIGHT[band][row["size_class"]]:
@@ -637,7 +639,7 @@ def check(out: Path) -> int:
     faults, seen, per_cell = [], set(), Counter()
     found: list = []
     n = 0
-    for f in sorted(d.glob("cy*.jsonl")):
+    for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
                 continue
@@ -726,7 +728,7 @@ def check(out: Path) -> int:
         if e >= 20 and not TOLERANCE[0] <= got / e <= TOLERANCE[1]:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
     cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults)
-    for f in sorted((d / "critters").glob("cy*.jsonl")):
+    for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
     walk = check_promises(out, cells, found, faults)
     out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:50], "fault_count": len(faults),
@@ -768,7 +770,7 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
     cell, no class over 1.6 times Skyrim's spawners per cell, and every region expected to hold critters holding some."""
     n, per_cell, per_kind = 0, Counter(), Counter()
     by_region, by_class = Counter(), Counter()
-    for f in sorted((d / "critters").glob("cy*.jsonl")):
+    for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
                 continue

@@ -39,6 +39,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import frame as _frame
+
 
 REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
@@ -100,7 +102,7 @@ def habitat_mask(cv, hab: str, reeds: np.ndarray) -> np.ndarray:
 def reed_near(out: Path) -> dict:
     """(cx, cy) -> [(x, y)] of placed reeds and ferns (refs/flora)."""
     res: dict = {}
-    for f in sorted((out / "refs/flora").glob("cy*.jsonl")):
+    for f in sorted((out / "refs/flora").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if line:
                 o = json.loads(line)
@@ -125,7 +127,7 @@ def trees_by_cell(out: Path, bases: dict) -> dict:
     from tools.navmesh.placed import rotation as rot_matrix  # Skyrim's reference rotation
     obnd = {b["ref"]: b.get("obnd") for b in json.loads((out / "refs/flora/bases.json").read_text())["bases"]}
     res: dict = {}
-    for f in sorted((out / "refs/flora").glob("cy*.jsonl")):
+    for f in sorted((out / "refs/flora").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
                 continue
@@ -246,14 +248,14 @@ def lanterns(out: Path, ks: dict, cells: dict, held: set, man: dict, legend: dic
         v = hang[k]
         per = v["per_carrier"]
         take = round(len(sites) * v["bound_per100"] / 100 / (sum(per) / len(per)))
-        sites.sort(key=lambda s: hashlib.sha256(f"{s[0][0]},{s[0][1]}/{k}".encode()).hexdigest())
+        sites.sort(key=lambda s: hashlib.sha256(f"{_frame.source_key(*s[0])}/{k}".encode()).hexdigest())
         for (cx, cy), carriers, others in sorted(sites[:take], key=lambda s: s[0]):
-            rng = np.random.default_rng((0xD2E7, cx & 0xFFFF, cy & 0xFFFF, int(hashlib.sha256(k.encode()).hexdigest()[:6], 16)))
+            rng = np.random.default_rng((0xD2E7, *_frame.seed_cell(cx, cy), int(hashlib.sha256(k.encode()).hexdigest()[:6], 16)))
             t = carriers[int(rng.integers(len(carriers)))]
             want = int(per[int(rng.integers(len(per)))])
             for o, h in enumerate(hang_tree(t, want, lambda r: v["bases"][int(r.integers(len(v["bases"])))],
                                             rng, shapes, rs, others)):
-                h.update({"kind": k, "region": reg, "cell": [cx, cy], "id": f"{cx},{cy}/{k}/{o}"})
+                h.update({"kind": k, "region": reg, "cell": [cx, cy], "id": f"{_frame.source_key(cx, cy)}/{k}/{o}"})
                 res.setdefault(cy, []).append(h)
     return res, {f"{r}|{k}": n for (r, k), n in sorted(eligible.items())}
 
@@ -314,7 +316,7 @@ def build(out: Path) -> dict:
                     continue
                 rate = min(v["per100"], meas[v["sort"]]) / 100 * share
                 expect[(reg, k)] += rate
-                rng = np.random.default_rng((0xD2E5, cx & 0xFFFF, cy & 0xFFFF, int(hashlib.sha256(k.encode()).hexdigest()[:6], 16)))
+                rng = np.random.default_rng((0xD2E5, *_frame.seed_cell(cx, cy), int(hashlib.sha256(k.encode()).hexdigest()[:6], 16)))
                 n = int(rng.poisson(rate))
                 ys, xs = np.nonzero(m)
                 for o in range(n):
@@ -322,7 +324,7 @@ def build(out: Path) -> dict:
                     ry, rx = ys[j] + rng.random(), xs[j] + rng.random()
                     x, y = cv.world(ry, rx)
                     base = v["bases"][int(rng.integers(len(v["bases"])))]
-                    ident = f"{cx},{cy}/{k}/{o}"
+                    ident = f"{_frame.source_key(cx, cy)}/{k}/{o}"
                     placed.append({"base": base, "x": round(x, 1), "y": round(y, 1), "z": round(max(cv.ground(ry, rx), 0.0) + v.get("lift", 0), 1),
                                    "rz": round(float(rng.uniform(0, 360)), 1),
                                    "scale": round(float(rng.uniform(*SCALE)), 3), "kind": k, "region": reg,
@@ -337,7 +339,7 @@ def build(out: Path) -> dict:
             tally[(p["region"], p["kind"])] += 1
         (d / f"cy{cy:+04d}.jsonl").write_text("\n".join(lines) + ("\n" if lines else ""))
     h = hashlib.sha256()
-    for f in sorted(d.glob("cy*.jsonl")):
+    for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
         h.update(f.name.encode() + f.read_bytes())
     res = {"build_id": man["build_id"], "refs": sum(tally.values()), "shard_sha256": h.hexdigest(),
            "by_region_kind": {f"{r}|{k}": [n, round(expect[(r, k)], 2)] for (r, k), n in sorted(tally.items())},
@@ -416,7 +418,7 @@ def check_hung(out: Path, ks: dict, man: dict, land_man: dict) -> list[str]:
     shapes: dict = {}
     faults, per_tree, per_rk = [], Counter(), Counter()
     carriers: dict = {}
-    for f in sorted((out / "dressing").glob("cy*.jsonl")):
+    for f in sorted((out / "dressing").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             o = json.loads(line) if line else None
             if not o or o["kind"] not in hang:
@@ -469,7 +471,7 @@ def check(out: Path) -> int:
             faults.append("dressing is another terrain build")
         held = {tuple(c) for c in __import__("tools.newworld.ecology.place", fromlist=["held_cells"]).held_cells(out)}
         seen: set = set()
-        for f in sorted(d.glob("cy*.jsonl")):
+        for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
             for line in f.read_text().splitlines():
                 if not line:
                     continue

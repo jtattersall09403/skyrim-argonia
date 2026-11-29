@@ -82,6 +82,8 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
+
+from tools.newworld import frame as _frame
 from scipy.spatial import cKDTree
 
 from tools.newworld import idspace
@@ -98,6 +100,7 @@ MANIFEST = OUT / "plugin/land/manifest.json"
 CATALOGUE = OUT / "research/flora_catalogue.json"
 DATA = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
 MO2 = Path(os.environ.get("ARGONIA_STACK") or Path.home() / ".argonia/stack") / "MO2/mods"
+CATALOGUE_PLUGINS = REPO / "out/places/catalogue/plugins"
 ESM = "ArgoniaNewWorld.esm"
 MASTERS = ("Skyrim.esm", "Update.esm", "Black Marsh.esm")
 SEED = 0x5EA7
@@ -150,8 +153,9 @@ ROAD_BODY_CLEAR = 48.0  # units from a blocked column's centre to the road's wal
 
 def ident(base_key: str, x: float, y: float, cell) -> str:
     """The identity of the reference the rules put at (x, y) of `cell` with this base (the base's `XXXXXX:<plugin>`)."""
-    h = hashlib.sha1(f"{base_key.lower()}|{x:.1f}|{y:.1f}".encode()).hexdigest()[:10]
-    return f"flora/{int(cell[0])},{int(cell[1])}/{h}"
+    sx, sy = _frame.source_xy(x, y)       # the map's own frame: moving the world's origin renames no reference
+    h = hashlib.sha1(f"{base_key.lower()}|{sx:.1f}|{sy:.1f}".encode()).hexdigest()[:10]
+    return f"flora/{_frame.source_key(int(cell[0]), int(cell[1]))}/{h}"
 
 
 def form_ids(idents) -> dict[str, int]:
@@ -233,7 +237,14 @@ def plugin_path(name: str) -> Path:
         q = d / name
         if q.exists():
             return q
-    raise FileNotFoundError(name)
+    # a newworld row's plugin the catalogue unpacked from its archive, as tools/places/extract.py finds it
+    low = name.lower()
+    for d in sorted(CATALOGUE_PLUGINS.iterdir()) if CATALOGUE_PLUGINS.is_dir() else []:
+        for q in d.iterdir():
+            if q.name.lower() == low:
+                return q
+    raise FileNotFoundError(f"{name}: not in {DATA}, {MO2} or {CATALOGUE_PLUGINS} (a worktree needs the main tree's "
+                            "out/places/catalogue linked into its own out/places/)")
 
 
 def canon(key: str) -> str:
@@ -603,7 +614,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     """The natural refs of one cell (after the road dressing `pre` already in it)."""
     W, P, R = _W, _P, _R
     g = W.grid
-    rng = np.random.default_rng([SEED, cx & 0xFFFF, cy & 0xFFFF])
+    rng = np.random.default_rng([SEED, *_frame.seed_cell(cx, cy)])
     r0 = (g["cy_top"] - cy) * 32; c0 = (cx - g["cx0"]) * 32
     hab = np.asarray(W.habitat[r0:r0 + 32, c0:c0 + 32]); reg = np.asarray(W.region[r0:r0 + 32, c0:c0 + 32])
     shore = np.asarray(W.shore[r0:r0 + 32, c0:c0 + 32])

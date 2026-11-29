@@ -175,6 +175,20 @@ sha256 before and after (the plugins, form ids, read-back forms, questcheck outp
 | `questform-read`, all fifteen | 12.1 GB, killed | 2.6 GB, 23-43 s |
 | `questcheck` | 3.8 GB, 13 s | 3.8 GB, 13-19 s |
 
+The world file's steps and the origin's move over the whole province, measured the same way (2026-11-29, in a
+scratch copy of the build, the origin moved by (-10, 164) cells; the same steps unmoved within a few seconds):
+
+| Command | Peak, wall time |
+|---|---|
+| `world.sh write` (the world file from the shards) | 6.0 GB, 2 min 35 s to 3 min 50 s |
+| `world.sh map` (the map data applied, read back) | 5.2 GB, 1 min 48 s |
+| `world.sh check` (the file read back) | 1.6 GB, 1 min 49 s |
+| `tools.newworld.origin apply` (every store relabelled: 2,371 files, 6.4 million numbers) | 0.12 GB, 4 min 23 s |
+| `tools.newworld.origin compare` of two world files (647,599 records) | 3.5 GB, 60 s |
+| `tools.places extract --ground` of two outposts, their `build` and `check` | 5.9 GB, 6 to 7 min |
+| `tools.navmesh build` over the whole province (remade after a move) | 1.6 GB, 32 min under load (about 17 alone) |
+| `rebuild.sh small` after a move (`navmesh`, `esm`, `readback` alone) | 4 min |
+
 tooling/heavy's needs (MEASURED) are these peaks with headroom; a need of 6 GB or more takes the whole-world turn.
 
 ## For the owner: what "staging" is (#98, #108)

@@ -69,7 +69,8 @@ def find_plugin(name: str, dirs: list[str]) -> Path:
         p = Path(d) / name
         if p.exists():
             return p
-    raise FileNotFoundError(f"plugin {name} not found in the search directories")
+    raise FileNotFoundError(f"plugin {name} not found in the search directories (a worktree needs the main tree's "
+                            f"out/places/catalogue linked into its own out/places/: {REPO / 'out/places/catalogue'})")
 
 
 def load_sources() -> dict[str, dict]:

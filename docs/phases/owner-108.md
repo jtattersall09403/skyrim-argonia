@@ -57,6 +57,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
 | M1 | The plugin tools read only what they need of the world: memory and load time cut, so quest and place builds stop being killed for memory | plugin-memory | done (place check 9.6 GB to 1.6 GB, read-back 12 GB to 2.6 GB, seed of fifteen stations 10 GB and 6 min to 7 GB and 1 min, writer 5.6 to 3.4 GB; outputs byte-identical; heavy needs measured, docs/machine-moves.md) |
 | R1 | The mod research of #108 redone where it was thin: every mod's real permissions read from its page, the Argonian appearance mods searched properly, the magic candidates and rejections re-examined item by item | mod-research | done (permissions: tool-read descriptions on every row, owner reading list for the panels; KotM and BM&V basis corrected and checked; appearances 54 links; magic item by item, CACO out) |
+| W1 | A tool that moves the world's origin by a whole number of cells, proven to change nothing but positions and cell numbers; built and rehearsed, applied only on the owner's word | world-origin | built and rehearsed, not applied (`tools/newworld/origin.py`: every store relabelled and proven, each stage re-recorded only on its proof, the navmesh made again; small world and whole-province copy moved by (-10, 164): world file 0 faults over 647,599 records; design docs/design/world-origin.md; recipe world-build section 12) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 **Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths
@@ -69,6 +70,35 @@ retired walk-2 `seat.md` research path. Delete those eight lines of `tooling/dea
 and run `python3 tooling/dead_paths.py` (0). Then rebuild. The rebuild and deploy for rows A1 to A6 also include:
 the Argonia plugin built (`plugin.sh build`), `ARG_QF_MQ101.pex` compiled, the .esp, SEQ file and scripts deployed,
 the Sunshine app list (deploy.sh replaces it), and `tools/newworld/start_check.py` after the rebuild.
+
+**Z1, if the owner chooses to move the world's origin (row W1, call #111).** The move is made only on a world
+whose every stage is current, so it always comes after the rebuild, never before it and never on today's province.
+`DX DY` is the owner's choice (even numbers; the recommendation is -10 164). Times measured on this machine in the
+province rehearsal:
+1. The world rebuild at the unmoved origin, as above, until `tools/newworld/rebuild.sh plan` shows every stage
+   current. It remakes the stages whose manifests the W1 rehearsal changed, which is recorded in W1's hand-over.
+2. Close the owner's studio tabs, land every lane, bring the main tree level with `origin/main`, and remove every
+   lane's hard links to `out/` (the move refuses a store another name shares).
+3. `python -m tools.newworld.origin prove DX DY --autosave out/places/autosave --scratch ~/.argonia/scratch/origin-prove`
+   (about 30 minutes, 1.5 GB of real copies). It must end with "every difference is the offset" and "round trip:
+   byte-identical".
+4. `tooling/job_guard.sh run origin-move -- ~/.argonia/bin/heavy python -m tools.newworld.origin move DX DY
+   --autosave out/places/autosave --scratch ~/.argonia/scratch/origin-move --the-owner-said-go`. It relabels about 2,400
+   files in about 5 minutes, proves each in about 10, re-pins the base and re-records the stages, and needs 1.5 GB of
+   disk for the copy of the old stores.
+5. Commit by path: `newworld/sources/world_origin.json`, `newworld/sources/ground_base.json`, the other moved sources,
+   `newworld/places/`, and `newworld/story/data/db/`.
+6. `tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run`. `plan` must show only navmesh, esm,
+   readback and upload stale. The navmesh is remade at the new origin, not moved (32 minutes at 1.6 GB under load,
+   about 17 alone); then the world file's write and map (about 6 minutes at 6 GB) and the read-back (about 2 minutes).
+7. `python -m tools.newworld.origin compare` is not needed on the real world: the move's own proof covers it. For a
+   spot check, `compare_esm` of the old world file (kept in the move's scratch) against the new one takes 1 minute at
+   3.5 GB and must show 0 faults.
+8. The places: `python -m tools.places extract --ground <id>` for every built place, then `build` and `check` (two
+   outposts take about 7 to 9 minutes at 5.9 GB). These checks are the proof that people's stops, door arrivals and
+   patrols stand on the remade navmesh: each place's findings must be today's (the rehearsal's two outposts: the same
+   15/17 green and the same findings, the place's own navmesh a few triangles different). Then the quests' seed, the Atlas, the story explorer, the LOD whole on
+   the play machine, the deploy, and a new game (old saves cannot be loaded).
 
 ## The owner's text
 

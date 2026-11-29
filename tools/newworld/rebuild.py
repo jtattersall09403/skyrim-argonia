@@ -159,6 +159,8 @@ BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/space
                 "src:newworld/places/*/arrival.json",
                 "src:tools/places/__init__.py", "src:tools/places/variant.py")   # which folders are built places
 DBPY = "src:tools/argonia_world/db.py"
+# the world's origin: every position the map's frame gives, and every seed and identity read in the map's frame
+ORIGIN = ("src:tools/newworld/frame.py", "src:newworld/sources/world_origin.json")
 LAID = "laid:NewWorld"
 ESM = "out:newworld/plugin/ArgoniaNewWorld.esm"
 MAPS = ("src:newworld/sources/maps/PT3-map-Black_Marsh.png", "src:newworld/sources/maps/PT3-map-Black_Marsh_Regions.png")
@@ -175,7 +177,7 @@ PLACE_CELLS = "out:places/shards/*/plan.json#cells.x,cells.y"
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
             PLACE_CELLS: "out:places/shards/*/plan.json"}
 DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
-              PLACE_STATIONS, "src:tools/newworld/regions.py", "src:tools/newworld/frame.py",
+              PLACE_STATIONS, "src:tools/newworld/regions.py", *ORIGIN,
               "src:tools/newworld/tiles.py", "src:tools/places/stock/*.py",
               "src:newworld/sources/key.json", "src:newworld/sources/research/**/*.json", "src:newworld/sources/danger/**/*",
               "src:newworld/sources/stock/**/*", "src:newworld/sources/people/**/*", "src:newworld/sources/atmosphere/*.json",
@@ -209,12 +211,12 @@ STAGES: tuple[Stage, ...] = (
           writes=(DLL, "out:tools/ArgoniaNav/ArgoniaNav.dll"), gb=1.0, minutes=0.5, lock="dotnet"),
     Stage("scope", "the cells the world covers: the province, its margin and the cells beyond the picture",
           cmds=((PY, "-m", "tools.newworld.tiles", "scope"),),
-          reads=(*MAPS, "src:tools/newworld/tiles.py", "src:tools/newworld/frame.py"),
+          reads=(*MAPS, "src:tools/newworld/tiles.py", *ORIGIN),
           writes=("out:newworld/scope_cells.json", "out:newworld/margin_cells.json"), gb=0.5, minutes=0.2, base=True),
     Stage("regions", "each cell's region",
           cmds=((PY, "-m", "tools.newworld.regions"),),
           reads=(*MAPS, "out:newworld/scope_cells.json", "src:tools/newworld/regions.py", "src:tools/newworld/tiles.py",
-                 "src:tools/newworld/frame.py"),
+                 *ORIGIN),
           writes=("out:newworld/cell_region.json",), gb=0.5, minutes=0.3, base=True),
     Stage("db", "the world database from its sources (the tables the ground stages read)",
           cmds=((PY, "-m", "tools.newworld.build_db"),),
@@ -232,7 +234,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:water_kind", "db:terrain_need", DBPY,
                  "src:newworld/sources/region_relief.json", "src:newworld/sources/terrain_held.json",
                  "src:newworld/sources/water_overrides.json", "src:newworld/sources/water_owner_bodies.png",
-                 "src:tools/newworld/terrain.py", "src:tools/newworld/terrain_*.py", "src:tools/newworld/frame.py",
+                 "src:tools/newworld/terrain.py", "src:tools/newworld/terrain_*.py", *ORIGIN,
                  "src:tools/places/__init__.py", "src:tools/places/variant.py",
                  "src:tools/newworld/tiles.py", "src:tools/newworld/water_held.py"),
           writes=("out:newworld/terrain/build.json", "out:newworld/terrain/inputs.json",
@@ -245,7 +247,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(BUILD, "out:newworld/terrain/places_terrain.json", "db:place[id,on_water]",
                  "src:newworld/sources/terrain_needs_accepted.json", "src:tools/newworld/terrain_needs.py",
                  "src:tools/newworld/terrain_shape.py", "src:tools/newworld/terrain_clearance.py",
-                 "src:tools/newworld/terrain_relief.py", "src:tools/newworld/frame.py", DBPY),
+                 "src:tools/newworld/terrain_relief.py", *ORIGIN, DBPY),
           writes=("out:newworld/terrain/needs.json",),
           agree=(("out:newworld/terrain/needs.json#build", "out:newworld/terrain/build.json#id", "eq"),),
           gb=1.0, minutes=0.4),
@@ -256,7 +258,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/water_owner_bodies.png", "src:newworld/sources/water_accepted.json",
                  "db:region", REGION_LOOK, "db:water_kind",
                  "src:tools/newworld/water_kinds.py", "src:tools/newworld/water_held.py", "src:tools/newworld/terrain_relief.py",
-                 "src:tools/newworld/terrain_water.py", "src:tools/newworld/terrain.py", "src:tools/newworld/frame.py", DBPY),
+                 "src:tools/newworld/terrain_water.py", "src:tools/newworld/terrain.py", *ORIGIN, DBPY),
           writes=("out:newworld/water_classified.json", "out:newworld/water_classified.png", "out:newworld/water_flow_cells.json",
                   "out:newworld/water_check.json"),
           agree=(("out:newworld/water_check.json#terrain_build", "out:newworld/terrain/build.json#id", "eq"),),
@@ -286,7 +288,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(BUILD, "out:newworld/terrain/places_terrain.json", "out:newworld/water_classified.json",
                  "out:newworld/water_classified.png", "out:newworld/cell_region.json", "out:newworld/margin_cells.json",
                  "db:habitat", "db:region_habitat", "db:road", "db:road_vertex", "db:region", "db:water_kind",
-                 "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py", "src:tools/newworld/frame.py"),
+                 "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py", *ORIGIN),
           writes=("out:newworld/landcover/key.txt", "out:newworld/landcover/legend.json"),
           agree=(("out:newworld/landcover/legend.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           gb=2.6, minutes=0.8, base=True),
@@ -296,19 +298,19 @@ STAGES: tuple[Stage, ...] = (
           reads=(LAND, LANDCOVER, "out:newworld/water_flow_cells.json", "db:region", REGION_LOOK, "db:water_kind",
                  "src:tools/newworld/world/cells.py", "src:newworld/sources/identity/regions.json", "src:tools/newworld/world/water_types.py",
                  "src:tools/newworld/water_kinds.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
-                 "src:tools/newworld/frame.py"),
+                 *ORIGIN),
           writes=(CELLS,),
           agree=(("out:newworld/plugin/cells.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
           gb=1.0, minutes=0.3, base=True),
     Stage("landings", "every teleport has its landing: dry land in each place's cell, each walk check's water near it",
           checks=((PY, "-m", "tools.newworld.teleports", "landings", "--plugin", PLUGIN),),
-          reads=(LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
+          reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
                  "src:tools/newworld/world/units.py"),
           gb=1.0, minutes=0.3),
     Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check",
           cmds=((PY, "-m", "tools.newworld.keyed", "place", "run"),), proof=(PY, "-m", "tools.newworld.place", "current"),
           checks=((PY, "-m", "tools.newworld.place", "check"),),
-          reads=(LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
                  "out:newworld/research/flora_catalogue.json", "out:newworld/research/hollow_extra.json", LAID,
                  "src:tools/navmesh/esm.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/placed.py",
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
@@ -325,7 +327,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("edits", "the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
           cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE),),
           checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE),),
-          reads=(PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
+          reads=(*ORIGIN, PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
                  "src:newworld/sources/key.json", "src:tools/newworld/place/edits.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/__init__.py", IDSPACE_EDITS),
           check_reads=(LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:water_kind", "db:road", "db:road_class",
@@ -342,7 +344,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.dressing.ground_colour")),
           reads=(LAND, LANDCOVER, "db:habitat", "db:region", "db:road", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
-                 "src:tools/newworld/frame.py"),
+                 *ORIGIN),
           check_reads=("src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/grasscheck.py", "src:tools/argonia_world/esm.py",
                        "src:tools/places/assets/resolve.py", LAID,
                        "src:tools/newworld/dressing/ground_colour.py", "src:tools/newworld/dressing/grass_census.py",
@@ -362,7 +364,7 @@ STAGES: tuple[Stage, ...] = (
           gb=0.5, minutes=0.1),
     Stage("mist", "the low mist over marsh, swamp and pond",
           cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),),
-          reads=(LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
+          reads=(*ORIGIN, LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
                  "src:newworld/sources/atmosphere/classes.json", "src:tools/newworld/world/mist.py",
                  "src:tools/newworld/atmosphere.py", DBPY),
           writes=("out:newworld/plugin/refs/mist/manifest.json",),
@@ -372,7 +374,7 @@ STAGES: tuple[Stage, ...] = (
           cmds=((PY, "-m", "tools.newworld.atmosphere", "spec", "--plugin", PLUGIN),
                 (PY, "-m", "tools.newworld.soundscape", "spec", "--plugin", PLUGIN)),
           after=("tools",),
-          reads=("src:newworld/sources/atmosphere/*.json", "src:newworld/sources/identity/*.json", "src:tools/newworld/sound.py",
+          reads=(*ORIGIN, "src:newworld/sources/atmosphere/*.json", "src:newworld/sources/identity/*.json", "src:tools/newworld/sound.py",
                  "src:newworld/sources/soundscape/*.json", "src:tools/newworld/soundscape.py", "db:atmosphere_class", "db:region_atmosphere",
                  "src:tools/ArgoniaPlugin/NewWorldAtmosphere.cs",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", "src:tools/newworld/atmosphere.py", DBPY),
@@ -400,7 +402,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("map", "map markers and pan box, the named teleports, the LOD plan; then every landing checked",
           cmds=((PY, "-m", "tools.newworld.world.mapdata", "build", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.teleports", "check", "--plugin", PLUGIN),),
-          reads=(LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
+          reads=(*ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/scope_cells.json", "out:newworld/margin_cells.json", PLACE_MAP, "db:place_kind", *BUILT_PLACES,
                  "src:tools/newworld/world/lod_models.json", LAID,
                  "src:tools/newworld/world/mapdata.py", "src:tools/newworld/teleports.py",
@@ -417,7 +419,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.harvest", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
-          reads=(LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY),
@@ -429,7 +431,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("dressing", "the small signature things of each region (two kinds no neighbour has), by Skyrim's rate per sort; checked",
           cmds=((PY, "-m", "tools.newworld.dressing.place", "run"),),
           checks=((PY, "-m", "tools.newworld.dressing.place", "check"),),
-          reads=(LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "src:newworld/sources/dressing/**/*", "src:newworld/sources/identity/adjacency.json",
                  "src:newworld/sources/terrain_held.json", "src:tools/newworld/dressing/place.py", "src:tools/newworld/dressing/hang_points.py", "src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py", "src:tools/navmesh/placed.py",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/world/texture.py", "src:tools/newworld/assets_audit.py",
@@ -486,7 +488,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("upload", "the world file and its records to the bucket",
           cmds=((PY, "-m", "tools.newworld.terrain_upload"), ("tools/newworld/world/world.sh", "upload")),
           reads=(BUILD, ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
-                 "src:tools/newworld/terrain_upload.py", "src:tools/newworld/frame.py"),
+                 "src:tools/newworld/terrain_upload.py", *ORIGIN),
           after=("readback",), gb=0.2, minutes=0.5),
 )
 
@@ -1518,6 +1520,103 @@ def pin_base(tree: Tree, note: str = "", roads: Path | None = None) -> str:
     return str(tree.pin_path)
 
 
+def pin_moved(tree: Tree, dx: int, dy: int) -> str:
+    """Pin the base again after the world's origin was moved by (dx, dy) cells (`python -m tools.newworld.origin
+    apply`): only when the base as it stands, moved back by (-dx, -dy) in a scratch copy, is the pinned base to the
+    byte, and the origin file says the pin's shift plus (dx, dy). The pin keeps every earlier pin's outputs with the
+    move that left it, so the ground is the one the owner approved, under new numbers."""
+    import tempfile
+    from tools.newworld import origin
+    old = tree.pin()
+    if not old.get("outputs"):
+        raise SystemExit(refusal(f"the base has no pin ({BASE_PIN}) to move"))
+    was = old.get("shift_cells", [0, 0])
+    want = [was[0] + dx, was[1] + dy]
+    now = json.loads((tree.repo / "newworld/sources/world_origin.json").read_text())["shift_cells"]
+    if list(now) != want:
+        raise SystemExit(refusal(f"the origin file says {now}; the pin's {was} moved by ({dx}, {dy}) is {want}"))
+    specs = [spec for st in tree.stages if st.base for spec in tree.base_specs(st)]
+    with tempfile.TemporaryDirectory(dir=tree.out) as tmp:
+        back = Path(tmp) / "out"
+        for spec in specs:
+            rel = spec.split(":", 1)[1]
+            src = tree.out / rel
+            for p in ([src] if src.is_file() else sorted(q for q in src.rglob("*") if q.is_file())):
+                q = back / p.relative_to(tree.out)
+                q.parent.mkdir(parents=True, exist_ok=True)
+                if not q.exists():          # a folder's spec and its files' specs name one file twice
+                    shutil.copy2(p, q)      # a copy, never a link, of what the move back writes
+        origin.apply({"out": back / "newworld", "repo": Path(tmp) / "repo", "autosave": None}, origin.Shift(-dx, -dy))
+        t = Tree(repo=tree.repo, out=back, state=Path(tmp) / "state", pin_path=Path(tmp) / "pin.json")
+        t.fresh = True
+        got = t.base_identity()
+    differ = sorted(k for k in old["outputs"] if old["outputs"][k] != got.get(k))
+    if differ:
+        raise SystemExit(refusal("the base moved back is not the pinned base: " + ", ".join(differ[:5])))
+    tree.fresh = True
+    doc = dict(old, shift_cells=want, outputs=dict(sorted(tree.base_identity().items())),
+               moves=[*old.get("moves", []), {"by": [dx, dy], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                              "from_shift": was, "outputs_before": old["outputs"]}])
+    tree.pin_path.write_text(json.dumps(doc, indent=1) + "\n")
+    tree._pin = doc
+    return str(tree.pin_path)
+
+
+def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names: tuple) -> list[str]:
+    """The record of each named stage after the world's origin was moved (`python -m tools.newworld.origin move`),
+    written only when, in the same run, the move has proven this stage's outputs are its old outputs moved by
+    exactly the offset. `before`: each stage's record and inputs as they stood before the move, when it was current;
+    `proven`: every file the move rewrote and proved (tools/newworld/origin.py verify_move), and the folders that
+    hold them. Refused, naming the first, when the stage was not current before the move, when an output of the
+    stage is not one the move proved and is not byte for byte as it was, or when an input changed that is neither a
+    moved store, the database (relabelled the same way) nor the origin itself. The record says it was moved, by
+    what, and from which key. Returns the stages re-recorded."""
+    def no(why: str):
+        raise SystemExit(f"refused (the origin's move): {why}; no stage is re-recorded")
+    proven = {str(Path(q).resolve()) for q in proven}
+
+    def moved(p: Path | None) -> bool:
+        """A path, a folder or a glob of the moved stores."""
+        import fnmatch
+        if p is None:
+            return False
+        p = str(p.parent.resolve() / p.name)
+        return p in proven or any(q.startswith(p + "/") or fnmatch.fnmatch(q, p) for q in proven)
+    docs = []
+    for name in names:
+        s = tree.by_name[name]
+        was = before.get(name)
+        if not was or was.get("state") != "current":
+            no(f"{name} was not current before the move ({(was or {}).get('state')})")
+        now = tree.inputs(s)
+        for k in now:
+            if was["inputs"].get(k) == now[k] or k.split(":", 1)[0] == "db" or k in ORIGIN:
+                continue
+            if not moved(tree.path_of(k)):
+                no(f"{name}: its input {k.split(':', 1)[1]} changed and is not a moved store")
+        for w in s.writes:
+            p = tree.path_of(w)
+            if p is None or moved(p):
+                continue
+            if was.get("outputs", {}).get(w) != tree.digest(w):
+                no(f"{name}: its output {w.split(':', 1)[1]} is neither proven moved nor as it was")
+            # an output the move left as it was holds no world position (it would now be a wrong one)
+            from tools.newworld.origin import _inband
+            for f in ([p] if p.is_file() else sorted(q for q in p.rglob("*.json*") if q.is_file()) if p.is_dir() else []):
+                if f.suffix in (".json", ".jsonl") and _inband(f.read_text(encoding="utf-8", errors="replace")):
+                    no(f"{name}: its output {f} holds world positions the move did not relabel")
+        st = was["stamp"]
+        docs.append((s, {"key": tree.key_of(now), "built": tree.build_key(s, now), "inputs": now,
+                         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         "moved": {"by": [dx, dy], "from_key": st.get("key") or st.get("proved"),
+                                   "proof": "its outputs are its old outputs moved by the offset (tools/newworld/origin.py)"}}))
+    done = []
+    for s, doc in docs:
+        tree.write_stamp(s, doc)
+        done.append(s.name)
+    return done
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1534,8 +1633,14 @@ def main(argv=None) -> int:
     pb.add_argument(OVERRIDE, dest="regenerate", action="store_true", help="ONLY WHEN THE OWNER HAS ASKED: pin again")
     pb.add_argument("--note", default="", help="what the pin assumes")
     pb.add_argument("--roads", type=Path, help="the road table the base was made from (default: the database's)")
+    pb.add_argument("--moved-by", help="DX,DY: the world's origin was moved by these cells (tools/newworld/origin.py); "
+                                       "pin the moved base once it is proven to be the pinned one moved")
     a = ap.parse_args(argv)
     tree = Tree(regenerate_base=bool(getattr(a, "regenerate", False)))
+    if a.cmd == "pin-base" and a.moved_by:
+        dx, dy = (int(v) for v in a.moved_by.split(","))
+        print(f"pinned the moved base: {pin_moved(tree, dx, dy)}")
+        return 0
     if a.cmd == "pin-base":
         if tree.pin() and not a.regenerate:
             print(refusal(f"the base is pinned already ({BASE_PIN}, {tree.pin().get('pinned_at')}); pinning again would "

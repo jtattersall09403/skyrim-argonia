@@ -289,7 +289,7 @@ def build() -> db.World:
             culture = None
         cx, cy = f.px_to_cell(s["px"], s["py"])
         named = label and not label.startswith("[")
-        base = slug(label) if named else f"{kind}-{cx}-{cy}".replace("--", "-m")
+        base = slug(label) if named else "{}-{}-{}".format(kind, *f.source_map_cell(cx, cy)).replace("--", "-m")  # the map's own cell
         seen[base] += 1
         pid = base if seen[base] == 1 else f"{base}-{seen[base]}"
         wx, wy = f.px_to_world(s["px"], s["py"])
