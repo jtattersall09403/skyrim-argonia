@@ -364,7 +364,8 @@ hint.
 | `not npcAlive` to a failed ending | a who-must-live row (`main_message` for the main and faction groups), its `from` and `to` the first and last stage whose fail-forwards name the person, `from` raised to the first shown stage; while the quest waits at a hidden start stage, every line that moves it on is gated on that person alive (a death before the quest is shown leaves it unable to start, saying nothing) |
 | `hasItem`, `giveItem`, `takeItem` of a ref | the ref's item id (a unique thing's ref id, a stock thing's base); naming a unique thing's base is refused (`item id`) |
 | `objectiveComplete` | the objective's own completion test |
-| gates: `questStage`, `stageEverReached`, `flag`, `counterAtLeast`, standings, `factionRankAtLeast`, `hasItem`, `goldAtLeast`, `skillAtLeast`, `npcAlive`, `dispositionAtLeast`, `raceIs`, `sexIs` | the matching condition |
+| gates: `questStage`, `stageEverReached`, `flag` (`[flag, true\|false]`; a bare flag is true), `counterAtLeast`, `not counterAtLeast` (below), standings, `factionRankAtLeast`, `hasItem`, `goldAtLeast`, `skillAtLeast`, `npcAlive`, `dispositionAtLeast`, `raceIs`, `sexIs` | the matching condition (`number_compare` `<` for a counter below) |
+| `showMessage` [text] | `show_message` |
 | `setFlag`, `addCounter`, `changeStanding`, `changeSettlementStanding` | `set_number`, `add_number` |
 | `grantAbility`, `removeAbility` [form key, the name the player sees]; `expel`; `makeEnemy`, `makePeace` | `teach_spell`, `forget_spell` (the name into `names`; refused without one); `leave_faction`; `make_enemy`, `make_peace` |
 | `grantPerk`, `removePerk` [form key, the name the player sees]; `grantMapMarker` [marker]; `setBounty` [faction form key, amount]; `giveHome` [interior cell form key]; `raiseSkill` [skill, 1 to 10]; `openRecipe` [item, bench, [[item, count], ...]]; `learnIngredient` [item] | `add_perk`, `remove_perk` (the name into `names`; refused without one); `mark_on_map`; `set_bounty`; `own_room`; `raise_skill` (the skill through the form's skill names); `open_recipe`; `learn_ingredient` |
@@ -376,13 +377,22 @@ hint.
 | the cells the refs stand in and the doors lead to | `places`: the census's name (a cell's own, else its settlement's: the designed place it lands as, else BM&V's map marker, else the settlement), a row's `placeName` over it; a door into a worldspace's persistent cell is named by the grid square it opens on; refused as `place name` when nothing names it. A cell more than one quest names takes one neutral name true of all of it, as a `placeName` in each record (the builder refuses two forms naming one interior differently) |
 
 Refused, each with its hint: walking into or standing in a place (`inZone`, `inSettlement`, `inCell`, `inRegion`,
-`discovered`); the clock (`timeOfDay`, `daysSince`, dates, seasons, weather, tide, `startTimer`); being seen
+`discovered`); a door's access other than `locked` or `unlocked`; the clock (`timeOfDay`, `daysSince`, dates, seasons, weather, tide, `startTimer`); being seen
 (`detectedBy`, `seenBy`, `witnessed`, `recordWitnessed`); scenes (`sceneEnded`, `startScene`); people walked or
 moved (`npcAtMark`, `setSchedule`, `moveRef`, the player included); `knowsTopic`; `placeCleared`; local variants;
 an `any` or a `not` as a gate; an `all` around a trigger; a flag moving a stage; any other term; and missing data:
 `placement` (a named ref without a placements row), `objective target`, `objective text`, `start`, `death both
 ways` (a death that both fails and moves the quest), `fallback`, `unsaid line`, `variant`, `trigger`, `late trigger`, `item id`,
-`place name`, and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`).
+`place name`, and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`). A value of the
+wrong kind (a rank by name, not number) stops the compile and is refused as `record`. The terms of the blocks owed
+(blocks.md: `setPlayerName`, `showChoice`, `killNpc`, `fadeToBlack`, `endingScene`, `spellCastNear`, and
+`placeEntered`, the arrival of the block "an objective with no marker until found") do not compile
+until each block is built; they are listed as owed, not as outside the ceiling.
+
+A record kept as its YAML view (its places not in the story database yet) is compiled from the file:
+`python3 -m tools.questform compile <view.yaml>` prints every refused term but what only the built places give
+(`placement`, `place name`), and the owed terms apart; `python3 -m tools.questform gate` (make check) fails on any
+view under `newworld/story/quests/` that refuses a term.
 
 
 ## The outline's sketch

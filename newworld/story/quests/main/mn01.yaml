@@ -41,6 +41,7 @@ essentialTopics:
 - topic.mn01-where
 - topic.mn01-name
 - topic.mn01-trade
+- topic.mn01-five
 - topic.mn01-dralin-free
 start: 10
 recordStatus: design
@@ -584,7 +585,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -640,7 +641,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -696,7 +697,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -761,7 +762,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -826,7 +827,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -888,7 +889,7 @@ stages:
     - 5
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -937,191 +938,168 @@ stages:
       - ≥
       - 40
   successors:
-  - to: 40
-    when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -1129,7 +1107,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1137,6 +1115,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 101
   place: outpost-m13-m65
@@ -1165,189 +1144,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -1355,7 +1316,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1363,6 +1324,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 102
   place: outpost-m13-m65
@@ -1391,189 +1353,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -1581,7 +1525,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1589,6 +1533,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 103
   place: outpost-m13-m65
@@ -1617,189 +1562,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -1807,7 +1734,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1815,6 +1742,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 104
   place: outpost-m13-m65
@@ -1843,189 +1771,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -2033,7 +1943,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2041,6 +1951,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 105
   place: outpost-m13-m65
@@ -2069,189 +1980,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -2259,7 +2152,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2267,6 +2160,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 106
   place: outpost-m13-m65
@@ -2295,189 +2189,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -2485,7 +2361,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2493,6 +2369,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 107
   place: outpost-m13-m65
@@ -2521,189 +2398,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -2711,7 +2570,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2719,6 +2578,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 108
   place: outpost-m13-m65
@@ -2750,189 +2610,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -2940,7 +2782,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2948,6 +2790,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 109
   place: outpost-m13-m65
@@ -2979,189 +2822,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -3169,7 +2994,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3177,6 +3002,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 110
   place: outpost-m13-m65
@@ -3208,189 +3034,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -3398,7 +3206,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3406,6 +3214,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 111
   place: outpost-m13-m65
@@ -3437,189 +3246,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -3627,7 +3418,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3635,6 +3426,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 112
   place: outpost-m13-m65
@@ -3666,189 +3458,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -3856,7 +3630,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3864,6 +3638,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 113
   place: outpost-m13-m65
@@ -3892,189 +3667,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -4082,7 +3839,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4090,6 +3847,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 114
   place: outpost-m13-m65
@@ -4118,189 +3876,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -4308,7 +4048,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4316,6 +4056,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 115
   place: outpost-m13-m65
@@ -4344,189 +4085,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -4534,7 +4257,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4542,6 +4265,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 116
   place: outpost-m13-m65
@@ -4570,189 +4294,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -4760,7 +4466,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4768,6 +4474,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 117
   place: outpost-m13-m65
@@ -4796,189 +4503,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -4986,7 +4675,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4994,6 +4683,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 118
   place: outpost-m13-m65
@@ -5022,189 +4712,171 @@ stages:
   successors:
   - to: 40
     when:
-      counterAtLeast:
-      - counter.mn01.picked
-      - 5
+      topicHeardFrom:
+      - topic.mn01-five
+      - npc.mn.okeeh
   - to: 101
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-one-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-one-handed
-          - true
+      - flag:
+        - flag.mn01.pick-one-handed
+        - false
   - to: 102
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-two-handed
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-two-handed
-          - true
+      - flag:
+        - flag.mn01.pick-two-handed
+        - false
   - to: 103
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-archery
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-archery
-          - true
+      - flag:
+        - flag.mn01.pick-archery
+        - false
   - to: 104
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-block
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-block
-          - true
+      - flag:
+        - flag.mn01.pick-block
+        - false
   - to: 105
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-heavy-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-heavy-armor
-          - true
+      - flag:
+        - flag.mn01.pick-heavy-armor
+        - false
   - to: 106
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-light-armor
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-light-armor
-          - true
+      - flag:
+        - flag.mn01.pick-light-armor
+        - false
   - to: 107
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-smithing
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-smithing
-          - true
+      - flag:
+        - flag.mn01.pick-smithing
+        - false
   - to: 108
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-destruction
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-destruction
-          - true
+      - flag:
+        - flag.mn01.pick-destruction
+        - false
   - to: 109
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alteration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alteration
-          - true
+      - flag:
+        - flag.mn01.pick-alteration
+        - false
   - to: 110
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-illusion
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-illusion
-          - true
+      - flag:
+        - flag.mn01.pick-illusion
+        - false
   - to: 111
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-conjuration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-conjuration
-          - true
+      - flag:
+        - flag.mn01.pick-conjuration
+        - false
   - to: 112
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-restoration
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-restoration
-          - true
+      - flag:
+        - flag.mn01.pick-restoration
+        - false
   - to: 113
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-enchanting
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-enchanting
-          - true
+      - flag:
+        - flag.mn01.pick-enchanting
+        - false
   - to: 114
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-alchemy
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-alchemy
-          - true
+      - flag:
+        - flag.mn01.pick-alchemy
+        - false
   - to: 115
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-sneak
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-sneak
-          - true
+      - flag:
+        - flag.mn01.pick-sneak
+        - false
   - to: 116
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-lockpicking
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-lockpicking
-          - true
+      - flag:
+        - flag.mn01.pick-lockpicking
+        - false
   - to: 117
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-pickpocket
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-pickpocket
-          - true
+      - flag:
+        - flag.mn01.pick-pickpocket
+        - false
   - to: 118
     when:
       all:
       - topicHeardFrom:
         - topic.mn01-pick-speech
         - npc.mn.okeeh
-      - not:
-          flag:
-          - flag.mn01.pick-speech
-          - true
+      - flag:
+        - flag.mn01.pick-speech
+        - false
   failForward:
   - to: 95
     when:
@@ -5212,7 +4884,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -5220,6 +4892,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
+      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 40
   place: outpost-m13-m65
@@ -5229,7 +4902,7 @@ stages:
   onEnter:
   - setDoorAccess:
     - thing.mn01.hold-door
-    - open
+    - unlocked
   objectives:
   - id: out
     text: text.objective.mn01.out
@@ -5711,14 +5384,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-one-handed
-      - true
-  intent: "Okeeh. Tells: she says One-Handed back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says One-Handed back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-two-handed
   label: Two-Handed.
@@ -5745,14 +5421,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-two-handed
-      - true
-  intent: "Okeeh. Tells: she says Two-Handed back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Two-Handed back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-archery
   label: Archery.
@@ -5779,14 +5458,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-archery
-      - true
-  intent: "Okeeh. Tells: she says Archery back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Archery back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-block
   label: Block.
@@ -5813,14 +5495,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-block
-      - true
-  intent: "Okeeh. Tells: she says Block back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Block back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-heavy-armor
   label: Heavy Armor.
@@ -5847,14 +5532,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-heavy-armor
-      - true
-  intent: "Okeeh. Tells: she says Heavy Armor back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Heavy Armor back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-light-armor
   label: Light Armor.
@@ -5881,14 +5569,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-light-armor
-      - true
-  intent: "Okeeh. Tells: she says Light Armor back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Light Armor back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-smithing
   label: Smithing.
@@ -5915,14 +5606,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-smithing
-      - true
-  intent: "Okeeh. Tells: she says Smithing back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Smithing back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-destruction
   label: Destruction.
@@ -5949,14 +5643,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-destruction
-      - true
-  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-alteration
   label: Alteration.
@@ -5983,14 +5680,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-alteration
-      - true
-  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-illusion
   label: Illusion.
@@ -6017,14 +5717,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-illusion
-      - true
-  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-conjuration
   label: Conjuration.
@@ -6051,14 +5754,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-conjuration
-      - true
-  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-restoration
   label: Restoration.
@@ -6085,14 +5791,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-restoration
-      - true
-  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-enchanting
   label: Enchanting.
@@ -6119,14 +5828,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-enchanting
-      - true
-  intent: "Okeeh. Tells: she says Enchanting back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Enchanting back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-alchemy
   label: Alchemy.
@@ -6153,14 +5865,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-alchemy
-      - true
-  intent: "Okeeh. Tells: she says Alchemy back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Alchemy back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-sneak
   label: Sneak.
@@ -6187,14 +5902,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-sneak
-      - true
-  intent: "Okeeh. Tells: she says Sneak back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Sneak back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-lockpicking
   label: Lockpicking.
@@ -6221,14 +5939,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-lockpicking
-      - true
-  intent: "Okeeh. Tells: she says Lockpicking back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Lockpicking back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-pickpocket
   label: Pickpocket.
@@ -6255,14 +5976,17 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-pickpocket
-      - true
-  intent: "Okeeh. Tells: she says Pickpocket back and how many are left to name; at the fifth, five is plenty for a
-    reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
-    the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Pickpocket back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
   new: true
 - id: topic.mn01-pick-speech
   label: Speech.
@@ -6289,14 +6013,48 @@ topics:
   - 118
   essential: true
   when:
-    not:
-      flag:
+    all:
+    - flag:
       - flag.mn01.pick-speech
-      - true
-  intent: "Okeeh. Tells: she says Speech back and how many are left to name; at the fifth, five is plenty for a reed
-    gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
-    landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
-    whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn01.picked
+        - 5
+  intent: "Okeeh. Tells: she says Speech back and how many are left to name; at the fifth, five is plenty for a reed gang, and she waits for the player
+    to say that is all. Does: sets this skill's stage (101 to 118), whose start raises it by five and counts
+    it. Closed once five are named. Checks: nothing."
+  new: true
+- id: topic.mn01-five
+  label: That is all five.
+  person: npc.mn.okeeh
+  stages:
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  essential: true
+  when:
+    counterAtLeast:
+    - counter.mn01.picked
+    - 5
+  intent: "Okeeh. Tells: five is plenty for a reed gang. She raps twice on the hold's door, the bar lifts from it outside,
+    and she tells the player they can go out onto the landing now: the gang-master is out there and will want their
+    name. Does: sets stage 40. Checks: five skills named."
   new: true
 - id: topic.mn-owing
   label: What is the Owing?

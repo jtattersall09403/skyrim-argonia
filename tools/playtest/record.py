@@ -364,8 +364,8 @@ def _act_faults(R, v, where) -> list[str]:
             bad.append(f"{where}: {k} {args[0]} is not a placement or cast row")
         if k in ("grantMapMarker", "giveHome") and args and not R.known(args[0]) and args[0] not in R.places():
             bad.append(f"{where}: {k} {args[0]} is not a placement or a place of the record")
-        if k == "setDoorAccess" and (len(args) < 2 or args[1] not in ("open", "locked")):
-            bad.append(f"{where}: setDoorAccess takes [door, open|locked]")
+        if k == "setDoorAccess" and (len(args) < 2 or args[1] not in ("unlocked", "locked")):
+            bad.append(f"{where}: setDoorAccess takes [door, locked|unlocked], as the quest form does")
         if k in ("raiseSkill", "setFactionRank", "grantAbility", "addCounter") and len(args) < 2:
             bad.append(f"{where}: {k} takes two values")
         if k in ("giveItem", "takeItem", "removeItem", "enableRef", "disableRef", "giveOwnership") and args \
@@ -445,7 +445,7 @@ class Game:
     def _locked(self, ref) -> bool:
         if self.s["doors"].get(ref) == "locked":
             return ref not in self.s["unlocked"]
-        if self.s["doors"].get(ref) == "open":
+        if self.s["doors"].get(ref) == "unlocked":
             return False
         lock = (self.R.rows.get(ref) or {}).get("lock")
         return bool(lock) and ref not in self.s["unlocked"]
@@ -620,8 +620,9 @@ class Game:
                 out.append("The screen goes black.")
             elif k == "showChoice":
                 c = a[0]
-                self.s["choice"] = {"text": c.get("text"), "buttons": [
-                    {"label": b.get("label"), "sets": b.get("sets")} for b in c.get("buttons") or []]}
+                self.s["choice"] = {"text": c.get("text"), "buttons": [   # a button with a `when` shows while it holds
+                    {"label": b.get("label"), "sets": b.get("sets")} for b in c.get("buttons") or []
+                    if b.get("when") is None or self.holds(b["when"])]}
                 out.append(self._prompt())
             elif k == "endingScene":
                 self.apply(a[2])
@@ -707,7 +708,11 @@ class Game:
             if self.s["ended"] or self.s["stage"] is None:
                 return out
             st = self.stage()
-            for sc in (st.get("successors") or []) + (st.get("failForward") or []):
+            # a successor that states `until` stays open from its stage until the quest reaches that stage
+            late = [sc for d in self.s["done"] if d != self.s["stage"]
+                    for sc in (self.R.stages[d].get("successors") or [])
+                    if sc.get("until") is not None and self.s["stage"] < sc["until"] and sc["to"] not in self.s["done"]]
+            for sc in (st.get("successors") or []) + (st.get("failForward") or []) + late:
                 if self.holds(sc.get("when")):
                     out += self.enter(sc["to"])
                     break
@@ -865,7 +870,7 @@ class Game:
                                               for r in things))
         if doors:
             state = lambda r: " (locked)" if self._locked(r) else \
-                " (open)" if self.s["doors"].get(r) == "open" else ""   # noqa: E731
+                " (unlocked)" if self.s["doors"].get(r) == "unlocked" else ""   # noqa: E731
             out.append("Doors: " + "; ".join(self.R.must_name(r) + state(r) + tag(r)
                                              for r in doors))
         off = [r for r in mk if r not in here and self.where(r) and self.where(r) != self.s["at"]]

@@ -252,64 +252,9 @@ stages:
   successors:
   - to: 90
     when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
+      hasItem:
+      - thing.mn.seal-stone-vault
+      - 1
   failForward:
   - to: 95
     when:
@@ -391,65 +336,15 @@ stages:
   ending: complete
   endingId: e-stone
   information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed the
-      Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. Two stones are still
-      out, in Blackrose Prison and the deepest hall of Vorannuhl, and both are still marked.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed
+      the Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. The
+      other two stones, in Blackrose Prison and the deepest hall of Vorannuhl, stay marked on my map until I take
+      them. With all three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her
+      orders said.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: gemin
-  journal: text.journal.mn15.91
-  journalText: "I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye,
-    lifted, parts every tree from every other, and used where it sits, it strengthens them. I already carry the thief's
-    stone from Blackrose. One is left in the deepest hall of Vorannuhl, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye, lifted,
-      parts every tree from every other, and used where it sits, it strengthens them. I already carry the thief's stone
-      from Blackrose. One is left, in the deepest hall of Vorannuhl, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: gemin
-  journal: text.journal.mn15.92
-  journalText: "I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye,
-    lifted, parts every tree from every other, and used where it sits, it strengthens them. I already carry Vorannuhl's
-    stone. One is left in Blackrose Prison, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye, lifted,
-      parts every tree from every other, and used where it sits, it strengthens them. I already carry Vorannuhl's stone.
-      One is left, in Blackrose Prison, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: gemin
-  journal: text.journal.mn15.93
-  journalText: "I took the second seal-stone from the drowned hall of Gemin, and the tablet beside it says that the
-    Eye, lifted, parts the trees. I now carry all three seal-stones. Never-Writes-Twice ordered all three brought to
-    her before anyone goes near the gate, in Nesh-Deeka's House in Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95

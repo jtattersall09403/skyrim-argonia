@@ -400,6 +400,12 @@ stages:
       - ≥
       - 15
   successors:
+  - to: 90
+    until: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
   - to: 20
     when:
       all:
@@ -514,9 +520,9 @@ stages:
   successors:
   - to: 20
     when:
-      flag:
-      - flag.mn14.yielded
-      - true
+      topicHeardFrom:
+      - topic.mn14-yield
+      - npc.mn.corvus-ulvius
   - to: 30
     when:
       not:
@@ -572,66 +578,6 @@ stages:
         - topic.mn14-buy-key
         - npc.mn.okaz-teel
       - goldAtLeast: 1000
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -715,67 +661,6 @@ stages:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -807,67 +692,6 @@ stages:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -931,67 +755,6 @@ stages:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -1019,65 +782,19 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the thief's seal-stone from the warden's vault in Blackrose Prison. Two stones are still out, in
-    the flooded vaults of Gemin and the deepest hall of Vorannuhl, and both are still marked."
+  journalText: "I took the thief's seal-stone from the warden's vault in Blackrose Prison. The other two stones, in the
+    flooded vaults of Gemin and the deepest hall of Vorannuhl, stay marked on my map until I take them. With all
+    three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the thief's seal-stone from the warden's vault in Blackrose Prison. Two stones are still out, in the flooded
-      vaults of Gemin and the deepest hall of Vorannuhl, and both are still marked. I'm to take them.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the thief's seal-stone from the warden's vault in Blackrose Prison. The other two stones, in the
+      flooded vaults of Gemin and the deepest hall of Vorannuhl, stay marked on my map until I take them. With all
+      three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: blackrose-prison
-  journal: text.journal.mn14.91
-  journalText: "I took the thief's seal-stone from Blackrose Prison, and I already carry Gemin's. One stone is left in
-    the deepest hall of Vorannuhl, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the thief's seal-stone from Blackrose Prison, and I already carry Gemin's. One stone is left, in the deepest
-      hall of Vorannuhl, and it is still marked. I'm to take it.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: blackrose-prison
-  journal: text.journal.mn14.92
-  journalText: "I took the thief's seal-stone from Blackrose Prison, and I already carry Vorannuhl's. One stone is left
-    in the flooded vaults of Gemin, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the thief's seal-stone from Blackrose Prison, and I already carry Vorannuhl's. One stone is left, in the
-      flooded vaults of Gemin, and it is still marked. I'm to take it.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: blackrose-prison
-  journal: text.journal.mn14.93
-  journalText: "I took the thief's seal-stone from Blackrose Prison. I now carry all three seal-stones.
-    Never-Writes-Twice ordered all three brought to her before anyone goes near the gate, in Nesh-Deeka's House in
-    Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95
@@ -1158,7 +875,8 @@ topics:
   - 10
   essential: true
   intent: 'Corvus. Checks: goldAtLeast 300. Tells: he waves the player in as a guest of the Rose; the walls will let them
-    be. Does: takes 300 gold; sets stage 20. Fallback: no coin, no gate; words or steel are the other ways.'
+    be. Does: takes 300 gold; sets stage 20.'
+  fallback: No coin, no gate; words or steel are the other ways.
   grants:
   - takeGold: 300
   new: true
@@ -1169,8 +887,8 @@ topics:
   - 10
   essential: false
   intent: 'Corvus. Checks: skillAtLeast [Speech, 75]. Tells: he laughs and lets the player in as a guest, since a quiet
-    Reel-Ka is cheaper than a loud one. Does: sets stage 20. Fallback: words are wind at this gate; the player is left the
-    toll or a duel, and this line is not offered again.'
+    Reel-Ka is cheaper than a loud one. Does: sets stage 20.'
+  fallback: Words are wind at this gate; the player is left the toll or a duel, and this line is not offered again.
   new: true
 - id: topic.mn14-duel
   label: I'll fight you for the gate.
@@ -1182,13 +900,13 @@ topics:
     player kills him, the Rose fights them. Does: sets stage 15 (the duel begins, the yield block).'
   new: true
 - id: topic.mn14-yield
-  label: (on yielding)
+  label: You yield, then?
   person: npc.mn.corvus-ulvius
   stages:
   - 15
-  essential: false
-  intent: 'Corvus, when he yields. Tells: enough; he gives the gate; the player is a guest of the Rose and nobody on the
-    walls will touch them. Does: sets flag.mn14.yielded (stage 20).'
+  essential: true
+  intent: 'Corvus, once he has yielded and the fight has stopped. Tells: enough; he gives the gate; the player is a guest
+    of the Rose and nobody on the walls will touch them. Does: sets stage 20.'
   new: true
 - id: topic.mn14-corvus-who
   label: Who are you?
@@ -1200,9 +918,6 @@ topics:
   - 22
   - 25
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'Corvus. Tells: captain of the Rose''s gate, born in its cells like his father and his father''s mother; he keeps
     the gate because he has not lost a fight at it in eleven years.'
   new: true
@@ -1242,8 +957,8 @@ topics:
   - 20
   essential: false
   intent: 'Okaz-Teel. Checks: goldAtLeast 1000. Tells: the Imperial waited too long; he gives the key and says the stone
-    is the player''s. Does: sets stage 22 (takes 1,000 gold, gives the key and the chest''s contents). Fallback: 1,000 gold,
-    not a coin less; the Imperial can still outbid a pauper.'
+    is the player''s. Does: sets stage 22 (takes 1,000 gold, gives the key and the chest''s contents).'
+  fallback: 1,000 gold, not a coin less; the Imperial can still outbid a pauper.
   new: true
 - id: topic.mn14-collector-greet
   label: (greeting)
@@ -1274,9 +989,6 @@ topics:
   - 25
   - 30
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'The Collector. Tells: Kothringi silver, from a knight''s barrow in the Kotherra; it steadies the hand at a lock
     or a pocket; it is not for sale. If the player asks what he would lose: alive he is worth more to them than the ring,
     for his errand; a dead man gives no riddles.'
@@ -1305,9 +1017,6 @@ topics:
   - 22
   - 25
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'Corvus. Tells: the flying city came down on Lilmoth when his grandmother was a girl; its dead came as far as
     the Rose''s walls and the walls held.'
   new: false

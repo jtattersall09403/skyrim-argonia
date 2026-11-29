@@ -353,3 +353,28 @@ def test_arriving_in_a_place_moves_a_stage_on_place_entered():
     g.s["at"] = "yulca"
     g.advance()
     assert g.s["stage"] == 20
+
+
+def test_a_successor_that_states_until_stays_open_past_its_stage():
+    q = copy.deepcopy(rec())
+    first = q["stages"][0]
+    first["successors"].append({"to": 30, "until": 30, "when": {"hasItem": ["thing.example.satchel", 1]}})
+    g = R.Game(q)
+    g.begin()
+    g.do(A)
+    g.do("go hanu-mah")
+    g.do("talk hanu-mah")
+    g.do("say 1")
+    assert g.s["stage"] == 20
+    g.s["items"]["thing.example.satchel"] = 1
+    g.advance()
+    assert g.s["stage"] == 30
+
+
+def test_a_choice_shows_only_the_buttons_whose_when_holds():
+    q = copy.deepcopy(rec())
+    q["stages"][0].setdefault("onEnter", []).append({"showChoice": {"text": "Which?", "buttons": [
+        {"label": "Open", "sets": 20}, {"label": "Flagged", "sets": 30, "when": {"flag": ["f.never", True]}}]}})
+    g = R.Game(q)
+    g.begin()
+    assert [b["label"] for b in g.s["choice"]["buttons"]] == ["Open"]

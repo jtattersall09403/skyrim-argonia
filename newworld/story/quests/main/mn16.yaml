@@ -345,64 +345,9 @@ stages:
   successors:
   - to: 90
     when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
+      hasItem:
+      - thing.mn.seal-stone-deep
+      - 1
   failForward:
   - to: 95
     when:
@@ -461,65 +406,19 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "I took the third seal-stone from the vault of Vorannuhl. Two stones are still out, in Blackrose Prison
-    and the flooded vaults of Gemin, and both are still marked."
+  journalText: "I took the third seal-stone from the vault of Vorannuhl. The other two stones, in Blackrose Prison and the
+    flooded vaults of Gemin, stay marked on my map until I take them. With all three in hand I bring them to
+    Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the third seal-stone from the vault of Vorannuhl. Two stones are still out, in Blackrose Prison and the
-      flooded vaults of Gemin, and both are still marked. I'm to take them.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the third seal-stone from the vault of Vorannuhl. The other two stones, in Blackrose Prison and the
+      flooded vaults of Gemin, stay marked on my map until I take them. With all three in hand I bring them to
+      Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.91
-  journalText: "I took the third seal-stone from the vault of Vorannuhl, and I already carry the thief's stone from
-    Blackrose. One is left in the flooded vaults of Gemin, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the third seal-stone from the vault of Vorannuhl, and I already carry the thief's stone from Blackrose.
-      One is left, in the flooded vaults of Gemin, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.92
-  journalText: "I took the third seal-stone from the vault of Vorannuhl, and I already carry Gemin's. One is left in
-    Blackrose Prison, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the third seal-stone from the vault of Vorannuhl, and I already carry Gemin's. One is left, in Blackrose
-      Prison, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.93
-  journalText: "I took the third seal-stone from the vault of Vorannuhl. I now carry all three seal-stones.
-    Never-Writes-Twice ordered all three brought to her before anyone goes near the gate, in Nesh-Deeka's House in
-    Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95

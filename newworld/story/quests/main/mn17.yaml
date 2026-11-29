@@ -48,24 +48,11 @@ essentialTopics:
 - topic.mn17-cuts-truth
 - topic.mn17-fight
 - topic.mn17-believe
-startWhen:
-  any:
-  - questStage:
-    - quest.main.mn14
-    - '='
-    - 93
-  - questStage:
-    - quest.main.mn15
-    - '='
-    - 93
-  - questStage:
-    - quest.main.mn16
-    - '='
-    - 93
-start: 10
+start: 0
 recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. Whichever stone quest ends last
-  ends at its stage 93 (all three held), which starts this quest. Stage 10 is the report with three stones in hand: at Never-Writes-Twice,
+foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. The quest waits at a hidden stage 0
+  for the report, a line of Never-Writes-Twice''s offered only while the player holds all three seal-stones (the stone
+  quests each end with the stone taken and say where to bring all three). Stage 10 follows the report: at Never-Writes-Twice,
   who stands at the back of Nesh-Deeka''s House in Helstrom, the player is made a Ka-Deelith (pike or claws, and the rest
   of the Stormhold set) and given the last order. Then the dive; the Unbound rearguard in the east halls; Cuts-the-Old-Knot
   before the gate speaks first (this quest''s one speaks-first) and tells the truth, calling back to MN05 to MN13; the player
@@ -279,6 +266,18 @@ placements:
     place: sunken-ruin-23-m112
     rule: surface
     need: the great gate with three empty sockets at the end of the Halls
+- ref: npc.mn18.cuts-in-hall
+  kind: person
+  base:
+    kind: template_person
+    id: npc.mn.cuts-the-old-knot (the same person standing in the hall; stated alike in MN17, MN18 and MN19)
+  anchor:
+    place: sunken-ruin-23-m112
+    rule: navmesh
+    need: just inside the great hall, a step from the gate's door
+    room: Guardian's Hall
+  name: Cuts-the-Old-Knot
+  enabled: false
 conclusions:
 - id: c1
   statement: The Toh-Reel-Ka see the marsh through dreamers kept in Fort Chalkmoth's cellar, and that is why the Unbound
@@ -335,15 +334,24 @@ shapeData:
     earlier clue named back
   confrontation: Cuts-the-Old-Knot before the gate; fight or believe
 stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.mn17-report
+      - npc.mn.never-writes-twice
 - id: 10
   place: helstrom
   journal: text.journal.mn17.10
-  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her, at
-    the back of Nesh-Deeka's House in Helstrom."
+  journalText: "I brought all three seal-stones of the Kings' Gate to Never-Writes-Twice, at the back of Nesh-Deeka's
+    House in Helstrom. She is making me a Ka-Deelith of the order and offers me its best weapon, a pike or claws."
   objectives:
   - id: report
     text: text.objective.mn17.report
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in Nesh-Deeka's House, Helstrom.
+    objectiveText: Choose the pike or the claws from Never-Writes-Twice.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -361,6 +369,11 @@ stages:
       topicHeardFrom:
       - topic.mn17-claws
       - npc.mn.never-writes-twice
+  - to: 91
+    until: 90
+    when:
+      not:
+        npcAlive: npc.mn.cuts-the-old-knot
   failForward:
   - to: 95
     when:
@@ -371,20 +384,20 @@ stages:
   information:
     going: The Eye of Argonia, the old kings' jewel, sits at the Root under Teku-Sul, where the roots of every Hist meet;
       used there it heals every sick tree. The Kings' Gate shuts it in and opens only with three seal-stones. I have all
-      three stones the ghost at Teku-Sul named; the order wants them
-    next: report to Never-Writes-Twice in Nesh-Deeka's House, Helstrom
-    ways: none; the report is the step
+      three stones the ghost at Teku-Sul named and have brought them to the order; I am to be a Ka-Deelith
+    next: choose the pike or the claws from Never-Writes-Twice
+    ways: the pike or the claws
     carriers:
     - know: what the Eye of Argonia, the Root and the seal-stones are
       by:
       - journal
       - ask:topic.mn-the-hunt
-    - know: report to Never-Writes-Twice
+    - know: choose the pike or the claws from Never-Writes-Twice
       by:
       - journal
       - objective
       - marker:npc.mn.never-writes-twice
-      - name:npc.mn.never-writes-twice
+      - line:topic.mn17-report
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn17.20
@@ -395,7 +408,7 @@ stages:
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka
-    - ka-deelith
+    - 3
   - giveItem:
     - thing.mn17.order-pike
     - 1
@@ -420,10 +433,6 @@ stages:
       topicHeardFrom:
       - topic.mn17-cuts-truth
       - npc.mn.cuts-the-old-knot
-  - to: 91
-    when:
-      not:
-        npcAlive: npc.mn.cuts-the-old-knot
   directions: Take the boat to Bell Station, the divers' islet east of Lilmoth. Teku-Sul Spire stands on the sea floor
     south-west of the station; the dive is long, so carry waterbreathing (the steward sells potions) or the Hist's blessing,
     or be Argonian. The east halls hold air; the gallery past them leads to the gate.
@@ -492,7 +501,7 @@ stages:
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka
-    - ka-deelith
+    - 3
   - giveItem:
     - thing.mn17.order-claws
     - 1
@@ -517,10 +526,6 @@ stages:
       topicHeardFrom:
       - topic.mn17-cuts-truth
       - npc.mn.cuts-the-old-knot
-  - to: 91
-    when:
-      not:
-        npcAlive: npc.mn.cuts-the-old-knot
   directions: Take the boat to Bell Station, the divers' islet east of Lilmoth. Teku-Sul Spire stands on the sea floor
     south-west of the station; the dive is long, so carry waterbreathing (the steward sells potions) or the Hist's blessing,
     or be Argonian. The east halls hold air; the gallery past them leads to the gate.
@@ -612,10 +617,6 @@ stages:
       topicHeardFrom:
       - topic.mn17-believe
       - npc.mn.cuts-the-old-knot
-  - to: 91
-    when:
-      not:
-        npcAlive: npc.mn.cuts-the-old-knot
   learns:
   - fact.mn17.dreamers
   - fact.mn17.she-was-one
@@ -694,11 +695,6 @@ stages:
       - quest.main.mn17
       - ≥
       - 91
-  successors:
-  - to: 91
-    when:
-      not:
-        npcAlive: npc.mn.cuts-the-old-knot
   information:
     going: I chose to fight her; she has drunk her draught
     next: kill her
@@ -723,6 +719,7 @@ stages:
   - setFlag:
     - flag.mn.cuts-believed
     - true
+  - enableRef: npc.mn18.cuts-in-hall
   ending: complete
   endingId: e-believed
   information:
@@ -817,7 +814,7 @@ topics:
   label: I have all three seal-stones.
   person: npc.mn.never-writes-twice
   stages:
-  - 10
+  - 0
   essential: true
   when:
     all:
@@ -849,10 +846,6 @@ topics:
   stages:
   - 10
   essential: true
-  when:
-    topicHeardFrom:
-    - topic.mn17-report
-    - npc.mn.never-writes-twice
   intent: 'Never-Writes-Twice. Tells: a Ka-Deelith''s pike, that drinks the life of what it strikes; go now. Does: sets
     stage 20.'
   new: true
@@ -862,10 +855,6 @@ topics:
   stages:
   - 10
   essential: true
-  when:
-    topicHeardFrom:
-    - topic.mn17-report
-    - npc.mn.never-writes-twice
   intent: 'Never-Writes-Twice. Tells: a Ka-Deelith''s claws, that stun and burn what they strike; go now. Does: sets stage
     21.'
   new: true

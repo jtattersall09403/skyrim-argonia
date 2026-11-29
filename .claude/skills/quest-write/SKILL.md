@@ -274,8 +274,9 @@ Run until all pass, before anyone else reads the quest:
 
 1. `python3 -m tools.argonia_world.quest_record import <quest>.yaml --dry-run`, then without `--dry-run`. It refuses
    the whole record on any unknown field, wrong type, dangling key or unknown lookup value.
-2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform`: each refused term is printed with where
-   it stands and a hint; re-author it, never work round it.
+2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform` (for a record kept as its YAML view,
+   `compile <view.yaml>`): each refused term is printed with where it stands and a hint; re-author it, never work
+   round it.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line naming the rule ([quest-form](../../../docs/design/quest-form.md) "The
    rules" says what each means).
