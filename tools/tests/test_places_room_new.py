@@ -180,6 +180,14 @@ def test_a_stair_with_risers_over_the_climb_is_walked_as_a_ramp(monkeypatch):
     assert steep < 45
 
 
+def test_a_made_new_rooms_mesh_keeps_only_what_its_way_in_reaches():
+    from tools.places import build
+    V = [[0, 0, 100], [100, 0, 100], [0, 100, 100], [0, 0, -200], [100, 0, -200], [0, 100, -200]]
+    T = [[0, 1, 2], [3, 4, 5]]                    # a floor at 100 and the ground plane's remnant under it
+    v, t = build.reached_only(V, T, [[20, 20, 110]])
+    assert len(t) == 1 and all(p[2] == 100 for p in v)
+
+
 def test_a_moved_doors_spur_starts_at_its_new_arrival():
     street = {"id": "p.street", "kind": "path", "points": [[0, 0], [1000, 0]]}
     st = SimpleNamespace(place_id="p", files={"paths": [street]})

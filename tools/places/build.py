@@ -1465,7 +1465,45 @@ def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path) -> list[di
     rows = [r for r in S["refs"] if r["space"] == I["space"] and not r.get("disabled")
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
     verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
+    if I.get("made_new") and tris:
+        verts, tris = reached_only(verts, tris, [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {})
+                                                 .get("to_space") == I["space"] and d["door"].get("to_pos")])
     return [mesh_navm(I, ids, verts, tris)] if tris else []
+
+
+def reached_only(verts: list, tris: list, arrivals: list) -> tuple[list, list]:
+    """A generated room mesh less its islands no way in reaches (the ground plane's remnants under a room made new,
+    walked by nobody, where a walk to a thing standing over one would end): the islands under the arrivals (in plan,
+    within 96 in height), else the largest."""
+    from tools.places.kit import _components
+    comp = _components(tris)
+    V = np.asarray(verts, float)
+    keep = set()
+    for p in arrivals:
+        best = None
+        for i, t in enumerate(tris):
+            a, b, c = V[t[0]], V[t[1]], V[t[2]]
+            d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(d) < 1e-9:
+                continue
+            l1 = ((b[1] - c[1]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[1] - c[1])) / d
+            l2 = ((c[1] - a[1]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[1] - c[1])) / d
+            if min(l1, l2, 1 - l1 - l2) < -0.02:
+                continue
+            dz = abs(l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2] - p[2])
+            if dz <= 96 and (best is None or dz < best[0]):
+                best = (dz, comp[i])
+        if best:
+            keep.add(best[1])
+    if not keep:
+        sizes: dict = {}
+        for c in comp:
+            sizes[c] = sizes.get(c, 0) + 1
+        keep = {max(sizes, key=sizes.get)}
+    kept = [t for t, c in zip(tris, comp) if c in keep]
+    used = sorted({i for t in kept for i in t})
+    remap = {o: n for n, o in enumerate(used)}
+    return [list(verts[i]) for i in used], [[remap[i] for i in t] for t in kept]
 
 
 STAIR = re.compile(r"stair", re.I)
