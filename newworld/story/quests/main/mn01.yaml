@@ -5608,9 +5608,9 @@ topics:
     and what each is good for: a warrior (One-Handed, Two-Handed, Block, Heavy Armor, Smithing), a hunter (Archery, Sneak,
     Light Armor, Alchemy, One-Handed), a thief (Sneak, Lockpicking, Pickpocket, Speech, Light Armor), a battlemage (Destruction,
     Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
-    nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". Whatever
-    the player says, those five come a little easier from today, and a hand at any school of magic among them keeps the
-    first spell anyone learns of it (Flames, Oakflesh, Conjure Familiar, Clairvoyance or Healing, one for each school).
+    nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". The five
+    skills of the player''s answer come a little easier from today, and each school of magic among them brings its
+    first spell (Flames, Oakflesh, Conjure Familiar, Clairvoyance or Healing, one for each school).
     Checks: nothing. Does: nothing.'
   uses: []
   new: true
