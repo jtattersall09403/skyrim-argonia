@@ -573,8 +573,11 @@ static partial class QuestCheck
     {
         var mods = Survey.Load(paths.Append(esp));
         var m = Load(mods, papyrusDir);
+        Survey.Lap("model");
         var fails = All(m);
+        Survey.Lap("checks");
         fails.AddRange(FormLoadAndRun(mods, out var forms));
+        Survey.Lap("form checks");
         foreach (var f in fails) Console.WriteLine(f);
         var n = m.Checked.Count();
         // a plugin the seed wrote form-built quests into, checked as holding none, is a check that looked at nothing
@@ -630,6 +633,7 @@ static partial class QuestCheck
             r.Name = v.Name?.String ?? "";
         }
 
+        Survey.Lap("model: refs, npcs");
         foreach (var p in mine.Packages) m.Packs[p.FormKey.ToString()] = ToPack(p);
         foreach (var q in mine.Quests) m.Quests.Add(ToQuest(m, mine, q));
         LoadNav(m, mods);

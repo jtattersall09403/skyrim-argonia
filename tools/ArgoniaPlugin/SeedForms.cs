@@ -15,6 +15,7 @@ static class SeedForms
     {
         Surface.Paths = paths;
         var mods = Survey.Load(paths);
+        Survey.Lap("load");
         var forms = QuestForm.Load(dirs.Split(':', StringSplitOptions.RemoveEmptyEntries));
         var key = ModKey.FromFileName(Path.GetFileName(outPath));
         var mod = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
@@ -22,14 +23,18 @@ static class SeedForms
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
         var ids = FormIds.Load(idsPath);
         var built = QuestForm.Build(mod, mods, forms, ids);
+        Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();
         // a voiceless base of the load order would leave a person with no dialogue (Talk.Voices); our stations' and
         // quests' people take voiced bases, and a seed that made the silent voice gives it to any that is not
         if (mod.VoiceTypes.Any(v => v.EditorID == "ARG_TalkSilentVoice")) Talk.Voices(mod, mods);
         Mortality.Clear(mod, mods);
+        Survey.Lap("voices, mortality");
         Heights.Fix(mod, mods);
+        Survey.Lap("heights");
         PlaceCheck.Settle(mod, mods, paths);
+        Survey.Lap("settle");
         Generate.InfoOrder(mod);
         var order = mods.Select(m => m.ModKey).Append(key).ToList();
         mod.BeginWrite.ToPath(outPath).WithLoadOrder(order).WithNoDataFolder().WithExtraIncludedMasters([.. Overrides.Masters]).Write();

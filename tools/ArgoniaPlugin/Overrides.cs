@@ -31,7 +31,7 @@ public static class Overrides
     public static Cell Exterior(List<ISkyrimModGetter> mods, Worldspace world, FormKey cellKey)
     {
         foreach (var b in world.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items) if (c.FormKey == cellKey) return c;
-        var cell = Survey.Winners<ICellGetter>(mods)[cellKey].rec.DeepCopy(NoRefs);
+        var cell = Survey.Placed(mods).Cell(cellKey).rec.DeepCopy(NoRefs);
         var g = cell.Grid!.Point;
         short bx = (short)Math.Floor(g.X / 32.0), by = (short)Math.Floor(g.Y / 32.0), sx = (short)Math.Floor(g.X / 8.0), sy = (short)Math.Floor(g.Y / 8.0);
         var blk = world.SubCells.FirstOrDefault(x => x.BlockNumberX == bx && x.BlockNumberY == by);
@@ -46,7 +46,7 @@ public static class Overrides
     public static Cell Interior(SkyrimMod mod, List<ISkyrimModGetter> mods, FormKey cellKey)
     {
         foreach (var b in mod.Cells.Records) foreach (var sb in b.SubBlocks) foreach (var c in sb.Cells) if (c.FormKey == cellKey) return c;
-        var cell = Survey.Winners<ICellGetter>(mods)[cellKey].rec.DeepCopy(NoRefs);
+        var cell = Survey.Placed(mods).Cell(cellKey).rec.DeepCopy(NoRefs);
         int id = (int)cellKey.ID, bn = id % 10, sn = id / 10 % 10;
         var blk = mod.Cells.Records.FirstOrDefault(x => x.BlockNumber == bn);
         if (blk == null) { blk = new CellBlock { BlockNumber = bn, GroupType = GroupTypeEnum.InteriorCellBlock }; mod.Cells.Records.Add(blk); }
