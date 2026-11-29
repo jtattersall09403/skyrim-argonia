@@ -40,6 +40,7 @@ ROW_CHARS = 96        # characters of one page's row of buttons, BUTTON_COST add
 BUTTON_COST = 4
 TEXT_LINES = 10       # lines of a page's text (its name and the descriptions)
 MORE, BACK = "More...", "Back"
+PROVING_GROUND = "ANWProvingGround"   # the proving ground's cell (place proving-ground), a root button of its own
 # the walk checks' own short labels, by teleport (tools/newworld/teleports.py WALK and SPOTS); others are cut by short()
 SHORT = {
     "ANWSpotD1CapePercar": "D1 Cape Percar", "ANWSpotD5Murkwood": "D5 Murkwood", "ANWSpotFreshWater": "Fresh water",
@@ -125,10 +126,12 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
     root = [{"label": "The start", "cell": "ArgoniaNWStart"},
             {"label": "Places", "page": "regions"},
             {"label": "Waters", "page": "walk"},
-            {"label": "Walk spots", "page": "spots"}]
+            {"label": "Walk spots", "page": "spots"},
+            {"label": "Proving ground", "cell": PROVING_GROUND}]
     pages["root"] = {"title": "Argonia Travel\nThe start: where a new game of the new world begins\n"
                               "Places: every place, by region\nWaters: the walk checks' waters\n"
-                              "Walk spots: the walk checks' spots", "buttons": root}
+                              "Walk spots: the walk checks' spots\n"
+                              "Proving ground: the quest blocks' stations (docs/design/block-test.md)", "buttons": root}
     return {"root": "root", "pages": dict(sorted(pages.items(), key=lambda kv: (kv[0] != "root", kv[0])))}
 
 

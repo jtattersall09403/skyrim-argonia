@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg03",
+  "editor_id": "ARG_PG_PG03",
+  "name": "Proving Ground 03: Take a thing outside and hand it in",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20,
+     "if_held": "034CDF:Skyrim.esm"
+    }
+   ],
+   "journal": "Keeper 3 wants the bowl lying by his post."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I have the bowl. Keeper 3 will want it."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "take_item",
+     "item": "034CDF:Skyrim.esm",
+     "count": 1
+    }
+   ],
+   "journal": "I gave Keeper 3 the bowl."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Take the bowl by Keeper 3's post.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg03.bowl"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Give Keeper 3 the bowl.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg03.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg03.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -38064.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 3"
+  },
+  {
+   "id": "thing.pg03.bowl",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034CDF:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -37764.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Proving Bowl"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg03.begin",
+   "speaker": "person.pg03.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 3.",
+   "text": "Station 3: Take a thing outside and hand it in.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg03.hand",
+   "speaker": "person.pg03.keeper",
+   "kind": "topic",
+   "prompt": "Here is the bowl.",
+   "text": "Good. Station 3 is done.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "item_count_at_least",
+     "item": "034CDF:Skyrim.esm",
+     "count": 1
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "take.thing.pg03.bowl.10-20",
+   "kind": "take",
+   "ref": "thing.pg03.bowl",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

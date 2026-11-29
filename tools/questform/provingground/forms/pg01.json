@@ -1,0 +1,260 @@
+{
+ "version": 1,
+ "names": {
+  "03199A:Skyrim.esm": "Proving Token"
+ },
+ "quest": {
+  "id": "quest.pg.pg01",
+  "editor_id": "ARG_PG_PG01",
+  "name": "Proving Ground 01: Talk and what it gives",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "give_item",
+     "item": "03199A:Skyrim.esm",
+     "count": 1
+    },
+    {
+     "do": "give_gold",
+     "amount": 10
+    },
+    {
+     "do": "set_number",
+     "number": "pg01.count",
+     "value": 1
+    },
+    {
+     "do": "add_number",
+     "number": "pg01.count",
+     "value": 2
+    },
+    {
+     "do": "join_faction",
+     "faction": "faction.pg01.hands"
+    },
+    {
+     "do": "set_rank",
+     "faction": "faction.pg01.hands",
+     "rank": 1
+    },
+    {
+     "do": "raise_skill",
+     "skill": "Speech",
+     "by": 1
+    },
+    {
+     "do": "change_regard",
+     "ref": "person.pg01.keeper",
+     "by": 1
+    },
+    {
+     "do": "mark_on_map",
+     "ref": "marker.pg01.post"
+    },
+    {
+     "do": "make_enemy",
+     "faction": "039F26:Skyrim.esm"
+    },
+    {
+     "do": "set_bounty",
+     "faction": "10CEE9:Skyrim.esm",
+     "amount": 0
+    },
+    {
+     "do": "show_message",
+     "text": "Station 1: the keeper's line ran its results."
+    }
+   ],
+   "journal": "Keeper 1 gave me a token and ten gold and took me into the hands. He wants to test what I hold."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "take_item",
+     "item": "03199A:Skyrim.esm",
+     "count": 1
+    },
+    {
+     "do": "take_gold",
+     "amount": 10
+    },
+    {
+     "do": "leave_faction",
+     "faction": "faction.pg01.hands"
+    },
+    {
+     "do": "make_peace",
+     "faction": "039F26:Skyrim.esm"
+    }
+   ],
+   "journal": "Keeper 1 took the token and the gold back and let me go from the hands."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 1 to test what you hold.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg01.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg01.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -38864.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 1"
+  },
+  {
+   "id": "marker.pg01.post",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -38664.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg01.begin",
+   "speaker": "person.pg01.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 1.",
+   "text": "Station 1: Talk and what it gives.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg01.test",
+   "speaker": "person.pg01.keeper",
+   "kind": "topic",
+   "prompt": "Test what I hold. (Persuade) (10 gold)",
+   "text": "You hold it all. Station 1: every gate held.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "number_compare",
+     "number": "pg01.count",
+     "op": ">=",
+     "value": 3
+    },
+    {
+     "is": "item_count_at_least",
+     "item": "03199A:Skyrim.esm",
+     "count": 1
+    },
+    {
+     "is": "gold_at_least",
+     "gold": 10
+    },
+    {
+     "is": "skill_at_least",
+     "skill": "Speech",
+     "value": 1
+    },
+    {
+     "is": "stage_at_least",
+     "quest": "quest.pg.pg01",
+     "stage": 10
+    },
+    {
+     "is": "alive",
+     "ref": "person.pg01.keeper"
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg01.test-no",
+   "speaker": "person.pg01.keeper",
+   "kind": "topic",
+   "prompt": "Test what I hold. (Persuade) (10 gold)",
+   "text": "You do not hold it all yet.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

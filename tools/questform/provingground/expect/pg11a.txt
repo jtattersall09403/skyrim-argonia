@@ -1,0 +1,10 @@
+station pg11a ARG_PG_PG11A Station 8: One quest moving another
+step 1 ask Keeper 8 to begin
+when stage ARG_PG_PG11A >= 10
+expect quest ARG_PG_PG11B running
+expect stage ARG_PG_PG11B = 10
+step 2 ask him to move the second quest on
+when stage ARG_PG_PG11A >= 30
+expect quest ARG_PG_PG11A completed
+expect quest ARG_PG_PG11B completed
+expect done ARG_PG_PG11C 10

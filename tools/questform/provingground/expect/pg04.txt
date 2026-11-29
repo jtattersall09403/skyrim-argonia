@@ -1,0 +1,14 @@
+station pg04 ARG_PG_PG04 Station 4: Open a chest outside, take from it, tell the hall
+step 1 ask Keeper 4 to begin
+when stage ARG_PG_PG04 >= 10
+expect alias ARG_PG_PG04 thing.pg04.chest filled
+step 2 open the chest
+when stage ARG_PG_PG04 >= 20
+expect objective ARG_PG_PG04 20 shown
+step 3 take the letter
+when stage ARG_PG_PG04 >= 30
+expect items player 0F0B1C:Skyrim.esm >= 1
+expect objective ARG_PG_PG04 30 shown
+step 4 tell Hall Keeper 4 in the hall
+when stage ARG_PG_PG04 >= 40
+expect quest ARG_PG_PG04 completed
