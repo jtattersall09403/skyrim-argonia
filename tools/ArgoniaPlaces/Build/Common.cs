@@ -113,6 +113,8 @@ static class C
                         dd["partner_pos"] = V(pp.Position); dd["partner_rot"] = V(pp.Rotation);
                         if (pd.TeleportDestination is { } pt) { dd["partner_to_pos"] = V(pt.Position); dd["partner_to_rot"] = V(pt.Rotation); }
                     }
+                    // its navmesh door link (XNDP): the mesh and triangle on its own side where the partner's arrival lies
+                    if (o.NavigationDoorLink is { } nl && !nl.NavMesh.IsNull) dd["navlink"] = new object[] { Key(nl.NavMesh.FormKey), nl.TeleportMarkerTriangle };
                     d["door"] = dd;
                 }
                 if (!o.Owner.IsNull) d["owner"] = Key(o.Owner.FormKey);
