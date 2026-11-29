@@ -80,8 +80,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7560.0,
-    "y": -4180.0,
+    "x": 7620.0,
+    "y": -4380.0,
     "z": 5868.0
    },
    "name": "Keeper 16"
@@ -103,8 +103,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7400.0,
-    "y": -4180.0,
+    "x": 7560.0,
+    "y": -4240.0,
     "z": 5868.0
    },
    "name": "Hall Guest 16"

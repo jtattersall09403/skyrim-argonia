@@ -79,8 +79,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7140.0,
-    "y": -4180.0,
+    "x": 7320.0,
+    "y": -4400.0,
     "z": 5868.0
    },
    "name": "Keeper 17"
@@ -102,8 +102,8 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7300.0,
-    "y": -4180.0,
+    "x": 7480.0,
+    "y": -4380.0,
     "z": 5868.0
    },
    "name": "Hall Doomed 17"

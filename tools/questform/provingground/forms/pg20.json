@@ -87,8 +87,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6000.0,
-    "y": -468900.0,
+    "x": 6800.0,
+    "y": -470800.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -111,8 +111,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6400.0,
-    "y": -468900.0,
+    "x": 7200.0,
+    "y": -470800.0,
     "z": 0.0,
     "rz": 0.0
    }
@@ -132,11 +132,11 @@
     }
    },
    "at": {
-    "cell": "0400B0:ArgoniaNWPlaces.esp",
-    "interior": true,
-    "x": 7620.0,
-    "y": -3760.0,
-    "z": 5868.0
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6800.0,
+    "y": -470800.0,
+    "z": 0.0
    },
    "name": "Hall Keeper 23"
   }
