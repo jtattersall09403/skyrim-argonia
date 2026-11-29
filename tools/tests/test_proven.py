@@ -100,7 +100,9 @@ def test_each_station_shape_is_one_it_covers():
 def test_the_base_index_finds_a_missing_key_a_wrong_kind_and_a_wrong_name():
     from tools.questform import baseindex
     idx = {"034CDF:Skyrim.esm": {"sig": "INGR", "edid": "SaltPile", "name": "Salt Pile"},
-           "01412F:Skyrim.esm": {"sig": "NPC_", "edid": "Neetrenaza", "name": "Neetrenaza"}}
+           "01412F:Skyrim.esm": {"sig": "NPC_", "edid": "Neetrenaza", "name": "Neetrenaza"},
+           "06B30E:Skyrim.esm": {"sig": "CONT", "edid": "NobleChest01", "name": "Chest"},
+           "034D22:Skyrim.esm": {"sig": "INGR", "edid": "Garlic", "name": "Garlic"}}
     form = _form("pg03")
     assert baseindex.form_faults(form, idx) == []
     form["refs"][1]["placement"]["base"]["id"] = "0F8E9C:Skyrim.esm"      # no such base

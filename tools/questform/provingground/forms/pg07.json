@@ -37,17 +37,24 @@
    "number": 20,
    "shown": true,
    "ending": "none",
+   "results": [],
+   "journal": "I went into the hall after the mudcrab."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
    "results": [
     {
      "do": "set_stage",
-     "stage": 30,
+     "stage": 40,
      "if_held": "00000A:Skyrim.esm"
     }
    ],
    "journal": "I killed the mudcrab."
   },
   {
-   "number": 30,
+   "number": 40,
    "shown": true,
    "ending": "completed",
    "results": [],
@@ -57,7 +64,7 @@
  "objectives": [
   {
    "number": 10,
-   "text": "Kill the mudcrab in the hall.",
+   "text": "Go into the hall.",
    "shown_at": [
     10
    ],
@@ -65,17 +72,30 @@
     20
    ],
    "targets": [
-    "person.pg07.crab"
+    "door.pg07.hall-door"
    ]
   },
   {
    "number": 20,
-   "text": "Take the lockpick from its body.",
+   "text": "Kill the mudcrab in the hall.",
    "shown_at": [
     20
    ],
    "completed_at": [
     30
+   ],
+   "targets": [
+    "person.pg07.crab"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Take the lockpick from its body.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
    ],
    "targets": [
     "thing.pg07.pick"
@@ -106,6 +126,22 @@
     "rz": 4.7124
    },
    "name": "Keeper 12"
+  },
+  {
+   "id": "door.pg07.hall-door",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040024:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 9800.0,
+    "y": -469700.0,
+    "z": 0.0,
+    "rz": 0.0
+   }
   },
   {
    "id": "person.pg07.crab",
@@ -167,18 +203,25 @@
  ],
  "triggers": [
   {
-   "id": "death.person.pg07.crab.10-20",
-   "kind": "death",
-   "ref": "person.pg07.crab",
+   "id": "use.door.pg07.hall-door.10-20",
+   "kind": "use",
+   "ref": "door.pg07.hall-door",
    "prerequisite": 10,
    "sets": 20
   },
   {
-   "id": "take.thing.pg07.pick.20-30",
-   "kind": "take",
-   "ref": "thing.pg07.pick",
+   "id": "death.person.pg07.crab.20-30",
+   "kind": "death",
+   "ref": "person.pg07.crab",
    "prerequisite": 20,
    "sets": 30
+  },
+  {
+   "id": "take.thing.pg07.pick.30-40",
+   "kind": "take",
+   "ref": "thing.pg07.pick",
+   "prerequisite": 30,
+   "sets": 40
   }
  ],
  "must_live": []

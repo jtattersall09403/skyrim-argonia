@@ -45,7 +45,7 @@ that stage, for example an unlock and then the use of that door.
   proposal, the opening's spell taught from the load order, and the Hist's living and dead states. Each row cites
   where it is planned.
 
-Today the tally holds 99 shapes and 51 adjacencies. A record term that the form refuses is not a shape. The record
+Today the tally holds 98 shapes and 55 adjacencies. A record term that the form refuses is not a shape. The record
 is rewritten instead (quest-write).
 
 ## The proving ground
@@ -81,9 +81,10 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 7 | Things outside: a note, a shrine and a switch | a book read outside; things switched on, then used; an activator outside |
 | 8 | One quest moving another | a stage starting a quest; another quest's stage as a trigger and as a start; a quest completed |
 | 9 | The Hist's two states | one enable parent switched off shows the dead twin |
+| 14 (inside the hall) | A chest by the hall door | a chest opened in a room, then the room's door used to leave it |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 13 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
+That is 14 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
 owner can stop anywhere: whatever he has walked is recorded as proven. A station is walked again alone on a new
 game of its own, because none depends on another.
 

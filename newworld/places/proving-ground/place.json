@@ -50,12 +50,12 @@
   },
   "accepted": [
    {
-    "unit": "house.KeebaHouseElder",
+    "unit": "house.hall",
     "flag": "foot not reaching the ground",
     "why": "the upper dome (MudHut02ExtMoss) stands on the lower dome (MudHut06ExtMoss), as Teiba's Hut is built in Keeba Hollow; its lowest point is on the lower dome, not over open ground"
    },
    {
-    "unit": "house.KeebaHouseElder",
+    "unit": "house.hall",
     "flag": "buried end",
     "why": "the hut's steps (MudHutStairs03) run their foot 75 units into our ground, as Keeba Hollow sets them into its own; the top meets the doorway and the foot is under the walk, so nothing shows"
    }

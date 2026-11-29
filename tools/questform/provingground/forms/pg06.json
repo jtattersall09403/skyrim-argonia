@@ -25,13 +25,8 @@
    "number": 10,
    "shown": true,
    "ending": "none",
-   "results": [
-    {
-     "do": "unlock_door",
-     "ref": "door.pg06.hall-door"
-    }
-   ],
-   "journal": "Keeper 5 unlocked the hall door for me."
+   "results": [],
+   "journal": "Keeper 5 says the lever by his post unlocks the hall door."
   },
   {
    "number": 20,
@@ -39,22 +34,34 @@
    "ending": "none",
    "results": [
     {
+     "do": "unlock_door",
+     "ref": "door.pg06.hall-door"
+    }
+   ],
+   "journal": "I pulled the lever, and the hall door is unlocked."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
      "do": "set_stage",
-     "stage": 30,
+     "stage": 40,
      "if_held": "034CDF:Skyrim.esm"
     }
    ],
    "journal": "I went into the hall."
   },
   {
-   "number": 30,
+   "number": 40,
    "shown": true,
    "ending": "none",
    "results": [],
    "journal": "I took the salt pile in the hall. I should go back out."
   },
   {
-   "number": 40,
+   "number": 50,
    "shown": true,
    "ending": "completed",
    "results": [],
@@ -64,7 +71,7 @@
  "objectives": [
   {
    "number": 10,
-   "text": "Go into the hall.",
+   "text": "Pull the lever by Keeper 5's post.",
    "shown_at": [
     10
    ],
@@ -72,12 +79,12 @@
     20
    ],
    "targets": [
-    "door.pg06.hall-door"
+    "thing.pg06.lever"
    ]
   },
   {
    "number": 20,
-   "text": "Take the salt pile by the door.",
+   "text": "Go into the hall.",
    "shown_at": [
     20
    ],
@@ -85,17 +92,30 @@
     30
    ],
    "targets": [
-    "thing.pg06.salt"
+    "door.pg06.hall-door"
    ]
   },
   {
    "number": 30,
-   "text": "Leave the hall by its door.",
+   "text": "Take the salt pile by the door.",
    "shown_at": [
     30
    ],
    "completed_at": [
     40
+   ],
+   "targets": [
+    "thing.pg06.salt"
+   ]
+  },
+  {
+   "number": 40,
+   "text": "Leave the hall by its door.",
+   "shown_at": [
+    40
+   ],
+   "completed_at": [
+    50
    ],
    "targets": [
     "door.pg06.hall-door-in"
@@ -126,6 +146,29 @@
     "rz": 0.0
    },
    "name": "Keeper 5"
+  },
+  {
+   "id": "thing.pg06.lever",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0F13AC:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6650.0,
+    "y": -469700.0,
+    "z": 0.0,
+    "rz": 0.0
+   }
   },
   {
    "id": "door.pg06.hall-door",
@@ -209,25 +252,32 @@
  ],
  "triggers": [
   {
-   "id": "use.door.pg06.hall-door.10-20",
+   "id": "use.thing.pg06.lever.10-20",
    "kind": "use",
-   "ref": "door.pg06.hall-door",
+   "ref": "thing.pg06.lever",
    "prerequisite": 10,
    "sets": 20
   },
   {
-   "id": "take.thing.pg06.salt.20-30",
-   "kind": "take",
-   "ref": "thing.pg06.salt",
+   "id": "use.door.pg06.hall-door.20-30",
+   "kind": "use",
+   "ref": "door.pg06.hall-door",
    "prerequisite": 20,
    "sets": 30
   },
   {
-   "id": "use.door.pg06.hall-door-in.30-40",
-   "kind": "use",
-   "ref": "door.pg06.hall-door-in",
+   "id": "take.thing.pg06.salt.30-40",
+   "kind": "take",
+   "ref": "thing.pg06.salt",
    "prerequisite": 30,
    "sets": 40
+  },
+  {
+   "id": "use.door.pg06.hall-door-in.40-50",
+   "kind": "use",
+   "ref": "door.pg06.hall-door-in",
+   "prerequisite": 40,
+   "sets": 50
   }
  ],
  "must_live": []
