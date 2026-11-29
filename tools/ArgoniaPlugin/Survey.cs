@@ -28,7 +28,9 @@ static class Survey
     /// The load order's winning placed refs, as Winners<IPlacedGetter> gives them, without holding a record object of
     /// the world's refs: one pass keeps where each ref's winner stands (its plugin and its cell's place in that plugin's
     /// groups), and a record is read from its cell only when asked for.
-    public static PlacedTable Placed(List<ISkyrimModGetter> mods) => new(mods);
+    /// One table per load order (the list of plugins a command loaded), shared by every step that asks for it.
+    public static PlacedTable Placed(List<ISkyrimModGetter> mods) => placedOf.GetValue(mods, m => new PlacedTable(m));
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, PlacedTable> placedOf = new();
 
     /// The load order's winning records of every kind but refs, navmeshes and dialogue responses, by form key, read
     /// only when asked for: one pass keeps each key's winning plugin and record type; a lookup reads that plugin's

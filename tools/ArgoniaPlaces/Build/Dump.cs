@@ -15,11 +15,18 @@ static class Dump
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var lap = 0.0;
-        void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"dump: phase {what} {t - lap:F1} s"); lap = t; }
+        void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"dump: phase {what} {t - lap:F1} s"); lap = t; Survey.Lap(what); }
         var mod = SkyrimMod.CreateFromBinaryOverlay(esp, C.Rel, Survey.NoStrings);
         var world = C.Open(worldEsm);
         var lo = Write.Masters.Select(m => C.Open(m)).Append(world).Append(mod).ToList();
-        var cache = lo.ToImmutableLinkCache();
+        var cache = lo.ToImmutableLinkCache();   // typed lookups only: an untyped one would table every record of the world
+        var placed = Survey.Placed(lo);
+        Survey.Lap("placed table");
+        var recs = Survey.Records(lo);
+        Survey.Lap("record table");
+        // whether a link resolves, as the link cache answers it: a record of the key whose type is the link's
+        bool Resolves(FormKey k, Type t) =>
+            recs.TypeOf(k) is { } rt && t.IsAssignableFrom(rt) || placed.TypeOf(k) is { } pt && t.IsAssignableFrom(pt);
         Phase("open");
         var me = mod.ModKey;
         var counts = new SortedDictionary<string, int>();
@@ -31,7 +38,7 @@ static class Dump
             Count(r.GetType().Name.Replace("BinaryOverlay", "") + (r.FormKey.ModKey == me ? "" : " (override)"));
             foreach (var l in r.EnumerateFormLinks())
                 // PlayerRef (Skyrim.esm:000014) is made by the engine, not a record: vanilla enable parents name it
-                if (!l.FormKey.IsNull && l.FormKey != PlayerRef && !cache.TryResolve(l.FormKey, l.Type, out _))
+                if (!l.FormKey.IsNull && l.FormKey != PlayerRef && !Resolves(l.FormKey, l.Type))
                     if (unresolved.Count < 200) unresolved.Add($"{C.Key(r.FormKey)} -> {C.Key(l.FormKey)} <{l.Type.Name}>");
         }
         Phase("links of every record");
@@ -44,7 +51,7 @@ static class Dump
         {
             foreach (var (r, persistent) in c.Persistent.Select(x => (x, true)).Concat(c.Temporary.Select(x => (x, false))))
             {
-                var d = C.Ref(r, cache);
+                var d = C.Ref(r, cache, placed, recs);
                 d["space"] = space; d["grid"] = grid; d["persistent"] = persistent;
                 // a container's contents and respawn flag, as the game reads its base (the stock check reads them)
                 if (r is IPlacedObjectGetter po && cache.TryResolve<IContainerGetter>(po.Base.FormKey, out var cb))
@@ -52,7 +59,7 @@ static class Dump
                     d["contents"] = (cb.Items ?? Array.Empty<IContainerEntryGetter>()).Select(i => new object[] { C.Key(i.Item.Item.FormKey), i.Item.Count }).ToList();
                     d["respawns"] = cb.Flags.HasFlag(Container.Flag.Respawns);
                 }
-                if (d["base"] is string { Length: > 0 } bk && cache.TryResolve<IMajorRecordGetter>(C.Fk(bk), out var b))
+                if (d["base"] is string { Length: > 0 } bk && C.Any(C.Fk(bk), cache, placed, recs) is { } b)
                     d["keywords"] = (b as IKeywordedGetter<IKeywordGetter>)?.Keywords?.Select(k => cache.TryResolve<IKeywordGetter>(k.FormKey, out var kw) ? kw.EditorID : C.Key(k.FormKey)).ToList();
                 if (r is IPlacedNpcGetter && r.FormKey.ModKey == me) actors.Add(d);   // a world actor this plugin clears is an override
                 else if (r.FormKey.ModKey == me) refs.Add(d);

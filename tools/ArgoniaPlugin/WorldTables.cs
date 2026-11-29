@@ -16,8 +16,13 @@ public sealed class PlacedTable
     readonly List<ISkyrimModGetter> mods;
     readonly List<CellAt> cells = [];
     // the ref's form key -> its winning cell (index into cells) and where it stands (x, y; NaN with no placement)
-    readonly Dictionary<FormKey, (int cell, float x, float y)> winner = [];
-    readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> read = [];
+    readonly Dictionary<FormKey, (int cell, float x, float y, int type)> winner = [];
+    readonly List<Type> types = [];
+    readonly Dictionary<FormKey, CellAt> cellWinner = [];   // every cell walked (persistent, exterior, interior) -> its winner
+    readonly Dictionary<FormKey, (ICellGetter rec, ModKey from)> cellRead = [];   // the refs' record types (overlay classes): placed objects, actors, hazards...
+    // a cell's refs once read, by form key: one read of a cell for all the refs asked of it (each read of a cell
+    // copies its group's bytes, which every record read from it holds)
+    readonly Dictionary<int, Dictionary<FormKey, IPlacedGetter>> cellRefs = [];
     readonly Func<IPlacedGetter, bool>? keep;
     readonly bool persistentTop = false;
 
@@ -66,13 +71,15 @@ public sealed class PlacedTable
 
     void Add(CellAt at, ICellGetter c)
     {
+        cellWinner[c.FormKey] = at;
         int? i = null;
         foreach (var r in at.Block < 0 && persistentTop ? c.Persistent : c.Persistent.Concat(c.Temporary))
         {
             if (keep != null && !keep(r)) continue;
             i ??= Push(at);
             var p = r switch { IPlacedObjectGetter o => o.Placement?.Position, IPlacedNpcGetter n => n.Placement?.Position, _ => null };
-            winner[r.FormKey] = (i.Value, p?.X ?? float.NaN, p?.Y ?? float.NaN);
+            var t = r.GetType(); var ti = types.IndexOf(t); if (ti < 0) { ti = types.Count; types.Add(t); }
+            winner[r.FormKey] = (i.Value, p?.X ?? float.NaN, p?.Y ?? float.NaN, ti);
         }
     }
     int Push(CellAt at) { cells.Add(at); return cells.Count - 1; }
@@ -87,6 +94,19 @@ public sealed class PlacedTable
 
     public bool ContainsKey(FormKey k) => winner.ContainsKey(k);
 
+    /// The winning record of a cell (as Survey.Winners<ICellGetter> gives it), read when first asked for.
+    public bool TryGetCell(FormKey k, out (ICellGetter rec, ModKey from) v)
+    {
+        if (cellRead.TryGetValue(k, out v)) return true;
+        if (!cellWinner.TryGetValue(k, out var a)) return false;
+        cellRead[k] = v = (CellOf(a), mods[a.Mod].ModKey);
+        return true;
+    }
+    public (ICellGetter rec, ModKey from) Cell(FormKey k) => TryGetCell(k, out var v) ? v : throw new KeyNotFoundException($"{k} is no cell of the load order");
+
+    /// The winner's record type (its overlay class), or null, without reading the record.
+    public Type? TypeOf(FormKey k) => winner.TryGetValue(k, out var w) ? types[w.type] : null;
+
     /// The winners standing within radius of x, y on both axes, in the order the walk first met them.
     public IEnumerable<IPlacedGetter> Near(float x, float y, float radius)
     {
@@ -97,12 +117,16 @@ public sealed class PlacedTable
 
     public bool TryGetValue(FormKey k, out (IPlacedGetter rec, ModKey from) v)
     {
-        if (read.TryGetValue(k, out v)) return true;
+        v = default;
         if (!winner.TryGetValue(k, out var w)) return false;
         var a = cells[w.cell];
-        var c = CellOf(a);
-        var r = c.Persistent.Concat(c.Temporary).Last(x => x.FormKey == k && (keep == null || keep(x)));
-        read[k] = v = (r, mods[a.Mod].ModKey);
+        if (!cellRefs.TryGetValue(w.cell, out var refs))
+        {
+            cellRefs[w.cell] = refs = [];
+            var c = CellOf(a);
+            foreach (var x in a.Block < 0 && persistentTop ? c.Persistent : c.Persistent.Concat(c.Temporary)) if (keep == null || keep(x)) refs[x.FormKey] = x;
+        }
+        v = (refs[k], mods[a.Mod].ModKey);
         return true;
     }
 

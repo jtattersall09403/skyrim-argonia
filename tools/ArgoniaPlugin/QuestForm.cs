@@ -132,7 +132,6 @@ static class QuestForm
         public Dictionary<FormKey, FormKey> CellWorld = [];
         public Dictionary<FormKey, P3Float> Arrivals = [];
         public Dictionary<FormKey, INavigationMeshGetter> NavWin = [];
-        public Dictionary<FormKey, (ICellGetter rec, ModKey from)>? CellWin;
         public Dictionary<FormKey, (string Quest, string Name)> CellNames = [];   // an interior's name, by the first form to name it
         public List<P3Float> Stood = [];   // where the people placed on navmesh stand, so no two share a spot
         public Dictionary<string, (string Quest, string Same, FormKey Placed, FormKey Base, bool Npc, bool Created)> Shared = [];   // a load door: where the player comes out of it
@@ -163,8 +162,11 @@ static class QuestForm
             c.Quests[b.Qid] = b;
         }
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); }
+        Survey.Lap("build: quests");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); }
+        Survey.Lap("build: lines");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Triggers(c, b); }
+        Survey.Lap("build: triggers");
         Watch(c);
         Survey.Lap("build: quests, lines, triggers, watch");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Places(c, b); }
@@ -1488,8 +1490,7 @@ static class QuestForm
             if (c.CellNames.TryGetValue(key, out var had) && had.Name != name)
                 throw c.No("place", $"cell {pl.Name} is \"{name}\" here and \"{had.Name}\" in {had.Quest}: give both records one name for it");
             c.CellNames.TryAdd(key, (c.Q, name));
-            c.CellWin ??= Survey.Winners<ICellGetter>(c.Mods);
-            var win = c.CellWin.TryGetValue(key, out var w) ? w.rec : throw c.No("place", $"{pl.Name} is no cell of the load order");
+            var win = c.Placed.TryGetCell(key, out var w) ? w.rec : throw c.No("place", $"{pl.Name} is no cell of the load order");
             var mine = c.Mod.Cells.Records.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells).FirstOrDefault(x => x.FormKey == key);
             var now = mine?.Name?.String ?? win.Name?.String;
             // the census's own name with its settlement after it ("House, Lilmoth") is how the paper game tells places
