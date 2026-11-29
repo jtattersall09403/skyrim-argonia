@@ -471,7 +471,8 @@
   "agent-20261124T174509b",
   "agent-20261124T174510",
   "agent-20261129T131942",
-  "agent-20261129T131943"
+  "agent-20261129T131943",
+  "agent-20261129T165502"
  ],
  "draft": {
   "add": [
@@ -1883,6 +1884,62 @@
     "outpost-m13-m65.walk.bank-tent-south",
     "outpost-m13-m65.walk.east-tent",
     "quest.main.mn01/marker.mn01.ashgate-landing"
+   ]
+  },
+  {
+   "save": "agent-20261129T165502",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T165502",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
+    "outpost-m13-m65.634WG9H3KVPWCPE9RHKX6WNCMYB",
+    "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ",
+    "outpost-m13-m65.EZEREKYW3SV4XC2ZKY2FF78GTCB",
+    "outpost-m13-m65.LOOK017PLACE",
+    "outpost-m13-m65.LOOK018PLACE",
+    "outpost-m13-m65.LOOK038PLACE",
+    "outpost-m13-m65.LOOK039PLACE",
+    "outpost-m13-m65.PVE1RF3C5M9Y5TV0DQ4BZY9RQMB",
+    "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC",
+    "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ"
+   ]
+  },
+  {
+   "save": "agent-20261129T165502",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T165502",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.LOOK033PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T165502",
+   "stroke": 3,
+   "answers": "lead-agent-20261129T165502",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+    "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6SWAPL",
+    "outpost-m13-m65.FQ190PDGQVMEBD9NSK3CXVRP94",
+    "outpost-m13-m65.FQ190PDGQVMEBD9NSK3CXVRP94SWAPL",
+    "outpost-m13-m65.LOOK008PLACE",
+    "outpost-m13-m65.LOOK010PLACE",
+    "outpost-m13-m65.LOOK049PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T165502",
+   "stroke": 4,
+   "answers": "lead-agent-20261129T165502",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "Black Marsh.esm:1BEC76"
    ]
   }
  ]
