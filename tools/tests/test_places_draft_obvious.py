@@ -71,3 +71,5 @@ def test_a_lantern_on_the_worlds_own_tree_is_held_as_probe_holds_it():
     tree = ref("t", 0, 0, 0, "tree", kind="tree", layer="world")
     assert any(obvious.FLOATS in b for b in obvious.faults([lamp], bases, flat()))
     assert obvious.faults([lamp], bases, flat(), [tree]) == []
+    beside = ref("t2", 400, 0, 0, "tree", kind="tree", layer="world")   # a tree 400 across: nothing over its top
+    assert any(obvious.FLOATS in b for b in obvious.faults([lamp], bases, flat(), [beside]))

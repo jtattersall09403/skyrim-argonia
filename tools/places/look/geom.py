@@ -378,20 +378,29 @@ class Boxes:
 
 
 HANG_REACH, HANG_BELOW, HANG_ABOVE = 40.0, 20.0, 60.0
+HANG_UNDER_CROWN = 240.0   # a thing hung on a rope from a tree's limb: the limb may be this far over its top
 
 
 def hung_from(S, B: "Boxes") -> list[str]:
     """What a hanging piece's top hangs from, on the meshes: a piece with a surface point within HANG_REACH across of
-    its hang point and from HANG_BELOW under to HANG_ABOVE over it (a limb, a beam, an eave, a hook). A tree's crown or a
-    roof's box round the top holds nothing by itself; a rope that ends in the air between branches hangs from nothing."""
+    its hang point and from HANG_BELOW under to HANG_ABOVE over it (a limb, a beam, an eave, a hook). A roof's box round
+    the top holds nothing by itself, nor does a crown whose mesh is read and has no limb there; a tree whose mesh cannot
+    be read holds what hangs within its box."""
     x, y, z = S.hang_point()
     out = []
-    for i in B.near_top(x, y, z, HANG_REACH, HANG_BELOW, HANG_ABOVE):
-        P = shape.posed(B.by[B.ids[i]]).P
+    for i in B.near_top(x, y, z, HANG_REACH, HANG_BELOW, max(HANG_ABOVE, HANG_UNDER_CROWN)):
+        T = shape.posed(B.by[B.ids[i]])
+        if not T.mesh:   # a tree whose mesh cannot be read (its box stands in): its box round the hang point holds it
+            if B.tree[i] and B.lo[i, 0] <= x <= B.hi[i, 0] and B.lo[i, 1] <= y <= B.hi[i, 1] \
+                    and B.lo[i, 2] <= z <= B.hi[i, 2]:
+                out.append(B.ids[i])
+            continue
+        P = T.P
         if not len(P):
             continue
         d = np.hypot(P[:, 0] - x, P[:, 1] - y)
-        if ((d <= HANG_REACH) & (P[:, 2] >= z - HANG_BELOW) & (P[:, 2] <= z + HANG_ABOVE)).any():
+        top = z + (HANG_UNDER_CROWN if B.tree[i] else HANG_ABOVE)   # under a tree's limbs a rope may be long
+        if ((d <= HANG_REACH) & (P[:, 2] >= z - HANG_BELOW) & (P[:, 2] <= top)).any():
             out.append(B.ids[i])
     return out
 
