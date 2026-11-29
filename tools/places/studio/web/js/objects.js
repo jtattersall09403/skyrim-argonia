@@ -363,14 +363,15 @@ class Group {
       if (!frustum.intersectsSphere(sphere)) continue;
       if (skips && d > near * scale * 0.5 && i % detail.density) continue;
       nearest = Math.min(nearest, d);
-      if ((always || d < nearD) && this.full) { this.drawnIdx[nf] = i; this.full[0].setMatrixAt(nf++, m); }
+      if ((always || big || d < nearD) && this.full) { this.drawnIdx[nf] = i; this.full[0].setMatrixAt(nf++, m); }
       // no stand-in boxes: a model not yet here, or too far for its kind, shows nothing (cleared plants keep their ghost)
       else if (this.ghost) { tmpM.multiplyMatrices(m, this.boxLocal); this.box.setMatrixAt(nb++, tmpM); }
     }
     // an empty instanced mesh still costs a draw setup: hide it
     this.box.count = nb; this.box.visible = nb > 0; if (nb) sendInstances(this.box, nb);
     if (this.full) { for (const fm of this.full) { fm.count = nf; fm.visible = nf > 0; } if (nf) sendInstances(this.full[0], nf); }
-    if (!this.fullParts && !this.wantModel && nearest < (always ? Infinity : Math.max(near * scale * 1.3, LIGHT.has(this.kind) ? farD : 0)) && this.base?.model) {
+    // a big thing (a Hist, a building) asks for its model at any distance: drawn whole far off, it is the place's landmark
+    if (!this.fullParts && !this.wantModel && nearest < (always || big ? Infinity : Math.max(near * scale * 1.3, LIGHT.has(this.kind) ? farD : 0)) && this.base?.model) {
       this.wantModel = true; asked++;
       loadModel(this.base.model, nearest, LIGHT.has(this.kind) ? 1 : 0, this.kind, this.base.water?.shallow || null,
         this.base.alt_tex?.length ? this.base.key : null).then((parts) => {
