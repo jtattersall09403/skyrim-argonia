@@ -533,7 +533,7 @@ stages:
       - journal
       - objective
       - marker:npc.mn.sesk
-    - know: sneak, go openly or fight
+    - know: the guards at the fire attack whoever they see
       by:
       - journal
 - id: 20
@@ -580,7 +580,7 @@ stages:
       - line:topic.mn04-sesk-call
       - marker:npc.mn04.jeeta-sakka
       - name:npc.mn04.jeeta-sakka
-    - know: fight or sneak, and what happens if caught
+    - know: the guards and the key on Jeeta-Sakka
       by:
       - journal
       - line:topic.mn04-sesk-call

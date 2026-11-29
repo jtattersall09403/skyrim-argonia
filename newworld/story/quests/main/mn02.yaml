@@ -390,7 +390,7 @@ stages:
       - objective
       - marker:thing.mn02.sithis-beard
       - name:thing.mn02.sithis-beard
-    - know: the crocodiles and the three ways past them
+    - know: the crocodiles in the way
       by:
       - journal
       - look:npc.mn02.crocodile-1

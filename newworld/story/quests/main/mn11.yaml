@@ -321,7 +321,7 @@ stages:
     - {know: go to the cave and find what they found, by: [objective, 'marker:door.mn11.tooth-cave', 'marker:thing.mn.collector-rubbing',
         'name:door.mn11.tooth-cave']}
     - {know: how to get there, by: [journal, 'ask:topic.mn11-errand']}
-    - {know: fight or sneak, by: [journal]}
+    - {know: who attacks on sight, by: [journal]}
 - id: 20
   place: shipwreck-36-m82
   journal: text.journal.mn11.20
@@ -369,7 +369,7 @@ stages:
     - {know: where the wreck is, by: [journal, 'marker:marker.mn11.stormwidow', 'read:thing.mn.collector-rubbing']}
     - {know: the stone is in the hold's crates, by: [objective, 'marker:door.mn11.stormwidow-hold', 'marker:thing.mn.ballast-crate',
         'name:thing.mn.ballast-crate']}
-    - {know: fight or sneak, by: [journal]}
+    - {know: who attacks on sight, by: [journal]}
 - id: 30
   place: shipwreck-36-m82
   journal: text.journal.mn11.30

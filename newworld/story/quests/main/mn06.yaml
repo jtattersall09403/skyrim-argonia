@@ -570,7 +570,7 @@ stages:
       by:
       - journal
       - ask:topic.mn-the-collector
-    - know: fight or sneak and pick
+    - know: who guards it and the chest's lock
       key on the boss: null
       by:
       - journal

@@ -387,7 +387,7 @@ stages:
 - id: 15
   place: vicrium
   journal: text.journal.mn10.15
-  journalText: "Ah-Zish shut the lower galleries behind a locked timber door after a roof fall, and keeps its key on his belt; the door cannot be picked. He hears voices below, smugglers, he thinks, come in by the old adit on the creek bank, which is flooded and full of crocodiles. He will give me the key for a hundred gold, and his miners will attack me if they catch me at his belt. Past the door I need to find the knights' strongbox, and the smugglers down there will attack anyone they see."
+  journalText: "Ah-Zish shut the lower galleries behind a locked timber door after a roof fall, and keeps its key on his belt; the door cannot be picked. He hears voices below, smugglers, he thinks, come in by the old adit on the creek bank, which is flooded and full of crocodiles. He will give me the key for a hundred gold. Past the door I need to find the knights' strongbox, and the smugglers down there will attack anyone they see."
   objectives:
   - id: in
     text: text.objective.mn10.in

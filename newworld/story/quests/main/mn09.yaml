@@ -374,7 +374,7 @@ stages:
       - objective
       - marker:thing.mn09.packs
       - name:thing.mn09.packs
-    - know: the ways
+    - know: what stands in the way
       by:
       - journal
 - id: 20
