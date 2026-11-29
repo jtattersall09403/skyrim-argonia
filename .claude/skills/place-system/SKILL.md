@@ -65,6 +65,7 @@ Which skill for a common job:
 | A first draft | `place-plan`, then 3 to 11 in order |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
+| A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, hall or chamber no source cell holds as it is | `place-kit-rooms` |

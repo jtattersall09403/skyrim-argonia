@@ -4,7 +4,9 @@
     python3 -m tools.questform check --set <dir|form.json...>    # also the rules over the forms as one set
     python3 -m tools.questform compile <quest id...|--all> [--out dir] [--owed-ok]   # quest record -> form
         (default out/questform; --owed-ok: a quest on the owed list that does not fit is not a failure; the seed's way)
-    python3 -m tools.questform gate                              # make check: every staged record against the owed list
+    python3 -m tools.questform compile <record.yaml...>          # a YAML view: every term outside the vocabulary
+    python3 -m tools.questform gate                              # make check: every staged record against the owed
+        list, and every YAML view under newworld/story/quests refusing nothing
     python3 -m tools.questform owed --write                      # rewrite the listed quests' terms (never adds one)
     python3 -m tools.questform diff <designed> <built>           # every difference, designed form against built
     python3 -m tools.questform sketch <story.md|file.sketch> [--quest ID] [--no-walk] [--paths] [--no-cache]
@@ -27,6 +29,7 @@ OWED = db.REPO / "story/data/questform_owed.json"
 EXAMPLES = Path(__file__).with_name("examples")
 PROVING = Path(__file__).with_name("provingground") / "forms"   # the proving ground's stations (block-test.md)
 OUT = db.REPO / "out/questform"
+VIEWS = db.REPO / "newworld/story/quests"     # the records kept as YAML views (quest-record.md)
 
 
 def check_file(p: Path, others: list[dict] | None = None) -> list[tuple[str, str]]:
@@ -35,7 +38,22 @@ def check_file(p: Path, others: list[dict] | None = None) -> list[tuple[str, str
         form = json.loads(Path(p).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         return [("schema", f"{p}: not readable JSON ({e})")]
-    return rules.check(form, others)
+    return rules.check(form, others) + base_keys(form)
+
+
+def base_keys(form: dict) -> list[tuple[str, str]]:
+    """A new-world form's load-order keys and item names held to the load order itself (tools/questform/baseindex.py):
+    a key in no plugin or of the wrong kind, or a name the game does not show, before any seed. A machine without the
+    game's plugins skips it."""
+    text = json.dumps(form)
+    if "ArgoniaNewWorld.esm" not in text and "ArgoniaNWPlaces.esp" not in text:
+        return []
+    from tools.questform import baseindex
+    try:
+        idx = baseindex.new_world()
+    except (OSError, SystemExit, ImportError):
+        return []
+    return [("base-key", e) for e in baseindex.form_faults(form, idx)]
 
 
 _ALL: dict[int, list[dict]] = {}
@@ -101,6 +119,8 @@ def gate(w: db.World) -> list[str]:
                         "--write)")
     errs += [f"{qid} is on {OWED.name} and is not a staged quest record" for qid in owed if qid not in staged]
     errs += [f"set: {r}: {m}" for r, m in rules.check_set(fitting(w))]
+    for p in sorted(VIEWS.glob("*/*.yaml")):
+        errs += [f"{p.relative_to(db.REPO)}: {t} at {where}: {hint}" for t, where, hint in qc.lint_view(w, p)[0]]
     return errs
 
 
@@ -181,6 +201,14 @@ def main(argv: list[str] | None = None) -> int:
         bad = 0
         owed = load_owed() if a.owed_ok else {}
         for qid in qids:
+            if qid.endswith(".yaml"):           # a record kept as its YAML view: its terms, no form yet
+                refused, owed_blocks = qc.lint_view(w, Path(qid))
+                bad += bool(refused)
+                print(f"{qid}: " + (f"refused ({len(refused)})" if refused else "fits the form's vocabulary")
+                      + (f"; owed blocks: {', '.join(sorted({t for t, _, _ in owed_blocks}))}" if owed_blocks else ""))
+                for t, where, hint in refused:
+                    print(f"  {t} at {where}: {hint}")
+                continue
             form, terms, lines = terms_of(w, qid)
             if not terms:
                 print(f"{qid}: wrote {qc.write(form, Path(a.out))}")

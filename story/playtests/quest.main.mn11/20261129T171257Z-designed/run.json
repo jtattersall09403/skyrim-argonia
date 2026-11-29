@@ -1,0 +1,103 @@
+{
+ "quest": "quest.main.mn11",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn11.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn10/20261118T160522Z-designed/notes.md",
+ "created": "20261129T171257Z",
+ "stages": [
+  10,
+  20,
+  30,
+  40,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, Toh-Wo of Nesh-Deeka house, reporting to Never-Writes-Twice. She read the map from Vicrium: the tooth-shaped crag is the Grey Tooth, seamark of Skeith Isle. Ennodius Vanin, an Imperial relic-hunter called the Collector who also hunts the Eye, has hired men camped at the foot of the goat-path, digging in a small cave on the north face. It matters because he is a rival for the Eye. 2. Find the rubbing the Collector made or found, in the Grey Tooth Cave, so Never-Writes-Twice can learn what they found. Markers point at the cave door and Vanin's Rubbing. 3. The journal says the hirelings will fight if they see me. I could fight them, or maybe go around or sneak to the rubbing or cave without being seen. I carry a rapier and 3 paralysis poisons. The rubbing is listed here at the camp, so I will see what the game lets me do. I see no story choice yet. 4. I do not know exactly what the Eye is or does from what is shown here, what the rubbing is a rubbing of, or much about Vanin beyond the journal line. I might find out from the rubbing itself, from the cave, or by asking Never-Writes-Twice.",
+  "look",
+  "go Vanin's Rubbing",
+  "read Vanin's Rubbing",
+  "answer 1. I work for Never-Writes-Twice. Vanin's rubbing says the niche in Grey Tooth Cave has been empty for twenty years: a stone was taken to the ship Stormwidow by her captain's order (the scratch also has the number 181). Vanin sold the ship's name to people who will dig for him and means to buy what they find from whoever is left standing. It matters because the journal calls it the kings' stone and the Collector wants it too. 2. Search the hold of the Wreck of the Stormwidow, on the south-west beach of Skeith Isle, for the kings' stone. Markers: Door to Stormwidow's Hold and Stormwidow's Ballast Crate. 3. Travel to the wreck. Whoever is there will fight if they see me, so I can fight them (rapier, paralysis poisons) or try to avoid being seen, if the game allows. I could also look at the Grey Tooth camp or cave more, but nothing requires it. I see no story choice yet. 4. I do not know what the kings' stone is or which kings, what 181 refers to, who the captain was, or who Vanin sold the name to. I might learn from the wreck, things I read there, or Never-Writes-Twice.",
+  "go Door to Stormwidow's Hold",
+  "go Stormwidow",
+  "read Recipe for the Seal",
+  "talk Tah-Leesh",
+  "say 1",
+  "look",
+  "use Door to Stormwidow's Hold",
+  "go Stormwidow's Ballast Crate",
+  "use Stormwidow's Ballast Crate",
+  "take Kings' Marker Stone",
+  "answer 1. I work for Never-Writes-Twice as Toh-Wo of Nesh-Deeka house. I followed the Collector's rubbing to the Stormwidow and took the kings' marker stone from a ballast crate before the Unbound scouts searching for it could. It is carved with seven towers standing in water, one cut deeper than the others. The scouts carried a recipe, signed C., for the paste that seals a tree's scar after the drawing. 2. Speak to the wounded scout, Tah-Leesh, lying on the sand below the bow of the Stormwidow. The marker is on her. 3. Talk to her. She cannot stand and will not fight, according to what she showed me. The other three scouts are listed here and I was warned that those at the wreck fight if they see me, so I may have to fight or avoid them. I do not yet know what choice she may offer. 4. I do not know what the seven towers are or why one is cut deeper, who the kings were, what the Eye and stone are for, who C. is (possibly Cuts-the-Old-Knot, but nothing says so), what the drawing is for, or who leads the Unbound for certain. I can ask Tah-Leesh, and later Never-Writes-Twice.",
+  "talk Tah-Leesh",
+  "say 2",
+  "answer 1. I work for Never-Writes-Twice of my order. I took the kings' marker stone from the Stormwidow. Tah-Leesh, a wounded Unbound scout, then passed on what her leader Cuts-the-Old-Knot says: whoever serves the Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. Tah-Leesh does not know what it means. I was warned that Cuts-the-Old-Knot went mad on sap and killed her minders, so I should not listen to her, but the hint is still a question about my own order. 2. Bring the marker stone to Never-Writes-Twice in Nesh-Deeka's House in Helstrom. Marker on Never-Writes-Twice. 3. Return and hand over the stone. I could ask her about Fort Chalkmoth if the game offers it, or keep quiet, or perhaps go to the fort on the Chixathe Mesa myself, though no objective sends me there. Whether to believe Cuts-the-Old-Knot is for me to weigh. 4. I do not know what moans in the cellar, who the Archwardens are, where the Chixathe Mesa is, what the seven towers or the deeper one mean, what the drawing of sap is for, or what the stone leads to. I can ask Never-Writes-Twice, whose answers may be guarded, or look for Fort Chalkmoth.",
+  "go Never-Writes-Twice",
+  "talk Never-Writes-Twice",
+  "say 4",
+  "say 3",
+  "say 2",
+  "answer 1. I work for Never-Writes-Twice and the order, which wants to reach the Root first, use the Eye of Argonia where it sits to heal every Hist, and stop the Unbound, who drain sap for a draught to kill the Root's guardian and whose leader Cuts-the-Old-Knot wants the Eye. The Grey Tooth quest is complete: she read the marker stone, said the marked tower is one of the drowned spires off Lilmoth, and paid me 100 gold. When I asked about Fort Chalkmoth she called it an ordinary fort and said an Unbound scout's words are worth nothing. 2. The order's hunt: go by boat from Lilmoth to Bell Station, an islet east of Lilmoth, where the divers will know which tower. She says that comes before anything. On my own account: see what moans in the cellar of Fort Chalkmoth, on the Chixathe Mesa above Noota Nara. 3. Bell Station first or Fort Chalkmoth first; the journal says either may come first. As Toh-Wo I may sleep in the fort barracks, which could be a way in. Obeying her priority is one choice; checking the scout's hint first is the other. 4. I do not know what moans in the cellar, which tower it is or what is in it, what guards the Root, why the last king sealed the gate, or whether Never-Writes-Twice is hiding something. I do not know who signed the recipe C. for certain. I could find out at Fort Chalkmoth and Bell Station.",
+  "answer Notes: You are Tarin, Toh-Wo of Nesh-Deeka house, reporting to Never-Writes-Twice in Helstrom. The Grey Tooth quest is complete. Trail: the Collector's rubbing (Ennodius Vanin, rival relic-hunter) said the niche had been empty twenty years and the stone went to the Stormwidow. I took the Kings' Marker Stone (seven towers in water, one cut deeper) from the ballast crate at the wreck, and gave it to her for 100 gold. Story: the Eye of Argonia is Hist amber, the lost jewel of the priest-kings. It belongs at the Root, under the sea behind a gate the last king sealed, and used there it can heal every tree. The order means to do that; she says the Unbound drain sap for a draught to kill the Root's guardian and Cuts-the-Old-Knot wants the Eye. Next, her priority: boat from Lilmoth to Bell Station (islet east of Lilmoth); the divers will know which drowned spire is the marked one. Also open, my own choice: Fort Chalkmoth on the Chixathe Mesa above Noota Nara. Tah-Leesh, a wounded Unbound scout, said Cuts-the-Old-Knot says anyone serving the Toh-Reel-Ka should ask what moans in its cellar. Never-Writes-Twice dismissed it as wind; as Toh-Wo you may sleep in its barracks. Either may be done first. Earlier warning: Cuts-the-Old-Knot was of the order, went mad on sap and killed her minders. Seen at the wreck: a recipe signed C. for a numbing paste to seal a tree's scar after the drawing, which explains the sealed trees (C. is possibly Cuts-the-Old-Knot, unconfirmed). Carrying, as far as I know: Toh-Wo rapier, 2 lockpicks, 3 Grey Seal poisons, Keystone, Eye-Setting, Bronze Disc, parchment map, about 950 gold. I did not pick up the extra Grey Seal at the wreck."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1477711,
+ "minutes": 1.2,
+ "turns": 27,
+ "tokens": {
+  "input_tokens": 54,
+  "output_tokens": 6811,
+  "cache_read_input_tokens": 243491,
+  "cache_creation_input_tokens": 13801
+ }
+}

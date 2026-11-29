@@ -27,8 +27,13 @@ line = " ".join(argv)
 BIG = ("tools.places check", "tools.places build", "tools.places draft", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
        "dotnet", "checks.sh", "pg-test", "questform")
 GATE = ("make check", "pytest", "integ108", "lane_land", "lane_commit", "make consistency")
-big = any(k in line for k in BIG)
-need = int(os.environ.get("HEAVY_NEED_MB") or (10000 if big else 3000 if any(k in line for k in GATE) else 1500))
+# compiling is not loading the world: `dotnet build`, `restore`, `test` and `publish` are ordinary jobs
+COMPILE = any(k in line for k in ("dotnet build", "dotnet restore", "dotnet test", "dotnet publish", "dotnet format"))
+big = any(k in line for k in BIG) and not COMPILE
+need = 10000 if big else 3000 if (COMPILE or any(k in line for k in GATE)) else 1500
+if os.environ.get("HEAVY_NEED_MB"):       # the caller knows better: its number decides, and whether it is a big job
+    need = int(os.environ["HEAVY_NEED_MB"])
+    big = need >= 6000
 SETTLE = 60          # seconds an admitted command's need stays reserved before its real use shows in the numbers
 CORES = os.cpu_count() or 4
 

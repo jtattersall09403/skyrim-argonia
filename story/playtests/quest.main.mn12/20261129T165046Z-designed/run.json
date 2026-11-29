@@ -1,0 +1,102 @@
+{
+ "quest": "quest.main.mn12",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn12.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn11/20261118T160524Z-designed/notes.md",
+ "created": "20261129T165046Z",
+ "stages": [
+  10,
+  15,
+  25,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am on my own errand, The Cellar Door. A wounded Unbound scout (Tah-Leesh, passing on word from Cuts-the-Old-Knot) told me to ask what moans in the cellar of Fort Chalkmoth. Never-Writes-Twice of the order I work with dismissed it as a fort like any other. The fort belongs to the Archwardens, on the Chixathe Mesa above Noota Nara. Separately, the order hunt waits at Bell Station and either can come first. It matters because the cellar may explain what the Unbound are after, though I do not yet know how. 2. Get into the Chalkmoth keep, by the wall captain leave or unseen, then see the cellar. I am at the fort now and the marker is on Sakeeus-Wan. 3. Ask Sakeeus-Wan for leave to enter, or get in unseen: the Keep door is locked (I carry lockpicks), and there is a Guardroom door that may be another way. Sarpa Raiders are also listed here, and I do not know yet whether they are attacking. I could also leave and do the Bell Station hunt first. 4. I do not know what moans in the cellar, who the Archwardens really are beyond holding this fort, what Sarpa Raiders are doing here, or whether Sakeeus-Wan is the wall captain (the marker suggests it). I can find out by talking to Sakeeus-Wan and looking around.",
+  "talk Sakeeus-Wan",
+  "say 4",
+  "say 2",
+  "say 3",
+  "say 1",
+  "answer 1. I am on my own errand to learn what moans in the cellar of Fort Chalkmoth. The wall captain, Sakeeus-Wan, keeps the keys for the Archwardens. He says the cellar holds the order own store and the old prison below the keep is the order business, not his. He will not open the keep while three Sarpa raiders rob the chalk carts on the western approach. 2. Kill the three Sarpa raiders on the western approach, out past the wall, then tell Sakeeus-Wan, who will open the keep and pay 100 gold. 3. I can fight the raiders and report back, or look for an unseen way in (the Guardroom door is one thing to check; the captain says no pick opens the keep door, only his key). I may sleep in the barracks. I could also leave for the Bell Station hunt first. 4. I do not know what moans in the cellar, what the order store is, or exactly which order he means (I take it to be the Archwardens or the order I work with, but he does not make it clear to me). I can find out by getting into the keep and looking, or by asking people here.",
+  "go Door to Fort Chalkmoth Guardroom",
+  "use Door to Fort Chalkmoth Guardroom",
+  "answer 1. I came to learn what moans in the cellar of Fort Chalkmoth. By going through the guardroom I am now inside the cellar area without the wall captain Sakeeus-Wan leave, and if the garrison catches me they will attack. 2. Here in the keep cellar: look at the stack of sap jars (Jal-Veesa Knot) by the stair in the quartermaster store, speak to the gaoler Tsleel-Vaku at the foot of the stair, and try the cellar door. 3. I can do those three in any order. The inner cellar door is locked, so I might pick it or find a key, perhaps from the gaoler. The Sarpa raider errand and reward still show as markers, so I could go back out and take the captain route too. 4. I do not know what Jal-Veesa Knot is or why sap jars are stored here, who Tsleel-Vaku answers to, or what is behind the door. Looking at the jars, talking to the gaoler and trying the door should tell me.",
+  "use Door to Quartermaster's Store",
+  "use Stack of Sap Jars (Jal-Veesa Knot)",
+  "answer 1. I am looking into what moans in the Fort Chalkmoth cellar and am inside without leave, so the garrison would attack if it caught me. The quartermaster store holds jars of Hist sap tied with the knot of the tree-minder of Jal-Veesa, the town where I first saw a sick Hist. The fort has no Hist of its own, so the sap was brought here, which suggests a link to the drained trees, though I do not yet know who drew it or why. 2. Go down to the cellar: speak to the gaoler Tsleel-Vaku at the foot of the stair and try the inner cellar door. 3. I can talk to the gaoler first or try the door first. The door is locked, so a key, the gaoler or my lockpicks may get me through. I can also leave. 4. I do not know why the Jal-Veesa tree-minder sap is here, whether that minder is complicit, what moans below, or where the gaoler loyalties lie. The gaoler and the door should tell me.",
+  "use Door to Fort Chalkmoth Guardroom",
+  "say 4",
+  "say 2",
+  "journal",
+  "say 2 fail",
+  "use Door to Cellar Door",
+  "answer 1. My own errand, The Cellar Door, is complete. In Fort Chalkmoth I found Hist sap jars tied with the knot of the Jal-Veesa tree-minder, in a fort with no Hist. A gaoler of the order (Toh-Reel-Ka) blocked the inner door, which is locked, and something moans behind it. The order is feeding whoever is down there sap, and I do not know who they are or why. 2. Go back to the order hunt: Bell Station, the islet east of Lilmoth, reached by boat from Lilmoth, where the divers should know which drowned tower. 3. Go to Bell Station now. The door said it can be picked or opened with its key, and the gaoler says Never-Writes-Twice keeps that key, so I could later press Never-Writes-Twice about it, though the quest is closed. 4. I do not know who is behind the door, why the order feeds them sap, whether the Jal-Veesa tree-minder knows, or why Never-Writes-Twice dismissed the fort. Asking Never-Writes-Twice or the Jal-Veesa tree-minder, or hearing from the Unbound, might answer these.",
+  "answer Notes: The Cellar Door is done. I went into Fort Chalkmoth (Archwarden fort, Chixathe Mesa above Noota Nara) by the guardroom door without leave. Wall captain Sakeeus-Wan had offered to open the keep and pay if I killed three Sarpa raiders on the western approach (road robbers by a cart); I did not fight them. In the quartermaster store are jars of Hist sap tied with the knot of the Jal-Veesa tree-minder (Jal-Veesa is where I first saw a sick Hist); the fort has no Hist. Gaoler Tsleel-Vaku of the Toh-Reel-Ka guards the inner cellar door, carries no key, and says Never-Writes-Twice keeps it. My persuasion failed (Speech 50 check); I did not try the Illusion option. The door is key-locked, I did not try picking it, and something moans behind it. So Never-Writes-Twice, who called the fort ordinary, seems to be hiding this, and the order appears to feed whoever is down there sap. Open: who is behind the door and why they get sap, the Jal-Veesa minder role, why the Unbound drain trees, where the Eye of Argonia lies. Next: Bell Station, islet east of Lilmoth, boat from Lilmoth, divers know which drowned tower (Kings Marker Stone already given to Never-Writes-Twice in Helstrom). I carry 2 lockpicks, 3 paralysis poison, Rapier, Naga-Cuauololli, Unbound note, Voh-Vastei armour, Eye Setting, keystone, Grave Stake, bronze disc, parchment map, 1050 gold."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1293281,
+ "minutes": 1.3,
+ "turns": 22,
+ "tokens": {
+  "input_tokens": 42,
+  "output_tokens": 5812,
+  "cache_read_input_tokens": 184801,
+  "cache_creation_input_tokens": 13161
+ }
+}

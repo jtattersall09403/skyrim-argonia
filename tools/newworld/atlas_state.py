@@ -24,25 +24,28 @@ TABLES = (
 TEMPLATE = Path("tools/newworld/map_page.html")
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
-MAP_CODE = (Path("tools/places/studio/web/js/placemap.js"), Path("tools/places/studio/web/css/placemap.css"))  # the place maps it draws
+MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css")
+PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
 
 
 def sources_hash(root: Path = ROOT) -> str:
     h = hashlib.sha256()
-    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, *MAP_CODE]:
+    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
-    for pid, k in place_map_keys():   # the drafted places' maps the page carries (tools/places/placemap.py)
-        h.update(f"map:{pid}:{k}\0".encode())
+    h.update(committed_maps(root).encode())
     return h.hexdigest()[:16]
 
 
-def place_map_keys() -> list[tuple[str, str]]:
-    """Each drafted place's map key as its map file has it: a place change that redraws a map makes the Atlas
-    behind, so its republish carries the new map."""
-    from tools.places import placemap
-    d = placemap.MAPS
-    return sorted((p.stem, placemap.current_key(p.stem, d) or "-") for p in d.glob("*.json") if "@" not in p.stem) if d.is_dir() else []
+def committed_maps(root: Path = ROOT) -> str:
+    """The place maps' committed inputs: the git object id at HEAD of each place's folder and of the map code. Never
+    the generated maps under out/ nor a working tree's uncommitted edits, which the studio and the place agents
+    rewrite as they work; the page's maps are drawn from these same committed files when it is built."""
+    import subprocess
+    out = subprocess.run(["git", "ls-tree", "HEAD", f"{PLACES}/", *MAP_CODE], cwd=root, capture_output=True, text=True).stdout
+    rows = sorted(f"{ln.split(chr(9))[0].split()[2]} {ln.split(chr(9))[1]}" for ln in out.splitlines()
+                  if chr(9) in ln and "@" not in ln.split(chr(9))[1])
+    return "\n".join(rows)
 
 
 def record(path: Path = RECORD) -> dict:

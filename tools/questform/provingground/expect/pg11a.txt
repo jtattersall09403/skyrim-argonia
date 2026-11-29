@@ -6,5 +6,8 @@ expect stage ARG_PG_PG11B = 10
 step 2 ask him to move the second quest on
 when stage ARG_PG_PG11A >= 30
 expect quest ARG_PG_PG11A completed
-expect quest ARG_PG_PG11B completed
+expect stage ARG_PG_PG11B = 30
 expect done ARG_PG_PG11C 10
+step 3 ask Keeper 8B to close the second quest
+when stage ARG_PG_PG11B >= 40
+expect quest ARG_PG_PG11B completed

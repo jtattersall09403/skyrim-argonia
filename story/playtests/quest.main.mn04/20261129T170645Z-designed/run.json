@@ -1,0 +1,80 @@
+{
+ "quest": "quest.main.mn04",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn04.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn03/20261118T160357Z-designed/notes.md",
+ "created": "20261129T170645Z",
+ "stages": [
+  10,
+  15,
+  20,
+  30,
+  40,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 6,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. At Teel-Fen Weir, Heem-Jasa had her young Hist tree drained and the scar sealed with grey paste, and it may die. The Unbound Sap-Takers (three of them) had a hide west of the weir, and their note told the crew to take jars to this Naga camp and seal every scar behind them. It matters because trees are being harmed; I do not know why anyone wants the sap. 2. Here at Karsh-Naal Camp, find out who takes the jars. I also still need to report back to Vosh-Leera. 3. I can see Jeeta-Sakka to talk to, three Naga Guards, stacked jars of sap I could look at, and a locked cage belonging to or holding Sesk, which a quest marker points to. I could talk, perhaps pick the lock, or fight; I do not yet know what any of these lead to. 4. I do not know who Jeeta-Sakka or Sesk are, why Sesk has a cage, who the crew master is, what the grey paste is, or why they want sap. I could find out by talking to people here and examining the jars.",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. Sap-takers drained Heem-Jasa's young tree at Teel-Fen Weir and sealed it with grey paste, and their note sends the jars to this Naga camp. Someone is locked in a cage at the west edge of the camp, and may know where the jars go. 2. Get to the cage at Karsh-Naal Camp and speak to the prisoner (marker names Sesk). Later, report to Vosh-Leera. 3. Approach the cage while avoiding the guards at the fire, who will attack if they catch me there. The cage is locked, so I might pick it or talk through it. I could also talk to Jeeta-Sakka, or fight, though I am outnumbered. I do not yet know the safe way. 4. I do not know who Sesk or Jeeta-Sakka are, why Sesk is caged, what the grey paste is, who the crew master is, or why they want sap. Speaking to Sesk and others should help.",
+  "look",
+  "talk Jeeta-Sakka",
+  "go Sesk's Cage",
+  "talk Sesk",
+  "say 2",
+  "say 1",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. Sap-takers drained Heem-Jasa's young tree, and the trail leads to Karsh-Naal Camp. Sesk, a Naga who drew sap for the Unbound, was caged for trying to leave with her pay. She says she knows who takes the sap and what it is for, and will tell me once she is free. 2. Open her cage at Karsh-Naal Camp and speak to her; the key is on Jeeta-Sakka, the big one at the fire. 3. I can pickpocket the key from Jeeta-Sakka, or pick the poor lock on the cage. If I am caught at the cage or in the pouch, all four at the fire attack, so I should sneak; fighting four is another possibility but looks dangerous. I also have the choice of whether to trust and free her at all. 4. I do not yet know who takes the sap, why, who the crew master is, or what the grey paste is; Sesk may tell me. Her lines appeared as narrator or script notes (for example Checks, Does: sets stage 20, \\\"the player\\\") instead of normal speech, which looks wrong.",
+  "look",
+  "pick Sesk's Cage win",
+  "go Karsh-Naal Camp",
+  "pick Sesk's Cage win",
+  "talk Sesk",
+  "use Sesk's Cage",
+  "talk Sesk",
+  "say 2",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. Sesk, who drew sap for the crews, says they are the Unbound, a cult of the tribeless led by Cuts-the-Old-Knot, an Argonian woman who stays away from her crews. They cut a scar, fill jars and press in grey paste called the seal, never leaving a scar open. Jars come to Karsh-Naal and go on to her, for a draught she brews that has to do with the Eye. It matters because trees like Heem-Jasa's may die. 2. Tell Vosh-Leera in Jal-Veesa what Sesk said. 3. I can travel to Vosh-Leera. Before that I can still ask Sesk about herself, the Unbound, Cuts-the-Old-Knot and the seal. She wants to leave with the price of a boat, so I may be asked whether to pay her (I have about 50 gold). I should leave without drawing the four guards. 4. I do not know what the Eye is, what the draught does, what is in the seal, where Cuts-the-Old-Knot is, or why they seal a tree if they only want sap. I can ask Sesk, Vosh-Leera, and perhaps Heem-Jasa.",
+  "look",
+  "talk Sesk",
+  "go Vosh-Leera",
+  "talk Vosh-Leera",
+  "say 1",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. I reported what Sesk said: the Unbound under Cuts-the-Old-Knot drain trees, seal the scars and use the sap for a draught tied to the Eye. Vosh-Leera says this is beyond a herald and paid me 100 gold. She is sending me to Nesh-Deeka, the order's handler. 2. Ask Weeltul at the Hist pool in the middle of Jal-Veesa to send me by rootworm to Helstrom, then find Nesh-Deeka's House there; the Helstrom root-tender can point the way. 3. Take the rootworm for 25 gold: it swallows me, I watch for bubbles marking an air pocket and push out through its soft skin. The overland road runs through deadly country, so the worm is the advised way. I have about 150 gold, so I can afford it, and could buy supplies from Heem-Jasa first. 4. I do not know what the Eye is, what is in the seal or the draught, why they seal drained trees, or where Cuts-the-Old-Knot is. The Xeech-Leel and its council are also unexplained to me beyond that it sits in Helstrom. Nesh-Deeka or others there may know; I can ask.",
+  "go Weeltul",
+  "talk Weeltul",
+  "say 2",
+  "say 1",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. The Unbound, a cult led by Cuts-the-Old-Knot, drain Hist-side trees and seal the scars for a draught tied to the Eye; Sesk told me this at Karsh-Naal. Vosh-Leera paid me 100 gold and sends me to the handler Nesh-Deeka. The Sap Camp quest is complete. 2. Pay Weeltul 25 gold at Jal-Veesa's Hist pool when ready, ride the rootworm to the pool under the city tree in Helstrom, then find Nesh-Deeka's House near the raft landing; Cheeval-Xu, the root-tender there, can point the way. 3. Ride when ready; watch for the air pocket bubbles and push out through the worm's skin. I may first buy from Heem-Jasa. The overland road is deadly. I saw no payment button yet. 4. I still do not know what the Eye is, what the draught or the seal are made of, why they seal drained trees, or where Cuts-the-Old-Knot is. Nesh-Deeka is the person to ask.",
+  "answer I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka. The Sap Camp quest is complete. Known: the Unbound Sap-Takers, a cult of the tribeless led by Cuts-the-Old-Knot (an Argonian woman who stays away from her crews), cut a scar, fill jars and press in grey paste they call the seal. Heem-Jasa's young tree at Teel-Fen Weir was drained this way and may die. Jars go to Karsh-Naal Camp and on to Cuts-the-Old-Knot, for a draught tied to something called the Eye. I picked the lock on Sesk's cage; she is the Naga who drew sap for them and told me this. She wanted out with the price of a boat, but I saw no payment or confirmation that she left. Vosh-Leera paid me 100 gold, so I had about 150; the rootworm fare is 25 to Weeltul, and I saw no message showing it was taken, so check the purse. Heem-Jasa will teach me alchemy and sells sap, fungus and eggshells. Next: ride the rootworm from Jal-Veesa's Hist pool to the pool under Helstrom's city tree, leaving at the air pocket; ask root-tender Cheeval-Xu the way to Nesh-Deeka's House near the raft landing. Unknown: what the Eye is, what is in the draught or seal, why they seal drained trees, where Cuts-the-Old-Knot is. Odd: some dialogue showed as writer-style notes (Tells, Checks, sets stage, the player) instead of speech; the cage could not be picked from the cage-side view, only from the camp."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1599094,
+ "minutes": 1.3,
+ "turns": 31,
+ "tokens": {
+  "input_tokens": 62,
+  "output_tokens": 7366,
+  "cache_read_input_tokens": 292414,
+  "cache_creation_input_tokens": 14221
+ }
+}

@@ -325,11 +325,11 @@ def water_shapes(rows: list) -> dict:
 
 
 def place_maps() -> dict:
-    """Each drafted place's map (tools/places/placemap.py's own files, made level first) and the studio's code that
+    """Each drafted place's map, drawn afresh from the place's committed files (tools/places/placemap.py) and the studio's code that
     draws it, copied beside the page: places/<id>.json, js/placemap.js, css/placemap.css. The page loads a map only
     when it is opened. {place_id: {file, built, key}}."""
     import shutil
-    from tools.places import placemap
+    from tools.places import draft_bundle, placemap
     out = {}
     for d in ("places", "js", "css"):
         shutil.rmtree(OUT / d, ignore_errors=True)
@@ -337,10 +337,13 @@ def place_maps() -> dict:
     web = f.REPO / "tools" / "places" / "studio" / "web"
     shutil.copy(web / "js" / "placemap.js", OUT / "js" / "placemap.js")
     shutil.copy(web / "css" / "placemap.css", OUT / "css" / "placemap.css")
-    for pid in placemap.drafted():
+    # the drafted places as committed (a place with its draft ledger), never what out/ happens to hold a bundle for
+    places = f.REPO / "newworld" / "places"
+    for pid in sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and (p / "ledger.jsonl").exists()):
         if "@" in pid:
             continue
-        got = placemap.ensure(pid)
+        draft_bundle.build(pid)   # the draft bundle of the place as committed (keyed on its committed tree)
+        got = placemap.ensure(pid, force=True)   # drawn afresh from it, never whatever out/ held
         if not got.get("path"):
             continue
         m = json.loads(Path(got["path"]).read_text())

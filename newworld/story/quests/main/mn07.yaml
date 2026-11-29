@@ -258,10 +258,7 @@ stages:
 - id: 10
   place: shipwreck-33-m67
   journal: text.journal.mn07.10
-  journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's
-    jetty. I need to get into the hold, where the drowned crew walk, and open the captain's strongbox. I may fight
-    them, or steal past them and pick its lock, a hard one; the captain carries its key. The drowned attack whoever
-    they see, so a quiet player who is seen has a fight on their hands."
+  journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's jetty. I need to get into the hold, where the drowned crew walk, and open the captain's strongbox. The strongbox is locked and the captain carries its key. The drowned attack whoever they see."
   directions: Poles-Upriver's raft runs from Helstrom's landing down the river to Truowa, and boats go on by Uluo to Archon and round the coast to Thorn.
     From Thorn's quay walk south along the coast to Ysan's stone jetty, then swim east past the slaughterfish to the listing
     hull; its door lets into the hold.

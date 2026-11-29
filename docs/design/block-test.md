@@ -45,12 +45,12 @@ that stage, for example an unlock and then the use of that door.
   proposal, the opening's spell taught from the load order, and the Hist's living and dead states. Each row cites
   where it is planned.
 
-Today the tally holds 99 shapes and 51 adjacencies. A record term that the form refuses is not a shape. The record
+Today the tally holds 98 shapes and 55 adjacencies. A record term that the form refuses is not a shape. The record
 is rewritten instead (quest-write).
 
 ## The proving ground
 
-The proving ground is the place `proving-ground` in the Valley of Storms. It is a clearing with one reed hall (Keeba Hollow's
+The proving ground is the place `proving-ground` in the Valley of Storms. It is a clearing with one domed mud hut (Keeba Hollow's
 Teiba's Hut, carried by the place skills) on flat dry ground about 585 m from Stormhold and 369 m from the nearest place
 (game cell 1, -115, outside the margin band where the world builds no navmesh, which `stations check` holds; a research record of ours: `newworld/sources/research/places/added.json`). You reach it by the Argonia Travel power's root button **Proving ground**. A path runs past
 posts 1 to 10 outside, posts 11 to 13 stand inside the hall, and the young Hist with its dead twin stands at post 9.
@@ -81,18 +81,20 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 7 | Things outside: a note, a shrine and a switch | a book read outside; things switched on, then used; an activator outside |
 | 8 | One quest moving another | a stage starting a quest; another quest's stage as a trigger and as a start; a quest completed |
 | 9 | The Hist's two states | one enable parent switched off shows the dead twin |
+| 14 (inside the hall) | A chest by the hall door | a chest opened in a room, then the room's door used to leave it |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 13 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
+That is 14 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
 owner can stop anywhere: whatever he has walked is recorded as proven. A station is walked again alone on a new
 game of its own, because none depends on another.
 
-Fourteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
+Fifteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
 spell cast as a test, a potion handed in, a choice on a message box with a hearing after it, a fade after which a
-person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, a
-quest found at its site, a first theft and a visitor who wakes you, an ally called by a power, a defence with an
-hour to prepare, and a place that changes. The main quest needs four of them: the name, the choice, the fade and
-the ending vision. The communion deeds and the faction lines need the rest. Each has its station written in the
+person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, an
+objective with no marker until you reach its place, a quest found at its site, a first theft and a visitor who
+wakes you, an ally called by a power, a defence with an hour to prepare, and a place that changes. The main quest
+needs eight of them: the choice, the yield, the arrival with no marker, the spell test, the ending vision, the kill,
+the name and the fade. The communion deeds and the faction lines need the rest. Each has its station written in the
 table now, under `OWED`, with what the station will check. Its station is built the day its block is, and no quest
 can use the block before the owner has walked that station.
 

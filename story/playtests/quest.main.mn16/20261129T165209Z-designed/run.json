@@ -1,0 +1,107 @@
+{
+ "quest": "quest.main.mn16",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn16.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn15/20261129T165011Z-designed/notes.md",
+ "created": "20261129T165209Z",
+ "stages": [
+  10,
+  20,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn14.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn15.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am a Reel-Ka working under Never-Writes-Twice (Nesh-Deekas House, Helstrom). I am gathering the seal-stones; per my notes the Seal-Stone of the Kings and Thief are already taken, and this third one lies in the vault of Vorannuhl deep halls. My notes say all three should go to Never-Writes-Twice before anyone goes near the Teku-Sul Spire gate, because the last king set the Kings stone apart so that gate stays shut. Sarpa raiders are sheltering in the outer yard. 2. Get the Bronze Key of Vorannuhl from Hesh-Var in the outer yard of Vorannuhl, then presumably open the bronze door (Door to Vault of the Household) which no pick will open. 3. Pickpocket the key from Hesh-Var unseen (if caught, all raiders attack), or kill him and take it. I can also look around and maybe talk to him first. 4. I do not know who Hesh-Var is beyond being a Sarpa raider, who the Sarpa raiders are, what the Plague-Dead of Vorannuhl are, or what the Household in Vault of the Household refers to. I could find out by talking to people, looking around, and reading anything inside.",
+  "look",
+  "talk Hesh-Var",
+  "pickpocket Hesh-Var win",
+  "answer 1. I am a Reel-Ka under Never-Writes-Twice, gathering the seal-stones. I just lifted the Bronze Key of Vorannuhl from Hesh-Var unseen. The plague-dead of the old household walk the deep halls and their lord, a wraith, guards the vault; they attack whoever they see. This is the third stone I know of, and my notes say all three go to Never-Writes-Twice before anyone goes near the Teku-Sul Spire gate. 2. Open the Vault of the Household with the bronze key and take the seal-stone. Markers point at the Door to Vault of the Household and the Household Hoard. 3. The journal says I can fight the dead, slip past them, or turn them with Restoration. The key opens both the vault and the stone. 4. I do not know who the old household were, who the wraith lord is, or what the Household Hoard holds. I could find out by looking inside the vault and reading anything there.",
+  "journal",
+  "go marker 1",
+  "use Door to Vault of the Household",
+  "use Household's Hoard",
+  "take Seal-Stone of the Kings",
+  "answer 1. I work under Never-Writes-Twice. I took the seal-stone from the vault of Vorannuhl, finishing The Deepest Hall. She wants all three stones brought to her. From my notes it matters because the stones tie to the gate of the Teku-Sul Spire, under which the roots of every Hist meet where the Eye binds them. 2. Bring all three stones to Never-Writes-Twice at Nesh-Deeka House in Helstrom; the journal says any stone I have not taken is still marked on my map. 3. Leave the vault (the Lord of Vorannuhl is here and I have not fought him), then travel to Helstrom, or first fetch any stone still marked. Side leads from my notes: the Collector note in Gideon and the Eye question. 4. I am confused that this stone was called Seal-Stone of the Kings, which is the name my notes give the stone I took at Gemin, while my earlier inventory list shows Seal-Stone-Vault and Seal-Stone-Thief. I do not know if these names are mixed up; I can check my inventory and ask Never-Writes-Twice. I also do not know what happens at the Spire gate, what the Root guardian is, or what the Gideon note says; asking Never-Writes-Twice or going to Gideon may tell me.",
+  "answer Done: The Kings Gate, Fort Chalkmoth, The Thiefs Stone, The Vaults Stone, and now The Deepest Hall. I am a Reel-Ka under Never-Writes-Twice (Nesh-Deeka House, Helstrom). At Vorannuhl I talked to Hesh-Var (nothing to say), pickpocketed the Bronze Key unseen, opened the Vault of the Household and took Seal-Stone of the Kings from the Household Hoard. I did not fight the raiders, the plague-dead or the Lord of Vorannuhl; he was in the vault when I took it. Next: bring all three stones to Never-Writes-Twice in Helstrom before anyone goes near the Teku-Sul Spire gate; if any stone is not taken it should still be marked on the map. Name puzzle: earlier notes call the Gemin stone Seal-Stone of the Kings, but my inventory just before this take showed Seal-Stone-Thief and Seal-Stone-Vault, and this Vorannuhl one showed as Seal-Stone of the Kings, so check the bag for all three. Gemin tablet: the last king set the Kings stone apart so the gate stays shut; under Teku-Sul the roots of every Hist meet where the Eye binds them; hand on it in place gives strength to every tree, lifting it cuts every tree off for good and the weak die alone. Carried at last check (before the final take): Lockpick x2, Naga-Cuauololli, Unbound-Note (contents unknown), Voh-Vastei-Armour, Eye-Setting, Keystone, Grave-Stake, Paralysis-Poison x3, Bronze-Disc, Parchment-Map, Rapier, Keep-Key, Reelka-Cuirass, Reelka-Helm, Seal-Stone-Thief, Seal-Stone-Vault, Bronze Key of Vorannuhl, 1350 gold; then Seal-Stone of the Kings added. Eye: the Unbound under Cuts-the-Old-Knot drain sap for a draught to kill the Root guardian and want it. Collector Ennodius Vanin says he left a note in Gideon, will not bid against my order, offers a side riddle to something made for the guardian, and wears a Kothringi silver ring that helps with locks and pockets. Past: at Blackrose I won the gate duel, Corvus Ulvius died, Blackguard heirs turned hostile, I killed raj-kaal Okaz-Teel for the key. Unknown: Gideon note and riddle, the guardian, masked thief, Umbriel, who moans in the Chalkmoth cellar (Tsleel-Vaku bars it, Never-Writes-Twice has the key), the Jal-Veesa knot on the fort sap jars."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.08515379999999997,
+ "minutes": 0.8,
+ "turns": 13,
+ "tokens": {
+  "input_tokens": 24,
+  "output_tokens": 4169,
+  "cache_read_input_tokens": 79918,
+  "cache_creation_input_tokens": 8856
+ }
+}

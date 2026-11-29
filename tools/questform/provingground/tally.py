@@ -122,7 +122,7 @@ class Quest:
             how = "read:book" if hook == "read" else self.of(thing)
             return [(f"trigger.use:{how}@{self.where(thing)}", thing)]
         if term == "placeEntered":
-            return [("refused.place_entered", None)]
+            return [("owed.hidden_marker", None)]   # the owed "no marker until found": arriving moves it
         return []
 
     def _hook(self, flag: str) -> tuple[str | None, str | None]:

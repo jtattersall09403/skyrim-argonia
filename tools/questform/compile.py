@@ -39,6 +39,13 @@ CUT = {
     "setDoorAccess": "a door is only locked or unlocked (lock_door, unlock_door)",
     "setWeather": HINT_CLOCK, "setAmbience": HINT_SCENE,
 }
+# The record terms of the blocks owed (docs/design/blocks.md "Blocks owed"): approved, not in the form until each is
+# built and proven once, so a record that names one does not compile yet and is not outside the ceiling.
+OWED_BLOCKS = {"setPlayerName", "showChoice", "killNpc", "fadeToBlack", "endingScene", "spellCastNear",
+               "placeEntered"}
+HINT_OWED = "an owed block (blocks.md): the quest compiles once the block is built and proven"
+# What only the built places give a record kept as its YAML view (quest-record.md): not the record's to fix.
+FROM_PLACES = {"placement", "place name"}
 HINT_OTHER = "not in the form's vocabulary: re-author it with the form's conditions and results"
 DROPPED = {"grantTopic", "removeTopic"}       # a line's first and last stage open and close it
 HARD = ("skill_at_least", "gold_at_least")    # a check the player can fail in front of the speaker: it has a fallback
@@ -122,6 +129,11 @@ def _one(c):
     return term, a
 
 
+def _on(a) -> bool:
+    """A flag's value as a term states it: `[flag, true]`, `[flag, false]`, or the bare flag for true."""
+    return len(a) < 2 or a[1] in (True, 1, "true")
+
+
 def _key(x) -> str:
     return json.dumps(x, sort_keys=True)
 
@@ -142,14 +154,16 @@ def written_lines(code: str) -> dict:
 
 
 class Compiler:
-    def __init__(self, w: db.World, qid: str):
+    def __init__(self, w: db.World, qid: str, rec: dict | None = None):
         self.w, self.qid = w, qid
-        self.rec = export(w, qid)
+        self.rec = rec if rec is not None else export(w, qid)
         self.refused: list[tuple[str, str, str]] = []
         self.stage_ids = [s["id"] for s in self.rec.get("stages", [])]
         self.stage_of = {s["id"]: s for s in self.rec.get("stages", [])}
         self.hooks = {r["sets_flag"]: (r["thing_id"], r["hook"])
                       for r in w.query("SELECT * FROM thing_hook WHERE quest_id = ?", qid)}
+        for h in (rec or {}).get("hooks") or []:     # a YAML view's hooks: its thing_hook rows once imported
+            self.hooks.setdefault(h["setsFlag"], (h["thing"], h.get("hook") or "activate"))
         self.rows = {r["ref"]: dict(r) for r in w.query("SELECT * FROM quest_placement WHERE quest_id = ? ORDER BY ord",
                                                          qid)}
         self.things = {r["id"]: dict(r) for r in w.query("SELECT * FROM quest_thing WHERE quest_id = ? ORDER BY ord", qid)}
@@ -199,7 +213,11 @@ class Compiler:
             kt, ka = _one(a[0])
             if kt == "npcAlive":
                 return [{"is": "dead", "ref": self.use(_args(ka)[0], where)}]
-            self.refuse("not", where, "a gate is never negated: use its opposite (alive or dead) or a stage")
+            if kt == "counterAtLeast":          # a counter below a number: the one opposite a counter has
+                ka = _args(ka)
+                return [{"is": "number_compare", "number": ka[0], "op": "<", "value": int(ka[1])}]
+            self.refuse("not", where, "a gate is never negated: use its opposite (alive or dead, a flag false, a "
+                        "counter below a number) or a stage")
             return []
         if term == "questStage":
             q, op, n = a
@@ -213,7 +231,7 @@ class Compiler:
         if term == "stageEverReached":
             return [{"is": "stage_done", "quest": a[0], "stage": int(a[1])}]
         if term == "flag":
-            return [{"is": "number_compare", "number": a[0], "op": "=", "value": 1 if a[1] in (True, 1, "true") else 0}]
+            return [{"is": "number_compare", "number": a[0], "op": "=", "value": 1 if _on(a) else 0}]
         if term == "counterAtLeast":
             return [{"is": "number_compare", "number": a[0], "op": ">=", "value": int(a[1])}]
         if term in ("factionStandingAtLeast", "settlementStandingAtLeast"):
@@ -285,7 +303,7 @@ class Compiler:
                 return
             self.triggers.append({"kind": "quest_stage", "quest": q, "quest_stage": int(n),
                                   "prerequisite": frm, "sets": to})
-        elif term == "flag" and a[0] in self.hooks and a[1] in (True, 1, "true"):
+        elif term == "flag" and a[0] in self.hooks and _on(a):
             thing, _hook = self.hooks[a[0]]
             self._trigger("use", self.use(thing, where), frm, to, until)
         elif term == "objectiveComplete" and a[0] == self.qid:
@@ -296,6 +314,8 @@ class Compiler:
                 self.mover(obj["completeWhen"], frm, to, where, fail, until)
         elif term == "flag":
             self.refuse("flag as a mover", where, "set the stage where the flag is set, by the same line or happening")
+        elif term in OWED_BLOCKS:               # the arrival in a place: the block "no marker until found"
+            self.refuse(term, where, HINT_OWED)
         elif term in CUT:
             self.refuse(term, where, CUT[term])
         else:
@@ -321,12 +341,15 @@ class Compiler:
     def results(self, acts, where) -> list[dict]:
         out = []
         for act in acts or []:
+            if "endingScene" in act:            # the staged ending scene: its messages and switches inside it
+                self.refuse("endingScene", where, HINT_OWED)
+                continue
             term, a = _one(act)
             a = _args(a)
             if term in DROPPED:
                 continue
             if term == "setFlag":
-                out.append({"do": "set_number", "number": a[0], "value": 1 if a[1] in (True, 1, "true") else 0})
+                out.append({"do": "set_number", "number": a[0], "value": 1 if _on(a) else 0})
             elif term == "addCounter":
                 out.append({"do": "add_number", "number": a[0], "value": int(a[1])})
             elif term in ("changeStanding", "changeSettlementStanding"):
@@ -388,12 +411,14 @@ class Compiler:
                 out.append({"do": "leave_faction", "faction": a[0]})
             elif term in ("makeEnemy", "makePeace"):
                 out.append({"do": "make_enemy" if term == "makeEnemy" else "make_peace", "faction": a[0]})
+            elif term == "showMessage":
+                out.append({"do": "show_message", "text": a[0]})
             elif term == "setStage" and a[0] == self.qid:
                 out.append({"do": "set_stage", "stage": int(a[1])})
             elif term == "setStage":
                 out.append({"do": "start_quest", "quest": a[0], "stage": int(a[1])})
             else:
-                self.refuse(term, where, CUT.get(term, HINT_OTHER))
+                self.refuse(term, where, HINT_OWED if term in OWED_BLOCKS else CUT.get(term, HINT_OTHER))
         return out
 
     # -- the whole quest ---------------------------------------------------------------------------------------
@@ -979,6 +1004,23 @@ def compile_quest(w: db.World, qid: str) -> tuple[dict | None, list[tuple[str, s
     c = Compiler(w, qid)
     form = c.compile()
     return form, c.refused
+
+
+def lint_view(w: db.World, path: Path) -> tuple[list[tuple[str, str, str]], list[tuple[str, str, str]]]:
+    """A record kept as its YAML view (its places not in the story database yet) compiled as far as it can be:
+    (refused, owed). `refused` is every term outside the form's vocabulary and every fault of the record's own; what
+    only the built places supply (a placement's form row, a place's name) is left out, and an owed block's term is
+    in `owed`, not refused."""
+    import yaml
+    rec = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    c = Compiler(w, rec["id"], rec)
+    try:
+        c.compile()
+    except Exception as e:                      # a value of the wrong kind stops the compile: the record's fault
+        c.refuse("record", "the quest", f"the compile stopped: {type(e).__name__}: {e}")
+    rest = [r for r in c.refused if r[0] not in FROM_PLACES]
+    owed = [r for r in rest if r[0] in OWED_BLOCKS]
+    return [r for r in rest if r[0] not in OWED_BLOCKS], owed
 
 
 def staged_quests(w: db.World) -> list[str]:

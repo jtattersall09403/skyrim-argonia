@@ -89,6 +89,7 @@ STATIONS = [
     {"id": "pg03", "post": 3, "title": "Take a thing outside and hand it in",
      "why": "the take alias on a thing lying in the open, then a line gated on holding it",
      "covers": ["trigger.take:thing@outside", "objective.marker:thing",
+                "trigger.take:thing@outside > trigger.take:container@outside",
                 "trigger.line:topic:person@outside > trigger.take:thing@outside",
                 "trigger.take:thing@outside > trigger.line:topic:person@outside"]},
     {"id": "pg04", "post": 4, "title": "Open a chest outside, take from it, tell the hall",
@@ -116,7 +117,7 @@ STATIONS = [
     {"id": "pg06", "post": 5, "title": "Unlock the hall door and go in",
      "why": "an unlock result opening the door that the next stage's use trigger waits on",
      "covers": ["result.unlock_door:door@outside", "trigger.use:door@inside", "trigger.use:door@outside",
-                "trigger.take:thing@inside",
+                "trigger.take:thing@inside", "trigger.use:activator@outside > trigger.use:door@outside",
                 "objective.marker:door", "result.unlock_door:door@outside + trigger.use:door@outside",
                 "trigger.line:topic:person@outside > trigger.use:door@outside",
                 "trigger.use:door@inside > trigger.take:thing@inside",
@@ -125,6 +126,7 @@ STATIONS = [
      "why": "a creature switched on away from the player, killed, and its body searched",
      "covers": ["result.switch_on:creature@inside", "trigger.death:creature@inside", "objective.marker:creature",
                 "result.switch_on:creature@inside + trigger.death:creature@inside",
+                "trigger.use:door@outside > trigger.death:creature@inside",
                 "trigger.use:door@inside > trigger.death:creature@inside",
                 "trigger.death:creature@inside > trigger.take:thing@inside",
                 "trigger.line:topic:creature@inside",
@@ -134,8 +136,6 @@ STATIONS = [
      "covers": ["result.switch_on:person@outside", "result.speaker_hostile", "trigger.death:person@outside",
                 "result.teach_spell:load_order_spell", "trigger.death:creature@outside", "result.switch_on:creature@outside",
                 "result.switch_on:person@outside + trigger.line:speaks_first:person@outside",
-                "result.switch_on:person@outside + trigger.death:person@outside",
-                "trigger.line:speaks_first:person@outside > trigger.death:person@outside",
                 "trigger.line:topic:person@outside > trigger.death:person@outside",
                 "trigger.line:answer:person@outside > trigger.death:person@outside",
                 "trigger.death:person@outside > trigger.take:thing@outside",
@@ -155,11 +155,15 @@ STATIONS = [
                 "trigger.take:thing@outside > trigger.use:activator@outside", "trigger.use:container@outside"]},
     {"id": "pg11", "post": 8, "title": "One quest moving another",
      "why": "a stage starting a second quest, a third started by the first's stage, the first completing",
-     "covers": ["result.start_quest", "trigger.quest_stage", "start.quest_stage", "start.game", "ending.completed"],
+     "covers": ["result.start_quest", "trigger.quest_stage", "start.quest_stage", "start.game", "ending.completed",
+                "trigger.quest_stage > trigger.quest_stage", "trigger.quest_stage > trigger.line:topic:person@outside"],
      "parts": 3},
     {"id": "pg12", "post": 9, "title": "The Hist's two states",
      "why": "a place quest state: one enable parent switched off shows the dead twin, as the Hist's endings do",
      "covers": ["result.switch_off:enable_parent@outside"]},
+    {"id": "pg14", "post": 14, "title": "A chest by the hall door",
+     "why": "a container opened in a room, then the room's door used to leave it",
+     "covers": ["trigger.use:container@inside > trigger.use:door@inside"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
@@ -197,11 +201,12 @@ OWED = [
      "covers": ["owed.defence_hour"]},
     {"id": "ow14", "block": "place_change", "title": "A place that changes after a line ends",
      "covers": ["owed.place_change"]},
+    {"id": "ow15", "block": "hidden_marker", "title": "An objective with no marker until you reach its place",
+     "covers": ["owed.hidden_marker", "owed.hidden_marker > trigger.line:topic:person@inside"]},
 ]
 
 # shapes a record holds that the form refuses: no station; the record is rewritten (quest-write)
-REFUSED = ["refused.place_entered", "result.refused.door_access",
-           "refused.place_entered > trigger.line:topic:person@inside"]
+REFUSED = ["result.refused.door_access"]
 
 
 # --- building one station's form ---------------------------------------------------------------------------------
@@ -427,20 +432,27 @@ def _pg02(st):
 
 def _pg03(st):
     f = Form(st); k = f.keeper()
-    item = ITEMS["salt"]
+    item, other = ITEMS["salt"], ITEMS["garlic"]
     t = f.ref(f"thing.{f.sid}.bowl", "thing", "item", item, dx=300)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=500)
+    g = f.ref(f"thing.{f.sid}.garlic", "thing", "item", other, container=c)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 3 wants the salt pile by his post.", [_held(item, 20)])
-    f.stage(20, "I have the salt pile. Keeper 3 will want it.")
-    f.stage(30, "I gave Keeper 3 the salt pile.", [{"do": "take_item", "item": item, "count": 1}], ending="completed")
+    f.stage(20, "I have the salt pile. There is garlic in the chest beyond it.", [_held(other, 30)])
+    f.stage(30, "I have the salt pile and the garlic. Keeper 3 will want them.")
+    f.stage(40, "I gave Keeper 3 the salt pile and the garlic.",
+            [{"do": "take_item", "item": item, "count": 1}, {"do": "take_item", "item": other, "count": 1}],
+            ending="completed")
     f.objective(10, "Take the salt pile by Keeper 3's post.", [10], [20], [t])
-    f.objective(20, "Give Keeper 3 the salt pile.", [20], [30], [k])
-    f.begin(k); f.trigger("take", t, 10, 20)
-    f.line(f"{f.sid}.hand", k, "Here is the salt pile.", "Good. Station 3 is done.", 20, 20,
-           [{"do": "set_stage", "stage": 30}], [{"is": "item_count_at_least", "item": item, "count": 1}])
+    f.objective(20, "Take the garlic from the chest beyond it.", [20], [30], [g])
+    f.objective(30, "Give Keeper 3 the salt pile and the garlic.", [30], [40], [k])
+    f.begin(k); f.trigger("take", t, 10, 20); f.trigger("take", g, 20, 30)
+    f.line(f"{f.sid}.hand", k, "Here they are.", "Good. Station 3 is done.", 30, 30,
+           [{"do": "set_stage", "stage": 40}], [{"is": "item_count_at_least", "item": item, "count": 1}])
     f.step("ask Keeper 3 to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {t} filled"])
     f.step("take the salt pile", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed", f"items player {item} >= 1"])
-    f.step("give Keeper 3 the salt pile", [f"stage {f.edid} >= 30"], [f"items player {item} = 0", f"quest {f.edid} completed"])
+    f.step("take the garlic from the chest", [f"stage {f.edid} >= 30"], [f"items player {other} >= 1"])
+    f.step("give Keeper 3 both", [f"stage {f.edid} >= 40"], [f"items player {item} = 0", f"quest {f.edid} completed"])
     return [f]
 
 
@@ -495,42 +507,51 @@ def _pg05(st):
 
 def _pg06(st):
     f = Form(st); k = f.keeper()
+    lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, dx=-150)
     d = f.door(f"door.{f.sid}.hall-door", "door:hall", False, lock={"level": "key"})
     d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
     item = ITEMS["salt"]
     t = f.ref(f"thing.{f.sid}.salt", "thing", "item", item, True, dx=60)
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 5 unlocked the hall door for me.", [{"do": "unlock_door", "ref": d}])
-    f.stage(20, "I went into the hall.", [_held(item, 30)])
-    f.stage(30, "I took the salt pile in the hall. I should go back out.")
-    f.stage(40, "I came back out of the hall.", ending="completed")
-    f.objective(10, "Go into the hall.", [10], [20], [d])
-    f.objective(20, "Take the salt pile by the door.", [20], [30], [t])
-    f.objective(30, "Leave the hall by its door.", [30], [40], [d2])
-    f.begin(k); f.trigger("use", d, 10, 20); f.trigger("take", t, 20, 30); f.trigger("use", d2, 30, 40)
+    f.stage(10, "Keeper 5 says the lever by his post unlocks the hall door.")
+    f.stage(20, "I pulled the lever, and the hall door is unlocked.", [{"do": "unlock_door", "ref": d}])
+    f.stage(30, "I went into the hall.", [_held(item, 40)])
+    f.stage(40, "I took the salt pile in the hall. I should go back out.")
+    f.stage(50, "I came back out of the hall.", ending="completed")
+    f.objective(10, "Pull the lever by Keeper 5's post.", [10], [20], [lv])
+    f.objective(20, "Go into the hall.", [20], [30], [d])
+    f.objective(30, "Take the salt pile by the door.", [30], [40], [t])
+    f.objective(40, "Leave the hall by its door.", [40], [50], [d2])
+    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("use", d, 20, 30); f.trigger("take", t, 30, 40)
+    f.trigger("use", d2, 40, 50)
     f.step("ask Keeper 5 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
-    f.step("go in by the hall door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
-    f.step("take the salt pile", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
-    f.step("leave by the door", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    f.step("pull the lever", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("go in by the hall door", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 30 shown"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
+    f.step("leave by the door", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
     return [f]
 
 
 def _pg07(st):
     f = Form(st); k = f.keeper()
+    d = f.door(f"door.{f.sid}.hall-door", "door:hall", False)
     c = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, True, dx=200, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
     t = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=c)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 12 let a mudcrab loose in the hall.", [{"do": "switch_on", "ref": c}])
-    f.stage(20, "I killed the mudcrab.", [_held(item, 30)])
-    f.stage(30, "I took the lockpick the mudcrab had swallowed.", ending="completed")
-    f.objective(10, "Kill the mudcrab in the hall.", [10], [20], [c])
-    f.objective(20, "Take the lockpick from its body.", [20], [30], [t])
-    f.begin(k); f.trigger("death", c, 10, 20); f.trigger("take", t, 20, 30)
-    f.step("ask Keeper 12 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"],
+    f.stage(20, "I went into the hall after the mudcrab.")
+    f.stage(30, "I killed the mudcrab.", [_held(item, 40)])
+    f.stage(40, "I took the lockpick the mudcrab had swallowed.", ending="completed")
+    f.objective(10, "Go into the hall.", [10], [20], [d])
+    f.objective(20, "Kill the mudcrab in the hall.", [20], [30], [c])
+    f.objective(30, "Take the lockpick from its body.", [30], [40], [t])
+    f.begin(k); f.trigger("use", d, 10, 20); f.trigger("death", c, 20, 30); f.trigger("take", t, 30, 40)
+    f.step("ask Keeper 12 by the hall door to begin", [f"stage {f.edid} >= 10"],
            [f"enabled {f.a(c)} yes", f"objective {f.edid} 10 shown"])
-    f.step("kill the mudcrab", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
-    f.step("take the lockpick", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"quest {f.edid} completed"])
+    f.step("go in by the hall door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill the mudcrab", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
+    f.step("take the lockpick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1", f"quest {f.edid} completed"])
     return [f]
 
 
@@ -638,17 +659,42 @@ def _pg11(st):
     a.begin(k)
     a.line(f"{a.sid}.on", k, "Move the second quest on.", "Done. Station 8: one quest moved another.", 10, 10,
            [{"do": "set_stage", "stage": 20}])
+    bk = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, dx=200, name="Keeper 8B")
     b.stage(10, "A second quest began from Keeper 8's first.")
-    b.stage(20, "The first quest's stage moved the second.", ending="completed")
-    bk = b.ref(f"marker.{b.sid}.post", "marker", "existing_base", MARKER, dx=100)
-    b.objective(10, "Ask Keeper 8 to move this quest on.", [10], [20], [bk])
+    b.stage(20, "The first quest's stage moved the second.")
+    b.stage(30, "The first quest's end moved the second again. Keeper 8B will close it.")
+    b.stage(40, "Keeper 8B closed the second quest.", ending="completed")
+    b.objective(10, "Ask Keeper 8 to move this quest on.", [10, 20], [30], [bk])
+    b.objective(30, "Ask Keeper 8B to close this quest.", [30], [40], [bk])
     b.form["triggers"].append({"id": "quest_stage.pg11a.20", "kind": "quest_stage", "quest": a.qid, "quest_stage": 20,
                                "prerequisite": 10, "sets": 20})
+    b.form["triggers"].append({"id": "quest_stage.pg11a.30", "kind": "quest_stage", "quest": a.qid, "quest_stage": 30,
+                               "prerequisite": 20, "sets": 30})
+    b.line(f"{b.sid}.close", bk, "Close the second quest.", "Closed. Station 8 is done.", 30, 30,
+           [{"do": "set_stage", "stage": 40}])
     c.stage(10, "A third quest began when the first ended.", ending="completed")
     a.step("ask Keeper 8 to begin", [f"stage {a.edid} >= 10"], [f"quest {b.edid} running", f"stage {b.edid} = 10"])
     a.step("ask him to move the second quest on", [f"stage {a.edid} >= 30"],
-           [f"quest {a.edid} completed", f"quest {b.edid} completed", f"done {c.edid} 10"])
+           [f"quest {a.edid} completed", f"stage {b.edid} = 30", f"done {c.edid} 10"])
+    a.step("ask Keeper 8B to close the second quest", [f"stage {b.edid} >= 40"], [f"quest {b.edid} completed"])
     return [a, b, c]
+
+
+def _pg14(st):
+    f = Form(st); k = f.keeper(inside=True)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=-80)
+    d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
+    f.stage(0, "", shown=False)
+    f.stage(10, "The keeper at post 14 wants her chest by the door opened.")
+    f.stage(20, "I opened the chest. Now out by the door.")
+    f.stage(30, "I left the hall by its door.", ending="completed")
+    f.objective(10, "Open the chest by the hall door.", [10], [20], [c])
+    f.objective(20, "Leave the hall by its door.", [20], [30], [d2])
+    f.begin(k); f.trigger("use", c, 10, 20); f.trigger("use", d2, 20, 30)
+    f.step("ask the keeper at post 14 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("open the chest by the door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("leave by the door", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
 
 
 def _pg12(st):

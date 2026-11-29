@@ -55,7 +55,7 @@ What it reads, by field:
 |---|---|
 | `start` (else the lowest stage) | the stage the game begins at; a `hidden` start waits for its successor like any stage |
 | stage `place`, `journalText`, `hidden`, `objectives` (`objectiveText`, `target`) | where the player begins; the journal entry and toast; each target (refs separated by commas) is a quest marker, named |
-| stage `successors`, `failForward` (`to`, `when`) | after every command, the current stage's successors then fail-forwards are tried in order; the first whose `when` holds is entered, and again from there |
+| stage `successors`, `failForward` (`to`, `when`) | after every command, the current stage's successors then fail-forwards are tried in order; the first whose `when` holds is entered, and again from there; a successor that states `until` is tried from every stage reached after its own, until the quest reaches that stage |
 | stage `onEnter`, `ending`, `endingId`; `endings[]` `world`, `rewards` | applied as the stage begins, each action as the player would see it (the actions table below) |
 | `messages[]` `id`, `text` | the texts a `showMessage` names by id |
 | stage `information` | the plan printed beside the player's answers in `milestones.md` |
@@ -99,7 +99,7 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `giveItem`, `takeItem`, `giveGold`, `takeGold` | "Added: <name>", "Removed: <name>", "<n> gold added", "<n> gold removed" |
 | `showMessage: <text or a messages id>` | a message box with the text |
 | `fadeToBlack: true` | "The screen goes black." before the next message |
-| `showChoice: {text, buttons: [{label, sets}]}` | a message box with numbered buttons; every command but `answer` is refused until `choose <label or number>`, which sets that stage |
+| `showChoice: {text, buttons: [{label, sets, when}]}` | a message box with numbered buttons (a button with a `when` shows while it holds); every command but `answer` is refused until `choose <label or number>`, which sets that stage |
 | `endingScene: <id>`, siblings `messages: [texts]`, `before: [actions]` | `before` applied silently, then "The screen fades to black." and each message in order |
 | `setPlayerName: true` | "What is your name?"; every command but `answer` is refused until `name <name>`, which `look` uses after |
 | `killNpc: <npc>` | "<name> is dead." |
@@ -110,7 +110,7 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `grantAbility: [spell id, name]` | "Spell learned: <name>" |
 | `giveHome: <ref or place>` | "<name> is now yours." |
 | `addCounter: [counter, n]` | nothing (state a `counterAtLeast` reads) |
-| `setDoorAccess: [door, open\|locked]` | the door's state on `look` ("(locked)", "(open)"); a locked door opens by key or pick |
+| `setDoorAccess: [door, locked\|unlocked]` | the door's state on `look` ("(locked)", "(unlocked)"); a locked door opens by key or pick |
 | `enableRef`, `disableRef`, `setFlag`, `setStage`, `killRef`, `giveOwnership` | the ref appears or goes; the rest are silent |
 
 Names of factions, ranks and places are the record's (placement, thing, cast, term, place) else the id's last word

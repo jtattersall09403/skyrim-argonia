@@ -41,7 +41,7 @@ start: 10
 recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 15. Starts with MN14 and MN16 on MN13''s last stage. One working
   stage: the stone in the drowned lowest hall, with the kings'' tablet beside it to read; the quest ends when the stone
-  is taken, at one of four end stages that say which stones are still out. The tablet is the plot''s plain statement of
+  is taken, at one end stage that says where the stones still out lie and where all three go. The tablet is the plot''s plain statement of
   why the kings sealed the Root (whoever lifts the Eye parts the trees), which MN17''s choice relies on.'
 recordSources:
   place: 'python -m tools.newworld.place_card gemin --mined (Feren Tarn: one interior, FerenTarnInt01, with water set at
@@ -105,9 +105,19 @@ cast:
 - id: npc.mn.jal-veesa-minder
   name: Weeltul
 things:
+- id: thing.mn.seal-stone-thief
+  kind: item
+  name: Seal-Stone of Blackrose
+  source: 'stated alike in MN14 to MN17: from Blackrose Prison (MN14); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-deep
+  kind: item
+  name: Seal-Stone of Vorannuhl
+  source: 'stated alike in MN14 to MN17: from Vorannuhl (MN16); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-vault
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Gemin
   source: 'new: a quest item on King of the Murkmire''s crystal, the second of three alike'
   states:
     before-take: on a plinth in the drowned lowest hall
@@ -132,7 +142,7 @@ placements:
     place: gemin
     rule: surface
     need: a stone plinth at the far end of the drowned lowest hall, under water
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Gemin
 - ref: thing.mn15.kings-tablet
   kind: thing
   base:
@@ -228,9 +238,7 @@ stages:
 - id: 10
   place: gemin
   journal: text.journal.mn15.10
-  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead
-    walk the vaults and a wraith guards the last hall, and Unbound may be searching there; all of them attack whoever
-    they see. I need to go down and take it. I can fight through, slip past them or turn the dead with Restoration."
+  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead walk the vaults and a wraith guards the last hall, and Unbound may be searching there; all of them attack whoever they see. I need to go down and take it."
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -252,64 +260,9 @@ stages:
   successors:
   - to: 90
     when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-vault
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
+      hasItem:
+      - thing.mn.seal-stone-vault
+      - 1
   failForward:
   - to: 95
     when:
@@ -385,71 +338,17 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed
-    the Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. Two stones are
-    still out, in Blackrose Prison and the deepest hall of Vorannuhl, and both are still marked.
+  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed the
-      Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. Two stones are still
-      out, in Blackrose Prison and the deepest hall of Vorannuhl, and both are still marked.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: gemin
-  journal: text.journal.mn15.91
-  journalText: "I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye,
-    lifted, parts every tree from every other, and used where it sits, it strengthens them. I already carry the thief's
-    stone from Blackrose. One is left in the deepest hall of Vorannuhl, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye, lifted,
-      parts every tree from every other, and used where it sits, it strengthens them. I already carry the thief's stone
-      from Blackrose. One is left, in the deepest hall of Vorannuhl, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: gemin
-  journal: text.journal.mn15.92
-  journalText: "I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye,
-    lifted, parts every tree from every other, and used where it sits, it strengthens them. I already carry Vorannuhl's
-    stone. One is left in Blackrose Prison, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says that the Eye, lifted,
-      parts every tree from every other, and used where it sits, it strengthens them. I already carry Vorannuhl's stone.
-      One is left, in Blackrose Prison, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: gemin
-  journal: text.journal.mn15.93
-  journalText: "I took the second seal-stone from the drowned hall of Gemin, and the tablet beside it says that the
-    Eye, lifted, parts the trees. I now carry all three seal-stones. Never-Writes-Twice ordered all three brought to
-    her before anyone goes near the gate, in Nesh-Deeka's House in Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95
@@ -522,3 +421,12 @@ review:
     - topics.topic.mn15-gemin
     finding: Gemin sank by a failed spell; the Veesa-Teeleel call the ground sick.
     answer: gemin place card (history, faith)
+  - id: P1
+    severity: medium
+    ids:
+    - things.thing.mn15.kings-tablet
+    finding: A player who takes the stone without reading the tablet leaves without the tablet's fact (lifted, the Eye
+      parts every tree; used where it sits, it strengthens them).
+    answer: 'The tablet stays optional: the quest form cannot hold the take back until it is read. The fact has its
+      second carrier where it matters, before the gate: Never-Writes-Twice says it in topic.mn17-report ("do not lift
+      it, for lifted it parts the trees"), on the path of every way through.'

@@ -16,6 +16,14 @@ of it (the quests' rooms, things and persons at the place). In the database (`db
 `place_give`, `place_source` (rank 0 the allocated source, 1 to 3 the next most similar), `source_place`. Skyrim's
 town rules: `docs/research/skyrim/town-life.md`.
 
+Judge the site before anything is chosen or drafted: `python -m tools.places site <place_id> [--radius <units>]`
+reads the built world in game units (70 to the metre) and fails a cell in the province's margin band (no walking mesh
+is built there), a dry cell with no world navmesh, another place nearer than both footprints and a gap, an inland
+footprint under the sea, ground steeper than the walks allow, and a hostile creature in the footprint; it says the
+nearest places and road, the water bodies, the relief, the plants on the footprint and the wild round it. A fault is
+mended in the record (`place-research`: the place moves to the nearest site that passes, `--at x,y` to try one), never
+in the draft. Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
+
 ## 2. Make the promise list
 
 Before any source is looked at, list everything the place is promised to be: `newworld/places/<place_id>/promises.jsonl`

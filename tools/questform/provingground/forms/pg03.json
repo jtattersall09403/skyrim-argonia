@@ -38,11 +38,24 @@
    "number": 20,
    "shown": true,
    "ending": "none",
-   "results": [],
-   "journal": "I have the salt pile. Keeper 3 will want it."
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30,
+     "if_held": "034D22:Skyrim.esm"
+    }
+   ],
+   "journal": "I have the salt pile. There is garlic in the chest beyond it."
   },
   {
    "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I have the salt pile and the garlic. Keeper 3 will want them."
+  },
+  {
+   "number": 40,
    "shown": true,
    "ending": "completed",
    "results": [
@@ -50,9 +63,14 @@
      "do": "take_item",
      "item": "034CDF:Skyrim.esm",
      "count": 1
+    },
+    {
+     "do": "take_item",
+     "item": "034D22:Skyrim.esm",
+     "count": 1
     }
    ],
-   "journal": "I gave Keeper 3 the salt pile."
+   "journal": "I gave Keeper 3 the salt pile and the garlic."
   }
  ],
  "objectives": [
@@ -71,12 +89,25 @@
   },
   {
    "number": 20,
-   "text": "Give Keeper 3 the salt pile.",
+   "text": "Take the garlic from the chest beyond it.",
    "shown_at": [
     20
    ],
    "completed_at": [
     30
+   ],
+   "targets": [
+    "thing.pg03.garlic"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Give Keeper 3 the salt pile and the garlic.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
    ],
    "targets": [
     "person.pg03.keeper"
@@ -131,6 +162,42 @@
     "rz": 0.0
    },
    "name": "Salt Pile"
+  },
+  {
+   "id": "thing.pg03.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6500.0,
+    "y": -469700.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "contents": []
+  },
+  {
+   "id": "thing.pg03.garlic",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034D22:Skyrim.esm"
+    },
+    "container": "thing.pg03.chest"
+   }
   }
  ],
  "lines": [
@@ -156,7 +223,7 @@
    "id": "pg03.hand",
    "speaker": "person.pg03.keeper",
    "kind": "topic",
-   "prompt": "Here is the salt pile.",
+   "prompt": "Here they are.",
    "text": "Good. Station 3 is done.",
    "written": true,
    "conditions": [
@@ -169,11 +236,11 @@
    "results": [
     {
      "do": "set_stage",
-     "stage": 30
+     "stage": 40
     }
    ],
-   "first_stage": 20,
-   "last_stage": 20,
+   "first_stage": 30,
+   "last_stage": 30,
    "answers": []
   }
  ],
@@ -184,6 +251,13 @@
    "ref": "thing.pg03.bowl",
    "prerequisite": 10,
    "sets": 20
+  },
+  {
+   "id": "take.thing.pg03.garlic.20-30",
+   "kind": "take",
+   "ref": "thing.pg03.garlic",
+   "prerequisite": 20,
+   "sets": 30
   }
  ],
  "must_live": []

@@ -157,6 +157,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   far the other way and make them *too* vague either": the thing, the place and the obstacle are always named. A
   way the player could not guess (a back door, a key someone carries) is still learnt from a person or seen in the
   world and recorded once, as a fact, not as a menu (OR 2026-11-29, in session).
+- Where a quest really has another route or way, the journal may say that there is one, "without totally spelling
+  it all out", and only once the player has been told it, found it or seen it: "the journal just records things
+  you've been told or found out or seen or whatever, it shouldn't *be* where something is learned first, it's a
+  journal right, it is a record of things you've found out in game" (OR 2026-11-29, in session).
 - The call to action varies: "I'm to" is "overused"; "I should, I need to, she/he asked me to, I was told to, I was
   told that I should", and more; "I'm to" at most once a quest record (lint B19) (OR 2026-11-18, story explorer notes).
 - Out of sequence and too soon: "your quest writing process needs to work through these edge cases": for every person

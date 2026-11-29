@@ -296,7 +296,7 @@ A landmark, about 80 m across, sited on inland, whose culture the data does not 
 
 
 
-Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. <!-- place_note:proving-ground/source -->
+Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. Still to add: the stations' keepers and things, placed by the stations themselves. <!-- place_note:proving-ground/source -->
 
 It promises the player nothing in its record. <!-- place_give:proving-ground -->
 
