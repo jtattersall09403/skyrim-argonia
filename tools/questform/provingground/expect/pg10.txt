@@ -6,9 +6,9 @@ expect enabled alias:ARG_PG_PG10:thing.pg10.box yes
 step 2 go out and read the note by post 7
 when stage ARG_PG_PG10 >= 20
 expect objective ARG_PG_PG10 20 shown
-step 3 take the stone from the box
+step 3 take the garlic from the box
 when stage ARG_PG_PG10 >= 30
-expect items player 03199A:Skyrim.esm >= 1
+expect items player 034D22:Skyrim.esm >= 1
 step 4 use the shrine
 when stage ARG_PG_PG10 >= 40
 expect objective ARG_PG_PG10 30 completed

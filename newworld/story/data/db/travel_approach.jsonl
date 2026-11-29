@@ -160,7 +160,7 @@
 {"place_id":"peak-m11-m84","stop_place_id":"gul-tej","travel_mode_id":"boat","foot_m":1036,"way":"marsh","remote":0,"why":"1036 m across the marsh on foot from the boat stop at Gul-Tej"}
 {"place_id":"peak-m4-m90","stop_place_id":"kharaxos","travel_mode_id":"boat","foot_m":648,"way":"marsh","remote":0,"why":"648 m across the marsh on foot from the boat stop at Kharaxos"}
 {"place_id":"percar-scar","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":997,"way":"marsh","remote":0,"why":"997 m across the marsh on foot from the boat stop at Soulrest"}
-{"place_id":"proving-ground","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":717,"way":"marsh","remote":0,"why":"717 m across the marsh on foot from the boat stop at Stormhold"}
+{"place_id":"proving-ground","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":586,"way":"marsh","remote":0,"why":"586 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"quarry-m14-m107","stop_place_id":"salaxul","travel_mode_id":"boat","foot_m":772,"way":"marsh","remote":0,"why":"772 m across the marsh on foot from the boat stop at Salaxul"}
 {"place_id":"quarry-m18-m109","stop_place_id":"acra-tiin","travel_mode_id":"boat","foot_m":606,"way":"marsh","remote":0,"why":"606 m across the marsh on foot from the boat stop at Acra-Tiin"}
 {"place_id":"rainbreaker-keep","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":1076,"way":"marsh","remote":0,"why":"1076 m across the marsh on foot from the boat stop at Arorha"}

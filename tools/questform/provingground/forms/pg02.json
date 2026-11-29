@@ -17,7 +17,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 5,
@@ -107,8 +107,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8640.0,
-    "y": -460800.0,
+    "x": 5600.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },

@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
  "quest": {
   "id": "quest.pg.pg03",
   "editor_id": "ARG_PG_PG03",
@@ -17,7 +19,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -30,14 +32,14 @@
      "if_held": "034CDF:Skyrim.esm"
     }
    ],
-   "journal": "Keeper 3 wants the bowl lying by his post."
+   "journal": "Keeper 3 wants the salt pile by his post."
   },
   {
    "number": 20,
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I have the bowl. Keeper 3 will want it."
+   "journal": "I have the salt pile. Keeper 3 will want it."
   },
   {
    "number": 30,
@@ -50,13 +52,13 @@
      "count": 1
     }
    ],
-   "journal": "I gave Keeper 3 the bowl."
+   "journal": "I gave Keeper 3 the salt pile."
   }
  ],
  "objectives": [
   {
    "number": 10,
-   "text": "Take the bowl by Keeper 3's post.",
+   "text": "Take the salt pile by Keeper 3's post.",
    "shown_at": [
     10
    ],
@@ -69,7 +71,7 @@
   },
   {
    "number": 20,
-   "text": "Give Keeper 3 the bowl.",
+   "text": "Give Keeper 3 the salt pile.",
    "shown_at": [
     20
    ],
@@ -99,8 +101,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9040.0,
-    "y": -460800.0,
+    "x": 6000.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -123,12 +125,12 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9340.0,
-    "y": -460800.0,
+    "x": 6300.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
-   "name": "Proving Bowl"
+   "name": "Salt Pile"
   }
  ],
  "lines": [
@@ -154,7 +156,7 @@
    "id": "pg03.hand",
    "speaker": "person.pg03.keeper",
    "kind": "topic",
-   "prompt": "Here is the bowl.",
+   "prompt": "Here is the salt pile.",
    "text": "Good. Station 3 is done.",
    "written": true,
    "conditions": [
