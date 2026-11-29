@@ -1,9 +1,9 @@
 {
  "space_id": "01ArgonianHouseinside.14",
- "copy_of": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
+ "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
  "name": "Hameel-Jo's House",
  "door_from": "helstrom.WAEXC2DP3KNA8GWK9GFVDBGD07",
  "parent": "exterior",
- "room": "King of the Murkmire.esp:8934F0",
+ "room": null,
  "added": true
 }

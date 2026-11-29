@@ -1,9 +1,11 @@
+{"id":"King of the Murkmire.esp:4161C9","src":"King of the Murkmire.esp:4161C9","removed":true}
 {"id":"helstrom.1881Y4VB45QBY2SYDV7SEYGMG2","src":"King of the Murkmire.esp:4161D5","removed":true}
 {"id":"helstrom.D3XH6YWPE8R786RGAP3J611911","src":"King of the Murkmire.esp:4161EC","removed":true}
 {"id":"helstrom.EB5SW8CJDH85TBF63Z8PNXJNAK","src":"King of the Murkmire.esp:4161EE","removed":true}
 {"id":"helstrom.EE8CBJKZAMTAGTNC8NVNP0K5RN","src":"King of the Murkmire.esp:416200","removed":true}
 {"id":"helstrom.G9FNMQ689640YKEDN0Z67SKA5Z","src":"King of the Murkmire.esp:416204","removed":true}
 {"id":"helstrom.KEJJASQCS62SGGMQCZT7FD00DD","src":"King of the Murkmire.esp:416201","removed":true}
+{"id":"helstrom.LOOK232SWAP","base":"CampNewZainab.esp:000036","kind":"furniture","pos":[4222.667,-7764.438,6084.744],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:8A813F","rank":null},"seat":{"mode":"free"},"why":"the plain cloth sleeping mat on its low frame for the source bed (ALPAFurnSingleBed01L): no fur in Root-Folk homes (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC"}
 {"id":"helstrom.M2C2ABQ9CVCTCKF1R2DMAS62NB","src":"King of the Murkmire.esp:416203","removed":true}
 {"id":"helstrom.PDTBPJ71SPDRH4QGQPDPC96GHV","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[4568.102,-6968.1484,5838.901],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:410FC7","door":{"to_space":"exterior","to_ref":"helstrom.PGD7Z5K8MH88AG3F491RZW76WX","to_pos":[-50451.93,-603194.04,94.33],"to_rot":[0.0,0.0,5.43599],"flags":"0"},"seat":{"mode":"free"}}
 {"id":"helstrom.PMH00VJTKCVAXD9GJ9V3CJZSJD","src":"King of the Murkmire.esp:4161FF","removed":true}
