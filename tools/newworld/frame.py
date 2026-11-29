@@ -89,3 +89,38 @@ def source_path_key(path) -> str:
     p = Path(path)
     stem, rest = p.name[2:6], p.name[6:]
     return str(p.parent / f"cy{source_cell(0, int(stem))[1]:+04d}{rest}")
+
+
+def px_to_world(px: float, py: float) -> tuple[float, float]:
+    """A map pixel position (x right, y down; pixel centres at +0.5) to world units (x east, y north)."""
+    return (px - X0_PX) * UNITS_PER_PX, -(py - Y0_PX) * UNITS_PER_PX
+
+
+def world_to_px(x: float, y: float) -> tuple[float, float]:
+    return x / UNITS_PER_PX + X0_PX, -y / UNITS_PER_PX + Y0_PX
+
+
+def px_to_cell(px: float, py: float) -> tuple[int, int]:
+    """The Morrowind cell holding a map pixel position."""
+    x, y = px_to_world(px, py)
+    return math.floor(x / CELL_UNITS), math.floor(y / CELL_UNITS)
+
+
+def cell_px_box(cx: int, cy: int) -> tuple[int, int, int, int]:
+    """(left, top, right, bottom) in px of a cell; right and bottom exclusive."""
+    left = X0_PX + cx * PX_PER_CELL
+    top = Y0_PX - (cy + 1) * PX_PER_CELL
+    return left, top, left + PX_PER_CELL, top + PX_PER_CELL
+
+
+def cell_range() -> tuple[range, range]:
+    """Every cell wholly or partly on the image: (x range, y range)."""
+    x_lo = math.floor((0 - X0_PX) / PX_PER_CELL)
+    x_hi = math.floor((WIDTH_PX - 1 - X0_PX) / PX_PER_CELL)
+    y_hi = -math.floor((0 - Y0_PX) / PX_PER_CELL) - 1
+    y_lo = -math.floor((HEIGHT_PX - 1 - Y0_PX) / PX_PER_CELL) - 1
+    return range(x_lo, x_hi + 1), range(y_lo, y_hi + 1)
+
+
+def metres(units: float) -> float:
+    return units / UNITS_PER_METRE

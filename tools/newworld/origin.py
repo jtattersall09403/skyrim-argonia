@@ -626,9 +626,159 @@ def prove(rt: dict, shift: Shift, scratch: Path) -> int:
     return 1 if bad or trip or box else 0
 
 
+_ROW = re.compile(r"cy([+-]\d{3})")
+
+
+def _row_moved(rel: str, dy: int) -> str:
+    return _ROW.sub(lambda m: f"cy{int(m.group(1)) + dy:+04d}", rel)
+
+
+def _load(p: Path):
+    import gzip
+    raw = gzip.decompress(p.read_bytes()) if p.name.endswith(".gz") else p.read_bytes()
+    text = raw.decode("utf-8")
+    if ".jsonl" in p.name:
+        return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+    return json.loads(text)
+
+
+def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", "cut.json", "holds.json")) -> dict:
+    """Two builds of one world, `b` made from `a`'s stores moved by `shift`: every file of `a` is in `b` under its
+    moved name, every binary file is byte-identical, and in every JSON file every number is the same or differs by
+    exactly the offset (a world x or y, a cell, a map cell), every "x,y" key is the same or moved, and nothing else
+    differs. Returns {"files", "same", "faults": [...], "moved": {path pattern: count}}."""
+    offsets = {shift.by(k): k for k in ("x", "y", "cx", "cy", "mx", "my")}
+    res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0}
+
+    def note(path, kind):
+        pat = re.sub(r"\[\d+\]", "[]", path)
+        res["moved"][f"{pat} +{kind}"] = res["moved"].get(f"{pat} +{kind}", 0) + 1
+
+    def key_moved(k: str) -> list[str]:
+        m = re.fullmatch(r"(-?\d+),(-?\d+)", k)
+        if not m:
+            return [k]
+        x, y = int(m.group(1)), int(m.group(2))
+        return [k, f"{x + shift.dx},{y + shift.dy}", f"{x + shift.dx // 2},{y + shift.dy // 2}"]
+
+    def walk(u, v, path, rel):
+        if len(res["faults"]) > 200:
+            return
+        if isinstance(u, dict) and isinstance(v, dict):
+            left = dict(v)
+            for k, x in u.items():
+                hit = next((c for c in key_moved(k) if c in left), None)
+                if hit is None:
+                    res["faults"].append(f"{rel}: {path}.{k} has no counterpart")
+                    continue
+                if hit != k:
+                    note(path + ".<key>", "cell")
+                walk(x, left.pop(hit), f"{path}.{k}", rel)
+            if left:
+                res["faults"].append(f"{rel}: {path} gained {sorted(left)[:3]}")
+        elif isinstance(u, list) and isinstance(v, list):
+            if len(u) != len(v):
+                res["faults"].append(f"{rel}: {path} has {len(u)} items, then {len(v)}")
+                return
+            for i, (x, y) in enumerate(zip(u, v)):
+                walk(x, y, f"{path}[{i}]", rel)
+        elif isinstance(u, (int, float)) and isinstance(v, (int, float)) and not isinstance(u, bool):
+            res["numbers"] += 1
+            if u == v:
+                return
+            d = v - u
+            k = next((kind for off, kind in offsets.items() if off and abs(d - off) <= 1e-6 * max(1.0, abs(off))), None)
+            if k is None:
+                res["faults"].append(f"{rel}: {path} {u} -> {v} (by {d})")
+            else:
+                note(path, k)
+        elif u != v:
+            res["faults"].append(f"{rel}: {path} {str(u)[:60]!r} -> {str(v)[:60]!r}")
+
+    for p in sorted(a.rglob("*")):
+        rel = str(p.relative_to(a))
+        if not p.is_file() or any(rel.startswith(s) for s in skip):
+            continue
+        q = b / _row_moved(rel, shift.dy)
+        res["files"] += 1
+        if not q.is_file():
+            res["faults"].append(f"{rel}: missing as {q.relative_to(b)}")
+            continue
+        if p.read_bytes() == q.read_bytes():
+            res["same_bytes"] += 1
+            continue
+        if re.search(r"\.json(l)?(\.gz)?$", p.name):
+            walk(_load(p), _load(q), "", rel)
+        else:
+            res["faults"].append(f"{rel}: binary, bytes differ")
+    return res
+
+
+def compare_esm(a: Path, b: Path, shift: Shift, tol: float = 0.07) -> dict:
+    """Two world files, `b` built from `a`'s world moved by `shift`: the same records by type and form id, each
+    with the same subrecords in the same order, every subrecord byte-identical or differing only in 4-byte words
+    that are a float32 moved by a world offset (within `tol`, a float32 step at the province's size), an int32 moved
+    by a cell offset, or a pair of int16 cell numbers moved by (dx, dy) (a cell's grid, a navmesh's cell, the map's
+    corners). The groups' block and sub-block labels follow the cells by the engine's rule and are not compared."""
+    import struct
+    from tools.navmesh import esm as E
+    ux, uy = shift.by("x"), shift.by("y")
+    ints = {shift.dx, shift.dy, shift.dx // 2, shift.dy // 2}
+    res = {"records": 0, "same": 0, "moved": {}, "faults": []}
+
+    def word_ok(w0: bytes, w1: bytes) -> str | None:
+        f0, f1 = struct.unpack("<f", w0)[0], struct.unpack("<f", w1)[0]
+        for off, k in ((ux, "x"), (uy, "y")):
+            if off and abs(f1 - f0 - off) <= tol and abs(f0) < 1e7:
+                return "f" + k
+        i0, i1 = struct.unpack("<i", w0)[0], struct.unpack("<i", w1)[0]
+        if i1 - i0 in ints and i1 != i0:
+            return "i32"
+        h0, h1 = struct.unpack("<hh", w0), struct.unpack("<hh", w1)
+        if {h1[0] - h0[0], h1[1] - h0[1]} <= ints | {0}:
+            return "i16"
+        return None
+
+    def load(p):
+        return {(r.sig, r.fid): r for r in E.records(p, None)}
+    ra, rb = load(a), load(b)
+    if set(ra) != set(rb):
+        res["faults"].append(f"records: {len(set(ra) - set(rb))} only before, {len(set(rb) - set(ra))} only after")
+    for key in sorted(set(ra) & set(rb)):
+        res["records"] += 1
+        x, y = ra[key], rb[key]
+        if x.data == y.data:
+            res["same"] += 1
+            continue
+        sa, sb = list(E.subrecords(x.data)), list(E.subrecords(y.data))
+        if [s for s, _ in sa] != [s for s, _ in sb]:
+            res["faults"].append(f"{key[0].decode()} {key[1]:08X}: subrecords differ")
+            continue
+        for (sig, p0), (_, p1) in zip(sa, sb):
+            if p0 == p1:
+                continue
+            name = f"{key[0].decode()}.{sig.decode()}"
+            if len(p0) != len(p1):
+                res["faults"].append(f"{name} {key[1]:08X}: size {len(p0)} -> {len(p1)}")
+                continue
+            n = len(p0) // 4 * 4
+            bad = [i for i in range(0, n, 4) if p0[i:i + 4] != p1[i:i + 4] and word_ok(p0[i:i + 4], p1[i:i + 4]) is None]
+            if bad or p0[n:] != p1[n:]:
+                i = bad[0] if bad else n
+                res["faults"].append(f"{name} {key[1]:08X}: word at {i} {p0[i:i + 4].hex()} -> {p1[i:i + 4].hex()}")
+            else:
+                res["moved"][name] = res["moved"].get(name, 0) + 1
+    return res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.origin", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    cb = sub.add_parser("compare", help="two builds, the second made from the first's stores moved by DX DY")
+    cb.add_argument("before")
+    cb.add_argument("after")
+    cb.add_argument("dx", type=int)
+    cb.add_argument("dy", type=int)
     for c in ("dump", "apply", "prove", "extent", "stores"):
         s = sub.add_parser(c)
         if c in ("apply", "prove", "extent"):
@@ -647,6 +797,25 @@ def main(argv=None) -> int:
         for st in STORES:
             print(f"{st.name:18s} {st.root}:{st.glob:48s} {st.how}")
         return 0
+    if a.cmd == "compare":
+        sh = Shift(a.dx, a.dy)
+        r = compare_builds(Path(a.before), Path(a.after), sh, skip=("rebuild/", "verify/", "cut.json", "holds.json",
+                                                                    "plugin/ArgoniaNewWorld.esm"))
+        print(f"files {r['files']}: {r['same_bytes']} byte-identical; {r['numbers']} numbers compared")
+        for k, n in sorted(r["moved"].items()):
+            print(f"  moved {n:8d}  {k}")
+        faults = list(r["faults"])
+        esm = Path(a.before) / "plugin/ArgoniaNewWorld.esm"
+        if esm.exists():
+            e = compare_esm(esm, Path(a.after) / "plugin/ArgoniaNewWorld.esm", sh)
+            print(f"world file: {e['records']} records, {e['same']} byte-identical")
+            for k, n in sorted(e["moved"].items()):
+                print(f"  moved {n:8d}  {k}")
+            faults += e["faults"]
+        for f in faults[:40]:
+            print("  FAULT", f)
+        print(f"{len(faults)} faults" if faults else "every difference is the offset, and nothing else differs")
+        return 1 if faults else 0
     rt = roots(a)
     if a.cmd == "dump":
         json.dump(dump(rt), sys.stdout, indent=0)
