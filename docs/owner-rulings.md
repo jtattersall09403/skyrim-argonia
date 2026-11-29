@@ -460,7 +460,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   older Phitt Sheogorad pieces that Black Marsh & Valenwood and Journey to Baan Malur already carry (their pages set
   no such term). Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate
   now fails on a row without that dated reading. King of the Murkmire asks that addons made from it use no AI; it
-  stays in use on the owner's own permission of 2026-09-24 and his ruling to use it as planned.
+  stays in use on the owner's ruling of 2026-11-24 (#94) to use it as planned in the private build and to reconfirm
+  with its author only before publishing (no permission from its author is recorded; corrected 2026-11-29, #108).
 - 2026-11-29 (#108, city and town music and the soundscape; decided by the lead, for the owner to confirm (#108)):
   there is a town piece only for the 7 regions that have towns, not all 24, because a piece no town plays would never
   be heard. A city or town's music plays in every cell its footprint circle touches, so it can begin up to one cell

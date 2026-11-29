@@ -14,9 +14,19 @@ Mithryn building kits from Skyrim's Dragonborn add-on (Bethesda's own), Morrowin
 Phitt Sheogorad pieces that Black Marsh & Valenwood and Journey to Baan Malur already carry, whose pages set no such
 term.
 
-**Every other mod.** Every mod's page was read again today for any term about AI, and each finding is written beside
-the mod with the date and the author's exact words. No other author forbids use with AI. King of the Murkmire's author
-asks that addons made from it use no AI; we keep using it on your own permission of 24 September and your ruling to
-use it as planned. From now on the checks fail if a mod is added without this reading.
+**Every other mod.** Every mod's description was read again today (through the Nexus API, since the pages themselves
+refuse automated reading) for any term about AI, and each finding is written beside the mod with the date and the
+author's exact words. No other description forbids use with AI. The permissions panel and pinned posts of each page,
+where such a term can also live, cannot be read by a tool; they are on your reading list,
+docs/research/licences-reading-list.md. From now on the checks fail if a mod is added without this reading.
+
+**King of the Murkmire, corrected.** Its author writes: "Lastly, if you want to make an addon, please don't make use of
+AI in it at all." Our records said we used it on a permission you held from its author since 24 September, and you
+were told so in #93 and #94. That was wrong: no such permission is recorded anywhere. An agent wrote it into the
+records on 8 November with no source (24 September is only the day the mod's character names were extracted). What is
+true is your own ruling of 24 November (#94): "it is fine to use as planned. if I ever get to the point of
+distributing/publishing I will reconfirm at that point". The project is private and unpublished, so nothing changes in
+the work; publishing would need the author's leave or the mod's content replaced. The checks now fail a permission
+credited to you or to an author unless it cites where it is recorded.
 
 **What you see in the studio.** Nothing changes: none of the six drafted places held one of these pieces.

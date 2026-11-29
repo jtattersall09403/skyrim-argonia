@@ -17,10 +17,12 @@ copy to oneself fits; no one else uses the owner's stream. DRM is never bypassed
 
 ## 2. Permissions
 
-The owner holds permission from the authors of the mods used (ruled 2026-10-29: "permissions for every dependency
-mod are obtained by the owner"). Black Marsh & Valenwood (dalecallen1987, ModDB) states no permissions and
-bundles third-party resources (Mihail creatures among them); King of the Murkmire's terms forbid use in mods
-made with AI; the owner confirmed BM&V's permissions on 2026-11-01. A new mod is used in private development
+Mods are used in the private, unpublished build on the owner's rulings (owner-rulings: 2026-11-08, every mod named
+in the new-worldspace plan; 2026-11-12, the creature mods as dependencies whose assets we never ship; 2026-11-16 and
+2026-11-22, the gear mods; 2026-11-24, King of the Murkmire as planned). No author's grant is recorded for Black Marsh &
+Valenwood (dalecallen1987, ModDB; its page refuses automated reading) or King of the Murkmire (whose author asks that
+addons use no AI); publishing needs each author's leave. A permission is written in the register only with where it
+is recorded (a ruling or an issue), and tooling/ai_clause.py fails one without. A new mod is used in private development
 on the owner's machines at once; it is listed as a public dependency of a release only with clearance, recorded
 in the register.
 
