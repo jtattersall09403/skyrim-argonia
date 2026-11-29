@@ -160,5 +160,6 @@ region's music under it, at the levels it is built to. The music explorer links 
 The rebuild's atmosphere stage writes the layered spec, the world file stage builds the records, the Papyrus compile
 builds ANW_GlobalForDuration and ANW_AlarmCall, and `soundtrack.py build` and `stack.py stage` put the files in place.
 The read-back's music section checks the alarm records (the air predators, the hush effect and the hushed copies); the
-atmosphere section checks every region's list against the spec. `ArgoniaPlugin atmos sample` builds the atmosphere and
-alarm records alone, off the game, without the world.
+atmosphere section checks every region's list against the spec. `ArgoniaPlugin atmos sample <plugin dir> <Data>
+<dir>/ArgoniaNewWorld.esm` builds the atmosphere and alarm records alone, off the game, without the world (about 650 MB,
+11 seconds), and `tools/newworld/soundscape_readback.py <esm> <atmosphere.json>` reads them back against the spec.

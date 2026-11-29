@@ -35,7 +35,9 @@ static class NewWorldAtmosphere
         var modKey = ModKey.FromFileName("ArgoniaNewWorld.esm");
         var mod = new SkyrimMod(modKey, SkyrimRelease.SkyrimSE);
         mod.ModHeader.Flags |= SkyrimModHeader.HeaderFlag.Master;
-        var allowed = new[] { "Skyrim.esm", "Update.esm", "Black Marsh.esm" }.Select(f => ModKey.FromFileName(f)).ToList();
+        // the world's own masters (a copied descriptor can name a DLC's sound category or output model)
+        var allowed = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm" }
+            .Select(f => ModKey.FromFileName(f)).ToList();
         using var fc = new ForeignCopy(mod, allowed, data, 0x900);
         var (clim, lists) = Build(mod, fc, plugDir);
         var ws = new Worldspace(new FormKey(modKey, 0x800), SkyrimRelease.SkyrimSE)
