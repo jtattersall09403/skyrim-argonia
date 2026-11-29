@@ -626,7 +626,8 @@ def check_seat(ctx) -> list[str]:
     return bad
 
 
-def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True) -> list[tuple[dict, dict]]:
+def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
+                  states: list[dict] | None = None) -> list[tuple[dict, dict]]:
     """Every (a, b) of solids in one space where a's origin stands inside b's box and the source did not have them so.
     Each thing: {id, kind, space, pos, rot, scale, bounds, src?, cluster?, seat?}. The one overlap rule: `check` runs it
     on the plugin's read-back, the drafter on its rows (bounds from its bundle) while fitting and in `draft check`."""
@@ -648,7 +649,8 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True) -> list[
                 continue
             if a["space"] != "exterior" and b.get("kind") in ("building", "static"):
                 continue  # an interior's shell and walls hold the room
-            if obb_contains(b, a["pos"], OVERLAP_SHRINK, pad, z) and not _source_had(a, b) and stands_in_solid(b, a["pos"]):
+            if obb_contains(b, a["pos"], OVERLAP_SHRINK, pad, z) and not _source_had(a, b, states) \
+                    and stands_in_solid(b, a["pos"]):
                 out.append((a, b))
     return out
 
@@ -658,7 +660,9 @@ def check_overlap(ctx) -> list[str]:
     rows = m["rows"]
     things = [{**rows[r["fk"]], "space": r["space"], "pos": r["pos"], "rot": r["rot"], "scale": r.get("scale"),
                "bounds": r.get("bounds"), "model": r.get("model")} for r in m["refs"].values() if r["fk"] in rows]
-    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things)]
+    from tools.places import states as ST
+    sts = ST.load(ctx["place_dir"]) if ctx.get("place_dir") else []
+    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)]
 
 
 def rests(a: dict, b: dict) -> bool:
@@ -721,10 +725,11 @@ def door_frame(d: dict, f: dict) -> bool:
     return any(w in words for w in FRAME_WORDS) or not obb_contains(f, d["pos"], FRAME_RING)
 
 
-def never_together(a: dict, b: dict) -> bool:
-    """The pair are two states of one thing on one enable parent, one shown while the parent is enabled and the other
-    while it is not (a living Hist and its dead twin): the game never shows them together, so they may stand in each
-    other."""
+def never_together(a: dict, b: dict, states: list[dict] | None = None) -> bool:
+    """The pair are two states of one thing the game never shows together, so they may stand in each other: on one
+    enable parent, one shown while it is enabled and the other while it is not (a living Hist and its dead twin), or
+    on the place's quest-state parents with no state of the place (`states`, its states.jsonl) showing both (the sick
+    Hist's fouled pool and the healed one's amber pool)."""
     def parent(r):   # a place row's {ref, flags}, or a build row's enable_parent key with enable_parent_flags beside it
         ep = r.get("enable_parent")
         if isinstance(ep, dict):
@@ -732,15 +737,20 @@ def never_together(a: dict, b: dict) -> bool:
         return ep, str(r.get("enable_parent_flags") or "")
     (ra, fa), (rb, fb) = parent(a), parent(b)
     opp = "SetEnableStateToOppositeOfParent"
-    return bool(ra) and ra == rb and ((opp in fa) != (opp in fb))
+    if bool(ra) and ra == rb and ((opp in fa) != (opp in fb)):
+        return True
+    if not (states and ra and rb and isinstance(a.get("enable_parent"), dict) and isinstance(b.get("enable_parent"), dict)):
+        return False
+    from tools.places import states as ST
+    return not any(ST.enabled(a, s) and ST.enabled(b, s) for s in states)
 
 
-def _source_had(a: dict, b: dict) -> bool:
-    """The pair may stand in each other: one rests on the other (`rests`), or the source had them in this relative
-    pose: both copied, and either inside one copied interior (it keeps its frame) or in one exterior cluster (the fit
-    moves a cluster as one rigid piece)."""
+def _source_had(a: dict, b: dict, states: list[dict] | None = None) -> bool:
+    """The pair may stand in each other: one rests on the other (`rests`), they are never shown together
+    (`never_together`), or the source had them in this relative pose: both copied, and either inside one copied
+    interior (it keeps its frame) or in one exterior cluster (the fit moves a cluster as one rigid piece)."""
     if rests(a, b) or sap_of(a, b) or sap_of(b, a) or door_frame(a, b) or door_frame(b, a) or in_pool(a, b) \
-            or never_together(a, b):
+            or never_together(a, b, states):
         return True
     if not (a.get("src") and b.get("src") and a["space"] == b["space"]):
         return False

@@ -727,3 +727,21 @@ def test_two_states_of_one_thing_on_one_enable_parent_may_stand_in_each_other():
     assert not CK.never_together({"id": "a"}, {"id": "b"})
     built = {"id": "f1", "enable_parent": "000801:P.esp", "enable_parent_flags": opp}     # a build row's shape
     assert CK.never_together(built, {"id": "f2", "enable_parent": "000801:P.esp"})
+
+
+def test_two_quest_states_no_state_shows_together_may_stand_in_each_other():
+    """The sick Hist's fouled pool and the healed one's amber pool, each on its own state marker: no state of the
+    place enables both markers, so the pair never shows together; a third thing shown in the sick state does."""
+    from tools.places import check as CK
+    sts = [{"id": "sick", "default": True, "parents": {"p.SICK": True, "p.HEALED": False}},
+           {"id": "healed", "parents": {"p.SICK": False, "p.HEALED": True}},
+           {"id": "dead", "parents": {"p.SICK": False, "p.HEALED": False}}]
+    foul = {"id": "p.FOUL", "enable_parent": {"ref": "p.SICK", "flags": "0"}}
+    amber = {"id": "p.AMBER", "enable_parent": {"ref": "p.HEALED", "flags": "0"}}
+    assert CK.never_together(foul, amber, sts) and not CK.never_together(foul, amber)
+    assert not CK.never_together(foul, {"id": "p.leaf", "enable_parent": {"ref": "p.SICK", "flags": "0"}}, sts)
+    assert not CK.never_together(foul, {"id": "p.rock"}, sts)
+    box = [-50, -50, 0, 50, 50, 20]
+    rows = [dict(r, kind="static", space="exterior", pos=[0.0, 0.0, 5.0], rot=[0, 0, 0], scale=1.0, bounds=box)
+            for r in (foul, amber)]
+    assert CK.overlap_pairs(rows, states=sts) == [] and CK.overlap_pairs(rows)
