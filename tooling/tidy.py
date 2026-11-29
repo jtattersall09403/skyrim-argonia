@@ -595,6 +595,55 @@ def big_pip_cache(cache: Path = None, mb: float = None) -> list[tuple[Path, str]
     return []
 
 
+# the navmesh tool's input rasters (tools/navmesh/inputs.py): written whole at the start of every build and read
+# only by that build's own check, so a build's leftover rasters are rubbish once it has ended (300 MB each)
+NAV_RASTERS = ("out/places/draft_check/*/navmesh/in", "out/places/navmesh/*/in", "out/places/plan/navmesh/*/in",
+               "out/newworld/navmesh-samples/*/in", "out/newworld/navmesh-sample/*/in")
+ZCACHE_GB = float(os.environ.get("TIDY_ZCACHE_GB", "1.5"))  # the studio's compressed copies kept, newest first
+
+
+def navmesh_rasters(trees: list[Path], now: float, days: float = JOB_DAYS) -> list[tuple[Path, str]]:
+    """Height, water and flag rasters a place or sample navmesh build left, untouched for `days` (so no build that
+    runs now is reading them). The world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
+    out = []
+    for t in trees:
+        for pat in NAV_RASTERS:
+            for d in t.glob(pat):
+                out += [(f, "a navmesh build's input rasters (written whole by every build)") for f in sorted(d.iterdir())
+                        if f.is_file() and f.suffix in (".f32", ".u8") and now - f.stat().st_mtime > days * 86400]
+    return out
+
+
+def _lanes(main: Path) -> list[dict]:
+    try:
+        return worktrees(main)
+    except (RuntimeError, OSError):
+        return []
+
+
+def unused_pack_files() -> list[tuple[Path, str]]:
+    """Loose textures of the pushed mod packs that nothing names (tooling/pack_cut.py; its scan is cached by what
+    is staged, so it costs minutes only after a stage)."""
+    try:
+        import pack_cut
+        return [(f, "a mod-pack texture nothing names (pack_cut.py)") for f in pack_cut.plan(HOME / ".argonia/stack")]
+    except Exception:
+        return []
+
+
+def capped_cache(cache: Path, gb: float) -> list[tuple[Path, str]]:
+    """A pure cache (made again on demand) cut to its newest `gb`: the oldest made go first."""
+    if not cache.is_dir() or cache.is_symlink():
+        return []
+    fs = sorted((f for f in cache.iterdir() if f.is_file()), key=lambda f: -f.stat().st_mtime)
+    kept, out = 0, []
+    for f in fs:
+        kept += f.stat().st_size
+        if kept > gb * 2**30:
+            out.append((f, f"over {gb:g} GB of {cache.name} (made again on demand)"))
+    return out
+
+
 def tidy_disk(main: Path, dry: bool, log) -> int:
     now, freed = time.time(), 0
     verb = "would delete" if dry else "deleted"
@@ -622,7 +671,10 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         if not dry:
             _rm(p)
     for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("VS Code servers", old_vscode_servers()),
-                        ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache())):
+                        ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache()),
+                        ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),
+                        ("studio compressed copies", capped_cache(HOME / ".argonia/cache/studio-z", ZCACHE_GB)),
+                        ("unused mod-pack files", unused_pack_files())):
         if not items:
             continue
         n = sum(_size(p) for p, _ in items)

@@ -48,6 +48,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   machine stays spot. Every job resumes from where it got to after an interruption (decision 0037).
 - Agents may always start and stop the game machines; a stop is never a reason to wait (2026-10-30).
 - The game machine runs Windows (the licence cost is approved); the build VM stays Linux.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
+  something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
+  build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
+  grown: the cut and the tidy freed what was needed.
 - Tidy up: delete temporary files, captures and anything we will never need, on the VM and in the bucket; never
   archive rubbish "to be safe" (2026-11-02). Claude usage is reported as a percentage of the weekly allowance
   (about 1% per $19), never in dollars.
