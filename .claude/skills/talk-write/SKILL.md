@@ -35,8 +35,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    note of the place has one holder, the person whose work or standing it is (`talk_place` assigns them, spread
    over the people); the others point to the holder in a few words and never tell it.
 6. **Rumours are retold, never copied.** A quest anchored at the place that none of its people is cast in is carried
-   as a rumour by at most two people, each from where they stand, in their own words, gated to the stages in which
-   the quest can start.
+   as a rumour by at most two people, each from where they stand, in their own words. A rumour line is gated to the
+   stages in which the quest can start, so it is the quest's: the brief names the tellers and the writer's rumour
+   lines go to the quest record as its rumour topic (quest-write), never into the place's talk store.
 7. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all).
 
@@ -49,8 +50,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 3. **Briefs.** `python3 -m tools.argonia_world.talk_place briefs --place P --out out/talk/P` (one per person;
    `brief --person ID` for one). Each brief holds who the person is and their voice card, the place, the facts they
    hold and those they leave to a holder, where they stand, the directions they can give, the story here and their
-   part in it, the topics they answer (both greetings, `talk.self`, the place, their work, directions, a rumour where
-   they carry one), and **Already said near you**.
+   part in it, the topics they answer (both greetings, `talk.self`, the place, their work, directions; a rumour where
+   they carry one, for the quest record), and **Already said near you**.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, in parallel (at most 20 at once), each given its brief and an output path
    (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.

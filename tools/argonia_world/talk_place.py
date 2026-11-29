@@ -346,7 +346,7 @@ def brief(pl: Place, person: dict) -> str:
     L.append("")
     L += ["## Topics you answer", *[f"- {t}" for t in TOPICS]]
     if any(person["id"] in v for v in rum.values()):
-        L.append("- talk.rumours")
+        L.append("- talk.rumours (the quest's rumour topic: these lines go to the quest record, not the talk store)")
     L.append("")
     L += ["## Already said near you (this place is one window)"]
     for o in pl.people:
