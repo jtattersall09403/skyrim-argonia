@@ -75,6 +75,17 @@ def test_every_tallied_shape_has_a_station_and_the_files_are_current():
             assert json.loads((FORMS / f"{f.sid}.json").read_text()) == f.form, f"{f.sid}: run stations write"
 
 
+def test_the_site_check_finds_a_margin_cell_and_a_near_place(tmp_path):
+    db = tmp_path
+    me = {"id": stations.PLACE, "world_x": stations.CX, "world_y": stations.CY, "cell_x": 1, "cell_y": -57}
+    near = {"id": "outpost", "world_x": stations.CX + 5000, "world_y": stations.CY, "cell_x": 1, "cell_y": -57}
+    (db / "place.jsonl").write_text(json.dumps(me) + "\n" + json.dumps(near) + "\n")
+    (db / "cell.jsonl").write_text('{"x":1,"y":-57,"margin":1}\n')
+    bad = stations.site_faults(db)
+    assert any("margin band" in b for b in bad) and any("5000 units from outpost" in b for b in bad)
+    assert stations.site_faults() == []
+
+
 def test_each_station_shape_is_one_it_covers():
     """A station's built form uses only shapes some station covers (nothing in it is unaccounted for)."""
     cov = stations.coverage()

@@ -4,11 +4,11 @@ when stage ARG_PG_PG01 >= 10
 expect stage ARG_PG_PG01 = 10
 expect objective ARG_PG_PG01 10 shown
 expect alias ARG_PG_PG01 person.pg01.keeper filled
-expect items player 03199A:Skyrim.esm >= 1
+expect items player 00000A:Skyrim.esm >= 1
 expect enabled alias:ARG_PG_PG01:marker.pg01.post yes
 step 2 ask Keeper 1 to test what you hold
 when stage ARG_PG_PG01 >= 20
 expect done ARG_PG_PG01 20
 expect objective ARG_PG_PG01 10 completed
-expect items player 03199A:Skyrim.esm = 0
+expect items player 00000A:Skyrim.esm = 0
 expect quest ARG_PG_PG01 completed

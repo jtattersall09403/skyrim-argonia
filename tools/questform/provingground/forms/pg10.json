@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "034D22:Skyrim.esm": "Garlic"
+ },
  "quest": {
   "id": "quest.pg.pg10",
   "editor_id": "ARG_PG_PG10",
@@ -17,7 +19,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -43,24 +45,24 @@
     {
      "do": "set_stage",
      "stage": 30,
-     "if_held": "03199A:Skyrim.esm"
+     "if_held": "034D22:Skyrim.esm"
     }
    ],
-   "journal": "I read the note. A stone is in the box beside it."
+   "journal": "I read the note. Garlic is in the box beside it."
   },
   {
    "number": 30,
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I took the stone. It goes on the shrine."
+   "journal": "I took the garlic. It goes on the shrine."
   },
   {
    "number": 40,
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I set the stone on the shrine. Hall Keeper 7 will want to know."
+   "journal": "I laid the garlic on the shrine. Hall Keeper 7 will want to know."
   },
   {
    "number": 50,
@@ -91,7 +93,7 @@
   },
   {
    "number": 20,
-   "text": "Take the stone from the box.",
+   "text": "Take the garlic from the box.",
    "shown_at": [
     20
    ],
@@ -99,7 +101,7 @@
     30
    ],
    "targets": [
-    "thing.pg10.stone"
+    "thing.pg10.garlic"
    ]
   },
   {
@@ -163,8 +165,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10440.0,
-    "y": -460800.0,
+    "x": 7400.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -187,8 +189,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10890.0,
-    "y": -460800.0,
+    "x": 7850.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -212,25 +214,25 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 11040.0,
-    "y": -460800.0,
+    "x": 8000.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
    "contents": []
   },
   {
-   "id": "thing.pg10.stone",
+   "id": "thing.pg10.garlic",
    "kind": "thing",
    "enabled": true,
    "placement": {
     "base": {
      "kind": "item",
-     "id": "03199A:Skyrim.esm"
+     "id": "034D22:Skyrim.esm"
     },
     "container": "thing.pg10.box"
    },
-   "name": "Proving Stone"
+   "name": "Garlic"
   },
   {
    "id": "thing.pg10.shrine",
@@ -249,8 +251,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 11190.0,
-    "y": -460800.0,
+    "x": 8150.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    }
@@ -279,7 +281,7 @@
    "id": "pg10.tell",
    "speaker": "person.pg10.keeper",
    "kind": "topic",
-   "prompt": "The stone is on the shrine.",
+   "prompt": "The garlic is on the shrine.",
    "text": "Then my lookout can go home. Station 7 is done.",
    "written": true,
    "conditions": [],
@@ -303,9 +305,9 @@
    "sets": 20
   },
   {
-   "id": "take.thing.pg10.stone.20-30",
+   "id": "take.thing.pg10.garlic.20-30",
    "kind": "take",
-   "ref": "thing.pg10.stone",
+   "ref": "thing.pg10.garlic",
    "prerequisite": 20,
    "sets": 30
   },

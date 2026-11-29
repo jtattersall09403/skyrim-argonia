@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "034D22:Skyrim.esm": "Garlic"
+ },
  "quest": {
   "id": "quest.pg.pg05",
   "editor_id": "ARG_PG_PG05",
@@ -17,7 +19,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -165,7 +167,7 @@
     },
     "container": "thing.pg05.chest"
    },
-   "name": "Proving Garlic"
+   "name": "Garlic"
   },
   {
    "id": "thing.pg05.book",

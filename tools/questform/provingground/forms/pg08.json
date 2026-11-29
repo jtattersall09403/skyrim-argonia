@@ -1,7 +1,8 @@
 {
  "version": 1,
  "names": {
-  "02B96B:Skyrim.esm": "Proving Flame"
+  "02B96B:Skyrim.esm": "Proving Flame",
+  "00000A:Skyrim.esm": "Lockpick"
  },
  "quest": {
   "id": "quest.pg.pg08",
@@ -19,7 +20,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -164,8 +165,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10240.0,
-    "y": -459000.0,
+    "x": 7200.0,
+    "y": -467900.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -188,8 +189,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10540.0,
-    "y": -459000.0,
+    "x": 7500.0,
+    "y": -467900.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -206,7 +207,7 @@
     },
     "carried_by": "person.pg08.bandit"
    },
-   "name": "Bandit's Pick"
+   "name": "Lockpick"
   }
  ],
  "lines": [

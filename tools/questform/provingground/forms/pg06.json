@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
  "quest": {
   "id": "quest.pg.pg06",
   "editor_id": "ARG_PG_PG06",
@@ -17,7 +19,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -39,7 +41,7 @@
     {
      "do": "set_stage",
      "stage": 30,
-     "if_held": "03AD64:Skyrim.esm"
+     "if_held": "034CDF:Skyrim.esm"
     }
    ],
    "journal": "I went into the hall."
@@ -49,7 +51,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "I took the cup in the hall. I should go back out."
+   "journal": "I took the salt pile in the hall. I should go back out."
   },
   {
    "number": 40,
@@ -75,7 +77,7 @@
   },
   {
    "number": 20,
-   "text": "Take the cup by the door.",
+   "text": "Take the salt pile by the door.",
    "shown_at": [
     20
    ],
@@ -83,7 +85,7 @@
     30
    ],
    "targets": [
-    "thing.pg06.cup"
+    "thing.pg06.salt"
    ]
   },
   {
@@ -118,8 +120,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9840.0,
-    "y": -460800.0,
+    "x": 6800.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -138,8 +140,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10040.0,
-    "y": -460800.0,
+    "x": 7000.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    }
@@ -153,20 +155,20 @@
    }
   },
   {
-   "id": "thing.pg06.cup",
+   "id": "thing.pg06.salt",
    "kind": "thing",
    "enabled": true,
    "placement": {
     "base": {
      "kind": "item",
-     "id": "03AD64:Skyrim.esm"
+     "id": "034CDF:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
      "rule": "surface"
     }
    },
-   "name": "Proving Cup"
+   "name": "Salt Pile"
   }
  ],
  "lines": [
@@ -198,9 +200,9 @@
    "sets": 20
   },
   {
-   "id": "take.thing.pg06.cup.20-30",
+   "id": "take.thing.pg06.salt.20-30",
    "kind": "take",
-   "ref": "thing.pg06.cup",
+   "ref": "thing.pg06.salt",
    "prerequisite": 20,
    "sets": 30
   },

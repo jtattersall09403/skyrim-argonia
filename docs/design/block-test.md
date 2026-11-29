@@ -51,8 +51,8 @@ is rewritten instead (quest-write).
 ## The proving ground
 
 The proving ground is the place `proving-ground` in the Valley of Storms. It is a clearing with one reed hall (Keeba Hollow's
-Teiba's Hut, carried by the place skills) on dry ground about 720 m north of Stormhold and 500 m from the nearest place
-(game cell 2, -113, a research record of ours: `newworld/sources/research/places/added.json`). You reach it by the Argonia Travel power's root button **Proving ground**. A path runs past
+Teiba's Hut, carried by the place skills) on flat dry ground about 585 m from Stormhold and 369 m from the nearest place
+(game cell 1, -115, outside the margin band where the world builds no navmesh, which `stations check` holds; a research record of ours: `newworld/sources/research/places/added.json`). You reach it by the Argonia Travel power's root button **Proving ground**. A path runs past
 posts 1 to 10 outside, posts 11 to 13 stand inside the hall, and the young Hist with its dead twin stands at post 9.
 Each station's keeper stands at the station's post.
 

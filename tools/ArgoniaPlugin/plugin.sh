@@ -85,6 +85,7 @@ case "${1:-}" in
     "$py" -m tools.questform.provingground.stations ready "$tmp/forms"   # the hall's wait on the place's draft
     tool seed-forms out/ArgoniaProvingGround.esp "$pg/formids.json" "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
     tool questform-read out/ArgoniaProvingGround.esp "$tmp/read" "${lo[@]}"
+    rm -rf out/pg-read; cp -r "$tmp/read" out/pg-read   # the read-back forms, kept for a look
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done
     [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json
