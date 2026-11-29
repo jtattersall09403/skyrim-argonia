@@ -1,0 +1,330 @@
+{
+ "save_id": "agent-20261129T185324",
+ "place_id": "scratch-kit",
+ "name": "scratch ruin dressed",
+ "at": "2026-11-29T18:53:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK016PLACE",
+    "base": "King of the Murkmire.esp:035ED7",
+    "kind": "static",
+    "pos": [
+     160.0,
+     3060.0,
+     97.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mossy fallen stone against the passage's north wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK017PLACE",
+    "base": "King of the Murkmire.esp:01A877",
+    "kind": "static",
+    "pos": [
+     420.0,
+     2930.0,
+     97.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a broken floor tile by the passage's south wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK018PLACE",
+    "base": "King of the Murkmire.esp:01A873",
+    "kind": "building",
+    "pos": [
+     760.0,
+     3120.0,
+     109.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pile of fallen tiles where the passage widens",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK019PLACE",
+    "base": "King of the Murkmire.esp:73521B",
+    "kind": "container",
+    "pos": [
+     820.0,
+     2860.0,
+     109.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cracked grave jar dragged out and left by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK020PLACE",
+    "base": "King of the Murkmire.esp:035EB9",
+    "kind": "static",
+    "pos": [
+     1520.0,
+     2810.0,
+     109.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mossy rubble in the crossing's south-east corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK021PLACE",
+    "base": "King of the Murkmire.esp:01A86D",
+    "kind": "building",
+    "pos": [
+     1130.0,
+     3170.0,
+     109.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "silt washed in, heaped in the crossing's north-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK022PLACE",
+    "base": "King of the Murkmire.esp:01A874",
+    "kind": "building",
+    "pos": [
+     1960.0,
+     3150.0,
+     109.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tiles fallen from the vault before the shrine stair",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK023PLACE",
+    "base": "King of the Murkmire.esp:035ED8",
+    "kind": "static",
+    "pos": [
+     1430.0,
+     3320.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moss-grown stone fallen on the burial stair's landing side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK024PLACE",
+    "base": "King of the Murkmire.esp:01A872",
+    "kind": "building",
+    "pos": [
+     1180.0,
+     4380.0,
+     -211.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tiles fallen in the burial room's corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T18:53:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ScratchKitNew",
+   "call": "fault",
+   "ref": {
+    "id": "scratch-kit.LOOK025PLACE",
+    "base": "King of the Murkmire.esp:035ED9",
+    "kind": "static",
+    "pos": [
+     2900.0,
+     3170.0,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mossy stone fallen against the shrine's north wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T18:53:24Z"
+  }
+ ]
+}
