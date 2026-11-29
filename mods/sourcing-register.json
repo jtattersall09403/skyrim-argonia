@@ -297,6 +297,24 @@
   "notes": "permission: Open licence lets a project depend on the player's own download with no permission; any copying or forking must follow the licence terms. Its animation clips carry separate third-party notices we have not read. AI clause: none: open licence GPL-3.0-only governs"
  },
  {
+  "name": "Underwater Combat (MCO I BFCO) (Nexus 137744)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/137744?tab=files&file_id=581403",
+  "version": "0.3, MCO file, ENG option (archive sha256 a516369ae2cc..., mods/dependencies.json row underwater-combat)",
+  "licence": "none stated",
+  "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it); owner #108: fighting and casting in water",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "permission: no terms stated; a player-downloaded dependency needs no grant, but forking, copying or bundling its files needs the author's (fygfh) permission. AI clause: not stated"
+ },
+ {
+  "name": "SinkOrSwim_Skyrim_1.7.104.0 (Nexus 192032)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/192032?tab=files&file_id=806266",
+  "version": "1 (archive sha256 5914e6fee5c1..., mods/dependencies.json row sinkorswim-1.7.104)",
+  "licence": "MIT for Sink Or Swim, CommonLibSSE-NG's licences (licenses/ in the archive)",
+  "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it); owner #108: Underwater Combat's Sink Or Swim DLL on 1.7.104",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "permission: open licence lets a project depend on the player's own download; copying follows the licence. Credits the original Sink Or Swim by 0x4Ch0x4Fh0x4Bh0x49h (LokiWasTaken). AI clause: none: open licence governs"
+ },
+ {
   "name": "Magic Expanded - Morrowind Oblivion Shout and New Spells (Nexus 133435)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/133435?tab=files&file_id=788301",
   "version": "5.1 (archive sha256 fd504f807c98..., mods/dependencies.json row magic-expanded)",

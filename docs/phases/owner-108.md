@@ -44,8 +44,8 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F1 | A layered soundscape per region by ecology, climate and time of day, with alarm calls before danger and a loading screen fact | sound | todo |
 | F3 | Unique music for each city, made with Fal, in the music explorer, wired into the game | music | todo |
 | F4 | Town music, one track per region | music | todo |
-| F5 | FreeClimb set to W + Left Shift | stack | todo |
-| F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | todo |
+| F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
+| F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | todo |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 

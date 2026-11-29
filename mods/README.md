@@ -33,6 +33,19 @@ Library is v13 for 1.7.104, AMR and Payload Interpreter carry their 1.7.104 DLL 
 version-independent; the next row after each). PACE is dropped: its DLL needs 1.5.97. Community Shaders runs at its
 default features; its Exponential Height Fog add-on is not laid. Each DLL is checked for 1.7.104 from its file, not by running the game.
 
+## Combat in water
+
+Underwater Combat (Nexus 137744, row `underwater-combat`, its MCO file, English option) lets the player and NPCs
+attack and cast while swimming, with its own underwater clips chosen by Open Animation Replacer, and makes enemies
+follow the player into water and fight instead of waiting on the bank; werewolves, horses, bears and wolves are
+covered too. It needs Open Animation Replacer and True Directional Movement (both rows already) and, on 1.7.104, an
+AE build of Sink Or Swim's DLL: row `sinkorswim-1.7.104` (Nexus 192032) lays only that DLL, and the SE DLL inside
+Underwater Combat is dropped. Its plugin is `SinkOrSwim.esp` (ESP-FE), Sink Or Swim's own plugin edited for combat,
+so the rebuild's small `SinkOrSwim.esp` is not laid. Sink Or Swim also slows you by water depth and sinks you to walk
+the bottom in four pieces of heavy armour. Its attacks are written for MCO; we run the collection's SkySA attacks, and
+without MCO the player's own attack clips play in water. It ships no behaviour files, so Pandora is unchanged. It
+works on any water by the engine's swimming state, so the new world's water records need nothing.
+
 ## Shutting vanilla down
 
 The vanilla-shutdown list in `docs/decisions/0012` is the spec for the stack's "shut the vanilla systems down"

@@ -153,6 +153,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 ## The game
 
+- Decided by the lead, for the owner to confirm (2026-11-29, #108): climbing on the keyboard starts with W and Left
+  Shift (our jump key) at a wall, as the owner asked. Pushing off the wall is Left Shift as well, and running along a
+  wall while climbing is held with Option (Alt), our walk key, instead of Shift: FreeClimb refuses a Shift run key
+  beside a Left Shift push-off and would then fall back to its own hard chord. The pad is unchanged (Y to climb and
+  push off, B to let go, LB to run along a wall).
+- Decided by the lead, for the owner to confirm (2026-11-29, #108): Underwater Combat (Nexus 137744) goes in as its
+  MCO file with English text; we do not run MCO, so in water the player keeps our own attack moves while its swimming
+  attack, spell and creature clips are used. It brings Sink Or Swim, which also slows you in deep water and lets you
+  walk the bottom in a full set of heavy armour; its 1.7.104 rebuild (Nexus 192032) supplies the game-version file.
 - Set in Argonia (Black Marsh), 4E 201; no Nordic element reaches the player through what we add (0006);
   Skyrim's own voiced barks stay, filtered of lines naming Skyrim places, people or events (2026-10-31, #22).
 - Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the

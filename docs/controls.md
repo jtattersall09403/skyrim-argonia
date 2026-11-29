@@ -32,7 +32,7 @@ the GameSir X2 in Xbox layout (Skyrim reads it as an Xbox pad), laid out like Da
 | Lock on | tap F | click right stick | hold F switches first/third person |
 | Switch locked target | mouse flick / scroll wheel | flick right stick | |
 | Jump | Left Shift | Y | |
-| Climb | W + Left Shift at a wall | Y at a wall | FreeClimb; drop off with Left Shift / Y again |
+| Climb | W + Left Shift at a wall | Y at a wall | FreeClimb (`SKSE/Plugins/FreeClimb.ini`, set by its row in `mods/dependencies.json`); hop off with Left Shift / Y, let go with B on the pad; hold Option (Alt) / LB to run along a wall |
 | Draw / sheathe | R | X | |
 | Activate / talk / take | E | A | |
 | Sneak | Ctrl | click left stick | |
