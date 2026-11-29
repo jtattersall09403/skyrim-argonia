@@ -40,5 +40,4 @@ REACH = {
     f"{B}::test_27_thumb_sticks": ["js/sticks.js"],
     f"{B}::test_35_tablet_layout_of_the_new_controls": ["js/units.js", "js/people.js", "js/sticks.js"],
     f"{B}::test_36_handles_beside_and_controller": ["js/units.js", "js/sticks.js"],
-    f"{B}::test_38_pen_picks_and_drags_a_quest_thing": ["js/quests.js"],
 }

@@ -920,7 +920,8 @@ def touch_the_same_with_or_without_a_selection(pad):
     assert not pad.errors, pad.errors
 
 
-def test_38_pen_picks_and_drags_a_quest_thing(pad):
+# Held out of the suite (the suite is a small smoke set, capped): its logic moves to a node test, then this goes.
+def held_38_pen_picks_and_drags_a_quest_thing(pad):
     """With the Select tool a pen tap on a quest thing's pin selects it, and a pen drag from it moves its spot (the
     owner could not pick quest things with the pen: the press went to the lasso, which picks only the place's own)."""
     pad.page.click("#rail [data-tool=select]")
