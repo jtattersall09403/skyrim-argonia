@@ -337,7 +337,9 @@ def place_maps() -> dict:
     web = f.REPO / "tools" / "places" / "studio" / "web"
     shutil.copy(web / "js" / "placemap.js", OUT / "js" / "placemap.js")
     shutil.copy(web / "css" / "placemap.css", OUT / "css" / "placemap.css")
-    for pid in placemap.drafted():
+    # the drafted places as committed (a place with its draft ledger), never what out/ happens to hold a bundle for
+    places = f.REPO / "newworld" / "places"
+    for pid in sorted(p.name for p in places.iterdir() if (p / "place.json").exists() and (p / "ledger.jsonl").exists()):
         if "@" in pid:
             continue
         draft_bundle.build(pid)   # the draft bundle of the place as committed (keyed on its committed tree)
