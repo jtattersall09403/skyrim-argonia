@@ -60,12 +60,20 @@ one row per state, exactly one `default` (the game's start):
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of
    the Murkmire's villages carry one), else a marker added as the parent. Each ref of the state carries
    `enable_parent` `{ref, flags}`: `"0"` shows with the parent, `SetEnableStateToOppositeOfParent` shows without it.
-3. **A dead Hist (an ending):** the tree's dead twin (King of the Murkmire's `*Dead` Hist beside each living one) on
-   the opposite flag; the living tree, its sap pool, its clutch of eggs and its lanterns on the living flag, so the
-   eggs go with the tree and the pool goes cold; the village's people the ending switches off in `hide`.
-4. **A sick Hist:** what the sources hold for it: King of the Murkmire's dead roots set round the living tree, its
-   bark darkened (main-plot's sick Hist); the living sap pool kept or swapped for a dull one; the healed state, if a
-   quest heals it, is the same parent the other way.
+   A Hist's states are the Eldergleam's and the Gildergreen's: one model, a second static whose alternate textures
+   swap its look, each on its own parent (tools/places/own_bases.py; the looks are made on the machine from the
+   Hist's own textures by tools/places/hist_states.py). A place with a sick Hist has three parents: sick (enabled
+   at the start), healed and dead (disabled); each state lists all three in `parents`.
+3. **A dead Hist (an ending):** the tree's dead twin (King of the Murkmire's `*Dead` Hist beside each living one: the
+   build swaps it for ours, crown cut away, bark bleached bone grey) on the dead parent; the living tree, its sap
+   pool, its clutch of eggs and its lanterns off with it, so the eggs go with the tree and the pool goes cold; the
+   village's people the ending switches off in `hide`.
+4. **A sick Hist:** the sick twin (`ArgoniaHistTree01Sick` or `ArgoniaHistTree04Sick`: bark greyed and blotched with
+   black weeping lesions, crown yellowed, browned and half bare) at the living tree's pose on the sick parent, and
+   the fouled pool (`ArgoniaHistSapPoolFoul`) at the amber pool's spot on the same parent; the living tree and its
+   amber pool on the healed parent. King of the Murkmire's dead roots and dead glands round it add to it. The sick
+   look must read from across the place: capture it far, middle and close (`look ... --state`) beside the healed
+   state, and judge whether a stranger would say the tree is sick.
 5. `key` names the refs that make the state recognisable; the promises check fails a state sentence with no state
    row and a state with no key shown in it.
 6. Check each state as the player sees it: `python -m tools.places states <place_id>` lists them and what each hides;

@@ -85,8 +85,10 @@ def test_our_plugin_clears_a_dead_hists_crown_and_the_studio_draws_it_so(monkeyp
     assert own_bases.alt_tex("Other.esp:000001", gone) == gone
     refs = [{"id": "r", "base": DEAD}]
     rows = own_bases.plan_own(refs, lambda name: f"Argonia.esp:{abs(hash(name)) % 0xFFFFFF:06X}", "jal-veesa")
-    assert [r["kind"] for r in rows] == ["txst", "static"] and rows[1]["copy"] == DEAD and rows[1]["clear"] == rows[0]["fk"]
-    assert refs[0]["base"] == rows[1]["fk"]
+    st = rows[-1]   # the clear set, the dead bark and vine sets, then the static that names them
+    assert [r["kind"] for r in rows] == ["txst", "txst", "txst", "static"] and st["copy"] == DEAD and st["clear"] == rows[0]["fk"]
+    assert {t for _, _, t in st["swaps"]} == {rows[1]["fk"], rows[2]["fk"]}
+    assert refs[0]["base"] == st["fk"]
     if CAT.exists() and assets.resolver().read(assets.norm(HIST, "meshes")):
         monkeypatch.setattr(draft_bundle, "catalogue", lambda path=None: {DEAD: {"model": HIST, "alt_tex": gone}})
         cut = assets.mesh_info(HIST, 1, None, DEAD)

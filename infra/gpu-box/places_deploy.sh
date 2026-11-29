@@ -55,6 +55,8 @@ export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMET
 bin=out/tools/ArgoniaPlugin
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
 dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
+hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 run="$here/run.sh"
@@ -64,6 +66,11 @@ run="$here/run.sh"
 "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' >/dev/null
 [ -f "$seq" ] && "$run" put "$seq" C:/argonia/ours/newworld/SEQ/ >/dev/null
 "$run" put "${pex[@]}" C:/argonia/ours/scripts/ >/dev/null
+# the Hist's sick and dead textures (tools/places/hist_states.py: made here from the player's own Hist textures,
+# decision 0014), laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-hist-states
+"$hs_py" -m tools.places.hist_states build
+"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-hist-states -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-hist-states | Out-Null' >/dev/null
+"$run" put "$hs_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-hist-states/ >/dev/null
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\stack.ps1 -World NewWorld on; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
 echo "PLACES DEPLOY OK"

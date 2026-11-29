@@ -1176,3 +1176,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   stay as WAV files, about 29 times larger than the game's own compressed format, because no Linux tool can write
   that format. Code taken from other projects under the GPL licence stays in our build tools and never goes into the
   game plugin or our SKSE plugin.
+- **2026-11-29, the sick Hist's look (decided by the lead, for the owner to confirm, #108).** The sick and dead Hists
+  now have looks of their own, made from the Hist's own textures (from Skyfall's Sleeping Hist Tree Overhaul, as King
+  of the Murkmire carries them) by our tool on the machine, never shipped: the sick Hist's bark is greyed and blotched
+  with black weeping lesions ringed in yellow, its leaves yellowed, browned and half fallen, and its sap pool fouled
+  black; the dead Hist's bark is bleached bone grey with its crown gone. This is how Skyrim shows the Eldergleam and
+  the Gildergreen dead and alive (a second copy of the tree swapped in by the quest). Because the Sleeping Hist Tree
+  page states no terms, the textures are made on the player's machine from their own download, as LOD is, and never
+  published. The young Hist at the Teel-Fen outpost (outpost-m6-m66) is sick at the start too and gains a healed state
+  for the Use ending, as Jal-Veesa's has.

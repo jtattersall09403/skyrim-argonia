@@ -833,7 +833,7 @@
   "version": "1.4 (mods/dependencies.json row sleeping-hist-tree)",
   "licence": "none stated",
   "used_by": "the NewWorld profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): records and meshes the new world (ArgoniaNewWorld.esm, phase nw-02) places",
-  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "linked_or_forked_by": "derived on the player's machine, never shipped (decision 0014): tools/places/hist_states.py makes the sick and dead Hist textures (textures/argonia/hist/*.dds) from this mod's crackedbark, cluste_col and vinesb_col as the player has them, and our place plugin's texture sets point at them; only the tool and its parameters are committed. The page states no terms, so publishing those derived textures (rather than making them on the player's machine) would need the authors' permission; making them locally from the player's own copy is the same footing as LOD made by DynDOLOD (decided by the lead, for the owner to confirm, #108, 2026-11-29)",
   "notes": "author Skyfall515 - ToosTruus - Clofas. No terms stated on the page; the player's own download is fine as a dependency, but placing its meshes/textures in our generated plugin is using its contents in our mod and needs the author's permission."
  },
  {

@@ -59,7 +59,15 @@ def catalogue(path: Path | None = None) -> dict:
     m = p.stat().st_mtime_ns if p.exists() else None
     if _catalogue.get("at") != (str(p), m):
         _catalogue.clear()
-        _catalogue.update(at=(str(p), m), rows={r["key"]: r for r in jsonl(p)})
+        rows = {r["key"]: r for r in jsonl(p)}
+        if rows:   # our own bases as the code has them now, so a base of ours added since the catalogue was built is known
+            from tools.places.assets.catalogue import descriptor, kind
+            from tools.places.own_bases import own_rows
+            for b in own_rows():
+                if b["key"] not in rows or b.get("alt_tex") != rows[b["key"]].get("alt_tex"):
+                    b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
+                    rows[b["key"]] = b
+        _catalogue.update(at=(str(p), m), rows=rows)
     return _catalogue["rows"]
 
 

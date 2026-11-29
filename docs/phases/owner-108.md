@@ -23,7 +23,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | C3 | Place maps in the studio (interactive, made and updated automatically with drafting) and a minimap in the editor | studio-maps | todo |
 | C4 | Agents vary the interior design, layout and furnishing of shared interiors as part of drafting (with Project Tamriel's interior guide) | place-skills | todo |
 | C5 | The unit rule over-selects in Helstrom | studio-fixes | todo |
-| C6 | The sick Hist's recolouring made plainly visible (new art allowed for this) | sick-hist | todo |
+| C6 | The sick Hist's recolouring made plainly visible (new art allowed for this) | sick-hist | done (sick and dead Hist looks made from its own textures, sick/healed/dead states at Jal-Veesa and outpost-m6-m66) |
 | C7 | Studio workflow: notes, skill updates and agent actions as the owner goes, not only after finalise | studio-fixes | todo |
 | C8 | Teel-Fen Weir's gear marked as not allowed reconciled | weir-gear | done (the levy's worn issue allowed above a poor ceiling in the studio and stock check; Heem-Jasa's tunic restocked to plain cloth; the other five places had none) |
 | C9 | Skills: the first step after carrying a source place is like-for-like swaps by hand from the piece index with visual inspection | place-skills | todo |

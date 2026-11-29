@@ -1,7 +1,7 @@
 // Our own bases (tools/places/own_bases.py says what and why): per place, a furniture and weathered statics with materials of ours, a water type of ours (a copy of a vanilla
 // water as the load order's winner has it, with the plan's values set) and a placed water of ours (an activator with a
-// vanilla model and bounds, carrying that water type), and a clear texture set with the copies of the mod statics whose
-// alternate textures point at no texture set, those rows pointed at the clear set. The plan's refs already name these records.
+// vanilla model and bounds, carrying that water type), and the Hist's state statics: copies of the mod's statics whose
+// alternate textures (MODS) point at our texture sets (the clear set for a cut-away crown, the derived sick and dead looks). The plan's refs already name these records.
 using System.Drawing;
 using System.Text.Json;
 using Mutagen.Bethesda;
@@ -22,13 +22,16 @@ static class Own
         {
             var fk = C.Fk(r.GetProperty("fk").GetString()!);
             var kind = r.GetProperty("kind").GetString();
-            if (kind == "txst")   // a texture set naming one diffuse (our clear set: an existing texture, no art of ours)
+            if (kind == "txst")   // a texture set: a diffuse and, when given, a normal map (the Hist's states: our derived looks over the source's normals)
             {
-                ctx.Mod.TextureSets.Add(new TextureSet(fk, C.Rel)
+                static string Rel(string p) => p.Replace('/', '\\').Replace("textures\\", "");
+                var ts = new TextureSet(fk, C.Rel)
                 {
                     EditorID = r.GetProperty("edid").GetString(),
-                    Diffuse = r.GetProperty("diffuse").GetString()!.Replace('/', '\\').Replace("textures\\", ""),
-                });
+                    Diffuse = Rel(r.GetProperty("diffuse").GetString()!),
+                };
+                if (r.TryGetProperty("normal", out var nm)) ts.NormalOrGloss = Rel(nm.GetString()!);
+                ctx.Mod.TextureSets.Add(ts);
                 continue;
             }
             if (kind == "static")   // a copy of a static whose alternate textures that resolve to nothing take `clear`
@@ -42,6 +45,18 @@ static class Own
                     foreach (var a in st.Model?.AlternateTextures ?? new())
                         if (a.NewTexture.IsNull || !Cache.TryResolve<ITextureSetGetter>(a.NewTexture.FormKey, out _))
                             a.NewTexture.SetTo(clear);
+                }
+                if (r.TryGetProperty("swaps", out var sw))   // [shape, 3D index, texture set]: the row for that shape set, or added
+                {
+                    st.Model ??= new Model();
+                    st.Model.AlternateTextures ??= new();
+                    foreach (var w in sw.EnumerateArray())
+                    {
+                        var (name, index, set) = (w[0].GetString()!, w[1].GetInt32(), C.Fk(w[2].GetString()!));
+                        var a = st.Model.AlternateTextures.FirstOrDefault(x => x.Name == name && x.Index == index);
+                        if (a == null) st.Model.AlternateTextures.Add(a = new AlternateTexture { Name = name, Index = index });
+                        a.NewTexture.SetTo(set);
+                    }
                 }
                 if (r.TryGetProperty("material", out var mt))   // a weathered twin: the directional material, at its angle
                 {

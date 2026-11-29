@@ -47,27 +47,87 @@ WATER = {
     },
 }
 
+# A sick Hist's fouled pool: the same water, its sap gone black and scummed a sickly yellow-green at the rim, fully
+# opaque (no amber glow through it) and nearly still.
+FOUL_POOL = f"{PLUGIN}:000A0E"
+FOUL_WATER = f"{PLUGIN}:000A0D"
+WATER[FOUL_WATER] = {
+    "edid": "ArgoniaHistSapFoulWater",
+    "copy": WATER[SAP_WATER]["copy"],
+    "set": {**WATER[SAP_WATER]["set"],
+            "ShallowColor": [88, 92, 30],        # yellow-green scum at the rim
+            "DeepColor": [10, 10, 6],            # black in the middle
+            "ReflectionColor": [60, 62, 40],
+            "Opacity": 100,
+            "FogAboveWaterDistanceFarPlane": 24.0, "FogUnderWaterDistanceFarPlane": 24.0,
+            "WaterReflectivity": 0.3, "WaterReflectionMagnitude": 0.15,
+            "NoiseLayerOneWindSpeed": 0.002, "NoiseLayerTwoWindSpeed": 0.004, "NoiseLayerThreeWindSpeed": 0.006},
+}
+
 ACTIVATORS = {
     SAP_POOL: {"edid": "ArgoniaHistSapPool", "model_from": "Skyrim.esm:0FD0DC", "water": SAP_WATER,
                "model": "water/waterpuddle01.nif", "bounds": [[-154, -152, -2], [148, 199, 0]]},
+    FOUL_POOL: {"edid": "ArgoniaHistSapPoolFoul", "model_from": "Skyrim.esm:0FD0DC", "water": FOUL_WATER,
+                "model": "water/waterpuddle01.nif", "bounds": [[-154, -152, -2], [148, 199, 0]]},
 }
 
 
-# King of the Murkmire's dead Hists: the living tree's model with the crown shapes' alternate textures (MODS) pointed
-# at Skyrim.esm:000028, the engine's hardcoded NullTextureSet (no textures; that it hides the shape in game is inferred
-# from the mods' use, not proven). Ours do not lean on it. Ours are copies of those statics with those rows pointed at our clear texture set: vanilla's sky alpha
-# (textures/sky/alpha.dds, Skyrim - Textures5.bsa, alpha 3 of 255 at most), under the crown shapes' own alpha test
-# (threshold 128), so the crown is cut away whole and the bare tree stands. Places keep the mod's bases; the build
-# swaps each ref of a replaced base to the place's copy, and the studio draws the replaced base as the copy.
+# The Hist's states (place-story, quest states), shown as Skyrim shows the Eldergleam and the Gildergreen dead and
+# alive: a second static of the same model, its shapes' alternate textures (MODS) pointed at other texture sets, swapped
+# in by an enable parent.
+# - Dead: King of the Murkmire's dead Hists are the living tree's model with the crown shapes' MODS pointed at
+#   Skyrim.esm:000028, the engine's hardcoded NullTextureSet (no textures; that it hides the shape in game is inferred
+#   from the mods' use, not proven). Ours do not lean on it: ours are copies of those statics with those rows pointed
+#   at our clear texture set, vanilla's sky alpha (textures/sky/alpha.dds, Skyrim - Textures5.bsa, alpha 3 of 255 at
+#   most), under the crown shapes' own alpha test (threshold 128), so the crown is cut away whole; and the bark and
+#   vines swapped to the dead looks (bleached bone-grey bark, the vines dried and mostly gone). Places keep the mod's
+#   dead bases; the build swaps each ref of a replaced base to the place's copy, and the studio draws it as the copy.
+# - Sick: copies of the living statics with the bark, crown and vines swapped to the sick looks (bark greyed with black
+#   weeping lesions ringed in yellow, the crown yellowed, browned and half bare). Places use our key directly.
+# The looks are textures of ours derived from the Hist's own (tools/places/hist_states.py, made on the machine,
+# decision 0014); each set keeps the source's normal map.
 CLEAR_TXST = f"{PLUGIN}:000A03"
+HIST_SRC = "textures/skyfall/sleeping tree overhaul/"
+SICK_BARK, SICK_LEAVES, SICK_VINES, DEAD_BARK, DEAD_VINES = (f"{PLUGIN}:000A{n}" for n in ("06", "07", "08", "09", "0A"))
 TEXTURE_SETS = {
     CLEAR_TXST: {"edid": "ArgoniaClearTextureSet", "diffuse": "textures/sky/alpha.dds"},
+    SICK_BARK: {"edid": "ArgoniaHistSickBark", "diffuse": "textures/argonia/hist/sick_bark.dds",
+                "normal": HIST_SRC + "crackedbark_n.dds"},
+    SICK_LEAVES: {"edid": "ArgoniaHistSickLeaves", "diffuse": "textures/argonia/hist/sick_leaves.dds",
+                  "normal": HIST_SRC + "cluste_col_n.dds"},
+    SICK_VINES: {"edid": "ArgoniaHistSickVines", "diffuse": "textures/argonia/hist/sick_vines.dds",
+                 "normal": HIST_SRC + "vinesb_col_n.dds"},
+    DEAD_BARK: {"edid": "ArgoniaHistDeadBark", "diffuse": "textures/argonia/hist/dead_bark.dds",
+                "normal": HIST_SRC + "crackedbark_n.dds"},
+    DEAD_VINES: {"edid": "ArgoniaHistDeadVines", "diffuse": "textures/argonia/hist/dead_vines.dds",
+                 "normal": HIST_SRC + "vinesb_col_n.dds"},
 }
+# the shapes of the two Hist models (name, 3D index: the shape's place among the NIF's geometry)
+TREE01_BARK = (("Scene Root:16", 0), ("cedartree1:0", 1), ("Scene Root:0", 5))
+TREE01_CROWN = (("cedartree1:2", 2), ("cedartree1:1", 3))
+TREE01_VINES = (("cedartree1:5", 4),)
+TREE04_BARK = (("2 0", 0),)
+TREE04_CROWN = (("Plane.001", 1),)
+
+
+def _swaps(*groups) -> list[list]:
+    return [[shape, index, txst] for shapes, txst in groups for shape, index in shapes]
+
+
+HIST_TREE01_SICK, HIST_TREE04_SICK = f"{PLUGIN}:000A0B", f"{PLUGIN}:000A0C"
 STATICS = {
-    f"{PLUGIN}:000A04": {"edid": "ArgoniaHistTree01Dead", "copy": "King of the Murkmire.esp:52D306", "clear": CLEAR_TXST},
-    f"{PLUGIN}:000A05": {"edid": "ArgoniaHistTree04Dead", "copy": "King of the Murkmire.esp:551538", "clear": CLEAR_TXST},
+    f"{PLUGIN}:000A04": {"edid": "ArgoniaHistTree01Dead", "copy": "King of the Murkmire.esp:52D306", "clear": CLEAR_TXST,
+                         "swaps": _swaps((TREE01_BARK, DEAD_BARK), (TREE01_VINES, DEAD_VINES))},
+    f"{PLUGIN}:000A05": {"edid": "ArgoniaHistTree04Dead", "copy": "King of the Murkmire.esp:551538", "clear": CLEAR_TXST,
+                         "swaps": _swaps((TREE04_BARK, DEAD_BARK))},
+    HIST_TREE01_SICK: {"edid": "ArgoniaHistTree01Sick", "copy": "King of the Murkmire.esp:035B34", "own": True,
+                       "model": "argonia/trees/hist trees/histtree01.nif", "bounds": [[-904, -902, -99], [844, 1003, 1612]],
+                       "swaps": _swaps((TREE01_BARK, SICK_BARK), (TREE01_CROWN, SICK_LEAVES), (TREE01_VINES, SICK_VINES))},
+    HIST_TREE04_SICK: {"edid": "ArgoniaHistTree04Sick", "copy": "King of the Murkmire.esp:0D72B8", "own": True,
+                       "model": "argonia/trees/hist trees/histtree02b.nif", "bounds": [[-254, -278, -24], [333, 296, 593]],
+                       "swaps": _swaps((TREE04_BARK, SICK_BARK), (TREE04_CROWN, SICK_LEAVES))},
 }
-REPLACES = {s["copy"]: k for k, s in STATICS.items()}
+REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 
 # The hammock bed (blocks.md, the hammock bed): the held hammocks (Black Marsh North.esp `01hammock`, Journey to Baan
@@ -180,14 +240,25 @@ PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
 
 
+def _swap_rows(st: dict) -> list[dict]:
+    """A static's own swaps as catalogue alt_tex rows."""
+    return [{"shape": sh, "index": ix, "txst": t, "edid": TEXTURE_SETS[t]["edid"],
+             "textures": {"diffuse": TEXTURE_SETS[t]["diffuse"], "normal": TEXTURE_SETS[t].get("normal")}}
+            for sh, ix, t in st.get("swaps") or []]
+
+
 def alt_tex(key: str, alt: list[dict] | None) -> list[dict] | None:
     """A base's alternate textures as the game will draw them with our plugin: a replaced base's rows that resolve to
-    no texture set take our clear set."""
-    if key not in REPLACES or not alt:
+    no texture set take our clear set, and its swaps take their sets."""
+    if key not in REPLACES:
         return alt
-    t = TEXTURE_SETS[STATICS[REPLACES[key]]["clear"]]
-    return [a if a.get("textures") else {**a, "txst": STATICS[REPLACES[key]]["clear"], "edid": t["edid"],
-                                         "textures": {"diffuse": t["diffuse"], "normal": None}} for a in alt]
+    st = STATICS[REPLACES[key]]
+    t = TEXTURE_SETS[st["clear"]]
+    rows = [a if a.get("textures") else {**a, "txst": st["clear"], "edid": t["edid"],
+                                         "textures": {"diffuse": t["diffuse"], "normal": None}} for a in alt or []]
+    swaps = _swap_rows(st)
+    have = {(x["shape"], x["index"]) for x in swaps}
+    return [a for a in rows if (a.get("shape"), a.get("index")) not in have] + swaps
 
 
 def is_own(key: str) -> bool:
@@ -211,6 +282,8 @@ def own_rows() -> list[dict]:
          "plugin": PLUGIN, "keywords": f["keywords"]} for k, f in FURNITURE.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
          "plugin": PLUGIN, "keywords": []} for k, t in TWINS.items()] + [
+        {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
+         "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t)} for k, t in STATICS.items() if t.get("own")] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t.get("name"),
          "plugin": PLUGIN, "keywords": []} for k, t in PACK_STATICS.items()]
 
@@ -226,12 +299,16 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     out, fk = [], {}
     for k in [u for u in used if u in STATICS]:
         s = STATICS[k]
-        if s["clear"] not in fk:
-            fk[s["clear"]] = ids(f"txst:own:{s['clear']}")
-            t = TEXTURE_SETS[s["clear"]]
-            out.append({"kind": "txst", "fk": fk[s["clear"]], "edid": f"{t['edid']}_{tag}", "diffuse": t["diffuse"]})
+        for tk in ([s["clear"]] if s.get("clear") else []) + [t for _, _, t in s.get("swaps") or []]:
+            if tk not in fk:
+                fk[tk] = ids(f"txst:own:{tk}")
+                t = TEXTURE_SETS[tk]
+                out.append({"kind": "txst", "fk": fk[tk], "edid": f"{t['edid']}_{tag}", "diffuse": t["diffuse"]}
+                           | ({"normal": t["normal"]} if t.get("normal") else {}))
         fk[k] = ids(f"stat:own:{k}")
-        out.append({"kind": "static", "fk": fk[k], "edid": f"{s['edid']}_{tag}", "copy": s["copy"], "clear": fk[s["clear"]]})
+        out.append({"kind": "static", "fk": fk[k], "edid": f"{s['edid']}_{tag}", "copy": s["copy"]}
+                   | ({"clear": fk[s["clear"]]} if s.get("clear") else {})
+                   | ({"swaps": [[sh, ix, fk[t]] for sh, ix, t in s["swaps"]]} if s.get("swaps") else {}))
     for k in [u for u in used if u in ACTIVATORS]:
         a = ACTIVATORS[k]
         for wk in (a["water"],):

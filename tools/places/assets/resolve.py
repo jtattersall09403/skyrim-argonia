@@ -5,7 +5,12 @@ Loose files win over archives. The loose winner of each path is the NewWorld pro
 profile's mod order, so Tropical Skyrim's file wins over vanilla wherever it has one); a mod's files live in
 `~/.argonia/stack/MO2/mods/<mod>` or, for the new world's asset-only mods, `~/games/skyrimse/newworld-assets/<mod>`.
 Archives come next: each profile mod's BSAs in the profile's priority (modlist.txt lists the highest first), then
-the game's own `Data/*.bsa`. Paths are matched case-insensitively, as the game does."""
+the game's own `Data/*.bsa`. Paths are matched case-insensitively, as the game does.
+
+Our derived folders (`~/.argonia/derived/<name>`, `ARGONIA_DERIVED`; decision 0014: files made on the machine from the
+player's own, such as tools/places/hist_states.py's sick and dead Hist textures) lie over every mod, as stack.ps1 lays
+`ours/derived-NewWorld/<name>` over the profile in game. A path under `textures/argonia/hist/` that is not there yet
+is made on first ask."""
 from __future__ import annotations
 
 import json
@@ -18,6 +23,8 @@ STACK = Path(os.environ.get("ARGONIA_STACK", HOME / ".argonia" / "stack"))
 DATA = Path(os.environ.get("ARGONIA_DATA", HOME / "games" / "skyrimse" / "Data"))
 ASSET_MODS = Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games" / "skyrimse" / "newworld-assets"))
 PROFILE = "NewWorld"
+DERIVED = Path(os.environ.get("ARGONIA_DERIVED", HOME / ".argonia" / "derived"))
+MADE_ON_ASK = "textures\\argonia\\hist\\"
 
 
 def norm(path: str, root: str) -> str:
@@ -50,8 +57,9 @@ def _decompress(arc, key: str) -> bytes:
 class Resolver:
     """read(path) -> bytes or None; where(path) -> 'mod:<id>' | 'bsa:<archive>' | None."""
 
-    def __init__(self, stack: Path = STACK, data: Path = DATA, asset_mods: Path = ASSET_MODS, profile: str = PROFILE):
-        self.stack, self.data, self.asset_mods = stack, data, asset_mods
+    def __init__(self, stack: Path = STACK, data: Path = DATA, asset_mods: Path = ASSET_MODS, profile: str = PROFILE,
+                 derived: Path | None = DERIVED):
+        self.stack, self.data, self.asset_mods, self.derived = stack, data, asset_mods, derived
         rec = stack / f"installed-{profile}.json"
         self.loose: dict[str, str] = ({k.replace("/", "\\").lower(): v[0] for k, v in json.loads(rec.read_text())["files"].items()}
                                       if rec.exists() else {})
@@ -87,7 +95,23 @@ class Resolver:
             return None
         return walk(root, key.split("\\"))
 
+    def derived_file(self, key: str) -> Path | None:
+        if self.derived is None:
+            return None
+        if key.startswith(MADE_ON_ASK):
+            from tools.places import hist_states
+            if hist_states.ensure():
+                self._dirs.clear()   # the folder listings read before the outputs were made
+        for d in sorted(self.derived.iterdir()) if self.derived.is_dir() else []:
+            f = self._find(d, key) if d.is_dir() else None
+            if f:
+                return f
+        return None
+
     def loose_file(self, key: str) -> Path | None:
+        f = self.derived_file(key)
+        if f:
+            return f
         mod = self.loose.get(key)
         if mod:
             for root in (self.stack / "MO2" / "mods" / mod, self.asset_mods / mod):
@@ -126,6 +150,9 @@ class Resolver:
         return None
 
     def where(self, key: str) -> str | None:
+        d = self.derived_file(key)
+        if d:
+            return f"derived:{d.relative_to(self.derived).parts[0]}"
         if self.loose_file(key):
             return f"mod:{self.loose[key]}"
         k = key.replace("\\", "/")

@@ -43,7 +43,9 @@ fire, its spit and pot, its seats and the stall beside it, and every stack, crat
 world's road and the walks (`place-streets`, Walks first): beside the way, near enough that the cook works at her
 fire and its light falls on the tents, never in it; moved, they move together with their lights. A
 Hist's sap pool, its clutch and its lanterns go on the living tree's enable parent where the place has quest states,
-so a dead ending takes them with the tree (`place-story`, Quest states).
+so a dead ending takes them with the tree (`place-story`, Quest states). A sick Hist's pool is fouled: our
+`ArgoniaHistSapPoolFoul` (black sap scummed yellow-green) at the amber pool's spot and scale, on the sick state's
+parent, the amber pool on the healthy tree's.
 
 ## Hist sap
 
