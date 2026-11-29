@@ -11,8 +11,8 @@
    -137990.0
   ],
   "anchor": [
-   -37064.0,
-   -521450.0
+   10060.0,
+   -459980.0
   ],
   "rot_deg": 180.0,
   "relief_norm": 64.0,
@@ -51,29 +51,29 @@
    "crime": "proving-ground.crime"
   }
  ],
- "ground": {
-  "bundle": "ground.proving-ground",
-  "sha": "8e1dccb4189546ff24c022660d5a89831b880a568fd716e37bc19f2b8720e1e8",
-  "stamp": "e2d9747e4e560005"
- },
  "source": {
   "bundle": "src.kingofthemurkmire.keebahollowlocation",
   "stamp": "cc7b162d9b39ad31"
  },
  "radius_m": 45,
  "wholesale": {
-  "offset": 250.0,
+  "offset": 160.0,
   "band": 512.0,
   "pieces": 17,
   "dropped": 466,
-  "raised_max": 13.3,
-  "lowered_max": 5.3,
-  "band_steepest_deg": 3.0,
+  "raised_max": 10.8,
+  "lowered_max": 8.0,
+  "band_steepest_deg": 4.0,
   "source_water_area_m2": 0,
   "held_by_water": 0,
   "take": 700.0,
-  "laid": "2026-11-29T14:39:40Z",
+  "laid": "2026-11-29T14:52:42Z",
   "navmesh": "source"
  },
- "agent_saves_applied": []
+ "agent_saves_applied": [],
+ "ground": {
+  "bundle": "ground.proving-ground",
+  "sha": "995d97dfa66e2c14a065403fbafb49372af6fec23c63dcc77e045add9040d0fe",
+  "stamp": "e1d8400703f963eb"
+ }
 }

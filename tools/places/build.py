@@ -1098,9 +1098,13 @@ def pair_doors(S: dict) -> list[str]:
     return notes
 
 
-def door_keys(S: dict, ids: Ids) -> None:
-    """Each room with one way in from outside gets two names in formids.json: `door:<room>` its outside door and
-    `door:<room>-in` the door's inner face, which a quest form names (`placement.existing`) to lock, open or mark it."""
+def named_keys(S: dict, ids: Ids) -> None:
+    """Names in formids.json a quest form finds a place's forms by (`placement.existing`): each room with one way in
+    from outside gets `door:<room>` (its outside door) and `door:<room>-in` (the door's inner face), to lock, open or
+    mark it; a ref whose row carries `formid_key` (a quest state's enable parent) gets `ref:<formid_key>`."""
+    for r in S["refs"]:
+        if r.get("formid_key"):
+            ids.alias(f"ref:{r['formid_key']}", r["fk"])
     ins: dict[str, list[tuple[dict, dict]]] = {}
     for r in S["refs"]:
         t = r.get("teleport")
@@ -2201,7 +2205,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     notes: list[str] = []
     S = plan_spaces(P, ids, tmp)
     notes += pair_doors(S)
-    door_keys(S, ids)
+    named_keys(S, ids)
     for r in P["paths"]:
         r.setdefault("points", [])
     path_cells = set()

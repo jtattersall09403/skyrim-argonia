@@ -18,7 +18,7 @@ def test_door_keys_alias_the_pair(tmp_path):
         {"fk": inn, "space": "hall", "teleport": {"to": out}},
         {"fk": other, "space": "exterior"},
     ]}
-    B.door_keys(S, ids)
+    B.named_keys(S, ids)
     assert B.key_of(B.PLUGIN, ids.ids["door:hall"]) == out
     assert B.key_of(B.PLUGIN, ids.ids["door:hall-in"]) == inn
     nxt = ids("ref:p.next")          # a new key after the aliases still takes the next free id
@@ -32,5 +32,12 @@ def test_two_ways_in_get_no_alias(tmp_path):
     S = {"refs": [{"fk": a, "space": "exterior", "teleport": {"to": c}},
                   {"fk": b, "space": "exterior", "teleport": {"to": c}},
                   {"fk": c, "space": "hall", "teleport": {"to": a}}]}
-    B.door_keys(S, ids)
+    B.named_keys(S, ids)
     assert "door:hall" not in ids.ids
+
+
+def test_a_rows_formid_key_names_it(tmp_path):
+    ids = _ids(tmp_path)
+    m = ids("ref:p.STATE.HIST")
+    B.named_keys({"refs": [{"fk": m, "space": "exterior", "formid_key": "hist-parent"}]}, ids)
+    assert B.key_of(B.PLUGIN, ids.ids["ref:hist-parent"]) == m
