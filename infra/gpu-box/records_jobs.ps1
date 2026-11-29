@@ -37,6 +37,9 @@ switch ($Stage) {
     $n = @(Get-ChildItem "$dst\*.pex").Count
     "papyrus: rc=$rc, $n .pex"
     if ($rc -ne 0) { exit 1 }
+    # The compiler can exit 0 and write nothing for a script it failed: every source has its own non-empty .pex.
+    $missing = @(Get-ChildItem "$In\papyrus\*.psc" | Where-Object { $p = "$dst\$($_.BaseName).pex"; -not (Test-Path $p) -or (Get-Item $p).Length -eq 0 } | ForEach-Object { $_.BaseName })
+    if ($missing.Count -gt 0) { "papyrus: no .pex for $($missing -join ', ')"; exit 1 }
   }
   'bsarch' {
     $ba = 'C:\argonia\tools\BSArch\BSArch.exe'; Need $ba 'BSArch (xEdit tools; setup.ps1 installs it)'

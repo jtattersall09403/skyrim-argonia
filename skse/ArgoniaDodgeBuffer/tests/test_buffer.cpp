@@ -25,6 +25,17 @@ int main() {
     CHECK(!b.buffered() && !b.dodging());
     CHECK(b.on_graph_event("tailCombatIdle", 10.6, ok) == Fire::None);  // the fallback after the real end: nothing twice
   }
+  { // a load mid-dodge (the plugin's ResetForLoad): a buffer made again from its settings holds no dodge and no press,
+    // so the old session's press never fires in the new one
+    auto b = fresh();
+    b.on_graph_event("TKDR_DodgeStart", 5.0, ok);
+    b.on_button(true, 5.1);
+    CHECK(b.dodging() && b.buffered());
+    const Settings s = b.settings();
+    b = Buffer(s);
+    CHECK(!b.dodging() && !b.buffered());
+    CHECK(b.on_graph_event("TKDR_DodgeEnd", 5.5, ok) == Fire::None);
+  }
   { // held past fPowerHoldSeconds at fire time: power attack
     auto b = fresh();
     b.on_graph_event("TKDR_DodgeStart", 0.0, ok);

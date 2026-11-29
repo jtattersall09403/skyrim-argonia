@@ -37,3 +37,61 @@ def test_origin_not_residence_and_peoples_override():
     assert looks.template_look(CFG, "ArgonianRace", "jade", "female", 3) == looks.template_look(CFG, "ArgonianRace", "jade", "female", 3)
     assert looks.profile(CFG, "DarkElfRace", "stone-grey")["skin"] == "dunmer"   # a culture's Argonian looks never reach a Dunmer
     assert looks.profile(CFG, "ArgonianRace", None, "sarpa").get("unplaceable")
+
+
+# --- facegen_check ---
+_FACE = {"head_parts": ["a"], "morphs": [0.1], "face_parts": [1], "tints": [2], "head_texture": "t", "texture_lighting": "l"}
+
+
+def _npc(fk="Argonia.esp:001234", **kw):
+    n = {"fk": fk, "defining_plugin": "Argonia.esp", "edid": "X", "traits_template": False, "race_facegen_head": True,
+         "chargen_preset": False, "face": dict(_FACE), "baked_face": dict(_FACE), "record_stamp": 10}
+    n.update(kw)
+    return n
+
+
+_M = "meshes/actors/character/facegendata/facegeom/Argonia.esp/00001234.nif"
+_T = "textures/actors/character/facegendata/facetint/Argonia.esp/00001234.dds"
+
+
+def _files(**kw):
+    f = {_M: {"stamp": 20, "source": "b1"}, _T: {"stamp": 20, "source": "b1"}}
+    for k, v in kw.items():
+        if v is None:
+            f.pop(dict(m=_M, t=_T)[k])
+        else:
+            f[dict(m=_M, t=_T)[k]] = v
+    return f
+
+
+def _classes(npcs, files):
+    return sorted(c for c, _, _ in looks.facegen_check(npcs, files))
+
+
+def test_facegen_good_passes():
+    assert looks.facegen_check([_npc()], _files()) == []
+
+
+@pytest.mark.parametrize("npc,files,want", [
+    (_npc(), {}, ["bake_absent"]),
+    (_npc(), _files(m=None), ["mesh_absent"]),
+    (_npc(), _files(t=None), ["tint_absent"]),
+    (_npc(), _files(t={"stamp": 20, "source": "b2"}), ["split_bake"]),
+    (_npc(), _files(m={"stamp": 5, "source": "b1"}), ["stale_bake"]),
+    (_npc(baked_face={**_FACE, "tints": [9]}), _files(), ["stale_bake"]),
+    (_npc(traits_template=True), _files(), ["inert"]),
+    (_npc(race_facegen_head=False), _files(), ["inert"]),
+    (_npc(chargen_preset=True), _files(), ["inert"]),
+    (_npc(traits_template=True), {}, []),
+])
+def test_facegen_each_class(npc, files, want):
+    assert _classes([npc], files) == want
+
+
+def test_facegen_orphan_and_defining_plugin_folder():
+    f = _files()
+    f["meshes/actors/character/facegendata/facegeom/Argonia.esp/00009999.nif"] = {"stamp": 20, "source": "b1"}
+    assert [(c, p[-12:]) for c, p, _ in looks.facegen_check([_npc()], f)] == [("orphan", "00009999.nif")]
+    # winner folder is not the defining plugin: the pair is absent and the winner-folder file an orphan
+    w = {k.replace("Argonia.esp", "Update.esp"): v for k, v in _files().items()}
+    assert _classes([_npc()], w) == ["bake_absent", "orphan", "orphan"]

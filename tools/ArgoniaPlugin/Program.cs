@@ -25,7 +25,8 @@ switch (args.FirstOrDefault())
     case "formids": return FormIds.Run(args[1..]);
     case "atmos": return NewWorldAtmosphere.Run(args[1..]);
     case "sound": return SoundStudy.Run(args[1..]);
-    case "alarmstudy": return AlarmStudy.Run(args[1..]);
+    case "auditstudy": return AuditStudy.Run(args[1..]);
+    case "alarmstudy":return AlarmStudy.Run(args[1..]);
     case "soundfiles": return SoundFiles.Run(args[1..]);
     case "nwmap": return NewWorldMap.Run(args[1..]);
     case "placecheck": return PlaceCheck.Run(args[1], args[2..]);

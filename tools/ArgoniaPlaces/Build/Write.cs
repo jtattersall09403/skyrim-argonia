@@ -258,6 +258,7 @@ static class Write
                 }
                 nRefs++;
             }
+            RoomLocations(plan, interiors, worldCells);
             // cleared world refs: the world's ref, Initially Disabled (each once, whatever the plans repeat)
             foreach (var r in plan.GetProperty("clear").EnumerateArray())
             {
@@ -355,6 +356,7 @@ static class Write
                 else interiors[space].NavigationMeshes.Add(rec);
                 nvmi.Add(Convert.FromBase64String(n.GetProperty("nvmi").GetString()!));
                 nNavm++;
+                DoorLinks(rec, refByKey);
             }
             // people
             // a place with no people of its own (a proving ground, whose only people are quest refs) plans none
@@ -402,6 +404,53 @@ static class Write
         Console.WriteLine($"write: {esp}: {nRefs} refs, {interiors.Count} interiors, {nClear} cleared, {nLand} LAND, {nNavm} NAVM, {cells.Count} cell overrides, {sw.Elapsed.TotalSeconds:F1} s");
         foreach (var n in ctx.Notes) Console.WriteLine($"write: note: {n}");
         return 0;
+    }
+
+    /// A room is in the location of the ground it is entered from, as Skyrim's interiors are (a house in Whiterun carries
+    /// WhiterunLocation's child or WhiterunLocation itself): the location of the world cell its outside door stands in,
+    /// and a room entered only from another room takes that room's. What the map, the save list and a location-change
+    /// trigger read as "here". Returns the rooms left with none (no door from the ground leads to them).
+    public static List<string> RoomLocations(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells)
+    {
+        var spaceOf = new Dictionary<string, string>();
+        var refs = plan.GetProperty("refs").EnumerateArray().ToList();
+        foreach (var r in refs) if (S(r, "fk") is { } k && S(r, "space") is { } s) spaceOf[k] = s;
+        var loc = new Dictionary<string, FormKey>();
+        for (var changed = true; changed;)
+        {
+            changed = false;
+            foreach (var r in refs)
+            {
+                if (!r.TryGetProperty("teleport", out var t) || t.ValueKind != JsonValueKind.Object) continue;
+                if (!spaceOf.TryGetValue(t.GetProperty("to").GetString()!, out var room) || room == "exterior" || loc.ContainsKey(room) || !interiors.ContainsKey(room)) continue;
+                FormKey here = FormKey.Null;
+                if (S(r, "space") == "exterior")
+                {
+                    var c = r.GetProperty("cell");
+                    if (worldCells.TryGetValue((c[0].GetInt32(), c[1].GetInt32()), out var wc) && !wc.Location.IsNull) here = wc.Location.FormKey;
+                }
+                else if (loc.TryGetValue(S(r, "space")!, out var from)) here = from;
+                if (here.IsNull) continue;
+                loc[room] = here; interiors[room].Location.SetTo(here); changed = true;
+            }
+        }
+        return [.. interiors.Keys.Where(k => !loc.ContainsKey(k))];
+    }
+
+    /// Each load door a navmesh's door triangle names takes that triangle as its navmesh door link (XNDP), as every load
+    /// door of Skyrim's does: the door names the mesh and triangle on its own side where its partner's arrival lies.
+    /// A door of another plugin (not among our refs) keeps its own.
+    public static int DoorLinks(INavigationMeshGetter rec, Dictionary<string, PlacedObject> refByKey)
+    {
+        var n = 0;
+        foreach (var dt in rec.Data?.DoorTriangles ?? [])
+        {
+            if (!refByKey.TryGetValue(C.Key(dt.Door.FormKey), out var door) || door.TeleportDestination == null) continue;
+            door.NavigationDoorLink = new NavigationDoorLink { TeleportMarkerTriangle = dt.TriangleBeforeDoor };
+            door.NavigationDoorLink.NavMesh.SetTo(rec.FormKey);
+            n++;
+        }
+        return n;
     }
 
     public static void AddInterior(SkyrimMod mod, Cell cell)

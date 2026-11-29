@@ -264,4 +264,8 @@ def main(designed, built) -> int:
         print(ln)
     n = len(_load(designed))
     print(f"questform diff: {n} designed form(s), {len(lines)} difference(s)")
+    if n == 0:
+        # nothing compared is not a pass: an empty read-back (no forms found, a wrong folder) would read as zero
+        print("questform diff: no designed forms read, nothing was compared")
+        return 2
     return 1 if lines else 0

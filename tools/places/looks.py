@@ -101,6 +101,52 @@ def persons_of(place_id: str) -> list[dict]:
     return json.loads((PEOPLE / f"{place_id}.json").read_text())["people"]
 
 
+FACE_KEYS = ("head_parts", "morphs", "face_parts", "tints", "head_texture", "texture_lighting")
+MESH_DIR = "meshes/actors/character/facegendata/facegeom"
+TINT_DIR = "textures/actors/character/facegendata/facetint"
+
+
+def facegen_paths(defining_plugin: str, fk: str) -> tuple[str, str]:
+    """The two baked files of a person: the folder is the plugin that defines the record (never the conflict
+    winner), the name is 00 and the six hex digits of the local id."""
+    name = "00" + fk.rsplit(":", 1)[1].upper()[-6:].rjust(6, "0")
+    return (f"{MESH_DIR}/{defining_plugin}/{name}.nif", f"{TINT_DIR}/{defining_plugin}/{name}.dds")
+
+
+def facegen_check(npcs: list[dict], files: dict) -> list[tuple[str, str, str]]:
+    """Mechanical check of the baked FaceGen pairs: a list of (class, fk_or_path, detail), one finding per person
+    per class. Classes: bake_absent, mesh_absent, tint_absent, split_bake, stale_bake, inert, orphan."""
+    by_low = {k.lower(): (k, v) for k, v in files.items()}
+    out: list[tuple[str, str, str]] = []
+    known: set[str] = set()
+    for n in npcs:
+        mesh, tint = facegen_paths(n["defining_plugin"], n["fk"])
+        known.update((mesh.lower(), tint.lower()))
+        fm, ft = by_low.get(mesh.lower()), by_low.get(tint.lower())
+        if n.get("traits_template") or not n.get("race_facegen_head", True) or n.get("chargen_preset"):
+            if fm or ft:
+                out.append(("inert", n["fk"], "a file is present but this person is not baked (template root, no FaceGen head or chargen preset)"))
+            continue
+        if not fm and not ft:
+            out.append(("bake_absent", n["fk"], f"neither {mesh} nor {tint}"))
+            continue
+        if not fm:
+            out.append(("mesh_absent", n["fk"], mesh))
+        if not ft:
+            out.append(("tint_absent", n["fk"], tint))
+        if fm and ft and fm[1].get("source") != ft[1].get("source"):
+            out.append(("split_bake", n["fk"], f"mesh from {fm[1].get('source')}, tint from {ft[1].get('source')}"))
+        stamp = n["record_stamp"]
+        old = [k for k, f in ((mesh, fm), (tint, ft)) if f and f[1]["stamp"] < stamp]
+        diff = [k for k in FACE_KEYS if (n.get("baked_face") or {}).get(k) != (n.get("face") or {}).get(k)]
+        if old or diff or n.get("baked_face") is None:
+            out.append(("stale_bake", n["fk"], f"older than record: {old}; face differs in: {diff}"))
+    for path in sorted(files):
+        if path.lower() not in known:
+            out.append(("orphan", path, "matches no person"))
+    return out
+
+
 def main(argv: list[str]) -> int:
     cfg = load()
     for pid, look in resolve_place(cfg, persons_of(argv[0])).items():
