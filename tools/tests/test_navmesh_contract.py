@@ -67,12 +67,9 @@ def two_pieces(fk):
     return mesh(fk, v, [(0, 1, 2, -1, -1, 1, 0), (0, 2, 3, 0, -1, -1, 0), (4, 5, 6, -1, -1, -1, 0)])
 
 
-def test_the_worlds_own_pieces_are_the_worlds_and_the_joins_are_the_places():
-    # the world file's record already in two pieces, the place's override no worse: a note, no finding
-    bad, notes = K.split_and_stack("w", two_pieces("w"), two_pieces("w"))
-    assert bad == [] and len(notes) == 1 and "world file's own record" in notes[0]
-    # one piece in the world file, two after the place's join: the place's finding
-    bad, notes = K.split_and_stack("w", two_pieces("w"), square("w"))
-    assert len(bad) == 1 and "the place's join" in bad[0] and notes == []
-    # a mesh of the place's own: judged whole
-    assert len(K.split_and_stack("p", two_pieces("p"))[0]) == 1
+def test_unreachable_ground_fails_only_where_the_place_stands_something_on_it():
+    # two pieces with no link: nothing on them is a note; a stop on the small one is a placement on unreachable ground
+    bad, notes = K.split_and_stack("w", two_pieces("w"))
+    assert bad == [] and len(notes) == 2 and all("nothing on it" in x for x in notes)
+    bad, notes = K.split_and_stack("w", two_pieces("w"), {2})
+    assert len(bad) == 1 and "a placement on unreachable ground" in bad[0] and len(notes) == 1

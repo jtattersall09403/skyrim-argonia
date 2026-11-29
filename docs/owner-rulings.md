@@ -1351,8 +1351,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
   fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
 - 2026-11-29, decided by the lead, for the owner to see (#108, D3): a place's walking mesh is judged on what a
-  player meets. The fault is walkable ground that nothing links to, not how many pieces a mesh record has. A piece of
-  at least 4,415 square units with no link to a neighbouring mesh and no door is a fault (that is the smallest 1% of
-  Skyrim's linked pieces). Pieces that are linked, and smaller scraps, are not faults. Skyrim's own data ships 18
-  exterior records in several pieces, and the engine accepts them. The place answers for the unreachable ground its
-  join made; ground already cut off in the world file's own record is reported as the world's.
+  player meets.
+  - Walkable ground nothing reaches is left as it is, as Skyrim leaves its own 2,293 unlinked pieces. "Walkable" means
+    at least 4,415 square units, the smallest 1% of Skyrim's linked pieces; "nothing reaches" means no link to a
+    neighbouring mesh and no door. Nobody paths there either way, and changing the mesh would only add risk.
+  - Such ground fails the place only when something of the place stands on it: a stop, a patrol point, a marker,
+    furniture or a door's arrival. That is a placement on ground nobody can reach, and the place's agent moves it.
+  - Floors stacked close together inside a mesh are noted, not failed: Skyrim ships them in 3% of its interior meshes,
+    half of those under 8 units apart.
