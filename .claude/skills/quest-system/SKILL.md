@@ -113,8 +113,9 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   (`--after`).
 - **Going back.** A finding goes to the step whose output holds the fault (quest-playtest says whose each finding
   is), and every step after it is run again only where what the player meets changed.
-- **Settlement talk** (everyone a player can walk up to, not only a quest's people) is [talk-write](../talk-write/SKILL.md),
-  per settlement; a quest's people get their lines in step 5.
+- **A place's talk** (general dialogue for everyone a player can walk up to in a drafted place, not only a quest's
+  people) is [talk-write](../talk-write/SKILL.md), per place; a quest's people get their lines in step 5, and
+  talk-write keeps a place person's own talk from contradicting them.
 
 ## Who writes what
 

@@ -773,7 +773,7 @@ MEASURE = re.compile(r"\b(?:about |some )?(\d+) ?(paces|m|metres|meters)\b")
 
 def in_words(text: str) -> str:
     """Text for a writer with every measured distance ("about 129 paces", "60 m") put as the words of its band, so
-    no count reaches the writer (briefs: talk_brief, quest-write's brief)."""
+    no count reaches the writer (briefs: talk_place, quest-write's brief)."""
     def say(m: re.Match) -> str:
         n = int(m.group(1)) * (PACE / UNITS_M if m.group(2) == "paces" else 1)
         return band_words(band(n))

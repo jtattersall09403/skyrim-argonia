@@ -27,9 +27,8 @@ outlines; the plot page's shape is [main-plot](../../../story/design/quests/line
   people in `36-cast-roster.md` under the rules of `35-cast.md`.
 - The lore: `story/lore/` (topics, regions, settlements) and the agreed extrapolation
   (`story/lore/extrapolation/argonia-4e201-state.md`, `settlement-register.md`, `gap-register.md`).
-- The world the story is for. For a built world, what the game loads: the census
-  ([census](../../../docs/research/bmv/census.md); the database's `bmv_*` tables through
-  `python3 -m tools.argonia_world.db query "SELECT ..."`), and for a place you mean to use, its cells, doors, people
+- The world the story is for. For a built world, what the game loads: the new
+  world's place records and drafted places (`newworld/story/data`, `newworld/places/`), and for a place you mean to use, its cells, doors, people
   and containers (`bash tools/ArgoniaPlugin/plugin.sh inspect cellrefs:<cell>`, `near:<x>:<y>:<z>:<r>`). For a world
   whose places are not built yet, its digest (`story/design/world/`: the province, each region, each place with what
   its record says it is, gives and promises) and each place's source place, which shows what kind of buildings and

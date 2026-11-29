@@ -451,6 +451,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 ## Writing
 
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the skill talk-write now writes the general
+  dialogue of everyone in a drafted place of the new world, and the place skills send a place to it after its
+  people and stock. Each person's brief is made from the place's own records (its people, the place record, its
+  region and culture, the quests there), and each fact of the place is given to one person to tell, spread across
+  the people, with the others pointing to them. The two old tools that only read Black Marsh & Valenwood's own
+  people were deleted; their rules live on in the new tool. No skill was removed.
 - Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models.
 - No personification, no verbless fragments, no dangling modifiers, nothing opaque to the player; British
   punctuation; held-back information says so; banned constructions live in `dialogue-write/bans.yaml`.

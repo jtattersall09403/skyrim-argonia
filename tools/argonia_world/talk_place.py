@@ -1,0 +1,392 @@
+"""Talk for one drafted place of the new world: its talkers and one speaker brief each (the skill talk-write).
+
+A place's talkers are everyone the player can walk up to there: the people of the place's people source
+(`newworld/sources/people/<place>.json`, written by place-people) with their placement (`newworld/places/<place>/
+people.jsonl`: work spot, bed), and every quest person a quest places at the place (`quests.jsonl`), whose lines
+come from the quest record. Each brief is built from records alone:
+
+- who the person is: the people source (name, race, sex, culture, household and its ties, role, trade, wealth band,
+  every note) and the race's voice card (dialogue-write/voices.md);
+- the place: its record and notes, its region and culture, its dangers and gives (the new world's database,
+  `newworld/story/data`, through tools/argonia_world/db.py);
+- where the person stands: the named things near their work spot (the place's exterior refs, named by
+  talk_route.LANDMARK from their base's model) with a compass point and a word for how far, never a count;
+- directions: to the place's other people and named things, to the places nearest, and by the travel network;
+- the story: every quest anchored at or placing people in the place, and for a quest person their knowledge;
+- the echo window (the place is one window: the player hears its people one after another): each fact of the place
+  has one holder, the person whose work or story it belongs to; the others are pointed to the holder.
+
+    python3 -m tools.argonia_world.talk_place talkers --place outpost-m6-m66
+    python3 -m tools.argonia_world.talk_place briefs  --place outpost-m6-m66 --out DIR   # one BRIEF per talker
+    python3 -m tools.argonia_world.talk_place brief   --place outpost-m6-m66 --person ID --out BRIEF.md
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+from tools.argonia_world import db
+from tools.argonia_world import talk_route as tr
+
+NW = db.REPO / "newworld"
+PEOPLE_SRC = NW / "sources/people"
+PLACES = NW / "places"
+QUESTS = NW / "story/quests"
+VOICES = db.REPO / ".claude/skills/dialogue-write/voices.md"
+UNITS_M = tr.UNITS_M
+NEAR_THINGS = 4          # named things told round a person's work spot
+NEAR_PLACES = 4          # nearest places told
+RUMOUR_TELLERS = 2       # a quest rumour is carried by at most this many people of a place (talk-write rule 5)
+
+# Which of the place's notes belongs to whom: a note aspect to the roles whose work or standing it is, first match.
+HOLDER = {
+    "economy": ("trader", "trap", "fisher", "farmer", "cook", "head"),
+    "dangers": ("guard", "warden", "hunter"),
+    "faith": ("priest", "apothecary", "elder"),
+    "history": ("elder", "head", "apothecary"),
+    "people": ("head", "elder"),
+    "present": ("head", "guard", "warden"),
+}
+TOLD_ASPECTS = ("overview", "look", "economy", "dangers", "faith", "history", "people", "present", "hooks")
+TOPICS = ["talk.greet-stranger", "talk.greet-friend", "talk.self", "talk.place", "talk.work", "talk.directions"]
+
+
+def _jsonl(p: Path) -> list[dict]:
+    return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
+
+
+def _bundle_bases(pid: str) -> dict[str, dict]:
+    """The place's base records (model, editor id) from its draft bundle under out/ (this tree's, else the main
+    tree's when run from a lane's worktree); empty when no bundle is built."""
+    roots = [db.REPO]
+    if db.REPO.parent.name == "worktrees":
+        roots.append(db.REPO.parents[2])
+    for r in roots:
+        p = r / "out/places/bundles" / f"draft.{pid}" / "bases.jsonl"
+        if p.exists():
+            return {b["key"]: b for b in _jsonl(p)}
+    return {}
+
+
+def metres(dx: float, dy: float) -> float:
+    return math.hypot(dx, dy) / UNITS_M
+
+
+def how_far(m: float) -> str:
+    return tr.band_words(tr.band(m))
+
+
+def voice_row(race_name: str) -> str:
+    for line in VOICES.read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and cells[0].lower() == (race_name or "").lower():
+            return " | ".join(cells[1:])
+    return f"no voice card for {race_name!r}"
+
+
+def _role_words(p: dict) -> str:
+    return f"{p.get('role') or ''} {p.get('trade') or ''} {p.get('household_role') or ''}".lower()
+
+
+class Place:
+    """One drafted place's talk inputs, read from the committed place files and the new world's database."""
+
+    def __init__(self, pid: str, w=None) -> None:
+        self.pid = pid
+        src = PEOPLE_SRC / f"{pid}.json"
+        if not src.exists():
+            raise SystemExit(f"{pid}: no people source {src.relative_to(db.REPO)} (run place-people first)")
+        self.src = json.loads(src.read_text())
+        self.w = w if w is not None else db.open(NW)
+        self.rec = self.w.query("SELECT * FROM place WHERE id = ?", pid)
+        if not self.rec:
+            raise SystemExit(f"{pid}: no place record")
+        self.rec = dict(self.rec[0])
+        lk = json.loads((PEOPLE_SRC / "lookups.json").read_text())
+        self.race_name = {r["id"]: r["name"] for r in lk.get("race", [])}
+        self.placement = {r["id"]: r for r in _jsonl(PLACES / pid / "people.jsonl")}
+        self.refs = _jsonl(PLACES / pid / "spaces/exterior/refs.jsonl")
+        self.quest_spots = _jsonl(PLACES / pid / "quests.jsonl")
+        self.people = []
+        for p in self.src.get("people", []):
+            if p.get("status", "alive") != "alive":
+                continue
+            p = dict(p)
+            p["household_role"] = (p.get("household") or {}).get("role")
+            self.people.append(p)
+        self.by_id = {p["id"]: p for p in self.people}
+        self.landmarks = self._landmarks()
+        self.quests = self._quests()
+
+    # --- the place -------------------------------------------------------------------------------------------
+    def notes(self) -> dict[str, str]:
+        rows = self.w.query("SELECT aspect_id, text FROM place_note WHERE place_id = ?", self.pid)
+        return {r["aspect_id"]: r["text"] for r in rows}
+
+    def region(self) -> dict:
+        r = self.w.query("SELECT * FROM region WHERE id = ?", self.rec["region_id"])
+        return dict(r[0]) if r else {}
+
+    def culture(self, cid: str | None = None) -> dict:
+        r = self.w.query("SELECT * FROM culture WHERE id = ?", cid or self.rec["culture_id"])
+        return dict(r[0]) if r else {}
+
+    def gives(self) -> list[dict]:
+        return [dict(r) for r in self.w.query("SELECT * FROM place_give WHERE place_id = ? ORDER BY seq", self.pid)]
+
+    def travel(self) -> list[dict]:
+        rows = self.w.query("SELECT * FROM travel_route WHERE from_place_id = ? OR to_place_id = ?", self.pid,
+                            self.pid)
+        return [dict(r) for r in rows]
+
+    def nearest_places(self, n: int = NEAR_PLACES) -> list[tuple[str, str, float]]:
+        x, y = self.rec["world_x"], self.rec["world_y"]
+        rows = self.w.query("SELECT id, name, world_x, world_y FROM place WHERE id != ? AND world_x IS NOT NULL "
+                            "AND name IS NOT NULL", self.pid)
+        out = sorted(((r["name"], tr.compass(r["world_x"] - x, r["world_y"] - y),
+                       metres(r["world_x"] - x, r["world_y"] - y)) for r in rows), key=lambda t: t[2])
+        return out[:n]
+
+    # --- the things a person would name ----------------------------------------------------------------------
+    def _landmarks(self) -> list[dict]:
+        bases = _bundle_bases(self.pid)
+        out: list[dict] = []
+        for r in self.refs:
+            mm = r.get("map_marker")
+            if mm and mm.get("Name"):
+                continue                      # the place itself, never a waypoint (talk_route OWN)
+            b = bases.get(r.get("base"), {})
+            s = f"{b.get('model') or ''} {b.get('edid') or ''} {r.get('edid') or ''}".lower()
+            if not s.strip() or tr.NOT_LANDMARK.search(s):
+                continue
+            hit = next(((k, ph, wt) for k, rx, ph, wt, _ in tr.LANDMARK_RX if rx.search(s)), None)
+            if hit is None:
+                continue
+            k, ph, wt = hit
+            x, y = r["pos"][0], r["pos"][1]
+            if any(o["phrase"] == ph and math.hypot(o["x"] - x, o["y"] - y) < tr.SAME for o in out):
+                continue                      # one thing in pieces (a living and a dead twin, a dock's planks)
+            out.append({"ref": r["id"], "kind": k, "phrase": ph, "weight": wt, "x": x, "y": y})
+        return out
+
+    def spot(self, pid: str) -> tuple[float, float] | None:
+        pl = self.placement.get(pid) or {}
+        for key in ("work", "bed"):
+            at = pl.get(key) or {}
+            if at.get("pos"):
+                return at["pos"][0], at["pos"][1]
+            ref = next((r for r in self.refs if r["id"] == at.get("ref")), None)
+            if ref:
+                return ref["pos"][0], ref["pos"][1]
+        return None
+
+    def around(self, xy: tuple[float, float], n: int = NEAR_THINGS) -> list[str]:
+        """The named things nearest a spot, each as a compass point from the spot and a word for how far."""
+        near = sorted(self.landmarks, key=lambda o: (math.hypot(o["x"] - xy[0], o["y"] - xy[1]), -o["weight"]))
+        out, seen = [], set()
+        for o in near:
+            if o["phrase"] in seen:
+                continue
+            seen.add(o["phrase"])
+            m = metres(o["x"] - xy[0], o["y"] - xy[1])
+            out.append(f"{o['phrase']} ({o['ref']}): {how_far(m)} to the {tr.compass(o['x'] - xy[0], o['y'] - xy[1])}")
+            if len(out) == n:
+                break
+        return out
+
+    # --- the story -------------------------------------------------------------------------------------------
+    def _quests(self) -> list[dict]:
+        out = []
+        for p in sorted(QUESTS.rglob("*.yaml")):
+            q = yaml.safe_load(p.read_text()) or {}
+            places = {q.get("settlement"), *(q.get("anchorPlaces") or [])}
+            placed = [s for s in self.quest_spots if s.get("quest") == q.get("id")]
+            if self.pid in places or placed:
+                out.append({"id": q.get("id"), "code": q.get("code"), "title": q.get("title"),
+                            "premise": " ".join(str(q.get("premise") or "").split()),
+                            "settlement": q.get("settlement"), "cast": q.get("cast") or [],
+                            "placed": [s["ref"] for s in placed]})
+        return out
+
+    def quest_roles(self, person: dict) -> list[tuple[dict, dict]]:
+        cid = person.get("cast")
+        return [(q, c) for q in self.quests for c in q["cast"] if cid and c.get("id") == cid]
+
+    def quest_people(self) -> list[dict]:
+        """Quest people placed at the place who are not people of the place's source: their lines are the quest's."""
+        cast = {p.get("cast") for p in self.people}
+        out = []
+        for q in self.quests:
+            for ref in q["placed"]:
+                if ref.startswith("npc.") and ref not in cast:
+                    out.append({"ref": ref, "quest": q["code"]})
+        return out
+
+    # --- the echo window -------------------------------------------------------------------------------------
+    def holders(self) -> dict[str, str]:
+        """Each told note of the place to one holder: the first person (people-source order) whose role, trade or
+        household standing fits the note's aspect; an aspect no one fits goes to the household head, else the first."""
+        out: dict[str, str] = {}
+        heads = [p for p in self.people if p.get("household_role") == "head"] or self.people
+        for aspect in TOLD_ASPECTS:
+            load = {p["id"]: list(out.values()).count(p["id"]) for p in self.people}
+            fits = [p for words in HOLDER.get(aspect, ()) for p in self.people if words in _role_words(p)]
+            fit = min(fits, key=lambda p: load[p["id"]]) if fits else None   # spread: the least-laden fitting
+            if fit is None and self.people:
+                fit = min(self.people, key=lambda p: (load[p["id"]], p not in heads))
+            if fit is not None:
+                out[aspect] = fit["id"]
+        return out
+
+    def rumour_tellers(self) -> dict[str, list[str]]:
+        """A quest of this place no person of it is cast in: carried as a rumour by at most two people, the place's
+        household heads first, never one who is in a quest's cast."""
+        out = {}
+        free = [p for p in self.people if not self.quest_roles(p)]
+        free.sort(key=lambda p: p.get("household_role") != "head")
+        for q in self.quests:
+            if any(self.quest_roles(p) and any(qq is q for qq, _ in self.quest_roles(p)) for p in self.people):
+                continue
+            out[q["id"]] = [p["id"] for p in free[:RUMOUR_TELLERS]]
+        return out
+
+    def relations(self, person: dict) -> list[str]:
+        rows = self.w.query("SELECT other_id, relation_kind_id FROM person_relation WHERE person_id = ?", person["id"])
+        rows += [{"other_id": r["person_id"], "relation_kind_id": f"{r['relation_kind_id']} (of you)"}
+                 for r in self.w.query("SELECT person_id, relation_kind_id FROM person_relation WHERE other_id = ?",
+                                       person["id"])]
+        out = []
+        for r in rows:
+            o = self.by_id.get(r["other_id"])
+            out.append(f"{r['relation_kind_id']}: {o['name'] if o else r['other_id']}")
+        hh = (person.get("household") or {}).get("id")
+        mates = [p["name"] for p in self.people if p is not person and (p.get("household") or {}).get("id") == hh]
+        if mates:
+            out.append("same household: " + ", ".join(mates))
+        return out
+
+
+def brief(pl: Place, person: dict) -> str:
+    notes = pl.notes()
+    reg, cul = pl.region(), pl.culture(person.get("culture_id"))
+    race = pl.race_name.get(person.get("race"), person.get("race"))
+    hold = pl.holders()
+    mine = [a for a, h in hold.items() if h == person["id"]]
+    rec = pl.rec
+    L = [f"# Talk brief: {person['name']} of {rec['name']}", ""]
+    L += ["## Who you are", f"- {person['name']}: {person.get('sex')} {race}, culture {cul.get('name', person.get('culture_id'))}",
+          f"- role {person.get('role')}; trade: {person.get('trade')}; wealth {person.get('wealth')}",
+          f"- household: {person.get('household_role') or 'none'}"]
+    L += [f"- {r}" for r in pl.relations(person)]
+    for n in person.get("notes", []):
+        L.append(f"- {n.get('aspect')}: {n.get('text')}")
+    L += [f"- voice card: {voice_row(race)}", ""]
+    L += ["## The place", f"- {rec['name']} ({rec['place_kind_id']}, {rec['status']}, held by {rec.get('held_by')}):"
+          f" {rec['summary']}",
+          f"- region {reg.get('name', rec['region_id'])}: {reg.get('summary', '')}",
+          f"- culture {cul.get('name', '')}: {cul.get('about', '')}"]
+    gv = [f"{g['give_kind_id']}: {g['detail']}" for g in pl.gives()]
+    if gv:
+        L.append("- what the place gives: " + "; ".join(gv))
+    L.append("")
+    L += ["## Facts you hold (yours to tell)"]
+    L += [f"- place.{a}: {tr.in_words(notes[a])}" for a in mine if a in notes] or ["- (none of the place's; your own"
+                                                                                  " work and story only)"]
+    L += ["", "## Facts you leave to their holder (point to them in a few words, never tell)"]
+    for a, h in hold.items():
+        if h != person["id"] and a in notes:
+            L.append(f"- place.{a}: ask {pl.by_id[h]['name']}")
+    L.append("")
+    xy = pl.spot(person["id"])
+    L += ["## Where you stand"]
+    if xy:
+        L += [f"- near your work spot: {t}" for t in pl.around(xy)]
+    else:
+        L.append("- no placement for this person in people.jsonl")
+    L += ["", "## Directions you can give (retell in your own voice; add no landmark)"]
+    if xy:
+        for o in pl.people:
+            if o is person:
+                continue
+            oxy = pl.spot(o["id"])
+            if oxy:
+                m = metres(oxy[0] - xy[0], oxy[1] - xy[1])
+                L.append(f"- {o['name']} ({o.get('trade')}) works {how_far(m)} to the "
+                         f"{tr.compass(oxy[0] - xy[0], oxy[1] - xy[1])}")
+    for name, pt, m in pl.nearest_places():
+        L.append(f"- {name} lies {how_far(m)} to the {pt}")
+    for t in pl.travel():
+        other = t["to_place_id"] if t["from_place_id"] == pl.pid else t["from_place_id"]
+        L.append(f"- by {t['travel_mode_id']} to {other}: {t.get('why') or ''}".rstrip())
+    L.append("")
+    L += ["## The story here"]
+    roles = pl.quest_roles(person)
+    for q, c in roles:
+        L.append(f"- you are in {q['code']} {q['title']}: your quest lines come from its record (quest-write); your own "
+                 f"talk says nothing they contradict at any stage. Wants: {c.get('wants', '')}. Knows: "
+                 + ", ".join(f"{k} {v}" for k, v in (c.get('knowledge') or {}).items()))
+    rum = pl.rumour_tellers()
+    for q in pl.quests:
+        if person["id"] in rum.get(q["id"], []):
+            L.append(f"- rumour of {q['code']} {q['title']} (gated to the stages it can start; retell from where you "
+                     f"stand, in your own words): {q['premise']}")
+    if not roles and not any(person["id"] in v for v in rum.values()):
+        L.append("- none of yours")
+    L.append("")
+    L += ["## Topics you answer", *[f"- {t}" for t in TOPICS]]
+    if any(person["id"] in v for v in rum.values()):
+        L.append("- talk.rumours")
+    L.append("")
+    L += ["## Already said near you (this place is one window)"]
+    for o in pl.people:
+        if o is not person:
+            own = [a for a, h in hold.items() if h == o["id"]]
+            L.append(f"- {o['name']} ({o.get('trade')}): holds {', '.join('place.' + a for a in own) or 'their own work only'}")
+    for qp in pl.quest_people():
+        L.append(f"- {qp['ref']} (a person of quest {qp['quest']}): the quest's lines")
+    return "\n".join(L) + "\n"
+
+
+def _slug(pid: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", pid.split(".")[-1])
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["talkers", "briefs", "brief"])
+    ap.add_argument("--place", required=True)
+    ap.add_argument("--person")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    pl = Place(a.place)
+    if a.cmd == "talkers":
+        hold = pl.holders()
+        for p in pl.people:
+            own = ",".join(k for k, v in hold.items() if v == p["id"])
+            print(f"{p['id']}\t{p['name']}\t{p.get('trade')}\tholds {own or '-'}")
+        for qp in pl.quest_people():
+            print(f"{qp['ref']}\t(quest {qp['quest']}: lines from the quest record)")
+        return 0
+    if a.cmd == "brief":
+        p = pl.by_id.get(a.person)
+        if p is None:
+            raise SystemExit(f"{a.person}: not a person of {a.place}")
+        text = brief(pl, p)
+        Path(a.out).write_text(text) if a.out else sys.stdout.write(text)
+        return 0
+    out = Path(a.out or f"out/talk/{a.place}")
+    out.mkdir(parents=True, exist_ok=True)
+    for p in pl.people:
+        (out / f"{_slug(p['id'])}.md").write_text(brief(pl, p))
+    print(f"{len(pl.people)} briefs in {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

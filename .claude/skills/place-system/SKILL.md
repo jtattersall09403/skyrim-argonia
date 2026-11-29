@@ -50,6 +50,7 @@ record or asset content into a place file.
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
+| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
 | 15 | The owner finalises a save: record, build, lessons, report | `place-lessons` (the finalise chain) |
 

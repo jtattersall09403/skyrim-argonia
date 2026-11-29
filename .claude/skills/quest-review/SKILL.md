@@ -59,7 +59,7 @@ Nothing else is blocking: write it as a note with its weight (`high`, `low`), ra
 - You are a fresh agent given only the quest id, the world data and this skill; never the author's reasoning.
 - The record: `python3 -m tools.argonia_world.quest_record export <quest id>`. The world:
   `python3 -m tools.argonia_world.db query "SELECT ..."` (`fact` by `place_id`, `npc`, `npc_faction`, `stance*`,
-  `culture_*`, `bmv_*`, the place's other quests). The lore: `story/lore/`; the vibe:
+  `culture_*`, the place's other quests; for a place of the new world its record and people in `newworld/story/data` and `newworld/places/<place>/`). The lore: `story/lore/`; the vibe:
   [province-vibe](../../../story/design/province-vibe.md); the bar: [owner-bar](../../../story/design/owner-bar.md).
 - Run first, and copy every line about this quest as a finding without re-judging it:
   `python3 -m tools.questform compile <quest id> --out out/<review dir>`, then `python3 -m tools.questform check`

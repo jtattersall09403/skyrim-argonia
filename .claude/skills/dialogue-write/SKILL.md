@@ -18,7 +18,8 @@ The writer works only from a brief built from a record, never from a hand-writte
 - **Quest topics and journal text:** `../quest-write/brief.py <quest id> OUT_DIR` builds one brief per person,
   one per quest person with no topic of their own (their "Who are you?" reply in `quest_people.json`) and one
   journal brief, from the quest record's rows.
-- **Settlement talk:** `talk_brief.py brief --talker REF --out BRIEF.md` (the talk-write skill).
+- **A place's talk:** `python3 -m tools.argonia_world.talk_place brief --place <place id> --person <person id>
+  --out BRIEF.md` (the talk-write skill), for a person of a drafted place of the new world.
 - **Place topics** (the person's topics in the place record: the place, its work, people, danger,
   directions, rumours, their role): `python3 .claude/skills/dialogue-write/place_brief.py --person <npc id>
   --out BRIEF.md`. It reads only the story data (`story/data`, through `tools/argonia_world/db.py`): the person's `npc` row, the `stance` rows
@@ -46,8 +47,8 @@ through the database (`python3 -m tools.argonia_world.db query "SELECT ..."`).
 
 **One teller per fact in one place and stretch of play.** The player hears everyone in a window one after another:
 a quest stage at its place (every quest topic live at that stage, every quest person whose stage window covers it,
-the talkers of that settlement) or a settlement (all its talkers). `tools/argonia_world/echoes.py` builds the
-windows from the data, and every brief generator gives each fact of a window to one owner: the speaker of the first
+the talkers of that place) or a place (all its talkers). `tools/argonia_world/echoes.py` builds the quest
+windows from the data and `tools/argonia_world/talk_place.py` a place's, and every brief generator gives each fact of a window to one owner: the speaker of the first
 topic that states it, in the order the player meets them (the quest record's topic order; quest people; talkers).
 The brief's **Already said near you** lists who else speaks in the person's windows, what they answer and which
 facts they own; a fact this person shares with an owner is listed under **Facts you leave to their owner** (in a
@@ -86,8 +87,8 @@ path `$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker ref6 or brief name>/<gr
 (the speaker's race file) and refusals; trade and service; place and directions (with each route's shape from the
 brief); rumours and advice; creatures and danger; quest arcs (offer, detail, directions, reminder, success,
 failure); topics in general. Each returns up to four lines per topic and wording. Check every id and quote against
-the corpus before using it, and name the ids each topic is modelled on in the return. `talk_brief.py load`
-refuses a person with no finds. Never paste Morrowind lines into the repo.
+the corpus before using it, and name the ids each topic is modelled on in the return. A person's lines are not
+taken without their finds. Never paste Morrowind lines into the repo.
 
 ## 4. Voice rules
 

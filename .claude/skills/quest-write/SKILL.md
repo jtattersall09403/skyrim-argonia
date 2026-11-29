@@ -45,8 +45,8 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
 - **Read the world it stands on**: the place's facts (`fact` by `place_id`, in `ord` order), its people
   (`place_person`, `npc`, `npc_faction`), their stance (`stance*`), the culture sheets they chain (`culture_*`), the
   other quests at the place and its neighbours (`quest` by `settlement`), the lore in `story/lore/` and
-  [province-vibe](../../../story/design/province-vibe.md). A room without a load door is a walk-in building from
-  `bmv_shell` (by `settlement`, class A first).
+  [province-vibe](../../../story/design/province-vibe.md). A room the place lacks is added by place-rooms from one
+  other source.
 - **Cast**: a recurring person from `story/design/quests/36-cast-roster.md` under `35-cast.md`; a placed person is
   an `npc` row; a person in neither, nor placed in one of our places, is an `invented` persona to add.
 - **Novelty**: scan the other quests of the line and at the place. The quest collides if it shares its primary shape with
@@ -97,7 +97,7 @@ general.md's table of dramatic jobs, never scripted.
    giver's opening topic, open at stage 0 and gated on the giver alive, sets the first shown stage (the build makes
    the quest run from a new game, waiting at stage 0, and starts it with the game; nothing is listed by hand).
    *Another quest*: `startWhen` names that quest's stage. *Speaking first*: the giver's opening line is the quest's
-   one speaks-first line (rule 8). The settlement's talkers point at a quest that can start through their rumours,
+   one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours,
    which the build gates on the quest's start window.
 2. **A stage moves only by an allowed trigger**: a line the player picks, a named thing taken, a named thing used or
    read, a named person dying, another quest's stage. To have the player find a place, put a named thing there to
