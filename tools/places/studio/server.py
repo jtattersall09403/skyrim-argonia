@@ -21,7 +21,7 @@ import warnings
 from aiohttp import web
 
 from tools.places import navexport, needs, notes, quest_spots
-from tools.places.studio import awake, links, offline, served, walk_api
+from tools.places.studio import awake, links, map_api, offline, served, walk_api
 from tools.places.studio.saves import AUTOSAVE, PLACE_ID, SAVE_ID, Conflict, Saves, atomic_write
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -951,6 +951,7 @@ def make_app(cfg: Config | None = None) -> web.Application:
     r.add_get("/", web_file)
     r.add_get("/{path:(?!api/).+}", web_file)
     walk_api.add_routes(app)
+    map_api.add_routes(app)
     app.on_startup.append(on_start)
     app.on_cleanup.append(on_stop)
     return app

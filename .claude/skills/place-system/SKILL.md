@@ -47,6 +47,7 @@ record or asset content into a place file.
 | 8 | Quest things and persons placed where a player finds and recognises them; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
+| 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |

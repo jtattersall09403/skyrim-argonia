@@ -165,6 +165,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   edits now"; each edit is taught once, so a later finalise teaches only what is new.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
+- 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
+  Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
+  you tapped, Services, Ways in and Layers; a second rail button, Services, lists the services in the side panel.
+  A tap on the map shows what a thing is; a double tap, or the Go button on any row, moves the 3D camera there and
+  closes the map. The minimap sits at the lower right of Our place, can be switched off under the map's Layers tab,
+  and a tap on it moves the camera. A road's way in counts as designed when one of the place's own streets or walks
+  ends within about ten metres of where the road arrives; otherwise the Ways in list says plainly that no street
+  meets the road there.
 
 ## The game
 
