@@ -705,8 +705,10 @@ def in_pool(a: dict, b: dict) -> bool:
     from tools.places.own_bases import FOUL_POOL
 
     def pool(t):   # the sap stage's pool by its id (the plugin's read-back keeps the row's id), a hand pool by its base,
-        # and a sick Hist's fouled pool, which holds the same eggs in its edge
-        return t.get("base") in (*sap.POOLS, FOUL_POOL) or ".sap." in str(t.get("id") or "")
+        # and a sick Hist's fouled pool, which holds the same eggs in its edge (built, its base is the places plugin's
+        # copy: known by the pools' puddle model)
+        return (t.get("base") in (*sap.POOLS, FOUL_POOL) or ".sap." in str(t.get("id") or "")
+                or POOL_MODEL in str(t.get("model") or "").replace("\\", "/").lower())
 
     def small(t):  # a thing laid in it (an egg, a jar), never a tree or a building: another Hist under a pool still faults
         bb = t.get("bounds")
@@ -715,6 +717,7 @@ def in_pool(a: dict, b: dict) -> bool:
 
 
 POOL_SMALL = 64.0   # units: the largest half-extent of a thing that lies in a sap pool
+POOL_MODEL = "water/waterpuddle01.nif"   # the sap pools' model, the amber and the fouled (own_bases)
 
 
 FRAME_WORDS = ("door", "entrance", "pillar", "arch", "frame", "gate", "portal", "jamb")

@@ -662,14 +662,6 @@
    {
     "check": "overlap",
     "ids": [
-     "AshgateHut/Journey to Baan Malur.esp:2D06C8",
-     "outpost-m13-m65.LOOK033PLACE"
-    ],
-    "why": "the guest's bedroll is laid on the hut's rug, seen from above in the room's overview"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
      "outpost-m13-m65.KF1HK7YVRJTDFWK82PWQ3ZYPEG"
     ],
