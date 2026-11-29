@@ -463,7 +463,13 @@
     "scale": 1.0,
     "why": "scratch proof, kit piece: the shrine's dead end, closing it at the east"
    }
-  ]
+  ],
+  "room_names": {
+   "ScratchKitNew": {
+    "name": "Sunken Ayleid Ruin",
+    "why": "a small Ayleid ruin under the marsh: a burial room and a shrine of Auriel off its crossing"
+   }
+  }
  },
  "fit": {
   "pivot": [
@@ -606,6 +612,7 @@
   "agent-20261122T063731",
   "agent-20261122T064137",
   "agent-20261122T070613",
-  "agent-20261124T202712"
+  "agent-20261124T202712",
+  "agent-20261129T183901"
  ]
 }
