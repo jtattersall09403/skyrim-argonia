@@ -2,7 +2,9 @@
 
 The first tools of the model workshop ([the proposal](../../docs/research/new-art/PROPOSAL.md)), written for the
 dugout canoe test. Each is one half of a measure-and-look stage; nothing they make is committed (it lives under
-`out/newart/`).
+`out/newart/`). The workshop's outputs, the only copy of paid generations, were moved on 2026-11-29 to
+`s3://argonia-private-050977237313/archive/newart-workshop/` (17,778 files, 3.1 GB, sizes and checksums verified);
+`aws s3 sync` that prefix back to `out/newart/` to work on them again.
 
 | Tool | Stage | What it does |
 |---|---|---|

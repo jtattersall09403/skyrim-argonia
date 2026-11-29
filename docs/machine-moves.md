@@ -35,6 +35,22 @@ mod cache we fetch from: never pruned), `nw/` 4.9 GB (LOD 3.5, world files 0.6, 
 what is referenced or newest), `shadercache/` 0.1, `places/` 0.001; about $0.60 a month. No machine images and no
 EBS snapshots exist. Incomplete multipart uploads and versioning cannot be listed by the build VM's role.
 
+**The owed stage, run at the final deploy.** 72 rows of `mods/dependencies.json` (the armour and weapon packs adopted
+on 2026-11-24, and five asset packs laid by hand in `~/games/skyrimse/newworld-assets`) have no stage record
+(`stack.py plan` lists them). The deploy runs, from a tree level with `origin/main`:
+`tooling/job_guard.sh run stage -- ~/.argonia/venv/bin/python infra/gpu-box/stack.py stage`, then
+`stack.py push`, then the rebuild stages the new mod list makes stale (`tools/newworld/rebuild.sh` decides). It
+fetches each row from the bucket one at a time and unpacks it beside its staged copy: about 2.4 GB lands, with a
+peak of about 1 GB more per row, and it refuses to start under 10 GB free (`--reserve-gb`, never under 3). After
+the push the copies of those five rows under `newworld-assets` are duplicates and go, and the next tidy cuts the
+new rows to what the records reach.
+
+**Rows laid only to be pushed.** A row the build VM's tools never read (frameworks, animations, the HUD, shader
+mods) need not stay here between deploys: `stack.py stage` lays any row whose folder is missing again from the
+local archive or the bucket, and `push` sends only rows whose record changed. Measured 2026-11-29 these rows hold
+under 1 GB together (the packs' 26 GB of their own bytes is 18.6 GB BM&V, a place source), so the cut works at the
+grain of files, not rows.
+
 ## Tidying is automatic
 
 `tooling/disk.sh tidy` is the one tidy of the disk, the lane worktrees and the bucket (the rules are

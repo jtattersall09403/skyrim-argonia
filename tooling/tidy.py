@@ -597,7 +597,7 @@ def big_pip_cache(cache: Path = None, mb: float = None) -> list[tuple[Path, str]
 
 # the navmesh tool's input rasters (tools/navmesh/inputs.py): written whole at the start of every build and read
 # only by that build's own check, so a build's leftover rasters are rubbish once it has ended (300 MB each)
-NAV_RASTERS = ("out/places/draft_check/*/navmesh/in", "out/places/navmesh/*/in", "out/places/plan/navmesh/*/in",
+NAV_RASTERS = ("out/places/draft_check/*/navmesh/in", "out/places/draft_check/*/navmesh/*/in", "out/places/navmesh/*/in", "out/places/plan/navmesh/*/in",
                "out/newworld/navmesh-samples/*/in", "out/newworld/navmesh-sample/*/in")
 ZCACHE_GB = float(os.environ.get("TIDY_ZCACHE_GB", "1.5"))  # the studio's compressed copies kept, newest first
 

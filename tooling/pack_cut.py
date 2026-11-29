@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Cut the staged mod packs to what can be used: a loose texture nothing names is deleted from the build VM's stack.
+"""Cut the staged mod packs to what the records reach: a loose model or texture nothing reaches is deleted.
 
-A texture is used when a model (.nif), a plugin, a script or a config of any staged mod, of the new world's asset
-folders or of the game's Data names it; when it replaces a path some archive holds; when it is a map of a used
-texture (`x_n.dds` beside `x.dds`); or when the engine finds it by its folder alone (terrain, LOD, faces, the
-interface, the sky). Nothing names the rest, so nothing reads it: not the studio, the checks, the world build or
-the game. Only a row that is staged under its current key and already pushed to the play machine is cut (the
+A model is reached when a plugin (any staged mod's, the game's or our own built world and places) or a config names
+it, when it lies in a folder the engine reads by name (actors, terrain, LOD, effects, markers), or when a reached
+model names it. A texture is reached when a reached model, a plugin or a config names it by its exact path, when it
+replaces a path some archive holds, when it is a map of a reached texture (`x_n.dds` beside `x.dds`), or when the
+engine reads its folder by name (terrain, LOD, faces, the interface, the sky). The asset pool, the studio, the
+checks and the world build all start from records, so nothing reads the rest. Only a row that is staged under its current key and already pushed to the play machine is cut (the
 machine keeps every file; stack.py verify compares the machine with installed.json, never with this folder), and a
 mod that packs its own archives is left whole. A restage lays the row whole again and the next tidy cuts it again.
 
-  python3 tooling/pack_cut.py [--dry-run]     what goes, by mod, and the room it frees
+  python3 tooling/pack_cut.py [--dry-run]     what goes, by mod, and the room it frees (the list kept in the state)
+  python3 tooling/pack_cut.py --listed        delete exactly what the last dry run listed
 The scan is cached under ~/.argonia/state/pack-cut.json, keyed by what is staged; it runs again only when that changes.
 """
 import argparse
@@ -27,26 +29,41 @@ ASSETS = Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games/skyrimse/newworl
 DATA = Path(os.environ.get("ARGONIA_DATA", HOME / "games/skyrimse/Data"))
 STATE = Path(os.environ.get("TIDY_STATE", HOME / ".argonia/state"))
 REPO = Path(__file__).resolve().parents[1]
+MAIN = Path(os.environ.get("ARGONIA_MAIN", HOME / "skyrim-argonia"))  # the main tree: the built world and places
 
-READ = (".nif", ".esp", ".esm", ".esl", ".pex", ".json", ".ini", ".txt", ".xml", ".btt", ".bto", ".swf", ".dll",
-        ".hkx", ".toml", ".yaml")
+PLUGINS = (".esp", ".esm", ".esl")
+TEXT = (".pex", ".json", ".jsonl", ".ini", ".txt", ".xml", ".btt", ".bto", ".swf", ".dll", ".toml", ".yaml", ".hkx")
 ENGINE = ("terrain\\", "lod\\", "actors\\character\\", "interface\\", "sky\\", "landscape\\lod\\", "effects\\",
           "cubemaps\\", "water\\", "dyndolod\\")
+ENGINE_MESHES = ("actors\\", "terrain\\", "lod\\", "dyndolod\\", "animobjects\\", "sky\\", "interface\\",
+                 "effects\\", "magic\\", "water\\", "cameras\\", "markers\\", "marker", "_1stperson\\")
 MAP = re.compile(r"_(n|msn|s|g|e|m|p|sk|b|bl|em|d|h|rim|spec|glow|env|envmask|mask)$")
-DDS = re.compile(rb"[\x20-\x7e]{1,255}\.dds", re.I)
+RUN = re.compile(rb"[\x20\x21\x23-\x7e\x80-\xff]{1,255}?\.(dds|nif)(?![\x20\x21\x23-\x7e\x80-\xff])", re.I)  # cp1252 too; a quote ends a JSON path
 
 
 def names(data: bytes, nif: bool = False) -> set[str]:
-    """Every .dds path the bytes name: each printable run that ends in .dds (a superset of a NIF's length-prefixed
-    strings; what is kept is judged by the path and also by its file name alone, so a run's leading bytes never
-    lose a texture)."""
-    return {m.group().decode("ascii").lower() for m in DDS.finditer(data)}
+    """Every .dds and .nif path the bytes name, as a printable run (in a NIF, the run cut to its length-prefixed
+    string, so a path is read exactly)."""
+    out = set()
+    for m in RUN.finditer(data):
+        s, e = m.start(), m.end()
+        if nif:
+            for st in range(s, e - 4):
+                if st >= 4 and int.from_bytes(data[st - 4:st], "little") == e - st:
+                    s = st
+                    break
+        out.add(data[s:e].decode("cp1252", "replace").lower())
+    return out
 
 
 def norm(t: str) -> str:
+    """A data path under its root folder: `arch\\x.dds` for textures, `arch\\x.nif` for meshes."""
     t = t.replace("/", "\\").lower().strip().lstrip("\\")
-    i = t.rfind("textures\\")
-    return t[i + 9:] if i >= 0 else t
+    root = "textures\\" if t.endswith(".dds") else "meshes\\"
+    if t.startswith(root):
+        return t[len(root):]
+    i = t.rfind("\\" + root)  # an authoring tool's absolute path; never a folder whose name merely ends in the word
+    return t[i + len(root) + 1:] if i >= 0 else t
 
 
 def _refs(p: str) -> set[str]:
@@ -57,61 +74,93 @@ def _refs(p: str) -> set[str]:
     return {norm(t) for t in names(b, p.lower().endswith(".nif"))}
 
 
-def readers(roots) -> list[str]:
+def files(roots, ext) -> list[str]:
     out = []
     for r in roots:
         for dp, _, fn in os.walk(r):
-            out += [os.path.join(dp, f) for f in fn if f.lower().endswith(READ)]
+            out += [os.path.join(dp, f) for f in fn if f.lower().endswith(ext)]
     return out
 
 
-def referenced(roots, workers: int = 2) -> set[str]:
-    files, out = readers(roots), set()
+def _scan(paths, workers) -> set[str]:
+    out = set()
     with ProcessPoolExecutor(workers) as ex:
-        for r in ex.map(_refs, files, chunksize=200):
+        for r in ex.map(_refs, paths, chunksize=100):
             out |= r
     return out
 
 
+def meshes(mod: Path) -> dict[str, Path]:
+    return {rel: f for f, rel in loose(mod, "meshes", ".nif")}
+
+
+def referenced(roots, mods: Path, workers: int = 2, plugin_roots=()) -> set[str]:
+    """What the records reach: every model a plugin (any staged mod's, the game's, ours) or a config names, every
+    model in a folder the engine reads by name, the models those models name, and every texture any of them names."""
+    refs = _scan(files([*roots, *plugin_roots], PLUGINS + TEXT), workers)
+    every = {}
+    for r in roots:
+        for mod in sorted(Path(r).iterdir()) if Path(r).is_dir() else ():
+            if mod.is_dir():
+                for rel, f in meshes(mod).items():
+                    every.setdefault(rel, []).append(str(f))
+    todo = {m for m in every if m in refs or m.startswith(ENGINE_MESHES)}
+    done = set()
+    while todo:
+        got = _scan([f for m in todo for f in every[m]], workers)
+        done |= todo
+        refs |= got
+        todo = {m for m in got if m in every and m not in done}
+    return refs
+
+
 def archived(roots) -> set[str]:
-    """Every texture path any archive holds (a loose file at one of them replaces it)."""
+    """Every texture and model path any archive holds (a loose file at one of them replaces it)."""
     sys.path.insert(0, str(REPO))
     from tools.navmesh import bsa
     out = set()
     for r in roots:
         for p in Path(r).rglob("*.bsa"):
             try:
-                out |= {norm(k) for k in bsa.Archive(bsa.local(p)).files if k.lower().endswith(".dds")}
+                out |= {norm(k) for k in bsa.Archive(bsa.local(p)).files if k.lower().endswith((".dds", ".nif"))}
             except (ValueError, OSError):
                 continue
     return out
 
 
-def textures(mod: Path) -> list[tuple[Path, str]]:
-    """(file, path under textures\\) for every loose .dds of a mod, whatever the folders' case."""
+def loose(mod: Path, root: str, ext: str) -> list[tuple[Path, str]]:
+    """(file, path under root) for every loose file of a mod with that extension, whatever the folders' case."""
     out = []
     for t in mod.iterdir() if mod.is_dir() else ():
-        if t.is_dir() and t.name.lower() == "textures":
+        if t.is_dir() and t.name.lower() == root:
             out += [(f, str(f.relative_to(t)).replace("/", "\\").lower()) for f in t.rglob("*")
-                    if f.is_file() and f.suffix.lower() == ".dds"]
+                    if f.is_file() and f.suffix.lower() == ext]
     return out
 
 
+def textures(mod: Path) -> list[tuple[Path, str]]:
+    return loose(mod, "textures", ".dds")
+
+
 def used(rel: str, refs: set[str], arcs: set[str], bases: set[str]) -> bool:
-    if rel in refs or rel in arcs or rel.startswith(ENGINE):
+    if rel in refs or rel in arcs:
         return True
-    return MAP.sub("", rel[:-4].rsplit("\\", 1)[-1]) in bases
+    if rel.endswith(".nif"):
+        return rel.startswith(ENGINE_MESHES)
+    return rel.startswith(ENGINE) or MAP.sub("", rel[:-4]) in bases
 
 
 def unused(mods: Path, refs: set[str], arcs: set[str], rows: set[str] | None = None) -> list[Path]:
-    bases = {MAP.sub("", r[:-4].replace("/", "\\").rsplit("\\", 1)[-1]) for r in refs if r.endswith(".dds")}
+    """Models no record reaches and textures nothing reached names, in the given rows; a mod with its own
+    archive stays whole."""
+    bases = {MAP.sub("", r[:-4]) for r in refs if r.endswith(".dds")}
     out = []
     for mod in sorted(mods.iterdir()) if mods.is_dir() else ():
         if rows is not None and mod.name not in rows:
             continue
-        if any(f.suffix.lower() == ".bsa" for f in mod.iterdir()):
+        if mod.name.startswith("argonia-") or any(f.suffix.lower() == ".bsa" for f in mod.iterdir()):
             continue
-        out += [f for f, rel in textures(mod) if not used(rel, refs, arcs, bases)]
+        out += [f for f, rel in [*textures(mod), *loose(mod, "meshes", ".nif")] if not used(rel, refs, arcs, bases)]
     return out
 
 
@@ -130,7 +179,7 @@ def pushed_rows(stack: Path = STACK) -> set[str]:
 
 
 def stack_key(stack: Path = STACK) -> str:
-    h = hashlib.sha256()
+    h = hashlib.sha256(Path(__file__).read_bytes())  # a change of these rules scans again
     for d in (stack / "staged", ASSETS):
         for f in sorted(d.glob("*")) if d.is_dir() else ():
             h.update(f"{f.name}{f.stat().st_mtime_ns}".encode())
@@ -152,7 +201,8 @@ def plan(stack: Path = STACK, workers: int = 2) -> list[Path]:
     except (OSError, ValueError):
         pass
     roots = [mods, ASSETS, DATA]
-    out = [f for f in unused(mods, referenced(roots, workers), archived(roots), rows) if f.stat().st_nlink == 1]
+    ours = [MAIN / "out" / "newworld" / "plugin", MAIN / "out" / "places" / "plugin", MAIN / "out" / "places" / "catalogue"]
+    out = [f for f in unused(mods, referenced(roots, mods, workers, ours), archived(roots), rows) if f.stat().st_nlink == 1]
     STATE.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps({"key": key, "files": len(out)}))
     (STATE / "pack-cut-files.txt").write_text("".join(f"{f}\n" for f in out))
@@ -167,15 +217,23 @@ def mark_cut(stack: Path = STACK):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--listed", action="store_true", help="delete what the last --dry-run listed, if nothing was staged since")
     a = ap.parse_args(argv)
-    fs = plan()
+    if a.listed:
+        c = json.loads((STATE / "pack-cut.json").read_text())
+        if c.get("key") != stack_key():
+            raise SystemExit("pack_cut: something was staged since the listing; run --dry-run again")
+        fs = [Path(x) for x in (STATE / "pack-cut-files.txt").read_text().splitlines() if x]
+        fs = [f for f in fs if f.is_file()]
+    else:
+        fs = plan()
     by = {}
     for f in fs:
         m = f.relative_to(STACK / "MO2" / "mods").parts[0]
         by[m] = by.get(m, 0) + f.stat().st_size
     for m, n in sorted(by.items(), key=lambda x: -x[1]):
         print(f"{m}: {len([f for f in fs if f.relative_to(STACK / 'MO2' / 'mods').parts[0] == m])} files, {n / 2**20:.0f} MB")
-    print(f"{'would free' if a.dry_run else 'freed'} {sum(by.values()) / 2**30:.2f} GB in {len(fs)} unused textures")
+    print(f"{'would free' if a.dry_run else 'freed'} {sum(by.values()) / 2**30:.2f} GB in {len(fs)} unused models and textures")
     if not a.dry_run:
         for f in fs:
             f.unlink(missing_ok=True)

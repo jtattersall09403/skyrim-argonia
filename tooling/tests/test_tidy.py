@@ -422,15 +422,16 @@ def test_tidy_disk_applies_the_four_rules(tmp_path, monkeypatch):
 
 def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
     old = tmp_path / "out/places/draft_check/p/navmesh/in/height.f32"
+    nested = tmp_path / "out/places/draft_check/p/navmesh/p/in/water.f32"
     new = tmp_path / "out/newworld/navmesh-samples/marsh/in/water.f32"
     keep = tmp_path / "out/places/draft_check/p/navmesh/in/cells.json"
     world = tmp_path / "out/newworld/plugin/navmesh/in/height.f32"
-    for f in (old, new, keep, world):
+    for f in (old, nested, new, keep, world):
         write(f, "x")
-    for f in (old, keep, world):
+    for f in (old, nested, keep, world):
         _age(f, 9)
     got = [p for p, _ in tidy.navmesh_rasters([tmp_path], time.time())]
-    assert got == [old]  # a recent build's rasters, the json beside them and the world's own navmesh stay
+    assert got == [old, nested]  # a recent build's rasters, the json beside them and the world's own navmesh stay
 
 
 def test_capped_cache_keeps_the_newest(tmp_path):
@@ -455,7 +456,15 @@ def test_pack_cut_keeps_what_anything_names(tmp_path):
     nif = b"\x00" + len(path).to_bytes(4, "little") + path
     assert pack_cut.names(nif, True) == {"textures\\arch\\wall.dds"}
     refs = {pack_cut.norm(x) for x in pack_cut.names(nif, True)}
+    write(mods / "m" / "meshes" / "arch" / "wall.nif", "x")
+    write(mods / "m" / "meshes" / "arch" / "lost.nif", "x")
+    write(mods / "m" / "meshes" / "actors" / "c" / "skeleton.nif", "x")
+    refs.add("arch\\wall.nif")
     got = pack_cut.unused(mods, refs, {"arch\\vanilla.dds"}, rows={"m", "packed"})
     # named, its map, a replacer, the engine's folder, a mod with its own archive and an unpushed row all stay
-    assert [p.name for p in got] == ["orphan.dds"]
+    assert sorted(p.name for p in got) == ["lost.nif", "orphan.dds"]
+    plug = b"MODL" + b"\x10\x00" + b"Arch\\Wall.nif\x00" + b"x\\y.dds\x00"
+    assert {pack_cut.norm(x) for x in pack_cut.names(plug)} == {"arch\\wall.nif", "x\\y.dds"}
+    odd = b"\x00" + "dishes°.nif".encode("cp1252") + b"\x00" + b'{"model": "22mjymeshes/b1.nif"}'
+    assert {pack_cut.norm(x) for x in pack_cut.names(odd)} == {"dishes°.nif", "22mjymeshes\\b1.nif"}
     assert pack_cut.plan(tmp_path / "nostack") == []  # nothing pushed: nothing cut, no scan
