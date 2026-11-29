@@ -10,14 +10,14 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 0,
-   "summary": "A clearing with one reed hut on dry ground north of Stormhold, set aside as the quest proving ground: the stations where each building block of our quests is walked and recorded (docs/design/block-test.md).",
+   "summary": "A clearing with one domed mud hut on dry ground north of Stormhold, set aside as the quest proving ground: the stations where each building block of our quests is walked and recorded (docs/design/block-test.md).",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "source",
-     "text": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank.",
+     "text": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. The hut has no Nordic piece. Still to add: nothing beyond the posts, their banners and the young Hist, which the draft lays.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

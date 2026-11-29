@@ -69,6 +69,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7230.0,
+    "y": -4080.0,
+    "z": 5868.0,
+    "rz": 0.7854
+   },
    "name": "Keeper 9"
   },
   {
@@ -76,13 +84,13 @@
    "kind": "marker",
    "enabled": true,
    "placement": {
-    "existing": "000000:ArgoniaNWPlaces.esp"
+    "existing": "040013:ArgoniaNWPlaces.esp"
    },
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8600.0,
-    "y": -469700.0,
+    "x": 8400.0,
+    "y": -468950.0,
     "z": 0.0,
     "rz": 0.0
    }

@@ -114,7 +114,7 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": 6400.0,
-    "y": -469700.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -133,6 +133,14 @@
      "place": "proving-ground",
      "rule": "navmesh"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7540.0,
+    "y": -3800.0,
+    "z": 5868.0,
+    "rz": 3.927
    },
    "name": "Hall Keeper 4"
   },
@@ -153,10 +161,10 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6700.0,
-    "y": -469700.0,
+    "x": 6550.0,
+    "y": -469540.0,
     "z": 0.0,
-    "rz": 0.0
+    "rz": 3.1416
    },
    "contents": []
   },

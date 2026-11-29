@@ -292,11 +292,11 @@ It is to be built from Ruins in Black Marsh North.esp (a ruin imperial: 1 buildi
 
 ### Proving Ground
 
-A landmark, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by nobody; nobody lives there. It is not built yet. <!-- place:proving-ground -->
+A landmark, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by nobody; nobody lives there. It is drafted: its place files are in newworld/places/proving-ground. <!-- place:proving-ground -->
 
 
 
-Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. <!-- place_note:proving-ground/source -->
+Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. The hut has no Nordic piece. Still to add: nothing beyond the posts, their banners and the young Hist, which the draft lays. <!-- place_note:proving-ground/source -->
 
 It promises the player nothing in its record. <!-- place_give:proving-ground -->
 
@@ -304,7 +304,7 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 
 The nearest stop is the boat stop at Stormhold, 590 m away across the marsh on foot. No road reaches it. <!-- travel_approach:proving-ground; road_node:place=proving-ground -->
 
-It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." <!-- place_source:proving-ground/0; source_place:kingofthemurkmire.keebahollowlocation -->
+It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." Similar sources: Haj-Uxith (homestead, 7 buildings, 0 interiors), Root Whisper Village (homestead, 8 buildings, 0 interiors) and Traitors Post (homestead, 2 buildings, 0 interiors). <!-- place_source:proving-ground/0; source_place:kingofthemurkmire.keebahollowlocation; place_source:proving-ground/1; place_source:proving-ground/2; place_source:proving-ground/3 -->
 
 ## What ranges it
 

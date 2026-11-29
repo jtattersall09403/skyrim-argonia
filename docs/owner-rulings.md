@@ -1212,7 +1212,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
   region's data gives.
 - **2026-11-29 (#108), the block test (decided by the lead, for the owner to confirm).** The block test is kept and
-  moved to the new world as the proving ground: a clearing with one reed hall in the Valley of Storms, about 585 m north of
+  moved to the new world as the proving ground: a clearing with one domed mud hut in the Valley of Storms, about 585 m north of
   Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not one
   sequence: 13 small stations, each a tiny quest built like any other, cover every shape and pairing our quests use or
   plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and
@@ -1220,3 +1220,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   change to the builder or a generic script sends its shapes back to their station. The check only reports until
   the owner's first walk is recorded, and refuses from then on. The fourteen blocks not yet built have their stations
   written and are added the day each block is. The old test on Lilmoth's dock is removed.
+- **2026-11-29 (#108), the proving ground as built (decided by the lead, for the owner to confirm).** It was first
+  put a little further north, but that ground lies in the band outside the province's edge where the world has no
+  walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba
+  Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor
+  stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a
+  wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's
+  keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands
+  by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of
+  the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you
+  there but the stations' own bandit and mudcrab.

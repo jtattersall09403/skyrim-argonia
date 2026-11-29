@@ -144,7 +144,7 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": 5200.0,
-    "y": -469700.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -167,8 +167,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5400.0,
-    "y": -469700.0,
+    "x": 5350.0,
+    "y": -469550.0,
     "z": 0.0,
     "rz": 0.0
    }

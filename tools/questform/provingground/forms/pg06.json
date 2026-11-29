@@ -121,7 +121,7 @@
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
     "x": 6800.0,
-    "y": -469700.0,
+    "y": -469840.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -132,7 +132,7 @@
    "kind": "door",
    "enabled": true,
    "placement": {
-    "existing": "000000:ArgoniaNWPlaces.esp"
+    "existing": "040024:ArgoniaNWPlaces.esp"
    },
    "lock": {
     "level": "key"
@@ -140,9 +140,9 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7000.0,
-    "y": -469700.0,
-    "z": 0.0,
+    "x": 6999.78,
+    "y": -469320.53,
+    "z": 244.95,
     "rz": 0.0
    }
   },
@@ -151,7 +151,15 @@
    "kind": "door",
    "enabled": true,
    "placement": {
-    "existing": "000000:ArgoniaNWPlaces.esp"
+    "existing": "040029:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7408.0,
+    "y": -3620.0,
+    "z": 5871.0,
+    "rz": 0.0
    }
   },
   {
@@ -167,6 +175,14 @@
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7665.0,
+    "y": -4065.0,
+    "z": 5948.0,
+    "rz": 0.0
    },
    "name": "Salt Pile"
   }
