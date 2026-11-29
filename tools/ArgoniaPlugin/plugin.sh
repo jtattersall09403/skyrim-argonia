@@ -4,7 +4,7 @@
 #                      needs the game data and staged profile), plugin/Argonia.ini -> out/Argonia.ini
 #   plugin.sh check    build, then serialize it back and diff with plugin/Argonia (round trip clean), then read the
 #                      ESP back (tools/ArgoniaPlugin list): every override carries its change; writes the records table
-#   plugin.sh cleancheck  build, then read the slice's clean-ups back from the ESP (CleanUp.cs)
+
 #   plugin.sh questcheck  build, then ask of every ARG_ quest whether it can happen: walks, starts, shapes, reachable stages,
 #                      endings, zones, people, offers, doors (QuestCheck.cs; --selftest runs its rules on hand-made models)
 #   plugin.sh placecheck build, then check every actor and object the plugin places against the winning navmesh, the
@@ -59,10 +59,7 @@ case "${1:-}" in
     diff -r "$yaml" "$rt/y" && echo "round trip clean: $(find "$yaml" -name '*.yaml' | wc -l) yaml files"
     tool list "$esp" docs/research/skyrim/argonia-esp-records.md "${lo[@]}" ;;
   surface) loadorder; tool surface "$2" "$3" "${lo[@]}" ;;
-  mapprobe) loadorder; tool mapprobe "${lo[@]}" ;;
-  cleancheck) build; tool cleancheck "$esp" "${lo[@]}" ;;
   inspect) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool inspect "$2" "${lo[@]}" ;;  # the load order, our built ESP last
-  musicprobe) loadorder; tool musicprobe "${lo[@]}" ;;
   questcheck) build; tool questcheck "$esp" papyrus "${lo[@]}" ;;
   placecheck) build; tool placecheck "$esp" "${lo[@]}" ;;
   questform-read) build; tool questform-read "$esp" "$2" "${lo[@]}" ;;

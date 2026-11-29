@@ -1,4 +1,4 @@
-"""The BM&V map's own pieces, without game files: the VHGT decode, the PNG writer, our markers' read."""
+"""The BM&V map's own pieces, without game files: the VHGT decode, the PNG writer."""
 import struct
 
 import numpy as np
@@ -17,8 +17,3 @@ def test_png_round_trip():
     img = np.random.default_rng(1).integers(0, 256, (7, 5, 4), dtype=np.uint8)
     b = build.png(img)
     assert b[:8] == b"\x89PNG\r\n\x1a\n" and (build.unpng(b) == img).all()
-
-
-def test_opening_marker_read_from_plugin():
-    m = [x for x in build.markers() if x["edid"] == "ARG_OpeningMarker"]
-    assert len(m) == 1 and m[0]["ws"] == "23D689:Black Marsh.esm" and (m[0]["x"], m[0]["y"]) == (30901.0, -2903.0)

@@ -1,9 +1,8 @@
-"""Where a new game starts on each card, read from the plugins the card lays.
+"""Where a new game starts on the New World card, read from the plugins the card lays.
 
 A new game runs MQ101 (03372B:Skyrim.esm). The load order's last plugin that overrides MQ101 owns its stage-0 fragment;
 ours is Argonia.esp's ARG_QF_MQ101, which moves the player to the new world's ArgoniaNWStartMarker (0x802 of
-ArgoniaNewWorld.esm) when that plugin is loaded and the marker can be found with no cell loaded, else to the barge hold's
-ARG_OpeningMarker (Argonia.esp). GetFormFromFile finds a reference in an unloaded cell only when it is persistent, so
+ArgoniaNewWorld.esm); the marker must be found with no cell loaded. GetFormFromFile finds a reference in an unloaded cell only when it is persistent, so
 the new world's marker must be a persistent reference of the world's persistent cell. The card's order is its MO2
 profile's plugins.txt, then our own plugins in stack.ps1's order ($OursPlugins).
 
@@ -22,11 +21,9 @@ MQ101 = 0x03372B
 NW_MARKER, NW_GIVE = 0x802, 0x090000
 PERSISTENT = 0x400
 # stack.ps1 $OursPlugins: (name, path under out/) per card, laid after the profile's plugins
-OURS = {"Argonia": [("Argonia.esp", "Argonia.esp")],
-        "NewWorld": [("Argonia.esp", "Argonia.esp"), ("ArgoniaNewWorld.esm", "newworld/plugin/ArgoniaNewWorld.esm"),
+OURS = {"NewWorld": [("Argonia.esp", "Argonia.esp"), ("ArgoniaNewWorld.esm", "newworld/plugin/ArgoniaNewWorld.esm"),
                      ("ArgoniaNWPlaces.esp", "places/plugin/ArgoniaNWPlaces.esp")]}
-WANT = {"Argonia": "the barge hold (ARG_OpeningMarker, Argonia.esp)",
-        "NewWorld": "the new world's start (ArgoniaNWStartMarker, ArgoniaNewWorld.esm)"}
+WANT = {"NewWorld": "the new world's start (ArgoniaNWStartMarker, ArgoniaNewWorld.esm)"}
 
 
 def _header(data: bytes) -> tuple[list[str], int]:
@@ -123,16 +120,17 @@ def card(profile: str, out: Path, stack: Path, game: Path) -> tuple[str, list[st
         return "not ours (the winner's own start)", faults
     nw = facts.get("ArgoniaNewWorld.esm")
     if not nw:
-        return WANT["Argonia"], faults
+        faults.append("ArgoniaNewWorld.esm is not laid: a new game has nowhere to start")
+        return "nowhere", faults
     m = nw.get("marker")
     if not m or not nw.get("give"):
         faults.append("ArgoniaNewWorld.esm has no start marker 0x802 in the world's persistent cell (a ref of an exterior "
                       "cell is not loaded at a new game) or no give quest 0x090000 with ANW_TravelGive")
-        return WANT["Argonia"], faults
+        return "nowhere", faults
     if not (m["persistent"] and m["in_persistent_cell"]):
         faults.append(f"ArgoniaNewWorld.esm's start marker is not a persistent ref of the world's persistent cell ({m}): "
                       "GetFormFromFile finds nothing at a new game")
-        return WANT["Argonia"], faults
+        return "nowhere", faults
     return WANT["NewWorld"], faults
 
 
@@ -143,7 +141,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--game", type=Path, default=Path.home() / "games" / "skyrimse" / "Data")
     a = ap.parse_args(argv)
     bad = 0
-    for profile in ("Argonia", "NewWorld"):
+    for profile in ("NewWorld",):
         where, faults = card(profile, a.out, a.stack, a.game)
         ok = where == WANT[profile] and not faults
         bad += not ok

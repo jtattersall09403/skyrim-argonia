@@ -16,9 +16,6 @@ switch (args.FirstOrDefault())
     case "lockstudy": LockStudy.Run(args[1..]); break;
     case "spells": return SpellStudy.Run(args[1..]);
     case "seat": Seat.Run(args[1..]); break;
-    case "cleancheck": return CleanUp.Check(args[1], args[2..]);
-    case "mapprobe": MapFix.Probe(args[1..]); break;
-    case "musicprobe": Music.Probe(args[1..]); break;
     case "blockstudy": BlockTestStudy.Run(args[1]); break;
     case "surface": Surface.Run(args[1..]); break;
     case "asset": File.WriteAllBytes(args[2], new Surface.Assets(args[3..]).Read(args[1]) ?? throw new FileNotFoundException(args[1])); break; // read only, to a scratch path

@@ -113,7 +113,6 @@
    {"glob": "tools/tests/test_newworld_consistency.py", "why": "the check's fixtures"}
   ],
   "owed": [
-   {"glob": "plugin/Argonia/**", "why": "the earlier build's quests (ARG_TG01, ARG_TG02, ARG_MortalWatch, ARG_MQ01 to ARG_MQ05), their topics, the faction records ARG_F_faction_night_reed_chapter and ARG_F_faction_veiled_reed and the fence's actor base: written by the seed from story/data, retired at the next quest build"},
    {"glob": "plugin/questform-formids.json", "why": "the seed's form id map of the same quests, rewritten by the next quest build"},
    {"glob": "docs/research/skyrim/argonia-esp-records.md", "why": "the built plugin's record listing, rewritten by make plugin-check after the next quest build"}
   ]

@@ -9,7 +9,6 @@ def test_our_plugins_follow_stack_ps1():
     ps1 = (S.REPO / "infra/gpu-box/stack.ps1").read_text()
     names = re.findall(r"name = '([^']+)'", ps1.split("$OursPlugins = ", 1)[1].split("# derived folders", 1)[0])
     assert [n for n, _ in S.OURS["NewWorld"]] == names
-    assert [n for n, _ in S.OURS["Argonia"]] == names[:1]
 
 
 def _rec(sig, flags, fid, body=b""):

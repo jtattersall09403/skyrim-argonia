@@ -7,8 +7,7 @@ the `.pex` files are build outputs and are sent by `infra/gpu-box/deploy.sh`.
 
 | Script | What it does |
 |---|---|
-| `ARG_QF_MQ101.psc` | MQ101's fragment script in `Argonia.esp`'s MQ101 override: the engine starts MQ101 on a new game; stage 0 starts `ARG_Opening` and stops MQ101 (no Helgen); with `ArgoniaNewWorld.esm` loaded (the New World card) it instead puts the player on `ArgoniaNWStartMarker` (0x802) and calls `ANW_TravelGive.BeginNewGame()` (0x090000) |
-| `ARG_StartQuestScript.psc` | `ARG_Opening`'s script: the player to `ARG_OpeningMarker` on Lilmoth's dock, the race menu, the roughspun tunic and footwraps, stage 10's journal line (PLAN Phase 1, the start) |
+| `ARG_QF_MQ101.psc` | MQ101's fragment script in `Argonia.esp`'s MQ101 override: the engine starts MQ101 on a new game; stage 0 puts the player on `ArgoniaNWStartMarker` (0x802 of `ArgoniaNewWorld.esm`), calls `ANW_TravelGive.BeginNewGame()` (0x090000) and stops MQ101 (no Helgen) |
 | `ARG_Effects.psc` | the quest form's results carried out, row by row: `Run(Op, What, Num, From, To, Quest, Speaker)`, a global function with one numbered operation per result (docs/design/quest-form.md, "How a form becomes records"); every operation is safe to repeat |
 | `ARG_QuestStages.psc` | the one stage script of every form-built quest: the rows (`Op`, `What`, `Num`), `Stages`, `StageFrom`, `StageTo`, and `QuestId`, `Kind`, `Labels` for the plugin reader; a fragment per stage (0 to 255, written by a generator) runs that stage's rows |
 | `ARG_LineEffects.psc` | the one response script of every form-built quest's lines: the line's rows, `Owner`, `Line`, `Written`; runs the rows as the line ends (as it begins for a speaks-first line) |

@@ -33,27 +33,7 @@ static class Listing
         var mqOk = !mq.Flags.HasFlag(Quest.Flag.StartGameEnabled) && mq.Stages.Count == 1 && mq.Stages[0].LogEntries.Count == 1 && mq.Aliases.Count == 0
                    && mq.VirtualMachineAdapter is IQuestAdapterGetter a && a.Fragments.Single().Stage == 0 && a.Scripts.Single().Name == "ARG_QF_MQ101";
         if (!mqOk) errs.Add("MQ101 is not the one-stage diversion (stage 0 needs one log entry for its fragment to run)");
-        sb.AppendLine($"| intro | quest | replaced: one stage 0 with one empty log entry, which its fragment (ARG_QF_MQ101) binds to (no entry, no fragment: New Game stayed on the menu, 2026-11-06); the fragment moves the player to ARG_OpeningMarker, starts ARG_Opening and stops MQ101; no aliases, scenes or Helgen stages | MQ101 `{mq.FormKey}` |");
-        var ws = mod.Worldspaces.Single(w => w.FormKey == FormKey.Factory("23D689:Black Marsh.esm"));
-        sb.AppendLine($"| opening | worldspace | BM&V's record kept, our marker in its persistent cell | {ws.EditorID} `{ws.FormKey}` |");
-        // The map (MapFix.cs): the four BM&V worlds' MNAM pan box set, the marker names fixed. The music (Music.cs):
-        // ZNAM on those four and the Underdark (a child world with no map of its own).
-        foreach (var w in mod.Worldspaces)
-        {
-            if (w.Music.IsNull) errs.Add($"{w.EditorID}: no music");
-            else sb.AppendLine($"| music | worldspace | ZNAM `{w.Music.FormKey}`, the rest kept | {w.EditorID} `{w.FormKey}` |");
-            if (w.Parent != null) continue;
-            var mnam = w.MapData;
-            if (mnam == null || mnam.NorthwestCellCoords.X >= mnam.SoutheastCellCoords.X || mnam.NorthwestCellCoords.Y <= mnam.SoutheastCellCoords.Y)
-                errs.Add($"{w.EditorID}: no map box");
-            else sb.AppendLine($"| map | worldspace | MNAM pan box NW({mnam.NorthwestCellCoords.X},{mnam.NorthwestCellCoords.Y}) SE({mnam.SoutheastCellCoords.X},{mnam.SoutheastCellCoords.Y}), the rest kept | {w.EditorID} `{w.FormKey}` |");
-        }
-        if (mod.Worldspaces.Count != 5) errs.Add($"{mod.Worldspaces.Count} worldspace overrides, not 5");
-        var markers = mod.Worldspaces.SelectMany(w => w.TopCell?.Persistent.OfType<IPlacedObjectGetter>() ?? []).Where(r => r.MapMarker != null)
-            .ToDictionary(r => r.FormKey.ToString(), r => r.MapMarker!.Name?.String);
-        foreach (var (k, n) in new[] { ("0934A4:Black Marsh North.esp", "Lilmoth"), ("083283:Black Marsh North.esp", "Southern Morrowind Pass") })
-            if (!markers.TryGetValue(k, out var got) || got != n) errs.Add($"map marker {k}: '{got}', not '{n}'");
-            else sb.AppendLine($"| map | map marker | name only: {n} | `{k}` |");
+        sb.AppendLine($"| intro | quest | replaced: one stage 0 with one empty log entry, which its fragment (ARG_QF_MQ101) binds to (no entry, no fragment: New Game stayed on the menu, 2026-11-06); the fragment moves the player to the new world's start marker (ArgoniaNewWorld.esm), runs its character creation and stops MQ101; no aliases, scenes or Helgen stages | MQ101 `{mq.FormKey}` |");
         var seen = new HashSet<string> { "MQ101", "ARG_Opening" };
         foreach (var g in plan.GetProperty("quests_sge_off").EnumerateObject())
         {
@@ -113,38 +93,13 @@ static class Listing
                 if (n.Conditions.Count != w.Conditions.Count + 1 || n.Parent.FormKey != w.Parent.FormKey || n.PreviousSibling.FormKey != w.PreviousSibling.FormKey)
                     errs.Add($"{n.EditorID ?? n.FormKey.ToString()}: differs from the winner beyond the gate");
             }
-            // The worldspace: the winner's own fields, and its plugin a master.
-            // Each world (the map's four): the winner's own fields but MNAM's NW/SE cells, and its plugin a master.
             var masters = mod.ModHeader.MasterReferences.Select(m => m.Master).ToList();
-            var wwin = Survey.Winners<IWorldspaceGetter>(lo);
-            foreach (var wo in mod.Worldspaces)
-            {
-                var (wwo, wfo) = wwin[wo.FormKey];
-                var wmask = new Worldspace.TranslationMask(true) { SubCells = false, TopCell = false, SubCellsTimestamp = false, SubCellsUnknown = false };  // the group stamp is the writer's
-                var wa = wo.DeepCopy(wmask); var wb = wwo.DeepCopy(wmask);
-                if (wa.MapData != null && wb.MapData != null) { wb.MapData.NorthwestCellCoords = wa.MapData.NorthwestCellCoords; wb.MapData.SoutheastCellCoords = wa.MapData.SoutheastCellCoords; }
-                wb.Music.SetTo(wa.Music.FormKey);
-                if (!wa.Equals(wb)) errs.Add($"{wo.EditorID}: not the winner's record ({wfo}) beyond the map box and music: {wa.GetEqualsMask(wb)}");
-                if (!masters.Contains(wfo)) errs.Add($"{wo.EditorID}: its winner {wfo} is not a master");
-            }
             // Every overridden record's winning plugin is a master, and the masters are in load order.
             foreach (var r in mod.EnumerateMajorRecords().Where(r => r.FormKey.ModKey != mod.ModKey))
                 if (!masters.Contains(r.FormKey.ModKey)) errs.Add($"{r.EditorID}: {r.FormKey.ModKey} not a master");
             var pos = masters.Select(m => lo.FindIndex(x => x.ModKey == m)).ToList();
             if (pos.Any(i => i < 0)) errs.Add("a master is not in the load order: " + string.Join(", ", masters.Where((m, i) => pos[i] < 0)));
             else if (!pos.SequenceEqual(pos.OrderBy(i => i))) errs.Add("masters out of load order");
-            // The marker stands on a winning navmesh triangle of its worldspace, within 16 units of its height.
-            var mk = mod.EnumerateMajorRecords<IPlacedObjectGetter>().Single(r => r.EditorID == "ARG_OpeningMarker");
-            var spot = mk.Placement!.Position;
-            var (ww, wfrom) = wwin[ws.FormKey];
-            var wsNav = ww.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).SelectMany(c => c.NavigationMeshes).Select(n => n.FormKey).ToHashSet();
-            foreach (var m in lo) foreach (var w2 in m.Worldspaces.Where(w2 => w2.FormKey == ws.FormKey))
-                foreach (var c in w2.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items)) foreach (var n in c.NavigationMeshes) wsNav.Add(n.FormKey);
-            var under = Seat.Under(lo, spot).Where(h => wsNav.Contains(h.Navmesh) && Math.Abs(h.Z - spot.Z) <= 16).ToList();
-            if (under.Count == 0) errs.Add("ARG_OpeningMarker: no winning navmesh triangle of its worldspace under it");
-            sb.AppendLine();
-            sb.AppendLine($"Worldspace {ws.EditorID}: the winner's record ({wfrom}), a master. ARG_OpeningMarker at {spot}: " +
-                          string.Join("; ", under.Select(h => $"on navmesh `{h.Navmesh.IDString()}` ({h.From}, the winner) triangle {h.Triangle}, its height {h.Z:F1}")) + ".");
             sb.AppendLine();
             sb.AppendLine($"Compared with the load order's winners ({loadOrder.Length} plugins): stage, alias, condition and script counts, flags, parent and sibling links equal but for the change.");
         }

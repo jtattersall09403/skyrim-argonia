@@ -242,5 +242,13 @@
   "conditions_from_winner": [
     "MG01ShoutNode",
     "CompanionsJorrvaskrTheftNode"
+  ],
+  "quests_retired": [
+    "quest.bc.bc01",
+    "quest.bc.bc02",
+    "quest.bc.bc03",
+    "quest.local.lq25",
+    "quest.local.lq30",
+    "quest.main.mq01"
   ]
 }
