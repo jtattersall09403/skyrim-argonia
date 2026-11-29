@@ -46,7 +46,7 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   by the door, then leave the hall by its door.
 - **Post 9, The Hist's two states.** Ask Hall Keeper 9 to give the word, then go out to post 9: the young tree should
   now be dead.
-- **Post 15 (inside the hall), A choice on a message box.** Ask Hall Keeper 15 to begin and take the garlic by her. A
+- **Post 15 (inside the hall), A choice on a message box.** Ask Hall Keeper 15 to begin and take the salt by her. A
   box asks how you plead and shows two buttons, "Ask for a hearing" and "Walk away". A third button, "Never shown",
   must not appear. Press "Ask for a hearing": the screen goes black, a message about the hearing shows, and the
   screen comes back. PASS is the station completed.

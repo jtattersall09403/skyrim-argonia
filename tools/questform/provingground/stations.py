@@ -849,10 +849,10 @@ ZONE_BASE = "033F50:Skyrim.esm"                # defaultSetStageTRIG: an arrival
 
 def _pg15(st):
     f = Form(st); k = f.keeper(inside=True)
-    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", ITEMS["garlic"], True, dx=160)
+    t = f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], True, dx=160)
     n = f"{f.sid}.heard"
     f.stage(0, "", shown=False)
-    f.stage(10, "Hall Keeper 15 says the garlic by her decides my case.", [_held(ITEMS["garlic"], 20)])
+    f.stage(10, "Hall Keeper 15 says the salt by her decides my case.", [_held(ITEMS["salt"], 20)])
     f.stage(20, "", [
         {"do": "choice", "text": "Station 15: how do you plead?", "buttons": [
             {"label": "Ask for a hearing", "stage": 30, "conditions": []},
@@ -863,10 +863,10 @@ def _pg15(st):
         {"do": "show_message", "text": "Station 15: the hearing, behind the black."}, {"do": "fade", "to": "clear"}],
         ending="completed")
     f.stage(31, "I walked away.", ending="completed")
-    f.objective(10, "Take the garlic by Hall Keeper 15.", [10], [20], [t])
+    f.objective(10, "Take the salt by Hall Keeper 15.", [10], [20], [t])
     f.begin(k); f.trigger("take", t, 10, 20)
     f.step("ask Hall Keeper 15 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
-    f.step("take the garlic: a box with two buttons opens (Ask for a hearing, Walk away)", [f"stage {f.edid} >= 20"],
+    f.step("take the salt: a box with two buttons opens (Ask for a hearing, Walk away)", [f"stage {f.edid} >= 20"],
            [f"done {f.edid} 20"])
     f.step("press Ask for a hearing: the screen goes black, the hearing's message shows, the screen comes back",
            [f"stage {f.edid} >= 30"], [f"done {f.edid} 30", f"quest {f.edid} completed"])

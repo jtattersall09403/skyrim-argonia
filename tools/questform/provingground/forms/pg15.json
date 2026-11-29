@@ -1,7 +1,7 @@
 {
  "version": 1,
  "names": {
-  "034D22:Skyrim.esm": "Garlic"
+  "034CDF:Skyrim.esm": "Salt Pile"
  },
  "quest": {
   "id": "quest.pg.pg15",
@@ -29,10 +29,10 @@
     {
      "do": "set_stage",
      "stage": 20,
-     "if_held": "034D22:Skyrim.esm"
+     "if_held": "034CDF:Skyrim.esm"
     }
    ],
-   "journal": "Hall Keeper 15 says the garlic by her decides my case."
+   "journal": "Hall Keeper 15 says the salt by her decides my case."
   },
   {
    "number": 20,
@@ -106,7 +106,7 @@
  "objectives": [
   {
    "number": 10,
-   "text": "Take the garlic by Hall Keeper 15.",
+   "text": "Take the salt by Hall Keeper 15.",
    "shown_at": [
     10
    ],
@@ -114,7 +114,7 @@
     20
    ],
    "targets": [
-    "thing.pg15.garlic"
+    "thing.pg15.salt"
    ]
   }
  ],
@@ -143,13 +143,13 @@
    "name": "Keeper 15"
   },
   {
-   "id": "thing.pg15.garlic",
+   "id": "thing.pg15.salt",
    "kind": "thing",
    "enabled": true,
    "placement": {
     "base": {
      "kind": "item",
-     "id": "034D22:Skyrim.esm"
+     "id": "034CDF:Skyrim.esm"
     },
     "anchor": {
      "place": "proving-ground",
@@ -163,7 +163,7 @@
     "y": -3760.0,
     "z": 5868.0
    },
-   "name": "Garlic"
+   "name": "Salt Pile"
   }
  ],
  "lines": [
@@ -188,9 +188,9 @@
  ],
  "triggers": [
   {
-   "id": "take.thing.pg15.garlic.10-20",
+   "id": "take.thing.pg15.salt.10-20",
    "kind": "take",
-   "ref": "thing.pg15.garlic",
+   "ref": "thing.pg15.salt",
    "prerequisite": 10,
    "sets": 20
   }
