@@ -336,7 +336,7 @@
     "pos": [
      8270.53,
      -3130.28,
-     6799.0
+     6801.54
     ],
     "rot_z": 1.5708,
     "tier": "AGENT_INVENTED",
@@ -1780,7 +1780,8 @@
   "agent-20261123T011157",
   "agent-20261123T013558",
   "agent-20261124T202206",
-  "agent-20261129T140503"
+  "agent-20261129T140503",
+  "agent-20261129T165053"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -1803,6 +1804,49 @@
    "owner_save": "open session",
    "rows": [
     "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.F4P5E0382SKCVR4YKKBP7NRRTJ"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 3,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F7A6A"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 4,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0FCE23",
+    "King of the Murkmire.esp:0FCE24",
+    "jal-veesa.esp0FCE23SWAPL",
+    "jal-veesa.esp0FCE24SWAPL"
    ]
   }
  ]
