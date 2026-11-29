@@ -167,6 +167,66 @@ def test_a_moved_base_that_changed_more_than_its_numbers_is_refused(tmp_path):
     assert "moves" not in json.loads(tree.pin_path.read_text())
 
 
+def _one_stage(tmp_path: Path):
+    """A stage that reads a moved store and writes one; its record as a green run leaves it."""
+    s = R.Stage("place", "t", cmds=(("true",),), reads=("out:newworld/a.json", "src:newworld/sources/world_origin.json"),
+                writes=("out:newworld/b.json",))
+    repo, out = tmp_path / "repo", tmp_path / "out"
+    (out / "newworld").mkdir(parents=True)
+    (repo / "newworld/sources").mkdir(parents=True)
+    (repo / "newworld/sources/world_origin.json").write_text('{"shift_cells": [0, 0]}')
+    (out / "newworld/a.json").write_text('{"x": 1}')
+    (out / "newworld/b.json").write_text('{"x": 2}')
+    tree = R.Tree(repo=repo, stages=(s,), out=out, db=tmp_path / "db", state=out / "newworld/rebuild",
+                  pin_path=repo / R.BASE_PIN)
+    tree.fresh = True
+    i = tree.inputs(s)
+    tree.write_stamp(s, {"key": tree.key_of(i), "built": tree.build_key(s, i), "inputs": i, "at": "t0"})
+    before = {"place": {"state": tree.own_state(s)[0], "stamp": tree.stamp(s), "inputs": i,
+                        "outputs": {w: tree.digest(w) for w in s.writes}}}
+    return tree, s, before
+
+
+def _again1(tree):
+    t = R.Tree(repo=tree.repo, stages=tree.stages, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path)
+    t.fresh = True
+    return t
+
+
+def test_a_stage_is_re_recorded_after_a_move_only_on_its_proof(tmp_path):
+    tree, s, before = _one_stage(tmp_path)
+    assert before["place"]["state"] == "current"
+    (tree.out / "newworld/a.json").write_text('{"x": 4097}')         # both stores moved, the origin with them
+    (tree.out / "newworld/b.json").write_text('{"x": 4098}')
+    (tree.repo / "newworld/sources/world_origin.json").write_text('{"shift_cells": [2, 0]}')
+    t = _again1(tree)
+    assert t.own_state(s)[0] == "stale"
+    proven = {str(tree.out / "newworld/a.json"), str(tree.out / "newworld/b.json")}
+    assert R.restamp_moved(t, 2, 0, before, proven, ("place",)) == ["place"]
+    st = _again1(tree).stamp(s)
+    assert st["moved"]["by"] == [2, 0] and st["moved"]["from_key"] == before["place"]["stamp"]["key"]
+    assert _again1(tree).own_state(s)[0] == "current"
+
+
+@pytest.mark.parametrize("fault", ["input", "output", "not current"])
+def test_a_stage_the_move_did_not_prove_is_refused(tmp_path, fault):
+    tree, s, before = _one_stage(tmp_path)
+    proven = {str(tree.out / "newworld/a.json"), str(tree.out / "newworld/b.json")}
+    if fault == "input":                    # an input changed that no store moved
+        proven.discard(str(tree.out / "newworld/a.json"))
+        (tree.out / "newworld/a.json").write_text('{"x": 5}')
+    elif fault == "output":                 # an output changed that the move did not prove
+        proven.discard(str(tree.out / "newworld/b.json"))
+        (tree.out / "newworld/b.json").write_text('{"x": 5}')
+    else:
+        before["place"]["state"] = "stale"
+    was = tree.stamp(s)
+    with pytest.raises(SystemExit) as e:
+        R.restamp_moved(_again1(tree), 2, 0, before, proven, ("place",))
+    assert "refused (the origin's move)" in str(e.value) and "place" in str(e.value)
+    assert _again1(tree).stamp(s) == was                           # nothing re-recorded
+
+
 # ---- a ground patch: only the cells it reaches ---------------------------------------------------------------------
 
 def _plugin(tmp_path: Path, cells=(5, 4)) -> Path:

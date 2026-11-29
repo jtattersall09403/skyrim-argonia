@@ -193,3 +193,123 @@ def test_flora_identity_moves_with_nothing(monkeypatch):
 def test_field_rules_hold_on_the_committed_places(tmp_path):
     rt = {"out": tmp_path / "none", "repo": REPO, "autosave": None}
     assert o.box_check(rt) == []
+
+
+def test_database_rows_move_by_their_kinds():
+    row = '{"id":"outpost-m13-m65","cell_x":-13,"cell_y":-65,"px":1,"py":2,"world_x":-102202.3,"world_y":-527470.0}\n'
+    got = json.loads(moved("db place", row))
+    assert got["id"] == "outpost-m13-m65" and (got["px"], got["py"]) == (1, 2)
+    assert (got["cell_x"], got["cell_y"]) == (-10, 6) and got["world_y"] == ap(-527470.0 + UY)
+    frame_row = '{"id":"pt3","px_per_cell":40,"cell_x0_px":1640,"cell_y0_px":-1920}\n'
+    got = json.loads(moved("db map_frame", frame_row))
+    assert (got["cell_x0_px"], got["cell_y0_px"]) == (1640 - 120, -1920 + 2840)   # 20 map pixels a cell
+
+
+def test_generated_rows_move_positions_and_cells_alone():
+    r = {"base": "b", "x": -409273.2, "y": -490624.7, "z": 502.0, "rx": -0.01, "rz": 1.17, "cell": [-100, -120],
+         "pos": [-409273.2, -490624.7, 502.0], "rot": [-0.01, 0.0, 1.17], "id": "flora/-100,-120/e0ad461905",
+         "fid": "57D6A2"}
+    got = json.loads(moved("placed refs", json.dumps(r) + "\n"))
+    assert got["cell"] == [-94, 22] and got["pos"] == ap([-409273.2 + UX, -490624.7 + UY, 502.0])
+    assert got["x"] == ap(-409273.2 + UX) and got["y"] == ap(-490624.7 + UY)
+    same = ("z", "rx", "rz", "rot", "id", "fid", "base")
+    assert {k: got[k] for k in same} == {k: r[k] for k in same}
+    tel = {"teleports": [{"cell": [55, -195], "place_cell": [55, -195], "x": 227072.0, "y": -797568.0, "z": 192.0,
+                          "sample": [3735, 4974]}]}
+    t = json.loads(moved("teleports", json.dumps(tel)))["teleports"][0]
+    assert t["cell"] == t["place_cell"] == [61, -53] and t["sample"] == [3735, 4974]
+
+
+def test_the_map_moves_its_boxes_and_makes_its_lod_grid_again():
+    m = {"land_cells": [-100, 83, -229, -79], "nw": [-76, -103], "se": [87, -232],
+         "province_cells": [-76, 87, -232, -103], "bounds": [-100, -258, 114, -78], "lod": [-128, -288, 256, 4, 32],
+         "usable": [0, 0]}
+    assert list(o.lod_of(m["bounds"])) == m["lod"]
+    text = json.dumps(m)
+    got = json.loads(moved("map", text, o.Shift(-10, 164)))
+    assert got["bounds"] == [-110, -94, 104, 86] and got["lod"] == list(o.lod_of(got["bounds"]))
+    assert moved("map", json.dumps(got), o.Shift(10, -164)) == text
+
+
+def _navm_b64(cell=(-26, -120), xs=(-102400.5, -102300.25, -102350.0), y0=-489034.1):
+    import base64
+    import struct
+    import numpy as np
+    from tools.navmesh import esm as E, nvnm
+    tri = np.zeros(1, nvnm.TRI)
+    tri[0]["v"] = (0, 1, 2)
+    n = nvnm.Nvnm(world=0x3C, grid_xy=cell, cell=None,
+                  verts=np.array([[xs[0], y0, 10.0], [xs[1], y0 + 100, 12.0], [xs[2], y0 + 50, 11.0]], "<f4"), tris=tri)
+    nvnm.build_grid(n)
+    subs = E.pack_subrecord(b"NVNM", nvnm.encode(n))
+    return base64.b64encode(struct.pack("<4sIIIIHH", b"NAVM", len(subs), 0, 0x600001, 0, 44, 0) + subs).decode()
+
+
+def test_an_encoded_navmesh_moves_its_cell_vertices_and_bounds_alone():
+    import base64
+    from tools.navmesh import esm as E
+    b0 = _navm_b64()
+    b1 = o.navm_moved(b0, S)
+    p0 = dict(E.subrecords(base64.b64decode(b0)[24:]))[b"NVNM"]
+    p1 = dict(E.subrecords(base64.b64decode(b1)[24:]))[b"NVNM"]
+    assert o._nvnm_moved_ok(p0, p1, S, 0.07) is None
+    assert o._nvnm_moved_ok(p0, p0, S, 0.07) == "its cell"
+    assert o.navm_moved(b0, o.Shift(0, 0)) == b0
+
+
+def test_a_navi_moves_its_locations_and_pathing_cells():
+    import base64
+    import struct
+    from tools.navmesh import esm as E, nvnm
+    mi = nvnm.nvmi(0x600001, (-102400.0, -489000.0, 10.0), [0x600002], [], 0x3C, (-26, -120))
+    subs = E.pack_subrecord(b"NVER", struct.pack("<I", 12)) + E.pack_subrecord(b"NVMI", mi)
+    b0 = base64.b64encode(struct.pack("<4sIIIIHH", b"NAVI", len(subs), 0, 0x12FB4, 0, 44, 0) + subs).decode()
+    b1 = o.navi_moved(b0, S)
+    got = dict(E.subrecords(base64.b64decode(b1)[24:]))[b"NVMI"]
+    assert struct.unpack_from("<f", got, 8)[0] == ap(-102400.0 + UX)
+    assert struct.unpack_from("<hh", got, len(got) - 4) == (-120 + 142, -26 + 6)
+    assert o.navi_moved(b1, S.inverse()) == b0
+
+
+def _small_build(tmp: Path) -> dict:
+    import hashlib
+    rt = _tree(tmp)
+    plug = rt["out"] / "plugin"
+    (plug / "placed/flora").mkdir(parents=True)
+    rows = [{"base": "b", "x": -100.5, "y": -600000.25, "z": 3.0, "cell": [-1, -147],
+             "pos": [-100.5, -600000.25, 3.0], "id": "flora/-1,-147/a"}]
+    (plug / "placed/flora/cy-147.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    h = hashlib.sha256((plug / "placed/flora/cy-147.jsonl").read_bytes()).hexdigest()[:16]
+    (plug / "placed/flora/manifest.json").write_text(json.dumps({"key": "k", "refs": 1, "shard_sha256": h}, indent=1))
+    rt["db"] = tmp / "db"
+    rt["db"].mkdir()
+    (rt["db"] / "place.jsonl").write_text('{"id":"p","cell_x":-1,"cell_y":-74,"world_x":-100.5,"world_y":-600000.25}\n')
+    return rt
+
+
+def test_the_stages_digests_are_made_as_the_stage_makes_them(tmp_path):
+    import hashlib
+    rt = _small_build(tmp_path)
+    assert o.digests_fixed(rt["out"]) == []                       # unmoved: the stage's own digest, its own bytes
+    o.apply(rt, S)
+    man = json.loads((rt["out"] / "plugin/placed/flora/manifest.json").read_text())
+    shard = (rt["out"] / "plugin/placed/flora/cy-005.jsonl").read_bytes()
+    assert man["shard_sha256"] == hashlib.sha256(shard).hexdigest()[:16]
+
+
+def test_prove_covers_the_stages_outputs_and_the_database(tmp_path, capsys):
+    rt = _small_build(tmp_path)
+    assert o.prove(rt, S, tmp_path / "scratch") == 0
+    said = capsys.readouterr().out
+    assert "the stages' shard digests, made again unmoved, are the stages' own" in said
+    assert "round trip: byte-identical" in said
+
+
+def test_a_store_moved_wrongly_is_caught(tmp_path):
+    rt = _small_build(tmp_path)
+    was = o._link_copy(rt, tmp_path / "was")
+    o.apply(rt, S)
+    p = rt["out"] / "plugin/placed/flora/cy-005.jsonl"
+    p.write_text(p.read_text().replace('"z": 3.0', '"z": 4.0', 1))
+    bad, _ = o.verify_move(was, rt, S)
+    assert any("cy-147.jsonl" in b and "other than a position" in b for b in bad)
