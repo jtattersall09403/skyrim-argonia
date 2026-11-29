@@ -297,6 +297,21 @@ def test_the_stages_digests_are_made_as_the_stage_makes_them(tmp_path):
     assert man["shard_sha256"] == hashlib.sha256(shard).hexdigest()[:16]
 
 
+def test_the_move_never_writes_into_a_file_a_copy_shares(tmp_path):
+    import os
+    rt = _small_build(tmp_path)
+    keep = tmp_path / "kept"
+    keep.mkdir()
+    held = {}
+    for p in [*rt["out"].rglob("*"), *rt["repo"].rglob("*"), *rt["db"].rglob("*")]:
+        if p.is_file():
+            q = keep / f"{len(held)}"
+            os.link(p, q)
+            held[q] = p.read_bytes()
+    o.apply(rt, S)
+    assert all(q.read_bytes() == b for q, b in held.items())     # every old file stands, though its name moved on
+
+
 def test_prove_covers_the_stages_outputs_and_the_database(tmp_path, capsys):
     rt = _small_build(tmp_path)
     assert o.prove(rt, S, tmp_path / "scratch") == 0
