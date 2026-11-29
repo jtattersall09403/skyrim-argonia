@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261129T204719",
+ "place_id": "outpost-m11-m63",
+ "name": "the bank mat's seat set to its height over the ground there (the moves had carried the old waterline height into it)",
+ "at": "2026-11-29T20:47:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82720.0,
+     -513990.0,
+     49.443
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 36.943
+    }
+   },
+   "after": {
+    "pos": [
+     -82720.0,
+     -513990.0,
+     49.443
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 6.3
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:47:19Z",
+   "answers": "lead-agent-20261129T204719"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T204719",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T20:47:19Z",
+   "by": "lead"
+  }
+ ]
+}

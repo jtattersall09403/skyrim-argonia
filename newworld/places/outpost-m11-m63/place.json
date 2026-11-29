@@ -404,7 +404,8 @@
   "agent-20261129T193256",
   "agent-20261129T193544",
   "agent-20261129T194612",
-  "agent-20261129T194706"
+  "agent-20261129T194706",
+  "agent-20261129T204719"
  ],
  "agent_answers": [
   {
@@ -548,6 +549,16 @@
    "save": "agent-20261129T194706",
    "stroke": 2,
    "answers": "lead-agent-20261129T194706",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.LOOK045PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T204719",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T204719",
    "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
    "owner_save": "open session",
    "rows": [
