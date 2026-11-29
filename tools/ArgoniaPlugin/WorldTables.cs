@@ -19,7 +19,9 @@ public sealed class PlacedTable
     readonly Dictionary<FormKey, (int cell, float x, float y, int type)> winner = [];
     readonly List<Type> types = [];
     readonly Dictionary<FormKey, CellAt> cellWinner = [];   // every cell walked (persistent, exterior, interior) -> its winner
-    readonly Dictionary<FormKey, (ICellGetter rec, ModKey from)> cellRead = [];   // the refs' record types (overlay classes): placed objects, actors, hazards...
+    readonly Dictionary<FormKey, (ICellGetter rec, ModKey from)> cellRead = [];
+    readonly List<CellAt> walked = [];                          // every cell of every plugin, in the walk's order
+    readonly Dictionary<FormKey, List<int>> copies = [];        // a cell's form key -> each plugin's copy (into walked)   // the refs' record types (overlay classes): placed objects, actors, hazards...
     // a cell's refs once read, by form key: one read of a cell for all the refs asked of it (each read of a cell
     // copies its group's bytes, which every record read from it holds)
     readonly Dictionary<int, Dictionary<FormKey, IPlacedGetter>> cellRefs = [];
@@ -72,6 +74,8 @@ public sealed class PlacedTable
     void Add(CellAt at, ICellGetter c)
     {
         cellWinner[c.FormKey] = at;
+        if (!copies.TryGetValue(c.FormKey, out var cl)) copies[c.FormKey] = cl = [];
+        cl.Add(walked.Count); walked.Add(at);
         int? i = null;
         foreach (var r in at.Block < 0 && persistentTop ? c.Persistent : c.Persistent.Concat(c.Temporary))
         {
@@ -84,13 +88,8 @@ public sealed class PlacedTable
     }
     int Push(CellAt at) { cells.Add(at); return cells.Count - 1; }
 
-    ICellGetter CellOf(CellAt a)
-    {
-        var m = mods[a.Mod];
-        if (a.World < 0) return m.Cells.Records.ElementAt(a.Block).SubBlocks.ElementAt(a.Sub).Cells.ElementAt(a.Cell);
-        var w = m.Worldspaces.ElementAt(a.World);
-        return a.Block < 0 ? w.TopCell! : w.SubCells.ElementAt(a.Block).Items.ElementAt(a.Sub).Items.ElementAt(a.Cell);
-    }
+    ICellGetter CellOf(CellAt a) => Groups.Cell(mods, a.Mod, a.World, a.Block, a.Sub, a.Cell, groups);
+    readonly Dictionary<(int, int, int), object> groups = [];
 
     public bool ContainsKey(FormKey k) => winner.ContainsKey(k);
 
@@ -102,6 +101,13 @@ public sealed class PlacedTable
         cellRead[k] = v = (CellOf(a), mods[a.Mod].ModKey);
         return true;
     }
+    /// Every plugin's copy of these cells, as EnumerateMajorRecords<ICellGetter> over the plugins in order meets them.
+    public IEnumerable<ICellGetter> Copies(IEnumerable<FormKey> keys)
+    {
+        foreach (var i in keys.Distinct().SelectMany(k => copies.TryGetValue(k, out var l) ? l : []).Order())
+            yield return CellOf(walked[i]);
+    }
+
     public (ICellGetter rec, ModKey from) Cell(FormKey k) => TryGetCell(k, out var v) ? v : throw new KeyNotFoundException($"{k} is no cell of the load order");
 
     /// The winner's record type (its overlay class), or null, without reading the record.
@@ -173,4 +179,46 @@ public sealed class RecordTable
         }
         return d.GetValueOrDefault(k);
     }
+}
+
+/// A cell read back from its place in a plugin's groups. Each read of a block or sub-block group copies its bytes, and
+/// every record read from it keeps that copy: so the groups read are kept and shared by every cell read from them.
+static class Groups
+{
+    public static ICellGetter Cell(List<ISkyrimModGetter> mods, int mod, int world, int block, int sub, int cell, Dictionary<(int, int, int), object> kept)
+    {
+        var m = mods[mod];
+        if (world < 0)
+        {
+            var sb = (ICellSubBlockGetter)(kept.TryGetValue((mod, -1, block * 100 + sub), out var o) ? o
+                : kept[(mod, -1, block * 100 + sub)] = m.Cells.Records.ElementAt(block).SubBlocks.ElementAt(sub));
+            return sb.Cells.ElementAt(cell);
+        }
+        var w = (IWorldspaceGetter)(kept.TryGetValue((mod, world, int.MinValue), out var wo) ? wo : kept[(mod, world, int.MinValue)] = m.Worldspaces.ElementAt(world));
+        if (block < 0) return w.TopCell!;
+        var b = (IWorldspaceBlockGetter)(kept.TryGetValue((mod, world, block), out var bo) ? bo : kept[(mod, world, block)] = w.SubCells.ElementAt(block));
+        return b.Items.ElementAt(sub).Items.ElementAt(cell);
+    }
+}
+
+/// The load order's navmeshes by form key: every plugin's copy in load order, and where the first copy came in the walk
+/// over every plugin's navmeshes (the order a dictionary filled by that walk would list them).
+public sealed class NavTable
+{
+    readonly Dictionary<FormKey, (int first, List<INavigationMeshGetter> copies)> all = [];
+    public NavTable(List<ISkyrimModGetter> mods)
+    {
+        var i = 0;
+        foreach (var m in mods)
+            foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>())
+            {
+                if (!all.TryGetValue(n.FormKey, out var e)) all[n.FormKey] = e = (i, []);
+                e.copies.Add(n); i++;
+            }
+    }
+    /// The winners of these keys, in the order the walk first met each.
+    public IEnumerable<(FormKey key, INavigationMeshGetter rec)> Winners(IEnumerable<FormKey> keys) =>
+        keys.Where(all.ContainsKey).Distinct().OrderBy(k => all[k].first).Select(k => (k, all[k].copies[^1]));
+    /// Every copy of these keys.
+    public IEnumerable<INavigationMeshGetter> Copies(IEnumerable<FormKey> keys) => keys.Distinct().SelectMany(k => all.TryGetValue(k, out var e) ? e.copies : []);
 }

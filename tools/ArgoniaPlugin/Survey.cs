@@ -14,6 +14,7 @@ static class Survey
     public static void Lap(string step)
     {
         if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == null) return;
+        if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == "gc") GC.Collect();   // the live heap, not what waits to be collected
         var p = System.Diagnostics.Process.GetCurrentProcess();
         Console.Error.WriteLine($"memlog {step}: {Clock.Elapsed.TotalSeconds:F1} s, heap {GC.GetTotalMemory(false) >> 20} MB, peak {p.PeakWorkingSet64 >> 20} MB");
     }
@@ -31,6 +32,9 @@ static class Survey
     /// One table per load order (the list of plugins a command loaded), shared by every step that asks for it.
     public static PlacedTable Placed(List<ISkyrimModGetter> mods) => placedOf.GetValue(mods, m => new PlacedTable(m));
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, PlacedTable> placedOf = new();
+    /// The load order's navmeshes (every copy), one table per load order.
+    public static NavTable Navs(List<ISkyrimModGetter> mods) => navsOf.GetValue(mods, m => new NavTable(m));
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, NavTable> navsOf = new();
 
     /// The load order's winning records of every kind but refs, navmeshes and dialogue responses, by form key, read
     /// only when asked for: one pass keeps each key's winning plugin and record type; a lookup reads that plugin's

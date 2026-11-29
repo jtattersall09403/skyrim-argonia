@@ -161,7 +161,7 @@ static class QuestForm
             mod.Quests.Add(b.Q);
             c.Quests[b.Qid] = b;
         }
-        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); }
+        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); Survey.Lap("build: quest " + b.Qid); }
         Survey.Lap("build: quests");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); }
         Survey.Lap("build: lines");
@@ -949,12 +949,9 @@ static class QuestForm
     /// The winning navmesh of those cells with the triangle centre nearest the spot (in x and y), or null.
     public static FormKey? NearestMesh(List<ISkyrimModGetter> mods, List<FormKey> cells, P3Float p)
     {
-        var want = cells.ToHashSet();
-        var meshes = mods.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => want.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
-        var win = new Dictionary<FormKey, INavigationMeshGetter>();
-        foreach (var m in mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (meshes.Contains(n.FormKey)) win[n.FormKey] = n;
+        var meshes = Survey.Placed(mods).Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         FormKey? best = null; var bd = float.MaxValue;
-        foreach (var (k, n) in win)
+        foreach (var (k, n) in Survey.Navs(mods).Winners(meshes))
         {
             if (n.Data is not { } d) continue;
             foreach (var t in d.Triangles)
@@ -972,8 +969,7 @@ static class QuestForm
     /// navmesh, the point and its distance; null when none.
     static (FormKey mesh, P3Float at, float dist)? NearestOn(Ctx c, List<FormKey> cells, P3Float p, float dz, bool take = true)
     {
-        var want = cells.ToHashSet();
-        var meshes = c.Mods.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => want.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
+        var meshes = c.Placed.Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         var navs = Navs(c);
         (FormKey, P3Float, float)? best = null;
         foreach (var k in meshes)
@@ -1026,7 +1022,7 @@ static class QuestForm
     }
     static Dictionary<FormKey, INavigationMeshGetter> Navs(Ctx c)
     {
-        if (c.NavWin.Count == 0) foreach (var m in c.Mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (n.Data != null) c.NavWin[n.FormKey] = n;
+        if (c.NavWin.Count == 0) { Survey.Lap("navs: before"); foreach (var m in c.Mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (n.Data != null) c.NavWin[n.FormKey] = n; Survey.Lap("navs: after"); }
         return c.NavWin;
     }
     /// Whether a walk over the winning navmeshes joins two spots: from the triangle nearest one to the triangle nearest the

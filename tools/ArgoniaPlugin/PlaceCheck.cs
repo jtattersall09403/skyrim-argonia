@@ -231,6 +231,13 @@ static class PlaceCheck
         readonly List<ISkyrimModGetter> all;
         readonly List<(int mod, int world, int block, int sub, int cell)> cells = [];
         readonly Dictionary<int, Dictionary<FormKey, IPlacedGetter>> read = [];
+        readonly Dictionary<(int, int, int), object> groups = [];
+        readonly Dictionary<FormKey, int> cellWin = [];                  // every cell -> its winner (Winners<ICellGetter>)
+        readonly Dictionary<(FormKey, P2Int), int> gridWin = [];         // a world's grid -> the last exterior cell at it
+        readonly Dictionary<int, ICellGetter> cellRead = [];
+        ICellGetter CellAt(int i) { if (!cellRead.TryGetValue(i, out var c)) { var (mi, wi, bi, si, ci) = cells[i]; cellRead[i] = c = Groups.Cell(all, mi, wi, bi, si, ci, groups); } return c; }
+        public ICellGetter? CellWinner(FormKey k) => cellWin.TryGetValue(k, out var i) ? CellAt(i) : null;
+        public ICellGetter? Exterior(FormKey world, P2Int g) => gridWin.TryGetValue((world, g), out var i) ? CellAt(i) : null;
         public LeanRefs(List<ISkyrimModGetter> all, ModKey ours)
         {
             this.all = all;
@@ -240,11 +247,12 @@ static class PlaceCheck
                 void Add(FormKey space, string where, ICellGetter c, (int, int, int, int, int) at)
                 {
                     if (!In.TryGetValue(space, out var d)) In[space] = d = [];
-                    var ci = -1;
+                    var ci = cells.Count; cells.Add(at);
+                    cellWin[c.FormKey] = ci;
+                    if (at.Item3 >= 0 && at.Item2 >= 0 && c.Grid != null) gridWin[(space, c.Grid.Point)] = ci;
                     foreach (var r in c.Persistent.Concat(c.Temporary))
                     {
                         if ((r.MajorRecordFlagsRaw & 0x20) != 0) { d.Remove(r.FormKey); continue; } // deleted
-                        if (ci < 0) { ci = cells.Count; cells.Add(at); }
                         var (b, pl) = r switch { IPlacedObjectGetter o => (o.Base.FormKey, o.Placement), IPlacedNpcGetter n => (n.Base.FormKey, n.Placement), _ => (FormKey.Null, null) };
                         var pos = pl?.Position ?? new P3Float();
                         d[r.FormKey] = new Lean(r.FormKey, b, pos.X, pos.Y, pos.Z, r is IPlacedObjectGetter, pl != null, r.MajorRecordFlagsRaw, ci);
@@ -277,9 +285,7 @@ static class PlaceCheck
         {
             if (!read.TryGetValue(l.Cell, out var d))
             {
-                var (mi, wi, bi, si, ci) = cells[l.Cell]; var m = all[mi];
-                ICellGetter c = wi < 0 ? m.Cells.Records.ElementAt(bi).SubBlocks.ElementAt(si).Cells.ElementAt(ci)
-                    : bi < 0 ? m.Worldspaces.ElementAt(wi).TopCell! : m.Worldspaces.ElementAt(wi).SubCells.ElementAt(bi).Items.ElementAt(si).Items.ElementAt(ci);
+                var c = CellAt(l.Cell);
                 read[l.Cell] = d = [];
                 foreach (var r in c.Persistent.Concat(c.Temporary)) if ((r.MajorRecordFlagsRaw & 0x20) == 0) d[r.FormKey] = r;
             }
@@ -305,6 +311,7 @@ static class PlaceCheck
             foreach (var t in m.Trees) containerModels[t.FormKey] = (t.EditorID, t.Model?.File.DataRelativePath.Path, t.ObjectBounds);
         }
         Surface.AddBases(containerModels); // a barrel's lid is a surface too
+        Survey.Lap("check: bases");
 
         // The winning navmeshes that carry data, by parent (world or interior cell).
         var navs = all.SelectMany(m => m.EnumerateMajorRecords<INavigationMeshGetter>().Where(r => r.Data != null)).GroupBy(r => r.FormKey).Select(g => g.Last())
@@ -314,23 +321,22 @@ static class PlaceCheck
                 var parent = d.Parent switch { IWorldspaceNavmeshParentGetter w => w.Parent.FormKey, ICellNavmeshParentGetter c => c.Parent.FormKey, _ => FormKey.Null };
                 return new Nav(parent, d.Triangles.Select(t => (v[t.Vertices.X], v[t.Vertices.Y], v[t.Vertices.Z])).ToList());
             }).ToLookup(n => n.Parent);
+        Survey.Lap("check: navmeshes");
 
         // The winning refs of every world and interior cell (the last plugin's copy wins), and ours to check: what the
         // checks read of each ref is kept as plain values, its record read from its cell only when a check needs it
         var refsIn = new LeanRefs(all, ours);
         var mine = refsIn.Mine;
+        Survey.Lap("check: refs");
 
         // The water height under a point: the exterior cell's own, else the world's default; an interior's if it has water.
         var worlds = all.SelectMany(m => m.Worldspaces).GroupBy(w => w.FormKey).ToDictionary(g => g.Key, g => g.Last());
-        var cells = Survey.Winners<ICellGetter>(all);
-        var extCells = all.SelectMany(m => m.Worldspaces.SelectMany(w => w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => c.Grid != null).Select(c => (w.FormKey, c))))
-            .GroupBy(e => (e.FormKey, e.c.Grid!.Point)).ToDictionary(g => g.Key, g => g.Last().c);
         float? Water(FormKey space, float x, float y)
         {
             if (worlds.TryGetValue(space, out var w))
-                return extCells.TryGetValue((space, new P2Int((int)MathF.Floor(x / 4096), (int)MathF.Floor(y / 4096))), out var ec) && ec.WaterHeight is float eh && eh < 1e6f
+                return refsIn.Exterior(space, new P2Int((int)MathF.Floor(x / 4096), (int)MathF.Floor(y / 4096))) is { } ec && ec.WaterHeight is float eh && eh < 1e6f
                     ? eh : w.LandDefaults?.DefaultWaterHeight;
-            return cells.TryGetValue(space, out var c) && c.rec.Flags.HasFlag(Cell.Flag.HasWater) ? c.rec.WaterHeight : null;
+            return refsIn.CellWinner(space) is { } c && c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null;
         }
         // Merchant chests are hidden under the world by design (Bethesda's vendors): not a placement to rest.
         var merchant = all.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).Where(k => !k.IsNull).ToHashSet();
@@ -383,6 +389,7 @@ static class PlaceCheck
             }
             return true;   // a levelled list or a broken chain: not proven peaceful
         }
+        Survey.Lap("check: cells, npcs");
         var results = new List<Result>();
         foreach (var (key, (space, where)) in mine.OrderBy(e => e.Value.where).ThenBy(e => refsIn.Rec(refsIn.In[e.Value.space][e.Key]).EditorID))
         {

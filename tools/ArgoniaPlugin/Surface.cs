@@ -214,9 +214,10 @@ static class Surface
     {
         if (!ReferenceEquals(prepFor, mods) || prepWorld != world)
         {
-            prepFor = mods; prepWorld = world; Bases(mods);
+            Survey.Lap("under: before"); prepFor = mods; prepWorld = world; Bases(mods); Survey.Lap("under: bases");
             // the world's placed objects by form key, their records read only near a point asked for
             allRefs = new PlacedTable(mods, world, r => r is IPlacedObjectGetter o && o.Placement != null);
+            Survey.Lap("under: refs");
         }
         var hits = UnderRefs(allRefs!.Near(x, y, radius).Cast<IPlacedObjectGetter>(), assets, x, y);
         if (Land(mods, world, x, y) is float lz) hits.Add(new Hit("land", FormKey.Null, FormKey.Null, null, "", lz, lz));

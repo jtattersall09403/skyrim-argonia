@@ -613,9 +613,9 @@ static class QuestFormRead
         var cell = CellOf(c, k, rec);
         var p = rec switch { IPlacedNpcGetter n => n.Placement!.Position, IPlacedObjectGetter o => o.Placement!.Position, _ => default };
         var near = QuestForm.Neighbours(c.Grid, cell, c.Where[k].world, c.Where[k].interior, p).ToHashSet();
-        var meshes = c.All.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => near.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
-        foreach (var m in Enumerable.Reverse(c.All))
-            foreach (var nav in m.EnumerateMajorRecords<INavigationMeshGetter>().Where(n => meshes.Contains(n.FormKey) && n.Data != null))
+        var meshes = c.Placed.Copies(near).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
+        // whether any plugin's copy of those navmeshes has the triangle (the plugins' order cannot change the answer)
+        foreach (var nav in Survey.Navs(c.All).Copies(meshes).Where(n => n.Data != null))
             {
                 var v = nav.Data!.Vertices;
                 foreach (var t in nav.Data.Triangles)
