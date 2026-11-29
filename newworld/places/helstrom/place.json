@@ -501,15 +501,15 @@
     "dz": -165.7,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
       -41538.5,
       -615608.0
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Gaxeel-Oru's household works with its hands: Keeba Hollow's crafter's house, a work bench and baskets about the hearth"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -528,15 +528,15 @@
     "dz": -180.0,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
       -42092.8,
       -617075.8
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Beelum-Sah's household: a Murkmire house of two rooms, a kitchen by the door and sleeping places behind"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -555,15 +555,15 @@
     "dz": -264.6,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse03",
      "space": "01ArgonianHouseinside.12",
      "arrival": [
       -42338.2,
       -611174.6
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Jaxuul-Em's great dome holds a large household: a long Murkmire bunkhouse with sleeping places along both walls"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -582,15 +582,15 @@
     "dz": -277.1,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
      "space": "01ArgonianHouseinside.13",
      "arrival": [
       -47064.3,
       -609975.2
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Kehluk-Aa's household on the east terraces: Seekhat Yol's guest hut, sleeping places around a central hearth, reed and mud as the dome outside"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -609,15 +609,15 @@
     "dz": -156.7,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
       -50564.3,
       -606616.0
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Hameel-Jo's household: a Murkmire workers' house of sleeping places and a working table"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -636,15 +636,15 @@
     "dz": -125.8,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
       -52520.7,
       -607339.3
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Zhasa-Lok's household of six: a lodging house's broad room of sleeping places under one roof"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -663,15 +663,15 @@
     "dz": -184.5,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
       -53782.5,
       -606582.9
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Xaleet-Ur's household works with its hands: Keeba Hollow's crafter's house, a work bench and baskets about the hearth"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -690,15 +690,15 @@
     "dz": -193.8,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
       -53121.7,
       -603190.8
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Dasheel-Ko's household: a Murkmire house of two rooms, a kitchen by the door and sleeping places behind"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",

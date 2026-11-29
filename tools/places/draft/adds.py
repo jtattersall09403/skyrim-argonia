@@ -297,7 +297,8 @@ def spurs(st, doors: list[dict], log=print) -> None:
     (`from` the door's id, `to` that path's), so the town's network runs to it; spurs of doors no longer listed go."""
     import math
     paths = st.files["paths"]
-    mine = {f"{st.place_id}{SPUR}{d['id'].rsplit('.', 1)[-1]}": d for d in doors}
+    walked = {p.get("from") for p in paths if SPUR not in p["id"]}   # a door a walk already starts from needs no spur
+    mine = {f"{st.place_id}{SPUR}{d['id'].rsplit('.', 1)[-1]}": d for d in doors if d["id"] not in walked}
     st.files["paths"] = paths = [p for p in paths if SPUR not in p["id"] or p["id"] in mine]
     others = [p for p in paths if SPUR not in p["id"]]
     for pid, d in sorted(mine.items()):

@@ -1,8 +1,12 @@
 {
  "space_id": "01ArgonianHouseinside.3",
- "copy_of": "bmv.helstrom/01ArgonianHouseinside",
+ "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatSmithyHut",
  "name": "Meshu-Ka's House",
  "door_from": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
  "parent": "exterior",
- "room": "Black Marsh.esm:1DE671"
+ "room": null,
+ "rehoused": {
+  "from": "bmv.helstrom/01ArgonianHouseinside",
+  "why": "Meshu-Ka is the Root-Folk smith: Seekhat Yol's smithy hut, a hearth and tool racks under one reed roof, fits his trade and the domed dwelling outside"
+ }
 }

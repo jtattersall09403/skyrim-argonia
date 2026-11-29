@@ -1,8 +1,12 @@
 {
  "space_id": "01ArgonianHouseinside.9",
- "copy_of": "bmv.helstrom/01ArgonianHouseinside",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse03",
  "name": "Kuxeesh's House",
  "door_from": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
  "parent": "exterior",
- "room": "Black Marsh.esm:1DE901"
+ "room": null,
+ "rehoused": {
+  "from": "bmv.helstrom/01ArgonianHouseinside",
+  "why": "Kuxeesh's large household in the east district: a long Murkmire bunkhouse with sleeping places along both walls"
+ }
 }

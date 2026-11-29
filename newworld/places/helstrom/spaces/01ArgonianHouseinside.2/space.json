@@ -1,8 +1,12 @@
 {
  "space_id": "01ArgonianHouseinside.2",
- "copy_of": "bmv.helstrom/01ArgonianHouseinside",
+ "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
  "name": "Weighs-Every-Coin's House",
  "door_from": "helstrom.3XV2F6MD1B7PKBSFVGK00RNE9Y",
  "parent": "exterior",
- "room": "Black Marsh.esm:1DE715"
+ "room": null,
+ "rehoused": {
+  "from": "bmv.helstrom/01ArgonianHouseinside",
+  "why": "Weighs-Every-Coin is the market trader with a household of six: Lilmoth's lodging house, a broad room of sleeping places with a counter by the door, holds the household and her stock"
+ }
 }
