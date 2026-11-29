@@ -13,6 +13,7 @@ so a pixel row grows southwards and y falls.
 """
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -31,41 +32,60 @@ CELL_UNITS = 8192                      # a Morrowind exterior cell
 UNITS_PER_PX = CELL_UNITS / PX_PER_CELL  # 204.8
 UNITS_PER_METRE = 70.0                  # Skyrim's (and near enough Morrowind's) scale
 SKYRIM_CELL_UNITS = 4096
-X0_PX = 1640                           # west edge of cell column x = 0
-Y52_PX = 160                           # the line y = -52 cells: the north edge of cell row y = -53
-Y0_PX = Y52_PX - 52 * PX_PER_CELL      # where the line y = 0 would fall (-1920 px)
+SOURCE_X0_PX = 1640                    # on the map: west edge of the map's cell column x = 0
+Y52_PX = 160                           # on the map: the line y = -52 cells, the north edge of cell row y = -53
+SOURCE_Y0_PX = Y52_PX - 52 * PX_PER_CELL  # where the map's line y = 0 would fall (-1920 px)
+
+# The world's origin (docs/design/world-origin.md): the worldspace's origin sits SHIFT Skyrim cells west and south
+# of the map's own (0, 0), so every world position is the map's plus SHIFT * 4096 units and every cell number the
+# map's plus SHIFT. Moved only by `python -m tools.newworld.origin`. Both are even, so a map cell stays two cells.
+ORIGIN_FILE = ROOT / "sources" / "world_origin.json"
 
 
-def px_to_world(px: float, py: float) -> tuple[float, float]:
-    """A map pixel position (x right, y down; pixel centres at +0.5) to world units (x east, y north)."""
-    return (px - X0_PX) * UNITS_PER_PX, -(py - Y0_PX) * UNITS_PER_PX
+def _shift() -> tuple[int, int]:
+    try:
+        s = json.loads(ORIGIN_FILE.read_text())["shift_cells"]
+    except FileNotFoundError:
+        return 0, 0
+    dx, dy = int(s[0]), int(s[1])
+    if dx % 2 or dy % 2:
+        raise ValueError(f"{ORIGIN_FILE}: shift {dx}, {dy} is not even (a map cell is two Skyrim cells)")
+    return dx, dy
 
 
-def world_to_px(x: float, y: float) -> tuple[float, float]:
-    return x / UNITS_PER_PX + X0_PX, -y / UNITS_PER_PX + Y0_PX
+SHIFT = _shift()
+SHIFT_UNITS = (SHIFT[0] * SKYRIM_CELL_UNITS, SHIFT[1] * SKYRIM_CELL_UNITS)
+PX_PER_SKYRIM_CELL = PX_PER_CELL // 2
+X0_PX = SOURCE_X0_PX - SHIFT[0] * PX_PER_SKYRIM_CELL   # west edge of cell column x = 0 of the world
+Y0_PX = SOURCE_Y0_PX + SHIFT[1] * PX_PER_SKYRIM_CELL   # where the world's line y = 0 falls
 
 
-def px_to_cell(px: float, py: float) -> tuple[int, int]:
-    """The Morrowind cell holding a map pixel position."""
-    x, y = px_to_world(px, py)
-    return math.floor(x / CELL_UNITS), math.floor(y / CELL_UNITS)
+def source_cell(cx: int, cy: int) -> tuple[int, int]:
+    """A Skyrim cell of the world in the map's own numbering: what a seed, an identity, a sort key or a band
+    threshold reads, so that moving the origin moves no draw and renames no reference."""
+    return cx - SHIFT[0], cy - SHIFT[1]
 
 
-def cell_px_box(cx: int, cy: int) -> tuple[int, int, int, int]:
-    """(left, top, right, bottom) in px of a cell; right and bottom exclusive."""
-    left = X0_PX + cx * PX_PER_CELL
-    top = Y0_PX - (cy + 1) * PX_PER_CELL
-    return left, top, left + PX_PER_CELL, top + PX_PER_CELL
+def source_key(cx: int, cy: int) -> str:
+    """'x,y' of a cell in the map's own numbering: the cell part of a placed reference's identity."""
+    sx, sy = source_cell(cx, cy)
+    return f"{sx},{sy}"
 
 
-def cell_range() -> tuple[range, range]:
-    """Every cell wholly or partly on the image: (x range, y range)."""
-    x_lo = math.floor((0 - X0_PX) / PX_PER_CELL)
-    x_hi = math.floor((WIDTH_PX - 1 - X0_PX) / PX_PER_CELL)
-    y_hi = -math.floor((0 - Y0_PX) / PX_PER_CELL) - 1
-    y_lo = -math.floor((HEIGHT_PX - 1 - Y0_PX) / PX_PER_CELL) - 1
-    return range(x_lo, x_hi + 1), range(y_lo, y_hi + 1)
+def seed_cell(cx: int, cy: int) -> tuple[int, int]:
+    """The two seed words of a cell's draws (its map-frame numbers, 16 bits each)."""
+    sx, sy = source_cell(cx, cy)
+    return sx & 0xFFFF, sy & 0xFFFF
 
 
-def metres(units: float) -> float:
-    return units / UNITS_PER_METRE
+def source_xy(x: float, y: float) -> tuple[float, float]:
+    """A world position in the map's own frame (see source_cell)."""
+    return x - SHIFT_UNITS[0], y - SHIFT_UNITS[1]
+
+
+def source_path_key(path) -> str:
+    """Sort key of a `cy+NNN` / `cy-NNN` row shard: its path with the row named in the map's frame, so shards are
+    read in the order they always were, whatever the origin."""
+    p = Path(path)
+    stem, rest = p.name[2:6], p.name[6:]
+    return str(p.parent / f"cy{source_cell(0, int(stem))[1]:+04d}{rest}")

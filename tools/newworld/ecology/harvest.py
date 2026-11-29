@@ -37,6 +37,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import frame as _frame
+
 from tools.newworld.ecology import place as P
 
 REPO = P.REPO
@@ -146,7 +148,7 @@ def cells_of(out: Path, want: set | None = None):
 def existing(out: Path, kind_of: dict, catalogue_refs: set) -> tuple[Counter, Counter]:
     """What the flora stage placed that yields an ingredient: refs per cell, and per (cell, kind)."""
     per_cell, per_kind = Counter(), Counter()
-    for f in sorted((out / "refs/flora").glob("cy*.jsonl")):
+    for f in sorted((out / "refs/flora").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             m = BASE_RE.search(line)
             if not m or m.group(1) not in catalogue_refs:
@@ -176,7 +178,7 @@ def place_at(cv: "P.Cellview", mask: np.ndarray, rng, taken: list) -> tuple | No
 
 def used_ids(d: Path) -> set:
     given = set()
-    for f in sorted([*d.glob("cy*.jsonl"), *(d / "critters").glob("cy*.jsonl")]):
+    for f in sorted([*d.glob("cy*.jsonl"), *(d / "critters").glob("cy*.jsonl")], key=_frame.source_path_key):
         for ln in f.read_text().splitlines():
             m = re.search(r'"fid": ?"([0-9A-Fa-f]+)"', ln)
             if m:
@@ -261,7 +263,7 @@ def build(out: Path) -> dict:
     lines_of = defaultdict(list)
     for cx, cy, c, cv in cells_of(out, set(plan)):
         reg = c["region_id"]
-        rng = np.random.default_rng((0x4A28, cx & 0xFFFF, cy & 0xFFFF))
+        rng = np.random.default_rng((0x4A28, *_frame.seed_cell(cx, cy)))
         taken, ordinal = [], Counter()
         todo = list(plan[(cx, cy)])
         rng.shuffle(todo)
@@ -272,7 +274,7 @@ def build(out: Path) -> dict:
             x, y, z, ry, rx = pos
             recs = kinds[kind]["records"]
             base = recs[int(rng.integers(len(recs)))]
-            ident = f"h:{cx},{cy}/{kind}/{ordinal[kind]}"
+            ident = f"h:{_frame.source_key(cx, cy)}/{kind}/{ordinal[kind]}"
             ordinal[kind] += 1
             lines_of[cy].append(json.dumps({"base": base, "kind": kind, "mask": mk, "region": reg, "cell": [cx, cy], "cls": info[(cx, cy)]["cl"],
                                             "x": round(x, 1), "y": round(y, 1), "z": z, "rz": round(float(rng.uniform(0, 2 * math.pi)), 3),
@@ -290,7 +292,7 @@ def build(out: Path) -> dict:
     new = [dict(n) for n in data["new_records"]]
     (d / "records.json").write_text(json.dumps({"build_id": man["build_id"], "records": new}, indent=1))
     h = hashlib.sha256()
-    for f in sorted(d.glob("cy*.jsonl")):
+    for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
         h.update(f.name.encode() + f.read_bytes())
     res = {"build_id": man["build_id"], "refs": int(sum(tally.values())), "regions": report, "shard_sha256": h.hexdigest(),
            "new_records_used": sorted(new_refs)}
@@ -321,13 +323,13 @@ def check(out: Path) -> int:
     habs = legend["habitats"]
     faults = []
     actors = set()
-    for f in sorted((out / "ecology").glob("cy*.jsonl")):
+    for f in sorted((out / "ecology").glob("cy*.jsonl"), key=_frame.source_path_key):
         for ln in f.read_text().splitlines():
             if ln:
                 actors.add(json.loads(ln)["fid"])
     seen_h, n = set(), 0
     by_kind = Counter()
-    for f in sorted(d.glob("cy*.jsonl")):
+    for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
             if not line:
                 continue

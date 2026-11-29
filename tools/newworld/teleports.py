@@ -39,6 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import frame
 from tools.newworld.world import units as su
 from tools.places import variant
 
@@ -53,7 +54,8 @@ CLEAR = 96.0  # units from any placed object (a trunk, a rock)
 SEARCH_CELLS = 3  # rings of neighbour cells searched when the own cell has no landing
 
 # The walk's checks that are not a place: a kind of water (cells.json "water") near an anchor cell, landing on the
-# bank of a cell of that kind. The anchors are the walk's cells, in the plugin's grid.
+# bank of a cell of that kind. The anchors are cells in the map's own numbering (frame.source_cell), made the
+# plugin's grid's below, so moving the world's origin moves them with it.
 WALK = [
     {"name": "ANWWalkSwamp", "check": "G", "what": "black swamp water in the Banujha Basin", "water": "blackwater-swamp", "near": [-25, -195]},
     {"name": "ANWWalkMarsh", "check": "G", "what": "green marsh water in Okuwun-Rahei", "water": "green-marsh", "near": [55, -168]},
@@ -87,6 +89,8 @@ SPOTS = [
 ]
 for _s in SPOTS:
     WALK.append({**_s, "check": "E", "kind": "spot", "water": ""})
+for _w in WALK:
+    _w["near"] = [_w["near"][0] + frame.SHIFT[0], _w["near"][1] + frame.SHIFT[1]]
 
 
 def coc_name(name: str) -> str:
