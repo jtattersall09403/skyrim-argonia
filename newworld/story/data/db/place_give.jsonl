@@ -319,7 +319,7 @@
 {"place_id":"gideon","seq":8,"give_kind_id":"alchemy-lab","detail":"in the herbalist's shop","count":1}
 {"place_id":"gideon","seq":9,"give_kind_id":"trader-innkeeper","detail":"the bathhouse inn on Blackwood Way","count":1}
 {"place_id":"gideon","seq":10,"give_kind_id":"inn-room","detail":"a room at the bathhouse inn","count":1}
-{"place_id":"gideon","seq":11,"give_kind_id":"trader-spells","detail":"the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept","count":1}
+{"place_id":"gideon","seq":11,"give_kind_id":"trader-spells","detail":"the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept, Courage and Calm among them","count":1}
 {"place_id":"gideon","seq":12,"give_kind_id":"shrine-blessing","detail":"the altar of Dibella in the temple","count":1}
 {"place_id":"gideon","seq":13,"give_kind_id":"trainer","detail":"Expert Speech trainer, a council merchant","count":1}
 {"place_id":"gideon","seq":14,"give_kind_id":"trainer","detail":"Journeyman Restoration trainer, the Dibella priestess","count":1}
