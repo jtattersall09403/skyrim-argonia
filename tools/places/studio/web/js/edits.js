@@ -198,8 +198,18 @@ function rebaseUnit(m, op) {
   return out;
 }
 
+// His clearing of a world plant that an agent's answer to the same note has already cleared: that plant is left
+// out, as no change (edits.py _rebased_clear).
+function rebaseClear(m, op) {
+  const notes = new Set((m.place?.agent_answers || []).map((a) => a.answers));
+  if (!notes.has(noteOf(op))) return op;
+  const items = op.items.filter((it) => !m.clear.has(vegKey(it)));
+  return items.length === op.items.length ? op : { ...op, items };
+}
+
 export function rebaseOp(m, op) {
   if (op.op === 'unit.move') return rebaseUnit(m, op);
+  if (op.op === 'veg.clear') return rebaseClear(m, op);
   if (['person.edit', 'quest.edit', 'walk.edit', 'path.edit'].includes(op.op)) return rebaseRow(m, op);
   if (op.op !== 'ref.move' && op.op !== 'ref.remove') return op;
   const notes = answersOn(m, op.id);
