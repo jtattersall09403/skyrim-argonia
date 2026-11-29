@@ -198,8 +198,11 @@ class Daemon:
             self.page_strokes.append(s)
 
     def added_bases(self, ops: list[dict]) -> list[dict]:
-        """The base rows of the pieces these ops add that only the asset catalogue holds (scene.py `fill_from_catalogue`)."""
-        keys = {(op.get("ref") or {}).get("base") for op in ops if op.get("op") == "ref.add"} - {None}
+        """The base rows of the pieces these ops add or swap to (a ref.move that changes a base) that only the asset
+        catalogue holds (scene.py `fill_from_catalogue`), so the page draws them as their models."""
+        keys = {(op.get("ref") or {}).get("base") for op in ops if op.get("op") == "ref.add"}
+        keys |= {(op.get("after") or {}).get("base") for op in ops if op.get("op") == "ref.move"}
+        keys -= {None}
         if not keys:
             return []
         from tools.places import draft_bundle
