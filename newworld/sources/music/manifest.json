@@ -227,6 +227,12 @@
     },
     "town-althii-archipelago": {
       "t1": "01a226f5-49d8-73f1-8c64-aef16fe7b767"
+    },
+    "mudflat-crackle": {
+      "t1": "01a22872-f68f-7cb2-b44f-8b3a0ad33030"
+    },
+    "alarm-aerial": {
+      "t1": "01a22872-f693-7bd0-b751-839d715a1ce6"
     }
   },
   "files": {

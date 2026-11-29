@@ -83,7 +83,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud, meganeura)"
+     "why": "day insects (gnat-cloud, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -92,7 +105,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -100,7 +115,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -109,26 +125,72 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (gnat-cloud)"
+     "why": "flies over the water (gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird, kingfisher)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -137,7 +199,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -228,7 +291,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (salt-midge)"
+     "why": "day insects (salt-midge)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -237,7 +313,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -245,7 +323,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "birds",
@@ -303,7 +382,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (cicada-chorus, giant-mosquito)"
+     "why": "day insects (cicada-chorus, giant-mosquito)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -312,7 +404,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -320,7 +414,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -329,7 +424,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (giant-mosquito)"
+     "why": "flies over the water (giant-mosquito)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -339,7 +435,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (dragon-frog)"
+     "why": "frogs calling from dusk to dawn (dragon-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -347,26 +458,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (hummingbird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (hummingbird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -375,7 +532,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "far",
@@ -425,7 +583,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (the region’s insects)"
+     "why": "day insects (the region’s insects)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -434,7 +605,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -442,7 +615,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -452,7 +626,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -460,7 +649,8 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "far",
@@ -528,7 +718,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud)"
+     "why": "day insects (gnat-cloud)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -537,7 +740,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -545,7 +750,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -554,7 +760,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (gnat-cloud)"
+     "why": "flies over the water (gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -564,7 +771,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -572,26 +794,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -600,7 +868,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -667,7 +936,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (meganeura)"
+     "why": "day insects (meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -676,7 +958,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -684,7 +968,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -694,7 +979,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -702,26 +1002,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (crow)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (crow)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -730,7 +1076,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -845,7 +1192,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (giant-mosquito)"
+     "why": "day insects (giant-mosquito)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -854,7 +1214,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -862,7 +1224,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -871,7 +1234,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (giant-mosquito)"
+     "why": "flies over the water (giant-mosquito)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -881,7 +1245,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -889,26 +1268,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (crow)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (crow)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -917,7 +1342,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1006,7 +1432,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (giant-mosquito)"
+     "why": "day insects (giant-mosquito)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1015,7 +1454,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1023,7 +1464,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1032,26 +1474,72 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (giant-mosquito)"
+     "why": "flies over the water (giant-mosquito)",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (crow)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (crow)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1060,7 +1548,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1147,7 +1636,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (cicada-chorus)"
+     "why": "day insects (cicada-chorus)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1156,7 +1658,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1164,7 +1668,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1174,7 +1679,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (dragon-frog)"
+     "why": "frogs calling from dusk to dawn (dragon-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1182,7 +1702,8 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "far",
@@ -1272,7 +1793,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (salt-midge, meganeura)"
+     "why": "day insects (salt-midge, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1281,7 +1815,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1289,26 +1825,72 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (the region’s birds)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (the region’s birds)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1317,7 +1899,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1329,6 +1912,16 @@
       "evening"
      ],
      "why": "sea-gull on the shore"
+    },
+    {
+     "layer": "shore",
+     "source": "piece:mudflat-crackle",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "snapping shrimp and mudskippers on the flats (ecology: mudskipper)"
     },
     {
      "layer": "far",
@@ -1419,7 +2012,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud, fleshfly)"
+     "why": "day insects (gnat-cloud, fleshfly)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1428,7 +2034,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1436,7 +2044,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1445,7 +2054,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (fleshfly, gnat-cloud)"
+     "why": "flies over the water (fleshfly, gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1455,7 +2065,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (death-hopper)"
+     "why": "frogs calling from dusk to dawn (death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1463,26 +2088,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1491,7 +2162,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1511,6 +2183,16 @@
       "evening"
      ],
      "why": "shorebird on the shore"
+    },
+    {
+     "layer": "shore",
+     "source": "piece:mudflat-crackle",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "snapping shrimp and mudskippers on the flats (ecology: mudskipper)"
     },
     {
      "layer": "far",
@@ -1570,7 +2252,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud, meganeura)"
+     "why": "day insects (gnat-cloud, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1579,7 +2274,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1587,7 +2284,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1596,7 +2294,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (gnat-cloud)"
+     "why": "flies over the water (gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1606,7 +2305,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (death-hopper)"
+     "why": "frogs calling from dusk to dawn (death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1614,26 +2328,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird, kingfisher)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1642,7 +2402,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1726,7 +2487,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (fleshfly, giant-mosquito)"
+     "why": "day insects (fleshfly, giant-mosquito)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1735,7 +2509,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1743,7 +2519,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1752,7 +2529,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (fleshfly, giant-mosquito)"
+     "why": "flies over the water (fleshfly, giant-mosquito)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1762,7 +2540,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1770,26 +2563,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (hummingbird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (hummingbird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1798,7 +2637,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "far",
@@ -1847,7 +2687,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (fleshfly, reed-borer, meganeura)"
+     "why": "day insects (fleshfly, reed-borer, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1856,7 +2709,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1864,7 +2719,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -1873,7 +2729,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (fleshfly)"
+     "why": "flies over the water (fleshfly)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1883,7 +2740,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -1891,26 +2763,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1919,7 +2837,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -1995,7 +2914,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud)"
+     "why": "day insects (gnat-cloud)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2004,7 +2936,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2012,7 +2946,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2021,7 +2956,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (gnat-cloud)"
+     "why": "flies over the water (gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2031,7 +2967,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (death-hopper)"
+     "why": "frogs calling from dusk to dawn (death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2039,26 +2990,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird, kingfisher)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2067,7 +3064,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2144,7 +3142,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (reed-borer, meganeura)"
+     "why": "day insects (reed-borer, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2153,7 +3164,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2161,7 +3174,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2171,7 +3185,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2179,26 +3208,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (the region’s birds)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (the region’s birds)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2207,7 +3282,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2421,7 +3497,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (salt-midge)"
+     "why": "day insects (salt-midge)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2430,7 +3519,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2438,7 +3529,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "birds",
@@ -2549,7 +3641,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (gnat-cloud, meganeura)"
+     "why": "day insects (gnat-cloud, meganeura)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2558,7 +3663,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2566,7 +3673,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2575,7 +3683,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (gnat-cloud)"
+     "why": "flies over the water (gnat-cloud)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2585,7 +3694,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2593,26 +3717,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2621,7 +3791,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2688,7 +3859,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (fleshfly)"
+     "why": "day insects (fleshfly)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2697,7 +3881,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2705,7 +3891,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2714,7 +3901,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (fleshfly)"
+     "why": "flies over the water (fleshfly)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2724,7 +3912,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (hist-frog, dragon-frog)"
+     "why": "frogs calling from dusk to dawn (hist-frog, dragon-frog)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2732,26 +3935,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2760,7 +4009,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2808,7 +4058,20 @@
       "morning",
       "day"
      ],
-     "why": "day insects (fleshfly)"
+     "why": "day insects (fleshfly)",
+     "weather": "Pleasant, Cloudy",
+     "hush": true
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "dawn"
+     ],
+     "why": "the cicadas start at civil twilight, before the birds",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2817,7 +4080,9 @@
       "evening",
       "dusk"
      ],
-     "why": "the evening cicada swell"
+     "why": "the evening cicada swell",
+     "retime": true,
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2825,7 +4090,8 @@
      "periods": [
       "night"
      ],
-     "why": "night crickets"
+     "why": "night crickets",
+     "hush": true
     },
     {
      "layer": "insects",
@@ -2834,7 +4100,8 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (fleshfly)"
+     "why": "flies over the water (fleshfly)",
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2844,7 +4111,22 @@
       "night",
       "dawn"
      ],
-     "why": "frogs calling from dusk to dawn (death-hopper)"
+     "why": "frogs calling from dusk to dawn (death-hopper)",
+     "hush": true
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "frogs set off by the rain by day",
+     "weather": "Rainy",
+     "chance_scale": 0.5,
+     "take": 2,
+     "hush": true
     },
     {
      "layer": "frogs",
@@ -2852,26 +4134,72 @@
      "periods": [
       "night"
      ],
-     "why": "the night frog bed"
+     "why": "the night frog bed",
+     "hush": true
     },
     {
      "layer": "birds",
      "source": "bed:marsh-dawn-birds",
      "periods": [
-      "dawn",
+      "dawn"
+     ],
+     "why": "the dawn chorus",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
       "morning"
      ],
-     "why": "the dawn chorus"
+     "why": "the dawn chorus thinning",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.5
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dusk"
+     ],
+     "why": "the dusk chorus, weaker than the dawn's",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4
     },
     {
      "layer": "birds",
      "source": "bed:marsh-day-birds",
      "periods": [
-      "morning",
-      "day",
+      "morning"
+     ],
+     "why": "day birds (marsh-bird)",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "day"
+     ],
+     "why": "the midday lull: fewer birds in the heat",
+     "retime": true,
+     "weather": "Pleasant, Cloudy",
+     "chance_scale": 0.4,
+     "take": 2
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
       "evening"
      ],
-     "why": "day birds (marsh-bird)"
+     "why": "day birds again as it cools",
+     "retime": true,
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2880,7 +4208,8 @@
       "morning",
       "day"
      ],
-     "why": "a flock lifting from the trees now and then"
+     "why": "a flock lifting from the trees now and then",
+     "weather": "Pleasant, Cloudy"
     },
     {
      "layer": "birds",
@@ -2972,6 +4301,22 @@
     "tulmek-washes",
     "ultherus-swamp",
     "valley-of-storms"
+   ],
+   "aerial": [
+    "arnesian-jungle",
+    "aunike-ridge",
+    "banujha-basin",
+    "barsaebica",
+    "blackwood",
+    "chixathe-mesa",
+    "lake-ulaish",
+    "murkwood",
+    "nha-enasa",
+    "nushara-bayou",
+    "okuwun-rahei",
+    "tulmek-washes",
+    "ultherus-swamp",
+    "valley-of-storms"
    ]
   },
   "hours": {
@@ -3016,8 +4361,12 @@
    "wamasu",
    "wisp"
   ],
+  "air_predators": [
+   "hackwing"
+  ],
   "radius_ft": 150,
   "cooldown_s": 40,
+  "hush_s": 45,
   "chance_percent": 35
  }
 }

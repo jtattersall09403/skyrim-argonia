@@ -2,53 +2,69 @@
 
 Each of the 24 regions has a layered natural soundscape that follows its ecology, its climate and the time of day, and
 is set to sit under its music. When a predator is near and no fight has started, the animals around it give their
-alarm calls, for observant players to hear. Records only, Bethesda's way (decision 0034); the audio is the load order's
-own sound records, reused, and our own pieces made with Fal.
+alarm calls, and the frogs and insects near it fall quiet, for observant players to hear. Records first, Bethesda's way
+(decision 0034); the audio is the load order's own sound records, reused, and our own pieces made with Fal. The research
+behind it, item by item against the best sound mods, real wetland soundscapes and real alarm calling, is
+docs/research/soundscape/FINDINGS.md.
 
 ## How Skyrim does it (measured)
 
-`python -m tools.newworld.sound study` (newworld/sources/identity/sound_measured.json) and `ArgoniaPlugin alarmstudy`:
+`python -m tools.newworld.sound study` (newworld/sources/identity/sound_measured.json), `ArgoniaPlugin alarmstudy` and
+the descriptors and output models of Skyrim.esm, King of the Murkmire and Tropical Skyrim read record by record:
 
 - A region's ambience is its REGN sound data: a list of (sound descriptor, the weathers it plays in, a chance) at a
   priority (50 on Skyrim's exterior sets) with Override. Every period of the day sits in one list: each descriptor
-  carries its own GetCurrentTime window (AMBrBirdsMarsh1Morning 4.5-8, 2Day 9-21, 3Night 21-5; crickets hour by hour).
-  A bed is a chance-1 loop; one-shots take 0.03-0.1. Weather is the entry's flags (the drizzle loop only Cloudy, Rainy).
-- Acoustic spaces belong to interiors and reverb areas; sound markers place waves, falls and rivers in the world.
-- City music: Skyrim's walled cities are their own worldspaces (ZNAM MUSTownTest); a town inside Tamriel is a region
-  laid over its cells with its own sound data (WeatherFalkreath, AudioExtTundraCity, AudioExtForestPineTownRegion).
+  carries its own GetCurrentTime window (171 of the 231 region descriptors). A bed is a chance-1 loop; one-shots take
+  0.01-0.1. Weather is the entry's flags (the cicada beds Pleasant and Cloudy only; the drizzle Cloudy and Rainy).
+- Beds are 2D stereo (SOMStereo, no distance). Near animal one-shots are positional mono (marsh birds SOMMono02000: full
+  to 150 units, silent at 2,000; a flock lifting SOMMono06000). A distant animal call has its own far model
+  (SOMMono08000WolfHowlDistant: full to 1,000 units, fading to 8,000).
+- One-shots vary: volume variance 6-16 dB (marsh birds 9-16, gusts 10), pitch variance 3-10 % (flock 3, gusts 5,
+  waves 10), several files a descriptor (marsh day birds 4).
+- An ambient descriptor can be gated on a global (AMBrCivilWarCatapultsDistant: GetGlobalValue).
+- Acoustic spaces belong to interiors; sound markers place waves, falls and rivers in the world.
+- City music: a town inside Tamriel is a region laid over its cells with its own sound data.
 - Cloaks: a constant ability holds a Cloak effect whose radius is its magnitude in feet; the cloak applies a spell to
-  every actor in reach about once a second. Of 50 cloaks in Skyrim and the DLCs, the applied effects carry conditions
-  on the actor hit (DLC2Whirlwind: GetRandomPercent), one plays an On Hit sound at the target (the Vampire Lord's
-  Night Cloak, DLC1BatsDmg), and one applies a Script effect that is not hostile, flagged NoHitEvent and Painless
-  (DLC1FalmerHealerHealCheck).
+  every actor in reach about once a second, whose effects carry conditions on the actor hit and may play an On Hit sound
+  at it (the Vampire Lord's Night Cloak) or run a script effect that is not hostile (DLC1FalmerHealerHealCheck).
 
 ## Layers
 
 `tools/newworld/soundscape.py design` writes newworld/sources/soundscape/regions.json from the ecology
 (newworld/sources/ecology/regions/*.json) and each region's atmosphere class; the rules are in the tool, the output is
 generated, never edited. A layer is one bed of newworld/sources/identity/sound_beds.json (the load order's
-descriptors, expanded by `sound.py beds`) or one of our pieces (newworld/sources/soundscape/pieces.json), played in
-some of the six periods: dawn 05-07, morning 07-11, day 11-16, evening 16-19, dusk 19-21, night 21-05.
+descriptors) or one of our pieces (newworld/sources/soundscape/pieces.json), played in some of the six periods: dawn
+05-07, morning 07-11, day 11-16, evening 16-19, dusk 19-21, night 21-05. A layer may also carry:
+
+- `retime`: its descriptors take the layer's window in place of their own, so the periods designed are the periods heard;
+- `weather`: its weathers narrowed (`Pleasant, Cloudy` for what falls quiet in rain, `Rainy` for what rain sets off);
+- `chance_scale`: its chances scaled (a thinner chorus);
+- `take`: only the bed's first descriptors (a smaller set where a region's list would pass 64 entries);
+- `hush`: it falls quiet near a predator (see "Alarm calls").
 
 | Layer | Rule |
 |---|---|
 | bed | swamp, marsh and river regions: wind in the reeds; rainforest: the jungle bed by day, the canopy wind at dawn, dusk and night; highland: upland wind; coast and islands: coast wind and the waves; open sea: the swell |
 | rain | the drizzle loop in every region, by weather only (Cloudy, Rainy) |
-| insects | day cicadas (the cypress cicadas in wet regions), the evening swell, night crickets; fly drone where the ecology has fleshflies, gnats or mosquitoes |
-| frogs | the frog chorus dusk to dawn and the night frog bed where the ecology has frogs or the class is wet |
-| birds | the dawn chorus, day birds and a flock lifting now and then where the ecology has birds or the class is wet; night birds over marsh; gulls on shores and at sea |
+| insects | the cicadas open the dawn at twilight, before the birds; day cicadas (the cypress cicadas in wet regions) in the morning and the heat of the day, quiet in rain; the evening swell; night crickets; fly drone where the ecology has fleshflies, gnats or mosquitoes. All hushed by an alarm |
+| frogs | where the ecology has frogs or the class is wet: the chorus from dusk to dawn and the night frog bed; by day in rain a smaller chorus at half chance (rain sets a chorus off). All hushed by an alarm |
+| birds | the dawn chorus at full chance at dawn, half in the morning, and a weaker dusk chorus (0.4); day birds full in the morning and evening and 0.4 in the midday lull; a flock lifting now and then; all quiet in rain; night birds over marsh; gulls on shores and at sea |
+| shore | the snapping shrimp and mudskippers of the mud flats by day, where the ecology has mudskippers (hatandros-bight, kotherra-mangroves) |
 | far | a creature the ecology puts in the region, far off and rare: crocodile bellow, wamasu rumble, hackwing cry, kagouti or spike-ox bellow, bog-dog howl, megalania, alit, whale song, a sea drake surfacing |
 
 `soundscape.py show <region>` prints a region by period. Worked, tulmek-washes (blackwater swamp: marsh-bird,
-hist-frog, wamasu, crocodile, gnat-cloud): dawn: reed wind, frog chorus tailing off, the dawn chorus, a crocodile
-bellow; morning and day: cicadas, day birds, a flock lifting, gnats over the water; evening: the cicada swell, a last
-bellow; dusk: frogs rising, the wamasu far off; night: cypress crickets, frogs, night birds, the wamasu.
+hist-frog, wamasu, crocodile, gnat-cloud): dawn: reed wind, the cicadas starting, the frog chorus tailing off, the dawn
+chorus at its height, a crocodile bellow; morning: cicadas, the dawn chorus thinning, day birds, a flock lifting; day:
+cicadas, gnats, a few birds in the lull; evening: the cicada swell, day birds again, a last bellow; dusk: the swell
+ending, frogs rising, a short dusk chorus, the wamasu far off; night: cypress crickets, frogs, night birds, the wamasu.
+In rain the birds and day cicadas stop and the frogs call by day.
 
-`soundscape.py spec` (the atmosphere stage) writes each region's list into atmosphere.json: a descriptor with its own
-hours keeps them; one without gets our copy gated to the layer's window (one copy per contiguous window, ids kept in
-sound_beds.json `copy_ids`, 0x80C00-0x80FFF); our pieces become descriptors shaped as Skyrim's marsh bird one-shot,
-our file in place of its files (0x090200-0x09027F). A city's or town's music region carries its region's list, so the
-soundscape goes on inside the footprint.
+`soundscape.py spec` (the atmosphere stage) writes each region's list into atmosphere.json. A descriptor that keeps its
+own hours is listed as it is; any other is our copy (sound_beds.json `copy_ids`, 0x80C00-0x80FFF, never renumbered),
+either with the layer's window or with its own hours and the hush gate. Our pieces become descriptors shaped as
+Skyrim's marsh bird one-shot, our file in place of its files, with their own pitch and volume variance and, for far
+calls, the distant output model (0x090200-0x09027F). A region's list stays within 64 entries. A city's or town's music
+region carries its region's list, so the soundscape goes on inside the footprint.
 
 ## Distinct from the region's music
 
@@ -58,33 +74,58 @@ sounds different from the country around it; the soundscape under both stays the
 
 ## Levels, against the music
 
-The music is built to -16 LUFS. Our beds are built to -30 LUFS (14 LU under), one-shots to -22 (6 LU under) at chances
-0.005-0.05, far calls to -28 with 6 dB of static attenuation on the descriptor at 0.005-0.01, and alarm calls to -18
-(2 LU under the music) so they are heard over the bed. The load order's descriptors keep their authors' levels.
+The music is built to -16 LUFS. Our beds are built to -30 LUFS (14 LU under), near one-shots (the mud flats) to -22
+(6 LU under) at chances 0.005-0.05, far calls to -28 with 6 dB of static attenuation at 0.005-0.01, and alarm calls to
+-18 (2 LU under the music) so they are heard over the bed. Our one-shots carry 3-6 dB of volume variance and 4-6 % of
+pitch variance. The load order's descriptors keep their authors' levels.
 
 ## Alarm calls
 
-Real alarm calling, mapped to our ecology: wetland birds (herons croak and lift off, reed birds tick, a kingfisher
-rattles), canopy birds mob a hidden predator with scolding chatter and one loud screech, shore birds pipe and lift, a
-goat snorts and small birds tick in dry scrub; at night a frog chorus breaks off with a startled squeak and splashes.
-Voices by region class: blackwater swamp, green marsh and river corridor: wetland; rainforest: canopy; highland:
-highland; coasts, islands and sea: coast; night (21-05): the night voice over every land region.
+Real alarm calling, mapped to our ecology. A predator on the ground or perched is mobbed: harsh, broadband, repeated
+calls that point at it. Wetland birds: herons croak and lift off, reed birds tick, a kingfisher rattles; canopy birds
+scold a hidden predator with one loud screech; shore birds pipe and lift; a goat snorts and small birds tick in dry
+scrub; at night a frog chorus breaks off with a startled squeak and splashes. A predator in the air (the hackwing) gets
+the thin high "seet" instead, hard to place. Either way the frogs and insects near it go quiet.
+
+Voices: blackwater swamp, green marsh and river corridor: wetland; rainforest: canopy; highland: highland; coasts,
+islands and sea: coast; night (21-05): the night voice over every land region; aerial: by day over every land region.
 
 Records (tools/ArgoniaPlugin/NewWorldAlarm.cs, ids 0x090380-0x0903FF):
 
-- `ANW_AlarmQuest`, start-game enabled, gives the player `ANW_AlarmCloakAbility` through its player alias (alias spells).
+- `ANW_AlarmQuest`, start-game enabled, gives the player `ANW_AlarmCloakAbility` through its player alias.
 - The ability: one Cloak effect, radius 150 feet, while the player is in our world and out of combat.
 - `ANW_AlarmCall`, the spell the cloak applies: per voice two effects, each gated on IsPlayerInRegion over the voice's
-  regions, the voice's hours, the target having `ANW_AlarmPredator`, the target out of combat and alive, and no
-  cooldown on it. The On Hit effect plays the voice's descriptor at the predator (global `ANW_AlarmCallScript` 0, the
-  default); the script effect runs papyrus/ANW_AlarmCall.psc, which plays the voice's sound marker at the predator
-  (the global at 1, the fallback if the On Hit sound does not play). A cooldown effect marks the predator for 40
-  seconds, so one near the player calls once per 40 seconds, not every second.
-- `ANW_AlarmPredator` is on every ecology actor whose kind is a hostile predator or giant (the spec's `predators`).
+  regions, the voice's hours, the target having `ANW_AlarmPredator`, the target out of combat and alive, no cooldown on
+  it, and for a day voice whether the target has `ANW_AlarmPredatorAir` (the aerial voice only for one, the mobbing
+  voices never). The On Hit effect plays the voice's descriptor at the predator (global `ANW_AlarmCallScript` 0, the
+  default); the script effect runs papyrus/ANW_AlarmCall.psc to play it (the global at 1, the fallback). The mobbing
+  descriptors are positional (SOMMono06000, heard to 6,000 units); the aerial one is spread wide (SOMStereoRad10000).
+  A cooldown effect marks the predator for 40 seconds, so one near the player calls once per 40 seconds.
+- The hush: `ANW_AlarmHushEffect` in the same spell, on the same predator, lasts 45 seconds and runs the generic
+  papyrus/ANW_GlobalForDuration.psc, which raises the global `ANW_AlarmHush` by one at its start and lowers it at its
+  end. Every frog and insect layer is our copy with the condition `ANW_AlarmHush` = 0, Skyrim's own way of gating an
+  ambient sound on a global. The hushed loops are set to the slow envelope, so they fade out when the gate shuts and
+  fade back in when it opens; the hushed one-shots stop being drawn and come back one by one at their chances, so the
+  chorus returns gradually. No record can raise a global, and no condition on the player can see a predator near, so
+  this one effect is a script; without the compiled script the calls still play and nothing hushes.
+- `ANW_AlarmPredator` is on every ecology actor whose kind is a hostile predator or giant (the spec's `predators`);
+  `ANW_AlarmPredatorAir` also on those that hunt from the air (`air_predators`: the hackwing).
 
 Run-time cost: one cloak scan a second around the player, as Flame Cloak; nothing levelled, nothing read of the player
 but region, hours and combat. A voice whose piece is not made plays the load order's nearest call (a flock taking
-flight; the gull at the coast); the night voice has no stand-in.
+flight; the gull at the coast); the night and aerial voices have no stand-in.
+
+## What the research changed
+
+Set against Bethesda's records, the sound mods and the natural history (docs/research/soundscape/FINDINGS.md: 48 rows,
+25 already done, 9 changed, 7 added, 7 not for us):
+
+- the periods are heard as designed (retimed copies): the cicadas open the dawn, the dawn chorus peaks at dawn and
+  thins through the morning, a midday lull in the birds, a weaker dusk chorus;
+- rain silences the birds and day cicadas and sets the frogs calling by day;
+- far calls sound far (Bethesda's distant output model), and our one-shots vary in pitch and level;
+- a predator in the air gets the seet, not the mobbing, and every alarm hushes the frogs and insects near it;
+- the mangrove and coastal mud flats crackle with snapping shrimp.
 
 ## Sources and licences
 
@@ -98,7 +139,8 @@ and habitats only; credited in mods/sourcing-register.json (argonia-soundscape).
 
 `python3 -m tools.newworld.soundscape_mix render` (through `~/.argonia/bin/heavy`) renders a 50-second preview per
 region and period, a rain variant for tulmek-washes, murkwood, nushara-bayou and kotherra-mangroves, and one example
-per alarm voice with the call entering at 25 seconds. It works from the same spec the records are built from:
+per alarm voice with the call entering at 25 seconds and the hushed layers fading out over 4 seconds after it. It works
+from the same layers the records are built from:
 - looping descriptors play throughout;
 - one-shots are rolled once a second against their chances, each layer heard at least once;
 - our pieces are set to their target loudness, the load order's sounds to their own level less their static
@@ -115,6 +157,8 @@ region's music under it, at the levels it is built to. The music explorer links 
 
 ## In game
 
-The rebuild's atmosphere stage writes the layered spec, the world file stage builds the records, `soundtrack.py build`
-and `stack.py stage` put the files in place. The read-back's music section checks the alarm records; the atmosphere
-section checks every region's list against the spec.
+The rebuild's atmosphere stage writes the layered spec, the world file stage builds the records, the Papyrus compile
+builds ANW_GlobalForDuration and ANW_AlarmCall, and `soundtrack.py build` and `stack.py stage` put the files in place.
+The read-back's music section checks the alarm records (the air predators, the hush effect and the hushed copies); the
+atmosphere section checks every region's list against the spec. `ArgoniaPlugin atmos sample` builds the atmosphere and
+alarm records alone, off the game, without the world.

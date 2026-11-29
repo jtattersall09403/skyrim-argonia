@@ -24,7 +24,10 @@
     "key_fit": 0.77,
     "centroid_hz": 510,
     "onsets_per_s": 0.62
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "wamasu-rumble",
@@ -49,7 +52,10 @@
     "key_fit": 0.74,
     "centroid_hz": 116,
     "onsets_per_s": 2.25
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "hackwing-cry",
@@ -73,7 +79,10 @@
     "key_fit": 0.62,
     "centroid_hz": 1841,
     "onsets_per_s": 1.2
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "kagouti-bellow",
@@ -98,7 +107,10 @@
     "key_fit": 0.83,
     "centroid_hz": 396,
     "onsets_per_s": 2.0
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "bog-dog-howl",
@@ -123,7 +135,10 @@
     "key_fit": 0.36,
     "centroid_hz": 468,
     "onsets_per_s": 1.83
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "whale-song",
@@ -147,7 +162,10 @@
     "key_fit": 0.49,
     "centroid_hz": 146,
     "onsets_per_s": 3.0
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "sea-drake-call",
@@ -172,7 +190,10 @@
     "key_fit": 0.57,
     "centroid_hz": 950,
     "onsets_per_s": 0.5
-   }
+   },
+   "output": "Skyrim.esm:SOMMono08000WolfHowlDistant",
+   "freq_variance_pct": 6,
+   "db_variance": 6
   },
   {
    "id": "alarm-wetland",
@@ -193,7 +214,9 @@
     "key_fit": 0.7,
     "centroid_hz": 1324,
     "onsets_per_s": 2.0
-   }
+   },
+   "freq_variance_pct": 4,
+   "db_variance": 3
   },
   {
    "id": "alarm-canopy",
@@ -214,7 +237,9 @@
     "key_fit": 0.27,
     "centroid_hz": 4277,
     "onsets_per_s": 2.6
-   }
+   },
+   "freq_variance_pct": 4,
+   "db_variance": 3
   },
   {
    "id": "alarm-coast",
@@ -235,7 +260,9 @@
     "key_fit": 0.45,
     "centroid_hz": 2566,
     "onsets_per_s": 0.8
-   }
+   },
+   "freq_variance_pct": 4,
+   "db_variance": 3
   },
   {
    "id": "alarm-highland",
@@ -256,7 +283,9 @@
     "key_fit": 0.47,
     "centroid_hz": 1286,
     "onsets_per_s": 1.5
-   }
+   },
+   "freq_variance_pct": 4,
+   "db_variance": 3
   },
   {
    "id": "alarm-night",
@@ -277,6 +306,58 @@
     "key_fit": 0.56,
     "centroid_hz": 1925,
     "onsets_per_s": 0.75
+   },
+   "freq_variance_pct": 4,
+   "db_variance": 3
+  },
+  {
+   "id": "mudflat-crackle",
+   "layer": "shore",
+   "creatures": [
+    "mudskipper"
+   ],
+   "seconds": 12,
+   "loop": false,
+   "chance": 0.03,
+   "target_lufs": -22,
+   "attenuation_db": 0,
+   "freq_variance_pct": 6,
+   "db_variance": 6,
+   "prompt": "Tropical mangrove mud flats at low tide in the day: the dense crackling and popping of snapping shrimp in the wet mud, small fish and mudskippers flipping and plopping, gentle water trickling between mangrove roots, natural field recording, no music, no birds",
+   "kept": "t1",
+   "measured": {
+    "seconds": 12.0,
+    "lufs": -41.4,
+    "true_peak": -9.8,
+    "pulse_bpm": 89,
+    "key": "D minor",
+    "key_fit": 0.53,
+    "centroid_hz": 2957,
+    "onsets_per_s": 1.25
+   }
+  },
+  {
+   "id": "alarm-aerial",
+   "layer": "alarm",
+   "voice": "aerial",
+   "hours": "day",
+   "seconds": 5,
+   "loop": false,
+   "target_lufs": -18,
+   "freq_variance_pct": 4,
+   "db_variance": 3,
+   "output": "Skyrim.esm:SOMStereoRad10000",
+   "prompt": "Small songbirds giving their high thin aerial alarm when a hawk flies over: several very high, faint, drawn-out seet whistles from different directions, then the birdsong and insects suddenly fall silent, quiet air, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 5.0,
+    "lufs": -34.2,
+    "true_peak": -21.8,
+    "pulse_bpm": 112,
+    "key": "D minor",
+    "key_fit": 0.76,
+    "centroid_hz": 3106,
+    "onsets_per_s": 0.2
    }
   }
  ]

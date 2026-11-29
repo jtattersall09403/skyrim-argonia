@@ -44,6 +44,7 @@ LEVELS = {
     "alarm": "-18 LUFS for alarm calls (2 LU under the music), so an observant player hears them over the bed",
 }
 
+DRY = "Pleasant, Cloudy"   # a layer quiet in rain (Skyrim's cicada beds; birds fall silent in heavy rain)
 SWAMPY = {"blackwater-swamp", "green-marsh", "river-corridor"}
 COAST = {"coast-east", "coast-south", "coast-west"}
 SEA = {"padomaic-ocean", "benthic-yobesh", "sea-of-mists", "topal-bay"}   # open water: no land layers
@@ -61,8 +62,8 @@ def design_region(region: str, cls: str) -> list[dict]:
     """The rules: each layer from the creatures and habitats the ecology puts in the region, and its class's ground."""
     k, L = kinds(region), []
 
-    def add(layer, src, periods, why):
-        L.append({"layer": layer, "source": src, "periods": periods, "why": why})
+    def add(layer, src, periods, why, **opt):
+        L.append({"layer": layer, "source": src, "periods": periods, "why": why, **opt})
 
     sea = region in SEA
     # bed
@@ -88,28 +89,39 @@ def design_region(region: str, cls: str) -> list[dict]:
         if has(k, "sea-drake", "megalodon"):
             add("far", "piece:sea-drake-call", ["dusk", "night"], f"{', '.join(has(k, 'sea-drake', 'megalodon'))}: something large surfacing far off")
         return L
-    # insects
+    # insects: the cicadas open the dawn before the birds (civil twilight), hold the heat of the day and swell at evening;
+    # crickets by night. Day insects fall quiet in rain; every insect layer is hushed near a predator.
     bugs = has(k, "cicada-chorus", "gnat-cloud", "fleshfly", "giant-mosquito", "salt-midge", "reed-borer", "meganeura")
     add("insects", "bed:cypress-cicadas" if cls in SWAMPY or cls == "rainforest" else "bed:cicadas", ["morning", "day"],
-        f"day insects ({', '.join(bugs) or 'the region’s insects'})")
-    add("insects", "bed:dusk-insects", ["evening", "dusk"], "the evening cicada swell")
-    add("insects", "bed:cypress-crickets" if cls in SWAMPY else "bed:night-crickets", ["night"], "night crickets")
+        f"day insects ({', '.join(bugs) or 'the region’s insects'})", weather=DRY, hush=True)
+    add("insects", "bed:dusk-insects", ["dawn"], "the cicadas start at civil twilight, before the birds", retime=True, weather=DRY, hush=True)
+    add("insects", "bed:dusk-insects", ["evening", "dusk"], "the evening cicada swell", retime=True, hush=True)
+    add("insects", "bed:cypress-crickets" if cls in SWAMPY else "bed:night-crickets", ["night"], "night crickets", hush=True)
     if has(k, "fleshfly", "gnat-cloud", "giant-mosquito"):
-        add("insects", "bed:fly-drone", ["day", "evening"], f"flies over the water ({', '.join(has(k, 'fleshfly', 'gnat-cloud', 'giant-mosquito'))})")
-    # frogs
+        add("insects", "bed:fly-drone", ["day", "evening"], f"flies over the water ({', '.join(has(k, 'fleshfly', 'gnat-cloud', 'giant-mosquito'))})", hush=True)
+    # frogs: from dusk to dawn, and by day in rain (rain sets a chorus off); hushed near a predator
     frogs = has(k, "hist-frog", "dragon-frog", "death-hopper")
     if frogs or cls in SWAMPY:
-        add("frogs", "bed:frog-chorus", ["dusk", "night", "dawn"], f"frogs calling from dusk to dawn ({', '.join(frogs) or 'the marsh water'})")
-        add("frogs", "bed:night-frogs", ["night"], "the night frog bed")
-    # birds
+        add("frogs", "bed:frog-chorus", ["dusk", "night", "dawn"], f"frogs calling from dusk to dawn ({', '.join(frogs) or 'the marsh water'})", hush=True)
+        add("frogs", "bed:frog-chorus", ["morning", "day", "evening"], "frogs set off by the rain by day", weather="Rainy", chance_scale=0.5, take=2, hush=True)
+        add("frogs", "bed:night-frogs", ["night"], "the night frog bed", hush=True)
+    # birds: the dawn chorus at its height at dawn, half in the morning, weaker again at dusk; the day birds full in the
+    # morning and evening and at 0.4 in the midday lull; all quiet in rain
     if has(k, "marsh-bird", "kingfisher", "hummingbird", "crow", "mudskipper") or cls in SWAMPY or cls == "rainforest":
-        add("birds", "bed:marsh-dawn-birds", ["dawn", "morning"], "the dawn chorus")
-        add("birds", "bed:marsh-day-birds", ["morning", "day", "evening"], f"day birds ({', '.join(has(k, 'marsh-bird', 'kingfisher', 'hummingbird', 'crow')) or 'the region’s birds'})")
-        add("birds", "bed:bird-flush", ["morning", "day"], "a flock lifting from the trees now and then")
+        add("birds", "bed:marsh-dawn-birds", ["dawn"], "the dawn chorus", retime=True, weather=DRY)
+        add("birds", "bed:marsh-dawn-birds", ["morning"], "the dawn chorus thinning", retime=True, weather=DRY, chance_scale=0.5)
+        add("birds", "bed:marsh-dawn-birds", ["dusk"], "the dusk chorus, weaker than the dawn's", retime=True, weather=DRY, chance_scale=0.4)
+        day = ', '.join(has(k, 'marsh-bird', 'kingfisher', 'hummingbird', 'crow')) or 'the region’s birds'
+        add("birds", "bed:marsh-day-birds", ["morning"], f"day birds ({day})", retime=True, weather=DRY)
+        add("birds", "bed:marsh-day-birds", ["day"], "the midday lull: fewer birds in the heat", retime=True, weather=DRY, chance_scale=0.4, take=2)
+        add("birds", "bed:marsh-day-birds", ["evening"], "day birds again as it cools", retime=True, weather=DRY)
+        add("birds", "bed:bird-flush", ["morning", "day"], "a flock lifting from the trees now and then", weather=DRY)
     if has(k, "crow", "marsh-bird") or cls in SWAMPY:
         add("birds", "bed:marsh-night-birds", ["night"], "night birds calling over the marsh")
     if has(k, "sea-gull", "shorebird") or cls in COAST or cls == "island":
         add("birds", "bed:gull-cries", ["dawn", "morning", "day", "evening"], f"{', '.join(has(k, 'sea-gull', 'shorebird')) or 'gulls'} on the shore")
+    if "mudskipper" in k:
+        add("shore", "piece:mudflat-crackle", ["morning", "day", "evening"], "snapping shrimp and mudskippers on the flats (ecology: mudskipper)")
     # far large creatures
     if "crocodile" in k:
         add("far", "piece:croc-bellow", ["dawn", "morning", "evening"], "crocodiles bellow at dawn and evening (ecology: crocodile)")
@@ -136,6 +148,8 @@ VOICE_OF_CLASS = {"blackwater-swamp": "wetland", "green-marsh": "wetland", "rive
 VOICE_HOURS = {"day": (5, 21), "night": (21, 5)}
 # what raises the alarm: hostile predators and giants of the ecology (kinds); mudcrabs and small biters do not
 ALARM_SIZES = {"predator", "giant"}
+FLYING = {"hackwing", "cliff-racer", "harpy", "netch"}   # kinds that hunt from the air
+HUSH_S = 45   # how long the frogs and insects stay quiet after an alarm (song resumes minutes later in the wild; 45 s in play)
 
 
 def predators() -> list[str]:
@@ -147,18 +161,25 @@ def predators() -> list[str]:
     return sorted(out)
 
 
+def air_predators() -> list[str]:
+    """The predators that hunt from the air (a flying kind of the ecology): the hackwing."""
+    return [p for p in predators() if p in FLYING]
+
+
 def design() -> dict:
     atm = json.loads(ATMOS.read_text())["regions"]
     regions = {r: {"class": v[0], "layers": design_region(r, v[0])} for r, v in sorted(atm.items())}
     voices = {}
     for r, v in sorted(atm.items()):
         voices.setdefault(VOICE_OF_CLASS[v[0]], []).append(r)
+    # a predator in the air gets the thin high "seet" and the hush, not the mobbing, over every land region by day
+    voices["aerial"] = sorted(r for r, v in atm.items() if VOICE_OF_CLASS[v[0]] != "coast" and r not in SEA)
     doc = {"about": "Each region's soundscape layers by period (tools/newworld/soundscape.py design; docs/design/soundscape.md). "
                     "`source` is bed:<sound_beds.json bed> (the load order's descriptors) or piece:<pieces.json id> (ours, made with Fal); "
                     "`why` names the ecology's creatures and habitats the layer stands for. Generated: change the rules, not this file.",
            "periods": PERIODS, "levels": LEVELS, "regions": regions,
-           "alarm": {"voices": voices, "hours": VOICE_HOURS, "predators": predators(), "radius_ft": 150, "cooldown_s": 40,
-                     "chance_percent": 35}}
+           "alarm": {"voices": voices, "hours": VOICE_HOURS, "predators": predators(), "air_predators": air_predators(),
+                     "radius_ft": 150, "cooldown_s": 40, "hush_s": HUSH_S, "chance_percent": 35}}
     return doc
 
 
@@ -181,8 +202,49 @@ def pieces() -> dict:
     return {p["id"]: p for p in json.loads(PIECES_FILE.read_text())["pieces"]}
 
 
-def copy_edid(sound: str, span: tuple[int, int]) -> str:
-    return f"ANW_Snd_{re.sub(r'[^A-Za-z0-9]', '', sound.split(':', 1)[1])}_h{span[0]}_{span[1]}"
+def copy_edid(sound: str, span: tuple[int, int] | None, hush: bool = False) -> str:
+    base = f"ANW_Snd_{re.sub(r'[^A-Za-z0-9]', '', sound.split(':', 1)[1])}"
+    return base + (f"_h{span[0]}_{span[1]}" if span else "_own") + ("_hush" if hush else "")
+
+
+def own_hours(window: str) -> tuple[float, float] | None:
+    """A descriptor's own GetCurrentTime window from the study's text (`LessThan19 GreaterThanOrEqualTo11`), else None."""
+    lo = re.search(r"GreaterThan(?:OrEqualTo)?([\d.]+)", window or "")
+    hi = re.search(r"LessThan(?:OrEqualTo)?([\d.]+)", window or "")
+    return (float(lo.group(1)), float(hi.group(1))) if lo and hi else None
+
+
+def in_span(h: float, a: float, b: float) -> bool:
+    return a <= h < b if a < b else (h >= a or h < b)
+
+
+def own_overlaps(window: str, period: str) -> bool:
+    """The descriptor's own window (Skyrim's `>= a AND <= b`, across midnight when a > b) meets the period."""
+    own = own_hours(window)
+    if not own:
+        return True
+    pa, pb = PERIODS[period]
+    return any(in_span((pa + i * 0.25) % 24, *own) for i in range(int(((pb - pa) % 24 or 24) * 4)))
+
+
+def weather(flags: str, only: str | None) -> str:
+    """A bed entry's weather flags narrowed to the layer's (`weather`), in the bed's order; empty when none is left."""
+    if not only:
+        return flags
+    keep = {w.strip() for w in only.split(",")}
+    return ", ".join(w.strip() for w in flags.split(",") if w.strip() in keep)
+
+
+def bed_copies(lay: dict, e: dict) -> list[tuple[str | None, tuple[int, int] | None]]:
+    """(copy key, window) per form a bed descriptor takes in a layer; key None is the load order's descriptor as it is.
+    A descriptor with its own hours keeps them unless the layer is `retime` (our window in place of its own); one without
+    gets our copy per window; a `hush` layer's descriptors are always our copies, gated on the alarm's hush."""
+    hush = "|hush" if lay.get("hush") else ""
+    if e["hours"] and not lay.get("retime"):
+        if not any(own_overlaps(e["hours"], p) for p in lay["periods"]):
+            return []    # its own hours never meet the layer's periods: it would never play here
+        return [(f"{e['sound']}|own{hush}", None)] if hush else [(None, None)]
+    return [(f"{e['sound']}|h{s[0]}-{s[1]}{hush}", s) for s in windows(lay["periods"])]
 
 
 def spec(doc: dict | None = None) -> tuple[dict, list, list, list]:
@@ -211,19 +273,24 @@ def spec(doc: dict | None = None) -> tuple[dict, list, list, list]:
                         raise SystemExit(f"no id for {key}: run `soundscape.py ids`")
                     ours[key] = {"formid": ids[key], "edid": f"ANW_Snd_{name.replace('-', '_')}_h{s[0]}_{s[1]}", "piece": name,
                                  "file": PIECE_FILE.format(id=name), "hours": list(s), "loop": p["loop"],
-                                 "attenuation_db": p.get("attenuation_db", 0)}
+                                 "attenuation_db": p.get("attenuation_db", 0), "output": p.get("output"),
+                                 "freq_variance_pct": p.get("freq_variance_pct", 0), "db_variance": p.get("db_variance", 0)}
                     put("ANW:" + ours[key]["edid"], "Pleasant, Cloudy, Rainy, Snowy", p["chance"])
                 continue
-            for e in beds[name]:
-                if e["hours"]:
-                    put(e["sound"], e["flags"], e["chance"])
+            for e in beds[name][: lay.get("take")]:
+                flags = weather(e["flags"], lay.get("weather"))
+                if not flags:
                     continue
-                for s in spans:
-                    key = f"{e['sound']}|h{s[0]}-{s[1]}"
+                chance = round(e["chance"] * lay.get("chance_scale", 1), 5)
+                for key, span in bed_copies(lay, e):
+                    if key is None:
+                        put(e["sound"], flags, chance)
+                        continue
                     if key not in ids:
                         raise SystemExit(f"no id for {key}: run `soundscape.py ids`")
-                    copies[key] = {"formid": ids[key], "edid": copy_edid(e["sound"], s), "copy": e["sound"], "hours": list(s)}
-                    put("ANW:" + copies[key]["edid"], e["flags"], e["chance"])
+                    copies[key] = {"formid": ids[key], "edid": copy_edid(e["sound"], span, lay.get("hush", False)), "copy": e["sound"],
+                                   "hours": list(span) if span else None, "hush": bool(lay.get("hush"))}
+                    put("ANW:" + copies[key]["edid"], flags, chance)
         out[rid] = ents
     return out, sorted(copies.values(), key=lambda c: c["formid"]), sorted(ours.values(), key=lambda c: c["formid"]), sorted(pending)
 
@@ -242,10 +309,11 @@ def allocate(doc: dict) -> int:
                     if key not in ids:
                         ids[key] = PIECE_BASE + sum(1 for k in ids if k.startswith("piece:")); new += 1
                     continue
-                for e in bd["beds"][name]:
-                    key = f"{e['sound']}|h{s[0]}-{s[1]}"
-                    if not e["hours"] and key not in ids:
-                        ids[key] = COPY_BASE + sum(1 for k in ids if not k.startswith("piece:")); new += 1
+            if kind == "bed":
+                for e in bd["beds"][name][: lay.get("take")]:
+                    for key, _ in bed_copies(lay, e):
+                        if key is not None and key not in ids:
+                            ids[key] = COPY_BASE + sum(1 for k in ids if not k.startswith("piece:")); new += 1
     if any(v >= COPY_LIMIT for k, v in ids.items() if not k.startswith("piece:")) or any(v >= PIECE_LIMIT for k, v in ids.items() if k.startswith("piece:")):
         raise SystemExit("sound copies run out of their id range")
     del P
