@@ -30,7 +30,7 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   Keeper 4 in the hall.
 - **Post 11 (inside the hall), The hall.** Ask the hall keeper to begin. Open her chest, take the garlic and read the
   notes on the table.
-- **Post 5, Unlock the hall door.** Ask Keeper 5 to begin. Pull the lever by his post, go into the hall by its door, take the salt pile by the door,
+- **Post 5, Unlock the hall door.** Ask Keeper 5 to begin. Pull the lever by his post, open the trapdoor beside it, go into the hall by its door, take the salt pile by the door,
   and leave by the door.
 - **Post 12, A creature in the hall.** Ask Keeper 12 by the hall door to begin. Go in by the door, kill the
   mudcrab and take the lockpick it swallowed.
