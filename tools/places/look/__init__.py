@@ -16,6 +16,9 @@ failed capture by itself; [--helpers] shows what the game never draws, labelled;
 Sources: look --source <source id> <view verb> [--ring <metres>] [--centre x,y] | units: a candidate source seen
 as a place in its own ground, before a draft (srcview.py).
 Audit: truth [<place> --sample N]: the golden scene's known answers (or a real draft sampled) held against the pictures.
+Materials: materials [<place> ...]: every placed piece's shapes as the scene draws them; a shape that would draw black
+or plain (unread model, texture not held, no texture, a near-black opaque diffuse, an alternate texture not held) is
+listed with its cause, exit 1 (tools/places/look/materials.py).
 Compare: versus <other place>: two places on one source from above and at eye level from four sides, one sheet.\nNumbers: probe <thing> | probe --all | probe --mesh [<a> <b>]; measure; pick <png> <px> <py> (what is drawn
 there, then behind).
 Hands (a scratch session, never the place files): move <thing> dx dy dz; turn <thing> deg; tilt|roll <piece> deg (about its own X: front end down | own Y); scale <piece> s (refused for what a player picks up, a
@@ -171,6 +174,9 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] == "truth":   # the audit of the tool itself: look truth [<place> --sample N]
         from tools.places.look import truth
         return truth.main(argv[1:])
+    if argv and argv[0] == "materials":   # every placed piece's materials: what would draw black or plain, and why
+        from tools.places.look import materials
+        return materials.main(argv[1:])
     if not argv or argv[0] in ("-h", "--help") or (len(argv) < 2 and argv[0] != "stop"):
         print(__doc__)
         return 0 if argv else 2

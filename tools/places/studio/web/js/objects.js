@@ -79,17 +79,36 @@ const loaderFor = (kind) => new GLTFLoader().register((parser) => new QuietTextu
 // One plain material per look, shared: the diffuse (or, when the texture is missing, a quiet colour of the
 // thing's kind from the land's palette), cut-out alpha for leaves and lily pads (blending does not sort inside
 // an instanced mesh, and draws a blended pad's empty rim as a pale ring), both faces where the model wants them.
+// The converter's `look` (the material's extras) says how the game draws the rest: an effect shader unlit in its
+// colour, light added where it blends additively (black is nothing); glass a pale see-through tint; a glow map or
+// an emissive colour drawn as the surface's own light.
 const matCache = new Map();
+const GLASS = '#d6e4e4', SHEEN = '#2a2a2a';
 // A placed water (a puddle, King of the Murkmire's Hist sap) is drawn as a liquid by water.js, per group; this plain
 // material, in its water's colour (`tint`, the catalogue's water.shallow), is only what a part is made with first.
 export function plainMaterial(m, kind, tint = null) {
   const missing = m.map?.userData.missing, map = m.map && !missing && m.map.image ? m.map : null;
+  const glowMap = m.emissiveMap && !m.emissiveMap.userData.missing && m.emissiveMap.image ? m.emissiveMap : null;
+  const look = m.userData?.look || 'lit', add = m.userData?.blend === 'add';
   const cut = m.alphaTest > 0 || m.transparent;
-  const colour = map ? m.color.getHexString() : tint ? tint.map((v) => v.toString(16).padStart(2, '0')).join('') : (KIND_COLOUR[kind] || '#8a8270').replace('#', '');
-  const key = `${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}`;
+  const colour = (map || look === 'effect') ? m.color.getHexString() : tint ? tint.map((v) => v.toString(16).padStart(2, '0')).join('') : (KIND_COLOUR[kind] || '#8a8270').replace('#', '');
+  const glow = glowMap || (m.emissive && m.emissive.getHex()) ? m.emissive.getHexString() : '';
+  const key = `${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${!!m.userData?.env}`;
   if (!matCache.has(key)) {
-    matCache.set(key, new THREE.MeshLambertMaterial({ map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
-      alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name }));
+    let made;
+    if (look === 'glass') {
+      made = new THREE.MeshLambertMaterial({ color: GLASS, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, name: m.name });
+    } else if (look === 'effect') {
+      made = new THREE.MeshBasicMaterial({ map, color: `#${colour}`, vertexColors: m.vertexColors, transparent: true, depthWrite: false,
+        blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, side: m.side, name: m.name });
+    } else {
+      made = new THREE.MeshLambertMaterial({ map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
+        alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name });
+      if (glow) { made.emissive.set(`#${glow}`); made.emissiveMap = glowMap; }
+      else if (m.userData?.env) made.emissive.set(SHEEN);   // a polished or metal surface: its environment's sheen
+    }
+    made.userData.look = look;
+    matCache.set(key, made);
     if (missing) console.info(`studio: texture missing on the server, drawn plain: ${missing}`);
   }
   return matCache.get(key);

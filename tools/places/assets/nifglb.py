@@ -7,7 +7,10 @@ scene is the NIF's scene. Per shape: positions, normals, UVs (the shader's UV sc
 colours when the shader uses them (alpha only when it uses vertex alpha and is not a tree's, whose vertex
 alpha weights its wind), the diffuse as the base colour texture
 and the normal map as the normal texture, by URI (below). NiAlphaProperty's alpha test becomes alphaMode MASK at
-its threshold, alpha blend becomes BLEND, the shader's two-sided flag becomes doubleSided. Hidden shapes (an
+its threshold, alpha blend becomes BLEND, the shader's two-sided flag becomes doubleSided. Each material says how
+the game draws it in its extras (`look`, below): an effect shader is unlit, its colour the shader's base colour;
+an additive blend (destination ONE) adds its light; a lit surface with an environment map that is blended is
+glass; an opaque one is polished (`env`: its sheen); a glow map is the emissive texture and the shader's emissive colour the emissive factor. Hidden shapes (an
 editor marker's) are left out, and so are effect-shader shapes in a mesh that has solid ones (a campfire's flames); a skinned shape
 (a book, a banner, a bird: skinned for physics or animation) is drawn in its bind pose.
 
@@ -34,7 +37,7 @@ import numpy as np
 from tools.places.assets.glb import Builder
 
 NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin" / "nifdump"))
-VERSION = 8  # bump when the GLB this writes changes; it is part of every cache key
+VERSION = 11  # bump when the GLB this writes changes; it is part of every cache key
 LIGHT_TRIS = 1500
 LIGHT_VERSION = 2  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
 ALPHA_BLEND, ALPHA_TEST = 0x1, 0x200
@@ -130,22 +133,56 @@ def simplifiable(s: dict) -> bool:
 
 
 def is_effect(s: dict) -> bool:
-    """An effect shader's shape, or a lit plane textured from the effects folder (a fire's heat-haze plane, whose
-    "diffuse" is a refraction normal map and would be drawn as a rainbow sheet)."""
+    """An effect shader's shape, or a lit plane whose "diffuse" is a normal map from the effects folder (a fire's
+    heat-haze plane: a refraction map, which would be drawn as a rainbow sheet). A lit shape with a real texture from
+    the effects folder (a torchbug's body, a jar's cork) is a solid part."""
     tex = str((s.get("tex") or [""])[0] or "").replace("/", "\\").lower()
-    return "effect" in str((s.get("shader") or {}).get("type", "")).lower() or tex.startswith("textures\\effects\\")
+    refraction = tex.startswith("textures\\effects\\") and tex.rsplit(".", 1)[0].endswith("_n")
+    return "effect" in str((s.get("shader") or {}).get("type", "")).lower() or refraction
+
+
+ENVMAP, GLOWSHADER = 1, 2   # BSLightingShaderProperty shader types
+OWN_EMIT = 1 << 22          # shader flags 1
+
+
+def blend_of(s: dict) -> str:
+    """How NiAlphaProperty has the game draw a shape: 'add' (blended onto what is behind with destination ONE: light
+    added, black is nothing), 'alpha' (blended by the texture's alpha), 'test' (cut out at the threshold) or ''."""
+    f = (s.get("alpha") or {}).get("flags", 0)
+    if f & ALPHA_BLEND:
+        return "add" if (f >> 5) & 0xF == 0 else "alpha"
+    return "test" if f & ALPHA_TEST else ""
+
+
+def look_of(s: dict) -> str:
+    """The kind of material the game draws a shape with: 'effect' (an effect shader: unlit, its texture times its base
+    colour), 'glass' (a lit surface blended over what is behind: an environment-mapped one, or one that adds its light),
+    'lit' (every other surface)."""
+    sh = s.get("shader") or {}
+    if "effect" in str(sh.get("type", "")).lower():
+        return "effect"
+    b = blend_of(s)
+    if b == "add" or (b == "alpha" and (sh.get("shader_type") == ENVMAP or sh.get("env"))):
+        return "glass"
+    return "lit"
+
+
+def _rgb(c, mult: float = 1.0) -> list[float]:
+    return [round(min(1.0, max(0.0, float(v) * mult)), 4) for v in (list(c or [0, 0, 0]) + [0, 0, 0])[:3]]
 
 
 def drawable(head: dict) -> list[dict]:
-    """The shapes drawn: not hidden, not empty, and not an effect shader's (a campfire's flames, a torch's glow: the
+    """The shapes drawn: not hidden, not empty, with a shader where any has one (a shape with none is an emitter's or a
+    water current's geometry the game never draws; a marker's model may have nothing else), and not an effect shader's (a campfire's flames, a torch's glow: the
     game draws them as additive light, a solid browser mesh would be a coloured block one walks into) unless the mesh
     is nothing but effects (a mist or spray effect, drawn so it can be seen and picked)."""
     shapes = [s for s in head["shapes"] if not s.get("hidden") and s["tris"] > 0]
+    shapes = [s for s in shapes if s.get("shader")] or shapes
     solid = [s for s in shapes if not is_effect(s)]
     return solid or shapes
 
 
-SWAP_VERSION = 3   # bump when how a swap is drawn changes: part of a swapped variant's cache key only
+SWAP_VERSION = 4   # bump when how a swap is drawn changes: part of a swapped variant's cache key only
 
 
 def swapped(shapes: list[dict], swap: list[dict] | None) -> list[dict]:
@@ -173,9 +210,21 @@ def swapped(shapes: list[dict], swap: list[dict] | None) -> list[dict]:
     return [dict(s, tex=retex[id(s)] + list(s["tex"][2:])) if id(s) in retex else s for s in shapes if id(s) not in gone]
 
 
-def build(head: dict, level: int = 0, swap: list[dict] | None = None) -> tuple[bytes, dict]:
+def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None) -> tuple[bytes, dict]:
+    """`held(data path) -> bool`: whether the profile holds a texture; a swapped texture it does not hold is not
+    applied (the shape keeps its own) and is listed in the meta's `swap_missing`."""
     for i, s in enumerate(head["shapes"]):
         s.setdefault("order", i)
+    missing = []
+    if swap and held is not None:
+        keep = []
+        for a in swap:
+            d = ((a.get("textures") or {}).get("diffuse") or "")
+            if d and not held(tex_uri(d)):
+                missing.append({"shape": a.get("shape"), "diffuse": tex_uri(d)})
+                a = dict(a, textures=None)
+            keep.append(a)
+        swap = keep
     shapes = swapped(drawable(head), swap)
     if not shapes:
         raise MeshError("no drawable shape (all hidden, skinned, empty or swapped away)")
@@ -185,21 +234,39 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None) -> tuple[b
         shapes = [_simplify(s, ratio) if simplifiable(s) else s for s in shapes]
     g = Builder()
     textures = set()
+    materials = []
     for s in shapes:
         sh = s.get("shader") or {}
-        mat: dict = {"name": s["name"] or "shape", "pbrMetallicRoughness": {"metallicFactor": 0.0, "roughnessFactor": 1.0}}
-        diffuse, normal = (tex_uri(t) for t in s["tex"])
+        look, blend = look_of(s), blend_of(s)
+        mat: dict = {"name": s["name"] or "shape", "pbrMetallicRoughness": {"metallicFactor": 0.0, "roughnessFactor": 1.0},
+                     "extras": {"look": look, "blend": blend}}
+        if look == "lit" and (sh.get("shader_type") == ENVMAP or sh.get("env")):
+            mat["extras"]["env"] = True   # a polished or metal surface: its environment map's sheen
+        diffuse, normal = (tex_uri(t) for t in s["tex"][:2])
+        glow = tex_uri(sh.get("glow") or "") if sh.get("shader_type") == GLOWSHADER else ""
         if diffuse and s["UV"] is not None:
             mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": g.texture(image_uri(diffuse, 512))}
             textures.add(diffuse)
-            if normal and "effect" not in sh.get("type", "").lower():
+            if normal and look != "effect":
                 mat["normalTexture"] = {"index": g.texture(image_uri(normal, 256))}
                 textures.add(normal)
+        if look == "effect":   # an effect shader's colour is its base colour (nifly's emissive colour) times its scale
+            mat["pbrMetallicRoughness"]["baseColorFactor"] = _rgb(sh.get("emissive_color", [1, 1, 1]), sh.get("emissive_mult", 1) or 1) + [1.0]
+        elif glow and s["UV"] is not None:
+            mat["emissiveTexture"] = {"index": g.texture(image_uri(glow, 256))}
+            mat["emissiveFactor"] = _rgb(sh.get("emissive_color", [1, 1, 1]), sh.get("emissive_mult", 1) or 1)
+            textures.add(glow)
+        elif sh.get("flags1", 0) & OWN_EMIT and any(sh.get("emissive_color") or []):
+            mat["emissiveFactor"] = _rgb(sh.get("emissive_color"), sh.get("emissive_mult", 1) or 1)
         al = s.get("alpha")
         if al and al["flags"] & ALPHA_TEST:
             mat["alphaMode"], mat["alphaCutoff"] = "MASK", round(al["threshold"] / 255, 4)
         elif al and al["flags"] & ALPHA_BLEND:
             mat["alphaMode"] = "BLEND"
+        materials.append({"shape": s["name"] or "shape", "look": look, "blend": blend,
+                          "diffuse": diffuse if s["UV"] is not None else "", "glow": glow,
+                          "vertex_colors": bool(s["C"] is not None and sh.get("vertex_colors")), "env": bool(mat["extras"].get("env")),
+                          "emissive": bool("emissiveFactor" in mat and any(mat["emissiveFactor"]))})
         if sh.get("two_sided"):
             mat["doubleSided"] = True
         attrs = {"POSITION": g.accessor(s["P"], "VEC3", minmax=True)}
@@ -221,7 +288,9 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None) -> tuple[b
                {"block": s["block"], "tris": s["tris"]})
     tris = sum(s["tris"] for s in shapes)
     meta = {"level": level, "tris": tris, "tris_full": full, "shapes": len(shapes), "textures": sorted(textures),
-            "bounds": bounds(shapes)}
+            "bounds": bounds(shapes), "materials": materials}
+    if missing:
+        meta["swap_missing"] = missing
     return g.glb({"argonia": meta}), meta
 
 
