@@ -85,7 +85,7 @@ cliff pieces (Tropical Skyrim's among them); bare stretched ground is a fault.
 ## 4. Fit it to our ground by hand
 
 A structure is a **unit** (`python -m tools.places units <place_id>`): a house with its platform, posts, steps and
-what hangs on it, named by its room (`house.SeekhatEldersHut`); a walkway, bridge or dock; a small unit (a boat, a
+what hangs on it, named by the place's own room its door leads to (`house.SeekhatEldersHut`, `house.hall`); a walkway, bridge or dock; a small unit (a boat, a
 rack, a stall); a Hist with its roots, glands and crown (`hist.01`). Trees, rocks and roots belong to the ground.
 The units table measures each on our ground (standing level against the ground under it, each foot against its leg,
 each door sill, each join) and flags each fault by name; `units <place_id> --joints` lists every stair, ramp, bridge
