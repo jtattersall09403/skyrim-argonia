@@ -94,3 +94,12 @@ def test_a_menu_of_approaches_in_a_journal_is_flagged():
     assert r.search("I can sneak to the cage past the guards at the fire, or fight them first.")
     assert not r.search("The hide on the far bank is guarded; I need the note from it.")
     assert b["severity"] == "warn"
+
+
+def test_one_mention_of_another_route_is_not_a_menu():
+    r = rx("B22-approach-menu")
+    for s in ["Ah-Zish spoke of an old adit into the lower galleries.",
+              "Someone spoke of an old way in through the cellars.",
+              "The captain said a trapdoor in the yard opens into the guardroom."]:
+        assert not r.search(s), s
+    assert r.search("I can go in by the trapdoor and sneak past, or fight my way through the gate.")

@@ -393,3 +393,8 @@ def test_milestones_tell_the_grader_to_judge_ways_from_the_world_not_the_journal
     md = M.markdown("q", [])
     assert M.GRADE_NOTE in md and "never mark a journal entry down for not listing ways" in M.GRADE_NOTE
     assert "vague" in M.GRADE_NOTE
+
+
+def test_the_grader_allows_a_told_route_and_misses_a_journal_that_teaches_first():
+    from tools.playtest import milestone as M
+    assert "told or shown it first" in M.GRADE_NOTE and "first place the player learns" in M.GRADE_NOTE

@@ -25,7 +25,9 @@ SHORT = ("Going on", "Next", "Ways", "Not understood")
 # do, the place or the obstacle vague.
 GRADE_NOTE = ("Grading the Ways row: judge the ways from what the world and people showed the player (what stands "
               "there, the lines heard); never mark a journal entry down for not listing ways, only for being vague "
-              "about the thing to get or do, the place or what stands in the way.")
+              "about the thing to get or do, the place or what stands in the way. A brief mention of another route "
+              "is right when the player was told or shown it first; an entry that is the first place the player "
+              "learns a fact or a route is a miss.")
 
 
 def ask(entry: dict) -> str:

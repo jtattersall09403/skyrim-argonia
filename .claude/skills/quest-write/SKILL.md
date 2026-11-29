@@ -191,7 +191,10 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    ("fight them, shoot them from the bank, or sneak up"): the player chooses for their build, and lint B22 flags
    the menu. The ways are shown by what stands there (guards, a lock, a trapdoor) and by people's lines; a way the
    player could not guess (a back door, a key someone carries) is recorded once in the entry as a fact they learnt
-   ("the key is on Jeeta-Sakka"). The entry is never so vague that a new player cannot say what to get, where, and
+   ("the key is on Jeeta-Sakka"); where the quest has another route (a back way in, a second entrance, a person who
+   could be asked), the entry may say once that there is one, without the how ("Ah-Zish spoke of an old adit"). The
+   journal only records: every fact and every such mention has its carrier (a line, a thing seen, a note read) at or
+   before the stage whose entry says it, so nothing is learnt first from the journal. The entry is never so vague that a new player cannot say what to get, where, and
    what is in the way. The marker points at the obvious main route (the person with the key, the
    front door); a sneakier or side way is only mentioned, for the player to find. Every quest has a way for a player
    with no stealth (a fight, Speech or gold, magic), named. Every sneak way says what happens if the player is

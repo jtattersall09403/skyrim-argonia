@@ -37,7 +37,9 @@ grade sets the player's answers beside it:
 
 The ways through are judged from what the world and its people showed the player (what stands there, the
 lines heard), never from the journal: an entry is not marked down for not listing ways, only for leaving vague the
-thing to get or do, the place or what stands in the way (each milestones.md says so at its top).
+thing to get or do, the place or what stands in the way (each milestones.md says so at its top). A brief mention of
+another route is right when the player was told or shown it first; an entry that is the first place a fact or a
+route is learnt is a miss.
 
 A player who cannot say what the line's central things are (in the main quest, the Eye of Argonia and the Root)
 or whom they work for misses, whatever the stage's plan says, unless the line told them before this quest (it is in
