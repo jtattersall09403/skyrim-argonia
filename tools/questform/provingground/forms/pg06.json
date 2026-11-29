@@ -26,7 +26,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "Keeper 5 says the lever by his post unlocks the hall door."
+   "journal": "Keeper 5 says the lever by his post unlocks the trapdoor beside it."
   },
   {
    "number": 20,
@@ -35,33 +35,40 @@
    "results": [
     {
      "do": "unlock_door",
-     "ref": "door.pg06.hall-door"
+     "ref": "door.pg06.trapdoor"
     }
    ],
-   "journal": "I pulled the lever, and the hall door is unlocked."
+   "journal": "I pulled the lever, and the trapdoor is unlocked."
   },
   {
    "number": 30,
    "shown": true,
    "ending": "none",
+   "results": [],
+   "journal": "I opened the trapdoor. Keeper 5 left a salt pile in the hall."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "none",
    "results": [
     {
      "do": "set_stage",
-     "stage": 40,
+     "stage": 50,
      "if_held": "034CDF:Skyrim.esm"
     }
    ],
    "journal": "I went into the hall."
   },
   {
-   "number": 40,
+   "number": 50,
    "shown": true,
    "ending": "none",
    "results": [],
    "journal": "I took the salt pile in the hall. I should go back out."
   },
   {
-   "number": 50,
+   "number": 60,
    "shown": true,
    "ending": "completed",
    "results": [],
@@ -84,7 +91,7 @@
   },
   {
    "number": 20,
-   "text": "Go into the hall.",
+   "text": "Open the trapdoor.",
    "shown_at": [
     20
    ],
@@ -92,12 +99,12 @@
     30
    ],
    "targets": [
-    "door.pg06.hall-door"
+    "door.pg06.trapdoor"
    ]
   },
   {
    "number": 30,
-   "text": "Take the salt pile by the door.",
+   "text": "Go into the hall.",
    "shown_at": [
     30
    ],
@@ -105,17 +112,30 @@
     40
    ],
    "targets": [
-    "thing.pg06.salt"
+    "door.pg06.hall-door"
    ]
   },
   {
    "number": 40,
-   "text": "Leave the hall by its door.",
+   "text": "Take the salt pile by the door.",
    "shown_at": [
     40
    ],
    "completed_at": [
     50
+   ],
+   "targets": [
+    "thing.pg06.salt"
+   ]
+  },
+  {
+   "number": 50,
+   "text": "Leave the hall by its door.",
+   "shown_at": [
+    50
+   ],
+   "completed_at": [
+    60
    ],
    "targets": [
     "door.pg06.hall-door-in"
@@ -171,14 +191,37 @@
    }
   },
   {
+   "id": "door.pg06.trapdoor",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0E9E07:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6950.0,
+    "y": -469700.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "lock": {
+    "level": "key"
+   }
+  },
+  {
    "id": "door.pg06.hall-door",
    "kind": "door",
    "enabled": true,
    "placement": {
     "existing": "040024:ArgoniaNWPlaces.esp"
-   },
-   "lock": {
-    "level": "key"
    },
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
@@ -186,7 +229,7 @@
     "x": 6999.78,
     "y": -469320.53,
     "z": 244.95,
-    "rz": 0.0
+    "rz": 6.3416
    }
   },
   {
@@ -199,9 +242,9 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 7408.0,
-    "y": -3620.0,
-    "z": 5871.0,
+    "x": 7408.07,
+    "y": -3620.06,
+    "z": 5871.202,
     "rz": 0.0
    }
   },
@@ -259,25 +302,32 @@
    "sets": 20
   },
   {
-   "id": "use.door.pg06.hall-door.20-30",
+   "id": "use.door.pg06.trapdoor.20-30",
    "kind": "use",
-   "ref": "door.pg06.hall-door",
+   "ref": "door.pg06.trapdoor",
    "prerequisite": 20,
    "sets": 30
   },
   {
-   "id": "take.thing.pg06.salt.30-40",
-   "kind": "take",
-   "ref": "thing.pg06.salt",
+   "id": "use.door.pg06.hall-door.30-40",
+   "kind": "use",
+   "ref": "door.pg06.hall-door",
    "prerequisite": 30,
    "sets": 40
   },
   {
-   "id": "use.door.pg06.hall-door-in.40-50",
-   "kind": "use",
-   "ref": "door.pg06.hall-door-in",
+   "id": "take.thing.pg06.salt.40-50",
+   "kind": "take",
+   "ref": "thing.pg06.salt",
    "prerequisite": 40,
    "sets": 50
+  },
+  {
+   "id": "use.door.pg06.hall-door-in.50-60",
+   "kind": "use",
+   "ref": "door.pg06.hall-door-in",
+   "prerequisite": 50,
+   "sets": 60
   }
  ],
  "must_live": []

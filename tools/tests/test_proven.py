@@ -114,6 +114,19 @@ def test_the_base_index_finds_a_missing_key_a_wrong_kind_and_a_wrong_name():
     assert any("the game names it 'Salt Pile'" in b for b in bad)
 
 
+def test_a_station_door_must_be_the_place_s_door_as_it_stands(tmp_path, monkeypatch):
+    """A form naming a door the place stands agrees with the place's row for it: its spot and its lock."""
+    form = _form("pg07")
+    door = next(r for r in form["refs"] if r["id"].endswith("hall-door"))
+    assert stations.existing_faults() == []
+    door["at"] = {**door["at"], "x": door["at"]["x"] + 2800.0, "z": 0.0}
+    door["lock"] = {"level": "key"}
+    (tmp_path / "pg07.json").write_text(json.dumps(form))
+    monkeypatch.setattr(stations, "FORMS", tmp_path)
+    bad = stations.existing_faults()
+    assert any("stands at" in b for b in bad) and any("has lock {'level': 'key'}" in b for b in bad)
+
+
 def test_a_check_over_no_quest_fails(tmp_path):
     """Pointed at a directory with no form (the wrong place), the check fails rather than passing on nothing."""
     assert proven.main([str(tmp_path)]) == 1

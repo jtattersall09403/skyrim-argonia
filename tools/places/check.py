@@ -762,6 +762,14 @@ def check_doors(ctx) -> list[str]:
             reach = math.sqrt(sum(max(abs(bb[i]), abs(bb[i + 3])) ** 2 for i in range(3))) * float(o.get("scale") or 1.0)
             solids[o["space"]].append((o, row, reach))
     bad = []
+    navm_of: dict = defaultdict(set)   # the navmeshes of each space
+    cells = ctx["dump"].get("cells") or []
+    linked = any("location" in c for c in cells)   # a dump that reads door links and room locations
+    for c in cells:
+        navm_of[c["space"]].update(c.get("navm") or [])
+        # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
+        if linked and c["space"] != "exterior" and not c.get("override") and not c.get("location"):
+            bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
     for r in m["refs"].values():
         d = r.get("door")
         if not d:
@@ -773,6 +781,14 @@ def check_doors(ctx) -> list[str]:
             continue
         if not r.get("persistent"):
             bad.append(f"door {rid}: a load door must be persistent")
+        # its navmesh door link, as every load door of Skyrim's has: a mesh of its own space (people path through it)
+        link = d.get("navlink")
+        if not linked:
+            pass
+        elif not link:
+            bad.append(f"door {rid}: no navmesh door link (the navmesh names no door triangle for it)")
+        elif r["space"] != "exterior" and link[0] not in navm_of.get(r["space"], set()):
+            bad.append(f"door {rid}: its navmesh door link names {link[0]}, no navmesh of its own space")
         # the marker by this door (where one lands using the partner): on navmesh, out of every wall
         at = p["door"]["to_pos"]
         space = r["space"]
@@ -916,6 +932,10 @@ def check_navmesh(ctx) -> list[str]:
                      (abs(a[1] - y0) < 1 and abs(b[1] - y0) < 1) or (abs(a[1] - y0 - B.CELL) < 1 and abs(b[1] - y0 - B.CELL) < 1)
                 if on and _across(idx, n, (a + b) / 2, a, b):
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
+    # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
+    from tools.navmesh import contract
+    bad += (contract.split_pieces(mine_navs) + contract.portal_gaps(mine_navs, navs) + contract.stacked(mine_navs)
+            + contract.size_limit(mine_navs))
     # islands that hold a door or a routine stop of the place
     comp = components(navs, door_pairs(ctx))
     sizes = defaultdict(int)

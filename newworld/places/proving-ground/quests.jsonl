@@ -40,3 +40,4 @@
 {"id":"quest.pg.pg14/person.pg14.keeper","quest":"quest.pg.pg14","ref":"person.pg14.keeper","space":"hall","pos":[7300.0,-3740.0,5868.0],"rot":[0,0,3.1416],"drafted":true,"why":"the keeper at post 14, just inside the door, facing the room"}
 {"id":"quest.pg.pg14/thing.pg14.chest","quest":"quest.pg.pg14","ref":"thing.pg14.chest","space":"hall","pos":[7200.0,-3720.0,5868.0],"rot":[0,0,0.0],"drafted":true,"why":"station 14's chest on the floor by the hall door's west side"}
 {"id":"quest.pg.pg14/door.pg14.hall-door-in","quest":"quest.pg.pg14","ref":"door.pg14.hall-door-in","space":"hall","pos":[7408.0,-3620.0,5871.0],"rot":[0,0,0.0],"drafted":true,"why":"the hall's own door, its inner face"}
+{"id": "quest.pg.pg06/door.pg06.trapdoor", "quest": "quest.pg.pg06", "ref": "door.pg06.trapdoor", "space": "exterior", "pos": [6950.0, -469700.0, 0.0], "rot": [0, 0, 0], "drafted": true, "why": "station 5 (Unlock the hall door and go in): its post along the path"}

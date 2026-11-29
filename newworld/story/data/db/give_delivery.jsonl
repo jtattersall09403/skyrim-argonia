@@ -319,7 +319,7 @@
 {"place_id":"gideon","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the herbalist's shop)"}
 {"place_id":"gideon","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the bathhouse inn on Blackwood Way)"}
 {"place_id":"gideon","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room at the bathhouse inn)"}
-{"place_id":"gideon","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept)"}
+{"place_id":"gideon","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept, Courage and Calm among them)"}
 {"place_id":"gideon","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the altar of Dibella in the temple)"}
 {"place_id":"gideon","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Speech trainer, a council merchant)"}
 {"place_id":"gideon","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Restoration trainer, the Dibella priestess)"}

@@ -14,6 +14,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(MSVC)
   set(ARGONIA_WARNINGS /W4 /permissive- /utf-8)
+  # a Release build keeps its symbols (a .pdb beside the DLL), so a crash log names our functions
+  add_compile_options($<$<CONFIG:Release>:/Zi>)
+  add_link_options($<$<CONFIG:Release>:/DEBUG> $<$<CONFIG:Release>:/OPT:REF> $<$<CONFIG:Release>:/OPT:ICF>)
 else()
   set(ARGONIA_WARNINGS -Wall -Wextra -Wpedantic -Werror)
 endif()

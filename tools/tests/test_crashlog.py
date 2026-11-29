@@ -14,3 +14,11 @@ def test_dll_crash_names_the_dll_first():
     assert any(s["file"].lower() == "lanternglow.dll" for s in r["suspects"])
 
     assert r["crash"]["gameState"] and r["plugins"] > 0
+
+
+def test_papyrus_log_errors_and_stack_dumps_are_counted():
+    from tools.crashlog.__main__ import papyrus_counts
+    lines = ["[11/29/2026 - 10:00:01PM] Papyrus log opened (PC)",
+             "[11/29/2026 - 10:00:05PM] error: Cannot call SetStage() on a None object, aborting function call",
+             "[11/29/2026 - 10:00:07PM] Dumping stack 0x1:"]
+    assert papyrus_counts(lines) == {"errors": 1, "stack_dumps": 1}

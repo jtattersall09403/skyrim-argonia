@@ -9,6 +9,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <optional>
 #include <sstream>
@@ -43,8 +44,11 @@ db::Settings LoadSettings() {
 }
 
 void SetupLog() {
+  // without SKSE's log folder (My Games\Skyrim Special Edition\SKSE) the log goes beside the plugin instead of nowhere
   auto path = SKSE::log::log_directory();
-  if (!path) return;
+  if (!path) path = std::filesystem::current_path() / "Data" / "SKSE" / "Plugins";
+  std::error_code ec;
+  std::filesystem::create_directories(*path, ec);
   *path /= "ArgoniaDodgeBuffer.log";
   auto log = std::make_shared<spdlog::logger>("global log",
                                               std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->string(), true));
@@ -96,6 +100,17 @@ class Plugin : public RE::BSTEventSink<RE::BSAnimationGraphEvent>,
     const auto& s = buffer_->settings();
     SKSE::log::info("enabled {}, buffer {} s, power hold {} s, user event '{}', attack '{}', power '{}'", s.enabled,
                     s.buffer_seconds, s.power_hold_seconds, s.user_event, s.attack_event, s.power_event);
+  }
+
+  // A load or a new game: what was being watched belongs to the old session. The backstab's watch stops at its next
+  // tick (it runs only while executing_ holds its start), and the buffer forgets a press or a dodge of the old session.
+  void ResetForLoad() {
+    executing_ = 0.0;
+    lastBackstab_ = 0.0;
+    std::lock_guard l(lock_);
+    if (!buffer_) return;
+    const db::Settings s = buffer_->settings();
+    buffer_.emplace(s);
   }
 
   bool Enabled() {
@@ -365,8 +380,19 @@ void OnMessage(SKSE::MessagingInterface::Message* m) {
       Plugin::Get().AttachInput();
       if (m->type == SKSE::MessagingInterface::kDataLoaded) Plugin::Get().AttachMagic();
       break;
+    case SKSE::MessagingInterface::kPreLoadGame:
+      Plugin::Get().ResetForLoad();
+      break;
     case SKSE::MessagingInterface::kPostLoadGame:
+      // data is the load's success: a failed load leaves no new graph to attach to
+      if (!m->data) {
+        SKSE::log::warn("load failed: the animation graph sink is left as it was");
+        break;
+      }
+      if (Plugin::Get().Enabled()) Plugin::Get().AttachGraph();
+      break;
     case SKSE::MessagingInterface::kNewGame:
+      Plugin::Get().ResetForLoad();
       if (Plugin::Get().Enabled()) Plugin::Get().AttachGraph();
       break;
     default: break;

@@ -52,7 +52,7 @@ actionPlan:
 - {skill: Lockpicking, use: pick-a-lock, reason: the quartermaster's store behind the keep's Adept lock}
 - {skill: Pickpocket, use: pickpocket, reason: the store's key on the Dunmer quartermaster}
 - {skill: Speech, use: persuade, reason: 'the gaoler''s slip at Speech 50 (optional)'}
-- {skill: Illusion, use: cast-as-test, reason: 'the gaoler''s slip for a spell of Illusion cast before him (optional)'}
+- {skill: Illusion, use: cast-as-test, reason: 'the gaoler''s slip for an Illusion spell cast on him that takes, Courage or Calm (optional)'}
 truth:
 - id: t1
   when: since 4E 187
@@ -92,6 +92,8 @@ facts:
     though the fort has no Hist and its people go to Noota Nara''s tree.', from: t2}
 - {id: fact.mn12.closed, claim: 'The gaoler, of the Toh-Reel-Ka, turns away everyone from the inner door, Toh-Wo or not,
     and carries no key; Never-Writes-Twice keeps it.', from: t4}
+- {id: fact.mn12.calm-me, claim: '"Anyone can say Toh-Wo. Calm me with a spell, or put heart in me, and I might believe
+    you."', from: t4}
 - {id: fact.mn12.they-dream, claim: '"They sleep, and they dream. That is all they do down there."', from: t1}
 - {id: fact.mn12.moaning, claim: 'Moaning comes from behind the locked inner door, and no key in the fort opens it.', from: t1}
 cast:
@@ -134,7 +136,7 @@ placements:
 - {ref: npc.mn.chalkmoth-quartermaster, kind: person, name: Theyne Indarys, base: {kind: template_person, id: invented},
   enabled: true, anchor: {place: fort-chalkmoth, room: Fort Chalkmoth Keep, rule: navmesh, need: 'the keep''s hall, at his counter beside the store
       door'}}
-- {ref: npc.mn.tsleel-vaku, kind: person, name: Tsleel-Vaku, base: {kind: template_person, id: invented}, enabled: true,
+- {ref: npc.mn.tsleel-vaku, kind: person, name: Tsleel-Vaku, level: 8, base: {kind: template_person, id: invented}, enabled: true,
   anchor: {place: fort-chalkmoth, room: Fort Chalkmoth Guardroom, rule: navmesh, need: 'the guardroom at the foot of the stair, a step from the trapdoor''s
       ladder and the stair''s foot, before the inner door'}}
 - {ref: npc.mn.sarpa-raider-1, kind: person, name: Sarpa Raider, level: 20, hostile: true, base: {kind: template_person,
@@ -377,8 +379,7 @@ stages:
   - {skill: Lockpicking, use: pick-a-lock, target: door.mn12.store, note: 'Adept. If the player is caught at Theyne''s belt or at the store''s lock, he raises the alarm and the garrison treats them as a thief: as in Skyrim, a fine or a fight; the store opens to its key, its Adept lock, or Theyne''s own word.'}
   - {skill: Pickpocket, use: pickpocket, target: npc.mn.chalkmoth-quartermaster, note: 'the store''s key. If the player is caught at Theyne''s belt or at the store''s lock, he raises the alarm and the garrison treats them as a thief: as in Skyrim, a fine or a fight; the store opens to its key, its Adept lock, or Theyne''s own word.'}
   - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: 'optional: Speech 50 gets his slip'}
-  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast before
-      him gets his slip'}
+  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast on him that takes (Courage or Calm) gets his slip'}
   learns: [fact.mn12.stair-in-store]
   approaches:
   - id: ask
@@ -396,7 +397,7 @@ stages:
     - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: Speech 50 gets the gaoler's slip}
   - id: illusion
     actions:
-    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast before him gets his slip}
+    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast on him that takes (Courage or Calm) gets his slip}
   information:
     going: I am in the keep by the captain's leave. The cellar stair starts in the quartermaster's store.
     next: 'Look at the jars by the cellar stair in the quartermaster''s store; the gaoler at the stair''s foot and the
@@ -446,7 +447,7 @@ stages:
   actions:
   - {skill: Sneak, use: pass-unseen, target: the garrison, note: 'seen inside without leave. If the player is caught in the yard or the guardroom without leave, the garrison attacks and it becomes a fight; the trapdoor is not locked (the gaoler comes and goes by it), and the inner door stays shut whatever happens, because its key is not in the fort.'}
   - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: 'optional: Speech 50'}
-  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: optional}
+  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast on him that takes (Courage or Calm) gets his slip'}
   approaches:
   - id: trapdoor
     actions:
@@ -456,7 +457,7 @@ stages:
     - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: Speech 50 gets the gaoler's slip}
   - id: illusion
     actions:
-    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast before him gets his slip}
+    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast on him that takes (Courage or Calm) gets his slip}
   information:
     going: I am inside the fort without the captain's leave; the cellar lies below the keep, by the store's stair or the trapdoor in the yard. Being seen means a fight with the garrison.
     next: 'Look at the jars in the store at the top of the stair; the gaoler and the cellar door are below it.'
@@ -672,9 +673,10 @@ topics:
   stages: [20, 25, 30]
   essential: true
   intent: 'Tsleel-Vaku, gaoler of the Toh-Reel-Ka, before the inner door. Tells: the cellar is closed to the player, Toh-Wo
-    or not; nobody goes through this door; he carries no key; Never-Writes-Twice keeps it; go back up. Checks: nothing.
-    Does: nothing (the objective completes).'
-  uses: [fact.mn12.closed]
+    or not; nobody goes through this door; he carries no key; Never-Writes-Twice keeps it; anyone can say Toh-Wo:
+    calm him with a spell, or put heart in him, and he might believe the player; go back up. Checks: nothing. Does:
+    nothing (the objective completes).'
+  uses: [fact.mn12.closed, fact.mn12.calm-me]
   new: true
 - id: topic.mn12-gaoler-persuade
   label: (Persuade) I have come a long way. Tell me what is down there.
@@ -694,10 +696,11 @@ topics:
   essential: false
   when:
     spellCastNear: [Illusion, npc.mn.tsleel-vaku]
-  intent: 'Tsleel-Vaku, after the player casts an Illusion spell before him (the block "a spell cast in front of a person
+  intent: 'Tsleel-Vaku, after the player casts on him an Illusion spell that takes another person (Courage or Calm; a self-cast such as Clairvoyance does not count; Courage and Calm are sold by the Temple of
+    Dibella''s priestess in Gideon, on the road in MN06 and MN09) (the block "a spell cast in front of a person
     as a test"; stand-in skillAtLeast [Illusion, 25] until proven). Tells: "They sleep, and they dream. That is all they
     do down there." Does: setFlag flag.mn12.slip. Fallback: the spell did not take; he is not moved.'
-  fallback: The spell did not take; he is not moved.
+  fallback: The spell did not take on him; he is not moved. A spell that calms him or puts heart in him might.
   uses: [fact.mn12.they-dream]
   new: true
 - id: topic.mn12-gaoler-who
@@ -734,6 +737,7 @@ review:
       to the ceiling (quest-write §3.8)'}
   - {id: L6, severity: lore, ids: [topics.topic.mn12-gaoler-test], finding: '`spellCastNear` is the owed block''s condition,
       not yet in the vocabulary.', answer: 'gap: block owed (blocks.md, #73); stand-in Illusion 25'}
+  - {id: R1, severity: blocking, ids: [topics.topic.mn12-gaoler-test, facts.fact.mn12.calm-me], finding: 'No Illusion spell that takes another person was on the road for an Illusion opener (Clairvoyance is self-cast), and nobody said that one would serve.', answer: 'changed: the Temple of Dibella''s priestess in Gideon (MN06, MN09) sells Courage and Calm; the gaoler asks to be calmed or heartened by a spell (fact.mn12.calm-me, his own wish, no new custom of the order); Fury cut as an assault; his level fixed at 8 so a novice Calm takes on him; the fallback names what would change it'}
   - {id: L7, severity: lore, ids: [placements.door.mn12.inner], finding: 'thing.mn.cellar-key (Never-Writes-Twice''s)
       is not placed in this quest; the door has no key in the fort.', answer: 'gap: the Use ending''s lane places it if
       it needs it'}
