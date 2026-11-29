@@ -84,7 +84,9 @@ A stage run rewrites the rows it owns: commit the look session first.
 ## Inside a room
 
 `look <place> in <room> <verb> ...` runs every verb inside a room, named by its space id or the name its door
-shows; `door` names its way out. The room is drawn in its own light; `--lit` adds a neutral fill for judging shape.
+shows; `door` names its way out. The room is drawn with a neutral fill for judging layout and
+furnishing (`--own-light` draws it in its own light); its shell (walls, a cave dome round it) is the backdrop, never a
+blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
 1. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height.
 2. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the

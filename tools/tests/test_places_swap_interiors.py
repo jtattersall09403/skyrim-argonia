@@ -95,6 +95,65 @@ def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():
     assert math.isclose(interiors.alike(a, b, da, db)["layout"], 1.0)
 
 
+def test_inside_a_room_its_shell_never_blocks_the_camera_and_views_get_the_fill():
+    from tools.places.look import capture, verbs
+    shell = piece("shell", "Mound", "static", 0, 0, z=-50, size=(3000, 3000, 600), edid="01mudmound")
+    crate = piece("crate", "Crate", "static", 500, 500, size=(200, 200, 200), edid="CrateLarge")
+    assert capture.camera_inside([0.0, 0.0, 112.0], [shell], None, room=True) is None
+    assert capture.camera_inside([500.0, 500.0, 100.0], [shell, crate], None, room=True)   # a crate still blocks
+    assert verbs.lit_fill(True, {}) and not verbs.lit_fill(True, {"own-light": True})
+    assert not verbs.lit_fill(False, {}) and verbs.lit_fill(False, {"lit": True})
+
+
+def test_a_low_cave_roof_over_the_furniture_lowers_the_plan_cut():
+    from types import SimpleNamespace
+    from tools.places.look import room, verbs
+    roof = piece("roof", "Roof", "static", 0, 0, z=200, size=(2000, 2000, 40), edid="01mudmound")
+    bed = piece("bed", "Bed", "furniture", 100, 100, size=(140, 200, 70), edid="ALPAFurnSingleBed01")
+    sc = SimpleNamespace(ground=SimpleNamespace(floor=0.0), pieces=[roof, bed])
+    assert verbs.low_ceiling(sc) == 190.0
+    sc.pieces = [bed]
+    assert verbs.low_ceiling(sc) == room.CEILING
+
+
+def test_a_room_of_a_shared_cell_is_framed_on_its_own_furnishing():
+    from types import SimpleNamespace
+    from tools.places.look import verbs
+    things = [piece(f"t{i}", "Table", "furniture", 1000 + 100 * i, 2000, edid="ALPAFurnTable01") for i in range(3)]
+    sc = SimpleNamespace(pieces=things)
+    assert verbs.furnished_box(sc, (-5000, -5000, 9000, 9000)) == (700.0, 1700.0, 1500.0, 2300.0)
+    assert verbs.furnished_box(SimpleNamespace(pieces=things[:1]), (0, 0, 10, 10)) == (0, 0, 10, 10)
+
+
+def test_a_dome_over_the_furnishing_is_left_out_of_the_plan_view():
+    from types import SimpleNamespace
+    from tools.places.look import verbs
+    dome = piece("dome", "Dome", "static", 0, 0, z=150, size=(2000, 2000, 30), edid="01mudmound")
+    bed = piece("bed", "Bed", "furniture", 100, 100, size=(140, 200, 70), edid="ALPAFurnSingleBed01")
+    sc = SimpleNamespace(pieces=[dome, bed])
+    assert verbs.covers_room(sc, dome, 330.0)
+    assert not verbs.covers_room(sc, dome, 120.0)   # cut away already
+
+
+def _nif_with_marker(kind: int) -> bytes:
+    """The smallest NIF the reader takes: one BSFurnitureMarkerNode block with one marker of this kind."""
+    import struct
+    head = b"Gamebryo File Format, Version 20.2.0.7\n" + struct.pack("<IBII", 0x14020007, 1, 12, 1) + struct.pack("<I", 100)
+    head += b"\x00\x00\x00" + struct.pack("<H", 1) + struct.pack("<I", 21) + b"BSFurnitureMarkerNode"
+    block = struct.pack("<II", 0, 1) + struct.pack("<3ff", 0, 0, 0, 1.5) + struct.pack("<HH", kind, 13)
+    head += struct.pack("<H", 0) + struct.pack("<I", len(block)) + struct.pack("<II", 0, 0) + struct.pack("<I", 0)
+    return head + block
+
+
+def test_markers_say_whether_a_swapped_bed_still_sleeps():
+    bed, chair = _nif_with_marker(2), _nif_with_marker(1)
+    got = swap.markers("bed.nif", read=lambda m: bed)
+    assert got == [{"kind": "sleep", "heading": 1.5, "entry": 13}]
+    assert swap.keeps_markers(got, swap.markers("b2.nif", read=lambda m: bed))
+    assert not swap.keeps_markers(got, swap.markers("c.nif", read=lambda m: chair))
+    assert swap.markers("x.nif", read=lambda m: None) is None and swap.keeps_markers(None, got) is None
+
+
 class _Room:
     """A room of box stand-ins, as much of a look Scene as the swap hand reads."""
     def __init__(self, rows, sizes):

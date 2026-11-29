@@ -330,6 +330,14 @@ export function install(studio) {
         if (!isHelper(g)) continue;
         for (const m of g.full || []) if (m.visible) { m.visible = false; hidden.push(m); }
       }
+      // cam.hide: bases left out of this shot (a room's own shell over its plan view: a cave dome hides the room)
+      if (cam.hide?.length) {
+        const off = new Set(cam.hide);
+        for (const lay of view.objects || []) for (const [k, g] of lay.groups || []) {
+          if (!off.has(String(k).split('|')[0])) continue;
+          for (const m of g.full || []) if (m.visible) { m.visible = false; hidden.push(m); }
+        }
+      }
       const counts = census(studio.ours.place);
       const tw = performance.now();
       r.setPixelRatio(1); r.setSize(w, h, false); r.setScissorTest(false); r.setViewport(0, 0, w, h);
@@ -341,9 +349,12 @@ export function install(studio) {
       if (keep) { hemi.color.setRGB(0.55, 0.55, 0.55); hemi.groundColor.setRGB(0.35, 0.35, 0.35); hemi.intensity = Math.PI; }
       if (keepSun) { sun.color.setRGB(1, 1, 1); sun.intensity = 1.0; }
       // drawn into a target without the canvas's multisampling (in software it costs most of a large shot), then read back
+      // cam.nofog: a room's plan view from far above, without the room's fog washing it out
+      const fogOff = cam.nofog ? view.scene.fog : null; if (fogOff) view.scene.fog = null;
       const rt = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.SRGBColorSpace });
       r.setRenderTarget(rt); r.clear(); r.render(view.scene, c);
       const pix = new Uint8Array(w * h * 4); r.readRenderTargetPixels(rt, 0, 0, w, h, pix); r.setRenderTarget(null); rt.dispose();
+      if (fogOff) view.scene.fog = fogOff;
       if (keep) [hemi.color, hemi.groundColor, hemi.intensity] = keep;
       if (keepSun) [sun.color, sun.intensity] = keepSun;
       r.getContext().finish();

@@ -130,6 +130,47 @@ def rank(orig: dict, pool: list[dict], tol: float = 0.45, n: int = 12) -> list[d
     return got[:n]
 
 
+MARKER_KINDS = {1: "sit", 2: "sleep", 4: "lean"}
+
+
+def markers(model: str | None, read=None) -> list[dict] | None:
+    """The furniture markers in a model (its BSFurnitureMarkerNode): what a person does there (sit, sleep, lean), the
+    heading and the entry sides as a bit field; [] for a model with none, None when the model cannot be read. A bed
+    or bedroll swapped in must keep a sleep marker, a chair a sit marker: without one nobody can use it."""
+    import struct
+    from tools.navmesh.nif import Nif
+    if read is None:
+        from tools.places.assets import resolve
+        r = resolve.default()
+
+        def read(m):
+            return r.read(m) or r.read("meshes/" + m)
+    try:
+        b = read(str(model or "").replace("\\", "/").lower())
+        n = Nif(b) if b else None
+    except (ValueError, struct.error, OSError):
+        n = None
+    if n is None:
+        return None
+    out = []
+    for i, t in enumerate(n.types):
+        if t == "BSFurnitureMarkerNode":
+            o = n.offsets[i]
+            for j in range(n.u32(o + 4)):
+                at = o + 8 + 20 * j
+                kind, entry = struct.unpack_from("<HH", b, at + 16)
+                out.append({"kind": MARKER_KINDS.get(kind, str(kind)), "heading": round(n.f(at + 12), 3), "entry": entry})
+    return out
+
+
+def keeps_markers(old: list | None, new: list | None) -> bool | None:
+    """Whether a swapped-in model still lets a person do what the old one did: every kind of marker the old model
+    had, the new has. None when either cannot be read."""
+    if old is None or new is None:
+        return None
+    return {m["kind"] for m in old} <= {m["kind"] for m in new}
+
+
 def _bases() -> dict:
     from tools.places.draft_bundle import catalogue
     return catalogue()
