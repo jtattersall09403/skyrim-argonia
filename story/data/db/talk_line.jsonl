@@ -42,12 +42,12 @@
 {"talker":"01512D:Black Marsh.esm","topic":"talk.self","ord":1,"text":"I am Uleesh. I fish the open water west of Lilmoth. The rent in the city is more than I can get for fish, so I stay out here. Twenty years on the same water now."}
 {"talker":"01512E:Black Marsh.esm","topic":"talk.directions","ord":1,"text":"Lilmoth. Follow the shore north, a short way, until you come to the dead tree on your left. Then walk south-east, a short way. Lilmoth is there."}
 {"talker":"01512E:Black Marsh.esm","topic":"talk.greet-friend","ord":1,"text":"You came back, my friend. I was watching the water and the clouds, too. Tell me what the sky was like on your road."}
-{"talker":"01512E:Black Marsh.esm","topic":"talk.greet-stranger","ord":1,"text":"Hm. You are speaking to me. … What did the sky look like, where you came from?"}
+{"talker":"01512E:Black Marsh.esm","topic":"talk.greet-stranger","ord":1,"text":"Hm. You are speaking to me. ... What did the sky look like, where you came from?"}
 {"talker":"01512E:Black Marsh.esm","topic":"talk.harvest","ord":1,"text":"There is a gleamblossom a short way south. I do not gather it. I only look at the water."}
 {"talker":"01512E:Black Marsh.esm","topic":"talk.here","ord":1,"text":"The hands' huts stand just south of here. I am out past them, at the edge, by the water."}
-{"talker":"01512E:Black Marsh.esm","topic":"talk.lore","ord":1,"text":"Owings… ask Lifts-The-Sacks about them. I would pay mine, if I knew whom to pay."}
+{"talker":"01512E:Black Marsh.esm","topic":"talk.lore","ord":1,"text":"Owings... ask Lifts-The-Sacks about them. I would pay mine, if I knew whom to pay."}
 {"talker":"01512E:Black Marsh.esm","topic":"talk.lore","ord":2,"text":"Kept long from your own Hist, you fade. The colour thins. The markings go soft. They come back when you go home."}
-{"talker":"01512E:Black Marsh.esm","topic":"talk.self","ord":1,"text":"I am Tumeesh. I was sold on to Hereguard's labour by a broker in Lilmoth. He did not tell me. … I do not know who holds my months now."}
+{"talker":"01512E:Black Marsh.esm","topic":"talk.self","ord":1,"text":"I am Tumeesh. I was sold on to Hereguard's labour by a broker in Lilmoth. He did not tell me. ... I do not know who holds my months now."}
 {"talker":"015193:Black Marsh.esm","topic":"talk.greet-friend","ord":1,"text":"Come in and sit, my friend. We keep the house ready for you."}
 {"talker":"015193:Black Marsh.esm","topic":"talk.greet-stranger","ord":1,"text":"Good day, guest. Wipe your feet before you come near the house."}
 {"talker":"015193:Black Marsh.esm","topic":"talk.harvest","ord":1,"text":"Nightshade grows just east of the barrels, guest. Keep it out of the food."}

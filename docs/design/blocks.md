@@ -134,6 +134,52 @@ before its first use. The middle column is where each was first asked for:
 | a hearing after a fade | the Lampbearers' cases and the Chainbreakers' last quest | a fade, the player moved to the hearing room, the magistrate speaking first |
 | a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things enabled and disabled away from the player |
 
+## How each owed block is built
+
+The recipe each owed block is built to, from how Skyrim's own quests build the same thing. Each is still proven once
+at its block-test station before a quest uses it; the station is named in the block test's walk note. What every
+block shares: the work runs in a stage's rows or an alias event, never in a script of the quest's own; conditions are
+only ever AND-ed (a row with the OR flag binds to the row after it before the ANDs around it, so an "A or B" is two
+lines, never an OR row); a reused vanilla spell or effect is checked for conditions that tie it to its own quest
+(`questcheck` rule `spell-gated`).
+
+- **A choice on a message box.** A Message record of ours with the Message Box flag and one button per choice, each
+  button with its own conditions (a hidden button keeps its place: the numbers of the buttons after it do not move).
+  `Show()` waits for the player and returns the pressed button's number in the record's list; the row that shows it
+  is followed by one SetStage per button. It is shown from a stage's rows once the line that leads to it has ended,
+  never from inside a conversation. `Debug.MessageBox` is not a choice: it does not wait and returns nothing.
+- **A fight that ends in a yield.** Skyrim's brawl, as its own records build it (the recipe's measured fields are in
+  [AUDIT](../research/modding-skills/AUDIT.md), "the brawl"): the opponent joins the brawl's faction for the fight,
+  fists only (a drawn weapon or a spell turns it into an assault and a crime), and yields when badly hurt instead of
+  dying; the yield is the stage the fight sets. Only an opponent whose voice type is in the brawl's voice list says
+  the challenge and the yield, so our opponent is given a voice of that list, and the victory reply is our own line
+  for our opponent (vanilla's names only its own people). Nobody is made essential for it: the yield is the brawl's,
+  not a flag on the person, so the person can still die in any other fight.
+- **An ending scene.** A Scene record owned by the quest: its actors are the quest's aliases by alias number, its
+  phases run in order, its actions name an actor by alias number and a topic of the Scene subtype (SCEN) whose one
+  response carries that speaker's condition. It is started from a stage's rows (`Start()`), never "Begin on Quest
+  Start", which stops a scene from being started again. `ForceStart()` ends any other scene its actors are in;
+  `Start()` waits. The fade is an image space modifier applied and removed around the change (`FadeToBlackImod`),
+  the music a music type added for the scene and removed at its end; the last phase's end sets the stage.
+- **An arrival with no marker until found.** The objective is shown with no target; the next stage, whose objective
+  carries the marker, is set by the player arriving. For a room: the player's alias's location-change event naming the
+  room's location (every carried room has the location of the ground it is entered from, `Write.cs RoomLocations`);
+  for a place outdoors, whose location is its whole region, a trigger box at the place with vanilla's
+  player-only set-stage trigger script.
+- **The player's first theft starts a quest.** An always-running quest's player alias registers for the tracked stat
+  "Items Stolen" (`RegisterForTrackedStatsEvent`); the first event starts the quest. The story manager is used only
+  where a story event exists: its own node under the event's branch node (never a change to a vanilla node), the
+  quest's event code on the quest, no Run Once on a quest the manager starts more than once.
+- **A stage that kills a named person.** The person's who-must-live row closes at the stage before (`must_live` with
+  `to`), then the stage's row kills the person's alias (`Kill()`), which fires the person's death triggers as any death.
+- **A fade after which a person is gone.** The fade in, the person disabled behind it (a row like `switch_off`), the
+  fade out; the person is disabled, never deleted, so a later stage can bring them back.
+- **The player's name set from a conversation.** The name entry opened by a stage's rows after the line ends; a line
+  that then names the player uses the player's alias in a text token (`<Alias=Player>`), and an alias used in a token
+  carries the Stores Text flag.
+- **Learning a power with the word-wall look.** The word wall's own activator and effect shader played at the place,
+  then the power taught by `teach_spell`; a vanilla power reused under our name passes `spell-gated`.
+
 ## Place blocks: records of ours the place layer mints
 
 Our own bases (`tools/places/own_bases.py`, key `ArgoniaOwn.esp:...`) are copies of a held record under our name; the

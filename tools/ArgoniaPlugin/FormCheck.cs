@@ -20,6 +20,9 @@ using Mutagen.Bethesda.Skyrim;
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
 //                it; a create-in-container target counts as on (the form's rule objective-target-on, tools/questform/rules.py)
+//   spell-gated  a spell the quest teaches (op 37) has no effect gated on a quest's state (GetStage, GetStageDone,
+//                GetQuestRunning, GetQuestCompleted, GetVMQuestVariable, GetGlobalValue) in the spell's effect conditions
+//                or its magic effect's own: a reused vanilla spell built for its quest does nothing for the player
 //   mortal       (whole plugin) no base of a person placed in our plugin (our places' people, whatever mod they were carried from) (through Use Base Data
 //                templates) is Essential or Protected in its winning record, and no alias of a quest of ours is either
 sealed class FA
@@ -34,6 +37,7 @@ sealed class FQ
     public Dictionary<int, List<int>> Targets = []; // objective index -> target alias ids
     public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<string> ZoneRefs = [];
     public HashSet<string> StartOn = []; // references left on by every stage of another quest that starts this one
+    public Dictionary<string, List<string>> SpellGates = []; // a taught spell -> its quest-state condition functions (effect or magic effect)
 }
 static partial class QuestCheck
 {
@@ -129,8 +133,18 @@ static partial class QuestCheck
             q.StartOn = found.TryGetValue(q.Key, out var l) ? l.Aggregate((a, b) => a.Intersect(b).ToHashSet()) : [];
     }
 
+    public static readonly HashSet<string> QuestStateFns = new(StringComparer.Ordinal)
+        { "GetStage", "GetStageDone", "GetQuestRunning", "GetQuestCompleted", "GetVMQuestVariable", "GetGlobalValue" };
+
+    public static IEnumerable<string> FSpellGated(FQ q)
+    {
+        foreach (var r in q.Rows.Where(r => r.op == QuestForm.Op.TeachSpell).DistinctBy(r => r.what))
+            if (q.SpellGates.TryGetValue(r.what, out var fns) && fns.Count > 0)
+                yield return FFail(q, "spell-gated", $"spell {r.what} is taught, but its effects are gated on {string.Join(", ", fns)}: copy it without those conditions");
+    }
+
     public static IEnumerable<string> FormRules(FQ q) =>
-        new[] { FRunOnce(q), FAliases(q), FScripts(q), FPackage(q), FZonesScenes(q), FTargetOn(q) }.SelectMany(x => x);
+        new[] { FRunOnce(q), FAliases(q), FScripts(q), FPackage(q), FZonesScenes(q), FTargetOn(q), FSpellGated(q) }.SelectMany(x => x);
 
     public static IEnumerable<string> MortalRule(IEnumerable<(string who, bool essential, bool prot)> held) =>
         held.Where(h => h.essential || h.prot).Select(h => $"FAIL {h.who} mortal: {(h.essential ? "Essential" : "")}{(h.essential && h.prot ? " and " : "")}{(h.prot ? "Protected" : "")}");
@@ -147,6 +161,8 @@ static partial class QuestCheck
         var placed = Survey.Winners<IPlacedGetter>(mods);
         var packs = Survey.Winners<IPackageGetter>(mods);
         var npcs = Survey.Winners<INpcGetter>(mods);
+        var spells = Survey.Winners<ISpellGetter>(mods);
+        var mgefs = Survey.Winners<IMagicEffectGetter>(mods);
         var fails = new List<string>(); quests = 0; var fqs = new List<FQ>();
         foreach (var q in mine.Quests.Where(IsFormBuilt))
         {
@@ -194,6 +210,10 @@ static partial class QuestCheck
                 if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals("defaultSetStageTrigScript", StringComparison.OrdinalIgnoreCase)
                     && s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => p.Object.FormKey == q.FormKey)) == true)
                     fq.ZoneRefs.Add(r.EditorID ?? r.FormKey.ToString());
+            foreach (var w in fq.Rows.Where(r => r.op == QuestForm.Op.TeachSpell).Select(r => r.what).Distinct())
+                if (spells.TryGetValue(FormKey.Factory(w), out var sp))
+                    fq.SpellGates[w] = sp.rec.Effects.SelectMany(e => e.Conditions.Concat(mgefs.TryGetValue(e.BaseEffect.FormKey, out var mg) ? mg.rec.Conditions : []))
+                        .Select(c => c.Data.GetType().Name.Replace("BinaryOverlay", "").Replace("ConditionData", "")).Where(QuestStateFns.Contains).Distinct().ToList();
             fqs.Add(fq);
         }
         SetStartOn(fqs);
@@ -262,6 +282,8 @@ static partial class QuestCheck
         T("aliases fail: neither forced nor created", true, FAliases, q => q.Aliases[0].Forced = null);
         T("runonce fail", true, FRunOnce, q => q.RunOnce = false);
         T("zones-scenes fail: a scene", true, FZonesScenes, q => q.Scenes = 1);
+        T("spell-gated pass: a taught spell with no quest gate", false, FSpellGated, q => { q.Rows.Add((QuestForm.Op.TeachSpell, "s1", 0)); q.SpellGates["s1"] = []; });
+        T("spell-gated fail: its effect asks a quest's stage", true, FSpellGated, q => { q.Rows.Add((QuestForm.Op.TeachSpell, "s1", 0)); q.SpellGates["s1"] = ["GetStage"]; });
         if (MortalRule([("a", false, false)]).Any() || !MortalRule([("b", true, false)]).Any()) { bad++; Console.WriteLine("SELFTEST FAIL mortal"); }
         return bad;
     }

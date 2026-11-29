@@ -113,12 +113,22 @@ bake either way.
    its look (a vanilla Argonian or other-race base, the named head set mapped to head-part form ids, the palette to
    the skin-tone tint colour, markings to tint layers, the weight); each person's base gets Use Traits on their
    template. One to two days.
-3. **The bake**: one Creation Kit batch on the play machine of every template and every unique person, after their
-   records are final (decision 0018 allows the Creation Kit for FaceGen). An hour of the play machine.
-4. **The check** before the owner sees anyone: mechanical (every template and unique person has both baked files;
-   their stamp is later than the record's last change; the record's race, head parts, tints, skin and weight read
-   back equal to what the resolver asked), then one capture of each look template beside its body, read by a reader
-   agent for a head that does not match its neck or body. A failing template is re-baked, never hand-fixed.
+3. **The bake**: runs with the final load order loaded and our plugin the active file, after the records are final
+   (decision 0018 allows the Creation Kit for FaceGen). In the Creation Kit, select the actors from the Actors
+   tree (the bake key does not act on search results); headless, use the Creation Kit's `-ExportFaceGenData`
+   switch. Both halves of a pair (the head mesh and the tint texture) always come from one bake. Traits-templated
+   people, races without a FaceGen head and chargen presets are not baked: their template root is. An hour of the
+   play machine.
+4. **The check** before the owner sees anyone is `facegen_check` (`tools/places/looks.py`), over every person and
+   the baked files, one finding per person per class: `bake_absent` (neither file), `mesh_absent`, `tint_absent`,
+   `split_bake` (the two files from different bakes), `stale_bake` (a file older than the record's last change, or
+   the face baked differs from the record's head parts, morphs, face parts, tints, head texture or texture
+   lighting), `inert` (a file present for a person who is not baked) and `orphan` (a file that matches no person).
+   The folder is the plugin that defines the record, never the one that wins the conflict; the file is `00` and
+   the six hex digits of the local id, `.nif` for the head and `.dds` for the tint. Then one capture of each look
+   template beside its body, read by a reader agent for a head that does not match its neck or body. A failing
+   template is re-baked, never hand-fixed. After a re-bake the owner's look in game is the proof; a file check is
+   not.
 5. **The studio** shows a person's look as their template's capture and its words ("Sedge-Warden, female, frilled,
    jade, slight") in the People panel; a person's look can be changed there by naming another template of their pool
    or, for a story person, by editing their own look row.

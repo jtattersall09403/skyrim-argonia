@@ -251,3 +251,12 @@
   detect: (?i)\bI(?:'|’)m\s+to\b|\bI\s+am\s+to\b
   max_per_file: 1
   severity: warn
+- id: B22-plain-ascii
+  rule: 'Write plain ASCII: the game stores a line as Windows-1252 and its fonts draw the typographer''s marks as a box or nothing. Use "-" for a dash, straight quotes, and "..." for a trailing-off.'
+  bad:
+  - East of here… a little over a hundred paces.
+  - It's “the Owing” — ask anyone.
+  good:
+  - East of here... a little over a hundred paces.
+  - It's "the Owing". Ask anyone.
+  detect: '[^\x00-\x7e]'

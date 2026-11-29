@@ -123,7 +123,9 @@ outside the form is rewritten; a new block changes the form, the builder, the re
 test (the agents' diagnostic, never shipped: [block-test](block-test.md)) together, and is proven in game by the
 walk of the first real quest that uses it. The gate (`make check`) compiles
 and checks every quest record that fits the form, holds the ones that do not on a list that only shrinks, and walks
-every compiled quest to a completed ending ([quest-build](../../.claude/skills/quest-build/SKILL.md)).
+every compiled quest to a completed ending ([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed
+block is built to its recipe in [blocks](blocks.md) ("How each owed block is built"), taken from how Skyrim's own
+quests build the same thing.
 
 ## 6. Give everyone something to say
 
@@ -144,7 +146,9 @@ each line beside its speaker's measured surroundings and lists every claim the f
 player plays the written quest, milestone by milestone. Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. Journal entries tell one step each, in the
-first person and the past tense, only what the player has done; objectives are imperatives with a target.
+first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
+word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
+draw the typographer's marks as a box or nothing.
 
 ## 8. Read back, integrate, deploy
 

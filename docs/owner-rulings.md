@@ -1246,3 +1246,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
   the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
   slots ("sounds like an arbitrary number").
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
+  toolkits (docs/research/modding-skills/AUDIT.md):
+  - Every person's slot in a quest accepts a dead person, so a quest whose person died before it began still starts
+    and moves on.
+  - Every load door of ours names the walking mesh beside it, as Skyrim's doors do, so people can path through it.
+  - Every carried room takes the location of the ground it opens onto.
+  - Text the player reads is plain ASCII: no curly quotes, long dashes or one-character ellipsis.
+  - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
+  - The world's origin is the owner's call, after a short in-game test
+    (docs/research/modding-skills/WORLD-ORIGIN.md).
