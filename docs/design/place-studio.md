@@ -1639,7 +1639,8 @@ and its NAVI holds 313 NVMI (42 of its own navmeshes, 271 of overridden ones) be
 Dawnguard 407 NAVM overrides and 1,873 NVMI, HearthFires 88 and 132, Dragonborn 26 and 1,732. A NAVI override
 carries only its own and its overridden navmeshes' NVMI and the engine keeps every other plugin's; ours does the
 same. An ESP's form ids run 0x000800 to 0xFFFFFF; each place has a block of 0x8000
-(`newworld/places/formid_blocks.json`; the ids of its keys in `newworld/places/<place_id>/formids.json`, both
+(`newworld/places/formid_blocks.json`; the ids of its keys in `newworld/places/<place_id>/formids.json`, and past
+about 700 KB in further parts `formids.1.json`, `formids.2.json` ... read as one map by `tools/places/formids.py`, both
 committed so a save game's refs stay the same for life); copied foreign bases take 0x001000 on. Load doors,
 actors, beds, package targets and merchant chests are persistent: in the world's persistent cell (exterior) or
 their own cell (interior), as vanilla files them.

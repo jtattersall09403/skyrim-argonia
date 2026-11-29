@@ -68,7 +68,9 @@ furniture on the same spots).
    one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
    in the place's notes; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
    choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
-   an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan.
+   an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan. Choose a
+   home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
+   only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
@@ -123,8 +125,8 @@ A room is a cell, and its cell carries settings the player feels at once:
 ## Look inside
 
 Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe
---all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`,
-`playwalk --rooms`.
+--all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`
+(its `outside` lists a thing laid past the room's own walls and floors, in the void), `playwalk --rooms`.
 
 ## Room names
 
