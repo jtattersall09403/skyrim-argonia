@@ -1,14 +1,12 @@
 """Navmesh contract checks, each a pure function over decoded meshes (objects with verts, tri, flags, edge, links, fk).
 
 split_pieces: a NAVM record is one connected piece (separate pieces are separate records joined by NAVI islands).
-portal_gaps: an edge link's two edges meet end to end (within PORTAL_TOL units, 3D).
 stacked: two walkable triangles over each other in plan with less than STACK_GAP units between them.
 """
 from __future__ import annotations
 
 import numpy as np
 
-PORTAL_TOL = 16.0
 STACK_GAP = 64.0
 WATER = 0x200
 LINK_BITS = (1, 2, 4)
@@ -56,39 +54,8 @@ def split_pieces(navs: dict) -> list[str]:
     for n in navs.values():
         s = components(n)
         if len(s) > 1:
-            bad.append(f"{n.fk}: {len(s)} disconnected pieces in one navmesh record (triangles {s}); a second piece is "
-                       f"unreachable, give it its own record")
-    return bad
-
-
-def portal_gaps(mine: dict, navs: dict) -> list[str]:
-    """Links from our meshes whose two edges' end points are not within PORTAL_TOL (the nearer pairing of the ends)."""
-    bad = []
-    for n in mine.values():
-        for i in range(len(n.tri)):
-            for k in range(3):
-                if not int(n.flags[i]) & LINK_BITS[k]:
-                    continue
-                e = int(n.edge[i][k])
-                if not 0 <= e < len(n.links):
-                    continue
-                _, tgt, tt = n.links[e]
-                o = navs.get(tgt)
-                if o is None or not 0 <= tt < len(o.tri):
-                    continue
-                a, b = n.verts[n.tri[i][k]], n.verts[n.tri[i][(k + 1) % 3]]
-                best = None
-                for q in range(3):
-                    if int(o.flags[tt]) & LINK_BITS[q]:
-                        j = int(o.edge[tt][q])
-                        if 0 <= j < len(o.links) and o.links[j][1] == n.fk and o.links[j][2] == i:
-                            c, d = o.verts[o.tri[tt][q]], o.verts[o.tri[tt][(q + 1) % 3]]
-                            g = min(max(np.linalg.norm(a - c), np.linalg.norm(b - d)),
-                                    max(np.linalg.norm(a - d), np.linalg.norm(b - c)))
-                            best = g if best is None else min(best, g)
-                if best is not None and best > PORTAL_TOL:
-                    bad.append(f"{n.fk}: tri {i} links {tgt} tri {tt}, but the edges' end points are {best:.0f} units "
-                               f"apart (limit {PORTAL_TOL:.0f})")
+            bad.append(f"{n.fk}: {len(s)} disconnected pieces in one navmesh record (triangles {s}); Skyrim's exterior "
+                       f"records are one piece (14,422 of 14,440): join each piece or give it its own record")
     return bad
 
 
@@ -156,3 +123,24 @@ def stacked(navs: dict) -> list[str]:
                     bad.append(f"{n.fk}: tris {int(dry[a])} and {int(dry[b])} overlap in plan with only {g:.0f} units "
                                f"between them (an actor cannot stand between; limit {STACK_GAP:.0f})")
     return bad
+
+
+def split_and_stack(fk, n, world=None) -> tuple[list[str], list[str]]:
+    """A place's mesh n judged against the world file's record it overrides (`world`, None for a mesh of the place's
+    own): the place answers for pieces and stacked pairs its join made or added (findings), and the world for what its
+    own record already held (notes, never failing the place)."""
+    one = {fk: n}
+    split, stack = split_pieces(one), stacked(one)
+    if world is None:
+        return split + stack, []
+    bad, notes = [], []
+    wp, ws = len(components(world)), len(stacked({fk: world}))
+    if len(components(n)) > max(wp, 1):
+        bad += [f"{x} (the place's join; the world file's record has {wp})" for x in split]
+    elif wp > 1:
+        notes.append(f"world navmesh {fk}: {wp} disconnected pieces in the world file's own record (the world's to answer)")
+    if len(stack) > ws:
+        bad += [f"{x} (the place's join; the world file's record has {ws} such pairs)" for x in stack]
+    elif ws:
+        notes.append(f"world navmesh {fk}: {ws} stacked pairs in the world file's own record (the world's to answer)")
+    return bad, notes

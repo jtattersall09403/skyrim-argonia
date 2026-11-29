@@ -106,6 +106,7 @@ def test_the_good_fixture_passes_every_check():
 def with_links(c, door_link=True, room_location=True):
     """The fixture as a dump that reads door links and room locations: each door names its own side's navmesh."""
     d = c["dump"]
+    c["plan"]["interiors"] = [{"fk": k(70), "space": "house"}]
     d["cells"] = [{"fk": k(0x100, W), "edid": None, "space": "exterior", "grid": [0, 0], "override": True, "navm": [k(0x600, W)],
                    "location": k(0x700, W)},
                   {"fk": k(70), "edid": "house", "space": "house", "grid": None, "override": False, "navm": [k(50)],
@@ -128,6 +129,16 @@ def test_a_door_without_its_navmesh_link_fails():
 def test_a_room_without_a_location_fails():
     bad = C.check_doors(with_links(ctx(), room_location=False))
     assert bad == ["room house: no location (no door from the ground leads to it)"]
+
+
+def test_another_places_room_and_a_teleport_marker_are_not_charged():
+    c = with_links(ctx(), room_location=False)
+    c["plan"]["interiors"] = []                       # the room without a location is not this place's
+    for r in c["dump"]["refs"]:
+        if r.get("door"):
+            r["base_edid"] = "PrisonMarker"           # a jail's teleport marker (a door record that is no door)
+            r["door"].pop("navlink", None)
+    assert C.check_doors(c) == []
 
 
 def test_an_interior_door_linked_to_another_space_fails():
