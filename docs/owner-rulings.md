@@ -1341,3 +1341,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
   is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
   fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
+
+## 2026-11-29: moving the world's origin, if you choose it (decided by the lead, for the owner to confirm (#108, W1))
+
+- The world's origin can be moved only by an even number of cells on each axis. The map counts its own cells two of
+  ours a side, and the scope, the regions and the database count map cells. So the note's 6 east and 143 north is
+  offered as 6 east and 142 north. The tool takes any even offset you choose.
+- Measured on our ground and places, 75% of our land lies within 64 cells after the best move by land area (6, 142).
+  The note's 86% was wrong. Our places sit mostly in the north, and placing by where the places are gives a better
+  offset: 10 cells west and 164 north. Every city, every town and all six drafted places then lie inside, with 18 of
+  the main quest's 19 places; only 9 of our 258 places stay outside (Aphon Isle's three, the Grey Tooth, Rainbreaker
+  Keep, Marque Landing and three wrecks). 68% of our land lies inside, the unpeopled southern halves of four regions
+  outside. That is the recommendation, for you to choose with the in-game test of call #111.
+- The move is a relabel of the world as built, never a regeneration. Every plant, creature and walking mesh keeps its
+  place and its form id under its new number, and the rebuild after the move writes the world file alone. Rebuilding
+  the stages after a move would scatter about a third of the cells' plants differently (computers round positions
+  differently far from zero), and would move plants under the drafted places and your clearances. So the tool
+  relabels what the stages wrote and proves every file is the old one moved before it marks a stage current.
+- Saves made before the move cannot be carried over; a new game is needed, as it is after this rebuild anyway.
