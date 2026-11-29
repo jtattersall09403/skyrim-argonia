@@ -386,6 +386,7 @@ def clearance(st: Standing, log=print) -> None:
     rows = clearmod.apply(world, measure, buildings, st.bases, paths, doors, feet)
     got = {r.get("ref") for r in rows}
     rows += clearmod.along(world, measure, [p for p in paths if "re-laid" in str(p.get("laid"))], got)
+    rows += clearmod.squares(world, (st.place.get("draft") or {}).get("squares") or [], {r.get("ref") for r in rows})
     from tools.places.draft import bodies
     solid = bodies.load(st.bases)
     if solid is None:

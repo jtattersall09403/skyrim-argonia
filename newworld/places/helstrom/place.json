@@ -1697,20 +1697,20 @@
    {
     "name": "The Hist Square",
     "at": [
-     -35900,
-     -627600
+     -36000,
+     -628300
     ],
-    "r": 1400,
-    "why": "the city tree's plaza, the centre the record implies: the Hist with its sap pool, the market's four stalls on its south side, the smithy, the council house and the wardens on its east; the Xanmeer Road, the East Causeway's lane and the Landing Walk end in it"
+    "r": 1300,
+    "why": "the city tree's plaza, the centre the record implies: the Hist with its sap pool on its north-east, the market's four stalls on its south side, the smithy, the council house and the wardens to its east, the landing to its south-east; surfaced in the road material, with lamp posts at its corners and benches facing the Hist; the Hist Road, Root Lane and the Landing Walk end in it"
    },
    {
     "name": "The Market Cave Square",
     "at": [
-     -49300,
-     -608300
+     -49600,
+     -608750
     ],
     "r": 600,
-    "why": "the open ground on the Xanmeer Road before the Market Cave, a short walk south of where the East Causeway comes in: the cave's stalls are entered from it"
+    "why": "the level ground on Market Street before the Market Cave's mouth, under the terrace bank: surfaced with a sharp edge, two of the cave market's stalls at its east and south edges fronting its middle, a bench at its west edge, lamp posts at two corners; Market Street comes in from the north and leaves to the south, the East Causeway a short walk north"
    },
    {
     "name": "The Landing",
@@ -2236,7 +2236,8 @@
   "agent-20261124T221348",
   "agent-20261129T135626",
   "agent-20261129T143225",
-  "agent-20261129T173501"
+  "agent-20261129T173501",
+  "agent-20261129T180837"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -1,0 +1,2797 @@
+{
+ "save_id": "agent-20261129T180837",
+ "place_id": "helstrom",
+ "name": "owner #108: the Hist Square and the Market Cave Square surfaced and dressed (lamp posts, benches, two stalls), the way-in markers at the Xanmeer Gate, the South Gate and the road hub, and the last houses shifted clear of the world road's shoulder",
+ "at": "2026-11-29T18:08:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8CFQEXA9QAGK942B5KFZM57VZN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -52570.01,
+     -613742.59,
+     479.47
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -52634.01,
+     -613742.59,
+     479.47
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -52176.73,
+     -614950.68,
+     718.04
+    ],
+    "rot": [
+     0,
+     0,
+     5.83599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -52240.73,
+     -614950.68,
+     718.04
+    ],
+    "rot": [
+     0,
+     0,
+     5.83599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2CTHZTHZCTSZ2YWCKFWFYEEC7F",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -51657.44,
+     -615126.39,
+     480.56
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -51721.44,
+     -615126.39,
+     480.56
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WZ2WV1ZWNVGW1A8F3KGC1DM72Y",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -51664.45,
+     -615145.61,
+     417.89
+    ],
+    "rot": [
+     3.21053,
+     0.12378,
+     0.50987
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -51728.45,
+     -615145.61,
+     417.89
+    ],
+    "rot": [
+     3.21053,
+     0.12378,
+     0.50987
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1H9N9V96ZSYQVW3WTNDFFMHGAM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -51647.6,
+     -615142.21,
+     491.01
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -51711.6,
+     -615142.21,
+     491.01
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -50515.23,
+     -616538.98,
+     222.827
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -50574.23,
+     -616514.98,
+     222.827
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.J9NA4TCSVNN726FAZQ1YXBDNAD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -50959.86,
+     -616578.76,
+     215.467
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -51018.86,
+     -616554.76,
+     215.467
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GJKF9RX3CTAX02P5JE751AVT83",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -50517.18,
+     -616577.42,
+     120.228
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -50576.18,
+     -616553.42,
+     120.228
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 6,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N87NY0E4YS74BKPDPCXF6RYJTE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54356.33,
+     -601058.47,
+     117.3
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54267.33,
+     -601021.47,
+     117.3
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 7,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54418.64,
+     -601500.51,
+     124.66
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54329.64,
+     -601463.51,
+     124.66
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KBKMCC6TTGAFAX3CK99J963YJX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54421.92,
+     -601521.45,
+     -51.9
+    ],
+    "rot": [
+     0,
+     0,
+     11.11919
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54332.92,
+     -601484.45,
+     -51.9
+    ],
+    "rot": [
+     0,
+     0,
+     11.11919
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44577.45,
+     -621972.01,
+     438.35
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44641.45,
+     -621972.01,
+     438.35
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 8,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EPA534PDQ746FHV8GMGZTVM6Y2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -45022.08,
+     -622011.79,
+     431.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -45086.08,
+     -622011.79,
+     431.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VFT1ZXWQED351PJZK3RD7E21G5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44277.11,
+     -621705.01,
+     419.03
+    ],
+    "rot": [
+     3.28088,
+     0.02555,
+     1.39057
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44341.11,
+     -621705.01,
+     419.03
+    ],
+    "rot": [
+     3.28088,
+     0.02555,
+     1.39057
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DSR5Q94NT1DPW9ZQBK5MN9D63G",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44291.9,
+     -621677.82,
+     472.7
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44355.9,
+     -621677.82,
+     472.7
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7EZB673NHQKFRBPQSREJ2SGA3Y",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -53363.17,
+     -608689.31,
+     478.3
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -53333.17,
+     -608677.31,
+     478.3
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6Z5VRP676N2JKDQ2SHP8W67E51",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48619.84,
+     -618790.75,
+     580.55
+    ],
+    "rot": [
+     0,
+     0,
+     7.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48560.84,
+     -618766.75,
+     580.55
+    ],
+    "rot": [
+     0,
+     0,
+     7.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48948.85,
+     -617897.35,
+     466.4
+    ],
+    "rot": [
+     0,
+     0,
+     9.03599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48889.85,
+     -617873.35,
+     466.4
+    ],
+    "rot": [
+     0,
+     0,
+     9.03599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.T05Q50BK7MK7B83G8V4SA716RG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48835.12,
+     -617326.12,
+     396.83
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48776.12,
+     -617302.12,
+     396.83
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DE8X7FNBA2SBSB6BE0F3N0PC5H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48839.02,
+     -617306.04,
+     328.26
+    ],
+    "rot": [
+     3.01876,
+     6.21256,
+     4.19313
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48780.02,
+     -617282.04,
+     328.26
+    ],
+    "rot": [
+     3.01876,
+     6.21256,
+     4.19313
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.P0PQ7KQAV670Z2F7B46DEYG8DD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48765.15,
+     -617366.23,
+     122.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48706.15,
+     -617342.23,
+     122.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.M90XXPMYD1BJMC84R07K15NGCT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48821.04,
+     -617326.65,
+     400.0
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48762.04,
+     -617302.65,
+     400.0
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PTE5SJZPTQ7X0KWJ2EDPZKJWZN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -49082.44,
+     -617963.79,
+     206.39
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -49023.44,
+     -617939.79,
+     206.39
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 10,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK019PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -37700.0,
+     -627300.0,
+     155.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's north-west corner, where the Hist Road comes in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 11,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -37643.0,
+     -627357.0,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's north-west corner, where the Hist Road comes in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 12,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -37644.13,
+     -627372.7,
+     376.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK023PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 26,
+   "stroke": 12,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK024PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -37644.0,
+     -627378.0,
+     361.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's north-west corner, where the Hist Road comes in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 13,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK025PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -37300.0,
+     -629500.0,
+     147.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 14,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK026PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -37243.0,
+     -629443.0,
+     421.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK026PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -37227.3,
+     -629444.13,
+     368.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK026PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK027PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -37222.0,
+     -629444.0,
+     353.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK028PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -34400.0,
+     -629300.0,
+     115.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-east corner, toward the landing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 17,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK029PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -34457.0,
+     -629243.0,
+     389.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-east corner, toward the landing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 18,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK029PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -34455.87,
+     -629227.3,
+     336.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK029PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 34,
+   "stroke": 18,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK030PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -34456.0,
+     -629222.0,
+     321.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's south-east corner, toward the landing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 19,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK031PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -34300.0,
+     -627900.0,
+     115.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's east side, below the Hist",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 20,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK032PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -34357.0,
+     -627957.0,
+     389.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's east side, below the Hist",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 21,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK032PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -34372.7,
+     -627955.87,
+     336.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK032PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 38,
+   "stroke": 21,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK033PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -34378.0,
+     -627956.0,
+     321.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Hist Square's east side, below the Hist",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 22,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0001",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the Hist Square surfaced in the road material, so its edge reads: owner #108 asked for real squares",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 256.0,
+    "softness": 0.5,
+    "strength": 0.85,
+    "polygon": [
+     [
+      -37800.0,
+      -627000.0
+     ],
+     [
+      -36600.0,
+      -626850.0
+     ],
+     [
+      -35800.0,
+      -627550.0
+     ],
+     [
+      -34700.0,
+      -627900.0
+     ],
+     [
+      -34200.0,
+      -628700.0
+     ],
+     [
+      -34900.0,
+      -629450.0
+     ],
+     [
+      -36000.0,
+      -629750.0
+     ],
+     [
+      -37200.0,
+      -629350.0
+     ],
+     [
+      -37950.0,
+      -628300.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the Hist Square surfaced in the road material, so its edge reads: owner #108 asked for real squares",
+   "space": "exterior",
+   "n": 40,
+   "stroke": 23,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK034PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -36900.0,
+     -628250.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench on the Hist Square facing the Hist, for those waiting on the market and the tree-minders",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 24,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK035PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -34700.0,
+     -628450.0,
+     160.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench on the Hist Square facing the Hist from the east side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 25,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK066PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -50350.0,
+     -608350.0,
+     139.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's north-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 26,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK067PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -50293.0,
+     -608407.0,
+     413.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's north-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 27,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK067PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -50294.13,
+     -608422.7,
+     360.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK067PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 45,
+   "stroke": 27,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK068PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -50294.0,
+     -608428.0,
+     345.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's north-west corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 28,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK069PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -48950.0,
+     -609150.0,
+     139.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's south-east corner, where Market Street comes in from the south",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 29,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK070PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -49007.0,
+     -609093.0,
+     413.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's south-east corner, where Market Street comes in from the south",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 30,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK070PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -49005.87,
+     -609077.3,
+     360.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 49,
+   "stroke": 30,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK071PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -49006.0,
+     -609072.0,
+     345.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.7854
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp post at the Market Cave Square's south-east corner, where Market Street comes in from the south",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 31,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0002",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the Market Cave Square surfaced in the road material on its level ground before the cave mouth, its edge drawn sharp so it reads as a square: owner #108",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 160.0,
+    "softness": 0.15,
+    "strength": 0.9,
+    "polygon": [
+     [
+      -50450.0,
+      -608300.0
+     ],
+     [
+      -48800.0,
+      -608300.0
+     ],
+     [
+      -48650.0,
+      -608800.0
+     ],
+     [
+      -48900.0,
+      -609200.0
+     ],
+     [
+      -50300.0,
+      -609250.0
+     ],
+     [
+      -50550.0,
+      -608800.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the Market Cave Square surfaced in the road material on its level ground before the cave mouth, its edge drawn sharp so it reads as a square: owner #108",
+   "space": "exterior",
+   "n": 51,
+   "stroke": 32,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK072PLACE",
+    "base": "Black Marsh.esm:084B56",
+    "kind": "building",
+    "pos": [
+     -48950.0,
+     -608650.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a market stall at the Market Cave Square east edge, its front to the square middle: the cave market spilling out of its mouth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 33,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK073PLACE",
+    "base": "Black Marsh.esm:084B54",
+    "kind": "building",
+    "pos": [
+     -49650.0,
+     -609100.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second stall at the square south edge under the bank, its front to the square middle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 34,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK074PLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -50300.0,
+     -608650.0,
+     191.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a bench at the square west edge by the cave mouth, facing the square",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 35,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK075PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -50673.0,
+     -591670.0,
+     185.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a carved Argonian totem on the left of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 36,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK076PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -50540.0,
+     -591682.0,
+     179.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 37,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK077PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -50907.0,
+     -591074.0,
+     200.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a carved Argonian totem on the right of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 38,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK078PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -50817.0,
+     -590974.0,
+     192.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 39,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK079PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -51095.0,
+     -590976.0,
+     155.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 40,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK080PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -51066.0,
+     -591051.0,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 41,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK080PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -51073.42,
+     -591064.88,
+     376.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK080PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 61,
+   "stroke": 41,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK081PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -51075.0,
+     -591070.0,
+     361.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 42,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK082PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -43537.0,
+     -624475.0,
+     157.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a carved Argonian totem on the left of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 43,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK083PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -43592.0,
+     -624598.0,
+     152.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 44,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK084PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -42897.0,
+     -624449.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a carved Argonian totem on the right of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 45,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK085PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -42832.0,
+     -624566.0,
+     175.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 46,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK086PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -42743.0,
+     -624302.0,
+     131.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 47,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK087PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -42824.0,
+     -624305.0,
+     405.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 48,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK087PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -42834.71,
+     -624293.47,
+     352.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK087PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 69,
+   "stroke": 48,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK088PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -42838.0,
+     -624290.0,
+     337.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 49,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK089PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -33000.0,
+     -606208.0,
+     118.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a carved Argonian totem on the left of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 50,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK090PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -32880.0,
+     -606268.0,
+     111.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 51,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK091PLACE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -33000.0,
+     -605688.0,
+     127.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a carved Argonian totem on the right of the street, marking the way into Helstrom (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 52,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK092PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -32880.0,
+     -605628.0,
+     124.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 53,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK093PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -33140.0,
+     -605528.0,
+     98.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 54,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK094PLACE",
+    "base": "Black Marsh.esm:1DE96F",
+    "kind": "building",
+    "pos": [
+     -33140.0,
+     -605609.0,
+     372.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 55,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK094PLACEL",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -33151.9,
+     -605619.3,
+     319.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094PLACE",
+     "dz": -52.7
+    },
+    "why": "the light Black Marsh.esm:1DE96F carries where the game places it"
+   },
+   "n": 77,
+   "stroke": 55,
+   "at": "2026-11-29T18:08:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK095PLACE",
+    "base": "Skyrim.esm:0C9F38",
+    "kind": "light",
+    "pos": [
+     -33155.0,
+     -605623.0,
+     304.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a lamp post lighting the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 56,
+   "at": "2026-11-29T18:08:37Z"
+  }
+ ]
+}
