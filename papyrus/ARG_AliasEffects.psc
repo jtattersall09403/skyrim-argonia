@@ -20,6 +20,13 @@ Event OnEnterBleedout()
 	EndIf
 EndEvent
 
+Event OnCombatStateChanged(Actor akTarget, Int aeCombatState)
+	; a fight the player walked away from: out of combat, the fight quest stops, so the person is mortal and calm again
+	If On == 5 && aeCombatState == 0
+		GetOwningQuest().Stop()
+	EndIf
+EndEvent
+
 Event OnMagicEffectApply(ObjectReference akCaster, MagicEffect akEffect)
 	If On == 4 && akCaster == Game.GetPlayer() && ((Effect && akEffect == Effect) || (!Effect && akEffect.GetAssociatedSkill() == School))
 		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())

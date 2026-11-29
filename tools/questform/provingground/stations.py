@@ -889,14 +889,19 @@ def _pg21(st):
     f.objective(30, "Speak with Keeper 24.", [30], [40], [k])
     f.begin(k)
     f.line(f"{f.sid}.fight", k, "Fight me, then.", "To a yield. Station 24.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.line(f"{f.sid}.again", k, "Again.", "Again, then. Station 24.", 20, 20, [{"do": "fight_to_yield", "ref": k}])
     f.trigger("yield", k, 20, 30)
     f.line(f"{f.sid}.beaten", k, "You yielded.", "I did. Station 24: the yield held.", 30, 30,
            [{"do": "set_stage", "stage": 40}])
     f.step("ask Keeper 24 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("say Fight me, then: he fights you", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown",
            f"quest {f.edid}_Fight_person_pg21_keeper running"])
+    f.step("walk well away until he stops fighting: the fight is off and he is mortal again",
+           [f"quest {f.edid}_Fight_person_pg21_keeper stopped"], [f"alias {f.edid}_Fight_person_pg21_keeper opponent empty", f"stage {f.edid} = 20"])
+    f.step("come back and say Again.: he fights you once more", [f"quest {f.edid}_Fight_person_pg21_keeper running"],
+           [f"alias {f.edid}_Fight_person_pg21_keeper opponent filled"])
     f.step("beat him: he drops to a knee and yields, alive, and stops fighting", [f"stage {f.edid} >= 30"],
-           [f"objective {f.edid} 30 shown", f"quest {f.edid}_Fight_person_pg21_keeper stopped"])
+           [f"objective {f.edid} 30 shown", f"quest {f.edid}_Fight_person_pg21_keeper stopped", f"alias {f.edid}_Fight_person_pg21_keeper opponent empty"])
     f.step("speak with him", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
     return [f]
 

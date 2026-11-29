@@ -158,6 +158,24 @@
    "answers": []
   },
   {
+   "id": "pg21.again",
+   "speaker": "person.pg21.keeper",
+   "kind": "topic",
+   "prompt": "Again.",
+   "text": "Again, then. Station 24.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "fight_to_yield",
+     "ref": "person.pg21.keeper"
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  },
+  {
    "id": "pg21.beaten",
    "speaker": "person.pg21.keeper",
    "kind": "topic",
