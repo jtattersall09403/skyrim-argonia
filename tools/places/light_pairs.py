@@ -166,10 +166,13 @@ def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
     R = xform.rotation(fix.get("rot") or [0, 0, 0])
     o = [sum(R[i][j] * t["offset"][j] * s for j in range(3)) for i in range(3)]
     pos = [round(fix["pos"][i] + o[i], 2) for i in range(3)]
-    return {"id": light_id, "base": t["light"], "kind": "light", "pos": pos, "rot": [0.0, 0.0, 0.0], "scale": 1.0,
-            "layer": "place", "flags": [],
-            "seat": {"mode": "on", "on": fix["id"], "dz": round(o[2], 2)} if exterior else {"mode": "free"},
-            "why": f"the light {fix['base']} carries where the game places it"}
+    row = {"id": light_id, "base": t["light"], "kind": "light", "pos": pos, "rot": [0.0, 0.0, 0.0], "scale": 1.0,
+           "layer": "place", "flags": [],
+           "seat": {"mode": "on", "on": fix["id"], "dz": round(o[2], 2)} if exterior else {"mode": "free"},
+           "why": f"the light {fix['base']} carries where the game places it"}
+    if fix.get("enable_parent"):     # a quest state's fixture (a living Hist's lantern): its light goes with it
+        row["enable_parent"] = dict(fix["enable_parent"])
+    return row
 
 
 def main(argv: list[str]) -> int:

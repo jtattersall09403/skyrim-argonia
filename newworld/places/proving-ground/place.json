@@ -29,7 +29,7 @@
    "gives": [],
    "structures": [
     {
-     "structure": "b02",
+     "cluster": "b02",
      "what": "Teiba's Hut, a domed mud hut with awning and steps, and its room",
      "verdict": "kept",
      "why": "relabelled: its room is the Proving Hall where the hall stations stand"
@@ -139,6 +139,15 @@
     "id": "proving-ground.hang.LOOK011PLACE.0",
     "base": "King of the Murkmire.esp:2F01D6",
     "on": "proving-ground.LOOK011PLACE"
+   }
+  ]
+ },
+ "lights": {
+  "added": [
+   {
+    "id": "proving-ground.SB77HSKVKWVDG07V1TF1J6J7AQ",
+    "base": "Dragonborn.esm:0336E8",
+    "on": "proving-ground.hang.LOOK011PLACE.0"
    }
   ]
  }
