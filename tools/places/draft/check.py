@@ -9,7 +9,8 @@ unlit; a person whose bed or routine points at nothing; an obviously wrong piece
 resolve or a bare collision box standing on its own, a piece floating with nothing under it, a bridge without support
 at both ends);
 and every check of the build (`tools/places/check.py`, its streets on the main walked network among them) on the
-draft built.
+draft built. The checks that need no build run first, in seconds; the build runs only when they are clean
+(`--no-build` stops after them).
 """
 from __future__ import annotations
 
@@ -551,16 +552,33 @@ def unsettled(ctx: dict, pdir: Path) -> list[str]:
     return bad
 
 
+def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tuple[list[str], str]:
+    """The draft check in two phases: first everything that needs no build (the place files, the source and ground
+    bundles: ledger, promises, plan, seats, lights, sap, paths, people, round trip), in seconds; the build and its
+    checks (minutes) only when the first phase is clean. Returns the faults and the phase they came from."""
+    fast = fast or (lambda p: check(p) + round_trip(p))
+    built = built or build_check
+    bad = fast(place_id)
+    if bad or no_build:
+        return bad, "fast"
+    return built(place_id), "build"
+
+
 def main(argv: list[str]) -> int:
+    no_build = "--no-build" in argv
+    argv = [a for a in argv if a != "--no-build"]
     if len(argv) != 1:
-        print("usage: python -m tools.places draft check <place_id>")
+        print("usage: python -m tools.places draft check <place_id> [--no-build]")
         return 2
-    bad = check(argv[0]) + round_trip(argv[0]) + build_check(argv[0])
+    bad, phase = phases(argv[0], no_build)
+    if phase == "fast" and bad and not no_build:
+        print("the build is not run until the fast phase is clean")
     for b in bad[:200]:
         print("FAIL", b)
     if len(bad) > 200:
         print(f"... and {len(bad) - 200} more")
     print("measures:", json.dumps(summary))
-    print(f"draft check {argv[0]}: {'PASS' if not bad else f'{len(bad)} problems'}")
+    print(f"draft check {argv[0]}{' (fast phase)' if phase == 'fast' else ''}: "
+          f"{'PASS' if not bad else f'{len(bad)} problems'}")
     return 0 if not bad else 1
 
