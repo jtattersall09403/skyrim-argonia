@@ -514,6 +514,10 @@ def classify(look: str, what: str, ev: dict, inside: bool = False) -> dict:
         if nr.get("kind") == "building" and nr.get("top_over_eye") is not None and nr["top_over_eye"] < EAVES_OVER_EYE:
             return {"verdict": "failed", "fault": "place", "why": f"the top of {nr.get('edid')} is {nr['top_over_eye']} u over the eye, "
                                                                   f"{nr['dist']:.0f} u off the way: a house sunk to its eaves?"}
+        if inside and nr.get("kind") in ("building", "static"):
+            # in a room a look that meets the room's own wall close by (a side look in a hall, a dead end) saw the
+            # wall: that is what is there, neither a failed capture nor a fault
+            return {"verdict": "wall", "fault": None, "why": f"{nr.get('edid')} is the wall {nr['dist']:.0f} u away"}
         return {"verdict": "failed", "fault": "capture", "why": f"{nr.get('edid')} ({nr.get('kind')}) fills {nr['share']:.0%} of the lens {nr['dist']:.0f} u away"}
     if look == "down" and "bridge middle" in what and ev.get("floor_below", 1.0) < 0.25:
         return {"verdict": "failed", "fault": "place", "why": "no floor under the bridge's middle: looking down shows the ground or water, not boards"}

@@ -1565,7 +1565,7 @@ def stair_ramps(rows: list[dict], coll_of) -> np.ndarray:
         ax, ay = np.cos(-rz), np.sin(-rz)          # the piece's own +X in the room (clockwise turns, Rz(-rz))
         u = (C[:, 0] - r["pos"][0]) * ax + (C[:, 1] - r["pos"][1]) * ay           # along the run
         w = -(C[:, 0] - r["pos"][0]) * ay + (C[:, 1] - r["pos"][1]) * ax          # across it
-        mid = np.abs(w) < max(np.percentile(np.abs(w), 50), 48.0)
+        mid = np.abs(w) <= max(np.percentile(np.abs(w), 50), 48.0)   # the treads' middle half
         bins = {}
         for uu, zz in zip(u[mid], C[mid, 2]):
             k = int(np.floor(uu / RAMP_STEP))

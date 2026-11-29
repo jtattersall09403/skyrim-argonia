@@ -212,6 +212,55 @@ def test_an_eye_in_a_room_that_sees_the_void_fails():
                          eye_in_room=True)["capture"] == "good"
 
 
+def test_a_hall_down_a_stair_is_one_walk_only_with_its_ramp(tmp_path, monkeypatch):
+    """The recipe's walk on a small fixture, no world: a lower hall, a stair of eight 40-unit risers (over the 32
+    climb), an upper hall. Meshed as the build meshes a room, it is two islands; with the stair walked as a ramp it is
+    one from the lower hall's far end to the upper's, and the reach-only rule drops a remnant no way in reaches."""
+    import numpy as np
+    from tools.navmesh.__main__ import NAV_BIN
+    from tools.places import build, kit
+    from tools.places.draft import io
+    if not NAV_BIN.exists():
+        pytest.skip("needs the built ArgoniaNav")
+    monkeypatch.setattr(io, "catalogue_bases", lambda keys, path=None: {"stair": {"edid": "AYLDIntLrgHallStairs01"}})
+
+    def quad(x0, x1, z, y0=-200.0, y1=200.0):
+        return [[(x0, y0, z), (x1, y0, z), (x1, y1, z)], [(x0, y0, z), (x1, y1, z), (x0, y1, z)]]
+    treads = sum((quad(64 * k, 64 * k + 64, 40.0 * k) for k in range(9)), [])
+    risers = sum(([[(64 * k, -200, 40.0 * (k - 1)), (64 * k, 200, 40.0 * k), (64 * k, -200, 40.0 * k)],
+                   [(64 * k, -200, 40.0 * (k - 1)), (64 * k, 200, 40.0 * (k - 1)), (64 * k, 200, 40.0 * k)]]
+                  for k in range(1, 9)), [])
+    stair_local = np.asarray(treads + risers, float) - [288.0, 0, 0]      # the piece's origin mid-run
+    halls = np.asarray(quad(-512, 0, 0) + quad(576, 1088, 320) + quad(3000, 3200, 0), float)   # the last: a remnant
+    row = {"base": "stair", "kind": "static", "pos": [288.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0]}
+    stair = stair_local + row["pos"]
+    ramp = build.stair_ramps([row], lambda r: stair)
+    assert len(ramp)
+    ends = [[-400.0, 0.0, 0.0], [1000.0, 0.0, 320.0]]
+
+    def one(tris):
+        V, T = build._recast_refs(np.concatenate(tris), tmp_path, "fixture", ground=False)
+        comp = kit._components(T)
+        Va = np.asarray(V, float)
+        under = []
+        for p in ends:
+            near = min(range(len(T)), key=lambda i: np.linalg.norm(Va[T[i]].mean(0) - p))
+            under.append(comp[near])
+        return V, T, len(set(under)) == 1
+    assert not one([halls, stair])[2]                  # the risers cut the walk
+    V, T, joined = one([halls, stair, ramp])
+    assert joined                                     # the ramp joins the halls
+    v2, t2 = build.reached_only(V, T, ends)
+    assert len(kit.islands(v2, t2)) == 1 and len(t2) < len(T)   # the remnant at x 3000 is gone
+
+
+def test_a_room_walks_side_look_into_its_own_wall_is_a_wall_not_a_failure():
+    from tools.places.look import playwalk
+    ev = {"near": {"edid": "AYLDIntLrgHallDeadEnd02", "kind": "static", "share": 0.9, "dist": 60.0}}
+    assert playwalk.classify("left", "at a hall", ev, inside=True)["verdict"] == "wall"
+    assert playwalk.classify("left", "at a hall", ev, inside=False)["verdict"] == "failed"
+
+
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
     import numpy as np
     from tools.places.look import capture
