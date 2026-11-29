@@ -1185,3 +1185,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   page states no terms, the textures are made on the player's machine from their own download, as LOD is, and never
   published. The young Hist at the Teel-Fen outpost (outpost-m6-m66) is sick at the start too and gains a healed state
   for the Use ending, as Jal-Veesa's has.
+- **2026-11-29, the opening's spells (#108), decided by the lead, for the owner to confirm.** A new character now
+  starts with one novice spell for each school of magic among the five skills their trade raises, and no other: the
+  game's usual Flames and Healing are taken off the player's starting record and given back only through the trade.
+  The spells are Flames (Destruction), Oakflesh (Alteration), Conjure Familiar (Conjuration), Clairvoyance (Illusion)
+  and Healing (Restoration). Flames rather than Sparks because Sparks is already the spell tome Dralin offers on the
+  landing, which would be wasted on a player who already knew it; Conjure Familiar rather than Bound Sword because
+  marsh magic is folk practice, not a Daedric art. The choices, with their reasons, are one small table
+  (`newworld/story/data/opening-school-spells.yaml`), so the magic proposal can swap them later in one place. Each is the game's own spell, so finding its tome later
+  teaches nothing new, as in Skyrim.

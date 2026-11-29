@@ -46,7 +46,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F4 | Town music, one track per region | music | done (7 town pieces, one per region with towns; wired as F3) |
 | F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
-| G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | todo |
+| G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 ## The owner's text

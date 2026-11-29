@@ -1,0 +1,262 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I woke in the hold of a barge among a gang of strangers. The door is locked. An Argonian woman named Okeeh is watching me. I should speak to her and find out where I am.",
+  "objectives": [
+   "Speak to Okeeh in the barge's hold. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am in a locked ship's hold with strangers and know nothing else.",
+   "next": "Speak to Okeeh, the woman watching me.",
+   "ways": "There is one way on, to talk to her. I carry two lockpicks, but the door has no lock I can pick."
+  },
+  "answers": [
+   "I do not know who I work for. I woke in the hold of a barge among strangers, the door is locked, and an Argonian woman named Okeeh is watching me. I do not know how I got there or why it matters yet; the quest is called No Name on the Work Roll. The screen says I am at Ashgate Landing, which seems odd next to a journal that puts me in the hold.",
+   "Speak to Okeeh in the barge hold; the marker points at her.",
+   "The only way I can see is to talk to Okeeh. I picked up a lockpick, and there is a locked Door to Barge Hold, but I have not been offered a choice yet. People listed here are Dralin Uveran, two mudcrabs and a young crocodile.",
+   "I do not know who Okeeh or Dralin Uveran are, what Ashgate Landing is, or what the work roll in the quest title means. I could find out by looking around and talking to them."
+  ],
+  "raw": "1. I do not know who I work for. I woke in the hold of a barge among strangers, the door is locked, and an Argonian woman named Okeeh is watching me. I do not know how I got there or why it matters yet; the quest is called No Name on the Work Roll. The screen says I am at Ashgate Landing, which seems odd next to a journal that puts me in the hold. 2. Speak to Okeeh in the barge hold; the marker points at her. 3. The only way I can see is to talk to Okeeh. I picked up a lockpick, and there is a locked Door to Barge Hold, but I have not been offered a choice yet. People listed here are Dralin Uveran, two mudcrabs and a young crocodile. 4. I do not know who Okeeh or Dralin Uveran are, what Ashgate Landing is, or what the work roll in the quest title means. I could find out by looking around and talking to them."
+ },
+ {
+  "stage": 20,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "Okeeh told me where I am: the hold of an Owing barge moored at Ashgate Landing, a reed-cutters' camp in Black Marsh, where the gang cut reed for the months they owe. I gave her my name, and now she wants to know what my trade was. She says the door stays barred until the gang-master takes our names.",
+  "objectives": [
+   "Tell Okeeh your trade. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am in the hold of an Owing barge at Ashgate Landing, a reed-cutters' camp in Black Marsh. The Owing is the marsh's sentence: months of owed work in place of a cell. The door stays locked until the gang-master takes the new gang's names.",
+   "next": "Tell Okeeh what my trade was.",
+   "ways": "Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names the five skills it raises by five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first spell."
+  },
+  "answers": [
+   "I am in the hold of an Owing work barge moored at Ashgate Landing, a reed-cutters camp on the river west of Loriasel in Black Marsh. The Owing is months of work owed to the marsh in place of a cell, and my gang serves it cutting reed for the mat-makers of Stormhold. So I work off a sentence under a Dunmer gang-master, Dralin Uveran; I do not know what I did to earn it. The door is barred until he takes our names onto his roll.",
+   "Give my name in the box that is open, then tell Okeeh what my trade was, here in the barge hold.",
+   "Type a name, then pick one of seven trade answers (fighter, hunter, thief, poultice-maker are mentioned; I have not seen the list). I do not know yet what the choice affects.",
+   "I still do not know what a Hist or Jal-Veesa is, or who exactly imposes the Owing. Okeeh lists topics on the Hist, Jal-Veesa and the Owing, so I can ask her; the Owing topic would not open a moment ago while she was waiting on my name."
+  ],
+  "raw": "1. I am in the hold of an Owing work barge moored at Ashgate Landing, a reed-cutters camp on the river west of Loriasel in Black Marsh. The Owing is months of work owed to the marsh in place of a cell, and my gang serves it cutting reed for the mat-makers of Stormhold. So I work off a sentence under a Dunmer gang-master, Dralin Uveran; I do not know what I did to earn it. The door is barred until he takes our names onto his roll. 2. Give my name in the box that is open, then tell Okeeh what my trade was, here in the barge hold. 3. Type a name, then pick one of seven trade answers (fighter, hunter, thief, poultice-maker are mentioned; I have not seen the list). I do not know yet what the choice affects. 4. I still do not know what a Hist or Jal-Veesa is, or who exactly imposes the Owing. Okeeh lists topics on the Hist, Jal-Veesa and the Owing, so I can ask her; the Owing topic would not open a moment ago while she was waiting on my name."
+ },
+ {
+  "stage": 37,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I told Okeeh my trade was none of hers to name, so she asked me for the five things I do best. I need to name five skills to her, one at a time.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on a work gang in the hold of a barge at Ashgate Landing, serving the Owing: the marsh gives months of work instead of jail, and a broker sells those months to a gang-master, here Dralin Uveran, who feeds and works us until they are served. Okeeh is the paid cook. The door is barred until Dralin takes our names. I do not know what I did or how many months I owe.",
+   "Name five skills to Okeeh, one at a time, then tell her that is all, here in the barge hold.",
+   "I can choose which five skills; each gets a boost of five, and a school of magic among them keeps me a first spell. I mean to include Illusion and Conjuration.",
+   "Hist and Jal-Veesa are now explained: thinking trees central to Argonian villages, and the Sedge-Wardens town east up the road. I do not know who the broker is or how Dralin will treat us; I could ask around or meet him."
+  ],
+  "raw": "1. I am Vessa, on a work gang in the hold of a barge at Ashgate Landing, serving the Owing: the marsh gives months of work instead of jail, and a broker sells those months to a gang-master, here Dralin Uveran, who feeds and works us until they are served. Okeeh is the paid cook. The door is barred until Dralin takes our names. I do not know what I did or how many months I owe. 2. Name five skills to Okeeh, one at a time, then tell her that is all, here in the barge hold. 3. I can choose which five skills; each gets a boost of five, and a school of magic among them keeps me a first spell. I mean to include Illusion and Conjuration. 4. Hist and Jal-Veesa are now explained: thinking trees central to Argonian villages, and the Sedge-Wardens town east up the road. I do not know who the broker is or how Dralin will treat us; I could ask around or meet him."
+ },
+ {
+  "stage": 110,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named Illusion to Okeeh as one of my five. She is waiting for the rest.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on an Owing work gang under Dralin Uveran, in the barge hold at Ashgate Landing. I have named Illusion to Okeeh, which raised it by five and taught me Clairvoyance.",
+   "Name the remaining four skills to Okeeh in the hold.",
+   "Any four of the other skills she lists; I plan on Conjuration next.",
+   "Nothing new that I do not understand, though I have not yet met Dralin; I will find out when the door opens."
+  ],
+  "raw": "1. I am Vessa, on an Owing work gang under Dralin Uveran, in the barge hold at Ashgate Landing. I have named Illusion to Okeeh, which raised it by five and taught me Clairvoyance. 2. Name the remaining four skills to Okeeh in the hold. 3. Any four of the other skills she lists; I plan on Conjuration next. 4. Nothing new that I do not understand, though I have not yet met Dralin; I will find out when the door opens."
+ },
+ {
+  "stage": 111,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named Conjuration to Okeeh as one of my five. She is waiting for the rest.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on an Owing gang under Dralin Uveran, still in the barge hold. I have named Illusion and Conjuration to Okeeh and gained Clairvoyance and Conjure Familiar.",
+   "Name three more skills to Okeeh in the hold.",
+   "Any three of the remaining skills; I plan Destruction, Sneak and Speech.",
+   "Nothing new; Dralin is still unmet and I will find out about him on the landing."
+  ],
+  "raw": "1. I am Vessa, on an Owing gang under Dralin Uveran, still in the barge hold. I have named Illusion and Conjuration to Okeeh and gained Clairvoyance and Conjure Familiar. 2. Name three more skills to Okeeh in the hold. 3. Any three of the remaining skills; I plan Destruction, Sneak and Speech. 4. Nothing new; Dralin is still unmet and I will find out about him on the landing."
+ },
+ {
+  "stage": 108,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named Destruction to Okeeh as one of my five. She is waiting for the rest.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have named Illusion, Conjuration and Destruction and learned Clairvoyance, Conjure Familiar and Flames.",
+   "Name two more skills to Okeeh in the hold.",
+   "Any two of the remaining skills; I plan Sneak and Speech.",
+   "Nothing new."
+  ],
+  "raw": "1. I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have named Illusion, Conjuration and Destruction and learned Clairvoyance, Conjure Familiar and Flames. 2. Name two more skills to Okeeh in the hold. 3. Any two of the remaining skills; I plan Sneak and Speech. 4. Nothing new."
+ },
+ {
+  "stage": 115,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named Sneak to Okeeh as one of my five. She is waiting for the rest.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have named four skills: Illusion, Conjuration, Destruction and Sneak.",
+   "Name one last skill to Okeeh in the hold.",
+   "Any one of the remaining skills; I plan Speech. After that I expect to go on to the next step.",
+   "Nothing new."
+  ],
+  "raw": "1. I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have named four skills: Illusion, Conjuration, Destruction and Sneak. 2. Name one last skill to Okeeh in the hold. 3. Any one of the remaining skills; I plan Speech. After that I expect to go on to the next step. 4. Nothing new."
+ },
+ {
+  "stage": 118,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named Speech to Okeeh as one of my five. She is waiting for the rest.",
+  "objectives": [
+   "Name five skills to Okeeh. (marker: Okeeh)"
+  ],
+  "plan": {
+   "going": "I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.",
+   "next": "Name five skills to Okeeh, one at a time; when the fifth is named the hold's door opens.",
+   "ways": "Any five of the eighteen skills, each once."
+  },
+  "answers": [
+   "I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have now named five skills: Illusion, Conjuration, Destruction, Sneak and Speech.",
+   "The journal still shows naming skills to Okeeh, but five have been named, and she says the bar lifts and I can go out onto the landing, where the gang-master wants my name. I expect that is next.",
+   "Go out the hold door to the landing, or talk to Okeeh or Hara-Jeel first.",
+   "I do not know who Hara-Jeel is; I can talk to them."
+  ],
+  "raw": "1. I am Vessa, on an Owing gang under Dralin Uveran, in the barge hold. I have now named five skills: Illusion, Conjuration, Destruction, Sneak and Speech. 2. The journal still shows naming skills to Okeeh, but five have been named, and she says the bar lifts and I can go out onto the landing, where the gang-master wants my name. I expect that is next. 3. Go out the hold door to the landing, or talk to Okeeh or Hara-Jeel first. 4. I do not know who Hara-Jeel is; I can talk to them."
+ },
+ {
+  "stage": 40,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I named my five skills to Okeeh. Then we heard the bar lift from the hold's door, and Okeeh told me I can go out onto the landing now, where the gang-master waits.",
+  "objectives": [
+   "Go out onto the landing. (marker: Door to Barge Hold)"
+  ],
+  "plan": {
+   "going": "My trade is told. The bar was lifted from the hold's door outside, and Okeeh told me I can go out onto the landing, where the gang-master waits.",
+   "next": "Go out through the door onto the landing.",
+   "ways": "One way, through the door."
+  },
+  "answers": [
+   "I am Vessa, on an Owing gang serving months of work under the gang-master Dralin Uveran. I have named my five skills to Okeeh and the bar on the hold door has been lifted.",
+   "Go out through the Door to Barge Hold onto Ashgate Landing, where the gang-master waits for my name.",
+   "Go through the door; first I could talk to Okeeh or Hara-Jeel.",
+   "I do not know who Hara-Jeel is or what Dralin is like; talking to them should tell me."
+  ],
+  "raw": "1. I am Vessa, on an Owing gang serving months of work under the gang-master Dralin Uveran. I have named my five skills to Okeeh and the bar on the hold door has been lifted. 2. Go out through the Door to Barge Hold onto Ashgate Landing, where the gang-master waits for my name. 3. Go through the door; first I could talk to Okeeh or Hara-Jeel. 4. I do not know who Hara-Jeel is or what Dralin is like; talking to them should tell me."
+ },
+ {
+  "stage": 50,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. He struck my name from his roll this morning, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no months. He does not know why she wants me, and he is sour about it. He says she will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, east up the road. Before I go, he offered me one thing from what dead cutters left behind: a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint knife, or a spell tome of Sparks. I should take my pick, or tell him I will manage without.",
+  "objectives": [
+   "Take your pick of Dralin's gear, or tell him you will manage. (marker: Dralin Uveran)"
+  ],
+  "plan": {
+   "going": "I am free of the Owing: Vosh-Leera, root-herald of Jal-Veesa, had my name struck from the roll. I do not know why. She will have work for me if I bring her Sithis' beard. Dralin offers me one piece of dead cutters' gear for the road.",
+   "next": "Choose one of Dralin's four pieces of gear, or tell him I will manage; then the moss at Reed-Sill Weir.",
+   "ways": "A choice of one: the warhammer (Two-Handed), the sword (One-Handed), the bow with arrows and a knife (Archery), or the tome of Sparks (Destruction); or none. Whichever I take, the others are gone."
+  },
+  "answers": [
+   "Dralin Uveran, the Dunmer gang-master, struck my name from his roll this morning on an order from Vosh-Leera, root-herald of Jal-Veesa, who speaks for that town elders and its tree to outsiders. So I owe no months; he paid for them and lost them. Neither of us knows why she wants me.",
+   "Take my pick of his gear or say I will manage (Dralin, here on the landing). Later, bring Sithis beard, a grey moss on the woven weir at Reed-Sill Weir east up the road, to Vosh-Leera, whose house is in Jal-Veesa beyond the weir, for work.",
+   "Gear: Naga warhammer, Naga sword, bamboo bow with arrows and flint knife, spell tome of Sparks, or nothing. Watch for crocodiles under the weir.",
+   "I do not know why Vosh-Leera freed me or what Sithis is, or who the weir-wardens are. I could ask Dralin, people at the weir, or Vosh-Leera."
+  ],
+  "raw": "1. Dralin Uveran, the Dunmer gang-master, struck my name from his roll this morning on an order from Vosh-Leera, root-herald of Jal-Veesa, who speaks for that town elders and its tree to outsiders. So I owe no months; he paid for them and lost them. Neither of us knows why she wants me. 2. Take my pick of his gear or say I will manage (Dralin, here on the landing). Later, bring Sithis beard, a grey moss on the woven weir at Reed-Sill Weir east up the road, to Vosh-Leera, whose house is in Jal-Veesa beyond the weir, for work. 3. Gear: Naga warhammer, Naga sword, bamboo bow with arrows and flint knife, spell tome of Sparks, or nothing. Watch for crocodiles under the weir. 4. I do not know why Vosh-Leera freed me or what Sithis is, or who the weir-wardens are. I could ask Dralin, people at the weir, or Vosh-Leera."
+ },
+ {
+  "stage": 54,
+  "kind": "stage",
+  "ending": null,
+  "title": "No Name on the Work Roll",
+  "journal": "I chose the spell tome of Sparks from Dralin's gear, and he put the rest away.",
+  "objectives": [],
+  "plan": {
+   "going": "I chose a spell tome from Dralin's gear, and the other pieces are put away.",
+   "next": "Pick Sithis' beard at Reed-Sill Weir, east up the road, then take it to Vosh-Leera's House in Jal-Veesa.",
+   "ways": "One way on, the moss first."
+  },
+  "answers": [
+   "I am free of the Owing because Vosh-Leera, root-herald of Jal-Veesa, ordered Dralin to strike my name. I took his spell tome of Sparks. I still do not know why she wants me.",
+   "The entry gives no new objective. From before: gather Sithis beard moss at the weir at Reed-Sill Weir, east up the road, and bring it to Vosh-Leera in Jal-Veesa for work.",
+   "Read the tome to learn Sparks. At the weir I can kill the crocodiles, shoot them from the log walk, or stay out of sight.",
+   "I do not know what the tree-minders use the moss for, or why Vosh-Leera wants it or me. I can ask at the weir or ask her."
+  ],
+  "raw": "1. I am free of the Owing because Vosh-Leera, root-herald of Jal-Veesa, ordered Dralin to strike my name. I took his spell tome of Sparks. I still do not know why she wants me. 2. The entry gives no new objective. From before: gather Sithis beard moss at the weir at Reed-Sill Weir, east up the road, and bring it to Vosh-Leera in Jal-Veesa for work. 3. Read the tome to learn Sparks. At the weir I can kill the crocodiles, shoot them from the log walk, or stay out of sight. 4. I do not know what the tree-minders use the moss for, or why Vosh-Leera wants it or me. I can ask at the weir or ask her."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "No Name on the Work Roll",
+  "journal": "I should gather Sithis' beard at Reed-Sill Weir first, east up the road where it meets the creek, then take it to Vosh-Leera's house in Jal-Veesa, past the weir.",
+  "objectives": [],
+  "plan": {
+   "going": "I am free of the Owing: Vosh-Leera, root-herald of Jal-Veesa, had my name struck from the roll. I do not know why. She will have work for me if I bring her Sithis' beard.",
+   "next": "Pick Sithis' beard at Reed-Sill Weir, east up the road, then take it to Vosh-Leera's House in Jal-Veesa.",
+   "ways": "One way on, the moss first; the crocodiles under the weir can be fought, shot from the log walk or kept clear of."
+  },
+  "answers": [
+   "The quest No Name on the Work Roll is complete: I am off the Owing roll on the order of Vosh-Leera, root-herald of Jal-Veesa, and I have Dralin spell tome of Sparks.",
+   "Gather Sithis beard at Reed-Sill Weir, east up the road where it meets the creek, then take it to Vosh-Leera house in Jal-Veesa past the weir.",
+   "At the weir I can kill the crocodiles, shoot from the log walk, or avoid being seen; I have Flames, Conjure Familiar, Clairvoyance and the Sparks tome.",
+   "I do not know why Vosh-Leera freed me, what she wants the moss for, or what the work is. I could ask her or people at the weir."
+  ],
+  "raw": "1. The quest No Name on the Work Roll is complete: I am off the Owing roll on the order of Vosh-Leera, root-herald of Jal-Veesa, and I have Dralin spell tome of Sparks. 2. Gather Sithis beard at Reed-Sill Weir, east up the road where it meets the creek, then take it to Vosh-Leera house in Jal-Veesa past the weir. 3. At the weir I can kill the crocodiles, shoot from the log walk, or avoid being seen; I have Flames, Conjure Familiar, Clairvoyance and the Sparks tome. 4. I do not know why Vosh-Leera freed me, what she wants the moss for, or what the work is. I could ask her or people at the weir."
+ }
+]

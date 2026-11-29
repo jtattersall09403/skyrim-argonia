@@ -21,7 +21,8 @@ as any change to the method; the quest skills carry it step by step, and their m
 ## 1. Make the world the game's world
 
 - **A new game starts in the world**, through a start quest of our own that replaces the vanilla opening; character
-  creation happens there.
+  creation happens there. The player's base record carries no starting spell; the start quest's trade teaches one
+  novice spell for each school of magic it raises, from one table (`newworld/story/data/opening-school-spells.yaml`).
 - **The base game is quarantined:** its main quest, radiant and courier quests, world events and start-game quests
   that would reach the player are switched off (Start Game Enabled off, text stripped), listed in one shutdown file and
   read back. The world's own start-game quests are held back until the story releases them.

@@ -1,0 +1,39 @@
+# The opening's spells: one novice spell for each school of magic among the five skills the player's trade raises in
+# the opening (quest.main.mn01, Okeeh's question in the barge's hold). Each stage of mn01 that raises a school's skill
+# teaches that school's spell here and no other spell; tools/tests/test_opening_school_spells.py holds the record to
+# this table. The player's base record carries no starting spell (tools/ArgoniaPlugin/Combat.cs), so a new character
+# knows exactly one novice spell per chosen school and none of a school not chosen. To swap a spell, change its row
+# here and the grantAbility of each stage that raises its school; the test names every stage that disagrees.
+- school: Destruction
+  spell: 012FCD:Skyrim.esm
+  name: Flames
+  reason: >-
+    Skyrim's own first Destruction spell. Sparks, the marsh's lightning, is already the spell tome Dralin Uveran offers
+    every player among the dead cutters' gear on the landing (owner, 2026-11-22); with Flames from the trade, a
+    Destruction player who takes that tome learns a second spell, not one they already know.
+- school: Alteration
+  spell: 05AD5C:Skyrim.esm
+  name: Oakflesh
+  reason: >-
+    Skin hardened like bark: the spell of a people whose life is bound to trees, the Hist and its sap
+    (story/lore/topics/hist-and-sap.md). The one novice Alteration spell that keeps a newcomer alive on the road.
+- school: Conjuration
+  spell: 0640B6:Skyrim.esm
+  name: Conjure Familiar
+  reason: >-
+    A spirit called to fight beside the caster. The marsh's magic is folk practice, a neighbour's knack, not a
+    scholar's Daedric art (story/lore/topics/magic-practice.md section 2), so a called spirit fits it better than
+    Bound Sword's Daedric blade.
+- school: Illusion
+  spell: 021143:Skyrim.esm
+  name: Clairvoyance
+  reason: >-
+    The marsh's day-labourers are accomplished illusionists (story/lore/topics/magic-practice.md section 2), and a
+    stranger finding their way through unmarked swamp needs the path shown more than a fight turned; Courage and Fury
+    work only on others in a fight.
+- school: Restoration
+  spell: 012FCC:Skyrim.esm
+  name: Healing
+  reason: >-
+    Skyrim's own first Restoration spell and the healer's first need. It is taught only to a player whose trade
+    raises Restoration.

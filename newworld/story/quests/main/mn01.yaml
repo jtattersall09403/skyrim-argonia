@@ -48,7 +48,8 @@ foundation: 'Built from main-plot.md §5 quest 1 (passed by the owner, 2026-11-1
   the Owing barge moored at Ashgate Landing; the hold''s door is locked. Okeeh, the gang''s cook, asks the player''s name
   (the "player''s name set from a conversation" block: the stage after her line opens the game''s own name entry) and their
   trade (a profession as in Morrowind: each answer sets a stage that raises five skills by five; one answer lets the player
-  name their own five, one at a time, each pick a stage that raises that skill by five). When the trade is given the door
+  name their own five, one at a time, each pick a stage that raises that skill by five). Each school of magic a trade raises also teaches its novice spell, one per school, from the
+  table newworld/story/data/opening-school-spells.yaml (owner, #108); the player starts with no other spell. When the trade is given the door
   is unlocked from outside. Dralin Uveran, the gang-master, speaks first on the landing (the quest''s one speaks-first line),
   says the player''s name was struck from his roll this morning on Vosh-Leera''s order, and passes on her word: she will
   have work for the player if they bring her some Sithis'' beard from Reed-Sill Weir (owner, 2026-11-18: one place at a
@@ -267,7 +268,7 @@ things:
 - id: item.spell-tome-sparks
   kind: item
   name: 'Spell Tome: Sparks'
-  source: 'Skyrim.esm:09CD53 (SpellTomeSparks), Skyrim''s novice Destruction tome, value 46; Sparks rather than Flames because a new character already knows Flames'
+  source: 'Skyrim.esm:09CD53 (SpellTomeSparks), Skyrim''s novice Destruction tome, value 46; Sparks rather than Flames because a trade that raises Destruction already teaches Flames (newworld/story/data/opening-school-spells.yaml)'
   states:
     all: with Dralin until picked, then carried
   where: given by Dralin on the landing at the pick
@@ -537,7 +538,8 @@ stages:
       gang''s names.'
     next: Tell Okeeh what my trade was.
     ways: 'Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names the five skills it raises by
-      five), or naming my own five skills one by one.'
+      five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first
+      spell.'
     carriers:
     - know: where I am and what the Owing is
       by:
@@ -555,6 +557,10 @@ stages:
       - marker:npc.mn.okeeh
       - ask:topic.mn01-trade
       - line:topic.mn01-trade-warrior
+      - line:topic.mn01-trade-own
+    - know: a school of magic among my five also gives me its first spell
+      by:
+      - ask:topic.mn01-trade
       - line:topic.mn01-trade-own
 - id: 31
   place: outpost-m13-m65
@@ -733,12 +739,21 @@ stages:
   - raiseSkill:
     - Destruction
     - 5
+  - grantAbility:
+    - 012FCD:Skyrim.esm
+    - Flames
   - raiseSkill:
     - Alteration
     - 5
+  - grantAbility:
+    - 05AD5C:Skyrim.esm
+    - Oakflesh
   - raiseSkill:
     - Conjuration
     - 5
+  - grantAbility:
+    - 0640B6:Skyrim.esm
+    - Conjure Familiar
   - raiseSkill:
     - OneHanded
     - 5
@@ -789,15 +804,24 @@ stages:
   - raiseSkill:
     - Restoration
     - 5
+  - grantAbility:
+    - 012FCC:Skyrim.esm
+    - Healing
   - raiseSkill:
     - Alchemy
     - 5
   - raiseSkill:
     - Illusion
     - 5
+  - grantAbility:
+    - 021143:Skyrim.esm
+    - Clairvoyance
   - raiseSkill:
     - Alteration
     - 5
+  - grantAbility:
+    - 05AD5C:Skyrim.esm
+    - Oakflesh
   - raiseSkill:
     - Speechcraft
     - 5
@@ -845,6 +869,9 @@ stages:
   - raiseSkill:
     - Illusion
     - 5
+  - grantAbility:
+    - 021143:Skyrim.esm
+    - Clairvoyance
   - raiseSkill:
     - Sneak
     - 5
@@ -854,6 +881,9 @@ stages:
   - raiseSkill:
     - Destruction
     - 5
+  - grantAbility:
+    - 012FCD:Skyrim.esm
+    - Flames
   - raiseSkill:
     - LightArmor
     - 5
@@ -2699,6 +2729,9 @@ stages:
   - raiseSkill:
     - Destruction
     - 5
+  - grantAbility:
+    - 012FCD:Skyrim.esm
+    - Flames
   - setFlag:
     - flag.mn01.pick-destruction
     - true
@@ -2925,6 +2958,9 @@ stages:
   - raiseSkill:
     - Alteration
     - 5
+  - grantAbility:
+    - 05AD5C:Skyrim.esm
+    - Oakflesh
   - setFlag:
     - flag.mn01.pick-alteration
     - true
@@ -3151,6 +3187,9 @@ stages:
   - raiseSkill:
     - Illusion
     - 5
+  - grantAbility:
+    - 021143:Skyrim.esm
+    - Clairvoyance
   - setFlag:
     - flag.mn01.pick-illusion
     - true
@@ -3377,6 +3416,9 @@ stages:
   - raiseSkill:
     - Conjuration
     - 5
+  - grantAbility:
+    - 0640B6:Skyrim.esm
+    - Conjure Familiar
   - setFlag:
     - flag.mn01.pick-conjuration
     - true
@@ -3603,6 +3645,9 @@ stages:
   - raiseSkill:
     - Restoration
     - 5
+  - grantAbility:
+    - 012FCC:Skyrim.esm
+    - Healing
   - setFlag:
     - flag.mn01.pick-restoration
     - true
@@ -5564,7 +5609,9 @@ topics:
     Light Armor, Alchemy, One-Handed), a thief (Sneak, Lockpicking, Pickpocket, Speech, Light Armor), a battlemage (Destruction,
     Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
     nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". Whatever
-    the player says, those five come a little easier from today. Checks: nothing. Does: nothing.'
+    the player says, those five come a little easier from today, and a hand at any school of magic among them keeps the
+    first spell anyone learns of it (Flames, Oakflesh, Conjure Familiar, Clairvoyance or Healing, one for each school).
+    Checks: nothing. Does: nothing.'
   uses: []
   new: true
 - id: topic.mn01-trade-warrior
@@ -5609,7 +5656,7 @@ topics:
   intent: "Okeeh. Tells: a mage with a blade, and on a reed gang. As she says it, the bar lifts from the hold's door
     outside; she tells the player they can go out onto the landing now: the gang-master is out there and will want
     their name. Does: sets stage 34 (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor each raised by
-    five; the door unbarred). Checks: nothing."
+    five; Flames, Oakflesh and Conjure Familiar taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-healer
   label: I was a healer.
@@ -5620,7 +5667,7 @@ topics:
   intent: "Okeeh. Tells: the gang will want the player when the reed cuts their hands. As she says it, the bar lifts
     from the hold's door outside; she tells the player they can go out onto the landing now: the gang-master is out
     there and will want their name. Does: sets stage 35 (Restoration, Alchemy, Illusion, Alteration and Speech each
-    raised by five; the door unbarred). Checks: nothing."
+    raised by five; Healing, Clairvoyance and Oakflesh taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-nightblade
   label: I was a nightblade.
@@ -5630,7 +5677,7 @@ topics:
   essential: true
   intent: "Okeeh. Tells: she will not ask whose nights. As she says it, the bar lifts from the hold's door outside; she
     tells the player they can go out onto the landing now: the gang-master is out there and will want their name. Does:
-    sets stage 36 (Illusion, Sneak, One-Handed, Destruction and Light Armor each raised by five; the door unbarred).
+    sets stage 36 (Illusion, Sneak, One-Handed, Destruction and Light Armor each raised by five; Clairvoyance and Flames taught; the door unbarred).
     Checks: nothing."
   new: true
 - id: topic.mn01-trade-own
@@ -5909,7 +5956,7 @@ topics:
       flag:
       - flag.mn01.pick-destruction
       - true
-  intent: "Okeeh. Tells: she says Destruction back and how many are left to name; at the fifth, five is plenty for a
+  intent: "Okeeh. Tells: she says Destruction back, that its first spell, Flames, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
     reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
     the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
     whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
@@ -5943,7 +5990,7 @@ topics:
       flag:
       - flag.mn01.pick-alteration
       - true
-  intent: "Okeeh. Tells: she says Alteration back and how many are left to name; at the fifth, five is plenty for a
+  intent: "Okeeh. Tells: she says Alteration back, that its first spell, Oakflesh, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
     reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
     the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
     whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
@@ -5977,7 +6024,7 @@ topics:
       flag:
       - flag.mn01.pick-illusion
       - true
-  intent: "Okeeh. Tells: she says Illusion back and how many are left to name; at the fifth, five is plenty for a reed
+  intent: "Okeeh. Tells: she says Illusion back, that its first spell, Clairvoyance, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a reed
     gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto the
     landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
     whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
@@ -6011,7 +6058,7 @@ topics:
       flag:
       - flag.mn01.pick-conjuration
       - true
-  intent: "Okeeh. Tells: she says Conjuration back and how many are left to name; at the fifth, five is plenty for a
+  intent: "Okeeh. Tells: she says Conjuration back, that its first spell, Conjure Familiar, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
     reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
     the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
     whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."
@@ -6045,7 +6092,7 @@ topics:
       flag:
       - flag.mn01.pick-restoration
       - true
-  intent: "Okeeh. Tells: she says Restoration back and how many are left to name; at the fifth, five is plenty for a
+  intent: "Okeeh. Tells: she says Restoration back, that its first spell, Healing, is the player's to keep, and how many are left to name; at the fifth, five is plenty for a
     reed gang, the bar lifts from the hold's door outside as she says it, and she tells the player they can go out onto
     the landing now: the gang-master is out there and will want their name. Does: sets this skill's stage (101 to 118),
     whose start raises it by five and counts it; the fifth count moves the quest to stage 40. Checks: nothing."

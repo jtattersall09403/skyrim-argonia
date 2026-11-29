@@ -44,6 +44,9 @@ static class Combat
         var player = mod.Npcs.FirstOrDefault(n => n.FormKey == key) ?? (Npc)Survey.Winners<INpcGetter>(mods)[key].rec.DeepCopy();
         player.ActorEffect ??= new();
         player.ActorEffect.Add(spel.ToLink<ISpellRecordGetter>());
+        // No starting spell: the opening's trade teaches one novice spell per school it raises
+        // (newworld/story/data/opening-school-spells.yaml), so Skyrim's Flames and Healing leave the base record.
+        player.ActorEffect.RemoveAll(l => l.FormKey == FormKey.Factory("012FCD:Skyrim.esm") || l.FormKey == FormKey.Factory("012FCC:Skyrim.esm"));
         if (!mod.Npcs.Any(n => n.FormKey == key)) mod.Npcs.Add(player);
 
         BackstabReach(mod, mods);
