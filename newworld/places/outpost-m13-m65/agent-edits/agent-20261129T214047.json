@@ -1,0 +1,164 @@
+{
+ "save_id": "agent-20261129T214047",
+ "place_id": "outpost-m13-m65",
+ "name": "the spare cloth mat in the gang-master's hut out from under the bench (moved clear of its shelf and table before) onto the floor beside the rug; the three lantern lights kept where they burn, their seats set to the paper lanterns' height",
+ "at": "2026-11-29T21:40:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK033PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -330.0,
+     -2170.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -430.0,
+     -2170.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:40:47Z",
+   "answers": "lead-agent-20261129T214047"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.5KPXD3YH2MHRDZ8NKRYE1FDQ9V",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -102608.83,
+     -526795.97,
+     144.89
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK008PLACE",
+     "dz": -16.6
+    }
+   },
+   "after": {
+    "pos": [
+     -102608.83,
+     -526795.97,
+     144.89
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK008PLACE",
+     "dz": -33.6
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T21:40:47Z",
+   "answers": "lead-agent-20261129T214047"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -99609.99,
+     -528403.91,
+     395.76
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": 15.32
+    }
+   },
+   "after": {
+    "pos": [
+     -99609.99,
+     -528403.91,
+     395.76
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": -3.68
+    }
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T21:40:47Z",
+   "answers": "lead-agent-20261129T214047"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9BNYHCKR8QYHF6C9YV84CAW77P",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -102343.43,
+     -526796.07,
+     144.89
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK010PLACE",
+     "dz": -16.6
+    }
+   },
+   "after": {
+    "pos": [
+     -102343.43,
+     -526796.07,
+     144.89
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK010PLACE",
+     "dz": -33.6
+    }
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-11-29T21:40:47Z",
+   "answers": "lead-agent-20261129T214047"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T214047",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T21:40:47Z",
+   "by": "lead"
+  }
+ ]
+}
