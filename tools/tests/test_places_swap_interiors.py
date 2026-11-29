@@ -85,6 +85,15 @@ def test_bleeder_is_a_hard_thing_cut_into_another_and_soft_things_give():
     assert interiors.bleeders([frame, door]) == [], "a door sits in its own doorway"
 
 
+def test_a_piece_swapped_back_to_its_source_base_is_the_sources_again():
+    from types import SimpleNamespace
+    back = {"id": "S:1", "base": "OrcDresser", "swapped_from": "OrcDresser", "why": "back to the source's", "pos": [0, 0, 0]}
+    kept = {"id": "S:2", "base": "MarshBed", "swapped_from": "OrcBed", "why": "a marsh bed", "pos": [0, 0, 0]}
+    sc = SimpleNamespace(space="Hall", refs={r["id"]: r for r in (back, kept)},
+                         files={"spaces": {"Hall": {"refs": [back, kept]}}})
+    assert interiors.hand_made(sc, {"S:1", "S:2"}) == {"S:2"}
+
+
 def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():
     def room(dx, bases):
         door = piece("d", "Door", "door", 0, 0)

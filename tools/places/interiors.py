@@ -483,11 +483,15 @@ def _door_in(sc) -> dict | None:
 
 def hand_made(sc, also: set | None = None) -> set[str]:
     """The ids a hand placed, moved or swapped in the space: rows with a reason or a tier (added), a room's own
-    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`)."""
-    ids = {r["id"] for r in sc.refs.values() if r.get("why") or r.get("tier") or ".LOOK" in r["id"]}
+    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`); a piece swapped
+    back to the source's own base is the source's arrangement again, not the hand's."""
+    def back(r):   # swapped and swapped back to the source's own piece: the source's arrangement again
+        return r.get("swapped_from") and r.get("swapped_from") == r.get("base")
+    ids = {r["id"] for r in sc.refs.values() if (r.get("why") or r.get("tier") or ".LOOK" in r["id"]) and not back(r)}
     if sc.space != "exterior":
-        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or [] if r.get("pos") and not r.get("removed")}
-    return ids | (also or set())
+        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
+                if r.get("pos") and not r.get("removed") and not back(r)}
+    return ids | ({i for i in (also or set()) if not back(sc.refs.get(i) or {})})
 
 
 def check_space(sc, mine: set | None = None) -> dict:
