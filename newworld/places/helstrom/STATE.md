@@ -2,22 +2,31 @@
 
 - Place: the Root-Folk's capital, source BMV Helstrom carried whole, 14 districts at their own heights; owner
   issue #90; lane owner #108 rows C12 (places half), C13, Helstrom's share of C9 (swap pass) and C4 (interiors).
-- Branch: worktree agent-afedd7a0d7c1faa31. Python: ~/.argonia/venv/bin/python. `out` is a link to the main tree's.
-- Plan of this pass: streets.md (diagnosis and the changes, one line each).
-- Scratch tools (not committed): scratchpad plan.py (plan render), diag.py (porch fronts and walks), units.json.
+- Branch: worktree agent-afedd7a0d7c1faa31. Python: /home/ubuntu/.argonia/venv/bin/python. `out` links the main tree's.
+- Plan: streets.md. Lane scratch (uncommitted, deleted at the end): tmp/hs/ (router.py A* off footprints,
+  mainstreet.py, offroad.py least shift off the road bed, units.json). The session scratchpad was wiped once.
+- Tools landed on the branch (88ed03466): look --no-plants, look along, land --level, placemap road hub + porches +
+  squares, planview (`python -m tools.places planview helstrom --working [--box=x0,y0,x1,y1] [--mark ids]`).
 
 ## Done
-- Diagnosis written (streets.md).
+- Diagnosis (streets.md). Network in paths.jsonl (working tree, not committed): main street = the West Road (world
+  road 266, trodden) + the Hist Road (South Gate to Hist Square, painted street); Market Street secondary (192,
+  path, straightened); East Causeway (hub, rope bridge at x -44850..-43150 y -606000, to Market Street); lanes Root,
+  Heights, Mud, Mound, Dome (192, path); single-house walks and door spurs trodden 128.
+- draft.squares in place.json: Hist Square, Market Cave Square, Landing, Xanmeer Gate (working tree).
+- Look session (uncommitted strokes): tower32 pieces moved -837,-837; house.28 -650,269; house.60 317,317;
+  house.16 -122,-296; dirt dome 2SGA3Y 0,-384; house.27 89,37; turn house.65 180, house.51 -90; 4 cave rocks
+  on the road deleted (P1Z42H 6Q7GJK SRAZVR RR81S8). Owner has no edits on Helstrom (autosave empty).
 
 ## Next
-1. placemap: the road hub (roads ending at the place's node) as a way in; streets-check extension with a test.
-2. Streets as path rows: North Road (road 266, trodden), Market Street, East Causeway (+ plank bridge), Landing Walk.
-3. Way-in markers (totems, Xanmeer banner on post, Argonian lantern) at four arrivals.
-4. Lanes to every porch; door walks cut to spurs; turns of houses 16, 17, 27, 51; house.60 off the road.
-5. Swap pass (beds, candle lanterns, rope sconces, lamp posts, Nordic sign, benches).
-6. Interiors: 18 houses on one plan -> different carried plans past three.
-7. Build + checks (heavy, job_guard), hand-over look, recipes (place-streets, place-plan).
+1. Probe moved units, seat them; look; commit session; re-route spurs/lanes for moved porches (28, 60, 32, 65, 51).
+2. Lay: rope bridge (KotM CypressStockadeBridgeB04 x1.22), way-in markers (totems, Xan banner on post, Argonian
+   lantern) at Xanmeer Gate, South Gate, hub, Landing; junction lanterns; squares levelled (land --level) and
+   dressed (Hist Square, Market Cave Square). Send plan render to lead after streets+squares, before lanes.
+3. Promises: when the lead says the quest records landed, merge origin/main, `promises helstrom --gather --new`,
+   re-key, judge each new promise (place-story). Before the final build.
+4. Swap pass; interiors; build+checks (heavy, one at a time); hand-over look; recipes; streets check extension.
 
 ## Decisions
-- Main streets painted (style dirt); the owner's 2026-11-22 "least ground repainting" allows a plain visible
-  fault, and a city with no visible street is one (owner #108). To owner-rulings as decided by the lead.
+- Main streets painted; the owner's "least repainting" allows a plain visible fault (to owner-rulings).
+- Houses on the world road's bed moved off it (none owner-edited); four cave rocks on it deleted (no promise).

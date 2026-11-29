@@ -1692,6 +1692,44 @@
     "fault": "floats",
     "why": "the mud rock over the Tree-Minders' Hall's mouth, tilted as the source tilts it: one edge of its base stands 0.9 m off the ground while the rock reads as resting from all four sides; sunk to the ground it swallows the hall's door (orbit, 2026-11-24)"
    }
+  ],
+  "squares": [
+   {
+    "name": "The Hist Square",
+    "at": [
+     -35900,
+     -627600
+    ],
+    "r": 1400,
+    "why": "the city tree's plaza, the centre the record implies: the Hist with its sap pool, the market's four stalls on its south side, the smithy, the council house and the wardens on its east; the Xanmeer Road, the East Causeway's lane and the Landing Walk end in it"
+   },
+   {
+    "name": "The Market Cave Square",
+    "at": [
+     -49300,
+     -608300
+    ],
+    "r": 600,
+    "why": "the open ground on the Xanmeer Road before the Market Cave, a short walk south of where the East Causeway comes in: the cave's stalls are entered from it"
+   },
+   {
+    "name": "The Landing",
+    "at": [
+     -31300,
+     -631200
+    ],
+    "r": 700,
+    "why": "the pier head where the raft-masters tie up and the boatmen's lodge lies moored: the arrival by water"
+   },
+   {
+    "name": "The Xanmeer Gate",
+    "at": [
+     -53300,
+     -592900
+    ],
+    "r": 800,
+    "why": "the junction where the world road from the north meets the Xanmeer Road under the old Xanmeer: the arrival from Gaxu-Reet and the north"
+   }
   ]
  },
  "fit": {
@@ -2197,7 +2235,8 @@
   "agent-20261124T215623",
   "agent-20261124T221348",
   "agent-20261129T135626",
-  "agent-20261129T143225"
+  "agent-20261129T143225",
+  "agent-20261129T173501"
  ],
  "wholesale": {
   "offset": 180.0,
