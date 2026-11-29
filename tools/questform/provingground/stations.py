@@ -372,6 +372,7 @@ class Form:
         self.inside: set[str] = set()
         self.steps: list[tuple[str, list[str], list[str]]] = []
         self.posts_spot: dict[str, dict | None] = {}     # each outside or hall ref's spot as posts.json now holds it
+        self.offset_spot: dict[str, bool] = {}
 
     def ref(self, rid, kind, base_kind, base, inside=False, dx=0.0, dy=0.0, **extra):
         r = {"id": rid, "kind": kind, "enabled": extra.pop("enabled", True),
@@ -387,6 +388,8 @@ class Form:
             mark = len(NEEDS)
             want = _ground(ground) if ground else _spot(post, inside, dx, dy, thing=kind != "person", side=side)
             self.posts_spot[rid] = want
+            # a spot (dx, dy) off its post's entry keeps that entry's height, which is not the ground's where it stands
+            self.offset_spot[rid] = bool((dx or dy) and not ground and not inside)
             if row_at is not None:
                 del NEEDS[mark:]       # the row stands for it; posts.json's own spot is only compared (spot_faults)
             at = row_at or want
@@ -1216,7 +1219,7 @@ def spot_faults() -> list[str]:
                 # a drafted row whose x, y are the post's was seated by the tool from posts.json; one moved by hand
                 # in x, y is the place agent's own and is left alone
                 if (row and row.get("drafted") and math.dist(row["pos"][:2], (want["x"], want["y"])) <= 2
-                        and abs(row["pos"][2] - want["z"]) > 2):
+                        and not f.offset_spot.get(rid) and abs(row["pos"][2] - want["z"]) > 2):
                     out.append(f"quests.jsonl: row {sid} stands at height {row['pos'][2]}, posts.json now holds "
                                f"{want['z']}; the row is hand-owned once written (the tool never rewrites it): the "
                                f"place agent re-seats it")

@@ -10,7 +10,8 @@ from tools.questform.provingground import tally as tl
 
 REPO = Path(__file__).resolve().parents[2]
 ZONE = "quest.pg.pg20/zone.pg20.post24"
-SALT = "quest.pg.pg22/thing.pg22.salt"
+SALT = "quest.pg.pg22/thing.pg22.salt"              # 200 west of post 25's things: its own ground's height
+KEEPER = "quest.pg.pg22/person.pg22.keeper"         # at post 25's own `at`
 
 
 @pytest.fixture
@@ -73,17 +74,25 @@ def test_two_rows_with_one_id_fail_the_check(place):
 
 def test_a_drafted_row_with_a_stale_height_fails_and_a_hand_moved_one_does_not(place):
     rs = rows(place)
-    salt = next(r for r in rs if r["id"] == SALT)
+    keeper = next(r for r in rs if r["id"] == KEEPER)
     posts = posts_of(place)
-    salt["pos"] = [salt["pos"][0], salt["pos"][1], posts["posts"]["25"]["things"]["z"]]   # level with posts.json
+    keeper["pos"] = [keeper["pos"][0], keeper["pos"][1], posts["posts"]["25"]["at"]["z"]]   # level with posts.json
     save(place, rs)
-    assert not [b for b in S.spot_faults() if "pg22.salt" in b]
-    salt["pos"][2] = 0                                  # written from an older posts.json
+    assert not [b for b in S.spot_faults() if "pg22.keeper" in b]
+    keeper["pos"][2] = 0                                # written from an older posts.json
     save(place, rs)
-    bad = [b for b in S.spot_faults() if "pg22.salt" in b]
+    bad = [b for b in S.spot_faults() if "pg22.keeper" in b]
     assert bad and "hand-owned" in bad[0] and "re-seats" in bad[0]
-    salt["pos"][0] += 300                               # moved by hand in x, y: the place agent's own, left alone
+    keeper["pos"][0] += 300                             # moved by hand in x, y: the place agent's own, left alone
     save(place, rs)
+    assert not [b for b in S.spot_faults() if "pg22.keeper" in b]
+
+
+def test_a_spot_off_its_posts_entry_keeps_its_own_grounds_height(place):
+    """The salt stands 200 west of post 25's things, on ground 7.5 units higher: the entry's height is not its."""
+    rs = rows(place)
+    salt = next(r for r in rs if r["id"] == SALT)
+    assert abs(salt["pos"][2] - posts_of(place)["posts"]["25"]["things"]["z"]) > 2
     assert not [b for b in S.spot_faults() if "pg22.salt" in b]
 
 
