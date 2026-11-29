@@ -12,6 +12,8 @@ jail, primitives, stock and promises (a stocked place: tools/places/stock/verify
 """
 from __future__ import annotations
 
+import copy
+import sys
 import argparse
 import base64
 import gzip
@@ -322,7 +324,8 @@ def _components(navs: dict[str, Nav], door_pairs: dict[str, str], wade=None) -> 
 
 # ---- loading --------------------------------------------------------------------------------------------------------
 
-def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str, Nav]:
+def plugin_navs(esp: Path) -> dict[str, Nav]:
+    """Every navmesh the places plugin holds, decoded (the plugin's whole read, shared by the places of one check)."""
     from tools.navmesh import esm, nvnm
     masters = esm.masters(esp)
     names = masters + [B.PLUGIN]
@@ -331,7 +334,6 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str
         i = raw >> 24
         return B.key_of(names[i] if i < len(names) else "?", raw & 0xFFFFFF)
 
-    cells = {}
     out = {}
     for rec in esm.records(esp, {b"NAVM", b"CELL"}):
         if rec.sig == b"CELL":
@@ -340,7 +342,14 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str
         fk = key_of_raw(rec.fid)
         space = "exterior" if nv.world else key_of_raw(nv.cell)
         out[fk] = Nav(fk, space, nv.grid_xy, nv, key_of_raw)
-        cells[fk] = nv.grid_xy
+    return out
+
+
+def load_navs(esp: Path, world_rows: dict, plan: dict | None = None, own: dict | None = None) -> dict[str, Nav]:
+    """`own` is `plugin_navs(esp)` already read (several places checked in one call); each place gets its own copies,
+    as the checks set `space` and `world` on them."""
+    from tools.navmesh import esm, nvnm
+    out = {k: copy.copy(n) for k, n in (plugin_navs(esp) if own is None else own).items()}
     # the world's navmesh round ours (for links out of ours, and stops outside our cells)
     for (x, y), e in world_rows.items():
         rec = base64.b64decode(e["navm"])
@@ -384,7 +393,10 @@ def world_nav_rows(box) -> dict:
     return rows
 
 
-def load(place_id: str, out: Path) -> dict:
+def load(place_id: str, out: Path, shared: dict | None = None) -> dict:
+    """`shared` is one dict kept across the places of a call: it holds what does not depend on the place (the plugin's
+    dump, its decoded navmeshes), read at the first place and reused for the rest."""
+    shared = {} if shared is None else shared
     plan = json.loads((out / "shards" / place_id / "plan.json").read_text())
     esp = out / "plugin" / B.PLUGIN
     tmp = out / "tmp" / f"check_{place_id}"
@@ -395,14 +407,19 @@ def load(place_id: str, out: Path) -> dict:
     if not kept.exists():
         B.tool("dump", str(esp), str(B.WORLD_ESM), str(tmp / "dump.json"))
         B.kept_answer(tmp / "dump.json", kept)
-    dump = json.loads(kept.read_text())
+    if "dump" not in shared or shared.get("dump_key") != kept:
+        shared["dump"], shared["dump_key"] = json.loads(kept.read_text()), kept
+        shared.pop("navs", None)
+    dump = shared["dump"]
     cells = {(c["x"], c["y"]) for c in plan["cells"]}
     facts = B.world_facts(cells, tmp)
     tmp.rmdir()
     xs, ys = [c[0] for c in cells] or [0], [c[1] for c in cells] or [0]
     r = B.NAV_RING + 4  # every world mesh a shipped one can link into
     world_rows = world_nav_rows((min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r))
-    navs = load_navs(esp, world_rows, plan)
+    if "navs" not in shared:
+        shared["navs"] = plugin_navs(esp)
+    navs = load_navs(esp, world_rows, plan, shared["navs"])
     edid = {c["fk"]: c["edid"] for c in dump["cells"]}
     for n in navs.values():
         n.space = edid.get(n.space, n.space) if n.space != "exterior" else n.space
@@ -745,6 +762,14 @@ def check_doors(ctx) -> list[str]:
             reach = math.sqrt(sum(max(abs(bb[i]), abs(bb[i + 3])) ** 2 for i in range(3))) * float(o.get("scale") or 1.0)
             solids[o["space"]].append((o, row, reach))
     bad = []
+    navm_of: dict = defaultdict(set)   # the navmeshes of each space
+    cells = ctx["dump"].get("cells") or []
+    linked = any("location" in c for c in cells)   # a dump that reads door links and room locations
+    for c in cells:
+        navm_of[c["space"]].update(c.get("navm") or [])
+        # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
+        if linked and c["space"] != "exterior" and not c.get("override") and not c.get("location"):
+            bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
     for r in m["refs"].values():
         d = r.get("door")
         if not d:
@@ -756,6 +781,14 @@ def check_doors(ctx) -> list[str]:
             continue
         if not r.get("persistent"):
             bad.append(f"door {rid}: a load door must be persistent")
+        # its navmesh door link, as every load door of Skyrim's has: a mesh of its own space (people path through it)
+        link = d.get("navlink")
+        if not linked:
+            pass
+        elif not link:
+            bad.append(f"door {rid}: no navmesh door link (the navmesh names no door triangle for it)")
+        elif r["space"] != "exterior" and link[0] not in navm_of.get(r["space"], set()):
+            bad.append(f"door {rid}: its navmesh door link names {link[0]}, no navmesh of its own space")
         # the marker by this door (where one lands using the partner): on navmesh, out of every wall
         at = p["door"]["to_pos"]
         space = r["space"]
@@ -899,6 +932,10 @@ def check_navmesh(ctx) -> list[str]:
                      (abs(a[1] - y0) < 1 and abs(b[1] - y0) < 1) or (abs(a[1] - y0 - B.CELL) < 1 and abs(b[1] - y0 - B.CELL) < 1)
                 if on and _across(idx, n, (a + b) / 2, a, b):
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
+    # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
+    from tools.navmesh import contract
+    bad += (contract.split_pieces(mine_navs) + contract.portal_gaps(mine_navs, navs) + contract.stacked(mine_navs)
+            + contract.size_limit(mine_navs))
     # islands that hold a door or a routine stop of the place
     comp = components(navs, door_pairs(ctx))
     sizes = defaultdict(int)
@@ -1788,15 +1825,35 @@ def run(ctx: dict) -> dict[str, list[str]]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places check")
-    ap.add_argument("place_id")
+    ap.add_argument("places", nargs="+", metavar="place_id")
+    ap.add_argument("--keep-going", action="store_true", help="several places: carry on past a place that fails")
     ap.add_argument("--out", default=str(B.OUT))
     ap.add_argument("--places-dir", default=str(B.PLACES))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reach", nargs="?", const="", default=None, metavar="PERSON",
                     help="only the island report (and one person's legs): what is cut off from what")
     a = ap.parse_args(argv)
+    shared: dict = {}   # what the places share: the plugin's dump and navmeshes, read once
+    rc = 0
+    for pid in a.places:
+        try:
+            r = check_one(a, pid, shared)
+        except Exception as e:
+            if len(a.places) == 1:
+                raise
+            print(f"check {pid}: ERROR {type(e).__name__}: {e}", file=sys.stderr)
+            r = 1
+        rc = rc or r
+        if r and not a.keep_going:
+            break
+    return rc
+
+
+def check_one(a, place_id: str, shared: dict) -> int:
+    """One place's check and its output, as the one-place call prints it."""
+    a.place_id = place_id
     t0 = time.time()
-    ctx = load(a.place_id, Path(a.out))
+    ctx = load(a.place_id, Path(a.out), shared)
     if a.reach is not None:
         print("\n".join(island_report(ctx, a.reach or None)))
         return 0

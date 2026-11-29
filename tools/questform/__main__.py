@@ -27,7 +27,7 @@ from tools.questform import rules
 
 OWED = db.REPO / "story/data/questform_owed.json"
 EXAMPLES = Path(__file__).with_name("examples")
-BLOCKTEST = Path(__file__).with_name("blocktest")
+PROVING = Path(__file__).with_name("provingground") / "forms"   # the proving ground's stations (block-test.md)
 OUT = db.REPO / "out/questform"
 VIEWS = db.REPO / "newworld/story/quests"     # the records kept as YAML views (quest-record.md)
 
@@ -38,7 +38,22 @@ def check_file(p: Path, others: list[dict] | None = None) -> list[tuple[str, str
         form = json.loads(Path(p).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         return [("schema", f"{p}: not readable JSON ({e})")]
-    return rules.check(form, others)
+    return rules.check(form, others) + base_keys(form)
+
+
+def base_keys(form: dict) -> list[tuple[str, str]]:
+    """A new-world form's load-order keys and item names held to the load order itself (tools/questform/baseindex.py):
+    a key in no plugin or of the wrong kind, or a name the game does not show, before any seed. A machine without the
+    game's plugins skips it."""
+    text = json.dumps(form)
+    if "ArgoniaNewWorld.esm" not in text and "ArgoniaNWPlaces.esp" not in text:
+        return []
+    from tools.questform import baseindex
+    try:
+        idx = baseindex.new_world()
+    except (OSError, SystemExit, ImportError):
+        return []
+    return [("base-key", e) for e in baseindex.form_faults(form, idx)]
 
 
 _ALL: dict[int, list[dict]] = {}
@@ -78,10 +93,18 @@ def save_owed(quests: dict[str, list[str]]) -> None:
 
 def gate(w: db.World) -> list[str]:
     errs = []
-    for d in (EXAMPLES, BLOCKTEST):
-        for p in sorted(d.glob("*.json")):
-            errs += [f"example {p.name}: {r}: {m}" for r, m in check_file(p, load_forms([d]))]
-    errs += [f"blocktest set: {r}: {m}" for r, m in rules.check_set(load_forms([BLOCKTEST]))]
+    for p in sorted(EXAMPLES.glob("*.json")):
+        errs += [f"example {p.name}: {r}: {m}" for r, m in check_file(p, load_forms([EXAMPLES]))]
+    # the stations: every rule, save a thing in the hall before the place's draft gives the hall its cell
+    from tools.questform.provingground import stations, tally
+    hall = stations._room_cell() is not None
+    for p in sorted(PROVING.glob("*.json")):
+        errs += [f"station {p.name}: {r}: {m}" for r, m in check_file(p, load_forms([PROVING]))
+                 if hall or r != "not-placed"]
+    errs += [f"stations set: {r}: {m}" for r, m in rules.check_set(load_forms([PROVING]))]
+    errs += [f"stations: {e}" for e in stations.faults()]
+    if tally.main(["--check"]):
+        errs.append("stations: tally.json is stale (python3 -m tools.questform.provingground.tally)")
     owed = load_owed()
     staged = qc.staged_quests(w)
     for qid in staged:
@@ -117,6 +140,10 @@ def load_forms(paths) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["proven"]:      # the proven set's check (tools/questform/proven.py), beside the C# questcheck
+        from tools.questform import proven
+        return proven.main(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")

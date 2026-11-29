@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
+ "quest": {
+  "id": "quest.pg.pg05",
+  "editor_id": "ARG_PG_PG05",
+  "name": "Proving Ground 11: The hall: a chest, a thing, a book, a recipe and a room of your own",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "give_ownership",
+     "ref": "thing.pg05.chest"
+    }
+   ],
+   "journal": "The keeper in the hall gave me her chest; the garlic in it is mine."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30,
+     "if_held": "034D22:Skyrim.esm"
+    }
+   ],
+   "journal": "I opened the hall keeper's chest."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I have the garlic. The keeper left notes on the table."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "own_room",
+     "cell": "0400B0:ArgoniaNWPlaces.esp"
+    },
+    {
+     "do": "open_recipe",
+     "item": "064B3A:Skyrim.esm",
+     "at": "cookpot",
+     "needs": [
+      {
+       "item": "034D22:Skyrim.esm",
+       "count": 1
+      },
+      {
+       "item": "034CDF:Skyrim.esm",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "journal": "I read the notes. The hall is mine to sleep in, and I can cook proving stew."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Open the hall keeper's chest.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg05.chest"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Take the garlic.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "thing.pg05.garlic"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Read the notes on the table.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "thing.pg05.book"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg05.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7170.0,
+    "y": -3960.0,
+    "z": 5868.0,
+    "rz": 1.5708
+   },
+   "name": "Keeper 11"
+  },
+  {
+   "id": "thing.pg05.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7260.0,
+    "y": -4230.0,
+    "z": 5868.0,
+    "rz": 0.0
+   },
+   "contents": [],
+   "owner": "person.pg05.keeper"
+  },
+  {
+   "id": "thing.pg05.garlic",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034D22:Skyrim.esm"
+    },
+    "container": "thing.pg05.chest"
+   }
+  },
+  {
+   "id": "thing.pg05.book",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "0E1640:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7640.0,
+    "y": -4030.0,
+    "z": 5948.0,
+    "rz": 0.0
+   },
+   "text": "Station 5: you read the notes."
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg05.begin",
+   "speaker": "person.pg05.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 11.",
+   "text": "Station 11: The hall: a chest, a thing, a book, a recipe and a room of your own.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.thing.pg05.chest.10-20",
+   "kind": "use",
+   "ref": "thing.pg05.chest",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "take.thing.pg05.garlic.20-30",
+   "kind": "take",
+   "ref": "thing.pg05.garlic",
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "use.thing.pg05.book.30-40",
+   "kind": "use",
+   "ref": "thing.pg05.book",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

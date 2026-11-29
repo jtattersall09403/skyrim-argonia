@@ -54,6 +54,10 @@ def test_an_added_light_source_carries_its_light_turned_with_it():
     # a source row, or one already lit, gets none
     assert lights.station_lights("p", [dict(fix, src="s.1")], {}) == []
     assert lights.station_lights("p", [fix, dict(row, id="x")], {}) == []
+    # a fixture on a quest state's enable parent (a living Hist's lantern) takes its light with it
+    ep = {"ref": "p.STATE.HIST", "flags": "0"}
+    assert lp.light_row(dict(fix, enable_parent=ep), "p.L")["enable_parent"] == ep
+    assert "enable_parent" not in row
 
 
 def test_a_second_run_keeps_the_lights_the_first_added():

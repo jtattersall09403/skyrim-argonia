@@ -162,6 +162,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 - 2026-11-23 (#91): Marque Landing is kept. The Twin Lamps stay: the Chainbreakers are their more militant, interventionist successor and sister organisation. Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again. Lead's decisions under it: the Hollow Tide crew is kept as one crew of Bramman's Brethren; the forms-of-address line keeps its canon groups only.
 
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the gaoler's Illusion test in the main quest's twelfth quest (The Cellar Door, at Fort Chalkmoth) takes a spell cast on him, such as Courage or Calm, and the opening's Illusion spell, Clairvoyance, is cast on yourself, so it does not pass. The priestess of the Temple of Dibella in Gideon, who already sells Restoration and Illusion spell tomes, now sells Courage and Calm among them: Gideon is where the sixth and ninth quests take the player, and in Skyrim the person who teaches a school sells its spells. The gaoler himself tells the player that words do not move him, and that his order tests its own by a calming or heartening spell laid on them, so the player learns the way from him. No new person was added. The opening's Illusion choice was checked: it teaches Clairvoyance; the Sparks tome is a separate gear pick, not tied to Illusion.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the studio opens in dark mode; the Dark
   button on the view bar switches to the light look and the choice is kept in that browser. Hide plants (on the
   same bar) hides the trees, plants, ground cover and grass of the world and the place and makes them untappable;
@@ -170,8 +171,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   how the source's pieces touch and stand on one another; a run of fence posts is one structure. Every batch of
   notes he sends also teaches the place skills from his edits so far, and the Notes panel has "Send lessons from my
   edits now"; each edit is taught once, so a later finalise teaches only what is new.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the soundscape follows the research of row F7
+  (docs/research/soundscape/FINDINGS.md). Birds sing hardest at dawn, thin through the morning, go quieter in the
+  heat of midday and give a shorter chorus at dusk; birds and the daytime cicadas stop in rain and the frogs start
+  calling by day when it rains. A predator flying overhead (the hackwing) is answered by a thin, high warning whistle
+  rather than the scolding that greets one on the ground, and any alarm makes the frogs and insects nearby fall quiet
+  for about 45 seconds, fading out and back in. Making them fall quiet needs one small general script (it holds a
+  setting up for as long as an effect lasts); everything else is records.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the proving ground (the place where you walk each quest building block's station) stands on dry, flat ground in the Valley of Storms about 590 metres north of Stormhold. It was first put a little further north, but that ground lies in the band outside the province's edge where the world has no walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you there but the stations' own bandit and mudcrab.
 - 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
   Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
   you tapped, Services, Ways in and Layers; a second rail button, Services, lists the services in the side panel.
@@ -1270,6 +1279,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Valenwood talk and quest text still inside the plugin was left as it is, because that version is retired and gets
   no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
   region's data gives.
+- **2026-11-29 (#108), the block test (decided by the lead, for the owner to confirm).** The block test is kept and
+  moved to the new world as the proving ground: a clearing with one domed mud hut in the Valley of Storms, about 585 m north of
+  Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not one
+  sequence: 14 small stations, each a tiny quest built like any other, cover every shape and pairing our quests use or
+  plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and
+  logs every step, and the log comes to us with the saves. A quest is built only from shapes a walk has proven, and a
+  change to the builder or a generic script sends its shapes back to their station. The check only reports until
+  the owner's first walk is recorded, and refuses from then on. The fifteen blocks not yet built have their stations
+  written and are added the day each block is. The old test on Lilmoth's dock is removed.
 - **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The
   first step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt):
   pieces plainly of another culture are found with the piece index and swapped after looking at them in place and at
@@ -1309,3 +1327,28 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
     decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
     milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
 
+- **2026-11-29 (#108), the proving ground as built (decided by the lead, for the owner to confirm).** It was first
+  put a little further north, but that ground lies in the band outside the province's edge where the world has no
+  walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba
+  Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor
+  stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a
+  wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's
+  keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands
+  by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of
+  the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you
+  there but the stations' own bandit and mudcrab.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
+  toolkits (docs/research/modding-skills/AUDIT.md):
+  - Every person's slot in a quest accepts a dead person, so a quest whose person died before it began still starts
+    and moves on.
+  - Every load door of ours names the walking mesh beside it, as Skyrim's doors do, so people can path through it.
+  - Every carried room takes the location of the ground it opens onto.
+  - Text the player reads is plain ASCII: no curly quotes, long dashes or one-character ellipsis.
+  - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
+  - The world's origin is the owner's call, after a short in-game test
+    (docs/research/modding-skills/WORLD-ORIGIN.md).
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): a fight that ends in a yield is built as
+  Skyrim builds its brawl. The fight's own quest makes the opponent and the player Essential, but only while the fight
+  runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
+  is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
+  fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").

@@ -37,6 +37,9 @@ side of its deck").
   ladder). A world tree or rock in the way is cleared (`clear.jsonl`); never repaint or reshape the road to suit.
 - A walk that a stack, a fire or a tent now fills is laid again round it, over clear ground, never through it; a
   walk to a door starts at the door's own arrival.
+- A load door is linked to the walking mesh on its own side: the triangle holding its partner's arrival is the
+  mesh's door triangle and the door's own navmesh door link, both written by the build; people path through a door
+  only by that link. The `doors` check fails a door without it.
 - Entrances stay open like ways: a building's door and a tent's open end keep the ground before them clear for a
   walking width and a pace out (no other building, tent, stack or bedroll there), facing the walk they serve. The
   tool checks door ways; a tent's mouth is looked at, `look <place> at <tent> --eye` from the side it opens.

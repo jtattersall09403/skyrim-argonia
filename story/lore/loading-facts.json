@@ -8189,7 +8189,7 @@
    "id": "fact.listen-for-alarm-calls",
    "topic": "creatures",
    "regions": [],
-   "text": "Birds that fly up calling loudly, or frogs that go quiet and splash away, mean a predator is close.",
+   "text": "Birds that scold and fly up mean a predator is close on the ground. A thin, high whistle and then silence means something hunts from the air. When the frogs and insects go quiet, look around.",
    "source": "docs/design/soundscape.md",
    "tier": "EXTRAPOLATED",
    "basis": "docs/design/soundscape.md"

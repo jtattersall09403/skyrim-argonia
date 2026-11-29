@@ -94,11 +94,14 @@ def pool_for(place_id: str, t: dict, base: dict, at: tuple[float, float] | None 
     cx, cy = at or (t["pos"][0], t["pos"][1])
     dx, dy = turned(POOL_CENTRE[0] * s, POOL_CENTRE[1] * s, rz)
     where = "at its roots" if at is None else "on the bank at its foot (the tree stands in water)"
-    return {"id": f"{place_id}.sap.{t['id'].split('.', 1)[-1]}", "base": POOL, "kind": "activator",
-            "pos": [round(cx - dx, 2), round(cy - dy, 2), t["pos"][2]], "rot": [0.0, 0.0, rz],
-            "scale": s, "layer": "place", "flags": [], "src": None, "seat": {"mode": "free"},
-            "why": f"the sap pool of {base.get('edid')} {where} (Lore:Hatching_Pools): our ArgoniaHistSapPool, "
-                   f"amber Hist sap in a bowl"}
+    row = {"id": f"{place_id}.sap.{t['id'].split('.', 1)[-1]}", "base": POOL, "kind": "activator",
+           "pos": [round(cx - dx, 2), round(cy - dy, 2), t["pos"][2]], "rot": [0.0, 0.0, rz],
+           "scale": s, "layer": "place", "flags": [], "src": None, "seat": {"mode": "free"},
+           "why": f"the sap pool of {base.get('edid')} {where} (Lore:Hatching_Pools): our ArgoniaHistSapPool, "
+                  f"amber Hist sap in a bowl"}
+    if t.get("enable_parent"):     # a quest state's living tree: its pool goes with it
+        row["enable_parent"] = dict(t["enable_parent"])
+    return row
 
 
 def centre(p: dict) -> tuple[float, float]:

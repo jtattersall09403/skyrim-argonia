@@ -159,3 +159,10 @@ def test_the_bowl_is_dug_in_a_cell_the_places_own_ground_rows_hold(monkeypatch):
     dug = [r for r in st.files["land"] if r["by"] == "sap"]
     assert dug and dug[0]["cell"] == [0, 0] and min(v for _, _, v in dug[0]["verts"]) < -40
     assert ground_row in st.files["land"]
+
+
+def test_a_quest_states_living_hist_takes_its_pool_with_it():
+    t = dict(ext()[0], enable_parent={"ref": "p.STATE.HIST", "flags": "0"})
+    out = sap.plan("p", [t], BASES)
+    assert out[0]["enable_parent"] == {"ref": "p.STATE.HIST", "flags": "0"}
+    assert "enable_parent" not in sap.plan("p", ext()[:1], BASES)[0]

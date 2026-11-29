@@ -98,7 +98,8 @@ static class Talk
             }
             foreach (var r in g.OrderBy(r => r.person, StringComparer.Ordinal))
             {
-                var info = new DialogResponses(Key($"info:{g.Key}:{r.person}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags() };
+                // a greeting is Random, as Skyrim's are: of a person's greetings whose conditions hold, the game picks one
+                var info = new DialogResponses(Key($"info:{g.Key}:{r.person}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags { Flags = greet ? DialogResponses.Flag.Random : 0 } };
                 if (!greet) info.Prompt = prompts[g.Key];
                 byte n = 1;
                 foreach (var piece in r.lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });

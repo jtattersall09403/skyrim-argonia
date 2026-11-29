@@ -269,3 +269,12 @@
   - Ah-Zish spoke of an old adit into the lower galleries.
   detect: (?i)\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk)\w*\b[^.;]{0,90}\bor\b[^.;]{0,50}\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk|force|unseen)\w*\b
   severity: warn
+- id: B23-plain-ascii
+  rule: 'Write plain ASCII: the game stores a line as Windows-1252 and its fonts draw the typographer''s marks as a box or nothing. Use "-" for a dash, straight quotes, and "..." for a trailing-off.'
+  bad:
+  - East of here… a little over a hundred paces.
+  - It's “the Owing” — ask anyone.
+  good:
+  - East of here... a little over a hundred paces.
+  - It's "the Owing". Ask anyone.
+  detect: '[^\x00-\x7e]'

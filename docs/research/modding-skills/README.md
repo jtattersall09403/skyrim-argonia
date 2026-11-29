@@ -80,18 +80,23 @@ lane (no in-game work); its shape is the verdict below.
 
 **SenjuWoo/SkyrimForge** (MIT; Python, 723 files). `skyrim_forge/pex.py` (PEX reader, one diagnostics format for
 the official compiler and Caprica), `papyrus.py` (lexical source checks, compile through the configured compiler).
-Windows-first (PowerShell installers). Our compile runs the CK's compiler on the play machine and the generic scripts
-change rarely. Rejected.
+Windows-first (PowerShell installers). The tool is not adopted; its knowledge is: its dialogue-authoring skill,
+quest-objective notes and Papyrus references gave 278 items, judged one by one in [AUDIT](AUDIT.md) (the text rule,
+the compile check and the spell-gated check came from it and its siblings).
 
-**Rejected, overlap or no substance:** PyramAccess/SkyrimCK-MCP (no licence; a C# ESP reader and two scripts),
+**Not adopted as tools** (each one's knowledge is read item by item in [AUDIT](AUDIT.md); "no substance" was
+wrong for zsliwoski, whose quest and dialogue skills hold 200 items with the minor repos, and for 14manj01, whose
+notes hold the 64-cell world limit, [WORLD-ORIGIN](WORLD-ORIGIN.md)): PyramAccess/SkyrimCK-MCP (no licence; a C# ESP reader and two scripts),
 zsliwoski/skyrim-mcp-tools (MPL-2.0; Python record dumps and GUIs), Gerkinfeltser/SkyrimPatcherMCP (GPL-3.0;
 Mutagen patch recipes), FacundoSu1986/skyrim-creation-kit-agent (MIT; research proofs of a CK IPC), Pra-Moon
 skills (MIT; one Chinese-language design skill with a regex `papyrus_lint.py`), WhisperDealer/oculory (MIT; skills
 wrapping Spriggit, BSA extract, Papyrus compile: as built), servaltullius starter (MIT; a CommonLibSSE `main.cpp`
-template: our `skse/` is past it), 14manj01/creationkit-mcp (worldspace generator; ours is far larger), Syvit/
+template: our `skse/` is past it), 14manj01/creationkit-mcp (a worldspace generator with measured in-game findings), Syvit/
 Dungeonform (MIT; a scaffold, "not a working plugin yet"), joedmartin/Skyrim-DDW (a mod's own sources), houseCARL
-(GPL-3.0: as built, the play machine's checker). The skills the owner named (`skyrim-skse`, `skyrim-papyrus`,
-`skyrim-mcm`, `skyrim-nif`, the audio skill) are WingedGuardian's set; no separate public repo of them was found.
+(GPL-3.0: the play machine's checker; its own skills, read in AUDIT, hold the measured dialogue-order and face-file
+rules). The skills the owner named (`skyrim-skse`, `skyrim-papyrus`, `skyrim-mcm`, `skyrim-nif`, the audio skill) are
+SpookyPirate's spookys-automod-toolkit (no licence: knowledge only), which WingedGuardian's wrap; both are read in
+AUDIT, with BB-84C's bgs-modding-superpowers.
 
 ## Interiors and dungeons from kits: the method
 

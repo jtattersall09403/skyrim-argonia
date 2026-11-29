@@ -146,6 +146,37 @@ interrupted `land.tmp-*` with equal inputs, 3a36981), `~/.argonia/scripts/up_unt
 is harmless), the chains in `~/.argonia/scripts/` built on it. A job that is not (one that appends, pushes or sends
 on every run) must check for its own output first, or not be run under job_guard.
 
+## What the heavy tools need
+
+The plugin tools (tools/ArgoniaPlugin, tools/ArgoniaPlaces) read the new world's load order (1.56 million placed
+refs) through Mutagen's overlays. Walking every ref once and keeping nothing costs about 1.3 GB and 7 s; keeping
+the record objects is what costs (a winners table of every ref 2.6 GB of heap, every other record 2.2 GB, an
+untyped link cache everything at once). So the tools keep the world as plain values and read a record only when a
+step asks for it (tools/ArgoniaPlugin/WorldTables.cs: PlacedTable, RecordTable, NavTable, Groups; PlaceCheck's
+LeanRefs; ForeignCopy's FileIndex), and a cell is read through its kept block, because each read of a group copies
+its bytes and every record read from it keeps that copy. `ARGONIA_MEMLOG=1` (or `gc`, the live heap after a
+collection) prints each step's time, heap and peak to stderr.
+
+Measured on the 15.7 GB build machine (peak resident memory by `/usr/bin/time`, wall time), 2026-11-29, over a
+frozen load order, the seven drafted places' shards and the proving ground's stations; every output identical by
+sha256 before and after (the plugins, form ids, read-back forms, questcheck output, dump.json, world.json), and
+`tools.places check` of jal-veesa and the proving ground identical line for line:
+
+| Command | Before | After |
+|---|---|---|
+| `tools.places check jal-veesa` (end to end) | 9.6 GB, 134 s | 1.6 GB, 45 s |
+| `tools.places build outpost-m11-m63` (end to end, with its navmesh steps) | not measured (its writer 5.6 GB) | 3.4 GB, 136 s (48 s of it waiting on the place lock) |
+| places `dump` (the check's world read) | 11.4 GB, 47 s | 1.5 GB, 18-25 s |
+| places `write` (the build's plugin, seven shards) | 5.6 GB, 42-47 s | 3.4 GB, 36-56 s |
+| places `world` (a build's cell facts) | 0.5 GB, 2 s | 0.5 GB, 2 s |
+| `seed-forms`, one station (pg05) | 7.7 GB, 70 s | 3.5 GB, 60-79 s |
+| `seed-forms`, all fifteen stations | 10.1 GB, 373 s (killed beside other work) | 6.5-7.4 GB, 57-63 s |
+| `questform-read`, one station | 9.5 GB, 51 s | 2.0-2.6 GB, 23-28 s |
+| `questform-read`, all fifteen | 12.1 GB, killed | 2.6 GB, 23-43 s |
+| `questcheck` | 3.8 GB, 13 s | 3.8 GB, 13-19 s |
+
+tooling/heavy's needs (MEASURED) are these peaks with headroom; a need of 6 GB or more takes the whole-world turn.
+
 ## For the owner: what "staging" is (#98, #108)
 
 The mods we use arrive as downloaded archives (zip, 7z or rar files), which the game cannot read as they are.

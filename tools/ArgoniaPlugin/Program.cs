@@ -25,7 +25,8 @@ switch (args.FirstOrDefault())
     case "formids": return FormIds.Run(args[1..]);
     case "atmos": return NewWorldAtmosphere.Run(args[1..]);
     case "sound": return SoundStudy.Run(args[1..]);
-    case "alarmstudy": return AlarmStudy.Run(args[1..]);
+    case "auditstudy": return AuditStudy.Run(args[1..]);
+    case "alarmstudy":return AlarmStudy.Run(args[1..]);
     case "soundfiles": return SoundFiles.Run(args[1..]);
     case "nwmap": return NewWorldMap.Run(args[1..]);
     case "placecheck": return PlaceCheck.Run(args[1], args[2..]);
@@ -34,6 +35,7 @@ switch (args.FirstOrDefault())
     case "talk": return args.Length > 1 && args[1] == "--selftest" ? Talk.SelfTest() : 2;
     case "questform": return QuestFormTest.Run(args[1..]);
     case "questform-read": return QuestFormRead.Run(args[1], args[2], args[3..]);
+    case "seed-forms": return SeedForms.Run(args[1], args[2], args[3], args[4..]);
     default: Console.Error.WriteLine("ArgoniaPlugin seed <out.esp> <plugins...> | list <esp> <md> | survey <plugins...> | study|quests|cell|find ..."); return 2;
 }
 return 0;

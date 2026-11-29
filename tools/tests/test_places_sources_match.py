@@ -1,6 +1,7 @@
 """Source places: one physical place is one source, and no two allocated sources share a cell."""
 import pytest
 
+from tools.places import sources_match as sm
 from tools.places.sources_match import check_unique, physical_groups
 
 
@@ -79,3 +80,12 @@ def test_pin_refuses_a_place_that_is_not_fixed():
     from tools.places.sources_match import pin
     with pytest.raises(SystemExit):
         pin(["no-such-place"])
+
+
+def test_pin_adds_a_new_places_rows_and_replaces_a_known_ones():
+    rows = [{"place_id": "a", "rank": 0, "source_place_id": "s1"}, {"place_id": "a", "rank": 1, "source_place_id": "s2"},
+            {"place_id": "b", "rank": 0, "source_place_id": "s3"}]
+    new = {"a": [{"place_id": "a", "rank": 0, "source_place_id": "s9"}],
+           "c": [{"place_id": "c", "rank": 0, "source_place_id": "s4"}]}
+    out = sm.merge_pinned(rows, new)
+    assert [(r["place_id"], r["source_place_id"]) for r in out] == [("a", "s9"), ("b", "s3"), ("c", "s4")]

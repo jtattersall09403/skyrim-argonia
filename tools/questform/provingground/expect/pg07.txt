@@ -1,0 +1,15 @@
+station pg07 ARG_PG_PG07 Station 12: A creature let loose in the hall
+step 1 ask Keeper 12 by the hall door to begin
+when stage ARG_PG_PG07 >= 10
+expect enabled alias:ARG_PG_PG07:person.pg07.crab yes
+expect objective ARG_PG_PG07 10 shown
+step 2 go in by the hall door
+when stage ARG_PG_PG07 >= 20
+expect objective ARG_PG_PG07 20 shown
+step 3 kill the mudcrab
+when stage ARG_PG_PG07 >= 30
+expect objective ARG_PG_PG07 20 completed
+step 4 take the lockpick
+when stage ARG_PG_PG07 >= 40
+expect items player 00000A:Skyrim.esm >= 1
+expect quest ARG_PG_PG07 completed

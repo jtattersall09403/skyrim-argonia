@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg10",
+  "editor_id": "ARG_PG_PG10",
+  "name": "Proving Ground 07: Things outside: a note, a shrine and a switch",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "thing.pg10.note"
+    },
+    {
+     "do": "switch_on",
+     "ref": "thing.pg10.box"
+    }
+   ],
+   "journal": "Hall Keeper 7 had a note laid out by post 7."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30,
+     "if_held": "034D22:Skyrim.esm"
+    }
+   ],
+   "journal": "I read the note. Garlic is in the box beside it."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I took the garlic. It goes on the shrine."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I laid the garlic on the shrine. Hall Keeper 7 will want to know."
+  },
+  {
+   "number": 50,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "switch_off",
+     "ref": "person.pg10.lookout"
+    }
+   ],
+   "journal": "I told Hall Keeper 7. Her lookout outside has gone home."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Read the note by post 7.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg10.note"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Take the garlic from the box.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "thing.pg10.garlic"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Use the shrine.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "thing.pg10.shrine"
+   ]
+  },
+  {
+   "number": 40,
+   "text": "Tell Hall Keeper 7 in the hall.",
+   "shown_at": [
+    40
+   ],
+   "completed_at": [
+    50
+   ],
+   "targets": [
+    "person.pg10.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg10.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7400.0,
+    "y": -3960.0,
+    "z": 5868.0,
+    "rz": 3.1416
+   },
+   "name": "Keeper 7"
+  },
+  {
+   "id": "person.pg10.lookout",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7600.0,
+    "y": -469840.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Proving Lookout"
+  },
+  {
+   "id": "thing.pg10.note",
+   "kind": "thing",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "0E1640:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7750.0,
+    "y": -469550.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "text": "Station 7: the note you were sent out to read."
+  },
+  {
+   "id": "thing.pg10.box",
+   "kind": "thing",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7880.0,
+    "y": -469540.0,
+    "z": 0.0,
+    "rz": 3.1416
+   },
+   "contents": []
+  },
+  {
+   "id": "thing.pg10.garlic",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034D22:Skyrim.esm"
+    },
+    "container": "thing.pg10.box"
+   }
+  },
+  {
+   "id": "thing.pg10.shrine",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0F13AC:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7450.0,
+    "y": -469540.0,
+    "z": 0.0,
+    "rz": 3.1416
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg10.begin",
+   "speaker": "person.pg10.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 7.",
+   "text": "Station 7: Things outside: a note, a shrine and a switch.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg10.tell",
+   "speaker": "person.pg10.keeper",
+   "kind": "topic",
+   "prompt": "The garlic is on the shrine.",
+   "text": "Then my lookout can go home. Station 7 is done.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 50
+    }
+   ],
+   "first_stage": 40,
+   "last_stage": 40,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.thing.pg10.note.10-20",
+   "kind": "use",
+   "ref": "thing.pg10.note",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "take.thing.pg10.garlic.20-30",
+   "kind": "take",
+   "ref": "thing.pg10.garlic",
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "use.thing.pg10.shrine.30-40",
+   "kind": "use",
+   "ref": "thing.pg10.shrine",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

@@ -146,4 +146,8 @@ def alarm_rows(H: dict) -> list[tuple]:
          f"{len(voices)} voices, {a.get('hit_sounds')} on-hit sounds", a.get("cloak") == "Cloak" and len(voices) >= 5
          and a.get("hit_sounds") == len(voices) and "ANW_AlarmCooldownEffect" in calls, ""),
         ("the ecology's predators carry ANW_AlarmPredator", a.get("predators"), (a.get("predators") or 0) > 0, ""),
+        ("the flying predators carry ANW_AlarmPredatorAir (the aerial voice answers them)", a.get("air_predators"),
+         (a.get("air_predators") or 0) > 0, ""),
+        ("the alarm hushes: the hush effect is in the call, and the frog and insect copies are gated on ANW_AlarmHush",
+         a.get("hushed"), "ANW_AlarmHushEffect" in calls and (a.get("hushed") or 0) > 0, ""),
     ]
