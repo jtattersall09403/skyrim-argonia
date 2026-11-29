@@ -126,11 +126,24 @@ def test_a_roof_far_above_holds_nothing_and_trees_hold_only_hangers():
     g = Flat(0)
     house = piece("house", [0, 0, 0], [-300, -300, 0], [300, 300, 800], kind="building")
     deck = piece("deck", [0, 0, 300], [-50, -50, 0], [50, 50, 20])          # inside the house's box, far under its top
-    tree = piece("tree", [3000, 0, 0], [-300, -300, 0], [300, 300, 2000], kind="tree")
+    tree = piece("tree", [3000, 0, 0], [-300, -300, 0], [300, 300, 1520], kind="tree")      # its crown's underside 20 over
     lantern = piece("lantern", [3000, 0, 1500], [-10, -10, -60], [10, 10, 0], kind="clutter", edid="LanternHang")
     plank = piece("plank", [3000, 200, 1500], [-80, -20, 0], [80, 20, 10], edid="Plank")    # in the canopy, on nothing
     ids = {x["id"] for x in geom.faults([house, deck, tree, lantern, plank], g) if x["fault"] == "floats"}
     assert ids == {"deck", "plank"}
+
+
+def test_a_hanging_thing_hangs_only_from_a_mesh_at_its_top_never_from_a_crowns_box():
+    """A rope sconce whose top ends in the air inside a tree's crown (the crown's box round it, no limb at it) hangs
+    from nothing, and its lantern hanging from it floats with it; one whose top meets a limb is held."""
+    g = Flat(0)
+    crown = piece("crown", [0, 0, 0], [-400, -400, 0], [400, 400, 2000], kind="tree")      # its surface 400 away across
+    rope = piece("rope", [0, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
+    lamp = piece("lamp", [0, 0, 690], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="CandleLanternwithCandle01")
+    assert {x["id"] for x in geom.faults([crown, rope, lamp], g) if x["fault"] == "floats"} == {"rope", "lamp"}
+    limb = piece("limb", [3000, 0, 0], [-200, -20, 0], [200, 20, 1240], kind="tree")      # a limb's top 40 over the rope's
+    held = piece("held", [3000, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
+    assert not [x for x in geom.faults([limb, held], g) if x["fault"] == "floats" and x["id"] == "held"]
 
 
 def test_span_ends_doors_and_unresolved():
