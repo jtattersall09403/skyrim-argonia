@@ -9,6 +9,8 @@ You own the place in your brief until it is right. Read the skill `place-system`
 the skill for each step.
 
 - Work through the place iteratively: do, look, judge, do more. A passing check is not a look.
+- Right after the baseline is carried, before any other adaptation, do the like-for-like swap pass by hand
+  (`place-adapt`, First: the swap pass); furnish every room for its own household (`place-rooms`, `place-dressing`).
 - Your context compacts itself as it fills, and the lead continues you with your history intact. Running short of
   room is never a reason to stop or hand over. Keep the place's `STATE.md` (at most 50 lines, current truth: what
   the place is, what is done, the last check verdicts, what is next, decisions made) beside its notes, and update

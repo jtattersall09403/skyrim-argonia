@@ -57,7 +57,7 @@ code changes.
    accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart, drawn without red.
 2. For each fault a `section` through it; `pick` anything in the image the probe did not name.
 3. `snapshot <name>`; act with a hand and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
-   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
+   [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its pose, owner and seat, its new mesh's underside where the old one's was; the answer lists what the new mesh cuts into and the files naming the old id: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
    stop short, a ramp to an added door; when a mound would need more, bring the unit down instead). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
@@ -93,6 +93,9 @@ shows; `door` names its way out. The room is drawn in its own light; `--lit` add
    seen only from floor behind a closed door is one the player meets only by opening it: say which.
 3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
+5. `python -m tools.places interiors <place> check --space <room> --session`: floaters, hard things cut into
+   another or into a wall, loose things alone and ruled rows, of what the hands placed, moved or swapped (`--all`
+   reads the source's own too); `interiors <place> alike` for rooms that are near copies (`place-rooms`).
 
 ## The hand-over look
 

@@ -1215,3 +1215,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Valenwood talk and quest text still inside the plugin was left as it is, because that version is retired and gets
   no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
   region's data gives.
+- **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The
+  first step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt):
+  pieces plainly of another culture are found with the piece index and swapped after looking at them in place and at
+  the candidates side by side. The easy-swap table still seeds a new place's swaps, but each seeded swap is looked
+  at in place and kept or reverted. In a carried interior the drafter keeps the shell, its doors, its floor and every
+  thing a person, quest or promise names, and freely moves, swaps, removes and adds furniture and clutter for the
+  household that lives there; where more than three buildings of a place share one source interior (Helstrom's
+  eighteen houses are one interior today), the others get a different carried interior that fits the building, and
+  every house's rooms are used differently by who lives there. No two rooms may be near copies.

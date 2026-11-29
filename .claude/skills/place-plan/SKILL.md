@@ -70,6 +70,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    The first `draft wholesale` of a new place seeds `draft.replace` from the easy-swap table
    (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers, doors and the Talos shrine swapped for held native
    pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
+   Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
 7. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
    fresh from the new source: `source_id` set to the mark's, the mark removed, then this skill and `place-site` from
    the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.

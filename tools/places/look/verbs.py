@@ -16,7 +16,7 @@ from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview")
-HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "steps", "place", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -161,6 +161,9 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
+        if vw and verb == "swap":   # the after view looks at the piece that now stands where the old one did
+            moved = {s["old"]: s["new"] for s in res.get("swaps") or []}
+            vw = [moved.get(w, w) for w in vw]
         if vw:
             after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
             p = _out(place, f"{verb}-before-after")
@@ -1045,7 +1048,7 @@ def hand(sc, verb, args, sess) -> list[dict]:
 
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
-                          "kind": True, "depth": True, "force": False, "scale": True, "within": True})
+                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1099,6 +1102,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         if ops:
             ops[0]["_dz"] = round(dz, 1)
         return ops
+    if verb == "swap":
+        return _swap(sc, rows, pos, o, sess)
     if verb == "delete":
         return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": copy.deepcopy(r)} for r in rows]
     if verb == "duplicate":   # each copy its own seat where it stands and its own reason
@@ -1113,6 +1118,49 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             ops[0]["_seats"] = [nr["seat"] for nr in new][:8]
         return ops
     raise ValueError(verb)
+
+
+def _swap(sc, rows, pos, o, sess) -> list[dict]:
+    """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
+    like-for-like swap pass, place-adapt): one ref.remove and one ref.add per piece, the new row keeping the old one's
+    pose, scale, seat, ownership, flags and door, at a height that puts the new mesh's underside where the old one's
+    was (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
+    gives each swap's footprint before and after, what the new mesh cuts into, and the place files that name the old
+    id (a bed a person sleeps in, a quest spot) so they are re-pointed."""
+    why = str(o.get("why") or "").strip()
+    if len(pos) < 2 or not why:
+        raise ValueError('swap <piece> <base> [--same] --why "<why the new piece fits this place>"')
+    new_base = pos[1]
+    if o.get("same"):
+        b0 = {r["base"] for r in rows}
+        rows = [r for r in (sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values())
+                if r.get("base") in b0 and not r.get("removed")]
+    elif len(rows) != 1:
+        raise ValueError(f"{pos[0]} has {len(rows)} pieces: swap one piece (its id), or every piece of its base with --same")
+    if sc.piece({"id": "_", "base": new_base, "pos": [0, 0, 0]}).get("missing"):
+        raise ValueError(f"{new_base} is not in the catalogue (`python -m tools.places swap <place> candidates <piece>`)")
+    ops, report = [], []
+    for r in rows:
+        n = next_n(sc, sess, "SWAP")
+        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
+        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        dz, fp = hands.reseat_dz(sc, r, nr)
+        nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
+        if (nr.get("seat") or {}).get("mode", "free") != "free":
+            nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
+        ops.append({"op": "ref.remove", "space": sc.space, "id": r["id"], "call": "fault", "before": copy.deepcopy(r)})
+        ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": nr})
+        from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
+        lit = light_row(nr, f"{nr['id']}L", sc.space == "exterior")
+        kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
+            (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
+        if lit and not kept:
+            ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": lit})
+        report.append({"old": r["id"], "new": nr["id"], "dz": round(dz, 1), **fp,
+                       "bleeds_into": hands.cuts_into(sc, r, nr), "named_by": hands.named_by(sc, r["id"])})
+    if ops:
+        ops[0]["_swaps"] = report[:12]
+    return ops
 
 
 def next_n(sc, sess, suffix: str) -> int:
