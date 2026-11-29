@@ -372,6 +372,11 @@ static class QuestForm
     // clears the alias and leaves the person mortal. Every other stage of this quest stops the fight quest too, so no way
     // out (the player leaving, another stage, an ending) leaves the person essential.
     public const string FightAlias = "opponent";
+    /// A fight to a yield's own quest as FightQuest builds it: priority 90, one alias (the person), whose one script is
+    /// ARG_AliasEffects on the bleedout: the one quest of ours whose alias is Essential, and only while it runs.
+    public static bool IsFight(IQuestGetter q) => q.Priority == 90 && q.Aliases.Count == 1 && q.Aliases[0].Name == FightAlias
+        && q.VirtualMachineAdapter?.Aliases.SingleOrDefault()?.Scripts.SingleOrDefault() is { } s && s.Name == AliasScript
+        && s.Properties.OfType<IScriptIntPropertyGetter>().Any(p => p.Name == "On" && p.Data == AliasOnYield);
     static FormKey FightKey(Ctx c, Built b, string id)
     {
         var r = RefOf(c, b, id, "fight_to_yield");
@@ -1519,7 +1524,7 @@ static class QuestForm
                 if (t.TryGetProperty("until", out _)) throw c.No("trigger", $"{id}: an arrival has no until");
                 var box = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No("trigger", $"{id}: {r.Id} is not a placed object of ours");
                 if (box.VirtualMachineAdapter?.Scripts.Count > 0) throw c.No("trigger", $"{id}: {r.Id} is already the box of another arrival");
-                box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51) };
+                box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
                 box.VirtualMachineAdapter = new VirtualMachineAdapter();
                 box.VirtualMachineAdapter.Scripts.Add(QuestKit.Script(ZoneScript, QuestKit.Obj("myQuest", b.Q.FormKey), QuestKit.Int("stage", sets), QuestKit.Int("prereqStageOPT", pre)));
                 b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{pre}|{sets}|");
@@ -1766,7 +1771,7 @@ static class Mortality
             mine.Configuration.Flags &= ~Both;
             npcs++;
         }
-        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey))
+        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !QuestForm.IsFight(q)))   // a fight to a yield's own alias stays Essential
             foreach (var a in q.Aliases.Where(a => a.Flags is { } f && (f & AliasBoth) != 0)) { a.Flags &= ~AliasBoth; aliases++; }
         Console.WriteLine($"mortality: {npcs} people's bases and {aliases} aliases cleared of Essential and Protected");
     }

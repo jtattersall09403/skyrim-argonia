@@ -39,6 +39,19 @@ static class OwedStudy
         Console.WriteLine($"set-stage trigger boxes: {trig.Count}; bases: {string.Join(", ", trig.GroupBy(t => t.r.Base.FormKey).OrderByDescending(g => g.Count()).Take(4).Select(g => $"{g.Key} x{g.Count()}"))}");
         foreach (var (r, s) in trig.Take(4))
             Console.WriteLine($"  {r.FormKey} base {r.Base.FormKey} box {r.Primitive?.Bounds} type {r.Primitive?.Type} color {r.Primitive?.Color} flags {r.MajorRecordFlagsRaw:X} props {Props(s!)}");
+        foreach (var (r, s) in trig.Where(t => t.r.Base.FormKey == QuestForm.ZoneBase).Take(3))
+            Console.WriteLine($"  box {r.FormKey} bounds {r.Primitive?.Bounds} type {r.Primitive?.Type} unknown {r.Primitive?.Unknown} flags {r.MajorRecordFlagsRaw:X} scale {r.Scale} props [{Props(s!)}]");
+        if (mod.Activators.FirstOrDefault(a => a.FormKey == QuestForm.ZoneBase) is { } zb)
+            Console.WriteLine($"  base {zb.EditorID} flags {zb.MajorRecordFlagsRaw:X} actflags {zb.Flags} bounds {zb.ObjectBounds?.First}..{zb.ObjectBounds?.Second} scripts {string.Join(",", zb.VirtualMachineAdapter?.Scripts.Select(x => x.Name) ?? [])}");
+        // quests whose own scripts hold a message box with buttons (a choice shown from a stage fragment)
+        var msgs = mod.Messages.Where(m => m.MenuButtons.Count >= 2).ToDictionary(m => m.FormKey);
+        foreach (var q in mod.Quests.Where(q => q.VirtualMachineAdapter?.Scripts.Any(s => s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => msgs.ContainsKey(p.Object.FormKey))) == true).Take(6))
+        {
+            var s = q.VirtualMachineAdapter!.Scripts.First(s => s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => msgs.ContainsKey(p.Object.FormKey)));
+            var p = s.Properties.OfType<IScriptObjectPropertyGetter>().First(p => msgs.ContainsKey(p.Object.FormKey));
+            var m = msgs[p.Object.FormKey];
+            Console.WriteLine($"choice: {q.EditorID} script {s.Name} (fragment file {q.VirtualMachineAdapter.FileName}) property {p.Name} = {m.EditorID} buttons {m.MenuButtons.Count}, with conditions {m.MenuButtons.Count(b => b.Conditions.Count > 0)}");
+        }
         var props = trig.SelectMany(t => t.s!.Properties.Select(p => p.Name)).GroupBy(x => x, StringComparer.OrdinalIgnoreCase);
         Console.WriteLine($"  property names: {string.Join(", ", props.Select(g => $"{g.Key} x{g.Count()}"))}");
         var acts = mod.Activators.ToDictionary(a => a.FormKey);

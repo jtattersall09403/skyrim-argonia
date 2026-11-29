@@ -63,9 +63,10 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   Risen 22 now stands beside him.
 - **Post 23, An arrival.** Ask Keeper 23 to begin, then walk east to the next post. As you reach it the journal moves
   on, with no line said. Then go into the hall and tell Hall Keeper 23.
-- **Post 24, A fight to a yield.** Ask Keeper 24 to begin, then say "Fight me, then.". He fights you. Beat him with
-  anything you like: he drops to one knee and yields, alive, and stops fighting. Speak with him again and the station
-  completes. If he dies, or attacks you again after yielding, that is a FAIL.
+- **Post 24, A fight to a yield.** Ask Keeper 24 to begin, then say "Fight me, then.". He fights you. First walk well
+  away until he stops fighting, then come back and say "Again.": he fights you once more. Beat him with anything you
+  like: he drops to one knee and yields, alive, and stops fighting. Speak with him again and the station completes. If
+  he dies, or attacks you again after yielding, that is a FAIL.
 - **Post 25, A spell as a test.** Ask Keeper 25 to begin. Cast an Illusion spell at him, such as Calm or Fear
   (Courage also works), then ask "Did you see it?": he says he saw. Then cast Frostbite at the target beside him.
   Any other Destruction spell must not count. Then take the salt.

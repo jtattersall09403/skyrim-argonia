@@ -155,6 +155,8 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `Show()` waits for the player and returns the pressed button's number in the record's list; the row that shows it
   is followed by one SetStage per button. It is shown from a stage's rows once the line that leads to it has ended,
   never from inside a conversation. `Debug.MessageBox` is not a choice: it does not wait and returns nothing.
+  Measured: MQ101 holds its two-button choice (`MQ101TempChooseSidesMessage`) as a property of the quest's own
+  fragment script; ours is the Message in the generic stage script's `What` row, the same arrangement.
 - **A fight that ends in a yield** (`fight_to_yield` on a stage, `yield` trigger; station 24). A quest of its own for the
   fight (priority 90, as Skyrim.esm's `DGIntimidateQuest`), its one alias the person, Essential only while that quest
   runs: a beaten person drops to bleedout instead of dying, from the player's blows and from anyone else's. The
@@ -166,6 +168,10 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   unarmed rule. A brawl with fists (`DGIntimidateFaction` 04CFA6, `DGIntimidateAliasScript` with the unarmed weapon
   0001F4 on the opponent, `DGIntimidatePlayerScript` on the player, an opponent's voice in `VoicesBrawling`) is built
   the day a quest asks for one. `questcheck`'s `mortal` rule allows an Essential alias only on such a fight quest.
+  Measured: `DGIntimidateQuest`'s opponent and player aliases are Essential, with `DGIntimidateAliasScript`
+  (UnarmedWeapon 0001F4, DGIntimidateFaction 04CFA6) and `DGIntimidatePlayerScript` as alias scripts; the bleedout
+  is read on the alias. Ours ends the fight by StopCombat on the person and StopCombatAlarm on the player, then the fight
+  quest's stop clears the alias.
 - **An ending with no speakers is not a Scene** (MN19's `endingScene`; station 22). The fade to black, the switches
   behind it, each message in turn (a message box waits for the player), the fade back in: `fade` black, the results,
   `show_message` rows, `fade` clear. A switch behind the black may stand beside the player.
@@ -182,12 +188,17 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `prereqStageOPT`. The box is the quest's own ref, anchored at the place, so the place's quest spots give it its spot;
   the form check's `zones-scenes` rule allows exactly such a box. An objective with no marker until the place is found
   is then the record's choice: its target is a ref the stage switches on.
+  Measured in Skyrim.esm (`owedstudy`): the boxes on defaultSetStageTRIG carry bounds 606.8 by 613.2 by 452.0 (the half
+  sizes of a room-sized box), primitive Unknown 0.15, and on the reference only `myQuest`, `stage` and `prereqStageOPT`
+  (no player property: the base's own `defaultsetStageTrigSCRIPT` takes the player only); ours match field for field.
 - **A spell cast before a person as a test** (`spellCastNear`, `cast` trigger; station 25). As MG01 hooks its spell
   test on its target's alias (`MG01StoneScript`, `MG01NiryaScript`, with the spells as properties): `ARG_AliasEffects`
   On 4 on the person's alias, on `OnMagicEffectApply` from the player, passing a spell of the named school or, with
   `effect`, only that one spell or effect. Only a spell that lands on the person passes: Calm, Fear, Courage, a ward
   or a bolt cast at them; a self-cast (Oakflesh, Healing, Clairvoyance) never does. Its rows set a number a line is
   gated on, or the stage.
+  Measured: MG01's spell test sits on quest alias scripts (`MG01StoneScript` on `MG01GateAlias`, `MG01NiryaScript` on
+  `MG01NiryaAlias` and `MG01FaraldaAlias`), the spells as alias script properties, never on the person's base.
 - **A quest found at its site** (station 27). The quest runs from the game's start at a hidden stage 0; a take of its
   thing or the death of its creature there sets its first shown stage. No giver, no story manager.
 - **The player's first theft starts a quest.** An always-running quest's player alias registers for the tracked stat
