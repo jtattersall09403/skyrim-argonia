@@ -277,7 +277,8 @@
   "agent-20261124T203550",
   "agent-20261129T131935",
   "agent-20261129T132921",
-  "agent-20261129T164634"
+  "agent-20261129T164634",
+  "agent-20261129T195601"
  ],
  "sap": {
   "added": [
@@ -328,5 +329,17 @@
   },
   "added": [],
   "missing": []
- }
+ },
+ "agent_answers": [
+  {
+   "save": "agent-20261129T195601",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T195601",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG"
+   ]
+  }
+ ]
 }
