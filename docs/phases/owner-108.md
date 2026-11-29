@@ -49,7 +49,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
-| R1 | The mod research of #108 redone where it was thin: every mod's real permissions read from its page, the Argonian appearance mods searched properly, the magic candidates and rejections re-examined item by item | mod-research | in progress |
+| R1 | The mod research of #108 redone where it was thin: every mod's real permissions read from its page, the Argonian appearance mods searched properly, the magic candidates and rejections re-examined item by item | mod-research | done (permissions: tool-read descriptions on every row, owner reading list for the panels; KotM and BM&V basis corrected and checked; appearances 54 links; magic item by item, CACO out) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 **Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths

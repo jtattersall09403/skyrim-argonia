@@ -250,7 +250,8 @@ def reading_list() -> None:
             if (g, int(m)) not in held and (g, m, doc) not in cands:
                 cands.append((g, m, doc))
     adopt = json.loads(ADOPT_FILE.read_text()) if ADOPT_FILE.exists() else {}
-    now = [c for c in cands if f"{c[0]}/{c[1]}" in adopt]
+    where = {f"{g}/{m}": d for g, m, d in cands}
+    now = [(*k.split("/"), where.get(k, "docs/design/appearances.md")) for k in adopt]
     later = [c for c in cands if f"{c[0]}/{c[1]}" not in adopt]
     L = ["# Mod permissions to glance at (the owner's reading list)", "",
          "**First, a correction.** Our records said we used King of the Murkmire on a permission you held from its "

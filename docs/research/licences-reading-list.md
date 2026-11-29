@@ -28,24 +28,32 @@
 
 | Mod | Named in | Look for |
 |---|---|---|
-| [BeastHHBB - Khajiit and Argonian content - player character and NPC replacer - Adoptable Children - Interesting npcs - Fangs](https://www.nexusmods.com/skyrimspecialedition/mods/38480?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Argonian Crests](https://www.nexusmods.com/skyrimspecialedition/mods/102860?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Better Argonian Horns](https://www.nexusmods.com/skyrimspecialedition/mods/80568?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Kabu's Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/65428?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Argonian Face Horns](https://www.nexusmods.com/skyrimspecialedition/mods/115265?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Argonian Creation Extended](https://www.nexusmods.com/skyrimspecialedition/mods/114579?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Hana's Basic Beards - Argonian - SE](https://www.nexusmods.com/skyrimspecialedition/mods/71274?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Aquatic Elegance - Argonian Koi Whisker Addons](https://www.nexusmods.com/skyrimspecialedition/mods/97363?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/2504?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Horns Are Forever (Persistent Argonian Horns)](https://www.nexusmods.com/skyrimspecialedition/mods/1139?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Flawn's Vanilla Argonians Redux - 4k CBBE UNP SOS HIMBO - FVAR](https://www.nexusmods.com/skyrimspecialedition/mods/43389?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Flawn's Argonian Overlays](https://www.nexusmods.com/skyrimspecialedition/mods/33883?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [Kala's Eyes- Beast Race Edition Khajiit Argonian](https://www.nexusmods.com/skyrimspecialedition/mods/42298?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
-| [An Argonian Eye Fix](https://www.nexusmods.com/skyrimspecialedition/mods/127795?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [SC - Sarpa Race](https://www.nexusmods.com/skyrimspecialedition/mods/101723?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Argonian Crests](https://www.nexusmods.com/skyrimspecialedition/mods/102860?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Apocalypse - Magic of Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/1090?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Horns Are Forever (Persistent Argonian Horns)](https://www.nexusmods.com/skyrimspecialedition/mods/1139?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Argonian Creation Extended](https://www.nexusmods.com/skyrimspecialedition/mods/114579?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Argonian Face Horns](https://www.nexusmods.com/skyrimspecialedition/mods/115265?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [DPF - Dynamic Persistent Forms](https://www.nexusmods.com/skyrimspecialedition/mods/116001?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [An Argonian Eye Fix](https://www.nexusmods.com/skyrimspecialedition/mods/127795?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Nedic Legends - Kothringi Race](https://www.nexusmods.com/skyrimspecialedition/mods/127831?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [Nedic Legends - Kothringi Race - High Poly Head Patch](https://www.nexusmods.com/skyrimspecialedition/mods/154699?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Fourth Era Spell-Crafting](https://www.nexusmods.com/skyrimspecialedition/mods/157287?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Harvest Overhaul Redone](https://www.nexusmods.com/skyrimspecialedition/mods/2398?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/2504?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Flawn's Argonian Overlays](https://www.nexusmods.com/skyrimspecialedition/mods/33883?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Elemental Destruction Magic Redux](https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [BeastHHBB - Khajiit and Argonian content - player character and NPC replacer - Adoptable Children - Interesting npcs - Fangs](https://www.nexusmods.com/skyrimspecialedition/mods/38480?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Triumvirate - Mage Archetypes](https://www.nexusmods.com/skyrimspecialedition/mods/39170?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 | [The Lilmothiit](https://www.nexusmods.com/skyrimspecialedition/mods/40049?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Kala's Eyes- Beast Race Edition Khajiit Argonian](https://www.nexusmods.com/skyrimspecialedition/mods/42298?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Flawn's Vanilla Argonians Redux - 4k CBBE UNP SOS HIMBO - FVAR](https://www.nexusmods.com/skyrimspecialedition/mods/43389?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Odin - Skyrim Magic Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Apothecary - An Alchemy Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/52130?tab=description) | docs/research/magic/PROPOSAL.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Kabu's Argonian Fins](https://www.nexusmods.com/skyrimspecialedition/mods/65428?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Hana's Basic Beards - Argonian - SE](https://www.nexusmods.com/skyrimspecialedition/mods/71274?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Better Argonian Horns](https://www.nexusmods.com/skyrimspecialedition/mods/80568?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
+| [Aquatic Elegance - Argonian Koi Whisker Addons](https://www.nexusmods.com/skyrimspecialedition/mods/97363?tab=description) | docs/design/appearances.md | the panel's 'Asset use' and 'Use in other mods / as a dependency' lines; any pinned post on AI |
 
 ---
 
@@ -55,18 +63,14 @@ Below this line nothing needs reading now.
 
 | Page | Named in |
 |---|---|
-| https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/1090?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/39170?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/19924?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/157287?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/19697?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/198525?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/117332?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/29522?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrim/mods/37665?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/77826?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/27839?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/101898?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/84304?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/62807?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/146585?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/23488?tab=description | docs/research/magic/PROPOSAL.md |
@@ -75,18 +79,39 @@ Below this line nothing needs reading now.
 | https://www.nexusmods.com/skyrimspecialedition/mods/13299?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/20983?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/172?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/78034?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/101898?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/84304?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/86292?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/6285?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/3736?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/11467?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/138974?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/14285?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/22494?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/43666?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/8881?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/12028?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/59643?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/1155?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/30567?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/702?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/29873?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/16477?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/30369?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/26527?tab=description | docs/research/magic/PROPOSAL.md |
-| https://www.nexusmods.com/skyrimspecialedition/mods/198525?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/25497?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/96352?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/28018?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/89643?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/15880?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/16098?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/29605?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/39388?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/18806?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/1460?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/80882?tab=description | docs/research/magic/PROPOSAL.md |
+| https://www.nexusmods.com/skyrimspecialedition/mods/27789?tab=description | docs/research/magic/PROPOSAL.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/168030?tab=description | docs/design/appearances.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/98103?tab=description | docs/design/appearances.md |
 | https://www.nexusmods.com/skyrimspecialedition/mods/39112?tab=description | docs/design/appearances.md |
