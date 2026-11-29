@@ -834,7 +834,8 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
             problem(f"clear.jsonl: {r.get('id')}: no world ref of {r['base']} within {CLEAR_TOL:.0f} units of {x:.0f},{y:.0f}")
             continue
         taken[best["fk"]] = r
-        out.append({"fk": best["fk"], "base": best["base"], "pos": best["pos"], "cell": list(cell_of(*best["pos"][:2]))})
+        out.append({"fk": best["fk"], "base": best["base"], "pos": best["pos"], "cell": list(cell_of(*best["pos"][:2])),
+                    **({"actor": True} if best.get("actor") else {})})   # a world creature: no mesh, nothing to walk round
     return out
 
 
@@ -2267,7 +2268,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
             carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
             ext, nav_info = exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid,
-                                              [r["pos"] for r in clear], carry, walk_ext)
+                                              [r["pos"] for r in clear if not r.get("actor")], carry, walk_ext)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
             navs += ext
