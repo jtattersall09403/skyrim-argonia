@@ -162,8 +162,9 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
-        if vw:
-            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
+        if vw:   # a move's after is framed on the thing where it now is, the same camera carried with it
+            cam = moved_cam(before["cam"], mv) if verb == "move" else before["cam"]
+            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=cam, space=space)
             p = _out(place, f"{verb}-before-after")
             res["png"] = _save(draw.pair(before["img"], after["img"], "before", f"after {verb}"), p)
         return res
@@ -209,6 +210,19 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
 
 
 # ---------- views ----------
+def moved_cam(cam: dict | None, d) -> dict | None:
+    """A camera carried by a move's shift: its eye, target and line moved with the thing it looks at."""
+    if not cam:
+        return cam
+    out = copy.deepcopy(cam)
+    for k in ("pos", "target"):
+        if k in out:
+            out[k] = [round(float(v) + float(dv), 2) for v, dv in zip(out[k], d)] + list(out[k][3:])
+    if out.get("line"):
+        out["line"] = [[float(v) + float(dv) for v, dv in zip(pt, d)] + list(pt[3:]) for pt in out["line"]]
+    return out
+
+
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
     d.open(place)

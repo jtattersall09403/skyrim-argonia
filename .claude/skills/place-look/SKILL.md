@@ -62,7 +62,10 @@ code changes.
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
    stop short, a ramp to an added door; when a mound would need more, bring the unit down instead). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
    is never moved without its deck unless `--piece` is given; `move` and
-   `sink` answer with each deck's height over the ground before and after, which is the number to judge. A copy
+   `sink` answer with each deck's height over the ground before and after, which is the number to judge; a move's
+   after tile is the same camera carried with the thing, so it shows the thing at its new spot. After every move,
+   look at the thing where it now is (`at <thing>` from two sides) and `probe` its height over the real ground
+   there: a move keeps the height it had. A copy
    is seated where it stands and carries the reason you give it. `steps` lays one flight of the place's own kit
    from the deck edge facing the point down to the ground. Seat by sinking; never stretch.
 4. `probe <thing>` to prove it held, and `survey <place> --changed` after every structure placed or changed

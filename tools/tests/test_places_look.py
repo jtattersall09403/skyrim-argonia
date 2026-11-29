@@ -927,3 +927,14 @@ def test_a_town_s_section_is_its_middle_at_a_readable_scale_and_its_subject_what
     # a section that draws what it cuts is good though a tree fills more of it; one that draws nothing fails
     assert survey.section_verdict({"capture": "failed", "subject_seen": 0.36, "why": "a tree fills more"})["capture"] == "good"
     assert survey.section_verdict({"capture": "failed", "subject_seen": 0.0, "why": "not drawn"})["capture"] == "failed"
+
+
+def test_a_moves_after_view_is_framed_on_the_thing_where_it_now_is():
+    """The before and after of a move: the same camera, carried with the thing, so the after shows it at its new
+    spot, not the empty ground it left."""
+    from tools.places.look.verbs import moved_cam
+    cam = {"pos": [0.0, -300.0, 170.0], "target": [0.0, 0.0, 20.0], "up": [0, 0, 1], "line": [[0.0, 0.0], [10.0, 0.0]]}
+    got = moved_cam(cam, [-80.0, -85.0, 30.0])
+    assert got["pos"] == [-80.0, -385.0, 200.0] and got["target"] == [-80.0, -85.0, 50.0] and got["up"] == [0, 0, 1]
+    assert got["line"] == [[-80.0, -85.0], [-70.0, -85.0]] and cam["pos"] == [0.0, -300.0, 170.0]
+    assert moved_cam(None, [1, 2, 3]) is None
