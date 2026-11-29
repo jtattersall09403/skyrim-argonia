@@ -1,4 +1,4 @@
-# Argonia's SKSE tree: one small plugin, ArgoniaDodgeBuffer (owner ruling #51: our own SKSE code is allowed).
+# Argonia's SKSE tree: two small plugins, ArgoniaDodgeBuffer and ArgoniaRecorder (the proving ground's, walk only) (owner ruling #51: our own SKSE code is allowed).
 #   Linux (build VM):    the pure logic (core/) and its tests, plain C++, run by skse/check.sh
 #   Windows (game box):  the same, plus the plugin against CommonLibSSE-NG with MSVC (preset windows-dev)
 # Address Library ids only; never decompiled code or retail offsets (decision 0003).
@@ -20,8 +20,10 @@ endif()
 
 enable_testing()
 add_subdirectory(ArgoniaDodgeBuffer/core)
+add_subdirectory(ArgoniaRecorder/core)
 
 if(ARGONIA_PLUGINS)
   include(cmake/CommonLib.cmake)
   add_subdirectory(ArgoniaDodgeBuffer)
+  add_subdirectory(ArgoniaRecorder)
 endif()

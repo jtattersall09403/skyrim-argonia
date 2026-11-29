@@ -159,7 +159,7 @@ static class Read
                 ["deltas"] = l?.VertexHeightMap is { } h ? Convert.ToBase64String(Enumerable.Range(0, 33 * 33).Select(i => unchecked((byte)h.HeightMap[i % 33, i / 33])).ToArray()) : null,
                 ["layers"] = layers,
                 ["navm"] = c.NavigationMeshes.Select(n => C.Key(n.FormKey)).ToList(),
-                ["refs"] = c.Temporary.Concat(c.Persistent).Select(r => C.Ref(r, null)).ToList(),
+                ["refs"] = c.Temporary.Concat(c.Persistent).Select(r => { var d = C.Ref(r, null); if (r is IPlacedNpcGetter) d["actor"] = true; return d; }).ToList(),
             });
         }
         var ltex = m.LandscapeTextures.Select(t => new Dictionary<string, object?> { ["fk"] = C.Key(t.FormKey), ["edid"] = t.EditorID }).ToList();

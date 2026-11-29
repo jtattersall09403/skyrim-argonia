@@ -357,7 +357,9 @@ static class Write
                 nNavm++;
             }
             // people
-            if (plan.TryGetProperty("people", out var people) && people.ValueKind == JsonValueKind.Object)
+            // a place with no people of its own (a proving ground, whose only people are quest refs) plans none
+            if (plan.TryGetProperty("people", out var people) && people.ValueKind == JsonValueKind.Object
+                && people.TryGetProperty("crime_faction", out _))
                 People.Build(ctx, pid, people, refByKey, interiors);
             if (plan.TryGetProperty("boats", out var boats) && boats.ValueKind == JsonValueKind.Array)
                 Boat.Build(ctx, boats);

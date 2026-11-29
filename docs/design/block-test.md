@@ -1,37 +1,156 @@
-# The block test: the agents' diagnostic for the generic quest scripts
+# The block test: the proving ground, its stations and the proven set
 
-Two small quests that between them use every kind of step a quest form can hold, once each:
-`tools/questform/blocktest/blocktest.json` ("Block Test", `ARG_BlockTest`) and `blocktest-two.json` ("Block Test,
-the Second", `ARG_BlockTestTwo`). They prove the builder, the reader and the generic scripts (`ARG_QuestStages`,
-`ARG_Effects`, `ARG_LineEffects`, `ARG_AliasEffects`) on one quest the agents control, including the operations no
-real quest uses yet. They are never in the shipped plugin: the first starts at the first moment of every new game,
-so a plugin holding it puts a test quest in every player's journal. The owner's walk is real quests only.
+Every quest is built from the same blocks by the same builder. This page explains how each block is proved in the
+engine and how that proof stays tied to the quests built from the block. Only a run in the engine shows how a
+block behaves. The compile, the read-back and `questcheck` show only that a block is built as designed.
 
-## Building it in
+## Why the earlier test did not protect later quests
 
-- **Off game, every time:** `bash tools/ArgoniaPlugin/plugin.sh questform-test` seeds the two forms and the example
-  opening into a scratch plugin, reads it back, compares it with the forms and runs questcheck on it. The gate
-  (`make check`) checks both forms alone and as a set.
-- **In game, to diagnose a fault:** `bash tools/ArgoniaPlugin/plugin.sh seed --blocktest` (or
-  `QUESTFORM_BLOCKTEST=1` for the seed tool) builds the eleven quests and the block test into `plugin/Argonia`. That
-  tree is never committed or deployed to the owner's game: seed again without the flag before anything ships.
+The owner walked the first block test on 7 and 8 November 2026 and it passed. That test was a quest with scripts of
+its own. The quests that then failed at walk 6 (12 November) were not built from its blocks: each had code and
+staged set pieces of its own, so a pass of one quest's code said nothing about another's. The generic builder and a
+two-form block test followed on 13 November. Every seed built that test and read it back, but the owner never
+walked it, so the eleven built quests rested on no proof from the engine. The test also had three weaknesses:
 
-## What each step proves
+- it proved one example of each block in one arrangement;
+- the pass lived in memory, not in a record;
+- a save made before a script changed kept the old script.
 
-Start a new game and walk east along the shore from the barge's pier, about 350 m, to Lilmoth's fishing dock. Steps 1
-to 9 in one game, in order; 10, 11 and 12 each in a game of their own.
+So three things are now true together:
 
-| Step | Do | Proves |
+- every quest is built only from the builder's shapes;
+- each shape carries recorded proof from a walk on a new game;
+- a quest that uses a shape without that proof is refused.
+
+## Shapes
+
+A block's **shape** is its type, the kinds of its parameters and its context, never their values. Its context
+covers:
+
+- who or what it acts on: a person, a creature, a thing, a container, a door, a book, an activator or a marker;
+- whether that is inside a room or outside;
+- how the quest is started.
+
+`trigger.take:thing@inside` is taking a named thing from a room. Two quests that take different things in rooms
+share that shape. Taking a thing outside is a different shape, because the builder lays the alias and its marker in
+another kind of cell. An **adjacency** is two shapes that meet in a real quest. `a > b` means the shape that moves a
+quest into a stage, then the shape that moves it out. `a + b` means a stage's result opens the trigger that leaves
+that stage, for example an unlock and then the use of that door.
+
+`tools/questform/provingground/tally.py` counts every shape and adjacency that is used or planned. It writes
+`tally.json`, and `--check` is part of the gate. It reads two sources:
+
+- the nineteen main-quest records, mapped to the form's blocks as `compile.py` maps them;
+- `planned.json`, written by `planned_rows.py`: the faction outlines, the seventeen communion deeds of the magic
+  proposal, the opening's spell taught from the load order, and the Hist's living and dead states. Each row cites
+  where it is planned.
+
+Today the tally holds 99 shapes and 51 adjacencies. A record term that the form refuses is not a shape. The record
+is rewritten instead (quest-write).
+
+## The proving ground
+
+The proving ground is the place `proving-ground` in the Valley of Storms. It is a clearing with one reed hall (Keeba Hollow's
+Teiba's Hut, carried by the place skills) on flat dry ground about 585 m from Stormhold and 369 m from the nearest place
+(game cell 1, -115, outside the margin band where the world builds no navmesh, which `stations check` holds; a research record of ours: `newworld/sources/research/places/added.json`). You reach it by the Argonia Travel power's root button **Proving ground**. A path runs past
+posts 1 to 10 outside, posts 11 to 13 stand inside the hall, and the young Hist with its dead twin stands at post 9.
+Each station's keeper stands at the station's post.
+
+## Stations
+
+A **station** is one tiny quest in the one quest form. It is built by the one generic builder like any quest, so no
+station has code of its own. It starts at its keeper's "Begin" line, takes a minute or two and ends completed. A
+station proves its own shapes and every shape of its joints. A shape that a joint covers needs no station of its
+own, and two shapes with the same builder output and scripts are one station. Inside and outside stay separate
+because the builder lays the refs, aliases and markers in an interior cell for one and in the worldspace for the
+other. The table of stations is `tools/questform/provingground/stations.py`. `stations write` turns it into the
+quest forms (`forms/`) and the recorder's station files (`expect/`), and `stations check` holds the table to the
+tally. Every shape and adjacency in the tally is covered, and every station covers only what the tally holds.
+
+| Post | Station | Proves |
 |---|---|---|
-| 1 | Wait on the dock | a person who speaks first (the force-greet), a speaks-first line's results as it begins (give gold, give an item, a message box), a start by the game at a shown stage |
-| 2 | Look at the compass, the map, the keeper and the barrel | objective markers on a person and on a thing in a container |
-| 3 | Take the token from the barrel | a take trigger (the game's own script) and its message |
-| 4 | Ask the keeper the three questions | lines gated on having spoken before, the player's race and the player's sex |
-| 5 | Hand in the token; ask to be made a senior hand; ask about the crab | take an item, set and add to a number, join a faction; a line gated on faction, rank, number, skill and stage, setting a rank and changing regard; switch a creature on, unlock a door |
-| 6 | Kill the mudcrab in the ship; ask the keeper about the crab | a death trigger; lines gated on a person alive and dead |
-| 7 | Leave the ship by its door | a use trigger; one quest starting another (StartQuest) |
-| 8 | Talk to the walker, then the keeper, then the walker | a quest moved by another quest's stage; a line gated on the speaker, regard, rank and gold, taking gold; lock a door, switch off, a message; a quest completed |
-| 9 | Speak to the keeper once more | a line open only after the quest has ended |
-| 10 | Make the walker fight; kill her | the speaker turning hostile; a minor quest failed by a death with no message |
-| 11 | Save on the dock, kill the keeper, load | the death watch's faction message, the failed ending, the message shown once |
-| 12 | Kill the net-mender on the dock before handing in the token; in another game, kill her after handing it in | a person who must live until a stage: before it, the faction message and the failed ending (91); after it, no message and the quest goes on |
+| 1 | Talk and what it gives | a line outside and every result a stage runs (items, gold, numbers, faction, skill, regard, map, enemies, bounty); every gate |
+| 2 | Speaks first, and answers | the force-greet after a line in the hall; a question's answers |
+| 3 | Take a thing outside and hand it in | the take alias in the open; a line gated on holding the thing |
+| 4 | Open a chest outside, take from it, tell the hall | a use and a take on a container outside, then a line inside |
+| 11 | The hall | a chest, a thing and a book inside; ownership given; a room of your own; a recipe opened |
+| 5 | Unlock the hall door and go in | an unlock that opens the door the next trigger waits on; in and out by the door |
+| 12 | A creature let loose in the hall | a creature switched on across the door, killed, its body searched |
+| 6 | A bandit who speaks first and draws | a spell taught from the load order; people switched on outside from the hall; a speaker turned hostile; deaths outside |
+| 13 | A lever, and a person in the hall | an activator inside; a person switched on inside and killed |
+| 7 | Things outside: a note, a shrine and a switch | a book read outside; things switched on, then used; an activator outside |
+| 8 | One quest moving another | a stage starting a quest; another quest's stage as a trigger and as a start; a quest completed |
+| 9 | The Hist's two states | one enable parent switched off shows the dead twin |
+| 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
+
+That is 13 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
+owner can stop anywhere: whatever he has walked is recorded as proven. A station is walked again alone on a new
+game of its own, because none depends on another.
+
+Fourteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
+spell cast as a test, a potion handed in, a choice on a message box with a hearing after it, a fade after which a
+person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, a
+quest found at its site, a first theft and a visitor who wakes you, an ally called by a power, a defence with an
+hour to prepare, and a place that changes. The main quest needs four of them: the name, the choice, the fade and
+the ending vision. The communion deeds and the faction lines need the rest. Each has its station written in the
+table now, under `OWED`, with what the station will check. Its station is built the day its block is, and no quest
+can use the block before the owner has walked that station.
+
+## Evidence: the recorder
+
+`skse/ArgoniaRecorder` is our own SKSE plugin, written fresh after DevBench's idea of a state bridge with none of
+its code. It is loaded only for a walk. It reads the station files, and on a new game it walks each running
+station's steps:
+
+- Four times a second, on the main thread, it reads the state that each step names: a stage, a stage done, an
+  objective shown or completed, an alias filled, item counts, an actor's package, a spell known, a reference
+  enabled, the quest's state.
+- A step begins when its `when` holds, at the player's own pace. Then every `expect` must hold within the step's
+  settle time, which is 5 seconds unless the file says otherwise. The recorder waits for each condition to hold and
+  never guesses a time.
+- The owner sees the step and then PASS or FAIL as a notification and a message box. A FAIL names the first
+  mismatch in plain words.
+- Every check's wanted and actual state is written to `Saves/ArgoniaProof-<station>-<utc>.log`. The play machine's
+  five-minute saves push (`infra/gpu-box/saves-sync.ps1`) carries that log to the pool in S3. An agent reads the
+  walk from there, and nobody has to relay it.
+- After a save is loaded the plugin records nothing, because a loaded save can hold old script instances.
+
+The logic (`core/expect.h`, `core/recorder.h`) is plain C++ and is tested on Linux by `skse/check.sh`. The game side
+(`src/main.cpp`) is built on Windows at the deploy.
+
+## The proven set
+
+`tools/questform/provingground/proven.json` lists every proven shape, with the hash of what builds it (the generic
+builder `QuestForm.cs` and the generic scripts of its family) and the walk log that proved it.
+
+- `python3 -m tools.questform proven --record <ArgoniaProof-*.log>` records each passed station's shapes.
+- `python3 -m tools.questform proven <forms>` checks each quest's shapes against the set and names the station to
+  walk for each shape that is missing. `plugin.sh questcheck`, the seed and `plugin.sh pg-test` all run it.
+- A change to the builder or to a generic script changes the hash. The shapes built from it then drop out of the set
+  by themselves, until their station is walked again.
+- Until the owner's first walk the set is empty and `"strict": false`, so the check reports and never refuses. The
+  `--record` of the first log that holds a PASS sets `strict` to true in the same write. From that commit on, a quest
+  with an unproven shape is refused.
+
+## The loop with the owner
+
+1. The owner walks the proving ground on a new game, or only the stations a change touched. Each station shows PASS
+   or FAIL on screen, and its log reaches the pool.
+2. An agent reads the logs from the pool and records the passes (`proven --record`).
+3. For each FAIL the agent changes the block at its source (the builder, a generic script or the form's rules)
+   and rebuilds only the plugins: `plugin.sh pg-test` for the stations, and the quest plugin if quests use the
+   block. There is no world rebuild. The agent then posts the one station to walk again.
+4. The owner walks that one station again on a new game, until it passes.
+
+## Building it
+
+- **Off game:** `bash tools/ArgoniaPlugin/plugin.sh pg-test`. The forms-only seed (`seed-forms`) builds the stations
+  over the new world's load order (`tools/questform/provingground/loadorder.py`) into
+  `out/ArgoniaProvingGround.esp`. Then pg-test reads them back, compares them with their forms to zero, runs the
+  form check and questcheck, and holds the stations' shapes to the proven set. The gate (`make check`) checks every
+  station form and the set, holds the stations to the tally and runs the recorder's tests.
+- **For a walk:** deploy `ArgoniaProvingGround.esp` beside the world's plugins, with `ArgoniaRecorder.dll` and the
+  station files in `Data/SKSE/Plugins/ArgoniaRecorder/` (`tools/questform/provingground/expect/*.txt`). The
+  stations never ship in a player's game.
+- Things in the hall have no cell until the place's draft lays the hall (its `formids.json` keys `space:hall`,
+  `door:hall` and `door:hall-in`). Until then, the gate accepts only the form check's `not-placed` on them.

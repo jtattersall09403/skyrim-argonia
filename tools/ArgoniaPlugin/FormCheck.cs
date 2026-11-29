@@ -136,8 +136,10 @@ static partial class QuestCheck
         held.Where(h => h.essential || h.prot).Select(h => $"FAIL {h.who} mortal: {(h.essential ? "Essential" : "")}{(h.essential && h.prot ? " and " : "")}{(h.prot ? "Protected" : "")}");
 
     // ---- the loader
-    static bool IsFormBuilt(IQuestGetter q) =>
-        q.FormKey.ModKey.FileName.String.Equals("Argonia.esp", StringComparison.OrdinalIgnoreCase)
+    /// A quest of the plugin being checked (`ours`, whatever its file is called: Argonia.esp, ArgoniaProvingGround.esp)
+    /// that the generic builder made from a form.
+    static bool IsFormBuilt(IQuestGetter q, ModKey ours) =>
+        q.FormKey.ModKey == ours
         && (q.EditorID == QuestForm.WatchId || q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript
             || q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == QuestForm.StagesScript) == true);
 
@@ -148,7 +150,7 @@ static partial class QuestCheck
         var packs = Survey.Winners<IPackageGetter>(mods);
         var npcs = Survey.Winners<INpcGetter>(mods);
         var fails = new List<string>(); quests = 0; var fqs = new List<FQ>();
-        foreach (var q in mine.Quests.Where(IsFormBuilt))
+        foreach (var q in mine.Quests.Where(q => IsFormBuilt(q, mine.ModKey)))
         {
             quests++;
             var fq = new FQ { Key = q.FormKey.ToString(), Edid = q.EditorID ?? q.FormKey.ToString(), Watch = q.EditorID == QuestForm.WatchId, RunOnce = q.Flags.HasFlag(Quest.Flag.RunOnce) };

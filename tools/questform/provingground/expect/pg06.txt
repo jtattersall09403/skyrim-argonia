@@ -1,0 +1,13 @@
+station pg06 ARG_PG_PG06 Station 5: Unlock the hall door and go in
+step 1 ask Keeper 5 to begin
+when stage ARG_PG_PG06 >= 10
+expect objective ARG_PG_PG06 10 shown
+step 2 go in by the hall door
+when stage ARG_PG_PG06 >= 20
+expect objective ARG_PG_PG06 20 shown
+step 3 take the salt pile
+when stage ARG_PG_PG06 >= 30
+expect items player 034CDF:Skyrim.esm >= 1
+step 4 leave by the door
+when stage ARG_PG_PG06 >= 40
+expect quest ARG_PG_PG06 completed

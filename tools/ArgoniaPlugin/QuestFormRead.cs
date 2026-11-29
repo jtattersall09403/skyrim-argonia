@@ -54,7 +54,18 @@ static class QuestFormRead
     {
         public readonly ISkyrimModGetter Mod; public readonly List<ISkyrimModGetter> All; public readonly List<IQuestGetter> Formed;
         public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed;
-        public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Orig;     // the load order's winners without our plugin
+        readonly List<ISkyrimModGetter> loaded;
+        /// The load order's winner of a reference without our plugin: the same as Placed's unless we override it, then
+        /// looked up in the load order alone (only for the few refs a form uses: a whole second table of a world's
+        /// millions of refs costs more memory than the build machine has beside other lanes).
+        public IPlacedGetter? OrigOf(FormKey k)
+        {
+            if (k.ModKey == Mod.ModKey) return null;   // a reference of ours has no winner without us
+            if (Placed.TryGetValue(k, out var p) && p.from != Mod.ModKey) return p.rec;
+            for (var i = loaded.Count - 1; i >= 0; i--)
+                if (loaded[i].EnumerateMajorRecords<IPlacedGetter>().FirstOrDefault(r => r.FormKey == k) is { } r) return r;
+            return null;
+        }
         public readonly Dictionary<FormKey, (FormKey cell, FormKey world, bool interior)> Where = [];
         public readonly Dictionary<(FormKey, int, int), FormKey> Grid = [];
         public readonly Dictionary<FormKey, (List<Rw> rows, Dictionary<int, (int from, int to)> stages, string qid)> Rows = [];
@@ -65,7 +76,7 @@ static class QuestFormRead
         {
             Mod = mod; All = all; Formed = formed;
             Placed = Survey.Winners<IPlacedGetter>(all);
-            Orig = Survey.Winners<IPlacedGetter>(loaded);
+            this.loaded = loaded;
             foreach (var m in all)
             {
                 foreach (var w in m.Worldspaces)
@@ -217,7 +228,7 @@ static class QuestFormRead
             // a lock, an owner and a new container's contents: what our record says that the load order's winner does not
             if (rec is IPlacedObjectGetter plo)
             {
-                var orig = c.Orig.TryGetValue(k, out var ow0) ? ow0.rec as IPlacedObjectGetter : null;
+                var orig = c.OrigOf(k) as IPlacedObjectGetter;
                 if (plo.Lock is { } lk && !(orig?.Lock is { } ol && ol.Level == lk.Level && ol.Key.FormKey == lk.Key.FormKey)
                     && !(autolocked.Contains(a.Name!) && RequiresKey(lk.Level) && lk.Key.IsNull))
                 {

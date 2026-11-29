@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
+ "quest": {
+  "id": "quest.pg.pg06",
+  "editor_id": "ARG_PG_PG06",
+  "name": "Proving Ground 05: Unlock the hall door and go in",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "unlock_door",
+     "ref": "door.pg06.hall-door"
+    }
+   ],
+   "journal": "Keeper 5 unlocked the hall door for me."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30,
+     "if_held": "034CDF:Skyrim.esm"
+    }
+   ],
+   "journal": "I went into the hall."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I took the salt pile in the hall. I should go back out."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I came back out of the hall."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Go into the hall.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "door.pg06.hall-door"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Take the salt pile by the door.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "thing.pg06.salt"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Leave the hall by its door.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "door.pg06.hall-door-in"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg06.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6800.0,
+    "y": -469840.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 5"
+  },
+  {
+   "id": "door.pg06.hall-door",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040024:ArgoniaNWPlaces.esp"
+   },
+   "lock": {
+    "level": "key"
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6999.78,
+    "y": -469320.53,
+    "z": 244.95,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "door.pg06.hall-door-in",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040029:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7408.0,
+    "y": -3620.0,
+    "z": 5871.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "thing.pg06.salt",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034CDF:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7665.0,
+    "y": -4065.0,
+    "z": 5948.0,
+    "rz": 0.0
+   },
+   "name": "Salt Pile"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg06.begin",
+   "speaker": "person.pg06.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 5.",
+   "text": "Station 5: Unlock the hall door and go in.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.door.pg06.hall-door.10-20",
+   "kind": "use",
+   "ref": "door.pg06.hall-door",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "take.thing.pg06.salt.20-30",
+   "kind": "take",
+   "ref": "thing.pg06.salt",
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "use.door.pg06.hall-door-in.30-40",
+   "kind": "use",
+   "ref": "door.pg06.hall-door-in",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

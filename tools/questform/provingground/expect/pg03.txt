@@ -1,0 +1,12 @@
+station pg03 ARG_PG_PG03 Station 3: Take a thing outside and hand it in
+step 1 ask Keeper 3 to begin
+when stage ARG_PG_PG03 >= 10
+expect alias ARG_PG_PG03 thing.pg03.bowl filled
+step 2 take the salt pile
+when stage ARG_PG_PG03 >= 20
+expect objective ARG_PG_PG03 10 completed
+expect items player 034CDF:Skyrim.esm >= 1
+step 3 give Keeper 3 the salt pile
+when stage ARG_PG_PG03 >= 30
+expect items player 034CDF:Skyrim.esm = 0
+expect quest ARG_PG_PG03 completed
