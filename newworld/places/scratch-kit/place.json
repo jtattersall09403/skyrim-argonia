@@ -369,19 +369,19 @@
     "why": "scratch proof, kit piece: the stair down from the crossing into the sunken burial room"
    },
    {
-    "base": "King of the Murkmire.esp:01A89E",
+    "base": "King of the Murkmire.esp:0942CA",
     "kind": "static",
     "space": "ScratchKitNew",
     "pos": [
      1312,
-     3952,
+     4080,
      -224
     ],
-    "rot_z": 4.71239,
+    "rot_z": 1.5708,
     "tier": "AGENT_INVENTED",
     "key": "n6",
     "scale": 1.0,
-    "why": "scratch proof, kit piece: the burial room's catacomb wall, its niches at the foot of the stair"
+    "why": "scratch proof, kit piece: the burial room's vaulted hall at the foot of the stair"
    },
    {
     "base": "King of the Murkmire.esp:50E7A4",
@@ -462,6 +462,21 @@
     "key": "n10",
     "scale": 1.0,
     "why": "scratch proof, kit piece: the shrine's dead end, closing it at the east"
+   },
+   {
+    "base": "King of the Murkmire.esp:01A8A2",
+    "kind": "static",
+    "space": "ScratchKitNew",
+    "pos": [
+     1312,
+     4528,
+     -224
+    ],
+    "rot_z": 0.0,
+    "tier": "AGENT_INVENTED",
+    "key": "n11",
+    "scale": 1.0,
+    "why": "scratch proof, kit piece: the burial room's dead end, closing it at the north"
    }
   ],
   "room_names": {
