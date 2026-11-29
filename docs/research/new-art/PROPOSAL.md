@@ -17,6 +17,25 @@ that sets our models beside the game's own. A reader agent: a cheap reviewing ag
 The record names in the tables (such as mn19, the main quest's 19th record, or plum, the Three Waters Tribe's culture)
 are our own file names, given so each need can be traced.
 
+## What changed on 29 November (second pass)
+
+A recheck of the Nexus searches found that "nowhere to source it" was too absolute for three small pieces. Plain
+hanging sign boards (Jokerine's Misc Resources), an Imperial lamp post (Lamp Posts of Cyrodil) and a second banner
+pack (Incaendo's Banner Resource 2) can be sourced; section 4 has each with its link and what its description says of
+permissions. This changes no score and no total: the signs were already planned as our trade marks painted onto
+existing boards, which these boards now supply without conversion; the lamp post is a swap, and the banner emblems
+are still ours to paint. Bells and Argonian-style signs still have no source anywhere. The programme stays nine steps,
+about $32 of Fal fees and about 15 looks from you, and the chart is unchanged.
+
+**Beds, corrected the same day.** This proposal said beds were solved by a swap to King of the Murkmire's rustic
+beds. The place agents' swap pass found that every framed bed we hold carries a fur cover, which is what you asked to
+be rid of, so they fell back on the cloth sleeping mat everywhere, and a rich house and a fishing camp slept alike.
+Read inside the models, the fur is a separate part on every one of them (King of the Murkmire's single, double and
+rustic beds, Baan Malur's common bed: three parts named "BedPelt01" over a straw mattress; the Xanmeer bed: one pelt
+part), so a bed without fur needs no new art. Our copy of each bed's record gives those parts a cloth texture we already
+hold, the way Skyrim's own records repaint a part (an "alternate texture"), and the mesh is never edited. Section 4
+grades the beds rich, middle and poor. This adds no Fal cost and no step, and one look from you inside the swap step.
+
 ## 1. The answer in short
 
 1. **We need much less new art than we thought.** A full read of every place record, every main-quest record, every story
@@ -114,7 +133,7 @@ its place (looked at side by side in the explorer's line-up, "held swaps"):
 | Lanterns | Skyrim's iron candle lantern 405 times, Solitude's lamp post 34 (Nordic) | ArgonianLakeHouse's four rope-hung cage lanterns; King of the Murkmire's round woven lantern; Baan Malur's paper lanterns |
 | Lamp posts | Solitude's lamp post | Baan Malur's and Solstheim's wooden light post and lantern hook, carrying the Argonian cage lantern |
 | Bedrolls | Skyrim's fur bedroll 27 times in 5 of 6 places | the cloth Ashlander sleeping mat (Camp New Zainab); Baan Malur's hay bedroll |
-| Beds | Skyrim's common bed 108 times in Helstrom | King of the Murkmire's rustic, single and double beds |
+| Beds | Skyrim's common bed 108 times in Helstrom | Without fur, by record: rich, Solstheim Dunmer Additions' bed (cloth mattress and blanket, no fur) and the Xanmeer bed with its pelt part repainted; middle, King of the Murkmire's rustic, single and double beds with their three pelt parts repainted in held cloth (the Dunmer bedding of Solstheim Dunmer Additions, plain, red or purple, or Skyrim's rugs); poor, the cloth sleeping mat and the hammock |
 | Baskets and gourds | Skyrim's | Ashlander and Here There Be Monsters native baskets, KotM wall baskets, the gourd from the Unofficial Patch |
 
 So test b leaves only one real gap among small pieces: **shop and trade signs** (the room kit, a whole-building
@@ -131,10 +150,32 @@ authors and the modders' resources category; every find with its link, terms and
   sap lamp exists anywhere.
 - **Bedrolls:** Ash Nomad Dunmeri Bedrolls (mods/184382) is cloth, but it is a mod, not a stated resource; the held
   Ashlander sleeping mat does the same job. No reed or straw mat exists.
-- **Signs:** only blank boards (Hanas Blank Roadsigns, https://www.nexusmods.com/skyrim/mods/33392; a signs resource
-  pack, https://www.nexusmods.com/skyrimspecialedition/mods/124315, CC BY; blank sign textures, mods/112902). The
-  board is not the gap: the painted trade marks on it are, and painting them is new art. So candidate 2 is "our marks
-  on held or free blank boards", as cheap as the emblems.
+- **Signs:** hanging shop and tavern sign boards can be sourced, so no sign model is made. The nearest are Jokerine's
+  Misc Resources (https://www.nexusmods.com/skyrimspecialedition/mods/801, its "Only Signs v2" file; the description
+  says the pieces are "free to use"), Signs - A Resource Pack (https://www.nexusmods.com/skyrimspecialedition/mods/124315,
+  CC BY 4.0, credit each author) and Hanas Blank Roadsigns (https://www.nexusmods.com/skyrim/mods/33392, older Skyrim,
+  needs conversion). None is Argonian in style; all are plain wooden boards. The board is not the gap: the painted
+  trade marks on it are, and painting them is new art. Jokerine's plain boards repainted by the emblem route (our mark
+  painted onto the board's texture) do the job, because an Argonian trade sign reads by its mark, not by the shape of
+  the board, so candidate 2 stays "our marks on sourced boards", as cheap as the emblems, and no new sign is modelled.
+- **Lamp posts:** Lamp Posts of Cyrodil (https://www.nexusmods.com/skyrimspecialedition/mods/26700) gives an Imperial
+  lamp post for the Imperial towns, in place of Solitude's Nordic one; its description takes its terms from Beyond
+  Skyrim: Bruma ("free to distribute altered/new versions of the resources"). Argonian places keep Baan Malur's and
+  Solstheim's wooden light post with the Argonian cage lantern (above). It is a swap, not art.
+- **Banners:** Incaendo's Banner Resource, which we hold (59 banners), and its second pack
+  (https://www.nexusmods.com/skyrimspecialedition/mods/94919, 163 banners, "a modder's resource that contains new
+  banners that you can use for your mods"; its page says some were made with AI image generators, which is no bar for
+  us) give the banner cloths. The emblems painted on them (candidate 1) are still ours to make.
+- **Bells:** still nothing. Only wind chimes exist (https://www.nexusmods.com/skyrimspecialedition/mods/122963); no
+  bronze, temple or ship's bell and no gong is on Nexus, so the two bells stay candidate 3.
+- **Beds:** no marsh bed without fur exists on Nexus. The nearest are Beds - A Resource Pack
+  (https://www.nexusmods.com/skyrimspecialedition/mods/104232, 20 beds; the description asks that each bed's author be
+  credited) and Stroti's Rustic Furniture Resource (https://www.nexusmods.com/skyrim/mods/24450, older Skyrim; "You may
+  use the meshes and textures for your own mods as long as you give credit and you do not charge money for it"), both
+  European frames. sothasimp's bed replacers (Rustic Repose 138889, Redoran Reverie 132997, Ignoble Beds 114607) and Use
+  Those Blankets (75481) replace Skyrim's own beds for every player and are not resources. Searched: hammock, sleeping
+  platform, reed, woven, wicker, bamboo and cloth beds, tropical, jungle, Argonian, Khajiit and Redguard furniture,
+  furniture and bed resources, in both editions. The beds above are repainted held pieces instead.
 - **Tableware:** nothing for a marsh people. Gourdeous (mods/75911) has gourd vessels; the held gourd and baskets
   already cover the need.
 - **Woven furniture:** Garnet's Wicker Set (https://www.nexusmods.com/skyrim/mods/66282, a free resource with credit,
@@ -188,7 +229,7 @@ step (C9) covers.
 | Step | What | Fal | Agent days | Your looks | Why here |
 |---|---|---|---|---|---|
 | 1 | Faction emblems (seven factions, plus two scratched marks) on held banner, flag and tapestry models | $2 | 1 | 1 | The most needed and the cheapest: flat pictures, no 3D, on models already in the game |
-| 2 | Shop and trade signs (eight boards) | $2 | 1 | 1 | The one test-b gap; flat boards on a held frame |
+| 2 | Shop and trade signs (eight boards) | $2 | 1 | 1 | The one test-b gap; our marks painted on Jokerine's sourced boards |
 | 3 | Two bells | $2 | 1 | 1 | Five quest hooks name a bell |
 | 4 | The Eye of Argonia, setting, plinth and glass copy | $3 | 2 | 3 | The main quest's title object; the piece you most want |
 | 5 | The whip | $1.50 | 1 | 1 | A tribe's signature weapon with no stand-in |

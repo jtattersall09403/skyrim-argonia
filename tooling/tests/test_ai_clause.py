@@ -25,3 +25,24 @@ def test_check_catches_missing_and_bad_evidence():
 def test_hits_finds_the_clause_not_words_containing_ai():
     text = "[b]NOT TO BE USED IN MODS WHICH MAKE USE OF AI IN ANY CAPACITY.[/b]<br />Contains a fountain and a chair."
     assert hits(text) == ["NOT TO BE USED IN MODS WHICH MAKE USE OF AI IN ANY CAPACITY."]
+
+
+def test_basis_must_be_recorded():
+    from tooling.ai_clause import basis_faults
+    rulings = "- 2026-11-24 (#94): use it as planned."
+    assert basis_faults([{"id": "m", "notes": "the owner's ruling 2026-11-24 covers it"}], rulings) == []
+    bad = basis_faults([{"id": "m", "notes": "the owner's permission held since 2026-09-24 covers it"}], rulings)
+    assert bad and "2026-09-24" in bad[0]
+    assert basis_faults([{"id": "m", "notes": "the author's permission is held"}], rulings)
+    assert basis_faults([{"id": "m", "notes": "the author's permission is held (#12)"}], rulings) == []
+
+
+def test_permissions_evidence_required_and_panel_marked():
+    from tooling.ai_clause import PANEL_UNREAD, perm_faults, perm_lines
+    row = {"id": "m", "source": {"nexus": "x", "mod": 1}}
+    assert perm_faults([row]) == ["m: no dated permissions_evidence"]
+    row["permissions_evidence"] = {"read": "2026-11-29", "description_lines": "none found", "panel": PANEL_UNREAD}
+    assert perm_faults([row]) == []
+    row["permissions_evidence"]["panel"] = ""
+    assert perm_faults([row])
+    assert perm_lines("Hello.<br />You may not upload this file elsewhere.") == ["You may not upload this file elsewhere."]

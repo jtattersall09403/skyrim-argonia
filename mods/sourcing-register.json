@@ -330,7 +330,7 @@
   "licence": "none stated",
   "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it); chunk 0.4: Black Marsh & Valenwood: buildings, props, creatures (ModDB, 9.6 GB; cached privately); 2.W3: the signpost arm boards (roadsignmedium01r, one ACTI per destination); 1.15 materials: the ground's look, its landscape pack textures\\TEXTUREPACK\\landscape (19 diffuses: riverbottom.dds, rivermud.dds, riverbededge.dds, coastoceanfloor01.dds, coastbeach01.dds, coastbeachgrass01.dds, frozenmarshlichen01.dds, frozenmarshgrass01.dds, fallforestdirt01.dds, fallforestleaves01.dds, pineforest03.dds, pineforest02.dds, fieldgrass02.dds, reachmoss01.dds, reachmossyrocks01.dds, reachdirt01.dds, rocks01.dds, tundrarocks01.dds, dirtpath01.dds) named by Argonia.esm's TXST records (terrain/texture_sets.py), each re-pointing the vanilla-named LTEX the material paints (no normal maps ship)",
   "linked_or_forked_by": "none: depended on as the player’s own download",
-  "notes": "permission: ModDB page states no permissions and no credits, and bundles third-party resources; the audit records it as 'available for this project', but using its contents in our mod without the author's written grant is unconfirmed. AI clause: not stated: ask the author Permission request drafted for the owner (0.2 §e)."
+  "notes": "permission: the ModDB page refuses automated reading (HTTP 403, 2026-11-29) and the archive holds no terms; the claim that the owner confirmed its permissions on 2026-11-01 (docs/legal-and-sourcing.md) has no ruling or issue behind it and is on the owner's reading list. Used privately on the owner's 2026-11-08 ruling (owner-rulings); publishing needs the author's leave."
  },
  {
   "name": "houseCARL - A Skyrim Modding MCP (Nexus 181738)",
@@ -786,10 +786,10 @@
   "name": "King of the Murkmire (Nexus 190459)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/190459?tab=files&file_id=822292",
   "version": "1.1.1 (mods/dependencies.json row king-of-the-murkmire)",
-  "licence": "Author terms on page: free for free mods that do not use AI",
+  "licence": "Author terms on page (description): assets made by the author free to use; voice assets never; addons asked to use no AI",
   "used_by": "the NewWorld profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): records and meshes the new world (ArgoniaNewWorld.esm, phase nw-02) places",
   "linked_or_forked_by": "none: depended on as the player’s own download; ArgoniaWorld.esm no longer copies its DefaultBlackmarshWater WATR (08184260; olive 130,116,34, read as grey-green in the round 5 stills); the black type copies Update.esm's MurkyWater (docs/research/2026-11-03/lane-1.15-r5-black-water.md); this row is kept for the other KotM content",
-  "notes": "author pancake0723. Page allows use of its assets in free mods that do not make use of AI; depending is fine, but our pipeline uses AI so the owner's permission held since 2026-09-24 is what covers our placement of its items."
+  "notes": "author pancake0723. The author's words (Nexus API v1 description, read 2026-11-29): \"Lastly, if you want to make an addon, please don't make use of AI in it at all.\" and \"good mods can still be made and released on Nexus free of any use of AI\"; also \"Voice assets from this mod are not allowed to be used for anything under any circumstances\". No permission from the author is recorded anywhere: the earlier claim of an author's permission held by the owner since 24 September was written by an agent in commit 2e3215a58 (2026-11-08) with no source (2026-09-24 is only the date the mod's NPC names were extracted), and was repeated to the owner in #93 and #94. Our use rests on the owner's own rulings (owner-rulings): 2026-11-08, permission to use every mod named in the new-worldspace plan; 2026-11-24 (#94): \"it is fine to use as planned. if I ever get to the point of distributing/publishing I will reconfirm at that point\". The project is private and unpublished; publishing would need the author's leave or this mod's content replaced."
  },
  {
   "name": "Here There Be Monsters SSE (Nexus 35929)",
@@ -2140,5 +2140,14 @@
   "used_by": "tools/audio.py facts (SNDR/SOUN, mono positional sound, xWMA channels), docs/research/modding-skills",
   "linked_or_forked_by": "facts restated, no code copied",
   "notes": "Author WingedGuardian; also on Nexus as the Skyrim--Claude Code Modding Toolkit."
+ },
+ {
+  "name": "Bug Fixes SSE (Nexus 33261)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/33261?tab=files&file_id=795428",
+  "version": "10 (mods/dependencies.json row bug-fixes-sse)",
+  "licence": "none stated",
+  "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): Sink Or Swim's movement-speed fix for Underwater Combat (#108)",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "author meh321. Credited for its engine bug fixes; we ship nothing of it."
  }
 ]

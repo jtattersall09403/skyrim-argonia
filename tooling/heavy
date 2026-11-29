@@ -24,7 +24,8 @@ D = os.path.expanduser("~/.argonia/locks")
 os.makedirs(D, exist_ok=True)
 argv = sys.argv[1:]
 line = " ".join(argv)
-BIG = ("tools.places check", "tools.places build", "tools.places draft", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
+# `draft add` and the other draft verbs are light (measured: draft add 231 MB, 3 s, no dotnet); only the draft CHECK builds
+BIG = ("tools.places check", "tools.places build", "tools.places draft check", "draft_check", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
        "dotnet", "checks.sh", "pg-test", "questform")
 GATE = ("make check", "pytest", "integ108", "lane_land", "lane_commit", "make consistency")
 # compiling is not loading the world: `dotnet build`, `restore`, `test` and `publish` are ordinary jobs

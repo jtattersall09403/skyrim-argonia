@@ -73,6 +73,46 @@ The shell stays as carried: its walls, doors and arrivals, its floor (the navmes
 person, a quest or a promise names (a swapped or moved one is re-pointed). A room that cannot be made to fit its
 household within its shell takes another carried room by step 1.
 
+## Fitting the building outside
+
+A room fits the building it is behind, judged early, once its shell is chosen and before anything is furnished:
+
+- **Shape and size.** Its footprint follows the building's (a small square house never opens on a star of halls);
+  it may be a little larger than the outside, as Skyrim's are, and larger where the building gives the room: a
+  house built into a bank or a cliff, a cellar under it, a hut whose stilts stand over a deck below. Compare the
+  two from real meshes: `look <place> at <building>` and `section` outside, `in <room> overview` inside, the
+  room's plan against the building's. A cave or a ruin under a mound is compared with the relief over it.
+- **Floors.** A two-storey building has its upper room above the ground floor and its cellar below, joined by
+  stairs or a ladder laid without a gap, never by a trapdoor where the source has a stair.
+- **The door.** The room's way in stands on the side of the room that matches the building's door outside: walking
+  in, the player faces the way the outside door faced. A room's north marker, where its source has one, turns its
+  local map to match (the build carries it); a room added from another source or grown from a kit has one, turned
+  so the map's north is the world's.
+- **Doors sit in their frames.** Each inner and outer door rests in its jamb with no gap at its edges and no cut into
+  the frame; `look <place> in <room> at <door> --eye` from both sides.
+
+A room that cannot be made to fit takes another carried room (Each household its own room, step 1).
+
+## Cell settings
+
+A room is a cell, and its cell carries settings the player feels at once:
+
+- **Light.** The cell's lighting template and its own ambient, directional light and fog. A carried room keeps its
+  source's (the build copies the cell). A room added from another source keeps its own source's. A room grown new
+  takes the template of a source room of the same kind and light (a lit house, a dark cave, a ruin) from what we
+  hold, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
+  for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
+  63 vanilla interiors we hold) so the room's own lights do the work. Judged in the studio's night view; the light
+  in the game is the owner's call.
+- **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
+  inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
+  space's own `public` standing over it.
+- **Water.** A flooded room or a grotto has the cell's water at the height of the water outside against its door;
+  a room with no water has none.
+- **How much.** A room holds what it needs and no more: nine in ten of Skyrim's interiors hold under about 1,000
+  references (median about 230). `interiors <place> check` says `over_refs` above that; a great room over it is
+  thinned or split into two cells at a door.
+
 ## Look inside
 
 Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe

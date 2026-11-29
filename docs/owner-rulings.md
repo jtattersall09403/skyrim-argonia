@@ -48,6 +48,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   machine stays spot. Every job resumes from where it got to after an interruption (decision 0037).
 - Agents may always start and stop the game machines; a stop is never a reason to wait (2026-10-30).
 - The game machine runs Windows (the licence cost is approved); the build VM stays Linux.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): beds without fur are our own copies of the held
+  beds with the fur covers repainted in cloth we already hold. Rich homes get the Xanmeer stone bed under a burgundy,
+  green or blue blanket. Ordinary homes get King of the Murkmire's log or plank beds under a plain blanket (the
+  Ashlander mat's cloth, or natural, green, burgundy or blue burlap). The poorest get the bare frame with its straw
+  mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
+  Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
+  like hides.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
@@ -460,7 +467,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   older Phitt Sheogorad pieces that Black Marsh & Valenwood and Journey to Baan Malur already carry (their pages set
   no such term). Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate
   now fails on a row without that dated reading. King of the Murkmire asks that addons made from it use no AI; it
-  stays in use on the owner's own permission of 2026-09-24 and his ruling to use it as planned.
+  stays in use on the owner's ruling of 2026-11-24 (#94) to use it as planned in the private build and to reconfirm
+  with its author only before publishing (no permission from its author is recorded; corrected 2026-11-29, #108).
 - 2026-11-29 (#108, city and town music and the soundscape; decided by the lead, for the owner to confirm (#108)):
   there is a town piece only for the 7 regions that have towns, not all 24, because a piece no town plays would never
   be heard. A city or town's music plays in every cell its footprint circle touches, so it can begin up to one cell
@@ -1203,6 +1211,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   native villages and camps too, as Skyrim locks its Orc longhouses. Measured from Skyrim in
   docs/research/skyrim/routines-and-locks.md.
 - About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun.
+
+## 2026-11-29: rooms by Project Tamriel's interior guides (decided by the lead, for the owner to confirm (#108))
+
+- Each household's tableware and floor coverings follow its culture and how wealthy it is, from one table covering
+  our eighteen cultures (docs/design/room-goods.md). Each entry is marked as lore, reasoned from the lore, or simply
+  the piece we hold. Argonian homes use bone, wood, shell and painted clay; silver and gold mean imported wealth;
+  floors in marsh houses get mats, reeds and woven rugs, never fur.
+- A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all.
+- A rug is resized only within Skyrim's own range (0.9 to 1.5), and only once moving it or swapping it for another
+  rug cannot make it fit.
 
 ## 2026-11-29: people's looks (decided by the lead, for the owner to confirm (#108))
 

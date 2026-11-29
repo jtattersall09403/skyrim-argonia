@@ -187,3 +187,105 @@ def test_swap_keeps_pose_and_owner_and_seats_the_new_underside_where_the_old_was
         raise AssertionError("an unknown base is refused")
     except ValueError:
         pass
+
+
+def test_a_candle_on_a_shelfs_middle_board_is_no_bleeder_and_one_cut_into_a_board_is():
+    import numpy as np
+    boards = np.concatenate([shape.box_tris([-60, -20, z], [60, 20, z + 4]) for z in (0, 50, 100)])
+    sides = np.concatenate([shape.box_tris([x, -20, 0], [x + 4, 20, 104]) for x in (-64, 60)])
+    tris = np.concatenate([boards, sides])
+    shape.register("m/shelf_open.nif", tris.reshape(-1, 3), np.arange(len(tris) * 3).reshape(-1, 3))
+    shelf = dict(piece("sh", "Shelf", "furniture", 0, 0, edid="ShelfOpen01"), model="m/shelf_open.nif",
+                 lo=[-64, -20, 0], hi=[64, 20, 104])
+    on_board = piece("c", "Candle", "clutter", 0, 0, z=54, size=(16, 16, 20), edid="CandleBowl01")
+    assert interiors.bleeders([shelf, on_board]) == []
+    cut = piece("c", "Candle", "clutter", 0, 0, z=30, size=(40, 30, 40), edid="CandleBowl01")
+    assert [b["id"] for b in interiors.bleeders([shelf, cut])] == ["c"]
+
+
+def test_the_scale_hand_takes_a_rug_and_refuses_an_apple():
+    from types import SimpleNamespace
+    from tools.places.look import verbs
+    rug = piece("r", "Rug", "clutter", 0, 0, edid="RugRound04")
+    apple = piece("a", "Apple", "clutter", 50, 0, edid="FoodApple")
+    sc = SimpleNamespace(pieces=[rug, apple], bases={"Rug": {"type": "STAT"}, "Apple": {"type": "ALCH"}})
+    verbs.scale_allowed(sc, {"id": "r", "pos": [0, 0, 0]}, 4.2)
+    try:
+        verbs.scale_allowed(sc, {"id": "a", "pos": [50, 0, 0]}, 1.3)
+        raise AssertionError("a picked-up thing is never scaled")
+    except ValueError as e:
+        assert "picked up" in str(e)
+
+
+def test_a_rooms_eye_view_stands_inside_its_furnished_box():
+    import numpy as np
+    from types import SimpleNamespace
+    from tools.places.look import verbs
+
+    class G:
+        T = np.zeros((2, 3))
+
+        @staticmethod
+        def centres():
+            return np.array([[900.0, 0, 0], [400.0, 20, 0], [100.0, 0, 0]])
+    sc = SimpleNamespace(ground=G())
+    box = (-500, -500, 500, 500)
+    got = verbs.first_step_in(sc, [900, 0], box)   # a landing out in the entry passage
+    assert list(got) == [400.0, 20.0]
+    assert list(verbs.first_step_in(sc, [0, 0], box)) == [0, 0]   # a landing inside stays
+
+
+def _scaled(p, s, yaw=0.0):
+    x, y, z = p["m"][0][3], p["m"][1][3], p["m"][2][3]
+    return dict(p, m=xform.matrix([x, y, z], [0, 0, yaw], s))
+
+
+def test_scaled_finds_a_picked_up_thing_a_standard_container_and_small_furniture():
+    types = {"Apple": "Ingestible", "Barrel": "Container", "Chair": "Furniture", "Sack": "Container", "Basket": "Container"}
+    ps = [_scaled(piece("a", "Apple", "clutter", 0, 0, edid="FoodApple"), 1.2),
+          _scaled(piece("b", "Barrel", "container", 100, 0, edid="Barrel01"), 1.05),
+          _scaled(piece("c", "Chair", "furniture", 200, 0, edid="ChairCommon"), 0.85),
+          _scaled(piece("s", "Sack", "container", 300, 0, edid="SackLarge"), 0.8),
+          _scaled(piece("k", "Basket", "container", 400, 0, edid="Basket01"), 1.05),
+          _scaled(piece("k2", "Basket", "container", 500, 0, edid="Basket01"), 1.3)]
+    got = {x["id"] for x in interiors.scaled(ps, types)}
+    assert got == {"a", "b", "c", "k2"}
+
+
+def test_books_twice_on_a_shelf_and_too_many_in_a_home():
+    types = {f"B{i}": "Book" for i in range(5)}
+    ps = [piece(f"b{i}", f"B{i}", "clutter", 20 * i, 0) for i in range(4)] + [piece("x", "B0", "clutter", 90, 0)]
+    rules = [x["rule"] for x in interiors.books(ps, types, "Poles-Upriver's House")]
+    assert "two copies of one book in a room" in rules and any("more than" in r for r in rules)
+    assert [x["rule"] for x in interiors.books(ps, types, "The Bookseller")] == ["two copies of one book in a room"]
+
+
+def test_hangings_allow_two_designs_in_a_room():
+    two = [piece(f"t{i}", f"Tap{i % 2}", "static", 0, 50 * i, edid=f"Tapestry0{i % 2}") for i in range(4)]
+    assert interiors.hangings(two) == []
+    three = two + [piece("t9", "Tap9", "static", 0, 500, edid="Tapestry09")]
+    assert interiors.hangings(three)[0]["count"] == 3
+
+
+def test_a_table_half_on_a_rug_straddles_and_one_wholly_on_it_does_not():
+    rug = piece("r", "Rug", "clutter", 0, 0, size=(200, 200, 2), edid="RugRound01")
+    half = piece("t", "Table", "furniture", 100, 0, z=2, size=(120, 80, 80), edid="TableCommon")
+    whole = piece("t", "Table", "furniture", 0, 0, z=2, size=(80, 80, 80), edid="TableCommon")
+    assert [x["id"] for x in interiors.straddles([rug, half])] == ["t"]
+    assert interiors.straddles([rug, whole]) == []
+
+
+def test_five_shadow_lights_on_one_spot_are_crowded_and_four_are_not():
+    table = {"S": {"radius": 300, "flags": "ShadowOmnidirectional"}, "P": {"radius": 300, "flags": "Dynamic"}}
+    four = [piece(f"s{i}", "S", "light", 20 * i, 0) for i in range(4)]
+    assert interiors.crowded_lights(four, table) == []
+    five = four + [piece("s9", "S", "light", 100, 0)]
+    assert {x["shadow"] for x in interiors.crowded_lights(five, table)} == {5}
+    seven = [piece(f"p{i}", "P", "light", 10 * i, 0) for i in range(7)]
+    assert interiors.crowded_lights(seven, table)[0]["lights"] == 7
+
+
+def test_a_kit_shell_piece_off_a_right_angle_is_off_grid():
+    square = _scaled(piece("w", "Wall", "building", 0, 0, edid="CaveHall01"), 1.0, yaw=math.pi / 2)
+    skew = _scaled(piece("v", "Wall", "building", 0, 0, edid="CaveHall01"), 1.0, yaw=math.radians(7))
+    assert [x["id"] for x in interiors.off_grid([square, skew])] == ["v"]

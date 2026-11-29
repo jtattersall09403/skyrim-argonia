@@ -40,6 +40,54 @@ disagree sits off the module on the kit's fine step (16 units).
   and run `python3 -m tools.places draft add <place_id>`, or by hand with `look <place> in <room> place <base>
   <x,y,z> --rot <deg> --why "<why>"` (`place-look`).
 
+## Kit craft
+
+- Every shell piece stays on the kit's grid and square to it: positions on the module (or its fine step where the
+  kit needs it, never finer), headings in right angles (or the half of one its corner pieces use), level. A piece nudged goes back on the
+  grid with what stands on it. `interiors <place> check` names a shell piece turned or tilted off the grid.
+- A kit piece is used as what it is: never a pile of rocks for a stair, a floor piece stood up as a wall, or a
+  chair bled through a wall to make a shelf. A shape the kit lacks is taken from a kit that has it, met at a glue
+  piece, or named to the lead as a gap.
+- One culture's kit and one wealth's furniture in a room (`place-dressing`, Furnishing a room); a second kit only
+  where the place's story joins two (a cave dug into a ruin), at a doorway or a glue piece.
+- Statics and rocks may be scaled within reason; a kit shell piece keeps the kit's scale, so its openings meet.
+- A room is as large as the ground outside can hold it: a cave into a hill or a ruin under a mound is laid over the
+  exterior's own relief (`place-rooms`, Fitting the building outside), deeper where the hill rises, before anything
+  is furnished.
+
+## Caves
+
+- Cave walls are solid rock (only a mud or sand cave's floor gives): loose things stand on the rock, never in it.
+  Beams, ramps, platforms and posts are structure and go into the rock at their ends, as a builder would set them;
+  the boards of a platform barely, so the rock still reads as solid over them. A ramp or a dock's boards are seldom
+  level: what stands on them is tilted to them.
+- Rocks of the cave's own set add detail, never the exterior's rocks; the cave wall stays visible between them,
+  at the density of the source's own caves of that set (compare one in `look --source <source> in <cave>
+  overview`).
+- The way in from the world is a doorless mouth where the source has one (the kit's black-door load piece), with
+  a passage on to the next cave cell the same way.
+- Size by chambers: a small cave holds one to four chambers between its halls, a medium three to seven, a large six
+  or more, each in one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
+  cell. A mine's dig is a large chamber where it fits.
+
+## Ruins and tombs
+
+- A tomb or barrow descends from its way in (a stair down at the entrance) and keeps working downwards; a medium or
+  large one ends in its great chamber.
+- A tomb holds the dead and their offerings: urns on its altars, banners of its own people rather than tapestries,
+  no rugs, shelves, crates, barrels or planters except where a story places them.
+- A haunted room carries its sound (the source's acoustic space and sound markers, kept by the copy).
+
+## Wrecks and flooded rooms
+
+- A wreck holds no tapestries or rugs, and its shelves are not tidy: plates and bottles fallen and scattered.
+  Only what a script holds afloat floats; everything else lies where it fell, on the hull's real surfaces.
+- A flooded room's water height is the cell's (`place-rooms`, Cell settings), set to the same height against its
+  door as the water outside; plants that grow to the surface break it, those that grow under it stay under.
+- Bulk goods on a ship are secured: on shelves along the hull's posts, never loose stacks on the deck; a ship at
+  sea creaks (its sound marker).
+- A room laid at a tilt to match a wreck outside is tilted last, after it is furnished and its mesh walked.
+
 ## Make it a room
 
 The door row's `room` copies the cell with a `cut` box keeping the entrance (`place-rooms`); the build meshes the cut
@@ -51,5 +99,6 @@ come from `place-dressing`; people, things and quest spots follow the usual step
 `look <place> in <room> overview`, `walk` from the door to each end, `probe --all`. A joint that shows a seam, a step
 or a gap is moved onto the grid, never hidden with a prop.
 
-Checked by: `kit.unjoined` (nothing open), `probe --all` (holes, floating pieces), the build's `doors` and `navmesh`
+Checked by: `kit.unjoined` (nothing open), `probe --all` (holes, floating pieces), `interiors <place> check`
+(shell pieces off the grid), the build's `doors` and `navmesh`
 checks (each arrival on the room's mesh, one island), `playwalk --rooms`.

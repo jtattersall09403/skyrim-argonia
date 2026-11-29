@@ -16,7 +16,7 @@ from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along")
-HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -822,6 +822,24 @@ def room_cam(sc, th, side, height, w, h, o) -> dict:
     return cam
 
 
+STEP_IN = 128.0    # the eye view of a room stands this far in from where the way in lands
+
+
+def first_step_in(sc, at, box, inset: float = 60.0):
+    """Where a player first stands inside the furnished room: the way in's landing when it lies within the room's
+    furnished box, else the walkable floor nearest it inside that box (a door at the end of an entry passage through a
+    cave mound lands in the passage, whose walls fill an eye view from there)."""
+    x1, y1, x2, y2 = box
+    at = np.asarray(at, float)
+    if x1 + inset <= at[0] <= x2 - inset and y1 + inset <= at[1] <= y2 - inset:
+        return at
+    C = sc.ground.centres() if len(sc.ground.T) else np.zeros((0, 3))
+    C = C[(C[:, 0] >= x1 + inset) & (C[:, 0] <= x2 - inset) & (C[:, 1] >= y1 + inset) & (C[:, 1] <= y2 - inset)] if len(C) else C
+    if not len(C):
+        return np.array([min(max(at[0], x1 + inset), x2 - inset), min(max(at[1], y1 + inset), y2 - inset)])
+    return C[np.argmin(np.hypot(C[:, 0] - at[0], C[:, 1] - at[1])), :2].astype(float)
+
+
 def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     """A room's overview: from its door at eye height, looking to the room's middle; and straight down on its plan
     box with the ceiling cut away."""
@@ -847,9 +865,11 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
         ext = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]}.get(sc.info.get("door_from")) or {}
         arr = (ext.get("door") or {}).get("to_pos")   # where the way in lands inside the room
         at = np.asarray(arr[:2], float) if arr else np.array([door["m"][0][3], door["m"][1][3]], float)
-        at = at + (mid - at) / max(float(np.linalg.norm(mid - at)), 1e-9) * (0 if arr else 100)
+        # a step in from the landing: the door's own frame, the ivy or the curtain hung at it never fill the lens
+        at = at + (mid - at) / max(float(np.linalg.norm(mid - at)), 1e-9) * min(STEP_IN, float(np.linalg.norm(mid - at)) / 2)
     else:
         at = mid
+    at = first_step_in(sc, at, (x1, y1, x2, y2))
     z = _floor_at(sc, *at) + geom.EYE
     look = mid if float(np.linalg.norm(mid - at)) > 200 else at + np.array([0, 400.0])
     eye = {"pos": [float(at[0]), float(at[1]), z], "target": [float(look[0]), float(look[1]), z - 20], "up": [0, 0, 1],
@@ -1168,6 +1188,20 @@ def _rows(sc, th):
     return [rows[p["id"]] for p in th["pieces"] if p["id"] in rows]
 
 
+def scale_allowed(sc, r: dict, s: float) -> None:
+    """Refuse a scale the furnishing rule forbids (a thing a player picks up, a standard container, furniture under
+    0.9, a basket outside 0.9 to 1.1, a sack under 0.75): `interiors.scaled` on the piece as it would stand."""
+    from tools.places import interiors
+    p = next((q for q in sc.pieces if q["id"] == r["id"]), None)
+    if p is None:
+        return
+    m = xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], s)
+    types = {k: (b or {}).get("type") or "" for k, b in sc.bases.items()}
+    bad = interiors.scaled([dict(p, m=m)], types)
+    if bad:
+        raise ValueError(f"{r['id']} ({p.get('edid')}) at scale {s}: {bad[0]['rule']}")
+
+
 def _pose(r):
     return copy.deepcopy({"pos": r["pos"], "rot": r.get("rot") or [0, 0, 0], "scale": r.get("scale", 1), "seat": r.get("seat")})
 
@@ -1215,7 +1249,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         from tools.places.look import paintverb
         from tools.places.look.scene import data_out
         return paintverb.run(sc, args, data_out())
-    th = hands.thing(sc, pos[0], bool(o.get("piece"))) if verb in ("move", "turn", "tilt", "roll", "sink") else sc.resolve(pos[0])
+    th = hands.thing(sc, pos[0], bool(o.get("piece"))) if verb in ("move", "turn", "tilt", "roll", "sink", "scale") else sc.resolve(pos[0])
     rows = _rows(sc, th)
     if not rows:
         raise ValueError(f"{pos[0]} has no pieces to act on")
@@ -1235,6 +1269,14 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             nx, ny = cx + ox * math.cos(a) + oy * math.sin(a), cy - ox * math.sin(a) + oy * math.cos(a)   # clockwise, as the game's yaw
             ops.append(_move_op(r, _shift(r, nx - r["pos"][0], ny - r["pos"][1], 0.0, rot=a, moved=ids)))
         return ops
+    if verb == "scale":   # one piece to a new scale, within the furnishing rule (tools/places/interiors.scaled)
+        if len(rows) != 1:
+            raise ValueError(f"{pos[0]} has {len(rows)} pieces: scale one piece at a time (--piece)")
+        r = rows[0]
+        a = _pose(r)
+        a["scale"] = round(float(pos[1]), 4)
+        scale_allowed(sc, r, a["scale"])
+        return [_move_op(dict(r, scale=r.get("scale", 1.0)), a)]
     if verb in ("tilt", "roll"):   # about the piece's own X (tilt: its front end down) or own Y (roll: clockwise from behind)
         if len(rows) != 1:
             raise ValueError(f"{pos[0]} has {len(rows)} pieces: {verb} one piece at a time (--piece)")

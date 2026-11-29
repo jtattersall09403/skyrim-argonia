@@ -35,3 +35,9 @@ def test_a_box_turned_upside_down_stands_above_its_origin():
     lo, hi = dgeom.z_span(([-10, -10, -1454], [10, 10, 76]), [math.pi, 0.0, 0.0])
     assert round(lo) == -76 and round(hi) == 1454
     assert dgeom.z_span(([-10, -10, -1454], [10, 10, 76]), [0.0, 0.0, 1.0]) == (-1454, 76)
+
+
+def test_a_floor_pelt_or_rug_is_no_building_floor():
+    assert not geom.is_part({"edid": "PeltFloor02", "kind": "clutter"})
+    assert not geom.is_part({"edid": "RugRound04"}) and geom.is_part({"edid": "WoodFloor01"})
+

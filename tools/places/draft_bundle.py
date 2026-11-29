@@ -64,7 +64,7 @@ def catalogue(path: Path | None = None) -> dict:
             from tools.places.assets.catalogue import descriptor, kind
             from tools.places.own_bases import own_rows
             for b in own_rows():
-                if b["key"] not in rows or b.get("alt_tex") != rows[b["key"]].get("alt_tex"):
+                if b["key"] not in rows or any(b.get(f) != rows[b["key"]].get(f) for f in ("alt_tex", "model", "bounds")):
                     b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
                     rows[b["key"]] = b
         _catalogue.update(at=(str(p), m), rows=rows)
