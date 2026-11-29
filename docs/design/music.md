@@ -139,9 +139,11 @@ Worked, Helstrom (murkwood, rainforest): the capital in the heart of the Hist fo
 processional of massed log drums and the full humming choir, the call stated broadly as the city's anthem, a shadowed
 passage for its alleys; 64 BPM, D dorian.
 
-A city takes two takes and a town one; `tools/newworld/fal_pending.py pick` keeps the take whose pulse is nearest the
-brief's (or its half or double), then the one furthest from its region's exploring pieces by `music/measure.py`
-(pitch-class profile, pulse, brightness, onset density). Each kept take's measures and its distance to the nearest
+A city takes two takes and a town one. **Distinct** is a measured floor: a place piece must lie at least 0.2 from every
+exploring piece of its region by `music/measure.py` (0.4 of the pitch-class profile's distance, 0.2 each of pulse,
+brightness and onset density apart; 0 is the same piece, about 0.6 unrelated). `tools/newworld/fal_pending.py pick`
+keeps a take over the floor first, then the one whose pulse is nearest the brief's (or its half or double), then the
+furthest; a piece with no take over the floor is briefed again to push its own lead, pulse or mode and made again. Each kept take's measures and its distance to the nearest
 exploring piece are in pieces.json `measured`. Takes: s3 nw/music/round6/; kept: ours/<slot>.mp3.
 
 ## The slots, and how the owner swaps in his own file

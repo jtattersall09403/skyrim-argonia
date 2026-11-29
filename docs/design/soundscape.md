@@ -50,6 +50,12 @@ sound_beds.json `copy_ids`, 0x80C00-0x80FFF); our pieces become descriptors shap
 our file in place of its files (0x090200-0x09027F). A city's or town's music region carries its region's list, so the
 soundscape goes on inside the footprint.
 
+## Distinct from the region's music
+
+The city and town pieces that play inside a footprint are held to the music's measured floor for distinct (at least
+0.2 from every exploring piece of their region, docs/design/music.md "City and town music"), so a footprint always
+sounds different from the country around it; the soundscape under both stays the region's.
+
 ## Levels, against the music
 
 The music is built to -16 LUFS. Our beds are built to -30 LUFS (14 LU under), one-shots to -22 (6 LU under) at chances

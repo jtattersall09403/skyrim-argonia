@@ -125,6 +125,7 @@ def test_every_city_and_town_has_its_piece_and_the_ids_fit():
     for slot in list(RECORDS["cities"].values()) + list(RECORDS["towns"].values()):
         p = by[slot]
         assert p.get("pending") or (p["kept"] and abs(p["measured"]["lufs"] + 12) < 4), slot
+        assert p.get("pending") or p["measured"]["nearest_region_piece"] >= 0.2, slot   # the floor for distinct (music.md)
         # the region layer of the hierarchy is the region's class colour, word for word in the prompt
         assert p["hierarchy"]["region"] in p["axes"], slot
     # every piece's prompt differs from every other's (each place its own identity)

@@ -8,8 +8,8 @@ still pending.
     python3 tools/newworld/fal_pending.py take <piece> <take> <request id> <url>
                                                             fetch one result, keep it in the bucket (round6/), note it
     python3 tools/newworld/fal_pending.py pick [<piece>]    measure every take of each pending piece, keep the best by its
-                                                            brief (music: pulse nearest the brief's BPM, then furthest from
-                                                            its region's exploring pieces; sound: loudness and length), put
+                                                            brief (music: at least FLOOR from each of its region's exploring
+                                                            pieces, then pulse nearest the brief's BPM; sound: loudness), put
                                                             it in the slot (ours/), clear `pending`
 With FAL_KEY in the environment, `run` submits the plan itself through fal's queue and takes each result.
 """
@@ -31,6 +31,7 @@ SOUND = REPO / "newworld/sources/soundscape"
 BUCKET = "s3://argonia-private-050977237313"
 ROUND = f"{BUCKET}/nw/music/round6/"
 TAKES = {"city music": 2, "town music": 1}   # a city matters most: two candidates, picked by the measures
+FLOOR = 0.2   # the least distance (music/measure.py) from every exploring piece of its region for a place piece to count as distinct
 MANIFEST = MUSIC / "manifest.json"
 
 
@@ -117,9 +118,10 @@ def pick(only=None):
                             s3("cp", key, str(g))
                         ex.append(measure(g, key))
                     bpm = float(re.search(r"(\d+) BPM", p["axes"]).group(1))
-                    def score(m):  # pulse within the brief (or its double/half), then distinct from the region's pieces
+                    def score(m):  # distinct from the region's pieces (at least FLOOR), then the pulse nearest the brief's
                         off = min(abs(m["pulse_bpm"] - bpm * k) / bpm for k in (0.5, 1, 2))
-                        return (round(off, 1), -min(distance(m, e) for e in ex))
+                        near = min(distance(m, e) for e in ex)
+                        return (near < FLOOR, round(off, 1), -near)
                     best = min(ms, key=lambda k: score(ms[k]))
                     p["kept"] = best
                     p["measured"] = {k: v for k, v in ms[best].items() if k not in ("file", "profile")}

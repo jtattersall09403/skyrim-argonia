@@ -1251,36 +1251,36 @@
       "role": "town music",
       "region": "ultherus-swamp",
       "minutes": 2.5,
-      "axes": "Town music for an orderly, prosperous town on a ring of dry ground in a deep swamp, famous for hanging tin-and-copper wind chimes, about 2 minutes 30, 70 BPM, C dorian, calm even pulse. Soft glinting chime-like thumb-piano and plucked tones over the deep drone and humming choir, gentle wooden percussion, the four-note call rung out on the chime-like tones. Shape: calm throughout, a soft swell. Mood: tidy, calm, gently prosperous. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
-      "brief": "The Chime-Keepers' orderly towns on rings of dry ground in the deep swamp, famous for tin-and-copper chimes: tidy, glinting, calm. Soft metallic chime-like plucked tones over the swamp's drone and choir.",
+      "axes": "Town music for an orderly, prosperous swamp town on a ring of dry ground, famous for hanging tin-and-copper wind chimes, about 2 minutes 30, 92 BPM, G lydian, bright and busy. A lead of glinting chime-like thumb-piano and plucked strings in quick interlocking patterns over a steady clacker pulse, like a workshop at its craft, the four-note call rung out on the chimes and answered by a breathy flute; drone and humming choir only underneath. Shape: a bright opening, a fuller middle with log drum, a light close. Mood: tidy, industrious, gently proud. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
+      "brief": "The Chime-Keepers' orderly towns on rings of dry ground in the deep swamp, famous for tin-and-copper chimes: tidy, industrious and bright. A quick, glinting lead of chime-like thumb piano and plucked strings over a clacker pulse, in a bright major mode, the swamp's drone and choir only underneath.",
       "hierarchy": {
         "game": "the shared palette and the four-note call (style)",
         "region": "Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close",
         "own": "The Chime-Keepers' orderly towns on rings of dry ground in the deep swamp, famous for tin-and-copper chimes"
       },
-      "kept": "t1",
+      "kept": "t2",
       "measured": {
-        "seconds": 149.6,
-        "lufs": -11.9,
+        "seconds": 148.5,
+        "lufs": -11.6,
         "true_peak": 0.3,
-        "pulse_bpm": 72,
-        "key": "D minor",
-        "key_fit": 0.92,
-        "centroid_hz": 379,
-        "onsets_per_s": 1.62,
+        "pulse_bpm": 92,
+        "key": "Bb major",
+        "key_fit": 0.67,
+        "centroid_hz": 521,
+        "onsets_per_s": 2.3,
         "loudness_by_tenth_db": [
-          -14.0,
-          -14.0,
-          -11.0,
-          -11.0,
-          -11.0,
-          -12.0,
-          -10.0,
-          -10.0,
+          -22.0,
+          -19.0,
           -13.0,
-          -21.0
+          -11.0,
+          -10.0,
+          -10.0,
+          -14.0,
+          -13.0,
+          -9.0,
+          -15.0
         ],
-        "nearest_region_piece": 0.109
+        "nearest_region_piece": 0.265
       }
     },
     {
