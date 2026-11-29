@@ -1095,3 +1095,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   where there is real waste ([tick](../tooling/tick.md)); beside it the lead guides its complicated lanes for
   quality and to prevent bugs, at several points and without fixed counts of questions
   ([lead-guidance](../tooling/lead-guidance.md)). Both are done by every lead without being asked.
+
+- **2026-11-29 (#108), magic: his feedback.** One proposal, not option levels. Make much better use of the mod scene
+  and curate rather than author; include Magic Expanded, not all of it; Mark and Recall at Morrowind's level and
+  magicka; Argonian-style Destruction (lightning as the wamasu, rot, decay, poison, water, sludge, drain) and
+  Conjuration (marsh creature summons up to behemoth class); classic Destruction and Conjuration sold by Dunmer and
+  Imperial mages; communion designed per tree and tree-minder, with the shout-learning effect; the Argonian order of
+  magic considered properly; spells that make sense keep their names, only authored ones are named; pointless effects
+  and invented names out; Call the Wind out (sailable boats are dropped). Gaps in what the plan holds are approved for
+  filling. The proposal was rewritten whole to it ([PROPOSAL](research/magic/PROPOSAL.md)).
+- **2026-11-29 (#108), magic (decided by the lead, for the owner to confirm).** Calls made in the rewrite: minimum
+  set Magic Expanded, Odin, Apocalypse, EDM Redux, extended set Triumvirate, CACO, Fourth Era Spell-Crafting, each
+  line of spells from one mod only; Mark and Recall are Magic Expanded's records re-tiered to Apprentice Alteration at
+  40 magicka each, sold by the Dunmer and Imperial mages; 12 summons of held creature records, never levelled; three
+  sludge spells; 17 communion trees, none at Umpholo (its lukiul cannot hear a Hist) or at the Hist-shoot shrines;
+  the Greybeards' word-giving effect stands in for the word wall's streams, which are built into the Nordic wall mesh;
+  CACO's blood harvest from people is switched off; Resist Disease is kept to the three blessings and one tome, since
+  diseases are common but mild. Spell Crafting for Skyrim (19697), Natura, Druid Essentials, Mysticism and Spell
+  Research are not adopted, for the reasons on the page.

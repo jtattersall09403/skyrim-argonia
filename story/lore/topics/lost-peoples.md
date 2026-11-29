@@ -134,7 +134,7 @@ whose descendants form the modern northern minority.
   reoccupied. That is a coherent, dateable reason for widespread abandoned
   non-Argonian settlement.
 - Kothringi ships (swamp-and-sea capable, shallow draft, paddle-and-sail) are the
-  best canon model for **our player-sailable boats' visual language** — a native
+  best canon model for the look of boats moored or wrecked in our water: a native
   design for exactly our water.
 - Kothringi chimes and Bright-Throat chimes are the same instrument in two
   cultures. Given the attested exchange, the Bright-Throats' Hist-listening

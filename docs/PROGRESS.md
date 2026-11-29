@@ -26,7 +26,7 @@ delivered is in its phase file.
 
 | Work | Status |
 |---|---|
-| Magic | proposal written 2026-11-26 from what the plan already holds ([PROPOSAL](research/magic/PROPOSAL.md)). **Owed, the owner's:** his choice of option (#105); nothing is built before it |
+| Magic | proposal rewritten as one proposal on 2026-11-29 to his #108 feedback: curated mods (minimum and extended sets), Mark and Recall, Argonian destruction and conjuration, 17 communion deeds ([PROPOSAL](research/magic/PROPOSAL.md)). **Owed, the owner's:** his four calls in its section 16; nothing is built before he passes it |
 | New art | proposal rewritten whole 2026-11-29 for #108: the need trawl over all 258 places, the story and the tables, need against cost, nine steps (about $32), the less-"AI" recipe and checklist; the gentler hut, the upscale trial and a whole glaive in the [explorer](https://claude.ai/artifact/QcwA43dLwFabYVNJi8hSpC) ([PROPOSAL](research/new-art/PROPOSAL.md)). **Owed, the owner's:** the programme, the Root-Folk houses call, the whole glaive, the rewrites (#94/#108) |
 | The mod stack (combat, climbing, HUD, the pad) | built and deployed 2026-11-08 with the fixes of the owner's fourth walk; it is the same stack in the new world. **Owed, the owner's:** the stack checks in [owner-walk-checks.md](owner-walk-checks.md), sections 1, 5 and 8, walked in the new world. Owed: a proper `stack.py stage` of the packs fetched on 2026-11-24 (about 2.4 GB) |
 | The quest form and its blocks | done on paper and in the plugin: one quest form, one generic builder, four shared scripts, the quest skills one set entered at `quest-system`. Their first walk in the new world is the opening act's (nw-07) |

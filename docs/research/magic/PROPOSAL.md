@@ -29,8 +29,8 @@ healers, makers and grave-singers.
    a chosen part of each, about 150 spells in all; the rest are never sold, placed or given (section 3).
 3. **Mark and Recall** come in at Morrowind's level: an Apprentice spell for about 40 magicka each, sold by foreign
    mages (section 6).
-4. **Seventeen Hist trees** each give a power for one small quest of their own, learnt with the shout-learning look and
-   sound (section 8).
+4. **Seventeen Hist trees** each give a power for one small quest of their own, each a different kind of deed, learnt
+   with the shout-learning look and sound (section 8).
 5. **We author 32 things only**: 12 summons of marsh creatures, 3 sludge spells and 17 communion powers, each designed
    the way Bethesda designs a spell (section 11).
 6. **You have already approved** filling the gaps in what the plan holds (#108). What is left for you is four calls at
@@ -69,8 +69,11 @@ runs on any version. A mod with an SKSE plugin (a DLL) must be shown to load on 
 adopt it; three of the chosen six have one (CACO, Fourth Era Spell-Crafting and the library it needs).
 
 **The soulslike collection.** Its mods change combat, stamina, dodging and animation; none of them edits a spell, a
-magic effect or a tome (stack-inventory, section 1). No conflict is expected with any spell pack below. Odin changes
-vanilla spells' costs and behaviour, which is the one wide change: it touches spells, not the collection's records.
+magic effect or a tome (stack-inventory, section 1). It ships no overhaul of vanilla spells and no perk overhaul: its
+only perks are combat ones (Rim Parry's 9, the sweep attacks' 2, TK Dodge's 5), and nothing else in our stack overhauls
+perks (no Ordinator, Vokrii or Adamant). Odin, Apocalypse and Triumvirate are made for Skyrim's own perk trees, which is
+what we run, so they neither fight a perk mod nor miss one. Odin changes vanilla spells' costs and behaviour, which is the
+one wide change: it touches spells, not the collection's records.
 
 ### 3a. Every candidate looked at
 
@@ -111,19 +114,25 @@ are Nexus's count on 29 November 2026.
 
 ### 3b. The chosen list, and why
 
-- **Magic Expanded** (held): the Morrowind feel you asked for, and the plan's tomes already come from it.
-- **Odin**: makes the vanilla spells good and adds the lightning line that the wamasu country needs, a poison line, and
-  the Morrowind-heritage utility spells. It is the one pack that improves what every seller already sells.
-- **Apocalypse**: the only large pack with real rot and decay: spores that drink, plague that spreads from a corpse,
-  wilting, decomposing. It also gives swimming and earth-shaking spells that fit the marsh.
-- **Triumvirate**: its druid fits the Hist forest (snakes, brambles, groves that rise), its shadow mage fits the
-  Shadowscales (drains, darkness, stepping through shadow).
-- **Elemental Destruction Magic Redux**: the water spells you asked for, and an earth line for the Stone-Sleepers.
-- **CACO**: alchemy matters more here than anywhere (section 4).
-- **Fourth Era Spell-Crafting**: spellmaking without a plugin of our own (section 5).
+Seven magic mods is a lot for a player to install and for us to keep working together, so the design says which parts
+carry it. The **minimum set** is what this page cannot do without; the **extended set** adds whole features, each of
+which can be left out without breaking anything else. Where two mods offer the same line of spells, the line is taken
+from one only (the right-hand column), and the other's version is never sold.
 
-All four spell packs are plugin-and-script mods updated in 2022 to 2026, designed to sit together (Enai Siaion's three
-are made as a set; EDM Redux "should be compatible with essentially every other" pack, its description says).
+| Mod | Set | Lines taken from it, and only from it | What we lose without it |
+|---|---|---|---|
+| Magic Expanded (held) | minimum | poison (Poison Spray, the Viperbolt line, Toxic Cloud, Poison Cloak, Poisonous Touch); drain and absorb; cures; Regeneration; swimming and water walking; Mark and Recall; Command Creature; Silence, Blind | already in the plan's quests and in our stack |
+| Odin | minimum | lightning beyond vanilla's five (Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury); Waterbreathing; Resist Elements; Hush and Mute; Black Hand (the insect swarm); Shocking Strikes; and the improved vanilla spells | the wamasu country's lightning line, the Agaceph's Hush, the tome of Waterbreathing the quests ask for, and better vanilla spells |
+| Apocalypse | minimum | rot and decay (Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose); Undermine; Bone Spirit; Ghostwalk; Locate Object | every rot and decay spell you asked for; no other mod has them |
+| Elemental Destruction Magic Redux | minimum | water (Rapids to Tidal Wave) and stone (Gravel to Wall of Earth); its three atronachs for the foreign sellers | the water attacks you asked for, and the Stone-Sleepers' stone line |
+| Triumvirate | extended | the druid's plants and snakes (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak); the shadow mage's Darkness, Reveal Secrets, Step Through Shadows | the Hist forest's growing spells and the Shadowscales' two rank rewards; Teel-Fen's power falls back to EDM's Wall of Earth |
+| CACO | extended | alchemy (section 4) | the alchemy overhaul and its critters; nothing else rests on it |
+| Fourth Era Spell-Crafting | extended | spellmaking (section 5) | spellmaking, unless we build our own plugin |
+
+So Apocalypse's lightning, Odin's poison line, Odin's Rilm's Cure, Apocalypse's Reynos' Fins and Odin's Selyn's Mist
+Slippers are left unused: Odin, Magic Expanded and Magic Expanded do those lines. All four spell packs are plugin-and-script
+mods, updated between 2022 and 2026; Enai Siaion makes his three as a set, and EDM Redux's description says it "should
+be compatible with essentially every other" spell mod.
 
 ## 4. Alchemy: CACO
 
@@ -182,10 +191,16 @@ brambles (Triumvirate), water stride (Magic Expanded's Water Walking), a geyser 
 (UESP's Morrowind spell list: Mark from Farena Arelas and Sirilonwe, Recall from Eraamion at Caldera). One mark at a
 time; Recall returns you to it from anywhere.
 
-**Skyrim's equivalent.** A new Morrowind character has roughly 40 to 90 magicka, so 18 is a fifth to a half of it; a
-new Skyrim character has 100. The same weight in Skyrim is about 40 magicka, at Apprentice level, where any caster can
-use it early but not freely. Magic Expanded's Mark (500 magicka) and Recall (250) are Expert spells: far dearer than
-Morrowind's.
+**Skyrim's equivalent.** The fair comparison is the share of a new character's magicka:
+
+| | Morrowind | Ours |
+|---|---|---|
+| Magicka of a new character | about 40 to 90 (Intelligence times the race's and sign's multiplier) | 100 |
+| Mark | 18: a fifth to a half of it | 40: two fifths of it |
+| Recall | 18 | 40 |
+| Level | no levels; cast reliably by a mage from the start | Apprentice Alteration (skill 25) |
+
+Magic Expanded's own Mark (500 magicka) and Recall (250) are Expert spells, far dearer than Morrowind's.
 
 **The method.** Our patch changes Magic Expanded's own two records: Alteration, Apprentice, 40 magicka each, one mark.
 No new spell and no new script. Sold by the foreign mages, as Morrowind's guild sold them: the Dunmer mages of
@@ -250,15 +265,22 @@ player activates the scar (an activator of ours placed on the tree by the place'
 3. plays the word-learnt sound (`UIShoutLearnSingle`);
 4. teaches the power (`teach_spell`) and shows its name.
 
-The streams at a word wall itself come out of the wall's glyph meshes, which carry a Nordic rune, so they cannot be
-used on a Hist; the Greybeards' version is the same effect with no rune. Every record named is vanilla; the only new
+Plainly: the streams you see at a word wall are part of the wall's own mesh, which carries the glowing Nordic word,
+so the wall's version cannot be put on a Hist. The Greybeards' word-giving effect is the same look with no wall: light
+streaming into the player, the same screen effect and the same sound. Could a small hidden copy of the wall's mesh,
+buried in the bark, give the true wall streams? Its streams start from the glowing word, so the word would show or the
+streams would come out of nowhere, and a cut-down copy of Bethesda's mesh would be a game file we may not ship
+(decision 0003). My judgement: no; the Greybeards' effect is the right one. Every record named is vanilla; the only new
 thing is one verb in the generic quest scripts.
 
 ### Each tree, its deed and its power
 
 Every deed is a minor quest written in the quest form's own words (a minder's lines, objectives with an area marker,
-and `take`, `use` and `death` triggers), plus where named one of the ceiling additions you approved on 16 November. The
-only new block in all seventeen is `learn_power`. Each grows from what that tree and its people need, as the place record
+`take`, `use` and `death` triggers, and results such as `open_recipe`, `unlock_door` and `switch_on`), plus where named
+one of the ceiling additions you approved in November, which are owed blocks: approved, not yet built, each proven once
+before its first use (`docs/design/blocks.md`, "Blocks owed"). Two blocks are new, and only two: `learn_power`, and
+**a deed found at its site** (a quest that starts when the player picks up a thing or kills a creature there, the same
+engine shape as the approved "first theft starts a quest", but for any thing). Each grows from what that tree and its people need, as the place record
 already says, and uses what stands there. Four can be **found without being sent**, as a word wall is: the quest starts
 when the player picks up or uses the thing at the site (the approved "a first theft that starts a quest" pattern), and
 the journal then points to the tree. Each power is a once-a-day greater power on the shout button, a different effect
@@ -268,26 +290,49 @@ from every other, below the Eye's Gaze, and worth its slot.
 |---|---|---|---|---|
 | **Helstrom** (Murkwood; the Root-Folk; the capital; Taleeka-Ma) | **Raid**: Veeskhleel, the Ghost People who steal eggs to hatch under their own tree, have taken a clutch from the egg-pool. Find their camp in the forest, take the eggs by force or unseen, lay them in the pool | lines, take, use, learn_power | **Breath of Spores**: every foe within 15 feet held still for 5 seconds | Skyrim's paralysis, the spriggan swarm's look |
 | **Vel-Sapha Stand** (Barsaebica; Root-Folk sap-tappers; a young tree far from the others) | **Hunt or drive off**: a giant snake in the reeds west of the stand takes the egg-tenders' catch (the record). Track it through the reeds and kill it; Calm or Paralyze let a weak fighter strike first | lines, death, learn_power | **Call Vipers**: two tree vipers fight for you for 60 seconds | a summon of the tree viper record we hold |
-| **Archon** (Nushara Bayou; the harbour folk, who swim the harbour as a road) | **Dive**: the harbour families' votive basket went down with a lighter in the harbour mouth among the slaughterfish. Dive and bring it up | lines, take, learn_power | **Swift Swimmer**: swim twice as fast and breathe water for 2 minutes | Magic Expanded's Swift Swim, Skyrim's water breathing |
-| **Aroxhu** (Okuwun-Rahei; the Clay-Mound People; eggs laid in warm clay pits at the roots) | **Brew**: the clay-pit eggs are sickening. The minder asks for a cure brewed by the player at the dye-and-sap alchemy table beside the Hist (the record) from three named marsh ingredients | lines, a potion the player made handed in, learn_power | **Shelter of the Mound**: fire, frost, shock and poison do half harm for 60 seconds | Odin's Resist Elements |
-| **Blackrose** (Tulmek Washes; its Hist lies drowned in the lake) | **Found**: on the leaning minder's platform at drowned Sheh-Ara lies its egg-stone, on which every hatchling was named (the Sheh-Ara record). Picking it up starts the deed; carry it out past the crocodiles and lay it at the drowned tree's roots | take (starts it), use, learn_power | **Drowned Sight**: see the living through water, mud and walls for 60 seconds | Skyrim's Detect Life |
-| **Jarecai** (Banujha Basin; the Mine-Burners; burning is a rite) | **Trial**: the elders let a stranger take a young warrior's trial at the burned mine (the record). Fight the trial's champion in the mine-mouth until he yields | lines, a fight that ends in a yield, learn_power | **Ring of Fire**: a ring of flame round you for 30 seconds burns whoever crosses it | Odin's Wall of Flames |
-| **Korydon** (Ultherus Swamp; the Chime-Keepers in an old Kothringi town) | **Found, then lay the dead**: a cracked Kothringi chime lies in the bead cairn under the oldest footings (the record). Taking it starts the deed: the Kothringi dead rise; put them down, then hang the chime at the Hist-shrine | take (starts it), death, use, learn_power | **Still the Beasts**: for 60 seconds beasts within 30 feet will not attack you | Skyrim's Calm on creatures |
-| **Lilmoth** (Althii; the feared third Hist; two minders who never act alone) | **Proved, then dive**: the two minders will not let a stranger near until both have seen the stranger heal: cast a healing spell on the hurt minder before the other. Then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl | lines, spell cast before a person as a test, take, learn_power | **Battle Fury**: for 30 seconds you strike a third harder and take a third more harm | Skyrim's fortify attack and a weakness effect |
-| **Noota Nara** (Chixathe Mesa; the village that killed a dragon with spears heated in its fire) | **Forge**: the spear-smith's apprentice can make dragonfire spear-tips again with fire salts (the record). Take the salts from the Sarpa roost on the mesa edge, then forge the first tip at the village forge | take, the opened recipe, lines, learn_power | **Burning Strikes**: for 60 seconds your weapon burns for 15 more fire damage | Odin's Shocking Strikes pattern, with fire |
-| **Stormhold** (Valley of Storms; Argonians and Dunmer; the Hist in the square's sap pool) | **Find the thief**: a clutch was taken from the sap pool and each quarter blames the other (the record). Follow the signs to the outlaws' hideout in the Silyanorn tunnels; the eggs are there, and so is the Dunmer boy who sold them. Bring the eggs back; hand him to the Vicecanons or let him go | lines, take, a final choice, learn_power | **Storm Skin**: for 60 seconds lightning strikes whoever is near you for 10 a second | Odin's Lightning Cloak |
+| **Archon** (Nushara Bayou; the harbour folk, who swim the harbour as a road) | **Dive**: the harbour families' votive basket went down with a lighter in the harbour mouth among the slaughterfish. Dive and bring it up | lines, take, learn_power | **Swift Swimmer**: swim twice as fast and breathe water for 2 minutes | Magic Expanded's Swift Swim, Odin's Waterbreathing |
+| **Aroxhu** (Okuwun-Rahei; the Clay-Mound People; eggs laid in warm clay pits at the roots) | **Brew**: the clay-pit eggs are sickening. The minder asks for a cure brewed by the player at the dye-and-sap alchemy table beside the Hist (the record) from three named marsh ingredients | lines, handing in a potion the player made (owed), learn_power | **Shelter of the Mound**: fire, frost, shock and poison do half harm for 60 seconds | Odin's Resist Elements |
+| **Blackrose** (Tulmek Washes; its Hist lies drowned in the lake) | **Found**: on the leaning minder's platform at drowned Sheh-Ara lies its egg-stone, on which every hatchling was named (the Sheh-Ara record). Picking it up starts the deed; carry it out past the crocodiles and lay it at the drowned tree's roots | found at its site, use, learn_power | **Drowned Sight**: see the living through water, mud and walls for 60 seconds | Skyrim's Detect Life |
+| **Jarecai** (Banujha Basin; the Mine-Burners; burning is a rite) | **Trial**: the elders let a stranger take a young warrior's trial at the burned mine (the record). Fight the trial's champion in the mine-mouth until he yields | lines, a fight that ends in a yield (owed), learn_power | **Ring of Fire**: a ring of flame round you for 30 seconds burns whoever crosses it | Skyrim's Wall of Flames effect |
+| **Korydon** (Ultherus Swamp; the Chime-Keepers in an old Kothringi town) | **Found, then lay the dead**: a cracked Kothringi chime lies in the bead cairn under the oldest footings (the record). Taking it starts the deed: the Kothringi dead rise; put them down, then hang the chime at the Hist-shrine | found at its site, death, use, learn_power | **Still the Beasts**: for 60 seconds beasts within 30 feet will not attack you | Skyrim's Calm on creatures |
+| **Lilmoth** (Althii; the feared third Hist; two minders who never act alone) | **Proved, then dive**: the two minders will not let a stranger near until both have seen the stranger heal: cast a healing spell on the hurt minder before the other. Then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl | lines, a spell cast in front of a person as a test (owed), take, learn_power | **Bind the Dying**: for 30 seconds, a foe (up to level 40) dealt a killing blow does not die but turns and fights for you in a frenzy, then falls. The mad tree before this one bent people to its will | Triumvirate's Possession (without Triumvirate: Magic Expanded's Command Humanoid) |
+| **Noota Nara** (Chixathe Mesa; the village that killed a dragon with spears heated in its fire) | **Forge**: the spear-smith's apprentice can make dragonfire spear-tips again with fire salts (the record). Take the salts from the Sarpa roost on the mesa edge, then forge the first tip at the village forge | take, open_recipe (in the form), lines, learn_power | **Burning Strikes**: for 60 seconds your weapon burns for 15 more fire damage | Odin's Shocking Strikes pattern, with fire |
+| **Stormhold** (Valley of Storms; Argonians and Dunmer; the Hist in the square's sap pool) | **Find the thief**: a clutch was taken from the sap pool and each quarter blames the other (the record). Follow the signs to the outlaws' hideout in the Silyanorn tunnels; the eggs are there, and so is the Dunmer boy who sold them. Bring the eggs back; hand him to the Vicecanons or let him go | lines, take, a choice on a message box (owed), learn_power | **Storm Skin**: for 60 seconds lightning strikes whoever is near you for 10 a second | Skyrim's Lightning Cloak effect |
 | **Truowa** (Lake Ulaish; the lake harbour) | **Break out**: Fort Gysilla's garrison holds the boat carrying Truowa's eggs (the record). Talk the commander round, steal the key to the boat shed, or fight | lines, take, unlock_door, learn_power | **Healing Sap**: health returns 10 points a second for 30 seconds | Magic Expanded's Regeneration |
 | **Tsonac** (Arnesian Jungle; the Stone-Sleepers; their Hist is asleep) | **Delve and mend**: the tree's dreams turned bad when a mason cut too deep under the mound (the record). Go down through the cut, put down what woke in the old foundations, and set back the cut stone | lines, death, use, switch_on, learn_power | **Stone Skin**: Ebonyflesh's armour for 60 seconds | Skyrim's Ebonyflesh |
-| **Uluo** (Althii; the Three Waters Tribe; raft-masters speak to the pool before a journey) | **Found**: a drifting raft in the back channel holds an old raft-master's speaking-cord. Taking it starts the deed: his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool | take (starts it), lines, learn_power | **Walk the Water**: walk on water and move a third faster for 2 minutes | Magic Expanded's Water Walking and Fortify Speed |
+| **Uluo** (Althii; the Three Waters Tribe; raft-masters speak to the pool before a journey) | **Found**: a drifting raft in the back channel holds an old raft-master's speaking-cord. Taking it starts the deed: his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool | found at its site, lines, learn_power | **Walk the Water**: walk on water and move a third faster for 2 minutes | Magic Expanded's Water Walking, Skyrim's speed effect |
 | **Teel-Fen Weir** (Barsaebica; the Sedge-Wardens; Heem-Jasa) | **The main quest**: the grey paste cleared from the young tree's scar (MQ3); its communion is given once its sap runs | the main quest's own stages, learn_power | **Wall of Trees**: trees rise where you point and block the way for 30 seconds | Triumvirate's Impenetrable Grove |
-| **Jal-Veesa** (Valley of Storms; the Sedge-Wardens; Weeltul) | **Steal from a beast**: once the main quest has healed the tree, Weeltul needs Sithis' beard, the minders' moss, which hangs on Reed-Sill Weir over the shallows the crocodile lies in (both records). Take it from under the crocodile's nose, or kill it | lines, take, learn_power | **Cleanse**: for 60 seconds no poison or disease takes hold, and the magic on you is dispelled | Skyrim's resist poison and disease, Apocalypse's Dispel Magic |
+| **Jal-Veesa** (Valley of Storms; the Sedge-Wardens; Weeltul) | **Steal from a beast**: once the main quest has healed the tree, Weeltul needs Sithis' beard, the minders' moss, which hangs on Reed-Sill Weir over the shallows the crocodile lies in (both records). Take it from under the crocodile's nose, or kill it | lines, take, learn_power | **Cleanse**: for 60 seconds no poison or disease takes hold, and the magic on you is dispelled | Skyrim's resist poison and disease, Magic Expanded's Dispel |
 | **Sarth-Hul Station** (Nha Enasa; Root-Folk keepers of a sapling cut from Helstrom's trees) | **Rescue**: a hunter is lost in the reeds (the record), hurt, among crocodiles and snakes. Find him; heal him or give him a potion, and he walks home | lines, give_item, learn_power | **Hide in the Reeds**: unseen and silent for 30 seconds, broken by any act | Skyrim's Invisibility and Muffle |
-| **Marzai** (Lake Ulaish; the mound's small tree; its minder keeps three camps' eggs) | **Found, a hunt at the water's edge**: a lantern where no boat should be (the record) is a wisp drawing egg-carriers into deep water. Killing it starts and ends the deed; the minder then calls the player to the tree | death (starts it), lines, learn_power | **Blinding Light**: foes within 30 feet are blinded for 10 seconds | Magic Expanded's Mass Blind |
+| **Marzai** (Lake Ulaish; the mound's small tree; its minder keeps three camps' eggs) | **Found, a hunt at the water's edge**: a lantern where no boat should be (the record) is a wisp drawing egg-carriers into deep water. Killing it starts and ends the deed; the minder then calls the player to the tree | found at its site, lines, learn_power | **Blinding Light**: foes within 30 feet are blinded for 10 seconds | Magic Expanded's Mass Blind |
 
 The kinds of deed are raid, hunt, dive, brew, found-and-carry, trial, lay-the-dead, proof, forge, find-the-thief,
 break-out, delve, found-and-return, main quest, theft from a beast, rescue and a hunt by the water. No two powers share an
-effect: two call a helper, but one is a fighter and the other blinds. Seven are for a fight, five for getting about or
+effect: only one calls a helper. Seven are for a fight, five for getting about or
 unseen, three for staying alive, and two for shaping a fight.
+
+**What each deed names, and whether we hold it.** "As built" is a record we hold and already place; "as planned" is a
+place or ecology record that promises it.
+
+| Tree | Creatures and things | Held or planned | Why a player keeps this power on the slot |
+|---|---|---|---|
+| Helstrom | Veeskhleel; eggs | Veeskhleel as built (Murkwood's bound people group); eggs as built (the place's egg pool) | surrounded by three or more: five seconds to heal, flee or kill |
+| Vel-Sapha | giant snake | as built (HTBM serpent; giant snakes in 17 regions) | the one power that adds bodies to a fight: for a stealth or archer build that needs a wall of teeth |
+| Archon | slaughterfish; votive basket | slaughterfish as built (Skyrim); the basket as planned (a quest thing placed by the place's story step) | every wreck and drowned ruin, and the long dive of the main quest |
+| Aroxhu | dye-and-sap alchemy table; marsh ingredients | as planned (Aroxhu's place record gives the table) | a fight with a fire, frost or storm caster, or a poisoner beast |
+| Blackrose | egg-stone at Sheh-Ara; crocodiles | egg-stone as planned (Sheh-Ara's record); crocodiles as built | scouting a ruin or a camp before going in, and finding what hides in water |
+| Jarecai | the trial's champion | as built (Mine-Burner tribesmen, the basin's bound group) | holding a doorway or a bridge: nothing crosses unburnt |
+| Korydon | Kothringi dead; the cracked chime | the dead as built (the Kothringi ruin undead group's records); the chime as planned (Korydon's record) | crossing beast country: crocodiles and wamasu let you pass |
+| Lilmoth | sea-drakes; the Fisher's bowl; the sunken shrine | sea-drakes as built (HTBM, in the Althii region); shrine and bowl as planned (Lilmoth's record) | a fight against many: the first to fall fights the rest |
+| Noota Nara | Sarpa raiders; fire salts; the forge | Sarpa as built (Chixathe's bound group); fire salts as built (Skyrim ingredient, placed by the deed); forge as planned | a long melee fight against anything weak to fire |
+| Stormhold | outlaws; the Dunmer boy; eggs; Silyanorn tunnels | outlaws as built (border bandits); the tunnels as planned (Stormhold's record); the boy is one new person | being swarmed in melee: everything close burns |
+| Truowa | Fort Gysilla's garrison; boat shed key | garrison as built (the forts' bound people); the shed as planned at the drafted fort | the emergency heal in a game with no natural healing |
+| Tsonac | what woke under the mound | restless dead as built (bound Argonian skeletons); the cut as planned (Tsonac's record) | standing toe to toe with a heavy hitter when you wear light armour |
+| Uluo | smugglers; the raft; the cord | smugglers as built (Nushara's bound group); raft and cord as planned | crossing open water and outrunning a pursuer |
+| Teel-Fen Weir | the main quest's things | as built in MQ3 | cutting a fight in half, or blocking a chase |
+| Jal-Veesa | the crocodile; Sithis' beard | crocodile as built; the moss as planned (Reed-Sill Weir's record) | the Ayleid sick ground, and any fight with a poisoner or a curse-caster |
+| Sarth-Hul | the lost hunter; crocodiles, snakes | the hunter is one new person; beasts as built | getting past a guard or out of a fight gone wrong |
+| Marzai | the wisp | as built (Skyrim's wisp record, placed by the deed) | breaking off from a group: blinded foes cannot follow |
 
 **Names checked** against your complaint: every power and authored spell has a plain name of the kinds Skyrim uses
 ("Breath of Spores" like Breath of Arkay, "Stone Skin", "Walk the Water", "Conjure Wamasu", "Sludge Bolt"). None is a
@@ -304,9 +349,9 @@ pupils, and its mother hall is the tree-minders' hall at Helstrom.
   Poison Spray, Paralyze and Sun Fire through its quests; Cure Disease and Cure Poison at rank; Turn Undead's claws.
 - **What it sells**, by rank, as Skyrim's College opens its sellers as you rise:
   - Helstrom (Taleeka-Ma, the hall): Restoration and Alteration to Adept at joining; to Expert from Grave-Singer
-    (Odin's Rilm's Cure, Magic Expanded's Regeneration and Rapid Regeneration, Apocalypse's Ghostwalk).
+    (Magic Expanded's Regeneration and Rapid Regeneration, Apocalypse's Ghostwalk).
   - Aroxhu (the alchemists by the Hist): the native Destruction of poison and rot: Magic Expanded's Viperbolt line,
-    Toxic Cloud and Poison Cloak; Odin's Spider Touch, Black Hand and Accelerated Decay; Apocalypse's Leech Seed and
+    Toxic Cloud and Poison Cloak; Odin's Black Hand; our Sludge line; Apocalypse's Leech Seed and
     Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank.
   - Tsonac (Akeeta-Sul's pupil): stone: Stoneflesh, Ironflesh, Ebonyflesh, and EDM's Gravel, Rock Blast, Stalagmite and
     Boulder for the Stone-Sleepers who build in stone.
@@ -324,11 +369,11 @@ Breton). A spell keeps its mod's name. Spells marked *(ours)* are the authored o
 
 | School | Native families | Foreign families |
 |---|---|---|
-| **Destruction** | *Lightning, as the wamasu has it*: Sparks, Lightning Bolt, Chain Lightning, Thunderbolt (Skyrim); Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury (Odin); Lightning Strike, Electrosphere (Apocalypse); Shock, Stormhand, Stormcell (Magic Expanded). *Poison*: Poison Spray, Viperbolt, Potent and Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch (Magic Expanded); Spider Touch, Black Hand, Poison Strikes (Odin). *Rot and decay*: Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose (Apocalypse); Corrosion, Accelerated Decay (Odin); Corrode Armor, Withering Bolt (Magic Expanded). *Water*: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave (EDM). *Stone*: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth (EDM). *Sludge*: Sludge, Sludge Bolt, Mire *(ours)*. *Drain and absorb*: Absorb Health, Absorb Stamina, Absorb Magicka (Magic Expanded); Draining Touch, Draining Shroud (Triumvirate); Vampiric Drain (Dawnguard). | Fire and frost, Skyrim's and Odin's: Flames to Fire Storm, Frostbite to Blizzard; Magic Expanded's Fire Bite, Cold Touch, Conflagration |
+| **Destruction** | *Lightning, as the wamasu has it*: Sparks, Lightning Bolt, Chain Lightning, Thunderbolt, Lightning Storm (Skyrim); Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury (Odin). *Poison*: Poison Spray, Viperbolt, Potent and Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch (Magic Expanded). *Insect swarm*: Black Hand (Odin). *Rot and decay*: Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose (Apocalypse). *Water*: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave (EDM). *Stone*: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth (EDM). *Sludge*: Sludge, Sludge Bolt, Mire *(ours)*. *Drain and absorb*: Absorb Health, Absorb Stamina, Absorb Magicka (Magic Expanded). | Fire and frost, Skyrim's as Odin improves them: Flames to Fire Storm, Frostbite to Blizzard |
 | **Conjuration** | *Marsh creatures* *(ours)*: Conjure Mudcrab, Conjure Swamp Leech (Novice); Conjure Kotu Gava, Conjure Bog Dog (Apprentice); Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing (Adept); Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti (Expert); Conjure Behemoth, Conjure Storm Wamasu (Master). *Plants and snakes*: Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar (Triumvirate). *The dead*, Cardruhn's and Neeja's: the plan's necromancy, Bone Spirit (Apocalypse). | Familiar and the atronachs; EDM's Earth, Wind and Water Atronachs; bound weapons and armour (Skyrim, Magic Expanded); Dremora Lord |
-| **Alteration** | Water Walking, Water Strider, Swift Swim (Magic Expanded); Waterbreathing, Selyn's Mist Slippers (Odin); Reynos' Fins, Undermine (Apocalypse); Impenetrable Grove (Triumvirate); Stoneflesh, Ironflesh, Ebonyflesh; Telekinesis; Detect Life and Detect Dead | Mark and Recall (Magic Expanded, re-tiered); Paralyze; Magelight; Tinur's Hoptoad and the Slowfall line (Magic Expanded); Locate Object (Apocalypse); Levitate (one placed reward) |
+| **Alteration** | Water Walking, Water Strider, Swift Swim (Magic Expanded); Waterbreathing (Odin); Undermine (Apocalypse); Impenetrable Grove (Triumvirate); Stoneflesh, Ironflesh, Ebonyflesh; Telekinesis; Detect Life and Detect Dead | Mark and Recall (Magic Expanded, re-tiered); Paralyze; Magelight; Tinur's Hoptoad and the Slowfall line (Magic Expanded); Locate Object (Apocalypse); Levitate (one placed reward) |
 | **Illusion** | Muffle, Invisibility, Calm, Fear, Pacify, Throw Noise, Clairvoyance; Hush and Mute (Odin), the Agaceph's stillness; Darkness, Reveal Secrets, Step Through Shadows (Triumvirate), the Shadowscales' | Fury, Frenzy, Mayhem, Harmony, Courage; Command Humanoid (Magic Expanded) |
-| **Restoration** | Healing, Fast Healing, Close Wounds; Regeneration, Rapid Regeneration (Magic Expanded); Cure Disease, Cure Poison (Magic Expanded); Rilm's Cure (Odin); Spirit of the Oak (Triumvirate); Turn Undead, Circle of Protection, Sun Fire (grave-singers) | Wards, Healing Hands, Guardian Circle; Dibella's priestess's healing at Gideon |
+| **Restoration** | Healing, Fast Healing, Close Wounds; Regeneration, Rapid Regeneration (Magic Expanded); Cure Disease, Cure Poison (Magic Expanded); Spirit of the Oak (Triumvirate); Turn Undead, Circle of Protection, Sun Fire (grave-singers) | Wards, Healing Hands, Guardian Circle; Dibella's priestess's healing at Gideon |
 
 **Summons of our creatures: the method.** A summon in Skyrim is three records: a copy of the creature's actor record
 marked summonable, a magic effect of the "summon creature" kind pointing at it (cast on a target location, 60 seconds),
@@ -362,13 +407,14 @@ shape, measured from Skyrim.esm; summons last 60 seconds as Skyrim's do.
 | Sludge | Destruction, Novice | 14 a second | 6 poison damage a second; the target slowed by a fifth while held | concentration, aimed | Naga raiders; a starting poisoner | the first marsh spell: slows a charging beast |
 | Sludge Bolt | Destruction, Apprentice | 45 | 25 poison damage and slowed by a third for 5 seconds | fire and forget, aimed | Naga-Kur patrols; Aroxhu's alchemists sell it | stops an archer or a runner |
 | Mire | Destruction, Adept | 90 | 40 poison damage in 15 feet, all slowed by 40 per cent for 8 seconds | fire and forget, area | Hist-root zealots; the Unbound | a crowd at a doorway |
-| Conjure Mudcrab, Conjure Swamp Leech | Conjuration, Novice | 107 | a mudcrab or a swamp leech fights for you | target location | Naka-Desh river folk; children of hunting families | the first summon, a cheap distraction |
-| Conjure Kotu Gava, Conjure Bog Dog | Conjuration, Apprentice | 150 | a kotu gava (poison spit) or a bog dog | target location | Hutan-Tzel hunters | a ranged harrier, a fast biter |
-| Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing | Conjuration, Adept | 214 | a crocodile, a centipede (poison) or a hackwing (flies) | target location | Naga-Kur; sold at Hirecan and Yulca | a strong fighter in water, a poisoner, a flyer against archers |
-| Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti | Conjuration, Expert | 322 | a wamasu (lightning cloak), a giant snake or a kagouti | target location | Naga-Kur shamans; tomes found in the Valley of Storms and Murkwood | the hard fight |
-| Conjure Behemoth, Conjure Storm Wamasu | Conjuration, Master | 358 | a spiny behemoth; a storm wamasu | target location | none sell them: tomes found, one at a Naga-Kur dream-wallow in Murkwood, one at a storm-wamasu nest in the Valley of Storms | the boss fight in the open marsh |
+| Conjure Mudcrab, Conjure Swamp Leech | Conjuration, Novice | 107 | a mudcrab (Skyrim.esm EncMudcrabMedium) or a swamp leech (BirbWalker21_Leeches.esp BW21_EncLeechSmall0) fights for you | target location | Naka-Desh river folk; children of hunting families | the first summon, a cheap distraction |
+| Conjure Kotu Gava, Conjure Bog Dog | Conjuration, Apprentice | 150 | a kotu gava (King of the Murkmire KotuGava01; poison spit) or a bog dog (mihailnixcreatures.esp mihailnixhound_NPC) | target location | Hutan-Tzel hunters | a ranged harrier, a fast biter |
+| Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing | Conjuration, Adept | 214 | a crocodile (Curse of Cipactli CIPHTBMCrocodile), a giant centipede (CIPHTBMCentipede; poison) or a hackwing (CIPHTBMHackwing; flies) | target location | Naga-Kur; sold at Hirecan and Yulca | a strong fighter in water, a poisoner, a flyer against archers |
+| Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti | Conjuration, Expert | 322 | a wamasu (CIPHTBMWamasu; lightning cloak), a giant snake (CIPHTBMSerpent) or a kagouti (mihailkagouti.esp mihailkagouti) | target location | Naga-Kur shamans; tomes found in the Valley of Storms and Murkwood | the hard fight |
+| Conjure Behemoth, Conjure Storm Wamasu | Conjuration, Master | 358 | a spiny behemoth (CIPHTBMBehemoth); a storm wamasu (CIPHTBMWamasuAlpha) | target location | none sell them: tomes found, one at a Naga-Kur dream-wallow in Murkwood, one at a storm-wamasu nest in the Valley of Storms | the boss fight in the open marsh |
 
-The 17 communion powers are in section 8; each is a greater power (once a day, no magicka), with a stronger copy for
+Each summoned creature is our copy of the record named, fixed at the strength of that record and never levelled to
+the player (decision 0035): a Novice mudcrab is always a mudcrab. The 17 communion powers are in section 8; each is a greater power (once a day, no magicka), with a stronger copy for
 the "Use" ending. Their magnitudes are those of the spells their effects come from.
 
 ## 12. Woven into the province
@@ -412,8 +458,8 @@ tomes; wrecks hold foreign tomes; the two Master summons lie where section 11 sa
 ## 13. The story and quests that touch it
 
 - **The main quest.** Teel-Fen Weir's and Jal-Veesa's communions follow their healing (MQ2, MQ3). The final fight's
-  helps get their spells: the Toklea elder's tome "that burns the guardian far worse than anything else" is Odin's
-  Lightning Fury (the hydra is weak to shock in its record, to be confirmed at writing, else Fire Storm); the steward's
+  helps get their spells: the Toklea elder's tome "that burns the guardian far worse than anything else" is chosen
+  at writing from what the guardian's record is weakest to (Odin's Lightning Fury if shock, Fire Storm if fire); the steward's
   storm scrolls are Stormcell; the paralysing scrolls are Magic Expanded's Paralysis Rune. The endings change every
   communion power as section 8 says.
 - **The Sisei-Xul's line** gives the book of spellmaking (section 5) and opens its rank sellers (section 9).
@@ -432,7 +478,7 @@ Agent effort is given as work, not as hours, which I cannot estimate reliably.
 | Stack | six dependency rows and credits; CACO and Fourth Era Spell-Crafting shown loading on 1.7.104; a houseCARL sweep | one stack lane; downloads about 800 MB |
 | Patch plugin | seller sheets for 25 sellers; loot placements; Mark and Recall re-tiered; 3 sludge spells; 12 summons (36 records with their actor copies and tomes); 17 powers and 17 stronger copies; the tome-injecting quests on the shutdown list | about 150 records, one deliver lane |
 | SPID file | spells for about 25 people groups | one small file |
-| The block | `learn_power`, one generic script verb, proven once by the block test | one block lane, and one owner check of the moment in game |
+| The blocks | two new: `learn_power` (one generic script verb) and a deed found at its site; plus five owed blocks you already approved (a yield, a spell cast as a test, a potion handed in, a message-box choice, and the first-theft pattern the found deed shares an engine with), each proven once by the block test | one block lane, and one owner check of each in game |
 | Communion deeds | 17 minor quests through quest-write, review and paper playtest | the largest part: quest lanes, a few trees at a time as their places are drafted |
 | Places | the scar activator and each deed's things placed by the place's story step | part of each place's draft |
 | CACO's integration | census, harvestable and critter bindings, trader kits | one ecology lane |

@@ -17,7 +17,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | A4 | Comments in code and build inputs that name moved or deleted files corrected, without staling built places and without a rebuild | retire | todo |
 | A5 | The 56 broken links in story/ fixed and the story explorer republished | retire | todo |
 | A6 | The "placed by us or by Black Marsh & Valenwood" killable wording and code sorted | retire | todo |
-| B1 | The magic proposal rewritten as one proposal from broad mod research (Nexus API): alchemy mod 19924, spellmaking mod 19697, nature arts mod 37665, Magic Expanded, Mark and Recall at Morrowind's level, Argonian destruction and conjuration, communion designed per tree and tree minder with the word-wall effect, the Argonian magic faction, disease and poison in the ecology checked, Call the Wind out, naming faults fixed | magic | todo |
+| B1 | The magic proposal rewritten as one proposal from broad mod research (Nexus API): alchemy mod 19924, spellmaking mod 19697, nature arts mod 37665, Magic Expanded, Mark and Recall at Morrowind's level, Argonian destruction and conjuration, communion designed per tree and tree minder with the word-wall effect, the Argonian magic faction, disease and poison in the ecology checked, Call the Wind out, naming faults fixed | magic | done (one proposal from Nexus research; communion per tree; owner note for #105) |
 | C1 | People's routines and door locking checked against Skyrim | routines | todo |
 | C2 | A plan for people's appearances: parameterised, hierarchical by tribe and region, heads matching bodies | looks | todo |
 | C3 | Place maps in the studio (interactive, made and updated automatically with drafting) and a minimap in the editor | studio-maps | todo |
