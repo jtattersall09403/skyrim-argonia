@@ -107,7 +107,9 @@ def _schema(form) -> list[tuple[str, str]]:
 
 
 def _stage_sets(results) -> list[int]:
-    return [r["stage"] for r in results if r["do"] == "set_stage"]
+    """The stages a block of results sets: its set_stage rows, and each button of a choice."""
+    return [r["stage"] for r in results if r["do"] == "set_stage"] + \
+        [b["stage"] for r in results if r["do"] == "choice" for b in r["buttons"]]
 
 
 def start_on(form: dict, others: list[dict] | None) -> set[str] | None:
@@ -146,7 +148,8 @@ class Form:
         self.numbers = sorted(self.stages)
         self.refs = {r["id"]: r for r in f["refs"]}
         self.lines = f["lines"]
-        self.triggers = f["triggers"]
+        self.triggers = [t for t in f["triggers"] if "sets" in t]   # a cast that sets a number moves no stage
+        self.casts = [t for t in f["triggers"] if "sets" not in t]
         self.endings = [n for n, s in self.stages.items() if s["ending"] != "none"]
         self.first_end = min(self.endings) if self.endings else None
 
@@ -914,7 +917,15 @@ def _limits(fm: Form):
 
 
 def _switch_results(results):
-    return [r for r in results if r["do"] in ("switch_on", "switch_off")]
+    """The switches the player could see happen: a switch between a fade to black and the fade back is behind the
+    black, so it is not one of them."""
+    out, black = [], False
+    for r in results:
+        if r["do"] == "fade":
+            black = r["to"] == "black"
+        elif r["do"] in ("switch_on", "switch_off") and not black:
+            out.append(r)
+    return out
 
 
 def _away(fm: Form):
@@ -963,6 +974,7 @@ def _completes(fm: Form):
 
 def _death_hostile(fm: Form):
     lives = {m["ref"] for m in fm.f["must_live"]}
+    lives |= {r["ref"] for st in fm.f["stages"] for r in st["results"] if r["do"] == "kill"}   # the quest kills them
     return [("death-hostile", f"trigger {t['id']}: {t['ref']} is neither hostile nor a who-must-live person, and "
              "the kill is not marked the player's choice")
             for t in fm.triggers if t["kind"] == "death" and not fm.refs[t["ref"]].get("hostile")

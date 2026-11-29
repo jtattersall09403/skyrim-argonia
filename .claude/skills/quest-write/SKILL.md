@@ -121,7 +121,13 @@ general.md's table of dramatic jobs, never scripted.
 7. **Switching a person or thing on or off** is the result of a line, a take or a use only, for a reference in
    an interior other than the speaker's or the thing's, or across the line between interior and exterior, or, both
    outdoors, at least 18,000 units from it (a town's streets are one exterior: a person who "went ahead" waits in an
-   interior); nothing appears or vanishes in view.
+   interior); nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
+   `endingScene`'s `before`), where a person may go or come beside the player.
+   The other moments a stage can stage: `killNpc` (their who-must-live row closes at the stage before), `showChoice`
+   (a message box after the line has ended, one button per choice, each with its `when`), `setPlayerName` (the
+   character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets
+   its spot at the place), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
+   that school cast at the person; only spells that land on them count, never a self-cast).
 8. **One person may speak first**: placed a step from the door the player arrives through, they greet the player
    there (the quest's one force-greet), with a marker on them and the same line open as a topic.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,

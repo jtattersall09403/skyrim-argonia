@@ -82,21 +82,33 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 8 | One quest moving another | a stage starting a quest; another quest's stage as a trigger and as a start; a quest completed |
 | 9 | The Hist's two states | one enable parent switched off shows the dead twin |
 | 14 (inside the hall) | A chest by the hall door | a chest opened in a room, then the room's door used to leave it |
+| 15 (hall) | A choice on a message box, then a hearing after a fade | a take inside opening a box whose buttons show by condition; a fade to black and back |
+| 16 (hall) | A fade to black after which a person is gone | the hall door used; a person switched off behind the black |
+| 17 (hall) | A stage that kills one named person | a stage's kill, and the death moving the quest as any death |
+| 21 | The character menu at a stage | the character menu (looks and name) opened by a stage |
+| 22 | The ending vision | the fade, switches behind it, messages in turn, the fade back (an ending with no speakers) |
+| 23 | An arrival moves the quest | the quest's own trigger box at a place, then a line in the hall |
+| 24 | A fight that ends in a yield | a fight a line starts; the beaten person yields alive, stops fighting, then talks |
+| 25 | A spell cast in front of a person as a test | a school's spell cast at a person opening a line; one named spell cast at another setting a stage; a take after it |
+| 26 | A power learnt with the word wall's look | the word-giving effect and sound, then the power taught |
+| 27 | A quest found by a take or a death | two quests with no giver, started by a take and by a death at their site |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 14 stations and about 30 minutes for the whole walk. The order puts the most-used shapes first, so the
-owner can stop anywhere: whatever he has walked is recorded as proven. A station is walked again alone on a new
-game of its own, because none depends on another.
+That is 24 stations and about 50 minutes for the whole walk. Posts 21 to 27 are a second row, 800 units north of
+the first. The order puts the most-used shapes first, so the owner can stop anywhere: whatever he has walked is
+recorded as proven. A station is walked again alone on a new game of its own, because none depends on another.
 
-Fifteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
-spell cast as a test, a potion handed in, a choice on a message box with a hearing after it, a fade after which a
-person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, an
-objective with no marker until you reach its place, a quest found at its site, a first theft and a visitor who
-wakes you, an ally called by a power, a defence with an hour to prepare, and a place that changes. The main quest
-needs eight of them: the choice, the yield, the arrival with no marker, the spell test, the ending vision, the kill,
-the name and the fade. The communion deeds and the faction lines need the rest. Each has its station written in the
-table now, under `OWED`, with what the station will check. Its station is built the day its block is, and no quest
-can use the block before the owner has walked that station.
+Five blocks stay owed, under `OWED`. No quest record uses them, and the plots that plan them are still with the
+owner, so their shape is not fixed. Each is built, with its station, when its first quest is written:
+- the first theft that starts a quest, and a visitor who wakes you (the thieves' line,
+  `story/design/quests/lines/thieves.md`). A theft is Skyrim's tracked stat "Items Stolen", not a take of the quest's
+  own thing, so it is a block of its own;
+- an ally called by one power and sent away by another, and a defence with an hour to prepare (the Chainbreakers'
+  line, `story/design/quests/lines/chainbreakers-newworld.md`);
+- a place that changes after a line ends (the merchants' line, `story/design/quests/lines/merchants.md`);
+- a potion the player brewed, handed in (the faction lines and the communion deeds, magic proposal section 8).
+  Nothing in Skyrim's own records or scripts tells a brewed potion by its effect: a quest asks for a named potion
+  (`hasItem`), which the form already builds. The block waits for the first quest that needs more than that.
 
 ## Evidence: the recorder
 

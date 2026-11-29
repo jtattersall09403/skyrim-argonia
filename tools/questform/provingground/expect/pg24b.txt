@@ -1,0 +1,7 @@
+station pg24b ARG_PG_PG24B Station 27: A quest found by a take or a death
+step 1 kill the mudcrab by post 27: a second quest starts
+when stage ARG_PG_PG24B >= 10
+expect objective ARG_PG_PG24B 10 shown
+step 2 tell Keeper 27 (the second one, just east)
+when stage ARG_PG_PG24B >= 20
+expect quest ARG_PG_PG24B completed

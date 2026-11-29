@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg17",
+  "editor_id": "ARG_PG_PG17",
+  "name": "Proving Ground 17: A stage that kills one named person",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Hall Keeper 17 says one word from her ends the man beside her."
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "kill",
+     "ref": "person.pg17.doomed"
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "The man beside her is dead."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Hall Keeper 17 for the word.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg17.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg17.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7320.0,
+    "y": -4400.0,
+    "z": 5868.0
+   },
+   "name": "Keeper 17"
+  },
+  {
+   "id": "person.pg17.doomed",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7480.0,
+    "y": -4380.0,
+    "z": 5868.0
+   },
+   "name": "Hall Doomed 17"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg17.begin",
+   "speaker": "person.pg17.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 17.",
+   "text": "Station 17: A stage that kills one named person.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg17.word",
+   "speaker": "person.pg17.keeper",
+   "kind": "topic",
+   "prompt": "Say the word.",
+   "text": "So be it. Station 17.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "death.person.pg17.doomed.20-30",
+   "kind": "death",
+   "ref": "person.pg17.doomed",
+   "prerequisite": 20,
+   "sets": 30
+  }
+ ],
+ "must_live": []
+}

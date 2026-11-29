@@ -44,7 +44,8 @@ static class QuestForm
             SetRank = 27, ChangeRegard = 28, SwitchOn = 29, SwitchOff = 30, LockDoor = 31, UnlockDoor = 32, ShowMessage = 33,
             SpeakerHostile = 34, StartQuest = 35, GiveOwnership = 36, TeachSpell = 37, ForgetSpell = 38, MakeEnemy = 39, MakePeace = 40,
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
-            LearnIngredient = 49;
+            LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
+            StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -54,7 +55,8 @@ static class QuestForm
             ["give_ownership"] = GiveOwnership, ["teach_spell"] = TeachSpell, ["forget_spell"] = ForgetSpell, ["make_enemy"] = MakeEnemy,
             ["make_peace"] = MakePeace, ["leave_faction"] = LeaveFaction, ["add_perk"] = AddPerk, ["remove_perk"] = RemovePerk,
             ["mark_on_map"] = MarkOnMap, ["set_bounty"] = SetBounty, ["own_room"] = OwnRoom, ["raise_skill"] = RaiseSkill,
-            ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient,
+            ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient, ["kill"] = Kill, ["fade"] = Fade,
+            ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["fight_to_yield"] = StartFight,
         };
     }
     public sealed record Row(int Op, FormKey What, float Num);
@@ -75,8 +77,15 @@ static class QuestForm
     public const string TakeRefScript = "defaultSetStageOnPlayerAcquireItem";
     public const string TakeScript = "defaultSetStageOnPlayerAcquire", UseScript = "defaultSetStageAliasScript",
         ReadScript = "defaultSetStageOnCloseBook", DeathScript = "defaultSetStageOnDeathRefAlias";
+    // An arrival's trigger box: Skyrim.esm's defaultSetStageTRIG with vanilla's set-stage trigger script on the box, sized as
+    // the commonest of Skyrim.esm's (about 1,200 by 1,200 by 900 units; the bounds are half sizes)
+    public const string ZoneScript = "defaultSetStageTrigScript";
+    public static readonly FormKey ZoneBase = FormKey.Factory("033F50:Skyrim.esm");
+    public const float ZoneHalf = 600, ZoneHalfHeight = 450;
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
-    public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3;
+    public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5;
+    public const string WordSoundKey = "10F85E:Skyrim.esm";   // QSTGreybeardRumbleSD: the rumble as the Greybeards give a word
+    public static readonly string[] Schools = ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"];
 
     // ---- the forms
     /// Every quest form (*.json) of the directories, by file name; a directory not there holds none.
@@ -323,6 +332,8 @@ static class QuestForm
     static Row[] Result(Ctx c, Built b, JsonElement res, FormKey self, int stage = 0)
     {
         var w = S(res, "do");
+        if (w == "learn_power" && stage == 0) throw c.No("vocabulary", "learn_power is a stage's result (the learning moment plays as the stage begins)");
+        if (w == "learn_power") return [new Row(Op.PlayShader, WordShader, WordSeconds), new Row(Op.PlaySound, WordSound, 0), new Row(Op.TeachSpell, Spell(c, b, S(res, "spell")), 0)];
         if (!Op.OfResult.TryGetValue(w, out var op)) throw c.No("vocabulary", $"no result {w}");
         return w switch
         {
@@ -348,8 +359,76 @@ static class QuestForm
             "show_message" => [new Row(op, Message(c, b, S(res, "text")), 0)],
             "speaker_hostile" => [new Row(op, FormKey.Null, 0)],
             "start_quest" => [new Row(op, QuestKey(c, S(res, "quest")), I(res, "stage"))],
+            "kill" => [new Row(op, PersonRef(c, b, S(res, "ref"), w), 0)],
+            "fade" => [new Row(op, FormKey.Null, S(res, "to") switch { "black" => 1, "clear" => 0, var x => throw c.No("vocabulary", $"no fade to {x}") })],
+            "character_menu" => [new Row(op, FormKey.Null, 0)],
+            "fight_to_yield" => [new Row(op, FightKey(c, b, S(res, "ref")), 0)],
+            "choice" => stage > 0 ? Choice(c, b, res, op) : throw c.No("vocabulary", "a choice is a stage's result, shown once the line that leads to it has ended"),
             _ => throw c.No("vocabulary", $"no result {w}"),
         };
+    }
+    // The learning moment of a power (blocks.md): the Greybeards' word-giving effect on the player, the word wall's sound,
+    // then the power taught
+    public static readonly FormKey WordShader = FormKey.Factory("091870:Skyrim.esm");   // GreybeardPlayerPowerAbsorbFXS
+    public static readonly FormKey WordSound = FormKey.Factory(WordSoundKey);
+    public const float WordSeconds = 5;
+    // A fight to a yield (blocks.md): a quest of its own for the fight (priority 90, as Skyrim's DGIntimidateQuest), its
+    // one alias the person, Essential only while that quest runs, so the beaten person drops to bleedout instead of dying;
+    // the bleedout (ARG_AliasEffects On 5) sets this quest's stage, stops the combat and stops the fight quest, which
+    // clears the alias and leaves the person mortal. Every other stage of this quest stops the fight quest too, so no way
+    // out (the player leaving, another stage, an ending) leaves the person essential.
+    public const string FightAlias = "opponent";
+    /// A fight to a yield's own quest as FightQuest builds it: priority 90, one alias (the person), whose one script is
+    /// ARG_AliasEffects on the bleedout: the one quest of ours whose alias is Essential, and only while it runs.
+    public static bool IsFight(IQuestGetter q) => q.Priority == 90 && q.Aliases.Count == 1 && q.Aliases[0].Name == FightAlias
+        && q.VirtualMachineAdapter?.Aliases.SingleOrDefault()?.Scripts.SingleOrDefault() is { } s && s.Name == AliasScript
+        && s.Properties.OfType<IScriptIntPropertyGetter>().Any(p => p.Name == "On" && p.Data == AliasOnYield);
+    static FormKey FightKey(Ctx c, Built b, string id)
+    {
+        var r = RefOf(c, b, id, "fight_to_yield");
+        if (!r.Npc) throw c.No("fight", $"fight_to_yield names {id}, which is not a person");
+        return c.Key($"fight:{b.Qid}:{id}");
+    }
+    static Quest FightQuest(Ctx c, Built b, Ref r, int fightStage, int pre, int sets)
+    {
+        var k = c.Key($"fight:{b.Qid}:{r.Id}");
+        if (c.Mod.Quests.Any(q => q.FormKey == k)) throw c.No("trigger", $"{r.Id} yields twice");
+        var q = new Quest(k, SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Fight_{Slug(r.Id)}", Priority = 90, Flags = 0 };
+        var a = new QuestAlias { ID = 0, Type = QuestAlias.TypeEnum.Reference, Name = FightAlias, Flags = QuestAlias.Flag.Essential | QuestAlias.Flag.AllowReserved };
+        a.ForcedReference.SetTo(r.Placed);
+        q.Aliases.Add(a);
+        var e = new ScriptEntry { Name = AliasScript };
+        e.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets), new Row(Op.EndFight, r.Placed, 0), new Row(Op.StopQuest, FormKey.Null, 0)]));
+        e.Properties.Add(QuestKit.Int("On", AliasOnYield));
+        var f = new QuestFragmentAlias { Property = new ScriptObjectProperty { Name = "", Object = new FormLink<ISkyrimMajorRecordGetter>(k), Alias = 0 } };
+        f.Scripts.Add(e);
+        q.VirtualMachineAdapter = new QuestAdapter { Aliases = { f } };
+        c.Mod.Quests.Add(q);
+        foreach (var st in A(b.F, "stages").Select(x => I(x, "number")).Where(n => n != fightStage))
+            Add(b.Own, st, new Row(Op.StopOther, k, 0));
+        return q;
+    }
+    // A choice on a message box: the Message (one button per choice, each with its own conditions; a hidden button keeps
+    // its number), shown by one row that waits for the press, then per button a guard on its number and its stage.
+    static Row[] Choice(Ctx c, Built b, JsonElement res, int op)
+    {
+        var text = S(res, "text"); var buttons = A(res, "buttons").ToList();
+        if (buttons.Count is < 2 or > 10) throw c.No("vocabulary", $"a choice has 2 to 10 buttons, not {buttons.Count}");
+        var k = c.Key($"choice:{b.Qid}:{Sha(text)}");
+        if (!c.Mod.Messages.Any(m => m.FormKey == k))
+        {
+            var m = new Message(k, SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Choice_{Sha(text)[..6]}", Description = text, Flags = Mutagen.Bethesda.Skyrim.Message.Flag.MessageBox };
+            foreach (var x in buttons)
+            {
+                var mb = new MessageButton { Text = S(x, "label") };
+                foreach (var cd in A(x, "conditions")) mb.Conditions.Add(Condition(c, b, cd));
+                m.MenuButtons.Add(mb);
+            }
+            c.Mod.Messages.Add(m);
+        }
+        var rows = new List<Row> { new(op, k, buttons.Count) };
+        for (var i = 0; i < buttons.Count; i++) { rows.Add(new Row(Op.IfChoice, FormKey.Null, i)); rows.Add(new Row(Op.SetStage, FormKey.Null, I(buttons[i], "stage"))); }
+        return [.. rows];
     }
     static FormKey PlacedRef(Ctx c, Built b, string id, string what)
     {
@@ -1386,8 +1465,37 @@ static class QuestForm
         var seen = new HashSet<string>();
         foreach (var t in A(b.F, "triggers"))
         {
-            var id = S(t, "id"); var kind = S(t, "kind"); var pre = I(t, "prerequisite"); var sets = I(t, "sets");
+            var id = S(t, "id"); var kind = S(t, "kind");
             if (!seen.Add(id)) throw c.No("unique-ids", $"two triggers {id}");
+            if (kind == "cast")
+            {
+                // a spell of a school cast on a person by the player: ARG_AliasEffects on the person's alias, on the magic
+                // effect applied (as MG01 hooks its spell test on its target's alias); its rows set a number, or the stage
+                var cr = RefOf(c, b, S(t, "ref"), $"trigger {id}");
+                if (!cr.Npc) throw c.No("trigger", $"{id}: a spell is cast on a person");
+                var school = S(t, "school");
+                if (!Schools.Contains(school)) throw c.No("vocabulary", $"{id}: no school {school}");
+                var ce = new ScriptEntry { Name = AliasScript };
+                List<Row> crow = So(t, "number") is { } num ? [new Row(Op.SetNumber, Number(c, num), 1)]
+                    : [new Row(Op.IfStageDone, b.Q.FormKey, I(t, "prerequisite")), new Row(Op.SetStageIfRunning, b.Q.FormKey, I(t, "sets"))];
+                ce.Properties.AddRange(Arrays(crow));
+                ce.Properties.Add(QuestKit.Int("On", AliasOnCast));
+                ce.Properties.Add(new ScriptStringProperty { Name = "School", Data = school });
+                var eff = So(t, "effect");
+                if (eff != null)
+                {
+                    // the one spell or effect the person asks for (MG01's StoneScript names its spells): a spell by its first effect
+                    var ek = FormKey.Factory(eff);
+                    var mg = c.Mods.SelectMany(m => m.MagicEffects).FirstOrDefault(x => x.FormKey == ek)?.FormKey
+                        ?? c.Mods.SelectMany(m => m.Spells).FirstOrDefault(x => x.FormKey == ek)?.Effects.FirstOrDefault()?.BaseEffect.FormKey
+                        ?? throw c.No("vocabulary", $"{id}: {eff} is no spell or magic effect of the load order");
+                    ce.Properties.Add(QuestKit.Obj("Effect", mg));
+                }
+                AddAliasScript(c, b, cr, ce, id);
+                b.Labels.Add($"trigger={id}|cast|{cr.Id}|{school}{(eff != null ? "~" + eff : "")}|" +(So(t, "number") is { } n2 ? $"number={n2}|-1|-1|" : $"{I(t, "prerequisite")}|{I(t, "sets")}|"));
+                continue;
+            }
+            var pre = I(t, "prerequisite"); var sets = I(t, "sets");
             if (kind == "quest_stage")
             {
                 var other = S(t, "quest");
@@ -1397,6 +1505,33 @@ static class QuestForm
                 continue;
             }
             var r = RefOf(c, b, S(t, "ref"), $"trigger {id}");
+            if (kind == "yield")
+            {
+                // a fight's yield: the fight quest of its own (FightQuest), started by the stage's fight_to_yield
+                var yr = RefOf(c, b, S(t, "ref"), $"trigger {id}");
+                if (!yr.Npc) throw c.No("trigger", $"{id}: only a person yields");
+                var fs = A(b.F, "stages").Where(st => A(st, "results").Any(x => S(x, "do") == "fight_to_yield" && S(x, "ref") == yr.Id)).Select(st => I(st, "number")).ToList();
+                if (fs.Count != 1) throw c.No("trigger", $"{id}: {fs.Count} stages start a fight with {yr.Id}, not one");
+                if (I(t, "prerequisite") != fs[0]) throw c.No("trigger", $"{id}: the yield's prerequisite is not the stage that starts the fight ({fs[0]})");
+                FightQuest(c, b, yr, fs[0], I(t, "prerequisite"), I(t, "sets"));
+                b.Labels.Add($"trigger={id}|yield|{yr.Id}|{I(t, "prerequisite")}|{I(t, "sets")}|");
+                continue;
+            }
+            if (kind == "arrive")
+            {
+                // the player arriving at a place: a trigger box there (Skyrim.esm's defaultSetStageTRIG, 288 of its 330
+                // set-stage boxes), vanilla's set-stage trigger script on the box itself with this quest, the stage and
+                // its prerequisite; the box is the ref (a marker of the form on that base), made by the form
+                if (r.Kind != "marker" || r.Base != ZoneBase || !r.Fresh) throw c.No("trigger", $"{id}: an arrival is a marker of the form on defaultSetStageTRIG ({ZoneBase}), placed by the form");
+                if (t.TryGetProperty("until", out _)) throw c.No("trigger", $"{id}: an arrival has no until");
+                var box = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No("trigger", $"{id}: {r.Id} is not a placed object of ours");
+                if (box.VirtualMachineAdapter?.Scripts.Count > 0) throw c.No("trigger", $"{id}: {r.Id} is already the box of another arrival");
+                box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
+                box.VirtualMachineAdapter = new VirtualMachineAdapter();
+                box.VirtualMachineAdapter.Scripts.Add(QuestKit.Script(ZoneScript, QuestKit.Obj("myQuest", b.Q.FormKey), QuestKit.Int("stage", sets), QuestKit.Int("prereqStageOPT", pre)));
+                b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{pre}|{sets}|");
+                continue;
+            }
             // takes of one thing, or deaths of one person, that set one stage from several stages are one script, from the
             // lowest of them (a later one is reached through it: the script's prerequisite is then done)
             int? until = t.TryGetProperty("until", out var ut) ? ut.GetInt32() : null;
@@ -1637,7 +1772,7 @@ static class Mortality
             mine.Configuration.Flags &= ~Both;
             npcs++;
         }
-        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey))
+        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !QuestForm.IsFight(q)))   // a fight to a yield's own alias stays Essential
             foreach (var a in q.Aliases.Where(a => a.Flags is { } f && (f & AliasBoth) != 0)) { a.Flags &= ~AliasBoth; aliases++; }
         Console.WriteLine($"mortality: {npcs} people's bases and {aliases} aliases cleared of Essential and Protected");
     }

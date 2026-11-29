@@ -33,7 +33,7 @@ made. The first study ([README](README.md)) judged each toolkit as a whole; this
   per mesh, joined edges that meet end to end, no two walkable floors stacked too close.
 - **The owed quest blocks.** The choice box, the fight that ends in a yield, the ending scene, the arrival with no
   marker, the first theft, the kill, the fade, the name entry and the word-wall power each have a recipe now, from
-  how Skyrim's own quests build them ([blocks](../../design/blocks.md), "How each owed block is built").
+  how Skyrim's own quests build them ([blocks](../../design/blocks.md), "How each approved block is built").
 - **Greetings that vary.** Skyrim marks its greetings to be picked at random among those that hold; ours played in
   a fixed order. Ours are now random too, except a first-meeting greeting.
 - **Quest things you cannot sell by mistake.** A thing the quest takes back from you is now a quest object, as

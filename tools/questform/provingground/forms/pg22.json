@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
+ "quest": {
+  "id": "quest.pg.pg22",
+  "editor_id": "ARG_PG_PG22",
+  "name": "Proving Ground 25: A spell cast in front of a person as a test",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 25 wants to see an Illusion spell cast at him."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 25 saw my Illusion. Now he wants Frostbite cast at his target."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40,
+     "if_held": "034CDF:Skyrim.esm"
+    }
+   ],
+   "journal": "I cast Frostbite at the target. The salt by Keeper 25 is mine to take."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I took the salt."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Cast an Illusion spell at Keeper 25, then speak with him.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg22.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Cast Frostbite at the target beside Keeper 25.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg22.target"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Take the salt.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "thing.pg22.salt"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg22.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8400.0,
+    "y": -470800.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 25"
+  },
+  {
+   "id": "person.pg22.target",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8600.0,
+    "y": -470800.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Target 25"
+  },
+  {
+   "id": "thing.pg22.salt",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034CDF:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8350.0,
+    "y": -470510.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Salt Pile"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg22.begin",
+   "speaker": "person.pg22.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 25.",
+   "text": "Station 25: A spell cast in front of a person as a test.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg22.seen",
+   "speaker": "person.pg22.keeper",
+   "kind": "topic",
+   "prompt": "Did you see it?",
+   "text": "I saw. Station 25: the cast was seen.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "number_compare",
+     "number": "pg22.calmed",
+     "op": "=",
+     "value": 1
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg22.seen-no",
+   "speaker": "person.pg22.keeper",
+   "kind": "topic",
+   "prompt": "Did you see it?",
+   "text": "I saw nothing yet.",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "cast.person.pg22.keeper.illusion",
+   "kind": "cast",
+   "ref": "person.pg22.keeper",
+   "school": "Illusion",
+   "number": "pg22.calmed"
+  },
+  {
+   "id": "cast.person.pg22.target.20-30",
+   "kind": "cast",
+   "ref": "person.pg22.target",
+   "school": "Destruction",
+   "effect": "02B96C:Skyrim.esm",
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "take.thing.pg22.salt.30-40",
+   "kind": "take",
+   "ref": "thing.pg22.salt",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}
