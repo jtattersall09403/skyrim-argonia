@@ -850,6 +850,15 @@ def first_step_in(sc, at, box, inset: float = 60.0):
     return C[np.argmin(np.hypot(C[:, 0] - at[0], C[:, 1] - at[1])), :2].astype(float)
 
 
+def entry_target(at, mid, facing):
+    """Where the entering view looks: the way the player faces on landing (the arrival's turn), as the game shows
+    the room first; with no turn known, the room's middle, or north when the landing is at the middle."""
+    at, mid = np.asarray(at, float), np.asarray(mid, float)
+    if facing is not None:
+        return at + np.asarray(facing, float) * 400.0
+    return mid if float(np.linalg.norm(mid - at)) > 200 else at + np.array([0, 400.0])
+
+
 def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     """A room's overview: from its door at eye height, looking to the room's middle; and straight down on its plan
     box with the ceiling cut away."""
@@ -871,9 +880,12 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     except KeyError:
         pass
     mid = np.array([(x1 + x2) / 2, (y1 + y2) / 2])
+    facing = None   # the way the player faces on landing (the arrival's turn: forward is (sin z, cos z))
     if door is not None:
         ext = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]}.get(sc.info.get("door_from")) or {}
         arr = (ext.get("door") or {}).get("to_pos")   # where the way in lands inside the room
+        rz = ((ext.get("door") or {}).get("to_rot") or [None] * 3)[2]
+        facing = None if rz is None else np.array([math.sin(rz), math.cos(rz)])
         at = np.asarray(arr[:2], float) if arr else np.array([door["m"][0][3], door["m"][1][3]], float)
         # a step in from the landing: the door's own frame, the ivy or the curtain hung at it never fill the lens
         at = at + (mid - at) / max(float(np.linalg.norm(mid - at)), 1e-9) * min(STEP_IN, float(np.linalg.norm(mid - at)) / 2)
@@ -881,7 +893,7 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
         at = mid
     at = first_step_in(sc, at, (x1, y1, x2, y2))
     z = _floor_at(sc, *at) + geom.EYE
-    look = mid if float(np.linalg.norm(mid - at)) > 200 else at + np.array([0, 400.0])
+    look = entry_target(at, mid, facing)
     eye = {"pos": [float(at[0]), float(at[1]), z], "target": [float(look[0]), float(look[1]), z - 20], "up": [0, 0, 1],
            "fov": 75, "w": w, "h": h, "near": 4, "far": 20000, "space": sc.space}
     return eye, top
