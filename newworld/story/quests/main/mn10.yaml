@@ -565,7 +565,7 @@ stages:
   place: helstrom
   journal: text.journal.mn10.30
   journalText: "Nesh-Deeka already knew the Unbound had not reached Vicrium, and did not say how. She named me Toh-Wo,
-    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the order I serve, with 200 gold, and offered me the order's gift: a rapier or a
+    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the order I serve. She gave me 200 gold and offered me the order's gift: a rapier or a
     quarterstaff."
   onEnter:
   - giveGold: 200
