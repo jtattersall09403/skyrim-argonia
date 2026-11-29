@@ -21,11 +21,11 @@ unique bytes, a hard link counted once):
 
 | What | GB | Needed because | Kept lean by |
 |---|---|---|---|
-| Staged mod packs (`~/.argonia/stack/MO2/mods`, 137 rows; BM&V alone 21 before the cut) | 41 → 39 | the studio, the asset pool, the place sources, the checks and the world build read them; `stack.py push` sends them | `tooling/pack_cut.py`: a loose texture nothing names goes (2.0 GB on 2026-11-29) |
+| Staged mod packs (`~/.argonia/stack/MO2/mods`, 137 rows; 14.4 of their own, the rest shared with the asset folders by hard link; BM&V alone 18.6 before the cut) | 41 → 27 | the studio, the asset pool, the place sources, the checks and the world build read what the records reach; `stack.py push` sends them | `tooling/pack_cut.py`: a model or texture no record reaches goes (13.7 GB on 2026-11-29, 11.7 of it BM&V) |
 | The owner's Skyrim SE install (`~/games/skyrimse/Data`) | 16 | vanilla records and the archives every texture, model and sound check resolves against | nothing to cut: the checks read every archive |
 | The new world's asset-only folders (`~/games/skyrimse/newworld-assets`) | 2.6 unique (16 shared with the stack by hard link) | the asset pool's rows that are not staged | a proper stage moves a row into the stack; its copy here then goes |
-| The main tree's `out/` | 20 → 14 | the current world file, place builds, studio caches (GLB models 2.4, search 0.3), the Atlas | navmesh input rasters (300 MB per build) go once the build ended |
-| Lane worktrees | 1.8 | live lanes | the worktree tidy |
+| The main tree's `out/` | 20 → 9.4 | the current world file (2.3), place assets as models for the studio (2.4), landcover (0.6), the studio's search, shapes and caches (1.2), terrain references for the checks (0.4), the Atlas, each place's built check | navmesh input rasters (300 MB per build) go once the build ended; the art workshop (3.1) moved to the bucket |
+| Lane worktrees | 6.1 | 18 live lanes; each goes when it lands | the worktree tidy |
 | Studio compressed copies (`~/.argonia/cache/studio-z`) | 3.9 → 1.6 | served faster | capped at its newest 1.5 GB |
 | Tools, venvs, models, dotnet, Claude, VS Code, caches | about 9 | running builds and sessions | the existing rules (pip, Claude versions, VS Code servers, transcripts) |
 | The system (`/usr`, `/var`) | 5 | the OS | — |
@@ -98,11 +98,13 @@ but the newest and any a running process uses; Claude CLI versions (`~/.local/sh
 200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts. Also: the navmesh tool's input
 rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) untouched
 for two days, since every build writes them whole; the studio's compressed copies cut to their newest 1.5 GB
-(`TIDY_ZCACHE_GB`); and the unused textures of the staged mod packs (`tooling/pack_cut.py`): a loose texture that
-no model, plugin, script or config of any staged mod, asset folder or the game names, that no archive holds, that
-is not a map of a used texture and not in a folder the engine reads by name, in a row staged under its key and
-already pushed to the play machine and with no archive of its own. Its reference scan is cached by what is staged,
-so it costs minutes only after a stage; a restage lays a row whole and the next tidy cuts it again.
+(`TIDY_ZCACHE_GB`); and the models and textures of the staged mod packs that no record reaches (`tooling/pack_cut.py`): a model
+reached by a plugin (any staged mod's, the game's, our built world's and places'), a config, the asset catalogue,
+an engine folder or another reached model stays, and so does a texture such a model, a plugin or a config names by
+its exact path, one an archive holds, a map of a kept texture, one in a folder the engine reads by name, our own
+rows (`argonia-*`) and any mod with its own archive; only rows staged under their key and already pushed are cut.
+Its reference scan is cached by what is staged and by its own rules, so it costs minutes only after a stage;
+`--dry-run` lists what goes and `--listed` deletes exactly that list; a restage lays a row whole and the next tidy cuts it again.
 
 **Bucket** (`s3://argonia-private-050977237313`). Things are deleted only under `nw/terrain/`, `nw/plugin/` and
 `nw/lod/`, and there only a build that no reference names, that is not the newest, and that is over a day old.
@@ -155,7 +157,13 @@ list, not a proper re-stage" meant that 72 packs adopted on 2026-11-24 were unpa
 added to its file list by hand, instead of being staged by the tool that records exactly what each pack laid. The
 proper stage needs about 13 GB free while the other work runs; it is owed, and until then the hand-laid copies work.
 
-On 2026-11-29 the disk was 95% full. About 10.5 GB of it was deleted: 2.0 GB of textures inside the mod packs that
-nothing in any model, plugin or archive refers to, 5.7 GB of temporary navmesh files left by finished builds, and
-2.8 GB of caches and old renders; the tidy now removes each of these by itself. This note is kept here, not as an issue comment, because an
-agent's comment on an issue wakes the build machine as if the owner had replied.
+On 2026-11-29 the disk was 95% full, with 6.7 GB free; after the clear-out it has 27 GB free while 18 lanes
+work, and more once they land. What was deleted: 13.7 GB of models and textures inside the mod packs that no
+record in any plugin reaches (11.7 GB of it from Black Marsh & Valenwood; the play machine keeps every file, and a
+restage lays a pack whole again), 7.5 GB of temporary navmesh files left by finished builds, 2.3 GB of the
+studio's compressed copies, 0.5 GB of old renders and the npm cache. The art workshop's 3.1 GB of generations, the
+only copy of paid work, moved to the bucket (`archive/newart-workshop/`), checked file by file. What the disk now
+holds: the mod packs (27 GB, half of it shared with the asset folders), the owner's Skyrim install (16 GB), the
+current build outputs (9.4 GB), the lanes' worktrees (6.1 GB), tools and environments (about 9 GB) and the system
+(5 GB). The tidy now removes each class of rubbish by itself. This note is kept here, not as an issue comment,
+because an agent's comment on an issue wakes the build machine as if the owner had replied.
