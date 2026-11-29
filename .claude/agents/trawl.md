@@ -20,3 +20,4 @@ brief names is your one write (`mkdir -p` its folder).
 - Return at most 15 lines: the set's count, rows written, items marked `?`, the report path.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
+- Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.

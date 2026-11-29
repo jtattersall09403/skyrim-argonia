@@ -20,7 +20,9 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 
 ## The steps, in order
 
-1. `python3 -m tools.places draft check <place_id>` PASS: every draft rule, then the draft built and every build
+1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
+   build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. Then
+   `draft check <place_id>` PASS: the same fast phase, and only when it is clean the draft built and every build
    check run.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved.
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's

@@ -1,0 +1,105 @@
+{
+ "quest": "quest.main.mn10",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn10.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn09/20261129T171012Z-designed/notes.md",
+ "created": "20261129T171256Z",
+ "stages": [
+  10,
+  15,
+  20,
+  30,
+  40,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 6,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Tarin, a thief of Nesh-Deeka house in Helstrom. The wider hunt is for the Eye of Argonia, a Hist-amber jewel lying at the Root under the sea behind a sealed gate; used where it sits it can heal the sick trees, and my order wants to reach it first and have me use it in place. The Unbound are draining tree sap to make a draught to kill the guardian of the Root. In the Knights Tomb I found a bronze disc with a pick crossed with a tower, and Nesh-Deeka identified it as Vicrium, an old mine behind Seafalls where the knights kept a strongbox. 2. Ask Ah-Zish, the gallery-boss of Vicrium, about the knights strongbox. He is here at Vicrium and marked. 3. I can talk to Ah-Zish. I also see a locked door to the Lower Galleries and an Old Lower Adit, which may be other ways down, and a Crocodile is present. I have a lockpick, but I will ask first. No choice has been put to me yet. 4. I do not know who Ah-Zish is beyond being gallery-boss, what is in the strongbox, or what an adit leads to here. Still open from before: why the Unbound seal the trees they drain with grey seal, and who Cuts-the-Old-Knot, Xeech-Leel, Umbriel and Collector Ennodius Vanin are. I could find out about the mine and strongbox by asking Ah-Zish; for the others I have no sure source yet.",
+  "talk Ah-Zish",
+  "say 1",
+  "say 2",
+  "answer 1. I am Tarin of Nesh-Deeka house, hunting the Eye of Argonia to heal the sick Hist trees; the Unbound are after the Root too. The tomb disc pointed me to Vicrium mine and the knights strongbox. Ah-Zish, the gallery-boss, says a roof fall killed two men below, so he locked the timber door himself, and he now hears voices, which he thinks are smugglers who came in by the old creek-bank adit. 2. Get the key to the lower galleries from Ah-Zish (marked here), then search the knights strongbox in the lower galleries. 3. Persuade him that I should clear the smugglers instead of his miners; pay him 100 gold for the key (I have about 750); go round by the Old Lower Adit, which is flooded and full of crocodiles; or perhaps pickpocket the key off his belt, though the game has not offered that in dialogue. The door cannot be picked. Smugglers inside will attack on sight, so I expect fighting or sneaking. 4. I still do not know what is in the strongbox or who the voices really are; searching it and going below should tell me. Ah-Zish mentioned Umbriel only as the time his grandfather saw the sky go dark in the east; I do not know what it is, and I could ask others. The grey seal question and Cuts-the-Old-Knot, Xeech-Leel and Ennodius Vanin remain unknown.",
+  "say 3",
+  "say 3 pass",
+  "journal",
+  "read Unbound-Note",
+  "go Lower Galleries",
+  "look",
+  "fight Smuggler win",
+  "use Knights' Strongbox",
+  "take Old Parchment Map",
+  "answer 1. I am Tarin of Nesh-Deeka house, hunting the Eye of Argonia at the Root to heal the sick trees, ahead of the Unbound. The disc led me to Vicrium; I talked Ah-Zish into giving me the key, killed a smuggler below, and took an old parchment map from the knights strongbox. It shows seven towers standing in the sea and a tooth-shaped crag on an island, so it may point toward the Root, though nothing has said so outright. 2. Bring the parchment map to Nesh-Deeka in Helstrom (marker: Nesh-Deeka). 3. Travel to Helstrom and hand it over. I could look the map over or check the galleries and old adit first, but I see no other objective and no choice has been offered. 4. I do not know what the seven towers in the sea or the tooth-shaped crag are, or where the island is; Nesh-Deeka may know. Still open: why the Unbound seal the trees they drain, what Umbriel is beyond the darkened sky Ah-Zish mentioned, and who Cuts-the-Old-Knot, Xeech-Leel and Ennodius Vanin are. I would ask Nesh-Deeka.",
+  "read Old Parchment Map",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 1",
+  "answer 1. I am Tarin, now Toh-Wo (Secret-Speaker), second rank of Nesh-Deeka house, hunting the Eye of Argonia before the Unbound. I gave Nesh-Deeka the Vicrium map of seven towers in the sea and a tooth-shaped crag; she says it is for her officer to read. She knew the Unbound had not reached Vicrium without saying how, and paid me 200 gold. 2. Choose a rapier or a quarterstaff from Nesh-Deeka, here in her house in Helstrom. 3. Two choices: the rapier or the quarterstaff, the order gift. I can also first ask her to remind me what we are hunting and why, and possibly ask how she knows about the Unbound. 4. I do not know who her officer is (perhaps ask her; I will not guess whether it is Never-Writes-Twice), how the order listens on the Unbound, or where the towers and crag lie. Still open: why the Unbound seal drained trees, what Umbriel is, and who Cuts-the-Old-Knot, Xeech-Leel and Ennodius Vanin are.",
+  "talk Nesh-Deeka",
+  "say 1",
+  "say 4",
+  "say 5",
+  "say 2",
+  "answer 1. I am Tarin, now Toh-Wo, a Secret-Speaker of Nesh-Deeka house, trusted to speak for the order, hunting the Eye of Argonia. I took the rapier, and Nesh-Deeka passed me to her officer Never-Writes-Twice, to whom I report from now on. The Vicrium map shows seven towers in the sea and a tooth-shaped crag. 2. Show the map to Never-Writes-Twice, who stands at the back of this room in her house in Helstrom. 3. Just talk to Never-Writes-Twice; I see no other choice now. I could still speak to Nesh-Deeka first. 4. I do not know where the towers or crag are or what they mean; Never-Writes-Twice should read the map. Reel-Ka is the next rank, meaning Warrior. Still open: how Nesh-Deeka knows about the Unbound (she only says We listen), why the Unbound seal drained trees, what Umbriel is, and who Cuts-the-Old-Knot, Xeech-Leel and Ennodius Vanin are.",
+  "talk Never-Writes-Twice",
+  "say 1",
+  "say 2",
+  "answer 1. I am Tarin, a Toh-Wo of Nesh-Deeka house, now reporting to Never-Writes-Twice, hunting the Eye of Argonia. The quest Down into Vicrium is complete: she read the map crag as the Grey Tooth, seamark of Skeith Isle, and warned me, unasked, that Cuts-the-Old-Knot was once of the order, went mad on sap, killed her minders, and should not be listened to. That is only her account. 2. No objective is open now. The obvious lead is the Grey Tooth on Skeith Isle, which she marked, reached by boat to Archon and Arorha. 3. I could travel toward Skeith Isle by that route, or first ask Never-Writes-Twice or Nesh-Deeka more. Whether to heed the warning about Cuts-the-Old-Knot is a choice for later. 4. I do not know what Toh-Reel-Ka is exactly (it seems to be what she is an officer of; I would ask her), where Archon or Arorha lie, what is at Skeith Isle or what the seven towers are, or whether the warning is true. Still open: why the Unbound seal drained trees, how the order listens on them, what Umbriel is, and who Xeech-Leel and Ennodius Vanin are.",
+  "answer Notes for picking up the save. You are Tarin, thief of Nesh-Deeka house in Helstrom, now Toh-Wo (Secret-Speaker), second rank; the next is Reel-Ka (Warrior). Goal: reach the Root (under the sea, behind the gate the last king sealed) and use the Eye of Argonia in place to heal sick trees, before the Unbound, who drain sap for a draught to kill the Root guardian. Quest done: Down into Vicrium. Ah-Zish (gallery-boss of Vicrium) gave the lower galleries key after I persuaded him (check passed, no gold paid); I killed a smuggler and took the Old Parchment Map from the knights strongbox: seven towers in the sea and a tooth-shaped crag. Nesh-Deeka named me Toh-Wo, paid 200 gold and gave Toh-Wo Rapier (chosen over the quarterstaff). I now report to Never-Writes-Twice, an officer of the Toh-Reel-Ka who served years at Fort Chalkmoth, an Archwarden fort; she is at the back of Nesh-Deeka House. She says the crag is the Grey Tooth, seamark of Skeith Isle, reached by boat to Archon and Arorha, and marked it: that is the next lead, though no new objective was shown. She also said Cuts-the-Old-Knot was once of the order, went mad on sap, killed her minders, and not to listen to her. That is one account only, volunteered unasked, so judge for yourself. Nesh-Deeka knew the Unbound had not reached Vicrium and only says We listen. Have: about 950 gold at last count (750 plus 200), Rapier, Naga-Cuauololli, Voh-Vastei armour, Keystone, Eye-Setting, Grave-Stake, Paralysis Poison x3, Bronze Disc, lockpick x2, Unbound note, and probably the galleries key (map was delivered or shown; I did not recheck the inventory). Open: why the Unbound seal the trees they drain; what the seven towers are; what Umbriel is (Ah-Zish: his grandfather saw the sky go dark in the east); what Toh-Reel-Ka means exactly; who Xeech-Leel and Collector Ennodius Vanin are."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1623174,
+ "minutes": 1.3,
+ "turns": 32,
+ "tokens": {
+  "input_tokens": 60,
+  "output_tokens": 7395,
+  "cache_read_input_tokens": 291634,
+  "cache_creation_input_tokens": 14771
+ }
+}

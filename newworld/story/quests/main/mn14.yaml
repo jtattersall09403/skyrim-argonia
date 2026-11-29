@@ -43,6 +43,7 @@ essentialTopics:
 - topic.mn14-gate
 - topic.mn14-toll
 - topic.mn14-duel
+- topic.mn14-yield
 startWhen:
   questStage:
   - quest.main.mn13
@@ -53,8 +54,8 @@ recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 14, passed by the owner. Starts with MN15 and MN16 on MN13''s last
   stage (Never-Writes-Twice made the player a Reel-Ka and marked the three places); the order is the player''s. Three ways
   in (toll, Speech 75 or a duel that ends in a yield; unseen; by force) leave three states inside (guest, unseen, enemy),
-  each its own stage with its own entry. The quest ends when the stone is taken: four end stages say which other stones
-  are still out (their quests keep their own markers). With all three stones held, MN17''s first stage is the report to
+  each its own stage with its own entry. The quest ends when the stone is taken: one end stage says where the other stones lie and where all three go
+  (their quests keep their own markers). When the last stone quest ends, MN17 shows its first step, the report to
   Never-Writes-Twice in Helstrom (Ka-Deelith and her last order). The Collector''s side quest is not in this record; his
   offer and what killing him loses are told here.'
 recordSources:
@@ -175,9 +176,19 @@ cast:
 - id: npc.mn.never-writes-twice
   name: Never-Writes-Twice
 things:
+- id: thing.mn.seal-stone-vault
+  kind: item
+  name: Seal-Stone of Gemin
+  source: 'stated alike in MN14 to MN17: from Gemin (MN15); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-deep
+  kind: item
+  name: Seal-Stone of Vorannuhl
+  source: 'stated alike in MN14 to MN17: from Vorannuhl (MN16); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-thief
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Blackrose
   source: 'new: a quest item on King of the Murkmire''s crystal (main-plot §9, checked there), one of three alike; the gate''s
     sockets take it in MN18'
   states:
@@ -313,7 +324,7 @@ placements:
     kind: template_item
     id: 'to choose: King of the Murkmire''s crystal'
   container: thing.mn14.vault-chest
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Blackrose
 - ref: thing.mn14.vault-key
   kind: thing
   base:
@@ -385,10 +396,7 @@ stages:
 - id: 10
   place: blackrose-prison
   journal: text.journal.mn14.10
-  journalText: "Never-Writes-Twice sent me after the three seal-stones. The thief's stone lies in the warden's vault at
-    Blackrose Prison, whose people, the Blackguards' heirs, attack strangers on sight. Their gate-captain stands
-    outside the gate. I can go in as a guest past him (a toll, words or a duel), slip in unseen, where any guard who
-    sees me will attack, or fight my way in."
+  journalText: "Never-Writes-Twice sent me after the three seal-stones. The thief's stone lies in the warden's vault at Blackrose Prison, whose people, the Blackguards' heirs, attack strangers on sight. Their gate-captain stands outside the gate. I need to get in past him."
   objectives:
   - id: gate
     text: text.objective.mn14.gate
@@ -400,6 +408,12 @@ stages:
       - ≥
       - 15
   successors:
+  - to: 90
+    until: 90
+    when:
+      hasItem:
+      - thing.mn.seal-stone-thief
+      - 1
   - to: 20
     when:
       all:
@@ -514,9 +528,9 @@ stages:
   successors:
   - to: 20
     when:
-      flag:
-      - flag.mn14.yielded
-      - true
+      topicHeardFrom:
+      - topic.mn14-yield
+      - npc.mn.corvus-ulvius
   - to: 30
     when:
       not:
@@ -547,11 +561,7 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now.
-    The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. I can buy the key from him for 1,000 gold, lift it
-    from his belt, or pick the vault's Expert lock at night when the hall is quiet; a theft that is seen turns the
-    garrison on me. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver
-    helps a hand at locks and pockets, but a dead man gives no errands."
+  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's lock is an Expert one. The garrison watches the vault and kills any thief it sees. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:
@@ -572,66 +582,6 @@ stages:
         - topic.mn14-buy-key
         - npc.mn.okaz-teel
       - goldAtLeast: 1000
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -715,67 +665,6 @@ stages:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -794,80 +683,17 @@ stages:
 - id: 25
   place: blackrose-prison
   journal: text.journal.mn14.25
-  journalText: "I got into the raj-kaal's hall without the gate-captain's leave. If a guard sees me, the whole garrison
-    will attack. The vault's key is on Okaz-Teel, the Naga raj-kaal. I can lift the key from him or pick the vault's
-    Expert lock unseen, or fight him and take the key from his body."
+  journalText: "I got into the raj-kaal's hall without the gate-captain's leave. If a guard sees me, the whole garrison will attack. The vault's key is on Okaz-Teel, the Naga raj-kaal. The vault's lock is an Expert one."
   objectives:
   - id: stone25
     text: text.objective.mn14.stone25
-    objectiveText: Take the seal-stone from the Warden's Vault unseen, or by force.
+    objectiveText: "Take the seal-stone from the locked Warden's Vault at Blackrose Prison, past the garrison."
     target: thing.mn14.vault-door, npc.mn.okaz-teel
     completeWhen:
       questStage:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -918,9 +744,7 @@ stages:
 - id: 30
   place: blackrose-prison
   journal: text.journal.mn14.30
-  journalText: "Corvus Ulvius is dead, and the Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the
-    Naga raj-kaal, in his hall across the yard. Either I fight through to him and take the key from his body, or I pick
-    the vault's Expert lock."
+  journalText: "Corvus Ulvius is dead, and the Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the Naga raj-kaal, in his hall across the yard. The vault's lock is an Expert one."
   objectives:
   - id: stone30
     text: text.objective.mn14.stone30
@@ -931,67 +755,6 @@ stages:
       - quest.main.mn14
       - ≥
       - 90
-  successors:
-  - to: 90
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn16
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-thief
-        - 1
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn16
-        - ≥
-        - 90
   failForward:
   - to: 95
     when:
@@ -1019,65 +782,17 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the thief's seal-stone from the warden's vault in Blackrose Prison. Two stones are still out, in
-    the flooded vaults of Gemin and the deepest hall of Vorannuhl, and both are still marked."
+  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the thief's seal-stone from the warden's vault in Blackrose Prison. Two stones are still out, in the flooded
-      vaults of Gemin and the deepest hall of Vorannuhl, and both are still marked. I'm to take them.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: blackrose-prison
-  journal: text.journal.mn14.91
-  journalText: "I took the thief's seal-stone from Blackrose Prison, and I already carry Gemin's. One stone is left in
-    the deepest hall of Vorannuhl, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the thief's seal-stone from Blackrose Prison, and I already carry Gemin's. One stone is left, in the deepest
-      hall of Vorannuhl, and it is still marked. I'm to take it.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: blackrose-prison
-  journal: text.journal.mn14.92
-  journalText: "I took the thief's seal-stone from Blackrose Prison, and I already carry Vorannuhl's. One stone is left
-    in the flooded vaults of Gemin, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the thief's seal-stone from Blackrose Prison, and I already carry Vorannuhl's. One stone is left, in the
-      flooded vaults of Gemin, and it is still marked. I'm to take it.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: blackrose-prison
-  journal: text.journal.mn14.93
-  journalText: "I took the thief's seal-stone from Blackrose Prison. I now carry all three seal-stones.
-    Never-Writes-Twice ordered all three brought to her before anyone goes near the gate, in Nesh-Deeka's House in
-    Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95
@@ -1158,7 +873,8 @@ topics:
   - 10
   essential: true
   intent: 'Corvus. Checks: goldAtLeast 300. Tells: he waves the player in as a guest of the Rose; the walls will let them
-    be. Does: takes 300 gold; sets stage 20. Fallback: no coin, no gate; words or steel are the other ways.'
+    be. Does: takes 300 gold; sets stage 20.'
+  fallback: No coin, no gate; words or steel are the other ways.
   grants:
   - takeGold: 300
   new: true
@@ -1169,8 +885,8 @@ topics:
   - 10
   essential: false
   intent: 'Corvus. Checks: skillAtLeast [Speech, 75]. Tells: he laughs and lets the player in as a guest, since a quiet
-    Reel-Ka is cheaper than a loud one. Does: sets stage 20. Fallback: words are wind at this gate; the player is left the
-    toll or a duel, and this line is not offered again.'
+    Reel-Ka is cheaper than a loud one. Does: sets stage 20.'
+  fallback: Words are wind at this gate.
   new: true
 - id: topic.mn14-duel
   label: I'll fight you for the gate.
@@ -1182,13 +898,17 @@ topics:
     player kills him, the Rose fights them. Does: sets stage 15 (the duel begins, the yield block).'
   new: true
 - id: topic.mn14-yield
-  label: (on yielding)
+  label: You yield, then?
   person: npc.mn.corvus-ulvius
   stages:
   - 15
-  essential: false
-  intent: 'Corvus, when he yields. Tells: enough; he gives the gate; the player is a guest of the Rose and nobody on the
-    walls will touch them. Does: sets flag.mn14.yielded (stage 20).'
+  essential: true
+  when:
+    flag:
+    - flag.mn14.yielded
+    - true
+  intent: 'Corvus, once he has yielded and the fight has stopped. Tells: enough; he gives the gate; the player is a guest
+    of the Rose and nobody on the walls will touch them. Does: sets stage 20.'
   new: true
 - id: topic.mn14-corvus-who
   label: Who are you?
@@ -1200,9 +920,6 @@ topics:
   - 22
   - 25
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'Corvus. Tells: captain of the Rose''s gate, born in its cells like his father and his father''s mother; he keeps
     the gate because he has not lost a fight at it in eleven years.'
   new: true
@@ -1242,8 +959,8 @@ topics:
   - 20
   essential: false
   intent: 'Okaz-Teel. Checks: goldAtLeast 1000. Tells: the Imperial waited too long; he gives the key and says the stone
-    is the player''s. Does: sets stage 22 (takes 1,000 gold, gives the key and the chest''s contents). Fallback: 1,000 gold,
-    not a coin less; the Imperial can still outbid a pauper.'
+    is the player''s. Does: sets stage 22 (takes 1,000 gold, gives the key and the chest''s contents).'
+  fallback: 1,000 gold, not a coin less; the Imperial can still outbid a pauper.
   new: true
 - id: topic.mn14-collector-greet
   label: (greeting)
@@ -1274,9 +991,6 @@ topics:
   - 25
   - 30
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'The Collector. Tells: Kothringi silver, from a knight''s barrow in the Kotherra; it steadies the hand at a lock
     or a pocket; it is not for sale. If the player asks what he would lose: alive he is worth more to them than the ring,
     for his errand; a dead man gives no riddles.'
@@ -1305,9 +1019,6 @@ topics:
   - 22
   - 25
   - 90
-  - 91
-  - 92
-  - 93
   intent: 'Corvus. Tells: the flying city came down on Lilmoth when his grandmother was a girl; its dead came as far as
     the Rose''s walls and the walls held.'
   new: false

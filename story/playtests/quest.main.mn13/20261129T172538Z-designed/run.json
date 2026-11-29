@@ -1,0 +1,110 @@
+{
+ "quest": "quest.main.mn13",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn13.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn12/20261129T171257Z-designed/notes.md",
+ "created": "20261129T172538Z",
+ "stages": [
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I belong to an order, the Toh-Reel-Ka, which is hunting something among drowned towers; from my earlier notes I think it is the Eye of Argonia, though I do not know where it lies. Never-Writes-Twice says a marker stone shows one of the drowned spires off Lilmoth. My notes also say the order may be involved in sap taken from a sick Hist and in something locked in a cellar at Fort Chalkmoth, so I do not fully trust them. 2. Ask Meer-Tasi, steward of Bell Station (the islet east of Lilmoth, where I am now), which tower the marker stone shows. 3. Talk to Meer-Tasi; Sees-Below also carries a quest marker, so I can talk to them too. The journal says my own errand to Fort Chalkmoth may wait or come first. I do not yet see any other way through, or whether to tell anyone what I saw at the fort. 4. I do not know who Sees-Below is, what the Kings Gate of the quest title is, or which tower the stone marks. I also still do not know why the Unbound drain trees or what part Never-Writes-Twice plays at the fort. I can find out by talking to the people here and reading my journal.",
+  "journal",
+  "talk Meer-Tasi",
+  "say 3",
+  "say 1",
+  "answer 1. My order (Never-Writes-Twice pointed me here) is after something behind a marked drowned tower; Bell Station divers identified the stone as Teku-Sul Spire, the drowned tower nearest Lilmoth, west of the station on the sea floor. Its upper floors are stripped, and past the east halls is a great gate with three empty sockets that nobody has forced. Meer-Tasi runs the station for the Lilmoth merchant council. 2. Dive to Teku-Sul Spire and find the great gate deep inside, with waterbreathing for the long dive. Markers: the door to the East Halls, the door to the Halls, and the Ghost of Sul-Xeeth. 3. For breathing: a potion bought from Meer-Tasi, a spell, an enchantment, a Hist blessing, or nothing if I already breathe water. No diver will come with me. Attendants of the drowned priests attack on sight in the east halls, so I can fight or perhaps avoid them. I can also talk to the ghost and Sees-Below, or go to Fort Chalkmoth first. 4. I do not know who Sul-Xeeth was, what goes in the three sockets (I carry a keystone, an Eye setting and a bronze disc, but nothing says they fit), who Sees-Below is, or whether I breathe water already. I could ask Sees-Below, the ghost and Meer-Tasi, and check my items.",
+  "talk Sees-Below",
+  "say 1",
+  "talk Meer-Tasi",
+  "say 2",
+  "say 3",
+  "journal",
+  "say 1",
+  "look",
+  "take Potion of Waterbreathing",
+  "go Door to Teku-Sul East Halls",
+  "go marker 1",
+  "answer 1. I serve my order (the Toh-Reel-Ka), with Never-Writes-Twice. At the great gate in Teku-Sul, the ghost of Sul-Xeeth, a priest of the last king, said the priests sealed the lowest halls behind it. They lead to the Root, where the roots of every Hist meet under the sea and the Eye sits. Three seal-stones, one per socket, open it, and all three are needed. They were split up so no one hand could open it. 2. Tell Never-Writes-Twice what the ghost said, at Nesh-Deeka House in Helstrom. 3. I can report now. Later the stones are in the warden vault at Blackrose Prison (taken from a masked thief who died in the cells), the flooded vaults of Gemin, and the deepest hall of Vorannuhl. I could stay and ask the ghost more or look at the gate first, or visit Fort Chalkmoth. I must decide how much to trust Never-Writes-Twice, since opening the way to the Eye matters and my notes tie the order to the sap at the fort. 4. I do not know what the Eye does, why the order wants it, who the masked thief was, where Gemin and Vorannuhl are, or whether the thing I carry as Keystone or Eye-Setting relates to any of this. I can ask the ghost, Never-Writes-Twice and others, and read what I carry.",
+  "talk Ghost of Sul-Xeeth",
+  "say 1",
+  "go marker 1",
+  "talk Never-Writes-Twice",
+  "say 2",
+  "say 1",
+  "answer 1. I serve the Toh-Reel-Ka under Never-Writes-Twice. She says the Eye of Argonia, a jewel of Hist amber at the Root where all Hist roots meet under the sea, can heal every tree if used where it sits. The Unbound, led by Cuts-the-Old-Knot, drain sap to brew a draught to kill the Root guard and want the Eye. I reported the three seal-stones needed for the Teku-Sul gate; she made me Reel-Ka (third rank, shown as rank 2), with a cuirass, helm, 300 gold and free beds in Archwarden forts. 2. Collect all three seal-stones before the Unbound do and bring them to her before anyone goes near the gate. 3. Any order: the warden vault at Blackrose Prison (least dangerous), the flooded vaults of Gemin, the deepest hall of Vorannuhl (worst). All are marked. I can also first look into Fort Chalkmoth, and when the stones are in hand I will have to decide whether to give them to her. 4. I still do not know why the sap from the sick Hist of Jal-Veesa is stored at the fort, who is locked in the cellar, whether the order is honest about the Eye, what guards the Root, or why the ghost says a hand on the Eye can send strength down every root and the kings feared one hand holding it. I could press Never-Writes-Twice, the gaoler, the tree-minder and the fort captain.",
+  "answer Notes for picking up this save. The Kings Gate is complete. Bell Station: Meer-Tasi (steward, sells waterbreathing potions; I bought none) identified Teku-Sul Spire; Sees-Below, head diver, wants to see the gate open. I travelled there with no potion and had no trouble. At the gate the ghost of Sul-Xeeth, priest of the last king, said the lowest halls lead to the Root, where all Hist roots meet; the Eye of Argonia (cut from Hist amber) sits there and a hand on it can send strength down every root; the kings sealed it so no one hand would hold it. Three seal-stones open the gate: Blackrose Prison warden vault (from a masked thief who died in the cells), flooded vaults of Gemin, deepest hall of Vorannuhl. In Helstrom, Never-Writes-Twice (she) said the Eye used in place can heal every tree, the Unbound under Cuts-the-Old-Knot drain sap to brew a draught to kill the Root guard and want the Eye. She made me Reel-Ka (Warrior), gave Reel-Ka cuirass and helm, 300 gold, free beds in Archwarden forts, and ordered: take all three stones before the Unbound and bring them to her before anyone goes near the gate. All three marked; Blackrose easiest, Vorannuhl worst. I did not tell her about or ask about the fort. Still open from Fort Chalkmoth: Sakeeus-Wan offered 100 gold to kill three Sarpa raiders (not done); Jal-Veesa Hist sap jars in the store; gaoler Tsleel-Vaku guards a locked cellar with moaning behind it, says Never-Writes-Twice has the key; uncertain Speech line: they sleep and dream; unknown whether the tree-minder is complicit. Be wary of handing over stones until that is explained. Carried before the reward: 2 lockpicks, Naga-Cuauololli, Unbound note, Voh-Vastei armour, Eye setting, keystone, grave stake, 3 paralysis poison, bronze disc, parchment map, rapier, keep key, 1050 gold, now plus 300 gold, cuirass and helm."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.14578750000000001,
+ "minutes": 1.2,
+ "turns": 27,
+ "tokens": {
+  "input_tokens": 48,
+  "output_tokens": 6422,
+  "cache_read_input_tokens": 234115,
+  "cache_creation_input_tokens": 14515
+ }
+}

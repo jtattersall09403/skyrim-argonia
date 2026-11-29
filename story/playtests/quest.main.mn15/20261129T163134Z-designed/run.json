@@ -1,0 +1,41 @@
+{
+ "quest": "quest.main.mn15",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn15.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn14/20261118T160530Z-designed/notes.md",
+ "created": "20261129T163134Z",
+ "stages": [
+  10,
+  90
+ ],
+ "ended": "complete",
+ "after": [],
+ "milestones": 2,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am gathering the three seal-stones for Never-Writes-Twice, who wants all three before the Unbound. I already took the first from the Warden Vault at Blackrose. Now the second lies in the lowest, flooded hall of the Vaults of Gemin. The dead walk there, a wraith guards the last hall, Unbound may be searching, and all attack on sight. A rival collector, Ennodius Vanin, also wants the stones. 2. Take the Seal-Stone of the Kings from the drowned lowest hall of Gemin, and read the Tablet of the Kings beside it. Both are marked. 3. I can fight through, slip past them, or turn the dead with Restoration. I see an Unbound Rearguard, Restless Dead and a Warden of the Vaults here. 4. I do not know what the Root and Eye are, or what the kings or the seal-stones really do. I do not know whether the Warden of the Vaults is the wraith. Reading the Tablet and asking Never-Writes-Twice may explain these.",
+  "look",
+  "journal",
+  "go Tablet of the Kings",
+  "read Tablet of the Kings",
+  "take Seal-Stone of the Kings",
+  "answer 1. I am collecting the three seal-stones for Never-Writes-Twice, ahead of the Unbound. I took the one at Gemin after reading the Tablet of the Kings. It says those who served the last king set a stone apart so the gate stays shut, and that under Teku-Sul the roots of every Hist meet, bound by the Eye. Touching it where it sits sends strength to every tree, but lifting it cuts every tree off for good and the weak die alone. 2. Get the last stone I lack from the deepest hall of Vorannuhl, then bring all three to Never-Writes-Twice in Nesh-Deekas House in Helstrom. The journal says the Blackrose stone is still marked until taken, but I remember taking it from the Warden Vault already. 3. I can go to Vorannuhl next. The journal shows no named route for it yet. The tablet implies a later choice about the Eye: touch it where it sits or lift it, and the kings trusted neither act to one hand. 4. I now have an idea of the Root and Eye, but I do not know what the gate is, who the Unbound intend to do with the Eye, or where exactly Teku-Sul is. I could ask Never-Writes-Twice.",
+  "answer Quest The Vault Stone is done: I took the second Seal-Stone of the Kings from the drowned hall of Gemin. I read the Tablet of the Kings first: those who served the last king set that stone apart so the gate stays shut. Under Teku-Sul all Hist roots meet and the Eye binds them. Touching it in place strengthens every tree; lifting it cuts every tree off for good and the weak die alone. The king trusted neither act to one hand. Next: the journal says take the remaining stones (deepest hall of Vorannuhl, and Blackrose is still listed as marked), then bring all three to Never-Writes-Twice in Nesh-Deekas House, Helstrom. From before this quest I remember already taking the Blackrose stone with the vault key, and holding about 50 gold, Reel-Ka gear, rapier, lockpicks, 3 Grey Seals, 3 Unbound Seals, the Recipe for the Seal, Pale Harvest key, disc, keystone, eye-setting and the vault key. But the journal in this session showed 0 gold and nothing carried before I picked up the Gemin stone, so check your inventory. Ennodius Vanin, the Collector, also wants the stones; I have not met him. Unknown: what the gate is, and what moans in the Fort Chalkmoth cellar."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.05476280000000001,
+ "minutes": 0.4,
+ "turns": 9,
+ "tokens": {
+  "input_tokens": 16,
+  "output_tokens": 2607,
+  "cache_read_input_tokens": 42288,
+  "cache_creation_input_tokens": 6108
+ }
+}

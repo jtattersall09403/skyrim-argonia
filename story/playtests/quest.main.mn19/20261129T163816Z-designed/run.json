@@ -1,0 +1,130 @@
+{
+ "quest": "quest.main.mn19",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn19.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn18/20261118T160538Z-designed/notes.md",
+ "created": "20261129T163816Z",
+ "stages": [
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn14.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn15.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn16.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn17.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn18.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am in Black Marsh, at Teku-Sul Spire. I opened the Kings Gate with the three seal-stones and killed the hydra guardian in Guardian's Hall. Beyond it is the Root, where all the Hist roots meet and the Eye of Argonia sits. Used in place it heals every tree; lifted, it parts them for good (about three in ten trees would die). The seal-stones were meant to go back to Never-Writes-Twice. I do not know from this screen exactly who I currently work for. 2. Go to the Eye of Argonia in the Root's chamber, following the quest marker. What I do with it is my choice. 3. I can use the Eye where it sits, or lift it. My plan is to use it in place. Before that or after I could loot the hydra, retrieve the seal-stones, or look around for more information. 4. I do not understand why the journal said Cuts-the-Old-Knot, whom I killed earlier, stood with me. Her claim that the order keeps sap-fed dreamers in the Fort Chalkmoth cellar is unverified, and I do not know what the Xeech-Leel really intend. I might learn more by checking the journal, talking to people, reading things, or visiting Fort Chalkmoth.",
+  "journal",
+  "read Unbound-Note",
+  "go Guardian's Hall",
+  "talk Cuts-the-Old-Knot",
+  "look",
+  "take hydra treasure",
+  "use hydra",
+  "go The Root",
+  "talk Cuts-the-Old-Knot",
+  "use The Eye of Argonia",
+  "answer 1. I am at the Root with my hand on the Eye of Argonia, where all the Hist roots meet. I opened the Kings Gate and killed the hydra guardian to get here. The choice decides the fate of every tree, the order's rule, the seal-stones and Cuts-the-Old-Knot. 2. Choose what to do with the Eye, here at the Root, using the message box. 3. Use it: every tree is healed, roots stay joined, the order's dreamers see through every tree again and its rule is made fast, the gate returns the stones for Never-Writes-Twice, and Cuts-the-Old-Knot dies if she lives. Take it: trees are parted, about three in ten die with their villages, the order is broken and hunts me, no Hist blesses me again, and the Eye is mine. Give it to Cuts-the-Old-Knot if she lives: same parting and deaths, the Eye is hers and she stands with me. 4. I do not understand whether Cuts-the-Old-Knot is really alive: I killed her, yet she is listed here and says nothing. I still do not know if the sap-fed dreamers are kept in the Fort Chalkmoth cellar (the box confirms the order has dreamers, not where or how they are kept), or what the Xeech-Leel intend. I might find out by visiting Fort Chalkmoth or asking people, though Cuts has nothing more to say.",
+  "choose 1",
+  "answer 1. I used the Eye where it sits. The trees across the marsh healed, but the order's dreamers in the Fort Chalkmoth cellar see through every tree again and the Xeech-Leel's rule is made fast. Cuts-the-Old-Knot died of it, in the guardian's hall, because of the sap she drank. The gate returned the three seal-stones, and Unbound is now hostile to me. 2. Bring the three seal-stones to Never-Writes-Twice in Nesh-Deeka's House, Helstrom. 3. Travel there by the marker or by name and give them to Never-Writes-Twice. I could possibly visit other places first, and may face hostile Unbound, whom I could fight or avoid. 4. I do not know for certain who the Unbound are, though I carry an Unbound-Note and Cuts may have been tied to them. I also do not know the Xeech-Leel's further intentions, or why the journal put Cuts in the hall as my ally after I killed her. I might ask Never-Writes-Twice or visit Fort Chalkmoth.",
+  "go marker 1",
+  "talk Never-Writes-Twice",
+  "say 1",
+  "say 2",
+  "say 3",
+  "answer 1. The Eye quest is complete. I used the Eye in place, the trees healed and Cuts-the-Old-Knot died. I returned the three seal-stones to Never-Writes-Twice, who made me Toh-Nassa, Leader of the Secret, and gave me the keep of Fort Chalkmoth, with its smith and trainer. The dreamers sleep in the cellar beneath it, and she says they are the reason there will be no second Umbriel. 2. The journal gives no further objective. 3. I could visit my keep at Fort Chalkmoth and its cellar, use the smith and free training from the order, or loot or explore elsewhere. 4. I do not know what Umbriel was, from anything shown in this session. The message said I am now \\\"4 of Toh-Reel-Ka\\\", which I take to be a rank number but the game did not explain it against the title Toh-Nassa. I do not know why Unbound turned hostile or exactly who they are. I could ask Never-Writes-Twice or go down to the cellar to learn more.",
+  "journal",
+  "answer Quest \"The Eye\" is complete. What happened: at the Root I used the Eye of Argonia where it sits (not taken, not given to Cuts-the-Old-Knot). The trees across the marsh healed and stay joined. The cost: Cuts-the-Old-Knot died because the sap she drank carried the Eye's power through her; the order's dreamers in the Fort Chalkmoth cellar see through every tree again; the Xeech-Leel's rule is made fast; and the game said Unbound is now hostile to me. So the claim about sap-fed dreamers under Fort Chalkmoth appears true: the game showed dreamers stirring there. I returned all three seal-stones to Never-Writes-Twice in Helstrom. She says nobody will open that gate again and the Root is sealed. She made me Toh-Nassa, Leader of the Secret (highest rank of the Toh-Reel-Ka; the message also read \"4 of Toh-Reel-Ka\"), and gave me Fort Chalkmoth keep with its smith and trainer; order members train me free. The dreamers sleep in the cellar under my own keep; she says they are why there will be no second Umbriel. What I have: the keep, and at last check before the choice 1350 gold, 2 lockpicks, 3 paralysis poisons, Naga-Cuauololli, Unbound-Note, Voh-Vastei armour, eye-setting, keystone, grave-stake, bronze disc, parchment map, rapier, keep key, Reelka cuirass and helm, bronze key, order pike, Stormhold-Rest. The seal-stones are gone. Open threads: I never looted the hydra (I could not target it in Guardian's Hall); I have not visited the cellar; I do not know what Umbriel was, or the Xeech-Leel's further plans. No further objective is showing."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.12355440000000002,
+ "minutes": 1.1,
+ "turns": 23,
+ "tokens": {
+  "input_tokens": 44,
+  "output_tokens": 5849,
+  "cache_read_input_tokens": 175364,
+  "cache_creation_input_tokens": 11860
+ }
+}

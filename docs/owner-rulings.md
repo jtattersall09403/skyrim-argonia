@@ -176,6 +176,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
   reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
   at that spot.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the main quest's records were put inside what the
+  quest builder can make, changing how steps move and never the story. At Karsh-Naal Camp (quest 4) the step that moves
+  when the player reaches the camp stays: it is the approved block "an objective with no marker until found", and your
+  ruling of 2026-11-19 asks for exactly that (the journal says someone is in the cage and the marker moves to it). The
+  barge hold's door (quest 1) and the Kings' Gate (quest 18) were written as "open"; both lead into another space, so
+  they are unlocked. In the opening, after naming five skills the player says "That is all five" to Okeeh and the bar
+  lifts. Each seal-stone quest (14, 15, 16) ends one way, when its stone is taken, saying where the other stones lie
+  and that all three go to Never-Writes-Twice; quest 17 shows "bring the stones to her" when the last stone quest ends.
+  Quests 12 and 13 each end one way instead of two. In quest 12 the cellar errand ends when the player, having seen the
+  jars, tries the inner door. In quest 13, if the steward dies the head diver names the tower; if he dies, the divers
+  left at the station do. In quest 14 Corvus's yield line opens once he yields. In quest 18 the stones go into the
+  gate's crystal sockets and the gate is then used to go through; whether Cuts-the-Old-Knot stands in the hall is set
+  when the player believes her in quest 17, out of sight behind the shut gate. In quest 19 the choice box shows Give,
+  and the Use that kills her, only while she lives. The order's ranks are numbers, Voh-Vastei 0 to Toh-Nassa 4; the
+  Unbound's Knot-Breaker is their rank 0, the one rank of theirs the main quest gives.
 
 ## The game
 
@@ -1235,3 +1250,33 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   household that lives there; where more than three buildings of a place share one source interior (Helstrom's
   eighteen houses are one interior today), the others get a different carried interior that fits the building, and
   every house's rooms are used differently by who lives there. No two rooms may be near copies.
+- **2026-11-29 (in session), journals.** A journal entry does not list the ways to do a thing ("fight them, shoot
+  them from the bank, or sneak up and take the note" is "too much hand holding"): it says what must be got, where
+  from, and that it is guarded; "players will know for their build what their preferred approach will be". Not too
+  vague either: the thing, the place and the obstacle are named. To be fixed "everywhere in quests". He also
+  confirmed that the Eye and the Root are not to be explained again in every quest's journal. In the
+  [owner-bar](../story/design/owner-bar.md).
+- **2026-11-29 (in session), the tick.** The tick is the lead "talking to the lane agents and finding out what
+  patterns and approaches they are using", reasoning about whether any are slower than they could be, and guiding
+  them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
+  the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
+  slots ("sounds like an arbitrary number").
+- **2026-11-29 (in session), later the same day.**
+  - Journals, refined: "without listing the ways" is broadly right, but where a quest has an alternative route the
+    journal may say there is one "without totally spelling it all out"; and the journal "just records things you've
+    been told or found out or seen", it is never where something is learnt first.
+  - Places are built by hand: "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by
+    blind script. That goes for the street network/town planning too. Previous attempts at place building by script
+    were a disaster ... The by hand approach has been way way better so far; not perfect but better, and I am hoping
+    to get to perfect by us gradually improving the skills and recipes over time."
+  - Helstrom: "you can move them, I'm not wedded to any of the specific house placements in Helstrom currently";
+    his one placement edit there is a boat at the landing that clipped another (his note).
+  - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
+    out of scope)"; a room made new from a kit is to be built.
+  - The modding skills: he is "not totally convinced" by the rejections; the sources are to be gone through in
+    detail, item by item, against our own skills, tools and approaches, for what they know about implementing
+    quests, scripts and the rest correctly (row D3).
+  - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
+    decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
+    milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
+

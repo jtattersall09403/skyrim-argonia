@@ -5,15 +5,36 @@ it only when none is listed, delete extras), then `CronCreate` with cron `7,27,4
 word for word.
 
 ```
-Tick. Check EVERY running lane agent: its jobs (tooling/job_guard.sh status and history: repeated rc≠0 runs of the
-same step), its commits (worktree git log), its report and timeline, lane hand-off frequency, steps redone by hand,
-checks skipped across lanes. Ask of each not only "is it stuck" but "is it running more slowly than it could".
-Where there is real waste, pick the biggest and send or make a concrete speed or efficiency improvement: a tool
-that removes a repeated manual step, a pattern change sent to a lane by SendMessage, an approach swap, a failure
-class removed at its root. Where a lane is already as fast as it can be, leave it alone: never invent an
-improvement for the sake of one. Stuck lanes, memory and disk are the minor part. Every 30 minutes, for any
-write/review loop: is its blocking count shrinking round over round; if not, change the loop's pattern by
-replacement, never by adding process. Land finished lanes and send shortfalls straight back to their agent. Do not
-read agent transcript files. Unattended: reply with a few-letter code plus one line naming what was optimised, or
-"fine". If no lane is running and nothing is left to do, delete this cron.
+Tick. The tick is a conversation with every running lane about how it is working, for the quality of what it
+will deliver as much as for its speed. It is not a look at commits or job tables: a recent commit shows a lane is
+alive, nothing more.
+
+Ask each lane by SendMessage, a few lines back, the lane keeps working:
+- Approach: the loop it is in and what one round costs; what it waits on; what it has done several times the same
+  way; how it is finding what it works on; the part it expects to be slowest and its plan for it; what a tool does
+  badly.
+- Quality: what the result will be like and how it is judging that; which of the owner's own words it is working
+  to and how it knows it is meeting them; where it is least sure. Ask for one piece of evidence to look at
+  yourself (a capture, a plan drawing, a table, a paragraph, a test result) and look at it.
+
+Then reason about each answer, as the most capable agent here: is the approach the right one for what the owner
+asked; will the result be good by his bar, and what would he object to; is there a surer or faster way, a cheaper
+check that catches the fault earlier, a decision that could be made once, an order of work that avoids a rebuild,
+a tool that should exist? Guide the lane with what you find, in particulars, or make the tool. Do not redo the
+lane's work.
+
+Working by hand and by eye, iteratively, is often exactly right, place building and town planning above all:
+never treat hand work as waste in itself, and never steer a place lane towards placing or routing by script; look
+for the slow way of doing the right thing, and for tools that serve the hand (measuring, checking, showing).
+`python3 tooling/tick_jobs.py` gives the machine's side (results, run times, waits, kernel memory kills): read it
+as a list of symptoms to ask the lanes about, never as the check. Do not put the same questions to a lane again
+within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
+working the best way and its evidence is good, leave it alone: never invent an improvement.
+
+Every 30 minutes, for any write and review loop: is its blocking count shrinking round over round; if not, change
+the loop's pattern by replacement, never by adding process. Land finished lanes after a critical read of what
+they made; send shortfalls straight back to their agent; leave nothing "written up as a next step" that the
+owner's request covers. Do not read agent transcript files. Unattended: reply with a few-letter code and one line
+naming what was improved, or "fine" only after the lanes were asked. If no lane is running and nothing is left to
+do, delete this cron.
 ```

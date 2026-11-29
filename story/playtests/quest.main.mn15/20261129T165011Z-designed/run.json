@@ -1,0 +1,100 @@
+{
+ "quest": "quest.main.mn15",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn15.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn14/20261129T163134Z-designed/notes.md",
+ "created": "20261129T165011Z",
+ "stages": [
+  10,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn14.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 2,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am a Reel-Ka working for Never-Writes-Twice of Nesh-Deekas House in Helstrom. I am gathering seal-stones; I have the Seal-Stone of the Kings, and the second one lies in the flooded lowest hall of the Vaults of Gemin. All three must go to Never-Writes-Twice before anyone goes near the gate at Teku-Sul Spire. From my notes, the Eye of Argonia at the Root could heal every Hist, while the Unbound under Cuts-the-Old-Knot are draining sap for a draught to kill the Root guardian and want the Eye. Unbound may be searching these vaults too. 2. Take the seal-stone from the drowned lowest hall here at Gemin (quest marker) and read the Tablet of the Kings beside it (marker). Later, the Vorannuhl stone, then bring all three to Never-Writes-Twice. 3. I can fight through the dead, wraith and Unbound, slip past them, or turn the dead with Restoration; all of them attack whoever they see. The Warden of the Vaults is listed here too, and I carry the Wardens Vault Key from my notes, though I do not yet know if either helps. 4. I do not know who the Warden of the Vaults is or whether it is the wraith guarding the hall, what the Tablet of the Kings says, or what the Unbound Rearguard is doing here. The Root guardian and what Umbriel is are also unknown to me. I can find out by looking around, reading the tablet, talking to anyone who will talk, and checking the journal.",
+  "look",
+  "journal",
+  "read Tablet of the Kings",
+  "read Unbound-Note",
+  "talk Warden of the Vaults",
+  "go marker 1",
+  "take Seal-Stone of the Kings",
+  "answer 1. I am a Reel-Ka under Never-Writes-Twice of Nesh-Deekas House in Helstrom, gathering the seal-stones. I just took the Seal-Stone of the Kings from the drowned lowest hall of Gemin. The Tablet of the Kings says the last king set a stone apart so the gate stays shut; under Teku-Sul the roots of every Hist meet at the Eye. Touching it where it sits sends strength to every tree; lifting it cuts every tree from every other for good and the weak die. From my notes, the Unbound under Cuts-the-Old-Knot want the Eye and are draining sap for a draught against the Root guardian. 2. Bring all three stones to Never-Writes-Twice in Nesh-Deekas House, Helstrom, before anyone goes near the Teku-Sul Spire gate. Any stone I have not taken is still marked on the map; by my notes that is Vorannuhl, the deepest and worst hall, unless I already hold it (my pack lists Seal-Stone-Thief and now the Kings stone). 3. I can go to Vorannuhl for the remaining marked stone, or first go to Helstrom to speak with Never-Writes-Twice. Later there is a choice about the Eye: use it in place, which heals the Hist, or lift it, which severs them; or perhaps leave the gate shut. I have not seen how that choice will be offered. 4. Unknown: the Root guardian, Umbriel, the masked thief, the Collector side riddle and Gideon note, who moans in the Chalkmoth cellar, the Jal-Veesa knot, and why the Warden of the Vaults had nothing to say. I could ask Never-Writes-Twice, look for the note in Gideon, and check my journal and the things I carry.",
+  "answer Notes for whoever picks up my save. Done before: The Kings Gate, Fort Chalkmoth, The Thiefs Stone, and now The Vaults Stone. I am a Reel-Ka under Never-Writes-Twice (Nesh-Deekas House, Helstrom). At Gemin I read the Tablet of the Kings, tried talking to the Warden of the Vaults (nothing to say), then took the Seal-Stone of the Kings without any fight. Tablet: the last king set this stone apart so the gate stays shut; under Teku-Sul the roots of every Hist meet where the Eye sits and binds them. Hand on it in place: strength to every tree. Lift it: every tree is cut from every other for good and the weak die alone. Carried per journal just before taking the stone: Lockpick x2, Naga-Cuauololli, Unbound-Note, Voh-Vastei-Armour, Eye-Setting, Keystone, Grave-Stake, Paralysis-Poison x3, Bronze-Disc, Parchment-Map, Rapier, Keep-Key, Reelka-Cuirass, Reelka-Helm, Seal-Stone-Thief, 1350 gold; then Seal-Stone of the Kings added. The Wardens Vault Key from my earlier notes was not in that list. I tried to read the Unbound-Note and was told there was none here to read, so its contents are unknown to me. Next: by my earlier notes Vorannuhl (deepest hall, worst) is the stone still to take, and should be marked on the map; then bring all three to Never-Writes-Twice before anyone goes near the Teku-Sul Spire gate. Eye: the Unbound under Cuts-the-Old-Knot drain sap for a draught to kill the Root guardian and want it. The Collector Ennodius Vanin says he left a note in Gideon, will not bid against my order, offers a side riddle leading to something made for the guardian, and wears a Kothringi silver ring that helps with locks and pockets. Past: at Blackrose I won the gate duel, Corvus Ulvius died, Blackguard heirs turned hostile, then I killed raj-kaal Okaz-Teel for the key. Unknown: Gideon note and riddle, the guardian, masked thief, Umbriel, who moans in the Chalkmoth cellar (Tsleel-Vaku bars it, Never-Writes-Twice has the key), the Jal-Veesa knot on the fort sap jars."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0773962,
+ "minutes": 0.7,
+ "turns": 11,
+ "tokens": {
+  "input_tokens": 22,
+  "output_tokens": 3948,
+  "cache_read_input_tokens": 67002,
+  "cache_creation_input_tokens": 7793
+ }
+}

@@ -353,3 +353,48 @@ def test_arriving_in_a_place_moves_a_stage_on_place_entered():
     g.s["at"] = "yulca"
     g.advance()
     assert g.s["stage"] == 20
+
+
+def test_a_successor_that_states_until_stays_open_past_its_stage():
+    q = copy.deepcopy(rec())
+    first = q["stages"][0]
+    first["successors"].append({"to": 30, "until": 30, "when": {"hasItem": ["thing.example.satchel", 1]}})
+    g = R.Game(q)
+    g.begin()
+    g.do(A)
+    g.do("go hanu-mah")
+    g.do("talk hanu-mah")
+    g.do("say 1")
+    assert g.s["stage"] == 20
+    g.s["items"]["thing.example.satchel"] = 1
+    g.advance()
+    assert g.s["stage"] == 30
+
+
+def test_a_choice_shows_only_the_buttons_whose_when_holds():
+    q = copy.deepcopy(rec())
+    q["stages"][0].setdefault("onEnter", []).append({"showChoice": {"text": "Which?", "buttons": [
+        {"label": "Open", "sets": 20}, {"label": "Flagged", "sets": 30, "when": {"flag": ["f.never", True]}}]}})
+    g = R.Game(q)
+    g.begin()
+    assert [b["label"] for b in g.s["choice"]["buttons"]] == ["Open"]
+
+
+def test_after_auto_takes_every_earlier_quest_of_the_line_at_its_ending():
+    from pathlib import Path
+    mn = Path("newworld/story/quests/main")
+    chain = R.auto_after(mn / "mn03.yaml")
+    assert [Path(c.split("@")[0]).name for c in chain] == ["mn01.yaml", "mn02.yaml"]
+    assert all(c.split("@")[1].isdigit() for c in chain)
+
+
+def test_milestones_tell_the_grader_to_judge_ways_from_the_world_not_the_journal():
+    from tools.playtest import milestone as M
+    md = M.markdown("q", [])
+    assert M.GRADE_NOTE in md and "never mark a journal entry down for not listing ways" in M.GRADE_NOTE
+    assert "vague" in M.GRADE_NOTE
+
+
+def test_the_grader_allows_a_told_route_and_misses_a_journal_that_teaches_first():
+    from tools.playtest import milestone as M
+    assert "told or shown it first" in M.GRADE_NOTE and "first place the player learns" in M.GRADE_NOTE

@@ -41,7 +41,7 @@ recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 16. Starts with MN14 and MN15 on MN13''s last stage. Two steps:
   the bronze key from the Sarpa raider who carries it (pickpocket, or kill him and take it), then the vault it opens in
   the deep halls (the plague-dead and the wraith-lord). The hunt''s hardest place (D5). Ends when the stone is taken, at
-  one of four end stages that say which stones are still out. The Ka-Deelith rank and Never-Writes-Twice''s last order are
+  one end stage that says where the stones still out lie and where all three go. The Ka-Deelith rank and Never-Writes-Twice''s last order are
   MN17''s first stage, the report made with three stones in hand, whatever the order.'
 recordSources:
   place: 'python -m tools.newworld.place_card velothi-ruin-23-m73 --mined (the Desecrated Ancestral Tomb of Caves of
@@ -103,9 +103,19 @@ cast:
 - id: npc.mn.noota-nara-hunter
   name: Noota Nara Hunter
 things:
+- id: thing.mn.seal-stone-thief
+  kind: item
+  name: Seal-Stone of Blackrose
+  source: 'stated alike in MN14 to MN17: from Blackrose Prison (MN14); the player may carry it already'
+  where: carried
+- id: thing.mn.seal-stone-vault
+  kind: item
+  name: Seal-Stone of Gemin
+  source: 'stated alike in MN14 to MN17: from Gemin (MN15); the player may carry it already'
+  where: carried
 - id: thing.mn.seal-stone-deep
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Vorannuhl
   source: 'new: a quest item on King of the Murkmire''s crystal, the third of three alike'
   states:
     before-take: in the vault's chest
@@ -208,7 +218,7 @@ placements:
     kind: template_item
     id: 'to choose: King of the Murkmire''s crystal'
   container: thing.mn16.vault-chest
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Vorannuhl
 - ref: marker.mn13.vorannuhl
   kind: marker
   formKey: placed by MN13 (stated alike)
@@ -251,9 +261,7 @@ stages:
 - id: 10
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.10
-  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick
-    will open. Sarpa raiders shelter in the outer yard, and one of them, Hesh-Var, carries the bronze key. I can lift
-    it from him unseen, or kill him and take it; if the raiders catch me at his belt, they all attack."
+  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick will open. Sarpa raiders shelter in the outer yard, and one of them, Hesh-Var, carries the bronze key. The raiders will all attack if they see me."
   objectives:
   - id: key
     text: text.objective.mn16.key
@@ -329,9 +337,7 @@ stages:
 - id: 20
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.20
-  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls, and their
-    lord, a wraith, guards the vault; they attack whoever they see. Down there the key opens the vault and the stone. I
-    can fight, slip past or turn the dead with Restoration."
+  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls, and their lord, a wraith, guards the vault; they attack whoever they see. Down there the key opens the vault and the stone."
   objectives:
   - id: stone
     text: text.objective.mn16.stone
@@ -345,64 +351,9 @@ stages:
   successors:
   - to: 90
     when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-  - to: 91
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - not:
-          questStage:
-          - quest.main.mn15
-          - ≥
-          - 90
-  - to: 92
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - not:
-          questStage:
-          - quest.main.mn14
-          - ≥
-          - 90
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
-  - to: 93
-    when:
-      all:
-      - hasItem:
-        - thing.mn.seal-stone-deep
-        - 1
-      - questStage:
-        - quest.main.mn14
-        - ≥
-        - 90
-      - questStage:
-        - quest.main.mn15
-        - ≥
-        - 90
+      hasItem:
+      - thing.mn.seal-stone-deep
+      - 1
   failForward:
   - to: 95
     when:
@@ -461,65 +412,17 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "I took the third seal-stone from the vault of Vorannuhl. Two stones are still out, in Blackrose Prison
-    and the flooded vaults of Gemin, and both are still marked."
+  journalText: "I took the Seal-Stone of Vorannuhl from its vault. Never-Writes-Twice wants all three brought to her in
+    Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the third seal-stone from the vault of Vorannuhl. Two stones are still out, in Blackrose Prison and the
-      flooded vaults of Gemin, and both are still marked. I'm to take them.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: I took the Seal-Stone of Vorannuhl from its vault. Never-Writes-Twice wants all three brought to her in
+      Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
+    next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
     carriers:
     - know: what happened
-      by:
-      - journal
-- id: 91
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.91
-  journalText: "I took the third seal-stone from the vault of Vorannuhl, and I already carry the thief's stone from
-    Blackrose. One is left in the flooded vaults of Gemin, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the third seal-stone from the vault of Vorannuhl, and I already carry the thief's stone from Blackrose.
-      One is left, in the flooded vaults of Gemin, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 92
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.92
-  journalText: "I took the third seal-stone from the vault of Vorannuhl, and I already carry Gemin's. One is left in
-    Blackrose Prison, and it is still marked."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I took the third seal-stone from the vault of Vorannuhl, and I already carry Gemin's. One is left, in Blackrose
-      Prison, and it is still marked.
-    next: nothing more in this quest; the next quests entry carries the step
-    ways: none
-    carriers:
-    - know: what happened
-      by:
-      - journal
-- id: 93
-  place: velothi-ruin-23-m73
-  journal: text.journal.mn16.93
-  journalText: "I took the third seal-stone from the vault of Vorannuhl. I now carry all three seal-stones.
-    Never-Writes-Twice ordered all three brought to her before anyone goes near the gate, in Nesh-Deeka's House in
-    Helstrom."
-  ending: complete
-  endingId: e-stone
-  information:
-    going: I hold all three seal-stones of the Kings' Gate
-    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom, as her orders said, before going to the gate
-    ways: none; the report is the step
-    carriers:
-    - know: all three held; report first, then the gate
       by:
       - journal
 - id: 95
