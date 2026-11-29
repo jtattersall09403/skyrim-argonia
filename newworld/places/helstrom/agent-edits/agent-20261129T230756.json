@@ -1,0 +1,181 @@
+{
+ "save_id": "agent-20261129T230756",
+ "place_id": "helstrom",
+ "name": "the lantern string hanging in the air east of the Hist Square taken out: the tree it hung from is not carried",
+ "at": "2026-11-29T23:07:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK126SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK126SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -26713.52,
+     -628476.7,
+     638.278
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w24",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1E4234"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:07:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK202SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK202SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -26845.56,
+     -628382.32,
+     638.278
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w24",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1E4238"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T23:07:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XY2XWK72TNKV0PCEGK18E5SN3K",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XY2XWK72TNKV0PCEGK18E5SN3K",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -26775.54,
+     -628414.96,
+     634.04
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4233",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w24"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T23:07:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.5DZD948X8NY2XWS608SGTDPW8V",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.5DZD948X8NY2XWS608SGTDPW8V",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -26678.52,
+     -628465.77,
+     607.76
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4237",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w24"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T23:07:56Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.68T4SYSQ3CZ2BXX0VH7JKFGBWR",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.68T4SYSQ3CZ2BXX0VH7JKFGBWR",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -26842.65,
+     -628375.99,
+     595.01
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4232",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w24"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T23:07:56Z"
+  }
+ ]
+}

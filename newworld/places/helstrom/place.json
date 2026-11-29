@@ -1725,6 +1725,16 @@
     "id": "helstrom.HD819ZSCJS8P22TGW3NYCEE2VV",
     "fault": "floats",
     "why": "the mud rock over the Tree-Minders' Hall's mouth, tilted as the source tilts it: one edge of its base stands 0.9 m off the ground while the rock reads as resting from all four sides; sunk to the ground it swallows the hall's door (orbit, 2026-11-24)"
+   },
+   {
+    "id": "helstrom.ANAZK6692T4C604N1J4E0TVKEF",
+    "fault": "floats",
+    "why": "the torchbug string hangs from the mud rock over the Tree-Minders' Hall's mouth, its rope tied to the rock's lip as the source ties it; seen from the south-east (at, 2026-11-29) the rope rises to the rock and the jars hang over the hall's path"
+   },
+   {
+    "id": "helstrom.LOOK118SWAP",
+    "fault": "floats",
+    "why": "the torchbug string hangs from the mud rock over the Tree-Minders' Hall's mouth, its rope tied to the rock's lip as the source ties it; seen from the south-east (at, 2026-11-29) the rope rises to the rock and the jars hang over the hall's path"
    }
   ],
   "squares": [
@@ -2297,7 +2307,8 @@
   "agent-20261129T212950",
   "agent-20261129T215108",
   "agent-20261129T215341",
-  "agent-20261129T223050"
+  "agent-20261129T223050",
+  "agent-20261129T230756"
  ],
  "wholesale": {
   "offset": 180.0,
