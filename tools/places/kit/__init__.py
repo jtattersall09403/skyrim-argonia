@@ -9,7 +9,7 @@ Two pieces join when an opening of one faces an opening of the other on the same
 origin is its cell corner plus its pivot, turned by a quarter turn at a time. Measured this way Skyrim's own kits sit
 on a 128-unit grid (Imperial and Nordic halls and rooms), shifted where the game needs by multiples of 16.
 
-The method is SkyrimDungeonPlanner's (dickeyf, GPL-3.0: tools/kit_geometry.py, docs/design/arch/04-catalogue.md),
+The method is SkyrimDungeonPlanner's (dickeyf, GPL-3.0: its files kit_geometry.py and 04-catalogue.md in that repository),
 ported onto our nifdump geometry: vertices welded by position (0.1 unit) so UV seams do not split the surface; an
 open edge is an edge of one triangle only; an opening is a plane near a side of the bounds whose vertices span floor
 to ceiling (200 units or more), lie on open edges (10% or more), and are at least 64 wide at the floor.
