@@ -175,7 +175,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: npc.mn.cuts-the-old-knot (her one reference, moved under the ending scene's black screen; not a copy)
+    id: npc.mn.cuts-the-old-knot (the same person beside the plinth, switched on under the ending scene's black screen)
   anchor:
     place: sunken-ruin-23-m112
     rule: navmesh
@@ -252,8 +252,7 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.20
-  journalText: "I laid my hand on the Eye of Argonia. Now I must choose what to do with it. Giving it to Cuts-the-Old-Knot
-    is open only if she lives."
+  journalText: "I laid my hand on the Eye of Argonia. Now I must choose what to do with it."
   onEnter:
   - showChoice:
       text: 'The Eye of Argonia sits among the roots of every tree. Under your hand you feel them all.
@@ -279,6 +278,7 @@ stages:
             - flag.mn.cuts-believed
             - true
           - npcAlive: npc.mn18.cuts-in-hall
+          - npcAlive: npc.mn.cuts-the-old-knot
       - label: Use the Eye
         sets: 31
         when:
@@ -288,6 +288,8 @@ stages:
             - false
           - not:
               npcAlive: npc.mn18.cuts-in-hall
+          - not:
+              npcAlive: npc.mn.cuts-the-old-knot
       - label: Take the Eye
         sets: 40
       - label: Give it to Cuts-the-Old-Knot
@@ -298,6 +300,7 @@ stages:
             - flag.mn.cuts-believed
             - true
           - npcAlive: npc.mn18.cuts-in-hall
+          - npcAlive: npc.mn.cuts-the-old-knot
   objectives:
   - id: choose
     text: text.objective.mn19.choose
@@ -503,7 +506,7 @@ stages:
   onEnter:
   - endingScene: give
     before:
-    - disableRef: npc.mn.cuts-the-old-knot
+    - disableRef: npc.mn18.cuts-in-hall
     - enableRef: npc.mn19.cuts-at-plinth
     - disableRef: thing.mn19.eye-plinth
     messages:
@@ -710,7 +713,7 @@ topics:
   new: true
 - id: topic.mn19-cuts-give
   label: (greeting)
-  person: npc.mn.cuts-the-old-knot
+  person: npc.mn19.cuts-at-plinth
   kind: greeting
   stages:
   - 50
@@ -720,12 +723,12 @@ topics:
   new: true
 - id: topic.mn19-knot-breaker
   label: What is a Knot-Breaker?
-  person: npc.mn.cuts-the-old-knot
+  person: npc.mn18.cuts-in-hall
   stages:
   - 40
   - 50
   when:
-    npcAlive: npc.mn.cuts-the-old-knot
+    npcAlive: npc.mn18.cuts-in-hall
   intent: 'Cuts-the-Old-Knot. Tells: the old knot is the bond that tied every tree to every other and every hatchling to
     a tree, the bond that cast out the tribeless; the Unbound take their name from being out of it. A Knot-Breaker is
     one who has cut it, the highest the Unbound name anyone; she took her own name from the same work, and her storm
@@ -733,12 +736,12 @@ topics:
   new: true
 - id: topic.mn19-cuts-take
   label: (greeting)
-  person: npc.mn.cuts-the-old-knot
+  person: npc.mn18.cuts-in-hall
   kind: greeting
   stages:
   - 40
   when:
-    npcAlive: npc.mn.cuts-the-old-knot
+    npcAlive: npc.mn18.cuts-in-hall
   intent: 'Cuts, in the guardian''s hall after the Take ending. Tells: she felt it go; the Eye is the player''s, and she
     thanks them; the Unbound are theirs to lead beside her.'
   new: true

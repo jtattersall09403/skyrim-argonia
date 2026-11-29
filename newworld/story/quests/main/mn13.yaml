@@ -195,14 +195,12 @@ stages:
   - to: 20
     when:
       topicHeardFrom: [topic.mn13-which-tower, npc.mn.meer-tasi]
-  - to: 20
-    when:
-      topicHeardFrom: [topic.mn13-diver-tower, npc.mn.bell-diver]
   failForward:
-  - to: 15
+  - to: 11
     when:
       not: {npcAlive: npc.mn.meer-tasi}
   - to: 15
+    until: 20
     when:
       not: {npcAlive: npc.mn.bell-diver}
   - to: 95
@@ -219,11 +217,36 @@ stages:
     - {know: hunt vs own errand, both open, by: [journal]}
     - {know: where Bell Station is, by: [journal, 'marker:marker.mn13.bell-station']}
     - {know: ask the steward, Meer-Tasi, by: [journal, objective, 'marker:npc.mn.meer-tasi', 'name:npc.mn.meer-tasi']}
+- id: 11
+  place: bell-station
+  journal: text.journal.mn13.11
+  journalText: "Meer-Tasi, the steward of Bell Station, is dead. Her head diver, Sees-Below, knows the drowned towers as
+    well as she did; I should show him the map and ask which tower it is."
+  objectives:
+  - id: diver
+    text: text.objective.mn13.diver
+    objectiveText: Ask Sees-Below, Bell Station's head diver, which tower the map shows.
+    target: npc.mn.bell-diver
+    completeWhen:
+      questStage: [quest.main.mn13, ≥, 15]
+  successors:
+  - to: 20
+    when:
+      topicHeardFrom: [topic.mn13-diver-tower, npc.mn.bell-diver]
+  failForward:
+  - to: 95
+    when:
+      not: {npcAlive: npc.mn.never-writes-twice}
+  information:
+    going: The steward who would have named the tower is dead.
+    next: Ask Sees-Below, the head diver, at Bell Station.
+    ways: One way, his answer.
+    carriers:
+    - {know: the steward is dead and the head diver knows the towers, by: [journal, objective, 'marker:npc.mn.bell-diver']}
 - id: 15
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.15
-  journalText: "One of the two at Bell Station I meant to ask about the cut tower, the steward Meer-Tasi or the head
-    diver Sees-Below, is dead. The divers left at the station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate nobody
+  journalText: "Sees-Below, the head diver of Bell Station, is dead. The divers left at the station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate nobody
     has forced; the dive is long, and the potions of waterbreathing are in the steward's chest. I should dive to
     Teku-Sul and find the gate; the attendants in its east halls attack whoever they see."
   onEnter:
@@ -411,9 +434,6 @@ endings:
   - {setFlag: [flag.mn13.done, true]}
   seen: 'MN14, MN15 and MN16 start together (startWhen quest.main.mn13 at 90); the steward''s side quest opens
     (plot §6)'
-  rewards:
-  - setFactionRank: [faction.toh-reel-ka, 2]
-  - {giveGold: 300}
 - id: e-officer-dead
   when: Never-Writes-Twice died
   world:
@@ -451,11 +471,9 @@ topics:
 - id: topic.mn13-diver-tower
   label: Which tower does this stone show?
   person: npc.mn.bell-diver
-  stages: [10]
+  stages: [11]
   essential: true
-  when:
-    not: {npcAlive: npc.mn.meer-tasi}
-  intent: 'Sees-Below, head diver, only while the steward is dead. Tells: the same as the steward: Teku-Sul, the nearest
+  intent: 'Sees-Below, head diver, once the steward is dead. Tells: the same as the steward: Teku-Sul, the nearest
     drowned tower, its sealed gate, the long dive and what keeps a diver breathing; the potions are in the steward''s
     chest now. Checks: nothing. Does: sets stage 20.'
   uses: [fact.mn13.teku-sul, fact.mn13.dive]

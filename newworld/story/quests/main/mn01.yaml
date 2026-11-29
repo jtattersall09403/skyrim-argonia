@@ -612,7 +612,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -668,7 +668,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -724,7 +724,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -789,7 +789,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -854,7 +854,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -916,7 +916,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -930,7 +930,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -1107,7 +1107,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1115,12 +1115,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 101
   place: outpost-m13-m65
   journal: text.journal.mn01.101
-  journalText: "I named One-Handed to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named One-Handed to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - OneHanded
@@ -1134,7 +1133,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -1316,7 +1315,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1324,12 +1323,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 102
   place: outpost-m13-m65
   journal: text.journal.mn01.102
-  journalText: "I named Two-Handed to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Two-Handed to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - TwoHanded
@@ -1343,7 +1341,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -1525,7 +1523,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1533,12 +1531,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 103
   place: outpost-m13-m65
   journal: text.journal.mn01.103
-  journalText: "I named Archery to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Archery to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Archery
@@ -1552,7 +1549,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -1734,7 +1731,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1742,12 +1739,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 104
   place: outpost-m13-m65
   journal: text.journal.mn01.104
-  journalText: "I named Block to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Block to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Block
@@ -1761,7 +1757,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -1943,7 +1939,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -1951,12 +1947,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 105
   place: outpost-m13-m65
   journal: text.journal.mn01.105
-  journalText: "I named Heavy Armor to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Heavy Armor to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - HeavyArmor
@@ -1970,7 +1965,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -2152,7 +2147,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2160,12 +2155,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 106
   place: outpost-m13-m65
   journal: text.journal.mn01.106
-  journalText: "I named Light Armor to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Light Armor to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - LightArmor
@@ -2179,7 +2173,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -2361,7 +2355,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2369,12 +2363,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 107
   place: outpost-m13-m65
   journal: text.journal.mn01.107
-  journalText: "I named Smithing to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Smithing to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Smithing
@@ -2388,7 +2381,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -2570,7 +2563,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2578,12 +2571,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 108
   place: outpost-m13-m65
   journal: text.journal.mn01.108
-  journalText: "I named Destruction to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Destruction to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Destruction
@@ -2600,7 +2592,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -2782,7 +2774,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -2790,12 +2782,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 109
   place: outpost-m13-m65
   journal: text.journal.mn01.109
-  journalText: "I named Alteration to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Alteration to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Alteration
@@ -2812,7 +2803,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -2994,7 +2985,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3002,12 +2993,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 110
   place: outpost-m13-m65
   journal: text.journal.mn01.110
-  journalText: "I named Illusion to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Illusion to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Illusion
@@ -3024,7 +3014,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -3206,7 +3196,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3214,12 +3204,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 111
   place: outpost-m13-m65
   journal: text.journal.mn01.111
-  journalText: "I named Conjuration to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Conjuration to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Conjuration
@@ -3236,7 +3225,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -3418,7 +3407,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3426,12 +3415,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 112
   place: outpost-m13-m65
   journal: text.journal.mn01.112
-  journalText: "I named Restoration to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Restoration to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Restoration
@@ -3448,7 +3436,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -3630,7 +3618,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3638,12 +3626,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 113
   place: outpost-m13-m65
   journal: text.journal.mn01.113
-  journalText: "I named Enchanting to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Enchanting to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Enchanting
@@ -3657,7 +3644,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -3839,7 +3826,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -3847,12 +3834,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 114
   place: outpost-m13-m65
   journal: text.journal.mn01.114
-  journalText: "I named Alchemy to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Alchemy to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Alchemy
@@ -3866,7 +3852,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -4048,7 +4034,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4056,12 +4042,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 115
   place: outpost-m13-m65
   journal: text.journal.mn01.115
-  journalText: "I named Sneak to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Sneak to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Sneak
@@ -4075,7 +4060,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -4257,7 +4242,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4265,12 +4250,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 116
   place: outpost-m13-m65
   journal: text.journal.mn01.116
-  journalText: "I named Lockpicking to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Lockpicking to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Lockpicking
@@ -4284,7 +4268,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -4466,7 +4450,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4474,12 +4458,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 117
   place: outpost-m13-m65
   journal: text.journal.mn01.117
-  journalText: "I named Pickpocket to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Pickpocket to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Pickpocket
@@ -4493,7 +4476,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -4675,7 +4658,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4683,12 +4666,11 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 118
   place: outpost-m13-m65
   journal: text.journal.mn01.118
-  journalText: "I named Speech to Okeeh as one of my five. She is waiting for the rest."
+  journalText: "I named Speech to Okeeh as one of my five. Once I have named five, I should tell her that is all."
   onEnter:
   - raiseSkill:
     - Speechcraft
@@ -4702,7 +4684,7 @@ stages:
   objectives:
   - id: pick
     text: text.objective.mn01.pick
-    objectiveText: Name five skills to Okeeh.
+    objectiveText: Name five skills to Okeeh, then tell her that is all.
     target: npc.mn.okeeh
     completeWhen:
       questStage:
@@ -4884,7 +4866,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am naming my own five skills to Okeeh instead of a trade; each one I name rises by five.
-    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door opens.
+    next: Name five skills to Okeeh, one at a time, then tell her that is all; the hold's door is then unlocked.
     ways: Any five of the eighteen skills, each once.
     carriers:
     - know: name five skills, one at a time
@@ -4892,7 +4874,6 @@ stages:
       - journal
       - objective
       - marker:npc.mn.okeeh
-      - line:topic.mn01-five
       - line:topic.mn01-trade-own
 - id: 40
   place: outpost-m13-m65
@@ -4929,7 +4910,7 @@ stages:
     next: Go out through the door onto the landing.
     ways: One way, through the door.
     carriers:
-    - know: the door is open and Okeeh told me to go out
+    - know: the door is unlocked and Okeeh told me to go out
       by:
       - journal
       - objective
@@ -5133,11 +5114,15 @@ stages:
 - id: 95
   place: outpost-m13-m65
   journal: text.journal.mn01.95
-  journalText: "Okeeh is dead. None of the gang will speak for me, and the door stays shut."
+  journalText: "Okeeh is dead. None of the gang will speak for me."
+  onEnter:
+  - setDoorAccess:
+    - thing.mn01.hold-door
+    - unlocked
   ending: failed
   endingId: e-okeeh-dead
   information:
-    going: Okeeh is dead. Nobody else in the hold will speak for me, and the door stays shut.
+    going: Okeeh is dead. Nobody else in the hold will speak for me.
     next: 'Nothing: this quest is over.'
     ways: None.
     carriers:
@@ -5162,7 +5147,7 @@ endings:
 - id: e-freed
   when: Dralin told the player they are free and sent them to Vosh-Leera, and the player took their pick of his
     gear or went without (or Dralin was killed after freeing them)
-  seen: the hold's door stands open; Dralin keeps to the hut and the reed beds; MN02 starts with the moss and Vosh-Leera's
+  seen: the hold's door is unlocked; Dralin keeps to the hut and the reed beds; MN02 starts with the moss and Vosh-Leera's
     door marked
   rewards: []
 - id: e-okeeh-dead
@@ -6052,9 +6037,9 @@ topics:
     counterAtLeast:
     - counter.mn01.picked
     - 5
-  intent: "Okeeh. Tells: five is plenty for a reed gang. She raps twice on the hold's door, the bar lifts from it outside,
+  intent: "Okeeh. Tells: five is plenty for a reed gang. The bar lifts from the hold's door outside,
     and she tells the player they can go out onto the landing now: the gang-master is out there and will want their
-    name. Does: sets stage 40. Checks: five skills named."
+    name. Does: sets stage 40. Checks: nothing."
   new: true
 - id: topic.mn-owing
   label: What is the Owing?

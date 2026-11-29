@@ -41,7 +41,7 @@ recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 16. Starts with MN14 and MN15 on MN13''s last stage. Two steps:
   the bronze key from the Sarpa raider who carries it (pickpocket, or kill him and take it), then the vault it opens in
   the deep halls (the plague-dead and the wraith-lord). The hunt''s hardest place (D5). Ends when the stone is taken, at
-  one of four end stages that say which stones are still out. The Ka-Deelith rank and Never-Writes-Twice''s last order are
+  one end stage that says where the stones still out lie and where all three go. The Ka-Deelith rank and Never-Writes-Twice''s last order are
   MN17''s first stage, the report made with three stones in hand, whatever the order.'
 recordSources:
   place: 'python -m tools.newworld.place_card velothi-ruin-23-m73 --mined (the Desecrated Ancestral Tomb of Caves of

@@ -230,7 +230,7 @@ stages:
 - id: 15
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.15
-  journalText: "I set the three seal-stones in their sockets, and the Kings' Gate opened. The stones stay in the gate.
+  journalText: "I set the three seal-stones in their sockets, and the lock of the Kings' Gate gave.
     Beyond it lies the hall of the Root's guardian, and I mean to go through."
   onEnter:
   - takeItem:
@@ -245,8 +245,8 @@ stages:
   - setDoorAccess:
     - thing.mn17.gate
     - unlocked
-  - showMessage: The three stones settle into their sockets. Stone grinds on stone, and the Kings' Gate swings open onto
-      the dark.
+  - showMessage: The three stones settle into their sockets. Stone grinds on stone inside the Kings' Gate, and its lock
+      gives.
   objectives:
   - id: through
     text: text.objective.mn18.through
@@ -264,11 +264,11 @@ stages:
       - flag.mn18.through
       - true
   information:
-    going: the gate is open; the stones are in it
+    going: the gate is unlocked; the stones are in its sockets
     next: go through
     ways: none
     carriers:
-    - know: the gate opened and the stones stayed
+    - know: the gate is unlocked and the stones are in it
       by:
       - message:15
       - journal
@@ -280,10 +280,8 @@ stages:
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.20
   journalText: "Beyond the gate a hydra, older than any king, guards the hall. Its breath and the water round it are
-    poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall. If I
-    believed Cuts-the-Old-Knot, she stands with me; if not, I face it alone. It has to die before I can reach the Root."
-  onEnter:
-  - disableRef: npc.mn.cuts-the-old-knot
+    poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall.
+    It has to die before I can reach the Root."
   objectives:
   - id: kill
     text: text.objective.mn18.kill
@@ -336,6 +334,8 @@ stages:
   journal: text.journal.mn18.90
   journalText: The Guardian of the Root is dead, and its body holds the treasure of ages. A door stands at the far end of
     its hall. Beyond it lies the Root.
+  onEnter:
+  - disableRef: npc.mn.cuts-the-old-knot
   ending: complete
   endingId: e-guardian
   information:
@@ -360,7 +360,7 @@ terms:
 topics:
 - id: topic.mn18-cuts-hall
   label: (greeting)
-  person: npc.mn.cuts-the-old-knot
+  person: npc.mn18.cuts-in-hall
   kind: greeting
   stages:
   - 20
@@ -371,7 +371,7 @@ topics:
   new: true
 - id: topic.mn18-cuts-after
   label: (greeting)
-  person: npc.mn.cuts-the-old-knot
+  person: npc.mn18.cuts-in-hall
   kind: greeting
   stages:
   - 90

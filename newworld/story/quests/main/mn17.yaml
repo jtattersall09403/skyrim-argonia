@@ -50,13 +50,13 @@ essentialTopics:
 - topic.mn17-believe
 start: 0
 recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. The quest waits at a hidden stage 0
-  for the report, a line of Never-Writes-Twice''s offered only while the player holds all three seal-stones (the stone
-  quests each end with the stone taken and say where to bring all three). Stage 10 follows the report: at Never-Writes-Twice,
+foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. The quest runs hidden from the
+  start of the game and counts the stone quests as each ends (hidden stages 0 to 7, moved by their stage 90); when the
+  third ends, stage 8 is shown, sending the player to Never-Writes-Twice. Stage 10 follows the report: at Never-Writes-Twice,
   who stands at the back of Nesh-Deeka''s House in Helstrom, the player is made a Ka-Deelith (pike or claws, and the rest
   of the Stormhold set) and given the last order. Then the dive; the Unbound rearguard in the east halls; Cuts-the-Old-Knot
   before the gate speaks first (this quest''s one speaks-first) and tells the truth, calling back to MN05 to MN13; the player
-  fights her or believes her. Believing sets flag.mn.cuts-believed, which MN18 reads when the gate opens.'
+  fights her or believes her. Believing sets flag.mn.cuts-believed, which MN19 reads at the Eye.'
 recordSources:
   place: 'python -m tools.newworld.place_card sunken-ruin-23-m112 --mined (Teeth of Sithis: East Xanmeer as the east halls,
     Halls as the gallery and the gate, West Xanmeer as the guardian''s hall and the Root''s chamber); Helstrom ruling of
@@ -338,16 +338,148 @@ stages:
   place: helstrom
   hidden: 1
   successors:
+  - to: 1
+    when:
+      questStage:
+      - quest.main.mn14
+      - '='
+      - 90
+  - to: 2
+    when:
+      questStage:
+      - quest.main.mn15
+      - '='
+      - 90
+  - to: 3
+    when:
+      questStage:
+      - quest.main.mn16
+      - '='
+      - 90
+- id: 1
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 4
+    when:
+      questStage:
+      - quest.main.mn15
+      - '='
+      - 90
+  - to: 6
+    when:
+      questStage:
+      - quest.main.mn16
+      - '='
+      - 90
+- id: 2
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 4
+    when:
+      questStage:
+      - quest.main.mn14
+      - '='
+      - 90
+  - to: 7
+    when:
+      questStage:
+      - quest.main.mn16
+      - '='
+      - 90
+- id: 3
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 6
+    when:
+      questStage:
+      - quest.main.mn14
+      - '='
+      - 90
+  - to: 7
+    when:
+      questStage:
+      - quest.main.mn15
+      - '='
+      - 90
+- id: 4
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 8
+    when:
+      questStage:
+      - quest.main.mn16
+      - '='
+      - 90
+- id: 6
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 8
+    when:
+      questStage:
+      - quest.main.mn15
+      - '='
+      - 90
+- id: 7
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 8
+    when:
+      questStage:
+      - quest.main.mn14
+      - '='
+      - 90
+- id: 8
+  place: helstrom
+  journal: text.journal.mn17.8
+  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her, at
+    the back of Nesh-Deeka's House in Helstrom."
+  objectives:
+  - id: bring
+    text: text.objective.mn17.bring
+    objectiveText: Bring the three seal-stones to Never-Writes-Twice in Nesh-Deeka's House, Helstrom.
+    target: npc.mn.never-writes-twice
+    completeWhen:
+      questStage:
+      - quest.main.mn17
+      - ≥
+      - 10
+  successors:
   - to: 10
     when:
       topicHeardFrom:
       - topic.mn17-report
       - npc.mn.never-writes-twice
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota Nara by Inoja, Archon, Uluo and Truowa;
+    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Nesh-Deeka's House is the quiet house with
+    her name on the door.
+  information:
+    going: I hold all three seal-stones of the Kings' Gate, and the order wants them.
+    next: bring them to Never-Writes-Twice in Nesh-Deeka's House, Helstrom
+    ways: none; the report is the step
+    carriers:
+    - know: bring the stones to Never-Writes-Twice
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.never-writes-twice
+      - name:npc.mn.never-writes-twice
 - id: 10
   place: helstrom
   journal: text.journal.mn17.10
   journalText: "I brought all three seal-stones of the Kings' Gate to Never-Writes-Twice, at the back of Nesh-Deeka's
-    House in Helstrom. She is making me a Ka-Deelith of the order and offers me its best weapon, a pike or claws."
+    House in Helstrom. She will make me a Ka-Deelith of the order, and she asked me to choose its best weapon, a pike
+    or claws."
   objectives:
   - id: report
     text: text.objective.mn17.report
@@ -766,7 +898,7 @@ endings:
   - setFlag:
     - flag.mn.cuts-believed
     - true
-  seen: she stands before the gate until it opens; then she is in the hall beyond (MN18)
+  seen: she stands before the gate until it is unlocked; then she is in the hall beyond (MN18)
   gives: an ally against the guardian; the Give ending stays open
   costs: nothing yet; the order's people do not know
 - id: e-killed
@@ -814,7 +946,7 @@ topics:
   label: I have all three seal-stones.
   person: npc.mn.never-writes-twice
   stages:
-  - 0
+  - 8
   essential: true
   when:
     all:
@@ -835,7 +967,7 @@ topics:
     and every tree is healed; do not lift it, for lifted it parts the trees. Then take the stones back from the gate and
     bring them to her, so the chamber is sealed for good and nobody reaches the Eye again. Then find Cuts-the-Old-Knot and
     kill her, and rid the marsh of the Unbound. She asks which weapon of the order the player will carry: the pike or the
-    claws (topic.mn17-pike and topic.mn17-claws). Fallback when the stones are not all held: bring all three.'
+    claws (topic.mn17-pike and topic.mn17-claws).'
   uses:
   - fact.mn17.ahead
   - fact.mn17.order

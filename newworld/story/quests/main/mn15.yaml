@@ -41,7 +41,7 @@ start: 10
 recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 15. Starts with MN14 and MN16 on MN13''s last stage. One working
   stage: the stone in the drowned lowest hall, with the kings'' tablet beside it to read; the quest ends when the stone
-  is taken, at one of four end stages that say which stones are still out. The tablet is the plot''s plain statement of
+  is taken, at one end stage that says where the stones still out lie and where all three go. The tablet is the plot''s plain statement of
   why the kings sealed the Root (whoever lifts the Eye parts the trees), which MN17''s choice relies on.'
 recordSources:
   place: 'python -m tools.newworld.place_card gemin --mined (Feren Tarn: one interior, FerenTarnInt01, with water set at
@@ -330,14 +330,13 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed
-    the Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. Two stones are
-    still out, in Blackrose Prison and the deepest hall of Vorannuhl, and both are still marked.
+  journalText: I took the second seal-stone from the drowned hall of Gemin. The other two stones, in Blackrose Prison
+    and the deepest hall of Vorannuhl, stay marked on my map until I take them. With all three in hand I bring them to
+    Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
   ending: complete
   endingId: e-stone
   information:
-    going: I took the second seal-stone from the drowned hall of Gemin. The tablet beside it says why the kings sealed
-      the Root. Lifted, the Eye parts every tree from every other; used where it sits, it strengthens them. The
+    going: I took the second seal-stone from the drowned hall of Gemin. The
       other two stones, in Blackrose Prison and the deepest hall of Vorannuhl, stay marked on my map until I take
       them. With all three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her
       orders said.

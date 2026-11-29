@@ -43,6 +43,7 @@ essentialTopics:
 - topic.mn14-gate
 - topic.mn14-toll
 - topic.mn14-duel
+- topic.mn14-yield
 startWhen:
   questStage:
   - quest.main.mn13
@@ -53,8 +54,8 @@ recordStatus: design
 foundation: 'Written 2026-11-17 from main-plot.md quest 14, passed by the owner. Starts with MN15 and MN16 on MN13''s last
   stage (Never-Writes-Twice made the player a Reel-Ka and marked the three places); the order is the player''s. Three ways
   in (toll, Speech 75 or a duel that ends in a yield; unseen; by force) leave three states inside (guest, unseen, enemy),
-  each its own stage with its own entry. The quest ends when the stone is taken: four end stages say which other stones
-  are still out (their quests keep their own markers). With all three stones held, MN17''s first stage is the report to
+  each its own stage with its own entry. The quest ends when the stone is taken: one end stage says where the other stones lie and where all three go
+  (their quests keep their own markers). When the last stone quest ends, MN17 shows its first step, the report to
   Never-Writes-Twice in Helstrom (Ka-Deelith and her last order). The Collector''s side quest is not in this record; his
   offer and what killing him loses are told here.'
 recordSources:
@@ -888,7 +889,7 @@ topics:
   essential: false
   intent: 'Corvus. Checks: skillAtLeast [Speech, 75]. Tells: he laughs and lets the player in as a guest, since a quiet
     Reel-Ka is cheaper than a loud one. Does: sets stage 20.'
-  fallback: Words are wind at this gate; the player is left the toll or a duel, and this line is not offered again.
+  fallback: Words are wind at this gate.
   new: true
 - id: topic.mn14-duel
   label: I'll fight you for the gate.
@@ -905,6 +906,10 @@ topics:
   stages:
   - 15
   essential: true
+  when:
+    flag:
+    - flag.mn14.yielded
+    - true
   intent: 'Corvus, once he has yielded and the fight has stopped. Tells: enough; he gives the gate; the player is a guest
     of the Rose and nobody on the walls will touch them. Does: sets stage 20.'
   new: true
