@@ -583,9 +583,7 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn06.30
-  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial
-    relic-hunter who has chased the Eye for twenty years, had opened it before me and left a note: the setting is no
-    use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it; the rootworm from Gideon's
+  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter who has chased the Eye for twenty years, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it; the rootworm from Gideon's
     Hist garden goes back to Helstrom."
   objectives:
   - id: report
@@ -635,8 +633,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn06.90
-  journalText: "Nesh-Deeka read the name inside the setting: the Pale Harvest, a ship that sank in Hatandros Bight, the
-    bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She already knew that two Unbound
+  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She already knew that two Unbound
     had asked after the glass Eye in Gideon a month ago. I never told her that, and she did not say who had. She paid
     me 100 gold."
   onEnter:

@@ -581,8 +581,7 @@ stages:
   journal: text.journal.mn03.50
   journalText: "Heem-Jasa showed me her young tree's scar. It closed three nights ago over a grey paste that none of
     her people put there. Someone drained the tree and sealed it. Strangers who call themselves the Unbound keep jars
-    at the reed hide by the lone dead tree west of the weir, the hide from my vision. I need to take what they have
-    there. Heem-Jasa said I can go at them, shoot them from the reeds, or creep round to the hide's open side unseen;
+    at the reed hide by the lone dead tree west of the weir, the hide from my vision. I need to take the jars they keep there. Heem-Jasa said I can go at them, shoot them from the reeds, or creep round to the hide's open side unseen;
     the hide has no door or lock, and if they see me they will fight."
   objectives:
   - id: hide
@@ -729,8 +728,7 @@ stages:
 - id: 91
   place: outpost-m6-m66
   journal: text.journal.mn03.91
-  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach
-    me or sell to me: she deals only with those who are straight with her. Next comes Karsh-Naal Camp, the Naga camp in
+  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. Next comes Karsh-Naal Camp, the Naga camp in
     the marsh east of Teel-Fen Weir, where the note sends the jars."
   onEnter:
   - giveItem:
@@ -739,8 +737,7 @@ stages:
   ending: complete
   endingId: e-comfort
   information:
-    going: 'I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or
-      sell to me: she deals only with those who are straight with her.'
+    going: 'I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her.'
     next: Go to Karsh-Naal Camp, east of Teel-Fen Weir (MN04 marks it on the map).
     ways: None in this quest.
     carriers:
@@ -765,11 +762,11 @@ stages:
 - id: 95
   place: jal-veesa
   journal: text.journal.mn03.95
-  journalText: Vosh-Leera is dead. Whatever she freed me for died with her.
+  journalText: Vosh-Leera is dead. The work she freed me for died with her.
   ending: failed
   endingId: e-vosh-dead
   information:
-    going: Vosh-Leera is dead. Whatever she freed me for died with her.
+    going: Vosh-Leera is dead. The work she freed me for died with her.
     next: 'Nothing: this quest is over.'
     ways: None.
     carriers:

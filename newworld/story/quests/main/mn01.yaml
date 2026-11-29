@@ -472,8 +472,7 @@ stages:
 - id: 20
   place: outpost-m13-m65
   journal: text.journal.mn01.20
-  journalText: "Okeeh told me where I am: the hold of an Owing barge moored at Ashgate Landing, a reed-cutters' camp in
-    Black Marsh, where the gang cut reed for the months they owe. I gave her my name, and now she wants to know what my
+  journalText: "Okeeh told me where I am. It is the hold of an Owing barge moored at Ashgate Landing, a reed-cutters' camp in Black Marsh, where the gang cut reed for the months they owe. I gave her my name, and now she wants to know what my
     trade was. She says the door stays barred until the gang-master takes our names."
   onEnter:
   - setPlayerName: true
@@ -5269,9 +5268,7 @@ stages:
   journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. He struck my name from
     his roll this morning, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no months. He does
     not know why she wants me, and he is sour about it. He says she will have work for me if I bring her some Sithis'
-    beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, east up the road. Before I go, he offered me one
-    thing from what dead cutters left behind: a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint
-    knife, or a spell tome of Sparks. I should take my pick, or tell him I will manage without."
+    beard, a grey moss that hangs on the woven weir at Reed-Sill Weir, east up the road. Before I go, he offered me one thing from the gear dead cutters left behind: a Naga warhammer, a Naga sword, a bamboo bow with arrows and a flint knife, or a spell tome of Sparks. I should take my pick, or tell him I will manage without."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh

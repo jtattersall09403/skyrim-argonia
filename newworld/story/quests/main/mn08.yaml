@@ -262,8 +262,7 @@ stages:
 - id: 10
   place: toklea
   journal: text.journal.mn08.10
-  journalText: "Nesh-Deeka sent me with the keystone to the Chime-Keepers of Toklea, who keep what is left of Kothringi
-    lore. I should show it to their elder in the Kothringi Greathouse."
+  journalText: "Nesh-Deeka sent me with the keystone to the Chime-Keepers of Toklea, who keep the Kothringi lore that survives. I should show it to their elder in the Kothringi Greathouse."
   directions: Poles-Upriver's raft runs from Helstrom to Korydon, and boats go on to Blackrose and Lujei Ferry. From the ferry's raft, cross the
     channel north to Toklea, the town on stone footings where chimes hang from every eave; the greathouse is the old Kothringi
     hall in the middle.
@@ -307,8 +306,7 @@ stages:
 - id: 20
   place: abandoned-village-m4-m109
   journal: text.journal.mn08.20
-  journalText: "Hums-the-Long-Note knows the keystone, and named her price: her family's carved grave-stake lies in a
-    chest in the drowned street of Zul-Etha, and she wants it raised. Crocodiles lie on the roof peaks above it. She
+  journalText: "Hums-the-Long-Note knows the keystone, and named her price. Her family's carved grave-stake lies in a chest in the drowned street of Zul-Etha, and she wants it raised. Crocodiles lie on the roof peaks above it. She
     said I may kill them from a roof or from range, calm them with Illusion, or swim under them unseen to the chest; if
     they see me in the water, they will come for me. The chest is not locked."
   directions: Take a boat from Blackrose to Mir-Xal's river quay, then walk south-east into the washes to three roof peaks
@@ -431,8 +429,7 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn08.40
-  journalText: "Hums-the-Long-Note took her family's stake and kept her word: the keystone opens the tomb of the
-    knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard the kings'
+  journalText: "Hums-the-Long-Note took her family's stake and kept her word. The keystone opens the tomb of the knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard the kings'
     road to the Root. Nesh-Deeka in Helstrom should hear of it."
   onEnter:
   - takeItem:

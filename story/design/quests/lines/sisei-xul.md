@@ -3,10 +3,9 @@
 This page is the plot of the Argonian order of healers, makers and grave-singers. It was written on 2026-11-16 to
 the owner's notes in [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md)
 and revised on 2026-11-17 to his story explorer notes on the other lines. Its rival's plot is
-[House Cardruhn](house-cardruhn.md): the two pages tell one war from its two sides. Every quest is set in a place
+[House Cardruhn](house-cardruhn.md), and the two pages tell one war from its two sides. Every quest is set in a place
 whose record and source place give what it needs. Each thing a quest asks of a place says in brackets which source
-place gives it and how we know: what that source place's buildings, interiors and placed pieces really are, and which
-pieces are added to it because the source has none.
+place gives it and how we know. We know it from that source place's real buildings, interiors and placed pieces, and from the pieces added to it because the source has none.
 Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the
 additions listed in section 9.
 
@@ -18,7 +17,7 @@ Xulomaht, "the Deceased" (`topics/sky-moons-calendar.md:31-37`). *Hist*: the gre
 *Tree-minder*: the one who tends a village's Hist (`topics/material-culture.md:226`). *Grave-singer*: the one who
 tends the dead, stakes them and sings their last song (`topics/material-culture.md:232`). *Xul-vaat*: a grave-stake,
 carved with the dead one's whole story and driven through the body into the mud
-(`topics/sithis-nisswo-shadowscales.md:123-129`). *Bog blight*: what rises when a stake is pulled. *House Cardruhn*:
+(`topics/sithis-nisswo-shadowscales.md:123-129`). *Bog blight*: the blight that rises when a stake is pulled. *House Cardruhn*:
 a Dunmer trading house of Thorn, whose masters are necromancers. *The Owing*: the marsh's sentence, a counted number
 of months of owed work in place of a cell (`topics/labour-and-bondage.md:72`). *The Xeech-Leel*: "the People of the
 New Beginning", the party that has ruled the province since the An-Xileel fell with Umbriel (lore §1). *The
@@ -31,7 +30,7 @@ The Sisei-Xul is the Argonian order of marsh medicine and the rites of the dead.
 poisons, forge and enchant, heal the hurt, ease the dying who cannot be healed, and stake the dead so that nothing
 can raise them.
 
-The order is old and loose, as Argonian things are. It is the province's one native order of magic: the foreign
+The order is old and loose, as Argonian things are. It is the province's one native order of magic. The foreign
 guilds are gone, but the tree-minders have always taught their pupils (**X**, from `gap-register.md` G4.10, whose rule
 is about foreign guilds). Its mother hall is the tree-minders' hall in Helstrom, the interior capital that no invader
 has taken. It has branches at Aroxhu, where its alchemists work beside the great Hist of the Clay-Mound People, and
@@ -63,21 +62,21 @@ tried them first. **X**, from the two cited lines.
 **Where the dead go.** The house binds the raised dead and ships them out of Thorn on its own ship, the *Saltrice
 Queen*, north up the coast to estates that want hands that need no food. Its papers write each body as an Owing that
 never ends, so the sale passes the crossings as a sale of Owings, the only trade in people the province has in 4E 201
-(**X**, reconciliation item 2). The Barsaebic Ayleids did the same thing first: when their Argonian slaves rose,
+(**X**, reconciliation item 2). The Barsaebic Ayleids did the same thing first. When their Argonian slaves rose,
 their necromancer kings had them killed and raised as guards (`topics/lost-peoples.md:108-109`).
 
 **Who began it.** Morvayn Cardruhn, the house's master, bought Argonian captives from the slaver brig *Silt Bride*
 when he was young, late in the Third Era, when the Dres still raided the Thorn coast (lore §10.1). She sank off Thorn
 with her captives shackled in the hold, and her captain's log names the families who paid him for them, the
 Cardruhns among them . Morvayn learnt his art in a Telvanni tower and came
-home to Thorn to sell dead what he could no longer sell alive.
+home to Thorn to sell dead the Argonians he could no longer sell alive.
 
 **What the order hides.** Argonians bind souls too. A blasphemer is punished by being bound to an urn, so that his
 soul is denied its return to the Hist (`topics/sithis-nisswo-shadowscales.md:130-134`). In the mother hall at
 Helstrom there is such an urn. The First Grave-Singer says it holds a Hist-poisoner. It holds Keel-Vaxa, an Archein
 of the Thorn coast. In the 4E 160s he sold Morvayn Cardruhn the Owings of forty of his own village's debtors for
 gold, and Morvayn sold the Owings on to House Ulvarys' factor at Thorn (**X**, reconciliation items 2 and 10). The
-First Grave-Singer bound Keel-Vaxa herself, out of grief: her clutch-sister was among the forty. His granddaughter,
+First Grave-Singer bound Keel-Vaxa herself, out of grief. Her clutch-sister was among the forty. His granddaughter,
 Neeja, now works for
 the house. The player learns this in quest 8.
 
@@ -102,13 +101,13 @@ tree-minder there has more burns than salve." The first such line starts **Find 
 sits on Arorha's tree-minder's hut. Arorha has a boat stop on the Archon and Inoja runs.
 
 **Being let in.** Quest 1 is the test the owner set: gather named ingredients, make a healing potion and give it to
-the tree-minder. When the potters drink it, she offers the player a place. The test is easy by design: the
+the tree-minder. When the potters drink it, she offers the player a place. The test is easy by design. The
 ingredients grow on a shore road of mudcrabs and snakes, and any character can make the potion at Alchemy 15.
 
 **The order's history and its name.** Once the player has joined, Deegla-Tsei answers the topic *Sisei-Xul*: "The
 tree-minders have always taught healing and the grave-song to whoever sat with them. When the Dres ruled this coast,
 their slavers dug up our dead as well as taking the living, so the minders of Helstrom, Aroxhu and Tsonac began to
-stake every grave and to teach each other. They named themselves for the two ends of a life: Sisei is the month a
+stake every grave and to teach each other. They named themselves for the two ends of a life. Sisei is the month a
 hatchling comes out, and xul is death." (**X**, from the Dres slave coast, lore §10.1, and the calendar cited above.)
 
 **The door shut.** Find the Sisei-Xul fails, with a journal entry, when the player finishes **The Pulled Stakes**,
@@ -167,7 +166,7 @@ sleep (the stage makes them know both, Skyrim's own; together they make a poison
 the mound terraces (Skyrim's plant, added there because Aroxhu's record lists none), and the journal says "look on the
 terraces". The player makes the poison at the alchemy table beside the Hist (Alchemy; Lilmoth has no great Hist, so
 the Hist, its root pool and this table are added from Black Marsh & Valenwood's Hist pieces and King of the Murkmire's
-alchemy table, as Aroxhu's record lists). Before he drinks, Nadras asks one thing: that he be staked like an Argonian
+alchemy table, as Aroxhu's record lists). Before he drinks, Nadras asks that he be staked like an Argonian
 when he is dead, "so that Morvayn Cardruhn's people never stand me up again". He was the Cardruhns' factor for forty
 years. He drinks, the screen fades and he is gone, and a fresh grave-stake stands below the mounds (the fade after
 which a person is gone; the stake is a stand-in, Curse of Cipactli's carved Xanmeer post under our name, switched on
@@ -184,7 +183,7 @@ added locked door). The player is taught Turn Undead before they go. They lift t
 an easy pocket), pick the wall door's lock (an easy lock), or go round by the brine pools outside, where the old giant
 mudcrab has dug a hole into the gallery's far end (Whistling Mine has no second way in, so the hole is one door added
 in the rock of the brine-pool hollow, built from the mine's own cave pieces). In the gallery the dead are risen (King
-of the Murkmire's Argonian skeletons, under our name). A digger has broken in from the far side to raise them: his
+of the Murkmire's Argonian skeletons, under our name). A digger has broken in from the far side to raise them. His
 side of this gallery is House Cardruhn's 1, The Demonstration. (The diggers locked in the mine's bunk shed belong to
 House Ulvarys; the Chainbreakers' line frees them.) The journal says the player may fight the dead or turn them, and
 "search the walled gallery". Past the dead lies the satchel of a Dunmer digger the dead killed, with a soul gem and a
@@ -219,7 +218,7 @@ Undead or weapons. On the path north lies one dropped stake, and the diggers of 
 player that strangers carry bundles into the buried hall the diggers broke into and will not go back down (Joxhi's
 source is Root Whisper Village in King of the Murkmire, which has Ayleid ruin pieces and an Ayleid hall interior,
 Vakka Bok, a hall of carved stone walls, balconies and busts that serves as the buried hall). Three of the
-house's men camp in the hall: two watch the stair and one sleeps by the stakes. The journal says the player may fight
+house's men camp in the hall. Two watch the stair and one sleeps by the stakes. The journal says the player may fight
 them or go quietly, and "search the buried hall". The player takes the bundle of Tazhul's stakes (one named thing) by
 force or by stealth. *Leads on:* the egg-minder takes the stakes back and pays 150 gold. A grave-singer's work
 follows, and Okan-Zeel asks for the stranger who did it. The journal marks the tree-minders' hall at Helstrom. A
@@ -256,7 +255,7 @@ names Morvayn Cardruhn as a buyer (a Skyrim journal under our name). The player 
 the Vicecanons' hall in Thorn (Thorn's own source has only a ship interior, so the Vicecanons' hall is an interior
 added from Imperial and Dunmer pieces, as Thorn's record lists). He reads it and says it is too old to bring a living
 man before the Vicecanon, but enough to close the Cardruhns' stall (Thorn hangs no one: reconciliation item 12).
-*Leads on:* the factor shuts the stall the next day: its trader and goods are switched off. The journal says the
+*Leads on:* the factor shuts the stall the next day. Its trader and goods are switched off. The journal says the
 Cardruhns will answer. Okan-Zeel writes for the player to come to Helstrom at once.
 
 **8. The Empty Niche** (Helstrom, the interior capital; Hiss-Bank Camp, a Naga camp on the western river bank). The
@@ -324,7 +323,7 @@ from Salt-Tooth Camp swarm the clay nest-pit (Curse of Cipactli's Naga; Ixu-Maan
 homestead with one watch-hut interior and no nest-pit, so the clay nest-pit is added, as the record lists), and
 Dalvela Cardruhn's bound dead walk among the grave-stakes (the Cipactli stand-ins). Okan-Zeel stands at the nest-pit
 with two grave-singers, placed there and fighting. The player kills the Naga at the pit, lays the dead and kills the
-Naga scout-leader (the record's boss). If Okan-Zeel dies, the line goes on without her: the second grave-singer speaks
+Naga scout-leader (the record's boss). If Okan-Zeel dies, the line goes on without her. The second grave-singer speaks
 in her place. Dalvela is not here. Among the dead is a captain of the house carrying the *Saltrice Queen*'s orders.
 *Leads on:* the orders say the house's crew will ship a hold of bound dead north on the next sailing from Thorn, and
 that the dead wait at Kharraluhl. The journal marks both places. A boat runs to Thorn from Inoja by Archon, or the
@@ -370,7 +369,7 @@ The choice that began at Hiss-Bank Camp ends on Thorn's quay, in quest 12. The p
   the back way is open.
 4. **If the player kept the urn**, it is back in its niche at Helstrom. Neeja asks the player to bring it to her here.
   The journal marks the niche. The player takes the urn from the hall (a case with an expert lock, in the
-  grave-singers' sight: taking it unseen is a Sneak and Lockpicking job; if a grave-singer sees it, it is theft and a
+  grave-singers' sight. Taking it unseen is a Sneak and Lockpicking job; if a grave-singer sees it, it is theft and a
   bounty in Helstrom). If they bring it, she breaks it and gives them the key. If they tell her no, she goes back to
   Morvayn.
 5. **If Neeja is dead**, nobody waits on the quay, and the player goes in by the front.
@@ -378,7 +377,7 @@ The choice that began at Hiss-Bank Camp ends on Thorn's quay, in quest 12. The p
 What each road leaves:
 
 - **The urn broken.** Keel-Vaxa's soul goes to the Hist. The player comes into the hall under the well by the back
-  way, with the herbalist and half the halls behind them. Neeja leaves the marsh. The First Grave-Singer's lie is out:
+  way, with the herbalist and half the halls behind them. Neeja leaves the marsh. The First Grave-Singer's lie is out.
   Okan-Zeel, if alive, gives up the First Singer's staff (section 7).
 - **The urn kept.** The player goes in by the front through every hall, the herbalist included. Neeja stands in the
   hall under the well beside Morvayn as a battlemage, a second hard fight. Okan-Zeel keeps her office.
@@ -387,7 +386,7 @@ What each road leaves:
 
 Morvayn's death ends the house. The *Saltrice Queen* does not sail. The Vicecanon of Thorn takes the Cardruhns' stall
 and house in Thorn, and Ervyn, if alive, is put to a long Owing in Thorn's saltrice fields. The order stakes the bound
-dead it finds. The threat to the living goes with it: no estate in the north has a source of bound dead left, and the
+dead it finds. The threat to the living goes with it. No estate in the north has a source of bound dead left, and the
 order's grave-singers go back to every grave-ground the house opened.
 
 | Outcome | It gives | It costs |
@@ -466,7 +465,7 @@ player plays one line or the other.
 ### What it asks of the ceiling
 
 - **A potion the player made, handed in.** In quests 1 and 2 the hand-in takes a potion or poison the player made
-  with a named effect (Restore Health, Damage Health). The simplest build is one generic condition: the player holds a
+  with a named effect (Restore Health, Damage Health). The simplest build is one generic condition. It is that the player holds a
   made potion carrying that effect.
 - **A fade after which a person is gone.** In quest 2 Nadras drinks and the screen fades. He is switched off and his
   stake switched on.

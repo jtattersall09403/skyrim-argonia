@@ -323,7 +323,7 @@
    "group": "organic",
    "band": "common",
    "tier": "CANON_EXPLICIT",
-   "lore": "the Saxhleel's own bone blades and hardened wamasu leather (material-culture.md:56-58; King of the Murkmire's Saxhleel set): a finer make than raw bone and hide",
+   "lore": "the Saxhleel's own bone blades and hardened wamasu leather (material-culture.md:56-58; King of the Murkmire's Saxhleel set), a finer make than raw bone and hide",
    "power": {
     "weapon": "WeapMaterialSteel",
     "armour": "ArmorMaterialLeather"
@@ -685,7 +685,7 @@
    "group": "foreign",
    "band": "ruin",
    "tier": "CANON_DERIVED",
-   "lore": "malachite glass is no Black Marsh make (material-culture.md:52-60): only a ruin's hoard holds it",
+   "lore": "malachite glass is no Black Marsh make (material-culture.md:52-60), and only a ruin's hoard holds it",
    "power": {
     "weapon": "WeapMaterialGlass",
     "armour": "ArmorMaterialGlass"
@@ -715,7 +715,7 @@
    "group": "foreign",
    "band": "ruin",
    "tier": "CANON_DERIVED",
-   "lore": "ebony is no Black Marsh make (material-culture.md:52-60): only a ruin's hoard holds it",
+   "lore": "ebony is no Black Marsh make (material-culture.md:52-60), and only a ruin's hoard holds it",
    "power": {
     "weapon": "WeapMaterialEbony",
     "armour": "ArmorMaterialEbony"
@@ -796,7 +796,7 @@
    "group": "foreign",
    "band": "never",
    "tier": "CANON_DERIVED",
-   "lore": "no Dwemer canon in the marsh: Dwarven gear has no road into Black Marsh (issue #89)",
+   "lore": "no Dwemer canon in the marsh, so Dwarven gear has no road into Black Marsh (issue #89)",
    "power": {
     "weapon": "WeapMaterialDwarven",
     "armour": "ArmorMaterialDwarven"
@@ -815,7 +815,7 @@
    "group": "foreign",
    "band": "never",
    "tier": "CANON_DERIVED",
-   "lore": "no Orsimer in Black Marsh in 4E 201: Orcish gear has no road in (issue #89)",
+   "lore": "no Orsimer in Black Marsh in 4E 201, so Orcish gear has no road in (issue #89)",
    "power": {
     "weapon": "WeapMaterialOrcish",
     "armour": "ArmorMaterialOrcish"
@@ -1256,7 +1256,7 @@
    "group": "organic",
    "band": "common",
    "tier": "CANON_DERIVED",
-   "lore": "pre-Duskfall layered cloth, grass and fibre weaving, dyed yarn (material-culture.md:53-56, 69-70): the everyday dress of a marsh household, worn over no armour",
+   "lore": "pre-Duskfall layered cloth, grass and fibre weaving, dyed yarn (material-culture.md:53-56, 69-70), the everyday dress of a marsh household, worn over no armour",
    "power": {
     "weapon": null,
     "armour": null

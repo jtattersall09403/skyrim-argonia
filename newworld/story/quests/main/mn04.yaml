@@ -768,11 +768,11 @@ stages:
 - id: 96
   place: jal-veesa
   journal: text.journal.mn04.96
-  journalText: Vosh-Leera is dead. Whatever she freed me for died with her.
+  journalText: Vosh-Leera is dead. The work she freed me for died with her.
   ending: failed
   endingId: e-vosh-dead
   information:
-    going: Vosh-Leera is dead. Whatever she freed me for died with her.
+    going: Vosh-Leera is dead. The work she freed me for died with her.
     next: 'Nothing: this quest is over.'
     ways: None.
     carriers:

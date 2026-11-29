@@ -3,12 +3,11 @@
 This page is the plot of the pirates' line, written on 2026-11-16 from the owner's words in [the factions
 overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md) and revised on 2026-11-17 to his
 story explorer notes. Its rival is the Topal Bay Company of Gideon ([merchants](merchants.md)). The two plots are one
-war seen from both sides: section 6 fixes the shared events once. Every quest is set in a place whose source place
+war seen from both sides. Section 6 fixes the shared events once. Every quest is set in a place whose source place
 has what it needs, and each sentence that leans on a part of a place, a named thing or a creature says in brackets
-which source place gives it and how we know: what that source's buildings, interiors and placed pieces are, or which
-named addition supplies it. Everything is inside the quest
+which source place gives it and how we know. We know it from that source's buildings, interiors and placed pieces, or from the named addition that supplies it. Everything is inside the quest
 ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the additions listed in section 8.
-The line can be played at any point of the main quest: it uses nothing the main quest needs (section 8).
+The line can be played at any point of the main quest. It uses nothing the main quest needs (section 8).
 
 **Words.** *Bramman's Brethren*: the pirates of this line, named for Red Bramman, the pirate-king of Topal Bay whose
 bandit kingdom by Blackrose the Imperial Navy broke in 1E 1033 by following his hidden mangrove river up from Soulrest
@@ -25,9 +24,9 @@ keeps the port neutral inside the town (`extrapolation/argonia-4e201-state.md:57
 
 ## 1. What the faction is
 
-Bramman's Brethren are a brotherhood of pirates who take the Company's merchant ships in Topal Bay and smuggle what
-they take past the Archwardens' tolls. A member boards ships, raises cargo from wrecks, fights the Company's hired
-swords and carries what the Brethren sell to buyers who ask no questions.
+Bramman's Brethren are a brotherhood of pirates who take the Company's merchant ships in Topal Bay and smuggle their prizes
+past the Archwardens' tolls. A member boards ships, raises cargo from wrecks, fights the Company's hired
+swords and carries the Brethren's goods to buyers who ask no questions.
 
 **Where it sits.** Its seat is Bramman's Watch on Aphon Isle, an old Imperial view-house and tower on the island's
 rise in Topal Bay, which One-Eye's crews took from the Xeech-Leel's customs watch in 4E 196. The watch withdrew to
@@ -41,7 +40,7 @@ Topal Bay (`archon.md:43-47`, `soulrest.md:13-15`, `soulrest.md:66-69`; lore §5
 their outpost stands on the first. Canon says the pirates of Topal Bay "have never truly been eliminated"
 (`topics/foreign-powers.md:111`) and that Black Marsh has no navy, so its coasts are unpoliced
 (`extrapolation/argonia-4e201-state.md:264-266`). Their prizes go up Bramman's river to Alten Corimont, the free port
-where Red Bramman, as its people tell it, first beached a hull. There they sell what they take and sign on new hands
+where Red Bramman, as its people tell it, first beached a hull. There they sell their prizes and sign on new hands
 under the captain of the port's peace.
 
 The Brethren also carry people whom the Chainbreakers have freed out of the province by sea, from the causeway
@@ -81,7 +80,7 @@ of this line where a ship stands still and the ground is solid. The line uses th
 ## 2. The truth under the story
 
 **What the player is shown.** The Company's ships carry Cyrodilic goods across Topal Bay from Leyawiin, and gold and
-timber out. The Brethren take what they can of them. The Company calls the pirates thieves. The pirates call the
+timber out. The Brethren take cargo from them where they can. The Company calls the pirates thieves. The pirates call the
 Company worse, and at first the player does not know why.
 
 **What is true.** In 4E 173, when the Blackwood road opened again, Gaius Cassena of Gideon founded the Topal Bay
@@ -150,7 +149,7 @@ Joining the Brethren shuts the Company's door in the same way.
 ## 5. The acts
 
 The line is fourteen quests in three acts. Act I is the bay: small jobs out of Soulrest in places a new character
-can survive (D2). Act II is the islands: the player crosses to Bramman's Watch on Aphon Isle and then to the outpost
+can survive (D2). Act II is the islands. The player crosses to Bramman's Watch on Aphon Isle and then to the outpost
 on Skeith Isle, and learns what the war is about (D3). Act III is the war on Gideon (D4), which ends in the assault
 on the Company's house.
 
@@ -177,7 +176,7 @@ which has an inn among its ten interiors, and that inn serves as the ale-house).
 Brothers wine) and asks what they can do with their fists. An Imperial sailor drinks at the next table: Gallus
 Ostorius, master of the Company ship *Leyawiin Pride*. Ma'jirra tells the player to pick a fight with him. The player
 says something to Gallus that angers him, and he brawls. The fight is unarmed, as Skyrim's tavern brawls are, and it
-is easy: Gallus is drunk, unarmoured and placed at a low fixed level, so a new character of any build can beat him
+is easy. Gallus is drunk, unarmoured and placed at a low fixed level, so a new character of any build can beat him
 with fists. When Gallus is beaten he yields, and the player accepts. If Gallus beats the player instead, the player
 yields; Ma'jirra laughs and points to a second Company sailor at the bar, and the player may try again with him, as
 many times as they like. A player who draws a weapon or kills either man has failed the test, and Ma'jirra says she
@@ -198,7 +197,7 @@ at the stern end while they come aft. The chest's key is on the older diver. Ins
 wine (Skyrim's wine, under our name). *Leads on:* the journal sends the player to Ma'jirra's crew at the mangrove
 landing in Soulrest, and its marker leads there. The player walks the short way to Gideon and takes the boat to
 Soulrest from Gideon's quay. At the landing Ma'jirra keeps the wine and gives the player half the silver, 120 gold.
-She has a second job: the Company pays its loggers at Naxan from a chest on the log landing. The journal marks
+She has a second job. The Company pays its loggers at Naxan from a chest on the log landing. The journal marks
 Naxan, a short walk up the coast from Soulrest.
 
 **3. The Naxan Landing** (Naxan, a fishing and timber village on the cape's north coast). The Company pays its
@@ -278,7 +277,7 @@ Alten Corimont and Marque Landing.
 
 **7. The Widow's Strongbox** (Alten Corimont, the free port on the great lake; Marque Landing, the Brethren's camp
 of hide tents and cypress walkways on Skeith Isle; Wreck of the Stormwidow, a privateer galleon on the island's south-west beach; The Grey Tooth,
-the island's one crag). The way east is the Brethren's own: up Bramman's river by boat from Soulrest to Blackrose,
+the island's one crag). The way east is the Brethren's own. It runs up Bramman's river by boat from Soulrest to Blackrose,
 on to Truowa and across the great lake to Alten Corimont (three boat stops of the network). At Alten Corimont the
 journal sends the player to the beached ship's hold, where the Khajiit fence buys the brandy for 150 gold (checked:
 the town's source, Murkmire in Black Marsh & Valenwood, is a town on the water with a ship among its interiors, and
@@ -311,7 +310,7 @@ brass key opens. Inside is the *Stormwidow*'s letter of marque (a Skyrim letter 
 captain, bears the Company's seal as the party that paid for it, and on its back is her course for her last voyage,
 in Gaius Cassena's hand.
 
-*Leads on:* the player reads the letter. Hasha-Jeen reads it after them and tells the player the story of section 2:
+*Leads on:* the player reads the letter. Hasha-Jeen reads it after them and tells the player the story of section 2.
 Gaius bought the Brethren's letters, used them and then told the Archwardens where the *Stormwidow* would sail. He
 says he will send the letter to One-Eye, and that the war on Gideon starts with Hollow Tide's crews on the Brethren's
 side. He sends the player to Rajeel-Kosh. The journal marks Hollow Tide Camp, a short walk south along the shore.
@@ -330,7 +329,7 @@ journal names the three ways, and the player chooses as they come:
   blockhouse, so the blockhouse of one room is a named addition built of Black Marsh & Valenwood's Imperial stone and
   timber pieces, and the gate is the toll bar added with it). A
   toll of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, The Blind Gate, and he is at the gate
-  whatever that quest did to his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, The Toll Chain,
+  in either outcome of that quest for his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, The Toll Chain,
   has heard from him the hour the watch changes, and can slip past the warden at that hour unseen (Sneak).
 - *By the road, fighting.* The player kills the watch of four. The Archwardens set a bounty on the player, which
   only Marshgate Watch and Fort Thornmoth enforce.
@@ -390,7 +389,7 @@ a timber from outside (checked: no source place has a ship with an interior, so 
 the one small deckhouse interior are named additions built from Skyrim's ship pieces; the bar is a locked door with no
 key, which opens from the hatch's own side). The player lifts the bar
 and goes in. Inside, the drowned crew and their captain (Skyrim's draugr, under our name) fight. The player fights
-them in the deckhouse. The strongbox key is on the drowned captain. The player now knows what Rajeel-Kosh does not:
+them in the deckhouse. The strongbox key is on the drowned captain. The player now knows, and Rajeel-Kosh does not, that
 the crew were shut in before she sank, and only the Brethren knew where she lay. The journal says so. The player then
 chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp:
 
@@ -399,7 +398,7 @@ chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp:
 - *To Rajeel-Kosh.* He keeps it all. His crew land at Gideon's quay for the assault, and he buys from the player at
   better prices for the rest of the game. Hasha-Jeen makes the player Mate but gives no share.
 
-*Leads on:* Hasha-Jeen says One-Eye's word has come: the war needs a base on the cape near Gideon, and Ma'jirra has
+*Leads on:* Hasha-Jeen says One-Eye's word has come. The war needs a base on the cape near Gideon, and Ma'jirra has
 found one, the ruined fort of Wrackmoth. The way back west is by boat from Arorha to Archon, Lilmoth and Soulrest.
 The journal marks Wrackmoth, a short walk north of Soulrest.
 
@@ -440,7 +439,7 @@ same.
 
 ## 6. The war from both sides
 
-The same events, people and places in both lines. A player can play only one side of each: joining one line shuts the
+The same events, people and places in both lines. A player can play only one side of each. Joining one line shuts the
 other's door.
 
 | Event | The Brethren's side | The Company's side |
@@ -521,10 +520,10 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Gideon | the guard-captain at the gate, Gideon's guards and the Company's sellswords on Blackwood Way, One-Eye's crews at the quay | 14. The Taking of Gideon | The assault on the city. | the marker on the gate, then on the house |
 | Gideon | Brethren crews in the guards' places, Selvo's stall on the quay | the ending | The city is the Brethren's. | its look; the crews speak to the player as Captain |
 
-`plot_check` runs with `--opens-at D2`. The place database has no place that reads D1 on this coast: outside the
+`plot_check` runs with `--opens-at D2`. The place database has no place that reads D1 on this coast. Outside the
 friendly towns, every place reads D2 or worse, so the line opens at D2, in a friendly village, and its first fights
 are the easiest the coast has. `plot_check` reads Gideon at D0, because it is a friendly city. The assault in quest 14
-is the line's hardest fight: the guards and sellswords there are placed at the D4 level (35).
+is the line's hardest fight. The guards and sellswords there are placed at the D4 level (35).
 
 ### What it asks of the ceiling
 
@@ -535,7 +534,7 @@ is the line's hardest fight: the guards and sellswords there are placed at the D
   Company house, Gideon's guards are switched off and the Brethren's crews switched on outside. Each guard and
   each crewman is a named reference, switched one by one. Approved (owner, note 49).
 - **A boarding at sea** (quests 5 and 9, and the Company's 5): no new block. The boatman's line moves a stage whose
-  result is the hearing after a fade: the screen fades, a message box says the boatman rows out, and the player is
+  result is the hearing after a fade. The screen fades, a message box says the boatman rows out, and the player is
   moved to a marker in the small boat. The ship, its crew and the small boat were switched on by the stage before,
   18,000 units and more from the landing. Using the small boat is a named thing used, which moves a stage with the
   same fade back to the landing. Climbing aboard is FreeClimb's or a Magic Expanded scroll's; the quest knows only

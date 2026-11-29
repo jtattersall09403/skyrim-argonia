@@ -1,7 +1,7 @@
 # House Ulvarys
 
 House Ulvarys is a Dunmer merchant family of Thorn that buys Owings and works the people under them for profit. It
-cannot be joined and gives no quests: it is the enemy of [the Chainbreakers](chainbreakers-newworld.md), and this
+cannot be joined and gives no quests. It is the enemy of [the Chainbreakers](chainbreakers-newworld.md), and this
 page is its background. In speech its people are "House Ulvarys".
 
 **Words.** *The Owing*: the marsh's sentence, months of owed work in place of a cell. *A work roll*: the sheet that
@@ -22,7 +22,7 @@ them: freed labourers' descendants and the ex-Archein families who had kept the 
 ancestors stood on both sides of the coffles (the same section).
 
 House Ulvarys are one of those Dunmer families. The family came to Thorn as Dres's overseers in the fields, stayed when
-Dres went, and kept a share of the saltrice by being there when the title passed. Nobody living remembers that: it
+Dres went, and kept a share of the saltrice by being there when the title passed. Nobody living remembers that. It
 is the family's own story of itself. House Ulvarys is not Dres, and in 4E 201 Dres has
 nothing in the province.
 
@@ -32,7 +32,7 @@ The family breaks no written law. Black Marsh has no court outside Gideon and no
 the Owing (`topics/labour-and-bondage.md:198-206`, `:133`). A Vicecanon's ruling binds only her own city
 (`extrapolation/argonia-4e201-state.md` §1, §2.2). In the north and east, whoever has the estate or the crossing now
 sets the months, and in Thorn's saltrice country that means the ex-Archein managers
-(`topics/labour-and-bondage.md:84-89`, `:132`). At the crossings it means the Archwardens: they set Owings on
+(`topics/labour-and-bondage.md:84-89`, `:132`). At the crossings it means the Archwardens. They set Owings on
 carters who cannot pay the toll and sell them on, and the Xeech-Leel look away because the wardens' pay comes out of
 the tolls. An Owing can be sold on, and nothing in custom forbids a buyer of any race
 (`topics/labour-and-bondage.md:90-93`).
@@ -45,8 +45,8 @@ is not a Dunmer family owning Argonians, and some Argonian families who buy Owin
 ## Who leads it
 
 **Aldyne Ulvarys** is the matriarch. She keeps the great roll in her own hand and lives at the family's estate at
-Julo, far from the city's eyes. She wants the family's fortune to last, and the Owing left as it is. She believes what
-she says: that without the Owing the province has no law at all, and that what came after it would be worse
+Julo, far from the city's eyes. She wants the family's fortune to last, and the Owing left as it is. She believes
+that without the Owing the province has no law at all, and that what came after it would be worse
 (`topics/labour-and-bondage.md:154-159`).
 
 **Fenas Ulvarys**, her nephew, is the family's overseer in the Stormhold valley. He wants to be her heir and to be
@@ -81,7 +81,7 @@ for food, for a bed in a locked shed and for anything they break, so the months 
 between its places by barge. People kept for years far from their Hist are washed out, and the family's workers are
 known by it (`topics/labour-and-bondage.md:112-116`).
 
-The Owing is the province's whole trade in people: every sale of a person in 4E 201 is a sale of an Owing, and no
+The Owing is the province's whole trade in people. Every sale of a person in 4E 201 is a sale of an Owing, and no
 Telvanni buyer takes the living now. The family's factor buys Owings at the Archwardens' crossings and sends the
 debtors on by barge, in old Dres shackles kept from the slaving days. The flat barge held at Fort Willowmoth's jetty
 is one such, carrying three carters the fort's wardens set Owings on and sold to the factor (the Chainbreakers' 13).

@@ -315,7 +315,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Giovesse is a hamlet of squatters' huts at the foot of haunted Castle Giovesse, within arm's reach of Gideon's north gate. People live here for the cheap ground and the chance of finding what the Empire left.",
+   "summary": "Giovesse is a hamlet of squatters' huts at the foot of haunted Castle Giovesse, within arm's reach of Gideon's north gate. People live here for the cheap ground and the chance of finding the stone, iron and urns the Empire left.",
    "lore_page": null,
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -508,7 +508,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarsh 22,-4 (Black Marsh & Valenwood), is a hamlet of thirteen people on a rise with no interior; its Nordic pieces are replaced with the hide tents and cypress platforms on posts of Ree-An-Wo (King of the Murkmire), a camp of sixteen people with cypress walkways, hide tents and hide fences that fits as the alternate. One plank hut interior of a bed, a table and a hearth, for the bedroll, comes from Root Whisper Village (King of the Murkmire). No source holds the castle: its halls and cell block are added as one ruin interior from the keep pieces of Cracked Tusk (Skyrim). Still to add: the root-split castle walls on the mound, the plank causeway, the roadside shrine and the yam beds.",
+     "text": "Its main source, BlackMarsh 22,-4 (Black Marsh & Valenwood), is a hamlet of thirteen people on a rise with no interior; its Nordic pieces are replaced with the hide tents and cypress platforms on posts of Ree-An-Wo (King of the Murkmire), a camp of sixteen people with cypress walkways, hide tents and hide fences that fits as the alternate. One plank hut interior of a bed, a table and a hearth, for the bedroll, comes from Root Whisper Village (King of the Murkmire). No source holds the castle. Its halls and cell block are added as one ruin interior from the keep pieces of Cracked Tusk (Skyrim). Still to add: the root-split castle walls on the mound, the plank causeway, the roadside shrine and the yam beds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -558,7 +558,7 @@
    "siting": "swamp",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Hixinoag is a raft village on the northern caravan road above Gideon: house-rafts moored to stakes in a ring of channels, joined to the road by a plank causeway. It is Gideon's northern waystation and the first stop for caravans from the lake country.",
+   "summary": "Hixinoag is a raft village on the northern caravan road above Gideon. Its house-rafts are moored to stakes in a ring of channels and joined to the road by a plank causeway. It is Gideon's northern waystation and the first stop for caravans from the lake country.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -734,7 +734,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dragon Bridge (Skyrim), gives the bridge-town layout and its interiors, and its Nordic pieces are replaced, so Hixinoag is built from the pool. Seekhat Yol (King of the Murkmire) supplies the Argonian thatched huts on plank platforms raised on posts and joined by plank walkways, and its hut interiors: the accommodation hut of beds, tables and partition walls serves as the rest-house and the fisher's hut as the keeper's house. Still to add: the house-rafts roped end to end, the causeway of laid planks, the ferry stage, the raft shrine to Sithis and the sleeping platform.",
+     "text": "Its main source, Dragon Bridge (Skyrim), gives the bridge-town layout and its interiors, and its Nordic pieces are replaced, so Hixinoag is built from the pool. Seekhat Yol (King of the Murkmire) supplies the Argonian thatched huts on plank platforms raised on posts and joined by plank walkways, and its hut interiors. The accommodation hut of beds, tables and partition walls serves as the rest-house and the fisher's hut as the keeper's house. Still to add: the house-rafts roped end to end, the causeway of laid planks, the ferry stage, the raft shrine to Sithis and the sleeping platform.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1262,7 +1262,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Cracked Tusk (Skyrim), is an Imperial fort of 254 pieces with two keep interiors, which serve as the barracks hall and the quartermaster's store with the forge. Its Nordic and Orc pieces, the hide tents and longhouse fittings, are replaced with Imperial wall pieces and with reed-cord awnings from Ree-An-Wo (King of the Murkmire). Unlike Blackrose Prison, which uses the same fort as a hostile chief's hall with a vault, Silvermoth is a working toll station: its gate opens on the road, its keep holds a quartermaster and a forge, and the yard is cut down to one stockade. Still to add: the toll chain across the road, the saltrice paddy, the stockade for the held smuggler, the shrine to Zenithar, moss on the parapet and the flag of the Xeech-Leel.",
+     "text": "Its main source, Cracked Tusk (Skyrim), is an Imperial fort of 254 pieces with two keep interiors, which serve as the barracks hall and the quartermaster's store with the forge. Its Nordic and Orc pieces, the hide tents and longhouse fittings, are replaced with Imperial wall pieces and with reed-cord awnings from Ree-An-Wo (King of the Murkmire). Unlike Blackrose Prison, which uses the same fort as a hostile chief's hall with a vault, Silvermoth is a working toll station. Its gate opens on the road, its keep holds a quartermaster and a forge, and the yard is cut down to one stockade. Still to add: the toll chain across the road, the saltrice paddy, the stockade for the held smuggler, the shrine to Zenithar, moss on the parapet and the flag of the Xeech-Leel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1351,7 +1351,7 @@
     },
     {
      "aspect": "history",
-     "text": "Armanias is one of the clay villages Gideon has always drawn on: it digs the Onkobra delta's red clay that Gideon's pottery is known for. It lay south of the town, off Umbriel's path in 4E 48 and has kept its kilns lit since the Imperial years.",
+     "text": "Armanias is one of the clay villages Gideon has always drawn on, and it digs the Onkobra delta's red clay that Gideon's pottery is known for. It lay south of the town, off Umbriel's path in 4E 48 and has kept its kilns lit since the Imperial years.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1842,7 +1842,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Calyphe is a Kothringi ruin in the Kotherra Mangroves: a Dibella shrine of leaf-carved stone half sunk in mangrove roots. It is unheld; Gideon's diggers prise out its stone and Naka-Desh hang chimes over the altar.",
+   "summary": "Calyphe is a Kothringi ruin in the Kotherra Mangroves. It is a Dibella shrine of leaf-carved stone half sunk in mangrove roots. It is unheld; Gideon's diggers prise out its stone and Naka-Desh hang chimes over the altar.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2092,7 +2092,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Eurydike is a Kothringi ruin in the Kotherra Mangroves: the hall of Kothringi knights who served in Gideon's Second-Era garrison. Its dead still walk the barracks, and Gideon's diggers work its tombs.",
+   "summary": "Eurydike is a Kothringi ruin in the Kotherra Mangroves. It is the hall of Kothringi knights who served in Gideon's Second-Era garrison. Its dead still walk the barracks, and Gideon's diggers work its tombs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2346,7 +2346,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Mnemosa is a Kothringi ruin in the Nha Enasa: a terrace of burial stones with a ring of chime-posts. The Naka-Desh guard its graves from looters, and its dead rise at night.",
+   "summary": "Mnemosa is a Kothringi ruin in the Nha Enasa. It is a terrace of burial stones with a ring of chime-posts. The Naka-Desh guard its graves from looters, and its dead rise at night.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2617,7 +2617,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Pelaxis is a Kothringi ruin in the Nha Enasa: a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. Its rotten quay draws timber-scavengers, and its drowned boatwrights keep the boat-house.",
+   "summary": "Pelaxis is a Kothringi ruin in the Nha Enasa. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. Its rotten quay draws timber-scavengers, and its drowned boatwrights keep the boat-house.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2878,7 +2878,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Dorianth is a Kothringi ruin in the Nha Enasa: a hall with a leviathan-horn carved on its lintel, the longhouse of a seafaring family. Hunters shelter in it from the rain, and its strongroom door is still shut.",
+   "summary": "Dorianth is a Kothringi ruin in the Nha Enasa. It is a hall with a leviathan-horn carved on its lintel, the longhouse of a seafaring family. Hunters shelter in it from the rain, and its strongroom door is still shut.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3100,7 +3100,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Kyrenos is a Kothringi ruin in the Banujha Basin: a long music-hall whose columns once held rows of chimes. Mine-Burner watchers guard its last chimes, and its dead walk the colonnade.",
+   "summary": "Kyrenos is a Kothringi ruin in the Banujha Basin. It is a long music-hall whose columns once held rows of chimes. Mine-Burner watchers guard its last chimes, and its dead walk the colonnade.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3993,7 +3993,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair, and mudcrabs crowd the rocks around its base. A member of Bramman's Brethren is let in: the crews are at peace with the player once they join.",
+     "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair, and mudcrabs crowd the rocks around its base. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4381,7 +4381,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427: the hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone.",
+     "text": "The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. The hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9585,7 +9585,7 @@
    "siting": "hilltop",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Bramman's Watch is the seat of Bramman's Brethren on Aphon Isle: an old Imperial view-house and its tower on the island's rise, which the pirates took from the Xeech-Leel's customs watch in 4E 196.",
+   "summary": "Bramman's Watch is the seat of Bramman's Brethren on Aphon Isle. It is an old Imperial view-house and its tower on the island's rise, which the pirates took from the Xeech-Leel's customs watch in 4E 196.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -9804,7 +9804,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The crews attack strangers who land without the Brethren's word. A member of Bramman's Brethren is let in: the crews are at peace with the player once they join.",
+     "text": "The crews attack strangers who land without the Brethren's word. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10182,7 +10182,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The store crew fight anyone who comes in without the Brethren's word, and the flooded inner chamber is a long swim with slaughterfish in it. A member of Bramman's Brethren is let in: the crews are at peace with the player once they join.",
+     "text": "The store crew fight anyone who comes in without the Brethren's word, and the flooded inner chamber is a long swim with slaughterfish in it. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10396,7 +10396,7 @@
     },
     {
      "aspect": "present",
-     "text": "Olvani's divers have worked the wreck and hauled up what they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift.",
+     "text": "Olvani's divers have worked the wreck and hauled up the wine casks and iron bars they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10763,7 +10763,7 @@
     },
     {
      "aspect": "people",
-     "text": "It is uninhabited. Aphon fishers dive for what they can sell, and a smuggler from the bay comes now and then to search.",
+     "text": "It is uninhabited. Aphon fishers dive for the silk, moon sugar and skooma flasks they can sell, and a smuggler from the bay comes now and then to search.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

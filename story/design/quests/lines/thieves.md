@@ -5,12 +5,12 @@ This page is the plot of the Eelskins, the thieves' guild of the south, written 
 2026-11-17 to his story explorer notes. The Eelskins have two rivals, the Lampbearers ([lamps](lamps.md)) and the
 Shadowscales ([shadowscales](shadowscales.md)). Each of the three lines tells its own late story; the rivals appear
 in it with the same leaders and the same seats. Every quest is set in a place whose source holds what the quest
-needs, and a bracket says which source place gives it and how we know: what that source's buildings, interiors and placed pieces are. Everything is
+needs, and a bracket says which source place gives it and how we know. We know it from that source's buildings, interiors and placed pieces. Everything is
 inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the blocks listed
 in section 8.
 
 **Words.** *The Eelskins*: the thieves' guild of the south, named for the eel-slime that keeps Lilmoth's ripper eels
-off a swimmer. *Ripper eels*: eels that bite whatever swims among them. *Eel-slime*: what a thief rubs on to swim
+off a swimmer. *Ripper eels*: eels that bite any swimmer among them. *Eel-slime*: the slime a thief rubs on to swim
 among them. *Pusbottom*: the old, poor heart of Lilmoth, where crime lives. *A fence*: a trader who buys stolen goods.
 *The Lampbearers*: the investigators of Soulrest. *The Shadowscales*: Argonian assassins. *The Owing*: the marsh's
 sentence, owed work in place of a cell. *The Xeech-Leel*: the party that rules the province from Helstrom, which
@@ -20,15 +20,15 @@ great heist*: the theft the Eelskins have planned for years.
 ## 1. What the faction is
 
 The Eelskins are a guild of thieves in the south of Black Marsh, with their hall hidden under Lilmoth. An Eelskin
-steals: they lift purses, pick locks, slip into houses and strongrooms, and sell what they take through the guild's
+steals. They lift purses, pick locks, slip into houses and strongrooms, and sell the stolen goods through the guild's
 fences.
 
 Their outpost is a hulk moored at the boardwalks of Blackrose, where new members prove themselves. Their hall is in
 the drowned cellars under Pusbottom, in Lilmoth, which no outsider knows. Their skills are Sneak, Pickpocket,
 Lockpicking, Speech and Enchanting, for stealth enchantments on the thief's own gear, with the theft and stealth
 spells ([spell-groups](../spell-groups.md)): Telekinesis, Muffle, Throw Noise and Detect Life. Their rivals are the
-Lampbearers, who catch thieves. The Shadowscales, who kill, are rivals too. Joining gives the player fences that buy what they
-steal, trainers, a share of every job and, at the end, the great heist.
+Lampbearers, who catch thieves. The Shadowscales, who kill, are rivals too. Joining gives the player fences that buy stolen
+goods, trainers, a share of every job and, at the end, the great heist.
 
 **Why they are there.** Lilmoth's Pusbottom is canon's criminal quarter (`lilmoth.md:46-47`), and the south's
 crime is native: smugglers, the Blackguards, tribeless brigands and Bramman's hidden river from Topal Bay to the
@@ -89,7 +89,7 @@ Lilmoth and Truowa reach it.
 **What shuts the door.** The Eelskins' door shuts when the player takes the rank of Flame at the end of the
 Lampbearers' 4, The Walled Cellar, or takes the brass at the end of the Shadowscales' 4, The Hatchling Seller. *The Eelskins* then fails,
 and the first theft no longer brings a visitor. In this line, the Lampbearers' and the Shadowscales' doors shut at
-the end of quest 4, when the player is given the key to the hall. Corso warns them first: a player who is a
+the end of quest 4, when the player is given the key to the hall. Corso warns them first. A player who is a
 Lampbearer or a Shadowscale of the lowest rank is put out of it, and neither will take them again.
 
 ## 5. The acts
@@ -104,7 +104,7 @@ D0 by its band, and it is the hardest job of the line in its locks, its guards a
 pockets climb with the line: Novice in quests 1 and 2, Apprentice and Adept in quests 3 to 6, Expert in quests 7 to
 10, and Master at the strongroom. Where the player may fight or sneak, the journal says so. Every objective has a
 marker, and each marker leads to the area, the house or the room, never to the pocket. An Eelskin who kills loses a
-share: each job pays less for every person killed, and the journal says so.
+share. Each job pays less for every person killed, and the journal says so.
 
 **Ranks and rewards.** Each is fixed and hand-made. Each job also pays a fixed share in gold, from 75 in quest 1 to
 800 in quest 8, so the boats are paid for from the first job.
@@ -140,7 +140,7 @@ longhouse.
 enchant. He gives them an old Eelskin ring of Fortify Pickpocket and a petty soul gem. At the outpost's enchanter the
 player breaks the ring to learn its enchantment and puts it on a pair of gloves. At Natai, the salvager who strips
 the wreck off the beach carries a gold pearl in his pocket (checked: Natai's source is King of the Murkmire's Seekhat Yol, Argonian stilt huts with dock pieces whose fisher's hut and accommodation hut serve as the salvagers' longhouse, and the wreck off the beach is an addition of Skyrim's wrecked ship pieces, as at Pilgrims Trench). The journal says: "Find the
-salvager in the longhouse." The pocket is Adept: the gloves bring a new thief's Pickpocket to it. The player can
+salvager in the longhouse." The pocket is Adept. The gloves bring a new thief's Pickpocket to it. The player can
 instead pick his sea-chest in the longhouse at night (an Apprentice lock), or dive to the wreck for the other pearls
 past the sea-drake that hunts off the shore (the record's sea-drakes). *Leads on:* Corso has heard a Lampbearer
 asking about the hulk. The journal marks Ka-Asei.
@@ -196,7 +196,7 @@ heist. A Truowa council merchant, who will not pay Gysilla's toll, pays the Eels
 between the council and the fort). The tolls lie in an iron chest in the garrison's barracks (checked: Fort Gysilla's walls come from Fort Tulis in Journey to Baan Malur, a ruined Imperial fort with no interior, and its barracks interior comes from Cracked Tusk, an Imperial fort from Skyrim with two keep interiors). The player chooses the way in. They can
 swim to the islet by night and climb the curtain wall (FreeClimb, or a scroll). They can ride in a rice crate on the
 garrison's supply boat, which takes a bribe of 200 gold to its boatman at Truowa's quay or an Expert Speech check
-(75): the screen fades, and the player stands on the fort's landing. Or they can force the gate, and the journal
+(75). The screen fades, and the player stands on the fort's landing. Or they can force the gate, and the journal
 warns that a fight sets a bounty with Fort Gysilla's garrison. The same garrison buys and sells Owings at its crossing, and some of
 those it holds go on to House Ulvarys (the Chainbreakers' 9, The Island Keep). The chest's key is on the toll-master,
 and the lock is Expert. Two guards stand in the barracks and the rest are at the landing and the toll chain, so a
@@ -236,7 +236,7 @@ The player does any two of these, and then Swims calls the plan set. Each one re
   back door and a line with him fades them to Truowa's quay. Without it, they walk out through the city with the
   house roused behind them.
 
-*Leads on:* Swims makes the player a Deep Eel. Then she sends for the player: the Lampbearers are at the guild's door.
+*Leads on:* Swims makes the player a Deep Eel. Then she sends for the player, because the Lampbearers are at the guild's door.
 
 **11. Two Offers** (Lilmoth, the hall and Black-Tongue Brews; Soulrest, the Lamp-Hall; Truowa; Ra'tal Den, a
 Lilmothiit ruin of the Banujha Basin). This quest holds the line's choice, written as the player meets it.
@@ -253,7 +253,7 @@ Lilmothiit ruin of the Banujha Basin). This quest holds the line's choice, writt
 3. *At the Lamp-Hall*, Marcella Dovi speaks first. She cannot find the Shadowscales' Eldest. If the Eelskins find
    his den and help her Lampbearers take him, she will order J'zahri to drop the Gysilla case and take no case against
    an Eelskin again.
-4. *The word.* The player may hear both in either order. Saying "You have a bargain" to one of them is the choice:
+4. *The word.* The player may hear both in either order. Saying "You have a bargain" to one of them is the choice, and
    it sets the stage for that ally, and the other's line closes. Until then the journal keeps both markers.
 
 - *With the Lampbearers.* Marcella says the order's people buy from Black-Tongue Brews, and its keeper will know
@@ -289,7 +289,7 @@ enchantment made for this line (no Chameleon spell exists).
 **With the Lampbearers.**
 
 - *It gives:* the Hook-and-Eye, the Eldest's dagger that absorbs health, from his body at Ra'tal Den. The
-  Lampbearers look away: once, Marcella clears the player's bounty in Soulrest and Truowa, and the Lampbearers never
+  Lampbearers look away. Once, Marcella clears the player's bounty in Soulrest and Truowa, and the Lampbearers never
   take a case against an Eelskin. The Lampbearers' house at Truowa sells the player lockpicks and potions of
   invisibility.
 - *It costs:* every Shadowscale attacks the player on sight, and Black-Tongue Brews will not trade with them.
@@ -297,7 +297,7 @@ enchantment made for this line (no Chameleon spell exists).
 **With the Shadowscales.**
 
 - *It gives:* the Quiet Cloak (Fortify Sneak 25 and Muffle), the Shadowscales' gift. Black-Tongue Brews sells the
-  player poisons, and Hulee-Tah trains Archery to Master. The Lampbearers are gone: no investigator ever comes after
+  player poisons, and Hulee-Tah trains Archery to Master. The Lampbearers are gone. No investigator ever comes after
   the player in Soulrest or Truowa.
 - *It costs:* the player has killed three Lampbearers at Truowa. Truowa's harbour watch attacks on sight until the
   player pays a bounty of 1,000 gold. Teesh-Vaal, the Lampbearers' old arbiter, will not speak to the player.

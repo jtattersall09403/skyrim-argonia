@@ -3,12 +3,11 @@
 This page is the plot of the Imperial merchants' line, written on 2026-11-16 from the owner's words in [the
 factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md) and revised on 2026-11-17
 to his story explorer notes. Its rival is Bramman's Brethren, the pirates ([pirates](pirates.md)). The two plots are
-one war seen from both sides: the shared events are fixed once, in section 6 of the pirates' page, and named again
+one war seen from both sides. The shared events are fixed once, in section 6 of the pirates' page, and named again
 here. Every quest is set in a place whose source place has what it needs, and each sentence that leans on a part of a
-place, a named thing or a creature says in brackets which source place gives it and how we know: what that source's
-buildings, interiors and placed pieces are, or which named addition supplies it. Everything is inside the quest ceiling
+place, a named thing or a creature says in brackets which source place gives it and how we know. We know it from that source's buildings, interiors and placed pieces, or from the named addition that supplies it. Everything is inside the quest ceiling
 ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the additions listed in section 8. The line
-can be played at any point of the main quest: it uses nothing the main quest needs.
+can be played at any point of the main quest. It uses nothing the main quest needs.
 
 **Words.** *The Topal Bay Company* (*the Company*): a merchant house of Gideon, of Imperial descent, named in the
 Cyrodilic way for the bay whose trade its founder set out to win from Soulrest. *Bramman's Brethren*: the pirates of
@@ -22,8 +21,8 @@ Gideon's do. *A hulk*: an old ship that no longer sails, run aground and used as
 ## 1. What the faction is
 
 The Topal Bay Company is a house of merchants in Gideon that brings Cyrodilic goods into Black Marsh by the Blackwood
-road and by sea from Leyawiin, and ships gold, timber and iron out. A member fights for its cargoes: they raise
-salvage, open mines that outlaws have taken, forge what the Company sells, guard its ships and hunt the smugglers and
+road and by sea from Leyawiin, and ships gold, timber and iron out. A member fights for its cargoes. They raise
+salvage, open mines that outlaws have taken, forge the Company's banded shields, boarding swords, gold signets and heavy cuirasses, guard its ships and hunt the smugglers and
 pirates who rob it.
 
 **Where it sits.** Its house stands on Blackwood Way in Gideon, the frontier city where Imperial habits and written
@@ -48,7 +47,7 @@ the cape with a forge and a bed, and at the end the pirates' island and a post o
 
 **History and name.** After signing the player on, Nuxal-Tei answers the topic *the Topal Bay Company*: "Gaius
 Cassena founded it in 4E 173, the year the Blackwood road opened again after the Dominion took Leyawiin. He named it
-for the bay, because the bay's trade was what he meant to have, and Soulrest had it. His daughter Opilia is master
+for the bay, because he meant to have the bay's trade, and Soulrest had it. His daughter Opilia is master
 now." Asked about the pirates, she says only that the Company has always had trouble with them.
 
 ## 2. The truth under the story
@@ -65,7 +64,7 @@ their tolls without paying for ten years. Their chartered privateers of the Arch
 Skeith Isle and killed her crew. The pirates' war on the Company is revenge for that.
 
 **How the player finds it.** Gallus Ostorius, the Company ship-master whom the player guards, sailed with the
-Brethren as a young man. He tells the player he was pressed into it. He was not: he joined, and he told the Company
+Brethren as a young man. He tells the player he was pressed into it. He was not. He joined, and he told the Company
 where the Brethren moored in return for a ship of his own. If the player turns Rajeel-Kosh in quest 7, the smuggler
 tells them the story of the *Stormwidow* and calls Gallus a turncoat. In quest 14 the player finds One-Eye's copy of
 the *Stormwidow*'s letter of marque in the Brethren's store at Kelp-Mouth Cave. The *Stormwidow*'s mate made it from
@@ -95,7 +94,7 @@ whose egg you came from." The first time the player hears it, the small quest *T
 journal names the Company house in Gideon, and its marker leads to the house's door.
 
 **Being let in.** The player goes to the Company house and asks for work. Nuxal-Tei signs them on as a hireling and
-gives them the first job (quest 1). *The Topal Bay Company* completes. Nothing is tested at the door: the first job
+gives them the first job (quest 1). *The Topal Bay Company* completes. Nothing is tested at the door. The first job
 is the easy test.
 
 **What shuts the door.** Joining Bramman's Brethren. The two lines tell the same events from the two sides from
@@ -162,7 +161,7 @@ interiors and wooden stockade walls in its yard; the toll chain is a named addit
 locked door in the yard). The Brethren have paid him, and one of their bosuns, Kesh-Ulee, sits in his stockade with
 the purse he carried. The player meets the choice so:
 
-1. The journal's marker leads to the toll chain. Hareel stands there and speaks first: the road is closed to the
+1. The journal's marker leads to the toll chain. Hareel stands there and speaks first. The road is closed to the
    Company.
 2. The player answers with one of three lines:
    - *Persuade him* (Speech 35): "Gideon's council would like to know whose purse Kesh-Ulee carried." Hareel lifts
@@ -187,7 +186,7 @@ dunes is a placed container, and the lamp is a placed lantern).
 The journal says the player may come at them over the open dune or along the tide line below it. Over the dune, the
 player charges in heavy armour with a two-handed weapon and fights all three at once. Along the tide line, the player
 comes up under the lamp and fights them one at a time with blade and shield. In the cache are the lost coaster's goods
-and a purse of the Brethren's coin: the wreckers sold their loot to the pirates for it. *Leads on:* Nuxal-Tei says the
+and a purse of the Brethren's coin, because the wreckers sold their loot to the pirates for it. *Leads on:* Nuxal-Tei says the
 Brethren mean to board the *Leyawiin Pride* where she lies at anchor off Fort Shellmoth, and sends the player to guard
 her. The journal sends the player to the Company's boatman on the fort's quay.
 
@@ -262,7 +261,7 @@ mod, which stands full of water, serves as the lower galleries). By the mouth th
 with Waterbreathing, the player comes up behind them near the shaft head. The player mines four gold ore from the
 upper gallery, smelts it at Soulrest's harbour smelter, and makes four signets at Wrackmoth's forge (Smithing).
 *Leads on:* the Company opens the mine with its own miners. Nuxal-Tei pays 300 gold. Opilia herself sends for the
-player: the Septim warship off Skeith Isle carries an Akaviri chest that the Company claims. The journal marks the
+player. The Septim warship off Skeith Isle carries an Akaviri chest that the Company claims. The journal marks the
 wreck and Seafalls (the boats to Archon, then to Seafalls).
 
 **10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
@@ -427,7 +426,7 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 | Bramman's Watch | the view-house's bed, the Nine shrine, the captain's sea chest | the ending | The Watch becomes the player's stronghold. | the journal; the view-house door bears the player's name |
 | Bramman's Watch | the post's three stages of buildings and people at the landing | after the ending | The post grows as the player brings timber, iron and signets. | their look; the post's people speak of the Company |
 
-`plot_check` runs with `--opens-at D2`. The place database has no place that reads D1 on this coast: outside the
+`plot_check` runs with `--opens-at D2`. The place database has no place that reads D1 on this coast. Outside the
 friendly towns, every place reads D2 or worse, so the line opens at D2 and its first fights are the easiest the coast
 has.
 
@@ -435,7 +434,7 @@ has.
 
 - **A bout or a duel that ends in a yield** (quests 1 and 3): Skyrim's own brawl, in which the beaten one yields,
   with a stage set when they do. The same block as the Brethren's brawl.
-- **A boarding at sea** (quest 5) and **a landing by boat** (quest 13): the hearing after a fade moves the player to
+- **A boarding at sea** (quest 5) and **a landing by boat** (quest 13). The hearing after a fade moves the player to
   a marker in the small boat or on the shingle; the ship and the people are switched on by a stage away from the
   player. The same build as the Brethren's page, section 8.
 - **A settlement that grows after the line** (the ending): each stage of the post is a set of buildings and people,

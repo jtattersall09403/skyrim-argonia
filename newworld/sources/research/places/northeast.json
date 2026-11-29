@@ -39,7 +39,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. Its epithet is the Jewel of the East: as deadly as it is beautiful, a city where vagabonds eye purses and the guards turn a blind eye.",
+     "text": "Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. Its epithet is the Jewel of the East. It is as deadly as it is beautiful, a city where vagabonds eye purses and the guards turn a blind eye.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -1091,7 +1091,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Small tolls and a share of whatever the travellers carry; it sells water and dried fish.",
+     "text": "Small tolls and a share of the hides, timber and stone the travellers carry; it sells water and dried fish.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1394,7 +1394,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep the Hist's word by custom: eggs are laid in a root hollow near the village and the dead returned to the roots.",
+     "text": "They keep the Hist's word by custom, and eggs are laid in a root hollow near the village and the dead returned to the roots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1631,7 +1631,7 @@
     },
     {
      "aspect": "present",
-     "text": "Roofless, overgrown and picked over by Thorn's scavengers; the lower halls are cut into the slope and still hold what the scavengers have not reached.",
+     "text": "Roofless, overgrown and picked over by Thorn's scavengers; the lower halls are cut into the slope and still hold the cut stone and old Velothi goods the scavengers have not reached.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2071,7 +2071,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Frossel (Dragonborn), is a ruined Dunmer town on the water with one interior, which gives the Velothi town emptied by the Flu its streets and its quay footprint. Raven Rock's Ulen Ancestral Tomb (Dragonborn) is the barred cellar behind the market: a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, barrels, benches and bones. Its Nordic pieces are replaced with Dunmer stone. Still to add: the Dunmer houses and towers, the stone quay set low in the water, the boats lying on the bottom, the tree through the market square and the spider carved on the cellar door. Unlike Kornakim, which takes only Frossel's ruin pieces for one watch-hold, it keeps the streets and the quay as a whole town. Jungle has grown over it.",
+     "text": "Its main source, Frossel (Dragonborn), is a ruined Dunmer town on the water with one interior, which gives the Velothi town emptied by the Flu its streets and its quay footprint. Raven Rock's Ulen Ancestral Tomb (Dragonborn) is the barred cellar behind the market. It is a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, barrels, benches and bones. Its Nordic pieces are replaced with Dunmer stone. Still to add: the Dunmer houses and towers, the stone quay set low in the water, the boats lying on the bottom, the tree through the market square and the spider carved on the cellar door. Unlike Kornakim, which takes only Frossel's ruin pieces for one watch-hold, it keeps the streets and the quay as a whole town. Jungle has grown over it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2384,7 +2384,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarshNorth -17,3 (Black Marsh North), gives the dock-hamlet layout of a quay and houses along a river with no interior; its Nordic houses are replaced with square stone houses under reed roofs. The rest is built from the pool: Ree-An-Wo (King of the Murkmire) supplies cypress platforms, walkways and ruin pieces. The elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire), and the sealed Velothi chamber under the oldest foundation is a small interior built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur). Still to add: the terraced plots, the hillside quarry and the stone quay.",
+     "text": "Its main source, BlackMarshNorth -17,3 (Black Marsh North), gives the dock-hamlet layout of a quay and houses along a river with no interior; its Nordic houses are replaced with square stone houses under reed roofs. The rest is built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress platforms, walkways and ruin pieces. The elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire), and the sealed Velothi chamber under the oldest foundation is a small interior built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur). Still to add: the terraced plots, the hillside quarry and the stone quay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2592,7 +2592,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist at the city's centre is held to be asleep. The tree-minder hears its dreams in the sap and in what the town's hatchlings dream, and the town treats the tree as a living elder that must never be woken.",
+     "text": "The Hist at the city's centre is held to be asleep. The tree-minder hears its dreams in the sap and in the dreams of the town's hatchlings, and the town treats the tree as a living elder that must never be woken.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3281,7 +3281,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls come from the pool: Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, serves as the lower halls with the hall under the well at its end; ash spawn lie in ambush there. Still to add: the roofless houses round a central well, a small outer tomb interior for the herbalist's bench built from the same Redoran tomb pieces, the shrine marks and the cellars with their fungus.",
+     "text": "Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls come from the pool. Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, serves as the lower halls with the hall under the well at its end; ash spawn lie in ambush there. Still to add: the roofless houses round a central well, a small outer tomb interior for the herbalist's bench built from the same Redoran tomb pieces, the shrine marks and the cellars with their fungus.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3817,7 +3817,7 @@
     },
     {
      "aspect": "source",
-     "text": "Vorannuhl is built from the pool: its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its silent bell, the outer yard where the map marker stands and the fungus over the halls.",
+     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its silent bell, the outer yard where the map marker stands and the fungus over the halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4582,7 +4582,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They hunt, raid and take what they need; they trade nothing.",
+     "text": "They hunt and raid the Tsonac road; they trade nothing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -10,7 +10,7 @@
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Archon is the province's best working harbour and its principal legal port, on the Padomaic coast where an estuary meets the sea. Amphibious civic life is ordinary here: Argonian residents swim the harbour, which serves as a public road, and cargo is carried along the quays. A sealed Shadowscale school stands closed in the town.",
+   "summary": "Archon is the province's best working harbour and its principal legal port, on the Padomaic coast where an estuary meets the sea. Amphibious civic life is ordinary here. Argonian residents swim the harbour, which serves as a public road, and cargo is carried along the quays. A sealed Shadowscale school stands closed in the town.",
    "lore_page": "Lore:Archon",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [],
@@ -2600,7 +2600,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians; a rice-warden decides when to plant and what the elder is owed.",
+     "text": "Three Waters Argonians; a rice-warden decides when to plant and how much saltrice the elder is owed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2912,7 +2912,7 @@
     },
     {
      "aspect": "history",
-     "text": "Grew with Archon's trade: the Three Waters wanted a landing to sell from without entering the harbour and paying its customs.",
+     "text": "Grew with Archon's trade. The Three Waters wanted a landing to sell from without entering the harbour and paying its customs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3814,7 +3814,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Black Briar Lodge (Skyrim), gives only its spot and one lodge interior, and its Nordic pieces are replaced, so Badal is built from the pool: Root Whisper Village (King of the Murkmire) supplies the Argonian round-hut houses with hearths, beds and shelves, which serve as the households, and its larger Xanmeer hall, Vakka-Bok, serves as the elders' hall. Still to add: the raised red-clay mounds, the kilns, the clay pits, the drying racks of dyed cloth and the landing on the inlet.",
+     "text": "Its main source, Black Briar Lodge (Skyrim), gives only its spot and one lodge interior, and its Nordic pieces are replaced, so Badal is built from the pool. Root Whisper Village (King of the Murkmire) supplies the Argonian round-hut houses with hearths, beds and shelves, which serve as the households, and its larger Xanmeer hall, Vakka-Bok, serves as the elders' hall. Still to add: the raised red-clay mounds, the kilns, the clay pits, the drying racks of dyed cloth and the landing on the inlet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5001,7 +5001,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Karthwasten (Skyrim), gives the layout of a town and its interiors, and its Nordic pieces are replaced, so Karketa is built from the pool: Keeba Hollow (King of the Murkmire) supplies the Argonian huts and an elder's hut for the households and the lighthouse and dock pieces for the long jetty and its tower lamp, and Seekhat Yol (King of the Murkmire) adds ship and dock pieces. Still to add: the stilt houses on pilings, the salt pans, the drying racks, the carved prayer-post and the cutpurses' stash.",
+     "text": "Its main source, Karthwasten (Skyrim), gives the layout of a town and its interiors, and its Nordic pieces are replaced, so Karketa is built from the pool. Keeba Hollow (King of the Murkmire) supplies the Argonian huts and an elder's hut for the households and the lighthouse and dock pieces for the long jetty and its tower lamp, and Seekhat Yol (King of the Murkmire) adds ship and dock pieces. Still to add: the stilt houses on pilings, the salt pans, the drying racks, the carved prayer-post and the cutpurses' stash.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5975,7 +5975,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Kintyra's Wall (Here There Be Monsters - Curse of Cipactli), gives the line of a small ruin wall with shrine and Ayleid pieces and no interior, so Fort Reedmoth is built from the pool: its Nordic pieces are replaced, and Cracked Tusk (Skyrim) lends its Imperial fort pieces and two keep interiors, which serve as the gatehouse and the quartermaster's store with the smith's room, its orc pieces replaced. Still to add: moss on the wall, the tower, the toll chain across the channel, the smith's grindstone in the yard and the east shingle landing.",
+     "text": "Its main source, Kintyra's Wall (Here There Be Monsters - Curse of Cipactli), gives the line of a small ruin wall with shrine and Ayleid pieces and no interior, so Fort Reedmoth is built from the pool. Its Nordic pieces are replaced, and Cracked Tusk (Skyrim) lends its Imperial fort pieces and two keep interiors, which serve as the gatehouse and the quartermaster's store with the smith's room, its orc pieces replaced. Still to add: moss on the wall, the tower, the toll chain across the channel, the smith's grindstone in the yard and the east shingle landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9713,7 +9713,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It once held a small customs post and a stock of signal fuel for Reedmoth. Now the bandits sell what they find in the char to dealers on the island road.",
+     "text": "It once held a small customs post and a stock of signal fuel for Reedmoth. Now the bandits sell the salvage they dig from the char to dealers on the island road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11755,7 +11755,7 @@
    "siting": "island",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew of Lilmoth's delta families dive the spires from its landing, watch the deep for the merchant council and pay it a share of what they raise.",
+   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew of Lilmoth's delta families dive the spires from its landing, watch the deep for the merchant council and pay it a share of the bronze and vakka stones they raise.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -12304,7 +12304,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It has no trade; it is the edge of what salvage can reach and the reason the nearby spires are not yet stripped.",
+     "text": "It has no trade; it is the edge of the depth salvage divers can reach and the reason the nearby spires are not yet stripped.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12727,7 +12727,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a Company salvage barge; now the wreck itself is the salvage: brass fittings, tools and whatever its crew left in the hold.",
+     "text": "It was a Company salvage barge; now the wreck itself is the salvage: brass fittings, tools and the crew's things left in the hold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12802,7 +12802,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A slaughterfish shoal circles the wreck, and its hold has no air: a diver's breath runs out fast inside.",
+     "text": "A slaughterfish shoal circles the wreck, and its hold has no air, so a diver's breath runs out fast inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12852,7 +12852,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Winter War (Skyrim), is a wreck of eleven ship pieces with no interior, which gives the hull, laid on its side on the silt as the broad barge, and its broken mast. The hold and the stern cabin are built from the pool: two small interiors from Skyrim's ship pieces, the hold given a water plane and the cabin behind its own door on the stern deck. Its Imperial pieces stay as the barge's timbers. Still to add: the snapped mast, the brass stern lantern, the kelp over the hull, the silt bank, the pearl clams, the anchor chain across the sand and the locked chest in the cabin.",
+     "text": "Its main source, Winter War (Skyrim), is a wreck of eleven ship pieces with no interior, which gives the hull, laid on its side on the silt as the broad barge, and its broken mast. The hold and the stern cabin are built from the pool, and they are two small interiors from Skyrim's ship pieces, the hold given a water plane and the cabin behind its own door on the stern deck. Its Imperial pieces stay as the barge's timbers. Still to add: the snapped mast, the brass stern lantern, the kelp over the hull, the silt bank, the pearl clams, the anchor chain across the sand and the locked chest in the cabin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12937,7 +12937,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it in the Stone-Nest age, before the land sank: legend says the Southern Sea swallowed Murkmire and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut its lowest halls behind a great gate.",
+     "text": "Argonians raised it in the Stone-Nest age, before the land sank. Legend says the Southern Sea swallowed Murkmire and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut its lowest halls behind a great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13041,7 +13041,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The upper floors gave bronze, vakka stones and bone to Bell Station, which sells them on to Lilmoth's merchants. What remains lies in the mudcrab's gallery and beyond the great gate.",
+     "text": "The upper floors gave bronze, vakka stones and bone to Bell Station, which sells them on to Lilmoth's merchants. The bronze, vakka stones and bone still left lie in the mudcrab's gallery and beyond the great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14250,7 +14250,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A dreugh keeps a carved prize in the spire's crown; a cut bell-chain hangs beside it, and the bell below still holds what the scouts left of its crew.",
+     "text": "A dreugh keeps a carved prize in the spire's crown; a cut bell-chain hangs beside it, and the bell below still holds the remains of its crew that the scouts left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14476,7 +14476,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A salvage ground of bone and bronze on the sand plain, though the summit shrine is left alone by custom. Few boats make the sail for what it gives.",
+     "text": "A salvage ground of bone and bronze on the sand plain, though the summit shrine is left alone by custom. Few boats make the sail for its bone and bronze.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14575,7 +14575,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish strike at the foot of the spire, and the dive is long: a diver who goes down the full height has used most of his breath before reaching the shrine.",
+     "text": "Slaughterfish strike at the foot of the spire, and the dive is long, so a diver who goes down the full height has used most of his breath before reaching the shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14826,7 +14826,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Bell Station has worked it since its founding and takes what the upper floors still give. The crew's cache below stays shut out of respect.",
+     "text": "Bell Station has worked it since its founding and takes the bronze and vakka stones the upper floors still give. The crew's cache below stays shut out of respect.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

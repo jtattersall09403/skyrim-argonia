@@ -10,7 +10,7 @@
    "siting": "riverbank",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "The province's northern gate and one of its eight great cities: a stone-and-mud city on mounds and ravines beside the river that marks the Morrowind border, built over the Ayleid ruin of Silyanorn around a waterfall. In 4E 201 it is run by Vicecanons and holds the state's customs, its frontier offices and the province's largest and oldest Dunmer minority.",
+   "summary": "The province's northern gate and one of its eight great cities. It is a stone-and-mud city on mounds and ravines beside the river that marks the Morrowind border, built over the Ayleid ruin of Silyanorn around a waterfall. In 4E 201 it is run by Vicecanons and holds the state's customs, its frontier offices and the province's largest and oldest Dunmer minority.",
    "lore_page": "Lore:Stormhold",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [
@@ -458,7 +458,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A Hist tree stands on a mound at the heart of the town, with its sap pool at its foot. A tree-minder tends it, and hatchlings come here. In 4E 201 the tree is sick: its bark is dry and dark, its scar has closed and its egg-pool is cooling. The Veesa-Teeleel hold the Barsaebic ruins to be sick ground and teach children not to touch them.",
+     "text": "A Hist tree stands on a mound at the heart of the town, with its sap pool at its foot. A tree-minder tends it, and hatchlings come here. In 4E 201 the tree is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling. The Veesa-Teeleel hold the Barsaebic ruins to be sick ground and teach children not to touch them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -522,7 +522,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A looter caught with Ayleid goods, and the elders' refusal to hand him to Stormhold; a weir warden who sees lights at Nenria at night; the tree-minder looking for someone to fetch Sithis' beard from Reed-Sill Weir to warm the cooling pool. The elders' hut is Vosh-Leera's: she heads the elders' household.",
+     "text": "A looter caught with Ayleid goods, and the elders' refusal to hand him to Stormhold; a weir warden who sees lights at Nenria at night; the tree-minder looking for someone to fetch Sithis' beard from Reed-Sill Weir to warm the cooling pool. The elders' hut is Vosh-Leera's, and she heads the elders' household.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -733,7 +733,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No Hist: Imperial forts carry none. The garrison go home to a village tree to hatch and bury.",
+     "text": "No Hist, as Imperial forts carry none. The garrison go home to a village tree to hatch and bury.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -808,7 +808,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dawnguard Valley01 (Dawnguard), gives the fort's walls, yard and tower on the riverbank, a layout of the right size; its Nordic and Dwemer pieces are replaced with Imperial stone. Its cave and hall interiors are left out, and the interiors are built from the pool: the keep hall of Cracked Tusk (Skyrim) serves as the barracks and the captain's hall, and its vault of barred gates serves as the fort's cellar, with its orc pieces swapped for Imperial stone. Still to add: the moss on the walls, the Imperial relief over the gate, the toll-bar and the timber jetty on the road outside.",
+     "text": "Its main source, Dawnguard Valley01 (Dawnguard), gives the fort's walls, yard and tower on the riverbank, a layout of the right size; its Nordic and Dwemer pieces are replaced with Imperial stone. Its cave and hall interiors are left out, and the interiors are built from the pool. The keep hall of Cracked Tusk (Skyrim) serves as the barracks and the captain's hall, and its vault of barred gates serves as the fort's cellar, with its orc pieces swapped for Imperial stone. Still to add: the moss on the walls, the Imperial relief over the gate, the toll-bar and the timber jetty on the road outside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1109,7 +1109,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Left Hand Mine (Skyrim), gives the village layout of the right size with its interiors for the homes; its mine pieces and Nordic, Dwemer and Imperial pieces are replaced. The Argonian houses come from the pool: Seekhat Yol (King of the Murkmire) lends its houses, whose interiors serve as the headman's house and the farm wife's kitchen, and Dres village (Black Marsh North) gives the Dunmer stone-footed houses. Still to add: the raised mounds, the stone causeway with its drowned lower stretch, the saltrice paddies, the drying frames and the Hist-shoot shrine at the causeway head.",
+     "text": "Its main source, Left Hand Mine (Skyrim), gives the village layout of the right size with its interiors for the homes; its mine pieces and Nordic, Dwemer and Imperial pieces are replaced. The Argonian houses come from the pool. Seekhat Yol (King of the Murkmire) lends its houses, whose interiors serve as the headman's house and the farm wife's kitchen, and Dres village (Black Marsh North) gives the Dunmer stone-footed houses. Still to add: the raised mounds, the stone causeway with its drowned lower stretch, the saltrice paddies, the drying frames and the Hist-shoot shrine at the causeway head.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1343,7 +1343,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and whatever lives in the old workings.",
+     "text": "Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1395,7 +1395,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Stendarr's Outpost (Wyrmstooth), gives a small riverside hamlet layout with one interior as the wayhouse; its Nordic pieces are replaced. The place is built from the pool for the rest: Seekhat Yol (King of the Murkmire), a riverside Argonian village with a dock, lends the stilt houses and the landing, and its guides' quarters serve as the long wayhouse with its rooms. Still to add: the timber landing stages, the stone chimney on the wayhouse, the Hist-shoot shrine and the ancestor stones.",
+     "text": "Its main source, Stendarr's Outpost (Wyrmstooth), gives a small riverside hamlet layout with one interior as the wayhouse; its Nordic pieces are replaced. The place is built from the pool for the rest. Seekhat Yol (King of the Murkmire), a riverside Argonian village with a dock, lends the stilt houses and the landing, and its guides' quarters serve as the long wayhouse with its rooms. Still to add: the timber landing stages, the stone chimney on the wayhouse, the Hist-shoot shrine and the ancestor stones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1457,7 +1457,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Vandrel Farm is one of the Dunmer-descended smallholdings that ring Stormhold: Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's.",
+     "text": "Vandrel Farm is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1744,7 +1744,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold: the reed-wardens of Jal-Veesa keep the creeks round the city, and the creek south-east of the city is where they set one of their weirs. The name is the wardens' plain word for it.",
+     "text": "Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa keep the creeks round the city, and the creek south-east of the city is where they set one of their weirs. The name is the wardens' plain word for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1941,7 +1941,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Imperial Camp (Wyrmstooth), gives a small military camp layout of tents and a fire on the mud bank, with no interior, which is all the record holds. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool: Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, the same pieces its camp by water is made of. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir.",
+     "text": "Its main source, Imperial Camp (Wyrmstooth), gives a small military camp layout of tents and a fire on the mud bank, with no interior, which is all the record holds. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, the same pieces its camp by water is made of. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2241,7 +2241,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Katlas Farm (Skyrim), gives only a spot and a one-building camp beside the water; its Nordic pieces are replaced. The rest is built from the pool: Velothi Victuals (Nyhus), a Dunmer roadside hamlet, lends its one interior as the roadhouse with its room, and Ree-An-Wo (King of the Murkmire) lends the hide tents the Argonian crew sleep in. Still to add: the timber landing, the flat barge moored beside it, the row of grave-stakes on the rise and the smoked-meat rack.",
+     "text": "Its main source, near Katlas Farm (Skyrim), gives only a spot and a one-building camp beside the water; its Nordic pieces are replaced. The rest is built from the pool. Velothi Victuals (Nyhus), a Dunmer roadside hamlet, lends its one interior as the roadhouse with its room, and Ree-An-Wo (King of the Murkmire) lends the hide tents the Argonian crew sleep in. Still to add: the timber landing, the flat barge moored beside it, the row of grave-stakes on the rise and the smoked-meat rack.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3199,7 +3199,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The flooded undercroft is the danger: giant snakes lie in the drowned cellar and Ayleid dead stand at the broken arch. The mound top is open ground, and the way in from the Urvyn Farm side is the dry one.",
+     "text": "The flooded undercroft is the danger. Giant snakes lie in the drowned cellar and Ayleid dead stand at the broken arch. The mound top is open ground, and the way in from the Urvyn Farm side is the dry one.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3394,7 +3394,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No shrine survives: Imperial shrines had no Hist, and the waystation kept only a plinth with a worn eagle.",
+     "text": "No shrine survives, since Imperial shrines had no Hist, and the waystation kept only a plinth with a worn eagle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3722,7 +3722,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior; its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers, a Xanmeer ruin stands in the middle of the camp, and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim): the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge, reached by old Xanmeer steps. Reed-Sill Weir keeps only Ree-An-Wo's low cypress decks by its weir, and Ayiin is rebuilt in squared stone; Karsh-Naal uses the whole camp with its watch towers, with bone totems and trophies added. Added to the source: a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises.",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior; its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers, a Xanmeer ruin stands in the middle of the camp, and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). It is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge, reached by old Xanmeer steps. Reed-Sill Weir keeps only Ree-An-Wo's low cypress decks by its weir, and Ayiin is rebuilt in squared stone; Karsh-Naal uses the whole camp with its watch towers, with bone totems and trophies added. Added to the source: a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4153,7 +4153,7 @@
     },
     {
      "aspect": "present",
-     "text": "Held, but not by the Empire: an Archwarden garrison charges the road toll and the customs on goods bound for Gideon and Leyawiin, with the old Imperial drill.",
+     "text": "Held, but not by the Empire. An Archwarden garrison charges the road toll and the customs on goods bound for Gideon and Leyawiin, with the old Imperial drill.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4219,7 +4219,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No Hist: Imperial foundation. The garrison hatch and bury at village trees.",
+     "text": "No Hist, being an Imperial foundation. The garrison hatch and bury at village trees.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -4297,7 +4297,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ashfallow (Dragonborn), gives the Imperial citadel layout of walls, towers and a yard, and its one great interior serves as the keep hall; its Nordic pieces are replaced with Imperial stone. The toll fort's smaller rooms are built from the pool: Fort Tulis (Journey to Baan Malur) lends its main hall of beds, shelves and crates as the barracks, its warden's tower as the captain's tower and its prison block of hay, barrels and cells as the storeroom. Still to add: the Imperial eagle over the gate, the reed pond in place of the moat and the yard's forge with its anvil, grindstone and armour workbench, placed from Skyrim's crafting furniture.",
+     "text": "Its main source, Ashfallow (Dragonborn), gives the Imperial citadel layout of walls, towers and a yard, and its one great interior serves as the keep hall; its Nordic pieces are replaced with Imperial stone. The toll fort's smaller rooms are built from the pool. Fort Tulis (Journey to Baan Malur) lends its main hall of beds, shelves and crates as the barracks, its warden's tower as the captain's tower and its prison block of hay, barrels and cells as the storeroom. Still to add: the Imperial eagle over the gate, the reed pond in place of the moat and the yard's forge with its anvil, grindstone and armour workbench, placed from Skyrim's crafting furniture.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5562,7 +5562,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -33,-26 (King of the Murkmire), gives the small exterior Ayleid ruin of arches mixed with Argonian pieces, and it has no interior. The undercroft is built from the pool: the one interior of Black Marsh 5,0 (Black Marsh and Valenwood), a run of narrow stone passages lined with urns, is given a water level and reached by a stair down from the arches. Still to add: the sedge island, the fallen column over the pool, the altar under its vine, the ring of ward-stakes and the nirnroot at the water's edge.",
+     "text": "Its main source, ArgoniaWorld -33,-26 (King of the Murkmire), gives the small exterior Ayleid ruin of arches mixed with Argonian pieces, and it has no interior. The undercroft is built from the pool. The one interior of Black Marsh 5,0 (Black Marsh and Valenwood), a run of narrow stone passages lined with urns, is given a water level and reached by a stair down from the arches. Still to add: the sedge island, the fallen column over the pool, the altar under its vine, the ring of ward-stakes and the nirnroot at the water's edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6518,7 +6518,7 @@
     },
     {
      "aspect": "source",
-     "text": "Vel-Sapha Stand is built from the pool: its main source, Riverside Shack (Skyrim), is a homestead of one shack with farm pieces, so it gives only a small clearing's layout and its pieces are dropped. The hide tents on cypress platforms under the canopy are loose King of the Murkmire tent and platform pieces, set as a ring round the sapling rather than any camp's layout, so it repeats neither Reed-Sill Weir nor Tazhul. Still to add: the young Hist tree in its pool of Hist sap, the sap bench under a hide tent, the tapping cuts on the trunk and the thick canopy of the Barsaebica edge.",
+     "text": "Vel-Sapha Stand is built from the pool. Its main source, Riverside Shack (Skyrim), is a homestead of one shack with farm pieces, so it gives only a small clearing's layout and its pieces are dropped. The hide tents on cypress platforms under the canopy are loose King of the Murkmire tent and platform pieces, set as a ring round the sapling rather than any camp's layout, so it repeats neither Reed-Sill Weir nor Tazhul. Still to add: the young Hist tree in its pool of Hist sap, the sap bench under a hide tent, the tapping cuts on the trunk and the thick canopy of the Barsaebica edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6709,7 +6709,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The young Hist is sick: its scar has closed over a grey paste and its sap no longer runs. A reed hide beside a lone dead tree west of the weir, where strangers keep jars of sap.",
+     "text": "The young Hist is sick, and its scar has closed over a grey paste and its sap no longer runs. A reed hide beside a lone dead tree west of the weir, where strangers keep jars of sap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7504,7 +7504,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dres village (Black Marsh North), gives the riverside line of Dunmer stone houses along the bank, and it has no interior. The stripped chapel is built from the pool: Root Whisper Village (King of the Murkmire) lends Argonian stilt houses and shrine pieces, and its hall interior serves as the chapel inside. Still to add: the fallen chapel roof with vines over the stone, the silver amulet under the floor, the Hist-shoot shrine beside it and the potter's stall.",
+     "text": "Its main source, Dres village (Black Marsh North), gives the riverside line of Dunmer stone houses along the bank, and it has no interior. The stripped chapel is built from the pool. Root Whisper Village (King of the Murkmire) lends Argonian stilt houses and shrine pieces, and its hall interior serves as the chapel inside. Still to add: the fallen chapel roof with vines over the stone, the silver amulet under the floor, the Hist-shoot shrine beside it and the potter's stall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7971,7 +7971,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Apocrypa Miraaks Tower (Dragonborn), gives only its spot at the marsh edge, since its book stacks and tentacles are Daedric and are not used. The border post is built from the pool, with no interior: Ree-An-Wo (King of the Murkmire) lends its hide tents, and the camp near Loreisian lends its carved Argonian busts and standing stones. Still to add: the dark palisade, the totem made from a carved bust, the landing and the cooking pot inside.",
+     "text": "Its main source, Apocrypa Miraaks Tower (Dragonborn), gives only its spot at the marsh edge, since its book stacks and tentacles are Daedric and are not used. The border post is built from the pool, with no interior. Ree-An-Wo (King of the Murkmire) lends its hide tents, and the camp near Loreisian lends its carved Argonian busts and standing stones. Still to add: the dark palisade, the totem made from a carved bust, the landing and the cooking pot inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8182,7 +8182,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Bloodlet Throne (Skyrim), gives the place its spot on the far-west hills and a ruined fort's broken walls and towers, from which the single tower stump and one length of wall are kept; its Nordic and Dwemer pieces are replaced with Imperial ruin stone and rubble. Its cave interior is not used. The rest is built from the pool: the exterior of Old Laboratory (King of the Murkmire) lends a ruined Imperial tower, broken ruin walls and rubble on cypress ground. Still to add: the thicket, the shrine niche in the tower base, the rubble and the courier's strongbox. Unlike Brackwater Waystation and Gideon South Watch, which use the Old Laboratory's dock and interior on the water, it takes only the tower and walls, dry on the far-west hills.",
+     "text": "Its main source, Bloodlet Throne (Skyrim), gives the place its spot on the far-west hills and a ruined fort's broken walls and towers, from which the single tower stump and one length of wall are kept; its Nordic and Dwemer pieces are replaced with Imperial ruin stone and rubble. Its cave interior is not used. The rest is built from the pool. The exterior of Old Laboratory (King of the Murkmire) lends a ruined Imperial tower, broken ruin walls and rubble on cypress ground. Still to add: the thicket, the shrine niche in the tower base, the rubble and the courier's strongbox. Unlike Brackwater Waystation and Gideon South Watch, which use the Old Laboratory's dock and interior on the water, it takes only the tower and walls, dry on the far-west hills.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8727,7 +8727,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Molten Depths (CavesofMorrowind), gives little beyond its spot, since it is a large mine-and-cave interior and this dead town is open ground; its Dunmer and Dwemer pieces are not used. The place is built from the pool: Root Whisper Village (King of the Murkmire) lends its shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns, and no interior is needed. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench. Unlike Meris-Keth, Meliton and Noota Nara, which also draw on Root Whisper Village, it is a loose ring of footings above a stream, with four glass-hung cairns.",
+     "text": "Its main source, Molten Depths (CavesofMorrowind), gives little beyond its spot, since it is a large mine-and-cave interior and this dead town is open ground; its Dunmer and Dwemer pieces are not used. The place is built from the pool. Root Whisper Village (King of the Murkmire) lends its shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns, and no interior is needed. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench. Unlike Meris-Keth, Meliton and Noota Nara, which also draw on Root Whisper Village, it is a loose ring of footings above a stream, with four glass-hung cairns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

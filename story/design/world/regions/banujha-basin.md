@@ -204,7 +204,7 @@ It is to be built from Military Camp Hjaalmarch Sons in Skyrim.esm (a camp milit
 
 A tribal camp, about 80 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is inhabited, held by a Paatru hunting party of the Middle Argonian forest; 6 people live there. It is not built yet. <!-- place:tribal-camp-m18-m91 -->
 
-A Paatru hunters' camp on dry ground at the Banujha Basin's north edge, close to Mine-Burner land. <!-- place_note:tribal-camp-m18-m91/overview --> A party of Paatru hunters keeps the dry ground at the basin's north edge and stays clear of the Mine-Burner watch posts. <!-- place_note:tribal-camp-m18-m91/present --> Six Paatru, led by an old hunter who knows the basin trails. They are polite to Mine-Burner watchers and closed to everyone else. <!-- place_note:tribal-camp-m18-m91/people --> The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427: the hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone. <!-- place_note:tribal-camp-m18-m91/history -->
+A Paatru hunters' camp on dry ground at the Banujha Basin's north edge, close to Mine-Burner land. <!-- place_note:tribal-camp-m18-m91/overview --> A party of Paatru hunters keeps the dry ground at the basin's north edge and stays clear of the Mine-Burner watch posts. <!-- place_note:tribal-camp-m18-m91/present --> Six Paatru, led by an old hunter who knows the basin trails. They are polite to Mine-Burner watchers and closed to everyone else. <!-- place_note:tribal-camp-m18-m91/people --> The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. The hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone. <!-- place_note:tribal-camp-m18-m91/history -->
 
 A ring of reed shelters on dry ground at the edge of the basin, a smoke-rack and a stack of drying hides. A boundary stone with a few bones on it stands at the south side. <!-- place_note:tribal-camp-m18-m91/look --> They hunt the basin's edge for deer and marsh-birds, and trade skins and herbs to Hixinoag when they go north. They pay the Mine-Burners nothing but meat left at a boundary stone. <!-- place_note:tribal-camp-m18-m91/economy --> They keep the Paatru faith in Sithis and the Hist of Low-Crown, and bury their dead at the camp's edge under a mound of reeds. They do not speak of the Hist at Jarecai. <!-- place_note:tribal-camp-m18-m91/faith -->
 
@@ -378,7 +378,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Veshu-Taal Camp.**
 
 - A border quarrel with the Mine-Burners, a hunter's missing son or a hide-trade. <!-- place_note:tribal-camp-m18-m91/hooks -->
-- The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427: the hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone. <!-- place_note:tribal-camp-m18-m91/history -->
+- The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. <!-- place_note:tribal-camp-m18-m91/history -->
 
 **Xul-Banu Post.**
 

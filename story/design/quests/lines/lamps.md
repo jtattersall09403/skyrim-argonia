@@ -55,7 +55,7 @@ dead on his own boat landing at Silt-Orrel Estate.
 cover. The Black-Tongue tribe never stopped finding Shadow-born hatchlings (`argonia-4e201-state.md:214-216`), and an
 old Shadowscale, Ukka-Teel, the Eldest, trains them in secret at Ra'tal Den, a ruin of the Banujha Basin. The
 arbiter, Teesh-Vaal, was a Shadowscale herself before she retired to judge (`topics/sithis-nisswo-shadowscales.md:65-67`).
-She knows the order lives, and she hides it for a reason of her own: a foreign order of assassins wants the
+She knows the order lives, and she hides it for a reason of her own. A foreign order of assassins wants the
 order's hatchlings, and word that the order lives would show it where they are (**X**, from `argonia-4e201-state.md`
 §2.4).
 
@@ -102,7 +102,7 @@ at once. There is no test beyond the first case, which a new character with a lo
 end of the Eelskins' 4, The Lampbearer's Man, or takes the brass at the end of the Shadowscales' 4, The Hatchling
 Seller. *The
 Lampbearers of Soulrest* then fails. In this line, the Eelskins' and the Shadowscales' doors shut at the end of
-quest 4, when the player takes the rank of Flame. Before they take it, Marcella tells them what it costs: every
+quest 4, when the player takes the rank of Flame. Before they take it, Marcella tells them what it costs. Every
 thief and every assassin in the south will know them, and a player who is already an Eelskin or a Shadowscale of the
 lowest rank is put out of it.
 
@@ -212,7 +212,7 @@ Lilmoth. The journal marks Seeku Farm, a walk west from Lilmoth's harbour.
 
 **3. The Missing Guar** (Seeku Farm, a guar farm west of Lilmoth; Lilmoth, the rebuilt stilt city). A guar has gone
 from the farm's stockade, the second this season (checked: Seeku's source is Chillfurrow Farm from Skyrim, one farmhouse interior that serves as the low house, while the stockaded paddock and the barn are additions made from the reed fence and wall pieces of King of the Murkmire). Marcella teaches the player Calm before they
-go: a stranger who rents the barn keeps a guard dog, and a Lampbearer calms a dog in place of killing it. The
+go. A stranger who rents the barn keeps a guard dog, and a Lampbearer calms a dog in place of killing it. The
 suspects are the stranger in the barn, the farm's neighbour from Ixa-Ruu Farm, who quarrels over the boundary, and
 the farm's hired hand, who has drink debts. The journal says: "Look over the farm and its barn. Ask in Lilmoth's
 market who has sold guar." Markers lead to the farm and to Lilmoth's market walkways.
@@ -324,14 +324,14 @@ road. As the player takes the token, the toll-man learns that the Lampbearer is 
 the third clue. When the player reaches it, he is already there with the outlaws he pays, and they attack. Marcella
 taught Fury before the case. Fury turns the outlaws on each other. The player can also fight through them, or shoot
 down at them from the broken tower (checked: Mudmoth's source is Old Laboratory from King of the Murkmire, an Imperial ruin on the water with one interior that serves as the cellars where the outlaws sleep, and its outside already has a tower piece and ruin walls for the broken stone tower). The toll-man's body carries his share and a key to his Mir-Xal house, where the rest of the travellers'
-things lie. There is no hearing: the culprit is dead or he yields, and the journal says what the Lampbearers then do.
+things lie. There is no hearing. The culprit is dead or he yields, and the journal says what the Lampbearers then do.
 *Leads on:* Marcella pays 450 gold and has a man who must be brought in alive.
 
 **10. Come Quietly** (Fort Sallowmoth, a ruined fort on the Karketa-Lilmoth road). The case is solved before it
 begins. A Lilmoth boat-builder strangled his partner, and the evidence is plain. He has fled to the squatters of
 Fort Sallowmoth. Marcella wants him alive. The squatters' lookout stands on the north wall and the smugglers camp in
 the yard (both in the place's record). The journal says the player may fight or go quietly, and the marker leads to
-the fort's upper hall. In the armoury there (checked: Sallowmoth's source is Fort Hraggstad from Skyrim, an Imperial fort with two interiors, of which the upper hall serves as the barracks and armoury and the lower hall as the cellar) he speaks first. A hard Speech check (60) brings him to come quietly: the screen fades
+the fort's upper hall. In the armoury there (checked: Sallowmoth's source is Fort Hraggstad from Skyrim, an Imperial fort with two interiors, of which the upper hall serves as the barracks and armoury and the lower hall as the cellar) he speaks first. A hard Speech check (60) brings him to come quietly. The screen fades
 and he is gone to Soulrest. If the check fails, or the player does not try, he attacks. A dead man pays the
 Lampbearers nothing, so the reward is half of 500 gold. *Leads on:* Marcella has three deaths that look the same.
 
@@ -390,7 +390,7 @@ Eldest's sign: "The trial at Ra'tal Den, when the moons are dark." *Leads on:* M
 player's to finish, and the choice of how to finish it falls in the next quest.
 
 **14. The Eldest** (Ra'tal Den, a Lilmothiit ruin of the Banujha Basin; Soulrest; Lilmoth, the Eelskins' hall under
-Pusbottom). This quest holds the line's choice, and section 6 walks it step by step. In short: the player first asks
+Pusbottom). This quest holds the line's choice, and section 6 walks it step by step. In short, the player first asks
 the Eldest to confess (Speech 90); if he will not, he offers the frame himself, Marcella then offers the deal with
 the Eelskins, and the player chooses whom the brass goes to. *Leads on:* the line ends. Marcella names the player
 Lamp-Master.
@@ -401,7 +401,7 @@ Lamp-Master.
 speak with you, once." The journal says: "Go to Ra'tal Den and speak with the Eldest." The marker leads to the den,
 a walk west from Blackrose's landing through the Banujha Basin. While the truce holds, the Shadowscales' novices in the den
 do not attack the player; the den's mudcrabs still do (checked: Ra'tal Den's source is Haj-Uxith from King of the Murkmire, a small Argonian ruin whose one interior serves as the dome's passages and hearth chamber, and the mudcrabs are placed in it). The marker then leads to the hearth
-chamber. Ukka-Teel stands apart from his novices by the hearth and speaks first. He says why he killed: Orrel-Sakka
+chamber. Ukka-Teel stands apart from his novices by the hearth and speaks first. He says why he killed. Orrel-Sakka
 was selling the order's children to the Brotherhood.
 
 **Step 2: the confession.** If the player holds the torn chain and has Speech 90, a line asks him to confess. He
@@ -425,7 +425,7 @@ thief last year.
 
 **Step 5: the Eelskins' hall.** Behind the hatch, the Eelskins in the cisterns let the player through to the hall,
 since Swims has sent word that the Lampbearer may come; a player who attacks them ends that leave, and they fight.
-Swims-Without-Ripples speaks first and names her price for the brass and her word before the arbiter: the
+Swims-Without-Ripples speaks first and names her price for the brass and her word before the arbiter. The
 Lampbearers drop every case against the Eelskins and take no new one. The player either:
 
 - *agrees*: she gives the brass and her promise to speak at the hearing. The journal: "Take the brass to Marcella."
@@ -458,7 +458,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   health), from his body. The Eelskins' fences in Lilmoth, Blackrose and Archon buy from the player at the best price
   and never report a theft. Teesh-Vaal stays as arbiter.
 - *It costs:* every Shadowscale attacks the player on sight. The Lampbearers take no case against an Eelskin from now
-  on, so the Eelskins' small thefts in the towns go on, and Marcella's three paymasters cut her pay: the case pay for
+  on, so the Eelskins' small thefts in the towns go on, and Marcella's three paymasters cut her pay, so the case pay for
   the line's repeating cases falls by half.
 
 **The frame.**
@@ -534,7 +534,7 @@ Two blocks that the owner approved, each proven once before its first use:
   hearing room, where the suspect is switched on. Teesh-Vaal speaks first. The simplest build: a fade, the player
   moved to a marker in the hearing room, the suspect's second placement switched on there.
 - **The arrest after a fade** (quests 10 and 14, the confession and the frame's raid). A line ends in a fade, after
-  which the person is switched off. The simplest build: the same fade, with the switch made while the screen is black.
+  which the person is switched off. The simplest build is the same fade, with the switch made while the screen is black.
 
 The rest is inside the ceiling. Each answer to the handler is a line gated on a named thing held or a stage reached,
 and it stores a number. Teesh-Vaal's verdict is a line gated on those numbers. A fine is gold taken. A wrong answer

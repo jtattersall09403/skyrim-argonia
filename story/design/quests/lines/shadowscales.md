@@ -4,7 +4,7 @@ This page is the plot of the Shadowscales, the Argonian assassins, written on 20
 [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md) and revised on
 2026-11-17 to his story explorer notes. The Shadowscales have two rivals, the Lampbearers ([lamps](lamps.md)) and the
 Eelskins ([thieves](thieves.md)). Each of the three lines tells its own late story; the rivals appear in it with the
-same leaders and the same seats. Every quest is set in a place whose source holds what the quest needs, and a bracket says which source place gives it and how we know: what that source's buildings, interiors and placed pieces are. Everything is inside
+same leaders and the same seats. Every quest is set in a place whose source holds what the quest needs, and a bracket says which source place gives it and how we know. We know it from that source's buildings, interiors and placed pieces. Everything is inside
 the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the blocks listed in
 section 8.
 
@@ -86,9 +86,9 @@ and the cache under it). In the satchel are a brass medallion and a sealed writ.
 order's old form. It names Golven Rethan, a Dunmer smuggler who puts in at Xi-Inou's quay by night, as the man who
 drowned a raft-boy who saw his cargo. "Needed change. The brass goes back to the old one by the closed school in
 Archon when the work is done." The player may do the work (quest 1) and carry the brass to Archon (quest 2). The dead
-man is a test: Hulee-Tah left a smuggler's bones there with his own satchel, and the order watches who finishes the
+man is a test. Hulee-Tah left a smuggler's bones there with his own satchel, and the order watches who finishes the
 work. This is how the order has always found its outsiders, and it is why the rumour of brass on drowned men exists.
-The test is easy: Rethan is one man with two crewmen, at a D2 hamlet.
+The test is easy. Rethan is one man with two crewmen, at a D2 hamlet.
 
 A player who takes the writ to Golven Rethan to warn him, or to the Lampbearers, ends the test. The small quest fails,
 and the order never sends another writ.
@@ -97,7 +97,7 @@ and the order never sends another writ.
 Lampbearers' 4, The Walled Cellar, or is given the key to the Eelskins' hall at the end of the Eelskins' 4, The
 Lampbearer's Man. *The
 Shadowscales* then fails, and the satchel under the landing is gone. In this line, the Lampbearers' and the
-Eelskins' doors shut at the end of quest 4, when the player takes the brass. Hulee-Tah warns them first: a player who
+Eelskins' doors shut at the end of quest 4, when the player takes the brass. Hulee-Tah warns them first. A player who
 is a Lampbearer or an Eelskin of the lowest rank is put out of it, and neither will take them again.
 
 ## 5. The acts
@@ -154,7 +154,7 @@ reach him. A new character can do it. *Leads on:* the writ says to carry the bra
 school in Archon. The journal marks Beem-Xal's house, a short walk up the estuary.
 
 **2. The Old One by the School** (Archon, the eastern harbour city). Beem-Xal takes the brass and says nothing for a
-long moment. Then he lets the player into his back room, where Hulee-Tah waits, alive: the drowned man was his test.
+long moment. Then he lets the player into his back room, where Hulee-Tah waits, alive. The drowned man was his test.
 He tells the player that the order lives and what it does. He sets a first trial. A brass token lies in the
 strongbox of the Archwardens' customs officer on the quay (checked: Archon's source is Journey to Baan Malur's waterside city of 162 interiors, whose dockhouses and houses serve for Beem-Xal's house beside the sealed school, with a back room and an alchemy table of Skyrim's set in it, while the customs post on the quay and the sealed school's locked door are additions the place's record lists), and the officer sits beside it
 by day. The journal says: "Take the brass token from the customs post on the quay unseen." The marker leads to the
@@ -165,7 +165,7 @@ toll sergeant who eats each night at Tal-Neesh Farm.
 
 **3. The Supper at Tal-Neesh** (Tal-Neesh Farm, a rice farm on the island road near Fort Reedmoth). The contract is
 the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of the farm's tenants rather than let the order
-have her, and he eats each night at the farm (the record says the family sells rice to the fort's cooks and soldiers trade there on credit) (checked: Tal-Neesh's source is Hlaalu Farm from Skyrim, a plain farm with one interior that serves as the low house, and the paddy and the marsh edge are added). Hulee-Tah teaches the player a poison: he shows them the recipe, and the player learns the
+have her, and he eats each night at the farm (the record says the family sells rice to the fort's cooks and soldiers trade there on credit) (checked: Tal-Neesh's source is Hlaalu Farm from Skyrim, a plain farm with one interior that serves as the low house, and the paddy and the marsh edge are added). Hulee-Tah teaches the player a poison. He shows them the recipe, and the player learns the
 effects of deathbell and nightshade. The player gathers the deathbell at the marsh edge past the snakes and buys
 nightshade at Black-Tongue Brews in Lilmoth. They make the poison at the alchemy table in Beem-Xal's house. Then they
 enter the farmhouse while the family works outside and poison the sergeant's own bowl on the table. The farm's dog is
@@ -232,7 +232,7 @@ village; the raft of Lujei Ferry crosses from the Blackrose side, and Sheh-Ara i
 the minder's platform, and crocodiles lie in the flooded yard below (checked: Sheh-Ara's source is Keeba Hollow from King of the Murkmire, which gives the Argonian stilt halls and posts, and the minder's platform is an addition, with the crocodiles, the men and the cage placed). The player frees the hatchlings (the cage's Expert lock, or its key on the men's leader), and the
 screen fades as they go. Then the journal says: "Search Vetrix's room at the stilt-hall tavern in Lilmoth." The room
 has an Expert lock (checked: the stilt-hall tavern is the taverna of King of the Murkmire's Lilmoth, and the place's record lists rooms to rent in it). In it lie the Listener's letter, which tells Vetrix to buy the Shadow-born and find where the
-order trains, and a note from Marcella Dovi: the Lampbearers have caught him at the hatchling trade, and she offers him
+order trains, and a note from Marcella Dovi, saying the Lampbearers have caught him at the hatchling trade, and she offers him
 his freedom if he tells her where the order trains its novices. *Leads on:* the Eldest says Vetrix's name goes into a
 contract, and that it must be done before he speaks.
 
@@ -240,7 +240,7 @@ contract, and that it must be done before he speaks.
 lodging house (checked: the lodging house is a named interior of King of the Murkmire's Lilmoth), with two hired men, to wait for
 a ship out. The journal says: "Kill Lucan Vetrix at the lodging house on Lilmoth's harbour." The bonus way is that
 nobody dies but him. The player can slip past the hired men (Sneak) and knife him, shoot him from the walkway outside
-the door, or fight all three. On his body is his answer to Marcella, sent the day before: he told her that the
+the door, or fight all three. On his body is his answer to Marcella, sent the day before. He told her that the
 order's novices train at Ra'tal Den, in return for being let go. The journal: "Vetrix sold the Lampbearers the place
 where the order trains, for his freedom." *Leads on:* the Eldest calls the player to Beem-Xal's house.
 

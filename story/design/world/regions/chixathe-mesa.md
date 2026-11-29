@@ -26,7 +26,7 @@ The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places,
 
 The Cantemiric Velothi settled the east of Black Marsh before the Knahaten Flu of 2E 560-603 killed them; their ruins at Kaochalit, Balormaak and Vorannuhl stand on the mesa. <!-- region_note:chixathe-mesa/history -->
 
-A mix of Hist customs: the Sarpa keep their own tree beyond the edge, the Stone-Sleepers raise cairns for Tsonac's sleeping Hist and the Agaceph read their mission books at hatchings. <!-- region_note:chixathe-mesa/faith -->
+A mix of Hist customs. The Sarpa keep their own tree beyond the edge, the Stone-Sleepers raise cairns for Tsonac's sleeping Hist and the Agaceph read their mission books at hatchings. <!-- region_note:chixathe-mesa/faith -->
 
 Chixathe Mesa yields quarried stone, chalk and lime, hides and books, sent off the mesa to Thorn and the river towns. <!-- region_note:chixathe-mesa/economy -->
 
@@ -82,7 +82,7 @@ Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the
 
 Deeper, darker Dunmer stonework than the northern ruins, half sunk into a mesa slope and thick with fungus. <!-- place_note:velothi-ruin-23-m73/look --> Once a river-quay market; now a ruin with uncollected goods and no trade. <!-- place_note:velothi-ruin-23-m73/economy --> The Velothi followed Mephala; the Hist-guarded land beyond is held to be worse than the ruin itself. <!-- place_note:velothi-ruin-23-m73/faith -->
 
-Built from: Vorannuhl is built from the pool: its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its silent bell, the outer yard where the map marker stands and the fungus over the halls. <!-- place_note:velothi-ruin-23-m73/source -->
+Built from: Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its silent bell, the outer yard where the map marker stands and the fungus over the halls. <!-- place_note:velothi-ruin-23-m73/source -->
 
 It promises the player: Hostile occupants: a Sarpa warband sheltering in the outer yard (x4); Dangerous wildlife: the flu-dead of the household, skeletons and ghosts, in the deep halls (x8); Boss fight: the household's lord, a Velothi wraith in the vault the bronze key opens; Boss chest: boss chest in the vault; Gold hoard: the household's hoard in the vault; Lesser treasure: the Sarpa's spoils in the outer yard. <!-- place_give:velothi-ruin-23-m73/0; place_give:velothi-ruin-23-m73/1; place_give:velothi-ruin-23-m73/2; place_give:velothi-ruin-23-m73/3; place_give:velothi-ruin-23-m73/4; place_give:velothi-ruin-23-m73/5 -->
 
@@ -98,7 +98,7 @@ A tribal camp, about 70 m across, sited on inland, whose culture the data does n
 
 Hanaxi Roost is a Sarpa camp on the western mesa edge. The Sarpa are winged Argonians found in Middle Argonia alone. They are hostile to outsiders. <!-- place_note:tribal-camp-12-m71/overview --> A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. <!-- place_note:tribal-camp-12-m71/present --> A dozen Sarpa live on the shelf: a warband of hunters and a few elders. <!-- place_note:tribal-camp-12-m71/people --> The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember; this warband's camp has stood on the shelf for three generations of Stone-Sleepers. <!-- place_note:tribal-camp-12-m71/history -->
 
-Hide tents on a flat shelf, feather-hung poles and drying racks, with the cave beside it. <!-- place_note:tribal-camp-12-m71/look --> They hunt, raid and take what they need; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy --> They keep the Hist of High-Flower, the Sarpa tree and mark their ground with feathers. <!-- place_note:tribal-camp-12-m71/faith -->
+Hide tents on a flat shelf, feather-hung poles and drying racks, with the cave beside it. <!-- place_note:tribal-camp-12-m71/look --> They hunt and raid the Tsonac road; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy --> They keep the Hist of High-Flower, the Sarpa tree and mark their ground with feathers. <!-- place_note:tribal-camp-12-m71/faith -->
 
 Built from: Its main source, Mor Khazgur (Skyrim), gives the flat shelf and the cave beside it, with its Orc stone and palisade replaced by hide tents and its interiors left aside, so the camp is built from the pool. Near Loreisian (King of the Murkmire), a small Argonian camp needing no interior, gives shrine and camp pieces, and Ree-An-Wo (King of the Murkmire) supplies the hide tents with a larger one for the chief. Still to add: the feather-hung poles, the drying racks, the camp fire and the drop at the shelf's edge. <!-- place_note:tribal-camp-12-m71/source -->
 
@@ -262,7 +262,7 @@ A ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, stan
 
 Squared Dunmer stone, curved roof ribs under vine, a central well and a stair into the mesa. <!-- place_note:kaochalit/look --> Once a mason town; now a quarry of dressed stone for Tsonac and a source of Velothi goods. <!-- place_note:kaochalit/economy --> Mephala is the god the Cantemiric Velothi followed by the Chimeri story; some shrine marks may stand. <!-- place_note:kaochalit/faith -->
 
-Built from: Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls come from the pool: Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, serves as the lower halls with the hall under the well at its end; ash spawn lie in ambush there. Still to add: the roofless houses round a central well, a small outer tomb interior for the herbalist's bench built from the same Redoran tomb pieces, the shrine marks and the cellars with their fungus. <!-- place_note:kaochalit/source -->
+Built from: Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls come from the pool. Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, serves as the lower halls with the hall under the well at its end; ash spawn lie in ambush there. Still to add: the roofless houses round a central well, a small outer tomb interior for the herbalist's bench built from the same Redoran tomb pieces, the shrine marks and the cellars with their fungus. <!-- place_note:kaochalit/source -->
 
 It promises the player: Alchemy lab: a dead herbalist's bench left in the outer tomb; Dangerous wildlife: skeletons and ghosts of the flu-dead in the lower halls (x6); Boss fight: a Velothi priestess of Mephala risen in the hall under the well; Boss chest: boss chest in the hall under the well; Rare harvestable: glowing and white cap fungus in the cellars (x5). <!-- place_give:kaochalit/0; place_give:kaochalit/1; place_give:kaochalit/2; place_give:kaochalit/3; place_give:kaochalit/4 -->
 
@@ -362,7 +362,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A Tsonac stone caravan lost three guards on the road below the shelf, and their bodies hang on the feather poles; a Sarpa elder who will parley for a gift of fresh fish. <!-- place_note:tribal-camp-12-m71/hooks -->
 - A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. <!-- place_note:tribal-camp-12-m71/present -->
-- They hunt, raid and take what they need; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy -->
+- They hunt and raid the Tsonac road; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy -->
 
 **Ayiin.**
 

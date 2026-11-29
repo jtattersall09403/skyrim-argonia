@@ -25,29 +25,29 @@ Ashgate Landing, a reed-cutters' camp west of Loriasel. The game opens in the ba
 door is locked. The rest of the gang sit there with the player, and none of them knows the newcomer.
 
 The gang's cook, Okeeh, asks the player's name and their trade. The name is where the player names their character.
-The trade is a choice of professions, as in Morrowind: each raises five skills by five levels, and one answer lets
+The trade is a choice of professions, as in Morrowind. Each raises five skills by five levels, and one answer lets
 the player pick their own five. When the talk ends, the door is unlocked from outside.
 
 On the landing stands the gang-master, Dralin Uveran. He speaks first. The player's name was struck from his roll
 this morning by an order he cannot refuse, before they cut a single reed. "You must have friends in high places,"
 he says. He is sour about it. The woman who brought the order, Vosh-Leera, the root-herald of Jal-Veesa, a town up
-the road, left word: she will have work for the player if they bring her some Sithis' beard.
+the road, left word that she will have work for the player if they bring her some Sithis' beard.
 
 The player is not chosen or special. The Toh-Reel-Ka comb the work gangs for outsiders with no kin and no ties,
-because such a stranger makes a useful spy and a cheap one. The player learns this early and plainly. They want what
-any freed stranger wants: work, coin and a place in the world. The Toh-Reel-Ka offer all three.
+because such a stranger makes a useful spy and a cheap one. The player learns this early and plainly. They want, like
+any freed stranger, work, coin and a place in the world. The Toh-Reel-Ka offer all three.
 
 ## 2. Why the trees matter
 
 A Hist is a tree the size of a tower, with pale grey bark, roots that stand out of the water and a pool of eggs at
 its foot. Every Argonian village is built round one. A hatchling licks its tree's sap on its naming day, and the sap
 shapes its body for life (`topics/hist-and-sap.md:54-56`). The eggs lie in pools among the roots. If a tree's bond
-with its eggs is cut, the unborn die (`topics/hist-and-sap.md:78-80`). A village whose tree dies has no future: no
+with its eggs is cut, the unborn die (`topics/hist-and-sap.md:78-80`). A village whose tree dies has no future. No
 egg in its pools will hatch again.
 
 The trees are alive and aware. An Argonian with a hand on the bark hears them (`topics/hist-and-sap.md:106-107`).
 Sap drunk brings visions of far places (`topics/hist-and-sap.md:31-32`). All the trees are joined at the root, so
-what one knows the others can know (`topics/hist-and-sap.md:15-16`). A tree can also give a blessing to someone
+the others can know anything one tree knows (`topics/hist-and-sap.md:15-16`). A tree can also give a blessing to someone
 its people trust.
 
 The player is told all of this plainly in the first three quests, and can ask for more. Okeeh and Dralin answer
@@ -57,7 +57,7 @@ tree-minder, Weeltul, answers *Hist* again and *eggs*, *sap* and *the scar* once
 the moss, and shows the player the cooling egg-pool. Vosh-Leera answers
 *the Toh-Reel-Ka*, *the Xeech-Leel* and *Umbriel*. *Umbriel* and *the mad tree of Lilmoth* are topics that most
 people the player meets answer in a line or two of their own, because everyone in Black Marsh knows how the An-Xileel
-used Lilmoth's tree to call the flying city down. The player also sees and uses what they are told: a sick tree, a
+used Lilmoth's tree to call the flying city down. The player also sees and uses the things they are told of: a sick tree, a
 blessing from a tree and a cup of sap that shows them a real place.
 
 ## 3. The truth under the story
@@ -84,7 +84,7 @@ where it sits, it can pour strength down every root and heal every tree. Lifted 
 tree from every other for good.
 
 **Why she drains sap.** A beast guards the Root. Sap makes a fighter stronger (`topics/hist-and-sap.md:31-32`),
-so she is brewing a draught strong enough to kill the beast. The player works this out from what they find, and
+so she is brewing a draught strong enough to kill the beast. The player works this out from the clues they find, and
 the Toh-Reel-Ka agree.
 
 **Who rules, and what the Toh-Reel-Ka are.** In 4E 48 the An-Xileel used the mad Hist of Lilmoth to call the flying
@@ -96,7 +96,7 @@ Helstrom (§1). In the Void Nights of 4E 98 to 100 they made the Toh-Reel-Ka, so
 allied with a tree, can bring another Umbriel (§2.5). Since 4E 187 the Toh-Reel-Ka have watched through dreamers:
 people locked in the cellar of Fort Chalkmoth, fed sap and made to tell their dreams (§2.5, §11.2). A dreamer's
 visions show what any tree has seen, anywhere in the province. That is how the Toh-Reel-Ka know so much, and the
-Xeech-Leel's rule rests on it. The irony is the lore's own: the party that rose because one faction held secret
+Xeech-Leel's rule rests on it. The irony is the lore's own. The party that rose because one faction held secret
 communion with one tree now holds, in secret, a communion with all of them (§1). The tree-minders and the Root Talk
 do not know of the dreamers, and no tree-minder anywhere knows of them. Vosh-Leera serves the Toh-Reel-Ka without
 asking what they do.
@@ -166,15 +166,15 @@ gold in its place.
 **1. No Name on the Work Roll** (Ashgate Landing, a reed-cutters' camp of the Owing in Barsaebica). The player
 gives Okeeh their name and trade in the hold. As they finish, the bar is lifted from the door outside, and Okeeh
 tells them they can go out onto the landing, where the gang-master waits. Dralin speaks first on the landing and frees
-them. He tells them only this: Vosh-Leera of Jal-Veesa will have work for them if they bring her some Sithis' beard,
+them. He tells them only that Vosh-Leera of Jal-Veesa will have work for them if they bring her some Sithis' beard,
 a grey moss that hangs on the woven weir at Reed-Sill Weir, on the road to the town. Then he says the player will
-need to look after themselves on the road: he has not got much to spare, but he can offer one of the things dead
+need to look after themselves on the road. He has not got much to spare, but he can offer one of the things dead
 cutters left behind, their pick of a Naga warhammer, a Naga sword, a bamboo bow with twenty flint arrows and a flint
 knife, or a spell tome of Sparks. The player takes one, which he hands over at once and puts the rest away, or goes
 without; the journal records the pick (Black Marsh flint, wood and bamboo of Here There Be Monsters: Curse of
 Cipactli at Skyrim's iron tier, and Skyrim's novice tome). The player's pack holds two lockpicks (Skyrim's). *Leads
 on:* Dralin's directions and a marker on the moss at the weir. The barge is Black Marsh & Valenwood's own Imperial
-ship: its plugin has the hull as a building and a furnished hold as an interior cell, with chests, loose things and
+ship. Its plugin has the hull as a building and a furnished hold as an interior cell, with chests, loose things and
 furniture in it (section 9 gives the measures).
 
 **A side quest here: What the Herald Sent.** Vosh-Leera sent things for the player with her order: a purse of 100
@@ -190,15 +190,15 @@ own five, passes. The main quest does not wait for it.
 sends the player to the moss first. Crocodiles lie in the shallows below the weir, where the moss hangs on its fences. The player kills them,
 shoots them from the log walk or slips past them to pick the moss (Here There Be Monsters' hanging moss, as an
 ingredient under our name); crocodiles that see the player attack. The journal then sends the player on to
-Vosh-Leera's house in Jal-Veesa. She greets them: she is the root-herald, who speaks for the town's elders and its
+Vosh-Leera's house in Jal-Veesa. She greets them. She is the root-herald, who speaks for the town's elders and its
 tree to outsiders, and it was her order that struck their name. After a little talk she sends them to the tree-minder,
 Weeltul, at the Hist pool, because the moss is for the town's sick tree and she gives work only to one who helps the
-tree-minder first. The Hist is sick: its bark is dry and dark, its scar has closed and its egg-pool is cooling.
+tree-minder first. The Hist is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling.
 Weeltul takes the moss and makes a poultice that warms the pool but does not open the scar. She tells the player what
-the town loses if the tree dies, and gives them the tree's blessing: for a time they breathe under water. An Argonian,
+the town loses if the tree dies, and gives them the tree's blessing. For a time they breathe under water. An Argonian,
 who already breathes water, is given the blessing of resist poison instead (the blessing that Jal-Veesa's record
 lists for its tree). Weeltul then sends the player back to Vosh-Leera, who is waiting in her house. There,
-where nobody else hears, Vosh-Leera tells the player whom she answers to: the Toh-Reel-Ka, the Xeech-Leel's secret
+where nobody else hears, Vosh-Leera tells the player whom she answers to, the Toh-Reel-Ka, the Xeech-Leel's secret
 warriors, made after Umbriel so that no tree and nobody allied with one can ever turn on the marsh again. She tells
 them in a few plain lines how the An-Xileel used Lilmoth's mad tree to call Umbriel down. Then she asks whether they
 will work for the order. The choice is the player's. If they say yes, she pays them 50 gold. If they say no, the
@@ -211,7 +211,7 @@ once the player has said yes, Vosh-Leera has a second task for them there and th
 player a cup of sap (Skyrim's potion bottle under our name). Tree-minders drink it, she says, to ask the trees a
 question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a
 young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree. The player tells
-Vosh-Leera what they saw, in dialogue, line by line. She knows the place: Teel-Fen Weir, south of the town, where a
+Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Teel-Fen Weir, south of the town, where a
 young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, stands by her
 tree on the platform. Its scar closed three nights ago. She shows the player the grey paste in it. The hide from
 the vision stands west of the weir, with a marker. Three drainers wait there with jars of sap (Skyrim's clay jars
@@ -221,7 +221,7 @@ The player fights them, shoots them from cover or passes them by stealth to take
 on the platform, Heem-Jasa asks whether her tree will live. *Out of order:* met before Vosh-Leera sends the player,
 Heem-Jasa says only that her tree is unwell and she does not tell its troubles to strangers; a player who finds the
 hide before speaking to her skips ahead, and she shows them the scar when they come to her with the note. The main
-quest cannot go on without Heem-Jasa until the player holds the note: if she dies before then, the quest fails and
+quest cannot go on without Heem-Jasa until the player holds the note. If she dies before then, the quest fails and
 the main quest's message says its thread is cut. If she dies after, the note carries the player on to quest 4.
 
 - *The truth.* The player says it may die. Heem-Jasa thanks them for not lying. From then on she trains the player
@@ -235,10 +235,10 @@ journal sends the player there, and the camp is marked.
 
 **4. The Sap Camp** (Karsh-Naal Camp, a camp of tribeless Naga in the Valley of Storms). The camp is the Unbound's.
 Sesk, a Naga who drew sap for them, is caged at its west edge for trying to leave (Skyrim's long metal cage, bars and
-door, placed in the camp's draft). When the player reaches the camp, the journal records what they can see: someone
+door, placed in the camp's draft). When the player reaches the camp, the journal records the people and things in view. Someone
 locked in a cage at the camp's edge, away from the guards at the fire. The marker moves to Sesk. The player sneaks
 over to the cage, walks or runs over openly, or fights the guards first; she never calls out, so a sneaking player
-stays unseen. Spoken to through the bars, Sesk asks the player to free her: she knows who takes the sap and what it
+stays unseen. Spoken to through the bars, Sesk asks the player to free her. She knows who takes the sap and what it
 is for, and will tell them once she is out. The lock is a poor one, she says, and the key is on the guard Jeeta-Sakka
 at the fire. Markers then show the cage and Jeeta-Sakka. The guards are few and stand at the fire, away from the
 cage, so a quiet player can reach it. The player
@@ -274,7 +274,7 @@ of the city tree, down by the city landing where the rafts tie up, a short walk 
 house 8, about 50 m from the raft-master's post).
 Nesh-Deeka hears all that the player found and makes them a Voh-Vastei, the order's first rank. From now on the
 player can ask her about the Toh-Reel-Ka's history and their name, and the Xeech-Leel's. She tells them what the Eye
-is and where it lies: at the Root, behind a gate that the old kings sealed, in a place no living diver has found.
+is and where it lies. It is at the Root, behind a gate that the old kings sealed, in a place no living diver has found.
 The old songs say a beast keeps the Root, older than the kings, and nobody living has seen it. The player says what
 the draught must be for, and she agrees: Cuts-the-Old-Knot means to kill that beast. To prove the player, Nesh-Deeka sends them after an Unbound go-between, Keel-Raa, who lodges at the Boatmen's
 Lodge, the inn by the raft landing, with a jar of stolen sap. He and his two hired men stand among the crates at the
@@ -283,7 +283,7 @@ it from him for 100 gold or fights him and his men for it. A player caught at th
 the jar is still in the pack after. They belong to a band whose members' wrongs Helstrom's levy does not punish
 (Skyrim's faction flag that reports no crimes against its members), so attacking them is no crime. *Leads on:*
 Nesh-Deeka gives the order's aim. The Root must be found before the Unbound find it, and the player is to use the
-Eye where it sits to heal the trees. She has one lead: an "Eye of Argonia" is for sale in Gideon. She tells the
+Eye where it sits to heal the trees. She has one lead. An "Eye of Argonia" is for sale in Gideon. She tells the
 player that the rootworm runs from Helstrom's city tree to Gideon.
 
 ### Act II: the treasure hunt
@@ -304,7 +304,7 @@ the smugglers' chest, which has an Apprentice lock; their boss carries its key. 
 key from the boss, or pass them by stealth and pick the lock (Sneak and Lockpicking); smugglers who see a quiet player
 attack. Gideon South Watch is built from Old Laboratory, a small Imperial ruin on the water in King of the Murkmire
 with one interior, which serves as the inner room where the chest stands. The Collector got there first and left the
-player a courteous note in the chest. He took nothing: the setting was of no use to him. *Leads on:* a ship's name is scratched inside the
+player a courteous note in the chest. He took nothing. The setting was of no use to him. *Leads on:* a ship's name is scratched inside the
 setting. Nesh-Deeka knows it. The *Pale Harvest* sank in Hatandros Bight with a Gideon dealer's whole stock aboard.
 She marks the wreck. She already knows that two Unbound asked after the glass Eye in Gideon a month ago.
 
@@ -316,7 +316,7 @@ Katariah, the large Imperial ship of Skyrim, whose one interior is a hold full o
 door in the hull; the drowned crew are Skyrim's draugr. Inside is a keystone on a chain, of Kothringi
 make (Here There Be Monsters' Kothringi keystone amulet; as the key to quest 9's door it is a key record that uses
 the amulet's mesh). *Leads on:* Nesh-Deeka does not know the keystone. She knows that the Unbound lost the trail at
-Gideon and have not found the wreck. The Chime-Keepers of Toklea keep what is left of Kothringi lore, she says. She
+Gideon and have not found the wreck. The Chime-Keepers of Toklea keep the Kothringi lore that survives, she says. She
 marks their town.
 
 **8. The Drowned Street** (Toklea, a Chime-Keepers town in the Tulmek Washes; Zul-Etha, a drowned village). The
@@ -336,12 +336,12 @@ that the Unbound have been asking Gideon's diggers about Eurydike.
 the barracks, and a party of Unbound has got in but cannot open the sealed tomb. The player fights through the dead
 and the Unbound, slips past them or turns the dead with Restoration; the dead and the Unbound attack whoever they see. The Unbound's packs lie by their fire short of
 the tomb door, and the player searches them first. Among them are bottles of the grey paste (Skyrim's poison of
-paralysis, under our name). The game names them for what they are: a paralysis poison. The journal asks the
+paralysis, under our name). The game names them as a paralysis poison. The journal asks the
 question of section 3. With the keystone in hand, the tomb's door opens; nothing else opens it. Eurydike is built
 from Driftshade Sanctuary, an Imperial ruin of Skyrim with two interiors: one serves as the barracks wing and the
 other as the tomb, behind a stone door that we set to lock with the keystone as its key. Inside lies the knight-captain's bronze disc (King of the Murkmire's), stamped with a mine's mark. An
 Unbound whom the player spares here can give the player a side quest (section 6).
-*Leads on:* Nesh-Deeka knows the mark: Vicrium, a mine in the east.
+*Leads on:* Nesh-Deeka knows the mark, Vicrium, a mine in the east.
 
 **10. Down into Vicrium** (Vicrium, a mine of Okuwun Rahei). The miners work the upper galleries. After a roof fall
 they shut the lower galleries behind a locked timber door that no pick opens, and the gallery-boss, Ah-Zish, carries
@@ -358,7 +358,7 @@ and the key is on his body. Past the smugglers, in the knights' old strongbox, i
 towers standing in the sea and a crag shaped like a tooth on an island. *Leads on:* Nesh-Deeka makes the player a
 Toh-Wo, the order's second rank, and passes them to her officer, Never-Writes-Twice, who stands at the back of the
 same house. Never-Writes-Twice tells her lie about Cuts-the-Old-Knot before the player asks, and warns them not to
-listen to her. She knows the crag on the map: the Grey Tooth, the seamark of Skeith Isle, and she marks it.
+listen to her. She knows the crag on the map, the Grey Tooth, the seamark of Skeith Isle, and she marks it.
 *Out of order:* Nesh-Deeka, met before the player has been to Vicrium, sends them to the mine first. A player who
 goes into the mine before the quest is given can take the map then: the door, the smugglers and the strongbox are
 there from the start, and when the quest begins with the map already held, the journal sends the player straight to
@@ -368,11 +368,11 @@ Nesh-Deeka with it.
 Collector's hired men have camped at the foot of the Grey Tooth's goat-path. They, and the Unbound at the wreck, are
 switched on when this quest starts, so a player of Bramman's Brethren who comes first meets neither. They have dug
 in the small cave on its north face. The player fights them or passes them by stealth; the men attack a player they
-see, and the cave has no door to lock. In the cave the player finds what the men found: an empty niche and their
+see, and the cave has no door to lock. In the cave the player finds an empty niche and their
 master's rubbing of the stone that stood in it (a note under our name), which says that the Stormwidow's captain
 carried the stone off to his ship. The crag is built from Mount Moesring of Dragonborn, a bare peak with no building
 and no interior, so the small cave on its north face is an addition of ours from Skyrim's cave pieces, named in the
-place's record. The quest leaves the cairn and its cache alone: they belong to Bramman's Brethren's line. At the wreck
+place's record. The quest leaves the cairn and its cache alone. They belong to Bramman's Brethren's line. At the wreck
 on the beach, Unbound scouts have camped in the sand-filled hold and are searching its ballast crates. The player
 fights them or slips past them; scouts who see the player attack, and the hold's door is not locked. In a crate lies
 the kings' marker stone (a carved stone of King of the Murkmire's, under our name), which shows the seven drowned
@@ -381,9 +381,9 @@ serves as the sand-filled hold and the other as the stern cabin. The quest uses 
 strongbox in the stern, which is the Brethren's. With the scouts' things lies the recipe for the seal (a note under our name). Reading it teaches
 the player to make the paralysis poison, and three bottles lie with it. A wounded scout lies on the beach below the
 bow. She tells the player to ask what moans in the cellar of Fort Chalkmoth. If she is dead, a scrap of bark beside
-her says the same. *Leads on:* Never-Writes-Twice reads the marker stone: the marked tower is one of the drowned
+her says the same. *Leads on:* Never-Writes-Twice reads the marker stone. The marked tower is one of the drowned
 spires off Lilmoth. She says the divers of Bell Station will know which. Asked about Fort Chalkmoth, she says it is
-a fort like any other. The journal sets a second objective: see the cellar for themselves. Quests 12 and 13 can be
+a fort like any other. The journal sets a second objective, to see the cellar for themselves. Quests 12 and 13 can be
 done in either order.
 
 **12. The Cellar Door** (Fort Chalkmoth, an Archwarden fort on the Chixathe Mesa). The player goes to see the
@@ -409,19 +409,19 @@ locked room serves as the quartermaster's store, and a door out of the prison is
   people go to Noota Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
   player's to rob.
 - *The gaoler.* At the foot of the stair, in the guardroom, a gaoler of the Toh-Reel-Ka, Tsleel-Vaku, stands before
-  the inner door and speaks first: the cellar is closed to the player, Toh-Wo or not. A player with Speech 50, or
+  the inner door and speaks first. The cellar is closed to the player, Toh-Wo or not. A player with Speech 50, or
   one who casts an Illusion spell before him as a test, gets a slip from him: "They sleep, and they dream. That is
   all they do down there." He carries no key. Never-Writes-Twice has it.
 - *The door.* The player tries the inner door. It is locked, and a message says that moaning comes from behind
   it. The journal records it.
 
 The trapdoor comes up into the guardroom, so a quiet player meets the gaoler and the door in the same way. A player
-who is seen in the keep without the captain's leave, or who attacks the gaoler, is a criminal there: the garrison
+who is seen in the keep without the captain's leave, or who attacks the gaoler, is a criminal there. The garrison
 attacks them, and the door stays shut, because its key is not in the fort. *Leads on:* the journal turns the player
 back to the hunt: to Bell Station, or to the three stones if quest 13 is done.
 
 **13. The Kings' Gate** (Bell Station, a diving station in Benthic Yobesh; Teku-Sul Spire, a drowned tower). The
-station's steward, Meer-Tasi, tells the player which tower the stone marks: Teku-Sul, whose sealed gate her divers
+station's steward, Meer-Tasi, tells the player which tower the stone marks, Teku-Sul, whose sealed gate her divers
 have never forced. She marks it. If she is dead, the head diver, Sees-Below, tells the player instead; if both are
 dead, the divers left at the station name the tower. Neither leads the player down. The dive is long. The player needs the Hist's blessing, a spell of waterbreathing, a potion (the
 steward sells them) or an enchantment of their own. Being Argonian is enough. Inside the tower there is air. The
@@ -441,14 +441,14 @@ any order, and are numbered here from the least dangerous to the most.
 
 **14. The Thief's Stone** (Blackrose Prison, in the Tulmek Washes). A masked thief who sought the Eye died in the
 Rose's cells, and his stone lies in the warden's vault. The Blackguards' heirs live in the prison under a Naga chief,
-who carries the vault's key. The garrison is hostile to strangers: they attack on sight. The gate-captain stands
+who carries the vault's key. The garrison is hostile to strangers and attacks on sight. The gate-captain stands
 outside the gate, apart from them. Blackrose Prison is built from Cracked Tusk, an Imperial and Orc fort of Skyrim
 with two keep interiors, which serve as the chief's hall and the drowned lower cells. The warden's vault is not in it
 and is added as a locked room off the hall, from Skyrim's Imperial fort pieces. The player has three ways in.
 
 - *At the gate.* The gate-captain stops the player and speaks first. The player pays a toll of 300 gold, persuades
   him (Speech 75) or duels him. If persuasion fails, only the toll and the duel are left. In the duel he yields when
-  he is badly hurt. Each of these makes the garrison the player's host: it no longer attacks them.
+  he is badly hurt. Each of these makes the garrison the player's host. It no longer attacks them.
 - *Unseen.* A player who gets past the gate without being stopped (Sneak, or Illusion's Invisibility) is inside, and
   the garrison is still hostile. If a guard sees them, the guards attack, as they would any stranger.
 - *By force.* If the player kills the captain of the gate or fights their way in, the garrison fights them.
@@ -471,7 +471,7 @@ the upper halls and has not got past the dead. The player fights, sneaks or turn
 Unbound attack whoever they see, and no door in the vaults is locked. Gemin is built from Feren Tarn, a sunken Ayleid
 ruin in King of the Murkmire with one interior, its lower levels set under water so that the lowest hall is drowned.
 Beside the stone is a tablet that the kings cut (a carved tablet of King of the Murkmire's, under our name). It tells
-the player, in plain words, why the kings sealed the Root: whoever uses the Eye where it sits sends strength down
+the player, in plain words, why the kings sealed the Root. Whoever uses the Eye where it sits sends strength down
 every root, and whoever lifts it parts the trees. The kings trusted neither act to one hand. *Leads on:* the
 journal marks the last stone.
 
@@ -491,11 +491,11 @@ first.
 **17. At the Kings' Gate** (Helstrom; Teku-Sul Spire). Never-Writes-Twice looks at each
 stone and hands it back. She makes the player a Ka-Deelith, the order's fourth rank, and gives her last order. The
 dreamers have not seen the Unbound near Teku-Sul, she says, so the player is ahead of them and the Unbound have not
-found the gate. The player is to go now: open the gate with the three stones, use the Eye where it sits to heal the
+found the gate. The player is to go now and open the gate with the three stones, use the Eye where it sits to heal the
 trees and never lift it, take the stones back and bring them to her, so that the chamber is sealed for good. Then
 the player is to find and kill Cuts-the-Old-Knot and rid the province of the Unbound. The player dives down again,
 expecting an empty tower. An Unbound
-rearguard waits in the east halls. Nobody warned the player of them: no tree grows under the sea, so the dreamers
+rearguard waits in the east halls. Nobody warned the player of them. No tree grows under the sea, so the dreamers
 saw nothing. The player fights them, slips past them or holds them off with magic. Before the gate stands
 Cuts-the-Old-Knot. She got there first, but she has no seal-stones and cannot open it. She speaks first and tells the
 player the truth about the Toh-Reel-Ka (section 7). The player can ask her about the cellar, the seal, what the order
@@ -504,7 +504,7 @@ while she lives, its power runs through the sap she drank. The player then choos
 *Leads on:* the gate, and the three stones the player carries.
 
 **18. The Guardian** (Teku-Sul Spire, the hall beyond the gate). The player sets the three stones in their
-sockets, and the gate opens. Beyond is a great hall where the Root's guardian waits: a hydra, old beyond memory. The
+sockets, and the gate opens. Beyond is a great hall where the Root's guardian waits. It is a hydra, old beyond memory. The
 story does not explain it. The deep places of the world keep such things. It is highly venomous, and the air and
 the water round it are poison. It fights in phases. When it is badly hurt its heads grow back, and heads that come
 off crawl away and roam the hall as sentries. Its own music plays. If the player believed her, Cuts-the-Old-Knot is
@@ -561,13 +561,13 @@ guardian. Her body gives spell tomes, her robes and staff (Skyrim's) and the res
 alone. The third ending is closed.
 
 **If they side with her.** She is already in the hall beyond the gate when the player steps through, and she
-fights the guardian at their side. She does not follow the player: the stage that the player sets by opening the
+fights the guardian at their side. She does not follow the player. The stage that the player sets by opening the
 gate switches her off at the gate and on in the hall while the game loads it.
 
 ## 8. The three endings
 
 The player activates the Eye. A message lays out the three choices and what each will do. Each ending is shown as
-a vision: one staged scene. The screen fades to black, the ending's music plays and the trees are shown changing.
+a vision, one staged scene. The screen fades to black, the ending's music plays and the trees are shown changing.
 What the scene cannot show (the cellar opened, the order's rage) is told in the messages that follow it. The
 scenes are made in a later phase, and until then messages carry the whole vision. Then the player walks back into a
 world that has changed.
@@ -619,18 +619,18 @@ places, which a later piece of work names and marks (section 9).
   Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Sedge-Kal Camp's overrule
   is gone with its part in the plot.
 - **The barge** (checked and measured on 2026-11-17, not yet built). The ship is Black Marsh & Valenwood's Imperial
-  ship: its exterior hull is the static `0ShipImperial` (`architecture\Ships\ImperialShip01Base.nif`) of
+  ship. Its exterior hull is the static `0ShipImperial` (`architecture\Ships\ImperialShip01Base.nif`) of
   `Black Marsh.esm`, 2,048 by 704 units by its bounds, 29.3 m long and 10.1 m in the beam (33.3 m by 16 m with
   masts and yards). Its hold is the interior cell `01dock3to4` ("Ship"), furnished with 25 containers, 128 loose
   things (potions, ingredients, armour, books, weapons and clutter) and 11 pieces of furniture, so a curious player
   finds things in the opening. It is given a door that locks from outside. Skyrim's Dainty Sload and Katariah are
-  too big: their hulls are 63.5 m and 59 m long. At Ashgate Landing the river is 29 to 41 m wide within 200 m (29 m
+  too big. Their hulls are 63.5 m and 59 m long. At Ashgate Landing the river is 29 to 41 m wide within 200 m (29 m
   at its narrowest, 88 m north-north-east of the hut), and a pool 63 m west-north-west of the hut is 81 m across and
   about 3.8 m deep. The hull is moored in that pool along the east bank, bow toward the camp, with about 9 m of
   water clear on each side of the beam in the narrows. It is placed where the story needs it and set at the height
   that puts its deck the right height above the waterline; where the water is shallower than the hull is deep, its
   keel is simply sunk into the riverbed. The water is joined to the
-  sea: a path over the water raster runs about 8 km from the landing by river, lake and marsh channel to the open
+  sea. A path over the water raster runs about 8 km from the landing by river, lake and marsh channel to the open
   sea, at least 41 m wide along most of it (`out/newworld/water_classified.png`, measured as the travel tool
   measures a boat route).
 - **A sick Hist:** King of the Murkmire's dead roots set round a living tree, with its bark darkened by our
@@ -688,7 +688,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
 No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop it needs is joined
-to Helstrom by a chain of routes. A stop at Ysan was measured and left out: its boat route to Thorn would be 153 m
+to Helstrom by a chain of routes. A stop at Ysan was measured and left out. Its boat route to Thorn would be 153 m
 long, which the network counts as a walk. The player walks the 540 m from Thorn's quay to Ysan's jetty instead, and
 swims about 240 m from there to the wreck.
 
@@ -733,7 +733,7 @@ place its rows, and the place is built to them.
 | Gemin | the second seal-stone in the drowned lowest hall, with the kings' tablet beside it (the source's one interior, its lower levels under water) | 15. The Vault's Stone | The player goes past the dead, the wraith and the Unbound. | markers; the stone and the tablet are named things |
 | Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard (the second source's tomb interior and its locked door) | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
-Two source places do not yet fit and are for the place's build to settle: Gideon South Watch's first source is a
+Two source places do not yet fit and are for the place's build to settle. Gideon South Watch's first source is a
 great temple, not a watchtower. Blackrose Prison's first source is one shack.
 
 ### What it asks of the ceiling
@@ -762,7 +762,7 @@ Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield
   Chainbreakers' freed people, who give small help in quests 5, 10, 12 and 13 once the plot has sent the player
   there; nothing here needs it ([chainbreakers-newworld](chainbreakers-newworld.md), section 9).
 - *The places.* The studio's story panel is made from the table above each time it opens, so every place shows
-  what the plot asks of it without anyone having to remember. Changed with this page: Ashgate Post became Ashgate
+  its part in the plot without anyone having to remember. Changed with this page: Ashgate Post became Ashgate
   Landing, the Owing reed-cutters' camp with the barge; Teel-Fen Weir took the young sick Hist and the reed hide,
   which Vel-Sapha Stand no longer has; Sedge-Kal Camp lost the barge; Jal-Veesa's blessing names the Argonian's
   blessing; the Grey Tooth and the Stormwidow carry quest 11's hooks.
@@ -771,7 +771,7 @@ Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield
   diving bell) and the Kelp Lantern (a wreck, not a brass sphere).
 - *Names.* The rulers are the Xeech-Leel and the order is the Toh-Reel-Ka (owner, #74); the ranks and the other
   renamed terms follow `story/design/retired-names.json`. Alten Corimont (the place
-  that was Yulca) is not a stop of the hunt: the map of quest 10 already leads to Skeith Isle, and a second sea-chart
+  that was Yulca) is not a stop of the hunt. The map of quest 10 already leads to Skeith Isle, and a second sea-chart
   would only repeat it.
 - *The consistency ledger, the province plan and the cast roster* follow this page.
 - *Lore.* The plot's extrapolations (a Hist's blessing, the Xeech-Leel and their order's dreamers, the Unbound, the
@@ -787,9 +787,9 @@ Valerie Marie's reading of the Eye as the old kings' jewel stays (C02).
 
 ## 11. Read on paper
 
-The page was not read on paper: the owner asked for this rewrite without a review round. Its nineteen quests were
+The page was not read on paper. The owner asked for this rewrite without a review round. Its nineteen quests were
 then written as records and played on paper until every way and ending passed (2026-11-17). On 2026-11-18 this page
-was brought into step with what those runs changed: who tells the player what, the order of the reports and where
+was brought into step with the changes those runs made: who tells the player what, the order of the reports and where
 each rank is given. Later that day it was brought up to the owner's notes of 2026-11-18: the opening sends the player to one place at
 a time, the journal only records, sneak ways say what being caught costs, every quest has a way without stealth, and
-what was checked of each source place is said in plain words. The changed records were played on paper again.
+the check made of each source place is said in plain words. The changed records were played on paper again.

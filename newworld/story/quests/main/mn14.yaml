@@ -697,7 +697,7 @@ stages:
 - id: 22
   place: blackrose-prison
   journal: text.journal.mn14.22
-  journalText: "I paid Okaz-Teel 1,000 gold, and he gave me the key to the warden's vault and what lies in it. The
+  journalText: "I paid Okaz-Teel 1,000 gold, and he gave me the key to the warden's vault and the seal-stone in it. The
     seal-stone is in the vault."
   onEnter:
   - takeGold: 1000
@@ -1097,8 +1097,7 @@ stages:
 endings:
 - id: e-stone
   when: the player took the thief's stone
-  seen: 'the stone is carried; the garrison stays as the player left it: friendly to a guest, hostile otherwise; the Collector,
-    if alive, stays in the hall with his side errand open'
+  seen: 'the stone is carried; the garrison stays as the player left it, friendly to a guest and hostile otherwise; the Collector, if alive, stays in the hall with his side errand open'
 - id: e-thread
   when: Never-Writes-Twice died
   world:

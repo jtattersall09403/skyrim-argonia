@@ -77,7 +77,7 @@ from Ilmeni Dren's own house in Vivec hang in the Well-Room. Nobody can prove wh
 
 About forty years ago (c. 4E 160), the Owing in the north and east had drifted into what the coffles had been, under
 another name (section 3). Mere-Halu's teacher, a Dunmer woman of Thorn named Tirasa Seloth, lit the lamps again. She
-kept what the Twin Lamps had kept: the safe houses, the sign, the password, the night roads and the boats that take
+kept these things of the Twin Lamps: the safe houses, the sign, the password, the night roads and the boats that take
 the hunted out. She broke with them on two things. The Twin Lamps hid people and never touched the masters; the
 Chainbreakers take the rolls, which are the buyers' whole claim, and fight the catchers who come after. The Twin
 Lamps worked in secret against a law; Mere-Halu wants a ruling that makes the law itself just.
@@ -96,7 +96,7 @@ own in the Well-Room.
   there was nobody left to lead out, so the lamps went into a box. Forty years ago my great-aunt Tirasa saw the
   Owing doing to our own people what Dres had done, and she lit them again, with a sword beside them this time."
 - *The name* (Llaros): "Nobody here wears iron. House Ulvarys binds people with a roll, and a roll is a chain you cannot
-  see, so Tirasa named the band for what it breaks. Ask a keeper 'Have you seen the Twin Lamps?' and they will tell
+  see, so Tirasa named the band for the chain it breaks. Ask a keeper 'Have you seen the Twin Lamps?' and they will tell
   you, 'They light the way to freedom.'"
 
 ## 3. The thing at stake
@@ -114,7 +114,7 @@ faster than it can be worked (`:94-96`). When a debtor dies, the months pass to 
 be born owing, sold twice and never called a slave (`:101-103`). The Owing is the province's whole trade in people now:
 every sale of a person in 4E 201 is a sale of an Owing, and no Telvanni buyer takes the living any more.
 
-The player sees this before they hear it explained. Workers in the fields are washed out: their colour has faded
+The player sees this before they hear it explained. Workers in the fields are washed out. Their colour has faded
 from years away from their tree (`topics/labour-and-bondage.md:112-116`). An Argonian who dies far from their Hist may
 never reach it (`:118-122`), so the Chainbreakers bury the dead they find as well as freeing the living.
 
@@ -136,7 +136,7 @@ drifts at once in one family's hand.
 
 **What the Chainbreakers hide.** Llaros Seloth, who keeps the Thorn safe house, was House Ulvarys' assessor for ten
 years. He set many of the months in the great roll. He tells the player he left them in disgust. In truth Aldyne
-threw him out for skimming, and he still sells House Ulvarys the place of a safe house now and then: he tells their
+threw him out for skimming, and he still sells House Ulvarys the place of a safe house now and then. He tells their
 factor where it is, and the factor pays him in gold. That is how House Ulvarys' fighters find the safe house at Redclay
 Watch (quest 8). The player finds his hand in the factor's letters in quest 11. The man who carries the Twin Lamps'
 history most proudly is the one who tells their enemy where its houses stand.
@@ -168,7 +168,7 @@ Farm, a Spray-Folk grazing and rice farm west of Seafalls in the east (189 m on 
 which boats from Thorn and Archon serve). Rumours heard later add the name of the person who told them.
 
 **The work roll.** At Saltmeadow a washed-out Argonian herds the guar. He is Jeen-Wei, and he speaks first. He tells
-the player his story: his Owing was bought by a Thorn family and sold on to this farm, and it has grown every season.
+the player his story. His Owing was bought by a Thorn family and sold on to this farm, and it has grown every season.
 His roll is in the farmhouse (the source place is the Farmhouse of Journey to Baan Malur, a small farm whose farmhouse interior has a double bed
 and whose storehouse has barrels and urns but no chest, so the chest by the householder's bed is added from Skyrim). He says the
 player looks as if they know what a roll is. The journal says: "Get Jeen-Wei's roll from the farmhouse. Take it
@@ -181,18 +181,18 @@ not to the chest. Every way is open to a new character.
   over. If it fails, he attacks.
 - *By a fight.* The householder and his grown son are weak and yield after a few blows (the yield block). Either
   yields and gives up the roll. Killing them is murder, the farm's people report it, and Jeen-Wei will not take a
-  murderer: the quest fails and the band's door shuts.
+  murderer. The quest fails and the band's door shuts.
 
-The player gives the roll to Jeen-Wei. He tears it in two and tells the truth: he is a Chainbreaker, and the farm's
-householder bought him knowing what his months had become. The band wants people who act. He invites the player in,
+The player gives the roll to Jeen-Wei. He tears it in two and tells the truth. He is a Chainbreaker, and the farm's
+householder bought him knowing his months had grown past paying. The band wants people who act. He invites the player in,
 gives them 50 gold for the road and the Twin Lamps' password, and tells them how to know a safe house by its two
-lamps. The band's nearest house is in Thorn, kept by Llaros Seloth: the journal marks his door, and Jeen-Wei names
+lamps. The band's nearest house is in Thorn, kept by Llaros Seloth. The journal marks his door, and Jeen-Wei names
 the boat from Seafalls to Thorn (35 gold). The screen fades to black. When it clears, Jeen-Wei is gone.
 **Who Breaks Chains** completes and the player is a Link, the first rank.
 
 **What shuts the door.** House Ulvarys' factor in Stormhold offers the player 100 gold for any roll they carry. A player
 who sells him Jeen-Wei's roll for that gold fails **Who Breaks Chains**, and the Chainbreakers will not have them. No
-other line shuts it: House Ulvarys cannot be joined.
+other line shuts it. House Ulvarys cannot be joined.
 
 ## 7. The chain of safe houses, and getting about
 
@@ -227,7 +227,7 @@ in all of them from the rank of Breaker (quest 9). Each is a small addition to i
 them in the south. Every quest place lies within a short walk of a boat or rootworm stop of the travel network, and
 each quest below names it. Thorn's boats run to Tsonac, Seafalls and Archon; Stormhold's run to Helstrom, and from
 Helstrom to Julo and Truowa, with the rootworm to Jal-Veesa; Truowa's run to Alten Corimont. There is no direct
-link between Thorn and Stormhold: the player walks the border road west (a long walk) or takes the boats round by
+link between Thorn and Stormhold. The player walks the border road west (a long walk) or takes the boats round by
 Archon, Uluo, Truowa and Helstrom. The line crosses between the two homes three times, at quests 2, 6 and 12. Every
 early quest pays fixed gold, enough for the fares.
 
@@ -246,10 +246,10 @@ in the rest of Act I, Adept locks and Speech 40 to 55 in Act II, and Expert and 
 Act III.
 
 Every quest has a talk first, a fight and a quiet way, unless it says otherwise. A buyer starts calm, so that the
-player can speak to them, and attacking a buyer's people is no crime: they belong to a band whose members' wrongs
+player can speak to them, and attacking a buyer's people is no crime, since they belong to a band whose members' wrongs
 are not reported (Skyrim's faction flag that reports no crimes against its members). If a guard sees the player while
 they sneak, that guard calls the others and they attack. The journal says the player may fight or sneak, and the
-guards are few and stand away from what the player must reach. The journal names the area or the room to search,
+guards are few and stand away from the player's goal. The journal names the area or the room to search,
 and the marker leads to that area, never to the exact chest or person. A person freed thanks the player. The screen
 fades to black, and when it clears they are gone, safe. Section 9 says where each one then stands.
 
@@ -330,7 +330,7 @@ from Stormhold's quay.
 **5. The Ferryman's Price** (Ranvos Landing, a ferry stage on the road toward Helstrom). The ferry-keeper, Gulu-Tasa,
 is to be the next link. Runaways who reach him have been vanishing. Two catchers lodge in his roadhouse and wait for
 the next (the roadhouse is the one interior of Velothi Victuals from Nyhus, a Dunmer inn hall with four beds, tables and a
-cooking pot, so it gives the room; the chest in the room is added from Skyrim). Gulu-Tasa speaks first. A Speech check of 35 frightens him into the truth: House Ulvarys bought his own family's
+cooking pot, so it gives the room; the chest in the room is added from Skyrim). Gulu-Tasa speaks first. A Speech check of 35 frightens him into the truth. House Ulvarys bought his own family's
 Owing, and he pays it in runaways. If it fails, he says nothing and the catchers come out to see who is asking, and
 fight. A quiet player searches the roadhouse room while the catchers sleep (the journal says "search the roadhouse")
 and finds, in the chest there (Apprentice lock), the roll that binds the ferry family and the catchers' orders. Either
@@ -345,7 +345,7 @@ The player speaks to him, and he speaks first: "Now you know. What will you do?"
 The predators in the sedge and the Naga watching the road make the way there dangerous (Here There Be Monsters -
 Curse of Cipactli's Naga). *Skills:* any combat skill, Sneak, Lockpicking, Speech to intimidate. *Reward:* the rank of
 Hammer, and 200 gold. *Leads on:* among the catchers' orders is a note that the wardens of Thornway Watch, on the
-Tsonac track near Thorn, are holding a carter's son for House Ulvarys. Mere-Halu marks the post: the long way back
+Tsonac track near Thorn, are holding a carter's son for House Ulvarys. Mere-Halu marks the post. The long way back
 east, then 511 m by road from the boat stop at Tsonac.
 
 ### Act II: the chain of houses
@@ -357,13 +357,13 @@ cart, because the wardens have his son in a cage on the post's raised platform (
 has cypress scaffold platforms on posts, with ramps and scale-hide tents but no stilt house, so the post is such a
 platform with a tent on it, and the cage is added as Skyrim's iron prison bars with an Adept lock). The sergeant speaks first. A Speech check of 40 makes him hand over the son's
 roll and open the cage, out of fear that his captain at Fort Thornmoth learns he has kept House Ulvarys' silver for
-himself. If it fails, the wardens fight. Fort Thornmoth remembers it: its quartermaster will not trade with the
+himself. If it fails, the wardens fight. Fort Thornmoth remembers it. Its quartermaster will not trade with the
 player again. By night two of the wardens sleep, one stands at the chain, and the cage has an Adept lock. Giant
 snakes come to the well after dark (Curse of Cipactli's giant serpent; the record's pair by the well), which a quiet
 player can use as cover or must avoid. The son fades and is gone, and Romi-Tei drives on. *Skills:* any combat skill,
 Archery from the ridge, Sneak, Lockpicking, Speech to intimidate. *Reward:* 200 gold. *Leads on:* Romi-Tei has heard on
 the track that four runaways wait at Bala Karag for a boat, and that catchers mean to be there first. Mere-Halu's
-word comes by the Thorn safe house: the journal marks the keeper at Ysan, 539 m on foot from Thorn's quay.
+word comes by the Thorn safe house. The journal marks the keeper at Ysan, 539 m on foot from Thorn's quay.
 
 **7. Out by Sea** (Ysan, a Stone-Sleeper landing; Bala Karag, a ruined Velothi stronghold on a rocky island). The
 Brethren carry hunted people out of the province by sea, and their crew bring a boat to Bala Karag's causeway after
@@ -372,13 +372,13 @@ safe house's keeper, Oleeta, tells the player the signal. Bala Karag lies 314 m 
 rock, a stone causeway and a broken tower of Dunmer pieces, and the signal brazier is added at the causeway's island end,
 Skyrim's brazier). On the island the four runaways have hidden in the upper halls among the Velothi dead
 (the halls are Fort Dulan's one large interior, which has Velothi halls, pillared rooms, barred cells and pools of
-standing water). The catchers came first and camp at the causeway's fire. There is no talking to them here: they are hostile
+standing water). The catchers came first and camp at the causeway's fire. There is no talking to them here. They are hostile
 from the start. The player fights them on the causeway, shoots them from the rocks above it, or slips past their fire
 and into the ruin. Inside, the ghosts and skeletons of the upper halls (Skyrim's ghosts and skeletons, as the record
 gives) stand between the player and the runaways. The journal says "find the runaways in the upper halls". The player
 fights the dead or slips past them, finds the runaways and lights the brazier. The runaways fade and are gone by
 sea. One of them, Tsleeksa, will not leave her Hist and goes home to Guxal. *Skills:* One-Handed, Two-Handed, Archery,
-Block, Sneak. *Reward:* 250 gold, and the lowest hall's chest if the player goes down for it: its key is on the ghost
+Block, Sneak. *Reward:* 250 gold, and the lowest hall's chest if the player goes down for it. Its key is on the ghost
 of the last lord (the record's boss and boss chest; House Cardruhn's 5 robs the same hall). *Leads on:* the keeper at
 Ysan sends word that a runaway who reached the Aroxhu spear-watch has seen the great roll. Mere-Halu marks Redclay
 Watch: the boat from Thorn to Seafalls, then 652 m by road.
@@ -391,14 +391,14 @@ scroll, and Paralysis Rune scrolls of the spell our spell groups list under Dest
 the mound's top, which looks down on the road and the bar (the record adds the mound top and the bar across the road; the watch hut is a scale-hide tent of the kind
 Ree-An-Wo from King of the Murkmire has, so it has no interior and no roof to stand on, and the player shoots from
 the mound). The player sets the runes on the road and the mound's path, chooses their ground and
-waits. When the hour is up, Ah-Kesh's fighters come: eight swords and bows of House Ulvarys, switched on at the road's
+waits. When the hour is up, Ah-Kesh's fighters come, eight swords and bows of House Ulvarys, switched on at the road's
 far end out of sight. The quest is won when every attacker is dead. If Tumma-Ra dies, the quest fails. The player is
 then put out of the Chainbreakers, as the owner asked. The journal says so, and a reload is the way back. The
 spear-watch fights at the player's side. *Skills:* Archery from the mound, any melee skill, Block, Heavy Armor,
 Destruction for the runes. *Reward:* 300 gold and the attackers' gear. *Leads on:* Tumma-Ra fades and is gone, but
 first he tells the player that the great roll lies in the cellar of House Ulvarys' hall at Julo. He also says the
 fighters knew the safe house by name. The journal records it. Mere-Halu asks who could have told them. Llaros says it
-must have been the ferry. Mere-Halu has a second word: the Archwarden garrison of Fort Gysilla catches runaways on the
+must have been the ferry. Mere-Halu has a second word. The Archwarden garrison of Fort Gysilla catches runaways on the
 lake for House Ulvarys. The journal marks the fort, 358 m over the water from the boat stop at Truowa.
 
 **9. The Island Keep** (Fort Gysilla, an Archwarden toll fort on an island of Lake Ulaish). The garrison, of old
@@ -413,12 +413,12 @@ the island by night, climbs the curtain wall where nobody walks it (FreeClimb, o
 Adept lock. The garrison's smith and quartermaster will not trade with a player who fought there. The three fade and
 are gone. *Skills:* any combat skill, Block, Sneak, Lockpicking, Speech to intimidate. *Reward:* the rank of Breaker,
 and 300 gold. *Leads on:* the captain, or the guard book on the barracks table, says that the barge moors off Marzai
-each night on its way to Julo. Mere-Halu marks Marzai: the boat from Truowa to Alten Corimont, then 555 m over the
+each night on its way to Julo. Mere-Halu marks Marzai, by the boat from Truowa to Alten Corimont, then 555 m over the
 water.
 
 **10. The Lantern on the Lake** (Marzai, a clay-mound village on the lake's north-east shore). The ferryman at Marzai
 has seen a lantern on the lake at night where no boat should be (the record's hook). It is House Ulvarys' barge, moored
-off the shore below the kilns, with five held workers in its hold (Marzai's sources hold no barge, so it is added: the Imperial ship of Black Marsh & Valenwood with its furnished
+off the shore below the kilns, with five held workers in its hold (Marzai's sources hold no barge, so it is added from the Imperial ship of Black Marsh & Valenwood with its furnished
 hold, the same ship the main quest's opening uses at Ashgate Landing, moored and still). The
 barge carries a crew of four and a Dunmer master. The master stands on the landing by day and speaks first. A Speech
 check of 55 frightens him into opening the hold. If it fails, the master and his crew fight on the deck. The quiet way
@@ -444,8 +444,8 @@ chest. Llaros Seloth has been telling the factor where safe houses are, for gold
 Watch. The great roll is kept at Julo. The Vicecanon Speaks-at-the-Falls has refused House Ulvarys a favour.
 *Skills:* Sneak, Lockpicking, Speech to intimidate. *Reward:* 400 gold from the factor's strongbox. *Leads on:* the
 journal marks Llaros's door. He admits it when shown the letter, and says he did it for gold and is ashamed. He lies
-again: he says he was never House Ulvarys' assessor, only a clerk. Mere-Halu keeps him on, because the band needs his
-house in Thorn. She sends the player to break the catch-captain: the boats round to Helstrom, then the rootworm to
+again. He says he was never House Ulvarys' assessor, only a clerk. Mere-Halu keeps him on, because the band needs his
+house in Thorn. She sends the player to break the catch-captain, by the boats round to Helstrom, then the rootworm to
 Jal-Veesa, 91 m from the waystation.
 
 **12. The Catch-Captain** (Calvian Waystation, a ruined Imperial road station north of Jal-Veesa). Ah-Kesh has made
@@ -505,7 +505,7 @@ Mere-Halu in the Well-Room".
   only an arbitrator with a Nisswo witness may set it (`topics/labour-and-bondage.md:158-159`). A Vicecanon's ruling
   binds only her own city (`extrapolation/argonia-4e201-state.md` §1, §2.2), but Stormhold and Thorn are where the
   Ulvarys' Owings were set and sold.
-- *Llaros's case.* Llaros, who stands at the table, speaks next: burn it here. Every month in it is then finished,
+- *Llaros's case.* Llaros, who stands at the table, speaks next and says to burn it here. Every month in it is then finished,
   and by custom a finished Owing is never spoken of again (`topics/labour-and-bondage.md:75-76`). Every name in it is
   free tonight, and House Ulvarys are left with nothing they can prove.
 - *The answer.* Before the player answers, the journal sets out what each choice gives and costs (section 10). The
@@ -554,13 +554,13 @@ player chooses, the journal says what each gives and costs.
   Every Owing House Ulvarys bought is reckoned again under that rule, and their claims end. If Aldyne lives, she is sent
   over the border into Morrowind, as Heita-Meen sent the Dres slavers (`stormhold.md:67-70`). The Archwardens'
   crossings keep their old custom, because no city's ruling reaches past a fort's walls.
-- *It gives:* the rank of Unchained, the top rank. The Vicecanons' pardon: the band is lawful in Stormhold and Thorn,
+- *It gives:* the rank of Unchained, the top rank. The Vicecanons' pardon makes the band lawful in Stormhold and Thorn,
   their guards treat the player as a friend, and every safe house becomes a free wayhouse open to them. The last
-  reward, the Hasp of the Falls, an amulet (a Skyrim amulet under our name) with a custom enchantment: the wearer
+  reward, the Hasp of the Falls, an amulet (a Skyrim amulet under our name) with a custom enchantment. The wearer
   cannot be held by Paralysis, and their Speech checks to intimidate count as twenty points higher.
 - *It costs:* Llaros Seloth is put under an Owing for the months he set. His house in Thorn closes, and so does his
   trade. House Ulvarys' coffers at Julo go to the people they held, so the player takes nothing from them. The band's
-  raids end: there are no more Chainbreaker jobs after this. Mere-Halu becomes an arbitrator's witness, takes the two
+  raids end. There are no more Chainbreaker jobs after this. Mere-Halu becomes an arbitrator's witness, takes the two
   lamps and leaves the Well-Room.
 
 **The Fire.** The player burns the great roll in the Well-Room.

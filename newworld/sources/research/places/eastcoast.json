@@ -208,7 +208,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The elder wants a lost kiln-load of ochre found: the boat that carried it was taken by Skeith smugglers. A broken Velothi ancestor-tablet from Virtluush has turned up in the clay-pits and an old Dunmer trader will pay to know where it came from.",
+     "text": "The elder wants a lost kiln-load of ochre found, since the boat that carried it was taken by Skeith smugglers. A broken Velothi ancestor-tablet from Virtluush has turned up in the clay-pits and an old Dunmer trader will pay to know where it came from.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -413,7 +413,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a fortified holding that took tolls from coastal boats. Now it draws scavengers: Velothi bronze, ash-glass and carved ancestor tablets sell at Thorn to Dunmer buyers.",
+     "text": "Once a fortified holding that took tolls from coastal boats. Now it draws scavengers. Velothi bronze, ash-glass and carved ancestor tablets sell at Thorn to Dunmer buyers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -978,7 +978,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rock-salt for curing: blocks go to Thorn, ground salt to Arorha for fish. The salt is cheap but its trade is steady.",
+     "text": "Rock-salt for curing. Blocks go to Thorn, ground salt to Arorha for fish. The salt is cheap but its trade is steady.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1103,7 +1103,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Broken Tusk Mine (Dragonborn), gives the cut rock face and the layout of a dig with a single interior as the working shaft; its Dunmer and Nordic timber and stone are replaced with reed roofs and plain timber, and its foes are removed. The older shaft comes from the pool: Gloombound Mine (Skyrim), a one-door mine of timbered galleries, and Whistling Mine (Skyrim), a mine by water, lend interiors as pieces. Still to add: the open salt face, the timber headframe, the carts and stacked blocks under reed roofs, the walled-off gallery, the brine pools and the spoil heap.",
+     "text": "Its main source, Broken Tusk Mine (Dragonborn), gives the cut rock face and the layout of a dig with a single interior as the working shaft; its Dunmer and Nordic timber and stone are replaced with reed roofs and plain timber, and its foes are removed. The older shaft comes from the pool. Gloombound Mine (Skyrim), a one-door mine of timbered galleries, and Whistling Mine (Skyrim), a mine by water, lend interiors as pieces. Still to add: the open salt face, the timber headframe, the carts and stacked blocks under reed roofs, the walled-off gallery, the brine pools and the spoil heap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2188,7 +2188,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Thirsk Unifying Dummy (Dragonborn), is a small Dunmer and Imperial ruin of 51 buildings with one interior, but it carries camp and farm pieces and seven living people that a haunted ruin does not need. Raven Rock's Morvayn Ancestral Tomb (Dragonborn) fits the lower halls better: a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, benches, candles and bones. It serves as the lower halls and the vault, with a still water plane added in the cistern hall. Its Nordic pieces are replaced with the Redoran hall pieces of the Morvayn tomb. Still to add: the collapsed courts, the standing tower, the altar niches and family tablets, the Sarpa perches at the edge and the steward's ring.",
+     "text": "Its main source, Thirsk Unifying Dummy (Dragonborn), is a small Dunmer and Imperial ruin of 51 buildings with one interior, but it carries camp and farm pieces and seven living people that a haunted ruin does not need. Raven Rock's Morvayn Ancestral Tomb (Dragonborn) fits the lower halls better. It is a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, benches, candles and bones. It serves as the lower halls and the vault, with a still water plane added in the cistern hall. Its Nordic pieces are replaced with the Redoran hall pieces of the Morvayn tomb. Still to add: the collapsed courts, the standing tower, the altar niches and family tablets, the Sarpa perches at the edge and the steward's ring.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4147,7 +4147,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A rough sea-faith: each ship has a carved figurehead its crew swears by, and the dead are put out on a raft.",
+     "text": "A rough sea-faith. Each ship has a carved figurehead its crew swears by, and the dead are put out on a raft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4201,7 +4201,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Bow and crossbow lookouts and a camp that fights strangers as a crew. The keep above is a stronghold, and the water below the jetty is thick with slaughterfish. A member of Bramman's Brethren is let in: the crews are at peace with the player once they join.",
+     "text": "Bow and crossbow lookouts and a camp that fights strangers as a crew. The keep above is a stronghold, and the water below the jetty is thick with slaughterfish. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4551,7 +4551,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Mount Moesring (Dragonborn), is a bare crag with no buildings, which is what the Grey Tooth is: its rock is shaped here into a single dark grey-green spire, and its few shrine and ruin pieces are dropped. The main quest's small cave on the north face is added from Skyrim's cave pieces, a short interior behind its own door. Still to add: the goat-path up the south face where the map marker stands, the cairn with its buried cache, the sea-bird nesting ledges, the thin salt-grass and wind-bent shrubs, and the Collector's men's lookout post.",
+     "text": "Its main source, Mount Moesring (Dragonborn), is a bare crag with no buildings, which is what the Grey Tooth is. Its rock is shaped here into a single dark grey-green spire, and its few shrine and ruin pieces are dropped. The main quest's small cave on the north face is added from Skyrim's cave pieces, a short interior behind its own door. Still to add: the goat-path up the south face where the map marker stands, the cairn with its buried cache, the sea-bird nesting ledges, the thin salt-grass and wind-bent shrubs, and the Collector's men's lookout post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4819,7 +4819,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Pirates who attack strangers, a locked strong room and trapped stairs. A member of Bramman's Brethren is let in: the crews are at peace with the player once they join.",
+     "text": "Pirates who attack strangers, a locked strong room and trapped stairs. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5218,7 +5218,7 @@
     },
     {
      "aspect": "present",
-     "text": "A busy mound-town: the council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country.",
+     "text": "A busy mound-town. The council meets under the Hist, the potters' kilns burn day and night and the Archwardens must bargain for any road or toll in Oxhu country.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5352,7 +5352,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, South of Riverhold (moonpath), gives the mound-town only its spot and the idea of a large hill settlement; its Nordic and Dwemer stone is replaced with mud-brick and reed thatch, and its foes are removed. The houses, the elders' council hall and the potters' market hall come from the pool: Lilmoth (King of the Murkmire) has dozens of Argonian huts, Genoag Manor as the council hall and the Genoag Plantation Storehouse as the market hall. Still to add: the clay ridge and its terraces, the kilns and bread oven, the great Hist and its root pool of Hist sap from Black Marsh & Valenwood's Hist pieces, the dye table beside it and the moot-ground.",
+     "text": "Its main source, South of Riverhold (moonpath), gives the mound-town only its spot and the idea of a large hill settlement; its Nordic and Dwemer stone is replaced with mud-brick and reed thatch, and its foes are removed. The houses, the elders' council hall and the potters' market hall come from the pool. Lilmoth (King of the Murkmire) has dozens of Argonian huts, Genoag Manor as the council hall and the Genoag Plantation Storehouse as the market hall. Still to add: the clay ridge and its terraces, the kilns and bread oven, the great Hist and its root pool of Hist sap from Black Marsh & Valenwood's Hist pieces, the dye table beside it and the moot-ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8260,7 +8260,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hlaalu Farm (Skyrim), gives the small farm layout of a house, outbuildings and fenced yard, with its one interior as the reed house; its Nordic pieces are replaced with reed, sedge and mud. The boiling shed comes from the pool: the stone farmhouse of Farmhouse (Journey to Baan Malur) has a bed, table and shelves and a silo of barrels and hay, and its Dunmer stone is replaced with reed. Still to add: the salt pans, the salt piles, the salt pot, the sedge beds and the smuggler's cache in the pans.",
+     "text": "Its main source, Hlaalu Farm (Skyrim), gives the small farm layout of a house, outbuildings and fenced yard, with its one interior as the reed house; its Nordic pieces are replaced with reed, sedge and mud. The boiling shed comes from the pool. The stone farmhouse of Farmhouse (Journey to Baan Malur) has a bed, table and shelves and a silo of barrels and hay, and its Dunmer stone is replaced with reed. Still to add: the salt pans, the salt piles, the salt pot, the sedge beds and the smuggler's cache in the pans.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8760,7 +8760,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs on the shingle, and smugglers who sometimes land at night and take what they find.",
+     "text": "Mudcrabs on the shingle, and smugglers who sometimes land at night and take the nets, rope and dried fish they find.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9894,7 +9894,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 Alten Corimont is a free port that no tribe, council or Archwarden owns. A captain of the port, chosen each wet season by the ship-masters who winter there, keeps its one peace: no side is taken inside the town.",
+     "text": "In 4E 201 Alten Corimont is a free port that no tribe, council or Archwarden owns. A captain of the port, chosen each wet season by the ship-masters who winter there, keeps its one peace. No side is taken inside the town.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9915,7 +9915,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonian boat-crews, a few Dunmer chandlers whose families came with the Dunmer outbuildings, a Khajiit fence and whatever crews are in port. The ship-masters are mostly Argonian; their crews are of every race.",
+     "text": "Argonian boat-crews, a few Dunmer chandlers whose families came with the Dunmer outbuildings, a Khajiit fence and the crews of any ship in port. The ship-masters are mostly Argonian; their crews are of every race.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10023,7 +10023,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water built of ship and Dunmer pieces, with docks and a ship interior: canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore.",
+     "text": "Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34 people on the water built of ship and Dunmer pieces, with docks and a ship interior. It is canon's Alten Corimont nearly as it stands, the ship serving as the beached hall and the Dunmer pieces as its outbuildings. Its Nordic pieces are replaced with Argonian stilt houses from King of the Murkmire. Alten Meerhleel (King of the Murkmire) lends its market hall and lodging house for the chandlery and the hedge-mage's rooms. Still to add: the stilt houses and plank walks, the figurehead on the quay, the enchanting table and alchemy bench in the hall, and the turned-out crew's camp on the far shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10662,7 +10662,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Kazmalgur (Wyrmstooth), gives only the layout of a hillside camp with one longhouse interior for the wing-chief's tent; its Orc and Nordic pieces are all replaced. The marsh setting comes from the pool: near Loreisian (King of the Murkmire) lends doomstone circles, cypress knees, bog beacons and Hist roots, and Ree-An-Wo (King of the Murkmire) supplies the hide tents. Still to add: the high perches, the reed shelters on the bank's crown, the rope nets, the perch caches and the boss chest.",
+     "text": "Its main source, Kazmalgur (Wyrmstooth), gives only the layout of a hillside camp with one longhouse interior for the wing-chief's tent; its Orc and Nordic pieces are all replaced. The marsh setting comes from the pool. Near Loreisian (King of the Murkmire) lends doomstone circles, cypress knees, bog beacons and Hist roots, and Ree-An-Wo (King of the Murkmire) supplies the hide tents. Still to add: the high perches, the reed shelters on the bank's crown, the rope nets, the perch caches and the boss chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11268,7 +11268,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The sealed door hums at night. Yina's eldest will pay anyone who can open it without waking what lies behind.",
+     "text": "The sealed door hums at night. Yina's eldest will pay anyone who can open it without waking the ghosts behind it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -22,7 +22,7 @@ and nothing more. They do not know the Shadowscales survive, and the Shadowscale
 have nothing to do with them.
 
 **The Archwardens.** The Xeech-Leel's wardens. Their garrisons, of old Archein families, keep the old Imperial forts,
-roads, tolls and customs. Each fort or post keeps its own law: a bounty set at one is kept by that post and the fort
+roads, tolls and customs. Each fort or post keeps its own law. A bounty set at one is kept by that post and the fort
 it answers to, never by Fort Chalkmoth or the other forts. The main quest's Reel-Ka beds are in every fort that has
 no bounty on the player.
 
@@ -31,7 +31,7 @@ Soulrest by merchant councils, Helstrom by its assembly. A Vicecanon's ruling bi
 city bounty set in a faction line can always be paid at the city's guard post, so it never bars the main quest.
 
 **The Owing.** The marsh's sentence: a counted number of months of owed work in place of a cell. An arbiter both
-sides choose sets it, and native places have no jail. In the north and east it has drifted: whoever holds the
+sides choose sets it, and native places have no jail. In the north and east it has drifted. Whoever holds the
 crossing or the estate sets the months, the Archwardens set and sell Owings at their crossings, and House Ulvarys buys
 them. There is no court outside Gideon. The worst sentence is a long Owing, twenty years, never one for life. Gideon
 alone keeps a rope.
@@ -46,7 +46,7 @@ alone keeps a rope.
   Brotherhood is "the Brotherhood of Cyrodiil", whose Listener at Cheydinhal wants the Shadow-born.
 - **The Lampbearers** are Soulrest's investigators, founded in 4E 189. They are not the Twin Lamps. The Chainbreakers
   see themselves as the Twin Lamps' more militant heirs, and their safe houses show the Twin Lamps' sign of two lamps.
-- **The trade in people** in 4E 201 is the Owing alone: every sale of a person is a sale of an Owing, and the buyers
+- **The trade in people** in 4E 201 is the Owing alone. Every sale of a person is a sale of an Owing, and the buyers
   are inside the province (House Ulvarys and its factor). No Telvanni buyer takes the living or the dead now;
   the Telvanni's taking of Argonians and the Dres slavers of the Thorn coast are history, ended by the late Third Era.
 - **The Stormwidow** was a ship of Bramman's Brethren. In 4E 181 Gaius Cassena told the Archwardens her course; the
@@ -77,9 +77,9 @@ own, switched on when it starts, so either can be played first.
 ## 4. The main quest comes first
 
 Every faction line can be played at any point of the main quest. No faction quest uses a place, person or thing the
-main quest needs in a way that could break or pre-empt it: it never kills, moves or turns hostile anyone the main
+main quest needs in a way that could break or pre-empt it. It never kills, moves or turns hostile anyone the main
 quest needs, never takes a thing the main quest needs, and never shows a player the main quest's secrets before the
-main quest does. The one crossing allowed is the Chainbreakers' freed people: each gives small help in one quest of
+main quest does. The one crossing allowed is the Chainbreakers' freed people. Each gives small help in one quest of
 another line (the main quest's 5, 10, 12 and 13 among them) only once that line has sent the player there, and
 nothing needs it ([the Chainbreakers](chainbreakers-newworld.md), section 9).
 

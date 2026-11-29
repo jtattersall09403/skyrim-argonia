@@ -63,3 +63,25 @@ def test_im_to_warns_above_one_per_record(tmp_path, capsys, monkeypatch):
     assert lint.main() == 0 and "B19" not in capsys.readouterr().out.split("review by hand")[0]
     f.write_text("I'm to go east.\nI'm to wait.\n")
     assert lint.main() == 0 and "warn B19-im-to: 2 in the file" in capsys.readouterr().out
+
+
+def test_what_clause_and_colon_result():
+    """B20 (a vague "what" clause for a nameable thing) and B21 (a colon handing a sentence to its own result)."""
+    what, colon = rx("B20-what-clause"), rx("B21-colon-result")
+    for s in ["They farm what grows.", "We eat what the river brings.", "The camp takes what it can.",
+              "They live on what the marsh gives.", "My stock is whatever the boats bring in.",
+              "Salvagers strip what is left."]:
+        assert what.search(s), s
+    for s in ["I know what you did.", "Tell me what you have seen.", "What do you want?",
+              "They farm marsh rice and saltrice."]:
+        assert not what.search(s), s
+    for s in ["Activate the door: it opens.", "Pull the lever: the gate rises.", "Remember this: they do not forgive.",
+              "It is a simple rule: you pay.", "Visitor, he is a nag: he reports every key I lose."]:
+        assert colon.search(s), s
+    for s in ["Activate the door and it opens.", "Pull the lever. The gate rises.",
+              "Still to add: the roofless hall, the broken columns and the shrine.",
+              "Two interiors, including: the cellar and the hall."]:
+        assert not colon.search(s), s
+    for ban in ("B20-what-clause", "B21-colon-result"):
+        r = rx(ban)
+        assert all(r.search(s) for s in BANS[ban]["bad"]) and not any(r.search(s) for s in BANS[ban]["good"]), ban

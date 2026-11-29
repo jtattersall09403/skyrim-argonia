@@ -478,8 +478,7 @@ stages:
   place: jal-veesa
   journal: text.journal.mn02.25
   journalText: "Vosh-Leera greeted me in her house. She is the root-herald of Jal-Veesa, who speaks for the town's elders
-    and its tree to outsiders, and she had my name struck from the roll. The moss is not for her: the town's tree-minder,
-    Weeltul, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist pool in the middle of the
+    and its tree to outsiders, and she had my name struck from the roll. The moss is not for her. The town's tree-minder, Weeltul, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist pool in the middle of the
     town, the tall grey tree standing in the sap, and come back to her after."
   objectives:
   - id: give
@@ -539,8 +538,7 @@ stages:
 - id: 30
   place: jal-veesa
   journal: text.journal.mn02.30
-  journalText: "I gave the moss to Weeltul, the tree-minder of Jal-Veesa. The town's Hist is sick: its bark is dry and
-    dark, its scar has closed and its egg-pool is cooling, and nobody knows why. If it dies, no egg here will hatch
+  journalText: "I gave the moss to Weeltul, the tree-minder of Jal-Veesa. The town's Hist is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling, and nobody knows why. If it dies, no egg here will hatch
     again. The moss only warms the pool. She let me lay a hand on the bark for its blessing, and told me Vosh-Leera is
     waiting for me in her house. I should go back to her."
   onEnter:
@@ -608,10 +606,10 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn02.40
-  journalText: "Vosh-Leera told me whom she answers to: the Toh-Reel-Ka, the \"Secret Warriors\" of the Xeech-Leel, who
+  journalText: "Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the \"Secret Warriors\" of the Xeech-Leel, who
     rule the province. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying city
     down on the marsh, so that no tree and nobody allied with a tree can do it again. She asked me to work for them, and
-    I said no. She told me the offer stands: if I change my mind, I can go back to her house and say so."
+    I said no. She told me the offer stands. If I change my mind, I can go back to her house and say so."
   objectives:
   - id: rethink
     text: text.objective.mn02.rethink
@@ -657,7 +655,7 @@ stages:
 - id: 90
   place: jal-veesa
   journal: text.journal.mn02.90
-  journalText: "Vosh-Leera told me whom she answers to: the Toh-Reel-Ka, the \"Secret Warriors\" of the Xeech-Leel, who
+  journalText: "Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the \"Secret Warriors\" of the Xeech-Leel, who
     rule the province. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying city
     down on the marsh, so that no tree and nobody allied with a tree can do it again. They free strangers like me
     because we come cheap and have no kin. I agreed to work for them. She paid me fifty gold and has a second task for
@@ -693,11 +691,11 @@ stages:
 - id: 95
   place: jal-veesa
   journal: text.journal.mn02.95
-  journalText: Vosh-Leera is dead. Whatever she freed me for died with her.
+  journalText: Vosh-Leera is dead. The work she freed me for died with her.
   ending: failed
   endingId: e-vosh-dead
   information:
-    going: Vosh-Leera is dead. Whatever she freed me for died with her.
+    going: Vosh-Leera is dead. The work she freed me for died with her.
     next: 'Nothing: this quest is over.'
     ways: None.
     carriers:

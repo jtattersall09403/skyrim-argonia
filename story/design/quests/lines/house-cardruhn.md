@@ -3,7 +3,7 @@
 This page is the plot of the Dunmer necromancers of Thorn. It was written on 2026-11-16 to the owner's notes in
 [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md), under the name the
 Rothalen house, and revised on 2026-11-17 to the name the owner chose (#74) and to his story explorer notes on the
-other lines. Its rival's plot is [the Sisei-Xul](sisei-xul.md): the two pages tell one war from its two sides. Every
+other lines. Its rival's plot is [the Sisei-Xul](sisei-xul.md). The two pages tell one war from its two sides. Every
 quest is set in a place whose record and source place give what it needs. Each thing a quest asks of a place says in
 brackets which source place gives it and how we know: what that source place's buildings, interiors and placed pieces
 really are, and which pieces are added to it because the source has none. Everything is inside the quest ceiling
@@ -38,7 +38,7 @@ Healing and its spells against the undead, which a necromancer uses on a rival's
 who stake the dead so that nothing can raise them. Raising the dead breaks no Argonian law, but a soul kept from its
 Hist is the Toh-Reel-Ka's business (**X**, reconciliation item 6), so the Cardruhns keep their black arts behind the
 stall and their trade out of the Xeech-Leel's sight. House Cardruhn is kin by an old marriage to House Ulvarys of
-Thorn, which buys Owings ([owing-house](owing-house.md)). The two houses do not speak: House Ulvarys says it deals in
+Thorn, which buys Owings ([owing-house](owing-house.md)). The two houses do not speak. House Ulvarys says it deals in
 the living and want nothing of the dead. Inside the house, the factor and the bone-mistress want different houses,
 and both are waiting for the old master to die. Joining gives the player the house's black arts one spell a quest,
 its gold and, at the end, the house itself.
@@ -71,7 +71,7 @@ whole with the Resurrection spell, which costs the caster nearly all their healt
 it is killing him.
 
 **Why each side can be argued.** The Cardruhns say the dead are empty, since an Argonian soul goes back to its Hist
-(`topics/sithis-nisswo-shadowscales.md:130`), and the order binds souls itself: a blasphemer is bound to an urn and
+(`topics/sithis-nisswo-shadowscales.md:130`), and the order binds souls itself. A blasphemer is bound to an urn and
 denied the Hist (`topics/sithis-nisswo-shadowscales.md:133-134`). The First Grave-Singer bound Keel-Vaxa to an urn
 with her own hands. The order's poisoners end the lives of the sick. Argonian armies sacked Mournhold and nearly
 destroyed House Telvanni within living Dunmer memory (`topics/foreign-powers.md:47-48`). The order says that a body
@@ -98,14 +98,14 @@ them to show him." The first such line starts **Find House Cardruhn**, and its m
 Thorn's market square. Thorn has a boat stop on the Archon, Seafalls and Tsonac runs.
 
 **Being let in.** Ervyn is a polite trader to everyone. A player with Conjuration 20 or more is asked to show what
-they can do: they cast any conjuration in front of him. He says "very good, I may have work for someone like you",
+they can do, so they cast any conjuration in front of him. He says "very good, I may have work for someone like you",
 and sends them to Coldbrine Mine, where a digger of the house works out of sight (quest 1). The test is easy by
-design: any character reaches Conjuration 20 by casting Conjure Familiar for a short while, and its tome is sold by the
+design. Any character reaches Conjuration 20 by casting Conjure Familiar for a short while, and its tome is sold by the
 Breton dock mage at Lilmoth and the hedge-mage at Alten Corimont.
 
 **The house's history and its name.** Once the player has joined, Neeja answers the topic *House Cardruhn*: "They
 were the Dres's tomb-keepers on this coast. When the Dres went home to Morrowind, this family stayed with the tombs
-and kept the trade that came out of them, and named themselves for it: a cardruhn is an ancestral tomb. Morvayn is
+and kept the trade that came out of them, and named themselves for it. A cardruhn is an ancestral tomb. Morvayn is
 the one who taught the tombs to stand up and walk." (**X**, from the Dres coast, lore §10.1, and the house of Dres
 overseers that stayed, [owing-house](owing-house.md).)
 
@@ -195,7 +195,7 @@ the Argonian dead of Tazhul.
 Inoja). Inoja's boat stop is a walk east of Tazhul. Tazhul's dead are staked along its trap-line path (the stakes are
 a stand-in, Curse of Cipactli's carved Xanmeer post under our name; Tazhul's main source, a small Argonian camp of
 huts and posts near Loreisian in King of the Murkmire, has no interior, so the path is open ground and its trap line
-is added), and the stakes belong to Tazhul: its Root-Folk hunters attack anyone they see pulling one. Neeja teaches
+is added), and the stakes belong to Tazhul, and its Root-Folk hunters attack anyone they see pulling one. Neeja teaches
 Conjure Ghost (Conjuration 35, Magic Expanded). The journal says "pull three stakes on the trap-line path" and that
 the player may fight the hunters or go quietly. The player sends a ghost through the reeds to draw the hunters off, or
 fights them. They pull three stakes, and the bog blights that rise from the graves (Curse of Cipactli's bog blight)
@@ -232,7 +232,7 @@ with two quarrymen. Tselan is a walk west of Tsonac along the river. Dalvela tea
 The player gets in by laying the rune in the minder's path and passing her while she is held, or by killing her and
 the quarrymen. Inside, the chamber's skeletons are up (Skyrim's skeletons). The player takes the stone.
 
-- *If Akeeta-Sul lives*, she knows the player's face: Tsonac's minder will no longer train them or sell them spells.
+- *If Akeeta-Sul lives*, she knows the player's face, and Tsonac's minder will no longer train them or sell them spells.
 - *If she dies*, the quarrymen who saw it carry word to Tsonac, and the player has a bounty there and loses her trade
   as well; her body carries 200 gold and her tome of Ironflesh.
 
@@ -305,7 +305,7 @@ may shoot the lookout or pass him by stealth. Inside, the cistern is a water-fil
 to reach the lower halls (the tomb has no flooded hall, so the cistern is a still water plane added in one of its
 halls). They fight Dalvela's apprentice and her dead with Sun Fire and Turn Undead, or command her dead from under
 her (Command Undead), and take the ring from the steward. In the ring's box is Ervyn's letter to the Vicecanon of
-Thorn: he offers to hand Morvayn and Dalvela over to the Vicecanon if she lets the trade go on.
+Thorn. He offers to hand Morvayn and Dalvela over to the Vicecanon if she lets the trade go on.
 
 - *Keep the letter.* The player gives Ervyn the ring alone. In quest 12 the letter is Dalvela's proof.
 - *Sell it back to Ervyn.* He pays the player 500 gold for it, and in quest 12 Dalvela has only her word.
@@ -321,7 +321,7 @@ Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. T
 Okan-Zeel and two grave-singers stand at the clay nest-pit (Ixu-Maan's source is a Nordic and Dwemer homestead with
 one watch-hut interior and no nest-pit, so the clay nest-pit is added, as the record lists). The player leads the
 raid. They raise the grave-singers who fall against the order, fight beside the Naga, and kill the First Grave-Singer.
-With her dead the order is beaten: its grave-singers leave the hall at Helstrom and its teachers stop teaching. *Leads
+With her dead the order is beaten. Its grave-singers leave the hall at Helstrom and its teachers stop teaching. *Leads
 on:* Morvayn makes the player a Bone-Master. The same night he falls in the hall under the well and cannot rise.
 
 **12. The House Divided** (Kharraluhl, a ruined Velothi settlement north of the bay; Thorn). This quest brings the
@@ -333,7 +333,7 @@ house's last choice, and the player meets it in this order.
   guard the dead that wait there for the ship. The journal marks both the ship and Kharraluhl.
 2. At Thorn's quay, Ervyn stands by the ship and asks the player to kill Dalvela instead. With her, he says, the house
   is a war that will bring the Vicecanon and Morrowind down on it; with him it is a trade that pays everyone.
-3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn: its upper walls are Dalvela's diggers'
+3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn. Its upper walls are Dalvela's diggers'
   camp and bound dead stand in rows in its lower halls (Kharraluhl's main source is Sathil in Solstheim Expand, a
   ruined Dunmer town of 327 buildings whose interiors include Sathil Manor and Sathil Ancestral Tomb, which serve as
   the lower halls and the household shrine). The player fights through her diggers and her dead to her at the

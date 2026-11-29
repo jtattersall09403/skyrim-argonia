@@ -1205,3 +1205,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   marsh magic is folk practice, not a Daedric art. The choices, with their reasons, are one small table
   (`newworld/story/data/opening-school-spells.yaml`), so the magic proposal can swap them later in one place. Each is the game's own spell, so finding its tome later
   teaches nothing new, as in Skyrim.
+- **2026-11-29, decided by the lead, for the owner to confirm (#108).** The two banned sentence shapes (the vague
+  "what" clause and the colon that hands a sentence to its own result) were rewritten out of the new world's text:
+  the place, region, culture and people records, the main quest's records and the line pages. The old Black Marsh &
+  Valenwood talk and quest text still inside the plugin was left as it is, because that version is retired and gets
+  no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
+  region's data gives.

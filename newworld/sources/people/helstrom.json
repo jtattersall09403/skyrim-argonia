@@ -2015,7 +2015,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Gaxeel-Oru's mother, she sits at the door with a bone needle and mends what the river tears; her fingers are slow now but never wrong.",
+     "text": "Gaxeel-Oru's mother, she sits at the door with a bone needle and mends the nets the river tears; her fingers are slow now but never wrong.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
@@ -2304,7 +2304,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "The youngest, she runs the short snare lines near the city's edge and brings back what the trapper cannot carry.",
+     "text": "The youngest, she runs the short snare lines near the city's edge and brings back the catch the trapper cannot carry.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
@@ -3034,7 +3034,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He picks the fruits of the lower branches for his father and gets in return a share of what is sold.",
+     "text": "He picks the fruits of the lower branches for his father and gets in return a share of the fruit that is sold.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",

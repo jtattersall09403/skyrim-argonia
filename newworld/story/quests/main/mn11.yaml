@@ -266,8 +266,7 @@ stages:
 - id: 10
   place: peak-39-m79
   journal: text.journal.mn11.10
-  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag: the Grey Tooth,
-    the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the
+  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the
     Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what
     they found in the Grey Tooth Cave. I may fight them or slip past them; if they see me, they will fight."
   onEnter:
@@ -286,7 +285,7 @@ stages:
   objectives:
   - id: rubbing
     text: text.objective.mn11.rubbing
-    objectiveText: Find what the Collector's men found in the Grey Tooth Cave.
+    objectiveText: Find the Collector's rubbing in the Grey Tooth Cave.
     target: door.mn11.tooth-cave, thing.mn.collector-rubbing
     completeWhen:
       questStage: [quest.main.mn11, ≥, 20]
@@ -328,8 +327,7 @@ stages:
 - id: 20
   place: shipwreck-36-m82
   journal: text.journal.mn11.20
-  journalText: "In the Grey Tooth Cave I found an empty niche and the Collector's rubbing of a sailor's scratch above
-    it: the stone was carried off to the Stormwidow by her captain's order. The Stormwidow lies beached on the
+  journalText: "In the Grey Tooth Cave I found an empty niche and the Collector's rubbing of a sailor's scratch above it. The stone was carried off to the Stormwidow by her captain's order. The Stormwidow lies beached on the
     south-west shore of Skeith Isle, and the Collector has sold her name to someone who will dig for him. Her hold is
     where I should search for the stone. Whoever is there will fight me if they see me; I may fight them or slip past."
   onEnter:
@@ -482,8 +480,7 @@ stages:
   journalText: "Never-Writes-Twice read the marker stone. The marked tower is one of the drowned spires off Lilmoth,
     and the divers of Bell Station, east of Lilmoth, will know which; finding the tower is the order's hunt, and she
     paid me a hundred gold. I asked her about Fort Chalkmoth. She said it is a fort like any other, but the scout
-    told me to ask what moans in its cellar, and I mean to see it for myself on my own account. Bell Station for the hunt, or Fort Chalkmoth
-    first: either may come first."
+    told me to ask what moans in its cellar, and I mean to see it for myself on my own account. Bell Station for the hunt, or Fort Chalkmoth first, and either may come first."
   onEnter:
   - takeItem: [thing.mn.marker-stone, 1]
   learns: [fact.mn11.lilmoth-spires, fact.mn11.fort-like-any]
