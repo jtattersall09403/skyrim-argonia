@@ -677,7 +677,7 @@ stages:
   objectives:
   - id: stone25
     text: text.objective.mn14.stone25
-    objectiveText: "Take the seal-stone from the Warden's Vault at Blackrose Prison, which is locked, while the garrison will attack if it sees me."
+    objectiveText: "Take the seal-stone from the locked Warden's Vault at Blackrose Prison, past the garrison."
     target: thing.mn14.vault-door, npc.mn.okaz-teel
     completeWhen:
       questStage:
