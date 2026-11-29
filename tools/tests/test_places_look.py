@@ -426,6 +426,15 @@ def test_kit_pieces_fixed_to_the_shell_are_held_and_a_lone_floater_is_not():
     assert {x["id"] for x in room.held_by_shell(f, [wall, arch, lone]) if x["fault"] == "floats"} == {"lone"}
 
 
+def test_an_arch_end_on_the_shell_is_held_and_a_kit_floor_is_never_buried():
+    from tools.places.look import room
+    wall = piece("wall", [0, 0, 0], [0, -200, 0], [20, 200, 600], kind="building")
+    arch = dict(piece("arch", [30, 0, 400], [-10, -100, 0], [10, 100, 100], kind="building"), edid="XanmeerPortcullisArch01")
+    floor = dict(piece("fl", [0, 0, -300], [-300, -300, 0], [300, 300, 10], kind="static"), edid="XanmeerIntWallFloor3x3")
+    f = [{"id": "arch", "fault": "unsupported end"}, {"id": "fl", "fault": "buried"}]
+    assert room.held_by_shell(f, [wall, arch, floor]) == []
+
+
 def test_openings_onto_the_void_are_placed_where_the_way_out_meets_the_room():
     from tools.places.look import room
     looks = [{"at": [100, 500, 100], "out": [{"face": "w", "frac": 0.6, "dir": [-1, 0, 0]},

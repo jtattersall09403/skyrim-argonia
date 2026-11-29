@@ -96,8 +96,31 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
 5. `python -m tools.places interiors <place> check --space <room> --session`: floaters, hard things cut into
-   another or into a wall, loose things alone and ruled rows, of what the hands placed, moved or swapped (`--all`
-   reads the source's own too); `interiors <place> alike` for rooms that are near copies (`place-rooms`).
+   another or into a wall, loose things alone, ruled rows, scale against the rule, furniture half on a rug, books
+   doubled or too many, more than two tapestry designs and kit pieces off the grid, of what the hands placed, moved
+   or swapped (`--all` reads the source's own too); `interiors <place> alike` for rooms that are near copies
+   (`place-rooms`).
+
+### The hand-over look: a room
+
+Each furnished room is judged by eye from its way in, from the far side and close to each surface, before and
+after the pass, on these lines (the tools cannot see them):
+
+1. Who lives here reads at once: their trade, how many, their wealth and their culture, and one or two things that
+   tell their story.
+2. One culture's set and one wealth band, or the household's reason for the exception; tableware and soft goods of
+   that culture and band (`docs/design/room-goods.md`).
+3. Enough clutter for the household and no more, against a comparable room of Skyrim's or the source's: a poor
+   hut sparse, a trader's house full; nothing laid out by arithmetic.
+4. Every small thing rests on its surface: from close by on two sides its lower edge meets the surface, no light
+   under it and nothing of it hidden; soft things sag where they lie and show no untextured underside.
+5. Books shelved as if read; hangings one design or two; rugs with the furniture wholly on or off them.
+6. Light: every piece of furniture lit by one of the room's lights, nothing pressed to a flame, the room warm
+   if it is lived in and dark between lights if it is a ruin or a cave (`--own-light`).
+7. The room fits its building outside and its door faces the way the outside door does (`place-rooms`, Fitting the
+   building outside).
+8. It can be walked: from the door to every bed, seat and work spot, round every piece, up every stair.
+9. It is no copy of another room, of this place or its source.
 
 ## The hand-over look
 
@@ -105,7 +128,8 @@ Before a place goes to the owner (the bar in `place-system`):
 
 1. `probe --all` reports nothing open.
 2. `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
-   struck through with its reason; for each room a story needs, its `in <room> overview` and `probe --all`.
+   struck through with its reason; for each room a story needs, its `in <room> overview` and `probe --all`; each
+   furnished room passes The hand-over look: a room (above).
 3. `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print first) and `playwalk --rooms`; read the forward filmstrip of the tour, then its strips.
    A red struck tile is the camera's: judge nothing from it. An orange PLACE tile (the way passes through a piece,
    a door opens onto a wall, no boards under a bridge, the void in a room) is a fault: fix it. Every "cannot be

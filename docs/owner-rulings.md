@@ -1205,6 +1205,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   docs/research/skyrim/routines-and-locks.md.
 - About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun.
 
+## 2026-11-29: rooms by Project Tamriel's interior guides (decided by the lead, for the owner to confirm (#108))
+
+- Each household's tableware and floor coverings follow its culture and how wealthy it is, from one table covering
+  our eighteen cultures (docs/design/room-goods.md). Each entry is marked as lore, reasoned from the lore, or simply
+  the piece we hold. Argonian homes use bone, wood, shell and painted clay; silver and gold mean imported wealth;
+  floors in marsh houses get mats, reeds and woven rugs, never fur.
+- A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all.
+- A rug is resized only within Skyrim's own range (0.9 to 1.5), and only once moving it or swapping it for another
+  rug cannot make it fit.
+
 ## 2026-11-29: people's looks (decided by the lead, for the owner to confirm (#108))
 
 - People's looks are resolved from a hierarchy of profiles (province, race, culture or people, household, person) by

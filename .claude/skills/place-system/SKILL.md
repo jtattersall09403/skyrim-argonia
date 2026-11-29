@@ -69,6 +69,9 @@ Which skill for a common job:
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, hall or chamber no source cell holds as it is | `place-kit-rooms` |
+| A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
+| Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
+| A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |
 | An owner's note | `place-change` |

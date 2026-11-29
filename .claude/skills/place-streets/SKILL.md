@@ -72,6 +72,20 @@ byte for byte what a full build makes. A hand change does this to it:
 A door's triangle is the carried one under its arrival; the build notes an arrival more than a step (64) from the
 mesh.
 
+## A room's walking mesh
+
+Every room has one, as every Skyrim interior does: it is how its people, its guards and what hunts the player move.
+A carried room keeps its source's while that still reaches every arrival and every bed, seat and work spot
+(`place-rooms`, Carried rooms); else, and for every room furnished anew or grown from a kit, the build meshes it.
+What a hand must keep true for it:
+
+- One island: from each door's arrival to every bed, chair, workbench, container a person uses and quest spot, up
+  every stair and ramp, through every inner door (each door on the mesh's edge with its door triangle).
+- Round the furniture, never under it: a table or a bed moved after the mesh was made is meshed again by the build;
+  a gap between two pieces narrower than a person (about 60 units) is closed or opened, never left as a trap.
+- Over water in a flooded room, along its walks and not across its deep water unless the creatures there swim.
+- Walked, not only built: `playwalk --rooms` and `in <room> walk door <thing>` from the way in to each end.
+
 ## Walks, patrols and spots
 
 - Walks are the source's, carried as path rows; a walk to an added building is a spur from the nearest carried walk

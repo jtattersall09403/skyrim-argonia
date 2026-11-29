@@ -44,6 +44,9 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 7. `look truth <place_id> --sample 40`: the pictures hold against the numbers for this place.
 8. `units <place_id>` and `units <place_id> --joints`: every flag mended or accepted.
 9. `look <place> probe --all` and `probe --mesh`: nothing open; no door or street point off the main network.
+   `interiors <place> check` and `interiors <place> alike`: every room's faults of the hands mended (floaters,
+   bleeders, lone things, ruled rows, scale, rugs straddled, books, hangings, kit pieces off the grid) and no copies;
+   a room `over_refs` thinned or its excess accepted with a reason.
 10. The walk-through, required of every place, run as a loop that runs down:
     a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
        `playwalk --rooms` (entering views). Read the table's faults first, then every strip and the map; open a
@@ -102,7 +105,9 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `streets`, `doors`, `navmesh`, reach | `place-streets` |
 | `rooms`, room names | `place-rooms` |
 | `people`, `services`, `jail` | `place-routines` |
-| lights, lanterns, sap, stations, `primitives` | `place-dressing` |
+| lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-dressing` |
+| `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
+| a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |
 | `stock`, `stock reach` | `place-stock` |
 

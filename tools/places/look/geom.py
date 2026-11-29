@@ -7,6 +7,7 @@ Coordinates are the game's: units (70 to the metre), X east, Y north, Z up. A pi
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -20,6 +21,7 @@ SIDES = {"n": 90.0, "ne": 45.0, "e": 0.0, "se": -45.0, "s": -90.0, "sw": -135.0,
 ELEV = {"eye": None, "oblique": 32.0, "high": 60.0, "top": 89.0}
 TOUCH = 8.0                 # a wall-fixed thing's box this close to a solid's box touches it
 DRAUGHT = 160.0            # a boat's hull may dip this far under the water surface and still float
+FLOOR_COVER = re.compile(r"pelt|rug|carpet|fur(?!n)|bedroll|\bmat\d|hay|straw")
 BURIED = 64.0              # a piece whose top is this far under the ground is lost in it
 SUNK_SHARE = 0.6           # a plant is buried when more than this share of its height is under even the lowest ground under it
 PART_SHARE = 0.5           # a door, window or floor is buried when more than this share of it is
@@ -113,8 +115,12 @@ def is_buried(low: float, top: float, gmin: float, plant: bool = False, part: bo
 
 
 def is_part(p: dict) -> bool:
-    """A door, window or floor of a building, by its kind, edid or model."""
-    return p.get("kind") == "door" or any(w in f"{p.get('edid') or ''} {p.get('model') or ''}".lower() for w in PART_WORDS)
+    """A door, window or floor of a building, by its kind, edid or model; never a soft floor cover (a pelt, a rug or a
+    mat laid on the floor, `PeltFloor02`), which lies on a floor and may sink into it a little."""
+    name = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
+    if FLOOR_COVER.search(name):
+        return False
+    return p.get("kind") == "door" or any(w in name for w in PART_WORDS)
 
 
 def out_of_reach(p: dict) -> bool:
