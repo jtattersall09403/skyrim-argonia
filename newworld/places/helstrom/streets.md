@@ -77,17 +77,17 @@ quest spots stand in it), Ruusa-Wan's safe house keeps it too with a hideout's g
 | Meshu-Ka's | the smith, W4 | Seekhat Yol smithy hut | hearth and tool racks |
 | Wujeel's | sap and herb seller, W4 | Lilmoth healer's hut | jars and a mixing bench, the record's pick |
 | Taleeka-Ma's | tree-minder, W3 | Keeba Hollow tree-minder's house | roots and sap pots |
-| Cheeval-Xu's | rootworm caller, W3 | Seekhat Yol tree-minder's hut | the Hist's servants |
+| Cheeval-Xu's | rootworm caller, W3 | Alten Meerhleel bunkhouse | a household of six: the tree-minder's hut slept two; rows of plain beds for the Hist's servants, who keep watch by turns |
 | Nolu-Jeel's | by the tree, W3 | Lilmoth lodging house | a broad room of sleeping places |
-| Kuxeesh's | east district, W3 | Lilmoth Pusbottom bunkhouse | sleeping places along both walls |
+| Kuxeesh's | east district, W3 | Lilmoth Pusbottom bunkhouse 3 | sleeping places along both walls |
 | Gaxeel-Oru's | handwork, W3 | Keeba Hollow crafter's house | bench and baskets |
 | Beelum-Sah's | W3 | Lilmoth stablemaster's house | kitchen by the door, sleeping behind |
-| Jaxuul-Em's | head of the east lane, W3 | Seekhat Yol elder's hut | a high hall with a seat of honour |
+| Jaxuul-Em's | head of the east lane, W3 | Lilmoth merchant manor's second hall | a household of six: the elder's hut held one bed; a broad hall of six sleeping places with a table for the lane's head |
 | Kehluk-Aa's | east terraces, W3 | Seekhat Yol guest hut | sleeping places round a hearth |
 | Hameel-Jo's | fishes the channel, W3 | Keeba Hollow fisher's house | nets and traps |
 | Zhasa-Lok's | woodworkers, W3 | Seekhat Yol carpenter's hut | bench, timber and tools |
-| Xaleet-Ur's | snails and eggs, W3 | Keeba Hollow snail-minder's house | baskets and tending pots |
-| Dasheel-Ko's | a trade on the West Road, W3 | Lilmoth workshop house | bench by the door |
+| Xaleet-Ur's | snails and eggs, W3 | Lilmoth lumberworks house | a household of six: the snail-minder's house slept three; a timber house of seven beds |
+| Dasheel-Ko's | a trade on the West Road, W3 | Lilmoth Pusbottom bunkhouse 1 | a household of six: the workshop slept two; five beds and a floor for a mat |
 
 ## Beds (the swap pass)
 
