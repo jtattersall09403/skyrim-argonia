@@ -159,6 +159,9 @@ function boxMaterial(kind, ghost) {
   return boxMats.get(k);
 }
 const BIG = 420; // bounds (game units, 70 to the metre) past which a thing is never distance-culled: 6 m
+// a landmark (a Hist, living, sick or dead: its models are King of the Murkmire's histtree*) loads and draws whole at any
+// distance, so a place's Hist and its quest state show from far; other big things keep their near range (Helstrom)
+const LANDMARK = /hist trees\/histtree/i;
 const THIN = new Set(['tree', 'plant', 'groundcover', 'rock', 'clutter']);
 const tmpM = new THREE.Matrix4(), tmpV = new THREE.Vector3(), boundsM = new THREE.Matrix4();
 // A ref's matrix is kept with the pose it was worked out from: the world's 37,000 plants are not recomputed when
@@ -345,6 +348,7 @@ class Group {
     // anything big (a building, dock, bridge, ship, big rock or tree: bounds over a few metres) is never thinned or
     // cut by distance, at any detail level; only small clutter and plants thin out (the frustum still applies)
     const big = this.big;
+    const mark = this.mark ??= LANDMARK.test(this.base?.model || '');
     // detail only changes how near the full model starts and how many small plants are skipped; plants and trees
     // are drawn out past the whole place (the far range) at every level, and trees are never skipped
     const thin = THIN.has(this.kind) && !big, scale = big ? 1 : this.layer.rangeScale * (thin ? detail.veg : 1);
@@ -363,15 +367,14 @@ class Group {
       if (!frustum.intersectsSphere(sphere)) continue;
       if (skips && d > near * scale * 0.5 && i % detail.density) continue;
       nearest = Math.min(nearest, d);
-      if ((always || big || d < nearD) && this.full) { this.drawnIdx[nf] = i; this.full[0].setMatrixAt(nf++, m); }
+      if ((always || mark || d < nearD) && this.full) { this.drawnIdx[nf] = i; this.full[0].setMatrixAt(nf++, m); }
       // no stand-in boxes: a model not yet here, or too far for its kind, shows nothing (cleared plants keep their ghost)
       else if (this.ghost) { tmpM.multiplyMatrices(m, this.boxLocal); this.box.setMatrixAt(nb++, tmpM); }
     }
     // an empty instanced mesh still costs a draw setup: hide it
     this.box.count = nb; this.box.visible = nb > 0; if (nb) sendInstances(this.box, nb);
     if (this.full) { for (const fm of this.full) { fm.count = nf; fm.visible = nf > 0; } if (nf) sendInstances(this.full[0], nf); }
-    // a big thing (a Hist, a building) asks for its model at any distance: drawn whole far off, it is the place's landmark
-    if (!this.fullParts && !this.wantModel && nearest < (always || big ? Infinity : Math.max(near * scale * 1.3, LIGHT.has(this.kind) ? farD : 0)) && this.base?.model) {
+    if (!this.fullParts && !this.wantModel && nearest < (always || mark ? Infinity : Math.max(near * scale * 1.3, LIGHT.has(this.kind) ? farD : 0)) && this.base?.model) {
       this.wantModel = true; asked++;
       loadModel(this.base.model, nearest, LIGHT.has(this.kind) ? 1 : 0, this.kind, this.base.water?.shallow || null,
         this.base.alt_tex?.length ? this.base.key : null).then((parts) => {
