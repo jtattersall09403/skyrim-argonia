@@ -139,7 +139,8 @@ Every quest is one form built by one generic builder into the same shape of reco
 A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
 record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a
 completed ending, and holds the stations to the tally of shapes
-([quest-build](../../.claude/skills/quest-build/SKILL.md)).
+([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed block is built to its recipe in [blocks](blocks.md) ("How each owed block is built"),
+taken from how Skyrim's own quests build the same thing.
 
 ## 6. Give everyone something to say
 
@@ -160,7 +161,9 @@ each line beside its speaker's measured surroundings and lists every claim the f
 player plays the written quest, milestone by milestone. Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. Journal entries tell one step each, in the
-first person and the past tense, only what the player has done; objectives are imperatives with a target.
+first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
+word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
+draw the typographer's marks as a box or nothing.
 
 ## 8. Read back, integrate, deploy
 

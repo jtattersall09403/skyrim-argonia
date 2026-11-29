@@ -162,7 +162,11 @@ static class QuestFormRead
         {
             if (a.Type != QuestAlias.TypeEnum.Reference) throw No($"alias {a.Name} is not a reference alias");
             var flags = a.Flags ?? 0;
-            if ((flags & ~QuestAlias.Flag.AllowDisabled) != 0) throw No($"alias {a.Name} flags {flags}");
+            // AllowDead is a person's (the builder sets it on every person's alias), never a thing's
+            var isPerson = !a.ForcedReference.IsNull && Placed(c, a.ForcedReference.FormKey) is IPlacedNpcGetter;
+            // QuestObject is a thing's the quest takes back (the builder's handed-in rule), never a person's
+            if ((flags & ~(QuestAlias.Flag.AllowDisabled | (isPerson ? QuestAlias.Flag.AllowDead : QuestAlias.Flag.QuestObject))) != 0) throw No($"alias {a.Name} flags {flags}");
+            if (isPerson && !flags.HasFlag(QuestAlias.Flag.AllowDead)) throw No($"alias {a.Name}: a person's alias without AllowDead");
             var j = new JsonObject { ["id"] = a.Name };
             if (a.CreateReferenceToObject is { } cr)
             {

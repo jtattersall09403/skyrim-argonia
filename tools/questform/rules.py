@@ -34,7 +34,7 @@ REGARD_MIN, REGARD_MAX = -4, 4
 MAX_WAYS = 50000
 
 RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "placement", "not-placed", "lock", "owner", "contents",
-         "item-id", "journal-text",
+         "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-has-line", "stage-order", "trigger", "speaks-first", "answer", "prompt",
@@ -320,6 +320,7 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
         return out          # the graph rules below need every named stage and ref to exist
     out += _item_ids(fm)
     out += _journal(fm)
+    out += _ascii(fm)
     out += _graph(fm)
     out += _objectives(fm)
     out += _asked(fm)
@@ -766,6 +767,37 @@ def _lock_owner_contents(fm: Form):
                 r = fm.refs[x["ref"]]
                 if r["kind"] != "thing" or "owner" not in r:
                     out.append(("owner", f"{where} gives the player {x['ref']}, which is not a thing with an owner"))
+    return out
+
+
+def shown_text(fm: Form):
+    """Every string of the form the player reads in game, with where it is: the quest's name, each stage's journal,
+    each objective, each line's prompt and words, each ref's name and each message a result shows."""
+    yield "the quest's name", fm.f["quest"].get("name")
+    for n, s in sorted(fm.stages.items()):
+        yield f"stage {n}'s journal", s.get("journal")
+    for o in fm.f.get("objectives", []):
+        yield f"objective {o['number']}", o.get("text")
+    for ln in fm.lines:
+        yield f"line {ln['id']}'s prompt", ln.get("prompt")
+        yield f"line {ln['id']}", ln.get("text")
+    for rid, r in fm.refs.items():
+        yield f"ref {rid}'s name", r.get("name")
+    for where, res in _all_results(fm):
+        for x in res:
+            if x["do"] == "show_message":
+                yield f"{where}'s message", x.get("text")
+
+
+def _ascii(fm: Form):
+    """Text the player reads is plain ASCII: the plugin's strings are Windows-1252 and the game's fonts draw the
+    typographer's marks (dashes, curly quotes, the ellipsis) as a box or nothing; write -, ' , " and ... instead."""
+    out = []
+    for where, text in shown_text(fm):
+        bad = sorted({ch for ch in (text or "") if ord(ch) > 126})
+        if bad:
+            out.append(("text-ascii", f"{where} holds {' '.join(f'U+{ord(c):04X}' for c in bad)}: write plain ASCII "
+                                      f"(-, ', \", ...)"))
     return out
 
 

@@ -13,7 +13,10 @@ Step 5 of the place path ([place-system](../place-system/SKILL.md)). Stages: `ad
 the source cell, the pair of doors, the way out landing where the source landed it. A cell several houses share is
 the one room behind its way out; a cell whose ways out all serve one building is copied whole
 (`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh when that is one island
-reaching every arrival and every piece of furniture; else the build meshes it again and says why.
+reaching every arrival and every piece of furniture; else the build meshes it again and says why. Every room takes
+the location of the ground its way out opens onto (a room reached only from another room, that room's), as Skyrim's
+rooms do: the map, the save list and an arrival trigger read it. The `doors` check fails a room left with none, which
+means no door from the ground leads to it.
 
 Strip what the record does not want from a room: the door's `room.drop` `{source ref id: why}` (a container of
 levelled treasure, a king's guards, traps), `room.strip` `{base editor id: why}` (every piece of a base), Nordic

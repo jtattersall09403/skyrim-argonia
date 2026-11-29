@@ -683,6 +683,10 @@ static class QuestForm
         // containers first: a thing in a container names the container's alias
         foreach (var r in b.Refs.Values) Place(c, b, r);
         foreach (var r in b.Refs.Values.Where(r => r.Fresh)) Decorate(c, b, r);
+        // the things the quest takes back from the player (a take_item naming the ref): quest objects while the quest
+        // runs, as Skyrim's handed-in things are, so the player cannot sell or drop what the quest needs
+        var handedIn = A(b.F, "stages").SelectMany(s => A(s, "results")).Concat(A(b.F, "lines").SelectMany(l => A(l, "results")))
+            .Where(x => S(x, "do") == "take_item").Select(x => S(x, "item")).ToHashSet();
         foreach (var r in b.Refs.Values)
         {
             var a = new QuestAlias { ID = r.Alias, Type = QuestAlias.TypeEnum.Reference, Name = r.Id };
@@ -697,7 +701,11 @@ static class QuestForm
             {
                 a.ForcedReference.SetTo(r.Placed);
                 if (!r.Enabled) a.Flags = QuestAlias.Flag.AllowDisabled;
+                // a person's alias fills whether they live or not: a quest that reads their death (a death trigger, who
+                // must live, the start check) starts and moves on when they died before it began
+                if (r.Npc) a.Flags = (a.Flags ?? 0) | QuestAlias.Flag.AllowDead;
             }
+            if (r.Kind == "thing" && handedIn.Contains(r.Id)) a.Flags = (a.Flags ?? 0) | QuestAlias.Flag.QuestObject;
             r.A = a;
             b.Q.Aliases.Add(a);
         }
@@ -1284,8 +1292,13 @@ static class QuestForm
                     break;
                 }
                 case "greeting":
-                    Hello(owner).Responses.Add(Info("info", l, owner, false));
+                {
+                    // Random, as Skyrim's greetings are: of a person's greetings that hold, the game picks one
+                    var gi = Info("info", l, owner, false);
+                    gi.Flags!.Flags |= DialogResponses.Flag.Random;
+                    Hello(owner).Responses.Add(gi);
                     break;
+                }
                 case "speaks_first":
                 {
                     if (owner != b.Q) throw c.No("speaks-first", $"{id} is open after the quest ends");
