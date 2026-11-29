@@ -1561,6 +1561,56 @@ def pin_moved(tree: Tree, dx: int, dy: int) -> str:
     return str(tree.pin_path)
 
 
+def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names: tuple) -> list[str]:
+    """The record of each named stage after the world's origin was moved (`python -m tools.newworld.origin move`),
+    written only when, in the same run, the move has proven this stage's outputs are its old outputs moved by
+    exactly the offset. `before`: each stage's record and inputs as they stood before the move, when it was current;
+    `proven`: every file the move rewrote and proved (tools/newworld/origin.py verify_move), and the folders that
+    hold them. Refused, naming the first, when the stage was not current before the move, when an output of the
+    stage is not one the move proved and is not byte for byte as it was, or when an input changed that is neither a
+    moved store, the database (relabelled the same way) nor the origin itself. The record says it was moved, by
+    what, and from which key. Returns the stages re-recorded."""
+    def no(why: str):
+        raise SystemExit(f"refused (the origin's move): {why}; no stage is re-recorded")
+    proven = {str(Path(q).resolve()) for q in proven}
+
+    def moved(p: Path | None) -> bool:
+        """A path, a folder or a glob of the moved stores."""
+        import fnmatch
+        if p is None:
+            return False
+        p = str(p.parent.resolve() / p.name)
+        return p in proven or any(q.startswith(p + "/") or fnmatch.fnmatch(q, p) for q in proven)
+    docs = []
+    for name in names:
+        s = tree.by_name[name]
+        was = before.get(name)
+        if not was or was.get("state") != "current":
+            no(f"{name} was not current before the move ({(was or {}).get('state')})")
+        now = tree.inputs(s)
+        for k in now:
+            if was["inputs"].get(k) == now[k] or k.split(":", 1)[0] == "db" or k in ORIGIN:
+                continue
+            if not moved(tree.path_of(k)):
+                no(f"{name}: its input {k.split(':', 1)[1]} changed and is not a moved store")
+        for w in s.writes:
+            p = tree.path_of(w)
+            if p is None or moved(p):
+                continue
+            if was.get("outputs", {}).get(w) != tree.digest(w):
+                no(f"{name}: its output {w.split(':', 1)[1]} is neither proven moved nor as it was")
+        st = was["stamp"]
+        docs.append((s, {"key": tree.key_of(now), "built": tree.build_key(s, now), "inputs": now,
+                         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         "moved": {"by": [dx, dy], "from_key": st.get("key") or st.get("proved"),
+                                   "proof": "its outputs are its old outputs moved by the offset (tools/newworld/origin.py)"}}))
+    done = []
+    for s, doc in docs:
+        tree.write_stamp(s, doc)
+        done.append(s.name)
+    return done
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)

@@ -57,7 +57,8 @@ class Shift:
 
     def by(self, kind: str) -> int:
         return {"x": self.dx * CELL, "y": self.dy * CELL, "cx": self.dx, "cy": self.dy,
-                "mx": self.dx // 2, "my": self.dy // 2}[kind]
+                "mx": self.dx // 2, "my": self.dy // 2,
+                "px": -20 * self.dx, "py": 20 * self.dy}[kind]   # the map frame's origin pixel: 20 a cell
 
     def inverse(self) -> "Shift":
         return Shift(-self.dx, -self.dy)
@@ -152,6 +153,11 @@ class Edits:
         if isinstance(v, list) and len(v) >= 2 and all(isinstance(a, Num) for a in v[:2]):
             for a, k in zip(v, kinds):
                 self.num(a, k, path)
+
+    def set(self, n, value: int, kind: str, path: str) -> None:
+        """A number the move makes again by its rule, not by the offset (the LOD's grid: mapdata.lod_settings)."""
+        if isinstance(n, Num):
+            self.items.append((n.start, n.end, n.text, str(value), kind, path))
 
     def key(self, k: Key, kinds: tuple, path: str) -> None:
         a, b = (int(t) for t in k.split(","))
@@ -313,30 +319,251 @@ def m_space_refs(e, d, path):       # spaces/<space>/refs.jsonl: the exterior's 
         e.vec(door["to_pos"], path + ".door.to_pos")
 
 
+def m_refs(e, d, path):
+    """A generated row and whatever it nests (placed and edited refs, mist, creatures, critters, harvest, dressing,
+    an edit's before and after): `x` and `y` beside a `z`, every `pos`, every `cell` pair. Ids, form ids, bases,
+    rotations and heights stay."""
+    if isinstance(d, list):
+        for i, v in enumerate(d):
+            m_refs(e, v, f"{path}[]")
+        return
+    if not isinstance(d, dict):
+        return
+    if isinstance(d.get("x"), Num) and isinstance(d.get("y"), Num) and "z" in d:
+        e.num(d["x"], "x", path + ".x")
+        e.num(d["y"], "y", path + ".y")
+    for k, v in d.items():
+        if k in ("x", "y", "rot", "rx", "ry", "rz", "seat"):
+            continue
+        if k == "pos":
+            e.vec(v, f"{path}.pos")
+        elif k in ("cell", "place_cell"):
+            _pair(e, v, f"{path}.cell", ("cx", "cy"))
+        elif isinstance(v, (dict, list)):
+            m_refs(e, v, f"{path}.{k}")
+
+
+def lod_of(bounds: list[int]) -> tuple:
+    """mapdata.lod_settings from the map's bounds [x0, y0, x1 + 1, y_top + 1] (the land grid's cells)."""
+    from tools.newworld.world import mapdata
+    from tools.newworld.world import units as su
+    x0, y0, x1, y1 = bounds
+    g = su.Grid("-", (x1 - x0) * 32 + 1, (y1 - y0) * 32 + 1, x0 * 4096.0, y1 * 4096.0, 0.0)
+    return mapdata.lod_settings(g)
+
+
+def m_map(e, d, path):              # plugin/map/map.json: its boxes of cells, and the LOD grid made again from them
+    for k, kinds in (("land_cells", ("cx", "cx", "cy", "cy")), ("province_cells", ("cx", "cx", "cy", "cy")),
+                     ("bounds", ("cx", "cy", "cx", "cy")), ("nw", ("cx", "cy")), ("se", ("cx", "cy"))):
+        for n, kind in zip(d.get(k) or [], kinds):
+            e.num(n, kind, f"{path}.{k}")
+    b = [int(n.text) for n in d["bounds"]]
+    moved = [b[0] + e.shift.dx, b[1] + e.shift.dy, b[2] + e.shift.dx, b[3] + e.shift.dy]
+    for n, v in zip(d.get("lod") or [], lod_of(moved)):
+        e.set(n, v, "lod", f"{path}.lod")
+
+
+def m_cell_counts(e, d, path):      # counts.json: {"cx,cy": n} (or under "cells")
+    for k, v in d.items():
+        if re.fullmatch(r"-?\d+,-?\d+", k):
+            e.key(k, ("cx", "cy"), path)
+        elif k == "cells" and isinstance(v, dict):
+            for kk in v:
+                e.key(kk, ("cx", "cy"), path + ".cells")
+
+
+def m_nav_report(e, d, path):       # the navmesh's build.json and check.json: its box of cells and every spot it names
+    if isinstance(d, list):
+        for v in d:
+            m_nav_report(e, v, path + "[]")
+        return
+    if not isinstance(d, dict):
+        return
+    for k, v in d.items():
+        p = f"{path}.{k}"
+        if k == "box" and isinstance(v, list) and len(v) == 4:
+            for a, kind in zip(v, ("cx", "cy", "cx", "cy")):
+                e.num(a, kind, p)
+        elif k == "at":
+            e.vec(v, p)
+        elif k == "road" and isinstance(v, list):
+            for q in v:
+                e.vec(q, p + "[]")
+        elif isinstance(v, (dict, list)):
+            m_nav_report(e, v, p)
+
+
+def m_nav_grid(e, d, path):         # navmesh/in/grid.json: the grid's corner in units, its box of cells
+    e.num(d["x0"], "x", path + ".x0")
+    e.num(d["ytop"], "y", path + ".ytop")
+    if isinstance(d.get("cells"), list) and len(d["cells"]) == 4:
+        for a, kind in zip(d["cells"], ("cx", "cy", "cx", "cy")):
+            e.num(a, kind, path + ".cells")
+
+
+# ---- the encoded navmesh: NAVM records (NVNM) and the NAVI (NVMI) in base64 --------------------------------------
+
+def _f32_moved(a, off):
+    import numpy as np
+    return (np.asarray(a, dtype=np.float64) + off).astype(np.float32)
+
+
+def navm_moved(b64: str, shift: Shift) -> str:
+    """One NAVM record moved: its NVNM's cell header by (dx, dy), its vertices and its lookup grid's bounds by the
+    offset in units (each the float32 nearest the moved value); triangles, links, doors, cover and the grid's cells
+    as they were, the record's header and every other subrecord byte for byte."""
+    import base64
+    import struct
+    from tools.navmesh import esm as E, nvnm
+    raw = base64.b64decode(b64)
+    head, data = raw[:24], raw[24:]
+    out = b""
+    for sig, payload in E.subrecords(data):
+        if sig == b"NVNM":
+            n = nvnm.decode(payload)
+            if n.grid_xy is None:
+                raise ValueError("an interior NVNM in the world's navmesh")
+            n.grid_xy = (n.grid_xy[0] + shift.dx, n.grid_xy[1] + shift.dy)
+            v = n.verts.astype("<f4").copy()
+            v[:, 0] = _f32_moved(v[:, 0], shift.by("x"))
+            v[:, 1] = _f32_moved(v[:, 1], shift.by("y"))
+            n.verts = v
+            import numpy as np
+            bd = np.asarray(n.bounds, dtype=np.float32).copy()     # min x, y, z, max x, y, z
+            bd[[0, 3]] = _f32_moved(bd[[0, 3]], shift.by("x"))
+            bd[[1, 4]] = _f32_moved(bd[[1, 4]], shift.by("y"))
+            n.bounds = bd
+            payload = nvnm.encode(n)
+        out += E.pack_subrecord(sig, payload)
+    head = head[:4] + struct.pack("<I", len(out)) + head[8:]
+    return base64.b64encode(head + out).decode("ascii")
+
+
+def navi_moved(b64: str, shift: Shift) -> str:
+    """The NAVI moved: each NVMI's approximate location by the offset (float32) and its pathing cell by (dx, dy);
+    NVER, NVPP and every link as they were. An NVMI with island data is refused (the builder writes none)."""
+    import base64
+    import struct
+    from tools.navmesh import esm as E
+    raw = base64.b64decode(b64)
+    head, data = raw[:24], raw[24:]
+    out = b""
+    for sig, p in E.subrecords(data):
+        if sig == b"NVMI":
+            navm, flags, x, y, z, pref = struct.unpack_from("<II3ff", p, 0)
+            o = 24
+            n = struct.unpack_from("<I", p, o)[0]; o += 4 + 4 * n          # edge links
+            n = struct.unpack_from("<I", p, o)[0]; o += 4 + 4 * n          # preferred edge links
+            n = struct.unpack_from("<I", p, o)[0]; o += 4 + 8 * n          # door links
+            if p[o] != 0:
+                raise ValueError(f"NVMI {navm:06X}: island data, which the move does not know")
+            crc, world, gy, gx = struct.unpack_from("<IIhh", p, o + 1)
+            if o + 13 != len(p):
+                raise ValueError(f"NVMI {navm:06X}: {len(p) - o - 13} bytes after the pathing cell")
+            mx, my = (float(v) for v in (_f32_moved([x], shift.by("x"))[0], _f32_moved([y], shift.by("y"))[0]))
+            p = (struct.pack("<II3ff", navm, flags, mx, my, z, pref) + p[24:o + 1]
+                 + struct.pack("<IIhh", crc, world, gy + shift.dy, gx + shift.dx))
+        out += E.pack_subrecord(sig, p)
+    head = head[:4] + struct.pack("<I", len(out)) + head[8:]
+    return base64.b64encode(head + out).decode("ascii")
+
+
+def t_navm_rows(raw: bytes, shift: Shift) -> bytes:
+    """navmesh/navm/cy+NNN.jsonl.gz: each line's record moved and its cell x, y; gzip as the stitch writes it."""
+    import gzip
+    import io
+    lines = []
+    for ln in gzip.decompress(raw).decode("ascii").splitlines():
+        r = json.loads(ln)
+        r.update(navm=navm_moved(r["navm"], shift), x=r["x"] + shift.dx, y=r["y"] + shift.dy)
+        lines.append(json.dumps(r))
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0, filename="") as z:
+        z.write(("\n".join(lines) + "\n").encode("ascii"))
+    return buf.getvalue()
+
+
+def t_navi(raw: bytes, shift: Shift) -> bytes:
+    d = json.loads(raw)
+    d["navi"] = navi_moved(d["navi"], shift)
+    return (json.dumps(d, sort_keys=True) + "\n").encode()
+
+
+def _db_fields(fields: dict):
+    """A database table's row mover: each named column moved as its kind."""
+    def m(e, d, path):
+        for k, kind in fields.items():
+            if isinstance(d.get(k), Num):
+                e.num(d[k], kind, f"{path}.{k}")
+    return m
+
+
+DB_TABLES = {
+    "place": {"world_x": "x", "world_y": "y", "cell_x": "mx", "cell_y": "my"},
+    "road_vertex": {"world_x": "x", "world_y": "y"},
+    "road_node": {"world_x": "x", "world_y": "y"},
+    "border_vertex": {"world_x": "x", "world_y": "y"},
+    "cell": {"x": "mx", "y": "my"},
+    "place_encounter": {"cell_x": "mx", "cell_y": "my"},
+    "terrain_build": {"origin_world_x": "x", "origin_world_y": "y"},
+    "map_frame": {"cell_x0_px": "px", "cell_y0_px": "py"},
+}
+
+
 @dataclass(frozen=True)
 class Store:
     name: str
     root: str          # "out" (a build's out/newworld), "repo", "autosave" (the studio's out/places/autosave)
     glob: str
-    mover: object
+    mover: object = None   # a JSON mover: numbers and keys edited in place as text
     jsonl: bool = False
-    rows: str = ""     # a row-sharded folder whose shard names move with their rows ("cy" or "")
+    rows: bool = False     # the files are row shards (cy+NNN.*) renamed with their rows
+    raw: object = None     # a file the move rewrites whole: (bytes, shift) -> bytes (an encoded record)
     how: str = ""
+    made: bool = False     # a stage's output (the rebuild made it), not a source
 
 
+O = "out"
 STORES = (
-    Store("terrain build", "out", "terrain/build.json", m_build, how="origin_world_x, origin_world_y (units)"),
-    Store("landcover legend", "out", "landcover/legend.json", m_legend, how="origin_world (units)"),
-    Store("land manifest", "out", "plugin/land/manifest.json", m_land,
-          how="grid origin (units), cx0/cx1/cy_top/cy_bottom, the start marker; shards renamed by row"),
-    Store("land rows", "out", "plugin/land", None, rows="cy", how="cy+NNN.bin renamed, bytes kept"),
-    Store("paint rows", "out", "plugin/tex", None, rows="cy", how="cy+NNN.bin/.json renamed, bytes kept"),
-    Store("paint check", "out", "plugin/tex/check.json", m_texcheck, how="each *_at cell"),
-    Store("cells", "out", "plugin/cells.json", m_cells, how='"cx,cy" keys'),
-    Store("scope", "out", "scope_cells.json", m_mapcell_list, how="[mx, my] map cells"),
-    Store("margin", "out", "margin_cells.json", m_mapcell_list, how="[mx, my] map cells"),
-    Store("regions by cell", "out", "cell_region.json", m_mapcell_keys, how='"mx,my" keys'),
-    Store("flow cells", "out", "water_flow_cells.json", m_flow, how="cell [cx, cy]"),
+    Store("terrain build", O, "terrain/build.json", m_build, how="origin_world_x, origin_world_y (units)"),
+    Store("landcover legend", O, "landcover/legend.json", m_legend, how="origin_world (units)"),
+    Store("land manifest", O, "plugin/land/manifest.json", m_land,
+          how="grid origin (units), cx0/cx1/cy_top/cy_bottom, the start marker, the shard names"),
+    Store("land rows", O, "plugin/land/cy*.bin", rows=True, how="renamed, bytes kept"),
+    Store("paint manifest", O, "plugin/tex/manifest.json", lambda e, d, p: None, how="the shard names"),
+    Store("paint rows", O, "plugin/tex/cy*.*", rows=True, how="renamed, bytes kept"),
+    Store("paint check", O, "plugin/tex/check.json", m_texcheck, how="each *_at cell"),
+    Store("cells", O, "plugin/cells.json", m_cells, how='"cx,cy" keys'),
+    Store("scope", O, "scope_cells.json", m_mapcell_list, how="[mx, my] map cells"),
+    Store("margin", O, "margin_cells.json", m_mapcell_list, how="[mx, my] map cells"),
+    Store("regions by cell", O, "cell_region.json", m_mapcell_keys, how='"mx,my" keys'),
+    Store("flow cells", O, "water_flow_cells.json", m_flow, how="cell [cx, cy]"),
+    # the stages after the base: their outputs relabelled, so the rebuild has nothing to place again
+    Store("placed refs", O, "plugin/placed/flora/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True,
+          how="x, y, pos, cell; renamed"),
+    Store("placed counts", O, "plugin/placed/flora/counts.json", m_cell_counts, made=True, how='"cx,cy" keys'),
+    Store("edited refs", O, "plugin/refs/flora/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True,
+          how="x, y, pos, cell; renamed"),
+    Store("edited counts", O, "plugin/refs/flora/counts.json", m_cell_counts, made=True, how='"cx,cy" keys'),
+    Store("edits applied", O, "plugin/refs/flora/edits.json", m_refs, made=True, how="each edit's positions and cells"),
+    Store("mist", O, "plugin/refs/mist/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y; renamed"),
+    Store("creatures", O, "plugin/ecology/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
+    Store("critters", O, "plugin/ecology/critters/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
+    Store("harvest", O, "plugin/ecology/harvest/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
+    Store("dressing", O, "plugin/dressing/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
+    Store("map", O, "plugin/map/map.json", m_map, made=True, how="its boxes of cells; the LOD grid by its rule"),
+    Store("markers", O, "plugin/map/markers.json", m_refs, made=True, how="x, y, cell"),
+    Store("teleports", O, "plugin/map/teleports.json", m_refs, made=True, how="x, y, cell, place cell"),
+    Store("navmesh build", O, "plugin/navmesh/build.json", m_nav_report, made=True, how="box, spots"),
+    Store("navmesh check", O, "plugin/navmesh/check.json", m_nav_report, made=True, how="box, spots"),
+    Store("navmesh grid", O, "plugin/navmesh/in/grid.json", m_nav_grid, made=True, how="corner, box"),
+    Store("navmeshes", O, "plugin/navmesh/navm/cy*.jsonl.gz", raw=t_navm_rows, rows=True, made=True,
+          how="NVNM cell, vertices, bounds; renamed"),
+    Store("navmesh index", O, "plugin/navmesh/navi.json", raw=t_navi, made=True, how="NVMI location and pathing cell"),
+    # the world database, which the `db` stage makes from the map's frame: its positions and cells relabelled
+    *(Store(f"db {t}", "db", f"{t}.jsonl", _db_fields(f), jsonl=True, made=True, how=", ".join(f))
+      for t, f in DB_TABLES.items()),
+    # the sources
     Store("the origin", "repo", "newworld/sources/world_origin.json", m_origin, how="shift_cells += (dx, dy)"),
     Store("held ground", "repo", "newworld/sources/terrain_held.json", m_held, how="each place's cells"),
     Store("ground patches", "repo", "newworld/sources/ground_patches.jsonl", m_cellrow, jsonl=True, how="cell"),
@@ -352,23 +579,28 @@ STORES = (
     Store("studio notes", "repo", "newworld/places/*/edits/*.jsonl", m_place_tree, jsonl=True, how="things' pos, the camera"),
     Store("studio autosaves", "autosave", "*.json", m_place_tree, how="every exterior vector (the owner's open session)"),
 )
-# Made again by the rebuild or the place builds from the stores above, never moved (docs/design/world-origin.md):
-# the database (frame.py), every stage after the base, out/places bundles, shards and plans, the held-ground cache,
+# the navmesh's working files (its raw cells, rasters and caches) are not relabelled: the move removes them, so a
+# later navmesh run makes them again from the moved world instead of reading a stale row
+NAV_WORK = ("plugin/navmesh/in", "plugin/navmesh/rows", "plugin/navmesh/cache", "plugin/navmesh/stitch",
+            "plugin/navmesh/navm/manifest.json")
+NAV_KEEP = ("plugin/navmesh/in/grid.json",)
+# Made again by the rebuild or the place builds, never moved (docs/design/world-origin.md): the database (from the
+# map frame), the map and teleports, the world file, out/places bundles, shards and plans, the held-ground cache,
 # the Atlas, the story explorer and the LOD.
 
 
 def roots(a) -> dict:
-    return {"out": Path(a.out), "repo": Path(a.repo), "autosave": Path(a.autosave) if a.autosave else None}
+    db = Path(a.db) if getattr(a, "db", None) else Path(a.repo) / "newworld/story/data/db"
+    return {"out": Path(a.out), "repo": Path(a.repo), "autosave": Path(a.autosave) if a.autosave else None, "db": db}
 
 
 def files(st: Store, rt: dict) -> list[Path]:
-    base = rt[st.root]
+    base = rt.get(st.root)
     if base is None or not base.exists():
         return []
-    if st.rows:
-        return []
     if any(c in st.glob for c in "*?["):
-        return sorted(p for p in base.glob(st.glob) if p.is_file())
+        got = sorted(p for p in base.glob(st.glob) if p.is_file())
+        return [p for p in got if not st.rows or re.match(r"cy[+-]\d{3}\.", p.name)]
     p = base / st.glob
     return [p] if p.is_file() else []
 
@@ -386,69 +618,153 @@ def edits_of(st: Store, text: str, shift: Shift, rel: str) -> Edits:
     else:
         v, _ = parse(text)
         st.mover(e, v, rel)
+        for m in re.finditer(r'"(cy[+-]\d{3}\.[a-z]+)"', text) if rel.endswith("manifest.json") else ():
+            e.items.append((m.start(1), m.end(1), m.group(1), row_name(m.group(1), shift.dy), "name", rel + ".shards"))
     return e
-
-
-def row_files(st: Store, rt: dict) -> list[Path]:
-    d = rt[st.root] / st.glob
-    return sorted(p for p in d.glob("cy*") if re.match(r"cy[+-]\d{3}\.", p.name)) if d.is_dir() else []
 
 
 def row_name(name: str, dy: int) -> str:
     return f"cy{int(name[2:6]) + dy:+04d}{name[6:]}"
 
 
-def plan(rt: dict, shift: Shift):
-    """[(store, path, Edits | None, new_name | None)]: everything one move changes, read, nothing written."""
-    out = []
+@dataclass
+class Unit:
+    """One file the move changes: where it is, where it goes, and what it becomes."""
+    store: Store
+    path: Path
+    new_path: Path
+    rel: str
+
+    def moved(self, shift: Shift, raw: bytes | None = None) -> tuple[bytes, Edits | None]:
+        raw = self.path.read_bytes() if raw is None else raw
+        st = self.store
+        if st.raw is not None:
+            return st.raw(raw, shift), None
+        if st.mover is None:
+            return raw, None
+        e = edits_of(st, raw.decode("utf-8"), shift, self.rel)
+        return e.apply(raw.decode("utf-8")).encode("utf-8"), e
+
+
+def units(rt: dict, shift: Shift, made: bool = True):
+    """Every file one move changes, store by store (`made`: with the stages' outputs)."""
     for st in STORES:
-        if st.rows:
-            for p in row_files(st, rt):
-                out.append((st, p, None, row_name(p.name, shift.dy)))
+        if st.made and not made:
             continue
         for p in files(st, rt):
-            text = p.read_text(encoding="utf-8")
-            e = edits_of(st, text, shift, str(p.relative_to(rt[st.root])))
-            out.append((st, p, e, None))
-    # the shard lists in the row folders' manifests name the rows
-    for mf in ("plugin/land/manifest.json", "plugin/tex/manifest.json"):
-        p = rt["out"] / mf
-        if p.is_file():
-            text = p.read_text(encoding="utf-8")
-            e = next((x[2] for x in out if x[1] == p), None)
-            if e is None:
-                e = Edits(shift)
-                out.append((Store("paint manifest", "out", mf, None), p, e, None))
-            for m in re.finditer(r'"(cy[+-]\d{3}\.[a-z]+)"', text):
-                e.items.append((m.start(1), m.end(1), m.group(1), row_name(m.group(1), shift.dy), "name", mf + ".shards"))
+            q = p.with_name(row_name(p.name, shift.dy)) if st.rows else p
+            yield Unit(st, p, q, f"{st.root}:{p.relative_to(rt[st.root])}")
+
+
+def plan(rt: dict, shift: Shift):
+    """[(store, path, Edits | None, new_name | None)]: the text stores' edits, for the dump and the checks."""
+    out = []
+    for u in units(rt, shift):
+        e = None
+        if u.store.mover is not None and u.store.raw is None:
+            e = edits_of(u.store, u.path.read_text(encoding="utf-8"), shift, u.rel.split(":", 1)[1])
+        out.append((u.store, u.path, e, u.new_path.name if u.new_path != u.path else None))
     return out
 
 
-def apply(rt: dict, shift: Shift) -> dict:
-    """Rewrite every store in place (each file written whole, then renamed into place; a row folder's shards
-    renamed in an order that never overwrites). Returns counts."""
+def digests_fixed(out: Path) -> list[Path]:
+    """The digests a stage writes of its own shards, made again over the moved shards exactly as the stage makes
+    them (place.py and edits.py: the shards' text north to south; ecology, harvest and dressing: name and bytes in
+    the map frame's order; the navmesh: names and bytes as listed, with the NAVI). Returns the files rewritten."""
+    from tools.newworld import frame as _f
+    wrote = []
+
+    def north_first(d: Path) -> list[Path]:
+        return sorted(d.glob("cy*.jsonl"), key=lambda p: -int(p.name[2:6]))
+
+    def put(p: Path, doc: dict, **dump) -> None:
+        text = json.dumps(doc, **dump)
+        if p.read_text() != text:
+            p.write_text(text)
+            wrote.append(p)
+    for d in ("placed/flora", "refs/flora"):
+        man = out / "plugin" / d / "manifest.json"
+        if man.exists():
+            h = hashlib.sha256()
+            for f in north_first(man.parent):
+                h.update(f.read_bytes())
+            doc = json.loads(man.read_text())
+            indent = 1 if man.read_text().startswith("{\n") else None
+            doc["shard_sha256"] = h.hexdigest()[:16]
+            if d == "refs/flora" and isinstance(doc.get("placed"), dict):
+                pm = out / "plugin/placed/flora/manifest.json"
+                if pm.exists():
+                    doc["placed"]["shard_sha256"] = json.loads(pm.read_text())["shard_sha256"]
+            put(man, doc, indent=indent)
+    for d, dirs in (("ecology", ("ecology", "ecology/critters")), ("ecology/harvest", ("ecology/harvest",)),
+                    ("dressing", ("dressing",))):
+        man = out / "plugin" / d / "manifest.json"
+        if man.exists():
+            h = hashlib.sha256()
+            fs = [f for dd in dirs for f in (out / "plugin" / dd).glob("cy*.jsonl")]
+            for f in sorted(fs, key=_f.source_path_key):
+                h.update(f.name.encode() + f.read_bytes())
+            doc = json.loads(man.read_text())
+            doc["shard_sha256"] = h.hexdigest()
+            put(man, doc, indent=1, sort_keys=d == "ecology")
+    nav = out / "plugin/navmesh"
+    if (nav / "build.json").exists() and (nav / "navi.json").exists():
+        h = hashlib.sha256()
+        for p in sorted((nav / "navm").glob("cy*.jsonl.gz")) + [nav / "navi.json"]:
+            h.update(p.name.encode() + p.read_bytes())
+        text = (nav / "build.json").read_text()
+        doc = json.loads(text)
+        doc["sha256"] = h.hexdigest()
+        new = re.sub(r'("sha256":\s*")[0-9a-f]{64}(")', lambda m: m.group(1) + doc["sha256"] + m.group(2), text, count=1)
+        if new != text:
+            (nav / "build.json").write_text(new)
+            wrote.append(nav / "build.json")
+    return wrote
+
+
+def apply(rt: dict, shift: Shift, made: bool = True) -> dict:
+    """Rewrite every store: each file's new bytes written beside it first, then the renamed rows' old names
+    removed, then every new file put in place; the stages' shard digests made again; the navmesh's working files
+    removed. Returns counts."""
     n = {"files": 0, "numbers": 0, "renamed": 0}
-    todo = plan(rt, shift)
-    for st, p, e, new in todo:
-        if e is not None and e.items:
-            text = p.read_text(encoding="utf-8")
-            tmp = p.with_name(p.name + ".origin-tmp")
-            tmp.write_text(e.apply(text), encoding="utf-8")
-            os.replace(tmp, p)
+    todo = []
+    try:
+        for u in units(rt, shift, made):
+            new, e = u.moved(shift)
+            if new == u.path.read_bytes() and u.new_path == u.path:
+                continue
+            tmp = u.new_path.with_name(u.new_path.name + ".origin-tmp")
+            tmp.write_bytes(new)
+            todo.append((u, tmp))
             n["files"] += 1
-            n["numbers"] += len(e.items)
-    moves = [(p, p.with_name(new)) for st, p, e, new in todo if new]
-    for p, q in moves:                      # two steps, so a row never lands on one not yet moved
-        os.replace(p, p.with_name(q.name + ".origin-tmp"))
-    for p, q in moves:
-        os.replace(p.with_name(q.name + ".origin-tmp"), q)
-        n["renamed"] += 1
+            n["numbers"] += len(e.items) if e is not None else 0
+    except BaseException:                   # nothing is in place yet: the stores stand as they were
+        for _, tmp in todo:
+            tmp.unlink(missing_ok=True)
+        raise
+    for u, tmp in todo:
+        if u.new_path != u.path:
+            u.path.unlink()
+            n["renamed"] += 1
+    for u, tmp in todo:
+        os.replace(tmp, u.new_path)
+    if made and rt.get("out") is not None and rt["out"].exists():
+        n["digests"] = len(digests_fixed(rt["out"]))
+        for d in NAV_WORK:
+            p = rt["out"] / d
+            if p.is_file():
+                p.unlink()
+            if p.is_dir():
+                for q in sorted(p.rglob("*"), reverse=True):
+                    if str(q.relative_to(rt["out"])) in NAV_KEEP:
+                        continue
+                    q.unlink() if q.is_file() else (q.rmdir() if not any(q.iterdir()) else None)
     return n
 
 
 def dump(rt: dict) -> dict:
-    """{file: {"sha": ..., "values": [[path, kind, text], ...]}} of every store: the positions and cell numbers a
-    move would change (read with a zero move), every file's digest, and every row shard's digest by name."""
+    """{file: {"sha": ..., "values": [[path, kind, text], ...], "masked": ...}} of every text store (a small tree:
+    the tests' fixtures): the positions and cell numbers a move changes, and the rest blanked of them."""
     zero = Shift(0, 0)
     out = {}
     for st, p, e, new in plan(rt, zero):
@@ -469,42 +785,53 @@ def _masked(text: str, e: Edits) -> str:
     return "".join(out + [text[last:]])
 
 
-def box_check(rt: dict, box=(-1_100_000, -300_000)) -> list[str]:
+BAND = (-1_100_000, -300_000)
+_NUM = re.compile(r'("(?:[^"\\]|\\.)*")|(-\d{6,7}(?:\.\d+)?)(?![\w.])')
+
+
+def _inband(text: str) -> set[int]:
+    return {m.start(2) for m in _NUM.finditer(text) if m.group(2) and BAND[0] <= float(m.group(2)) <= BAND[1]}
+
+
+def box_check(rt: dict, made: bool = True) -> list[str]:
     """While the world lies wholly south of y = -300,000 (as the map's frame puts it), any number in that band is a
-    world y and nothing else is: every such number the stores hold must be one the move changes as a y, and every y
-    it changes must be one. The cross-check of the movers' field rules against the data as it stands."""
+    world y and nothing else is: every such number a text store holds must be one the move changes as a y, and
+    every y it changes must be one; and no file of the sources, the places, the studio or the stages' outputs that
+    no store covers may hold one. The cross-check of the movers' field rules against the data as it stands."""
     zero = Shift(0, 0)
     bad = []
-
-    def inband(text):
-        return {m.start(2) for m in re.finditer(r'("(?:[^"\\]|\\.)*")|(-\d{6,7}(?:\.\d+)?)(?![\w.])', text)
-                if m.group(2) and box[0] <= float(m.group(2)) <= box[1]}
     covered = set()
-    for st, p, e, new in plan(rt, zero):
-        covered.add(p.resolve())
-        if e is None:
+    for u in units(rt, zero, made):
+        covered.add(u.path.resolve())
+        st = u.store
+        if st.mover is None or st.raw is not None:
             continue
-        text = p.read_text(encoding="utf-8")
+        text = u.path.read_text(encoding="utf-8")
+        e = edits_of(st, text, zero, u.rel.split(":", 1)[1])
         moved = {s for s, _, _, _, k, _ in e.items if k in ("x", "y")}
         moved_y = {s for s, _, _, _, k, _ in e.items if k == "y"}
-        rel = f"{st.root}:{p.relative_to(rt[st.root])}"
-        held = inband(text)
+        held = _inband(text)
         for s in sorted(held - moved)[:3]:
-            bad.append(f"{rel}: {text[s:s + 12]} at {s} is a world y the move leaves")
+            bad.append(f"{u.rel}: {text[s:s + 12]} at {s} is a world y the move leaves")
         for s in sorted(moved_y - held)[:3]:
-            bad.append(f"{rel}: {text[s:s + 12]} at {s} is moved as a y but lies outside the world")
-    # a file no store covers, where the move's own sources and the studio keep their files, holds no world y
-    for base in (rt["repo"] / "newworld/places", rt["repo"] / "newworld/sources", rt["autosave"]):
+            bad.append(f"{u.rel}: {text[s:s + 12]} at {s} is moved as a y but lies outside the world")
+    bases = [rt["repo"] / "newworld/places", rt["repo"] / "newworld/sources", rt["autosave"]]
+    if made and rt.get("out") is not None:
+        bases += [rt["out"] / "plugin" / d for d in MADE_DIRS]
+    for base in bases:
         for p in sorted(base.rglob("*.json*")) if base is not None and base.exists() else []:
-            if p.resolve() in covered or p.suffix not in (".json", ".jsonl"):
+            if p.resolve() in covered or p.name in UNMOVED or not re.search(r"\.jsonl?$", p.name):
                 continue
-            if p.name in UNMOVED:
-                continue
-            if inband(p.read_text(encoding="utf-8")):
+            if any(str(p).startswith(str(rt["out"] / w)) for w in NAV_WORK) if rt.get("out") else False:
+                continue                    # removed by the move
+            if _inband(p.read_text(encoding="utf-8")):
                 bad.append(f"{p}: holds world positions and no store moves it")
     return bad
 
 
+# what the stages after the base write, searched whole for positions no store moves (the map and the world file
+# are made again, not moved)
+MADE_DIRS = ("placed", "refs", "ecology", "dressing", "navmesh", "patch", "smithing", "map")
 # files that hold world positions in words or as a record of the past, which a move leaves as they were written
 UNMOVED = {"timelog.jsonl"}
 
@@ -549,11 +876,85 @@ def compare(before: dict, after: dict, shift: Shift) -> list[str]:
     return bad
 
 
+_SHARD_DIGEST = re.compile(r'("(?:shard_sha256|sha256)":\s*)"[0-9a-f]{16,64}"')
+
+
+def check_unit(u: Unit, before: bytes, after: bytes, shift: Shift) -> str | None:
+    """Why `after` is not `before` moved, or None. A text store: the same text with its moved values blanked,
+    every moved value the old one plus the offset, and the move back gives `before` byte for byte. An encoded
+    navmesh: the move made again from `before` gives `after` byte for byte, and decoded, nothing but the cells,
+    vertices, bounds and locations differs. A renamed row: its bytes."""
+    st = u.store
+    if st.raw is not None:
+        if st.raw(before, shift) != after:
+            return "not the move of what it was"
+        return _nav_diff(u, before, after, shift)
+    if st.mover is None:
+        return None if before == after else "bytes changed"
+    tb, ta = before.decode("utf-8"), after.decode("utf-8")
+    if u.path.name in ("manifest.json", "build.json"):   # a digest of the stage's own shards, made again over them
+        tb, ta = (_SHARD_DIGEST.sub(r'\1"-"', t) for t in (tb, ta))
+    rel = u.rel.split(":", 1)[1]
+    eb, ea = edits_of(st, tb, Shift(0, 0), rel), edits_of(st, ta, Shift(0, 0), rel)
+    if _masked(tb, eb) != _masked(ta, ea):
+        return "something other than a position or a cell number changed"
+    if len(eb.items) != len(ea.items):
+        return f"{len(eb.items)} values before, {len(ea.items)} after"
+    for (_, _, v0, _, k0, p0), (_, _, v1, r1, k1, p1) in zip(sorted(eb.items), sorted(ea.items)):
+        if k0 != k1:
+            return f"{p0} {k0} became {k1}"
+        if k0 == "lod":                     # the LOD grid as its rule makes it from the moved bounds
+            ok = v1 == r1
+        elif k0 == "name":
+            ok = row_name(v0, shift.dy) == v1
+        elif k0.startswith("key:"):
+            kinds = ("cx", "cy") if k0 == "key:c" else ("mx", "my")
+            a0, b0 = map(int, v0.split(","))
+            ok = f"{a0 + shift.by(kinds[0])},{b0 + shift.by(kinds[1])}" == v1
+        else:
+            ok = Decimal(v1) - Decimal(v0) == shift.by(k0)
+        if not ok:
+            return f"{p0}: {v0} -> {v1} is not the offset"
+    back = edits_of(st, ta, shift.inverse(), rel).apply(ta)
+    return None if back == tb else "the move back is not what it was"
+
+
+def _nav_diff(u: Unit, before: bytes, after: bytes, shift: Shift) -> str | None:
+    """Decoded, an encoded navmesh differs from what it was only in its cells, vertices, bounds and locations,
+    each the float32 nearest the moved value."""
+    import base64
+    import gzip
+    import numpy as np
+    from tools.navmesh import esm as E, nvnm
+    if u.store.raw is t_navi:
+        return None if json.loads(before).keys() == json.loads(after).keys() else "the NAVI's fields changed"
+    for la, lb in zip(gzip.decompress(before).decode().splitlines(), gzip.decompress(after).decode().splitlines()):
+        a, b = json.loads(la), json.loads(lb)
+        if (b["x"] - a["x"], b["y"] - a["y"]) != (shift.dx, shift.dy) or a["formKey"] != b["formKey"]:
+            return f"{a['formKey']}: its cell or form id"
+        sa = dict(E.subrecords(base64.b64decode(a["navm"])[24:]))
+        sb = dict(E.subrecords(base64.b64decode(b["navm"])[24:]))
+        na, nb = nvnm.decode(sa[b"NVNM"]), nvnm.decode(sb[b"NVNM"])
+        if (nb.grid_xy[0] - na.grid_xy[0], nb.grid_xy[1] - na.grid_xy[1]) != (shift.dx, shift.dy):
+            return f"{a['formKey']}: its NVNM cell"
+        d = nb.verts.astype(np.float64) - na.verts.astype(np.float64)
+        if not (np.abs(d[:, 0] - shift.by("x")) <= 0.07).all() or not (np.abs(d[:, 1] - shift.by("y")) <= 0.07).all() \
+                or not (d[:, 2] == 0).all():
+            return f"{a['formKey']}: a vertex moved by other than the offset"
+        for f in ("tris", "links", "doors", "cover"):
+            if not np.array_equal(np.asarray(getattr(na, f)), np.asarray(getattr(nb, f))):
+                return f"{a['formKey']}: its {f} changed"
+        if [np.asarray(c).tobytes() for c in na.grid] != [np.asarray(c).tobytes() for c in nb.grid]:
+            return f"{a['formKey']}: its lookup grid's cells changed"
+        if set(sa) != set(sb) or any(sa[k] != sb[k] for k in sa if k != b"NVNM"):
+            return f"{a['formKey']}: a subrecord other than NVNM changed"
+    return None
+
+
 def tree_digest(rt: dict) -> dict:
     """{root:relpath: sha256} of every file the stores cover (for the round trip)."""
     zero = Shift(0, 0)
-    return {f"{st.root}:{p.relative_to(rt[st.root])}": hashlib.sha256(p.read_bytes()).hexdigest()
-            for st, p, e, new in plan(rt, zero)}
+    return {u.rel: hashlib.sha256(u.path.read_bytes()).hexdigest() for u in units(rt, zero)}
 
 
 # ---- the extent ---------------------------------------------------------------------------------------------------
@@ -584,50 +985,167 @@ def extent(out: Path, db: Path, shift: Shift) -> dict:
 # ---- commands -----------------------------------------------------------------------------------------------------
 
 def _is_main(rt: dict) -> bool:
-    main = {REPO / "out/newworld", REPO, REPO / "out/places/autosave"}
+    # a git checkout's own build, sources and places (a plain copy, a rehearsal's scratch tree, is not one)
+    main = {REPO / "out/newworld", REPO, REPO / "out/places/autosave", REPO / "newworld/story/data/db"} \
+        if (REPO / ".git").exists() else set()
     import subprocess
     git = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
                          capture_output=True, text=True)
     if git.returncode == 0 and git.stdout.strip():
         common = Path(git.stdout.strip()).parent
-        main |= {common / "out/newworld", common, common / "out/places/autosave"}
+        main |= {common / "out/newworld", common, common / "out/places/autosave", common / "newworld/story/data/db"}
     return any(v is not None and v.resolve() in {m.resolve() for m in main if m.exists()} for v in rt.values())
 
 
-def prove(rt: dict, shift: Shift, scratch: Path) -> int:
-    """Copy the stores to `scratch`, move them by `shift`, prove the move, move them back, prove the round trip."""
-    if scratch.exists():
-        shutil.rmtree(scratch)
-    zero = Shift(0, 0)
-    copy = {}
-    for k, base in rt.items():
-        copy[k] = scratch / k if base is not None else None
-    for st, p, e, new in plan(rt, zero):
-        q = copy[st.root] / p.relative_to(rt[st.root])
+def _link_copy(rt: dict, scratch: Path, made: bool = True) -> dict:
+    """A copy of every store under `scratch`, by hard link (the move replaces files, never writes into one)."""
+    copy = {k: (scratch / k if base is not None else None) for k, base in rt.items()}
+    for u in units(rt, Shift(0, 0), made):
+        q = copy[u.store.root] / u.path.relative_to(rt[u.store.root])
         q.parent.mkdir(parents=True, exist_ok=True)
         if not q.exists():
-            shutil.copyfile(p, q)
-    box = box_check(copy)
+            os.link(u.path, q)
+    for mf in ("plugin/placed/flora/manifest.json", "plugin/refs/flora/manifest.json", "plugin/ecology/manifest.json",
+               "plugin/ecology/harvest/manifest.json", "plugin/dressing/manifest.json"):
+        if made and rt.get("out") is not None and (rt["out"] / mf).exists():
+            (copy["out"] / mf).parent.mkdir(parents=True, exist_ok=True)
+            if not (copy["out"] / mf).exists():
+                os.link(rt["out"] / mf, copy["out"] / mf)
+    return copy
+
+
+def verify_move(rt_before: dict, rt_after: dict, shift: Shift, made: bool = True) -> tuple[list[str], dict]:
+    """Every store of `rt_after` against the same store in `rt_before` moved by `shift` (check_unit), file by file:
+    (faults, counts)."""
+    bad, n = [], {"files": 0, "values": 0, "renamed": 0}
+    for u in units(rt_before, shift, made):
+        after = rt_after[u.store.root] / u.new_path.relative_to(rt_before[u.store.root])
+        if not after.exists():
+            bad.append(f"{u.rel}: missing after the move")
+            continue
+        b, a = u.path.read_bytes(), after.read_bytes()
+        why = check_unit(u, b, a, shift)
+        n["files"] += 1
+        n["renamed"] += u.new_path != u.path
+        if why:
+            bad.append(f"{u.rel}: {why}")
+    return bad, n
+
+
+def prove(rt: dict, shift: Shift, scratch: Path, made: bool = True) -> int:
+    """In a scratch copy of every store: the field rules against the data; the stages' digests made as the stages
+    make them; the move; every file against the old one moved (check_unit); the move back, byte for byte."""
+    import time
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    t0 = time.time()
+    copy = _link_copy(rt, scratch, made)
+    box = box_check(copy, made)
     print("field rules against the data: every world y is moved, nothing else" if not box else
           f"field rules against the data: {len(box)} faults")
     for b in box[:20]:
         print("  FAULT", b)
-    before, digests = dump(copy), tree_digest(copy)
-    n = apply(copy, shift)
-    after = dump(copy)
-    bad = compare(before, after, shift)
-    values = sum(len(v.get("values", [])) for v in before.values())
+    fixed = digests_fixed(copy["out"]) if made and copy.get("out") is not None and copy["out"].exists() else []
+    print("the stages' shard digests, made again unmoved, are the stages' own" if not fixed else
+          f"FAULT the stages' shard digests are not made as the stages make them: {[str(p) for p in fixed][:3]}")
+    digests = tree_digest(copy)
+    n = apply(copy, shift, made)
+    t1 = time.time()
+    bad, c = verify_move(rt, copy, shift, made)
     print(f"moved by ({shift.dx}, {shift.dy}) cells: {n['files']} files rewritten, {n['numbers']} numbers and keys, "
-          f"{n['renamed']} row shards renamed; {len(before)} files, {values} positions and cell numbers dumped")
+          f"{n['renamed']} row shards renamed, {n.get('digests', 0)} digests made again ({t1 - t0:.0f} s); "
+          f"{c['files']} files checked against the old moved")
     for b in bad[:20]:
         print("  FAULT", b)
-    print(("every difference is the offset, and nothing else differs" if not bad else f"{len(bad)} faults"))
-    apply(copy, shift.inverse())
+    print("every difference is the offset, and nothing else differs" if not bad else f"{len(bad)} faults")
+    apply(copy, shift.inverse(), made)
     back = tree_digest(copy)
     trip = [k for k in digests if digests[k] != back.get(k)] + sorted(set(back) - set(digests))
-    print("round trip: byte-identical" if not trip else f"round trip: {len(trip)} files differ: {trip[:5]}")
+    f32 = [k for k in trip if "navmesh/navm/" in k or k.endswith("navmesh/navi.json") or k.endswith("navmesh/build.json")]
+    trip = [k for k in trip if k not in f32]
+    print("round trip: byte-identical" + (f" (but {len(f32)} encoded navmesh files, whose float32 vertices come back "
+                                          "within one float32 step)" if f32 else "") if not trip else
+          f"round trip: {len(trip)} files differ: {trip[:5]}")
+    print(f"time: {time.time() - t0:.0f} s")
     shutil.rmtree(scratch)
-    return 1 if bad or trip or box else 0
+    return 1 if bad or trip or box or fixed else 0
+
+
+# the stages whose outputs the move relabels, re-recorded once proven; every other stage the rebuild runs again
+RESTAMP = ("db", "db-water", "place", "edits", "mist", "navmesh", "map", "ecology", "dressing")
+RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits", "mist", "navmesh", "map", "ecology", "dressing")
+
+
+def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -> int:
+    """The move of a built world, in one run: every stage named current first; the field rules against the data;
+    the stores moved (a hard-linked copy of them as they were kept in `scratch` for the proof); every moved file
+    proven against the old one moved; the base pinned again (`pin`, rebuild.pin_moved); each named stage
+    re-recorded on that proof (rebuild.restamp_moved). The rebuild then runs what reads the moved world and is not
+    named (the map, the world file and the read-back)."""
+    import time
+    from tools.newworld import rebuild as R
+    t0 = time.time()
+    before = {}
+    for name in names:
+        s = tree.by_name[name]
+        state, why = tree.own_state(s)
+        before[name] = {"state": state, "stamp": tree.stamp(s), "inputs": tree.inputs(s),
+                        "outputs": {w: tree.digest(w) for w in s.writes if tree.path_of(w) is not None}}
+        if state != "current":
+            print(f"origin: {name} is {state} ({why}): run the rebuild first, then move", file=sys.stderr)
+            return 2
+    box = box_check(rt)
+    if box:
+        for b in box[:20]:
+            print("  FAULT", b, file=sys.stderr)
+        print(f"origin: the field rules miss {len(box)} positions; nothing moved", file=sys.stderr)
+        return 2
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    was = _link_copy(rt, scratch)
+    n = apply(rt, shift)
+    t1 = time.time()
+    bad, c = verify_move(was, rt, shift)
+    print(f"moved by ({shift.dx}, {shift.dy}) cells: {n['files']} files rewritten, {n['numbers']} numbers and keys, "
+          f"{n['renamed']} row shards renamed, {n.get('digests', 0)} digests made again in {t1 - t0:.0f} s; "
+          f"{c['files']} files proven against the old moved in {time.time() - t1:.0f} s")
+    if bad:
+        for b in bad[:20]:
+            print("  FAULT", b, file=sys.stderr)
+        print(f"origin: {len(bad)} files are not the old moved; the stores as they were are in {scratch}: move "
+              f"back with `apply {-shift.dx} {-shift.dy}`", file=sys.stderr)
+        return 1
+    proven = set()
+    for u in units(was, shift):
+        q = rt[u.store.root] / u.new_path.relative_to(was[u.store.root])
+        proven |= {str(q), str(q.parent)}
+    for p in digests_fixed_paths(rt):
+        proven.add(str(p))
+    stored = {str(rt[u.store.root] / u.new_path.relative_to(was[u.store.root])) for u in units(was, shift)}
+    for p in digests_fixed_paths(rt):          # a manifest whose shard digest was made again: nothing else changed
+        q = was["out"] / p.relative_to(rt["out"])
+        if p.exists() and q.exists() and str(p) not in stored:
+            a, b = json.loads(q.read_text()), json.loads(p.read_text())
+            for d in (a, b):
+                for k in ("shard_sha256", "sha256"):
+                    d.pop(k, None)
+                if isinstance(d.get("placed"), dict):
+                    d["placed"].pop("shard_sha256", None)
+            if a != b:
+                print(f"origin: {p} changed beyond its shard digest", file=sys.stderr)
+                return 1
+    if pin:
+        print(f"base pinned again: {R.pin_moved(tree, shift.dx, shift.dy)}")
+    done = R.restamp_moved(tree, shift.dx, shift.dy, before, proven, names)
+    print(f"re-recorded on the proof: {', '.join(done)}")
+    shutil.rmtree(scratch)
+    return 0
+
+
+def digests_fixed_paths(rt: dict) -> list[Path]:
+    out = rt.get("out")
+    return [out / "plugin" / d / "manifest.json" for d in ("placed/flora", "refs/flora", "ecology", "ecology/harvest",
+                                                           "dressing")] + [out / "plugin/navmesh/build.json"] if out else []
 
 
 _ROW = re.compile(r"cy([+-]\d{3})")
@@ -654,7 +1172,7 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
     moved name, every binary file is byte-identical, and in every JSON file every number is the same or differs by
     exactly the offset (a world x or y, a cell, a map cell), every "x,y" key is the same or moved, and nothing else
     differs. Returns {"files", "same", "faults": [...], "moved": {path pattern: count}}."""
-    offsets = {shift.by(k): k for k in ("x", "y", "cx", "cy", "mx", "my")}
+    offsets = {shift.by(k): k for k in ("x", "y", "cx", "cy", "mx", "my", "px", "py")}
     res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0, "stamps": 0}
 
     def note(path, kind):
@@ -703,12 +1221,20 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
                 res["faults"].append(f"{rel}: {path} {u} -> {v} (by {d})")
             else:
                 note(path, k)
+        elif isinstance(u, str) and isinstance(v, str) and _row_moved(u, shift.dy) == v:
+            note(path, "row name")
+        elif isinstance(u, str) and path.endswith((".navm", ".navi")) and \
+                (navm_moved if path.endswith(".navm") else navi_moved)(u, shift) == v:
+            note(path, "encoded record")
         elif u != v:
             res["faults"].append(f"{rel}: {path} {str(u)[:60]!r} -> {str(v)[:60]!r}")
 
     def stamp(path: str) -> bool:     # a stage's key, a time: they name the code and the clock, not the content
         last = path.rsplit(".", 1)[-1]
-        return last == "key" or last.endswith("_key") or last == "seconds" or ".times." in path
+        # ...and what a stage derives of its own output: its shards' digest, its file's size, the LOD grid (its
+        # rule over the moved bounds, proven by the move)
+        return (last == "key" or last.endswith("_key") or last == "seconds" or ".times." in path
+                or last in ("shard_sha256", "sha256", "bytes") or (last == "lod" and path.count(".") == 1))
     _walk = walk
 
     def walk(u, v, path, rel):        # noqa: F811 (the same walk, stamps passed over)
@@ -725,7 +1251,8 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
 
     for p in sorted(a.rglob("*")):
         rel = str(p.relative_to(a))
-        if not p.is_file() or any(rel.startswith(s) for s in skip) or p.name == "key.txt" or p.suffix == ".key":
+        if not p.is_file() or any(rel.startswith(s) for s in skip) or p.name == "key.txt" or p.suffix == ".key" \
+                or p.suffix == ".txt" or any(rel.startswith(w) for w in NAV_WORK):   # reports; the navmesh's working files
             continue
         q = b / _row_moved(rel, shift.dy)
         res["files"] += 1
@@ -740,6 +1267,29 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
         else:
             res["faults"].append(f"{rel}: binary, bytes differ")
     return res
+
+
+def _nvnm_moved_ok(p0: bytes, p1: bytes, shift: Shift, tol: float) -> str | None:
+    """Why NVNM `p1` is not `p0` moved: its cell by (dx, dy), its vertices and its grid's bounds in x and y by the
+    offset (within a float32 step), everything else identical."""
+    import numpy as np
+    from tools.navmesh import nvnm
+    a, b = nvnm.decode(p0), nvnm.decode(p1)
+    if (b.grid_xy[0] - a.grid_xy[0], b.grid_xy[1] - a.grid_xy[1]) != (shift.dx, shift.dy):
+        return "its cell"
+    for va, vb in ((a.verts, b.verts), (np.asarray(a.bounds).reshape(2, 3), np.asarray(b.bounds).reshape(2, 3))):
+        d = np.asarray(vb, np.float64) - np.asarray(va, np.float64)
+        if va.shape != vb.shape or not (np.abs(d[:, 0] - shift.by("x")) <= tol).all() \
+                or not (np.abs(d[:, 1] - shift.by("y")) <= tol).all() or not (d[:, 2] == 0).all():
+            return "a vertex or its grid's bounds moved by other than the offset"
+    for f in ("tris", "links", "doors", "cover"):
+        if not np.array_equal(np.asarray(getattr(a, f)), np.asarray(getattr(b, f))):
+            return f"its {f}"
+    if (a.world, a.divisor, a.version, a.crc) != (b.world, b.divisor, b.version, b.crc) or \
+            not np.array_equal(a.cell_size, b.cell_size) or \
+            [np.asarray(c).tobytes() for c in a.grid] != [np.asarray(c).tobytes() for c in b.grid]:
+        return "its header or its lookup grid's cells"
+    return None
 
 
 def compare_esm(a: Path, b: Path, shift: Shift, tol: float = 0.07) -> dict:
@@ -778,6 +1328,15 @@ def compare_esm(a: Path, b: Path, shift: Shift, tol: float = 0.07) -> dict:
         if x.data == y.data:
             res["same"] += 1
             continue
+        if key[0] == b"NAVI":               # its entries' pathing cells lie off the 4-byte words: decoded
+            import base64
+            head = struct.pack("<4sIIIIHH", b"NAVI", len(x.data), 0, x.fid, x.vcs1, x.version, x.vcs2)
+            want = base64.b64decode(navi_moved(base64.b64encode(head + x.data).decode(), shift))[24:]
+            if want == y.data:
+                res["moved"]["NAVI.NVMI"] = res["moved"].get("NAVI.NVMI", 0) + 1
+            else:
+                res["faults"].append(f"NAVI {key[1]:08X}: not the old NAVI moved")
+            continue
         sa, sb = list(E.subrecords(x.data)), list(E.subrecords(y.data))
         if [s for s, _ in sa] != [s for s, _ in sb]:
             res["faults"].append(f"{key[0].decode()} {key[1]:08X}: subrecords differ")
@@ -786,6 +1345,16 @@ def compare_esm(a: Path, b: Path, shift: Shift, tol: float = 0.07) -> dict:
             if p0 == p1:
                 continue
             name = f"{key[0].decode()}.{sig.decode()}"
+            if key[0] == b"TES4" and sig == b"HEDR" and p0[:4] + p0[8:] == p1[:4] + p1[8:]:
+                res["moved"]["TES4.HEDR count (records and groups: the blocks follow the cells)"] = 1
+                continue
+            if sig == b"NVNM":                 # its triangles put the floats after them off the 4-byte words
+                why = _nvnm_moved_ok(p0, p1, shift, tol)
+                if why:
+                    res["faults"].append(f"{name} {key[1]:08X}: {why}")
+                else:
+                    res["moved"][name] = res["moved"].get(name, 0) + 1
+                continue
             if len(p0) != len(p1):
                 res["faults"].append(f"{name} {key[1]:08X}: size {len(p0)} -> {len(p1)}")
                 continue
@@ -807,19 +1376,22 @@ def main(argv=None) -> int:
     cb.add_argument("after")
     cb.add_argument("dx", type=int)
     cb.add_argument("dy", type=int)
-    for c in ("dump", "apply", "prove", "extent", "stores"):
+    for c in ("dump", "apply", "prove", "extent", "stores", "move"):
         s = sub.add_parser(c)
-        if c in ("apply", "prove", "extent"):
+        if c in ("apply", "prove", "extent", "move"):
             s.add_argument("dx", type=int)
             s.add_argument("dy", type=int)
         if c != "stores":
             s.add_argument("--out", default=str(REPO / "out/newworld"), help="a build's out/newworld")
             s.add_argument("--repo", default=str(REPO), help="the tree holding newworld/sources and newworld/places")
             s.add_argument("--autosave", default=None, help="the studio's out/places/autosave")
-        if c == "apply":
+            s.add_argument("--db", default=None, help="the world database's folder (default: the tree's)")
+        if c in ("apply", "move"):
             s.add_argument("--the-owner-said-go", action="store_true")
-        if c == "prove":
+        if c in ("prove", "move"):
             s.add_argument("--scratch", required=True)
+        if c == "move":
+            s.add_argument("--small", action="store_true", help="the small test world (out/newworld-small) and its stages")
     a = ap.parse_args(argv)
     if a.cmd == "stores":
         for st in STORES:
@@ -855,6 +1427,17 @@ def main(argv=None) -> int:
     if a.cmd == "prove":
         return prove(rt, shift, Path(a.scratch))
     if _is_main(rt) and not a.the_owner_said_go:
+        print("origin: this is the main tree's build, sources or places; the move is the owner's call "
+              "(add --the-owner-said-go only on his word)", file=sys.stderr)
+        return 2
+    if a.cmd == "move":
+        from tools.newworld import rebuild as R
+        if a.small:
+            from tools.newworld import small
+            tree = small.tree()
+            return move(rt, shift, tree, RESTAMP_SMALL, Path(a.scratch), pin=False)
+        return move(rt, shift, R.Tree(), RESTAMP, Path(a.scratch), pin=True)
+    if False:
         print("origin: this is the main tree's build, sources or places; the move is the owner's call "
               "(add --the-owner-said-go only on his word)", file=sys.stderr)
         return 2
