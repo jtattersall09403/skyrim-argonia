@@ -711,3 +711,42 @@ def test_a_ships_hull_is_walked_on_its_deck_but_not_its_sails():
     from tools.places.draft import paths
     assert paths.walked({"model": "architecture/ships/imperialship01base.nif"})
     assert not paths.walked({"model": "architecture/ships/imperialship01sail.nif"})
+
+
+def test_rehome_never_moves_one_of_a_household_alone(tmp_path, monkeypatch):
+    p = tmp_path / "p"
+    (p / "spaces" / "exterior").mkdir(parents=True)
+    (p / "spaces" / "home").mkdir()
+    (p / "spaces" / "home" / "space.json").write_text(json.dumps({"space_id": "home", "parent": "exterior",
+                                                                    "copy_of": "s/home"}))
+    walk.io.write_jsonl(p / "spaces" / "exterior" / "refs.jsonl", [{"id": "camp", "pos": [550, 50, 0]}])
+    bed = {"space": "exterior", "ref": "camp", "radius": 128}
+    hh = {"id": "p.household.tent"}
+    walk.io.write_jsonl(p / "people.jsonl", [
+        {"id": "a", "role": "guard", "bed": bed, "home": "exterior", "household": hh},
+        {"id": "b", "role": "guard", "bed": bed, "home": "exterior", "household": hh}])
+    navs = {"main": _Nav("main", [(0, 0), (1, 0), (0, 1), (1, 1)]), "isl": _Nav("isl", [(5, 0)])}
+    from tools.places.draft import interiors
+    monkeypatch.setattr(interiors, "beds_in", lambda refs, *a: [{"ref": "B", "sleeps": 2}])
+    W = walk.Walkable({"navs": navs}, comp=C.components(navs, {}))
+    said = []
+    assert walk.rehome("p", W, {}, _Src([]), p, log=said.append) == 0
+    assert all(q["home"] == "exterior" for q in walk.io.read_jsonl(p / "people.jsonl"))
+    assert any("rehouse" in m for m in said)
+
+
+def test_the_streets_stage_refuses_to_change_who_lives_where(tmp_path, monkeypatch):
+    import pytest
+    p = tmp_path / "p"
+    p.mkdir()
+    walk.io.write_jsonl(p / "people.jsonl", [{"id": "a", "home": "h1", "bed": {"space": "h1", "ref": "B1"}}])
+    before = (p / "people.jsonl").read_text()
+
+    def scramble(place_id, places, out, log, first):
+        walk.io.write_jsonl(places / place_id / "people.jsonl",
+                            [{"id": "a", "home": "h2", "bed": {"space": "h2", "ref": "B2"}}])
+        return 1
+    monkeypatch.setattr(walk, "_join", scramble)
+    with pytest.raises(walk.HomesMoved):
+        walk.join("p", places=tmp_path)
+    assert (p / "people.jsonl").read_text() == before

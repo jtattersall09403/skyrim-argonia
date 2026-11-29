@@ -756,11 +756,13 @@ def _bundle(source_id: str):
     return _BUNDLES[source_id]
 
 
-def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print) -> int:
+def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print, write: bool = True) -> int:
     """A person whose bed outdoors (a camp bed) stands where the town's walkable network does not reach (a tent shut
     in by blocks) sleeps instead in a free bed of a home: the first room, by name, with a bed nobody has (never the
     inn's, whose beds are let); with none free, the last resident (residents only fill the beds left over) gives up
-    theirs. Returns the people moved."""
+    theirs. A person of a household of more than one is never moved alone: they are named, and the household is moved
+    whole by `python -m tools.places rehouse` (who lives where is the drafter's call). With `write` False nothing is
+    written: the people who would move are named. Returns the people moved (or who would be)."""
     from tools.places import check as C
     from tools.places.draft import interiors
     rows = {r["id"]: r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")}
@@ -768,6 +770,8 @@ def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print
     def reached(pos) -> bool:   # within the build's own reach of a stop (a bed cuts the mesh round itself)
         return W.on(pos, tol=C.STOP_PLAN_TOL)
     ppl = io.read_jsonl(pdir / "people.jsonl")
+    hh = Counter((p.get("household") or {}).get("id") for p in ppl if (p.get("household") or {}).get("id"))
+    kept = {p["id"] for p in ppl if hh[(p.get("household") or {}).get("id")] > 1}
     inns = {(p.get("work") or {}).get("space") for p in ppl
             if any((g.get("give_kind_id") or g.get("kind")) == "inn-room" for g in p.get("services") or [])}
     valid: set = set()
@@ -797,6 +801,9 @@ def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print
     for p in ppl:   # a sleeper with no bed takes a free one: a home's, else the camp's in the open
         if p.get("bed") or p.get("role") in people_mod.NO_BED or not (free or camp):
             continue
+        if p["id"] in kept:
+            log(f"join {place_id}: {p['id']} has no bed it can reach: their household is moved whole with `rehouse`")
+            continue
         was = p.pop("_was_bed", None)
         home = [f for f in free if was and f[0] == was["space"]]   # a bed given up is replaced in its own room first
         if home:
@@ -813,8 +820,12 @@ def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print
         r = rows.get(bed.get("ref")) if bed.get("space") == "exterior" else None
         if r is None or reached(r["pos"]):
             continue
+        if p["id"] in kept:
+            log(f"join {place_id}: {p['id']}'s camp bed {r['id']} is off the network: their household is moved whole "
+                f"with `rehouse`")
+            continue
         if not free:   # residents only fill the beds left over: the last of them gives up a bed
-            res = sorted((q for q in ppl if q.get("role") == "resident" and not q.get("_gone")
+            res = sorted((q for q in ppl if q.get("role") == "resident" and not q.get("_gone") and q["id"] not in kept
                           and (q.get("bed") or {}).get("space") not in (None, "exterior", *inns)), key=lambda q: q["id"])
             if not res:
                 continue
@@ -832,7 +843,7 @@ def rehome(place_id: str, W: "Walkable", bases: dict, src, pdir: Path, log=print
     for p in ppl:   # no free bed anywhere: the bed stays as it was, and the check names it
         if "_was_bed" in p:
             p["bed"] = p.pop("_was_bed")
-    if moved:
+    if moved and write:
         io.write_jsonl(pdir / "people.jsonl", [q for q in ppl if not q.get("_gone")])
     return moved
 
@@ -1107,7 +1118,36 @@ def finish(place_id: str, places: Path, bases: dict, log=print) -> int:
     return n
 
 
+def homes(pdir: Path) -> dict[str, tuple]:
+    """Who lives where: each person's home and bed."""
+    f = pdir / "people.jsonl"
+    return {p["id"]: (p.get("home"), (p.get("bed") or {}).get("space"), (p.get("bed") or {}).get("ref"))
+            for p in (io.read_jsonl(f) if f.exists() else [])}
+
+
+class HomesMoved(RuntimeError):
+    pass
+
+
 def join(place_id: str, places: Path = io.PLACES, out: Path | None = None, log=print, first: bool = True) -> int:
+    """`_join`, which lays walks and never moves who lives where: a run that changed any person's home or bed is
+    refused (the people file put back as it was) and names them."""
+    pdir = places / place_id
+    f = pdir / "people.jsonl"
+    before_text = f.read_text(encoding="utf-8") if f.exists() else None
+    before = homes(pdir)
+    done = _join(place_id, places, out, log, first)
+    after = homes(pdir)
+    moved = sorted(k for k in before if k in after and after[k] != before[k]) + sorted(set(before) ^ set(after))
+    if moved:
+        if before_text is not None:
+            f.write_text(before_text, encoding="utf-8")
+        raise HomesMoved(f"join {place_id}: the streets stage changed who lives where ({len(moved)}: "
+                         f"{', '.join(moved[:8])}): refused, people.jsonl put back; move a household with `rehouse`")
+    return done
+
+
+def _join(place_id: str, places: Path = io.PLACES, out: Path | None = None, log=print, first: bool = True) -> int:
     """Settle the place files (`finish`), lay walkway pieces over each street's water deeper than a wade that no
     deck carries (`bridges.streets`), build the place and read its walkable network; in each build round move the sleepers it does not reach
     (`rehome`), join every door's island to it by level walkway pieces, and once no island is left (or none can be
@@ -1158,7 +1198,8 @@ def join(place_id: str, places: Path = io.PLACES, out: Path | None = None, log=p
         surf = C.surfaces(ctx)
         W = Walkable(ctx, *surf)
         # people moved to a reached bed change nothing the mesh is built from: no build round of their own
-        moved = rehome(place_id, W, bases, src, pdir, log)
+        rehome(place_id, W, bases, src, pdir, log, write=False)   # names sleepers cut off; moves nobody
+        moved = 0
         # a deck that carries a door or a street and that the town reaches only by swimming (a pier above its
         # bank): one flight of the source's own steps brings it down; level pieces (below) only where heights agree
         Wd = Walkable(ctx, *surf, comp=C.components(ctx["navs"], C.door_pairs(ctx), C.water_level(ctx)))
