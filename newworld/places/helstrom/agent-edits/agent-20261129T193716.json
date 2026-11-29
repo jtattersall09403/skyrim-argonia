@@ -1,0 +1,2179 @@
+{
+ "save_id": "agent-20261129T193716",
+ "place_id": "helstrom",
+ "name": "owner #108: Ruusa-Wan's safe house given a hideout's goods (paper lanterns, its own rugs, a rustic table and shelves; the hunter's trophies and the armour bench out) so it is no copy of Nesh-Deeka's house",
+ "at": "2026-11-29T19:37:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK489SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK489SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6534.09,
+     20219.596,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK596SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6534.09,
+     20219.596,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK490SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK490SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6708.6914,
+     20023.2,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK597SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6708.6914,
+     20023.2,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK491SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK491SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -7023.797,
+     19690.016,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK598SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -7023.797,
+     19690.016,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK492SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK492SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6552.408,
+     19974.012,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK599SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6552.408,
+     19974.012,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK493SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK493SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6854.7793,
+     19554.457,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK600SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6854.7793,
+     19554.457,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK494SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK494SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -7024.033,
+     19391.207,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK601SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -7024.033,
+     19391.207,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK495SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK495SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6720.01,
+     20108.29,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK602SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6720.01,
+     20108.29,
+     14765.443
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK496SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK496SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6727.01,
+     19777.615,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK603SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6727.01,
+     19777.615,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK497SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK497SWAP",
+    "base": "Skyrim.esm:093D39",
+    "kind": "clutter",
+    "pos": [
+     -6894.6133,
+     19911.895,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C016"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK604SWAP",
+    "base": "Skyrim.esm:093D41",
+    "kind": "clutter",
+    "pos": [
+     -6894.6133,
+     19911.895,
+     14761.535
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D39",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK485SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK485SWAP",
+    "base": "Skyrim.esm:093D3B",
+    "kind": "clutter",
+    "pos": [
+     -6927.082,
+     19776.64,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C017"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK605SWAP",
+    "base": "Skyrim.esm:095498",
+    "kind": "clutter",
+    "pos": [
+     -6927.082,
+     19776.64,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D3B",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK486SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK486SWAP",
+    "base": "Skyrim.esm:093D3B",
+    "kind": "clutter",
+    "pos": [
+     -6927.3184,
+     19477.832,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C017"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK606SWAP",
+    "base": "Skyrim.esm:095498",
+    "kind": "clutter",
+    "pos": [
+     -6927.3184,
+     19477.832,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D3B",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK487SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK487SWAP",
+    "base": "Skyrim.esm:093D3B",
+    "kind": "clutter",
+    "pos": [
+     -6758.0625,
+     19641.082,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C017"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK607SWAP",
+    "base": "Skyrim.esm:095498",
+    "kind": "clutter",
+    "pos": [
+     -6758.0625,
+     19641.082,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D3B",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK488SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK488SWAP",
+    "base": "Skyrim.esm:093D3B",
+    "kind": "clutter",
+    "pos": [
+     -6630.295,
+     19864.24,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a woven rug for the fur pelt on the floor: never fur pelts in a Root-Folk home (room goods; owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:05C017"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK608SWAP",
+    "base": "Skyrim.esm:095498",
+    "kind": "clutter",
+    "pos": [
+     -6630.295,
+     19864.24,
+     14761.5
+    ],
+    "rot": [
+     0,
+     0,
+     5.2831893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "Skyrim.esm:093D3B",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4354",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4354",
+    "edid": null,
+    "base": "Skyrim.esm:024CA5",
+    "kind": "container",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14771.361
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000019
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4354",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 27,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK609SWAP",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "container",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14827.992
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000019
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 28,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4394",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4394",
+    "edid": null,
+    "base": "Skyrim.esm:024CA5",
+    "kind": "container",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14766.55
+    ],
+    "rot": [
+     0,
+     0,
+     5.4831934
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4394",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK610SWAP",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "container",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14823.181
+    ],
+    "rot": [
+     0,
+     0,
+     5.4831934
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 30,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43A6",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43A6",
+    "edid": null,
+    "base": "Skyrim.esm:024CA5",
+    "kind": "container",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14755.614
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43A6",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 31,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK611SWAP",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "container",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14812.245
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 32,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43FC",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43FC",
+    "edid": null,
+    "base": "Skyrim.esm:024CA5",
+    "kind": "container",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14760.199
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000036
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43FC",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 33,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK612SWAP",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "container",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14816.83
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000036
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 34,
+   "stroke": 3,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK463SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK463SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6224.537,
+     18572.957,
+     14821.945
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 35,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK613SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6224.537,
+     18572.957,
+     14840.813
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK464SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK464SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -5877.8047,
+     20526.033,
+     14823.675
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 37,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK614SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -5877.8047,
+     20526.033,
+     14842.543
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK465SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK465SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6021.369,
+     20226.65,
+     14825.839
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 39,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK615SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6021.369,
+     20226.65,
+     14844.707
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK466SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK466SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -5681.961,
+     18724.172,
+     14826.938
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 41,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK616SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -5681.961,
+     18724.172,
+     14845.806
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK467SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK467SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6836.801,
+     19076.666,
+     14815.679
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 43,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK617SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6836.801,
+     19076.666,
+     14834.547
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK468SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK468SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6506.7324,
+     19210.064,
+     14916.17
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 45,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK618SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6506.7324,
+     19210.064,
+     14935.038
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK469SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK469SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6598.666,
+     18783.023,
+     14816.002
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 47,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK619SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6598.666,
+     18783.023,
+     14834.87
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK470SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK470SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6726.004,
+     19441.809,
+     14753.183
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 49,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK620SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6726.004,
+     19441.809,
+     14772.051
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK471SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK471SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -5999.8457,
+     19196.656,
+     14831.749
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 51,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK621SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -5999.8457,
+     19196.656,
+     14850.617
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK472SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK472SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6147.3203,
+     20536.04,
+     14823.675
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 53,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK622SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6147.3203,
+     20536.04,
+     14842.543
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK473SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK473SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6090.975,
+     19680.285,
+     15337.031
+    ],
+    "rot": [
+     0,
+     0,
+     5.283188
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 55,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK623SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6090.975,
+     19680.285,
+     15386.087
+    ],
+    "rot": [
+     0,
+     0,
+     5.283188
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK474SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK474SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6233.6016,
+     19735.066,
+     15337.031
+    ],
+    "rot": [
+     0,
+     0,
+     5.283188
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 57,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK624SWAP",
+    "base": "Journey to Baan Malur.esp:005A89",
+    "kind": "clutter",
+    "pos": [
+     -6233.6016,
+     19735.066,
+     15386.087
+    ],
+    "rot": [
+     0,
+     0,
+     5.283188
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "King of the Murkmire.esp:0C1EC5",
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 4,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E434B",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E434B",
+    "edid": null,
+    "base": "Skyrim.esm:0B0104",
+    "kind": "furniture",
+    "pos": [
+     -5881.1113,
+     20532.543,
+     14762.281
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E434B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 59,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK625SWAP",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "furniture",
+    "pos": [
+     -5881.1113,
+     20532.543,
+     14790.122
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0B0104"
+   },
+   "n": 60,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4398",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4398",
+    "edid": null,
+    "base": "Skyrim.esm:0B0104",
+    "kind": "furniture",
+    "pos": [
+     -6018.7793,
+     20243.508,
+     14762.281
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4398",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 61,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK626SWAP",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "furniture",
+    "pos": [
+     -6018.7793,
+     20243.508,
+     14790.122
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0B0104"
+   },
+   "n": 62,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E447A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E447A",
+    "edid": null,
+    "base": "Skyrim.esm:0B0104",
+    "kind": "furniture",
+    "pos": [
+     -6146.1504,
+     20539.057,
+     14762.281
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E447A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 63,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK627SWAP",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "furniture",
+    "pos": [
+     -6146.1504,
+     20539.057,
+     14790.122
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0B0104"
+   },
+   "n": 64,
+   "stroke": 5,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E430F",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E430F",
+    "edid": null,
+    "base": "Skyrim.esm:073CC2",
+    "kind": "clutter",
+    "pos": [
+     -6469.4805,
+     19729.87,
+     14753.754
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E430F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 65,
+   "stroke": 6,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E433C",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E433C",
+    "edid": null,
+    "base": "Skyrim.esm:0D932F",
+    "kind": "furniture",
+    "pos": [
+     -6846.3496,
+     19094.254,
+     14754.026
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E433C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 66,
+   "stroke": 7,
+   "at": "2026-11-29T19:37:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E42FE",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E42FE",
+    "edid": null,
+    "base": "Skyrim.esm:03858F",
+    "kind": "clutter",
+    "pos": [
+     -6419.4883,
+     19369.127,
+     14923.171
+    ],
+    "rot": [
+     0,
+     0,
+     5.4831867
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E42FE",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 67,
+   "stroke": 8,
+   "at": "2026-11-29T19:37:16Z"
+  }
+ ]
+}
