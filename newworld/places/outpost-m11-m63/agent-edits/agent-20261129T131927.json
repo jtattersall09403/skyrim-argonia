@@ -1,0 +1,62 @@
+{
+ "save_id": "agent-20261129T131927",
+ "place_id": "outpost-m11-m63",
+ "name": "the second crocodile on the mud below the moved weir, 47 m from the camp",
+ "at": "2026-11-29T13:19:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-2",
+    "space": "exterior",
+    "pos": [
+     -79560,
+     -516770,
+     -11.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "why": "on the mud at the water's edge below the weir on the pool's south bank, facing the offal stones east of it, its back to the weir where the moss hangs, 45 m from the camp (the owner's notes g2, g3)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-2",
+    "space": "exterior",
+    "pos": [
+     -82760.0,
+     -514165.0,
+     -11.9
+    ],
+    "rot": [
+     0,
+     0,
+     1.57
+    ],
+    "drafted": true,
+    "why": "on the mud at the water's edge below the weir, facing the offal stones east of it, its back to the weir where the moss hangs (need)"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:27Z",
+   "answers": "g2"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g2",
+   "text": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
+   "at": "2026-11-29T13:19:27Z",
+   "by": "owner"
+  }
+ ]
+}
