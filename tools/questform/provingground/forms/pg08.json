@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "names": {
+  "02B96B:Skyrim.esm": "Proving Flame"
+ },
+ "quest": {
+  "id": "quest.pg.pg08",
+  "editor_id": "ARG_PG_PG08",
+  "name": "Proving Ground 06: A bandit who speaks first and draws",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "teach_spell",
+     "spell": "02B96B:Skyrim.esm"
+    },
+    {
+     "do": "switch_on",
+     "ref": "person.pg08.bandit"
+    },
+    {
+     "do": "switch_on",
+     "ref": "person.pg08.crab"
+    }
+   ],
+   "journal": "Hall Keeper 6 taught me a flame and sent me to the bandit up the path outside."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "The bandit spoke to me first."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40,
+     "if_held": "00000A:Skyrim.esm"
+    }
+   ],
+   "journal": "I killed the bandit."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I took the bandit's pick."
+  },
+  {
+   "number": 50,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I killed the mudcrab by the bandit's spot."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Meet the bandit up the path.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg08.bandit"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Kill the bandit.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg08.bandit"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Take the pick from the bandit's body.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "thing.pg08.pick"
+   ]
+  },
+  {
+   "number": 40,
+   "text": "Kill the mudcrab.",
+   "shown_at": [
+    40
+   ],
+   "completed_at": [
+    50
+   ],
+   "targets": [
+    "person.pg08.crab"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg08.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Keeper 6"
+  },
+  {
+   "id": "person.pg08.bandit",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -36864.0,
+    "y": -520440.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Proving Bandit"
+  },
+  {
+   "id": "person.pg08.crab",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "0E4011:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -36564.0,
+    "y": -520440.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "hostile": true
+  },
+  {
+   "id": "thing.pg08.pick",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "00000A:Skyrim.esm"
+    },
+    "carried_by": "person.pg08.bandit"
+   },
+   "name": "Bandit's Pick"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg08.begin",
+   "speaker": "person.pg08.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 6.",
+   "text": "Station 6: A bandit who speaks first and draws.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg08.first",
+   "speaker": "person.pg08.bandit",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "Station 6: I spoke first. Your purse or your life?",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg08.first-topic",
+   "speaker": "person.pg08.bandit",
+   "kind": "topic",
+   "prompt": "What do you want?",
+   "text": "Station 6: I spoke first. Your purse or your life?",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg08.ask",
+   "speaker": "person.pg08.bandit",
+   "kind": "topic",
+   "prompt": "About my purse.",
+   "text": "Well?",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": [
+    "pg08.never"
+   ]
+  },
+  {
+   "id": "pg08.never",
+   "speaker": "person.pg08.bandit",
+   "kind": "answer",
+   "prompt": "Never.",
+   "text": "Then die. Station 6: the speaker turned hostile.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "speaker_hostile"
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "death.person.pg08.bandit.20-30",
+   "kind": "death",
+   "ref": "person.pg08.bandit",
+   "prerequisite": 20,
+   "sets": 30,
+   "choice": true
+  },
+  {
+   "id": "take.thing.pg08.pick.30-40",
+   "kind": "take",
+   "ref": "thing.pg08.pick",
+   "prerequisite": 30,
+   "sets": 40
+  },
+  {
+   "id": "death.person.pg08.crab.40-50",
+   "kind": "death",
+   "ref": "person.pg08.crab",
+   "prerequisite": 40,
+   "sets": 50
+  }
+ ],
+ "must_live": []
+}

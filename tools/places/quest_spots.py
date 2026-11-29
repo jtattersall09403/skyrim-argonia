@@ -64,6 +64,9 @@ def records(quests: Path = QUESTS) -> list[dict]:
         q = _parsed(p.read_bytes())
         if isinstance(q, dict) and q.get("id"):
             out.append(q)
+    if quests == QUESTS:    # the proving ground's stations place their things as quests do (docs/design/block-test.md)
+        from tools.questform.provingground import stations
+        out += stations.records()
     return out
 
 

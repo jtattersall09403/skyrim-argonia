@@ -1,0 +1,7 @@
+station pg12 ARG_PG_PG12 Station 9: The Hist's two states
+step 1 ask Hall Keeper 9 to begin
+when stage ARG_PG_PG12 >= 10
+expect enabled alias:ARG_PG_PG12:marker.pg12.hist-parent yes
+step 2 ask her to give the word, then go out to post 9
+when stage ARG_PG_PG12 >= 20
+expect enabled alias:ARG_PG_PG12:marker.pg12.hist-parent no

@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg11b",
+  "editor_id": "ARG_PG_PG11B",
+  "name": "Proving Ground 08B: One quest moving another",
+  "kind": "minor",
+  "start": {
+   "by": "start_quest",
+   "stage": 10
+  }
+ },
+ "stages": [
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "A second quest began from Keeper 8's first."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "The first quest's stage moved the second."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 8 to move this quest on.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "marker.pg11b.post"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "marker.pg11b.post",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -35964.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [],
+ "triggers": [
+  {
+   "id": "quest_stage.pg11a.20",
+   "kind": "quest_stage",
+   "quest": "quest.pg.pg11a",
+   "quest_stage": 20,
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}
