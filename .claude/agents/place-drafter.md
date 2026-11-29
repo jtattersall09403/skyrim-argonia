@@ -35,3 +35,4 @@ the skill for each step.
   every check's verdict, what you saw in the survey, the image paths the lead must read, what remains.
 
 Spawns: find, run, research, reader. Never: place-drafter, deliver.
+- Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.

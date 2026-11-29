@@ -1261,3 +1261,22 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
   the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
   slots ("sounds like an arbitrary number").
+- **2026-11-29 (in session), later the same day.**
+  - Journals, refined: "without listing the ways" is broadly right, but where a quest has an alternative route the
+    journal may say there is one "without totally spelling it all out"; and the journal "just records things you've
+    been told or found out or seen", it is never where something is learnt first.
+  - Places are built by hand: "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by
+    blind script. That goes for the street network/town planning too. Previous attempts at place building by script
+    were a disaster ... The by hand approach has been way way better so far; not perfect but better, and I am hoping
+    to get to perfect by us gradually improving the skills and recipes over time."
+  - Helstrom: "you can move them, I'm not wedded to any of the specific house placements in Helstrom currently";
+    his one placement edit there is a boat at the landing that clipped another (his note).
+  - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
+    out of scope)"; a room made new from a kit is to be built.
+  - The modding skills: he is "not totally convinced" by the rejections; the sources are to be gone through in
+    detail, item by item, against our own skills, tools and approaches, for what they know about implementing
+    quests, scripts and the rest correctly (row D3).
+  - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
+    decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
+    milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
+
