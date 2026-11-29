@@ -389,7 +389,8 @@ stages:
   place: helstrom
   journal: text.journal.mn13.90
   journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order, and gave me its heavier armour, three
-    hundred gold and a free bed in every Archwarden fort. Her orders are to take all three seal-stones before the
+    hundred gold and, as one of the Toh-Reel-Ka, a free bed in any fort of the Archwardens, the soldiers who man
+    the old forts. Her orders are to take all three seal-stones before the
     Unbound do, from Blackrose Prison, Gemin and Vorannuhl in any order and bring them to her before anyone goes near
     the gate; all three are marked, Blackrose the least
     dangerous and Vorannuhl the worst."
@@ -561,7 +562,8 @@ topics:
   stages: [30]
   essential: true
   intent: 'Never-Writes-Twice. Tells: she makes the player a Reel-Ka, "Warrior", the order''s third rank, and gives the
-    order''s heavier cuirass and helm, three hundred gold and a free bed in every Archwarden fort; with the three stones the order
+    order''s heavier cuirass and helm, three hundred gold and a free bed in any fort of the Archwardens, the soldiers who man the old forts, who take in the
+    Toh-Reel-Ka as the Xeech-Leel''s own; with the three stones the order
     can open the gate to the Root and use the Eye of Argonia where it sits; her orders are to take all three stones before
     the Unbound do and bring them to her before anyone goes near the gate; she marks Blackrose Prison, Gemin and Vorannuhl and says to take them in any
     order, Blackrose the least dangerous and Vorannuhl the worst. Checks: nothing. Does: sets stage 90.'

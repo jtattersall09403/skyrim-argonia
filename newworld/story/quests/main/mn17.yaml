@@ -195,17 +195,17 @@ things:
     in MN13 and MN18
 - id: thing.mn.seal-stone-thief
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Blackrose
   source: 'stated alike in MN14 to MN16: from Blackrose Prison (MN14)'
   where: carried
 - id: thing.mn.seal-stone-vault
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Gemin
   source: 'stated alike in MN14 to MN16: from Gemin (MN15)'
   where: carried
 - id: thing.mn.seal-stone-deep
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Vorannuhl
   source: 'stated alike in MN14 to MN16: from Vorannuhl (MN16)'
   where: carried
 placements:

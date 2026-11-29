@@ -178,7 +178,7 @@ cast:
 things:
 - id: thing.mn.seal-stone-thief
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Blackrose
   source: 'new: a quest item on King of the Murkmire''s crystal (main-plot §9, checked there), one of three alike; the gate''s
     sockets take it in MN18'
   states:
@@ -314,7 +314,7 @@ placements:
     kind: template_item
     id: 'to choose: King of the Murkmire''s crystal'
   container: thing.mn14.vault-chest
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Blackrose
 - ref: thing.mn14.vault-key
   kind: thing
   base:
@@ -772,12 +772,12 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the seal-stone from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
     Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the seal-stone from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
+    going: I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in
       Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none

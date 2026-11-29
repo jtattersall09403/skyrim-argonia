@@ -105,7 +105,7 @@ cast:
 things:
 - id: thing.mn.seal-stone-deep
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Vorannuhl
   source: 'new: a quest item on King of the Murkmire''s crystal, the third of three alike'
   states:
     before-take: in the vault's chest
@@ -208,7 +208,7 @@ placements:
     kind: template_item
     id: 'to choose: King of the Murkmire''s crystal'
   container: thing.mn16.vault-chest
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Vorannuhl
 - ref: marker.mn13.vorannuhl
   kind: marker
   formKey: placed by MN13 (stated alike)
@@ -402,12 +402,12 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "I took the seal-stone from the vault of Vorannuhl. Never-Writes-Twice wants all three brought to her in
+  journalText: "I took the Seal-Stone of Vorannuhl from its vault. Never-Writes-Twice wants all three brought to her in
     Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the seal-stone from the vault of Vorannuhl. Never-Writes-Twice wants all three brought to her in
+    going: I took the Seal-Stone of Vorannuhl from its vault. Never-Writes-Twice wants all three brought to her in
       Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none

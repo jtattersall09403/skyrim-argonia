@@ -565,7 +565,7 @@ stages:
   place: helstrom
   journal: text.journal.mn10.30
   journalText: "Nesh-Deeka already knew the Unbound had not reached Vicrium, and did not say how. She named me Toh-Wo,
-    \"Secret-Speaker\", the order's second rank, with 200 gold, and offered me the order's gift: a rapier or a
+    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the order I serve, with 200 gold, and offered me the order's gift: a rapier or a
     quarterstaff."
   onEnter:
   - giveGold: 200
@@ -840,7 +840,8 @@ topics:
   intent: "Nesh-Deeka. Tells: seven towers in the sea and a crag like a tooth: that is for her officer to read. She
     says the Unbound have not reached Vicrium. She says it as a thing she simply knows, and does not say how; only if
     the player asks how she knows does she answer \"We listen\" and change the subject. Then she names the player
-    Toh-Wo, \"Secret-Speaker\", the second rank, with 200 gold, and offers the order's weapon: a rapier or a
+    Toh-Wo, \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the Xeech-Leel's secret warriors whose work the
+    player now does, with 200 gold, and offers the order's weapon: a rapier or a
     quarterstaff. Does: sets stage 30."
   new: true
 - id: topic.mn10-nesh-early

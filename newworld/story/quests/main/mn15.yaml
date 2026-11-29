@@ -107,7 +107,7 @@ cast:
 things:
 - id: thing.mn.seal-stone-vault
   kind: item
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Gemin
   source: 'new: a quest item on King of the Murkmire''s crystal, the second of three alike'
   states:
     before-take: on a plinth in the drowned lowest hall
@@ -132,7 +132,7 @@ placements:
     place: gemin
     rule: surface
     need: a stone plinth at the far end of the drowned lowest hall, under water
-  name: Seal-Stone of the Kings
+  name: Seal-Stone of Gemin
 - ref: thing.mn15.kings-tablet
   kind: thing
   base:
@@ -328,12 +328,12 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: "I took the seal-stone from the drowned lowest hall of Gemin. Never-Writes-Twice wants all three brought to her in
+  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in
     Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:
-    going: I took the seal-stone from the drowned lowest hall of Gemin. Never-Writes-Twice wants all three brought to her in
+    going: I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in
       Nesh-Deeka's House in Helstrom; any stone I have not taken is still marked on my map.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom
     ways: none
@@ -411,3 +411,12 @@ review:
     - topics.topic.mn15-gemin
     finding: Gemin sank by a failed spell; the Veesa-Teeleel call the ground sick.
     answer: gemin place card (history, faith)
+  - id: P1
+    severity: medium
+    ids:
+    - things.thing.mn15.kings-tablet
+    finding: A player who takes the stone without reading the tablet leaves without the tablet's fact (lifted, the Eye
+      parts every tree; used where it sits, it strengthens them).
+    answer: 'The tablet stays optional: the quest form cannot hold the take back until it is read. The fact has its
+      second carrier where it matters, before the gate: Never-Writes-Twice says it in topic.mn17-report ("do not lift
+      it, for lifted it parts the trees"), on the path of every way through.'
