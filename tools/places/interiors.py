@@ -482,6 +482,63 @@ def hand_made(sc, also: set | None = None) -> set[str]:
     return ids | (also or set())
 
 
+SHELL_WORDS = re.compile(r"wall|floor|interior|shell|ceiling|roof|corner|platform|plank|hut|house|room|cave", re.I)
+
+
+def shell_plan(pieces: list[dict]):
+    """The room's plan as its own shell stands: the convex hull, from above, of the posed corners of its walls,
+    floors and roof (the shell's building and static pieces: their editor id says so, or they are the room's large
+    pieces). None when the room has no such piece (a cave of rock alone)."""
+    import numpy as np
+    from scipy.spatial import Delaunay
+    pts = []
+    for p in pieces:
+        if p.get("kind") not in ("building", "static") or not p.get("m") or p.get("lo") is None:
+            continue
+        if not (SHELL_WORDS.search(p.get("edid") or "") or _area(p) > 250_000):
+            continue
+        lo, hi = np.asarray(p["lo"], float), np.asarray(p["hi"], float)
+        m = np.asarray(p["m"], float)
+        for x in (lo[0], hi[0]):
+            for y in (lo[1], hi[1]):
+                w = m @ np.array([x, y, (lo[2] + hi[2]) / 2, 1.0])
+                pts.append(w[:2])
+    if len(pts) < 4:
+        return None
+    try:
+        return Delaunay(np.asarray(pts, float))
+    except Exception:  # noqa: BLE001 - a shell in a line: no plan to judge by
+        return None
+
+
+def _area(p: dict) -> float:
+    s = float(np_norm(p["m"]))
+    return (p["hi"][0] - p["lo"][0]) * (p["hi"][1] - p["lo"][1]) * s * s
+
+
+def np_norm(m) -> float:
+    import numpy as np
+    return float(np.linalg.norm(np.asarray(m, float)[:3, 0]))
+
+
+def outside(pieces: list[dict], mine: set | None = None) -> list[dict]:
+    """The furnishing (furniture, containers, clutter, lights) standing outside the room's shell from above: a thing
+    laid off the room's floor, in the void past its walls, which a flat floor read alone cannot see."""
+    plan = shell_plan(pieces)
+    if plan is None:
+        return []
+    out = []
+    for p in pieces:
+        if p.get("kind") not in ("furniture", "container", "clutter", "light") or not p.get("m"):
+            continue
+        if mine is not None and p["id"] not in mine:
+            continue
+        xy = [p["m"][0][3], p["m"][1][3]]
+        if plan.find_simplex([xy])[0] < 0:
+            out.append({"id": p["id"], "edid": p.get("edid"), "at": [round(v) for v in xy]})
+    return out
+
+
 def check_space(sc, mine: set | None = None) -> dict:
     """The space's floaters, bleeders, lone loose things and ruled rows. With `mine` (hand_made), bleeders, lone things
     and rows are of the hand's own pieces: a source's own arrangement (Bethesda hooks a chandelier into its beam and
@@ -496,6 +553,7 @@ def check_space(sc, mine: set | None = None) -> dict:
     hg = hangings(sc.pieces) if room else []
     og = off_grid(sc.pieces) if room else []
     cl = crowded_lights(sc.pieces, light_table()) if room else []
+    ot = outside(sc.pieces, mine) if room else []
     if mine is not None:
         cl = [x for x in cl if x["id"] in mine]
         bl = [b for b in bl if b["id"] in mine or b["into"] in mine]
@@ -510,10 +568,11 @@ def check_space(sc, mine: set | None = None) -> dict:
     north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
     return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
             "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,
-            "scaled": sz, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl}
+            "scaled": sz, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl, "outside": ot}
 
 
-FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "straddles", "books", "hangings", "off_grid", "lights")
+FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "straddles", "books", "hangings", "off_grid", "lights",
+          "outside")
 
 
 def main(argv: list[str]) -> int:
