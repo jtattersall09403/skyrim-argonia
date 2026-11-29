@@ -70,6 +70,21 @@ BEDS = {
                   {"region": M + "WeatherTundra", "prefix": "AMBrInsectsTundraDay"}],
     "owls": [{"region": M + "WeatherPineForest", "prefix": "AMBrBirdsForestPine3NightOwl"},
              {"region": M + "WeatherTundraMarsh", "prefix": "AMBrBirdsMarsh3Night"}],
+    # the soundscape's layers (tools/newworld/soundscape.py; docs/design/soundscape.md): one bed per layer and period
+    "marsh-dawn-birds": [{"region": M + "WeatherTundraMarsh", "prefix": "AMBrBirdsMarsh1Morning"}],
+    "marsh-day-birds": [{"region": M + "WeatherTundraMarsh", "prefix": "AMBrBirdsMarsh2Day"}],
+    "marsh-night-birds": [{"region": M + "WeatherTundraMarsh", "prefix": "AMBrBirdsMarsh3Night"}],
+    "cypress-crickets": [{"region": K + "ArgoniaMurkmireSouth", "prefix": "AMBrCricketsCypress"}],
+    "cypress-cicadas": [{"region": K + "ArgoniaMurkmireSouth", "prefix": "AMBrInsectsCypressCica"}],
+    "marsh-crickets": [{"region": M + "WeatherTundraMarsh", "prefix": "AMBrCricketsMarsh"}],
+    "jungle-bed": [{"region": T + "WeatherTundraMarsh", "prefix": "AMBrJungleAmbience"}],
+    "coast-wind": [{"region": M + "WeatherCoast", "prefix": "AMBrWindBedCoastLP"},
+                   {"region": M + "WeatherCoast", "prefix": "AMBrWindCoastGust"}],
+    "gull-cries": [{"sndr": F + "01BOSAudioSeagull", "chance": 0.05, "flags": ALL, "why": "Tropical Skyrim Birds' gull; one-shot at the chance of Skyrim's WeatherWinterhold day birds"}],
+    "night-frogs": [{"sndr": M + "AMBrFrogsForestPineNightLPSD", "chance": 1, "flags": ALL, "why": "Skyrim's night frog loop (22:00-05:00 on its own hours), a chance-1 bed as Skyrim's night cricket loops"}],
+    "megalania-far": [{"sndr": K + "BW21_NPCMegalaniaAggro", "chance": 0.01, "flags": ALL, "why": "the megalania's own call (King of the Murkmire), a rare far one-shot"}],
+    "alit-far": [{"sndr": K + "Skinwalker21AlitGrunt", "chance": 0.01, "flags": ALL, "why": "the alit's own grunt (King of the Murkmire), a rare far one-shot"}],
+    "bird-flush": [{"sndr": M + "AMBBirdTreeFlyAwaySD", "chance": 0.02, "flags": ALL, "why": "Skyrim's flock taking flight from a tree, a rare one-shot of the bird layer"}],
 }
 
 

@@ -120,6 +120,30 @@ Stings: the model writes about a minute even when asked for 15 s, so each sting 
 of about 10 s, and the cut is a phrase end picked by onset analysis in the 8-12 s window (the quietest half second
 with the fewest note onsets; `cut_s` in `pieces.json`), then a 2 s fade.
 
+## City and town music
+
+Every city (place kind `city`, 11) has its own piece, and every region with towns (7) one town piece shared by its
+towns; villages and smaller places keep the exploring music. Each piece is written in three layers, so it is heard as
+part of the same game, then of its region, then as its own place (pieces.json `hierarchy`):
+
+- **the game:** the shared palette and the call, word for word (`style`);
+- **the region:** its atmosphere class's colour, taken from that class's exploring pieces (dark swamp: held tones over
+  the drone, humming choir, thumb piano, minor; green marsh: thumb piano and flute trading phrases, dorian; river
+  valleys: solo cello over layered low strings, mixolydian; rainforest: cane flute over plucked strings, a walking
+  pulse; coast: reed flute in a rocking 6/8 with conch answers; islands: rocking 6/8 flute and plucked cross-rhythms),
+  word for word in the prompt;
+- **its own:** a brief from the place record, its culture and its story role (`brief`), with its own tempo, key,
+  lead and mood, distinct from the region's exploring pieces and from the other places.
+
+Worked, Helstrom (murkwood, rainforest): the capital in the heart of the Hist forest no invader has taken; a slow
+processional of massed log drums and the full humming choir, the call stated broadly as the city's anthem, a shadowed
+passage for its alleys; 64 BPM, D dorian.
+
+A city takes two takes and a town one; `tools/newworld/fal_pending.py pick` keeps the take whose pulse is nearest the
+brief's (or its half or double), then the one furthest from its region's exploring pieces by `music/measure.py`
+(pitch-class profile, pulse, brightness, onset density). Each kept take's measures and its distance to the nearest
+exploring piece are in pieces.json `measured`. Takes: s3 nw/music/round6/; kept: ours/<slot>.mp3.
+
 ## The slots, and how the owner swaps in his own file
 
 Every role is a **slot**: one fixed file, `music/argonia/<slot>.wav`. The game's music records point at slots, never
@@ -160,6 +184,11 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
 - one exploration type per atmosphere class (a copy of Skyrim's marsh type): the class's day pieces (06:00-20:00),
   then explore-night and explore-hist (20:00-06:00), each followed by Skyrim's silent spacer;
 - each of the 24 regions names its class's type; the worldspace names blackwater-swamp's as the fallback;
+- each city and town plays its piece the way Skyrim's towns inside Tamriel do (WeatherFalkreath,
+  AudioExtTundraCity): a region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to every cell its footprint
+  circle touches, its sound data Override at priority 60 over the region's 50 and carrying the region's ambient list,
+  its music a type of the place's one track (`ANW_MUSPlace_<slot>`) that plays day and night; a piece still `pending`
+  is left out until made. The read-back's `music` rows check every city and town;
 - the battle pieces join MUSCombat (battle-last and battle-deep also MUSCombatBoss), the death sting joins
   MUSSpecialDeath and the discovery sting the four MUSDiscovery types, each with `GetInWorldspace(new world) == 1`; every Skyrim track in those
   types gets `GetInWorldspace(new world) == 0` put first, so Skyrim's music is not heard

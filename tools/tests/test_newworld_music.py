@@ -16,6 +16,9 @@ SLOTS = [p["id"] for p in PIECES["pieces"]]
 
 def test_every_piece_names_its_reference_and_feel():
     for p in PIECES["pieces"]:
+        if p["role"] in ("city music", "town music"):   # written from the place's record: its brief and its three layers
+            assert len(p["brief"]) > 60 and set(p["hierarchy"]) == {"game", "region", "own"}, p["id"]
+            continue
         if "excerpt" in p:   # cut from another slot's file: that slot carries the reference
             assert len(p["feel"]) > 60, p["id"]
             continue
@@ -110,3 +113,23 @@ def test_a_slot_with_its_own_target_is_built_and_checked_at_that_loudness(tmp_pa
     assert abs(lufs - -24.0) < 1
     assert soundtrack.audible(lufs, peak, -24.0)
     assert not soundtrack.audible(lufs, peak)
+
+
+def test_every_city_and_town_has_its_piece_and_the_ids_fit():
+    places = [json.loads(l) for l in (REPO / "newworld/story/data/db/place.jsonl").read_text().splitlines()]
+    cities = {p["id"] for p in places if p["place_kind_id"] == "city"}
+    town_regions = {p["region_id"] for p in places if p["place_kind_id"] == "town"}
+    assert set(RECORDS["cities"]) == cities and set(RECORDS["towns"]) == town_regions
+    assert set(RECORDS["cities"].values()) | set(RECORDS["towns"].values()) <= set(SLOTS)
+    by = {p["id"]: p for p in PIECES["pieces"]}
+    for slot in list(RECORDS["cities"].values()) + list(RECORDS["towns"].values()):
+        p = by[slot]
+        assert p.get("pending") or (p["kept"] and abs(p["measured"]["lufs"] + 12) < 4), slot
+        # the region layer of the hierarchy is the region's class colour, word for word in the prompt
+        assert p["hierarchy"]["region"] in p["axes"], slot
+    # every piece's prompt differs from every other's (each place its own identity)
+    assert len({by[s]["axes"] for s in RECORDS["cities"].values()}) == len(cities)
+    const = {k: int(v, 16) for k, v in re.findall(r"(IdType|IdPlaceRegion|IdPlaceRegionEnd) = 0x([0-9A-F]+)", CS)}
+    assert const["IdType"] + len(RECORDS["day"]) + len(cities) + len(town_regions) <= const["IdPlaceRegion"]
+    assert const["IdPlaceRegion"] + len(cities) + sum(1 for p in places if p["place_kind_id"] == "town") - 1 <= const["IdPlaceRegionEnd"]
+    assert const["IdPlaceRegionEnd"] <= idspace.SPAN["music"][1]

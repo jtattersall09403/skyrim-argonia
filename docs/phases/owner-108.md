@@ -41,9 +41,9 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | D1 | Disk: staging explained, the mod packs cut to what we use, rubbish cleared on the build machine and in S3, smarter disk management | disk | todo |
 | D2 | Claude Code skills and toolkits for Skyrim modding studied in detail and the useful parts integrated | modskills | done (study docs/research/modding-skills; crash-log reader, audio tool, kit measure + skill place-kit-rooms; kit-room door path specified as a follow-up) |
 | E1 | The new art proposal rewritten: need against cost, the less-"AI" look, upscaling, the hut's cut, a whole glaive in the explorer, concept art, cheap agent definitions for grunt work | art | done (need trawl over 258 places, plot, programme, recipe, gentler hut, upscale, whole glaive, agents trawl and tally) |
-| F1 | A layered soundscape per region by ecology, climate and time of day, with alarm calls before danger and a loading screen fact | sound | todo |
-| F3 | Unique music for each city, made with Fal, in the music explorer, wired into the game | music | todo |
-| F4 | Town music, one track per region | music | todo |
+| F1 | A layered soundscape per region by ecology, climate and time of day, with alarm calls before danger and a loading screen fact | sound | done (24 regions layered by 6 periods from the ecology, 12 Fal sounds, alarm calls as cloak records with a script fallback, loading fact; docs/design/soundscape.md) |
+| F3 | Unique music for each city, made with Fal, in the music explorer, wired into the game | music | done (11 city pieces, two takes each, picked by measure; footprint regions with their own music type; explorer republished) |
+| F4 | Town music, one track per region | music | done (7 town pieces, one per region with towns; wired as F3) |
 | F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | todo |

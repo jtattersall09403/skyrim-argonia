@@ -392,6 +392,10 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         from tools.newworld.music import readback  # what plays where, and combat in the world (walk 2 L9, L14)
         for req, v, ok, det in readback.music_rows(H, cells, assets().has):
             rep.row("music", req, v, ok, det)
+        for req, v, ok, det in readback.place_rows(H, cells, assets().has, readback.expected_places()):
+            rep.row("music", req, v, ok, det)
+        for req, v, ok, det in readback.alarm_rows(H):
+            rep.row("music", req, v, ok, det)
 
     @section(rep, "location", want)
     def _location():

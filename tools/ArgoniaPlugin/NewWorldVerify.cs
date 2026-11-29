@@ -98,10 +98,28 @@ static class NewWorldVerify
                 edid = r.EditorID, weathers = r.Weather?.Weathers?.Select(w => Ed(w.Weather.FormKey)).ToList(),
                 map_name = r.Map?.Name?.ToString(),
                 music = r.Sounds is { } rs && !rs.Music.IsNull ? Ed(rs.Music.FormKey) : null,
+                sound_priority = r.Sounds is { } rp ? (int?)rp.Priority : null,
+                sounds = r.Sounds?.Sounds?.Count ?? 0,
             }).ToList(),
             // every music type of the load (later wins) with its tracks as the game reads them: the file and each
             // condition's function, run-on and reference (verify.py: a cell's music plays; combat plays in the world)
             ["music_types"] = MusicTypes(mods),
+            // the alarm calls (NewWorldAlarm.cs): the quest's player alias and its ability, the call effects, the predators marked
+            ["alarm"] = new
+            {
+                quest = mod.Quests.Where(q => q.EditorID == "ANW_AlarmQuest").Select(q => new
+                {
+                    start_enabled = q.Flags.HasFlag(Quest.Flag.StartGameEnabled),
+                    alias_spells = q.Aliases.SelectMany(x => x.Spells ?? []).Select(x => Ed(x.FormKey)).ToList(),
+                    forced = q.Aliases.Select(x => x.ForcedReference.IsNull ? null : x.ForcedReference.FormKey.ToString()).ToList(),
+                }).FirstOrDefault(),
+                cloak = mod.MagicEffects.Where(e => e.EditorID == "ANW_AlarmCloak").Select(e => e.Archetype.Type.ToString()).FirstOrDefault(),
+                call_effects = mod.Spells.Where(x => x.EditorID == "ANW_AlarmCall").SelectMany(x => x.Effects)
+                    .Select(x => mod.MagicEffects.FirstOrDefault(e => e.FormKey == x.BaseEffect.FormKey)?.EditorID).ToList(),
+                hit_sounds = mod.MagicEffects.Where(e => e.EditorID?.StartsWith("ANW_AlarmCall_") == true && !e.EditorID.EndsWith("_Script"))
+                    .Count(e => (e.Sounds ?? []).Count == 1),
+                predators = mod.Npcs.Count(n => n.Keywords?.Any(k => Ed(k.FormKey) == "ANW_AlarmPredator") == true),
+            },
             ["locations"] = mod.Locations.Select(l => new
             {
                 edid = l.EditorID, name = l.Name?.String, parent = l.ParentLocation.IsNull ? null : Ed(l.ParentLocation.FormKey),
@@ -135,7 +153,7 @@ static class NewWorldVerify
             && ws.TopCell?.Persistent.Any(r => r.FormKey == smk.FormKey) == true;
         var smkCell = smk?.Placement is { } sp ? ((int)Math.Floor(sp.Position.X / CELL), (int)Math.Floor(sp.Position.Y / CELL)) : (int.MinValue, int.MinValue);
         using var cw = new StreamWriter(Path.Combine(outDir, "cells.tsv"));
-        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation");
+        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation\tregions");
         using var gz = new GZipStream(File.Create(Path.Combine(outDir, "refs.tsv.gz")), CompressionLevel.Fastest);
         using var rw = new StreamWriter(gz);
         // placed actors (ecology): one row each, and every NPC_ record of our file with the level it carries
@@ -222,7 +240,7 @@ static class NewWorldVerify
                 var wn = c.Water.IsNull ? "" : Ed(c.Water.FormKey);
                 var reg = c.Regions?.FirstOrDefault(); var rn = reg is null ? "" : Ed(reg.FormKey);
                 string hs = dec is null ? "\t\t" : $"{dec.Min():F0}\t{dec.Max():F0}\t{dec.Average():F0}";
-                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}");
+                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Ed(x.FormKey)))}");
             }
             catch (Exception e) { Err($"cell {c.FormKey}: {e.GetType().Name} {e.Message}"); }
         }

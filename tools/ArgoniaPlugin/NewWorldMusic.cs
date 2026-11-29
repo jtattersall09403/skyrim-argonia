@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Noggog;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
@@ -96,6 +97,8 @@ static class NewWorldMusic
             regions++;
         }
         ws.Music.SetTo(typeOf[rec.GetProperty("world").GetString()!]);
+        var places = PlaceMusic(mod, ws, sourcesDir, rec, template, j, Track);
+
 
         // combat, death, level-up, discovery: ours joined to Skyrim's types, Skyrim's tracks kept out of our world
         var guarded = new HashSet<FormKey>();
@@ -122,7 +125,85 @@ static class NewWorldMusic
             d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(rec.GetProperty("levelup_sound_file").GetString()!.Replace("{slot}", lus.GetString()!)));
             mod.SoundDescriptors.Add(d);
         }
-        Console.WriteLine($"  music: {mod.MusicTracks.Count(t => t.FormKey.ModKey == mod.ModKey)} tracks, {typeOf.Count} explore types, {regions} regions, {Defaults.Length} of Skyrim's types joined ({joined} tracks), {guarded.Count} of Skyrim's tracks kept out of the world");
+        Console.WriteLine($"  music: {mod.MusicTracks.Count(t => t.FormKey.ModKey == mod.ModKey)} tracks, {typeOf.Count} explore types, {regions} regions, {places} city and town footprints, {Defaults.Length} of Skyrim's types joined ({joined} tracks), {guarded.Count} of Skyrim's tracks kept out of the world");
+    }
+
+    // City and town music, Bethesda's way for a place inside a world (Skyrim.esm: WeatherFalkreath, AudioExtTundraCity,
+    // AudioExtForestPineTownRegion are regions laid over the cells of a town, each with its own sound data): one region
+    // per place, its sound data Override at a priority over the region's (so the cell plays the place's music type),
+    // carrying the region's own ambient list so the place keeps its soundscape, added to every cell its footprint
+    // touches. A city (place kind `city`) has its own track; every town of a region shares the region's town track
+    // (records.json `cities`, `towns`). Ids: the place's type 0x090180 + j after the explore types, its region
+    // 0x0901C0 + k (the idspace row `music`).
+    public const uint IdPlaceRegion = 0x0901C0, IdPlaceRegionEnd = 0x0901DF;
+    public const int PlacePriority = NewWorldAtmosphere.RegionPriority + 10;
+    static int PlaceMusic(SkyrimMod mod, Worldspace ws, string sourcesDir, JsonElement rec, IMusicTypeGetter template, int j,
+                          Func<string, bool?, FormKey> track)
+    {
+        if (!rec.TryGetProperty("cities", out var cities) || !rec.TryGetProperty("towns", out var towns)) return 0;
+        var db = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sourcesDir))!, "story", "data", "db", "place.jsonl");
+        var regionOf = mod.Regions.Where(r => r.EditorID?.StartsWith("ANW_Region_") == true)
+            .ToDictionary(r => r.EditorID!["ANW_Region_".Length..].Replace("_", "-"), r => r);
+        var cells = ws.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => c.Grid is not null)
+            .ToDictionary(c => (c.Grid!.Point.X, c.Grid.Point.Y));
+        // a piece still to be made (pieces.json `pending`) has no file yet: its places keep their region's music
+        var pending = JsonDocument.Parse(File.ReadAllText(Path.Combine(sourcesDir, "music", "pieces.json"))).RootElement.GetProperty("pieces")
+            .EnumerateArray().Where(x => x.TryGetProperty("pending", out var pe) && pe.GetBoolean()).Select(x => x.GetProperty("id").GetString()!).ToHashSet();
+        var typeOfSlot = new Dictionary<string, FormKey>();
+        FormKey TypeOf(string slot)
+        {
+            if (typeOfSlot.TryGetValue(slot, out var have)) return have;
+            var mt = (MusicType)template.Duplicate(new FormKey(mod.ModKey, IdType + (uint)j++));
+            if (mt.FormKey.ID >= IdPlaceRegion) throw new InvalidDataException("music: place types run into the place regions' ids");
+            mt.EditorID = "ANW_MUSPlace_" + slot.Replace("-", "_");
+            mt.Tracks = new() { track(slot, null), Spacer };
+            mod.MusicTypes.Add(mt);
+            return typeOfSlot[slot] = mt.FormKey;
+        }
+        const float CellUnits = 4096, UnitsPerMetre = 70;
+        int k = 0;
+        foreach (var line in File.ReadLines(db))
+        {
+            var p = JsonDocument.Parse(line).RootElement;
+            var kind = p.GetProperty("place_kind_id").GetString();
+            var id = p.GetProperty("id").GetString()!;
+            var region = p.GetProperty("region_id").GetString()!;
+            string? slot = kind == "city" && cities.TryGetProperty(id, out var cs) ? cs.GetString()
+                : kind == "town" && towns.TryGetProperty(region, out var ts) ? ts.GetString() : null;
+            if (slot is null || pending.Contains(slot)) continue;
+            if (!regionOf.TryGetValue(region, out var parent)) throw new InvalidDataException($"music: {id}'s region {region} is not built");
+            float wx = (float)p.GetProperty("world_x").GetDouble(), wy = (float)p.GetProperty("world_y").GetDouble();
+            float r = (float)p.GetProperty("footprint_radius_m").GetDouble() * UnitsPerMetre;
+            var touched = new List<Cell>();
+            for (int cx = (int)Math.Floor((wx - r) / CellUnits); cx <= (int)Math.Floor((wx + r) / CellUnits); cx++)
+                for (int cy = (int)Math.Floor((wy - r) / CellUnits); cy <= (int)Math.Floor((wy + r) / CellUnits); cy++)
+                {
+                    // the cell's square meets the footprint's circle: the nearest point of the square within r
+                    float nx = Math.Clamp(wx, cx * CellUnits, (cx + 1) * CellUnits), ny = Math.Clamp(wy, cy * CellUnits, (cy + 1) * CellUnits);
+                    if ((nx - wx) * (nx - wx) + (ny - wy) * (ny - wy) <= r * r && cells.TryGetValue((cx, cy), out var c)) touched.Add(c);
+                }
+            if (touched.Count == 0) continue;   // a test world that does not hold the place
+            if (IdPlaceRegion + (uint)k > IdPlaceRegionEnd) throw new InvalidDataException("music: place regions run out of their range");
+            var reg = new Region(new FormKey(mod.ModKey, IdPlaceRegion + (uint)k++), SkyrimRelease.SkyrimSE)
+            {
+                EditorID = "ANW_RegionMus_" + id.Replace("-", "_"),
+                Worldspace = new FormLinkNullable<IWorldspaceGetter>(ws.FormKey),
+                MapColor = System.Drawing.Color.FromArgb(200, 170, 90),
+                Sounds = new RegionSounds
+                {
+                    Flags = RegionData.RegionDataFlag.Override, Priority = (byte)PlacePriority,
+                    Sounds = parent.Sounds?.Sounds is { } ps ? new ExtendedList<RegionSound>(ps.Select(s => s.DeepCopy())) : new(),
+                },
+            };
+            reg.Sounds.Music.SetTo(TypeOf(slot));
+            mod.Regions.Add(reg);
+            foreach (var c in touched)
+            {
+                c.Regions ??= new();
+                c.Regions.Add(new FormLink<IRegionGetter>(reg.FormKey));
+            }
+        }
+        return k;
     }
 
     // A vanilla track of a default type (and a palette's sub-tracks) gets GetInWorldspace(ours) == 0 first.

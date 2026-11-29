@@ -679,6 +679,683 @@
       "cut_s": 5.28,
       "fade_from_s": 4.0,
       "cut_why": "the first 4.0 s as made, then a fade out to the quietest point (200 ms RMS) between 4.0 and 7.5 s, measured at 5.28 s (owner, 2026-11-12)"
+    },
+    {
+      "id": "city-helstrom",
+      "role": "city music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "minutes": 3,
+      "axes": "City music for the great ancient capital in the heart of a sacred tree forest, about 3 minutes, 64 BPM, D dorian, stately processional pulse. [0:00-0:40] Deep drone and a lone cane flute state the four-note call slowly. [0:40-2:10] Massed hollow log drums in a slow processional beat, full low humming choir carrying the call broadly as an anthem, plucked strings walking beneath; grand and proud. [2:10-2:40] A watchful, shadowed passage: low bowed strings, quiet clackers, a hint of menace. [2:40-3:00] The anthem returns softly and ends on the drone. Mood: ancient, dignified, wary. Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse.",
+      "brief": "The capital in the heart of the Hist forest that no invader has taken: grand, ancient and watchful. A slow processional of massed log drums and the full humming choir, the call stated broadly as the city's own anthem, with a hint of menace in the low strings for its dangerous alleys.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse",
+        "own": "The capital in the heart of the Hist forest that no invader has taken"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 180.7,
+        "lufs": -12.0,
+        "true_peak": 0.4,
+        "pulse_bpm": 65,
+        "key": "Bb major",
+        "key_fit": 0.8,
+        "centroid_hz": 437,
+        "onsets_per_s": 1.84,
+        "loudness_by_tenth_db": [
+          -16.0,
+          -14.0,
+          -12.0,
+          -12.0,
+          -10.0,
+          -10.0,
+          -11.0,
+          -12.0,
+          -14.0,
+          -16.0
+        ],
+        "nearest_region_piece": 0.206
+      }
+    },
+    {
+      "id": "city-thorn",
+      "role": "city music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "minutes": 3,
+      "axes": "City music for a sly, busy border market town of rice fields, tolls and smugglers on a jungle coast, about 3 minutes, 100 BPM, A dorian, syncopated groove. [0:00-0:30] Hand drums and bone clackers set a light, swaggering, off-beat market groove. [0:30-2:20] A teasing cane flute plays the four-note call with playful bends and slides, plucked strings and thumb-piano chatter like haggling voices, a conch horn honks now and then; sea air in the reverb. [2:20-3:00] The groove thins to drums and a last sly flute phrase. Mood: cunning, lively, a wink. Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse.",
+      "brief": "A border town of saltrice fields, tolls and smuggling, where the guards look the other way: sly and busy. A light, syncopated market groove on hand drums and clackers, a teasing flute that bends the call, sea air from the coast it sits on.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse",
+        "own": "A border town of saltrice fields, tolls and smuggling, where the guards look the other way"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 150.9,
+        "lufs": -13.1,
+        "true_peak": 0.3,
+        "pulse_bpm": 103,
+        "key": "D minor",
+        "key_fit": 0.87,
+        "centroid_hz": 256,
+        "onsets_per_s": 2.64,
+        "loudness_by_tenth_db": [
+          -15.0,
+          -14.0,
+          -11.0,
+          -10.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -14.0
+        ],
+        "nearest_region_piece": 0.257
+      }
+    },
+    {
+      "id": "city-tsonac",
+      "role": "city music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "minutes": 3,
+      "axes": "City music for a serene terraced city of stone and timber in the jungle uplands, built around a sacred tree that sleeps, about 3 minutes, 72 BPM, E dorian, calm even pulse. [0:00-0:40] Thumb-piano and plucked strings climb in slow stepped phrases, like terraces rising. [0:40-2:20] A hushed humming choir holds long chords like a held breath, breathy cane flute sings the four-note call gently as a lullaby, soft stone-like wooden taps. [2:20-3:00] The steps descend and fade on the drone. Mood: peaceful, patient, dreaming. Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse.",
+      "brief": "A terraced stone city built round a Hist its people say is asleep: serene, patient and orderly. Slow stepped phrases climbing like terraces on thumb piano and plucked strings, a hushed choir like a held breath, the call heard as a lullaby.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse",
+        "own": "A terraced stone city built round a Hist its people say is asleep"
+      },
+      "kept": "t2",
+      "measured": {
+        "seconds": 178.4,
+        "lufs": -12.1,
+        "true_peak": 0.1,
+        "pulse_bpm": 144,
+        "key": "D minor",
+        "key_fit": 0.87,
+        "centroid_hz": 321,
+        "onsets_per_s": 1.56,
+        "loudness_by_tenth_db": [
+          -19.0,
+          -18.0,
+          -13.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -10.0,
+          -14.0,
+          -18.0
+        ],
+        "nearest_region_piece": 0.326
+      }
+    },
+    {
+      "id": "city-archon",
+      "role": "city music",
+      "region": "nushara-bayou",
+      "place": "archon",
+      "minutes": 3,
+      "axes": "City music for a prosperous, bustling harbour city on a bayou estuary where people swim between the quays, about 3 minutes, 92 BPM, G dorian, rolling lilting pulse. [0:00-0:30] Rippling thumb-piano figures like moving water, pattering wooden percussion. [0:30-2:20] A bright, confident breathy flute tune over plucked strings and log drum, conch horns calling across the water with the four-note call, short humming choir swells like ships arriving. [2:20-3:00] Settles back into rippling water figures. Mood: busy, sunny, proud. Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet.",
+      "brief": "The province's great working harbour, where people swim the harbour as a road: bright, bustling and watery. Rolling rhythms, rippling thumb piano like water, conch calls between the quays, a confident tune for a prosperous port.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet",
+        "own": "The province's great working harbour, where people swim the harbour as a road"
+      },
+      "kept": "t2",
+      "measured": {
+        "seconds": 172.3,
+        "lufs": -11.3,
+        "true_peak": 0.2,
+        "pulse_bpm": 123,
+        "key": "D minor",
+        "key_fit": 0.82,
+        "centroid_hz": 590,
+        "onsets_per_s": 1.94,
+        "loudness_by_tenth_db": [
+          -18.0,
+          -14.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -8.0,
+          -23.0,
+          -21.0
+        ],
+        "nearest_region_piece": 0.302
+      }
+    },
+    {
+      "id": "city-aroxhu",
+      "role": "city music",
+      "region": "okuwun-rahei",
+      "place": "aroxhu",
+      "minutes": 3,
+      "axes": "City music for a great tribal town of red clay mounds where a council of elders meets under a sacred tree, about 3 minutes, 76 BPM, C dorian, steady grounded pulse. [0:00-0:30] Deep earthy clay-pot drums and log drums, a heartbeat rhythm. [0:30-2:20] Call and response: a low humming choir of elder voices answers a breathy flute playing the four-note call, thumb-piano patterns weave between, pattering wooden percussion. [2:20-3:00] The drums slow and the choir hums a last chord. Mood: earthy, communal, solemn, warm. Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet.",
+      "brief": "The great red-clay mound town where the council of elders meets under its Hist: earthy, communal and solemn. Deep clay-pot and log drums, a call-and-response between a low choir of elders and the flute, steady and grounded.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet",
+        "own": "The great red-clay mound town where the council of elders meets under its Hist"
+      },
+      "kept": "t2",
+      "measured": {
+        "seconds": 176.1,
+        "lufs": -12.2,
+        "true_peak": 0.2,
+        "pulse_bpm": 76,
+        "key": "Ab major",
+        "key_fit": 0.34,
+        "centroid_hz": 370,
+        "onsets_per_s": 2.1,
+        "loudness_by_tenth_db": [
+          -17.0,
+          -15.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -14.0
+        ],
+        "nearest_region_piece": 0.349
+      }
+    },
+    {
+      "id": "city-truowa",
+      "role": "city music",
+      "region": "lake-ulaish",
+      "place": "truowa",
+      "minutes": 3,
+      "axes": "City music for a small, wealthy merchant city on a great lake shore, elegant and a little guarded, about 3 minutes, 84 BPM in 3/4, F dorian, graceful lilt. [0:00-0:30] Thumb-piano and plucked strings set a graceful lilting figure like oars on a calm lake. [0:30-2:20] Breathy flute and bowed strings in refined counterpoint, the four-note call passed politely between them, soft wooden percussion, a cool, careful edge in the harmony. [2:20-3:00] The lilt fades over still water. Mood: polished, prosperous, reserved. Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet.",
+      "brief": "A small, wealthy merchant city on the lake shore, wary of outsiders: polished, elegant and a little guarded. A graceful lakeside lilt in three, thumb piano and flute in refined counterpoint, a cool, careful edge.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet",
+        "own": "A small, wealthy merchant city on the lake shore, wary of outsiders"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 168.2,
+        "lufs": -11.5,
+        "true_peak": -0.0,
+        "pulse_bpm": 86,
+        "key": "C major",
+        "key_fit": 0.9,
+        "centroid_hz": 578,
+        "onsets_per_s": 1.74,
+        "loudness_by_tenth_db": [
+          -15.0,
+          -13.0,
+          -11.0,
+          -10.0,
+          -13.0,
+          -12.0,
+          -10.0,
+          -11.0,
+          -14.0,
+          -19.0
+        ],
+        "nearest_region_piece": 0.267
+      }
+    },
+    {
+      "id": "city-blackrose",
+      "role": "city music",
+      "region": "tulmek-washes",
+      "place": "blackrose",
+      "minutes": 3,
+      "axes": "City music for a mistrustful lake-island city of stilt districts and boardwalks over dark water, a mixed people who trust no one, about 3 minutes, 70 BPM, limping 7/8, B phrygian. [0:00-0:40] Uneasy low drone, distant muttering low throat-singing, mist. [0:40-2:20] Bone clackers and a muffled log drum in a limping odd-metre rhythm, a reed flute begins the four-note call and breaks it off, thumb-piano figures that never settle, bowed strings creeping. [2:20-3:00] Everything drops to drone and one held flute note. Mood: tense, shifty, watchful. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
+      "brief": "A lake-island city of stilt districts, the old prison's heirs and a people who trust no one: tense, shifty and mixed. Uneasy low drone and muttering throat singing, a limping odd-metre rhythm on clackers, a flute that starts the call and breaks it off.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close",
+        "own": "A lake-island city of stilt districts, the old prison's heirs and a people who trust no one"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 181.2,
+        "lufs": -13.7,
+        "true_peak": 0.0,
+        "pulse_bpm": 144,
+        "key": "C major",
+        "key_fit": 0.67,
+        "centroid_hz": 131,
+        "onsets_per_s": 1.94,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -14.0,
+          -10.0,
+          -10.0,
+          -10.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -14.0,
+          -19.0
+        ],
+        "nearest_region_piece": 0.414
+      }
+    },
+    {
+      "id": "city-gideon",
+      "role": "city music",
+      "region": "kotherra-mangroves",
+      "place": "gideon",
+      "minutes": 3,
+      "axes": "City music for a proud frontier city of courthouses and old stone mansions on a dry road through flooded mangrove hills, formal and defiant, about 3 minutes, 80 BPM, D minor turning to D major, measured tread. [0:00-0:30] Bowed low strings in a dignified, measured march-like tread over drone. [0:30-2:20] The four-note call stated firmly by conch horn like a civic oath, reed flute answering over a rocking undercurrent, steady log drum, plucked strings; it brightens to major with resolve. [2:20-3:00] A firm, quiet close. Mood: formal, independent, resolute. Regional colour of the coast: reed flute over soft bowed strings in a gently rocking 6/8, conch horn answers, open and warm.",
+      "brief": "The western frontier city, the most Cyrodiilic in Argonia, with a courthouse and a council that defies the Archwardens: measured, formal and defiant. A dignified march-like tread in bowed strings, the call stated firmly like a civic oath, with coastal flute colour.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the coast: reed flute over soft bowed strings in a gently rocking 6/8, conch horn answers, open and warm",
+        "own": "The western frontier city, the most Cyrodiilic in Argonia, with a courthouse and a council that defies the Archwardens"
+      },
+      "kept": "t2",
+      "measured": {
+        "seconds": 179.8,
+        "lufs": -12.2,
+        "true_peak": 0.1,
+        "pulse_bpm": 81,
+        "key": "D minor",
+        "key_fit": 0.92,
+        "centroid_hz": 328,
+        "onsets_per_s": 1.91,
+        "loudness_by_tenth_db": [
+          -19.0,
+          -16.0,
+          -13.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -10.0,
+          -9.0,
+          -13.0,
+          -17.0
+        ],
+        "nearest_region_piece": 0.213
+      }
+    },
+    {
+      "id": "city-lilmoth",
+      "role": "city music",
+      "region": "althii-archipelago",
+      "place": "lilmoth",
+      "minutes": 3,
+      "axes": "City music for a small rebuilt stilt city over the drowned ruins of a great old one, haunted by its past, a young sacred tree growing in its lower town, about 3 minutes, 66 BPM in a gently rocking 6/8, E minor, bittersweet. [0:00-0:50] A tender lament on low reed flute over soft rocking water figures and drone. [0:50-2:10] A lone high wordless choir voice sings the four-note call, plucked strings and thumb-piano rise beneath like new growth, a slow warm swell toward hope. [2:10-3:00] Back to the flute, softer and a little brighter. Mood: haunted, mournful, quietly hopeful. Regional colour of the islands: rocking 6/8 reed flute and light plucked cross-rhythms, open sea air.",
+      "brief": "The Festering Jewel, rebuilt small on stilts over a mass grave, its old quarter drowned, a young Hist growing in the lower town: bittersweet and haunted but alive. A tender lament on reed flute over rocking water, the call sung by a lone high voice, slowly finding hope.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the islands: rocking 6/8 reed flute and light plucked cross-rhythms, open sea air",
+        "own": "The Festering Jewel, rebuilt small on stilts over a mass grave, its old quarter drowned, a young Hist growing in the lower town"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 178.3,
+        "lufs": -12.0,
+        "true_peak": 0.2,
+        "pulse_bpm": 66,
+        "key": "C major",
+        "key_fit": 0.67,
+        "centroid_hz": 428,
+        "onsets_per_s": 1.78,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -13.0,
+          -13.0,
+          -12.0,
+          -12.0,
+          -10.0,
+          -10.0,
+          -10.0,
+          -12.0,
+          -21.0
+        ],
+        "nearest_region_piece": 0.217
+      }
+    },
+    {
+      "id": "city-soulrest",
+      "role": "city music",
+      "region": "cape-percar",
+      "place": "soulrest",
+      "minutes": 3,
+      "axes": "City music for a faded old seaport capital with half-empty government halls and contested rule, about 3 minutes, 68 BPM in a slow rocking 6/8, G minor, faded grandeur. [0:00-0:30] Salt-wind drone and a slow rocking pulse of bowed strings. [0:30-2:20] Broad conch horn fanfares of the four-note call, stately but hollow and weary, reed flute and low choir answer, distant log drum like a ceremony no one attends, plucked strings like rigging. [2:20-3:00] The fanfare fades into the sea wind. Mood: nostalgic, proud, faded, uncertain. Regional colour of the coast: reed flute over soft bowed strings in a gently rocking 6/8, conch horn answers, open and warm.",
+      "brief": "The old Third Era capital, a port with no empire left to serve, half its halls empty, three factions contesting it: faded grandeur and salt wind. Broad conch fanfares that sound hollow, a slow rocking sea pulse, the call stately but weary.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the coast: reed flute over soft bowed strings in a gently rocking 6/8, conch horn answers, open and warm",
+        "own": "The old Third Era capital, a port with no empire left to serve, half its halls empty, three factions contesting it"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 175.9,
+        "lufs": -12.3,
+        "true_peak": 0.0,
+        "pulse_bpm": 136,
+        "key": "F major",
+        "key_fit": 0.9,
+        "centroid_hz": 358,
+        "onsets_per_s": 2.22,
+        "loudness_by_tenth_db": [
+          -18.0,
+          -15.0,
+          -13.0,
+          -11.0,
+          -10.0,
+          -12.0,
+          -10.0,
+          -10.0,
+          -10.0,
+          -21.0
+        ],
+        "nearest_region_piece": 0.413
+      }
+    },
+    {
+      "id": "city-stormhold",
+      "role": "city music",
+      "region": "valley-of-storms",
+      "place": "stormhold",
+      "minutes": 3,
+      "axes": "City music for a stern stone-and-mud fortress city on mounds and ravines around a waterfall at a northern border, about 3 minutes, 78 BPM, A mixolydian with darker minor turns, rugged pulse. [0:00-0:30] Rushing plucked-wood figures like falling water, deep drone. [0:30-2:20] A solo cello sings a rugged, rising line, heavy layered low strings and resonant log drums, the four-note call firm and weathered on conch, low humming choir like stone walls. [2:20-3:00] The waterfall figures alone, then a held low chord. Mood: stern, enduring, storm-lit. Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing.",
+      "brief": "The northern gate, a stone-and-mud city on mounds and ravines round a waterfall, home of the oldest Dunmer minority and the customs house: stern, stony and storm-lit. Heavy bowed strings and cello in a rugged rising line, rushing water figures, the call firm and weathered.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing",
+        "own": "The northern gate, a stone-and-mud city on mounds and ravines round a waterfall, home of the oldest Dunmer minority and the customs house"
+      },
+      "kept": "t2",
+      "measured": {
+        "seconds": 177.6,
+        "lufs": -11.6,
+        "true_peak": 0.2,
+        "pulse_bpm": 81,
+        "key": "F minor",
+        "key_fit": 0.8,
+        "centroid_hz": 525,
+        "onsets_per_s": 2.65,
+        "loudness_by_tenth_db": [
+          -18.0,
+          -14.0,
+          -12.0,
+          -11.0,
+          -13.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -15.0
+        ],
+        "nearest_region_piece": 0.24
+      }
+    },
+    {
+      "id": "town-nha-enasa",
+      "role": "town music",
+      "region": "nha-enasa",
+      "minutes": 2.5,
+      "axes": "Town music for a friendly river market town at a fork where boats and caravans trade, about 2 minutes 30, 88 BPM, D mixolydian, easy lilting walking rhythm. A solo cello plays a warm walking tune over plucked strings and rippling plucked-wood figures, light hand drums and clackers like a market, the four-note call once in the cello and once on flute. Gentle shape, one fuller middle. Mood: friendly, unhurried, busy. Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing.",
+      "brief": "The river market towns of the Nha-Enasa, where river stations, landholders and caravan drivers trade at a fork: friendly, unhurried traffic. A walking cello tune over plucked strings with a lilting market rhythm.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing",
+        "own": "The river market towns of the Nha-Enasa, where river stations, landholders and caravan drivers trade at a fork"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 147.9,
+        "lufs": -11.6,
+        "true_peak": 0.2,
+        "pulse_bpm": 60,
+        "key": "F minor",
+        "key_fit": 0.86,
+        "centroid_hz": 514,
+        "onsets_per_s": 2.14,
+        "loudness_by_tenth_db": [
+          -15.0,
+          -14.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -18.0
+        ],
+        "nearest_region_piece": 0.211
+      }
+    },
+    {
+      "id": "town-valley-of-storms",
+      "role": "town music",
+      "region": "valley-of-storms",
+      "minutes": 2.5,
+      "axes": "Town music for a hardy reed-boat and fishing town in a stormy northern river valley, about 2 minutes 30, 92 BPM, G mixolydian, sturdy rowing rhythm. A cello and bowed folk fiddle share a sturdy, cheerful tune over a rowing rhythm of reed rattles and wooden knocks, layered low strings beneath, the four-note call on fiddle. Shape: steady, a brighter middle, firm end. Mood: hardy, practical, cheerful under grey skies. Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing.",
+      "brief": "The reed-boat and fish-weir towns of the stormy northern valley: hardy, practical and cheerful under grey skies. A sturdy cello and fiddle tune over a rowing rhythm of reed rattles and wood.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the river valleys: a solo cello singing long phrases over layered low strings, rippling plucked-wood figures, mixolydian, flowing",
+        "own": "The reed-boat and fish-weir towns of the stormy northern valley"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 151.0,
+        "lufs": -12.1,
+        "true_peak": 0.2,
+        "pulse_bpm": 62,
+        "key": "D minor",
+        "key_fit": 0.9,
+        "centroid_hz": 386,
+        "onsets_per_s": 2.06,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -14.0,
+          -13.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -10.0,
+          -10.0,
+          -11.0
+        ],
+        "nearest_region_piece": 0.213
+      }
+    },
+    {
+      "id": "town-okuwun-rahei",
+      "role": "town music",
+      "region": "okuwun-rahei",
+      "minutes": 2.5,
+      "axes": "Town music for a lively trading town of clay mounds and lake docks, open to anyone who pays, about 2 minutes 30, 96 BPM, A dorian, bouncy pulse. Thumb-piano and breathy flute in quick trading-patter phrases, clay-pot drums and pattering wooden percussion, a short humming choir refrain, the four-note call on flute. Shape: lively, a brief quiet bridge, lively close. Mood: open, bargaining, sociable. Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet.",
+      "brief": "The clay-mound country's trading towns and the freebooters' port: open to anyone who pays. Thumb piano and flute in a lively trading patter over clay-pot drums.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the green marsh: thumb-piano and breathy flute trading phrases, pattering wooden percussion, dorian mode, gentle and wet",
+        "own": "The clay-mound country's trading towns and the freebooters' port"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 148.8,
+        "lufs": -11.7,
+        "true_peak": 0.1,
+        "pulse_bpm": 99,
+        "key": "C# minor",
+        "key_fit": 0.73,
+        "centroid_hz": 572,
+        "onsets_per_s": 2.52,
+        "loudness_by_tenth_db": [
+          -15.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -11.0,
+          -19.0,
+          -11.0,
+          -9.0,
+          -11.0,
+          -16.0
+        ],
+        "nearest_region_piece": 0.619
+      }
+    },
+    {
+      "id": "town-banujha-basin",
+      "role": "town music",
+      "region": "banujha-basin",
+      "minutes": 2.5,
+      "axes": "Town music for proud fortified stilt towns of tribes who once burned their oppressors' mines, on dark swamp water, about 2 minutes 30, 74 BPM, E minor, firm steady beat. Low drone and humming choir, a firm defiant log-drum beat, soft thumb-piano, a reed flute states the four-note call like a remembered victory, a smoky haze in the reverb. Shape: grows from quiet to proud, then settles. Mood: proud, defiant, guarded. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
+      "brief": "The Mine-Burner tribes' fortified stilt towns behind Soulrest: proud, defiant and smoky. Low drone and humming choir with a firm defiant drum beat, the call like a remembered victory.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close",
+        "own": "The Mine-Burner tribes' fortified stilt towns behind Soulrest"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 156.7,
+        "lufs": -12.5,
+        "true_peak": 0.5,
+        "pulse_bpm": 99,
+        "key": "E minor",
+        "key_fit": 0.72,
+        "centroid_hz": 296,
+        "onsets_per_s": 1.27,
+        "loudness_by_tenth_db": [
+          -18.0,
+          -15.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -12.0,
+          -10.0,
+          -9.0,
+          -13.0,
+          -19.0
+        ],
+        "nearest_region_piece": 0.364
+      }
+    },
+    {
+      "id": "town-ultherus-swamp",
+      "role": "town music",
+      "region": "ultherus-swamp",
+      "minutes": 2.5,
+      "axes": "Town music for an orderly, prosperous town on a ring of dry ground in a deep swamp, famous for hanging tin-and-copper wind chimes, about 2 minutes 30, 70 BPM, C dorian, calm even pulse. Soft glinting chime-like thumb-piano and plucked tones over the deep drone and humming choir, gentle wooden percussion, the four-note call rung out on the chime-like tones. Shape: calm throughout, a soft swell. Mood: tidy, calm, gently prosperous. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
+      "brief": "The Chime-Keepers' orderly towns on rings of dry ground in the deep swamp, famous for tin-and-copper chimes: tidy, glinting, calm. Soft metallic chime-like plucked tones over the swamp's drone and choir.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close",
+        "own": "The Chime-Keepers' orderly towns on rings of dry ground in the deep swamp, famous for tin-and-copper chimes"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 149.6,
+        "lufs": -11.9,
+        "true_peak": 0.3,
+        "pulse_bpm": 72,
+        "key": "D minor",
+        "key_fit": 0.92,
+        "centroid_hz": 379,
+        "onsets_per_s": 1.62,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -14.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -10.0,
+          -10.0,
+          -13.0,
+          -21.0
+        ],
+        "nearest_region_piece": 0.109
+      }
+    },
+    {
+      "id": "town-tulmek-washes",
+      "role": "town music",
+      "region": "tulmek-washes",
+      "minutes": 2.5,
+      "axes": "Town music for road and toll towns on ridges of dry ground in a misty swamp, where travellers rest, about 2 minutes 30, 72 BPM, A minor, slow steady walking pulse. Drone and low humming choir, soft thumb-piano walking figures, a road-weary reed flute plays the four-note call, a few chime-like plucked tones, muffled log drum. Shape: steady, one gentle swell, quiet end. Mood: weary, welcoming, misty. Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close.",
+      "brief": "The toll and road towns of the washes on the Soulrest, Blackrose and Helstrom roads: weary travellers, tidy chime-hung stops. A slow, steady walking pulse on drone and thumb piano, a road-weary flute.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the dark swamp: slow held tones over the deep drone, humming choir, soft thumb-piano, minor mode, misty and close",
+        "own": "The toll and road towns of the washes on the Soulrest, Blackrose and Helstrom roads"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 147.2,
+        "lufs": -12.1,
+        "true_peak": -0.1,
+        "pulse_bpm": 74,
+        "key": "E minor",
+        "key_fit": 0.73,
+        "centroid_hz": 316,
+        "onsets_per_s": 1.43,
+        "loudness_by_tenth_db": [
+          -16.0,
+          -13.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -11.0,
+          -11.0,
+          -19.0
+        ],
+        "nearest_region_piece": 0.253
+      }
+    },
+    {
+      "id": "town-althii-archipelago",
+      "role": "town music",
+      "region": "althii-archipelago",
+      "minutes": 2.5,
+      "axes": "Town music for a sunny island market town of rice, shellfish and reed facing a bayou, about 2 minutes 30, 90 BPM in a rocking 6/8, F major, easy swaying pulse. A bright reed flute tune over light plucked cross-rhythms and thumb-piano, soft hand drums, a conch answers with the four-note call, sea breeze in the reverb. Shape: light, one fuller middle with choir hum, light close. Mood: sunny, easy, welcoming. Regional colour of the islands: rocking 6/8 reed flute and light plucked cross-rhythms, open sea air.",
+      "brief": "The Three Waters Tribe's island market town of rice, shellfish and reed: bright, sunny and easy. A rocking flute tune with light plucked cross-rhythms and island air.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the islands: rocking 6/8 reed flute and light plucked cross-rhythms, open sea air",
+        "own": "The Three Waters Tribe's island market town of rice, shellfish and reed"
+      },
+      "kept": "t1",
+      "measured": {
+        "seconds": 151.0,
+        "lufs": -11.6,
+        "true_peak": 0.1,
+        "pulse_bpm": 60,
+        "key": "Eb minor",
+        "key_fit": 0.81,
+        "centroid_hz": 549,
+        "onsets_per_s": 2.12,
+        "loudness_by_tenth_db": [
+          -19.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -11.0,
+          -12.0,
+          -15.0
+        ],
+        "nearest_region_piece": 0.631
+      }
     }
   ]
 }

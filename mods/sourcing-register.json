@@ -1274,9 +1274,9 @@
   "source_url": "https://fal.ai/models/google/lyria-3.5",
   "version": "0.1.0 (row argonia-soundtrack)",
   "licence": "our own: Google Lyria 3.5 outputs through fal.ai belong to the requester, commercial use allowed (fal's terms); the theme slot holds the owner's own Overture",
-  "used_by": "the NewWorld profile: the new world's music records (exploration per region, combat, stings), docs/design/music.md",
+  "used_by": "the NewWorld profile: the new world's music records (exploration per region, combat, stings), docs/design/music.md; the city music (one piece per city) and the town music (one per region with towns), played in their footprints",
   "linked_or_forked_by": "none: built by tools/newworld/music/soundtrack.py into the private mod cache, never committed (decision 0003)",
-  "notes": "prompts are our own descriptions (newworld/sources/music/pieces.json); no third-party audio was given to the model; each piece's reference track is used for described feel only, never named in a prompt."
+  "notes": "prompts are our own descriptions (newworld/sources/music/pieces.json); no third-party audio was given to the model; each piece's reference track is used for described feel only, never named in a prompt. City and town pieces (2026-11-29, #108): written from each place record, its culture and its region class (pieces.json brief and hierarchy); takes kept by measure (tools/newworld/fal_pending.py)."
  },
  {
   "name": "Stormhold Warrior Armor SSE - Port Plus (Nexus 96559)",
@@ -2104,6 +2104,15 @@
   "used_by": "new world places (asset-only models, converted from 2011 Skyrim to SE by infra/gpu-box/nifconv)",
   "linked_or_forked_by": "assets copied by our records; not redistributed",
   "notes": "Author Imperial Geographical Society (a shared account of modders; the kit descends from Varlaisaran's Adabala resource, retextured and expanded by the Beyond Skyrim team, with Tarius's interior kit). Terms found on the Nexus page (2026-11-24): none stated (no permission, credit or upload terms in the description). Owner ruled 2026-11-24: a private, undistributed build, so taken. Reconfirm with the author before any distribution."
+ },
+ {
+  "name": "Elder Souls: Argonia soundscape pieces (our own, generated): argonia-soundscape",
+  "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3",
+  "version": "0.1.0 (row argonia-soundtrack, sound/fx/argonia/amb)",
+  "licence": "our own: ElevenLabs Sound Effects v3 outputs through fal.ai belong to the requester, commercial use allowed (fal terms)",
+  "used_by": "the NewWorld profile: far creature calls in the region soundscapes and the alarm calls (docs/design/soundscape.md)",
+  "linked_or_forked_by": "none: built by tools/newworld/music/soundtrack.py into the same private pack as the music, never committed (decision 0003)",
+  "notes": "prompts are our own descriptions of real-world animals and habitats (newworld/sources/soundscape/pieces.json); every other soundscape layer is a sound record of the load order (Skyrim, Tropical Skyrim, King of the Murkmire), referenced, never copied."
  },
  {
   "name": "skyrim-modding-tools-core (crash rules)",

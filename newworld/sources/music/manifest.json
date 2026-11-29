@@ -1,5 +1,5 @@
 {
-  "about": "Generation manifest: piece -> take -> fal request id (google/lyria-3.5, $0.10 per generation, 2026-11-12). A restart reads results by request id and never resubmits. Audio is never committed; kept files live at s3://argonia-private-050977237313/nw/music/. sting-levelup's generated takes were rejected (owner, 2026-11-12); the 8 s Overture excerpts were rejected too; round 4 (8 takes, $0.80, nw/music/round4/) was briefed as one swell into an arrival and measured against two tests (phrase start, rise): t5 and t6 passed, t5 is kept; the kept take t9 is in the bucket at nw/music/round3/sting-levelup-t9-rejected.mp3. sting-levelup r4-t5 is approved (owner, 2026-11-12). music-levelup: the Overture excerpt (1:59.6-2:18.6) was rejected (owner, 2026-11-12: too loud and dramatic); round 5 (12 takes, $1.20, one declined by the content checker) was briefed from Skyrim's measured level-up traits; t8, t10, t11 passed; t8 is kept (ours/music-levelup.mp3, a 19 s cut); the passing cuts are at nw/music/round5/.",
+  "about": "Generation manifest: piece -> take -> fal request id (google/lyria-3.5, $0.10 per generation, 2026-11-12). A restart reads results by request id and never resubmits. Audio is never committed; kept files live at s3://argonia-private-050977237313/nw/music/. sting-levelup's generated takes were rejected (owner, 2026-11-12); the 8 s Overture excerpts were rejected too; round 4 (8 takes, $0.80, nw/music/round4/) was briefed as one swell into an arrival and measured against two tests (phrase start, rise): t5 and t6 passed, t5 is kept; the kept take t9 is in the bucket at nw/music/round3/sting-levelup-t9-rejected.mp3. sting-levelup r4-t5 is approved (owner, 2026-11-12). music-levelup: the Overture excerpt (1:59.6-2:18.6) was rejected (owner, 2026-11-12: too loud and dramatic); round 5 (12 takes, $1.20, one declined by the content checker) was briefed from Skyrim's measured level-up traits; t8, t10, t11 passed; t8 is kept (ours/music-levelup.mp3, a 19 s cut); the passing cuts are at nw/music/round5/. Round 6 (2026-11-29, #108): the city and town pieces, takes in nw/music/round6/; made and picked by tools/newworld/fal_pending.py.",
   "model": "google/lyria-3.5 via fal.ai",
   "takes": {
     "theme": {
@@ -124,6 +124,107 @@
       "r5-t10": "01a1d123-a264-7fb0-9fd9-5ae56f10d057",
       "r5-t11": "01a1d123-a23a-7f62-a2e8-900096b011c3",
       "r5-t12": "01a1d123-a254-7b52-83e0-85363691ba78"
+    },
+    "city-helstrom": {
+      "t1": "01a226cb-8cb0-7ab3-ba01-ce247977f132",
+      "t2": "01a226cb-8ce0-7f71-ae07-e6551bc8b1fc"
+    },
+    "city-thorn": {
+      "t1": "01a226cb-8d7f-76a3-97be-6e8fb5bef6cc",
+      "t2": "01a226cb-8cb7-77f2-b38f-442242b42bd9"
+    },
+    "city-tsonac": {
+      "t1": "01a226cb-8cba-7053-af9e-b45f09aa51f3",
+      "t2": "01a226cb-8cf4-73c3-95ff-d42e4e3bdb77"
+    },
+    "city-archon": {
+      "t1": "01a226cb-8d01-7be3-ba41-57688196bf94",
+      "t2": "01a226cb-8cfe-7f50-a686-c2672421484a"
+    },
+    "city-aroxhu": {
+      "t1": "01a226cc-26b7-7671-8ffb-086af4bf7097",
+      "t2": "01a226f3-cbff-7f03-bb1d-b16bc4c3dd48"
+    },
+    "croc-bellow": {
+      "t1": "01a226f5-a294-77b1-8390-7534c29c7076"
+    },
+    "wamasu-rumble": {
+      "t1": "01a226f5-a2b0-7f22-ab14-6c6edc8b973c"
+    },
+    "hackwing-cry": {
+      "t1": "01a226f5-a2bf-7713-8d17-432f7e6de7df"
+    },
+    "kagouti-bellow": {
+      "t1": "01a226f5-a2de-71c0-87fb-b00d909f5175"
+    },
+    "bog-dog-howl": {
+      "t1": "01a226f5-a2be-7903-a93c-b9693ca9e2ec"
+    },
+    "whale-song": {
+      "t1": "01a226f5-a2c4-7fb1-8f17-658b51876d7d"
+    },
+    "sea-drake-call": {
+      "t1": "01a226f5-a2b1-7230-ad3a-118b0f30d11e"
+    },
+    "alarm-wetland": {
+      "t1": "01a226f5-a2b4-7e03-afe9-ab644123f643"
+    },
+    "alarm-canopy": {
+      "t1": "01a226f6-1067-73d1-9fb1-ba4e02b26986"
+    },
+    "alarm-coast": {
+      "t1": "01a226f6-109f-7372-82a0-56571ecb6b32"
+    },
+    "alarm-highland": {
+      "t1": "01a226f6-10a5-71f1-a372-0eaa989811fd"
+    },
+    "alarm-night": {
+      "t1": "01a226f6-1062-7060-8206-cbd459a6d226"
+    },
+    "city-truowa": {
+      "t1": "01a226f3-cba3-7e60-a2f4-50a82b25fdcf",
+      "t2": "01a226f3-cdf0-7b82-bf76-b41c0d25a428"
+    },
+    "city-blackrose": {
+      "t1": "01a226f3-cbf1-7620-97b5-f1d09149b352",
+      "t2": "01a226f3-cbf5-7fb1-9427-1243e38ff574"
+    },
+    "city-gideon": {
+      "t1": "01a226f3-cbf8-7611-ba5c-443b8f582fca",
+      "t2": "01a226f3-cbec-7943-be01-e0cbc7589fdd"
+    },
+    "city-lilmoth": {
+      "t1": "01a226f4-8bf2-7832-b701-bdf037f1a3b8",
+      "t2": "01a226f4-8c54-7862-b74a-479486716c91"
+    },
+    "city-soulrest": {
+      "t1": "01a226f4-8c4c-76c0-837c-747db00ddd3b",
+      "t2": "01a226f4-8c52-7972-a036-8ff025034552"
+    },
+    "city-stormhold": {
+      "t1": "01a226f4-8c51-7d01-af52-2de8a46a4644",
+      "t2": "01a226f4-8c4e-7db1-827e-57c4a5594100"
+    },
+    "town-nha-enasa": {
+      "t1": "01a226f4-8c24-75a0-ae7f-2af65d38cf55"
+    },
+    "town-valley-of-storms": {
+      "t1": "01a226f4-8c6f-73d2-8f56-c595a6cffc6c"
+    },
+    "town-okuwun-rahei": {
+      "t1": "01a226f5-49d2-7ec1-a429-02fe6da7879b"
+    },
+    "town-banujha-basin": {
+      "t1": "01a226f5-49d1-76c3-98c7-bbaa93322705"
+    },
+    "town-ultherus-swamp": {
+      "t1": "01a226f5-498a-7101-9eff-157b3ef8891b"
+    },
+    "town-tulmek-washes": {
+      "t1": "01a226f5-49e2-7442-a3a7-c1160f5c56c3"
+    },
+    "town-althii-archipelago": {
+      "t1": "01a226f5-49d8-73f1-8c64-aef16fe7b767"
     }
   },
   "files": {

@@ -431,6 +431,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   no such term). Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate
   now fails on a row without that dated reading. King of the Murkmire asks that addons made from it use no AI; it
   stays in use on the owner's own permission of 2026-09-24 and his ruling to use it as planned.
+- 2026-11-29 (#108, city and town music and the soundscape; decided by the lead, for the owner to confirm (#108)):
+  there is a town piece only for the 7 regions that have towns, not all 24, because a piece no town plays would never
+  be heard. A city or town's music plays in every cell its footprint circle touches, so it can begin up to one cell
+  (about 58 metres) before the edge of the town. The soundscape uses the sound records of Skyrim and the mods we
+  already load wherever they fit, and new sounds made with Fal only for what they lack: far creature calls and the
+  alarm calls. Alarm calls are built from records alone. The animals' call plays from the predator's side, and each
+  predator gives it at most once every 40 seconds. If the owner hears no alarm call in game, one setting
+  (ANW_AlarmCallScript to 1) switches to a small script that plays the same calls, with no rebuild. Regions whose
+  animals include no birds (Aunike Ridge, for example) have no bird layer.
 
 - **2026-11-29, new art (decided by the lead, for the owner to confirm, #108).** Generated buildings are cut no lower
   than 30,000 triangles where they are looked at closely (the hut's 14,000 cut flattened its roots), and every

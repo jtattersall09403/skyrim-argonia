@@ -146,7 +146,9 @@ WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/New
              "src:tools/ArgoniaPlugin/FormIds.cs", "src:tools/ArgoniaPlugin/NewWorldTravel.cs",
              "src:newworld/sources/travel/menu.json", "src:tools/ArgoniaPlugin/NewWorldMusic.cs",
              "src:newworld/sources/music/records.json", "src:newworld/sources/music/pieces.json",
-             "src:newworld/sources/atmosphere/regions.json", IDSPACE + "#music")
+             "src:newworld/sources/atmosphere/regions.json", "src:tools/ArgoniaPlugin/NewWorldAlarm.cs",
+             "db:place[id,place_kind_id,region_id,world_x,world_y,footprint_radius_m]",
+             IDSPACE + "#music,soundscape")
 # A stage reads of the table only the rows it allocates from (`#row,row`): a row added for another stage moves none.
 IDSPACE_PLACE = IDSPACE + "#placed,placed-high,navmesh"
 IDSPACE_EDITS = IDSPACE + "#added,placed,placed-high,navmesh"
@@ -367,9 +369,10 @@ STAGES: tuple[Stage, ...] = (
           gb=0.3, minutes=0.2),
     Stage("atmosphere", "the weather, image space, lighting and climate records' spec",
           cmds=((PY, "-m", "tools.newworld.atmosphere", "spec", "--plugin", PLUGIN),
-                (PY, "-m", "tools.newworld.sound", "spec", "--plugin", PLUGIN)),
+                (PY, "-m", "tools.newworld.soundscape", "spec", "--plugin", PLUGIN)),
           after=("tools",),
-          reads=("src:newworld/sources/atmosphere/*.json", "src:newworld/sources/identity/*.json", "src:tools/newworld/sound.py", "db:atmosphere_class", "db:region_atmosphere",
+          reads=("src:newworld/sources/atmosphere/*.json", "src:newworld/sources/identity/*.json", "src:tools/newworld/sound.py",
+                 "src:newworld/sources/soundscape/*.json", "src:tools/newworld/soundscape.py", "db:atmosphere_class", "db:region_atmosphere",
                  "src:tools/ArgoniaPlugin/NewWorldAtmosphere.cs",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", "src:tools/newworld/atmosphere.py", DBPY),
           writes=("out:newworld/plugin/atmosphere.json",), gb=0.5, minutes=0.2, lock="dotnet"),

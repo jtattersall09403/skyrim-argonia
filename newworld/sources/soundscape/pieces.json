@@ -1,0 +1,283 @@
+{
+ "about": "Our own soundscape pieces, made with Fal (docs/design/soundscape.md). Each is a one-shot WAV at Data\\Sound\\fx\\argonia\\amb\\<id>.wav, built to its target_lufs by tools/newworld/music/soundtrack.py (the same pack as the music). `pending` means not yet made: the world builds without it and `python3 tools/newworld/fal_pending.py` makes it from this brief. Prompts name real-world animals and habitats only. Licence: our own work (fal.ai's terms give the requester the outputs, commercial use allowed); credited in mods/sourcing-register.json row argonia-soundscape.",
+ "endpoint": "elevenlabs/sound-effects/v3",
+ "pieces": [
+  {
+   "id": "croc-bellow",
+   "layer": "far",
+   "creatures": [
+    "crocodile"
+   ],
+   "seconds": 8,
+   "loop": false,
+   "chance": 0.008,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A crocodile bellowing far away across still swamp water at dawn, a deep rumbling growl with a low vibration, distant and soft, natural field recording, no music, no other animals",
+   "kept": "t1",
+   "measured": {
+    "seconds": 8.0,
+    "lufs": -43.7,
+    "true_peak": -25.4,
+    "pulse_bpm": 112,
+    "key": "D minor",
+    "key_fit": 0.77,
+    "centroid_hz": 510,
+    "onsets_per_s": 0.62
+   }
+  },
+  {
+   "id": "wamasu-rumble",
+   "layer": "far",
+   "creatures": [
+    "wamasu",
+    "storm-wamasu"
+   ],
+   "seconds": 8,
+   "loop": false,
+   "chance": 0.006,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A huge reptile's long low rumbling call far off across a marsh at night, with a faint dry crackle like static in the air, distant, natural ambience, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 8.0,
+    "lufs": -32.9,
+    "true_peak": -19.6,
+    "pulse_bpm": 112,
+    "key": "F major",
+    "key_fit": 0.74,
+    "centroid_hz": 116,
+    "onsets_per_s": 2.25
+   }
+  },
+  {
+   "id": "hackwing-cry",
+   "layer": "far",
+   "creatures": [
+    "hackwing"
+   ],
+   "seconds": 5,
+   "loop": false,
+   "chance": 0.008,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A large bird of prey screeching high overhead and far away above a tropical swamp, two harsh cries, distant, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 5.0,
+    "lufs": -22.5,
+    "true_peak": -11.1,
+    "pulse_bpm": 56,
+    "key": "F# minor",
+    "key_fit": 0.62,
+    "centroid_hz": 1841,
+    "onsets_per_s": 1.2
+   }
+  },
+  {
+   "id": "kagouti-bellow",
+   "layer": "far",
+   "creatures": [
+    "kagouti",
+    "spike-ox"
+   ],
+   "seconds": 6,
+   "loop": false,
+   "chance": 0.006,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A large grazing beast giving a gruff grunting bellow far away across dry grassland, distant, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 6.0,
+    "lufs": -46.9,
+    "true_peak": -29.9,
+    "pulse_bpm": 103,
+    "key": "C major",
+    "key_fit": 0.83,
+    "centroid_hz": 396,
+    "onsets_per_s": 2.0
+   }
+  },
+  {
+   "id": "bog-dog-howl",
+   "layer": "far",
+   "creatures": [
+    "bog-dog",
+    "red-wolf"
+   ],
+   "seconds": 6,
+   "loop": false,
+   "chance": 0.006,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A wild dog howling once far away in a swamp at night, answered faintly by another, distant, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 6.0,
+    "lufs": -29.2,
+    "true_peak": -18.7,
+    "pulse_bpm": 129,
+    "key": "A minor",
+    "key_fit": 0.36,
+    "centroid_hz": 468,
+    "onsets_per_s": 1.83
+   }
+  },
+  {
+   "id": "whale-song",
+   "layer": "far",
+   "creatures": [
+    "great-whale"
+   ],
+   "seconds": 12,
+   "loop": false,
+   "chance": 0.008,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "A great whale's low moaning song heard faintly from far out at sea above the waves, slow and haunting, natural recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 12.0,
+    "lufs": -23.2,
+    "true_peak": -14.8,
+    "pulse_bpm": 103,
+    "key": "C# minor",
+    "key_fit": 0.49,
+    "centroid_hz": 146,
+    "onsets_per_s": 3.0
+   }
+  },
+  {
+   "id": "sea-drake-call",
+   "layer": "far",
+   "creatures": [
+    "sea-drake",
+    "megalodon"
+   ],
+   "seconds": 6,
+   "loop": false,
+   "chance": 0.005,
+   "target_lufs": -28,
+   "attenuation_db": 6,
+   "prompt": "Something very large surfacing far out at sea at night, a heavy splash and a deep breathy exhale, distant, natural recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 6.0,
+    "lufs": -31.0,
+    "true_peak": -12.7,
+    "pulse_bpm": 117,
+    "key": "A minor",
+    "key_fit": 0.57,
+    "centroid_hz": 950,
+    "onsets_per_s": 0.5
+   }
+  },
+  {
+   "id": "alarm-wetland",
+   "layer": "alarm",
+   "voice": "wetland",
+   "hours": "day",
+   "seconds": 5,
+   "loop": false,
+   "target_lufs": -18,
+   "prompt": "Marsh birds giving sudden alarm calls nearby: herons croaking harshly as they take off with heavy wingbeats, small reed birds scolding with sharp ticks, a kingfisher's rattling alarm, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 5.0,
+    "lufs": -28.8,
+    "true_peak": -6.8,
+    "pulse_bpm": 112,
+    "key": "D major",
+    "key_fit": 0.7,
+    "centroid_hz": 1324,
+    "onsets_per_s": 2.0
+   }
+  },
+  {
+   "id": "alarm-canopy",
+   "layer": "alarm",
+   "voice": "canopy",
+   "hours": "day",
+   "seconds": 5,
+   "loop": false,
+   "target_lufs": -18,
+   "prompt": "Small jungle birds suddenly mobbing a hidden predator in the canopy: rapid scolding chatter and sharp alarm chips from many birds, one loud parrot-like alarm screech, leaves rustling, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 5.0,
+    "lufs": -19.0,
+    "true_peak": -5.3,
+    "pulse_bpm": 96,
+    "key": "Ab minor",
+    "key_fit": 0.27,
+    "centroid_hz": 4277,
+    "onsets_per_s": 2.6
+   }
+  },
+  {
+   "id": "alarm-coast",
+   "layer": "alarm",
+   "voice": "coast",
+   "hours": "day",
+   "seconds": 5,
+   "loop": false,
+   "target_lufs": -18,
+   "prompt": "Gulls and shorebirds giving loud alarm calls and lifting off a beach together, piping plover-like alarm notes, flapping wings over gentle surf, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 5.0,
+    "lufs": -26.5,
+    "true_peak": -13.2,
+    "pulse_bpm": 89,
+    "key": "F minor",
+    "key_fit": 0.45,
+    "centroid_hz": 2566,
+    "onsets_per_s": 0.8
+   }
+  },
+  {
+   "id": "alarm-highland",
+   "layer": "alarm",
+   "voice": "highland",
+   "hours": "day",
+   "seconds": 4,
+   "loop": false,
+   "target_lufs": -18,
+   "prompt": "A startled wild goat snorting loudly and stamping on rock, small birds giving sharp ticking alarm calls in dry scrub, wind, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 4.0,
+    "lufs": -35.4,
+    "true_peak": -16.9,
+    "pulse_bpm": 56,
+    "key": "D minor",
+    "key_fit": 0.47,
+    "centroid_hz": 1286,
+    "onsets_per_s": 1.5
+   }
+  },
+  {
+   "id": "alarm-night",
+   "layer": "alarm",
+   "voice": "night",
+   "hours": "night",
+   "seconds": 4,
+   "loop": false,
+   "target_lufs": -18,
+   "prompt": "At night in a swamp, a frog chorus breaks off: one startled frog squeak, then several frogs plopping and splashing as they dive into the water, then quiet water and faint insects, natural field recording, no music",
+   "kept": "t1",
+   "measured": {
+    "seconds": 4.0,
+    "lufs": -23.1,
+    "true_peak": -0.9,
+    "pulse_bpm": 117,
+    "key": "B minor",
+    "key_fit": 0.56,
+    "centroid_hz": 1925,
+    "onsets_per_s": 0.75
+   }
+  }
+ ]
+}

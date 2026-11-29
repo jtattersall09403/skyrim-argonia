@@ -42,16 +42,45 @@ def plays_in(track: dict, world: str, has) -> bool:
     return True
 
 
+def cell_music(H: dict, c: dict) -> str | None:
+    """The music type a cell plays: of its regions (cells.tsv `regions`, else `region`) the one whose sound data carries a
+    music type at the highest priority (a city's or town's region over its region's, as Skyrim's town regions)."""
+    regs = {r["edid"]: r for r in H.get("regions") or []}
+    names = [x for x in (c.get("regions") or c.get("region") or "").split(";") if x]
+    withm = [regs[n] for n in names if n in regs and regs[n].get("music")]
+    return max(withm, key=lambda r: r.get("sound_priority") or 0)["music"] if withm else None
+
+
+def place_rows(H: dict, cells: dict, has, places: dict) -> list[tuple]:
+    """Each city and town with its piece made (places: region edid -> slot) has its region laid over at least one cell,
+    and those cells play its music type, whose track is the place's slot and plays."""
+    types = H.get("music_types") or {}
+    world = (H.get("world") or {}).get("form_key") or ""
+    regs = {r["edid"]: r for r in H.get("regions") or []}
+    bad, laid = [], 0
+    for edid, slot in places.items():
+        r = regs.get(edid)
+        mine = [c for c in cells.values() if edid in (c.get("regions") or "").split(";")]
+        t = (r or {}).get("music")
+        tracks = (types.get(t) or {}).get("tracks") or []
+        ok = r is not None and mine and all(cell_music(H, c) == t for c in mine) \
+            and any(plays_in(tr, world, has) and music_key(tr.get("file") or "").endswith(f"{slot}.wav") for tr in tracks)
+        laid += len(mine)
+        if not ok:
+            bad.append(edid)
+    return [("every city and town plays its own piece in the cells its footprint touches (its region over the region's)",
+             f"{len(places) - len(bad)}/{len(places)}", bool(places) and not bad, f"wrong: {bad[:4]}" if bad else f"{laid} cells")]
+
+
 def music_rows(H: dict, cells: dict, has) -> list[tuple]:
     """(requirement, value, ok, detail) rows."""
     types = H.get("music_types") or {}
     w = H.get("world") or {}
     world = w.get("form_key") or ""
-    reg_music = {r["edid"]: r.get("music") for r in H.get("regions") or []}
     playable = {t: sum(plays_in(tr, world, has) for tr in v["tracks"]) for t, v in types.items()}
     silent, by = [], {}
     for k, c in cells.items():
-        t = reg_music.get(c.get("region") or "") or w.get("music")
+        t = cell_music(H, c) or w.get("music")
         by[t] = by.get(t, 0) + 1
         if not t or not playable.get(t):
             silent.append(k)
@@ -82,3 +111,39 @@ def location_rows(H: dict, cells: dict) -> list[tuple]:
              bool(cells) and not wrong, f"e.g. {sorted(wrong)[:4]}" if wrong else ""),
             ("each region's location has the world's location as parent", sorted(top, key=str), top == {"ANW_Loc_World"}, "")]
     return rows
+
+
+def expected_places(repo=None) -> dict:
+    """region edid -> slot for every city and town whose piece is made (records.json cities, towns; pieces.json)."""
+    import json
+    from pathlib import Path
+    repo = Path(repo or Path(__file__).resolve().parents[3])
+    rec = json.loads((repo / "newworld/sources/music/records.json").read_text())
+    made = {p["id"] for p in json.loads((repo / "newworld/sources/music/pieces.json").read_text())["pieces"] if not p.get("pending")}
+    out = {}
+    for line in (repo / "newworld/story/data/db/place.jsonl").read_text().splitlines():
+        p = json.loads(line)
+        slot = rec.get("cities", {}).get(p["id"]) if p["place_kind_id"] == "city" else \
+            rec.get("towns", {}).get(p["region_id"]) if p["place_kind_id"] == "town" else None
+        if slot in made:
+            out["ANW_RegionMus_" + p["id"].replace("-", "_")] = slot
+    return out
+
+
+def alarm_rows(H: dict) -> list[tuple]:
+    """The alarm calls (docs/design/soundscape.md): a start-enabled quest gives the player the cloak ability by its
+    player alias; the cloak is a Cloak effect; every voice has its On Hit and its script effect and the cooldown; the
+    ecology's predators carry the keyword."""
+    a = H.get("alarm") or {}
+    q = a.get("quest") or {}
+    calls = [c for c in a.get("call_effects") or [] if c]
+    voices = {c.split("_")[2] for c in calls if c.startswith("ANW_AlarmCall_")}
+    return [
+        ("the alarm quest is start-game enabled and gives the player the cloak ability by its alias",
+         q.get("alias_spells"), bool(q.get("start_enabled")) and q.get("alias_spells") == ["ANW_AlarmCloakAbility"]
+         and q.get("forced") == [PLAYER], ""),
+        ("the cloak applies the alarm call: per voice an On Hit effect and a script effect, then the cooldown",
+         f"{len(voices)} voices, {a.get('hit_sounds')} on-hit sounds", a.get("cloak") == "Cloak" and len(voices) >= 5
+         and a.get("hit_sounds") == len(voices) and "ANW_AlarmCooldownEffect" in calls, ""),
+        ("the ecology's predators carry ANW_AlarmPredator", a.get("predators"), (a.get("predators") or 0) > 0, ""),
+    ]

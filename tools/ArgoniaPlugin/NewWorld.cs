@@ -376,6 +376,7 @@ static class NewWorld
         var menu = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(idsPath))!, "travel", "menu.json");
         if (File.Exists(menu)) NewWorldTravel.Attach(mod, ids, menu);
         NewWorldMusic.Attach(mod, ws, Path.GetDirectoryName(Path.GetFullPath(idsPath))!, data);  // music records (newworld/sources/music/records.json)
+        NewWorldAlarm.Attach(mod, ws, fc);  // the alarm calls (atmosphere.json "alarm"; docs/design/soundscape.md)
         NewWorldNavmesh.Attach(mod, ws, outPath, man.BuildId);  // nw-02 step 10: the navmesh, when built for this land
         if (IdCells + 2 * k > IdRefs || refId > IdRefsEnd + 1 || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6} or counted references to {refId:X6}, out of their ranges");
         InIdOrder(mod);
@@ -444,6 +445,7 @@ static class NewWorld
             var kit = name.Contains('~') ? "_" + name.Split('~')[1].Split('@')[0] : "";
             var sized = name.Contains('/') ? "_" + name.Split('/')[1] : "";   // one record at a second size (ecology/place.py)
             n.EditorID = $"ANW_Eco_{src.EditorID}_{a.GetProperty("band").GetString()}{kit}{sized}";
+            if (a.TryGetProperty("kind", out var kd)) NewWorldAlarm.Mark(mod, n, kd.GetString()!);   // predators raise the alarm calls
             var cfg = n.Configuration;
             cfg.Level = new NpcLevel { Level = (short)a.GetProperty("level").GetInt32() };
             cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Stats;

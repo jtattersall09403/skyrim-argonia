@@ -8184,6 +8184,15 @@
    "text": "The native Argonians organise themselves at the tribal level with success and efficiency.",
    "source": "Online:Black Marsh",
    "tier": "CANON_EXPLICIT"
+  },
+  {
+   "id": "fact.listen-for-alarm-calls",
+   "topic": "creatures",
+   "regions": [],
+   "text": "Birds that fly up calling loudly, or frogs that go quiet and splash away, mean a predator is close.",
+   "source": "docs/design/soundscape.md",
+   "tier": "EXTRAPOLATED",
+   "basis": "docs/design/soundscape.md"
   }
  ]
 }

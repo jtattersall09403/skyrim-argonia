@@ -1,24 +1,99 @@
 {
-  "about": "How the soundtrack's slots (pieces.json) become the new world's music records (tools/ArgoniaPlugin/NewWorldMusic.cs; docs/design/music.md 'In game'). Each region plays its atmosphere class's exploration type (the class from newworld/sources/atmosphere/regions.json); its day pieces play 06:00-20:00 and the night pieces 20:00-06:00, as Skyrim's explore tracks are conditioned on GetCurrentTime. Combat, death and level-up are Skyrim's default music types: the battle pieces and stings are added to them for the new world only, and Skyrim's own tracks in them are kept out of the new world. Level-up: the sting the player hears is the UI sound UILevelUp (SNDR 057B44), which plays our slot levelup_sound from Data\\Sound\\fx\\argonia (the pack carries the copy); the level-up music type (played when the level is taken) plays the longer cut music-levelup, Skyrim's tracks kept out. Discovery: the sting joins the four MUSDiscovery types the same way.",
+  "about": "How the soundtrack's slots (pieces.json) become the new world's music records (tools/ArgoniaPlugin/NewWorldMusic.cs; docs/design/music.md 'In game'). Each region plays its atmosphere class's exploration type (the class from newworld/sources/atmosphere/regions.json); its day pieces play 06:00-20:00 and the night pieces 20:00-06:00, as Skyrim's explore tracks are conditioned on GetCurrentTime. Combat, death and level-up are Skyrim's default music types: the battle pieces and stings are added to them for the new world only, and Skyrim's own tracks in them are kept out of the new world. Level-up: the sting the player hears is the UI sound UILevelUp (SNDR 057B44), which plays our slot levelup_sound from Data\\Sound\\fx\\argonia (the pack carries the copy); the level-up music type (played when the level is taken) plays the longer cut music-levelup, Skyrim's tracks kept out. Discovery: the sting joins the four MUSDiscovery types the same way. Cities and towns (NewWorldMusic.PlaceMusic): every place of kind city plays its own slot (cities) and every town its region's town slot (towns) while the player is in a cell its footprint touches, through a region of its own laid over those cells (Override sound data at a priority over the region's, carrying the region's ambient list); a slot still pending in pieces.json is left out until it is made.",
   "files": "Data\\Music\\argonia\\{slot}.wav",
   "day": {
-    "blackwater-swamp": ["explore-mist", "explore-hist", "explore-rain"],
-    "green-marsh": ["explore-rain", "explore-canopy", "explore-mist"],
-    "river-corridor": ["explore-river", "explore-canopy"],
-    "rainforest": ["explore-canopy", "explore-hist", "explore-river"],
-    "highland": ["explore-highland", "explore-river"],
-    "coast-east": ["explore-coast", "explore-river", "explore-mist"],
-    "coast-south": ["explore-coast", "explore-river", "explore-mist"],
-    "coast-west": ["explore-coast", "explore-river", "explore-mist"],
-    "island": ["explore-coast", "explore-highland"]
+    "blackwater-swamp": [
+      "explore-mist",
+      "explore-hist",
+      "explore-rain"
+    ],
+    "green-marsh": [
+      "explore-rain",
+      "explore-canopy",
+      "explore-mist"
+    ],
+    "river-corridor": [
+      "explore-river",
+      "explore-canopy"
+    ],
+    "rainforest": [
+      "explore-canopy",
+      "explore-hist",
+      "explore-river"
+    ],
+    "highland": [
+      "explore-highland",
+      "explore-river"
+    ],
+    "coast-east": [
+      "explore-coast",
+      "explore-river",
+      "explore-mist"
+    ],
+    "coast-south": [
+      "explore-coast",
+      "explore-river",
+      "explore-mist"
+    ],
+    "coast-west": [
+      "explore-coast",
+      "explore-river",
+      "explore-mist"
+    ],
+    "island": [
+      "explore-coast",
+      "explore-highland"
+    ]
   },
-  "night": ["explore-night", "explore-hist"],
+  "night": [
+    "explore-night",
+    "explore-hist"
+  ],
   "world": "blackwater-swamp",
-  "combat": ["battle-ambush", "battle-hunt", "battle-deep", "battle-skirmish", "battle-war", "battle-water", "battle-last"],
-  "boss": ["battle-last", "battle-deep"],
-  "death": ["sting-death"],
-  "levelup": ["music-levelup"],
+  "combat": [
+    "battle-ambush",
+    "battle-hunt",
+    "battle-deep",
+    "battle-skirmish",
+    "battle-war",
+    "battle-water",
+    "battle-last"
+  ],
+  "boss": [
+    "battle-last",
+    "battle-deep"
+  ],
+  "death": [
+    "sting-death"
+  ],
+  "levelup": [
+    "music-levelup"
+  ],
   "levelup_sound": "sting-levelup",
   "levelup_sound_file": "fx\\argonia\\{slot}.wav",
-  "discovery": ["sting-discovery"]
+  "discovery": [
+    "sting-discovery"
+  ],
+  "cities": {
+    "archon": "city-archon",
+    "aroxhu": "city-aroxhu",
+    "blackrose": "city-blackrose",
+    "gideon": "city-gideon",
+    "helstrom": "city-helstrom",
+    "lilmoth": "city-lilmoth",
+    "soulrest": "city-soulrest",
+    "stormhold": "city-stormhold",
+    "thorn": "city-thorn",
+    "truowa": "city-truowa",
+    "tsonac": "city-tsonac"
+  },
+  "towns": {
+    "althii-archipelago": "town-althii-archipelago",
+    "banujha-basin": "town-banujha-basin",
+    "nha-enasa": "town-nha-enasa",
+    "okuwun-rahei": "town-okuwun-rahei",
+    "tulmek-washes": "town-tulmek-washes",
+    "ultherus-swamp": "town-ultherus-swamp",
+    "valley-of-storms": "town-valley-of-storms"
+  }
 }

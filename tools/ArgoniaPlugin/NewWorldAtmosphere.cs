@@ -124,6 +124,15 @@ static class NewWorldAtmosphere
     static Func<string, RegionSounds?> regionSounds = _ => null;
     public static RegionSounds? RegionSoundsOf(string region) => regionSounds(region);
 
+    // A descriptor's GetCurrentTime window [a, b): `>= a AND < b`, or across midnight `< b OR >= a` (Skyrim's night tracks).
+    public static void Hours(SoundDescriptor d, float a, float b)
+    {
+        ConditionFloat H(CompareOperator op, float h, bool or) => new()
+            { CompareOperator = op, ComparisonValue = h, Data = new GetCurrentTimeConditionData(), Flags = or ? Condition.Flag.OR : 0 };
+        if (a < b) { d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, a, false)); d.Conditions.Add(H(CompareOperator.LessThan, b, false)); }
+        else { d.Conditions.Add(H(CompareOperator.LessThan, b, true)); d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, a, false)); }
+    }
+
     // ---- the writer's hook --------------------------------------------------------------------------------------
     // Builds every record of atmosphere.json into `mod`; returns the climate and each region's weather list.
     public static (FormKey Climate, Func<string, IEnumerable<WeatherType>> RegionWeathers) Build(SkyrimMod mod, ForeignCopy fc, string plugDir)
@@ -180,13 +189,30 @@ static class NewWorldAtmosphere
                 var sp = e.GetProperty("copy").GetString()!.Split(':');
                 var d = (SoundDescriptor)fc.Find(sp[0], sp[1]).Duplicate(K(e.GetProperty("formid").GetUInt32()));
                 d.EditorID = e.GetProperty("edid").GetString();
-                var day = e.GetProperty("gate").GetString() == "day";
-                ConditionFloat H(CompareOperator op, float h, bool or) => new()
-                    { CompareOperator = op, ComparisonValue = h, Data = new GetCurrentTimeConditionData(), Flags = or ? Condition.Flag.OR : 0 };
-                if (day) { d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, 6, false)); d.Conditions.Add(H(CompareOperator.LessThan, 20, false)); }
-                else { d.Conditions.Add(H(CompareOperator.LessThan, 6, true)); d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, 20, false)); }
+                // a copy's window: `hours` [a, b) (the soundscape's periods, wrapping midnight when a > b), else the old day/night gate
+                var (a, b) = e.TryGetProperty("hours", out var hs) ? (hs[0].GetSingle(), hs[1].GetSingle())
+                    : e.GetProperty("gate").GetString() == "day" ? (6f, 20f) : (20f, 6f);
+                Hours(d, a, b);
                 mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;
             }
+        // our own pieces (soundscape.py; files under Data\Sound\fx\argonia\amb): a descriptor shaped as Skyrim's marsh day
+        // bird one-shot (AMBrBirdsMarsh2DayA01SD: its category and output model), our file in place of its files, our window,
+        // and the piece's static attenuation (far calls sit under the bed)
+        if (spec.TryGetProperty("sound_pieces", out var sps))
+            foreach (var e in sps.EnumerateArray())
+            {
+                var d = (SoundDescriptor)fc.Find("Skyrim.esm", "AMBrBirdsMarsh2DayA01SD").Duplicate(K(e.GetProperty("formid").GetUInt32()));
+                d.EditorID = e.GetProperty("edid").GetString();
+                d.Conditions.Clear();
+                d.SoundFiles.Clear();
+                d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(e.GetProperty("file").GetString()!));
+                d.StaticAttenuation = (float)e.GetProperty("attenuation_db").GetDouble();
+                var hs = e.GetProperty("hours");
+                Hours(d, hs[0].GetSingle(), hs[1].GetSingle());
+                mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;
+            }
+        NewWorldAlarm.Spec = spec.TryGetProperty("alarm", out var al) ? al.Clone() : null;
+        NewWorldAlarm.SoundKeys = keys;
         if (spec.TryGetProperty("sounds", out var snd))
         {
             FormKey Snd(string s) { var sp = s.Split(':'); return keys.TryGetValue(sp[1], out var k) && sp[0] == "ANW" ? k : fc.Get(sp[0], sp[1]); }

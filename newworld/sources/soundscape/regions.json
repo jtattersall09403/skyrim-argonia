@@ -1,0 +1,3023 @@
+{
+ "about": "Each region's soundscape layers by period (tools/newworld/soundscape.py design; docs/design/soundscape.md). `source` is bed:<sound_beds.json bed> (the load order's descriptors) or piece:<pieces.json id> (ours, made with Fal); `why` names the ecology's creatures and habitats the layer stands for. Generated: change the rules, not this file.",
+ "periods": {
+  "dawn": [
+   5,
+   7
+  ],
+  "morning": [
+   7,
+   11
+  ],
+  "day": [
+   11,
+   16
+  ],
+  "evening": [
+   16,
+   19
+  ],
+  "dusk": [
+   19,
+   21
+  ],
+  "night": [
+   21,
+   5
+  ]
+ },
+ "levels": {
+  "music_lufs": -16.0,
+  "bed": "-30 LUFS for our beds (14 LU under the music); the load order's beds as their authors set them",
+  "one_shot": "-22 LUFS for our one-shots (6 LU under the music), at chances 0.005 to 0.05",
+  "far": "-28 LUFS for far creature calls, with 6 dB of static attenuation on the descriptor, chance 0.005 to 0.01",
+  "alarm": "-18 LUFS for alarm calls (2 LU under the music), so an observant player hears them over the bed"
+ },
+ "regions": {
+  "althii-archipelago": {
+   "class": "island",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a island region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (gnat-cloud)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull on the shore"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "kagouti bellowing far off"
+    }
+   ]
+  },
+  "aphon-isle": {
+   "class": "island",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a island region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (salt-midge)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull, shorebird on the shore"
+    }
+   ]
+  },
+  "arnesian-jungle": {
+   "class": "rainforest",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:jungle-bed",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "rainforest canopy: the jungle bed by day"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "dusk",
+      "night"
+     ],
+     "why": "the canopy's wind when the jungle quietens"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (cicada-chorus, giant-mosquito)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (giant-mosquito)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (dragon-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (hummingbird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "far",
+     "source": "bed:alit-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "alit grunting in the grass"
+    }
+   ]
+  },
+  "aunike-ridge": {
+   "class": "highland",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:upland-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "dry mesa and ridge: the upland wind"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (the region’s insects)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "bog-dog howling at night"
+    }
+   ]
+  },
+  "banujha-basin": {
+   "class": "blackwater-swamp",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a blackwater-swamp region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (gnat-cloud)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    }
+   ]
+  },
+  "barsaebica": {
+   "class": "green-marsh",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a green-marsh region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (crow)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:wamasu-rumble",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "wamasu, the storm lizard, far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "spike-ox bellowing far off"
+    }
+   ]
+  },
+  "benthic-yobesh": {
+   "class": "coast-east",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "open sea: the swell and the far waves"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "far",
+     "source": "piece:sea-drake-call",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "sea-drake: something large surfacing far off"
+    }
+   ]
+  },
+  "blackwood": {
+   "class": "blackwater-swamp",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a blackwater-swamp region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (giant-mosquito)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (giant-mosquito)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (crow)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "bog-dog howling at night"
+    }
+   ]
+  },
+  "cape-percar": {
+   "class": "coast-south",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a coast-south region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (giant-mosquito)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (giant-mosquito)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (crow)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "gulls on the shore"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "bed:alit-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "alit grunting in the grass"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "bog-dog, red-wolf howling at night"
+    }
+   ]
+  },
+  "chixathe-mesa": {
+   "class": "highland",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:upland-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "dry mesa and ridge: the upland wind"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (cicada-chorus)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (dragon-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "bed:alit-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "alit grunting in the grass"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "kagouti bellowing far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "red-wolf howling at night"
+    }
+   ]
+  },
+  "hatandros-bight": {
+   "class": "coast-east",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a coast-east region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (salt-midge, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (the region’s birds)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull on the shore"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "bed:alit-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "alit grunting in the grass"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "kagouti bellowing far off"
+    }
+   ]
+  },
+  "kotherra-mangroves": {
+   "class": "coast-west",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a coast-west region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud, fleshfly)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (fleshfly, gnat-cloud)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "shorebird on the shore"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "bed:megalania-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "the megalania's call far off"
+    }
+   ]
+  },
+  "lake-ulaish": {
+   "class": "green-marsh",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a green-marsh region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (gnat-cloud)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:wamasu-rumble",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "wamasu, the storm lizard, far off"
+    },
+    {
+     "layer": "far",
+     "source": "bed:megalania-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "the megalania's call far off"
+    }
+   ]
+  },
+  "murkwood": {
+   "class": "rainforest",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:jungle-bed",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "rainforest canopy: the jungle bed by day"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "dusk",
+      "night"
+     ],
+     "why": "the canopy's wind when the jungle quietens"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (fleshfly, giant-mosquito)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (fleshfly, giant-mosquito)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (hummingbird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    }
+   ]
+  },
+  "nha-enasa": {
+   "class": "river-corridor",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a river-corridor region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (fleshfly, reed-borer, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (fleshfly)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:wamasu-rumble",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "wamasu, the storm lizard, far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    }
+   ]
+  },
+  "nushara-bayou": {
+   "class": "green-marsh",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a green-marsh region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (gnat-cloud)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird, kingfisher)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "bed:megalania-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "the megalania's call far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "kagouti bellowing far off"
+    }
+   ]
+  },
+  "okuwun-rahei": {
+   "class": "green-marsh",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a green-marsh region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (reed-borer, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (the region’s birds)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "bed:alit-far",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "alit grunting in the grass"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "bog-dog howling at night"
+    }
+   ]
+  },
+  "padomaic-ocean": {
+   "class": "coast-east",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "open sea: the swell and the far waves"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "shorebird over the water"
+    },
+    {
+     "layer": "far",
+     "source": "piece:whale-song",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the great whale (ecology) sounding far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:sea-drake-call",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "sea-drake, megalodon: something large surfacing far off"
+    }
+   ]
+  },
+  "sea-of-mists": {
+   "class": "coast-south",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "open sea: the swell and the far waves"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull, shorebird over the water"
+    },
+    {
+     "layer": "far",
+     "source": "piece:sea-drake-call",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "sea-drake: something large surfacing far off"
+    }
+   ]
+  },
+  "skeith-isle": {
+   "class": "island",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:coast-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a island region: the coast's wind bed and gusts"
+    },
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "the waves on its shores"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (salt-midge)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:night-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull, shorebird on the shore"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    }
+   ]
+  },
+  "topal-bay": {
+   "class": "coast-west",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:sea-swell",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "open sea: the swell and the far waves"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:gull-cries",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "sea-gull, shorebird over the water"
+    },
+    {
+     "layer": "far",
+     "source": "piece:sea-drake-call",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "megalodon: something large surfacing far off"
+    }
+   ]
+  },
+  "tulmek-washes": {
+   "class": "blackwater-swamp",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a blackwater-swamp region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (gnat-cloud, meganeura)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (gnat-cloud)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog, death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:wamasu-rumble",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "wamasu, the storm lizard, far off"
+    }
+   ]
+  },
+  "ultherus-swamp": {
+   "class": "blackwater-swamp",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a blackwater-swamp region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (fleshfly)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (fleshfly)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (hist-frog, dragon-frog)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    }
+   ]
+  },
+  "valley-of-storms": {
+   "class": "river-corridor",
+   "layers": [
+    {
+     "layer": "bed",
+     "source": "bed:reed-wind",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "a river-corridor region: wind in the reeds over water"
+    },
+    {
+     "layer": "rain",
+     "source": "bed:rain-drip",
+     "periods": [
+      "dawn",
+      "morning",
+      "day",
+      "evening",
+      "dusk",
+      "night"
+     ],
+     "why": "rain by weather: the drizzle loop plays only in cloudy and rainy weather"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-cicadas",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "day insects (fleshfly)"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:dusk-insects",
+     "periods": [
+      "evening",
+      "dusk"
+     ],
+     "why": "the evening cicada swell"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:cypress-crickets",
+     "periods": [
+      "night"
+     ],
+     "why": "night crickets"
+    },
+    {
+     "layer": "insects",
+     "source": "bed:fly-drone",
+     "periods": [
+      "day",
+      "evening"
+     ],
+     "why": "flies over the water (fleshfly)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:frog-chorus",
+     "periods": [
+      "dusk",
+      "night",
+      "dawn"
+     ],
+     "why": "frogs calling from dusk to dawn (death-hopper)"
+    },
+    {
+     "layer": "frogs",
+     "source": "bed:night-frogs",
+     "periods": [
+      "night"
+     ],
+     "why": "the night frog bed"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-dawn-birds",
+     "periods": [
+      "dawn",
+      "morning"
+     ],
+     "why": "the dawn chorus"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-day-birds",
+     "periods": [
+      "morning",
+      "day",
+      "evening"
+     ],
+     "why": "day birds (marsh-bird)"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:bird-flush",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "a flock lifting from the trees now and then"
+    },
+    {
+     "layer": "birds",
+     "source": "bed:marsh-night-birds",
+     "periods": [
+      "night"
+     ],
+     "why": "night birds calling over the marsh"
+    },
+    {
+     "layer": "far",
+     "source": "piece:croc-bellow",
+     "periods": [
+      "dawn",
+      "morning",
+      "evening"
+     ],
+     "why": "crocodiles bellow at dawn and evening (ecology: crocodile)"
+    },
+    {
+     "layer": "far",
+     "source": "piece:wamasu-rumble",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "wamasu, storm-wamasu, the storm lizard, far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:hackwing-cry",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "the hackwing hunting high up"
+    },
+    {
+     "layer": "far",
+     "source": "piece:kagouti-bellow",
+     "periods": [
+      "morning",
+      "day"
+     ],
+     "why": "spike-ox bellowing far off"
+    },
+    {
+     "layer": "far",
+     "source": "piece:bog-dog-howl",
+     "periods": [
+      "dusk",
+      "night"
+     ],
+     "why": "bog-dog howling at night"
+    }
+   ]
+  }
+ },
+ "alarm": {
+  "voices": {
+   "coast": [
+    "althii-archipelago",
+    "aphon-isle",
+    "benthic-yobesh",
+    "cape-percar",
+    "hatandros-bight",
+    "kotherra-mangroves",
+    "padomaic-ocean",
+    "sea-of-mists",
+    "skeith-isle",
+    "topal-bay"
+   ],
+   "canopy": [
+    "arnesian-jungle",
+    "murkwood"
+   ],
+   "highland": [
+    "aunike-ridge",
+    "chixathe-mesa"
+   ],
+   "wetland": [
+    "banujha-basin",
+    "barsaebica",
+    "blackwood",
+    "lake-ulaish",
+    "nha-enasa",
+    "nushara-bayou",
+    "okuwun-rahei",
+    "tulmek-washes",
+    "ultherus-swamp",
+    "valley-of-storms"
+   ]
+  },
+  "hours": {
+   "day": [
+    5,
+    21
+   ],
+   "night": [
+    21,
+    5
+   ]
+  },
+  "predators": [
+   "ancient-lamia-queen",
+   "anglerfish",
+   "bog-blight",
+   "bog-dog",
+   "crocodile",
+   "dreugh",
+   "giant-snake",
+   "giant-spider",
+   "giant-squid",
+   "hackwing",
+   "kaj-thux",
+   "king-crab",
+   "lamia",
+   "lurker-shark",
+   "medusa",
+   "megalania",
+   "megalodon",
+   "miregaunt",
+   "red-wolf",
+   "restless-dead",
+   "river-naga-beast",
+   "sea-drake",
+   "shark",
+   "spiny-behemoth",
+   "stalker-cat",
+   "storm-wamasu",
+   "swamp-leviathan",
+   "voriplasm",
+   "wamasu",
+   "wisp"
+  ],
+  "radius_ft": 150,
+  "cooldown_s": 40,
+  "chance_percent": 35
+ }
+}

@@ -1,0 +1,74 @@
+<title>Black Marsh Soundtrack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* layout: one reading column, a sleeve-note header, then four track lists */
+:root{--bg:#eef0e6;--panel:#e3e7d8;--ink:#17201b;--soft:#4c5a50;--line:#c6cdb8;--water:#1f7a70;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1512;--panel:#17201b;--ink:#e3e9da;--soft:#9aa894;--line:#2a362e;--water:#58bfb0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1512;--panel:#17201b;--ink:#e3e9da;--soft:#9aa894;--line:#2a362e;--water:#58bfb0;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:44rem;margin:0 auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.25rem}
+h1{font:700 clamp(2rem,7vw,3rem)/1.05 var(--display);margin:0;text-wrap:balance}
+h2{font:500 .8rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--water);margin:0 0 .9rem}
+h3{font:700 1.25rem/1.2 var(--display);margin:0}
+header{display:flex;flex-direction:column;gap:.9rem}
+header p{margin:0;color:var(--soft);max-width:62ch}
+.tracks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.track{display:flex;flex-direction:column;gap:.45rem;padding-block:1.1rem;border-top:1px solid var(--line);min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem}
+.meta{font:400 .8rem/1.2 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.feel{margin:0;max-width:65ch}
+.ref,.note{margin:0;font-size:.85rem;color:var(--soft)}
+audio{width:100%;max-width:100%;height:40px}
+audio:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+</style>
+<main>
+<header><h1>Black Marsh Soundtrack</h1>
+<p>The new world's music, as it stands in the build. Eighteen original pieces made with Google's Lyria 3.5 model, and your Overture as the theme. They share one palette (reed flutes, thumb piano, log drums, conch, low strings over a drone, a wordless choir) and a four-note call of our own. Each takes one Morrowind track as its reference for feel only.</p>
+<p>To replace any piece, put a file named for its slot in the owner folder; the slot names and the folder are in docs/design/music.md.</p></header>
+<section><h2>Theme</h2><ol class="tracks"><li class="track"><div class="head"><h3>Black Marsh Overture</h3><span class="meta">70 BPM · D minor</span></div>
+<p class="feel">Moderate, stately 3/4-feeling pulse around 70 BPM; minor mode with a modal, ancient colour. One lone line states a simple, singable tune, then each restatement adds instruments and grows in volume and scope until violins and full brass carry a climactic finish. Light, gentle, ethereal rather than heavy; long crescendo shape, quiet start, loud end.</p><p class="ref">Feel reference: Nerevar Rising</p>
+<audio id="a-theme" controls preload="none" src="theme.mp4"></audio><p class="note">Your own recording, in the theme slot. Our generated alternative is below it.</p><audio id="a-theme-generated" controls preload="none" src="theme-generated.mp3"></audio></li></ol></section><section><h2>Exploration</h2><ol class="tracks"><li class="track"><div class="head"><h3>Mist</h3><span class="meta">60 BPM · A minor</span></div>
+<p class="feel">Slow, about 60 BPM, free-feeling pulse. Opens like an orchestra tuning: scattered, overlapping held tones that gather into increasingly complex orchestration, like a sun rising; settles into a calm, spacious middle; closes over busy string ostinati with short brass-like interjections. Dark, quiet start, building, churning end. Minor/modal.</p><p class="ref">Feel reference: Silt Sunrise</p>
+<audio id="a-explore-mist" controls preload="none" src="explore-mist.mp3"></audio></li><li class="track"><div class="head"><h3>Canopy</h3><span class="meta">84 BPM · E dorian</span></div>
+<p class="feel">Walking pace, about 84 BPM, gentle steady pulse in 4. A dark, low introduction on sustained double-bass chords opens into a much brighter, ambient field theme; woodwind melody over light pizzicato strings; warm, unhurried, mid-level dynamics with small swells.</p><p class="ref">Feel reference: Over the Next Hill</p>
+<audio id="a-explore-canopy" controls preload="none" src="explore-canopy.mp3"></audio></li><li class="track"><div class="head"><h3>River</h3><span class="meta">76 BPM · G mixolydian</span></div>
+<p class="feel">Moderate flowing tempo, about 76 BPM in 4 with a syncopated lilt in the melody; major/mixolydian, hopeful. Rich, layered string textures with a solo cello carrying the tune; gradual crescendos and decrescendos in long arcs; journeying, warm.</p><p class="ref">Feel reference: The Road Most Travelled</p>
+<audio id="a-explore-river" controls preload="none" src="explore-river.mp3"></audio></li><li class="track"><div class="head"><h3>Hist</h3><span class="meta">56 BPM · C minor</span></div>
+<p class="feel">Slow, about 56 BPM, austere and solemn. A jagged, unflowing solo cello leads over sparse accompaniment; harmony balanced between light and dark, major and minor, high and low, held in tension. Quiet to moderate, reverent, with an undercurrent of unease.</p><p class="ref">Feel reference: Blessing of Vivec</p>
+<audio id="a-explore-hist" controls preload="none" src="explore-hist.mp3"></audio></li><li class="track"><div class="head"><h3>Coast</h3><span class="meta">72 BPM · F major</span></div>
+<p class="feel">Slow to moderate, about 72 BPM, gently rocking pulse; major key with modal touches. Light flute texture over soft strings, reflective and warm; a broad pastoral swell in the middle, then a quiet close. Open, nostalgic, calm.</p><p class="ref">Feel reference: Peaceful Waters</p>
+<audio id="a-explore-coast" controls preload="none" src="explore-coast.mp3"></audio></li><li class="track"><div class="head"><h3>Highland</h3><span class="meta">96 BPM · B dorian</span></div>
+<p class="feel">Moderate, about 96 BPM, light and playful; a 3-against-4 cross-rhythm in light-hearted string ostinati; a choir interlude in the middle; dissolves into a simple woodwinds-only section; moves smoothly between moods; mid dynamics.</p><p class="ref">Feel reference: Caprice</p>
+<audio id="a-explore-highland" controls preload="none" src="explore-highland.mp3"></audio></li><li class="track"><div class="head"><h3>Night</h3><span class="meta">54 BPM · F sharp minor</span></div>
+<p class="feel">Slow, no clear pulse; brief, ominous underscore: low held tones, dark colour, quiet throughout with a slight swell; minor and unresolved.</p><p class="ref">Feel reference: Darkened Depths</p>
+<audio id="a-explore-night" controls preload="none" src="explore-night.mp3"></audio></li><li class="track"><div class="head"><h3>Rain</h3><span class="meta">66 BPM · D dorian</span></div>
+<p class="feel">Slow, about 66 BPM, restful and tender; strings and woodwinds in gentle dialogue, a middle section with an ethereal wordless female choir, ending on glistening high string tremolo and a fading flute; soft dynamics with one gentle swell.</p><p class="ref">Feel reference: Shed Your Travails</p>
+<audio id="a-explore-rain" controls preload="none" src="explore-rain.mp3"></audio></li></ol></section><section><h2>Battle</h2><ol class="tracks"><li class="track"><div class="head"><h3>Ambush</h3><span class="meta">140 BPM · D minor</span></div>
+<p class="feel">Fast, about 140 BPM; driving violin ostinato with syncopated accents; ABA form with a calmer middle section; sudden start at full intensity, loud, tense.</p><p class="ref">Feel reference: Ambush</p>
+<audio id="a-battle-ambush" controls preload="none" src="battle-ambush.mp3"></audio></li><li class="track"><div class="head"><h3>Hunt</h3><span class="meta">132 BPM · E minor</span></div>
+<p class="feel">Fast, about 132 BPM; relentless forward pulse; stacked open fourths and fifths in high brass over driving strings; bright, hard, loud throughout.</p><p class="ref">Feel reference: Hunter&#x27;s Pursuit</p>
+<audio id="a-battle-hunt" controls preload="none" src="battle-hunt.mp3"></audio></li><li class="track"><div class="head"><h3>Deep</h3><span class="meta">126 BPM · C sharp minor</span></div>
+<p class="feel">Fast, about 126 BPM; energetic, flowing fast violin lines over strong percussion; continuous motion; loud, heroic and dark.</p><p class="ref">Feel reference: Bright Spears Dark Blood</p>
+<audio id="a-battle-deep" controls preload="none" src="battle-deep.mp3"></audio></li><li class="track"><div class="head"><h3>Skirmish</h3><span class="meta">150 BPM · A minor</span></div>
+<p class="feel">Fast, about 150 BPM; rapid descending violin ostinato figures with syncopated counter-rhythms; booming resonant drums against one or two solo instruments; the main theme&#x27;s material returns; loud, nimble.</p><p class="ref">Feel reference: Dance of Swords</p>
+<audio id="a-battle-skirmish" controls preload="none" src="battle-skirmish.mp3"></audio></li><li class="track"><div class="head"><h3>War</h3><span class="meta">120 BPM · G minor</span></div>
+<p class="feel">Moderate-fast, about 120 BPM; stripped-back, minimalist repeating drum rhythms needing a resonant, forceful sound; few instruments above the drums; martial, insistent, loud.</p><p class="ref">Feel reference: Drumbeats of the Dunmer</p>
+<audio id="a-battle-war" controls preload="none" src="battle-war.mp3"></audio></li><li class="track"><div class="head"><h3>Water</h3><span class="meta">128 BPM · B minor</span></div>
+<p class="feel">Moderate-fast, about 128 BPM; sparse, repetitive rhythmic writing; dark, brooding, churning; loud with surges.</p><p class="ref">Feel reference: Stormclouds on the Battlefield</p>
+<audio id="a-battle-water" controls preload="none" src="battle-water.mp3"></audio></li><li class="track"><div class="head"><h3>Last Stand</h3><span class="meta">136 BPM · F minor</span></div>
+<p class="feel">Fast, about 136 BPM; a battle theme whose opening seconds announce a fight; bold brass and strings over drums; driving, heroic, builds tension to a climax; loud.</p><p class="ref">Feel reference: Knight&#x27;s Charge</p>
+<audio id="a-battle-last" controls preload="none" src="battle-last.mp3"></audio></li></ol></section><section><h2>Stings</h2><ol class="tracks"><li class="track"><div class="head"><h3>Level up</h3><span class="meta">7 s</span></div>
+<p class="feel">The sting you approved: a fast swell from near silence to a bright arrival, then our fade. It plays when the level-up notice appears.</p>
+<audio id="a-sting-levelup-1" controls preload="none" src="sting-levelup-1.mp3"></audio></li>
+<li class="track"><div class="head"><h3>Level-up music</h3><span class="meta">about 19 s</span></div>
+<p class="feel">New. Modelled on the measured character of Skyrim's own: a soft, slow, wide chord wash with no drums and no tune to follow, level for about 8 seconds, one gentle swell at about 12, then gone. Three takes; the first is in the game build.</p>
+<p class="note">1, in the game build now.</p><audio id="a-music-levelup-1" controls preload="none" src="music-levelup-1.mp3"></audio>
+<p class="note">2.</p><audio id="a-music-levelup-2" controls preload="none" src="music-levelup-2.mp3"></audio>
+<p class="note">3.</p><audio id="a-music-levelup-3" controls preload="none" src="music-levelup-3.mp3"></audio>
+<p class="note">All three came out a little darker in tone than Skyrim's. Built 3 units quieter than our other music; Skyrim's is in fact louder than its own exploration music, so say if you want it up or down.</p></li><li class="track"><div class="head"><h3>Death</h3><span class="meta"></span></div>
+<p class="feel">A short jingle, about 17 seconds: a falling, mournful gesture, minor, low, ending in silence.</p><p class="ref">Feel reference: Fate&#x27;s Quickening</p>
+<audio id="a-sting-death" controls preload="none" src="sting-death.mp3"></audio><p class="note">Played here exactly as cut for the game.</p></li><li class="track"><div class="head"><h3>Discovery</h3><span class="meta"></span></div>
+<p class="feel">Slow; angelic choir and a solo high voice bring a starry-eyed sense of wonder; soft, rising, luminous.</p><p class="ref">Feel reference: The Prophecy Fulfilled</p>
+<audio id="a-sting-discovery" controls preload="none" src="sting-discovery.mp3"></audio><p class="note">Played here as cut for the game: its first 4 seconds, then a fade ending at 5.3 seconds, the quietest point.</p></li></ol></section>

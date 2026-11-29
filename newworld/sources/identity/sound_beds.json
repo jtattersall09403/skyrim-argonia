@@ -448,6 +448,487 @@
     "source": "Skyrim.esm:WeatherTundraMarsh",
     "hours": "LessThan5 GreaterThanOrEqualTo23"
    }
+  ],
+  "marsh-dawn-birds": [
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh1MorningA01SD",
+    "chance": 0.05,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan8 GreaterThanOrEqualTo4.5"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh1MorningB01SD",
+    "chance": 0.05,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan10 GreaterThanOrEqualTo6"
+   }
+  ],
+  "marsh-day-birds": [
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh2DayA01SD",
+    "chance": 0.04,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan18 GreaterThanOrEqualTo9"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh2DayB01SD",
+    "chance": 0.04,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan19 GreaterThanOrEqualTo10"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh2DayC01SD",
+    "chance": 0.04,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan20 GreaterThanOrEqualTo11"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh2DayD01SD",
+    "chance": 0.04,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan21 GreaterThanOrEqualTo16"
+   }
+  ],
+  "marsh-night-birds": [
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh3NightA01SD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan3 GreaterThanOrEqualTo22"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh3NightB01SD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan5 GreaterThanOrEqualTo21"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh3NightC01SD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan4 GreaterThanOrEqualTo22"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh3NightD01SD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan4 GreaterThanOrEqualTo23"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrBirdsMarsh3NightE01SD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThan5 GreaterThanOrEqualTo23"
+   }
+  ],
+  "cypress-crickets": [
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay01LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo11.5 GreaterThanOrEqualTo11"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay02LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo12.5 GreaterThanOrEqualTo12"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay03LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo13.5 GreaterThanOrEqualTo13"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay04LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo14.5 GreaterThanOrEqualTo14"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay05LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo15.5 GreaterThanOrEqualTo15"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay06LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo16.5 GreaterThanOrEqualTo16"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay06LPSD2",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo16.5 GreaterThanOrEqualTo16"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay07LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo17.5 GreaterThanOrEqualTo17"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay08LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo18.5 GreaterThanOrEqualTo18"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressDay09LPSD",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo19.5 GreaterThanOrEqualTo19"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressMorning01LP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo7.5 GreaterThanOrEqualTo7"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressMorning02LP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo8.5 GreaterThanOrEqualTo8"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressMorning03LP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo9.5 GreaterThanOrEqualTo9"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressMorning04LP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo10.5 GreaterThanOrEqualTo10"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight01LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo22.5 GreaterThanOrEqualTo22"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight02LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo23.5 GreaterThanOrEqualTo23"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight03LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo0.5 GreaterThanOrEqualTo0"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight04LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo1.5 GreaterThanOrEqualTo1"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight05LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo2.5 GreaterThanOrEqualTo2"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight06LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo3.5 GreaterThanOrEqualTo3"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrCricketsCypressNight07LPSD",
+    "chance": 0.03,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo4.5 GreaterThanOrEqualTo4"
+   }
+  ],
+  "cypress-cicadas": [
+   {
+    "sound": "King of the Murkmire.esp:AMBrInsectsCypressCicadas1MorningALP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo11 GreaterThanOrEqualTo8.5"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrInsectsCypressCicadas2DayLP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo20.5 GreaterThanOrEqualTo18"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrInsectsCypressCicadasBed1MorningLP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo11.5 GreaterThanOrEqualTo8"
+   },
+   {
+    "sound": "King of the Murkmire.esp:AMBrInsectsCypressCicadasBed2DayLP",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
+    "hours": "LessThanOrEqualTo21 GreaterThanOrEqualTo15.5"
+   }
+  ],
+  "marsh-crickets": [
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay01LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo11.5 GreaterThanOrEqualTo11"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay02LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo12.5 GreaterThanOrEqualTo12"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay03LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo13.5 GreaterThanOrEqualTo13"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay04LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo14.5 GreaterThanOrEqualTo14"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay05LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo15.5 GreaterThanOrEqualTo15"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay06LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo16.5 GreaterThanOrEqualTo16"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay07LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo17.5 GreaterThanOrEqualTo17"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay08LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo18.5 GreaterThanOrEqualTo18"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshDay09LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo19.5 GreaterThanOrEqualTo19"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshMorning01LP",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo7.5 GreaterThanOrEqualTo7"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshMorning02LP",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo8.5 GreaterThanOrEqualTo8"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshMorning03LP",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo9.5 GreaterThanOrEqualTo9"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshMorning04LP",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo10.5 GreaterThanOrEqualTo10"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight01LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo22.5 GreaterThanOrEqualTo22"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight02LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo23.5 GreaterThanOrEqualTo23"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight03LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo0.5 GreaterThanOrEqualTo0"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight04LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo1.5 GreaterThanOrEqualTo1"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight05LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo2.5 GreaterThanOrEqualTo2"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight06LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo3.5 GreaterThanOrEqualTo3"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrCricketsMarshNight07LPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy",
+    "source": "Skyrim.esm:WeatherTundraMarsh",
+    "hours": "LessThanOrEqualTo4.5 GreaterThanOrEqualTo4"
+   }
+  ],
+  "jungle-bed": [
+   {
+    "sound": "Tropical Skyrim.esp:AMBrJungleAmbience",
+    "chance": 0.14,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Tropical Skyrim.esp:WeatherTundraMarsh",
+    "hours": ""
+   }
+  ],
+  "coast-wind": [
+   {
+    "sound": "Skyrim.esm:AMBrWindBedCoastLP",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherCoast",
+    "hours": ""
+   },
+   {
+    "sound": "Skyrim.esm:AMBrWindCoastGustA",
+    "chance": 0.1,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherCoast",
+    "hours": "LessThanOrEqualTo20 GreaterThanOrEqualTo8"
+   },
+   {
+    "sound": "Skyrim.esm:AMBrWindCoastGustB",
+    "chance": 0.1,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim.esm:WeatherCoast",
+    "hours": ""
+   }
+  ],
+  "gull-cries": [
+   {
+    "sound": "Tropical Skyrim -- Birds.esp:01BOSAudioSeagull",
+    "chance": 0.05,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Tropical Skyrim Birds' gull; one-shot at the chance of Skyrim's WeatherWinterhold day birds",
+    "hours": ""
+   }
+  ],
+  "night-frogs": [
+   {
+    "sound": "Skyrim.esm:AMBrFrogsForestPineNightLPSD",
+    "chance": 1,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim's night frog loop (22:00-05:00 on its own hours), a chance-1 bed as Skyrim's night cricket loops",
+    "hours": "LessThanOrEqualTo5 GreaterThanOrEqualTo22"
+   }
+  ],
+  "megalania-far": [
+   {
+    "sound": "King of the Murkmire.esp:BW21_NPCMegalaniaAggro",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "the megalania's own call (King of the Murkmire), a rare far one-shot",
+    "hours": ""
+   }
+  ],
+  "alit-far": [
+   {
+    "sound": "King of the Murkmire.esp:Skinwalker21AlitGrunt",
+    "chance": 0.01,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "the alit's own grunt (King of the Murkmire), a rare far one-shot",
+    "hours": ""
+   }
+  ],
+  "bird-flush": [
+   {
+    "sound": "Skyrim.esm:AMBBirdTreeFlyAwaySD",
+    "chance": 0.02,
+    "flags": "Pleasant, Cloudy, Rainy, Snowy",
+    "source": "Skyrim's flock taking flight from a tree, a rare one-shot of the bird layer",
+    "hours": ""
+   }
   ]
  },
  "copy_ids": {
@@ -494,6 +975,50 @@
   "Skyrim.esm:AMBrWindBedMountainsLP|day": 527400,
   "Skyrim.esm:AMBrWindBedMountainsLP|night": 527401,
   "Skyrim.esm:AMBrWindMountainGustB|day": 527402,
-  "Skyrim.esm:AMBrWindMountainGustB|night": 527403
+  "Skyrim.esm:AMBrWindMountainGustB|night": 527403,
+  "King of the Murkmire.esp:Skinwalker21AlitGrunt|day": 527404,
+  "King of the Murkmire.esp:Skinwalker21AlitGrunt|night": 527405,
+  "Skyrim.esm:AMBBirdTreeFlyAwaySD|day": 527406,
+  "Skyrim.esm:AMBBirdTreeFlyAwaySD|night": 527407,
+  "Skyrim.esm:AMBrWindBedCoastLP|day": 527408,
+  "Skyrim.esm:AMBrWindBedCoastLP|night": 527409,
+  "King of the Murkmire.esp:BW21_NPCMegalaniaAggro|day": 527410,
+  "King of the Murkmire.esp:BW21_NPCMegalaniaAggro|night": 527411,
+  "Skyrim.esm:AMBrWindBedCoastLP|h5-5": 527412,
+  "Skyrim.esm:AMBrWindCoastGustB|h5-5": 527413,
+  "Skyrim.esm:AMBWaterCoastWavesLPSD|h5-5": 527414,
+  "Skyrim.esm:AMBWaterCoastWavesDistantLPSD|h5-5": 527415,
+  "Skyrim.esm:AMBWeatherRainDrizzleLP|h5-5": 527416,
+  "Skyrim.esm:AMBWaterDripsSplashLPSD|h5-5": 527417,
+  "Skyrim.esm:AMBrInsectsMarshC01|h11-19": 527418,
+  "Skyrim.esm:AMBrInsectsTundraDayA01SD|h11-19": 527419,
+  "Skyrim.esm:AMBrInsectsTundraDayB01SD|h11-19": 527420,
+  "Skyrim.esm:AMBrInsectsTundraDayC01SD|h11-19": 527421,
+  "Skyrim.esm:AMBBirdTreeFlyAwaySD|h7-16": 527422,
+  "Tropical Skyrim -- Birds.esp:01BOSAudioSeagull|h5-19": 527423,
+  "piece:croc-bellow|h5-11": 590336,
+  "piece:croc-bellow|h16-19": 590337,
+  "piece:kagouti-bellow|h7-16": 590338,
+  "Tropical Skyrim.esp:AMBrJungleAmbience|h7-19": 527424,
+  "Skyrim.esm:AMBrWindBedMarshLP|h19-7": 527425,
+  "Skyrim.esm:AMBrWindMarshGustB|h19-7": 527426,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress01LPSD|h19-7": 527427,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress02LPSD|h19-7": 527428,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress03LPSD|h19-7": 527429,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress04LPSD|h19-7": 527430,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress05LPSD|h19-7": 527431,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress06LPSD|h19-7": 527432,
+  "King of the Murkmire.esp:AMBrFrogsForestCypress07LPSD|h19-7": 527433,
+  "King of the Murkmire.esp:Skinwalker21AlitGrunt|h7-19": 527434,
+  "Skyrim.esm:AMBrWindBedMountainsLP|h5-5": 527435,
+  "Skyrim.esm:AMBrWindMountainGustB|h5-5": 527436,
+  "piece:hackwing-cry|h7-16": 590339,
+  "piece:bog-dog-howl|h19-5": 590340,
+  "Skyrim.esm:AMBrWindBedMarshLP|h5-5": 527437,
+  "Skyrim.esm:AMBrWindMarshGustB|h5-5": 527438,
+  "piece:wamasu-rumble|h19-5": 590341,
+  "piece:sea-drake-call|h19-5": 590342,
+  "King of the Murkmire.esp:BW21_NPCMegalaniaAggro|h7-19": 527439,
+  "piece:whale-song|h5-5": 590343
  }
 }

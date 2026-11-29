@@ -11,7 +11,7 @@ SHEET = json.loads((sound.IDENT / "regions.json").read_text())
 
 def test_every_bed_maps_to_descriptors():
     beds = sound.load_beds()["beds"]
-    assert set(beds) == set(SHEET["sound_beds"])
+    assert set(SHEET["sound_beds"]) <= set(beds)   # the identity sheets' beds, and the soundscape's layers (soundscape.py)
     for bed, ents in beds.items():
         assert ents, bed
         for e in ents:

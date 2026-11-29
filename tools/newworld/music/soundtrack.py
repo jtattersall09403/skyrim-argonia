@@ -27,6 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PIECES = ROOT / "newworld/sources/music/pieces.json"
+SOUND_PIECES = ROOT / "newworld/sources/soundscape/pieces.json"
+SOUND_OURS = "s3://argonia-private-050977237313/nw/sound/ours/"
 DEPS = ROOT / "mods/dependencies.json"
 BUCKET = "s3://argonia-private-050977237313"
 OWNER, OURS = f"{BUCKET}/nw/music/owner/", f"{BUCKET}/nw/music/ours/"
@@ -38,7 +40,13 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 
 
 def slots():
-    return [(p["id"], p["role"]) for p in json.loads(PIECES.read_text())["pieces"]]
+    """(slot, role) of every slot made: a piece still `pending` (fal_pending.py makes it) is not in the pack yet."""
+    return [(p["id"], p["role"]) for p in json.loads(PIECES.read_text())["pieces"] if not p.get("pending")]
+
+
+def sound_pieces():
+    """Our soundscape pieces made (newworld/sources/soundscape/pieces.json): one-shots under Data/Sound/fx/argonia/amb."""
+    return [p for p in json.loads(SOUND_PIECES.read_text())["pieces"] if not p.get("pending")]
 
 
 def excerpts():
@@ -165,6 +173,20 @@ def build():
                     targets()[sid])
             raw.unlink()
         bad = verify(out)
+        # the soundscape's pieces: mono (a positioned one-shot), each at its own target loudness
+        amb = t / "sound/fx/argonia/amb"
+        amb.mkdir(parents=True)
+        for p in sound_pieces():
+            raw = t / "in.mp3"
+            if s3("cp", SOUND_OURS + f"{p['id']}.mp3", str(raw)).returncode:
+                sys.exit(f"cannot fetch sound piece {p['id']}")
+            subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(raw), "-af", f"loudnorm=I={p['target_lufs']}:TP={TRUE_PEAK}:LRA=11",
+                            "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(amb / f"{p['id']}.wav")], check=True)
+            raw.unlink()
+            lufs, peak = loudness(amb / f"{p['id']}.wav")
+            ok = audible(lufs, peak, p["target_lufs"])
+            bad += [] if ok else [p["id"]]
+            print(f"  {p['id']:18} {lufs:6.1f} LUFS peak {peak:6.1f} dBFS {'ok' if ok else 'NOT AUDIBLE'}")
         if bad:
             sys.exit(f"not audible, nothing shipped: {bad}")
         tar = Path.home() / ".argonia/mods" / TAR
@@ -172,6 +194,11 @@ def build():
         with tarfile.open(tar, "w") as tf:
             for f in sorted(out.iterdir()):
                 ti = tf.gettarinfo(f, f"music/argonia/{f.name}")
+                ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = 0, 0, 0, "", ""
+                with open(f, "rb") as fh:
+                    tf.addfile(ti, fh)
+            for f in sorted(amb.iterdir()):
+                ti = tf.gettarinfo(f, f"sound/fx/argonia/amb/{f.name}")
                 ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = 0, 0, 0, "", ""
                 with open(f, "rb") as fh:
                     tf.addfile(ti, fh)
