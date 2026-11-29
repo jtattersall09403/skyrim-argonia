@@ -1,0 +1,64 @@
+{
+ "save_id": "agent-20261129T131942",
+ "place_id": "outpost-m13-m65",
+ "name": "his lantern's light raised to the lantern as he set it, delivered on the draft",
+ "at": "2026-11-29T13:19:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "id": "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ",
+   "before": {
+    "pos": [
+     -99612.4,
+     -528414.2,
+     363.835
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": -16.6
+    }
+   },
+   "after": {
+    "pos": [
+     -99609.99,
+     -528403.91,
+     395.76
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK049PLACE",
+     "dz": 15.32
+    }
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T13:19:42Z",
+   "answers": "g15"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g15",
+   "text": "Light was below lantern",
+   "at": "2026-11-29T13:19:42Z",
+   "by": "owner"
+  }
+ ]
+}

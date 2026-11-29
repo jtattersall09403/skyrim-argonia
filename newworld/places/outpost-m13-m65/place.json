@@ -469,7 +469,9 @@
   "agent-20261124T174445b",
   "agent-20261124T174509",
   "agent-20261124T174509b",
-  "agent-20261124T174510"
+  "agent-20261124T174510",
+  "agent-20261129T131942",
+  "agent-20261129T131943"
  ],
  "draft": {
   "add": [
@@ -1845,6 +1847,42 @@
     "outpost-m13-m65.LOOK021PLACE",
     "outpost-m13-m65.LOOK022PLACE",
     "outpost-m13-m65.LOOK023PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T131942",
+   "stroke": 1,
+   "answers": "g15",
+   "note": "Light was below lantern",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.7QB2GYXEVDD9ZP0A4440CZRQQJ"
+   ]
+  },
+  {
+   "save": "agent-20261129T131943",
+   "stroke": 1,
+   "answers": "g16",
+   "note": "Was intersecting another tree and base of trunk was hovering",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.2GF6DG8940PXABKHCXY4FTDFCK",
+    "outpost-m13-m65.36Q2R7JSWMCTMA5YNSMDH92TH3",
+    "outpost-m13-m65.6BMSTT3XV9Y0C3F852XCR1VSWH",
+    "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ",
+    "outpost-m13-m65.EASW7WE2YTDTSSS4X6JAZTWVXY",
+    "outpost-m13-m65.FNJXG1T0FK1CBHCK987JYDZ8ZY",
+    "outpost-m13-m65.LOOK023PLACE",
+    "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
+    "outpost-m13-m65.PWV25FM26EJC5BFHN4B4RAWN2T",
+    "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
+    "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC",
+    "outpost-m13-m65.W4EPQBA8Y0SQYBBRVAJQARDRZ7",
+    "outpost-m13-m65.WK1KGY0SYBD7XZBVZSDYW54QTZ",
+    "outpost-m13-m65.XZJNPRG9PXTX4NCX2A1J4J6ZVQ",
+    "outpost-m13-m65.walk.bank-tent-south",
+    "outpost-m13-m65.walk.east-tent",
+    "quest.main.mn01/marker.mn01.ashgate-landing"
    ]
   }
  ]

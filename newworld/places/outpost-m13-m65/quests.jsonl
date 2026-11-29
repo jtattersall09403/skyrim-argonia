@@ -1,4 +1,4 @@
-{"id":"quest.main.mn01/marker.mn01.ashgate-landing","quest":"quest.main.mn01","ref":"marker.mn01.ashgate-landing","space":"exterior","pos":[-101150.0,-527760.0,165.25],"rot":[0,0,4.71],"drafted":true,"why":"set by hand on the bank at the landing's land end, where the barge is boarded and the camp's path begins"}
+{"id":"quest.main.mn01/marker.mn01.ashgate-landing","quest":"quest.main.mn01","ref":"marker.mn01.ashgate-landing","space":"exterior","pos":[-101243.49,-527571.54,87.55],"rot":[0,0,-1.5732],"drafted":true,"why":"set by hand on the bank at the landing's land end, where the barge is boarded and the camp's path begins"}
 {"id":"quest.main.mn01/npc.mn01.mudcrab-1","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-1","space":"exterior","pos":[-98596.3,-524708.92,13.88],"rot":[0,0,1.6]}
 {"id":"quest.main.mn01/npc.mn01.mudcrab-2","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-2","space":"exterior","pos":[-100578.1,-525099.57,15.31],"rot":[0,0,1.4]}
 {"id":"quest.main.mn01/npc.mn01.young-crocodile","quest":"quest.main.mn01","ref":"npc.mn01.young-crocodile","space":"exterior","pos":[-107640.3,-527017.42,-69.18],"rot":[0,0,0]}
