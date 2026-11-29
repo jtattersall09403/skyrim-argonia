@@ -255,7 +255,9 @@ export class View {
     // judged by when each happened, whichever the page heard of first); a gesture that moved the view never selects
     const quiet = !p.multi && !p.afterTwo && p.t0 - (this.lastWheel ?? -1e9) > WHEEL_QUIET;
     const isTap = !cancelled && quiet && !p.moved && (e.timeStamp || performance.now()) - p.t0 < TAP_MS * 2 && this.pointers.size === 0;
-    if (p.toolActive) { cancelled || !quiet || (!p.moved && !isTap) ? tool?.cancel?.(this.info(e)) : tool?.up?.(this.info(e)); return; }
+    // a stroke the tool began ends in the tool however long the pen rested (a slow or wobbly tap is still a tap there);
+    // only one cancelled or begun in a scroll or pinch is dropped
+    if (p.toolActive) { cancelled || !quiet ? tool?.cancel?.(this.info(e)) : tool?.up?.(this.info(e)); return; }
     // with a pen about, a finger tap only selects (a resting palm never edits)
     if (isTap && (p.role === 'tool' || p.role === 'touch' || (p.role === 'nav' && tool?.fingerTap))) tool?.tap?.(this.info(e));
   }
