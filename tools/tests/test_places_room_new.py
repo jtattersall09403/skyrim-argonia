@@ -180,6 +180,17 @@ def test_a_stair_with_risers_over_the_climb_is_walked_as_a_ramp(monkeypatch):
     assert steep < 45
 
 
+def test_a_moved_doors_spur_starts_at_its_new_arrival():
+    street = {"id": "p.street", "kind": "path", "points": [[0, 0], [1000, 0]]}
+    st = SimpleNamespace(place_id="p", files={"paths": [street]})
+    door = {"id": "p.DOOR", "door": {"arrival": [100.0, 300.0, 0.0]}}
+    adds.spurs(st, [door], log=lambda m: None)
+    door["door"]["arrival"] = [600.0, 300.0, 0.0]
+    adds.spurs(st, [door], log=lambda m: None)
+    spur = next(p for p in st.files["paths"] if p["id"] == "p.path.add.DOOR")
+    assert spur["points"][0] == [600.0, 300.0]
+
+
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
     import numpy as np
     from tools.places.look import capture

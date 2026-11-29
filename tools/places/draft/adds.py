@@ -375,7 +375,8 @@ def spurs(st, doors: list[dict], log=print) -> None:
         if have is None:
             paths.append(row)
             log(f"draft add {st.place_id}: path {pid} from door {d['id']} to {near[2]} ({near[0]:.0f} units)")
-        elif paths[have]["from"] != d["id"] or paths[have]["to"] != near[2]:
+        elif paths[have]["from"] != d["id"] or paths[have]["to"] != near[2] or paths[have]["points"][0] != row["points"][0]:
+            # a door moved: its spur starts at its arrival again
             paths[have] = row
 
 
