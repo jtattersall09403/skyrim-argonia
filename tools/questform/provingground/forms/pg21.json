@@ -4,7 +4,7 @@
  "quest": {
   "id": "quest.pg.pg21",
   "editor_id": "ARG_PG_PG21",
-  "name": "Proving Ground 24: A brawl that ends in a yield",
+  "name": "Proving Ground 24: A fight that ends in a yield",
   "kind": "minor",
   "start": {
    "by": "game",
@@ -24,7 +24,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "Keeper 24 will fight me with fists, until one of us yields."
+   "journal": "Keeper 24 will fight me until one of us yields."
   },
   {
    "number": 20,
@@ -32,11 +32,11 @@
    "ending": "none",
    "results": [
     {
-     "do": "brawl",
+     "do": "fight_to_yield",
      "ref": "person.pg21.keeper"
     }
    ],
-   "journal": "Keeper 24 is fighting me with fists."
+   "journal": "Keeper 24 is fighting me."
   },
   {
    "number": 30,
@@ -69,7 +69,7 @@
   },
   {
    "number": 20,
-   "text": "Beat Keeper 24 with your fists until he yields.",
+   "text": "Beat Keeper 24 until he yields.",
    "shown_at": [
     20
    ],
@@ -126,7 +126,7 @@
    "speaker": "person.pg21.keeper",
    "kind": "topic",
    "prompt": "Begin station 24.",
-   "text": "Station 24: A brawl that ends in a yield.",
+   "text": "Station 24: A fight that ends in a yield.",
    "written": true,
    "conditions": [],
    "results": [
@@ -143,8 +143,8 @@
    "id": "pg21.fight",
    "speaker": "person.pg21.keeper",
    "kind": "topic",
-   "prompt": "Fists, then.",
-   "text": "Fists. Station 24.",
+   "prompt": "Fight me, then.",
+   "text": "To a yield. Station 24.",
    "written": true,
    "conditions": [],
    "results": [

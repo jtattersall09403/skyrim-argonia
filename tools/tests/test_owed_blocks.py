@@ -1,4 +1,4 @@
-"""The blocks built from the owed list (blocks.md, "How each owed block is built"): each station's form is played
+"""The blocks built from the owed list (blocks.md, "How each approved block is built"): each station's form is played
 through the paper game to its completed ending, and each record term compiles to its block."""
 import json
 from pathlib import Path

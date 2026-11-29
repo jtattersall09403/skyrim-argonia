@@ -185,9 +185,9 @@ STATIONS = [
     {"id": "pg20", "post": 23, "title": "An arrival moves the quest",
      "why": "the player walking into a trigger box at a place moves the quest on; the next step is in the hall",
      "covers": ["trigger.arrive:marker@outside", "trigger.arrive:marker@outside > trigger.line:topic:person@inside"]},
-    {"id": "pg21", "post": 24, "title": "A brawl that ends in a yield",
-     "why": "a line starts a fist fight; beaten, the person drops to a knee and yields instead of dying, which moves "
-            "the quest, and they talk again",
+    {"id": "pg21", "post": 24, "title": "A fight that ends in a yield",
+     "why": "a line starts a fight; beaten, the person drops to a knee and yields instead of dying, which moves the "
+            "quest, and they talk again, no longer hostile",
      "covers": ["trigger.yield:person@outside", "trigger.yield:person@outside > trigger.line:topic:person@outside"]},
     {"id": "pg22", "post": 25, "title": "A spell cast in front of a person as a test",
      "why": "an Illusion spell cast at the person opens their line; a Frostbite at another sets the next stage, after "
@@ -880,22 +880,23 @@ def _pg20(st):
 def _pg21(st):
     f = Form(st); k = f.keeper()
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 24 will fight me with fists, until one of us yields.")
-    f.stage(20, "Keeper 24 is fighting me with fists.", [{"do": "brawl", "ref": k}])
+    f.stage(10, "Keeper 24 will fight me until one of us yields.")
+    f.stage(20, "Keeper 24 is fighting me.", [{"do": "fight_to_yield", "ref": k}])
     f.stage(30, "Keeper 24 yielded. He wants a word.")
     f.stage(40, "Keeper 24 owned that I beat him.", ending="completed")
     f.objective(10, "Challenge Keeper 24.", [10], [20], [k])
-    f.objective(20, "Beat Keeper 24 with your fists until he yields.", [20], [30], [k])
+    f.objective(20, "Beat Keeper 24 until he yields.", [20], [30], [k])
     f.objective(30, "Speak with Keeper 24.", [30], [40], [k])
     f.begin(k)
-    f.line(f"{f.sid}.fight", k, "Fists, then.", "Fists. Station 24.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.line(f"{f.sid}.fight", k, "Fight me, then.", "To a yield. Station 24.", 10, 10, [{"do": "set_stage", "stage": 20}])
     f.trigger("yield", k, 20, 30)
     f.line(f"{f.sid}.beaten", k, "You yielded.", "I did. Station 24: the yield held.", 30, 30,
            [{"do": "set_stage", "stage": 40}])
     f.step("ask Keeper 24 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
-    f.step("say Fists, then: he fights you", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
-    f.step("beat him with your fists: he drops to a knee and yields, alive", [f"stage {f.edid} >= 30"],
-           [f"objective {f.edid} 30 shown"])
+    f.step("say Fight me, then: he fights you", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown",
+           f"quest {f.edid}_Fight_person_pg21_keeper running"])
+    f.step("beat him: he drops to a knee and yields, alive, and stops fighting", [f"stage {f.edid} >= 30"],
+           [f"objective {f.edid} 30 shown", f"quest {f.edid}_Fight_person_pg21_keeper stopped"])
     f.step("speak with him", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
     return [f]
 

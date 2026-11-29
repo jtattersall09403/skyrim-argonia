@@ -386,13 +386,13 @@
         {"$ref": "#/$defs/r_fade"},
         {"$ref": "#/$defs/r_menu"},
         {"$ref": "#/$defs/r_choice"},
-        {"$ref": "#/$defs/r_brawl"},
+        {"$ref": "#/$defs/r_fight"},
         {"$ref": "#/$defs/r_learn"}
       ]
     },
-    "r_brawl": {
+    "r_fight": {
       "type": "object", "additionalProperties": false, "required": ["do", "ref"],
-      "properties": {"do": {"const": "brawl"}, "ref": {"$ref": "#/$defs/id"}}
+      "properties": {"do": {"const": "fight_to_yield"}, "ref": {"$ref": "#/$defs/id"}}
     },
     "r_learn": {
       "type": "object", "additionalProperties": false, "required": ["do", "spell"],

@@ -45,7 +45,7 @@ static class QuestForm
             SpeakerHostile = 34, StartQuest = 35, GiveOwnership = 36, TeachSpell = 37, ForgetSpell = 38, MakeEnemy = 39, MakePeace = 40,
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
-            Brawl = 55, EndBrawl = 56, PlayShader = 57, PlaySound = 58;
+            StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -56,7 +56,7 @@ static class QuestForm
             ["make_peace"] = MakePeace, ["leave_faction"] = LeaveFaction, ["add_perk"] = AddPerk, ["remove_perk"] = RemovePerk,
             ["mark_on_map"] = MarkOnMap, ["set_bounty"] = SetBounty, ["own_room"] = OwnRoom, ["raise_skill"] = RaiseSkill,
             ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient, ["kill"] = Kill, ["fade"] = Fade,
-            ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["brawl"] = Brawl,
+            ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["fight_to_yield"] = StartFight,
         };
     }
     public sealed record Row(int Op, FormKey What, float Num);
@@ -84,7 +84,7 @@ static class QuestForm
     public const float ZoneHalf = 600, ZoneHalfHeight = 450;
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
     public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5;
-    public const string WordSoundKey = "WORDSOUND";
+    public const string WordSoundKey = "10F85E:Skyrim.esm";   // QSTGreybeardRumbleSD: the rumble as the Greybeards give a word
     public static readonly string[] Schools = ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"];
 
     // ---- the forms
@@ -356,7 +356,7 @@ static class QuestForm
             "kill" => [new Row(op, PersonRef(c, b, S(res, "ref"), w), 0)],
             "fade" => [new Row(op, FormKey.Null, S(res, "to") switch { "black" => 1, "clear" => 0, var x => throw c.No("vocabulary", $"no fade to {x}") })],
             "character_menu" => [new Row(op, FormKey.Null, 0)],
-            "brawl" => [new Row(op, BrawlRef(c, b, S(res, "ref")), 0)],
+            "fight_to_yield" => [new Row(op, FightKey(c, b, S(res, "ref")), 0)],
             "choice" => stage > 0 ? Choice(c, b, res, op) : throw c.No("vocabulary", "a choice is a stage's result, shown once the line that leads to it has ended"),
             _ => throw c.No("vocabulary", $"no result {w}"),
         };
@@ -366,12 +366,36 @@ static class QuestForm
     public static readonly FormKey WordShader = FormKey.Factory("091870:Skyrim.esm");   // GreybeardPlayerPowerAbsorbFXS
     public static readonly FormKey WordSound = FormKey.Factory(WordSoundKey);
     public const float WordSeconds = 5;
-    // A person a brawl is fought with: on a base of ours (the Brawl row makes the base essential for the fight)
-    static FormKey BrawlRef(Ctx c, Built b, string id)
+    // A fight to a yield (blocks.md): a quest of its own for the fight (priority 90, as Skyrim's DGIntimidateQuest), its
+    // one alias the person, Essential only while that quest runs, so the beaten person drops to bleedout instead of dying;
+    // the bleedout (ARG_AliasEffects On 5) sets this quest's stage, stops the combat and stops the fight quest, which
+    // clears the alias and leaves the person mortal. Every other stage of this quest stops the fight quest too, so no way
+    // out (the player leaving, another stage, an ending) leaves the person essential.
+    public const string FightAlias = "opponent";
+    static FormKey FightKey(Ctx c, Built b, string id)
     {
-        var r = RefOf(c, b, id, "brawl");
-        if (!r.Npc || r.Base.ModKey != c.Mod.ModKey) throw c.No("brawl", $"brawl names {id}, which is no person on a base of ours");
-        return r.Placed;
+        var r = RefOf(c, b, id, "fight_to_yield");
+        if (!r.Npc) throw c.No("fight", $"fight_to_yield names {id}, which is not a person");
+        return c.Key($"fight:{b.Qid}:{id}");
+    }
+    static Quest FightQuest(Ctx c, Built b, Ref r, int fightStage, int pre, int sets)
+    {
+        var k = c.Key($"fight:{b.Qid}:{r.Id}");
+        if (c.Mod.Quests.Any(q => q.FormKey == k)) throw c.No("trigger", $"{r.Id} yields twice");
+        var q = new Quest(k, SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Fight_{Slug(r.Id)}", Priority = 90, Flags = 0 };
+        var a = new QuestAlias { ID = 0, Type = QuestAlias.TypeEnum.Reference, Name = FightAlias, Flags = QuestAlias.Flag.Essential | QuestAlias.Flag.AllowReserved };
+        a.ForcedReference.SetTo(r.Placed);
+        q.Aliases.Add(a);
+        var e = new ScriptEntry { Name = AliasScript };
+        e.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets), new Row(Op.EndFight, r.Placed, 0), new Row(Op.StopQuest, FormKey.Null, 0)]));
+        e.Properties.Add(QuestKit.Int("On", AliasOnYield));
+        var f = new QuestFragmentAlias { Property = new ScriptObjectProperty { Name = "", Object = new FormLink<ISkyrimMajorRecordGetter>(k), Alias = 0 } };
+        f.Scripts.Add(e);
+        q.VirtualMachineAdapter = new QuestAdapter { Aliases = { f } };
+        c.Mod.Quests.Add(q);
+        foreach (var st in A(b.F, "stages").Select(x => I(x, "number")).Where(n => n != fightStage))
+            Add(b.Own, st, new Row(Op.StopOther, k, 0));
+        return q;
     }
     // A choice on a message box: the Message (one button per choice, each with its own conditions; a hidden button keeps
     // its number), shown by one row that waits for the press, then per button a guard on its number and its stage.
@@ -1476,15 +1500,13 @@ static class QuestForm
             var r = RefOf(c, b, S(t, "ref"), $"trigger {id}");
             if (kind == "yield")
             {
-                // a brawl's yield: ARG_AliasEffects on the person's bleedout (the Brawl row made them essential), the stage
-                // set from its prerequisite, then the brawl ended
+                // a fight's yield: the fight quest of its own (FightQuest), started by the stage's fight_to_yield
                 var yr = RefOf(c, b, S(t, "ref"), $"trigger {id}");
                 if (!yr.Npc) throw c.No("trigger", $"{id}: only a person yields");
-                if (!A(b.F, "stages").Any(st => A(st, "results").Any(x => S(x, "do") == "brawl" && S(x, "ref") == yr.Id))) throw c.No("trigger", $"{id}: no stage starts a brawl with {yr.Id}");
-                var ye = new ScriptEntry { Name = AliasScript };
-                ye.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, I(t, "prerequisite")), new Row(Op.SetStageIfRunning, b.Q.FormKey, I(t, "sets")), new Row(Op.EndBrawl, yr.Placed, 0)]));
-                ye.Properties.Add(QuestKit.Int("On", AliasOnYield));
-                AddAliasScript(c, b, yr, ye, id);
+                var fs = A(b.F, "stages").Where(st => A(st, "results").Any(x => S(x, "do") == "fight_to_yield" && S(x, "ref") == yr.Id)).Select(st => I(st, "number")).ToList();
+                if (fs.Count != 1) throw c.No("trigger", $"{id}: {fs.Count} stages start a fight with {yr.Id}, not one");
+                if (I(t, "prerequisite") != fs[0]) throw c.No("trigger", $"{id}: the yield's prerequisite is not the stage that starts the fight ({fs[0]})");
+                FightQuest(c, b, yr, fs[0], I(t, "prerequisite"), I(t, "sets"));
                 b.Labels.Add($"trigger={id}|yield|{yr.Id}|{I(t, "prerequisite")}|{I(t, "sets")}|");
                 continue;
             }

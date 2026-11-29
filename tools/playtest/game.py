@@ -1165,11 +1165,11 @@ class Game:
             return err or f"Nobody called '{' '.join(words[:-1])}' is near you."
         if not self._alive(e):
             return f"{self.name(e)} is already dead."
-        if e in self.s.get("brawling", []):
+        if e in self.s.get("yielding", []):
             if outcome == "lose":
-                return f"{self.name(e)} knocks you down and stands back: the brawl is lost. Try again."
+                return "You died. You load your last save."
             if outcome == "win":
-                self.s["brawling"].remove(e)
+                self.s["yielding"].remove(e)
                 return "\n".join([f"{self.name(e)} drops to one knee and yields."] + self._fire("yield", e))
         if outcome == "lose":
             return "You died. You load your last save."

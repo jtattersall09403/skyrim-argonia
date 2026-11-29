@@ -52,9 +52,10 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 52 CharacterMenu              the character menu (looks and name), as a new game's; returns once it closes
 ; 53 ShowChoice                 What: the message box with its buttons; waits for the press and keeps the pressed button's number
 ; 54 IfChoice                   Num: a button's number; guards the next row: it runs only if that button was pressed
-; 55 Brawl                      What: the person (on a base of ours); made essential for the fight, put in the brawl faction
-;                               (DGIntimidateFaction, so onlookers stay out), and set fighting the player
-; 56 EndBrawl                   What: the person; the fight stops, the faction and the essential flag are taken off again
+; 55 StartFight                 What: the fight quest (its alias 0 the person, Essential while it runs); started, and the person
+;                               set fighting the player
+; 56 EndFight                   What: the person; the combat stops (their bleedout was the yield)
+; 59 StopOther                  What: a quest (a fight quest); stopped, which clears its alias
 ; 57 PlayShader                 What: the effect shader; Num: seconds; played on the player (the Greybeards' word-giving)
 ; 58 PlaySound                  What: the sound descriptor; played at the player (the word wall's sound)
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
@@ -213,19 +214,22 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 				i += 1
 			EndIf
 		ElseIf o == 55
-			a = w as Actor
+			x = w as Quest
+			If !x.IsRunning()
+				x.Start()
+			EndIf
+			a = (x.GetAlias(0) as ReferenceAlias).GetActorReference()
 			If a && !a.IsDead()
-				a.GetActorBase().SetEssential(True)
-				a.AddToFaction(Game.GetFormFromFile(0x04CFA6, "Skyrim.esm") as Faction)
 				a.StartCombat(player)
 			EndIf
 		ElseIf o == 56
 			a = w as Actor
 			If a
 				a.StopCombat()
-				a.RemoveFromFaction(Game.GetFormFromFile(0x04CFA6, "Skyrim.esm") as Faction)
-				a.GetActorBase().SetEssential(False)
+				player.StopCombatAlarm()
 			EndIf
+		ElseIf o == 59
+			(w as Quest).Stop()
 		ElseIf o == 57
 			(w as EffectShader).Play(player, n)
 		ElseIf o == 58

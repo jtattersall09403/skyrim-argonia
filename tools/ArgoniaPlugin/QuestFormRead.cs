@@ -29,6 +29,7 @@ static class QuestFormRead
         var all = mods.Append(mod).ToList();
         Directory.CreateDirectory(outDir);
         var formed = mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript).ToList();
+        // a form's fight quests (QuestForm.FightQuest) are read with the form that starts them
         var ctx = new Ctx(mod, all, formed, mods);
         var bad = 0;
         foreach (var q in formed)
@@ -43,7 +44,7 @@ static class QuestFormRead
             catch (Bad e) { bad++; Console.WriteLine("FAIL " + e.Message); }
         }
         // a quest of ours that runs our generic scripts but not as a form-built quest is a record the form cannot say
-        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId))
+        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId && !formed.Any(f => q.EditorID?.StartsWith(f.EditorID + "_Fight_") == true)))
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
             { bad++; Console.WriteLine($"FAIL questform-read {q.EditorID}: runs a generic script without being a form-built quest"); }
         Console.WriteLine($"questform-read: {formed.Count - bad} of {formed.Count} form-built quests read back");
@@ -323,6 +324,7 @@ static class QuestFormRead
                             throw No($"stage {n}: a word-giving look that is not a power's learning moment");
                         results.Add(new JsonObject { ["do"] = "learn_power", ["spell"] = Result(c, mine[i + 2], No, Name, QuestName, RefName, $"stage {n}")["spell"]!.DeepClone() });
                         i += 2; break;
+                    case QuestForm.Op.StopOther: break;                                     // a fight quest stopped: read with its yield
                     case QuestForm.Op.ShowChoice:                                           // a choice: the box, then per button its guard and stage
                         var box = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What) ?? throw No($"stage {n}: choice {r.What} is not ours");
                         var nb = (int)r.Num;
@@ -400,16 +402,6 @@ static class QuestFormRead
                     case QuestForm.AliasScript:
                         Only("Op", "What", "Num", "On", "School", "Effect");
                         var on = ints.GetValueOrDefault("On", 0);
-                        if (on == QuestForm.AliasOnYield)
-                        {
-                            var yr = Arrays(s.Properties, e);
-                            if (yr.Count != 3 || yr[0].Op != QuestForm.Op.IfStageDone || yr[0].What != q.FormKey || yr[1].Op != QuestForm.Op.SetStageIfRunning || yr[1].What != q.FormKey || yr[2].Op != QuestForm.Op.EndBrawl)
-                                throw No($"{an}: a yield whose rows are not the stage and the brawl's end");
-                            if (RefName(yr[2].What, an) != an) throw No($"{an}: a yield that ends another's brawl");
-                            var yl = trigLabels.FirstOrDefault(p => p[1] == "yield" && p[2] == an && p[3] == ((int)yr[0].Num).ToString() && p[4] == ((int)yr[1].Num).ToString()) ?? throw No($"a yield on {an} has no label");
-                            triggers.Add(new JsonObject { ["id"] = yl[0], ["kind"] = "yield", ["ref"] = an, ["prerequisite"] = (int)yr[0].Num, ["sets"] = (int)yr[1].Num });
-                            continue;
-                        }
                         if (on == QuestForm.AliasOnCast)
                         {
                             // a cast trigger (QuestForm.Triggers): its school, then a number set or the stage set from its prerequisite
@@ -467,6 +459,20 @@ static class QuestFormRead
                 if (choice) t["choice"] = true;
                 triggers.Add(t);
             }
+        }
+        foreach (var fq in c.Mod.Quests.Where(x => x.EditorID?.StartsWith(q.EditorID + "_Fight_") == true))
+        {
+            var fa = fq.VirtualMachineAdapter?.Aliases.SingleOrDefault() ?? throw No($"{fq.EditorID}: a fight quest with no yield");
+            var fs = fa.Scripts.Single(x => x.Name == QuestForm.AliasScript);
+            var yr = Arrays(fs.Properties, e);
+            if (fs.Properties.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name == "On")?.Data != QuestForm.AliasOnYield || yr.Count != 4
+                || yr[0].Op != QuestForm.Op.IfStageDone || yr[0].What != q.FormKey || yr[1].Op != QuestForm.Op.SetStageIfRunning || yr[1].What != q.FormKey
+                || yr[2].Op != QuestForm.Op.EndFight || yr[3].Op != QuestForm.Op.StopQuest)
+                throw No($"{fq.EditorID}: a yield whose rows are not this quest's stage, the fight's end and the fight quest stopped");
+            var who = RefName(fq.Aliases[0].ForcedReference.FormKey, fq.EditorID!);
+            var stops = stageRows.Keys.Where(n => !rows.GetRange(stageRows[n].from, stageRows[n].to - stageRows[n].from).Any(r => r.Op == QuestForm.Op.StopOther && r.What == fq.FormKey)).ToList();
+            if (stops.Count != 1 || stops[0] != (int)yr[0].Num) throw No($"{fq.EditorID}: not every stage but the fight's stops the fight quest");
+            triggers.Add(new JsonObject { ["id"] = TrigId("yield", who, (int)yr[0].Num, (int)yr[1].Num, out _), ["kind"] = "yield", ["ref"] = who, ["prerequisite"] = (int)yr[0].Num, ["sets"] = (int)yr[1].Num });
         }
         foreach (var (an3, pre3, sets3) in zones)
             triggers.Add(new JsonObject { ["id"] = TrigId("arrive", an3, pre3, sets3, out _), ["kind"] = "arrive", ["ref"] = an3, ["prerequisite"] = pre3, ["sets"] = sets3 });
@@ -782,7 +788,12 @@ static class QuestFormRead
             case "show_message":
                 j["text"] = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What)?.Description?.String ?? throw no($"{where}: message {r.What} is not ours"); break;
             case "speaker_hostile" or "character_menu": break;
-            case "kill" or "brawl": j["ref"] = refName(r.What, where); break;
+            case "kill": j["ref"] = refName(r.What, where); break;
+            case "fight_to_yield":
+                var fq = c.Mod.Quests.FirstOrDefault(x => x.FormKey == r.What) ?? throw no($"{where}: fight quest {r.What} is not ours");
+                if (fq.Aliases.Count != 1 || fq.Aliases[0].Name != QuestForm.FightAlias || fq.Aliases[0].Flags?.HasFlag(QuestAlias.Flag.Essential) != true || fq.Priority != 90)
+                    throw no($"{where}: {fq.EditorID} is no fight quest (one Essential alias, priority 90)");
+                j["ref"] = refName(fq.Aliases[0].ForcedReference.FormKey, where); break;
             case "fade": j["to"] = r.Num switch { 1 => "black", 0 => "clear", _ => throw no($"{where}: a fade to {r.Num}") }; break;
             case "choice": throw no($"{where}: a choice out of a stage's rows");
             case "start_quest": j["quest"] = quest(r.What); j["stage"] = (int)r.Num; break;

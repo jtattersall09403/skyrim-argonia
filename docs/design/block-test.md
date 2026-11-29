@@ -88,7 +88,7 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 21 | The character menu at a stage | the character menu (looks and name) opened by a stage |
 | 22 | The ending vision | the fade, switches behind it, messages in turn, the fade back (an ending with no speakers) |
 | 23 | An arrival moves the quest | the quest's own trigger box at a place, then a line in the hall |
-| 24 | A brawl that ends in a yield | a fist fight a line starts; the beaten person yields alive, then talks |
+| 24 | A fight that ends in a yield | a fight a line starts; the beaten person yields alive, stops fighting, then talks |
 | 25 | A spell cast in front of a person as a test | a school's spell cast at a person opening a line; one named spell cast at another setting a stage; a take after it |
 | 26 | A power learnt with the word wall's look | the word-giving effect and sound, then the power taught |
 | 27 | A quest found by a take or a death | two quests with no giver, started by a take and by a death at their site |

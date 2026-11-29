@@ -4,7 +4,7 @@ as vanilla's set-stage scripts hook them: 0 its death (the mortal watch, a who-m
 until); 1 the player takes it (defaultSetStageOnPlayerAcquire's OnContainerChanged); 2 the player activates it
 (defaultSetStageAliasScript's OnActivate); 3 it is read (defaultSetStageOnCloseBook's OnRead); 4 the player casts a
 spell of the School skill (or the one Effect) on it (OnMagicEffectApply, as MG01's spell test hooks the cast on its
-target's alias); 5 it yields in a brawl (OnEnterBleedout: the Brawl row made it essential for the fight). The rows
+target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs). The rows
 guard themselves, so an event that comes again does nothing again.}
 
 Int[] Property Op Auto

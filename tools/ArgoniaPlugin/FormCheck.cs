@@ -243,7 +243,11 @@ static partial class QuestCheck
             var n = Npc(k)!; var e = n.Configuration.Flags;
             flags.Add(($"{n.EditorID ?? "?"} ({k})", e.HasFlag(NpcConfiguration.Flag.Essential), e.HasFlag(NpcConfiguration.Flag.Protected)));
         }
-        foreach (var q in mine.Quests.Where(q => q.FormKey.ModKey == ours))
+        // a fight to a yield's own quest (QuestForm.FightQuest): its one alias is Essential only while the fight runs, the
+        // brawl's mechanism measured in DGIntimidateQuest, and the one Essential alias the rule allows
+        static bool Fight(IQuestGetter q) => q.Priority == 90 && q.Aliases.Count == 1 && q.Aliases[0].Name == QuestForm.FightAlias
+            && q.VirtualMachineAdapter?.Aliases.SingleOrDefault()?.Scripts.SingleOrDefault()?.Name == QuestForm.AliasScript;
+        foreach (var q in mine.Quests.Where(q => q.FormKey.ModKey == ours && !Fight(q)))
             foreach (var a in q.Aliases)
                 flags.Add(($"{q.EditorID} alias {a.Name}", a.Flags?.HasFlag(QuestAlias.Flag.Essential) == true, a.Flags?.HasFlag(QuestAlias.Flag.Protected) == true));
         var mortal = MortalRule(flags).ToList();
