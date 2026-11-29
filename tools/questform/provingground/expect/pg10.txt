@@ -1,0 +1,18 @@
+station pg10 ARG_PG_PG10 Station 7: Things outside: a note, a shrine and a switch
+step 1 ask Hall Keeper 7 in the hall to begin
+when stage ARG_PG_PG10 >= 10
+expect enabled alias:ARG_PG_PG10:thing.pg10.note yes
+expect enabled alias:ARG_PG_PG10:thing.pg10.box yes
+step 2 go out and read the note by post 7
+when stage ARG_PG_PG10 >= 20
+expect objective ARG_PG_PG10 20 shown
+step 3 take the garlic from the box
+when stage ARG_PG_PG10 >= 30
+expect items player 034D22:Skyrim.esm >= 1
+step 4 use the shrine
+when stage ARG_PG_PG10 >= 40
+expect objective ARG_PG_PG10 30 completed
+step 5 tell Hall Keeper 7
+when stage ARG_PG_PG10 >= 50
+expect enabled alias:ARG_PG_PG10:person.pg10.lookout no
+expect quest ARG_PG_PG10 completed

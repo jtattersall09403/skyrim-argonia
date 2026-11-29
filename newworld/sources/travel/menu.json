@@ -2,7 +2,7 @@
  "root": "root",
  "pages": {
   "root": {
-   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots",
+   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots\nProving ground: the quest blocks' stations (docs/design/block-test.md)",
    "buttons": [
     {
      "label": "The start",
@@ -19,6 +19,10 @@
     {
      "label": "Walk spots",
      "page": "spots"
+    },
+    {
+     "label": "Proving ground",
+     "cell": "ANWProvingGround"
     }
    ]
   },

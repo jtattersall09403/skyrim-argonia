@@ -54,7 +54,7 @@ static class Dump
                 }
                 if (d["base"] is string { Length: > 0 } bk && cache.TryResolve<IMajorRecordGetter>(C.Fk(bk), out var b))
                     d["keywords"] = (b as IKeywordedGetter<IKeywordGetter>)?.Keywords?.Select(k => cache.TryResolve<IKeywordGetter>(k.FormKey, out var kw) ? kw.EditorID : C.Key(k.FormKey)).ToList();
-                if (r is IPlacedNpcGetter) actors.Add(d);
+                if (r is IPlacedNpcGetter && r.FormKey.ModKey == me) actors.Add(d);   // a world actor this plugin clears is an override
                 else if (r.FormKey.ModKey == me) refs.Add(d);
                 else overrides.Add(d);
             }

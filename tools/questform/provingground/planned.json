@@ -1,0 +1,426 @@
+{
+ "shapes": [
+  {
+   "shape": "trigger.take:thing@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.take:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.take:thing@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:door@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:door@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:container@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:read:book@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:activator@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.use:activator@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.death:person@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.death:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.death:creature@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.death:creature@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.line:speaks_first:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.line:answer:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "start.line",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "trigger.quest_stage",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.speaker_hostile",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.give_item",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.take_item",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.give_gold",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.take_gold",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.set_number",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.join_faction",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.set_rank",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.leave_faction",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.change_regard:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.switch_on:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.switch_off:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.give_ownership:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.teach_spell:load_order_spell",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.mark_on_map:marker@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.set_bounty",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.own_room",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.open_recipe",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.raise_skill",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.show_message",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.start_quest",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.make_enemy",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.make_peace",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.stage",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.number",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.item",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.gold",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.skill",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.alive",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "gate.dead",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.choice_box",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.hearing_fade",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.yield_fight",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.ally_power",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.kill_npc",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.place_change",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.defence_hour",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.spell_test",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.potion_handin",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.theft_start",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.rest_visitor",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.fade_gone",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "owed.learn_power",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.start_found:take",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.start_found:death",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.yield_fight",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.spell_test",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.potion_handin",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "owed.choice_box",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "result.open_recipe",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "result.unlock_door:door@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "result.switch_on:creature@inside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "result.give_item",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "trigger.take:thing@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "trigger.use:activator@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "trigger.death:creature@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "trigger.death:creature@inside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "shape": "result.teach_spell:load_order_spell",
+   "by": "the opening: teach a load-order spell (blocks.md teach_spell; MN01)"
+  },
+  {
+   "shape": "result.switch_off:enable_parent@outside",
+   "by": "the place quest states: the Hist's living and dead enable-parent swap (newworld/places/*/states.jsonl)"
+  }
+ ],
+ "adjacencies": [
+  {
+   "pair": "trigger.use:container@inside > trigger.take:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.death:person@outside > trigger.take:thing@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.death:creature@inside > trigger.take:thing@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.use:door@inside > owed.fade_gone",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.take:thing@inside > trigger.use:container@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "owed.choice_box > owed.hearing_fade",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.take:thing@inside > trigger.use:read:book@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.take:thing@inside > trigger.use:door@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.take:thing@outside > trigger.line:topic:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.take:thing@inside > owed.choice_box",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.use:door@inside > trigger.take:thing@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.use:door@inside > trigger.death:creature@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "result.teach_spell:load_order_spell + trigger.death:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.use:activator@inside > trigger.death:person@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "result.switch_on:person@inside + trigger.death:person@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "result.open_recipe + trigger.take:thing@inside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.line:answer:person@outside > trigger.death:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "start.line > trigger.line:topic:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "result.unlock_door:door@outside + trigger.use:door@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "result.switch_on:creature@inside + trigger.death:creature@inside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "owed.start_found:take > trigger.line:topic:person@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "owed.start_found:death > trigger.line:topic:person@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "trigger.line:topic:person@outside > owed.learn_power",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "trigger.take:thing@outside > trigger.use:activator@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "owed.yield_fight > trigger.line:topic:person@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  },
+  {
+   "pair": "owed.spell_test > trigger.take:thing@outside",
+   "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+  }
+ ]
+}

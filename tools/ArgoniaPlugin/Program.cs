@@ -34,6 +34,7 @@ switch (args.FirstOrDefault())
     case "talk": return args.Length > 1 && args[1] == "--selftest" ? Talk.SelfTest() : 2;
     case "questform": return QuestFormTest.Run(args[1..]);
     case "questform-read": return QuestFormRead.Run(args[1], args[2], args[3..]);
+    case "seed-forms": return SeedForms.Run(args[1], args[2], args[3], args[4..]);
     default: Console.Error.WriteLine("ArgoniaPlugin seed <out.esp> <plugins...> | list <esp> <md> | survey <plugins...> | study|quests|cell|find ..."); return 2;
 }
 return 0;

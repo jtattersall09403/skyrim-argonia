@@ -1,0 +1,14 @@
+station pg05 ARG_PG_PG05 Station 11: The hall: a chest, a thing, a book, a recipe and a room of your own
+step 1 ask the hall keeper (post 11) to begin
+when stage ARG_PG_PG05 >= 10
+expect alias ARG_PG_PG05 thing.pg05.chest filled
+step 2 open her chest
+when stage ARG_PG_PG05 >= 20
+expect objective ARG_PG_PG05 20 shown
+step 3 take the garlic
+when stage ARG_PG_PG05 >= 30
+expect items player 034D22:Skyrim.esm >= 1
+expect objective ARG_PG_PG05 30 shown
+step 4 read the notes
+when stage ARG_PG_PG05 >= 40
+expect quest ARG_PG_PG05 completed
