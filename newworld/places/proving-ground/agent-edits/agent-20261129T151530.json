@@ -15,8 +15,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     8240.0,
-     -461118.0,
+     5200.0,
+     -470018.0,
      190.0
     ],
     "rot": [
@@ -90,8 +90,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     8640.0,
-     -461118.0,
+     5600.0,
+     -470018.0,
      181.0
     ],
     "rot": [
@@ -165,8 +165,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     9040.0,
-     -461118.0,
+     6000.0,
+     -470018.0,
      181.12
     ],
     "rot": [
@@ -240,8 +240,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     9440.0,
-     -461118.0,
+     6400.0,
+     -470018.0,
      191.0
     ],
     "rot": [
@@ -315,8 +315,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     9840.0,
-     -461118.0,
+     6800.0,
+     -470018.0,
      189.12
     ],
     "rot": [
@@ -390,8 +390,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     10240.0,
-     -461118.0,
+     7200.0,
+     -470018.0,
      193.0
     ],
     "rot": [
@@ -465,8 +465,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     10640.0,
-     -461118.0,
+     7600.0,
+     -470018.0,
      193.0
     ],
     "rot": [
@@ -540,8 +540,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     11040.0,
-     -461118.0,
+     8000.0,
+     -470018.0,
      191.0
     ],
     "rot": [
@@ -615,8 +615,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     11440.0,
-     -461118.0,
+     8400.0,
+     -470018.0,
      185.0
     ],
     "rot": [
@@ -690,8 +690,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     11840.0,
-     -461118.0,
+     8800.0,
+     -470018.0,
      185.0
     ],
     "rot": [

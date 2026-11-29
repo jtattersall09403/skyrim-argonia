@@ -47,7 +47,14 @@
      "why": "only two of its pieces are in the part taken: the hanging feather charms (ALPAWallBasketHangingFeathers03) under the hut's awning, which the judge counts with the walls; they stay on the awning. Keeba Hollow's walls themselves are not in the part taken"
     }
    ]
-  }
+  },
+  "accepted": [
+   {
+    "unit": "house.KeebaHouseElder",
+    "flag": "foot not reaching the ground",
+    "why": "the upper dome (MudHut02ExtMoss) stands on the lower dome (MudHut06ExtMoss), as Teiba's Hut is built in Keeba Hollow; its lowest point is on the lower dome, not over open ground"
+   }
+  ]
  },
  "fit": {
   "pivot": [
@@ -55,8 +62,8 @@
    -137990.0
   ],
   "anchor": [
-   10060.0,
-   -459980.0
+   7020.0,
+   -468880.0
   ],
   "rot_deg": 180.0,
   "relief_norm": 64.0,
