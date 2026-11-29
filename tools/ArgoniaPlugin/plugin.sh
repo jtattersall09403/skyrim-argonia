@@ -79,7 +79,7 @@ case "${1:-}" in
     # forms-only seed, read back, compared with their forms, checked, and their shapes held to the proven set; the
     # plugin is out/ArgoniaProvingGround.esp, deployed only for a walk
     mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder)
-    "$py" -m tools.questform.provingground.stations check
+    PG_SEEDING=1 "$py" -m tools.questform.provingground.stations check
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     pg=tools/questform/provingground
     # pg-test [station... | changed]: only those stations (pg05; pg11 is its three forms), or only the forms changed

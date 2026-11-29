@@ -228,23 +228,36 @@ REFUSED = ["result.refused.door_access"]
 
 
 # --- building one station's form ---------------------------------------------------------------------------------
+def _posts() -> dict:
+    """The place's posts (newworld/places/proving-ground/posts.json), each as the form's `at`: the one source of where a
+    station stands; empty before the place has marked them."""
+    try:
+        return json.loads((tl.REPO / "newworld/places" / PLACE / "posts.json").read_text())["posts"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0) -> dict | None:
-    """A station's spot: outside along the ground's path, 400 units a post; inside the room has no cell until the
-    place is drafted (its formids.json `space:hall`), so the form carries no `at` and the form check says so."""
+    """A station's spot: its post's spot in the place's posts.json, moved by (dx, dy); inside the hall, a thing set
+    off its keeper takes the post's `beside` spot. Before a post is marked: outside along the ground's path, 400
+    units a post; inside the hall's free floor (HALL_POSTS), or no `at` before the hall has its cell."""
+    row = _posts().get(str(post))
+    if row:
+        at = dict(row["beside"] if inside and (dx or dy) and "beside" in row else row["at"])
+        if not (inside and (dx or dy) and "beside" in row):
+            at["x"], at["y"] = at["x"] + dx, at["y"] + dy
+        at.pop("rz", None)
+        return at
     if inside:
         room = _room_cell()
         if room is None:
             return None
         x, y = HALL_POSTS.get(post, ((post - 10) * 160.0, 0.0))
         return {"cell": room, "interior": True, "x": x + dx, "y": y + dy, "z": HALL_FLOOR if post in HALL_POSTS else 0.0}
-    if post > 20:       # the second row: posts 21 to 30, ROW2 units north of posts 1 to 10
-        post, dy = post - 20, dy + ROW2
     return {"cell": NW_WORLD, "interior": False, "x": CX - 2400 + post * 400 + dx, "y": CY + dy, "z": 0.0}
 
 
-ROW2 = 800.0
-# the hall's free floor for the stations whose things have no row in the place's quests.jsonl yet: one table, so a
-# move to the posts the place's draft marks is one edit (the hall's floor stands at HALL_FLOOR)
+# the hall's free floor for a hall station the place's posts do not mark (the floor stands at HALL_FLOOR)
 HALL_FLOOR = 5868.0
 HALL_POSTS = {15: (7500.0, -3900.0), 16: (7560.0, -4180.0), 17: (7140.0, -4180.0), 23: (7620.0, -3760.0)}
 
@@ -1128,13 +1141,34 @@ def base_faults() -> list[str]:
             for e in baseindex.form_faults(json.loads(f.read_text()), idx)]
 
 
+def id_faults() -> list[str]:
+    """The proving ground's form ids (formids.json, written by the seed): no two keys share an id, and every station
+    form has its quest's id (a seed of every station assigns the missing ones and keeps every id already there)."""
+    try:
+        ids = json.loads((HERE / "formids.json").read_text())["ids"]["questform"]
+    except (OSError, ValueError, KeyError):
+        return ["formids.json is missing or unreadable"]
+    seen: dict[str, str] = {}
+    out = []
+    for k, v in ids.items():
+        if v in seen:
+            out.append(f"formids.json: {k} and {seen[v]} share the id {v}")
+        seen.setdefault(v, k)
+    for f in sorted(FORMS.glob("*.json")):
+        qid = json.loads(f.read_text())["quest"]["id"]
+        if f"quest:{qid}" not in ids:
+            out.append(f"formids.json: {f.stem} has no ids yet (run plugin.sh pg-test over every station)")
+    return out
+
+
 def faults() -> list[str]:
     t = tl.tally()
     have = set(t["shapes"]) | set(t["adjacencies"])
     cov = coverage()
     out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
     out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
-    return out + site_faults() + base_faults() + existing_faults()
+    seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
+    return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults()
 
 
 def _draft_spots() -> None:
