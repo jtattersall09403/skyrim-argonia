@@ -24,8 +24,9 @@ After: the adaptation (`place-adapt`).
 6. Verify once (`place-check`).
 
 ## 1. The frame the baseline is laid over
- The source bundle must exist
-(`python3 -m tools.places source <place_id>`) and the ground bundle stand on the deployed world
+
+The site passes (`python -m tools.places site <place_id>`, `place-plan`), the source bundle exists
+(`python3 -m tools.places source <place_id>`) and the ground bundle stands on the deployed world
 (`extract --ground <place_id>`, `ground-check <place_id>` passes; the world is settled first, skill `world-build`).
 
 Set the transform in `place.json` `fit`: `pivot` the source point that becomes the place's middle, `anchor` the point
