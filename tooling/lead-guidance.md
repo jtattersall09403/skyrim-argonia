@@ -1,5 +1,6 @@
 # How the lead guides its lanes
 
+The [tick](tick.md) is about speed and efficiency; this is about quality and preventing bugs.
 The lead is the most capable agent in the stack. It spends that on the lanes' hard calls, throughout their work,
 without redoing what a lane is doing and without burning the owner's allowance.
 

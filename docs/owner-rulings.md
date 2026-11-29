@@ -1079,3 +1079,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   moved up to `docs/phases/`; the BM&V phase plans kept unedited in `docs/archive/`; BM&V stays a mod we depend on
   for source places and pieces; the stack's owed walk checks carry over to the new world and the BM&V world's
   walk checks are dropped; removing BM&V-only code is a later piece of work listed in PROGRESS.
+- **2026-11-29 (in session), writing.** Two sentence shapes are banned in all text and dialogue, both "annoying":
+  "They farm what grows" and its variants, where "what" stands in for the thing; and "activate the door: it opens"
+  and the like, where a colon hands a sentence to its own result. In the style guide (§1.6), the dialogue linter
+  (B20, B21) and the [owner-bar](../story/design/owner-bar.md).
+- **2026-11-29 (in session), how the lead works.** The 20-minute tick is for speed and efficiency and improves only
+  where there is real waste ([tick](../tooling/tick.md)); beside it the lead guides its complicated lanes for
+  quality and to prevent bugs, at several points and without fixed counts of questions
+  ([lead-guidance](../tooling/lead-guidance.md)). Both are done by every lead without being asked.

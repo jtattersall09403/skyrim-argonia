@@ -214,6 +214,33 @@
   - He told the Legion where they hid, for coin.
   detect: (?i)\b(?:sold|sells?)\s+(?:that|this|it|him|her|them|out)\s*(?:[.,;:!?]|$)|\bsold\s+the\s+course\b
   severity: warn
+- id: B20-what-clause
+  rule: Name the thing. Never a vague "what" clause standing in for it ("they farm what grows", "eat what the river
+    brings", "take what they can"). Say what grows, what the river brings, what they take.
+  bad:
+  - They farm what grows.
+  - We eat what the river brings.
+  - The camp takes what it can.
+  good:
+  - They farm marsh rice and saltrice.
+  - We eat river crab and eel.
+  - I know what you did.
+  detect: (?i)\b(?!(?:know|knows|knew|known|see|sees|saw|seen|hear|hears|heard|ask|asks|asked|tell|tells|told|say|says|said|wonder|wonders|remember|remembers|understand|understands|learn|learns|learned|learnt|guess|decide|matter|matters|show|shows|about|of|is|was|not|and|but|or|so|then|that|do|does|did|exactly|just|only)\s)[a-z]+\s+what(?:ever)?\s+(?:(?:the|a|an|this|that|their|our|its|his|her|my|your)\s+[a-z-]+\s+|it\s+|they\s+|we\s+|he\s+|she\s+|you\s+|i\s+|there\s+)?(?:grows?|comes?|gives?|brings?|leaves?|floats?|washes|falls?|remains?|lives?|swims?|drifts?|turns
+    up|is left|is there|can|could|allows?|provides?|offers?|yields?|sends?|has|have|finds?|catch(?:es)?)\b
+  severity: error
+- id: B21-colon-result
+  rule: 'No colon that hands a sentence to its own result or restatement ("activate the door: it opens", "pull the
+    lever: the gate rises"). Write two sentences, or join them with "and", "so" or "then". A colon stays only before
+    a list or a quotation.'
+  bad:
+  - 'Activate the door: it opens.'
+  - 'Pull the lever: the gate rises.'
+  - 'Remember this: they do not forgive.'
+  good:
+  - Activate the door and it opens.
+  - Pull the lever. The gate rises.
+  detect: (?i)[a-z,)"']:\s+(?:it|they|he|she|we|you|i|this|that|these|those|there|(?:the|a|an|its|their|his|her|our|your|my)\s+[a-z-]+)\s+[a-z]+
+  severity: error
 - id: B19-im-to
   rule: 'A journal''s call to action varies: "I''m to" at most once in a quest record''s journal text. Use "I should", "I need to", "I must", "she asked me to", "I was told to", "Dralin told me that I should", "I promised to", "it falls to me to", "I mean to", "the next thing is to", "I ought to", "I had better", "he wants me to", "I said I would"
     or another shape.'

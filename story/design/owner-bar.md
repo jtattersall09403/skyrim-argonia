@@ -331,6 +331,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - "My friend" at most once or twice a person; friendly address only where standing warrants it (walk 3).
 - Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank.
 
+- Two sentence shapes are banned in all text and dialogue, as "annoying" (owner, 2026-11-29): the vague "what"
+  clause ("They farm what grows" and its variants: name the thing instead), and the colon that hands a sentence
+  to its own result ("activate the door: it opens": two sentences, or "and"). Style guide §1.6; lint B20, B21.
+
 ## How the story is made
 
 - The main quest is delivered as the owner has authored it (`story/design/quests/lines/main-plot.md` and the

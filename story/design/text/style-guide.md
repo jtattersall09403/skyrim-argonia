@@ -208,6 +208,15 @@ definite-article abstractions.
 - **Say a sale in full.** Who gave what to whom for what: not "sold the
   course" but "told the privateers where the ship would sail, for gold".
   Lint B17 (warning).
+- **Name the thing; no vague "what" clause.** Never "they farm what grows",
+  "we eat what the river brings", "the camp takes what it can". Say what
+  grows, what the river brings, what they take: "they farm marsh rice".
+  "What" in a real question or after know, see, tell, ask and the like is
+  fine ("I know what you did"). Lint ban B20.
+- **No colon that hands a sentence to its own result.** Never "activate the
+  door: it opens", "pull the lever: the gate rises", "remember this: they do
+  not forgive". Write two sentences, or join them with "and", "so" or
+  "then". A colon stays only before a list or a quotation. Lint ban B21.
 - **No em-dash-and-gravitas syntax.** See §2.
 - **No packed, pithy sentence that assumes the player knows the speaker.**
   See §2.9; "claim", "the count" and "the tally" are on the overuse list.
