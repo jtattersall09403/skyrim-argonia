@@ -2104,5 +2104,32 @@
   "used_by": "new world places (asset-only models, converted from 2011 Skyrim to SE by infra/gpu-box/nifconv)",
   "linked_or_forked_by": "assets copied by our records; not redistributed",
   "notes": "Author Imperial Geographical Society (a shared account of modders; the kit descends from Varlaisaran's Adabala resource, retextured and expanded by the Beyond Skyrim team, with Tarius's interior kit). Terms found on the Nexus page (2026-11-24): none stated (no permission, credit or upload terms in the description). Owner ruled 2026-11-24: a private, undistributed build, so taken. Reconfirm with the author before any distribution."
+ },
+ {
+  "name": "skyrim-modding-tools-core (crash rules)",
+  "source_url": "https://github.com/Ciltress/skyrim-modding-tools-core",
+  "version": "0.2.112 (cloned 2026-11-29)",
+  "licence": "GPL-3.0-only",
+  "used_by": "tools/crashlog (vendor/: crash log parser and rules; one fixture log in tools/tests/fixtures/crashlog)",
+  "linked_or_forked_by": "source vendored, imports renamed .js to .ts; our entry report.ts",
+  "notes": "Rules are the author's port of Phostwood's Skyrim Crash Log Analyzer (https://github.com/Phostwood/crash-analyzer, GPL-3.0). Credit both."
+ },
+ {
+  "name": "SkyrimDungeonPlanner (kit geometry method)",
+  "source_url": "https://github.com/dickeyf/SkyrimDungeonPlanner",
+  "version": "cloned 2026-11-29",
+  "licence": "GPL-3.0",
+  "used_by": "tools/places/kit.py, skill place-kit-rooms",
+  "linked_or_forked_by": "algorithm ported to Python (its tools/kit_geometry.py: welding, open edges, openings, grid phase, cells)",
+  "notes": "Author dickeyf."
+ },
+ {
+  "name": "skyrim-ai-assistant-toolkit (knowledge)",
+  "source_url": "https://github.com/WingedGuardian/skyrim-ai-assistant-toolkit",
+  "version": "cloned 2026-11-29",
+  "licence": "MIT",
+  "used_by": "tools/audio.py facts (SNDR/SOUN, mono positional sound, xWMA channels), docs/research/modding-skills",
+  "linked_or_forked_by": "facts restated, no code copied",
+  "notes": "Author WingedGuardian; also on Nexus as the Skyrim--Claude Code Modding Toolkit."
  }
 ]

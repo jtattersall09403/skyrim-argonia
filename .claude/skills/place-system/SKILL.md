@@ -41,7 +41,7 @@ record or asset content into a place file.
 | 2 | Read the record as the brief; make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 4 | Adapt to the record: relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
-| 5 | Rooms: carried, added from one other source, inner doors, names | `place-rooms` |
+| 5 | Rooms: carried, added from one other source, inner doors, names; a copied room grown from a kit | `place-rooms`; `place-kit-rooms` |
 | 6 | The walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them; the sight test; each quest state built and checkable | `place-story` |
@@ -65,6 +65,7 @@ Which skill for a common job:
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
+| A ruin, hall or chamber no source cell holds as it is | `place-kit-rooms` |
 | A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |
 | An owner's note | `place-change` |

@@ -29,6 +29,11 @@ Where the door opens onto a porch, set the door `on` its building and the arriva
 `python3 -m tools.places draft add <place_id>`: it copies the room, pairs the doors and removes every further way
 out. A room's own inner door (a cellar off a hall) is kept by copying the cell whole.
 
+## A room grown from a kit
+
+A ruin, a hall or a chamber that no source cell holds as it is: a copied cell of the same kit grown by its pieces
+(`place-kit-rooms`), then paired and named here like any other.
+
 ## A room inside another, a back door
 
 - A room behind a door inside another (a strongroom off a hall) is a `draft.add` door standing in that room,

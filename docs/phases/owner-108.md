@@ -39,7 +39,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | L1 | Mods whose authors forbid use with AI found and removed; every dependency's AI clause read from its live page | licence | done (Phitt's Velothi pack refused and removed, no place used it; every row's AI clause read 2026-11-29; gate test tooling/tests/test_ai_clause.py) |
 | T1 | Text rule: the shapes "They farm what grows" and "activate the door: it opens" banned in text and dialogue (owner, in session, 2026-11-29) | lead | todo |
 | D1 | Disk: staging explained, the mod packs cut to what we use, rubbish cleared on the build machine and in S3, smarter disk management | disk | todo |
-| D2 | Claude Code skills and toolkits for Skyrim modding studied in detail and the useful parts integrated | modskills | todo |
+| D2 | Claude Code skills and toolkits for Skyrim modding studied in detail and the useful parts integrated | modskills | done (study docs/research/modding-skills; crash-log reader, audio tool, kit measure + skill place-kit-rooms; kit-room door path specified as a follow-up) |
 | E1 | The new art proposal rewritten: need against cost, the less-"AI" look, upscaling, the hut's cut, a whole glaive in the explorer, concept art, cheap agent definitions for grunt work | art | done (need trawl over 258 places, plot, programme, recipe, gentler hut, upscale, whole glaive, agents trawl and tally) |
 | F1 | A layered soundscape per region by ecology, climate and time of day, with alarm calls before danger and a loading screen fact | sound | todo |
 | F3 | Unique music for each city, made with Fal, in the music explorer, wired into the game | music | todo |

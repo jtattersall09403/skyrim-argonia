@@ -1149,3 +1149,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   where a person comes from, never where they live; each takes one of eight look templates of their culture and sex,
   no face shared within a household; story people and leaders get faces of their own. The plan is
   docs/design/appearances.md, with the three calls for the owner at its end.
+- **2026-11-29, modding toolkits (decided by the lead, for the owner to confirm; #108).** From the Claude Code
+  modding toolkits studied (docs/research/modding-skills/README.md) we take three things into our own tools: a crash
+  log reader that names the likely cause of a game crash, a sound-file checker and converter, and a measuring tool
+  for building ruins and dungeons from modular kit pieces, with a new place skill for it. Music and ambient sound
+  stay as WAV files, about 29 times larger than the game's own compressed format, because no Linux tool can write
+  that format. Code taken from other projects under the GPL licence stays in our build tools and never goes into the
+  game plugin or our SKSE plugin.
