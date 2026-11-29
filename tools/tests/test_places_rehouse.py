@@ -39,3 +39,13 @@ def test_a_furnished_room_is_refused(tmp_path):
     (sdir / "refs.jsonl").write_text(json.dumps({"id": "pl.LOOK001PLACE", "kind": "furniture", "base": "k:bed"}) + "\n")
     with pytest.raises(ValueError, match="placed by hand"):
         rehouse.rehouse("pl", "R", "c/d", "a reason of more than six words here", places=tmp_path)
+
+
+def test_refit_takes_only_an_agents_own_furnishing(tmp_path):
+    sdir = tmp_path / "pl" / "spaces" / "R"
+    sdir.mkdir(parents=True)
+    (sdir / "space.json").write_text(json.dumps({"space_id": "R", "copy_of": "a/b"}))
+    (sdir / "refs.jsonl").write_text(json.dumps({"id": "pl.OWNERS1", "kind": "furniture", "base": "k:bed"}) + "\n")
+    with pytest.raises(ValueError, match="placed by hand"):
+        rehouse.rehouse("pl", "R", "c/d", "a reason of more than six words here", places=tmp_path, refit=True)
+    assert rehouse.agents_hand({"id": "pl.LOOK12PLACE"}) and not rehouse.agents_hand({"id": "pl.OWNERS1"})

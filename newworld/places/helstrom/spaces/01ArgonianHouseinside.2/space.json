@@ -1,12 +1,12 @@
 {
  "space_id": "01ArgonianHouseinside.2",
- "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+ "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenGeneralStore",
  "name": "Weighs-Every-Coin's House",
  "door_from": "helstrom.3XV2F6MD1B7PKBSFVGK00RNE9Y",
  "parent": "exterior",
  "room": null,
  "rehoused": {
-  "from": "bmv.helstrom/01ArgonianHouseinside",
-  "why": "Weighs-Every-Coin is the market trader with a household of six: Lilmoth's lodging house, a broad room of sleeping places with a counter by the door, holds the household and her stock"
+  "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+  "why": "Weighs-Every-Coin is the market trader (W4): Alten Meerhleel's general store, a long counter and shelves of goods with the family's sleeping room behind, is a trader's house"
  }
 }

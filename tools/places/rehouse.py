@@ -6,11 +6,11 @@ studio's rows naming it); its contents become the copy of the other source's cel
 swaps applied), and each sleeper of the household is put in one of the new room's beds (two to a double bed) with
 their sleep stop following.
 
-  python -m tools.places rehouse <place_id> <space> <source_id>/<cell> [--door <the cell's way out>] --why "<why>"
+  python -m tools.places rehouse <place_id> <space> <source_id>/<cell> [--door <the cell's way out>] [--refit] --why "<why>"
   python -m tools.places rehouse <place_id> <space> --show      the room's plan, beds and sleepers as they stand
 
-A room the owner's finalised save or an agent's committed hand placed things in is refused: re-house it before
-furnishing it. Run `interiors <place> alike` after, and furnish each re-housed room for its household by hand.
+A room with things placed by hand in it is refused (re-house before furnishing); `--refit` takes an agent's own
+furnishing out with the old plan, never an owner's. Run `interiors <place> alike` after, and furnish each re-housed room for its household by hand.
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def beds_of(refs: list[dict], bases: dict) -> list[tuple[str, int]]:
     for r in refs:
         b = bases.get(r.get("base")) or {}
         words = f"{b.get('edid') or ''} {b.get('model') or ''}".lower()
-        if r.get("kind") != "furniture" or not any(w in words for w in BED_WORDS):
+        if r.get("kind") != "furniture" or not any(w in words for w in BED_WORDS) or "craft" in words:
             continue
         out.append((r["id"], 2 if any(w in words for w in DOUBLE_WORDS) else 1))
     return sorted(out)
@@ -53,17 +53,26 @@ def assign(sleepers: list[str], beds: list[tuple[str, int]]) -> dict[str, str]:
     return {who: ref for who, ref in zip(sleepers, slots)}
 
 
+def agents_hand(row: dict) -> bool:
+    """A row an agent's hand made in the room (placed or swapped in by `look`): its id says so."""
+    return ".LOOK" in str(row.get("id") or "")
+
+
 def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | None = None,
-            places: Path = PLACES, bundles: Path = io.BUNDLES) -> dict:
+            places: Path = PLACES, bundles: Path = io.BUNDLES, refit: bool = False) -> dict:
     pdir = places / place_id
     sdir = pdir / "spaces" / space
     info_old = json.loads((sdir / "space.json").read_text())
+    old_refs = _jsonl(sdir / "refs.jsonl")
+    placed = [r for r in old_refs if r.get("kind") != "door" and not r.get("removed")
+              and (not r.get("src") or r.get("why"))]
+    if placed and not (refit and all(agents_hand(r) for r in placed)):
+        raise ValueError(f"{space} holds things placed by hand ({len(placed)}): re-house a room before furnishing it"
+                         + ("" if refit else ", or give --refit to take an agent's own furnishing out with the old plan"))
+    if refit and placed:
+        _write_jsonl(sdir / "refs.jsonl", [r for r in old_refs if r not in placed])
     if info_old.get("added"):
         return rehouse_added(place_id, space, copy_of, why, door_src, places, bundles)
-    old_refs = _jsonl(sdir / "refs.jsonl")
-    placed = [r for r in old_refs if not r.get("src") or (r.get("why") and not r.get("removed"))]
-    if any(r.get("kind") != "door" for r in placed):
-        raise ValueError(f"{space} holds things placed by hand ({len(placed)}): re-house a room before furnishing it")
     ext_p = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = _jsonl(ext_p)
     outside = [r for r in ext if (r.get("door") or {}).get("to_space") == space]
@@ -153,13 +162,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--door")
     ap.add_argument("--why", default="")
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--refit", action="store_true", help="take an agent's own furnishing of the room out with its old plan")
     a = ap.parse_args(argv)
     if a.show or not a.copy_of:
         print(json.dumps(show(a.place, a.space), indent=1, ensure_ascii=False))
         return 0
     if len(a.why.split()) < 6:
         ap.error("--why takes a sentence: why this plan fits the building and its household")
-    print(json.dumps(rehouse(a.place, a.space, a.copy_of, a.why, a.door), indent=1, ensure_ascii=False))
+    print(json.dumps(rehouse(a.place, a.space, a.copy_of, a.why, a.door, refit=a.refit), indent=1, ensure_ascii=False))
     return 0
 
 
