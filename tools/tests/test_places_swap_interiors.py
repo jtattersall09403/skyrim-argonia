@@ -182,6 +182,8 @@ def test_swap_keeps_pose_and_owner_and_seats_the_new_underside_where_the_old_was
     assert row["rot"] == [0, 0, 1.2] and row["owner"] == {"owner": "X:1"} and row["flags"] == ["persistent"]
     assert row["pos"][:2] == [100.0, 50.0] and math.isclose(row["pos"][2], 16.0, abs_tol=0.01)   # its model starts 6 under
     assert ops[0]["before"]["base"] == "OrcBed" and ops[0]["before"]["pos"] == old["pos"]
+    from tools.places import edits
+    edits.check_op({k: v for k, v in ops[0].items() if not k.startswith("_")} | {"n": 1})   # a valid edit, as committed
     rep = ops[0]["_swaps"][0]
     assert rep["id"] == old["id"] and rep["to"] == "MarshBed" and rep["footprint_after"] != rep["footprint_before"]
     try:
