@@ -1,7 +1,7 @@
 {
  "version": 1,
  "names": {
-  "034D22:Skyrim.esm": "Garlic"
+  "034CDF:Skyrim.esm": "Salt Pile"
  },
  "quest": {
   "id": "quest.pg.pg05",
@@ -182,8 +182,7 @@
      "id": "034D22:Skyrim.esm"
     },
     "container": "thing.pg05.chest"
-   },
-   "name": "Garlic"
+   }
   },
   {
    "id": "thing.pg05.book",
@@ -207,7 +206,6 @@
     "z": 5948.0,
     "rz": 0.0
    },
-   "name": "Proving Notes",
    "text": "Station 5: you read the notes."
   }
  ],

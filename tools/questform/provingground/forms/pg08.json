@@ -1,7 +1,7 @@
 {
  "version": 1,
  "names": {
-  "02B96B:Skyrim.esm": "Proving Flame",
+  "02B96B:Skyrim.esm": "Proving Frost",
   "00000A:Skyrim.esm": "Lockpick"
  },
  "quest": {
@@ -40,7 +40,7 @@
      "ref": "person.pg08.crab"
     }
    ],
-   "journal": "Hall Keeper 6 taught me a flame and sent me to the bandit up the path outside."
+   "journal": "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside."
   },
   {
    "number": 20,

@@ -1,8 +1,6 @@
 {
  "version": 1,
- "names": {
-  "034D22:Skyrim.esm": "Garlic"
- },
+ "names": {},
  "quest": {
   "id": "quest.pg.pg10",
   "editor_id": "ARG_PG_PG10",
@@ -202,7 +200,6 @@
     "z": 0.0,
     "rz": 0.0
    },
-   "name": "Proving Note",
    "text": "Station 7: the note you were sent out to read."
   },
   {
@@ -239,8 +236,7 @@
      "id": "034D22:Skyrim.esm"
     },
     "container": "thing.pg10.box"
-   },
-   "name": "Garlic"
+   }
   },
   {
    "id": "thing.pg10.shrine",

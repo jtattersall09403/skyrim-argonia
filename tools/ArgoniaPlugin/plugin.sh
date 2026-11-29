@@ -11,7 +11,7 @@
 #                      surface under it and the statics round it (PlaceCheck.cs)
 #   plugin.sh questform-read <dir>  build, then turn every quest of ours built from a quest form back into its form,
 #                      from the ESP alone (QuestFormRead.cs): <dir>/<quest id>.json
-#   plugin.sh pg-test   the proving ground's stations seeded alone over the new world (seed-forms), read back,
+#   plugin.sh pg-test [station...|changed]  the proving ground's stations seeded alone over the new world (seed-forms), read back,
 #                      compared with their forms, checked and held to the proven set (docs/design/block-test.md)
 #   plugin.sh questform-test  the generic builder end to end, off game: the example opening's
 #                      pier copy (tools/tests/data/questform) seeded into a scratch plugin, read back, compared with the
@@ -82,7 +82,10 @@ case "${1:-}" in
     "$py" -m tools.questform.provingground.stations check
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     pg=tools/questform/provingground
-    "$py" -m tools.questform.provingground.stations ready "$tmp/forms"   # the hall's wait on the place's draft
+    # pg-test [station... | changed]: only those stations (pg05; pg11 is its three forms), or only the forms changed
+    # since the last green run; with none, every station (the full run before a lane returns)
+    "$py" -m tools.questform.provingground.stations ready "$tmp/forms" "${@:2}"
+    ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "pg-test: no station to build"; exit 0; }
     tool seed-forms out/ArgoniaProvingGround.esp "$pg/formids.json" "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
     tool questform-read out/ArgoniaProvingGround.esp "$tmp/read" "${lo[@]}"
     rm -rf out/pg-read; cp -r "$tmp/read" out/pg-read   # the read-back forms, kept for a look
@@ -90,7 +93,8 @@ case "${1:-}" in
     [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
-    "$py" -m tools.questform proven "$tmp"/read ;;
+    "$py" -m tools.questform proven "$tmp"/read
+    "$py" -m tools.questform.provingground.stations green "$tmp/forms" ;;
   seed)
     forms; loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

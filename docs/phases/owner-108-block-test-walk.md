@@ -33,7 +33,7 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   and leave by the door.
 - **Post 12, A creature in the hall.** Ask Keeper 12 by the hall door to begin. Go in, kill the mudcrab and take the
   lockpick it swallowed.
-- **Post 6, A bandit.** Ask Hall Keeper 6 in the hall to begin. She teaches you a flame. Walk out and up the path
+- **Post 6, A bandit.** Ask Hall Keeper 6 in the hall to begin. She teaches you a frost spell. Walk out and up the path
   to the bandit, who speaks to you first. Answer "Never", kill him, take his pick, then kill the mudcrab near him.
 - **Post 13, A lever.** Ask Keeper 13 by the hall door to begin. Go in, pull the lever, kill the thief, then come
   back out and tell Keeper 13.

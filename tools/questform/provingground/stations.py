@@ -53,10 +53,12 @@ MARKER = "00003B:Skyrim.esm"                   # an XMarker
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
          "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm"}
-# the names the player sees of the items a station gives, takes or asks for (the reader names them from the game)
-ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic"}
-SPELL = "02B96B:Skyrim.esm"                    # Flames: a load-order spell taught under our name
-SPELL_NAME = "Proving Flame"
+# the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
+# names them from the game; base_faults holds this table to the load order's own names)
+ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
+              "0E1640:Skyrim.esm": "Ulfr's Book"}
+SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
+SPELL_NAME = "Proving Frost"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
 ENEMY_FACTION = "039F26:Skyrim.esm"
 
@@ -264,6 +266,8 @@ class Form:
                 r["at"] = at
             if inside:
                 self.inside.add(rid)
+        if base == CHEST:
+            r["contents"] = []          # exactly what the station puts in it, nothing of the base's own
         r.update(extra)
         self.form["refs"].append(r)
         return rid
@@ -316,18 +320,26 @@ class Form:
     def name_items(self) -> None:
         """The form's `names`: each item a stage or line gives, takes or asks for that the game names, and that is
         not one of the form's own refs (a thing's own name is the item's)."""
+        # as the reader writes them: `names` holds the items a stage or line gives, takes, asks for or cooks with that
+        # are not a ref's own item; a thing lying loose or carried by a person shows its item's name, a thing in a
+        # container or a book with its own text none
         used = set()
         for blk in [s["results"] for s in self.form["stages"]] + [ln["results"] + ln["conditions"]
                                                                    for ln in self.form["lines"]]:
-            used |= {x["item"] for x in blk if "item" in x}
+            for x in blk:
+                used |= {x["item"]} if "item" in x else set()
+                used |= {n["item"] for n in x.get("needs") or []}
+        def item(r):
+            b = r["placement"].get("base") or {}
+            return b.get("id") if b.get("kind") == "item" else None
+        boxed = {item(r) for r in self.form["refs"] if "container" in r["placement"]}
+        shown = {item(r) for r in self.form["refs"] if "container" not in r["placement"] and "text" not in r}
+        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted((used | shown) - boxed - {None})
+                                   if k in ITEM_NAMES})
         for r in self.form["refs"]:
             b = (r["placement"].get("base") or {})
-            if b.get("kind") == "item" and b["id"] in ITEM_NAMES:
-                used.add(b["id"])
-        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted(used) if k in ITEM_NAMES})
-        for r in self.form["refs"]:
-            b = (r["placement"].get("base") or {})
-            if b.get("kind") == "item" and b["id"] in ITEM_NAMES and "text" not in r:
+            if (b.get("kind") == "item" and b["id"] in ITEM_NAMES and "text" not in r
+                    and "container" not in r["placement"]):
                 r["name"] = ITEM_NAMES[b["id"]]
 
     def expect_text(self) -> str:
@@ -435,7 +447,7 @@ def _pg03(st):
 def _pg04(st):
     f = Form(st); k = f.keeper()
     h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 4")
-    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=300, contents=[])
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=300)
     item = ITEMS["note"]
     n = f.ref(f"thing.{f.sid}.letter", "thing", "item", item, container=c)
     f.stage(0, "", shown=False)
@@ -457,10 +469,10 @@ def _pg04(st):
 
 def _pg05(st):
     f = Form(st); k = f.keeper(inside=True)
-    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=120, contents=[], owner=k)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=120, owner=k)
     item = ITEMS["garlic"]
     t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
-    b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120, name="Proving Notes",
+    b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120,
               text="Station 5: you read the notes.")
     f.stage(0, "", shown=False)
     f.stage(10, "The keeper in the hall gave me her chest; the garlic in it is mine.", [{"do": "give_ownership", "ref": c}])
@@ -531,7 +543,7 @@ def _pg08(st):
     key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
-    f.stage(10, "Hall Keeper 6 taught me a flame and sent me to the bandit up the path outside.",
+    f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
             [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
     f.stage(20, "The bandit spoke to me first.")
     f.stage(30, "I killed the bandit.", [_held(item, 40)])
@@ -585,9 +597,9 @@ def _pg09(st):
 def _pg10(st):
     f = Form(st); k = f.keeper(inside=True)
     look = f.ref(f"person.{f.sid}.lookout", "person", "template_person", PERSON, dx=-200, name="Proving Lookout")
-    n = f.ref(f"thing.{f.sid}.note", "thing", "item", ITEMS["note"], dx=250, enabled=False, name="Proving Note",
+    n = f.ref(f"thing.{f.sid}.note", "thing", "item", ITEMS["note"], dx=250, enabled=False,
               text="Station 7: the note you were sent out to read.")
-    c = f.ref(f"thing.{f.sid}.box", "thing", "existing_base", CHEST, dx=400, enabled=False, contents=[])
+    c = f.ref(f"thing.{f.sid}.box", "thing", "existing_base", CHEST, dx=400, enabled=False)
     item = ITEMS["garlic"]
     t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
     sh = f.ref(f"thing.{f.sid}.shrine", "thing", "existing_base", LEVER, dx=550)
@@ -739,13 +751,33 @@ def site_faults(db: Path = tl.REPO / "newworld/story/data/db") -> list[str]:
     return out
 
 
+def _index() -> dict | None:
+    """The load order's bases (tools/questform/baseindex.py), or None on a machine without the game's plugins."""
+    from tools.questform import baseindex
+    try:
+        return baseindex.new_world()
+    except (OSError, SystemExit, ImportError):
+        return None
+
+
+def base_faults() -> list[str]:
+    """Every station form's load-order keys and item names against the load order itself: a key in no plugin or of
+    the wrong kind, or a name the game does not show, found in seconds instead of by the seed."""
+    from tools.questform import baseindex
+    idx = _index()
+    if idx is None:
+        return []
+    return [f"{f.name}: {e}" for f in sorted(FORMS.glob("*.json"))
+            for e in baseindex.form_faults(json.loads(f.read_text()), idx)]
+
+
 def faults() -> list[str]:
     t = tl.tally()
     have = set(t["shapes"]) | set(t["adjacencies"])
     cov = coverage()
     out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
     out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
-    return out + site_faults()
+    return out + site_faults() + base_faults()
 
 
 def _draft_spots() -> None:
@@ -773,6 +805,14 @@ def _draft_spots() -> None:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+GREEN = tl.REPO / "out" / "pg-test-green.json"   # each form's hash at its last green pg-test (this machine only)
+
+
+def _hash(f: Path) -> str:
+    import hashlib
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+
+
 def placed(form: dict) -> bool:
     """Every ref of the form has its spot (or lies in a container or on a person), and no form id waits on the
     place's draft."""
@@ -798,12 +838,26 @@ def write() -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["write", "check", "ready"])
+    ap.add_argument("cmd", choices=["write", "check", "ready", "green"])
     ap.add_argument("out", nargs="?")
+    ap.add_argument("only", nargs="*", help="ready: only these stations (pg05; pg11 takes its three forms), or "
+                                            "'changed': those whose form changed since the last green pg-test")
     a = ap.parse_args(argv)
+    if a.cmd == "green":     # pg-test passed over these forms: remember each one's hash
+        GREEN.parent.mkdir(parents=True, exist_ok=True)
+        done = json.loads(GREEN.read_text()) if GREEN.exists() else {}
+        done.update({f.name: _hash(f) for f in sorted(Path(a.out).glob("*.json"))})
+        GREEN.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+        return 0
     if a.cmd == "ready":     # the forms whose every thing has its spot (the hall's wait on the place's draft)
         out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
         ready = [f for f in sorted(FORMS.glob("*.json")) if placed(json.loads(f.read_text()))]
+        if a.only == ["changed"]:
+            done = json.loads(GREEN.read_text()) if GREEN.exists() else {}
+            changed = {f.stem.rstrip("abc") for f in ready if done.get(f.name) != _hash(f)}
+            ready = [f for f in ready if f.stem.rstrip("abc") in changed]
+        elif a.only:
+            ready = [f for f in ready if f.stem.rstrip("abc") in a.only or f.stem in a.only]
         for f in ready:
             (out / f.name).write_text(f.read_text())
         print(f"stations: {len(ready)} of {len(list(FORMS.glob('*.json')))} forms placed: {', '.join(f.stem for f in ready)}")
