@@ -1,0 +1,192 @@
+{
+ "about": "The new-art candidates scored for docs/research/new-art/PROPOSAL.md. need 0-10 by the owner's three tests (a: promised and cannot be rewritten or dropped; b: placed often with nothing fitting held or sourceable, by how often and how wrong; c: substantially adds to the feel). cost 0-10 from the three concrete costs beside it: fal_usd (fees, one thrown-away try per kept piece), agent_days (agent work, estimated) and owner_looks (how many times the owner must look and judge: the scarcest cost), plus how unproven the route is. order: place in the recommended programme, null when not recommended now. Drawn by tools/newart/need_plot.py.",
+ "candidates": [
+  {
+   "id": "emblems",
+   "name": "Faction emblems on held banners",
+   "test": "a",
+   "need": 8,
+   "cost": 1,
+   "fal_usd": 2,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": 1
+  },
+  {
+   "id": "signs",
+   "name": "Argonian shop and trade signs",
+   "test": "b",
+   "need": 6,
+   "cost": 2,
+   "fal_usd": 2,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": 2
+  },
+  {
+   "id": "bell",
+   "name": "Bells: Velothi bronze bell and ship's bell",
+   "test": "a",
+   "need": 7,
+   "cost": 2,
+   "fal_usd": 2,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": 3
+  },
+  {
+   "id": "eye",
+   "name": "The Eye of Argonia, setting and plinth",
+   "test": "c",
+   "need": 7,
+   "cost": 3,
+   "fal_usd": 3,
+   "agent_days": 2,
+   "owner_looks": 3,
+   "order": 4
+  },
+  {
+   "id": "whip",
+   "name": "The Three Waters whip",
+   "test": "a",
+   "need": 5,
+   "cost": 3,
+   "fal_usd": 1.5,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": 5
+  },
+  {
+   "id": "carved-posts",
+   "name": "Lilmothiit carved doorposts (Tailfall)",
+   "test": "a",
+   "need": 5,
+   "cost": 2,
+   "fal_usd": 1,
+   "agent_days": 0.5,
+   "owner_looks": 1,
+   "order": 6
+  },
+  {
+   "id": "tribe-weapons",
+   "name": "Glaive whole, then the tribes' weapons",
+   "test": "c",
+   "need": 4,
+   "cost": 4,
+   "fal_usd": 6,
+   "agent_days": 3,
+   "owner_looks": 2,
+   "order": 7
+  },
+  {
+   "id": "overgrown-ruins",
+   "name": "Root-overgrown Xanmeer pieces",
+   "test": "c",
+   "need": 5,
+   "cost": 5,
+   "fal_usd": 6,
+   "agent_days": 3,
+   "owner_looks": 2,
+   "order": 8
+  },
+  {
+   "id": "root-chamber",
+   "name": "The Root's chamber",
+   "test": "c",
+   "need": 6,
+   "cost": 7,
+   "fal_usd": 8,
+   "agent_days": 5,
+   "owner_looks": 3,
+   "order": 9
+  },
+  {
+   "id": "root-buildings",
+   "name": "Root-grown houses (your call)",
+   "test": "c",
+   "need": 4,
+   "cost": 8,
+   "fal_usd": 18,
+   "agent_days": 8,
+   "owner_looks": 7,
+   "order": null
+  },
+  {
+   "id": "room-kit",
+   "name": "Argonian room kit",
+   "test": "b",
+   "need": 4,
+   "cost": 8,
+   "fal_usd": 0,
+   "agent_days": 8,
+   "owner_looks": 4,
+   "order": null
+  },
+  {
+   "id": "light-armour",
+   "name": "Light shell and bone armour",
+   "test": "c",
+   "need": 3,
+   "cost": 9,
+   "fal_usd": 5,
+   "agent_days": 6,
+   "owner_looks": 4,
+   "order": null
+  },
+  {
+   "id": "clothing",
+   "name": "More Argonian clothing",
+   "test": "c",
+   "need": 3,
+   "cost": 9,
+   "fal_usd": 5,
+   "agent_days": 6,
+   "owner_looks": 4,
+   "order": null
+  },
+  {
+   "id": "culture-emblems",
+   "name": "Emblems for the 18 cultures (later)",
+   "test": "c",
+   "need": 3,
+   "cost": 2,
+   "fal_usd": 3,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": null
+  },
+  {
+   "id": "raft-houses",
+   "name": "Floating raft-houses of Nushara",
+   "test": "c",
+   "need": 3,
+   "cost": 6,
+   "fal_usd": 4,
+   "agent_days": 3,
+   "owner_looks": 2,
+   "order": null
+  },
+  {
+   "id": "figurehead",
+   "name": "Drowned-ships figurehead monument",
+   "test": "c",
+   "need": 2,
+   "cost": 3,
+   "fal_usd": 1,
+   "agent_days": 1,
+   "owner_looks": 1,
+   "order": null
+  },
+  {
+   "id": "coast-dressing",
+   "name": "Salt pans, coral spires, shell offerings",
+   "test": "c",
+   "need": 2,
+   "cost": 4,
+   "fal_usd": 3,
+   "agent_days": 2,
+   "owner_looks": 2,
+   "order": null
+  }
+ ]
+}

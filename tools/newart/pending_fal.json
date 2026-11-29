@@ -1,0 +1,20 @@
+{
+ "about": "Fal generations that wait on the owner (Fal credit, issue #109). Each job is ready to send exactly as written, in order, by the fal tools (run_model or submit_job), with its submission_key unchanged so a second send returns the first job instead of paying twice. Inputs that name a file upload it first (upload_file, prepare_upload, then PUT the file). After a job: download its output to `save_to` under out/newart/ of the main tree, and carry on with `then`. Delete a job's entry once its outputs are saved and its asset record updated.",
+ "needs": "the owner (Fal credit)",
+ "jobs": [
+  {"id": "stone-glaive.whole-again.ref",
+   "endpoint_id": "fal-ai/nano-banana-pro/edit",
+   "submission_key": "argonia-stone-glaive-whole-again-ref-1",
+   "upload": {"image_urls[0]": "out/newart/stone-glaive/ref/ref1.png"},
+   "input": {"prompt": "Game asset reference photo of the WHOLE weapon: a tribal swamp glaive (polearm) about 2.3 m long, with exactly this head (the leaf-shaped knapped obsidian blade with scalloped edges, the pale flint back hook, the split dark hardwood socket bound with three flat sinew bands). The head sits on a straight round dark hardwood shaft, worn smooth where the hands go, with a plain wound cord grip a third of the way up and a small carved bone cap on the butt. Everything wound flat and tight: no loose ends, no dangling strands, no feathers, no tassels, no metal. The weapon lies exactly on the diagonal of a square frame, blade tip at the top right corner and butt cap at the bottom left corner, the whole object inside the frame with a small margin, seen exactly from the side. Old, used, muted colours, matte. Flat even diffuse lighting, no shadows, no highlights, plain mid-grey seamless background, nothing else in the picture.", "aspect_ratio": "1:1", "num_images": 2, "resolution": "2K"},
+   "save_to": "out/newart/stone-glaive/ref/whole2-{n}.png",
+   "then": "Look at both; keep the one whose head keeps its flaking and whose whole weapon is in frame."},
+  {"id": "stone-glaive.whole-again.model",
+   "endpoint_id": "tripo3d/h3.1/image-to-3d",
+   "submission_key": "argonia-stone-glaive-whole-again-model-1",
+   "upload": {"image_url": "the kept reference from the job above"},
+   "input": {"texture": true, "pbr": true, "texture_quality": "detailed", "face_limit": 40000},
+   "save_to": "out/newart/stone-glaive/gen/whole2_h31.glb",
+   "then": "tobrief.py to the donor's 2.257 m (rule height), shape.py cut to 3,000 triangles keeping the texture layout, Real-ESRGAN x4 on its texture (fal-ai/esrgan, scale 4, RealESRGAN_x4plus), measure.py into stone-glaive/measures.json as version whole-again, look.py tall, webcopy.py; add version whole-again (group making) to newworld/sources/art/stone-glaive.json and its stage whole-again; make it best if it reads; rebuild the explorer (asset_explorer.py) and publish to the same url."}
+ ]
+}

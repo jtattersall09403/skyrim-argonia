@@ -14,7 +14,7 @@ from pathlib import Path
 from html import escape
 ROOT = Path(__file__).resolve().parents[2]
 SRC, SVG = ROOT / "docs/research/new-art/candidates.json", ROOT / "docs/research/new-art/need-plot.svg"
-W, H, L, R, T, B = 1100, 760, 90, 40, 70, 80
+W, H, L, R, T, B = 1100, 840, 90, 40, 70, 160
 COL = {"a": "#2f7d6d", "b": "#b8742a", "c": "#7a4fa0"}
 TEST = {"a": "a: promised and cannot be rewritten or dropped", "b": "b: placed often, nothing fitting held or sourceable", "c": "c: would substantially add to the feel"}
 
@@ -32,21 +32,35 @@ def svg(cands):
         o.append(f'<text x="{x(i)}" y="{H - B + 18}" font-size="12" text-anchor="middle" fill="#555">{i}</text><text x="{L - 10}" y="{y(i) + 4}" font-size="12" text-anchor="end" fill="#555">{i}</text>')
     o.append(f'<text x="{(L + W - R) / 2}" y="{H - B + 44}" font-size="15" text-anchor="middle" fill="#222">Cost and difficulty (0 cheap and sure, 10 dear and unproven)</text>')
     o.append(f'<text transform="translate(28 {(T + H - B) / 2}) rotate(-90)" font-size="15" text-anchor="middle" fill="#222">Need (0 none, 10 the game is wrong without it)</text>')
-    placed = []
+    for qx, qy, anchor, text in ((L + 10, T + 22, "start", ""), (W - R - 10, T + 22, "end", "Needed but dear: do once the cheap pieces are in"),
+                                 (L + 10, H - B - 12, "start", "Cheap, little needed: only as fill-ins"), (W - R - 10, H - B - 12, "end", "Dear and little needed: not now")):
+        if text:
+            o.append(f'<text x="{qx}" y="{qy}" font-size="14" text-anchor="{anchor}" fill="#777" font-weight="600">{escape(text)}</text>')
+    path = sorted((c for c in cands if c.get("order")), key=lambda c: c["order"])
+    if path:
+        o.append('<polyline fill="none" stroke="#2f7d6d" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.7" points="' + " ".join(f'{x(c["cost"]):.0f},{y(c["need"]):.0f}' for c in path) + '"/>')
+    placed = [(x(c["cost"]) - 10, y(c["need"]) - 10, x(c["cost"]) + 10, y(c["need"]) + 10) for c in cands]
     for c in sorted(cands, key=lambda c: -c["need"]):
         cx, cy = x(c["cost"]), y(c["need"])
         r = 9 if c.get("order") else 6
         o.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r}" fill="{COL[c["test"]]}" fill-opacity="{0.95 if c.get("order") else 0.4}" stroke="#fff" stroke-width="1.5"><title>{escape(c["name"])}: need {c["need"]}, cost {c["cost"]}</title></circle>')
         lab = (f'{c["order"]}. ' if c.get("order") else '') + c["name"]
-        ty = cy + 4
-        while any(abs(ty - py) < 15 and abs(cx - px) < 190 for px, py in placed): ty += 15
-        placed.append((cx, ty))
-        anchor, tx = ("end", cx - 13) if cx > W - 260 else ("start", cx + 13)
+        w = 6.9 * len(lab)
+        def box(side, dy):
+            x0 = cx + 13 if side == "start" else cx - 13 - w
+            return (x0, cy + 4 + dy - 12, x0 + w, cy + 4 + dy + 3)
+        def free(b):
+            return b[0] > L and b[2] < W - R and all(b[2] < p[0] or b[0] > p[2] or b[3] < p[1] or b[1] > p[3] for p in placed)
+        tries = [(s, dy) for dy in (0, 15, -15, 30, -30, 45, -45) for s in (("start", "end") if cx < W - 260 else ("end", "start"))]
+        anchor, dy = next(((s, d) for s, d in tries if free(box(s, d))), tries[0])
+        b = box(anchor, dy); placed.append(b); ty = cy + 4 + dy
+        tx = cx + 13 if anchor == "start" else cx - 13
         o.append(f'<text x="{tx:.0f}" y="{ty:.0f}" font-size="12.5" text-anchor="{anchor}" fill="#222">{escape(lab)}</text>')
-    lx = W - R - 380
+    lx, ly = L, H - B + 70
     for i, k in enumerate("abc"):
-        o.append(f'<circle cx="{lx}" cy="{T + 18 + i * 20}" r="7" fill="{COL[k]}"/><text x="{lx + 14}" y="{T + 23 + i * 20}" font-size="12.5" fill="#222">{escape(TEST[k])}</text>')
-    o.append(f'<text x="{lx}" y="{T + 23 + 3 * 20}" font-size="12" fill="#555">Solid and numbered: recommended, in order. Faint: not recommended.</text>')
+        o.append(f'<circle cx="{lx + 7}" cy="{ly + i * 20}" r="7" fill="{COL[k]}"/><text x="{lx + 21}" y="{ly + 5 + i * 20}" font-size="12.5" fill="#222">{escape(TEST[k])}</text>')
+    o.append(f'<text x="{lx + 520}" y="{ly + 5}" font-size="12.5" fill="#555">Solid and numbered: recommended; the dashed line is the order.</text>')
+    o.append(f'<text x="{lx + 520}" y="{ly + 25}" font-size="12.5" fill="#555">Faint: not recommended now.</text>')
     o.append('</svg>')
     return "\n".join(o)
 
