@@ -1599,6 +1599,11 @@ def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names
                 continue
             if was.get("outputs", {}).get(w) != tree.digest(w):
                 no(f"{name}: its output {w.split(':', 1)[1]} is neither proven moved nor as it was")
+            # an output the move left as it was holds no world position (it would now be a wrong one)
+            from tools.newworld.origin import _inband
+            for f in ([p] if p.is_file() else sorted(q for q in p.rglob("*.json*") if q.is_file()) if p.is_dir() else []):
+                if f.suffix in (".json", ".jsonl") and _inband(f.read_text(encoding="utf-8", errors="replace")):
+                    no(f"{name}: its output {f} holds world positions the move did not relabel")
         st = was["stamp"]
         docs.append((s, {"key": tree.key_of(now), "built": tree.build_key(s, now), "inputs": now,
                          "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

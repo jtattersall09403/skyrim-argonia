@@ -539,6 +539,8 @@ STORES = (
     Store("regions by cell", O, "cell_region.json", m_mapcell_keys, how='"mx,my" keys'),
     Store("flow cells", O, "water_flow_cells.json", m_flow, how="cell [cx, cy]"),
     # the stages after the base: their outputs relabelled, so the rebuild has nothing to place again
+    Store("patched land", O, "plugin/patch/land/manifest.json", m_land, made=True, how="as the land manifest"),
+    Store("patched land rows", O, "plugin/patch/land/cy*.bin", rows=True, made=True, how="renamed, bytes kept"),
     Store("placed refs", O, "plugin/placed/flora/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True,
           how="x, y, pos, cell; renamed"),
     Store("placed counts", O, "plugin/placed/flora/counts.json", m_cell_counts, made=True, how='"cx,cy" keys'),
@@ -1072,8 +1074,10 @@ def prove(rt: dict, shift: Shift, scratch: Path, made: bool = True) -> int:
 
 
 # the stages whose outputs the move relabels, re-recorded once proven; every other stage the rebuild runs again
-RESTAMP = ("db", "db-water", "place", "edits", "mist", "navmesh", "map", "ecology", "dressing")
-RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits", "mist", "navmesh", "map", "ecology", "dressing")
+RESTAMP = ("db", "db-water", "needs", "landings", "relief", "place", "edits", "ground-patch", "mist", "atmosphere",
+           "height-fog", "navmesh", "map", "ecology", "dressing", "smithing")
+RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits", "ground-patch", "mist", "navmesh", "map",
+                 "ecology", "dressing", "smithing")
 
 
 def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -> int:
