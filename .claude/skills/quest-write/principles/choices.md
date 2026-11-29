@@ -57,7 +57,7 @@ result word, or a line gated on a stored number, a rank or a stage that the outc
 |---|---|
 | a thing, gold | `give_item`, `give_gold` (`take_*` for a cost) |
 | a unique named thing | a `template_item` placed or given, with the template's fixed enchantment and our name |
-| a spell, power or lasting ability (a standing-stone-like blessing) | `teach_spell` of a load-order spell under our name; `forget_spell` to take one |
+| a spell, power or lasting ability (a standing-stone-like blessing) | `teach_spell` of a load-order spell: under its own name it is the game's spell itself (a tome of it then teaches nothing new), under our name our copy; `forget_spell` to take one |
 | a perk | `add_perk`, `remove_perk` |
 | a skill raised | `raise_skill` (1 to 10), or a skill book given |
 | a crafting recipe at a forge, cook pot, tanning rack or smelter | `open_recipe`: our recipe opens when the stage is done |

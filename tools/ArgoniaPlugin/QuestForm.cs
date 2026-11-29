@@ -412,18 +412,20 @@ static class QuestForm
     static FormKey LoadOrderFaction(Ctx c, string id, string what) =>
         id.Contains(':') ? Faction(c, id) : throw c.No("faction", $"{what} names {id}: a group turned against the player is a faction of the load order, by its form key");
     static FormKey Spell(Ctx c, Built b, string id) => Named(c, "spell", id, Spell0(c, b, id));
-    /// A spell, power or ability the player is taught: our copy of a spell of the load order (the form key the form
-    /// names), called by the form's `names` for that key, so the player sees our name on its fixed effects. One record
-    /// per spell, whichever form names it first; two forms naming one spell differently is refused.
+    /// A spell, power or ability the player is taught, by the form key the form names and the name its `names` give it:
+    /// under the winning record's own name it is that spell itself (so a tome of it later teaches nothing new); under
+    /// another name it is our copy carrying that name on its fixed effects, one record per spell, whichever form names
+    /// it first; two forms naming one spell differently is refused.
     static FormKey Spell0(Ctx c, Built b, string id)
     {
         var tk = Exists<ISpellGetter>(c, id, "spell");
         var name = c.Quests.Values.Select(q => q.F).Prepend(b.F).Select(f => f.TryGetProperty("names", out var m) && m.TryGetProperty(id, out var v) ? v.GetString() : null)
             .FirstOrDefault(x => x != null) ?? throw c.No("spell", $"{id}: a spell taught with no name in the form's names");
+        var src = Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<ISpellGetter>()).First(x => x.FormKey == tk);
+        if (src.Name?.String == name) return tk;   // under its own name: the load order's spell itself, as a tome teaches it
         var k = c.Key("spell:" + id);
         if (c.Mod.Spells.FirstOrDefault(x => x.FormKey == k) is { } had)
             return had.Name?.String == name ? k : throw c.No("spell", $"{id}: named '{name}' here and '{had.Name?.String}' by another form");
-        var src = Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<ISpellGetter>()).First(x => x.FormKey == tk);
         var copy = (Spell)((IMajorRecordGetter)src).Duplicate(k);
         copy.EditorID = $"ARG_S_{Slug(name)}";
         copy.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, name);

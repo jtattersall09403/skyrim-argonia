@@ -49,7 +49,7 @@ static class QuestFormTest
         block.SubBlocks.Add(new CellSubBlock { BlockNumber = (int)(cell.FormKey.ID / 10 % 10), GroupType = GroupTypeEnum.InteriorCellSubBlock, Cells = { cell } });
         fx.Cells.Records.Add(block);
         var person = placed.FormKey.ToString();
-        var spell = new Spell(fx) { EditorID = "FxSpell" };
+        var spell = new Spell(fx) { EditorID = "FxSpell", Name = "Flicker" };
         fx.Spells.Add(spell);
         var faction = new Faction(fx) { EditorID = "FxFaction" };
         fx.Factions.Add(faction);
@@ -112,6 +112,17 @@ static class QuestFormTest
         R("a hostile existing person", "hostile", f => f["refs"]![0]!["hostile"] = true);
         R("a spell taught under our name", null, f => { f["names"] = JsonNode.Parse($$"""{"{{spell.FormKey}}":"Shadow"}""");
             f["stages"]![0]!["results"] = JsonNode.Parse(Teach("teach_spell", spell.FormKey.ToString())); });
+        {   // a spell taught under its own name is the load order's spell itself: no copy of ours is made
+            var own = new SkyrimMod(ModKey.FromFileName("Argonia.esp"), SkyrimRelease.SkyrimSE);
+            var f = Form(f => { f["names"] = JsonNode.Parse($$"""{"{{spell.FormKey}}":"Flicker"}""");
+                f["stages"]![0]!["results"] = JsonNode.Parse(Teach("teach_spell", spell.FormKey.ToString())); });
+            string got;
+            try { QuestForm.Build(own, [fx], [("own.json", JsonDocument.Parse(f.ToJsonString()).RootElement)], FormIds.Load(idsPath));
+                  got = own.Spells.Count == 0 ? "built" : $"built with {own.Spells.Count} copies"; }
+            catch (Exception e) { got = "crash " + e.Message; }
+            if (got != "built") bad++;
+            Console.WriteLine($"{(got == "built" ? "PASS" : "FAIL")} a spell taught under its own name: expected built, no copy, got {got}");
+        }
         R("a spell taught with no name", "spell", f => f["stages"]![0]!["results"] = JsonNode.Parse(Teach("teach_spell", spell.FormKey.ToString())));
         R("a spell of no plugin", "form-key", f => { f["names"] = JsonNode.Parse("""{"000001:Nowhere.esm":"Shadow"}""");
             f["stages"]![0]!["results"] = JsonNode.Parse(Teach("forget_spell", "000001:Nowhere.esm")); });

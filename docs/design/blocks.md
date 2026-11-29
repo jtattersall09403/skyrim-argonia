@@ -59,7 +59,7 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | `switch_on`, `switch_off` (away from the player) | Enable, Disable on a persistent reference | 4,072 placements start disabled |
 | `lock_door`, `unlock_door` | Lock, Unlock on the door | 762 locked door refs, 398 naming a key; 43 quests' scripts take a locked door or key |
 | `give_ownership` | the container's owner set to the player | not counted |
-| `teach_spell`, `forget_spell` | AddSpell, RemoveSpell on the player, of our copy of a load-order spell under our name | the Nightingale and Black Book powers, the standing stones; Morrowind's AddSpell (the Corprus cure) |
+| `teach_spell`, `forget_spell` | AddSpell, RemoveSpell on the player: a load-order spell named by its own name is that spell itself (a tome of it then teaches nothing new); under another name, our copy carrying that name | the Nightingale and Black Book powers, the standing stones; Morrowind's AddSpell (the Corprus cure) |
 | `make_enemy`, `make_peace` | the faction's SetPlayerEnemy | the civil war's sides; Morrowind's SetPCFacRep and hostile houses |
 | `leave_faction` | RemoveFromFaction on the player | expulsion from a guild (Morrowind's PCExpell) |
 | `add_perk`, `remove_perk` | AddPerk, RemovePerk on the player, of our copy of a load-order perk under our name | Morrowind's AddSpell of an ability; the dragon shouts' and standing stones' perks |

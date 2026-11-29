@@ -214,7 +214,7 @@ minor or faction quest); and Stop, always last, on an ending.
 | 29, 30 | SwitchOn, SwitchOff | the reference | |
 | 31, 32 | LockDoor, UnlockDoor | the door | |
 | 36 | GiveOwnership | the reference | its owner becomes the player (`SetActorOwner` with the player's base) |
-| 37, 38 | TeachSpell, ForgetSpell | our copy of the spell | (`AddSpell`, `RemoveSpell` on the player) |
+| 37, 38 | TeachSpell, ForgetSpell | the spell under its own name, else our copy | (`AddSpell`, `RemoveSpell` on the player) |
 | 39, 40 | MakeEnemy, MakePeace | the faction | (`SetPlayerEnemy` true or false) |
 | 41 | LeaveFaction | the faction | (`RemoveFromFaction` on the player) |
 | 42, 43 | AddPerk, RemovePerk | our copy of the perk | (`AddPerk`, `RemovePerk` on the player) |
@@ -231,7 +231,8 @@ A `set_stage` result is row 1 (with `if_held`, IfHolds before it); the other for
 (`ARG_N_<id>`), a faction (when the form gives no form key) a faction record of ours, a message a message box named by
 the quest and a hash of its words. An item is a form key; a thing of this or another form being built (a stock thing:
 its item; a `template_item` or an item whose id is the ref's own: our new item, below); a page of the form's `texts`;
-or a story item whose first Skyrim record (`item_asset_record`) is an item of the load order. A taught spell is our
+or a story item whose first Skyrim record (`item_asset_record`) is an item of the load order. A taught spell named by the
+winning record's own name is that spell itself, so a tome of it later teaches nothing new; under another name it is our
 copy of the load order's spell (`spell:<form key>`, `ARG_S_<name>`) carrying the name the form's `names` give it, so
 the player sees our name on its fixed effects; one copy per spell, and two forms naming it differently are refused
 (`spell`). A faction made enemy or at peace, or given a bounty, is the load order's own (`faction`: one of ours has no people). A

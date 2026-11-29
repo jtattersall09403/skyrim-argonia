@@ -671,7 +671,8 @@ static class QuestFormRead
             case "set_number" or "add_number": j["number"] = name("number", r.What); j["value"] = r.Num == MathF.Round(r.Num) ? (int)r.Num : r.Num; break;
             case "join_faction" or "leave_faction" or "make_enemy" or "make_peace": j["faction"] = name("faction", r.What); break;
             case "teach_spell" or "forget_spell":
-                if (!c.Mod.Spells.Any(x => x.FormKey == r.What)) throw no($"{where}: spell {r.What} is not ours");
+                if (!c.Mod.Spells.Any(x => x.FormKey == r.What) && c.Recs.GetValueOrDefault(r.What) is not ISpellGetter)
+                    throw no($"{where}: spell {r.What} is neither ours nor of the load order");
                 j["spell"] = name("spell", r.What); break;
             case "add_perk" or "remove_perk":
                 if (!c.Mod.Perks.Any(x => x.FormKey == r.What)) throw no($"{where}: perk {r.What} is not ours");
