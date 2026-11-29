@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""heavy <command...>: run a heavy command (a gate, pytest, a place build, a studio or browser capture run) in one of
+HEAVY_SLOTS machine-wide slots (default 3), waiting for a free one. The lock is held by this process and freed when
+the command ends or dies. Prints which slot and how long it waited."""
+import fcntl, os, subprocess, sys, time
+def slots():
+    try:
+        return int(open(os.path.expanduser("~/.argonia/locks/heavy.slots")).read())
+    except Exception:
+        return int(os.environ.get("HEAVY_SLOTS", "3"))
+d = os.path.expanduser("~/.argonia/locks")
+t0 = time.time(); held = None
+while held is None:
+    for i in range(slots()):
+        f = open(f"{d}/heavy.{i}", "w")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); held = (i, f); break
+        except OSError:
+            f.close()
+    else:
+        time.sleep(3)
+print(f"heavy: slot {held[0]} after {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
+sys.exit(subprocess.call(sys.argv[1:]))

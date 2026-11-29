@@ -574,7 +574,34 @@ def summary(plan: Plan, n_tests: int) -> str:
             + " (no changed path reaches them; `make check-all` runs everything)" + note)
 
 
+def _shared_out() -> "Path | None":
+    """In a lane's worktree with no out/ of its own, link the main tree's out/ for the run: tests and stages read
+    the shared built outputs (the stock catalogue, the Atlas page, each place's built check). Returns the link to
+    remove afterwards, or None. A worktree with its own out/ (a lane that builds) is left as it is."""
+    from pathlib import Path
+    dotgit = Path(REPO) / ".git"
+    main = None
+    if dotgit.is_file():  # a worktree: .git is a file naming <main>/.git/worktrees/<name>
+        gitdir = Path(dotgit.read_text().split("gitdir:", 1)[-1].strip())
+        if gitdir.parent.name == "worktrees":
+            main = gitdir.parent.parent.parent
+    out = Path(REPO) / "out"
+    if not main or out.exists() or out.is_symlink() or not (main / "out").is_dir():
+        return None
+    out.symlink_to(main / "out")
+    return out
+
+
 def run(plan: Plan, all_tests: list[str]) -> int:
+    link = _shared_out()
+    try:
+        return _run(plan, all_tests)
+    finally:
+        if link is not None and link.is_symlink():
+            link.unlink()
+
+
+def _run(plan: Plan, all_tests: list[str]) -> int:
     rc = _make("guard") or _make("lint")
     if rc:
         return rc
