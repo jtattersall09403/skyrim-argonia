@@ -355,11 +355,13 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None, own: dict |
         rec = base64.b64decode(e["navm"])
         fid = struct.unpack_from("<I", rec, 12)[0]
         fk = B.key_of(B.WORLD, fid & 0xFFFFFF)
-        if fk in out:
-            continue
         nv = nvnm.decode(next(p for s, p in esm.subrecords(rec[24:]) if s == b"NVNM"))
         wn = ["Skyrim.esm", B.WORLD]
-        out[fk] = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
+        wnav = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
+        if fk in out:
+            out[fk].world_version = wnav   # the world file's record the place overrides: what was there before it
+            continue
+        out[fk] = wnav
         out[fk].world = True
     return out if plan is None else this_place(out, plan, set(world_rows))
 
@@ -765,10 +767,11 @@ def check_doors(ctx) -> list[str]:
     navm_of: dict = defaultdict(set)   # the navmeshes of each space
     cells = ctx["dump"].get("cells") or []
     linked = any("location" in c for c in cells)   # a dump that reads door links and room locations
+    rooms = {I.get("fk") for I in ctx["plan"].get("interiors") or []}   # this place's rooms, never another place's
     for c in cells:
         navm_of[c["space"]].update(c.get("navm") or [])
         # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
-        if linked and c["space"] != "exterior" and not c.get("override") and not c.get("location"):
+        if linked and c["fk"] in rooms and not c.get("location"):
             bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
     for r in m["refs"].values():
         d = r.get("door")
@@ -783,8 +786,8 @@ def check_doors(ctx) -> list[str]:
             bad.append(f"door {rid}: a load door must be persistent")
         # its navmesh door link, as every load door of Skyrim's has: a mesh of its own space (people path through it)
         link = d.get("navlink")
-        if not linked:
-            pass
+        if not linked or r.get("base_type") != "DOOR" or (r.get("base_edid") or "").endswith("Marker"):
+            pass   # a jail's or travel's teleport marker is no door: Skyrim's carry no link
         elif not link:
             bad.append(f"door {rid}: no navmesh door link (the navmesh names no door triangle for it)")
         elif r["space"] != "exterior" and link[0] not in navm_of.get(r["space"], set()):
@@ -934,8 +937,11 @@ def check_navmesh(ctx) -> list[str]:
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
     # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
     from tools.navmesh import contract
-    bad += (contract.split_pieces(mine_navs) + contract.portal_gaps(mine_navs, navs) + contract.stacked(mine_navs)
-            + contract.size_limit(mine_navs))
+    for fk, n in mine_navs.items():
+        b, notes = contract.split_and_stack(fk, n, getattr(n, "world_version", None))
+        bad += b
+        NOTES.extend(notes)
+    bad += contract.size_limit(mine_navs)
     # islands that hold a door or a routine stop of the place
     comp = components(navs, door_pairs(ctx))
     sizes = defaultdict(int)
