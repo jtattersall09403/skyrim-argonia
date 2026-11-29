@@ -107,11 +107,11 @@ sessions at Reed-Sill Weir, Ashgate Landing and Jal-Veesa replay with no conflic
 
 | Place | Swapped | Kept as the source's, and why |
 |---|---|---|
-| Karsh-Naal Camp | 3 fur bedrolls to CampNewZainab's cloth sleeping mats; in the longhouse 4 of 7 single beds to King of the Murkmire's rustic beds, 8 Orcish chairs to rustic chairs, the 2 long tables to KotM's table; the cellar's candle lantern to KotM's woven lantern, its Orcish chair to a rustic chair | the longhouse's shelves (forty things on their boards), dressers and end tables (its alcoves), round and square tables, double bed, 3 single beds and 1 chair: no held piece sat cleanly after one adjustment; the Orcish longhouse shell itself |
-| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats | the Black Marsh tents |
+| Karsh-Naal Camp | 3 fur bedrolls to CampNewZainab's cloth sleeping mats; every longhouse bed to the same cloth mat on its low frame (the Orcish beds and every held Argonian bed have fur covers; the couple's alcove has two mats, Hesseth re-pointed to the second); 8 Orcish chairs to rustic chairs, the 2 long tables to KotM's table; the cellar's candle lantern to KotM's woven lantern, its Orcish chair to a rustic chair | the longhouse's shelves (forty things on their boards), dressers and end tables (its alcoves), round and square tables and 1 chair: no held piece sat cleanly after one adjustment; the Orcish longhouse shell itself; the cellar's wedged crate taken away |
+| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats; the one at the water's edge moved up the bank by the cook fire | the Black Marsh tents |
 | Teel-Fen Weir | 3 fur bedrolls to cloth sleeping mats | nothing else foreign |
 | Jal-Veesa | 2 fur bedrolls (the elders' guest mat too) to cloth sleeping mats; the Alten bunkhouse's candle lantern to KotM's woven lantern | the dockmaster's two candle lanterns: the woven lantern is twice as wide and cut the cupboard, bed and wall |
-| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed to a Dunmer bed | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
+| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed to a cloth sleeping mat (the Dunmer bed tried first has a fur cover) | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
 
 Interiors: no place has buildings sharing one carried interior, and `interiors alike` finds no near-copies at any
 of the five, so no room needed another carried plan. `interiors check` is clean in every room: the Karsh-Naal

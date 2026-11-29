@@ -1,0 +1,54 @@
+{
+ "save_id": "agent-20261129T182138",
+ "place_id": "outpost-m13-m65",
+ "name": "the barge hold's bunk a cloth sleeping mat (the Dunmer common bed swapped in first has a fur cover)",
+ "at": "2026-11-29T18:21:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC76",
+   "call": "fault",
+   "before": {
+    "base": "Journey to Baan Malur.esp:0D0B34",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a Dunmer common bed for the barge's hold in place of the Nordic one",
+    "swapped_from": "Skyrim.esm:03B420"
+   },
+   "after": {
+    "base": "CampNewZainab.esp:0000CC",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7023.802
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat on its low frame for the barge hold's bunk: the Dunmer common bed tried first has a fur cover",
+    "swapped_from": "Skyrim.esm:03B420"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:21:38Z",
+   "answers": "lead-agent-20261129T182138"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T182138",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T18:21:38Z",
+   "by": "lead"
+  }
+ ]
+}

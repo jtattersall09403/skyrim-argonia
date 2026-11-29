@@ -1,4 +1,4 @@
-{"id":"Black Marsh.esm:1BEC76","edid":null,"base":"Journey to Baan Malur.esp:0D0B34","kind":"furniture","pos":[2797.343,3584.1558,7021.259],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":["persistent"],"src":"Black Marsh.esm:1BEC76","seat":{"mode":"free"},"why":"a Dunmer common bed for the barge's hold in place of the Nordic one","swapped_from":"Skyrim.esm:03B420"}
+{"id":"Black Marsh.esm:1BEC76","edid":null,"base":"CampNewZainab.esp:0000CC","kind":"furniture","pos":[2797.343,3584.1558,7023.802],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":["persistent"],"src":"Black Marsh.esm:1BEC76","seat":{"mode":"free"},"why":"a plain cloth sleeping mat on its low frame for the barge hold's bunk: the Dunmer common bed tried first has a fur cover","swapped_from":"Skyrim.esm:03B420"}
 {"id":"outpost-m13-m65.0K8ZS9MVYCYPD29VD1C0A7FEKB","src":"Black Marsh.esm:1BECE9","removed":true}
 {"id":"outpost-m13-m65.1WCC4CTT2SZWCF3012WZEQ1DQG","src":"Black Marsh.esm:1BEB5F","removed":true}
 {"id":"outpost-m13-m65.7782RBQ516D2J55R8K55CRND7A","src":"Black Marsh.esm:1BECE7","removed":true}

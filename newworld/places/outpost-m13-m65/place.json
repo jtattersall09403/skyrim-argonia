@@ -475,7 +475,8 @@
   "agent-20261129T165502",
   "agent-20261129T173019",
   "agent-20261129T173154",
-  "agent-20261129T173540"
+  "agent-20261129T173540",
+  "agent-20261129T182138"
  ],
  "draft": {
   "add": [
@@ -1939,6 +1940,16 @@
    "save": "agent-20261129T165502",
    "stroke": 4,
    "answers": "lead-agent-20261129T165502",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "Black Marsh.esm:1BEC76"
+   ]
+  },
+  {
+   "save": "agent-20261129T182138",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T182138",
    "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
    "owner_save": "open session",
    "rows": [
