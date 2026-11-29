@@ -1188,6 +1188,25 @@ def parse_after(specs) -> list[tuple[str, int | None]]:
     return out
 
 
+def auto_after(path) -> list[str]:
+    """`--after auto`: every earlier quest of the record's line (the YAML views beside it with the same `line`, in
+    file order), each at its first completed ending stage."""
+    q = load(path)
+    out = []
+    for p in sorted(Path(path).parent.glob("*.yaml")):
+        if p.resolve() == Path(path).resolve():
+            break
+        e = load(p)
+        if e.get("line") != q.get("line"):
+            continue
+        done = [s["id"] for s in e.get("stages") or [] if s.get("ending") in ("complete", "completed")]
+        if not done:
+            raise HarnessError(f"--after auto: {p.name}, an earlier quest of the line, has no completed ending to "
+                               "play it to")
+        out.append(f"{p}@{min(done)}")
+    return out
+
+
 def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effort=None,
         max_commands=60, after=()) -> tuple[Path, str]:
     """A new record session: (its run folder, the opening screen). A record with faults is refused, each fault
@@ -1198,6 +1217,8 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
     if bad:
         raise HarnessError(f"{path}: the record has {len(bad)} fault(s):\n  " + "\n  ".join(bad))
     earlier, state = [], None
+    if list(after or ()) == ["auto"]:
+        after = auto_after(path)
     if after:
         from tools.playtest import record_after as A
         earlier, state = A.play_before([(load(p), n, p) for p, n in parse_after(after)])

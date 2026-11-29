@@ -85,3 +85,12 @@ def test_what_clause_and_colon_result():
     for ban in ("B20-what-clause", "B21-colon-result"):
         r = rx(ban)
         assert all(r.search(s) for s in BANS[ban]["bad"]) and not any(r.search(s) for s in BANS[ban]["good"]), ban
+
+
+def test_a_menu_of_approaches_in_a_journal_is_flagged():
+    r = rx("B22-approach-menu")
+    b = BANS["B22-approach-menu"]
+    assert all(r.search(s) for s in b["bad"]) and not any(r.search(s) for s in b["good"])
+    assert r.search("I can sneak to the cage past the guards at the fire, or fight them first.")
+    assert not r.search("The hide on the far bank is guarded; I need the note from it.")
+    assert b["severity"] == "warn"

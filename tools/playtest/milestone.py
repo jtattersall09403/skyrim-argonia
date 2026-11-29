@@ -20,6 +20,12 @@ QUESTIONS = (
 NOTES_ASK = ("The quest is over. Write your notes: what you now know and have, as you would tell a friend picking up "
              "your save. Give them in one command: answer '...'")
 SHORT = ("Going on", "Next", "Ways", "Not understood")
+# How the grader reads the Ways row (quest-playtest §1): the ways the player names are judged from what the world and
+# people showed them; a journal entry is never marked down for not listing ways, only for leaving the thing to get or
+# do, the place or the obstacle vague.
+GRADE_NOTE = ("Grading the Ways row: judge the ways from what the world and people showed the player (what stands "
+              "there, the lines heard); never mark a journal entry down for not listing ways, only for being vague "
+              "about the thing to get or do, the place or what stands in the way.")
 
 
 def ask(entry: dict) -> str:
@@ -59,7 +65,7 @@ def _cell(x) -> str:
 
 def markdown(quest: str, rows: list[dict]) -> str:
     """milestones.md: each milestone's plan beside the player's four answers."""
-    out = [f"# Milestones: {quest}", ""]
+    out = [f"# Milestones: {quest}", "", GRADE_NOTE, ""]
     if not rows:
         out.append("(no milestone was reached)")
     for i, m in enumerate(rows, 1):

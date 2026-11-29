@@ -124,7 +124,9 @@ class Search:
         qid = g.R.id
         sw = self.q.get("startWhen")
         if sw and not g.holds(sw, lenient=True):
-            raise HarnessError(f"--after {label}: the state before it does not satisfy its startWhen {sw}")
+            raise HarnessError(f"--after {label}: this quest cannot start, because the quests played before it do not "
+                               f"leave what its startWhen asks ({sw}); give --after every earlier quest it waits on, "
+                               "each with the ending it needs (record.yaml@<stage>), or --after auto")
         if ending is not None and not (g.R.stages.get(ending) or {}).get("ending"):
             raise HarnessError(f"--after {label}: stage {ending} is not an ending stage of {qid}")
         g.s["at"] = None

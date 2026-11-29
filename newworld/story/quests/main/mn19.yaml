@@ -218,6 +218,8 @@ stages:
   journalText: "Beyond the guardian's hall lies the Root, where the roots of every Hist meet, and the Eye of Argonia
     sits among them. Used where it sits, it heals every tree; lifted, it parts them for good. What I do with it is mine
     to decide."
+  onEnter:
+  - disableRef: npc.mn.cuts-the-old-knot
   objectives:
   - id: eye
     text: text.objective.mn19.eye

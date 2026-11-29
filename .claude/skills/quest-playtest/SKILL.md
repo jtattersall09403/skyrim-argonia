@@ -35,8 +35,14 @@ grade sets the player's answers beside it:
 - **Miss**: a point of the plan they do not have, a wrong belief, a next step they cannot name, a way through they
   did not see, or a term with no way to learn it.
 
+The ways through are judged from what the world and its people showed the player (what stands there, the
+lines heard), never from the journal: an entry is not marked down for not listing ways, only for leaving vague the
+thing to get or do, the place or what stands in the way (each milestones.md says so at its top).
+
 A player who cannot say what the line's central things are (in the main quest, the Eye of Argonia and the Root)
-or whom they work for misses, whatever the stage's plan says. A question the plot keeps open on purpose (why the
+or whom they work for misses, whatever the stage's plan says, unless the line told them before this quest (it is in
+what they already know, `--know`) and a topic to ask again is open: a quest's first entry does not say again what
+was told before, so its absence from this quest's journal is no miss. A question the plot keeps open on purpose (why the
 Unbound seal the trees, what the Eye truly does) is no miss when the player names it as open.
 
 A run **passes** when every milestone on the way it played passes; a run that only completes has not passed until
@@ -97,7 +103,8 @@ player knew at the end), `run.json`.
 | The player | It belongs to | Change |
 |---|---|---|
 | did not know what to do next, where, or how | the record (quest-write) | the journal entry, the objective's words or target, or a line on the path that gives the step |
-| did not see a way through that the stage offers | the record | the journal names the ways ("I may fight them or slip past"), and a marker or a named thing shows each |
+| did not see a way through that the stage offers | the record's world and lines | what stands there shows it (the guards, the lock, the trapdoor, a named thing) or a person's line names it; a way the player could not guess is one fact in the entry ("the key is on Jeeta-Sakka"), never a menu of ways |
+| could not say what to get or do, where, or what stands in the way | the record's journal | the entry names the thing, the place and the obstacle |
 | did not know why they were doing it, or for whom | the record's lines on the path | the line on the path that gives the fact; never only an optional topic |
 | met a word, name or person with nothing to explain it | the record's `terms` and topics | a plain gloss on the path at first use, and a topic the player can pick for more |
 | believed something false | the line, entry or name that misled | its words (the record at moment 1, dialogue-write after) |

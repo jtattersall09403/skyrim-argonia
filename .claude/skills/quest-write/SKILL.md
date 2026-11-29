@@ -186,8 +186,13 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    records it there and never repeats it later. A reminder of a central fact is an optional topic the player can
    ask whenever they like, never a forced line or a later entry. Where the plot keeps a question open on purpose (a mystery), the plan says the
    player knows the question, and the journal writes it down.
-4. **Name the ways through in words.** Where the player may fight, sneak, pick, pickpocket, persuade or pay, the
-   entry or a person's line says so. The marker points at the obvious main route (the person with the key, the
+4. **Name the thing, the place and the obstacle; let the world show the ways.** A journal entry says what must be
+   got or done, where, and what stands in the way (guarded, locked, watched, deep water), never a menu of ways
+   ("fight them, shoot them from the bank, or sneak up"): the player chooses for their build, and lint B22 flags
+   the menu. The ways are shown by what stands there (guards, a lock, a trapdoor) and by people's lines; a way the
+   player could not guess (a back door, a key someone carries) is recorded once in the entry as a fact they learnt
+   ("the key is on Jeeta-Sakka"). The entry is never so vague that a new player cannot say what to get, where, and
+   what is in the way. The marker points at the obvious main route (the person with the key, the
    front door); a sneakier or side way is only mentioned, for the player to find. Every quest has a way for a player
    with no stealth (a fight, Speech or gold, magic), named. Every sneak way says what happens if the player is
    caught (who sees, what they do: hostile, a fine, thrown out, a fight; how the quest still goes on) and whether

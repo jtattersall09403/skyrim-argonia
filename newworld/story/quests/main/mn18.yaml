@@ -279,10 +279,7 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.20
-  journalText: "Beyond the gate a hydra, older than any king, guards the hall. Its breath and the water round it are
-    poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall. I may cure
-    its venom with potions or Restoration, and cut down or burn the heads that crawl off. It has to die before I can
-    reach the Root."
+  journalText: "Beyond the gate a hydra, older than any king, guards the hall. Its breath and the water round it are poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall. It has to die before I can reach the Root."
   objectives:
   - id: kill
     text: text.objective.mn18.kill
@@ -335,8 +332,6 @@ stages:
   journal: text.journal.mn18.90
   journalText: The Guardian of the Root is dead, and its body holds the treasure of ages. A door stands at the far end of
     its hall. Beyond it lies the Root.
-  onEnter:
-  - disableRef: npc.mn.cuts-the-old-knot
   ending: complete
   endingId: e-guardian
   information:
@@ -366,7 +361,10 @@ topics:
   stages:
   - 20
   intent: 'Cuts, in the hall (said once, as the player comes in). Tells: there it is; its breath poisons, cut heads crawl
-    off and hunt, and it heals if it is given time; she drank her draught for this. Hit it hard and together.'
+    off and hunt, and it heals if it is given time; she drank her draught for this. Hit it hard and together. Does:
+    switches off npc.mn.cuts-the-old-knot, her place before the gate, out of the player''s sight.'
+  grants:
+  - disableRef: npc.mn.cuts-the-old-knot
   uses:
   - fact.mn18.guardian
   new: true

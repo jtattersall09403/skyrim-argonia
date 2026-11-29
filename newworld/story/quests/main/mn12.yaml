@@ -208,7 +208,7 @@ stages:
   objectives:
   - id: in
     text: text.objective.mn12.in
-    objectiveText: Get into Fort Chalkmoth's keep, by the wall captain's leave or unseen.
+    objectiveText: "Get into Fort Chalkmoth's keep, which the wall captain keeps shut."
     target: npc.mn.chalkmoth-captain
     completeWhen:
       questStage: [quest.main.mn12, ≥, 15]
@@ -257,13 +257,11 @@ stages:
 - id: 12
   place: fort-chalkmoth
   journal: text.journal.mn12.12
-  journalText: "The wall captain Sakeeus-Wan is dead, and nobody else will give me leave to enter the keep. He carried
-    the keep's key, so I can take it from his body; or I can find a way in unseen. Either way the garrison will attack
-    if they catch me inside."
+  journalText: "The wall captain Sakeeus-Wan is dead, and nobody else will give me leave to enter the keep. He carried the keep's key, and it is on his body. The garrison will attack if they catch me inside."
   objectives:
   - id: unseen
     text: text.objective.mn12.unseen
-    objectiveText: Take the keep's key from the wall captain's body, or find another way in.
+    objectiveText: "Take the keep's key from the wall captain's body."
     target: thing.mn12.keep-key
     completeWhen:
       questStage:
@@ -298,10 +296,7 @@ stages:
 - id: 15
   place: fort-chalkmoth
   journal: text.journal.mn12.15
-  journalText: "The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks, but the keep stays shut to
-    strangers while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he
-    will open the keep and pay me. The keep's door opens only to his key, but I could still look for another way in
-    unseen."
+  journalText: "The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks, but the keep stays shut to strangers while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he will open the keep and pay me. The keep's door opens only to his key."
   objectives:
   - id: raiders
     text: text.objective.mn12.raiders
@@ -348,11 +343,7 @@ stages:
 - id: 20
   place: fort-chalkmoth
   journal: text.journal.mn12.20
-  journalText: "I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The
-    stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock; the Dunmer
-    quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the
-    store. I can pick the lock or lift the key, and if I am caught at either the garrison will treat me as a thief; or
-    I can ask Theyne to open it, with good words or with gold."
+  journalText: "I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock; the Dunmer quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the store. If I am caught in the store uninvited, the garrison will treat me as a thief."
   onEnter:
   - giveItem: [thing.mn12.keep-key, 1]
   - {giveGold: 100}
@@ -421,7 +412,8 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: "I am in the keep's cellar without the wall captain's leave. If the garrison catches me in here, they
+  journalText: "I am inside the fort without the wall captain's leave; the cellar lies below the keep, by the store's
+    stair or the trapdoor in the yard. If the garrison catches me in here, they
     will attack. The stair from the guardroom climbs to the
     quartermaster's store. I want to see what I can of the cellar: the store above, the gaoler at the stair's foot and
     the inner door."
@@ -466,8 +458,8 @@ stages:
     actions:
     - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast before him gets his slip}
   information:
-    going: I am inside unseen, in the guardroom below the keep. Being seen means a fight with the garrison.
-    next: 'Look at the jars in the store at the top of the stair; the gaoler and the cellar door are here below it.'
+    going: I am inside the fort without the captain's leave; the cellar lies below the keep, by the store's stair or the trapdoor in the yard. Being seen means a fight with the garrison.
+    next: 'Look at the jars in the store at the top of the stair; the gaoler and the cellar door are below it.'
     ways: Stay unseen; persuade the gaoler or test him with Illusion for more (optional).
     carriers:
     - {know: the garrison attacks if it sees me, by: [journal]}
