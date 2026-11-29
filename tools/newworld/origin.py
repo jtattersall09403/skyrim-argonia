@@ -285,6 +285,9 @@ def m_place_tree(e, d, path, space="exterior", link=False):
         return
     if not isinstance(d, dict):
         return
+    if d.get("interior") is False and isinstance(d.get("x"), Num) and isinstance(d.get("y"), Num):
+        e.num(d["x"], "x", path + ".x")         # the quest form's `at` outside (a station's post): world units
+        e.num(d["y"], "y", path + ".y")
     sp = d.get("space", space) if not link else space
     sp = space if not isinstance(sp, str) else sp
     for k, v in d.items():

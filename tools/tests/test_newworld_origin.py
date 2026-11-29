@@ -110,6 +110,15 @@ def test_place_json_links_and_source_frame():
     assert a1["pos"] == [8300.0, -5790.0, 5648.0] and a1["room"]["arrival"] == [8300.0, -5870.0, 5648.0]
 
 
+def test_a_quest_forms_at_moves_outside_and_stays_inside():
+    posts = {"posts": {"1": {"at": {"cell": "000800:ArgoniaNewWorld.esm", "interior": False, "x": 5200.0,
+                                    "y": -469840.0, "z": 216.0, "rz": 0.0}},
+                       "h": {"at": {"cell": "000801:x.esp", "interior": True, "x": 10.0, "y": 20.0, "z": 0.0}}}}
+    got = json.loads(moved("place files", json.dumps(posts)))["posts"]
+    assert got["1"]["at"]["y"] == ap(-469840.0 + UY) and got["1"]["at"]["z"] == 216.0
+    assert got["h"]["at"] == posts["posts"]["h"]["at"]
+
+
 def test_studio_edits_and_notes():
     op = {"ops": [{"op": "ref.move", "space": "exterior", "before": {"pos": [-1.0, -600000.0, 3.0]}, "after": {"pos": [-2.0, -600000.0, 3.0]}},
                   {"op": "ref.move", "space": "Hut", "before": {"pos": [1.0, 2.0, 3.0]}, "after": {"pos": [1.5, 2.0, 3.0]}},
