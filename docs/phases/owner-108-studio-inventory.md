@@ -131,6 +131,10 @@ dedicated Helstrom agent. What that agent should know from this row:
 - The handover tool names one owed way blocker at Helstrom (rows C12, C13).
 - His autosave of Helstrom is empty; his one note (n1) is answered and closed.
 
+Checks, fresh builds on main's tools (1911053c8): each of the five is 16 of 17 green; the one red is navmesh "the
+place's join" (the join that fits a place's mesh into the world's shatters one record into many), measured and being
+fixed at the join by the audit's lane; each place needs only a rebuild at the final build once it lands.
+
 Tools mended on the way: a swap keeps the piece's id (one ref.move); the session draws a swapped base at once; a
 move's after tile follows the thing to its new spot; `probe --all` reports a hanging piece with nothing over its top;
 the check's overlap rule lets two things on quest-state parents that no state shows together stand in each other
