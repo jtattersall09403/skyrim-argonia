@@ -100,6 +100,19 @@ The place-lessons chain runs on a finalised save. Waiting: Ashgate's "ready-to-f
 |---|---|---|---|
 | SW-all | Pieces plainly of the wrong culture swapped for fitting pieces we hold, by hand and by eye, over his sessions: fur bedrolls, candle lanterns and the Solitude lamp post, vanilla common beds, Karsh-Naal's longhouse beds, chairs, tables and dressers | waits for the place-skills lane's swap tools on main | swap pass per place, then a list per place of what was swapped |
 
+Helstrom is left out of this lane's swap pass: its swap pass, streets, loose houses and ways in (C12, C13) go to a
+dedicated Helstrom agent. What that agent should know from this row:
+
+- 28 floating rope sconces and two lone candle lanterns are gone with their lights (27927a7be, 9db7a6d9d). The 60
+  rope sconces left (RuinsSconceRopeShort, a Nordic ruin's ceiling rope with two CandleLanternwithCandle01) hang from
+  tree limbs; they are swap candidates (rope-hung cage lanterns, woven or paper lanterns), each keeping its light.
+- The measure used: each hanging piece's hang point (`shape.Posed.hang_point`) against every other piece's mesh
+  points above it; held when a mesh point lies within 40 units across and from 20 below to 60 above the hang point.
+  It is not a tool yet: a hanging piece with nothing over its top is a fault `probe --all` does not report (probe
+  judges a piece by what is under it), named for a tool lane.
+- The handover tool names one owed way blocker at Helstrom (rows C12, C13).
+- His autosave of Helstrom is empty; his one note (n1) is answered and closed.
+
 ## Other lanes' rows, left alone
 
 Teel-Fen Weir's gear and everyone's clothing (weir-gear), the sick and dead Hist at Jal-Veesa and Teel-Fen
