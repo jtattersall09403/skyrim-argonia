@@ -1,8 +1,6 @@
 {
  "version": 1,
- "names": {
-  "0E1640:Skyrim.esm": "Ulfr's Book"
- },
+ "names": {},
  "quest": {
   "id": "quest.pg.pg24a",
   "editor_id": "ARG_PG_PG24A",
@@ -104,7 +102,7 @@
     "z": 0.0,
     "rz": 0.0
    },
-   "name": "Ulfr's Book"
+   "text": "Station 27: whoever finds this, tell the keeper by the post."
   }
  ],
  "lines": [

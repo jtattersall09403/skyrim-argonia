@@ -318,6 +318,7 @@
    "ref:thing.pg10.shrine": "0x80006C",
    "ref:thing.pg14.chest": "0x8000CB",
    "ref:thing.pg15.garlic": "0x8000CF",
+   "ref:thing.pg15.salt": "0x800140",
    "ref:thing.pg22.salt": "0x8000F0",
    "ref:thing.pg24a.note": "0x8000F5",
    "ref:zone.pg20.post24": "0x8000E6",

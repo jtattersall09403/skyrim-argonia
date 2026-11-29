@@ -1042,7 +1042,8 @@ def _pg24(st):
     a, b = Form(st, "a"), Form(st, "b")
     k = a.keeper()
     kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, dx=0, dy=-200, name="Keeper 27")
-    t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200)
+    t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
+              text="Station 27: whoever finds this, tell the keeper by the post.")
     crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dx=-300, hostile=True)
     for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab by post 27", kb)):
         f.stage(0, "", shown=False)
