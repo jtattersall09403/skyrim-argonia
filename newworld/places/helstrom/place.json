@@ -1894,7 +1894,7 @@
    "owing": {
     "work": "helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3",
     "return": "helstrom.BYXZHPG5183FNGNKDYG6AVWK2K",
-    "bed": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
+    "bed": "helstrom.LOOK224SWAP",
     "stolen": "helstrom.NASFDWHF8PNP1N4HJPGXM2Z0C6",
     "work_at": "the landing, where the boatman works: loading and hauling"
    }
@@ -2244,7 +2244,10 @@
   "agent-20261129T181912",
   "agent-20261129T182407",
   "agent-20261129T183120",
-  "agent-20261129T185438"
+  "agent-20261129T185438",
+  "agent-20261129T190113",
+  "agent-20261129T190425",
+  "agent-20261129T190812"
  ],
  "wholesale": {
   "offset": 180.0,
