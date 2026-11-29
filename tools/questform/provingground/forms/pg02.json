@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg02",
+  "editor_id": "ARG_PG_PG02",
+  "name": "Proving Ground 02: Speaks first, and answers",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 5,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Hall Keeper 2 sent me out to Keeper 2, who will speak to me first."
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 2 spoke to me as I came up, and asked me a question."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I answered Keeper 2's question. He wants a last word."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "Keeper 2 had his last word."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 5,
+   "text": "Go out to Keeper 2.",
+   "shown_at": [
+    5
+   ],
+   "completed_at": [
+    10
+   ],
+   "targets": [
+    "person.pg02.keeper"
+   ]
+  },
+  {
+   "number": 10,
+   "text": "Answer Keeper 2.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg02.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Have a last word with Keeper 2.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg02.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg02.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -38464.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 2"
+  },
+  {
+   "id": "person.pg02.hall",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Hall Keeper 2"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg02.send",
+   "speaker": "person.pg02.hall",
+   "kind": "topic",
+   "prompt": "Begin station 2.",
+   "text": "Go out to Keeper 2. Station 2: he will speak first.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 5
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg02.first",
+   "speaker": "person.pg02.keeper",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "You. Station 2: I spoke first. Ask me about my question.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 5,
+   "last_stage": 5,
+   "answers": []
+  },
+  {
+   "id": "pg02.first-topic",
+   "speaker": "person.pg02.keeper",
+   "kind": "topic",
+   "prompt": "You wanted me?",
+   "text": "You. Station 2: I spoke first. Ask me about my question.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 5,
+   "last_stage": 5,
+   "answers": []
+  },
+  {
+   "id": "pg02.ask",
+   "speaker": "person.pg02.keeper",
+   "kind": "topic",
+   "prompt": "About your question.",
+   "text": "Yes or no?",
+   "written": true,
+   "conditions": [],
+   "results": [],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": [
+    "pg02.yes",
+    "pg02.no"
+   ]
+  },
+  {
+   "id": "pg02.yes",
+   "speaker": "person.pg02.keeper",
+   "kind": "answer",
+   "prompt": "Yes.",
+   "text": "Yes it is. Station 2: an answer moved the stage.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg02.no",
+   "speaker": "person.pg02.keeper",
+   "kind": "answer",
+   "prompt": "No.",
+   "text": "No it is. Station 2: an answer moved the stage.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg02.last",
+   "speaker": "person.pg02.keeper",
+   "kind": "topic",
+   "prompt": "A last word.",
+   "text": "That is all. Station 2 is done.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

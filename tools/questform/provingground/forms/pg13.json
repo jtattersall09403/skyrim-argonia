@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg13",
+  "editor_id": "ARG_PG_PG13",
+  "name": "Proving Ground 10: Who must live (walk last: it kills)",
+  "kind": "faction",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 10 needs his witness until I have spoken with her."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I spoke with the witness. Keeper 10 is the one the station cannot do without."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "Keeper 10 let me go."
+  },
+  {
+   "number": 90,
+   "shown": true,
+   "ending": "failed",
+   "results": [],
+   "journal": "Keeper 10 is dead. Nobody else can finish station 10."
+  },
+  {
+   "number": 91,
+   "shown": true,
+   "ending": "failed",
+   "results": [],
+   "journal": "The witness is dead before I spoke with her. Nobody else can vouch."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Speak with the witness.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg13.witness"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Kill Keeper 10 (the station fails, as it should), or ask him to let you go.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30,
+    90
+   ],
+   "targets": [
+    "person.pg13.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg13.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -35264.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 10"
+  },
+  {
+   "id": "person.pg13.witness",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -35064.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Proving Witness"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg13.begin",
+   "speaker": "person.pg13.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 10.",
+   "text": "Station 10: Who must live (walk last: it kills).",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg13.vouch",
+   "speaker": "person.pg13.witness",
+   "kind": "topic",
+   "prompt": "Vouch for me.",
+   "text": "I vouch. Station 10: from now on I may die.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "alive",
+     "ref": "person.pg13.keeper"
+    }
+   ],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg13.go",
+   "speaker": "person.pg13.keeper",
+   "kind": "topic",
+   "prompt": "Let me go.",
+   "text": "Go, then.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  },
+  {
+   "id": "pg13.dead",
+   "speaker": "person.pg13.witness",
+   "kind": "topic",
+   "prompt": "Is the keeper dead?",
+   "text": "He is. Station 10: dead holds.",
+   "written": true,
+   "conditions": [
+    {
+     "is": "dead",
+     "ref": "person.pg13.keeper"
+    }
+   ],
+   "results": [],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": [
+  {
+   "ref": "person.pg13.keeper",
+   "fail_stage": 90,
+   "main_message": true,
+   "from": 10
+  },
+  {
+   "ref": "person.pg13.witness",
+   "fail_stage": 91,
+   "main_message": false,
+   "from": 10,
+   "to": 20
+  }
+ ]
+}

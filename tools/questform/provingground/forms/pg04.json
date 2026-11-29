@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg04",
+  "editor_id": "ARG_PG_PG04",
+  "name": "Proving Ground 04: Open a chest outside, take from it, tell the hall",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": ""
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 4 says a letter is in the chest by his post."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30,
+     "if_held": "0F0B1C:Skyrim.esm"
+    }
+   ],
+   "journal": "I opened the chest by Keeper 4's post."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I have the letter. The hall keeper should hear of it."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I told the hall keeper about the letter."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Open the chest by Keeper 4's post.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg04.chest"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Take the letter from the chest.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "thing.pg04.letter"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Tell Hall Keeper 4 in the hall.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "person.pg04.hall"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg04.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -37664.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 4"
+  },
+  {
+   "id": "person.pg04.hall",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "74476D:King of the Murkmire.esp"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "name": "Hall Keeper 4"
+  },
+  {
+   "id": "thing.pg04.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0F8E9C:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -37364.0,
+    "y": -522240.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "contents": []
+  },
+  {
+   "id": "thing.pg04.letter",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "0F0B1C:Skyrim.esm"
+    },
+    "container": "thing.pg04.chest"
+   },
+   "name": "Letter for the Hall"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg04.begin",
+   "speaker": "person.pg04.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 4.",
+   "text": "Station 4: Open a chest outside, take from it, tell the hall.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg04.tell",
+   "speaker": "person.pg04.hall",
+   "kind": "topic",
+   "prompt": "I have the letter.",
+   "text": "So I see. Station 4 is done.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40
+    }
+   ],
+   "first_stage": 30,
+   "last_stage": 30,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.thing.pg04.chest.10-20",
+   "kind": "use",
+   "ref": "thing.pg04.chest",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "take.thing.pg04.letter.20-30",
+   "kind": "take",
+   "ref": "thing.pg04.letter",
+   "prerequisite": 20,
+   "sets": 30
+  }
+ ],
+ "must_live": []
+}

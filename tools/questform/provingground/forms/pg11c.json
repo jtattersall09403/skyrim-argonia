@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg11c",
+  "editor_id": "ARG_PG_PG11C",
+  "name": "Proving Ground 08C: One quest moving another",
+  "kind": "minor",
+  "start": {
+   "by": "quest_stage",
+   "quest": "quest.pg.pg11a",
+   "quest_stage": 30,
+   "stage": 10
+  }
+ },
+ "stages": [
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "A third quest began when the first ended."
+  }
+ ],
+ "objectives": [],
+ "refs": [],
+ "lines": [],
+ "triggers": [],
+ "must_live": []
+}
