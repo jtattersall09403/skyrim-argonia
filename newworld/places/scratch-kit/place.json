@@ -538,7 +538,13 @@
   "missing": []
  },
  "lights": {
-  "added": []
+  "added": [
+   {
+    "id": "scratch-kit.ZBJE1HNZ064Q3TYFPDBBPRBSKC",
+    "base": "Skyrim.esm:03F29D",
+    "on": "scratch-kit.LOOK012PLACE"
+   }
+  ]
  },
  "hang": {
   "added": []
