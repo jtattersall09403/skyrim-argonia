@@ -1,0 +1,79 @@
+{
+ "place_id": "proving-ground",
+ "source_id": "kingofthemurkmire.keebahollowlocation",
+ "similar": [],
+ "draft": {
+  "vary_interiors": true
+ },
+ "fit": {
+  "pivot": [
+   -89640.0,
+   -137990.0
+  ],
+  "anchor": [
+   -37064.0,
+   -521450.0
+  ],
+  "rot_deg": 180.0,
+  "relief_norm": 64.0,
+  "patch_max": 105.0
+ },
+ "clearance": {
+  "tree": {
+   "building": 166.2,
+   "door": 202.5,
+   "street": 118.6,
+   "samples": 152
+  },
+  "low": {
+   "building": 322.3,
+   "door": 446.7,
+   "street": 234.2,
+   "samples": 82
+  }
+ },
+ "factions": [
+  {
+   "id": "proving-ground.crime",
+   "kind": "crime",
+   "name": "Proving Ground",
+   "jail": null,
+   "owing": null
+  },
+  {
+   "id": "proving-ground.guard",
+   "kind": "guard",
+   "crime": "proving-ground.crime"
+  },
+  {
+   "id": "proving-ground.town",
+   "kind": "town",
+   "crime": "proving-ground.crime"
+  }
+ ],
+ "ground": {
+  "bundle": "ground.proving-ground",
+  "sha": "8e1dccb4189546ff24c022660d5a89831b880a568fd716e37bc19f2b8720e1e8",
+  "stamp": "e2d9747e4e560005"
+ },
+ "source": {
+  "bundle": "src.kingofthemurkmire.keebahollowlocation",
+  "stamp": "cc7b162d9b39ad31"
+ },
+ "radius_m": 45,
+ "wholesale": {
+  "offset": 250.0,
+  "band": 512.0,
+  "pieces": 17,
+  "dropped": 466,
+  "raised_max": 13.3,
+  "lowered_max": 5.3,
+  "band_steepest_deg": 3.0,
+  "source_water_area_m2": 0,
+  "held_by_water": 0,
+  "take": 700.0,
+  "laid": "2026-11-29T14:39:40Z",
+  "navmesh": "source"
+ },
+ "agent_saves_applied": []
+}

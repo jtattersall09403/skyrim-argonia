@@ -1,0 +1,499 @@
+{"src":"*","space":"KeebaHouseCrafter","status":"placed","as":["KeebaHouseCrafter"],"count":162}
+{"src":"King of the Murkmire.esp:0A0880","space":"KeebaHouseCrafter","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"King of the Murkmire.esp:0A0881","space":"KeebaHouseCrafter","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"King of the Murkmire.esp:0A0882","space":"KeebaHouseCrafter","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"King of the Murkmire.esp:0A0883","space":"KeebaHouseCrafter","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"*","space":"KeebaHouseElder","status":"placed","as":["KeebaHouseElder","KeebaHouseElder.2"],"count":194}
+{"src":"King of the Murkmire.esp:0CC27C","space":"KeebaHouseElder","status":"replaced","as":["proving-ground.XNHGWXPHS5NSQJC6EKYDH0Y0QD"]}
+{"src":"*","space":"KeebaHouseFisher","status":"placed","as":["KeebaHouseFisher"],"count":122}
+{"src":"King of the Murkmire.esp:0A5BA6","space":"KeebaHouseFisher","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"King of the Murkmire.esp:0A5BA7","space":"KeebaHouseFisher","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"*","space":"KeebaHouseSnailMinder","status":"placed","as":["KeebaHouseSnailMinder"],"count":135}
+{"src":"King of the Murkmire.esp:095FE2","space":"KeebaHouseSnailMinder","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"*","space":"KeebaHouseTreeminder","status":"placed","as":["KeebaHouseTreeminder"],"count":125}
+{"src":"King of the Murkmire.esp:090C09","space":"KeebaHouseTreeminder","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"*","space":"KeebaRoots","status":"placed","as":["KeebaRoots"],"count":219}
+{"src":"King of the Murkmire.esp:0A84CD","space":"KeebaRoots","status":"dropped","why":"people come from the place record's promises, the guards and the beds"}
+{"src":"King of the Murkmire.esp:00AF20","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:00AF21","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:00AF22","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:00AF23","space":"exterior","status":"placed","as":"proving-ground.YYMGSHFZ320H6G5EDN7QFFCRWP"}
+{"src":"King of the Murkmire.esp:00AF24","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:00AF25","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:00AF26","space":"exterior","status":"placed","as":"proving-ground.1JCN81WPDJFZ9JMCT204R3800W"}
+{"src":"King of the Murkmire.esp:00AF2A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:00AF2B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:00AF2C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0105DD","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0105DF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0105E0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0105E1","space":"exterior","status":"placed","as":"proving-ground.RCMMBW0RYKPBWB48YW73D9BAG7"}
+{"src":"King of the Murkmire.esp:0105E3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0105E4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0105E5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0105E6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01AAE8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:01AAE9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:01AAEA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:01FC6C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:01FC6D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:01FC70","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:01FC71","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:025C39","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:025C3A","space":"exterior","status":"placed","as":"proving-ground.S00VHHXM8K1BBQAD5PK1BQWC5M"}
+{"src":"King of the Murkmire.esp:025C3B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089922","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:089928","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:089929","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08992A","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:089933","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089935","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089936","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089938","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089939","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08993F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089941","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089942","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089943","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089944","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089945","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08994F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089954","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:089956","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:089958","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08995B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08995C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08995E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08995F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:089960","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EAEE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAF4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAF6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAF7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAF8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAF9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAFA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAFB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAFE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EAFF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB00","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB01","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB02","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB05","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB06","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB07","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB08","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB09","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB0F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB10","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB11","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB12","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB16","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB17","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB18","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB19","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB1D","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB1E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB22","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB24","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB26","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB29","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB2B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB2C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB2F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB30","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB32","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB3A","space":"exterior","status":"placed","as":"proving-ground.T4F2W2M4GXA2094NMB2THCY89C"}
+{"src":"King of the Murkmire.esp:08EB3B","space":"exterior","status":"placed","as":"proving-ground.M1G5FJ13QSKGEP4R6Y9JQ560JE"}
+{"src":"King of the Murkmire.esp:08EB3C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB3E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB40","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB42","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB43","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB46","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB47","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EB50","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB51","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EB52","space":"exterior","status":"placed","as":"proving-ground.KVK6VYHETE33HF71GBBEN9DNRV"}
+{"src":"King of the Murkmire.esp:08EB53","space":"exterior","status":"placed","as":"proving-ground.XJ3C48Q3K6FGDKZ5P69ECD6ERK"}
+{"src":"King of the Murkmire.esp:08EB55","space":"exterior","status":"placed","as":"proving-ground.ETX7568GCHZJRPHJ593HJXZGCA"}
+{"src":"King of the Murkmire.esp:08EBA3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA8","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:08EBA9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EBAA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:08EBAB","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D0E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D10","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D11","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D12","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D13","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D14","space":"exterior","status":"placed","as":"proving-ground.KZK8CMDZVCPSN90MA378P436VZ"}
+{"src":"King of the Murkmire.esp:093D15","space":"exterior","status":"placed","as":"proving-ground.PMFGN6BSFG8R8RFA160GE2Y3T6"}
+{"src":"King of the Murkmire.esp:093D1D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D1E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D1F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D20","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D21","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D22","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D25","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D26","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D27","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D28","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D2D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D2E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D2F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:093D41","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D42","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D4A","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D4B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:093D4F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098ECE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098ECF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098ED0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:098ED1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:098ED7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098ED8","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098ED9","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098EDA","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098EF1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098EF3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098EF4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098EF5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098F5B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:098F64","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:09B493","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:09B498","space":"exterior","status":"placed","as":"proving-ground.GMYBM598GDAXKJWTBR09ZJWNR5"}
+{"src":"King of the Murkmire.esp:0A5A89","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BB8","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BB9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BBA","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BBB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BBF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BC0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BC6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BC9","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BCB","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BCC","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BCD","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BCE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BCF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BD1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BD8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BD9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BDA","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BDD","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BDE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BE0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BE1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BE2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BE3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BE6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BE8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BE9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0A5BEA","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BEC","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BED","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0A5BEE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD63C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD63D","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD63E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD63F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD640","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD641","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD642","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD643","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD644","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD645","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD646","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD647","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD648","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD649","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD64B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0AD698","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD69B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD69D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6B9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6BA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6BB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6BE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6C5","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6C6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6C7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6F0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD6F1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD744","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD745","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD75F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0AD760","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28D3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28D4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28E0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28E3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28E4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B28F2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2901","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2902","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2926","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2927","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2928","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2929","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B292A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B292B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B292E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B292F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2930","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B2931","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0B293A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC31","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC36","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC37","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC81","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC86","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC8E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCC8F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCC90","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCAD","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCAE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCAF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCB0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCB1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCB4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCB5","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCB8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCB9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCBA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCBC","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCC7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCCD","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCCE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCCF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0BCCD2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCD3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCDA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCDB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCE9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCED","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0BCCF0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E57","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E58","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E5B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E63","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E6F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E70","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E71","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E72","space":"exterior","status":"placed","as":"proving-ground.9PHVXHMGJTHMC4YPYC5TNW2F9A"}
+{"src":"King of the Murkmire.esp:0C1E73","space":"exterior","status":"placed","as":"proving-ground.9Z4KH3522MT1NXM2Q6J40SS9H7"}
+{"src":"King of the Murkmire.esp:0C1E74","space":"exterior","status":"placed","as":"proving-ground.N19KKHR26QZBBCN2XQRVS66W7R"}
+{"src":"King of the Murkmire.esp:0C1E7F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E81","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E82","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E83","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E84","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E85","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E89","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E8F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E91","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E92","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E93","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E94","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E95","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1E96","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E97","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E98","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E99","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1E9F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA8","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EA9","space":"exterior","status":"placed","as":"proving-ground.MMSXM4M5N22S8F1B79M4C81TBT"}
+{"src":"King of the Murkmire.esp:0C1EAA","space":"exterior","status":"placed","as":"proving-ground.RJSCJQDWDNDM004PF7HV76MQHC"}
+{"src":"King of the Murkmire.esp:0C1EAB","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EAC","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EAD","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EAE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EAF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EB0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EB1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EB2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EB3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EB6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EB8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EB9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EBA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EBB","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EBC","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EBD","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EBE","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0C1EC0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EC1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EC2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EC3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EC4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0C1EC8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAEDF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAEE0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAEE1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAF46","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAF47","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAF48","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF49","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF4A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF4B","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAF4C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:0FAF4D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF4E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF56","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF57","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF5C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF5D","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF5E","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF5F","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF76","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF77","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF8A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF8B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF94","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF95","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF96","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:0FAF97","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000F6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000F7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000F8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000FB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000FC","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000FD","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000FE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1000FF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100100","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100103","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:10011C","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100145","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100146","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100147","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100148","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100149","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:10014A","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:10014B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100150","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100151","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100152","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100153","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100154","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100155","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:10018D","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:100190","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:100191","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:100192","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100193","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100194","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100195","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100196","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:100197","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:10019A","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:10019B","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1001A0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1001A1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1001A2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1001A3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:10A54E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:10A54F","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DEC4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEC5","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DEC6","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DEC9","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DECA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DECB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DECC","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DECD","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DECE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DECF","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED1","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED2","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED3","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED4","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:19DED5","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DED6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DED7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DED8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DED9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDC","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDD","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEDF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE3","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE4","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE5","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE6","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE7","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE8","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEE9","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEEA","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEEB","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEEC","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEED","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEEE","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEEF","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEF0","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEF1","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:19DEF2","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src":"King of the Murkmire.esp:1AD5D7","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1AD5D9","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1C1C64","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1C1C65","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1C1C66","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1C1C67","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1C1C68","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1D1313","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:1D1314","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:720C68","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:720C69","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:74479C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:74479D","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:74479E","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:84FED0","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:A6AD30","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:A6AD31","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:A6AD32","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:A6AD33","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:A6AD34","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:AA3223","space":"exterior","status":"dropped","why":"outside the place's footprint"}
