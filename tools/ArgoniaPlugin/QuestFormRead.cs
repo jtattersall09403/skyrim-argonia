@@ -59,16 +59,15 @@ static class QuestFormRead
         public readonly PlacedTable Placed;
         readonly List<ISkyrimModGetter> loaded;
         /// The load order's winner of a reference without our plugin: the same as Placed's unless we override it, then
-        /// looked up in the load order alone (only for the few refs a form uses: a whole second table of a world's
-        /// millions of refs costs more memory than the build machine has beside other lanes).
+        /// looked up in the load order alone (a second table of the refs' winners, kept as plain values, made only
+        /// when a form uses a ref our plugin overrides).
         public IPlacedGetter? OrigOf(FormKey k)
         {
             if (k.ModKey == Mod.ModKey) return null;   // a reference of ours has no winner without us
             if (Placed.TryGetValue(k, out var p) && p.from != Mod.ModKey) return p.rec;
-            for (var i = loaded.Count - 1; i >= 0; i--)
-                if (loaded[i].EnumerateMajorRecords<IPlacedGetter>().FirstOrDefault(r => r.FormKey == k) is { } r) return r;
-            return null;
+            return (without ??= Survey.Placed(loaded)).TryGetValue(k, out var o) ? o.rec : null;
         }
+        PlacedTable? without;
         public readonly Dictionary<FormKey, (FormKey cell, FormKey world, bool interior)> Where = [];
         public readonly Dictionary<(FormKey, int, int), FormKey> Grid = [];
         public readonly Dictionary<FormKey, (List<Rw> rows, Dictionary<int, (int from, int to)> stages, string qid)> Rows = [];

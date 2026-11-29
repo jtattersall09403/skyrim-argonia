@@ -48,6 +48,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
+| M1 | The plugin tools read only what they need of the world: memory and load time cut, so quest and place builds stop being killed for memory | plugin-memory | todo |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 **Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths

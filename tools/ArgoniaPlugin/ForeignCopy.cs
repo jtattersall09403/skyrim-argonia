@@ -75,31 +75,48 @@ sealed class ForeignCopy : IDisposable
         return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.NoStrings);
     }
 
-    readonly Dictionary<string, Dictionary<string, IMajorRecordGetter>> edids = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, Dictionary<FormKey, IMajorRecordGetter>> keys = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, FileIndex> index = new(StringComparer.OrdinalIgnoreCase);
+    FileIndex Index(string file) => index.TryGetValue(file, out var ix) ? ix : index[file] = new FileIndex(Plugin(file));
 
-    /// The plugin's record of this form key (its first, as the plugin lists them), or null: every record of the plugin
-    /// indexed once by its key, never walked again for each lookup.
-    public IMajorRecordGetter? InFile(string file, FormKey fk)
-    {
-        if (!keys.TryGetValue(file, out var ix))
-        {
-            ix = new();
-            foreach (var r in Plugin(file).EnumerateMajorRecords()) ix.TryAdd(r.FormKey, r);
-            keys[file] = ix;
-        }
-        return ix.TryGetValue(fk, out var rec) ? rec : null;
-    }
+    /// The plugin's record of this form key (its first, as the plugin lists them), or null: the plugin's keys indexed
+    /// once (each key's record type, never the record), the record read from its type's group when asked for.
+    public IMajorRecordGetter? InFile(string file, FormKey fk) => Index(file).Get(fk);
 
-    public IMajorRecordGetter Find(string file, string edid)
+    public IMajorRecordGetter Find(string file, string edid) =>
+        Index(file).ByEditorId(edid) ?? throw new InvalidDataException($"{edid} not in {file}");
+
+    /// One plugin's records by form key and by editor id (each the first the plugin lists), holding only the key and
+    /// record type of each: a whole plugin's record objects (Skyrim.esm's, with its refs) cost gigabytes.
+    sealed class FileIndex
     {
-        if (!edids.TryGetValue(file, out var ix))
+        readonly ISkyrimModGetter mod;
+        readonly List<Type> getters = [];
+        readonly Dictionary<FormKey, int> type = [];
+        readonly Dictionary<string, FormKey> edid = new(StringComparer.OrdinalIgnoreCase);
+        readonly Dictionary<Type, Dictionary<FormKey, IMajorRecordGetter>> byType = [];
+        public FileIndex(ISkyrimModGetter mod)
         {
-            ix = new(StringComparer.OrdinalIgnoreCase);
-            foreach (var r in Plugin(file).EnumerateMajorRecords()) if (r.EditorID is { } e) ix.TryAdd(e, r);
-            edids[file] = ix;
+            this.mod = mod;
+            foreach (var r in mod.EnumerateMajorRecords())
+            {
+                if (type.ContainsKey(r.FormKey)) continue;
+                var g = r.Registration.GetterType; var ti = getters.IndexOf(g); if (ti < 0) { ti = getters.Count; getters.Add(g); }
+                type[r.FormKey] = ti;
+                if (r.EditorID is { } e) edid.TryAdd(e, r.FormKey);
+            }
         }
-        return ix.TryGetValue(edid, out var rec) ? rec : throw new InvalidDataException($"{edid} not in {file}");
+        public IMajorRecordGetter? Get(FormKey k)
+        {
+            if (!type.TryGetValue(k, out var ti)) return null;
+            var g = getters[ti];
+            if (!byType.TryGetValue(g, out var d))
+            {
+                byType[g] = d = [];
+                foreach (var r in mod.EnumerateMajorRecords(g)) d.TryAdd(r.FormKey, r);
+            }
+            return d.GetValueOrDefault(k);
+        }
+        public IMajorRecordGetter? ByEditorId(string e) => edid.TryGetValue(e, out var k) ? Get(k) : null;
     }
 
     // A record named from a non-allowed plugin is always copied (that plugin's version, even of a vanilla form).
