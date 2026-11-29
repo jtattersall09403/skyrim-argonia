@@ -280,8 +280,9 @@ stages:
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.20
   journalText: "Beyond the gate a hydra, older than any king, guards the hall. Its breath and the water round it are
-    poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall.
-    It has to die before I can reach the Root."
+    poison. When it is badly hurt its heads grow back, and heads that come off crawl away and hunt the hall. I may cure
+    its venom with potions or Restoration, and cut down or burn the heads that crawl off. It has to die before I can
+    reach the Root."
   objectives:
   - id: kill
     text: text.objective.mn18.kill

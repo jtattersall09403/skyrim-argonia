@@ -176,6 +176,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
   reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
   at that spot.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the main quest's records were put inside what the
+  quest builder can make, changing how steps move and never the story. At Karsh-Naal Camp (quest 4) the step that moves
+  when the player reaches the camp stays: it is the approved block "an objective with no marker until found", and your
+  ruling of 2026-11-19 asks for exactly that (the journal says someone is in the cage and the marker moves to it). The
+  barge hold's door (quest 1) and the Kings' Gate (quest 18) were written as "open"; both lead into another space, so
+  they are unlocked. In the opening, after naming five skills the player says "That is all five" to Okeeh and the bar
+  lifts. Each seal-stone quest (14, 15, 16) ends one way, when its stone is taken, saying where the other stones lie
+  and that all three go to Never-Writes-Twice; quest 17 shows "bring the stones to her" when the last stone quest ends.
+  Quests 12 and 13 each end one way instead of two. In quest 12 the cellar errand ends when the player, having seen the
+  jars, tries the inner door. In quest 13, if the steward dies the head diver names the tower; if he dies, the divers
+  left at the station do. In quest 14 Corvus's yield line opens once he yields. In quest 18 the stones go into the
+  gate's crystal sockets and the gate is then used to go through; whether Cuts-the-Old-Knot stands in the hall is set
+  when the player believes her in quest 17, out of sight behind the shut gate. In quest 19 the choice box shows Give,
+  and the Use that kills her, only while she lives. The order's ranks are numbers, Voh-Vastei 0 to Toh-Nassa 4; the
+  Unbound's Knot-Breaker is their rank 0, the one rank of theirs the main quest gives.
 
 ## The game
 

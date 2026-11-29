@@ -331,13 +331,13 @@ stages:
   place: gemin
   journal: text.journal.mn15.90
   journalText: I took the second seal-stone from the drowned hall of Gemin. The other two stones, in Blackrose Prison
-    and the deepest hall of Vorannuhl, stay marked on my map until I take them. With all three in hand I bring them to
+    and the deepest hall of Vorannuhl, stay marked on my map while I do not hold them. With all three in hand I bring them to
     Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said.
   ending: complete
   endingId: e-stone
   information:
     going: I took the second seal-stone from the drowned hall of Gemin. The
-      other two stones, in Blackrose Prison and the deepest hall of Vorannuhl, stay marked on my map until I take
+      other two stones, in Blackrose Prison and the deepest hall of Vorannuhl, stay marked on my map while I do not hold
       them. With all three in hand I bring them to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her
       orders said.
     next: take the stones still out, then bring all three to Never-Writes-Twice in Helstrom

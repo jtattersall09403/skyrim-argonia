@@ -1,0 +1,128 @@
+{
+ "quest": "quest.main.mn17",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn17.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn16/20261129T163134Z-designed/notes.md",
+ "created": "20261129T163816Z",
+ "stages": [
+  0,
+  1,
+  4,
+  8,
+  10,
+  20,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn14.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn15.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn16.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I seem to work for Never-Writes-Twice, who ordered the three seal-stones of the Kings Gate brought to her. The journal says I carry all three. My save notes say I took the Hesh-Var Seal-Stone (Seal-Stone of the Kings) from the Vault of the Household, but they conflict on whether the other two (Blackrose Prison, Gemin) were already taken. I do not know from this screen why the stones matter; my notes mention a Gate at Teku-Sul Spire and a Root and Eye I do not understand. 2. Bring the three seal-stones to Never-Writes-Twice at the back of Nesh-Deeka's House in Helstrom, where I am now; she has the quest marker. 3. The only way I see is to go to her and talk. My notes name the Kings Gate off Lilmoth as the stones' destination, so there may be a choice later about who gets them or what they open, but none is shown yet. 4. Unclear: what the Kings Gate and seal-stones do, who Never-Writes-Twice really answers to, the Root and Eye, and Ennodius Vanin. I can find out by checking my journal and talking to Never-Writes-Twice.",
+  "journal",
+  "talk Never-Writes-Twice",
+  "say 1",
+  "answer 1. I serve Never-Writes-Twice and her order. I brought her all three seal-stones; she did not take them, made me a Ka-Deelith (War-Teacher, fourth rank) and gave gauntlets and boots. Her watchers have not seen the Unbound near Teku-Sul, so I am ahead of them. It matters because the Eye there, used where it sits, sends strength down every root and heals every tree, but lifted it parts the trees. 2. Right now: choose the pike or the claws from Never-Writes-Twice in Helstrom. After that, as she ordered: dive to Teku-Sul, set the stones in the Kings Gate, use the Eye without lifting it, take the stones back and bring them to her to seal the chamber, then find and kill Cuts-the-Old-Knot and rid the marsh of the Unbound. 3. The immediate choice is pike or claws. Later I could in principle use or lift the Eye; her order is to use it, and the Gemin tablet in my notes agrees that using it strengthens the trees while lifting parts them. 4. I do not know who the Unbound and Cuts-the-Old-Knot really are or why they want the Eye, what the Root and Eye truly are, or what Vanin has to do with it. The speech also shows odd raw text (Tells:, topic.mn17-pike, topic.mn17-claws) that reads like writer notes, not her voice. Asking her, reading things and following the journal may explain the story.",
+  "talk Never-Writes-Twice",
+  "say 6",
+  "say 4",
+  "say 5",
+  "say 1",
+  "say 2",
+  "answer 1. I serve Never-Writes-Twice and the Toh-Reel-Ka. She made me Ka-Deelith (War-Teacher) and gave me the pike, gauntlets and boots. The Eye of Argonia, a priest-kings jewel of Hist amber, sits at the Root below Teku-Sul Spire where all Hist roots meet. Used in place it heals every sick tree; lifted it cuts the trees apart for good. A beast guards the Root and Cuts-the-Old-Knot brews a draught to kill it so she can reach the Eye. 2. Dive to Teku-Sul Spire and go to the Kings Gate. There set the three stones, use the Eye where it sits, take the stones back to Never-Writes-Twice to seal the chamber, then hunt down and kill Cuts-the-Old-Knot. 3. Travel to the Kings Gate marker. At the Eye the choice is to use it in place, as ordered, or lift it, which she and the Gemin tablet say harms the trees. The pike is already chosen: asking about it gave it to me. I could ask her more first. 4. I do not know how the order knows where the Unbound are (she only said We listen), what is in the Fort Chalkmoth cellar (she says it is not my business yet), why Cuts-the-Old-Knot wants the Eye, or whether Vanin is behind this. The message You are now 3 of Toh-Reel-Ka is a bit odd; I take it to mean the Ka-Deelith rank she named. I might learn more at Teku-Sul or from other people.",
+  "go marker 1",
+  "answer 1. I was working for Never-Writes-Twice and the Toh-Reel-Ka. At the Gate, Cuts-the-Old-Knot says the order is the secret arm of the ruling Xeech-Leel party, keeps dreamers in the Fort Chalkmoth cellar, feeds them sap and uses their tree visions to watch the whole marsh. She was one for nine years. Healing the trees with the Eye would restore that sight; lifting it parts the trees, ends the dreams and breaks the order, but about three in ten trees die, with villages under them. The order says it does this to prevent another Umbriel. 2. Choose now, at Teku-Sul Spire: fight Cuts-the-Old-Knot or believe her. After that, open the gate and decide what to do with the Eye. 3. Fight: I get her tomes, staff and draughts, face the guardian alone and cannot give her the Eye. Believe: she fights the guardian beside me and giving her the Eye stays open. Either way the choice at the Eye is mine: use it where it sits or lift it. 4. Her claims are partly unproven to me: what Never-Writes-Twice did, and who the Toh-Reel-Ka answer to beyond the party. Her evidence fits what I saw: the order dodged how it knows things and refused to discuss the cellar. I do not know exactly what the Root guardian is, or what Vanin has to do with this. Asking her more or checking the Fort Chalkmoth cellar could tell me.",
+  "look",
+  "talk Cuts-the-Old-Knot",
+  "say 4",
+  "say 1",
+  "say 3",
+  "say 6",
+  "say 5",
+  "say 8",
+  "answer 1. I served the Toh-Reel-Ka under Never-Writes-Twice, but Cuts-the-Old-Knot told me they are the secret warriors of the ruling Xeech-Leel, keeping sap-fed dreamers in Fort Chalkmoth to watch the marsh through the trees. I chose to believe her, and the quest At the Kings Gate is complete. 2. Set the three seal-stones in the Kings Gate at Teku-Sul Spire, go through to the hall beyond, where Cuts will fight the guardian beside me, then decide about the Eye at the Root. 3. At the Eye I can use it where it sits (heals the trees and restores the order sight; she says its power will run through her if she lives), lift it myself, or let her lift it (parts the trees, ends the dreams, about three in ten trees die with their villages). I have promised her nothing. 4. I still do not know what the guardian is, exactly what using the Eye does to Cuts, which trees would die (she does not know about Jal-Veesa or Teel-Fen trees either), whether all of her account is true, since I have not seen the cellar myself, how she escaped, or what part Vanin plays. The coming quest, or a visit to Fort Chalkmoth, might tell me.",
+  "answer At the Kings Gate is complete. I brought the three seal-stones to Never-Writes-Twice in Helstrom, who did not take them, made me Ka-Deelith (War-Teacher) and gave me the Ka-Deelith Pike plus Toh-Reel-Ka gauntlets and boots (asking about the pike picked it). Her orders were to use the Eye where it sits, bring the stones back and kill Cuts-the-Old-Knot. At Teku-Sul, Cuts said the Toh-Reel-Ka serve the ruling Xeech-Leel and keep sap-fed dreamers in the Fort Chalkmoth cellar (the moaning) to watch the marsh through the trees; she was one for nine years. I believed her; I did not fight her. She will fight the guardian beside me. I have promised her nothing about the Eye. Next: set the three stones in the Kings Gate (still locked when last looked), face the guardian, then choose: use the Eye (heals trees, restores the order sight, and its power runs through Cuts if she lives) or lift it or let her lift it (parts all trees, ends dreams, about three in ten trees die with their villages). Inventory at start of this session, before the new gifts: three Seal-Stones of the Kings, Bronze-Key, Rapier, 2 Lockpicks, Keep-Key, Keystone, Eye-Setting, Grave-Stake, 3 Paralysis-Poisons, Bronze-Disc, Parchment-Map, Naga-Cuauololli, Unbound-Note, Voh-Vastei-Armour, Reelka cuirass and helm, 1350 gold (not rechecked since). Unknown: the guardian, proof of Cuts claims (cellar not checked), how she escaped, and whether Ennodius Vanin plays a part."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.14681160000000001,
+ "minutes": 1.2,
+ "turns": 25,
+ "tokens": {
+  "input_tokens": 42,
+  "output_tokens": 6585,
+  "cache_read_input_tokens": 198576,
+  "cache_creation_input_tokens": 15255
+ }
+}

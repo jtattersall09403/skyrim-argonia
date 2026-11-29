@@ -421,8 +421,8 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: "I am in the keep without the wall captain's leave, by the dead captain's key or up through the unlocked
-    trapdoor in the yard into the cellar's guardroom. If the garrison catches me in here, they will attack. The stair from the guardroom climbs to the
+  journalText: "I am in the keep's cellar without the wall captain's leave. If the garrison catches me in here, they
+    will attack. The stair from the guardroom climbs to the
     quartermaster's store. I want to see what I can of the cellar: the store above, the gaoler at the stair's foot and
     the inner door."
   objectives:
