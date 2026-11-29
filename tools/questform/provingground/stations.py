@@ -1,0 +1,1335 @@
+"""The proving ground's stations: each a tiny quest in the one quest form, with its expected state per step.
+
+A station proves the shapes it covers (tally.py): its own block in its simplest form, or a joint of two blocks as
+they meet in real quests. The table below is the whole proving ground; `write` turns it into ordinary quest forms
+(`forms/<id>.json`, built by the one generic builder like any quest) and the recorder's station files
+(`expect/<id>.txt`, read by ArgoniaRecorder in game), and `check` holds the table to the tally: every shape and
+adjacency the quests use or plan is covered by a station, and every station covers something the tally holds.
+
+A station starts at its keeper's "Begin" line, takes a minute or two, and ends completed; it is walked again
+alone on a new game of its own (the travel power's Proving ground button, then that station: none depends on
+another, and the recorder records only on a new game, where no old script instance can hide a change). A station
+built on a block still owed (blocks.md "Blocks owed") has its steps and expected state now and is built the day
+its block is (`owed`).
+
+What the place must have standing (its draft, by the place skills; the stations place everything else themselves):
+- a path past posts 1 to 10 outside, about 400 units apart west to east, each post marked (a stake or lantern), and
+  a clear arrival point for the travel power at post 1;
+- one hall (a room of one carried hut) by the path, its door the hall's only way in: formids.json keys `space:hall`
+  (its cell), `door:hall` (the outer face) and `door:hall-in` (the inner face); posts 11 to 13 along its walls;
+- at post 9, a young Hist and its dead twin on one enable parent (the living one enabled by it, the dead one its
+  opposite), as the Hist places' living and dead states are made (place-story), the parent's formids.json key
+  `ref:hist-parent`; station 12 switches the parent off;
+- open ground about 1,800 units north of post 6 (station 6's bandit and mudcrab) with navmesh to it.
+
+    python3 -m tools.questform.provingground.stations write
+    python3 -m tools.questform.provingground.stations check
+    python3 -m tools.questform.provingground.stations ready <dir>   the forms whose things all have spots
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from tools.questform.provingground import tally as tl
+
+HERE = Path(__file__).resolve().parent
+FORMS = HERE / "forms"
+EXPECT = HERE / "expect"
+PLACE = "proving-ground"
+PLUGIN = "ArgoniaProvingGround.esp"
+NW_WORLD = "000800:ArgoniaNewWorld.esm"
+# the proving ground's centre in game cell (1, -115), Valley of Storms, measured by its place draft: flat dry ground
+# at 200 to 224 over x 5200..9200 (posts 1 to 10), no water, trees or rocks on the strip, outside the margin band,
+# 369 m from the nearest place and about 585 m from Stormhold
+CX, CY = 7200.0, -469700.0
+PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
+CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
+CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the builder gives each its own exact contents
+TRAPDOOR = "0E9E07:Skyrim.esm"                 # a trapdoor (FarmBTrapdoor01): station 5's own door to unlock
+LEVER = "0F13AC:Skyrim.esm"                    # a lever (defaultPuzzleLever01NoFurn)
+MARKER = "00003B:Skyrim.esm"                   # an XMarker
+ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
+         "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
+         "stew": "064B3A:Skyrim.esm"}
+# the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
+# names them from the game; base_faults holds this table to the load order's own names)
+ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
+              "0E1640:Skyrim.esm": "Ulfr's Book"}
+SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
+SPELL_NAME = "Proving Frost"
+BOUNTY_FACTION = "10CEE9:Skyrim.esm"
+ENEMY_FACTION = "039F26:Skyrim.esm"
+
+# --- the stations ------------------------------------------------------------------------------------------------
+# post: where the keeper stands, numbered west to east along the ground's path (outside) or the hall's wall (inside)
+# steps: [what the player does, the stage the step's `when` waits for, [expect lines]]
+# covers: the shapes and adjacencies the station proves (tally ids)
+
+STATIONS = [
+    {"id": "pg01", "post": 1, "title": "Talk and what it gives",
+     "why": "the most used block: a line outside moves a stage, and the stage's results run, each read back",
+     "covers": ["trigger.line:topic:person@outside", "start.line", "result.give_item", "result.give_gold",
+                "result.set_number", "result.add_number", "result.join_faction", "result.set_rank",
+                "result.raise_skill", "result.show_message", "result.change_regard:person@outside",
+                "result.mark_on_map:marker@outside", "result.make_enemy", "result.set_bounty", "result.take_item",
+                "result.take_gold", "result.leave_faction", "result.make_peace", "gate.number",
+                "gate.item", "gate.gold", "gate.skill", "gate.stage", "gate.alive", "objective.marker:person",
+                "objective.marker:marker", "result.set_stage",
+                "trigger.line:topic:person@outside > trigger.line:topic:person@outside",
+                "start.line > trigger.line:topic:person@outside"]},
+    {"id": "pg02", "post": 2, "title": "Speaks first, and answers",
+     "why": "the one force-greet package and a question's answers, as the opening and the faction joins use them",
+     "covers": ["trigger.line:speaks_first:person@outside", "trigger.line:answer:person@outside",
+                "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside",
+                "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside",
+                "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside",
+                "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside"]},
+    {"id": "pg03", "post": 3, "title": "Take a thing outside and hand it in",
+     "why": "the take alias on a thing lying in the open, then a line gated on holding it",
+     "covers": ["trigger.take:thing@outside", "objective.marker:thing",
+                "trigger.take:thing@outside > trigger.take:container@outside",
+                "trigger.line:topic:person@outside > trigger.take:thing@outside",
+                "trigger.take:thing@outside > trigger.line:topic:person@outside"]},
+    {"id": "pg04", "post": 4, "title": "Open a chest outside, take from it, tell the hall",
+     "why": "a use on a container in the open, a take from it, then a line from a person in the room",
+     "covers": ["trigger.use:container@outside", "trigger.take:container@outside", "objective.marker:container",
+                "trigger.line:topic:person@outside > trigger.take:container@outside",
+                "trigger.take:container@outside > trigger.line:topic:person@inside",
+                "trigger.take:container@outside > trigger.line:topic:person@outside",
+                "trigger.take:container@outside > trigger.take:container@outside",
+                "trigger.line:topic:person@inside > trigger.line:topic:person@outside",
+                "trigger.line:topic:person@outside > trigger.line:topic:person@inside"]},
+    {"id": "pg05", "post": 11, "title": "The hall: a chest, a thing, a book, a recipe and a room of your own",
+     "why": "the same blocks in an interior cell, where the builder lays aliases and markers in another cell",
+     "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:container@inside",
+                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.own_room",
+                "result.open_recipe", "objective.marker:book",
+                "trigger.line:topic:person@inside > trigger.line:topic:person@inside",
+                "trigger.line:topic:person@inside > trigger.take:container@outside",
+                "trigger.line:topic:person@inside > trigger.take:thing@outside",
+                "trigger.use:container@inside > trigger.take:container@inside",
+                "trigger.take:thing@inside > trigger.use:container@inside",
+                "trigger.take:thing@inside > trigger.use:read:book@inside",
+                "result.open_recipe + trigger.take:thing@inside",
+                "trigger.take:thing@outside > trigger.line:topic:person@inside"]},
+    {"id": "pg06", "post": 5, "title": "Unlock the hall door and go in",
+     "why": "an unlock result opening the door (a trapdoor of the station's own) that the next stage's use trigger waits on",
+     "covers": ["result.unlock_door:door@outside", "trigger.use:door@inside", "trigger.use:door@outside",
+                "trigger.take:thing@inside", "trigger.use:activator@outside > trigger.use:door@outside",
+                "objective.marker:door", "result.unlock_door:door@outside + trigger.use:door@outside",
+                "trigger.line:topic:person@outside > trigger.use:door@outside",
+                "trigger.use:door@inside > trigger.take:thing@inside",
+                "trigger.take:thing@inside > trigger.use:door@inside"]},
+    {"id": "pg07", "post": 12, "title": "A creature let loose in the hall",
+     "why": "a creature switched on away from the player, killed, and its body searched",
+     "covers": ["result.switch_on:creature@inside", "trigger.death:creature@inside", "objective.marker:creature",
+                "result.switch_on:creature@inside + trigger.death:creature@inside",
+                "trigger.use:door@outside > trigger.death:creature@inside",
+                "trigger.use:door@inside > trigger.death:creature@inside",
+                "trigger.death:creature@inside > trigger.take:thing@inside",
+                "trigger.line:topic:creature@inside",
+                "trigger.line:topic:person@outside > trigger.line:topic:creature@inside"]},
+    {"id": "pg08", "post": 6, "title": "A bandit who speaks first and draws",
+     "why": "a person switched on outside who speaks first, turns hostile on an answer, dies and is searched",
+     "covers": ["result.switch_on:person@outside", "result.speaker_hostile", "trigger.death:person@outside",
+                "result.teach_spell:load_order_spell", "trigger.death:creature@outside", "result.switch_on:creature@outside",
+                "result.switch_on:person@outside + trigger.line:speaks_first:person@outside",
+                "trigger.line:topic:person@outside > trigger.death:person@outside",
+                "trigger.line:answer:person@outside > trigger.death:person@outside",
+                "trigger.death:person@outside > trigger.take:thing@outside",
+                "result.teach_spell:load_order_spell + trigger.death:person@outside"]},
+    {"id": "pg09", "post": 13, "title": "A lever, and a person in the hall",
+     "why": "an activator used inside, and a person switched on inside who is then killed",
+     "covers": ["trigger.use:activator@inside", "result.switch_on:person@inside", "trigger.death:person@inside",
+                "objective.marker:activator", "result.switch_off:activator@inside",
+                "trigger.use:activator@inside > trigger.death:person@inside",
+                "result.switch_on:person@inside + trigger.death:person@inside"]},
+    {"id": "pg10", "post": 7, "title": "Things outside: a note, a shrine and a switch",
+     "why": "a book read in the open, a thing switched on and then used, an activator used outside",
+     "covers": ["trigger.use:read:book@outside", "result.switch_on:thing@outside", "result.switch_on:container@outside",
+                "trigger.use:activator@outside", "result.switch_off:person@outside",
+                "result.switch_on:thing@outside + trigger.use:read:book@outside",
+                "trigger.use:read:book@outside > trigger.take:container@outside",
+                "trigger.take:thing@outside > trigger.use:activator@outside", "trigger.use:container@outside"]},
+    {"id": "pg11", "post": 8, "title": "One quest moving another",
+     "why": "a stage starting a second quest, a third started by the first's stage, the first completing",
+     "covers": ["result.start_quest", "trigger.quest_stage", "start.quest_stage", "start.game", "ending.completed",
+                "trigger.quest_stage > trigger.quest_stage", "trigger.quest_stage > trigger.line:topic:person@outside"],
+     "parts": 3},
+    {"id": "pg12", "post": 9, "title": "The Hist's two states",
+     "why": "a place quest state: one enable parent switched off shows the dead twin, as the Hist's endings do",
+     "covers": ["result.switch_off:enable_parent@outside"]},
+    {"id": "pg14", "post": 14, "title": "A chest by the hall door",
+     "why": "a container opened in a room, then the room's door used to leave it",
+     "covers": ["trigger.use:container@inside > trigger.use:door@inside"]},
+    {"id": "pg15", "post": 15, "title": "A choice on a message box, then a hearing after a fade",
+     "why": "a take in the hall opens a message box whose buttons are shown by condition; one button's stage fades to "
+            "black for a hearing and back",
+     "covers": ["result.choice", "result.fade", "result.choice > result.fade",
+                "trigger.take:thing@inside > result.choice"]},
+    {"id": "pg16", "post": 16, "title": "A fade to black after which a person is gone",
+     "why": "leaving the hall by its door fades the screen; behind the black a person is switched off, then it fades "
+            "back in",
+     "covers": ["result.fade_gone", "trigger.use:door@inside > result.fade_gone"]},
+    {"id": "pg17", "post": 17, "title": "A stage that kills one named person",
+     "why": "a stage's row kills a person in the hall, and the death moves the quest on as any death does",
+     "covers": ["result.kill:person@inside"]},
+    {"id": "pg18", "post": 21, "title": "The character menu at a stage",
+     "why": "a line's stage opens the character menu, where the player gives their name, as a new game's does",
+     "covers": ["result.character_menu"]},
+    {"id": "pg19", "post": 22, "title": "The ending vision",
+     "why": "the main quest's ending: the fade, switches behind the black, the vision's messages in turn, the fade back",
+     "covers": ["result.ending_scene"]},
+    {"id": "pg20", "post": 23, "title": "An arrival moves the quest",
+     "why": "the player walking into a trigger box at a place moves the quest on; the next step is in the hall",
+     "covers": ["trigger.arrive:marker@outside", "trigger.arrive:marker@outside > trigger.line:topic:person@inside"]},
+    {"id": "pg21", "post": 24, "title": "A fight that ends in a yield",
+     "why": "a line starts a fight; beaten, the person drops to a knee and yields instead of dying, which moves the "
+            "quest, and they talk again, no longer hostile",
+     "covers": ["trigger.yield:person@outside", "trigger.yield:person@outside > trigger.line:topic:person@outside"]},
+    {"id": "pg22", "post": 25, "title": "A spell cast in front of a person as a test",
+     "why": "an Illusion spell cast at the person opens their line; a Frostbite at another sets the next stage, after "
+            "which a thing is taken",
+     "covers": ["gate.cast", "trigger.cast:person@outside", "trigger.cast:person@outside > trigger.take:thing@outside"]},
+    {"id": "pg23", "post": 26, "title": "A power learnt with the word wall's look",
+     "why": "a line's stage plays the word-giving effect and the word wall's sound, then teaches the power",
+     "covers": ["result.learn_power", "trigger.line:topic:person@outside > result.learn_power"]},
+    {"id": "pg24", "post": 27, "title": "A quest found by a take or a death",
+     "why": "two quests with no giver: one starts when a thing at its site is taken, one when a creature there dies; "
+            "each then sends the player to a person",
+     "covers": ["start.found:take", "start.found:death", "start.found:take > trigger.line:topic:person@outside",
+                "start.found:death > trigger.line:topic:person@outside"],
+     "parts": 2},
+    {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
+     "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
+     "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
+]
+
+OWED = [
+    # blocks whose quests are not written: the faction plots that plan them are still with the owner, so their shape is
+    # not fixed (block-test.md "Owed")
+    {"id": "ow04", "block": "potion_handin", "title": "A potion you made, handed in",
+     "plan": "the faction outlines and the communion deeds (magic PROPOSAL section 8)", "covers": ["owed.potion_handin"]},
+    {"id": "ow11", "block": "theft_start", "title": "Your first theft starts a quest; a visitor wakes you",
+     "plan": "the thieves' outline (story/design/quests/lines/thieves.md)", "covers": ["owed.theft_start", "owed.rest_visitor"]},
+    {"id": "ow12", "block": "ally_power", "title": "An ally called by one power and sent away by another",
+     "plan": "story/design/quests/lines/chainbreakers-newworld.md", "covers": ["owed.ally_power"]},
+    {"id": "ow13", "block": "defence_hour", "title": "A defence with an hour to prepare", "plan": "story/design/quests/lines/chainbreakers-newworld.md",
+     "covers": ["owed.defence_hour"]},
+    {"id": "ow14", "block": "place_change", "title": "A place that changes after a line ends",
+     "plan": "story/design/quests/lines/merchants.md", "covers": ["owed.place_change"]},
+]
+
+# shapes a record holds that the form refuses: no station; the record is rewritten (quest-write)
+REFUSED = ["result.refused.door_access"]
+
+
+# --- building one station's form ---------------------------------------------------------------------------------
+def _posts() -> dict:
+    """The place's posts (newworld/places/proving-ground/posts.json), each as the form's `at`: the one source of where a
+    station stands; empty before the place has marked them."""
+    try:
+        return json.loads((tl.REPO / "newworld/places" / PLACE / "posts.json").read_text())["posts"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+NEEDS: list[str] = []      # spots a station needs that posts.json lacks: `stations check` names them
+
+
+def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0, thing: bool = False, side: str | None = None) -> dict | None:
+    """A station's spot from the place's posts.json, never a computed placeholder: outside a keeper or person at the
+    post's `at`, a thing at its `things`; inside the hall a keeper at `at`, what stands beside them at `beside`. A
+    second thing of one post is (dx, dy) off that spot. A post posts.json lacks is a need the place agent seats by
+    hand (NEEDS, named by `stations check`)."""
+    row = _posts().get(str(post))
+    side = side or ("beside" if inside and (dx or dy) else "things" if thing and not inside else "at")
+    if not row or side not in row or bool(row[side].get("interior")) != inside:
+        NEEDS.append(f"post {post}{' (hall)' if inside else ''} has no `{side}` spot in posts.json")
+        return None
+    at = dict(row[side])
+    if side != "beside":
+        at["x"], at["y"] = at["x"] + dx, at["y"] + dy
+    at.pop("rz", None)
+    return at
+
+
+
+def _ground(name: str) -> dict | None:
+    """A spot named in posts.json, never arithmetic on another entry: a top-level entry's `at` (`trigger_ground`,
+    `brawl`), or a post's own entry (`post:24` its keeper's `at`, `post:24.things` its things' spot). A name
+    posts.json lacks is a need (NEEDS), named by `stations check`."""
+    try:
+        doc = json.loads((tl.REPO / "newworld/places" / PLACE / "posts.json").read_text())
+    except (OSError, ValueError):
+        doc = {}
+    if name.startswith("post:"):
+        n, _, side = name[5:].partition(".")
+        spot = (doc.get("posts", {}).get(n) or {}).get(side or "at")
+    else:
+        spot = (doc.get(name) or {}).get("at") if isinstance(doc.get(name), dict) else None
+    if not isinstance(spot, dict):
+        NEEDS.append(f"posts.json has no `{name}` ground")
+        return None
+    at = dict(spot)
+    at.pop("rz", None)
+    return at
+
+
+def _spot_of(qid: str, ref: str) -> dict | None:
+    """The spot the place studio holds for a station's thing (the place's quests.jsonl row), as a form's `at`."""
+    from tools.questform.compile import spot_at
+    return spot_at(qid, ref, PLACE)
+
+
+def _formid(key: str) -> str | None:
+    """A form of the drafted place by its formids.json key (`space:hall`, the hall's cell; `door:hall`, its outer
+    door; `door:hall-in`, its inner face), or None before the place is drafted."""
+    f = tl.REPO / "newworld/places" / PLACE / "formids.json"
+    try:
+        local = json.loads(f.read_text()).get(key)
+    except (OSError, ValueError):
+        return None
+    return None if local is None else f"{local:06X}:ArgoniaNWPlaces.esp"
+
+
+def place_ref(key: str) -> dict | None:
+    """The place's own row (spaces/<space>/refs.jsonl) of the thing its formids.json `key` names, with its space."""
+    d = tl.REPO / "newworld/places" / PLACE
+    try:
+        ids = json.loads((d / "formids.json").read_text())
+    except (OSError, ValueError):
+        return None
+    want = ids.get(key)
+    rid = next((k[4:] for k, v in ids.items() if v == want and k.startswith("ref:") and k != key), None)
+    for f in sorted((d / "spaces").glob("*/refs.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln.strip() and json.loads(ln).get("id") == rid:
+                return json.loads(ln) | {"space": f.parent.name}
+    return None
+
+
+def _row_at(row: dict) -> dict | None:
+    x, y, z = (float(v) for v in row["pos"])
+    if row["space"] == "exterior":
+        return {"cell": NW_WORLD, "interior": False, "x": x, "y": y, "z": z, "rz": float(row.get("rot", [0, 0, 0])[2])}
+    cell = _formid(f"space:{row['space']}")
+    return {"cell": cell, "interior": True, "x": x, "y": y, "z": z, "rz": float(row.get("rot", [0, 0, 0])[2])} if cell else None
+
+
+def existing_faults() -> list[str]:
+    """Every station form's use of a thing the place stands (an `existing` placement) against the place's own row:
+    the same spot (within 2 units) and the same lock. A form that guesses a door's place or gives it a lock of its
+    own would build a door that differs from the one the player meets, and a lock one station sets binds every
+    station that walks through it."""
+    d = tl.REPO / "newworld/places" / PLACE
+    try:
+        ids = json.loads((d / "formids.json").read_text())
+    except (OSError, ValueError):
+        return []
+    by_id = {f"{v:06X}:ArgoniaNWPlaces.esp": k for k, v in ids.items() if not k.startswith("ref:")}
+    out = []
+    import math
+    for f in sorted(FORMS.glob("*.json")):
+        form = json.loads(f.read_text())
+        for r in form["refs"]:
+            key = by_id.get((r["placement"] or {}).get("existing", ""))
+            if key is None:
+                continue
+            row = place_ref(key)
+            if row is None:
+                out.append(f"{f.name}: {r['id']} names {key}, which the place has no row for")
+                continue
+            at, want = r.get("at"), _row_at(row)
+            if not at or not want or math.dist((at["x"], at["y"], at["z"]), (want["x"], want["y"], want["z"])) > 2:
+                out.append(f"{f.name}: {r['id']} stands at {at and (at['x'], at['y'], at['z'])}, the place's {key} at "
+                           f"{want and (want['x'], want['y'], want['z'])}")
+            if (r.get("lock") or None) != (row.get("lock") or None):
+                out.append(f"{f.name}: {r['id']} has lock {r.get('lock')}, the place's {key} {row.get('lock')}")
+    return out
+
+
+def _room_cell() -> str | None:
+    return _formid("space:hall")
+
+
+UNDRAFTED = "000000:ArgoniaNWPlaces.esp"    # a form the place's draft has not made yet: the form check refuses it
+
+
+class Form:
+    def __init__(self, st: dict, part: str = ""):
+        self.sid = st["id"] + part
+        self.qid = f"quest.pg.{self.sid}"
+        self.edid = f"ARG_PG_{self.sid.upper()}"
+        self.form = {"version": 1, "names": {}, "quest": {"id": self.qid, "editor_id": self.edid,
+                     "name": f"Proving Ground {st['post']:02d}{part.upper()}: {st['title']}", "kind": "minor",
+                     "start": {"by": "game", "stage": 0}},
+                     "stages": [], "objectives": [], "refs": [], "lines": [], "triggers": [], "must_live": []}
+        self.st = st
+        self.inside: set[str] = set()
+        self.steps: list[tuple[str, list[str], list[str]]] = []
+        self.posts_spot: dict[str, dict | None] = {}     # each outside or hall ref's spot as posts.json now holds it
+        self.offset_spot: dict[str, bool] = {}
+
+    def ref(self, rid, kind, base_kind, base, inside=False, dx=0.0, dy=0.0, **extra):
+        r = {"id": rid, "kind": kind, "enabled": extra.pop("enabled", True),
+             "placement": {"base": {"kind": base_kind, "id": base}, "anchor": {"place": PLACE, "rule": extra.pop("rule", "navmesh" if kind == "person" else "surface")}}}
+        if "container" in extra:
+            r["placement"] = {"base": {"kind": base_kind, "id": base}, "container": extra.pop("container")}
+        elif "carried_by" in extra:
+            r["placement"] = {"base": {"kind": base_kind, "id": base}, "carried_by": extra.pop("carried_by")}
+        else:
+            post, side = extra.pop("post", self.st["post"]), extra.pop("side", None)
+            ground = extra.pop("ground", None)
+            row_at = _spot_of(self.qid, rid)
+            mark = len(NEEDS)
+            want = _ground(ground) if ground else _spot(post, inside, dx, dy, thing=kind != "person", side=side)
+            self.posts_spot[rid] = want
+            # a spot (dx, dy) off its post's entry keeps that entry's height, which is not the ground's where it stands
+            self.offset_spot[rid] = bool((dx or dy) and not ground and not inside)
+            if row_at is not None:
+                del NEEDS[mark:]       # the row stands for it; posts.json's own spot is only compared (spot_faults)
+            at = row_at or want
+            if at is not None:
+                r["at"] = at
+            if inside:
+                self.inside.add(rid)
+        if base == CHEST:
+            r["contents"] = []          # exactly what the station puts in it, nothing of the base's own
+        r.update(extra)
+        self.form["refs"].append(r)
+        return rid
+
+    def door(self, rid, key, inside, **extra):
+        return self.existing(rid, "door", key, inside, **extra)
+
+    def existing(self, rid, kind, key, inside, **extra):
+        """A thing the place's draft stands there (its formids.json `key`), used by the station as it is: its spot
+        and its lock are the place's own row's (place_ref), never a station's guess, so no station locks a door
+        another station walks through."""
+        r = {"id": rid, "kind": kind, "enabled": True, "placement": {"existing": _formid(key) or UNDRAFTED}, **extra}
+        row = place_ref(key)
+        at = _row_at(row) if row else None
+        if at is not None:
+            r["at"] = at
+        if row and row.get("lock"):
+            r["lock"] = row["lock"]
+        if inside:
+            self.inside.add(rid)
+        self.form["refs"].append(r)
+        return rid
+
+    def keeper(self, inside=False):
+        return self.ref(f"person.{self.sid}.keeper", "person", "template_person", PERSON, inside,
+                        name=f"Keeper {self.st['post']}")
+
+    def stage(self, n, journal, results=(), ending="none", shown=True):
+        self.form["stages"].append({"number": n, "shown": shown, "ending": ending, "results": list(results),
+                                    "journal": journal if shown else None})
+
+    def objective(self, n, text, shown, done, targets):
+        self.form["objectives"].append({"number": n, "text": text, "shown_at": shown, "completed_at": done,
+                                        "targets": targets})
+
+    def line(self, lid, speaker, prompt, text, first, last, results=(), conditions=(), kind="topic", answers=()):
+        self.form["lines"].append({"id": lid, "speaker": speaker, "kind": kind, "prompt": prompt, "text": text,
+                                   "written": True, "conditions": list(conditions), "results": list(results),
+                                   "first_stage": first, "last_stage": last, "answers": list(answers)})
+
+    def trigger(self, kind, ref, frm, to, **extra):
+        self.form["triggers"].append({"id": f"{kind}.{ref}.{frm}-{to}", "kind": kind, "ref": ref,
+                                      "prerequisite": frm, "sets": to, **extra})
+
+    def begin(self, keeper, to=10, results=(), last=0):
+        self.line(f"{self.sid}.begin", keeper, f"Begin station {self.st['post']}.",
+                  f"Station {self.st['post']}: {self.st['title']}.", 0, last, list(results) + [{"do": "set_stage", "stage": to}])
+
+    def step(self, does, when, expect):
+        self.steps.append((does, when, expect))
+
+    def a(self, ref):  # a ref as the recorder names it: its quest's alias
+        return f"alias:{self.edid}:{ref}"
+
+    def name_items(self) -> None:
+        """The form's `names`: each item a stage or line gives, takes or asks for that the game names, and that is
+        not one of the form's own refs (a thing's own name is the item's)."""
+        # as the reader writes them: `names` holds the items a stage or line gives, takes, asks for or cooks with that
+        # are not a ref's own item; a thing lying loose or carried by a person shows its item's name, a thing in a
+        # container or a book with its own text none
+        used = set()
+        for blk in [s["results"] for s in self.form["stages"]] + [ln["results"] + ln["conditions"]
+                                                                   for ln in self.form["lines"]]:
+            for x in blk:
+                used |= {x["item"]} if "item" in x else set()
+                used |= {n["item"] for n in x.get("needs") or []}
+        def item(r):
+            b = r["placement"].get("base") or {}
+            return b.get("id") if b.get("kind") == "item" else None
+        boxed = {item(r) for r in self.form["refs"] if "container" in r["placement"]}
+        shown = {item(r) for r in self.form["refs"] if "container" not in r["placement"] and "text" not in r}
+        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted((used | shown) - boxed - {None})
+                                   if k in ITEM_NAMES})
+        for r in self.form["refs"]:
+            b = (r["placement"].get("base") or {})
+            if (b.get("kind") == "item" and b["id"] in ITEM_NAMES and "text" not in r
+                    and "container" not in r["placement"]):
+                r["name"] = ITEM_NAMES[b["id"]]
+
+    def expect_text(self) -> str:
+        out = [f"station {self.sid} {self.edid} Station {self.st['post']}: {self.st['title']}"]
+        for i, (does, when, expect) in enumerate(self.steps, 1):
+            out.append(f"step {i} {does}")
+            out += [f"when {w}" for w in when] + [f"expect {e}" for e in expect]
+        return "\n".join(out) + "\n"
+
+
+def build(st: dict) -> list[Form]:
+    forms = globals()["_" + st["id"]](st)
+    for f in forms:
+        f.name_items()
+    return forms
+
+
+def _held(item, to):  # a take whose thing may already be held when its stage begins moves on at once
+    return {"do": "set_stage", "stage": to, "if_held": item}
+
+
+def _pg01(st):
+    f = Form(st); k = f.keeper(); m = f.ref(f"marker.{f.sid}.post", "marker", "existing_base", MARKER, dx=200)
+    fac = f"faction.{f.sid}.hands"
+    give = [{"do": "give_item", "item": ITEMS["token"], "count": 1}, {"do": "give_gold", "amount": 10},
+            {"do": "set_number", "number": f"{f.sid}.count", "value": 1},
+            {"do": "add_number", "number": f"{f.sid}.count", "value": 2},
+            {"do": "join_faction", "faction": fac}, {"do": "set_rank", "faction": fac, "rank": 1},
+            {"do": "raise_skill", "skill": "Speech", "by": 1}, {"do": "change_regard", "ref": k, "by": 1},
+            {"do": "mark_on_map", "ref": m}, {"do": "make_enemy", "faction": ENEMY_FACTION},
+            {"do": "set_bounty", "faction": BOUNTY_FACTION, "amount": 0},
+            {"do": "show_message", "text": "Station 1: the keeper's line ran its results."}]
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 1 gave me a token and ten gold and took me into the hands. He wants to test what I hold.", give)
+    f.stage(20, "Keeper 1 took the token and the gold back and let me go from the hands.",
+            [{"do": "take_item", "item": ITEMS["token"], "count": 1}, {"do": "take_gold", "amount": 10},
+             {"do": "leave_faction", "faction": fac}, {"do": "make_peace", "faction": ENEMY_FACTION}],
+            ending="completed")
+    f.objective(10, "Ask Keeper 1 to test what you hold.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.test", k, "Test what I hold. (Persuade) (10 gold)", "You hold it all. Station 1: every gate held.",
+           10, 10, [{"do": "set_stage", "stage": 20}],
+           [{"is": "number_compare", "number": f"{f.sid}.count", "op": ">=", "value": 3},
+            {"is": "item_count_at_least", "item": ITEMS["token"], "count": 1}, {"is": "gold_at_least", "gold": 10},
+            {"is": "skill_at_least", "skill": "Speech", "value": 1},
+            {"is": "stage_at_least", "quest": f.qid, "stage": 10}, {"is": "alive", "ref": k}])
+    f.line(f"{f.sid}.test-no", k, "Test what I hold. (Persuade) (10 gold)", "You do not hold it all yet.", 10, 10)
+    f.step("ask Keeper 1 to begin", [f"stage {f.edid} >= 10"],
+           [f"stage {f.edid} = 10", f"objective {f.edid} 10 shown", f"alias {f.edid} {k} filled",
+            f"items player {ITEMS['token']} >= 1", f"enabled {f.a(m)} yes"])
+    f.step("ask Keeper 1 to test what you hold", [f"stage {f.edid} >= 20"],
+           [f"done {f.edid} 20", f"objective {f.edid} 10 completed", f"items player {ITEMS['token']} = 0",
+            f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg02(st):
+    f = Form(st); k = f.keeper()
+    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, dx=-200, name="Hall Keeper 2")
+    f.stage(0, "", shown=False)
+    f.stage(5, "Hall Keeper 2 sent me out to Keeper 2, who will speak to me first.")
+    f.stage(10, "Keeper 2 spoke to me as I came up, and asked me a question.")
+    f.stage(20, "I answered Keeper 2's question. He wants a last word.")
+    f.stage(30, "Keeper 2 had his last word.", ending="completed")
+    f.objective(5, "Go out to Keeper 2.", [5], [10], [k])
+    f.objective(10, "Answer Keeper 2.", [10], [20], [k])
+    f.objective(20, "Have a last word with Keeper 2.", [20], [30], [k])
+    f.line(f"{f.sid}.send", h, "Begin station 2.", "Go out to Keeper 2. Station 2: he will speak first.", 0, 0,
+           [{"do": "set_stage", "stage": 5}])
+    words = "You. Station 2: I spoke first. Ask me about my question."
+    f.line(f"{f.sid}.first", k, None, words, 5, 5, [{"do": "set_stage", "stage": 10}], kind="speaks_first")
+    f.line(f"{f.sid}.first-topic", k, "You wanted me?", words, 5, 5, [{"do": "set_stage", "stage": 10}])
+    f.line(f"{f.sid}.ask", k, "About your question.", "Yes or no?", 10, 10, answers=[f"{f.sid}.yes", f"{f.sid}.no"])
+    for a in ("yes", "no"):
+        f.line(f"{f.sid}.{a}", k, a.capitalize() + ".", f"{a.capitalize()} it is. Station 2: an answer moved the stage.",
+               10, 10, [{"do": "set_stage", "stage": 20}], kind="answer")
+    f.line(f"{f.sid}.last", k, "A last word.", "That is all. Station 2 is done.", 20, 20, [{"do": "set_stage", "stage": 30}])
+    f.step("ask Hall Keeper 2 in the hall to begin", [f"stage {f.edid} >= 5"], [f"objective {f.edid} 5 shown"])
+    f.step("walk out to Keeper 2 (he speaks first)", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 5 completed", f"objective {f.edid} 10 shown"])
+    f.step("answer him yes or no", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
+    f.step("have the last word", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg03(st):
+    f = Form(st); k = f.keeper()
+    item, other = ITEMS["salt"], ITEMS["garlic"]
+    t = f.ref(f"thing.{f.sid}.bowl", "thing", "item", item, dx=300)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=500)
+    g = f.ref(f"thing.{f.sid}.garlic", "thing", "item", other, container=c)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 3 wants the salt pile by his post.", [_held(item, 20)])
+    f.stage(20, "I have the salt pile. There is garlic in the chest beyond it.", [_held(other, 30)])
+    f.stage(30, "I have the salt pile and the garlic. Keeper 3 will want them.")
+    f.stage(40, "I gave Keeper 3 the salt pile and the garlic.",
+            [{"do": "take_item", "item": item, "count": 1}, {"do": "take_item", "item": other, "count": 1}],
+            ending="completed")
+    f.objective(10, "Take the salt pile by Keeper 3's post.", [10], [20], [t])
+    f.objective(20, "Take the garlic from the chest beyond it.", [20], [30], [g])
+    f.objective(30, "Give Keeper 3 the salt pile and the garlic.", [30], [40], [k])
+    f.begin(k); f.trigger("take", t, 10, 20); f.trigger("take", g, 20, 30)
+    f.line(f"{f.sid}.hand", k, "Here they are.", "Good. Station 3 is done.", 30, 30,
+           [{"do": "set_stage", "stage": 40}], [{"is": "item_count_at_least", "item": item, "count": 1}])
+    f.step("ask Keeper 3 to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {t} filled"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed", f"items player {item} >= 1"])
+    f.step("take the garlic from the chest", [f"stage {f.edid} >= 30"], [f"items player {other} >= 1"])
+    f.step("give Keeper 3 both", [f"stage {f.edid} >= 40"], [f"items player {item} = 0", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg04(st):
+    f = Form(st); k = f.keeper()
+    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 4")
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=300)
+    item = ITEMS["note"]
+    n = f.ref(f"thing.{f.sid}.letter", "thing", "item", item, container=c)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 4 says a letter is in the chest by his post.")
+    f.stage(20, "I opened the chest by Keeper 4's post.", [_held(item, 30)])
+    f.stage(30, "I have the letter. The hall keeper should hear of it.")
+    f.stage(40, "I told the hall keeper about the letter.", ending="completed")
+    f.objective(10, "Open the chest by Keeper 4's post.", [10], [20], [c])
+    f.objective(20, "Take the letter from the chest.", [20], [30], [n])
+    f.objective(30, "Tell Hall Keeper 4 in the hall.", [30], [40], [h])
+    f.begin(k); f.trigger("use", c, 10, 20); f.trigger("take", n, 20, 30)
+    f.line(f"{f.sid}.tell", h, "I have the letter.", "So I see. Station 4 is done.", 30, 30, [{"do": "set_stage", "stage": 40}])
+    f.step("ask Keeper 4 to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {c} filled"])
+    f.step("open the chest", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("take the letter", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"objective {f.edid} 30 shown"])
+    f.step("tell Hall Keeper 4 in the hall", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg05(st):
+    f = Form(st); k = f.keeper(inside=True)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=120, owner=k)
+    item = ITEMS["garlic"]
+    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
+    b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120,
+              text="Station 5: you read the notes.")
+    f.stage(0, "", shown=False)
+    f.stage(10, "The keeper in the hall gave me her chest; the garlic in it is mine.", [{"do": "give_ownership", "ref": c}])
+    f.stage(20, "I opened the hall keeper's chest.", [_held(item, 30)])
+    f.stage(30, "I have the garlic. The keeper left notes on the table.")
+    f.stage(40, "I read the notes. The hall is mine to sleep in, and I can cook proving stew.",
+            [{"do": "own_room", "cell": _room_cell() or UNDRAFTED},
+             {"do": "open_recipe", "item": ITEMS["stew"], "at": "cookpot",
+              "needs": [{"item": item, "count": 1}, {"item": ITEMS["salt"], "count": 1}]}], ending="completed")
+    f.objective(10, "Open the hall keeper's chest.", [10], [20], [c])
+    f.objective(20, "Take the garlic.", [20], [30], [t])
+    f.objective(30, "Read the notes on the table.", [30], [40], [b])
+    f.begin(k); f.trigger("use", c, 10, 20); f.trigger("take", t, 20, 30); f.trigger("use", b, 30, 40)
+    f.step("ask the hall keeper (post 11) to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {c} filled"])
+    f.step("open her chest", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("take the garlic", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"objective {f.edid} 30 shown"])
+    f.step("read the notes", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg06(st):
+    f = Form(st); k = f.keeper()
+    lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, dx=-150)
+    h = f.ref(f"door.{f.sid}.trapdoor", "door", "existing_base", TRAPDOOR, dx=150, lock={"level": "key"})
+    d = f.door(f"door.{f.sid}.hall-door", "door:hall", False)
+    d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
+    item = ITEMS["salt"]
+    t = f.ref(f"thing.{f.sid}.salt", "thing", "item", item, True, dx=60)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 5 says the lever by his post unlocks the trapdoor beside it.")
+    f.stage(20, "I pulled the lever, and the trapdoor is unlocked.", [{"do": "unlock_door", "ref": h}])
+    f.stage(30, "I opened the trapdoor. Keeper 5 left a salt pile in the hall.")
+    f.stage(40, "I went into the hall.", [_held(item, 50)])
+    f.stage(50, "I took the salt pile in the hall. I should go back out.")
+    f.stage(60, "I came back out of the hall.", ending="completed")
+    f.objective(10, "Pull the lever by Keeper 5's post.", [10], [20], [lv])
+    f.objective(20, "Open the trapdoor.", [20], [30], [h])
+    f.objective(30, "Go into the hall.", [30], [40], [d])
+    f.objective(40, "Take the salt pile by the door.", [40], [50], [t])
+    f.objective(50, "Leave the hall by its door.", [50], [60], [d2])
+    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("use", h, 20, 30); f.trigger("use", d, 30, 40)
+    f.trigger("take", t, 40, 50); f.trigger("use", d2, 50, 60)
+    f.step("ask Keeper 5 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("pull the lever", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("open the trapdoor", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 30 shown"])
+    f.step("go in by the hall door", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 50"], [f"items player {item} >= 1"])
+    f.step("leave by the door", [f"stage {f.edid} >= 60"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg07(st):
+    f = Form(st); k = f.keeper()
+    d = f.door(f"door.{f.sid}.hall-door", "door:hall", False)
+    c = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, True, dx=200, enabled=False, hostile=True)
+    item = ITEMS["lockpick"]
+    t = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=c)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 12 let a mudcrab loose in the hall.", [{"do": "switch_on", "ref": c}])
+    f.stage(20, "I went into the hall after the mudcrab.")
+    f.stage(30, "I killed the mudcrab.", [_held(item, 40)])
+    f.stage(40, "I took the lockpick the mudcrab had swallowed.", ending="completed")
+    f.objective(10, "Go into the hall.", [10], [20], [d])
+    f.objective(20, "Kill the mudcrab in the hall.", [20], [30], [c])
+    f.objective(30, "Take the lockpick from its body.", [30], [40], [t])
+    f.begin(k); f.trigger("use", d, 10, 20); f.trigger("death", c, 20, 30); f.trigger("take", t, 30, 40)
+    f.step("ask Keeper 12 by the hall door to begin", [f"stage {f.edid} >= 10"],
+           [f"enabled {f.a(c)} yes", f"objective {f.edid} 10 shown"])
+    f.step("go in by the hall door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill the mudcrab", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
+    f.step("take the lockpick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg08(st):
+    # switched on outside by a line inside the hall: across the line between inside and outside (the ceiling's away)
+    f = Form(st); k = f.keeper(inside=True)
+    b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
+    cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dx=300, dy=1800, enabled=False, hostile=True)
+    item = ITEMS["lockpick"]
+    key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
+    f.form["names"][SPELL] = SPELL_NAME
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 6 taught me a frost spell and sent me to the bandit up the path outside.",
+            [{"do": "teach_spell", "spell": SPELL}, {"do": "switch_on", "ref": b}, {"do": "switch_on", "ref": cr}])
+    f.stage(20, "The bandit spoke to me first.")
+    f.stage(30, "I killed the bandit.", [_held(item, 40)])
+    f.stage(40, "I took the bandit's pick.")
+    f.stage(50, "I killed the mudcrab by the bandit's spot.", ending="completed")
+    f.objective(10, "Meet the bandit up the path.", [10], [20], [b])
+    f.objective(20, "Kill the bandit.", [20], [30], [b])
+    f.objective(30, "Take the pick from the bandit's body.", [30], [40], [key])
+    f.objective(40, "Kill the mudcrab.", [40], [50], [cr])
+    f.begin(k)
+    words = "Station 6: I spoke first. Your purse or your life?"
+    f.line(f"{f.sid}.first", b, None, words, 10, 10, [{"do": "set_stage", "stage": 20}], kind="speaks_first")
+    f.line(f"{f.sid}.first-topic", b, "What do you want?", words, 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.line(f"{f.sid}.ask", b, "About my purse.", "Well?", 20, 20, answers=[f"{f.sid}.never"])
+    f.line(f"{f.sid}.never", b, "Never.", "Then die. Station 6: the speaker turned hostile.", 20, 20,
+           [{"do": "speaker_hostile"}], kind="answer")
+    f.trigger("death", b, 20, 30, choice=True); f.trigger("take", key, 30, 40); f.trigger("death", cr, 40, 50)
+    f.step("ask Hall Keeper 6 in the hall to begin", [f"stage {f.edid} >= 10"],
+           [f"spell {SPELL} known", f"enabled {f.a(b)} yes", f"objective {f.edid} 10 shown"])
+    f.step("walk out and up the path to the bandit (he speaks first)", [f"stage {f.edid} >= 20"],
+           [f"objective {f.edid} 20 shown"])
+    f.step("answer him Never, and kill him", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
+    f.step("take his pick", [f"stage {f.edid} >= 40"], [f"items player {item} >= 1"])
+    f.step("kill the mudcrab", [f"stage {f.edid} >= 50"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg09(st):
+    f = Form(st); k = f.keeper()
+    lv = f.ref(f"thing.{f.sid}.lever", "thing", "existing_base", LEVER, True, dx=-150)
+    p = f.ref(f"person.{f.sid}.thief", "person", "template_person", PERSON, True, dx=250, enabled=False, hostile=True,
+              name="Proving Thief")
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 13 let a thief into the hall and wants the lever in there pulled.", [{"do": "switch_on", "ref": p}])
+    f.stage(20, "I pulled the lever. The thief came for me.")
+    f.stage(30, "I killed the thief in the hall. Keeper 13 wants to hear it.")
+    f.stage(40, "I told Keeper 13. He took the lever away.", [{"do": "switch_off", "ref": lv}], ending="completed")
+    f.objective(10, "Pull the lever in the hall.", [10], [20], [lv])
+    f.objective(20, "Kill the thief.", [20], [30], [p])
+    f.objective(30, "Tell Keeper 13 outside.", [30], [40], [k])
+    f.begin(k); f.trigger("use", lv, 10, 20); f.trigger("death", p, 20, 30)
+    f.line(f"{f.sid}.tell", k, "The thief is dead.", "Then the lever goes. Station 13 is done.", 30, 30,
+           [{"do": "set_stage", "stage": 40}])
+    f.step("ask Keeper 13 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"], [f"enabled {f.a(p)} yes"])
+    f.step("pull the lever", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill the thief", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 20 completed"])
+    f.step("tell Keeper 13 outside", [f"stage {f.edid} >= 40"], [f"enabled {f.a(lv)} no", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg10(st):
+    f = Form(st); k = f.keeper(inside=True)
+    look = f.ref(f"person.{f.sid}.lookout", "person", "template_person", PERSON, dx=-200, name="Proving Lookout")
+    n = f.ref(f"thing.{f.sid}.note", "thing", "item", ITEMS["note"], dx=250, enabled=False,
+              text="Station 7: the note you were sent out to read.")
+    c = f.ref(f"thing.{f.sid}.box", "thing", "existing_base", CHEST, dx=400, enabled=False)
+    item = ITEMS["garlic"]
+    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
+    sh = f.ref(f"thing.{f.sid}.shrine", "thing", "existing_base", LEVER, dx=550)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 7 had a note laid out by post 7.", [{"do": "switch_on", "ref": n}, {"do": "switch_on", "ref": c}])
+    f.stage(20, "I read the note. Garlic is in the box beside it.", [_held(item, 30)])
+    f.stage(30, "I took the garlic. It goes on the shrine.")
+    f.stage(40, "I laid the garlic on the shrine. Hall Keeper 7 will want to know.")
+    f.stage(50, "I told Hall Keeper 7. Her lookout outside has gone home.", [{"do": "switch_off", "ref": look}],
+            ending="completed")
+    f.objective(10, "Read the note by post 7.", [10], [20], [n])
+    f.objective(20, "Take the garlic from the box.", [20], [30], [t])
+    f.objective(30, "Use the shrine.", [30], [40], [sh])
+    f.objective(40, "Tell Hall Keeper 7 in the hall.", [40], [50], [k])
+    f.begin(k); f.trigger("use", n, 10, 20); f.trigger("take", t, 20, 30); f.trigger("use", sh, 30, 40)
+    f.line(f"{f.sid}.tell", k, "The garlic is on the shrine.", "Then my lookout can go home. Station 7 is done.", 40, 40,
+           [{"do": "set_stage", "stage": 50}])
+    f.step("ask Hall Keeper 7 in the hall to begin", [f"stage {f.edid} >= 10"], [f"enabled {f.a(n)} yes", f"enabled {f.a(c)} yes"])
+    f.step("go out and read the note by post 7", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("take the garlic from the box", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
+    f.step("use the shrine", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 30 completed"])
+    f.step("tell Hall Keeper 7", [f"stage {f.edid} >= 50"], [f"enabled {f.a(look)} no", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg11(st):
+    a, b, c = Form(st, "a"), Form(st, "b"), Form(st, "c")
+    k = a.keeper()
+    b.form["quest"]["start"] = {"by": "start_quest", "stage": 10}
+    c.form["quest"]["start"] = {"by": "quest_stage", "quest": a.qid, "quest_stage": 30, "stage": 10}
+    a.stage(0, "", shown=False)
+    a.stage(10, "Keeper 8 started a second quest for me.", [{"do": "start_quest", "quest": b.qid, "stage": 10}])
+    a.stage(20, "", [{"do": "set_stage", "stage": 30}], shown=False)
+    a.stage(30, "The first quest is finished; a third began from it.", ending="completed")
+    a.objective(10, "Ask Keeper 8 to move the second quest on.", [10], [20, 30], [k])
+    a.begin(k)
+    a.line(f"{a.sid}.on", k, "Move the second quest on.", "Done. Station 8: one quest moved another.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    bk = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, dx=200, name="Keeper 8B")
+    b.stage(10, "A second quest began from Keeper 8's first.")
+    b.stage(20, "The first quest's stage moved the second.")
+    b.stage(30, "The first quest's end moved the second again. Keeper 8B will close it.")
+    b.stage(40, "Keeper 8B closed the second quest.", ending="completed")
+    b.objective(10, "Ask Keeper 8 to move this quest on.", [10, 20], [30], [bk])
+    b.objective(30, "Ask Keeper 8B to close this quest.", [30], [40], [bk])
+    b.form["triggers"].append({"id": "quest_stage.pg11a.20", "kind": "quest_stage", "quest": a.qid, "quest_stage": 20,
+                               "prerequisite": 10, "sets": 20})
+    b.form["triggers"].append({"id": "quest_stage.pg11a.30", "kind": "quest_stage", "quest": a.qid, "quest_stage": 30,
+                               "prerequisite": 20, "sets": 30})
+    b.line(f"{b.sid}.close", bk, "Close the second quest.", "Closed. Station 8 is done.", 30, 30,
+           [{"do": "set_stage", "stage": 40}])
+    c.stage(10, "A third quest began when the first ended.", ending="completed")
+    a.step("ask Keeper 8 to begin", [f"stage {a.edid} >= 10"], [f"quest {b.edid} running", f"stage {b.edid} = 10"])
+    a.step("ask him to move the second quest on", [f"stage {a.edid} >= 30"],
+           [f"quest {a.edid} completed", f"stage {b.edid} = 30", f"done {c.edid} 10"])
+    a.step("ask Keeper 8B to close the second quest", [f"stage {b.edid} >= 40"], [f"quest {b.edid} completed"])
+    return [a, b, c]
+
+
+def _pg14(st):
+    f = Form(st); k = f.keeper(inside=True)
+    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=-80)
+    d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
+    f.stage(0, "", shown=False)
+    f.stage(10, "The keeper at post 14 wants her chest by the door opened.")
+    f.stage(20, "I opened the chest. Now out by the door.")
+    f.stage(30, "I left the hall by its door.", ending="completed")
+    f.objective(10, "Open the chest by the hall door.", [10], [20], [c])
+    f.objective(20, "Leave the hall by its door.", [20], [30], [d2])
+    f.begin(k); f.trigger("use", c, 10, 20); f.trigger("use", d2, 20, 30)
+    f.step("ask the keeper at post 14 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("open the chest by the door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("leave by the door", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg12(st):
+    f = Form(st); k = f.keeper(inside=True)
+    parent = f.existing(f"marker.{f.sid}.hist-parent", "marker", "ref:hist-parent", False)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 9 says the young tree by post 9 dies when she gives the word.")
+    f.stage(20, "The young tree by post 9 is dead.", [{"do": "switch_off", "ref": parent}], ending="completed")
+    f.objective(10, "Ask Hall Keeper 9 to give the word.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.word", k, "Give the word.", "So be it. Station 9: go out and look at the tree.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.step("ask Hall Keeper 9 to begin", [f"stage {f.edid} >= 10"], [f"enabled {f.a(parent)} yes"])
+    f.step("ask her to give the word, then go out to post 9", [f"stage {f.edid} >= 20"], [f"enabled {f.a(parent)} no"])
+    return [f]
+
+
+def _pg13(st):
+    f = Form(st); k = f.keeper()
+    f.form["quest"]["kind"] = "faction"     # a faction or main quest's must-live person shows the message once
+    w = f.ref(f"person.{f.sid}.witness", "person", "template_person", PERSON, dx=200, name="Proving Witness")
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 10 needs his witness until I have spoken with her.")
+    f.stage(20, "I spoke with the witness. Keeper 10 is the one the station cannot do without.")
+    f.stage(30, "Keeper 10 let me go.", ending="completed")
+    f.stage(90, "Keeper 10 is dead. Nobody else can finish station 10.", ending="failed")
+    f.stage(91, "The witness is dead before I spoke with her. Nobody else can vouch.", ending="failed")
+    f.objective(10, "Speak with the witness.", [10], [20], [w])
+    f.objective(20, "Kill Keeper 10 (the station fails, as it should), or ask him to let you go.", [20], [30, 90], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.vouch", w, "Vouch for me.", "I vouch. Station 10: from now on I may die.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], [{"is": "alive", "ref": k}])
+    f.line(f"{f.sid}.go", k, "Let me go.", "Go, then.", 20, 20, [{"do": "set_stage", "stage": 30}])
+    f.line(f"{f.sid}.dead", w, "Is the keeper dead?", "He is. Station 10: dead holds.", 20, 20,
+           conditions=[{"is": "dead", "ref": k}])
+    f.form["must_live"] = [{"ref": k, "fail_stage": 90, "main_message": True, "from": 10},
+                           {"ref": w, "fail_stage": 91, "main_message": False, "from": 10, "to": 20}]
+    f.step("ask Keeper 10 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("speak with the witness", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("kill Keeper 10", [f"stage {f.edid} >= 90"], [f"quest {f.edid} failed", f"done {f.edid} 90"])
+    return [f]
+
+
+ZONE_BASE = "033F50:Skyrim.esm"                # defaultSetStageTRIG: an arrival's trigger box
+
+
+def _pg15(st):
+    f = Form(st); k = f.keeper(inside=True)
+    t = f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], True, dx=160)
+    n = f"{f.sid}.heard"
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 15 says the salt by her decides my case.", [_held(ITEMS["salt"], 20)])
+    f.stage(20, "", [
+        {"do": "choice", "text": "Station 15: how do you plead?", "buttons": [
+            {"label": "Ask for a hearing", "stage": 30, "conditions": []},
+            {"label": "Never shown", "stage": 31, "conditions": [{"is": "number_compare", "number": n, "op": "=", "value": 5}]},
+            {"label": "Walk away", "stage": 31, "conditions": []}]}], shown=False)
+    f.stage(30, "I asked for a hearing and was heard.", [
+        {"do": "fade", "to": "black"}, {"do": "set_number", "number": n, "value": 1},
+        {"do": "show_message", "text": "Station 15: the hearing, behind the black."}, {"do": "fade", "to": "clear"}],
+        ending="completed")
+    f.stage(31, "I walked away.", ending="completed")
+    f.objective(10, "Take the salt by Hall Keeper 15.", [10], [20], [t])
+    f.begin(k); f.trigger("take", t, 10, 20)
+    f.step("ask Hall Keeper 15 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("take the salt: a box with two buttons opens (Ask for a hearing, Walk away)", [f"stage {f.edid} >= 20"],
+           [f"done {f.edid} 20"])
+    f.step("press Ask for a hearing: the screen goes black, the hearing's message shows, the screen comes back",
+           [f"stage {f.edid} >= 30"], [f"done {f.edid} 30", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg16(st):
+    f = Form(st); k = f.keeper(inside=True)
+    w = f.ref(f"person.{f.sid}.guest", "person", "template_person", PERSON, True, dx=-160, name="Hall Guest 16")
+    d = f.door(f"door.{f.sid}.hall-in", "door:hall-in", True)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 16 says her guest will be gone once I leave the hall.")
+    f.stage(20, "I left the hall. When the dark lifted, the guest was gone.", [
+        {"do": "fade", "to": "black"}, {"do": "switch_off", "ref": w}, {"do": "fade", "to": "clear"}], ending="completed")
+    f.objective(10, "Leave the hall by its door.", [10], [20], [d])
+    f.begin(k); f.trigger("use", d, 10, 20)
+    f.step("ask Hall Keeper 16 to begin", [f"stage {f.edid} >= 10"], [f"enabled {f.a(w)} yes"])
+    f.step("leave the hall by its door: the screen goes black and comes back", [f"stage {f.edid} >= 20"],
+           [f"enabled {f.a(w)} no", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg17(st):
+    f = Form(st); k = f.keeper(inside=True)
+    v = f.ref(f"person.{f.sid}.doomed", "person", "template_person", PERSON, True, dx=160, name="Hall Doomed 17")
+    f.stage(0, "", shown=False)
+    f.stage(10, "Hall Keeper 17 says one word from her ends the man beside her.")
+    f.stage(20, "", [{"do": "kill", "ref": v}], shown=False)
+    f.stage(30, "The man beside her is dead.", ending="completed")
+    f.objective(10, "Ask Hall Keeper 17 for the word.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.word", k, "Say the word.", "So be it. Station 17.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.trigger("death", v, 20, 30)
+    f.step("ask Hall Keeper 17 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask her to say the word: the man beside her falls dead", [f"stage {f.edid} >= 30"],
+           [f"done {f.edid} 20", f"done {f.edid} 30", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg18(st):
+    f = Form(st); k = f.keeper()
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 21 wants my name for his roll.")
+    f.stage(20, "I gave Keeper 21 my name.", [{"do": "character_menu"}], ending="completed")
+    f.objective(10, "Give Keeper 21 your name.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.name", k, "I will give my name.", "Say it, then. Station 21.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.step("ask Keeper 21 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("say you will give your name: the character menu opens; change the name and close it",
+           [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg19(st):
+    f = Form(st); k = f.keeper()
+    m = f.ref(f"marker.{f.sid}.stone", "thing", "item", ITEMS["salt"], dx=160)
+    g = f.ref(f"person.{f.sid}.risen", "person", "template_person", PERSON, dx=-160, name="Risen 22", enabled=False)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 22 will show me how the story ends.")
+    f.stage(20, "I saw the ending vision.", [
+        {"do": "fade", "to": "black"}, {"do": "switch_off", "ref": m}, {"do": "switch_on", "ref": g},
+        {"do": "show_message", "text": "Station 22: the roots warm under your hand."},
+        {"do": "show_message", "text": "Station 22: far off, the dreamers stir."},
+        {"do": "fade", "to": "clear"}], ending="completed")
+    f.objective(10, "Ask Keeper 22 for the vision.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.vision", k, "Show me the ending.", "Look, then. Station 22.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.step("ask Keeper 22 to begin", [f"stage {f.edid} >= 10"], [f"enabled {f.a(m)} yes", f"enabled {f.a(g)} no"])
+    f.step("ask him for the ending: black, two messages in turn, then the screen comes back", [f"stage {f.edid} >= 20"],
+           [f"enabled {f.a(m)} no", f"enabled {f.a(g)} yes", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg20(st):
+    f = Form(st); k = f.keeper()
+    z = f.ref(f"zone.{f.sid}.post24", "marker", "existing_base", ZONE_BASE, ground="trigger_ground")
+    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 23", post=18)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 23 sent me east along the second row of posts.")
+    f.stage(20, "I reached the post east of Keeper 23. Now the hall.")
+    f.stage(30, "I told Hall Keeper 23 I had been out east.", ending="completed")
+    f.objective(10, "Walk east to the next post.", [10], [20], [k])
+    f.objective(20, "Tell Hall Keeper 23 you went.", [20], [30], [h])
+    f.begin(k); f.trigger("arrive", z, 10, 20)
+    f.line(f"{f.sid}.went", h, "I went east.", "Good. Station 23.", 20, 20, [{"do": "set_stage", "stage": 30}])
+    f.step("ask Keeper 23 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("walk east to the next post", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
+    f.step("tell Hall Keeper 23", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+
+def _pg21(st):
+    f = Form(st); k = f.keeper()
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 24 will fight me until one of us yields.")
+    f.stage(20, "Keeper 24 is fighting me.", [{"do": "fight_to_yield", "ref": k}])
+    f.stage(30, "Keeper 24 yielded. He wants a word.")
+    f.stage(40, "Keeper 24 owned that I beat him.", ending="completed")
+    f.objective(10, "Challenge Keeper 24.", [10], [20], [k])
+    f.objective(20, "Beat Keeper 24 until he yields.", [20], [30], [k])
+    f.objective(30, "Speak with Keeper 24.", [30], [40], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.fight", k, "Fight me, then.", "To a yield. Station 24.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.line(f"{f.sid}.again", k, "Again.", "Again, then. Station 24.", 20, 20, [{"do": "fight_to_yield", "ref": k}])
+    f.trigger("yield", k, 20, 30)
+    f.line(f"{f.sid}.beaten", k, "You yielded.", "I did. Station 24: the yield held.", 30, 30,
+           [{"do": "set_stage", "stage": 40}])
+    f.step("ask Keeper 24 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("say Fight me, then: he fights you", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown",
+           f"quest {f.edid}_Fight_person_pg21_keeper running"])
+    f.step("walk well away until he stops fighting: the fight is off and he is mortal again",
+           [f"quest {f.edid}_Fight_person_pg21_keeper stopped"], [f"alias {f.edid}_Fight_person_pg21_keeper opponent empty", f"stage {f.edid} = 20"])
+    f.step("come back and say Again.: he fights you once more", [f"quest {f.edid}_Fight_person_pg21_keeper running"],
+           [f"alias {f.edid}_Fight_person_pg21_keeper opponent filled"])
+    f.step("beat him: he drops to a knee and yields, alive, and stops fighting", [f"stage {f.edid} >= 30"],
+           [f"objective {f.edid} 30 shown", f"quest {f.edid}_Fight_person_pg21_keeper stopped", f"alias {f.edid}_Fight_person_pg21_keeper opponent empty"])
+    f.step("speak with him", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+FROSTBITE_EFFECT = "02B96C:Skyrim.esm"          # Frostbite's effect: the one spell the second test asks for
+
+
+def _pg22(st):
+    f = Form(st); k = f.keeper()
+    o = f.ref(f"person.{f.sid}.target", "person", "template_person", PERSON, dx=200, name="Target 25")
+    t = f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], dx=-200)
+    n = f"{f.sid}.calmed"
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 25 wants to see an Illusion spell cast at him.")
+    f.stage(20, "Keeper 25 saw my Illusion. Now he wants Frostbite cast at his target.")
+    f.stage(30, "I cast Frostbite at the target. The salt by Keeper 25 is mine to take.")
+    f.stage(40, "I took the salt.", ending="completed")
+    f.objective(10, "Cast an Illusion spell at Keeper 25, then speak with him.", [10], [20], [k])
+    f.objective(20, "Cast Frostbite at the target beside Keeper 25.", [20], [30], [o])
+    f.objective(30, "Take the salt.", [30], [40], [t])
+    f.begin(k)
+    f.form["triggers"].append({"id": f"cast.{k}.illusion", "kind": "cast", "ref": k, "school": "Illusion", "number": n})
+    f.form["triggers"].append({"id": f"cast.{o}.20-30", "kind": "cast", "ref": o, "school": "Destruction",
+                               "effect": FROSTBITE_EFFECT, "prerequisite": 20, "sets": 30})
+    f.line(f"{f.sid}.seen", k, "Did you see it?", "I saw. Station 25: the cast was seen.", 10, 10,
+           [{"do": "set_stage", "stage": 20}], [{"is": "number_compare", "number": n, "op": "=", "value": 1}])
+    f.line(f"{f.sid}.seen-no", k, "Did you see it?", "I saw nothing yet.", 10, 10)
+    f.trigger("take", t, 30, 40)
+    f.form["stages"][3]["results"].append(_held(ITEMS["salt"], 40))
+    f.step("ask Keeper 25 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("cast an Illusion spell at him (Calm, Fear or Courage), then ask Did you see it?", [f"stage {f.edid} >= 20"],
+           [f"objective {f.edid} 20 shown"])
+    f.step("cast Frostbite at the target", [f"stage {f.edid} >= 30"], [f"objective {f.edid} 30 shown"])
+    f.step("take the salt", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg23(st):
+    f = Form(st); k = f.keeper()
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 26 will give me a power at the scar of the tree beside him.")
+    f.stage(20, "Keeper 26 gave me a power.", [{"do": "learn_power", "spell": SPELL}], ending="completed")
+    f.objective(10, "Ask Keeper 26 for the power.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.give", k, "Give me the power.", "Take it. Station 26.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.form["names"][SPELL] = SPELL_NAME
+    f.step("ask Keeper 26 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("ask him for the power: the word wall's light and sound, then the power is yours", [f"stage {f.edid} >= 20"],
+           [f"spell {SPELL} known", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg24(st):
+    a, b = Form(st, "a"), Form(st, "b")
+    k = a.keeper()
+    kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
+    t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
+              text="Station 27: whoever finds this, tell the keeper by the post.")
+    crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dx=-300, hostile=True)
+    for f, how, who in ((a, "took the book by post 27", k), (b, "killed the mudcrab by post 27", kb)):
+        f.stage(0, "", shown=False)
+        f.stage(10, f"I {how}. Keeper 27 should hear of it.")
+        f.stage(20, "Keeper 27 heard of it.", ending="completed")
+        f.objective(10, "Tell Keeper 27.", [10], [20], [who])
+        f.line(f"{f.sid}.tell", who, "About what I found.", "So you found it. Station 27.", 10, 10,
+               [{"do": "set_stage", "stage": 20}])
+    a.trigger("take", t, 0, 10); b.trigger("death", crab, 0, 10)
+    a.form["stages"][0]["results"].append(_held(ITEMS["note"], 10))
+    a.step("take the book by post 27: a quest starts with no giver", [f"stage {a.edid} >= 10"],
+           [f"objective {a.edid} 10 shown"])
+    a.step("tell Keeper 27", [f"stage {a.edid} >= 20"], [f"quest {a.edid} completed"])
+    b.step("kill the mudcrab by post 27: a second quest starts", [f"stage {b.edid} >= 10"],
+           [f"objective {b.edid} 10 shown"])
+    b.step("tell Keeper 27 (the second one, just east)", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
+    return [a, b]
+
+
+# --- the stations as the place tools see a quest's placements -----------------------------------------------------
+def records() -> list[dict]:
+    """Each station's placements in a quest record's shape (`placements` anchored at the proving ground, its
+    switches as `enableRef`/`disableRef`), so the place studio's Quests layer shows and moves its spots like any
+    quest's and `quest_spots` keeps their rows."""
+    out = []
+    for st in STATIONS:
+        for f in build(st):
+            out.append({
+                "id": f.qid, "code": f.sid.upper(), "title": f.form["quest"]["name"], "start": 0,
+                "stages": [{"id": s["number"], "journalText": s["journal"],
+                            "onEnter": [{("enableRef" if x["do"] == "switch_on" else "disableRef"): x["ref"]}
+                                        for x in s["results"] if x["do"] in ("switch_on", "switch_off")]}
+                           for s in f.form["stages"]],
+                "placements": [{"ref": r["id"], "kind": r["kind"], "name": r.get("name"),
+                                "enabled": r.get("enabled", True),
+                                "anchor": {"place": PLACE, "rule": "surface", "need": f"station {st['post']}: {st['title']}"}
+                                | ({"room": "Hall"} if (r.get("at") or {}).get("interior") or r["id"] in f.inside else {})}
+                               for r in f.form["refs"] if "container" not in r["placement"] and "carried_by" not in r["placement"]],
+            })
+    return out
+
+
+# --- the table against the tally ---------------------------------------------------------------------------------
+def coverage() -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for st in STATIONS + OWED:
+        for s in st["covers"]:
+            out.setdefault(s, []).append(st["id"])
+    return out
+
+
+SITE_CLEAR_UNITS = 21000.0   # 300 m (70 units a metre): the ground keeps clear of every other place by this
+
+
+def site_faults(db: Path = tl.REPO / "newworld/story/data/db") -> list[str]:
+    """The ground's site, in game units: its centre is where its place record says, in a map cell outside the
+    province's margin band (where the world builds no navmesh), and SITE_CLEAR_UNITS from every other place."""
+    import math
+    rows = [json.loads(ln) for ln in (db / "place.jsonl").read_text().splitlines() if ln.strip()]
+    me = next((r for r in rows if r["id"] == PLACE), None)
+    if me is None:
+        return [f"no place record {PLACE}"]
+    out = []
+    if (me["world_x"], me["world_y"]) != (CX, CY):
+        out.append(f"the ground's centre {CX:.0f},{CY:.0f} is not its place record's "
+                   f"{me['world_x']:.0f},{me['world_y']:.0f}")
+    key = f'"x":{me["cell_x"]},"y":{me["cell_y"]},'
+    cell = next((json.loads(ln) for ln in (db / "cell.jsonl").read_text().splitlines() if key in ln), None)
+    if cell is None or cell.get("margin"):
+        out.append(f"the ground's map cell {me['cell_x']},{me['cell_y']} is in the margin band or off the map: "
+                   "the world builds no navmesh there")
+    for r in rows:
+        d = math.hypot(r["world_x"] - CX, r["world_y"] - CY)
+        if r["id"] != PLACE and d < SITE_CLEAR_UNITS:
+            out.append(f"the ground is {d:.0f} units from {r['id']} (keep {SITE_CLEAR_UNITS:.0f} clear)")
+    return out
+
+
+def _index() -> dict | None:
+    """The load order's bases (tools/questform/baseindex.py), or None on a machine without the game's plugins."""
+    from tools.questform import baseindex
+    try:
+        return baseindex.new_world()
+    except (OSError, SystemExit, ImportError):
+        return None
+
+
+def base_faults() -> list[str]:
+    """Every station form's load-order keys and item names against the load order itself: a key in no plugin or of
+    the wrong kind, or a name the game does not show, found in seconds instead of by the seed."""
+    from tools.questform import baseindex
+    idx = _index()
+    if idx is None:
+        return []
+    return [f"{f.name}: {e}" for f in sorted(FORMS.glob("*.json"))
+            for e in baseindex.form_faults(json.loads(f.read_text()), idx)]
+
+
+def id_faults() -> list[str]:
+    """The proving ground's form ids (formids.json, written by the seed): no two keys share an id, and every station
+    form has its quest's id (a seed of every station assigns the missing ones and keeps every id already there)."""
+    try:
+        ids = json.loads((HERE / "formids.json").read_text())["ids"]["questform"]
+    except (OSError, ValueError, KeyError):
+        return ["formids.json is missing or unreadable"]
+    seen: dict[str, str] = {}
+    out = []
+    for k, v in ids.items():
+        if v in seen:
+            out.append(f"formids.json: {k} and {seen[v]} share the id {v}")
+        seen.setdefault(v, k)
+    for f in sorted(FORMS.glob("*.json")):
+        qid = json.loads(f.read_text())["quest"]["id"]
+        if f"quest:{qid}" not in ids:
+            out.append(f"formids.json: {f.stem} has no ids yet (run plugin.sh pg-test over every station)")
+    return out
+
+
+def spot_faults() -> list[str]:
+    """The place's quests.jsonl against posts.json as it now stands: no two rows with one id; every hall spot is
+    posts.json's (a hall thing takes it each time); every drafted outside row, whose position came from posts.json,
+    still equals it (x, y, z within 2 units). A row is hand-owned once written and the tool never rewrites it, so a
+    stale one is the place agent's to re-seat."""
+    import math
+    from tools.places import quest_spots
+    rows = quest_spots.read(tl.REPO / "newworld/places" / PLACE)
+    out, by = [], {}
+    for r in rows:
+        if r["id"] in by:
+            out.append(f"quests.jsonl: two rows have the id {r['id']}")
+        by.setdefault(r["id"], r)
+    for st in STATIONS:
+        for f in build(st):
+            for rid, want in f.posts_spot.items():
+                if want is None:
+                    continue
+                sid = quest_spots.spot_id(f.qid, rid)
+                if rid in f.inside:
+                    at = next(r["at"] for r in f.form["refs"] if r["id"] == rid)
+                    if at != want:
+                        out.append(f"{f.sid}: hall spot {rid} is not posts.json's (hall spots come from posts.json every time)")
+                    continue
+                row = by.get(sid)
+                # a drafted row whose x, y are the post's was seated by the tool from posts.json; one moved by hand
+                # in x, y is the place agent's own and is left alone
+                if (row and row.get("drafted") and math.dist(row["pos"][:2], (want["x"], want["y"])) <= 2
+                        and not f.offset_spot.get(rid) and abs(row["pos"][2] - want["z"]) > 2):
+                    out.append(f"quests.jsonl: row {sid} stands at height {row['pos'][2]}, posts.json now holds "
+                               f"{want['z']}; the row is hand-owned once written (the tool never rewrites it): the "
+                               f"place agent re-seats it")
+    return out
+
+
+def faults() -> list[str]:
+    t = tl.tally()
+    have = set(t["shapes"]) | set(t["adjacencies"])
+    cov = coverage()
+    out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
+    out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
+    NEEDS.clear()
+    for st in STATIONS:
+        build(st)
+    out += [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
+    seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
+    return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
+
+
+def _draft_spots() -> None:
+    """A first spot outside for every station thing with no row in the place's quests.jsonl, from its post in
+    posts.json (marked drafted, with its why); rows already there, the owner's, the drafter's or the place agent's, are
+    never changed. Things in the hall take their post's spot each time from posts.json."""
+    from tools.places import quest_spots
+    d = tl.REPO / "newworld/places" / PLACE
+    d.mkdir(parents=True, exist_ok=True)
+    have = {r["id"] for r in quest_spots.read(d)}
+    new = []
+    for st in STATIONS:
+        for f in build(st):
+            for r in f.form["refs"]:
+                sid = quest_spots.spot_id(f.qid, r["id"])
+                at = r.get("at")
+                if sid in have or not at or at.get("interior") or r["id"] in f.inside:
+                    continue
+                have.add(sid)
+                new.append({"id": sid, "quest": f.qid, "ref": r["id"], "space": "exterior",
+                            "pos": [round(at["x"], 1), round(at["y"], 1), round(at["z"], 1)], "rot": [0, 0, 0],
+                            "drafted": True, "why": f"station {st['post']} ({st['title']}): its post's spot in posts.json"})
+    if new:
+        with (d / quest_spots.FILE).open("a", encoding="utf-8") as fh:
+            for row in new:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+GREEN = tl.REPO / "out" / "pg-test-green.json"   # each form's hash at its last green pg-test (this machine only)
+
+
+def _hash(f: Path) -> str:
+    import hashlib
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+
+
+def placed(form: dict) -> bool:
+    """Every ref of the form has its spot (or lies in a container or on a person), and no form id waits on the
+    place's draft."""
+    return UNDRAFTED not in json.dumps(form) and all(
+        "at" in r or "container" in r["placement"] or "carried_by" in r["placement"] for r in form["refs"])
+
+
+def write() -> int:
+    for d in (FORMS, EXPECT):
+        d.mkdir(exist_ok=True)
+        for f in d.iterdir():
+            f.unlink()
+    _draft_spots()
+    n = 0
+    for st in STATIONS:
+        for f in build(st):
+            (FORMS / f"{f.sid}.json").write_text(json.dumps(f.form, indent=1, ensure_ascii=False) + "\n")
+            if f.steps:
+                (EXPECT / f"{f.sid}.txt").write_text(f.expect_text())
+            n += 1
+    return n
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["write", "check", "ready", "green"])
+    ap.add_argument("out", nargs="?")
+    ap.add_argument("only", nargs="*", help="ready: only these stations (pg05; pg11 takes its three forms), or "
+                                            "'changed': those whose form changed since the last green pg-test")
+    a = ap.parse_args(argv)
+    if a.cmd == "green":     # pg-test passed over these forms: remember each one's hash
+        GREEN.parent.mkdir(parents=True, exist_ok=True)
+        done = json.loads(GREEN.read_text()) if GREEN.exists() else {}
+        done.update({f.name: _hash(f) for f in sorted(Path(a.out).glob("*.json"))})
+        GREEN.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+        return 0
+    if a.cmd == "ready":     # the forms whose every thing has its spot (the hall's wait on the place's draft)
+        out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+        ready = [f for f in sorted(FORMS.glob("*.json")) if placed(json.loads(f.read_text()))]
+        if a.only == ["changed"]:
+            done = json.loads(GREEN.read_text()) if GREEN.exists() else {}
+            changed = {f.stem.rstrip("abc") for f in ready if done.get(f.name) != _hash(f)}
+            ready = [f for f in ready if f.stem.rstrip("abc") in changed]
+        elif a.only:
+            ready = [f for f in ready if f.stem.rstrip("abc") in a.only or f.stem in a.only]
+        for f in ready:
+            (out / f.name).write_text(f.read_text())
+        print(f"stations: {len(ready)} of {len(list(FORMS.glob('*.json')))} forms placed: {', '.join(f.stem for f in ready)}")
+        return 0
+    bad = faults()
+    for b in bad:
+        print(b, file=sys.stderr)
+    if a.cmd == "write":
+        print(f"stations: {write()} forms from {len(STATIONS)} stations; {len(OWED)} owed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

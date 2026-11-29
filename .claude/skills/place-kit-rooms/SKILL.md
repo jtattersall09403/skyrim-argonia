@@ -70,6 +70,54 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 6. Look after every few pieces (below), empty, from each room's doorway: a piece that reads wrong is moved, turned
    or swapped, by hand, before anything is furnished.
 
+## Kit craft
+
+- Every shell piece stays on the kit's grid and square to it: positions on the module (or its fine step where the
+  kit needs it, never finer), headings in right angles (or the half of one its corner pieces use), level. A piece nudged goes back on the
+  grid with what stands on it. `interiors <place> check` names a shell piece turned or tilted off the grid.
+- A kit piece is used as what it is: never a pile of rocks for a stair, a floor piece stood up as a wall, or a
+  chair bled through a wall to make a shelf. A shape the kit lacks is taken from a kit that has it, met at a glue
+  piece, or named to the lead as a gap.
+- One culture's kit and one wealth's furniture in a room (`place-dressing`, Furnishing a room); a second kit only
+  where the place's story joins two (a cave dug into a ruin), at a doorway or a glue piece.
+- Statics and rocks may be scaled within reason; a kit shell piece keeps the kit's scale, so its openings meet.
+- A room is as large as the ground outside can hold it: a cave into a hill or a ruin under a mound is laid over the
+  exterior's own relief (`place-rooms`, Fitting the building outside), deeper where the hill rises, before anything
+  is furnished.
+
+## Caves
+
+- Cave walls are solid rock (only a mud or sand cave's floor gives): loose things stand on the rock, never in it.
+  Beams, ramps, platforms and posts are structure and go into the rock at their ends, as a builder would set them;
+  the boards of a platform barely, so the rock still reads as solid over them. A ramp or a dock's boards are seldom
+  level: what stands on them is tilted to them.
+- Rocks of the cave's own set add detail, never the exterior's rocks; the cave wall stays visible between them,
+  at the density of the source's own caves of that set (compare one in `look --source <source> in <cave>
+  overview`).
+- The way in from the world is a doorless mouth where the source has one (the kit's black-door load piece), with
+  a passage on to the next cave cell the same way.
+- Size by chambers: a small cave holds one to four chambers between its halls, a medium three to seven, a large six
+  or more, each in one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
+  cell. A mine's dig is a large chamber where it fits.
+
+## Ruins and tombs
+
+- A tomb or barrow descends from its way in (a stair down at the entrance) and keeps working downwards; a medium or
+  large one ends in its great chamber.
+- A tomb holds the dead and their offerings: urns on its altars, banners of its own people rather than tapestries,
+  no rugs, shelves, crates, barrels or planters except where a story places them.
+- A haunted room carries its sound (the source's acoustic space and sound markers, kept by the copy).
+
+## Wrecks and flooded rooms
+
+- A wreck holds no tapestries or rugs, and its shelves are not tidy: plates and bottles fallen and scattered.
+  Only what a script holds afloat floats; everything else lies where it fell, on the hull's real surfaces.
+- A flooded room's water height is the cell's (`place-rooms`, Cell settings), set to the same height against its
+  door as the water outside; plants that grow to the surface break it, those that grow under it stay under.
+- Bulk goods on a ship are secured: on shelves along the hull's posts, never loose stacks on the deck; a ship at
+  sea creaks (its sound marker).
+- A room laid at a tilt to match a wreck outside is tilted last, after it is furnished and its mesh walked.
+
 ## Make it a room
 
 - **The way in** of a room made new is an added door standing in it: a `draft.add` door row in the room (`space`,
@@ -78,12 +126,14 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   Set the inner door where the kit's own cells set theirs (King of the Murkmire's Ayleid door `AYLDLDoor02` at the
   top of `AYLDIntSmHallStairsEntrance01`, 208 units behind its origin and 268 up, turned to face down the stair).
 - **Light**: the kit's own fixtures with their lights (`place-dressing`: welkynd clusters `AYLDIntWelkyndClusterFX01`
-  with the blue light Skyrim pairs with them, candle plates), set in each room; the header's lighting template does
-  the rest.
+  with the blue light Skyrim pairs with them, candle plates), set by hand in each room where its people would have
+  set them (at the walls, by the dead, before the altar); the `lights` stage gives each its paired light, and the
+  header's lighting template does the rest.
 - **The name** its door shows: `draft.room_names` (`place-rooms`, Room names), for what a player finds inside.
 - **The navmesh**: the build meshes a cut or empty room from our pieces' collision, and in a room made new walks
   each stair as a ramp over its treads (the Ayleid stairs' risers stand over the agent's climb, as Bethesda's own
-  hand-laid stair meshes run as ramps); it says so in its notes ("generated (N triangles)"). Before any build,
+  hand-laid stair meshes run as ramps) and keeps only the mesh its way in reaches; it says so in its notes
+  ("generated (N triangles)"). Before any build,
   `python -m tools.places.kit walk <place> <room> -- x,y,z ...` meshes the room the same way and says whether one
   island holds every point given (the way in's arrival and a point in each room of the plan). Furnishing that
   splits it is moved or swapped for a smaller piece; a room is built only when it says "walkable end to end".
@@ -99,14 +149,17 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 ## Look inside each room
 
 `look <place> in <room> overview` (from above and from the way in), `in <room> walk door <far piece>` (a frame at
-each station, on the room's floor), `in <room> at <piece> --stand x,y,z` from each room's doorway, the finished
-rooms also `--own-light` (the welkynd and candle light as the player sees it), `in <room> probe --all` (nothing
+each station, on the room's floor, the last a pace short of its end), `in <room> at <piece> --stand x,y` from each
+room's doorway and from its far end looking back (the eye stands at a person's height over the floor there), the
+finished rooms also `--own-light` (the welkynd and candle light as the player sees it, never brighter: a room too
+dark to read its shape and its way on takes more of the kit's fixtures by hand); an eye in a room that sees the void
+fails its capture, so move it or close the hole, `in <room> probe --all` (nothing
 floating), `interiors <place> check --space <room>` (floaters, bleeders, lone things; a kit hall is measured by its
 real walls and floor), and after a build `playwalk --rooms` (the room walk reaches every room). Look at every
 capture and judge it: a joint that shows a seam, a step or a gap is moved onto the grid; a frame that shows the void
 is a leak to close.
 
 Checked by: `kit.unjoined` (nothing open), `kit leaks` (sealed), `kit walk` (one island before a build), `probe
---all`, `interiors check`, the build's
-`doors` (paired both ways, each arrival on the mesh), `rooms` (an empty copy holds none of its source's refs) and
-`navmesh` checks, `playwalk --rooms`.
+--all` (holes, floating pieces), `interiors <place> check` (shell pieces off the grid, floaters, bleeders), the
+build's `doors` (paired both ways, each arrival on the mesh), `rooms` (an empty copy holds none of its source's refs)
+and `navmesh` checks, `playwalk --rooms`.

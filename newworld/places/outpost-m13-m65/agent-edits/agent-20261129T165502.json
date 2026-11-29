@@ -1,0 +1,766 @@
+{
+ "save_id": "agent-20261129T165502",
+ "place_id": "outpost-m13-m65",
+ "name": "fur bedrolls to Dunmer cloth sleeping mats, candle lanterns to Dunmer paper lanterns with their lights, the hold's bed to a Dunmer bed; the Imperial tents, barge and candelabra kept, right for a Dunmer gang's trade camp (C9, the swap pass)",
+ "at": "2026-11-29T16:55:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.12W0JBQJR56V56RN51H15NA73YB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100907.81,
+     -529850.85,
+     382.69
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cutter's bedroll in the long tent, where the source laid the field hospital's pallets (record: fifteen people sleep at the camp)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100907.81,
+     -529850.85,
+     385.233
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.634WG9H3KVPWCPE9RHKX6WNCMYB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100854.99,
+     -530032.22,
+     370.88
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cutter's bedroll in the long tent, where the source laid the field hospital's pallets (record: fifteen people sleep at the camp)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100854.99,
+     -530032.22,
+     373.423
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.A2E7HBFXS74A82BH44N33ENMXQ",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100891.72,
+     -528020.95,
+     139.5
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": -60.08
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100891.72,
+     -528020.95,
+     142.294
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": -57.286
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.EZEREKYW3SV4XC2ZKY2FF78GTCB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100883.4,
+     -529941.29,
+     391.76
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cutter's bedroll in the long tent, where the source laid the field hospital's pallets (record: fifteen people sleep at the camp)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100883.4,
+     -529941.29,
+     394.303
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK017PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100507.07,
+     -526929.16,
+     122.145
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0
+    },
+    "why": "a cutter's bedroll in the open by the mess tent: fifteen people sleep at the camp (record) and the tents hold eleven",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100507.07,
+     -526929.16,
+     124.688
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100402.43,
+     -528936.72,
+     284.432
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0
+    },
+    "why": "a cutter's bedroll in the open by the mess tent: fifteen people sleep at the camp (record) and the tents hold eleven",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100402.43,
+     -528936.72,
+     286.975
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK038PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -99708.85,
+     -527085.93,
+     175.068
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0
+    },
+    "why": "a cutter's bedroll under the mess tent's fly, by its trestle tables: fifteen people sleep at the camp (record)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -99708.85,
+     -527085.93,
+     177.611
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -99818.56,
+     -527043.14,
+     168.393
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0
+    },
+    "why": "a cutter's bedroll under the mess tent's fly, by its trestle tables: fifteen people sleep at the camp (record)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -99818.56,
+     -527043.14,
+     170.936
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.PVE1RF3C5M9Y5TV0DQ4BZY9RQMB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100942.54,
+     -529764.5,
+     358.71
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cutter's bedroll in the long tent, where the source laid the field hospital's pallets (record: fifteen people sleep at the camp)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100942.54,
+     -529764.5,
+     361.253
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.S3685Y2QVFEC79DQ58SMF3XAZC",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -101056.27,
+     -527779.51,
+     114.12
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": -60.08
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -101056.27,
+     -527779.51,
+     116.663
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": -57.537
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.X48WCKQS8KG0SZM16N5538ZEGZ",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -100053.65,
+     -526968.7,
+     135.81
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100053.65,
+     -526968.7,
+     138.353
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "a Dunmer cloth sleeping mat, as the gang-master's camp would issue, in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK033PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -330.0,
+     -2170.0,
+     -112.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guest's bedroll by the bench (record: free-bed, a bench in the hut): unowned, where a traveller may sleep, as Skyrim's camps give a free bed",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -330.0,
+     -2170.0,
+     -109.457
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer cloth sleeping mat in place of a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     -100730.59,
+     -528626.3,
+     356.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -100730.59,
+     -528626.3,
+     373.415
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 13,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6SWAPL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     -100732.19,
+     -528631.06,
+     390.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.9ZYQ6GXHN53W090NWZ75XFWCG6",
+     "dz": 17.1
+    },
+    "why": "the light Journey to Baan Malur.esp:005A89 carries where the game places it"
+   },
+   "n": 14,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.FQ190PDGQVMEBD9NSK3CXVRP94",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     -100387.63,
+     -526704.63,
+     166.05
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -100387.63,
+     -526704.63,
+     183.305
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 15,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.FQ190PDGQVMEBD9NSK3CXVRP94SWAPL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     -100382.91,
+     -526702.91,
+     200.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.FQ190PDGQVMEBD9NSK3CXVRP94",
+     "dz": 17.1
+    },
+    "why": "the light Journey to Baan Malur.esp:005A89 carries where the game places it"
+   },
+   "n": 16,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     -102611.05,
+     -526794.4,
+     161.49
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "the work barge moored in the pool along the east bank (record look: a work barge moored in the pool below the camp; main quest 1 opens in its hold): Black Marsh & Valenwood's Imperial ship: its deck lantern by the hold door, as the source hangs it",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -102611.05,
+     -526794.4,
+     178.745
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 17,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK010PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     -102345.65,
+     -526794.5,
+     161.49
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "the work barge moored in the pool along the east bank (record look: a work barge moored in the pool below the camp; main quest 1 opens in its hold): Black Marsh & Valenwood's Imperial ship: its deck lantern by the hold door, as the source hangs it",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -102345.65,
+     -526794.5,
+     178.745
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 18,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK049PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     -99615.0,
+     -528415.0,
+     380.435
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 62.0
+    },
+    "why": "the cook's stall of dried fish and lamp oil (record economy): a lantern on the stall's table, the lamp oil it sells",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:005A89",
+    "pos": [
+     -99615.0,
+     -528415.0,
+     397.69
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 79.255
+    },
+    "why": "a Dunmer paper lantern, as hangs in the gang-master's hut, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 19,
+   "stroke": 3,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC76",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B420",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:0D0B34",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a Dunmer common bed for the barge's hold in place of the Nordic one",
+    "swapped_from": "Skyrim.esm:03B420"
+   },
+   "n": 20,
+   "stroke": 4,
+   "at": "2026-11-29T16:55:02Z",
+   "answers": "lead-agent-20261129T165502"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T165502",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T16:55:02Z",
+   "by": "lead"
+  }
+ ]
+}

@@ -217,12 +217,39 @@
             "required": ["id", "kind", "ref", "prerequisite", "sets"],
             "properties": {
               "id": {"$ref": "#/$defs/id"},
-              "kind": {"enum": ["take", "use", "death"]},
+              "kind": {"enum": ["take", "use", "death", "arrive", "yield"]},
               "ref": {"$ref": "#/$defs/id"},
               "prerequisite": {"$ref": "#/$defs/stage"},
               "sets": {"$ref": "#/$defs/stage"},
               "until": {"$ref": "#/$defs/stage"},
               "choice": {"type": "boolean"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "ref", "school", "prerequisite", "sets"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "cast"},
+              "ref": {"$ref": "#/$defs/id"},
+              "school": {"enum": ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"]},
+              "effect": {"$ref": "#/$defs/id"},
+              "prerequisite": {"$ref": "#/$defs/stage"},
+              "sets": {"$ref": "#/$defs/stage"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "ref", "school", "number"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "cast"},
+              "ref": {"$ref": "#/$defs/id"},
+              "school": {"enum": ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"]},
+              "effect": {"$ref": "#/$defs/id"},
+              "number": {"$ref": "#/$defs/id"}
             }
           },
           {
@@ -354,8 +381,42 @@
         {"$ref": "#/$defs/r_room"},
         {"$ref": "#/$defs/r_skill"},
         {"$ref": "#/$defs/r_recipe"},
-        {"$ref": "#/$defs/r_ingredient"}
+        {"$ref": "#/$defs/r_ingredient"},
+        {"$ref": "#/$defs/r_kill"},
+        {"$ref": "#/$defs/r_fade"},
+        {"$ref": "#/$defs/r_menu"},
+        {"$ref": "#/$defs/r_choice"},
+        {"$ref": "#/$defs/r_fight"},
+        {"$ref": "#/$defs/r_learn"}
       ]
+    },
+    "r_fight": {
+      "type": "object", "additionalProperties": false, "required": ["do", "ref"],
+      "properties": {"do": {"const": "fight_to_yield"}, "ref": {"$ref": "#/$defs/id"}}
+    },
+    "r_learn": {
+      "type": "object", "additionalProperties": false, "required": ["do", "spell"],
+      "properties": {"do": {"const": "learn_power"}, "spell": {"$ref": "#/$defs/id"}}
+    },
+    "r_kill": {
+      "type": "object", "additionalProperties": false, "required": ["do", "ref"],
+      "properties": {"do": {"const": "kill"}, "ref": {"$ref": "#/$defs/id"}}
+    },
+    "r_fade": {
+      "type": "object", "additionalProperties": false, "required": ["do", "to"],
+      "properties": {"do": {"const": "fade"}, "to": {"enum": ["black", "clear"]}}
+    },
+    "r_menu": {
+      "type": "object", "additionalProperties": false, "required": ["do"],
+      "properties": {"do": {"const": "character_menu"}}
+    },
+    "r_choice": {
+      "type": "object", "additionalProperties": false, "required": ["do", "text", "buttons"],
+      "properties": {"do": {"const": "choice"}, "text": {"$ref": "#/$defs/text"},
+                     "buttons": {"type": "array", "minItems": 2, "items": {
+                       "type": "object", "additionalProperties": false, "required": ["label", "stage", "conditions"],
+                       "properties": {"label": {"type": "string", "minLength": 1}, "stage": {"$ref": "#/$defs/stage"},
+                                      "conditions": {"$ref": "#/$defs/conditions"}}}}}
     },
     "r_stage": {
       "type": "object", "additionalProperties": false, "required": ["do", "stage"],

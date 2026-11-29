@@ -12,6 +12,8 @@ jail, primitives, stock and promises (a stocked place: tools/places/stock/verify
 """
 from __future__ import annotations
 
+import copy
+import sys
 import argparse
 import base64
 import gzip
@@ -322,7 +324,8 @@ def _components(navs: dict[str, Nav], door_pairs: dict[str, str], wade=None) -> 
 
 # ---- loading --------------------------------------------------------------------------------------------------------
 
-def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str, Nav]:
+def plugin_navs(esp: Path) -> dict[str, Nav]:
+    """Every navmesh the places plugin holds, decoded (the plugin's whole read, shared by the places of one check)."""
     from tools.navmesh import esm, nvnm
     masters = esm.masters(esp)
     names = masters + [B.PLUGIN]
@@ -331,7 +334,6 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str
         i = raw >> 24
         return B.key_of(names[i] if i < len(names) else "?", raw & 0xFFFFFF)
 
-    cells = {}
     out = {}
     for rec in esm.records(esp, {b"NAVM", b"CELL"}):
         if rec.sig == b"CELL":
@@ -340,7 +342,14 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None) -> dict[str
         fk = key_of_raw(rec.fid)
         space = "exterior" if nv.world else key_of_raw(nv.cell)
         out[fk] = Nav(fk, space, nv.grid_xy, nv, key_of_raw)
-        cells[fk] = nv.grid_xy
+    return out
+
+
+def load_navs(esp: Path, world_rows: dict, plan: dict | None = None, own: dict | None = None) -> dict[str, Nav]:
+    """`own` is `plugin_navs(esp)` already read (several places checked in one call); each place gets its own copies,
+    as the checks set `space` and `world` on them."""
+    from tools.navmesh import esm, nvnm
+    out = {k: copy.copy(n) for k, n in (plugin_navs(esp) if own is None else own).items()}
     # the world's navmesh round ours (for links out of ours, and stops outside our cells)
     for (x, y), e in world_rows.items():
         rec = base64.b64decode(e["navm"])
@@ -384,7 +393,10 @@ def world_nav_rows(box) -> dict:
     return rows
 
 
-def load(place_id: str, out: Path) -> dict:
+def load(place_id: str, out: Path, shared: dict | None = None) -> dict:
+    """`shared` is one dict kept across the places of a call: it holds what does not depend on the place (the plugin's
+    dump, its decoded navmeshes), read at the first place and reused for the rest."""
+    shared = {} if shared is None else shared
     plan = json.loads((out / "shards" / place_id / "plan.json").read_text())
     esp = out / "plugin" / B.PLUGIN
     tmp = out / "tmp" / f"check_{place_id}"
@@ -395,14 +407,19 @@ def load(place_id: str, out: Path) -> dict:
     if not kept.exists():
         B.tool("dump", str(esp), str(B.WORLD_ESM), str(tmp / "dump.json"))
         B.kept_answer(tmp / "dump.json", kept)
-    dump = json.loads(kept.read_text())
+    if "dump" not in shared or shared.get("dump_key") != kept:
+        shared["dump"], shared["dump_key"] = json.loads(kept.read_text()), kept
+        shared.pop("navs", None)
+    dump = shared["dump"]
     cells = {(c["x"], c["y"]) for c in plan["cells"]}
     facts = B.world_facts(cells, tmp)
     tmp.rmdir()
     xs, ys = [c[0] for c in cells] or [0], [c[1] for c in cells] or [0]
     r = B.NAV_RING + 4  # every world mesh a shipped one can link into
     world_rows = world_nav_rows((min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r))
-    navs = load_navs(esp, world_rows, plan)
+    if "navs" not in shared:
+        shared["navs"] = plugin_navs(esp)
+    navs = load_navs(esp, world_rows, plan, shared["navs"])
     edid = {c["fk"]: c["edid"] for c in dump["cells"]}
     for n in navs.values():
         n.space = edid.get(n.space, n.space) if n.space != "exterior" else n.space
@@ -607,7 +624,8 @@ def check_seat(ctx) -> list[str]:
     return bad
 
 
-def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True) -> list[tuple[dict, dict]]:
+def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
+                  states: list[dict] | None = None) -> list[tuple[dict, dict]]:
     """Every (a, b) of solids in one space where a's origin stands inside b's box and the source did not have them so.
     Each thing: {id, kind, space, pos, rot, scale, bounds, src?, cluster?, seat?}. The one overlap rule: `check` runs it
     on the plugin's read-back, the drafter on its rows (bounds from its bundle) while fitting and in `draft check`."""
@@ -629,7 +647,8 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True) -> list[
                 continue
             if a["space"] != "exterior" and b.get("kind") in ("building", "static"):
                 continue  # an interior's shell and walls hold the room
-            if obb_contains(b, a["pos"], OVERLAP_SHRINK, pad, z) and not _source_had(a, b) and stands_in_solid(b, a["pos"]):
+            if obb_contains(b, a["pos"], OVERLAP_SHRINK, pad, z) and not _source_had(a, b, states) \
+                    and stands_in_solid(b, a["pos"]):
                 out.append((a, b))
     return out
 
@@ -639,7 +658,13 @@ def check_overlap(ctx) -> list[str]:
     rows = m["rows"]
     things = [{**rows[r["fk"]], "space": r["space"], "pos": r["pos"], "rot": r["rot"], "scale": r.get("scale"),
                "bounds": r.get("bounds"), "model": r.get("model")} for r in m["refs"].values() if r["fk"] in rows]
-    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things)]
+    from tools.places import states as ST
+    sts = ST.load(ctx["place_dir"]) if ctx.get("place_dir") else []
+    for t in things:   # a build row names its enable parent by form key: as the place's id, as the states name it
+        ep = t.get("enable_parent")
+        if ep and not isinstance(ep, dict):
+            t["enable_parent"] = {"ref": rows.get(ep, {}).get("id", ep), "flags": str(t.get("enable_parent_flags") or "0")}
+    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)]
 
 
 def rests(a: dict, b: dict) -> bool:
@@ -675,9 +700,13 @@ def in_pool(a: dict, b: dict) -> bool:
     """`a` lies in `b`, a pool of Hist sap: the pool is water, not a solid, so what is laid in it (eggs in the sap's
     shallow edge, a root) stands in it as things stand in any water."""
     from tools.places.draft import sap
+    from tools.places.own_bases import FOUL_POOL
 
-    def pool(t):   # the sap stage's pool by its id (the plugin's read-back keeps the row's id), a hand pool by its base
-        return t.get("base") in sap.POOLS or ".sap." in str(t.get("id") or "")
+    def pool(t):   # the sap stage's pool by its id (the plugin's read-back keeps the row's id), a hand pool by its base,
+        # and a sick Hist's fouled pool, which holds the same eggs in its edge (built, its base is the places plugin's
+        # copy: known by the pools' puddle model)
+        return (t.get("base") in (*sap.POOLS, FOUL_POOL) or ".sap." in str(t.get("id") or "")
+                or POOL_MODEL in str(t.get("model") or "").replace("\\", "/").lower())
 
     def small(t):  # a thing laid in it (an egg, a jar), never a tree or a building: another Hist under a pool still faults
         bb = t.get("bounds")
@@ -686,6 +715,7 @@ def in_pool(a: dict, b: dict) -> bool:
 
 
 POOL_SMALL = 64.0   # units: the largest half-extent of a thing that lies in a sap pool
+POOL_MODEL = "water/waterpuddle01.nif"   # the sap pools' model, the amber and the fouled (own_bases)
 
 
 FRAME_WORDS = ("door", "entrance", "pillar", "arch", "frame", "gate", "portal", "jamb")
@@ -702,10 +732,11 @@ def door_frame(d: dict, f: dict) -> bool:
     return any(w in words for w in FRAME_WORDS) or not obb_contains(f, d["pos"], FRAME_RING)
 
 
-def never_together(a: dict, b: dict) -> bool:
-    """The pair are two states of one thing on one enable parent, one shown while the parent is enabled and the other
-    while it is not (a living Hist and its dead twin): the game never shows them together, so they may stand in each
-    other."""
+def never_together(a: dict, b: dict, states: list[dict] | None = None) -> bool:
+    """The pair are two states of one thing the game never shows together, so they may stand in each other: on one
+    enable parent, one shown while it is enabled and the other while it is not (a living Hist and its dead twin), or
+    on the place's quest-state parents with no state of the place (`states`, its states.jsonl) showing both (the sick
+    Hist's fouled pool and the healed one's amber pool)."""
     def parent(r):   # a place row's {ref, flags}, or a build row's enable_parent key with enable_parent_flags beside it
         ep = r.get("enable_parent")
         if isinstance(ep, dict):
@@ -713,15 +744,20 @@ def never_together(a: dict, b: dict) -> bool:
         return ep, str(r.get("enable_parent_flags") or "")
     (ra, fa), (rb, fb) = parent(a), parent(b)
     opp = "SetEnableStateToOppositeOfParent"
-    return bool(ra) and ra == rb and ((opp in fa) != (opp in fb))
+    if bool(ra) and ra == rb and ((opp in fa) != (opp in fb)):
+        return True
+    if not (states and ra and rb and isinstance(a.get("enable_parent"), dict) and isinstance(b.get("enable_parent"), dict)):
+        return False
+    from tools.places import states as ST
+    return not any(ST.enabled(a, s) and ST.enabled(b, s) for s in states)
 
 
-def _source_had(a: dict, b: dict) -> bool:
-    """The pair may stand in each other: one rests on the other (`rests`), or the source had them in this relative
-    pose: both copied, and either inside one copied interior (it keeps its frame) or in one exterior cluster (the fit
-    moves a cluster as one rigid piece)."""
+def _source_had(a: dict, b: dict, states: list[dict] | None = None) -> bool:
+    """The pair may stand in each other: one rests on the other (`rests`), they are never shown together
+    (`never_together`), or the source had them in this relative pose: both copied, and either inside one copied
+    interior (it keeps its frame) or in one exterior cluster (the fit moves a cluster as one rigid piece)."""
     if rests(a, b) or sap_of(a, b) or sap_of(b, a) or door_frame(a, b) or door_frame(b, a) or in_pool(a, b) \
-            or never_together(a, b):
+            or never_together(a, b, states):
         return True
     if not (a.get("src") and b.get("src") and a["space"] == b["space"]):
         return False
@@ -745,6 +781,15 @@ def check_doors(ctx) -> list[str]:
             reach = math.sqrt(sum(max(abs(bb[i]), abs(bb[i + 3])) ** 2 for i in range(3))) * float(o.get("scale") or 1.0)
             solids[o["space"]].append((o, row, reach))
     bad = []
+    navm_of: dict = defaultdict(set)   # the navmeshes of each space
+    cells = ctx["dump"].get("cells") or []
+    linked = any("location" in c for c in cells)   # a dump that reads door links and room locations
+    rooms = {I.get("fk") for I in ctx["plan"].get("interiors") or []}   # this place's rooms, never another place's
+    for c in cells:
+        navm_of[c["space"]].update(c.get("navm") or [])
+        # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
+        if linked and c["fk"] in rooms and not c.get("location"):
+            bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
     for r in m["refs"].values():
         d = r.get("door")
         if not d:
@@ -756,6 +801,14 @@ def check_doors(ctx) -> list[str]:
             continue
         if not r.get("persistent"):
             bad.append(f"door {rid}: a load door must be persistent")
+        # its navmesh door link, as every load door of Skyrim's has: a mesh of its own space (people path through it)
+        link = d.get("navlink")
+        if not linked or r.get("base_type") != "DOOR" or (r.get("base_edid") or "").endswith("Marker"):
+            pass   # a jail's or travel's teleport marker is no door: Skyrim's carry no link
+        elif not link:
+            bad.append(f"door {rid}: no navmesh door link (the navmesh names no door triangle for it)")
+        elif r["space"] != "exterior" and link[0] not in navm_of.get(r["space"], set()):
+            bad.append(f"door {rid}: its navmesh door link names {link[0]}, no navmesh of its own space")
         # the marker by this door (where one lands using the partner): on navmesh, out of every wall
         at = p["door"]["to_pos"]
         space = r["space"]
@@ -859,6 +912,23 @@ def check_people(ctx) -> list[str]:
     return bad
 
 
+def held_triangles(ctx, navs: dict) -> dict:
+    """{mesh key: triangles something of the place stands on}: its markers (people's stops and patrol points among
+    them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
+    streets check, which fails a point off the town's main network."""
+    plan = ctx["plan"]
+    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")]
+    pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
+    pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
+    idx = nav_index(ctx)
+    out: dict = defaultdict(set)
+    for space, p in pts:
+        hit = idx.at(space, p)
+        if hit and hit[0] in navs:
+            out[hit[0]].add(hit[1])
+    return out
+
+
 def check_navmesh(ctx) -> list[str]:
     navs = ctx["navs"]
     mine_navs = {k: n for k, n in navs.items() if not getattr(n, "world", False)}
@@ -899,6 +969,14 @@ def check_navmesh(ctx) -> list[str]:
                      (abs(a[1] - y0) < 1 and abs(b[1] - y0) < 1) or (abs(a[1] - y0 - B.CELL) < 1 and abs(b[1] - y0 - B.CELL) < 1)
                 if on and _across(idx, n, (a + b) / 2, a, b):
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
+    # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
+    from tools.navmesh import contract
+    held = held_triangles(ctx, mine_navs)
+    for fk, n in mine_navs.items():
+        b, notes = contract.split_and_stack(fk, n, held.get(fk))
+        bad += b
+        NOTES.extend(notes)
+    bad += contract.size_limit(mine_navs)
     # islands that hold a door or a routine stop of the place
     comp = components(navs, door_pairs(ctx))
     sizes = defaultdict(int)
@@ -1784,15 +1862,35 @@ def run(ctx: dict) -> dict[str, list[str]]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places check")
-    ap.add_argument("place_id")
+    ap.add_argument("places", nargs="+", metavar="place_id")
+    ap.add_argument("--keep-going", action="store_true", help="several places: carry on past a place that fails")
     ap.add_argument("--out", default=str(B.OUT))
     ap.add_argument("--places-dir", default=str(B.PLACES))
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reach", nargs="?", const="", default=None, metavar="PERSON",
                     help="only the island report (and one person's legs): what is cut off from what")
     a = ap.parse_args(argv)
+    shared: dict = {}   # what the places share: the plugin's dump and navmeshes, read once
+    rc = 0
+    for pid in a.places:
+        try:
+            r = check_one(a, pid, shared)
+        except Exception as e:
+            if len(a.places) == 1:
+                raise
+            print(f"check {pid}: ERROR {type(e).__name__}: {e}", file=sys.stderr)
+            r = 1
+        rc = rc or r
+        if r and not a.keep_going:
+            break
+    return rc
+
+
+def check_one(a, place_id: str, shared: dict) -> int:
+    """One place's check and its output, as the one-place call prints it."""
+    a.place_id = place_id
     t0 = time.time()
-    ctx = load(a.place_id, Path(a.out))
+    ctx = load(a.place_id, Path(a.out), shared)
     if a.reach is not None:
         print("\n".join(island_report(ctx, a.reach or None)))
         return 0

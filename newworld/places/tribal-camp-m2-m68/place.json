@@ -124,6 +124,22 @@
    {
     "check": "overlap",
     "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:097E3B",
+     "tribal-camp-m2-m68.LOOK0230000"
+    ],
+    "why": "The couple's second cloth sleeping mat lies on the longhouse's rug, as the double bed it shares the alcove with did: a mat on a rug, nothing cut into anything (interiors check clean)."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:0C80BE",
+     "tribal-camp-m2-m68.LOOK0230000"
+    ],
+    "why": "The source's low mist volume over the longhouse floor (an effect the game draws as haze, not a solid) passes over the couple's second sleeping mat, as it passed over the double bed there."
+   },
+   {
+    "check": "overlap",
+    "ids": [
      "tribal-camp-m2-m68.GBGGKGMNQMM14MCMRK41WN1KBY",
      "tribal-camp-m2-m68.LOOK004PLACE"
     ],
@@ -291,6 +307,13 @@
   "agent-20261124T202800",
   "agent-20261129T131938",
   "agent-20261129T142909",
-  "agent-20261129T151115"
+  "agent-20261129T151115",
+  "agent-20261129T163817",
+  "agent-20261129T163909",
+  "agent-20261129T170027",
+  "agent-20261129T172501",
+  "agent-20261129T172924",
+  "agent-20261129T173201",
+  "agent-20261129T181709"
  ]
 }

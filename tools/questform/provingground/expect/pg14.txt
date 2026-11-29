@@ -1,0 +1,10 @@
+station pg14 ARG_PG_PG14 Station 14: A chest by the hall door
+step 1 ask the keeper at post 14 to begin
+when stage ARG_PG_PG14 >= 10
+expect objective ARG_PG_PG14 10 shown
+step 2 open the chest by the door
+when stage ARG_PG_PG14 >= 20
+expect objective ARG_PG_PG14 20 shown
+step 3 leave by the door
+when stage ARG_PG_PG14 >= 30
+expect quest ARG_PG_PG14 completed

@@ -29,7 +29,10 @@ static class QuestFormRead
         var all = mods.Append(mod).ToList();
         Directory.CreateDirectory(outDir);
         var formed = mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript).ToList();
+        // a form's fight quests (QuestForm.FightQuest) are read with the form that starts them
+        Survey.Lap("load");
         var ctx = new Ctx(mod, all, formed, mods);
+        Survey.Lap("context");
         var bad = 0;
         foreach (var q in formed)
         {
@@ -43,9 +46,10 @@ static class QuestFormRead
             catch (Bad e) { bad++; Console.WriteLine("FAIL " + e.Message); }
         }
         // a quest of ours that runs our generic scripts but not as a form-built quest is a record the form cannot say
-        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId))
+        foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId && !formed.Any(f => q.EditorID?.StartsWith(f.EditorID + "_Fight_") == true)))
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
             { bad++; Console.WriteLine($"FAIL questform-read {q.EditorID}: runs a generic script without being a form-built quest"); }
+        Survey.Lap("read");
         Console.WriteLine($"questform-read: {formed.Count - bad} of {formed.Count} form-built quests read back");
         return bad == 0 ? 0 : 1;
     }
@@ -53,19 +57,29 @@ static class QuestFormRead
     sealed class Ctx
     {
         public readonly ISkyrimModGetter Mod; public readonly List<ISkyrimModGetter> All; public readonly List<IQuestGetter> Formed;
-        public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed;
-        public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Orig;     // the load order's winners without our plugin
+        public readonly PlacedTable Placed;
+        readonly List<ISkyrimModGetter> loaded;
+        /// The load order's winner of a reference without our plugin: the same as Placed's unless we override it, then
+        /// looked up in the load order alone (a second table of the refs' winners, kept as plain values, made only
+        /// when a form uses a ref our plugin overrides).
+        public IPlacedGetter? OrigOf(FormKey k)
+        {
+            if (k.ModKey == Mod.ModKey) return null;   // a reference of ours has no winner without us
+            if (Placed.TryGetValue(k, out var p) && p.from != Mod.ModKey) return p.rec;
+            return (without ??= Survey.Placed(loaded)).TryGetValue(k, out var o) ? o.rec : null;
+        }
+        PlacedTable? without;
         public readonly Dictionary<FormKey, (FormKey cell, FormKey world, bool interior)> Where = [];
         public readonly Dictionary<(FormKey, int, int), FormKey> Grid = [];
         public readonly Dictionary<FormKey, (List<Rw> rows, Dictionary<int, (int from, int to)> stages, string qid)> Rows = [];
         public readonly IQuestGetter? Watch;
-        public readonly Dictionary<FormKey, IMajorRecordGetter> Recs = [];
+        public readonly RecordTable Recs;
         public readonly List<string> Labels = [];   // every form-built quest's labels, in the plugin's order
         public Ctx(ISkyrimModGetter mod, List<ISkyrimModGetter> all, List<IQuestGetter> formed, List<ISkyrimModGetter> loaded)
         {
             Mod = mod; All = all; Formed = formed;
-            Placed = Survey.Winners<IPlacedGetter>(all);
-            Orig = Survey.Winners<IPlacedGetter>(loaded);
+            Placed = Survey.Placed(all);
+            this.loaded = loaded;
             foreach (var m in all)
             {
                 foreach (var w in m.Worldspaces)
@@ -81,9 +95,7 @@ static class QuestFormRead
                     foreach (var r in c.Persistent.Concat(c.Temporary)) Where[r.FormKey] = (c.FormKey, FormKey.Null, true);
             }
             Watch = mod.Quests.FirstOrDefault(q => q.EditorID == QuestForm.WatchId);
-            foreach (var m in all)
-                foreach (var r in m.EnumerateMajorRecords().Where(r => r is not IPlacedGetter and not INavigationMeshGetter and not IDialogResponsesGetter))
-                    Recs[r.FormKey] = r;
+            Recs = Survey.Records(all);
             foreach (var q in formed)
             {
                 var s = q.VirtualMachineAdapter!.Scripts.Single(x => x.Name == QuestForm.StagesScript);
@@ -145,12 +157,17 @@ static class QuestFormRead
         var personOfBase = persons.GroupBy(x => ((IPlacedNpcGetter)Placed(c, x.ForcedReference.FormKey)!).Base.FormKey).Where(g => g.Count() == 1)
             .ToDictionary(g => g.Key, g => g.First().Name!);
         var refTakes = new List<(string an, int pre, int sets)>();
+        var zones = new List<(string an, int pre, int sets)>();
         var autolocked = labels.Where(l => l.StartsWith("autolock=")).Select(l => l[9..]).ToHashSet();
         foreach (var a in aliases)
         {
             if (a.Type != QuestAlias.TypeEnum.Reference) throw No($"alias {a.Name} is not a reference alias");
             var flags = a.Flags ?? 0;
-            if ((flags & ~QuestAlias.Flag.AllowDisabled) != 0) throw No($"alias {a.Name} flags {flags}");
+            // AllowDead is a person's (the builder sets it on every person's alias), never a thing's
+            var isPerson = !a.ForcedReference.IsNull && Placed(c, a.ForcedReference.FormKey) is IPlacedNpcGetter;
+            // QuestObject is a thing's the quest takes back (the builder's handed-in rule), never a person's
+            if ((flags & ~(QuestAlias.Flag.AllowDisabled | (isPerson ? QuestAlias.Flag.AllowDead : QuestAlias.Flag.QuestObject))) != 0) throw No($"alias {a.Name} flags {flags}");
+            if (isPerson && !flags.HasFlag(QuestAlias.Flag.AllowDead)) throw No($"alias {a.Name}: a person's alias without AllowDead");
             var j = new JsonObject { ["id"] = a.Name };
             if (a.CreateReferenceToObject is { } cr)
             {
@@ -173,7 +190,7 @@ static class QuestFormRead
             var baseKey = rec switch { IPlacedNpcGetter n => n.Base.FormKey, IPlacedObjectGetter o => o.Base.FormKey, _ => FormKey.Null };
             var isNew = k.ModKey == c.Mod.ModKey && k.ID >= 0x800000 && k.ID <= 0x8FFFFF;
             var isDoor = c.All.Any(m => m.Doors.Any(d => d.FormKey == baseKey));
-            j["kind"] = npc ? "person" : isDoor ? "door" : baseKey == QuestForm.XMarker ? "marker" : "thing";
+            j["kind"] = npc ? "person" : isDoor ? "door" : baseKey == QuestForm.XMarker || baseKey == QuestForm.ZoneBase ? "marker" : "thing";
             if (!isNew) j["placement"] = new JsonObject { ["existing"] = k.ToString() };
             else
             {
@@ -200,6 +217,16 @@ static class QuestFormRead
             // a second take of a placed thing rides on the reference (QuestForm.Triggers)
             foreach (var s in (rec as IPlacedObjectGetter)?.VirtualMachineAdapter?.Scripts ?? [])
             {
+                if (s.Name == QuestForm.ZoneScript)
+                {
+                    // an arrival: vanilla's set-stage trigger script on the form's box (QuestForm.Triggers)
+                    var zi = s.Properties.OfType<IScriptIntPropertyGetter>().ToDictionary(p => p.Name, p => p.Data);
+                    var zq = s.Properties.OfType<IScriptObjectPropertyGetter>().FirstOrDefault(p => p.Name == "myQuest")?.Object.FormKey;
+                    if (zq != q.FormKey || s.Properties.Count != 3 || !zi.ContainsKey("stage") || !zi.ContainsKey("prereqStageOPT")) throw No($"{a.Name}: a set-stage box that is not this quest's arrival");
+                    if (baseKey != QuestForm.ZoneBase || (rec as IPlacedObjectGetter)?.Primitive is not { Type: PlacedPrimitive.TypeEnum.Box }) throw No($"{a.Name}: an arrival that is no trigger box");
+                    zones.Add((a.Name!, zi["prereqStageOPT"], zi["stage"]));
+                    continue;
+                }
                 if (s.Name != QuestForm.TakeRefScript) continue;
                 var si = s.Properties.OfType<IScriptIntPropertyGetter>().ToDictionary(p => p.Name, p => p.Data);
                 refTakes.Add((a.Name!, si["preReqStage"], si["StageToSet"]));
@@ -217,7 +244,7 @@ static class QuestFormRead
             // a lock, an owner and a new container's contents: what our record says that the load order's winner does not
             if (rec is IPlacedObjectGetter plo)
             {
-                var orig = c.Orig.TryGetValue(k, out var ow0) ? ow0.rec as IPlacedObjectGetter : null;
+                var orig = c.OrigOf(k) as IPlacedObjectGetter;
                 if (plo.Lock is { } lk && !(orig?.Lock is { } ol && ol.Level == lk.Level && ol.Key.FormKey == lk.Key.FormKey)
                     && !(autolocked.Contains(a.Name!) && RequiresKey(lk.Level) && lk.Key.IsNull))
                 {
@@ -292,6 +319,26 @@ static class QuestFormRead
                         if (i + 1 >= mine.Count || mine[i + 1].Op != QuestForm.Op.SetStage) throw No($"stage {n}: a held check guards no set_stage");
                         results.Add(new JsonObject { ["do"] = "set_stage", ["stage"] = (int)mine[i + 1].Num, ["if_held"] = ItemWord(Name, r.What) });
                         i++; break;
+                    case QuestForm.Op.PlayShader:                                           // learn_power: the look, the sound, the power
+                        if (r.What != QuestForm.WordShader || i + 2 >= mine.Count || mine[i + 1].Op != QuestForm.Op.PlaySound || mine[i + 1].What != QuestForm.WordSound || mine[i + 2].Op != QuestForm.Op.TeachSpell)
+                            throw No($"stage {n}: a word-giving look that is not a power's learning moment");
+                        results.Add(new JsonObject { ["do"] = "learn_power", ["spell"] = Result(c, mine[i + 2], No, Name, QuestName, RefName, $"stage {n}")["spell"]!.DeepClone() });
+                        i += 2; break;
+                    case QuestForm.Op.StopOther: break;                                     // a fight quest stopped: read with its yield
+                    case QuestForm.Op.ShowChoice:                                           // a choice: the box, then per button its guard and stage
+                        var box = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What) ?? throw No($"stage {n}: choice {r.What} is not ours");
+                        var nb = (int)r.Num;
+                        if (box.MenuButtons.Count != nb || i + 2 * nb >= mine.Count) throw No($"stage {n}: a choice of {box.MenuButtons.Count} buttons whose rows say {nb}");
+                        var bs = new JsonArray();
+                        for (var k = 0; k < nb; k++)
+                        {
+                            var g = mine[i + 1 + 2 * k]; var st = mine[i + 2 + 2 * k];
+                            if (g.Op != QuestForm.Op.IfChoice || (int)g.Num != k || st.Op != QuestForm.Op.SetStage) throw No($"stage {n}: choice button {k} has no guard and stage");
+                            bs.Add(new JsonObject { ["label"] = box.MenuButtons[k].Text?.String, ["stage"] = (int)st.Num,
+                                ["conditions"] = new JsonArray([.. box.MenuButtons[k].Conditions.Select(cd => (JsonNode)Condition(c, cd, No, Name, QuestName, RefName, $"stage {n} choice"))]) });
+                        }
+                        results.Add(new JsonObject { ["do"] = "choice", ["text"] = box.Description?.String, ["buttons"] = bs });
+                        i += 2 * nb; break;
                     case QuestForm.Op.FailObjective or QuestForm.Op.StopQuest or QuestForm.Op.IncSideQuests or QuestForm.Op.SetStageIfRunning or QuestForm.Op.IfQuestOpen:
                         throw No($"stage {n}: op {r.Op} out of its place");
                     default: results.Add(Result(c, r, No, Name, QuestName, RefName, $"stage {n}")); break;
@@ -353,8 +400,35 @@ static class QuestFormRead
                         if (ints["preReqStage"] == -1) { minorDeaths[an] = (ints["StageToSet"], null, null); continue; }
                         (kindT, pre, sets) = ("death", ints["preReqStage"], ints["StageToSet"]); break;
                     case QuestForm.AliasScript:
-                        Only("Op", "What", "Num", "On");
+                        Only("Op", "What", "Num", "On", "School", "Effect");
                         var on = ints.GetValueOrDefault("On", 0);
+                        if (on == QuestForm.AliasOnCast)
+                        {
+                            // a cast trigger (QuestForm.Triggers): its school, then a number set or the stage set from its prerequisite
+                            var school = s.Properties.OfType<IScriptStringPropertyGetter>().FirstOrDefault(p => p.Name == "School")?.Data ?? throw No($"{an}: a cast with no school");
+                            var cr = Arrays(s.Properties, e);
+                            var ct = new JsonObject { ["kind"] = "cast", ["ref"] = an, ["school"] = school };
+                            var hasEffect = s.Properties.Any(p => p.Name == "Effect");
+                            bool Sch(string l) => hasEffect ? l.StartsWith(school + "~") : l == school;
+                            string[]? cl;
+                            if (cr.Count == 1 && cr[0].Op == QuestForm.Op.SetNumber && cr[0].Num == 1)
+                            {
+                                var num = Name("number", cr[0].What);
+                                cl = trigLabels.FirstOrDefault(p => p[1] == "cast" && p[2] == an && Sch(p[3]) && p[4] == $"number={num}");
+                                ct["number"] = num;
+                            }
+                            else if (cr.Count == 2 && cr[0].Op == QuestForm.Op.IfStageDone && cr[0].What == q.FormKey && cr[1].Op == QuestForm.Op.SetStageIfRunning && cr[1].What == q.FormKey)
+                            {
+                                cl = trigLabels.FirstOrDefault(p => p[1] == "cast" && p[2] == an && Sch(p[3]) && p[4] == ((int)cr[0].Num).ToString() && p[5] == ((int)cr[1].Num).ToString());
+                                ct["prerequisite"] = (int)cr[0].Num; ct["sets"] = (int)cr[1].Num;
+                            }
+                            else throw No($"{an}: a cast whose rows are neither a number nor a stage");
+                            var cf = new JsonObject { ["id"] = (cl ?? throw No($"a cast trigger on {an} has no label"))[0] };
+                            foreach (var kv in ct) cf[kv.Key] = kv.Value?.DeepClone();
+                            if (hasEffect) cf["effect"] = cl[3][(school.Length + 1)..];
+                            triggers.Add(cf);
+                            continue;
+                        }
                         var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };
                         var dr = Death(Arrays(s.Properties, e), q.FormKey) ?? throw No($"{QuestForm.AliasScript} on {an} is no who-must-live death nor a trigger's rows");
                         // a trigger with an `until` (QuestForm.Triggers): its label names it
@@ -386,6 +460,22 @@ static class QuestFormRead
                 triggers.Add(t);
             }
         }
+        foreach (var fq in c.Mod.Quests.Where(x => x.EditorID?.StartsWith(q.EditorID + "_Fight_") == true))
+        {
+            var fa = fq.VirtualMachineAdapter?.Aliases.SingleOrDefault() ?? throw No($"{fq.EditorID}: a fight quest with no yield");
+            var fs = fa.Scripts.Single(x => x.Name == QuestForm.AliasScript);
+            var yr = Arrays(fs.Properties, e);
+            if (fs.Properties.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name == "On")?.Data != QuestForm.AliasOnYield || yr.Count != 4
+                || yr[0].Op != QuestForm.Op.IfStageDone || yr[0].What != q.FormKey || yr[1].Op != QuestForm.Op.SetStageIfRunning || yr[1].What != q.FormKey
+                || yr[2].Op != QuestForm.Op.EndFight || yr[3].Op != QuestForm.Op.StopQuest)
+                throw No($"{fq.EditorID}: a yield whose rows are not this quest's stage, the fight's end and the fight quest stopped");
+            var who = RefName(fq.Aliases[0].ForcedReference.FormKey, fq.EditorID!);
+            var stops = stageRows.Keys.Where(n => !rows.GetRange(stageRows[n].from, stageRows[n].to - stageRows[n].from).Any(r => r.Op == QuestForm.Op.StopOther && r.What == fq.FormKey)).ToList();
+            if (stops.Count != 1 || stops[0] != (int)yr[0].Num) throw No($"{fq.EditorID}: not every stage but the fight's stops the fight quest");
+            triggers.Add(new JsonObject { ["id"] = TrigId("yield", who, (int)yr[0].Num, (int)yr[1].Num, out _), ["kind"] = "yield", ["ref"] = who, ["prerequisite"] = (int)yr[0].Num, ["sets"] = (int)yr[1].Num });
+        }
+        foreach (var (an3, pre3, sets3) in zones)
+            triggers.Add(new JsonObject { ["id"] = TrigId("arrive", an3, pre3, sets3, out _), ["kind"] = "arrive", ["ref"] = an3, ["prerequisite"] = pre3, ["sets"] = sets3 });
         foreach (var (an2, pre2, sets2) in refTakes)
             triggers.Add(new JsonObject { ["id"] = TrigId("take", an2, pre2, sets2, out _), ["kind"] = "take", ["ref"] = an2, ["prerequisite"] = pre2, ["sets"] = sets2 });
         foreach (var (other, (orows, ost, oqid)) in c.Rows)
@@ -602,9 +692,9 @@ static class QuestFormRead
         var cell = CellOf(c, k, rec);
         var p = rec switch { IPlacedNpcGetter n => n.Placement!.Position, IPlacedObjectGetter o => o.Placement!.Position, _ => default };
         var near = QuestForm.Neighbours(c.Grid, cell, c.Where[k].world, c.Where[k].interior, p).ToHashSet();
-        var meshes = c.All.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => near.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
-        foreach (var m in Enumerable.Reverse(c.All))
-            foreach (var nav in m.EnumerateMajorRecords<INavigationMeshGetter>().Where(n => meshes.Contains(n.FormKey) && n.Data != null))
+        var meshes = c.Placed.Copies(near).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
+        // whether any plugin's copy of those navmeshes has the triangle (the plugins' order cannot change the answer)
+        foreach (var nav in Survey.Navs(c.All).Copies(meshes).Where(n => n.Data != null))
             {
                 var v = nav.Data!.Vertices;
                 foreach (var t in nav.Data.Triangles)
@@ -697,7 +787,15 @@ static class QuestFormRead
             case "switch_on" or "switch_off" or "lock_door" or "unlock_door" or "give_ownership": j["ref"] = refName(r.What, where); break;
             case "show_message":
                 j["text"] = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What)?.Description?.String ?? throw no($"{where}: message {r.What} is not ours"); break;
-            case "speaker_hostile": break;
+            case "speaker_hostile" or "character_menu": break;
+            case "kill": j["ref"] = refName(r.What, where); break;
+            case "fight_to_yield":
+                var fq = c.Mod.Quests.FirstOrDefault(x => x.FormKey == r.What) ?? throw no($"{where}: fight quest {r.What} is not ours");
+                if (fq.Aliases.Count != 1 || fq.Aliases[0].Name != QuestForm.FightAlias || fq.Aliases[0].Flags?.HasFlag(QuestAlias.Flag.Essential) != true || fq.Priority != 90)
+                    throw no($"{where}: {fq.EditorID} is no fight quest (one Essential alias, priority 90)");
+                j["ref"] = refName(fq.Aliases[0].ForcedReference.FormKey, where); break;
+            case "fade": j["to"] = r.Num switch { 1 => "black", 0 => "clear", _ => throw no($"{where}: a fade to {r.Num}") }; break;
+            case "choice": throw no($"{where}: a choice out of a stage's rows");
             case "start_quest": j["quest"] = quest(r.What); j["stage"] = (int)r.Num; break;
         }
         return j;

@@ -499,11 +499,7 @@ stages:
 - id: 20
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.20
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him keep the old silver setting
-    it came in, at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their
-    locked chest in the tower's inner room. I may fight the smugglers or slip past them, but if they catch me they will
-    all attack. The chest has a simple lock I can pick, and their boss carries its key. A man called the Collector, an
-    Imperial relic-hunter, has been asking after the Eye too."
+  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him keep the old silver setting it came in, at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. The smugglers will all attack if they see me, and their boss carries the chest's key. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
   directions: From Gideon's quay, follow the mangrove edge south-east to the leaning stone tower with the rotted pier; the
     inner room's door opens off the pier.
   objectives:
@@ -574,7 +570,7 @@ stages:
       by:
       - journal
       - ask:topic.mn-the-collector
-    - know: fight or sneak and pick
+    - know: who guards it and the chest's lock
       key on the boss: null
       by:
       - journal

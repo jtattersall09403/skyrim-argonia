@@ -208,3 +208,10 @@ def test_a_dropped_name_is_a_difference():
     out = run(d, b)
     assert any("names.item.lockpick: designed \"Lockpick\", built null" in x for x in out), out
     assert any("ref thing.example.mace.name: designed \"Steel Mace\", built null" in x for x in out), out
+
+
+def test_an_empty_read_back_is_not_a_pass(tmp_path):
+    """Two empty folders differ in nothing, and that is no proof: the diff refuses to pass when it compared nothing."""
+    (tmp_path / "d").mkdir()
+    (tmp_path / "b").mkdir()
+    assert D.main(tmp_path / "d", tmp_path / "b") == 2

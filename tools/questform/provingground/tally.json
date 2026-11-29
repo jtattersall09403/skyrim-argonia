@@ -1,0 +1,1154 @@
+{
+ "shapes": {
+  "ending.completed": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "ending.failed": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "gate.alive": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.cast": {
+   "used_by": [
+    "MN12"
+   ]
+  },
+  "gate.dead": {
+   "used_by": [
+    "MN12"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.gold": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN10",
+    "MN12",
+    "MN14"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.item": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN17",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.number": {
+   "used_by": [
+    "MN01",
+    "MN14"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.skill": {
+   "used_by": [
+    "MN06",
+    "MN10",
+    "MN12",
+    "MN14"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "gate.stage": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "must_live.fail": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17"
+   ]
+  },
+  "must_live.until": {
+   "used_by": [
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13"
+   ]
+  },
+  "objective.marker:activator": {
+   "used_by": [
+    "MN18",
+    "MN19"
+   ]
+  },
+  "objective.marker:book": {
+   "used_by": [
+    "MN15"
+   ]
+  },
+  "objective.marker:container": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN12",
+    "MN14"
+   ]
+  },
+  "objective.marker:creature": {
+   "used_by": [
+    "MN14",
+    "MN18"
+   ]
+  },
+  "objective.marker:door": {
+   "used_by": [
+    "MN01",
+    "MN04",
+    "MN09",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN16",
+    "MN17",
+    "MN18"
+   ]
+  },
+  "objective.marker:marker": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "objective.marker:person": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN16",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "objective.marker:thing": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN12",
+    "MN15"
+   ]
+  },
+  "owed.ally_power": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "owed.defence_hour": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "owed.place_change": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "owed.potion_handin": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "owed.rest_visitor": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "owed.theft_start": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.add_number": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.change_regard:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.character_menu": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.choice": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.ending_scene": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.fade": {
+   "used_by": [
+    "MN03"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.fade_gone": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.give_gold": {
+   "used_by": [
+    "MN04",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN12",
+    "MN13"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.give_item": {
+   "used_by": [
+    "MN01",
+    "MN03",
+    "MN10",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN17",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.give_ownership:container@inside": {
+   "used_by": [
+    "MN05",
+    "MN14"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.join_faction": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.kill:person@inside": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.learn_power": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.leave_faction": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.make_enemy": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.make_peace": {
+   "used_by": [
+    "MN14",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.mark_on_map:marker@outside": {
+   "used_by": [
+    "MN04",
+    "MN11",
+    "MN12",
+    "MN13"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.open_recipe": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.own_room": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.raise_skill": {
+   "used_by": [
+    "MN01"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.set_bounty": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.set_number": {
+   "used_by": [
+    "MN01",
+    "MN09",
+    "MN10",
+    "MN13",
+    "MN17",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.set_rank": {
+   "used_by": [
+    "MN13",
+    "MN17",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.set_stage": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.show_message": {
+   "used_by": [
+    "MN03",
+    "MN18"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.speaker_hostile": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.start_quest": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.switch_off:activator@inside": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.switch_off:enable_parent@outside": {
+   "used_by": [],
+   "planned_by": [
+    "the place quest states: the Hist's living and dead enable-parent swap (newworld/places/*/states.jsonl)"
+   ]
+  },
+  "result.switch_off:person@outside": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.switch_on:container@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "result.switch_on:creature@inside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.switch_on:creature@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "result.switch_on:person@inside": {
+   "used_by": [
+    "MN10",
+    "MN17"
+   ]
+  },
+  "result.switch_on:person@outside": {
+   "used_by": [
+    "MN11",
+    "MN17"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.switch_on:thing@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "result.take_gold": {
+   "used_by": [
+    "MN05",
+    "MN14"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.take_item": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN05",
+    "MN08",
+    "MN11",
+    "MN18",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.teach_spell:load_order_spell": {
+   "used_by": [
+    "MN01",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "the opening: teach a load-order spell (blocks.md teach_spell; MN01)"
+   ]
+  },
+  "result.unlock_door:door@outside": {
+   "used_by": [
+    "MN01",
+    "MN18"
+   ],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.found:death": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.found:take": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.game": {
+   "used_by": [
+    "MN01",
+    "MN17"
+   ]
+  },
+  "start.line": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "start.quest_stage": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "trigger.cast:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.death:creature@inside": {
+   "used_by": [
+    "MN18"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.death:creature@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.death:person@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.death:person@outside": {
+   "used_by": [
+    "MN14",
+    "MN17",
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:answer:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN13",
+    "MN17"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:topic:creature@inside": {
+   "used_by": [
+    "MN14"
+   ]
+  },
+  "trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN06",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "trigger.quest_stage": {
+   "used_by": [
+    "MN17"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:container@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:container@outside": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN14",
+    "MN16"
+   ]
+  },
+  "trigger.take:thing@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@outside": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN12",
+    "MN15",
+    "MN16"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.use:activator@inside": {
+   "used_by": [
+    "MN19"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:activator@outside": {
+   "used_by": [
+    "MN18"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.use:container@inside": {
+   "used_by": [
+    "MN12"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:container@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:door@inside": {
+   "used_by": [
+    "MN12"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:door@outside": {
+   "used_by": [
+    "MN12",
+    "MN14",
+    "MN18"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:read:book@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:read:book@outside": {
+   "used_by": [
+    "MN06",
+    "MN11"
+   ]
+  },
+  "trigger.yield:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  }
+ },
+ "adjacencies": {
+  "result.choice > result.fade": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.open_recipe + trigger.take:thing@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.switch_on:creature@inside + trigger.death:creature@inside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "result.switch_on:person@inside + trigger.death:person@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "result.switch_on:thing@outside + trigger.use:read:book@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "result.teach_spell:load_order_spell + trigger.death:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.unlock_door:door@outside + trigger.use:door@outside": {
+   "used_by": [
+    "MN18"
+   ],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.found:death > trigger.line:topic:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.found:take > trigger.line:topic:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "start.line > trigger.line:topic:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "trigger.cast:person@outside > trigger.take:thing@outside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.death:creature@inside > trigger.take:thing@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.death:person@outside > trigger.take:thing@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:answer:person@outside > trigger.death:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN13",
+    "MN17"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN08",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN04"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:container@outside": {
+   "used_by": [
+    "MN05",
+    "MN08"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:thing@outside": {
+   "used_by": [
+    "MN03"
+   ]
+  },
+  "trigger.line:topic:person@outside > result.learn_power": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.death:person@outside": {
+   "used_by": [
+    "MN14",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN13",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:creature@inside": {
+   "used_by": [
+    "MN14"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN02"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN11",
+    "MN12",
+    "MN14",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN06",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.take:thing@outside": {
+   "used_by": [
+    "MN03"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.use:door@outside": {
+   "used_by": [
+    "MN12"
+   ]
+  },
+  "trigger.quest_stage > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "trigger.quest_stage > trigger.quest_stage": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10"
+   ]
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "trigger.take:container@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN09"
+   ]
+  },
+  "trigger.take:thing@inside > result.choice": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@inside > trigger.use:container@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@inside > trigger.use:door@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@inside > trigger.use:read:book@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN02"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN02",
+    "MN03"
+   ],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN16"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.use:activator@outside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  },
+  "trigger.use:activator@inside > trigger.death:person@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:activator@outside > trigger.use:door@outside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
+  "trigger.use:container@inside > trigger.take:container@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:container@inside > trigger.use:door@inside": {
+   "used_by": [
+    "MN12"
+   ]
+  },
+  "trigger.use:door@inside > result.fade_gone": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:door@inside > trigger.death:creature@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:door@inside > trigger.take:thing@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.use:door@outside > trigger.death:creature@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
+  "trigger.use:read:book@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN06",
+    "MN11"
+   ]
+  },
+  "trigger.yield:person@outside > trigger.line:topic:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
+   ]
+  }
+ }
+}

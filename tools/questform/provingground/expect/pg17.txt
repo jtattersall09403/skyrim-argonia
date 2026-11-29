@@ -1,0 +1,9 @@
+station pg17 ARG_PG_PG17 Station 17: A stage that kills one named person
+step 1 ask Hall Keeper 17 to begin
+when stage ARG_PG_PG17 >= 10
+expect objective ARG_PG_PG17 10 shown
+step 2 ask her to say the word: the man beside her falls dead
+when stage ARG_PG_PG17 >= 30
+expect done ARG_PG_PG17 20
+expect done ARG_PG_PG17 30
+expect quest ARG_PG_PG17 completed

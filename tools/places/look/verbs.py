@@ -6,6 +6,7 @@ import copy
 import json
 import math
 import os
+import re
 import time
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
-HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
+HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -162,11 +163,9 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
-        if vw and verb == "swap":   # the after view looks at the piece that now stands where the old one did
-            moved = {s["old"]: s["new"] for s in res.get("swaps") or []}
-            vw = [moved.get(w, w) for w in vw]
-        if vw:
-            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
+        if vw:   # a move's after is framed on the thing where it now is, the same camera carried with it
+            cam = moved_cam(before["cam"], mv) if verb == "move" else before["cam"]
+            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=cam, space=space)
             p = _out(place, f"{verb}-before-after")
             res["png"] = _save(draw.pair(before["img"], after["img"], "before", f"after {verb}"), p)
         return res
@@ -212,6 +211,19 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
 
 
 # ---------- views ----------
+def moved_cam(cam: dict | None, d) -> dict | None:
+    """A camera carried by a move's shift: its eye, target and line moved with the thing it looks at."""
+    if not cam:
+        return cam
+    out = copy.deepcopy(cam)
+    for k in ("pos", "target"):
+        if k in out:
+            out[k] = [round(float(v) + float(dv), 2) for v, dv in zip(out[k], d)] + list(out[k][3:])
+    if out.get("line"):
+        out["line"] = [[float(v) + float(dv) for v, dv in zip(pt, d)] + list(pt[3:]) for pt in out["line"]]
+    return out
+
+
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
     d.open(place)
@@ -793,6 +805,24 @@ def room_cam(sc, th, side, height, w, h, o) -> dict:
     return cam
 
 
+STEP_IN = 128.0    # the eye view of a room stands this far in from where the way in lands
+
+
+def first_step_in(sc, at, box, inset: float = 60.0):
+    """Where a player first stands inside the furnished room: the way in's landing when it lies within the room's
+    furnished box, else the walkable floor nearest it inside that box (a door at the end of an entry passage through a
+    cave mound lands in the passage, whose walls fill an eye view from there)."""
+    x1, y1, x2, y2 = box
+    at = np.asarray(at, float)
+    if x1 + inset <= at[0] <= x2 - inset and y1 + inset <= at[1] <= y2 - inset:
+        return at
+    C = sc.ground.centres() if len(sc.ground.T) else np.zeros((0, 3))
+    C = C[(C[:, 0] >= x1 + inset) & (C[:, 0] <= x2 - inset) & (C[:, 1] >= y1 + inset) & (C[:, 1] <= y2 - inset)] if len(C) else C
+    if not len(C):
+        return np.array([min(max(at[0], x1 + inset), x2 - inset), min(max(at[1], y1 + inset), y2 - inset)])
+    return C[np.argmin(np.hypot(C[:, 0] - at[0], C[:, 1] - at[1])), :2].astype(float)
+
+
 def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     """A room's overview: from its door at eye height, looking to the room's middle; and straight down on its plan
     box with the ceiling cut away."""
@@ -818,9 +848,11 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
         ext = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]}.get(sc.info.get("door_from")) or {}
         arr = (ext.get("door") or {}).get("to_pos")   # where the way in lands inside the room
         at = np.asarray(arr[:2], float) if arr else np.array([door["m"][0][3], door["m"][1][3]], float)
-        at = at + (mid - at) / max(float(np.linalg.norm(mid - at)), 1e-9) * (0 if arr else 100)
+        # a step in from the landing: the door's own frame, the ivy or the curtain hung at it never fill the lens
+        at = at + (mid - at) / max(float(np.linalg.norm(mid - at)), 1e-9) * min(STEP_IN, float(np.linalg.norm(mid - at)) / 2)
     else:
         at = mid
+    at = first_step_in(sc, at, (x1, y1, x2, y2))
     z = _floor_at(sc, *at) + geom.EYE
     look = mid if float(np.linalg.norm(mid - at)) > 200 else at + np.array([0, 400.0])
     eye = {"pos": [float(at[0]), float(at[1]), z], "target": [float(look[0]), float(look[1]), z - 20], "up": [0, 0, 1],
@@ -1103,6 +1135,20 @@ def _rows(sc, th):
     return [rows[p["id"]] for p in th["pieces"] if p["id"] in rows]
 
 
+def scale_allowed(sc, r: dict, s: float) -> None:
+    """Refuse a scale the furnishing rule forbids (a thing a player picks up, a standard container, furniture under
+    0.9, a basket outside 0.9 to 1.1, a sack under 0.75): `interiors.scaled` on the piece as it would stand."""
+    from tools.places import interiors
+    p = next((q for q in sc.pieces if q["id"] == r["id"]), None)
+    if p is None:
+        return
+    m = xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], s)
+    types = {k: (b or {}).get("type") or "" for k, b in sc.bases.items()}
+    bad = interiors.scaled([dict(p, m=m)], types)
+    if bad:
+        raise ValueError(f"{r['id']} ({p.get('edid')}) at scale {s}: {bad[0]['rule']}")
+
+
 def _pose(r):
     return copy.deepcopy({"pos": r["pos"], "rot": r.get("rot") or [0, 0, 0], "scale": r.get("scale", 1), "seat": r.get("seat")})
 
@@ -1150,7 +1196,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         from tools.places.look import paintverb
         from tools.places.look.scene import data_out
         return paintverb.run(sc, args, data_out())
-    th = hands.thing(sc, pos[0], bool(o.get("piece"))) if verb in ("move", "turn", "tilt", "roll", "sink") else sc.resolve(pos[0])
+    th = hands.thing(sc, pos[0], bool(o.get("piece"))) if verb in ("move", "turn", "tilt", "roll", "sink", "scale") else sc.resolve(pos[0])
     rows = _rows(sc, th)
     if not rows:
         raise ValueError(f"{pos[0]} has no pieces to act on")
@@ -1170,6 +1216,14 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             nx, ny = cx + ox * math.cos(a) + oy * math.sin(a), cy - ox * math.sin(a) + oy * math.cos(a)   # clockwise, as the game's yaw
             ops.append(_move_op(r, _shift(r, nx - r["pos"][0], ny - r["pos"][1], 0.0, rot=a, moved=ids)))
         return ops
+    if verb == "scale":   # one piece to a new scale, within the furnishing rule (tools/places/interiors.scaled)
+        if len(rows) != 1:
+            raise ValueError(f"{pos[0]} has {len(rows)} pieces: scale one piece at a time (--piece)")
+        r = rows[0]
+        a = _pose(r)
+        a["scale"] = round(float(pos[1]), 4)
+        scale_allowed(sc, r, a["scale"])
+        return [_move_op(dict(r, scale=r.get("scale", 1.0)), a)]
     if verb in ("tilt", "roll"):   # about the piece's own X (tilt: its front end down) or own Y (roll: clockwise from behind)
         if len(rows) != 1:
             raise ValueError(f"{pos[0]} has {len(rows)} pieces: {verb} one piece at a time (--piece)")
@@ -1209,13 +1263,32 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     raise ValueError(verb)
 
 
+def riders_kept(sc, carrier: str, dz: float) -> list[dict]:
+    """What is seated `on` a piece whose height changes by dz while it stays where it is (a lantern's light, when the
+    lantern is swapped and raised to keep its underside): one ref.move per rider setting its seat's dz so the seat
+    still gives the height it has."""
+    if not dz:
+        return []
+    space_rows = sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values()
+    out = []
+    for q in space_rows:
+        s = q.get("seat") or {}
+        if q.get("removed") or s.get("mode") != "on" or s.get("on") != carrier:
+            continue
+        ns = dict(s, dz=round(float(s.get("dz", 0.0)) - dz, 3))
+        out.append({"op": "ref.move", "space": sc.space, "id": q["id"], "call": "fault",
+                    "before": {"pos": copy.deepcopy(q["pos"]), "seat": copy.deepcopy(s)},
+                    "after": {"pos": copy.deepcopy(q["pos"]), "seat": ns}})
+    return out
+
+
 def _swap(sc, rows, pos, o, sess) -> list[dict]:
     """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
-    like-for-like swap pass, place-adapt): one ref.remove and one ref.add per piece, the new row keeping the old one's
-    pose, scale, seat, ownership, flags and door, at a height that puts the new mesh's underside where the old one's
-    was (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
-    gives each swap's footprint before and after, what the new mesh cuts into, and the place files that name the old
-    id (a bed a person sleeps in, a quest spot) so they are re-pointed."""
+    like-for-like swap pass, place-adapt): one ref.move per piece that changes its base, so the row keeps its id (a
+    bed a person sleeps in, a quest spot or the owner's open session naming it stay right), its pose, scale, seat,
+    ownership, flags and door, at a height that puts the new mesh's underside where the old one's was
+    (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
+    gives each swap's footprint before and after and what the new mesh cuts into."""
     why = str(o.get("why") or "").strip()
     if len(pos) < 2 or not why:
         raise ValueError('swap <piece> <base> [--same] --why "<why the new piece fits this place>"')
@@ -1230,17 +1303,17 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         raise ValueError(f"{new_base} is not in the catalogue (`python -m tools.places swap <place> candidates <piece>`)")
     ops, report = [], []
     for r in rows:
-        n = next_n(sc, sess, "SWAP")
-        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
-        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        nr = dict(copy.deepcopy(r), base=new_base, why=why, swapped_from=r.get("swapped_from") or r["base"])
         dz, fp = hands.reseat_dz(sc, r, nr)
         nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
         if (nr.get("seat") or {}).get("mode", "free") != "free":
             nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
-        ops.append({"op": "ref.remove", "space": sc.space, "id": r["id"], "call": "fault", "before": copy.deepcopy(r)})
-        ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": nr})
+        keys = ("base", "pos", "seat", "why", "swapped_from")
+        ops.append({"op": "ref.move", "space": sc.space, "id": r["id"], "call": "fault",
+                    "before": {k: copy.deepcopy(r.get(k)) for k in keys}, "after": {k: copy.deepcopy(nr.get(k)) for k in keys}})
+        ops += riders_kept(sc, r["id"], dz)
         from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
-        lit = light_row(nr, f"{nr['id']}L", sc.space == "exterior")
+        lit = light_row(nr, f"{sc.place_id}.{re.sub(r'[^A-Za-z0-9]', '', nr['id'].split('.')[-1])}SWAPL", sc.space == "exterior")
         kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
             (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
         if lit and not kept:
@@ -1248,10 +1321,10 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         from tools.places import swap as swap_tool
         mo = swap_tool.markers((sc.piece(r) or {}).get("model")) if r.get("kind") == "furniture" else None
         mn = swap_tool.markers((sc.piece(nr) or {}).get("model")) if r.get("kind") == "furniture" else None
-        report.append({"old": r["id"], "new": nr["id"], "dz": round(dz, 1), **fp,
+        report.append({"id": r["id"], "from": r["base"], "to": new_base, "dz": round(dz, 1), **fp,
                        **({"markers_before": mo, "markers_after": mn, "keeps_use": swap_tool.keeps_markers(mo, mn)}
                           if r.get("kind") == "furniture" else {}),
-                       "bleeds_into": hands.cuts_into(sc, r, nr), "named_by": hands.named_by(sc, r["id"])})
+                       "bleeds_into": hands.cuts_into(sc, r, nr)})
     if ops:
         ops[0]["_swaps"] = report[:12]
     return ops

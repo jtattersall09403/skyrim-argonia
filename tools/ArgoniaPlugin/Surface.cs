@@ -206,7 +206,7 @@ static class Surface
     // Every placed static (or other modelled base) whose model lies under x,y, highest first; the land last.
     static object? prepFor; static FormKey prepWorld;
     static Dictionary<FormKey, (string? EditorID, string? Model, IObjectBoundsGetter? ObjectBounds)> bases = [];
-    static Dictionary<FormKey, IPlacedObjectGetter>? allRefs;
+    static PlacedTable? allRefs;
     static readonly Dictionary<string, List<(P3Float, P3Float, P3Float)>?> meshCache = new(StringComparer.OrdinalIgnoreCase);
     // The plugin paths of the load order, set by the command that loaded them (seed), for the asset reader.
     public static string[] Paths = [];
@@ -214,14 +214,12 @@ static class Surface
     {
         if (!ReferenceEquals(prepFor, mods) || prepWorld != world)
         {
-            prepFor = mods; prepWorld = world; Bases(mods);
-            allRefs = [];
-            foreach (var m in mods)
-                foreach (var w in m.Worldspaces.Where(w => w.FormKey == world))
-                    foreach (var r in (w.TopCell?.Persistent ?? []).Concat(w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).SelectMany(c => c.Persistent.Concat(c.Temporary))))
-                        if (r is IPlacedObjectGetter o && o.Placement != null) allRefs[o.FormKey] = o;
+            Survey.Lap("under: before"); prepFor = mods; prepWorld = world; Bases(mods); Survey.Lap("under: bases");
+            // the world's placed objects by form key, their records read only near a point asked for
+            allRefs = new PlacedTable(mods, world, r => r is IPlacedObjectGetter o && o.Placement != null);
+            Survey.Lap("under: refs");
         }
-        var hits = UnderRefs(allRefs!.Values.Where(o => MathF.Abs(o.Placement!.Position.X - x) < radius && MathF.Abs(o.Placement!.Position.Y - y) < radius), assets, x, y);
+        var hits = UnderRefs(allRefs!.Near(x, y, radius).Cast<IPlacedObjectGetter>(), assets, x, y);
         if (Land(mods, world, x, y) is float lz) hits.Add(new Hit("land", FormKey.Null, FormKey.Null, null, "", lz, lz));
         return hits;
     }

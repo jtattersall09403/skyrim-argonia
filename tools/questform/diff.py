@@ -186,6 +186,9 @@ def diff_form(d: dict, b: dict, res: Resolver) -> list[str]:
                                          sets=("shown_at", "completed_at", "targets")))
 
     def ref_fn(w, x, y):
+        # an empty container's exact contents read back as none: the same
+        x = {**x, "contents": x.get("contents") or None}
+        y = {**y, "contents": y.get("contents") or None}
         r = _fields(w, {**x, "hostile": bool(x.get("hostile"))}, {**y, "hostile": bool(y.get("hostile"))},
                     ("kind", "enabled", "hostile", "lock", "owner", "contents", "count", "level")
                     + (("name",) if x.get("kind") == "thing" else ()))
@@ -210,9 +213,13 @@ def diff_form(d: dict, b: dict, res: Resolver) -> list[str]:
         else:
             r += _fields(w, x, y, ("placement",))
             ax, ay = x.get("at"), y.get("at")
-            if (ax is None) != (ay is None) or (ax and (ax["cell"] != ay["cell"] or ax["interior"] != ay["interior"]
-                                                       or math.dist((ax["x"], ax["y"], ax["z"]),
-                                                                    (ay["x"], ay["y"], ay["z"])) > POS_UNITS)):
+            # an existing ref outdoors in the new world may name the worldspace for its cell, as a quest spot does,
+            # and its studio spot says where it stands across the ground (x, y), not its height
+            world = bool(ax and ay and ax["cell"] == NW_WORLD and not ax["interior"] and not ay["interior"])
+            far = ax and ay and (math.dist((ax["x"], ax["y"]), (ay["x"], ay["y"])) if world else
+                                 math.dist((ax["x"], ax["y"], ax["z"]), (ay["x"], ay["y"], ay["z"]))) > POS_UNITS
+            if (ax is None) != (ay is None) or (ax and ((ax["cell"] != ay["cell"] and not world)
+                                                       or ax["interior"] != ay["interior"] or far)):
                 r.append(f"{w}.at: designed {_show(ax)}, built {_show(ay)}")
         return r
     out += keyed("ref", d["refs"], b["refs"], lambda r: r["id"], lambda r: r["id"], ref_fn)
@@ -257,4 +264,8 @@ def main(designed, built) -> int:
         print(ln)
     n = len(_load(designed))
     print(f"questform diff: {n} designed form(s), {len(lines)} difference(s)")
+    if n == 0:
+        # nothing compared is not a pass: an empty read-back (no forms found, a wrong folder) would read as zero
+        print("questform diff: no designed forms read, nothing was compared")
+        return 2
     return 1 if lines else 0

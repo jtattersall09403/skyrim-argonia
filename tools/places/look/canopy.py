@@ -1,7 +1,7 @@
-"""Seeing past trees: which pieces are canopy (a tree's crown, a Hist, hanging moss and vines; never roots), the
+"""Seeing past trees: which pieces are canopy (a tree's crown, a Hist, hanging moss and vines; never roots or a sap pool), the
 height over the subject's ground the canopy is cut at, and how much of a subject the canopy hides from a camera
 (rays through the subject's points, first hit by pick's own box test). Pure numbers; the page cuts the canopy
-(agent.js canopyCut) by the same names."""
+(agent.js canopyCut) by the same names, never the shot's own subject."""
 from __future__ import annotations
 
 import re
@@ -11,7 +11,7 @@ import numpy as np
 from tools.places.look import geom
 
 CANOPY = re.compile(r"tree|hist|canopy|moss|vine|willow|mangrove|palm|fern|hanging|leaves|branch", re.I)
-ROOTS = re.compile(r"root|stump|log", re.I)
+ROOTS = re.compile(r"root|stump|log|pool|puddle", re.I)   # a Hist's sap pool lies on the ground: never cut
 HEAD = 250.0        # cut this far over the subject's ground: over a person's head, under every crown
 
 

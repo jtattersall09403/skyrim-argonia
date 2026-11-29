@@ -95,7 +95,9 @@ static class C
 
     public static float[] V(P3Float p) => new[] { p.X, p.Y, p.Z };
 
-    public static Dictionary<string, object?> Ref(IPlacedGetter r, ILinkCache? cache)
+    /// A ref's row. With the world's tables (PlacedTable, RecordTable) its partner door and its base are looked up in
+    /// them, as the link cache would find them, without the link cache's table of every record of the world.
+    public static Dictionary<string, object?> Ref(IPlacedGetter r, ILinkCache? cache, PlacedTable? placed = null, RecordTable? recs = null)
     {
         var d = new Dictionary<string, object?> { ["fk"] = Key(r.FormKey), ["flags"] = r.MajorRecordFlagsRaw, ["deleted"] = r.IsDeleted };
         switch (r)
@@ -108,11 +110,14 @@ static class C
                 {
                     var dd = new Dictionary<string, object?> { ["to_ref"] = Key(t.Door.FormKey), ["to_pos"] = V(t.Position), ["to_rot"] = V(t.Rotation) };
                     // the partner door's placement and its own marker: where a copy's pair stands and lands
-                    if (cache != null && cache.TryResolve<IPlacedObjectGetter>(t.Door.FormKey, out var pd) && pd.Placement is { } pp)
+                    if ((placed != null ? (placed.TryGetValue(t.Door.FormKey, out var pw) ? pw.rec as IPlacedObjectGetter : null)
+                         : cache != null && cache.TryResolve<IPlacedObjectGetter>(t.Door.FormKey, out var pc) ? pc : null) is { } pd && pd.Placement is { } pp)
                     {
                         dd["partner_pos"] = V(pp.Position); dd["partner_rot"] = V(pp.Rotation);
                         if (pd.TeleportDestination is { } pt) { dd["partner_to_pos"] = V(pt.Position); dd["partner_to_rot"] = V(pt.Rotation); }
                     }
+                    // its navmesh door link (XNDP): the mesh and triangle on its own side where the partner's arrival lies
+                    if (o.NavigationDoorLink is { } nl && !nl.NavMesh.IsNull) dd["navlink"] = new object[] { Key(nl.NavMesh.FormKey), nl.TeleportMarkerTriangle };
                     d["door"] = dd;
                 }
                 if (!o.Owner.IsNull) d["owner"] = Key(o.Owner.FormKey);
@@ -144,12 +149,19 @@ static class C
             default:
                 d["base"] = ""; break;
         }
-        if (cache != null && d["base"] is string bk && bk != "" && cache.TryResolve<IMajorRecordGetter>(Fk(bk), out var b))
+        if (d["base"] is string bk && bk != "" && Any(Fk(bk), cache, placed, recs) is { } b)
         {
             d["base_type"] = Sig(b); d["base_edid"] = b.EditorID; d["model"] = Model(b);
             if (b is IObjectBoundedGetter ob && ob.ObjectBounds is { } bb) d["bounds"] = new[] { bb.First.X, bb.First.Y, bb.First.Z, bb.Second.X, bb.Second.Y, bb.Second.Z };
         }
         return d;
+    }
+
+    /// The record of a key whatever its type, as an untyped link-cache lookup finds it: from the world's tables when given.
+    public static IMajorRecordGetter? Any(FormKey k, ILinkCache? cache, PlacedTable? placed, RecordTable? recs)
+    {
+        if (recs != null) return recs.Get(k) ?? (placed != null && placed.TryGetValue(k, out var p) ? p.rec : null);
+        return cache != null && cache.TryResolve<IMajorRecordGetter>(k, out var b) ? b : null;
     }
 
     /// A ref's primitive (XPRM: the shape a collision marker, a trigger or a room marker has) as the ref shape writes it:

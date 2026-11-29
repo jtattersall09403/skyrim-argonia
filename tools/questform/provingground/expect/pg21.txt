@@ -1,0 +1,23 @@
+station pg21 ARG_PG_PG21 Station 24: A fight that ends in a yield
+step 1 ask Keeper 24 to begin
+when stage ARG_PG_PG21 >= 10
+expect objective ARG_PG_PG21 10 shown
+step 2 say Fight me, then: he fights you
+when stage ARG_PG_PG21 >= 20
+expect objective ARG_PG_PG21 20 shown
+expect quest ARG_PG_PG21_Fight_person_pg21_keeper running
+step 3 walk well away until he stops fighting: the fight is off and he is mortal again
+when quest ARG_PG_PG21_Fight_person_pg21_keeper stopped
+expect alias ARG_PG_PG21_Fight_person_pg21_keeper opponent empty
+expect stage ARG_PG_PG21 = 20
+step 4 come back and say Again.: he fights you once more
+when quest ARG_PG_PG21_Fight_person_pg21_keeper running
+expect alias ARG_PG_PG21_Fight_person_pg21_keeper opponent filled
+step 5 beat him: he drops to a knee and yields, alive, and stops fighting
+when stage ARG_PG_PG21 >= 30
+expect objective ARG_PG_PG21 30 shown
+expect quest ARG_PG_PG21_Fight_person_pg21_keeper stopped
+expect alias ARG_PG_PG21_Fight_person_pg21_keeper opponent empty
+step 6 speak with him
+when stage ARG_PG_PG21 >= 40
+expect quest ARG_PG_PG21 completed

@@ -126,11 +126,24 @@ def test_a_roof_far_above_holds_nothing_and_trees_hold_only_hangers():
     g = Flat(0)
     house = piece("house", [0, 0, 0], [-300, -300, 0], [300, 300, 800], kind="building")
     deck = piece("deck", [0, 0, 300], [-50, -50, 0], [50, 50, 20])          # inside the house's box, far under its top
-    tree = piece("tree", [3000, 0, 0], [-300, -300, 0], [300, 300, 2000], kind="tree")
+    tree = piece("tree", [3000, 0, 0], [-300, -300, 0], [300, 300, 1520], kind="tree")      # its crown's underside 20 over
     lantern = piece("lantern", [3000, 0, 1500], [-10, -10, -60], [10, 10, 0], kind="clutter", edid="LanternHang")
     plank = piece("plank", [3000, 200, 1500], [-80, -20, 0], [80, 20, 10], edid="Plank")    # in the canopy, on nothing
     ids = {x["id"] for x in geom.faults([house, deck, tree, lantern, plank], g) if x["fault"] == "floats"}
     assert ids == {"deck", "plank"}
+
+
+def test_a_hanging_thing_hangs_only_from_a_mesh_at_its_top_never_from_a_crowns_box():
+    """A rope sconce whose top ends in the air inside a tree's crown (the crown's box round it, no limb at it) hangs
+    from nothing, and its lantern hanging from it floats with it; one whose top meets a limb is held."""
+    g = Flat(0)
+    crown = piece("crown", [0, 0, 0], [-400, -400, 0], [400, 400, 2000], kind="tree")      # its surface 400 away across
+    rope = piece("rope", [0, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
+    lamp = piece("lamp", [0, 0, 690], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="CandleLanternwithCandle01")
+    assert {x["id"] for x in geom.faults([crown, rope, lamp], g) if x["fault"] == "floats"} == {"rope", "lamp"}
+    limb = piece("limb", [3000, 0, 0], [-200, -20, 0], [200, 20, 1240], kind="tree")      # a limb's top 40 over the rope's
+    held = piece("held", [3000, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
+    assert not [x for x in geom.faults([limb, held], g) if x["fault"] == "floats" and x["id"] == "held"]
 
 
 def test_span_ends_doors_and_unresolved():
@@ -424,6 +437,15 @@ def test_kit_pieces_fixed_to_the_shell_are_held_and_a_lone_floater_is_not():
     f = geom.faults([wall, arch, lone], g)
     assert {x["id"] for x in f if x["fault"] == "floats"} == {"arch", "lone"}
     assert {x["id"] for x in room.held_by_shell(f, [wall, arch, lone]) if x["fault"] == "floats"} == {"lone"}
+
+
+def test_an_arch_end_on_the_shell_is_held_and_a_kit_floor_is_never_buried():
+    from tools.places.look import room
+    wall = piece("wall", [0, 0, 0], [0, -200, 0], [20, 200, 600], kind="building")
+    arch = dict(piece("arch", [30, 0, 400], [-10, -100, 0], [10, 100, 100], kind="building"), edid="XanmeerPortcullisArch01")
+    floor = dict(piece("fl", [0, 0, -300], [-300, -300, 0], [300, 300, 10], kind="static"), edid="XanmeerIntWallFloor3x3")
+    f = [{"id": "arch", "fault": "unsupported end"}, {"id": "fl", "fault": "buried"}]
+    assert room.held_by_shell(f, [wall, arch, floor]) == []
 
 
 def test_openings_onto_the_void_are_placed_where_the_way_out_meets_the_room():
@@ -905,3 +927,28 @@ def test_a_town_s_section_is_its_middle_at_a_readable_scale_and_its_subject_what
     # a section that draws what it cuts is good though a tree fills more of it; one that draws nothing fails
     assert survey.section_verdict({"capture": "failed", "subject_seen": 0.36, "why": "a tree fills more"})["capture"] == "good"
     assert survey.section_verdict({"capture": "failed", "subject_seen": 0.0, "why": "not drawn"})["capture"] == "failed"
+
+
+def test_a_swap_that_raises_a_lantern_keeps_its_light_where_it_burns():
+    """A lantern swapped for a taller one is raised to keep its underside; the light seated on it keeps its height,
+    its seat's dz lowered by the same amount, so the seat check still finds it where it is."""
+    from types import SimpleNamespace
+    from tools.places.look.verbs import riders_kept
+    light = {"id": "p.L", "pos": [0.0, 0.0, 145.0], "seat": {"mode": "on", "on": "p.LANTERN", "dz": -16.6}}
+    other = {"id": "p.X", "pos": [0.0, 0.0, 10.0], "seat": {"mode": "on", "on": "p.DECK", "dz": 3.0}}
+    sc = SimpleNamespace(space="exterior", files={"spaces": {"exterior": {"refs": [light, other]}}})
+    ops = riders_kept(sc, "p.LANTERN", 17.0)
+    assert [o["id"] for o in ops] == ["p.L"]
+    assert ops[0]["after"] == {"pos": [0.0, 0.0, 145.0], "seat": {"mode": "on", "on": "p.LANTERN", "dz": -33.6}}
+    assert riders_kept(sc, "p.LANTERN", 0.0) == []
+
+
+def test_a_moves_after_view_is_framed_on_the_thing_where_it_now_is():
+    """The before and after of a move: the same camera, carried with the thing, so the after shows it at its new
+    spot, not the empty ground it left."""
+    from tools.places.look.verbs import moved_cam
+    cam = {"pos": [0.0, -300.0, 170.0], "target": [0.0, 0.0, 20.0], "up": [0, 0, 1], "line": [[0.0, 0.0], [10.0, 0.0]]}
+    got = moved_cam(cam, [-80.0, -85.0, 30.0])
+    assert got["pos"] == [-80.0, -385.0, 200.0] and got["target"] == [-80.0, -85.0, 50.0] and got["up"] == [0, 0, 1]
+    assert got["line"] == [[-80.0, -85.0], [-70.0, -85.0]] and cam["pos"] == [0.0, -300.0, 170.0]
+    assert moved_cam(None, [1, 2, 3]) is None

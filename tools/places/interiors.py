@@ -19,7 +19,18 @@ Furnishing and clutter): what a hand pass inside a room must leave true, measure
   Outdoors the same holds by a stall, a tent, a fire, a rack or a wall.
 - A RULED ROW is three or more loose things of one base on one straight line, evenly spaced and turned alike: laid
   by arithmetic, never by a hand.
-- By default the three are reported for what a hand placed, moved or swapped; `--all` reads the source's own too.
+- SCALED: a piece at a scale a hand may not give it: a thing a player picks up is never scaled (dropped again it
+  comes back at 1), nor a crate, barrel or chest (standard sizes); furniture 0.9 at least, a basket or urn 0.9 to 1.1,
+  a sack 0.75 at least.
+- A STRADDLE is furniture or a container standing partly on a rug and partly beside it (its lowest cells, the feet
+  it stands on, part inside the rug's outline): a piece stands wholly on a rug or wholly off it.
+- BOOKS: two copies of one book in a room, or more than three books in a room that is no bookseller's, library,
+  study or temple. HANGINGS: more than two tapestry or banner designs in one room. OFF GRID: a kit's shell piece
+  turned off a right angle or tilted. LIGHTS: a light of the hand's at whose spot more than four shadow-casting lights,
+  or more than six lights in all, reach (never so in Skyrim's own interiors).
+- Each room's line also says `over_refs` (more pieces than nine in ten of Skyrim's and Dragonborn's interiors we
+  hold) and `north_marker` (whether the room has one); neither fails the check.
+- By default the faults are reported for what a hand placed, moved or swapped; `--all` reads the source's own too.
 - Two rooms are ALIKE when they hold nearly the same things (the share of furnishing bases they have in common, by
   count) and in nearly the same places (the share of one room's furniture matched by the same base within MATCH units
   of the same spot, measured from each room's way in, turned to it). A pair over both is a copy: furnish
@@ -58,8 +69,46 @@ def soft(p: dict) -> bool:
     return bool(SOFT.search(_edid(p)))
 
 
+FRAME = re.compile(r"doorway|doorframe|door_?frame|frame", re.I)
+
+
+def in_its_frame(a: dict, b: dict) -> bool:
+    """A door set in a doorway or door frame: the door sits inside its frame by design, as Skyrim sets every door."""
+    return any(x.get("kind") == "door" and FRAME.search(_edid(y)) for x, y in ((a, b), (b, a)))
+
+
 def _xy(p) -> tuple[float, float]:
     return float(p["m"][0][3]), float(p["m"][1][3])
+
+
+def _in_solid(P, S, N):
+    """Which points P lie inside the closed surface sampled by S (normals N): the nearest of S's points above each
+    point, within half a cell of its column, faces up (the point is under a top face, in the solid) rather than down
+    (under a board's underside, in the air of a bay)."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    from tools.places import shape
+    tree = cKDTree(S[:, :2])
+    out = np.zeros(len(P), bool)
+    for i, nb in enumerate(tree.query_ball_point(P[:, :2], shape.CELL / 2)):
+        nb = np.asarray(nb, int)
+        if not len(nb):
+            continue
+        up = nb[S[nb, 2] > P[i, 2]]
+        if len(up):
+            out[i] = N[up[np.argmin(S[up, 2])], 2] > 0
+    return out
+
+
+def _support(a, b, margin: float):
+    """The height of a's surface that b rests on, when it does: a's surface points under b's plan within margin of b's
+    lowest point, facing up and above a's own foot (the board of a shelf, a table's top). None when b rests on nothing of a."""
+    import numpy as np
+    S = a.P
+    low = b.low()
+    m = ((S[:, 0] > b.lo[0]) & (S[:, 0] < b.hi[0]) & (S[:, 1] > b.lo[1]) & (S[:, 1] < b.hi[1])
+         & (np.abs(S[:, 2] - low) <= margin) & (S[:, 2] > a.low() + margin) & (a.N[:, 2] > 0.5))
+    return float(S[m, 2].max()) if int(m.sum()) >= 3 else None
 
 
 def cut_depth(a, b, margin: float = BLEED, min_points: int = 3) -> float:
@@ -90,6 +139,14 @@ def cut_depth(a, b, margin: float = BLEED, min_points: int = 3) -> float:
     under, top = a.at_many(P[:, :2], "under"), a.at_many(P[:, :2], "top")
     depth = np.minimum(plan, np.minimum(P[:, 2] - under, top - P[:, 2]))
     depth = np.where(np.isnan(depth), -1.0, depth)
+    # a column's underside and top bound a's solid only where a is solid all the way up: a shelf's open bays, a
+    # table's knee room hold air between them (a candle on the middle shelf). A point is in a's solid only when an odd
+    # nearest surface of a above it faces up.
+    if len(a.P) and (depth > margin).any():
+        depth = np.where(_in_solid(P, a.P, a.N), depth, -1.0)
+        sup = _support(a, b, margin)
+        if sup is not None:   # b rests on a board of a (a candle on a shelf): only what sinks under that board cuts
+            depth = np.minimum(depth, sup - P[:, 2])
     deep = depth > margin
     return float(depth[deep].max()) if int(deep.sum()) >= min_points else 0.0
 
@@ -190,7 +247,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     for a in hard:
         pa = shape.posed(a)
         for b in hard + walls:
-            if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen:
+            if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen or in_its_frame(a, b):
                 continue
             seen.add(frozenset((a["id"], b["id"])))
             pb = shape.posed(b)
@@ -284,6 +341,159 @@ def ruled(pieces: list[dict], tol: float = ROW_TOL) -> list[dict]:
     return out
 
 
+PICKUP_TYPES = ("MiscItem", "Weapon", "Armor", "Book", "Ingredient", "Ingestible", "SoulGem", "Ammunition", "Key", "Scroll",
+                "MISC", "WEAP", "ARMO", "BOOK", "INGR", "ALCH", "SLGM", "AMMO", "KEYM", "SCRL")   # bundles and catalogue
+STANDARD = re.compile(r"crate|barrel|chest|strongbox|footlocker|coffer|cask|keg", re.I)
+BASKET = re.compile(r"basket|urn|pot\d|jar", re.I)
+SACK = re.compile(r"sack", re.I)
+HANGING = re.compile(r"tapestry|banner", re.I)
+BOOKROOM = re.compile(r"book|librar|archive|college|scriptor|scribe|study|temple", re.I)
+HOME_BOOKS = 3     # a household's room holds one to three common books
+RUG = re.compile(r"rug|carpet|mat\d|fur(?:floor|rug)|peltfloor", re.I)
+FEET = 6.0         # a piece's cells this near its lowest point are what it stands on
+SQUARE = 0.5       # a kit's shell piece turned this many degrees off a right angle is off its grid
+SHELL = re.compile(r"hall|wall|floor|ceil|corner|stair|ramp|doorway|junction|turn|deadend|endcap|room|exit", re.I)
+NOT_SHELL = re.compile(r"light|lamp|furn|candle|torch|clutter|banner|tapestry|shelf|pillar|platform", re.I)
+SHADOW_MAX = 4     # Skyrim's interiors never let more shadow-casting lights reach one spot (median 1, p90 2)
+LIGHTS_MAX = 6     # nor more lights in all (median 2, p90 5)
+REFS_P90 = 991   # nine in ten of Skyrim's and Dragonborn's interiors we hold have fewer references (median 231)
+
+
+def _scale(p) -> float:
+    m = p["m"]
+    return math.sqrt(m[0][0] ** 2 + m[1][0] ** 2 + m[2][0] ** 2)
+
+
+def scaled(pieces: list[dict], types: dict[str, str]) -> list[dict]:
+    """Pieces at a scale a hand may not give them. A thing a player can pick up is never scaled (dropped again it
+    comes back at 1); crates, barrels and chests are made to a standard size and never scaled; furniture no smaller
+    than 0.9; baskets, urns and jars 0.9 to 1.1; sacks no smaller than 0.75. `types` maps a base to its record type.
+    [{id, edid, scale, rule}]."""
+    out = []
+    for p in pieces:
+        s, e, t = _scale(p), p.get("edid") or "", types.get(p.get("base"), "")
+        rule = None
+        if t in PICKUP_TYPES and abs(s - 1) > 0.01:
+            rule = "picked up: never scaled"
+        elif p.get("kind") == "container" and STANDARD.search(e) and abs(s - 1) > 0.01:
+            rule = "a standard container: never scaled"
+        elif SACK.search(e) and s < 0.75 - 1e-3:
+            rule = "a sack: 0.75 at least"
+        elif p.get("kind") == "container" and BASKET.search(e) and not 0.9 - 1e-3 <= s <= 1.1 + 1e-3:
+            rule = "a basket or urn: 0.9 to 1.1"
+        elif p.get("kind") == "furniture" and s < 0.9 - 1e-3:
+            rule = "furniture: 0.9 at least"
+        if rule:
+            out.append({"id": p["id"], "edid": p.get("edid"), "scale": round(s, 2), "rule": rule})
+    return out
+
+
+def books(pieces: list[dict], types: dict[str, str], room_name: str = "") -> list[dict]:
+    """A book shelved twice in one room (books are content: a second copy is a decoration), and more than HOME_BOOKS
+    books in a room that is no bookseller's, library, study or temple. [{base, edid, count, rule}]."""
+    bk = [p for p in pieces if types.get(p.get("base")) in ("Book", "BOOK")]
+    out = []
+    for base, n in Counter(p["base"] for p in bk).items():
+        if n > 1:
+            out.append({"base": base, "edid": next(p.get("edid") for p in bk if p["base"] == base), "count": n,
+                        "rule": "two copies of one book in a room"})
+    if len(bk) > HOME_BOOKS and not BOOKROOM.search(room_name or ""):
+        out.append({"base": None, "edid": None, "count": len(bk), "rule": f"more than {HOME_BOOKS} books in a home"})
+    return out
+
+
+def hangings(pieces: list[dict]) -> list[dict]:
+    """A room hung with more than two designs of tapestry or banner (one design, or two alternating)."""
+    by = Counter(p["base"] for p in pieces if HANGING.search(p.get("edid") or ""))
+    return [{"bases": sorted(by), "count": len(by), "rule": "more than two tapestry designs in a room"}] if len(by) > 2 else []
+
+
+def _inside(XY, hull, pad: float):
+    """Which points lie inside the convex outline (its points are cell middles: the true edge lies pad further out)."""
+    import numpy as np
+    e0, e1 = hull, np.roll(hull, -1, 0)
+    d = e1 - e0
+    ln = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)
+    sgn = 1.0 if float(np.sum(e0[:, 0] * e1[:, 1] - e1[:, 0] * e0[:, 1])) > 0 else -1.0
+    dist = sgn * (-(XY[:, None, 0] - e0[None, :, 0]) * d[None, :, 1] + (XY[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln
+    return dist.min(1) + pad >= 0
+
+
+def straddles(pieces: list[dict]) -> list[dict]:
+    """Furniture and containers standing partly on a rug: some of what they stand on (their mesh's lowest cells) over
+    the rug's mesh and some beside it. A piece stands wholly on a rug or wholly off it. [{id, edid, rug, share}]."""
+    import numpy as np
+    from tools.places import shape
+    rugs = [(p, shape.posed(p)) for p in pieces if p.get("model") and RUG.search(p.get("edid") or "")]
+    if not rugs:
+        return []
+    out = []
+    for p in pieces:
+        if not p.get("model") or p.get("kind") not in ("furniture", "container") or RUG.search(p.get("edid") or ""):
+            continue
+        sp = shape.posed(p)
+        if not sp.under.size:
+            continue
+        ii, jj = np.nonzero(~np.isnan(sp.under) & (sp.under <= sp.low() + FEET))
+        if len(ii) < 2:
+            continue
+        XY = np.c_[(sp.i0 + ii + 0.5) * shape.CELL, (sp.j0 + jj + 0.5) * shape.CELL]
+        for r, sr in rugs:
+            if shape.boxes_apart(sp, sr):
+                continue
+            hull = np.asarray(sr.outline(), float)
+            if len(hull) < 3:
+                continue
+            share = float(_inside(XY, hull, shape.CELL / 2).mean())
+            if 0.1 < share < 0.9:
+                out.append({"id": p["id"], "edid": p.get("edid"), "rug": r["id"], "share": round(share, 2)})
+                break
+    return out
+
+
+def off_grid(pieces: list[dict]) -> list[dict]:
+    """A kit's shell piece (a wall, floor, hall or chamber of an interior) turned off a right angle (or the half of one a kit's own corner pieces use) or tilted: a kit
+    is laid on its grid, every piece square to the others, so its openings meet. [{id, edid, yaw, tilted}]."""
+    out = []
+    for p in pieces:
+        e = p.get("edid") or ""
+        if p.get("kind") != "building" or not p.get("model") or not SHELL.search(e) or NOT_SHELL.search(e):
+            continue
+        m = p["m"]
+        s = _scale(p) or 1
+        yaw = math.degrees(math.atan2(m[1][0], m[0][0])) % 45   # kits turn by right angles and by halves of one
+        off = min(yaw, 45 - yaw)
+        # level: the piece's up axis along the world's (a piece turned over by 180 is level)
+        tilted = abs(abs(m[2][2] / s) - 1) > 1 - math.cos(math.radians(SQUARE))
+        if off > SQUARE or tilted:
+            out.append({"id": p["id"], "edid": p.get("edid"), "yaw_off": round(off, 2), "tilted": tilted})
+    return out
+
+
+def light_table() -> dict[str, dict]:
+    """Each light base's radius and flags, from the catalogue (out/places/catalogue/lights.jsonl)."""
+    from tools.places.bundle import REPO
+    f = REPO / "out" / "places" / "catalogue" / "lights.jsonl"
+    if not f.exists():
+        return {}
+    return {r["key"]: r["light"] for r in (json.loads(x) for x in f.read_text().splitlines() if x.strip())}
+
+
+def crowded_lights(pieces: list[dict], table: dict[str, dict]) -> list[dict]:
+    """Spots reached by more lights than Skyrim's own rooms ever let reach one spot: more than SHADOW_MAX lights that
+    cast shadows, or more than LIGHTS_MAX lights in all (measured at each light's own spot over the 63 interiors of
+    Skyrim, Dawnguard and Dragonborn we hold: at most 4 and 6). [{id, edid, shadow, lights}]."""
+    L = [(p, table[p["base"]]) for p in pieces if p.get("base") in table]
+    out = []
+    for p, _ in L:
+        xyz = [p["m"][0][3], p["m"][1][3], p["m"][2][3]]
+        reach = [(q, t) for q, t in L if math.dist(xyz, [q["m"][0][3], q["m"][1][3], q["m"][2][3]]) <= float(t.get("radius") or 0)]
+        sh = sum(1 for _, t in reach if "Shadow" in (t.get("flags") or ""))
+        if sh > SHADOW_MAX or len(reach) > LIGHTS_MAX:
+            out.append({"id": p["id"], "edid": p.get("edid"), "shadow": sh, "lights": len(reach)})
+    return out
+
+
 def _box_gap(a, b) -> float:
     dx = max(b.lo[0] - a.hi[0], a.lo[0] - b.hi[0], 0.0)
     dy = max(b.lo[1] - a.hi[1], a.lo[1] - b.hi[1], 0.0)
@@ -359,11 +569,15 @@ def _door_in(sc) -> dict | None:
 
 def hand_made(sc, also: set | None = None) -> set[str]:
     """The ids a hand placed, moved or swapped in the space: rows with a reason or a tier (added), a room's own
-    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`)."""
-    ids = {r["id"] for r in sc.refs.values() if r.get("why") or r.get("tier") or ".LOOK" in r["id"]}
+    overrides of its source copy (a moved source piece), and the ids a look session touched (`also`); a piece swapped
+    back to the source's own base is the source's arrangement again, not the hand's."""
+    def back(r):   # swapped and swapped back to the source's own piece: the source's arrangement again
+        return r.get("swapped_from") and r.get("swapped_from") == r.get("base")
+    ids = {r["id"] for r in sc.refs.values() if (r.get("why") or r.get("tier") or ".LOOK" in r["id"]) and not back(r)}
     if sc.space != "exterior":
-        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or [] if r.get("pos") and not r.get("removed")}
-    return ids | (also or set())
+        ids |= {r["id"] for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
+                if r.get("pos") and not r.get("removed") and not back(r)}
+    return ids | ({i for i in (also or set()) if not back(sc.refs.get(i) or {})})
 
 
 def check_space(sc, mine: set | None = None) -> dict:
@@ -372,11 +586,32 @@ def check_space(sc, mine: set | None = None) -> dict:
     sets a counter into a wall) is read, not mended."""
     floats = [f for f in sc.faults() if f.get("fault") in ("floats", "floating")]
     bl, ln, rw = bleeders(sc.pieces), lone(sc.pieces), ruled(sc.pieces)
+    types = {k: (b or {}).get("type") or "" for k, b in (getattr(sc, "bases", None) or {}).items()}
+    name = ((getattr(sc, "info", None) or {}).get("name") or "") if sc.space != "exterior" else ""
+    sz, st = scaled(sc.pieces, types), straddles(sc.pieces)
+    room = sc.space != "exterior"
+    bk = books(sc.pieces, types, name) if room else []
+    hg = hangings(sc.pieces) if room else []
+    og = off_grid(sc.pieces) if room else []
+    cl = crowded_lights(sc.pieces, light_table()) if room else []
     if mine is not None:
+        cl = [x for x in cl if x["id"] in mine]
         bl = [b for b in bl if b["id"] in mine or b["into"] in mine]
         ln = [x for x in ln if x["id"] in mine]
         rw = [x for x in rw if set(x["ids"]) & mine]
-    return {"space": sc.space, "pieces": len(sc.pieces), "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw}
+        sz = [x for x in sz if x["id"] in mine]
+        st = [x for x in st if x["id"] in mine or x["rug"] in mine]
+        hand_bases = {p["base"] for p in sc.pieces if p["id"] in mine}
+        bk = [x for x in bk if x["base"] in hand_bases or (x["base"] is None and hand_bases & {p["base"] for p in sc.pieces if types.get(p["base"]) in ("Book", "BOOK")})]
+        hg = [x for x in hg if set(x["bases"]) & hand_bases]
+        og = [x for x in og if x["id"] in mine]
+    north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
+    return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
+            "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,
+            "scaled": sz, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl}
+
+
+FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "straddles", "books", "hangings", "off_grid", "lights")
 
 
 def main(argv: list[str]) -> int:
@@ -408,7 +643,7 @@ def main(argv: list[str]) -> int:
         for s in todo:
             sc = sc0 if s == "exterior" else Scene(a.place, space=s)
             r = check_space(sc, None if a.all else hand_made(sc, touched))
-            bad += len(r["floaters"]) + len(r["bleeders"]) + len(r["lone"]) + len(r["rows"])
+            bad += sum(len(r[k]) for k in FAULTS)
             print(json.dumps(r))
         return 1 if bad else 0
     rooms = {(a.place, s): Scene(a.place, space=s) for s in spaces}

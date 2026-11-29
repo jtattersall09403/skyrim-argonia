@@ -95,6 +95,24 @@ def test_a_built_place_keeps_landings_out_of_its_buildings_and_on_its_patched_gr
     assert not any("keep-out" in b for b in tp.check(p, None))
 
 
+def test_a_places_own_arrival_point_is_its_landing(tmp_path, monkeypatch):
+    h = np.full((32 + 1, 32 + 1), 50.0)
+    p, g = world(tmp_path, h, cx0=-3, cy_top=-149)
+    cx, cy = -3 * 4096 + 2048.0, -149 * 4096 + 2048.0
+    built = tmp_path / "places"
+    (built / "pg").mkdir(parents=True)
+    db = tmp_path / "db"
+    db.mkdir()
+    (db / "place.jsonl").write_text(json.dumps({"id": "pg", "name": "Proving Ground", "world_x": cx, "world_y": cy}) + "\n")
+    monkeypatch.setattr(tp, "DB", db)
+    monkeypatch.setattr(tp, "WALK", [])
+    assert tp.arrival(built, "pg") is None
+    (built / "pg" / "arrival.json").write_text(json.dumps({"x": cx - 1600, "y": cy, "face": [cx, cy], "why": "post 1"}))
+    lnd = tp.build(p, built, write=False)["teleports"][0]
+    assert abs(lnd["x"] - (cx - 1600)) <= 128 and abs(lnd["y"] - cy) <= 128     # at post 1, not the middle
+    assert abs(lnd["rot_z"] - np.pi / 2) < 0.2                                    # facing east along the path
+
+
 def test_the_ground_is_in_game_units_from_the_limited_steps(tmp_path):
     h = np.full((33, 33), 160.0)  # Helstrom's marsh: 20 VHGT steps
     p, g = world(tmp_path, h, cx0=-8, cy_top=-148)

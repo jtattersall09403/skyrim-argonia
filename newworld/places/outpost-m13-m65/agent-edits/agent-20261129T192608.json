@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261129T192608",
+ "place_id": "outpost-m13-m65",
+ "name": "the last two fur beds (Nordic upper-class beds) to cloth sleeping mats, the camp's bed for the poor band",
+ "at": "2026-11-29T19:26:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B436",
+    "pos": [
+     -100629.45,
+     -528693.28,
+     292.13
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -100629.45,
+     -528693.28,
+     294.673
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat like the camp's others (poor band): the Nordic upper-class bed has a fur cover",
+    "swapped_from": "Skyrim.esm:03B436"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:26:08Z",
+   "answers": "lead-agent-20261129T192608"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEBB1",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B430",
+    "pos": [
+     2729.1282,
+     4970.8037,
+     7026.792
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:0000CC",
+    "pos": [
+     2729.1282,
+     4970.8037,
+     7029.335
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat for the barge's cook (poor band): the Nordic upper-class bed has a fur cover",
+    "swapped_from": "Skyrim.esm:03B430"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T19:26:08Z",
+   "answers": "lead-agent-20261129T192608"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T192608",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T19:26:08Z",
+   "by": "lead"
+  }
+ ]
+}

@@ -39,6 +39,13 @@ CUT = {
     "setDoorAccess": "a door is only locked or unlocked (lock_door, unlock_door)",
     "setWeather": HINT_CLOCK, "setAmbience": HINT_SCENE,
 }
+# The record terms of the blocks owed (docs/design/blocks.md "Blocks owed"): approved, not in the form until each is
+# built and proven once, so a record that names one does not compile yet and is not outside the ceiling.
+OWED_BLOCKS: set[str] = set()
+ZONE_BASE = "033F50:Skyrim.esm"   # defaultSetStageTRIG: an arrival's trigger box (QuestForm.cs ZoneBase)
+HINT_OWED = "an owed block (blocks.md): the quest compiles once the block is built and proven"
+# What only the built places give a record kept as its YAML view (quest-record.md): not the record's to fix.
+FROM_PLACES = {"placement", "place name"}
 HINT_OTHER = "not in the form's vocabulary: re-author it with the form's conditions and results"
 DROPPED = {"grantTopic", "removeTopic"}       # a line's first and last stage open and close it
 HARD = ("skill_at_least", "gold_at_least")    # a check the player can fail in front of the speaker: it has a fallback
@@ -113,6 +120,15 @@ class Refusal(Exception):
     pass
 
 
+def _opposite(g: dict) -> dict:
+    """The gate that holds exactly when `g` does not."""
+    if g["is"] in ("alive", "dead"):
+        return {**g, "is": "dead" if g["is"] == "alive" else "alive"}
+    if g["is"] == "number_compare":
+        return {**g, "op": {"=": "!=", "!=": "=", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}[g["op"]]}
+    return {k: v for k, v in g.items() if k != "not"} | ({} if g.get("not") else {"not": True})
+
+
 def _args(v):
     return v if isinstance(v, list) else [v]
 
@@ -120,6 +136,11 @@ def _args(v):
 def _one(c):
     (term, a), = c.items()
     return term, a
+
+
+def _on(a) -> bool:
+    """A flag's value as a term states it: `[flag, true]`, `[flag, false]`, or the bare flag for true."""
+    return len(a) < 2 or a[1] in (True, 1, "true")
 
 
 def _key(x) -> str:
@@ -142,14 +163,16 @@ def written_lines(code: str) -> dict:
 
 
 class Compiler:
-    def __init__(self, w: db.World, qid: str):
+    def __init__(self, w: db.World, qid: str, rec: dict | None = None):
         self.w, self.qid = w, qid
-        self.rec = export(w, qid)
+        self.rec = rec if rec is not None else export(w, qid)
         self.refused: list[tuple[str, str, str]] = []
         self.stage_ids = [s["id"] for s in self.rec.get("stages", [])]
         self.stage_of = {s["id"]: s for s in self.rec.get("stages", [])}
         self.hooks = {r["sets_flag"]: (r["thing_id"], r["hook"])
                       for r in w.query("SELECT * FROM thing_hook WHERE quest_id = ?", qid)}
+        for h in (rec or {}).get("hooks") or []:     # a YAML view's hooks: its thing_hook rows once imported
+            self.hooks.setdefault(h["setsFlag"], (h["thing"], h.get("hook") or "activate"))
         self.rows = {r["ref"]: dict(r) for r in w.query("SELECT * FROM quest_placement WHERE quest_id = ? ORDER BY ord",
                                                          qid)}
         self.things = {r["id"]: dict(r) for r in w.query("SELECT * FROM quest_thing WHERE quest_id = ? ORDER BY ord", qid)}
@@ -160,6 +183,8 @@ class Compiler:
         self.death_moves: dict[str, set[int]] = {}
         self.used_refs: dict[str, str] = {}
         self.kill_choice: set[str] = set()
+        self.casts: dict[str, dict] = {}      # a cast trigger that sets a number a line is gated on, by number
+        self.zones: dict[str, str] = {}       # an arrival's trigger box: its ref id, the place it stands at
         self.perk_names: dict[str, str] = {}      # a given perk's form key: the name the player sees
         self.spell_names: dict[str, str] = {}     # a taught spell's form key: the name the player sees
 
@@ -199,7 +224,11 @@ class Compiler:
             kt, ka = _one(a[0])
             if kt == "npcAlive":
                 return [{"is": "dead", "ref": self.use(_args(ka)[0], where)}]
-            self.refuse("not", where, "a gate is never negated: use its opposite (alive or dead) or a stage")
+            if kt == "counterAtLeast":          # a counter below a number: the one opposite a counter has
+                ka = _args(ka)
+                return [{"is": "number_compare", "number": ka[0], "op": "<", "value": int(ka[1])}]
+            self.refuse("not", where, "a gate is never negated: use its opposite (alive or dead, a flag false, a "
+                        "counter below a number) or a stage")
             return []
         if term == "questStage":
             q, op, n = a
@@ -213,7 +242,7 @@ class Compiler:
         if term == "stageEverReached":
             return [{"is": "stage_done", "quest": a[0], "stage": int(a[1])}]
         if term == "flag":
-            return [{"is": "number_compare", "number": a[0], "op": "=", "value": 1 if a[1] in (True, 1, "true") else 0}]
+            return [{"is": "number_compare", "number": a[0], "op": "=", "value": 1 if _on(a) else 0}]
         if term == "counterAtLeast":
             return [{"is": "number_compare", "number": a[0], "op": ">=", "value": int(a[1])}]
         if term in ("factionStandingAtLeast", "settlementStandingAtLeast"):
@@ -239,6 +268,14 @@ class Compiler:
                 self.refuse("dispositionAtLeast", where, f"regard is Skyrim's relationship rank, -{REGARD} to "
                             f"{REGARD}: ask for 1 to {REGARD}")
             return [{"is": "regard_at_least", "ref": self.use(a[0], where), "value": int(a[1])}]
+        if term == "spellCastNear":            # a spell of a school cast on the person: a cast trigger sets a number
+            sk, npc = skill_of(str(a[0])), self.use(a[1], where)
+            if sk not in ("Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"):
+                self.refuse(term, where, f"{a[0]} is no school of magic")
+                return []
+            num = f"cast.{self.qid.rsplit('.', 1)[-1]}.{npc.rsplit('.', 1)[-1]}.{sk.lower()}"
+            self.casts[num] = {"id": f"cast.{npc}.{sk.lower()}", "kind": "cast", "ref": npc, "school": sk, "number": num}
+            return [{"is": "number_compare", "number": num, "op": "=", "value": 1}]
         if term in ("raceIs", "sexIs"):
             return [{"is": "race_is" if term == "raceIs" else "sex_is", "value": a[0]}]
         self.refuse(term, where, CUT.get(term, "an 'any' is not a gate: split it into one line per case"
@@ -285,7 +322,7 @@ class Compiler:
                 return
             self.triggers.append({"kind": "quest_stage", "quest": q, "quest_stage": int(n),
                                   "prerequisite": frm, "sets": to})
-        elif term == "flag" and a[0] in self.hooks and a[1] in (True, 1, "true"):
+        elif term == "flag" and a[0] in self.hooks and _on(a):
             thing, _hook = self.hooks[a[0]]
             self._trigger("use", self.use(thing, where), frm, to, until)
         elif term == "objectiveComplete" and a[0] == self.qid:
@@ -296,6 +333,10 @@ class Compiler:
                 self.mover(obj["completeWhen"], frm, to, where, fail, until)
         elif term == "flag":
             self.refuse("flag as a mover", where, "set the stage where the flag is set, by the same line or happening")
+        elif term == "placeEntered":            # the player arriving at a place: a trigger box there moves it
+            zone = f"zone.{self.qid.rsplit('.', 1)[-1]}.{a[0]}"
+            self.zones[zone] = a[0]
+            self._trigger("arrive", zone, frm, to, until)
         elif term in CUT:
             self.refuse(term, where, CUT[term])
         else:
@@ -320,13 +361,20 @@ class Compiler:
     # -- actions -----------------------------------------------------------------------------------------------
     def results(self, acts, where) -> list[dict]:
         out = []
+        clear = False                           # a fade to black is faded back in at the end of the stage's results
         for act in acts or []:
+            if "endingScene" in act:            # the ending scene: the fade, its switches behind it, its messages
+                out.append({"do": "fade", "to": "black"})
+                out += self.results(act.get("before") or [], where)
+                out += [{"do": "show_message", "text": m} for m in act.get("messages") or []]
+                clear = True
+                continue
             term, a = _one(act)
             a = _args(a)
             if term in DROPPED:
                 continue
             if term == "setFlag":
-                out.append({"do": "set_number", "number": a[0], "value": 1 if a[1] in (True, 1, "true") else 0})
+                out.append({"do": "set_number", "number": a[0], "value": 1 if _on(a) else 0})
             elif term == "addCounter":
                 out.append({"do": "add_number", "number": a[0], "value": int(a[1])})
             elif term in ("changeStanding", "changeSettlementStanding"):
@@ -388,13 +436,45 @@ class Compiler:
                 out.append({"do": "leave_faction", "faction": a[0]})
             elif term in ("makeEnemy", "makePeace"):
                 out.append({"do": "make_enemy" if term == "makeEnemy" else "make_peace", "faction": a[0]})
+            elif term == "showMessage":
+                out.append({"do": "show_message", "text": a[0]})
+            elif term == "fadeToBlack":
+                out.append({"do": "fade", "to": "black"})
+                clear = True
+            elif term == "killNpc":
+                out.append({"do": "kill", "ref": self.use(a[0], where)})
+            elif term == "setPlayerName":
+                out.append({"do": "character_menu"})
+            elif term == "showChoice":
+                out.append(self.choice(act["showChoice"], where))
             elif term == "setStage" and a[0] == self.qid:
                 out.append({"do": "set_stage", "stage": int(a[1])})
             elif term == "setStage":
                 out.append({"do": "start_quest", "quest": a[0], "stage": int(a[1])})
             else:
-                self.refuse(term, where, CUT.get(term, HINT_OTHER))
+                self.refuse(term, where, HINT_OWED if term in OWED_BLOCKS else CUT.get(term, HINT_OTHER))
+        if clear:
+            out.append({"do": "fade", "to": "clear"})
         return out
+
+    def choice(self, c: dict, where) -> dict:
+        """A message box's choice: one button per case, each with its own gates; a button whose `when` is an
+        `any` is one button per case, each case also holding the opposite of the cases before it, so no two of
+        them show at once (conditions are only ever AND-ed: blocks.md)."""
+        buttons = []
+        for b in c.get("buttons") or []:
+            w = b.get("when")
+            cases = [w] if w is None or _one(w)[0] != "any" else _args(_one(w)[1])
+            before: list[dict] = []
+            for case in cases:
+                gates = [] if case is None else self.gate(case, where)
+                buttons.append({"label": b["label"], "stage": int(b["sets"]), "conditions": before + gates})
+                if len(cases) > 1:
+                    if len(gates) != 1:
+                        self.refuse("showChoice any", where, "each case of a button's 'any' is one test")
+                        continue
+                    before = before + [_opposite(gates[0])]
+        return {"do": "choice", "text": c["text"], "buttons": buttons}
 
     # -- the whole quest ---------------------------------------------------------------------------------------
     def start(self):
@@ -414,7 +494,7 @@ class Compiler:
         if term in ("questStage", "stageEverReached"):
             n = a[2] if term == "questStage" else a[1]
             return {"by": "quest_stage", "quest": a[0], "quest_stage": int(n), "stage": first}
-        if term in ("topicHeardFrom", "hasItem", "any", "all"):
+        if term in ("topicHeardFrom", "hasItem", "any", "all", "not"):   # a quest found at its site: a take or a death
             self.mover(sw, 0, first, "startWhen")
             return {"by": "game", "stage": 0}
         self.refuse(term, "startWhen", CUT.get(term, HINT_OTHER))
@@ -481,6 +561,7 @@ class Compiler:
         lines = self.lines(q)
         triggers = [{"id": f"{t['kind']}.{t.get('ref') or t['quest']}.{t['prerequisite']}-{t['sets']}", **t}
                     for t in self._one_per_ref(start)]
+        triggers += [self.casts[n] for n in sorted(self.casts)]
         kind = q["group"] if q["group"] in ("main", "faction") else "minor"
         must_live = self.windows(stages, start, kind)
         self._unable_to_start(lines, must_live, start, stages)
@@ -681,7 +762,7 @@ class Compiler:
                 # said when the line's check fails: every gate but its skill or gold check, or, with neither, but
                 # the thing it asks the player to hold
                 fails = HARD if any(g["is"] in HARD for gs in gate_sets for g in gs) else FAILS
-                soft = [g for g in gate_sets[0] if g["is"] not in fails
+                soft = [g for g in gate_sets[0] if g["is"] not in fails and g.get("number") not in self.casts
                         and all(_key(g) in {_key(x) for x in gs} for gs in gate_sets)]
                 if any({_key(g) for g in soft} == {_key(g) for g in gs} for gs in gate_sets):
                     self.refuse("unsaid line", f"{where} fallback at stage {a}", "the fallback has every gate of the "
@@ -781,6 +862,10 @@ class Compiler:
             if text:
                 o["text"] = text
             out.append(o)
+        for zone, place in sorted(self.zones.items()):   # each arrival's trigger box, a marker of the form at the place
+            out.append({"id": zone, "kind": "marker", "enabled": True,
+                        "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
+                                      "anchor": {"place": place, "rule": "surface"}}})
         return out
 
     def _all_refs(self):
@@ -979,6 +1064,23 @@ def compile_quest(w: db.World, qid: str) -> tuple[dict | None, list[tuple[str, s
     c = Compiler(w, qid)
     form = c.compile()
     return form, c.refused
+
+
+def lint_view(w: db.World, path: Path) -> tuple[list[tuple[str, str, str]], list[tuple[str, str, str]]]:
+    """A record kept as its YAML view (its places not in the story database yet) compiled as far as it can be:
+    (refused, owed). `refused` is every term outside the form's vocabulary and every fault of the record's own; what
+    only the built places supply (a placement's form row, a place's name) is left out, and an owed block's term is
+    in `owed`, not refused."""
+    import yaml
+    rec = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    c = Compiler(w, rec["id"], rec)
+    try:
+        c.compile()
+    except Exception as e:                      # a value of the wrong kind stops the compile: the record's fault
+        c.refuse("record", "the quest", f"the compile stopped: {type(e).__name__}: {e}")
+    rest = [r for r in c.refused if r[0] not in FROM_PLACES]
+    owed = [r for r in rest if r[0] in OWED_BLOCKS]
+    return [r for r in rest if r[0] not in OWED_BLOCKS], owed
 
 
 def staged_quests(w: db.World) -> list[str]:

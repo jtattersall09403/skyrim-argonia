@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261129T173540",
+ "place_id": "outpost-m13-m65",
+ "name": "the hut's bench (the record's free bed) set clear of the tall shelf and the table it cut into",
+ "at": "2026-11-29T17:35:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -250.0,
+     -2225.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -250.0,
+     -2180.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -250.0,
+     -2180.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -310.0,
+     -2180.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T17:35:40Z"
+  }
+ ]
+}

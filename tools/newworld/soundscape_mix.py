@@ -32,7 +32,7 @@ from pathlib import Path
 from tools.newworld import soundscape as S
 
 REPO = S.REPO
-VERSION = "1"
+VERSION = "2"
 SECONDS, SR = 50, 44100
 CACHE = Path.home() / ".argonia/cache/listen"
 OUT = Path(os.environ.get("ARGONIA_LISTEN", Path.home() / ".argonia/listen"))
@@ -41,8 +41,9 @@ PLUGINS = ["Skyrim.esm", "Update.esm", "Black Marsh.esm", "Tropical Skyrim.esp",
 BUCKET = "s3://argonia-private-050977237313"
 RAIN = ["tulmek-washes", "murkwood", "nushara-bayou", "kotherra-mangroves"]
 ALARM = {"wetland": ("tulmek-washes", "day"), "canopy": ("arnesian-jungle", "day"), "coast": ("hatandros-bight", "day"),
-         "highland": ("chixathe-mesa", "day"), "night": ("ultherus-swamp", "night")}
+         "highland": ("chixathe-mesa", "day"), "night": ("ultherus-swamp", "night"), "aerial": ("murkwood", "day")}
 ALARM_AT = 25.0
+HUSH_FADE = 4.0   # seconds over which the hushed layers fade out after the call (the slow envelope in game)
 
 
 def hours_of(window: str) -> tuple[float, float] | None:
@@ -81,17 +82,18 @@ def entries(region: str, period: str, rain: bool = False) -> list[dict]:
                 seen.add(name)
                 out.append({"src": f"piece:{name}", "chance": p["chance"], "layer": lay["layer"], "ours": True})
             continue
-        for e in beds[name]:
-            flags = e["flags"]
+        for e in beds[name][: lay.get("take")]:
+            flags = S.weather(e["flags"], lay.get("weather"))
             if ("Rainy" if rain else "Pleasant") not in flags:
                 continue
             own = hours_of(e["hours"])
-            if own and not overlaps(own, period):
+            if own and not lay.get("retime") and not overlaps(own, period):
                 continue
             if e["sound"] in seen:
                 continue
             seen.add(e["sound"])
-            out.append({"src": e["sound"], "chance": e["chance"], "layer": lay["layer"], "ours": False})
+            out.append({"src": e["sound"], "chance": round(e["chance"] * lay.get("chance_scale", 1), 5), "layer": lay["layer"],
+                        "ours": False, **({"hush": True} if lay.get("hush") else {})})
     return out
 
 
@@ -183,26 +185,36 @@ def render(m: dict, src: dict, k: str, dst: Path) -> None:
             g = np.array([min(1.0, 1 - pan), min(1.0, 1 + pan)], dtype=np.float32)
             mix[at:end] += a[: end - at] * g
 
+    # the hush: with an alarm, the hushed layers (frogs, insects) fade out over HUSH_FADE seconds from the call and stay
+    # quiet to the end of the preview (in game they come back on the slow envelope after the hush's seconds)
+    at = int(ALARM_AT * SR)
+    hushed = np.ones((n, 1), dtype=np.float32)
+    if m["alarm"]:
+        f = int(HUSH_FADE * SR)
+        hushed[at:at + f, 0] = np.linspace(1, 0, f, dtype=np.float32)
+        hushed[at + f:] = 0
     for e in m["entries"]:
         s = e["src"]
         if s not in src or not src[s]["files"]:
             continue
+        before = mix.copy() if e.get("hush") else None
         if src[s]["loop"] or e["chance"] >= 1:
             a = clip(s)
             if len(a) == 0:
                 continue
-            reps = np.tile(a, (n // len(a) + 1, 1))[:n]
-            mix += reps
-            continue
-        times = [t for t in range(SECONDS - 2) if rng.random() < e["chance"]]
-        if not times:
-            times = [rng.randrange(2, SECONDS - 6)]   # each one-shot layer once at least: a short preview
-        for t in times:
-            lay(clip(s), int((t + rng.random()) * SR), rng.uniform(-0.6, 0.6))
+            mix += np.tile(a, (n // len(a) + 1, 1))[:n]
+        else:
+            times = [t for t in range(SECONDS - 2) if rng.random() < e["chance"] and not (e.get("hush") and m["alarm"] and t >= ALARM_AT)]
+            if not times:
+                times = [rng.randrange(2, SECONDS - 6 if not (e.get("hush") and m["alarm"]) else int(ALARM_AT) - 4)]   # each layer once at least
+            for t in times:
+                lay(clip(s), int((t + rng.random()) * SR), rng.uniform(-0.6, 0.6))
+        if before is not None:
+            mix[:] = before + (mix - before) * hushed
     if m["alarm"]:
         a = clip(f"piece:alarm-{m['alarm']}") if f"piece:alarm-{m['alarm']}" in src else None
         if a is not None:
-            lay(a, int(ALARM_AT * SR), 0.35)
+            lay(a, at, 0.0 if m["alarm"] == "aerial" else 0.35)   # the aerial call spread wide, the mobbing at the predator's side
     fade = int(1.5 * SR)
     ramp = np.linspace(0, 1, fade, dtype=np.float32)[:, None]
     mix[:fade] *= ramp

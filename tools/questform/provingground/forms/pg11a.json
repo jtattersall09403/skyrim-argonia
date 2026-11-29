@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg11a",
+  "editor_id": "ARG_PG_PG11A",
+  "name": "Proving Ground 08A: One quest moving another",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "start_quest",
+     "quest": "quest.pg.pg11b",
+     "stage": 10
+    }
+   ],
+   "journal": "Keeper 8 started a second quest for me."
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "The first quest is finished; a third began from it."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 8 to move the second quest on.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20,
+    30
+   ],
+   "targets": [
+    "person.pg11a.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg11a.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 8000.0,
+    "y": -469840.0,
+    "z": 208.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 8"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg11a.begin",
+   "speaker": "person.pg11a.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 8.",
+   "text": "Station 8: One quest moving another.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg11a.on",
+   "speaker": "person.pg11a.keeper",
+   "kind": "topic",
+   "prompt": "Move the second quest on.",
+   "text": "Done. Station 8: one quest moved another.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

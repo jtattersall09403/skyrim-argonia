@@ -24,8 +24,9 @@ After: the adaptation (`place-adapt`).
 6. Verify once (`place-check`).
 
 ## 1. The frame the baseline is laid over
- The source bundle must exist
-(`python3 -m tools.places source <place_id>`) and the ground bundle stand on the deployed world
+
+The site passes (`python -m tools.places site <place_id>`, `place-plan`), the source bundle exists
+(`python3 -m tools.places source <place_id>`) and the ground bundle stands on the deployed world
 (`extract --ground <place_id>`, `ground-check <place_id>` passes; the world is settled first, skill `world-build`).
 
 Set the transform in `place.json` `fit`: `pivot` the source point that becomes the place's middle, `anchor` the point
@@ -84,7 +85,7 @@ cliff pieces (Tropical Skyrim's among them); bare stretched ground is a fault.
 ## 4. Fit it to our ground by hand
 
 A structure is a **unit** (`python -m tools.places units <place_id>`): a house with its platform, posts, steps and
-what hangs on it, named by its room (`house.SeekhatEldersHut`); a walkway, bridge or dock; a small unit (a boat, a
+what hangs on it, named by the place's own room its door leads to (`house.SeekhatEldersHut`, `house.hall`); a walkway, bridge or dock; a small unit (a boat, a
 rack, a stall); a Hist with its roots, glands and crown (`hist.01`). Trees, rocks and roots belong to the ground.
 The units table measures each on our ground (standing level against the ground under it, each foot against its leg,
 each door sill, each join) and flags each fault by name; `units <place_id> --joints` lists every stair, ramp, bridge
@@ -120,6 +121,15 @@ and walkway end against what it meets.
 
 Enforced by the checks: nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`,
 `overlap` and `land` checks, `seat <place_id>` reporting 0 refs moved.
+
+## A place that moves
+
+When a drafted place's site moves (the record moved after a `site` fault), the place moves whole:
+`python -m tools.places extract --ground <place_id> --force`, then `python -m tools.places shift <place_id> <dx> <dy>
+[dz]`. Every outside row moves by the one vector (pieces, door landings, quest spots, walks, walking zones, paint,
+people's outside stops, the fit, added buildings, the arrival point); the old site's land and clear rows are let go
+and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
+rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
 
 ## 5. Clear the world's plants
 

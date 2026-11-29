@@ -20,7 +20,9 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 
 ## The steps, in order
 
-1. `python3 -m tools.places draft check <place_id>` PASS: every draft rule, then the draft built and every build
+1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
+   build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. Then
+   `draft check <place_id>` PASS: the same fast phase, and only when it is clean the draft built and every build
    check run.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved.
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
@@ -30,7 +32,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by `infra/gpu-box/places_deploy.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool.
-5. `python3 -m tools.places check <place_id>`: the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
+5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
@@ -42,6 +44,9 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 7. `look truth <place_id> --sample 40`: the pictures hold against the numbers for this place.
 8. `units <place_id>` and `units <place_id> --joints`: every flag mended or accepted.
 9. `look <place> probe --all` and `probe --mesh`: nothing open; no door or street point off the main network.
+   `interiors <place> check` and `interiors <place> alike`: every room's faults of the hands mended (floaters,
+   bleeders, lone things, ruled rows, scale, rugs straddled, books, hangings, kit pieces off the grid) and no copies;
+   a room `over_refs` thinned or its excess accepted with a reason.
 10. The walk-through, required of every place, run as a loop that runs down:
     a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
        `playwalk --rooms` (entering views). Read the table's faults first, then every strip and the map; open a
@@ -100,7 +105,9 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `streets`, `doors`, `navmesh`, reach | `place-streets` |
 | `rooms`, room names | `place-rooms` |
 | `people`, `services`, `jail` | `place-routines` |
-| lights, lanterns, sap, stations, `primitives` | `place-dressing` |
+| lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-dressing` |
+| `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
+| a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |
 | `stock`, `stock reach` | `place-stock` |
 

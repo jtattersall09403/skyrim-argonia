@@ -11,12 +11,13 @@
 #                      surface under it and the statics round it (PlaceCheck.cs)
 #   plugin.sh questform-read <dir>  build, then turn every quest of ours built from a quest form back into its form,
 #                      from the ESP alone (QuestFormRead.cs): <dir>/<quest id>.json
-#   plugin.sh questform-test  the generic builder end to end, off game: the block test's forms and the example opening's
+#   plugin.sh pg-test [station...|changed]  the proving ground's stations seeded alone over the new world (seed-forms), read back,
+#                      compared with their forms, checked and held to the proven set (docs/design/block-test.md)
+#   plugin.sh questform-test  the generic builder end to end, off game: the example opening's
 #                      pier copy (tools/tests/data/questform) seeded into a scratch plugin, read back, compared with the
 #                      forms (apart from resolved positions), the read-back forms checked, questcheck run on it
-#   plugin.sh seed [--refused-ok] [--blocktest]  regenerate plugin/Argonia from shutdown.json, the load order's winners and the
-#                      quest forms (every quest record that fits, compiled fresh to out/questform; --blocktest adds the block
-#                      test's forms, tools/questform/blocktest, the agents' diagnostic, never shipped); game data
+#   plugin.sh seed [--refused-ok]  regenerate plugin/Argonia from shutdown.json, the load order's winners and the
+#                      quest forms (every quest record that fits, compiled fresh to out/questform); game data
 #                      needed: $ARGONIA_GAME_ROOT/Data or ~/games/skyrimse/Data, the staged profile ~/.argonia/stack/MO2;
 #                      a form the builder refuses is left out and listed only when its quest is on $rewriting (quests being
 #                      rewritten whole), any other refusal fails the seed; --refused-ok leaves out every refused form;
@@ -60,30 +61,54 @@ case "${1:-}" in
     tool list "$esp" docs/research/skyrim/argonia-esp-records.md "${lo[@]}" ;;
   surface) loadorder; tool surface "$2" "$3" "${lo[@]}" ;;
   inspect) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool inspect "$2" "${lo[@]}" ;;  # the load order, our built ESP last
-  questcheck) build; tool questcheck "$esp" papyrus "${lo[@]}" ;;
+  questcheck) build; tool questcheck "$esp" papyrus "${lo[@]}"
+    "$py" -m tools.questform proven out/questform ;;  # each quest's shapes against the proven set (block-test.md)
   placecheck) build; tool placecheck "$esp" "${lo[@]}" ;;
   questform-read) build; tool questform-read "$esp" "$2" "${lo[@]}" ;;
   questform-test)
     loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     cp plugin/questform-formids.json "$tmp/ids.json"
-    QUESTFORM_DIRS=tools/questform/blocktest:tools/tests/data/questform QUESTFORM_IDS="$tmp/ids.json" tool seed "$tmp/Argonia.esp" "${lo[@]}" | grep -E "^questform|^mortality"
+    QUESTFORM_DIRS=tools/tests/data/questform QUESTFORM_IDS="$tmp/ids.json" tool seed "$tmp/Argonia.esp" "${lo[@]}" | grep -E "^questform|^mortality"
     tool questform-read "$tmp/Argonia.esp" "$tmp/read" "${lo[@]}"
-    for f in tools/questform/blocktest/*.json tools/tests/data/questform/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done; [ -z "${diffs:-}" ] || echo "questform-test: the designed and built forms differ (above)"
+    for f in tools/tests/data/questform/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done; [ -z "${diffs:-}" ] || echo "questform-test: the designed and built forms differ (above)"
     "$py" -m tools.questform check "$tmp"/read/*.json
     tool questcheck "$tmp/Argonia.esp" papyrus "${lo[@]}" | tail -3 ;;
+  pg-test)
+    # the proving ground's stations (docs/design/block-test.md): seeded alone over the new world's load order by the
+    # forms-only seed, read back, compared with their forms, checked, and their shapes held to the proven set; the
+    # plugin is out/ArgoniaProvingGround.esp, deployed only for a walk
+    mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder)
+    PG_SEEDING=1 "$py" -m tools.questform.provingground.stations check
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    pg=tools/questform/provingground
+    # pg-test [station... | changed]: only those stations (pg05; pg11 is its three forms), or only the forms changed
+    # since the last green run; with none, every station (the full run before a lane returns)
+    "$py" -m tools.questform.provingground.stations ready "$tmp/forms" "${@:2}"
+    ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "pg-test: no station to build"; exit 0; }
+    tool seed-forms out/ArgoniaProvingGround.esp "$pg/formids.json" "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality"
+    tool questform-read out/ArgoniaProvingGround.esp "$tmp/read" "${lo[@]}"
+    rm -rf out/pg-read; cp -r "$tmp/read" out/pg-read   # the read-back forms, kept for a look
+    for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done
+    [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
+    "$py" -m tools.questform check "$tmp"/read/*.json
+    tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
+    "$py" -m tools.questform proven "$tmp"/read
+    "$py" -m tools.questform.provingground.stations green "$tmp/forms" ;;
   seed)
     forms; loadorder
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-    export QUESTFORM_REFUSED_OK="$rewriting" QUESTFORM_BLOCKTEST=0
+    export QUESTFORM_REFUSED_OK="$rewriting"
     for a in "${@:2}"; do case "$a" in
-      --refused-ok) QUESTFORM_REFUSED_OK=1 ;; --blocktest) QUESTFORM_BLOCKTEST=1 ;; *) echo "seed: unknown option $a" >&2; exit 2 ;; esac; done
+      --refused-ok) QUESTFORM_REFUSED_OK=1 ;; *) echo "seed: unknown option $a" >&2; exit 2 ;; esac; done
     tool seed "$tmp/Argonia.esp" "${lo[@]}"
     "${spriggit[@]}" serialize -i "$tmp/Argonia.esp" -o "$tmp/y" -g SkyrimSE "${spr[@]}" >/dev/null
     rm -rf "$yaml"; mkdir -p plugin; mv "$tmp/y" "$yaml"; echo "seeded $yaml"
     build; ok=0  # a seed is done only when the built plugin's quest and placement checks find nothing
     tool questcheck "$esp" papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     tool placecheck "$esp" "${lo[@]}" | grep -E "^(FAIL|placecheck)" || ok=1
+    "$py" -m tools.questform proven out/questform | grep -E "^(FAIL|proven)"
+    "$py" -m tools.questform proven out/questform >/dev/null || ok=1
     [ "$ok" = 0 ] || { echo "seed: questcheck or placecheck failed (above): the seed is not done" >&2; exit 1; } ;;
-  *) sed -n '2,23p' "$0"; exit 2 ;;
+  *) sed -n '2,25p' "$0"; exit 2 ;;
 esac

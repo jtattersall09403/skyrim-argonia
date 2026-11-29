@@ -65,9 +65,13 @@ Which skill for a common job:
 | A first draft | `place-plan`, then 3 to 11 in order |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
+| A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
+| A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
+| Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
+| A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |
 | An owner's note | `place-change` |

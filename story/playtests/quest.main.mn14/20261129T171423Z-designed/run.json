@@ -1,0 +1,110 @@
+{
+ "quest": "quest.main.mn14",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn14.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn13/20261129T171257Z-designed/notes.md",
+ "created": "20261129T171423Z",
+ "stages": [
+  10,
+  20,
+  22,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 4,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I work for Never-Writes-Twice (I am her Reel-Ka). She sent me to get the three seal-stones that open the gate to the Root, where the Eye of Argonia lies, before the Unbound under Cuts-the-Old-Knot get them. They want to kill the Root guardian and take the Eye; she says used in place it heals every tree. This stone, the thief's stone, is in the warden vault at Blackrose Prison, held by the Blackguards heirs. 2. Get into Blackrose Prison; the gate-captain Corvus Ulvius stands at the gate and my marker is on him. Then get the stone from the vault and bring it to Never-Writes-Twice before anyone goes near the gate. 3. To enter as a guest: pay him 300 gold, persuade him, or duel him until one yields. Climbing the walls without leave makes me fair game, and killing him brings the whole Rose on me. Corvus says raj-kaal Okaz-Teel keeps the vault in his hall with the key on his belt, and has a buyer, an Imperial in the hall. 4. Raj-kaal seems to be the title of the leader here, but I am not sure; Blackguards heirs are people born in the prison, I know little of their history. I do not know who the Imperial buyer is. I can ask Corvus and others in the hall.",
+  "talk Corvus Ulvius",
+  "say 5",
+  "say 6",
+  "say 7",
+  "say 2",
+  "say 2 pass",
+  "answer 1. I work for Never-Writes-Twice, collecting the three seal-stones for the gate to the Root before the Unbound do. I paid Corvus 300 gold and am now a guest of the Blackguards heirs, who are friendly. The thief stone is in the Warden Vault in Okaz-Teel hall. 2. Take the seal-stone from the Warden Vault; markers on the vault door and Okaz-Teel. 3. Buy the key from Okaz-Teel for 1000 gold; pick the Expert lock (I have 2 lockpicks) but the garrison kills any thief it sees; maybe pickpocket the key. The Collector Ennodius Vanin has a Kothringi silver ring that helps locks and pockets and seems to give errands (killing him loses that). 4. I do not know what errand the Collector wants, or what Kothringi means; I can ask him. I also do not know if the chief will accept another way than gold; I can talk to Okaz-Teel.",
+  "journal",
+  "go Okaz-Teel",
+  "talk Okaz-Teel",
+  "say 1",
+  "talk Ennodius Vanin",
+  "say 1",
+  "talk Okaz-Teel",
+  "say 2 pass",
+  "answer 1. I collect the seal-stones for Never-Writes-Twice before the Unbound do. I am a guest at Blackrose and paid Okaz-Teel 1000 gold for the vault key; the thief stone is in the vault and he says it is mine. 2. Open the Warden Vault door in his hall and take the seal-stone from the Warden Chest; marker is on the chest. 3. I now hold the key, so no need to pick the lock or steal. After that, two other stones remain (Gemin vaults, Vorannuhl deepest hall). The Collector also offers an optional side errand. 4. I do not know the details of the Collector riddle errand or what lies at its end; he only says it is made for whatever guards the Root. I could ask him, though I see no topic for it yet.",
+  "use Door to Warden's Vault",
+  "use Warden's Chest",
+  "take Seal-Stone of the Kings",
+  "answer 1. I work for Never-Writes-Twice; I have now taken the thief seal-stone from Blackrose, so the first of the three (this quest) is done. The Unbound also want the stones to reach the Root and the Eye. 2. The journal says she wants all three brought to her in Nesh-Deeka's House in Helstrom; untaken stones stay marked on my map. My orders: get all three before anyone goes near the gate. 3. Go for the other stones in either order (flooded vaults of Gemin, or deepest hall of Vorannuhl, the worst), or optionally take the Collector riddle errand, or follow open leads. 4. I still do not know the Collector errand or what the Root guardian is; I could ask the Collector or Never-Writes-Twice.",
+  "answer The Thiefs Stone is complete: I have the first Seal-Stone of the Kings from the Blackrose warden vault. How: paid Corvus Ulvius the 300 gold toll (Blackguards heirs now friendly), bought the vault key from raj-kaal Okaz-Teel for 1000 gold, opened the vault and took the stone. Nobody was fought or robbed. Gold: the journal showed 1350 after the toll and before the key (higher than my earlier count implied), so I expect about 350 now. Next: two stones left, in the flooded vaults of Gemin and the deepest hall of Vorannuhl (worst). Never-Writes-Twice wants all three brought to her at Nesh-Deekas House in Helstrom before anyone goes near the gate; get them before the Unbound. Collector Ennodius Vanin is alive in the hall: he offers an optional riddle errand whose reward is made for whatever guards the Root (I saw no topic to take it, not accepted), and wears a Kothringi silver ring that helps locks and pockets, not for sale. He says he left me a note in Gideon. Carry: Seal-Stone, Warden Vault Key, 2 lockpicks, 3 paralysis poison, Rapier, Naga-Cuauololli, Unbound note, Voh-Vastei armour, Eye Setting, keystone, Grave Stake, bronze disc, parchment map, Keep-Key (use unknown), Reel-Ka Cuirass and Helm. Still open: Fort Chalkmoth cellar prisoner behind a key-locked door, apparently fed Hist sap in jars with the Jal-Veesa knot; Gaoler Tsleel-Vaku says Never-Writes-Twice keeps the key, though she called the fort ordinary; I have not asked her. Teku-Sul has unexplored halls. Eye: she says used in place it heals every tree; the Unbound want it."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.11671120000000001,
+ "minutes": 0.9,
+ "turns": 23,
+ "tokens": {
+  "input_tokens": 36,
+  "output_tokens": 5136,
+  "cache_read_input_tokens": 159432,
+  "cache_creation_input_tokens": 12334
+ }
+}

@@ -23,7 +23,7 @@ throughout). Ids, form keys, editor ids and positions are plain strings and numb
 | `placement` | `{existing: <form key>}`, or a new placement `{base: {kind, id}, anchor}` with `kind` `template_person` (a person or creature of ours on a template), `template_item` (a new item of ours on a template item, called by the ref's `name`), `item` (a stock item, or an item whose id is the ref's own) or `existing_base`, and `anchor` `{near: <existing reference's form key>, rule}` or `{place: <census place id>, rule}`, `rule` `surface` or `navmesh` (the builder resolves the exact spot); a thing may instead sit in `container` (another thing's ref id) or be `carried_by` a person ref |
 | item ids | a condition, a result, an `if_held` and a lock's key name a unique thing (a `template_item`, or an item whose id is the ref's own) by its ref id, and a stock item by its item id; never a unique thing's base |
 | `lines[]` | `id`, `speaker` (ref id), `kind` (`greeting`, `topic`, `answer`, `speaks_first`), `prompt` (the player's words, with the label of each check the prompt's lines make; null for a greeting or speaks-first), `text` (the spoken words, or the gist when `written` is false), `conditions`, `results`, `first_stage`, `last_stage`, `answers` (for a question: its answer lines' ids). Lines of one speaker are tried in order: the first whose conditions hold is said |
-| `triggers[]` | `id`, `kind` (`take`, `use`, `death`: with `ref`; `quest_stage`: with `quest`, `quest_stage`), `prerequisite`, `sets`; a take, use or death may carry `until` (a stage: it no longer fires once the quest's stage is at or above it); a death may carry `choice: true` (killing them is the player's choice) |
+| `triggers[]` | `id`, `kind` (`take`, `use`, `death`: with `ref`; `arrive`: with `ref`, a `marker` on defaultSetStageTRIG (`033F50:Skyrim.esm`), the trigger box the player walks into; `yield`: with `ref`, a person a stage's `fight_to_yield` fights, who yields instead of dying; `cast`: with `ref` (a person), `school` and optional `effect` (a spell or magic effect of the load order: only that one passes), either `prerequisite` and `sets` or, with neither, `number` (set to 1 by the cast, for a line to be gated on); `quest_stage`: with `quest`, `quest_stage`), `prerequisite`, `sets`; a take, use or death may carry `until` (a stage: it no longer fires once the quest's stage is at or above it); a death may carry `choice: true` (killing them is the player's choice) |
 | `must_live[]` | `ref`, `fail_stage` (a failed ending), `main_message` (the death also shows the kind's message once: only on a main or faction quest, where it is true; a minor quest's death only fails it), optional `message` (must be the kind's own words), optional `from` and `to` (stages: the row holds only while the quest's stage is from `from` up to `to`; either may be left out; `from` is never before the quest's first shown stage; a person must live until a stage: `to` is the stage below it, and a `death` trigger of the same ref may open only above `to`, so the death fails the quest up to `to` and from the next stage moves it on or does nothing, never both at one stage, which the compiler refuses as `death both ways`); the builder makes the quest's start check they are alive when its window holds the start stage |
 
 A **speaks-first** line is the one package a quest has: the person stands where `at` says, a few steps from where the player appears, and says it; he does not walk.
@@ -74,7 +74,7 @@ bounty); `own_room` {cell} (an interior cell of the load order by its form key: 
 become the player's); `raise_skill` {skill, by} (one of the schema's skills, `by` 1 to 10); `open_recipe` {item, at, needs} (a stage's result only: from that stage on the player can make `item` at the workbench `at`, one of `forge`, `cookpot`, `tanning`, `smelter`, from `needs`, 1 to 6 {item, count}); `learn_ingredient` {item} (an ingredient of the load order: the player knows every effect of it); `change_regard` {ref, by};
 `switch_on`, `switch_off` {ref}; `lock_door`, `unlock_door` {ref}; `give_ownership` {ref} (an owned thing, a
 container, becomes the player's: what it holds is theirs to take); `show_message` {text}; `speaker_hostile` (a
-line's only: the speaker attacks); `start_quest` {quest, stage}.
+line's only: the speaker attacks); `start_quest` {quest, stage}; `kill` {ref} (the person dies, and their death triggers fire as for any death); `fade` {to: `black` or `clear`} (the screen fades to black and holds, or fades back in: what the results between do happens behind the black, so a switch there may be beside the player); `character_menu` (the character menu, looks and name, as a new game's); `choice` {text, buttons} (a stage's result only: a message box whose 2 to 10 buttons {label, stage, conditions} each set their stage; a button whose conditions fail is not shown and the others keep their numbers); `fight_to_yield` {ref} (a stage's result: the person fights the player until beaten, then yields instead of dying: a `yield` trigger on them, whose prerequisite is that stage); `learn_power` {spell} (a stage's result only: the Greybeards' word-giving effect and the word wall's sound, then the power taught, named in `names` as for `teach_spell`).
 
 ## The rules
 
@@ -313,9 +313,9 @@ quest never moves another's id: `quest:<quest>`, `ref:<ref>`, `npc:<ref>`, `dial
 `pack:<quest>:<line>`, `msg:<quest>:<hash>`, `glob:<number>`, `fac:<faction>`, `watch`, `watchmsg:<kind>`.
 
 **How the seed gets the forms.** `plugin.sh seed` compiles every quest record that fits to `out/questform`
-(`compile --all --owed-ok`) and builds those forms; `seed --blocktest` (`QUESTFORM_BLOCKTEST=1`) adds
-`tools/questform/blocktest/*.json`, the agents' diagnostic, which never ships ([block-test](block-test.md));
-`QUESTFORM_DIRS` overrides the directories. Every quest of ours is built from its form; no quest has a builder of its own. A refused form is left
+(`compile --all --owed-ok`) and builds those forms; `QUESTFORM_DIRS` overrides the directories. The proving ground's
+stations ([block-test](block-test.md)) are seeded alone over the new world by `seed-forms` (`plugin.sh pg-test`)
+and never ship. Every quest of ours is built from its form; no quest has a builder of its own. A refused form is left
 out (found by a trial build on a copy of the plugin, so a form that fails for want of it is left out too) and listed
 only when its quest is on the seed's short list of quests being rewritten whole (`rewriting` in `plugin.sh`); any
 other refusal fails the seed, so no quest is dropped silently. `plugin.sh seed --refused-ok` leaves out every refused
@@ -328,7 +328,7 @@ stage) asks for. A quest's people answer "Who are you?" from the form's own line
 
 **The reader and the tests.** `plugin.sh questform-read <dir>` turns every form-built quest of the built plugin back
 into its form from the records alone (a record the form cannot say fails the read). `plugin.sh questform-test` seeds the
-block test and the example into a scratch plugin, reads it back, compares it with the forms and runs the gate's quest
+example into a scratch plugin, reads it back, compares it with the forms and runs the gate's quest
 rules on it. `ArgoniaPlugin questform --selftest` (`tools/tests/test_questform_build.py`) proves each refusal on
 hand-made forms with no game data.
 
@@ -364,7 +364,13 @@ hint.
 | `not npcAlive` to a failed ending | a who-must-live row (`main_message` for the main and faction groups), its `from` and `to` the first and last stage whose fail-forwards name the person, `from` raised to the first shown stage; while the quest waits at a hidden start stage, every line that moves it on is gated on that person alive (a death before the quest is shown leaves it unable to start, saying nothing) |
 | `hasItem`, `giveItem`, `takeItem` of a ref | the ref's item id (a unique thing's ref id, a stock thing's base); naming a unique thing's base is refused (`item id`) |
 | `objectiveComplete` | the objective's own completion test |
-| gates: `questStage`, `stageEverReached`, `flag`, `counterAtLeast`, standings, `factionRankAtLeast`, `hasItem`, `goldAtLeast`, `skillAtLeast`, `npcAlive`, `dispositionAtLeast`, `raceIs`, `sexIs` | the matching condition |
+| gates: `questStage`, `stageEverReached`, `flag` (`[flag, true\|false]`; a bare flag is true), `counterAtLeast`, `not counterAtLeast` (below), standings, `factionRankAtLeast`, `hasItem`, `goldAtLeast`, `skillAtLeast`, `npcAlive`, `dispositionAtLeast`, `raceIs`, `sexIs` | the matching condition (`number_compare` `<` for a counter below) |
+| `showMessage` [text] | `show_message` |
+| `showChoice` {text, buttons: [{label, sets, when}]} | `choice`; a button's `when` as gates; a `when` that is an `any` is one button per case, each case also holding the opposite of the cases before it, so no two show at once |
+| `killNpc` [ref]; `fadeToBlack`; `setPlayerName` | `kill`; `fade` to black, with the fade back in as the stage's last result; `character_menu` |
+| `endingScene` {before, messages} | `fade` to black, the `before` results, one `show_message` per message, `fade` back in |
+| `placeEntered` [place] | an `arrive` trigger on a trigger box of the quest at the place (a `marker` ref `zone.<code>.<place>` on defaultSetStageTRIG, anchored at the place) |
+| `spellCastNear` [school, person] in a topic's `when` | a `cast` trigger on the person that sets the number `cast.<code>.<person>.<school>`, and the line gated on it; the cast counts as a check the player can fail, so the topic's fallback is said until it is done |
 | `setFlag`, `addCounter`, `changeStanding`, `changeSettlementStanding` | `set_number`, `add_number` |
 | `grantAbility`, `removeAbility` [form key, the name the player sees]; `expel`; `makeEnemy`, `makePeace` | `teach_spell`, `forget_spell` (the name into `names`; refused without one); `leave_faction`; `make_enemy`, `make_peace` |
 | `grantPerk`, `removePerk` [form key, the name the player sees]; `grantMapMarker` [marker]; `setBounty` [faction form key, amount]; `giveHome` [interior cell form key]; `raiseSkill` [skill, 1 to 10]; `openRecipe` [item, bench, [[item, count], ...]]; `learnIngredient` [item] | `add_perk`, `remove_perk` (the name into `names`; refused without one); `mark_on_map`; `set_bounty`; `own_room`; `raise_skill` (the skill through the form's skill names); `open_recipe`; `learn_ingredient` |
@@ -376,13 +382,22 @@ hint.
 | the cells the refs stand in and the doors lead to | `places`: the census's name (a cell's own, else its settlement's: the designed place it lands as, else BM&V's map marker, else the settlement), a row's `placeName` over it; a door into a worldspace's persistent cell is named by the grid square it opens on; refused as `place name` when nothing names it. A cell more than one quest names takes one neutral name true of all of it, as a `placeName` in each record (the builder refuses two forms naming one interior differently) |
 
 Refused, each with its hint: walking into or standing in a place (`inZone`, `inSettlement`, `inCell`, `inRegion`,
-`discovered`); the clock (`timeOfDay`, `daysSince`, dates, seasons, weather, tide, `startTimer`); being seen
+`discovered`); a door's access other than `locked` or `unlocked`; the clock (`timeOfDay`, `daysSince`, dates, seasons, weather, tide, `startTimer`); being seen
 (`detectedBy`, `seenBy`, `witnessed`, `recordWitnessed`); scenes (`sceneEnded`, `startScene`); people walked or
 moved (`npcAtMark`, `setSchedule`, `moveRef`, the player included); `knowsTopic`; `placeCleared`; local variants;
 an `any` or a `not` as a gate; an `all` around a trigger; a flag moving a stage; any other term; and missing data:
 `placement` (a named ref without a placements row), `objective target`, `objective text`, `start`, `death both
 ways` (a death that both fails and moves the quest), `fallback`, `unsaid line`, `variant`, `trigger`, `late trigger`, `item id`,
-`place name`, and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`).
+`place name`, and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`). A value of the
+wrong kind (a rank by name, not number) stops the compile and is refused as `record`. The terms of the blocks owed
+(blocks.md: `setPlayerName`, `showChoice`, `killNpc`, `fadeToBlack`, `endingScene`, `spellCastNear`, and
+`placeEntered`, the arrival of the block "an objective with no marker until found") do not compile
+until each block is built; they are listed as owed, not as outside the ceiling.
+
+A record kept as its YAML view (its places not in the story database yet) is compiled from the file:
+`python3 -m tools.questform compile <view.yaml>` prints every refused term but what only the built places give
+(`placement`, `place name`), and the owed terms apart; `python3 -m tools.questform gate` (make check) fails on any
+view under `newworld/story/quests/` that refuses a term.
 
 
 ## The outline's sketch
@@ -405,7 +420,8 @@ world entries they name, the walk's settings and the walker's code, so only what
 ## The gate
 
 `make check` runs the form's unit tests and `python3 -m tools.questform gate`: the example
-(`tools/questform/examples/opening.json`) and the block test (`tools/questform/blocktest/`, also as a set) pass, the
+(`tools/questform/examples/opening.json`) and the proving ground's stations (`tools/questform/provingground/forms/`,
+also as a set, held to the tally of shapes) pass, the
 forms of every record that fits pass as a set, and every quest record with stages is compiled and checked against
 `story/data/questform_owed.json`, which lists each quest that does not fit with its refused terms (a failed rule is
 `check:<rule>`). The gate fails on a quest that does not fit and is not listed, on a listed quest that now fits, and

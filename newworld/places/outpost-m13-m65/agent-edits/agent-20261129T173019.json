@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261129T173019",
+ "place_id": "outpost-m13-m65",
+ "name": "the hut's bench clear of the tall shelf it cut into",
+ "at": "2026-11-29T17:30:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -250.0,
+     -2180.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -250.0,
+     -2200.0,
+     -112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:30:19Z"
+  }
+ ]
+}

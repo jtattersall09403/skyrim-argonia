@@ -1,0 +1,168 @@
+{
+ "place_id": "proving-ground",
+ "source_id": "kingofthemurkmire.keebahollowlocation",
+ "similar": [],
+ "draft": {
+  "vary_interiors": true,
+  "room_names": {
+   "hall": {
+    "name": "Proving Hall",
+    "why": "the one room of the proving ground, where the hall stations (posts 11 to 13 and the hall keepers) stand; the stations call it the hall"
+   }
+  },
+  "plan": {
+   "source": "King of the Murkmire's Keeba Hollow, Teiba's Hut alone (draft wholesale --take 700 round the hut): one plain domed mud hut with its awning, steps, baskets and its one room, turned to face south onto our path north of post 5; the rest of Keeba Hollow (five more huts, the roots cave, its walls, mine and trees) is not laid. The room is the stations' hall: one way in, an open ground floor for the keepers. Chosen over a bare clearing of added pieces because the hall must be a real carried room with a door pair, and this is the smallest held Argonian hut whose one room fits the hall stations.",
+   "look": [
+    {
+     "line": "a clearing with one hut on dry ground north of Stormhold",
+     "by": "Teiba's Hut (b02, MudHut02ExtMoss over MudHut06ExtMoss) north of the path at post 5 on the Valley of Storms' dry flat; nothing else stands but the posts and the young Hist"
+    },
+    {
+     "line": "the stations where each building block of our quests is walked",
+     "by": "a dirt walk from the arrival west of post 1 east past posts 1 to 10, each post a wooden pole with a banner of its own (ArgoniaPackBannerIncaendoBanner01 to 10), keepers on its south edge, each station's things on its north edge; the hall's spur at post 5; station 6's way north round the hall"
+    },
+    {
+     "line": "a young Hist at post 9 that station 12 kills",
+     "by": "King of the Murkmire's young Hist (HistTree04) and its dead twin in one pose on one enable parent (ref:hist-parent), states hist-living and hist-dead"
+    }
+   ],
+   "gives": [],
+   "structures": [
+    {
+     "cluster": "b02",
+     "what": "Teiba's Hut, a domed mud hut with awning and steps, and its room",
+     "verdict": "kept",
+     "why": "relabelled: its room is the Proving Hall where the hall stations stand"
+    },
+    {
+     "structure": "mine",
+     "what": "the source's mine pieces",
+     "verdict": "dropped",
+     "why": "not in the part taken; the record has no use for a mine"
+    },
+    {
+     "structure": "walls",
+     "what": "the source's walls",
+     "verdict": "kept",
+     "why": "only two of its pieces are in the part taken: the hanging feather charms (ALPAWallBasketHangingFeathers03) under the hut's awning, which the judge counts with the walls; they stay on the awning. Keeba Hollow's walls themselves are not in the part taken"
+    }
+   ]
+  },
+  "accepted": [
+   {
+    "unit": "house.hall",
+    "flag": "foot not reaching the ground",
+    "why": "the upper dome (MudHut02ExtMoss) stands on the lower dome (MudHut06ExtMoss), as Teiba's Hut is built in Keeba Hollow; its lowest point is on the lower dome, not over open ground"
+   },
+   {
+    "unit": "house.hall",
+    "flag": "buried end",
+    "why": "the hut's steps (MudHutStairs03) run their foot 75 units into our ground, as Keeba Hollow sets them into its own; the top meets the doorway and the foot is under the walk, so nothing shows"
+   }
+  ]
+ },
+ "fit": {
+  "pivot": [
+   -89640.0,
+   -137990.0
+  ],
+  "anchor": [
+   7020.0,
+   -468880.0
+  ],
+  "rot_deg": 180.0,
+  "relief_norm": 64.0,
+  "patch_max": 105.0
+ },
+ "clearance": {
+  "tree": {
+   "building": 166.2,
+   "door": 202.5,
+   "street": 118.6,
+   "samples": 152
+  },
+  "low": {
+   "building": 322.3,
+   "door": 446.7,
+   "street": 234.2,
+   "samples": 82
+  }
+ },
+ "factions": [
+  {
+   "id": "proving-ground.crime",
+   "kind": "crime",
+   "name": "Proving Ground",
+   "jail": null,
+   "owing": null
+  },
+  {
+   "id": "proving-ground.guard",
+   "kind": "guard",
+   "crime": "proving-ground.crime"
+  },
+  {
+   "id": "proving-ground.town",
+   "kind": "town",
+   "crime": "proving-ground.crime"
+  }
+ ],
+ "source": {
+  "bundle": "src.kingofthemurkmire.keebahollowlocation",
+  "stamp": "cc7b162d9b39ad31"
+ },
+ "radius_m": 45,
+ "wholesale": {
+  "offset": 160.0,
+  "band": 512.0,
+  "pieces": 17,
+  "dropped": 466,
+  "raised_max": 10.8,
+  "lowered_max": 8.0,
+  "band_steepest_deg": 4.0,
+  "source_water_area_m2": 0,
+  "held_by_water": 0,
+  "take": 700.0,
+  "laid": "2026-11-29T14:52:42Z",
+  "navmesh": "source"
+ },
+ "agent_saves_applied": [
+  "agent-20261129T145455",
+  "agent-20261129T145608",
+  "agent-20261129T150233",
+  "agent-20261129T151530",
+  "agent-20261129T195907",
+  "agent-20261129T214811"
+ ],
+ "ground": {
+  "bundle": "ground.proving-ground",
+  "sha": "cda5445ea07ad7f45d050b7812a2e6dfa89075a83fe9db59611a5085d98569e4",
+  "stamp": "86a12e6843bd9c7c"
+ },
+ "sap": {
+  "added": [
+   {
+    "id": "proving-ground.sap.LOOK011PLACE",
+    "on": "LOOK011PLACE"
+   }
+  ]
+ },
+ "hang": {
+  "added": [
+   {
+    "id": "proving-ground.hang.LOOK011PLACE.0",
+    "base": "King of the Murkmire.esp:2F01D6",
+    "on": "proving-ground.LOOK011PLACE"
+   }
+  ]
+ },
+ "lights": {
+  "added": [
+   {
+    "id": "proving-ground.SB77HSKVKWVDG07V1TF1J6J7AQ",
+    "base": "Dragonborn.esm:0336E8",
+    "on": "proving-ground.hang.LOOK011PLACE.0"
+   }
+  ]
+ }
+}

@@ -7,6 +7,7 @@ Coordinates are the game's: units (70 to the metre), X east, Y north, Z up. A pi
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -20,6 +21,7 @@ SIDES = {"n": 90.0, "ne": 45.0, "e": 0.0, "se": -45.0, "s": -90.0, "sw": -135.0,
 ELEV = {"eye": None, "oblique": 32.0, "high": 60.0, "top": 89.0}
 TOUCH = 8.0                 # a wall-fixed thing's box this close to a solid's box touches it
 DRAUGHT = 160.0            # a boat's hull may dip this far under the water surface and still float
+FLOOR_COVER = re.compile(r"pelt|rug|carpet|fur(?!n)|bedroll|\bmat\d|hay|straw")
 BURIED = 64.0              # a piece whose top is this far under the ground is lost in it
 SUNK_SHARE = 0.6           # a plant is buried when more than this share of its height is under even the lowest ground under it
 PART_SHARE = 0.5           # a door, window or floor is buried when more than this share of it is
@@ -113,8 +115,12 @@ def is_buried(low: float, top: float, gmin: float, plant: bool = False, part: bo
 
 
 def is_part(p: dict) -> bool:
-    """A door, window or floor of a building, by its kind, edid or model."""
-    return p.get("kind") == "door" or any(w in f"{p.get('edid') or ''} {p.get('model') or ''}".lower() for w in PART_WORDS)
+    """A door, window or floor of a building, by its kind, edid or model; never a soft floor cover (a pelt, a rug or a
+    mat laid on the floor, `PeltFloor02`), which lies on a floor and may sink into it a little."""
+    name = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
+    if FLOOR_COVER.search(name):
+        return False
+    return p.get("kind") == "door" or any(w in name for w in PART_WORDS)
 
 
 def out_of_reach(p: dict) -> bool:
@@ -363,10 +369,31 @@ class Boxes:
                           & (lo[1] <= self.hi[:, 1] + gap) & (self.lo[:, 2] - gap <= hi[2]) & (lo[2] <= self.hi[:, 2] + gap)
                           & ~self.tree)[0]
 
-    def around(self, x: float, y: float, z: float) -> np.ndarray:
-        """Indexes of the boxes (trees too) that reach past z both ways at (x, y): what a hanging thing hangs from."""
+    def near_top(self, x: float, y: float, z: float, reach: float, below: float, above: float) -> np.ndarray:
+        """Indexes of the boxes (trees too) that come within `reach` across of (x, y) and between z - below and
+        z + above: the candidates a hanging thing's top may hang from (judged on their meshes by hung_from)."""
         lo, hi = self.lo, self.hi
-        return np.nonzero(self._over(x, y) & (lo[:, 2] < z) & (hi[:, 2] > z))[0]
+        return np.nonzero((lo[:, 0] - reach <= x) & (x <= hi[:, 0] + reach) & (lo[:, 1] - reach <= y) & (y <= hi[:, 1] + reach)
+                          & (lo[:, 2] <= z + above) & (hi[:, 2] >= z - below))[0]
+
+
+HANG_REACH, HANG_BELOW, HANG_ABOVE = 40.0, 20.0, 60.0
+
+
+def hung_from(S, B: "Boxes") -> list[str]:
+    """What a hanging piece's top hangs from, on the meshes: a piece with a surface point within HANG_REACH across of
+    its hang point and from HANG_BELOW under to HANG_ABOVE over it (a limb, a beam, an eave, a hook). A tree's crown or a
+    roof's box round the top holds nothing by itself; a rope that ends in the air between branches hangs from nothing."""
+    x, y, z = S.hang_point()
+    out = []
+    for i in B.near_top(x, y, z, HANG_REACH, HANG_BELOW, HANG_ABOVE):
+        P = shape.posed(B.by[B.ids[i]]).P
+        if not len(P):
+            continue
+        d = np.hypot(P[:, 0] - x, P[:, 1] - y)
+        if ((d <= HANG_REACH) & (P[:, 2] >= z - HANG_BELOW) & (P[:, 2] <= z + HANG_ABOVE)).any():
+            out.append(B.ids[i])
+    return out
 
 
 def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float = FLOAT_TOL, world=()) -> dict:
@@ -392,7 +419,7 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
                       if shape.rests_on(S, shape.posed(B.by[B.ids[i]]), tol, REACH))
             on.update(feet_held(S, B, p["id"]))   # its own legs on or in a mesh: held by it (grounded if that is)
             if hangs(p):   # a lantern, a sconce, a sign: held by what its top hangs from
-                on.update(B.ids[i] for i in B.around((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, float(hi[2])))
+                on.update(hung_from(S, B))
             if wall_fixed(p) or p.get("kind") == "door":   # a lantern, sconce, window, sign or door: held by the wall it is set in
                 on.update(B.ids[i] for i in B.touching(lo, hi))
             # a plant, a clutter piece or a rock is held only by a surface under its own foot (the rests_on test

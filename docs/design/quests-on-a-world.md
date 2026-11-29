@@ -117,13 +117,30 @@ as any change to the method; the quest skills carry it step by step, and their m
 
 Every quest is one form built by one generic builder into the same shape of records; no quest has code of its own
 ([quest-form](quest-form.md) "How a form becomes records"; the vocabulary and its engine shapes:
-[blocks](blocks.md)). A handful of generic scripts carry out every result and are proven once in game by the owner's
-walk of real quests chosen so that every operation any quest uses runs at least once. A step needing anything
-outside the form is rewritten; a new block changes the form, the builder, the reader, the paper game and the block
-test (the agents' diagnostic, never shipped: [block-test](block-test.md)) together, and is proven in game by the
-walk of the first real quest that uses it. The gate (`make check`) compiles
-and checks every quest record that fits the form, holds the ones that do not on a list that only shrinks, and walks
-every compiled quest to a completed ending ([quest-build](../../.claude/skills/quest-build/SKILL.md)).
+[blocks](blocks.md)). A handful of generic scripts carry out every result.
+
+- **Each block shape is proved in the engine at the proving ground** ([block-test](block-test.md)): one small
+  station per shape or per pair of shapes that meet in real quests, walked by the owner on a new game, with a
+  recorder that writes each step's wanted and actual state to a log that reaches us with the saves. A passed
+  station's shapes enter the proven set with the hash of the builder and scripts they are built from.
+- **A quest is built only from proven shapes:** `python3 -m tools.questform proven`, run by questcheck and the seed,
+  names the station to walk for every shape a quest uses that is not proven at its current hash; a change to the
+  builder or a generic script drops the shapes built from it until their station is walked again.
+- **A new block** changes the form, the builder, the reader and the paper game together, gets its station in
+  `tools/questform/provingground/stations.py`, and is used by a quest only once the owner has walked that station.
+- **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box
+  (defaultSetStageTRIG with vanilla's set-stage trigger script), a ref anchored at the place, so the place's quest
+  spots give it its spot like any quest thing; the box is made by the form, never by the place.
+- **Quests of the new world are seeded forms-only** over the new world's load order (`seed-forms`, the game's masters,
+  `ArgoniaNewWorld.esm` and `ArgoniaNWPlaces.esp`, `tools/questform/provingground/loadorder.py`): the proving
+  ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and the opening act and every quest after
+  it the same way into the quest plugin.
+
+A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
+record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a
+completed ending, and holds the stations to the tally of shapes
+([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed block is built to its recipe in [blocks](blocks.md) ("How each approved block is built"),
+taken from how Skyrim's own quests build the same thing.
 
 ## 6. Give everyone something to say
 
@@ -144,7 +161,9 @@ each line beside its speaker's measured surroundings and lists every claim the f
 player plays the written quest, milestone by milestone. Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. Journal entries tell one step each, in the
-first person and the past tense, only what the player has done; objectives are imperatives with a target.
+first person and the past tense, only what the player has done; objectives are imperatives with a target. Every
+word the player reads is plain ASCII (straight quotes, "-" for a dash, "..." for a trailing-off): the game's fonts
+draw the typographer's marks as a box or nothing.
 
 ## 8. Read back, integrate, deploy
 

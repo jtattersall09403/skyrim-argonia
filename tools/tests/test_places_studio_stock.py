@@ -66,6 +66,17 @@ def test_an_owner_overrule_moves_the_ceiling(fx, tmp_path):
     assert f["by"] == "owner" and f["ceiling_tier"] == "T4" and f["why"].startswith("owner: the owner says so")
 
 
+def test_a_black_marsh_piece_filed_under_its_true_material_is_allowed_whatever_its_keyword():
+    """The Naga spear of Here There Be Monsters carries Skyrim's Forsworn material keyword; it is filed under flint
+    (item_material.json), so the studio allows it at a Naga camp; an unfiled item with that keyword stays refused."""
+    scale = stock.Sources().scale()
+    measured = {"edid": "CIPHTBMNagaSpear1H", "material": "ArmorMaterialForsworn", "record": "WEAP"}
+    spear = stock.item_facts("Here There Be Monsters - Curse of Cipactli.esp:17427A", measured, None, scale)
+    assert spear["never"] is None
+    other = stock.item_facts("Nowhere.esp:000001", dict(measured, edid="SomeForswornSpear"), None, scale)
+    assert other["never"] and "Forsworn" in other["never"]
+
+
 def test_routes(fx, tmp_path, monkeypatch):
     aiohttp = pytest.importorskip("aiohttp")   # noqa: F841
     from aiohttp.test_utils import TestClient, TestServer

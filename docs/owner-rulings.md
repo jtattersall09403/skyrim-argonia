@@ -48,6 +48,22 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   machine stays spot. Every job resumes from where it got to after an interruption (decision 0037).
 - Agents may always start and stop the game machines; a stop is never a reason to wait (2026-10-30).
 - The game machine runs Windows (the licence cost is approved); the build VM stays Linux.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): beds without fur are our own copies of the held
+  beds with the fur covers repainted in cloth we already hold. Rich homes get the Xanmeer stone bed under a burgundy,
+  green or blue blanket. Ordinary homes get King of the Murkmire's log or plank beds under a plain blanket (the
+  Ashlander mat's cloth, or natural, green, burgundy or blue burlap). The poorest get the bare frame with its straw
+  mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
+  Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
+  like hides.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the quest blocks once owed are built as Skyrim's
+  own quests build them, each with a station at the proving ground. Some points are for you to confirm. The main
+  quest's ending is a fade to black, the switches behind it, the vision's messages and the fade back, and is not a
+  scene with speakers, because nobody speaks in it. MN14's duel is a real fight that ends when the gate-captain yields,
+  not a tavern brawl with fists. The player's name is entered in the character menu opened at that stage, as
+  Skyrim's opening does. Five blocks stay unbuilt until a quest is written that uses them: the first theft and a
+  visitor who wakes you (the thieves' line), a called ally and a defence with an hour to prepare (the Chainbreakers'
+  line), a place that changes (the merchants' line), and a potion the player made. To tell a made potion by its
+  effect needs our own SKSE plugin, which is built with the first quest that needs it.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
@@ -155,6 +171,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 - 2026-11-23 (#91): Marque Landing is kept. The Twin Lamps stay: the Chainbreakers are their more militant, interventionist successor and sister organisation. Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again. Lead's decisions under it: the Hollow Tide crew is kept as one crew of Bramman's Brethren; the forms-of-address line keeps its canon groups only.
 
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the gaoler's Illusion test in the main quest's twelfth quest (The Cellar Door, at Fort Chalkmoth) takes a spell cast on him, such as Courage or Calm, and the opening's Illusion spell, Clairvoyance, is cast on yourself, so it does not pass. The priestess of the Temple of Dibella in Gideon, who already sells Restoration and Illusion spell tomes, now sells Courage and Calm among them: Gideon is where the sixth and ninth quests take the player, and in Skyrim the person who teaches a school sells its spells. The gaoler himself tells the player that words do not move him, and that his order tests its own by a calming or heartening spell laid on them, so the player learns the way from him. No new person was added. The opening's Illusion choice was checked: it teaches Clairvoyance; the Sparks tome is a separate gear pick, not tied to Illusion.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the studio opens in dark mode; the Dark
   button on the view bar switches to the light look and the choice is kept in that browser. Hide plants (on the
   same bar) hides the trees, plants, ground cover and grass of the world and the place and makes them untappable;
@@ -163,9 +180,17 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   how the source's pieces touch and stand on one another; a run of fence posts is one structure. Every batch of
   notes he sends also teaches the place skills from his edits so far, and the Notes panel has "Send lessons from my
   edits now"; each edit is taught once, so a later finalise teaches only what is new.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the soundscape follows the research of row F7
+  (docs/research/soundscape/FINDINGS.md). Birds sing hardest at dawn, thin through the morning, go quieter in the
+  heat of midday and give a shorter chorus at dusk; birds and the daytime cicadas stop in rain and the frogs start
+  calling by day when it rains. A predator flying overhead (the hackwing) is answered by a thin, high warning whistle
+  rather than the scolding that greets one on the ground, and any alarm makes the frogs and insects nearby fall quiet
+  for about 45 seconds, fading out and back in. Making them fall quiet needs one small general script (it holds a
+  setting up for as long as an effect lasts); everything else is records.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: a room made entirely new from a building kit (a ruin, a cave run or a chamber no mod's own cell holds) is now built the same way as a carried room. It takes the lighting, sound and flags of one cell of the same mod (for King of the Murkmire's Ayleid ruins, Loreisian) and none of that cell's contents; the way in is a door of ours set inside it, and every piece, light and thing is laid by hand. Its stairs are walked as ramps, as Bethesda lays its walking mesh over steep stairs; that applies only to rooms made new, because measured on Helstrom's rooms it would have changed the jail's walking mesh. The proof was a four-room sunken Ayleid ruin in a throwaway test place, checked and walked end to end; the test place was then deleted, so it shows nowhere in the studio, the Atlas or the game.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the proving ground (the place where you walk each quest building block's station) stands on dry, flat ground in the Valley of Storms about 590 metres north of Stormhold. It was first put a little further north, but that ground lies in the band outside the province's edge where the world has no walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you there but the stations' own bandit and mudcrab.
 - 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
   Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
   you tapped, Services, Ways in and Layers; a second rail button, Services, lists the services in the side panel.
@@ -177,6 +202,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
   reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
   at that spot.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the main quest's records were put inside what the
+  quest builder can make, changing how steps move and never the story. At Karsh-Naal Camp (quest 4) the step that moves
+  when the player reaches the camp stays: it is the approved block "an objective with no marker until found", and your
+  ruling of 2026-11-19 asks for exactly that (the journal says someone is in the cage and the marker moves to it). The
+  barge hold's door (quest 1) and the Kings' Gate (quest 18) were written as "open"; both lead into another space, so
+  they are unlocked. In the opening, after naming five skills the player says "That is all five" to Okeeh and the bar
+  lifts. Each seal-stone quest (14, 15, 16) ends one way, when its stone is taken, saying where the other stones lie
+  and that all three go to Never-Writes-Twice; quest 17 shows "bring the stones to her" when the last stone quest ends.
+  Quests 12 and 13 each end one way instead of two. In quest 12 the cellar errand ends when the player, having seen the
+  jars, tries the inner door. In quest 13, if the steward dies the head diver names the tower; if he dies, the divers
+  left at the station do. In quest 14 Corvus's yield line opens once he yields. In quest 18 the stones go into the
+  gate's crystal sockets and the gate is then used to go through; whether Cuts-the-Old-Knot stands in the hall is set
+  when the player believes her in quest 17, out of sight behind the shut gate. In quest 19 the choice box shows Give,
+  and the Use that kills her, only while she lives. The order's ranks are numbers, Voh-Vastei 0 to Toh-Nassa 4; the
+  Unbound's Knot-Breaker is their rank 0, the one rank of theirs the main quest gives.
 
 ## The game
 
@@ -446,7 +486,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   older Phitt Sheogorad pieces that Black Marsh & Valenwood and Journey to Baan Malur already carry (their pages set
   no such term). Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate
   now fails on a row without that dated reading. King of the Murkmire asks that addons made from it use no AI; it
-  stays in use on the owner's own permission of 2026-09-24 and his ruling to use it as planned.
+  stays in use on the owner's ruling of 2026-11-24 (#94) to use it as planned in the private build and to reconfirm
+  with its author only before publishing (no permission from its author is recorded; corrected 2026-11-29, #108).
 - 2026-11-29 (#108, city and town music and the soundscape; decided by the lead, for the owner to confirm (#108)):
   there is a town piece only for the 7 regions that have towns, not all 24, because a piece no town plays would never
   be heard. A city or town's music plays in every cell its footprint circle touches, so it can begin up to one cell
@@ -1190,6 +1231,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   docs/research/skyrim/routines-and-locks.md.
 - About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun.
 
+## 2026-11-29: rooms by Project Tamriel's interior guides (decided by the lead, for the owner to confirm (#108))
+
+- Each household's tableware and floor coverings follow its culture and how wealthy it is, from one table covering
+  our eighteen cultures (docs/design/room-goods.md). Each entry is marked as lore, reasoned from the lore, or simply
+  the piece we hold. Argonian homes use bone, wood, shell and painted clay; silver and gold mean imported wealth;
+  floors in marsh houses get mats, reeds and woven rugs, never fur.
+- A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all.
+- A rug is resized only within Skyrim's own range (0.9 to 1.5), and only once moving it or swapping it for another
+  rug cannot make it fit.
+
 ## 2026-11-29: people's looks (decided by the lead, for the owner to confirm (#108))
 
 - People's looks are resolved from a hierarchy of profiles (province, race, culture or people, household, person) by
@@ -1227,6 +1278,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Valenwood talk and quest text still inside the plugin was left as it is, because that version is retired and gets
   no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
   region's data gives.
+- **2026-11-29 (#108), the block test (decided by the lead, for the owner to confirm).** The block test is kept and
+  moved to the new world as the proving ground: a clearing with one domed mud hut in the Valley of Storms, about 585 m north of
+  Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not one
+  sequence: 14 small stations, each a tiny quest built like any other, cover every shape and pairing our quests use or
+  plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and
+  logs every step, and the log comes to us with the saves. A quest is built only from shapes a walk has proven, and a
+  change to the builder or a generic script sends its shapes back to their station. The check only reports until
+  the owner's first walk is recorded, and refuses from then on. The fifteen blocks not yet built have their stations
+  written and are added the day each block is. The old test on Lilmoth's dock is removed.
 - **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The
   first step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt):
   pieces plainly of another culture are found with the piece index and swapped after looking at them in place and at
@@ -1247,3 +1307,56 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
   the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
   slots ("sounds like an arbitrary number").
+- **2026-11-29 (in session), later the same day.**
+  - Journals, refined: "without listing the ways" is broadly right, but where a quest has an alternative route the
+    journal may say there is one "without totally spelling it all out"; and the journal "just records things you've
+    been told or found out or seen", it is never where something is learnt first.
+  - Places are built by hand: "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by
+    blind script. That goes for the street network/town planning too. Previous attempts at place building by script
+    were a disaster ... The by hand approach has been way way better so far; not perfect but better, and I am hoping
+    to get to perfect by us gradually improving the skills and recipes over time."
+  - Helstrom: "you can move them, I'm not wedded to any of the specific house placements in Helstrom currently";
+    his one placement edit there is a boat at the landing that clipped another (his note).
+  - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
+    out of scope)"; a room made new from a kit is to be built.
+  - The modding skills: he is "not totally convinced" by the rejections; the sources are to be gone through in
+    detail, item by item, against our own skills, tools and approaches, for what they know about implementing
+    quests, scripts and the rest correctly (row D3).
+  - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
+    decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
+    milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
+
+- **2026-11-29 (#108), the proving ground as built (decided by the lead, for the owner to confirm).** It was first
+  put a little further north, but that ground lies in the band outside the province's edge where the world has no
+  walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba
+  Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor
+  stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a
+  wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's
+  keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands
+  by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of
+  the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you
+  there but the stations' own bandit and mudcrab.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
+  toolkits (docs/research/modding-skills/AUDIT.md):
+  - Every person's slot in a quest accepts a dead person, so a quest whose person died before it began still starts
+    and moves on.
+  - Every load door of ours names the walking mesh beside it, as Skyrim's doors do, so people can path through it.
+  - Every carried room takes the location of the ground it opens onto.
+  - Text the player reads is plain ASCII: no curly quotes, long dashes or one-character ellipsis.
+  - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
+  - The world's origin is the owner's call, after a short in-game test
+    (docs/research/modding-skills/WORLD-ORIGIN.md).
+- 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): a fight that ends in a yield is built as
+  Skyrim builds its brawl. The fight's own quest makes the opponent and the player Essential, but only while the fight
+  runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
+  is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
+  fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
+- 2026-11-29, decided by the lead, for the owner to see (#108, D3): a place's walking mesh is judged on what a
+  player meets.
+  - Walkable ground nothing reaches is left as it is, as Skyrim leaves its own 2,293 unlinked pieces. "Walkable" means
+    at least 4,415 square units, the smallest 1% of Skyrim's linked pieces; "nothing reaches" means no link to a
+    neighbouring mesh and no door. Nobody paths there either way, and changing the mesh would only add risk.
+  - Such ground fails the place only when something of the place stands on it: a stop, a patrol point, a marker,
+    furniture or a door's arrival. That is a placement on ground nobody can reach, and the place's agent moves it.
+  - Floors stacked close together inside a mesh are noted, not failed: Skyrim ships them in 3% of its interior meshes,
+    half of those under 8 units apart.

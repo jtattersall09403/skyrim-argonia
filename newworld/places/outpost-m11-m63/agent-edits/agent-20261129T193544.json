@@ -1,0 +1,62 @@
+{
+ "save_id": "agent-20261129T193544",
+ "place_id": "outpost-m11-m63",
+ "name": "the bank mat clear of the fish-drying rack's legs, on dry bank west of it beside the other mat there, at the ground's height",
+ "at": "2026-11-29T19:35:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82640.0,
+     -513905.0,
+     15.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "after": {
+    "pos": [
+     -82720.0,
+     -513990.0,
+     45.443
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 32.943
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:35:44Z",
+   "answers": "lead-agent-20261129T193544"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T193544",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T19:35:44Z",
+   "by": "lead"
+  }
+ ]
+}

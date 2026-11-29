@@ -537,6 +537,7 @@ class Place:
                 continue
             taken.update(i for v in pcs.values() for i in v)
             self.units.append(dict(su, pieces=pcs, doors=pcs.get("door", []), src_pieces=su["pieces"]))
+        self._own_house_names()
         rest = [p for p in sc.pieces if p["id"] not in taken and p["src"] not in self.src_by]
         for un in self.units:   # a Hist the draft added where the source's stood (a swapped tree) is that Hist's trunk
             if un["kind"] == "hist":
@@ -547,6 +548,24 @@ class Place:
         for un in derive(rest, sc.ground, sc.bases, prefix="added."):
             self.units.append(dict(un, src_pieces=None))
         self.by_unit = {u["id"]: u for u in self.units}
+
+    def _own_house_names(self) -> None:
+        """A carried house is named by the room its kept door leads to in the place's own files (`house.hall`), not by
+        the source's: a source unit may hold several huts' doors, and the draft renames or drops rooms."""
+        names, was = {u["id"] for u in self.units}, {}
+        for u in self.units:
+            if u["kind"] != "house":
+                continue
+            rooms = sorted({((self.sc.refs.get(d) or {}).get("door") or {}).get("to_space") for d in u.get("doors", [])}
+                           - {None, "exterior"})
+            if not rooms or f"house.{rooms[0]}" == u["id"] or f"house.{rooms[0]}" in names:
+                continue
+            names.discard(u["id"])
+            was[u["id"]] = f"house.{rooms[0]}"
+            u["id"], u["interior"] = f"house.{rooms[0]}", rooms[0]
+            names.add(u["id"])
+        for u in self.units:     # a join names the unit it meets by its id
+            u["joins"] = [dict(j, unit=was.get(j["unit"], j["unit"])) for j in u.get("joins") or []]
 
     def unit(self, name: str) -> dict:
         if name in self.by_unit:

@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg09",
+  "editor_id": "ARG_PG_PG09",
+  "name": "Proving Ground 13: A lever, and a person in the hall",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "person.pg09.thief"
+    }
+   ],
+   "journal": "Keeper 13 let a thief into the hall and wants the lever in there pulled."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I pulled the lever. The thief came for me."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I killed the thief in the hall. Keeper 13 wants to hear it."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "switch_off",
+     "ref": "thing.pg09.lever"
+    }
+   ],
+   "journal": "I told Keeper 13. He took the lever away."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Pull the lever in the hall.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg09.lever"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Kill the thief.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg09.thief"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Tell Keeper 13 outside.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "person.pg09.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg09.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6780.0,
+    "y": -469510.0,
+    "z": 216.0,
+    "rz": 1.5708
+   },
+   "name": "Keeper 13"
+  },
+  {
+   "id": "thing.pg09.lever",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0F13AC:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7060.0,
+    "y": -4000.0,
+    "z": 5868.0,
+    "rz": 1.5708
+   }
+  },
+  {
+   "id": "person.pg09.thief",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7320.0,
+    "y": -4120.0,
+    "z": 5868.0,
+    "rz": 0.0
+   },
+   "hostile": true,
+   "name": "Proving Thief"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg09.begin",
+   "speaker": "person.pg09.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 13.",
+   "text": "Station 13: A lever, and a person in the hall.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg09.tell",
+   "speaker": "person.pg09.keeper",
+   "kind": "topic",
+   "prompt": "The thief is dead.",
+   "text": "Then the lever goes. Station 13 is done.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40
+    }
+   ],
+   "first_stage": 30,
+   "last_stage": 30,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.thing.pg09.lever.10-20",
+   "kind": "use",
+   "ref": "thing.pg09.lever",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "death.person.pg09.thief.20-30",
+   "kind": "death",
+   "ref": "person.pg09.thief",
+   "prerequisite": 20,
+   "sets": 30
+  }
+ ],
+ "must_live": []
+}

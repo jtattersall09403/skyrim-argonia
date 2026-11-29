@@ -15,11 +15,15 @@ using Mutagen.Bethesda.Skyrim;
 //                defaultSetStageOnPlayerAcquire, defaultSetStageAliasScript, defaultSetStageOnCloseBook,
 //                defaultSetStageOnDeathRefAlias; every response of the quest's topics carries no script but ARG_LineEffects
 //   package      the quest's aliases carry at most one package in all, and it has the ForceGreet template (03C1C4:Skyrim.esm)
-//   zones-scenes no placed reference of ours carries defaultSetStageTrigScript, and no scene has the quest as its quest
+//   zones-scenes no placed reference of ours carries defaultSetStageTrigScript but the quest's own arrival boxes (OwnZone),
+//                and no scene has the quest as its quest
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
 //                it; a create-in-container target counts as on (the form's rule objective-target-on, tools/questform/rules.py)
+//   spell-gated  a spell the quest teaches (op 37) has no effect gated on a quest's state (GetStage, GetStageDone,
+//                GetQuestRunning, GetQuestCompleted, GetVMQuestVariable, GetGlobalValue) in the spell's effect conditions
+//                or its magic effect's own: a reused vanilla spell built for its quest does nothing for the player
 //   mortal       (whole plugin) no base of a person placed in our plugin (our places' people, whatever mod they were carried from) (through Use Base Data
 //                templates) is Essential or Protected in its winning record, and no alias of a quest of ours is either
 sealed class FA
@@ -32,8 +36,9 @@ sealed class FQ
     public string Edid = "", Key = ""; public bool Watch, RunOnce; public List<string> Scripts = []; public List<FA> Aliases = [];
     public List<(int op, string what, float num)> Rows = []; public Dictionary<int, (int from, int to)> StageRows = [];
     public Dictionary<int, List<int>> Targets = []; // objective index -> target alias ids
-    public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<string> ZoneRefs = [];
+    public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<(string id, bool own)> Zones = [];
     public HashSet<string> StartOn = []; // references left on by every stage of another quest that starts this one
+    public Dictionary<string, List<string>> SpellGates = []; // a taught spell -> its quest-state condition functions (effect or magic effect)
 }
 static partial class QuestCheck
 {
@@ -74,9 +79,20 @@ static partial class QuestCheck
         foreach (var t in all.Where(t => t != ForceGreetKey)) yield return FFail(q, "package", $"a package has template {t ?? "none"}, not ForceGreet");
     }
 
+    /// An arrival's box as QuestForm builds it: the forced reference of one of the quest's aliases, on defaultSetStageTRIG,
+    /// a box primitive, and vanilla's set-stage trigger script with this quest, the stage and its prerequisite only.
+    public static bool OwnZone(IPlacedObjectGetter r, FormKey quest, HashSet<FormKey> forced)
+    {
+        var s = r.VirtualMachineAdapter!.Scripts.Where(x => x.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (s.Count != 1 || r.VirtualMachineAdapter.Scripts.Count != 1) return false;
+        var names = s[0].Properties.Select(p => p.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
+        return forced.Contains(r.FormKey) && r.Base.FormKey == QuestForm.ZoneBase && r.Primitive is { Type: PlacedPrimitive.TypeEnum.Box }
+            && names.SequenceEqual(["myQuest", "prereqStageOPT", "stage"])
+            && s[0].Properties.OfType<IScriptObjectPropertyGetter>().All(p => p.Object.FormKey == quest);
+    }
     public static IEnumerable<string> FZonesScenes(FQ q)
     {
-        foreach (var z in q.ZoneRefs) yield return FFail(q, "zones-scenes", $"placed reference {z} carries defaultSetStageTrigScript");
+        foreach (var (z, own) in q.Zones.Where(z => !z.own)) yield return FFail(q, "zones-scenes", $"placed reference {z} carries defaultSetStageTrigScript and is not one of the quest's arrivals (a box of its own on defaultSetStageTRIG, its alias's reference, the script naming only this quest, a stage and its prerequisite)");
         if (q.Scenes > 0) yield return FFail(q, "zones-scenes", $"{q.Scenes} scene(s) have this quest as their quest");
     }
 
@@ -129,15 +145,27 @@ static partial class QuestCheck
             q.StartOn = found.TryGetValue(q.Key, out var l) ? l.Aggregate((a, b) => a.Intersect(b).ToHashSet()) : [];
     }
 
+    public static readonly HashSet<string> QuestStateFns = new(StringComparer.Ordinal)
+        { "GetStage", "GetStageDone", "GetQuestRunning", "GetQuestCompleted", "GetVMQuestVariable", "GetGlobalValue" };
+
+    public static IEnumerable<string> FSpellGated(FQ q)
+    {
+        foreach (var r in q.Rows.Where(r => r.op == QuestForm.Op.TeachSpell).DistinctBy(r => r.what))
+            if (q.SpellGates.TryGetValue(r.what, out var fns) && fns.Count > 0)
+                yield return FFail(q, "spell-gated", $"spell {r.what} is taught, but its effects are gated on {string.Join(", ", fns)}: copy it without those conditions");
+    }
+
     public static IEnumerable<string> FormRules(FQ q) =>
-        new[] { FRunOnce(q), FAliases(q), FScripts(q), FPackage(q), FZonesScenes(q), FTargetOn(q) }.SelectMany(x => x);
+        new[] { FRunOnce(q), FAliases(q), FScripts(q), FPackage(q), FZonesScenes(q), FTargetOn(q), FSpellGated(q) }.SelectMany(x => x);
 
     public static IEnumerable<string> MortalRule(IEnumerable<(string who, bool essential, bool prot)> held) =>
         held.Where(h => h.essential || h.prot).Select(h => $"FAIL {h.who} mortal: {(h.essential ? "Essential" : "")}{(h.essential && h.prot ? " and " : "")}{(h.prot ? "Protected" : "")}");
 
     // ---- the loader
-    static bool IsFormBuilt(IQuestGetter q) =>
-        q.FormKey.ModKey.FileName.String.Equals("Argonia.esp", StringComparison.OrdinalIgnoreCase)
+    /// A quest of the plugin being checked (`ours`, whatever its file is called: Argonia.esp, ArgoniaProvingGround.esp)
+    /// that the generic builder made from a form.
+    static bool IsFormBuilt(IQuestGetter q, ModKey ours) =>
+        q.FormKey.ModKey == ours
         && (q.EditorID == QuestForm.WatchId || q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript
             || q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == QuestForm.StagesScript) == true);
 
@@ -147,8 +175,10 @@ static partial class QuestCheck
         var placed = Survey.Winners<IPlacedGetter>(mods);
         var packs = Survey.Winners<IPackageGetter>(mods);
         var npcs = Survey.Winners<INpcGetter>(mods);
+        var spells = Survey.Winners<ISpellGetter>(mods);
+        var mgefs = Survey.Winners<IMagicEffectGetter>(mods);
         var fails = new List<string>(); quests = 0; var fqs = new List<FQ>();
-        foreach (var q in mine.Quests.Where(IsFormBuilt))
+        foreach (var q in mine.Quests.Where(q => IsFormBuilt(q, mine.ModKey)))
         {
             quests++;
             var fq = new FQ { Key = q.FormKey.ToString(), Edid = q.EditorID ?? q.FormKey.ToString(), Watch = q.EditorID == QuestForm.WatchId, RunOnce = q.Flags.HasFlag(Quest.Flag.RunOnce) };
@@ -190,10 +220,15 @@ static partial class QuestCheck
                     fq.Responses.Add((t.EditorID ?? t.FormKey.ToString(), (r.VirtualMachineAdapter?.Scripts.Select(s => s.Name) ?? []).Concat(
                         r.VirtualMachineAdapter?.ScriptFragments is { } sf ? new[] { sf.OnBegin?.ScriptName, sf.OnEnd?.ScriptName }.Where(n => !string.IsNullOrEmpty(n)).Select(n => n!) : []).Distinct().ToList()));
             fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey);
+            var forced = q.Aliases.Select(a => a.ForcedReference.FormKey).Where(k => !k.IsNull).ToHashSet();
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())
-                if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals("defaultSetStageTrigScript", StringComparison.OrdinalIgnoreCase)
+                if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)
                     && s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => p.Object.FormKey == q.FormKey)) == true)
-                    fq.ZoneRefs.Add(r.EditorID ?? r.FormKey.ToString());
+                    fq.Zones.Add((r.EditorID ?? r.FormKey.ToString(), OwnZone(r, q.FormKey, forced)));
+            foreach (var w in fq.Rows.Where(r => r.op == QuestForm.Op.TeachSpell).Select(r => r.what).Distinct())
+                if (spells.TryGetValue(FormKey.Factory(w), out var sp))
+                    fq.SpellGates[w] = sp.rec.Effects.SelectMany(e => e.Conditions.Concat(mgefs.TryGetValue(e.BaseEffect.FormKey, out var mg) ? mg.rec.Conditions : []))
+                        .Select(c => c.Data.GetType().Name.Replace("BinaryOverlay", "").Replace("ConditionData", "")).Where(QuestStateFns.Contains).Distinct().ToList();
             fqs.Add(fq);
         }
         SetStartOn(fqs);
@@ -208,7 +243,9 @@ static partial class QuestCheck
             var n = Npc(k)!; var e = n.Configuration.Flags;
             flags.Add(($"{n.EditorID ?? "?"} ({k})", e.HasFlag(NpcConfiguration.Flag.Essential), e.HasFlag(NpcConfiguration.Flag.Protected)));
         }
-        foreach (var q in mine.Quests.Where(q => q.FormKey.ModKey == ours))
+        // a fight to a yield's own quest (QuestForm.FightQuest): its one alias is Essential only while the fight runs, the
+        // brawl's mechanism measured in DGIntimidateQuest, and the one Essential alias the rule allows
+        foreach (var q in mine.Quests.Where(q => q.FormKey.ModKey == ours && !QuestForm.IsFight(q)))
             foreach (var a in q.Aliases)
                 flags.Add(($"{q.EditorID} alias {a.Name}", a.Flags?.HasFlag(QuestAlias.Flag.Essential) == true, a.Flags?.HasFlag(QuestAlias.Flag.Protected) == true));
         var mortal = MortalRule(flags).ToList();
@@ -262,6 +299,10 @@ static partial class QuestCheck
         T("aliases fail: neither forced nor created", true, FAliases, q => q.Aliases[0].Forced = null);
         T("runonce fail", true, FRunOnce, q => q.RunOnce = false);
         T("zones-scenes fail: a scene", true, FZonesScenes, q => q.Scenes = 1);
+        T("zones-scenes pass: the quest's own arrival", false, FZonesScenes, q => q.Zones.Add(("box", true)));
+        T("zones-scenes fail: a box that is not an arrival", true, FZonesScenes, q => q.Zones.Add(("box", false)));
+        T("spell-gated pass: a taught spell with no quest gate", false, FSpellGated, q => { q.Rows.Add((QuestForm.Op.TeachSpell, "s1", 0)); q.SpellGates["s1"] = []; });
+        T("spell-gated fail: its effect asks a quest's stage", true, FSpellGated, q => { q.Rows.Add((QuestForm.Op.TeachSpell, "s1", 0)); q.SpellGates["s1"] = ["GetStage"]; });
         if (MortalRule([("a", false, false)]).Any() || !MortalRule([("b", true, false)]).Any()) { bad++; Console.WriteLine("SELFTEST FAIL mortal"); }
         return bad;
     }

@@ -33,7 +33,7 @@ foundation: 'Built from the main plot (§5 quest 12, passed by the owner). The p
   stage (quest-write §3.4) with three objectives. The fort''s main source, Fort Neugrad, gives the keep (its Adept lock
   serves as the store''s door) and the prison below it (the cellar), whose passage door is set as the trapdoor in the
   yard and comes up into the guardroom. The gaoler''s test is the "spell cast in front of a person as a test" block
-  (owner, #73), to be proven once; until proven the gate stands in as Illusion 25. The plot has two people speak first
+  (owner, #73), built as station 25 of the proving ground. The plot has two people speak first
   (the wall captain at the gate and the gaoler); the ceiling allows one, so the gaoler speaks first (every way in meets
   him) and the captain stands at the gate with a marker and the objective. The cellar''s question stays open: the player
   learns only that sap from Jal-Veesa is stored by the stair in a fort with no Hist, the gaoler''s "they sleep, and they
@@ -52,7 +52,7 @@ actionPlan:
 - {skill: Lockpicking, use: pick-a-lock, reason: the quartermaster's store behind the keep's Adept lock}
 - {skill: Pickpocket, use: pickpocket, reason: the store's key on the Dunmer quartermaster}
 - {skill: Speech, use: persuade, reason: 'the gaoler''s slip at Speech 50 (optional)'}
-- {skill: Illusion, use: cast-as-test, reason: 'the gaoler''s slip for a spell of Illusion cast before him (optional)'}
+- {skill: Illusion, use: cast-as-test, reason: 'the gaoler''s slip for an Illusion spell cast on him that takes, Courage or Calm (optional)'}
 truth:
 - id: t1
   when: since 4E 187
@@ -92,6 +92,8 @@ facts:
     though the fort has no Hist and its people go to Noota Nara''s tree.', from: t2}
 - {id: fact.mn12.closed, claim: 'The gaoler, of the Toh-Reel-Ka, turns away everyone from the inner door, Toh-Wo or not,
     and carries no key; Never-Writes-Twice keeps it.', from: t4}
+- {id: fact.mn12.calm-me, claim: '"Anyone can say Toh-Wo. Calm me with a spell, or put heart in me, and I might believe
+    you."', from: t4}
 - {id: fact.mn12.they-dream, claim: '"They sleep, and they dream. That is all they do down there."', from: t1}
 - {id: fact.mn12.moaning, claim: 'Moaning comes from behind the locked inner door, and no key in the fort opens it.', from: t1}
 cast:
@@ -134,7 +136,7 @@ placements:
 - {ref: npc.mn.chalkmoth-quartermaster, kind: person, name: Theyne Indarys, base: {kind: template_person, id: invented},
   enabled: true, anchor: {place: fort-chalkmoth, room: Fort Chalkmoth Keep, rule: navmesh, need: 'the keep''s hall, at his counter beside the store
       door'}}
-- {ref: npc.mn.tsleel-vaku, kind: person, name: Tsleel-Vaku, base: {kind: template_person, id: invented}, enabled: true,
+- {ref: npc.mn.tsleel-vaku, kind: person, name: Tsleel-Vaku, level: 8, base: {kind: template_person, id: invented}, enabled: true,
   anchor: {place: fort-chalkmoth, room: Fort Chalkmoth Guardroom, rule: navmesh, need: 'the guardroom at the foot of the stair, a step from the trapdoor''s
       ladder and the stair''s foot, before the inner door'}}
 - {ref: npc.mn.sarpa-raider-1, kind: person, name: Sarpa Raider, level: 20, hostile: true, base: {kind: template_person,
@@ -208,11 +210,14 @@ stages:
   objectives:
   - id: in
     text: text.objective.mn12.in
-    objectiveText: Get into Fort Chalkmoth's keep, by the wall captain's leave or unseen.
+    objectiveText: "Get into Fort Chalkmoth's keep, which the wall captain keeps shut."
     target: npc.mn.chalkmoth-captain
     completeWhen:
       questStage: [quest.main.mn12, ≥, 15]
   successors:
+  - to: 30
+    until: 30
+    when: {flag: flag.mn12.jars-seen}
   - to: 15
     when:
       topicHeardFrom: [topic.mn12-captain-price, npc.mn.chalkmoth-captain]
@@ -254,13 +259,11 @@ stages:
 - id: 12
   place: fort-chalkmoth
   journal: text.journal.mn12.12
-  journalText: "The wall captain Sakeeus-Wan is dead, and nobody else will give me leave to enter the keep. He carried
-    the keep's key, so I can take it from his body; or I can find a way in unseen. Either way the garrison will attack
-    if they catch me inside."
+  journalText: "The wall captain Sakeeus-Wan is dead, and nobody else will give me leave to enter the keep. He carried the keep's key, and it is on his body. The garrison will attack if they catch me inside."
   objectives:
   - id: unseen
     text: text.objective.mn12.unseen
-    objectiveText: Take the keep's key from the wall captain's body, or find another way in.
+    objectiveText: "Take the keep's key from the wall captain's body."
     target: thing.mn12.keep-key
     completeWhen:
       questStage:
@@ -295,10 +298,7 @@ stages:
 - id: 15
   place: fort-chalkmoth
   journal: text.journal.mn12.15
-  journalText: "The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks, but the keep stays shut to
-    strangers while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he
-    will open the keep and pay me. The keep's door opens only to his key, but I could still look for another way in
-    unseen."
+  journalText: "The wall captain, Sakeeus-Wan, says a Toh-Wo may sleep in the barracks, but the keep stays shut to strangers while three Sarpa raiders rob the chalk carts on the western approach. If I kill the three raiders, he will open the keep and pay me. The keep's door opens only to his key."
   objectives:
   - id: raiders
     text: text.objective.mn12.raiders
@@ -345,11 +345,7 @@ stages:
 - id: 20
   place: fort-chalkmoth
   journal: text.journal.mn12.20
-  journalText: "I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The
-    stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock; the Dunmer
-    quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the
-    store. I can pick the lock or lift the key, and if I am caught at either the garrison will treat me as a thief; or
-    I can ask Theyne to open it, with good words or with gold."
+  journalText: "I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock; the Dunmer quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the store. If I am caught in the store uninvited, the garrison will treat me as a thief."
   onEnter:
   - giveItem: [thing.mn12.keep-key, 1]
   - {giveGold: 100}
@@ -375,29 +371,6 @@ stages:
     objectiveText: Try the cellar door.
     target: door.mn12.inner
     completeWhen: {flag: flag.mn12.door-tried}
-  successors:
-  - to: 90
-    when:
-      all:
-      - {flag: flag.mn12.door-tried}
-      - {flag: flag.mn12.jars-seen}
-      - any:
-        - topicHeardFrom: [topic.mn12-gaoler-closed, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-persuade, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-test, npc.mn.tsleel-vaku]
-        - not: {npcAlive: npc.mn.tsleel-vaku}
-      - not: {questStage: [quest.main.mn13, ≥, 90]}
-  - to: 91
-    when:
-      all:
-      - {flag: flag.mn12.door-tried}
-      - {flag: flag.mn12.jars-seen}
-      - any:
-        - topicHeardFrom: [topic.mn12-gaoler-closed, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-persuade, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-test, npc.mn.tsleel-vaku]
-        - not: {npcAlive: npc.mn.tsleel-vaku}
-      - questStage: [quest.main.mn13, ≥, 90]
   failForward:
   - to: 95
     when:
@@ -406,8 +379,7 @@ stages:
   - {skill: Lockpicking, use: pick-a-lock, target: door.mn12.store, note: 'Adept. If the player is caught at Theyne''s belt or at the store''s lock, he raises the alarm and the garrison treats them as a thief: as in Skyrim, a fine or a fight; the store opens to its key, its Adept lock, or Theyne''s own word.'}
   - {skill: Pickpocket, use: pickpocket, target: npc.mn.chalkmoth-quartermaster, note: 'the store''s key. If the player is caught at Theyne''s belt or at the store''s lock, he raises the alarm and the garrison treats them as a thief: as in Skyrim, a fine or a fight; the store opens to its key, its Adept lock, or Theyne''s own word.'}
   - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: 'optional: Speech 50 gets his slip'}
-  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast before
-      him gets his slip'}
+  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast on him that takes (Courage or Calm) gets his slip'}
   learns: [fact.mn12.stair-in-store]
   approaches:
   - id: ask
@@ -425,10 +397,11 @@ stages:
     - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: Speech 50 gets the gaoler's slip}
   - id: illusion
     actions:
-    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast before him gets his slip}
+    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast on him that takes (Courage or Calm) gets his slip}
   information:
     going: I am in the keep by the captain's leave. The cellar stair starts in the quartermaster's store.
-    next: 'Three things, in any order: look in the store, speak to the gaoler at the stair''s foot, try the cellar door.'
+    next: 'Look at the jars by the cellar stair in the quartermaster''s store; the gaoler at the stair''s foot and the
+      cellar door are below it.'
     ways: Talk the quartermaster round (Speech) or pay him 150 gold for the store's key; or pick the store's Adept lock
       or lift his key, where being caught makes me a thief to the garrison; persuade the gaoler or test him with Illusion for
       more (optional). A theft seen, or an attack on the gaoler, sets the garrison on me.
@@ -440,8 +413,9 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: "I came up through the trapdoor in the yard into the cellar's guardroom, unseen; the trapdoor was not
-    locked. If the garrison catches me in here, they will attack. The stair from the guardroom climbs to the
+  journalText: "I am inside the fort without the wall captain's leave; the cellar lies below the keep, by the store's
+    stair or the trapdoor in the yard. If the garrison catches me in here, they
+    will attack. The stair from the guardroom climbs to the
     quartermaster's store. I want to see what I can of the cellar: the store above, the gaoler at the stair's foot and
     the inner door."
   objectives:
@@ -466,29 +440,6 @@ stages:
     objectiveText: Try the cellar door.
     target: door.mn12.inner
     completeWhen: {flag: flag.mn12.door-tried}
-  successors:
-  - to: 90
-    when:
-      all:
-      - {flag: flag.mn12.door-tried}
-      - {flag: flag.mn12.jars-seen}
-      - any:
-        - topicHeardFrom: [topic.mn12-gaoler-closed, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-persuade, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-test, npc.mn.tsleel-vaku]
-        - not: {npcAlive: npc.mn.tsleel-vaku}
-      - not: {questStage: [quest.main.mn13, ≥, 90]}
-  - to: 91
-    when:
-      all:
-      - {flag: flag.mn12.door-tried}
-      - {flag: flag.mn12.jars-seen}
-      - any:
-        - topicHeardFrom: [topic.mn12-gaoler-closed, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-persuade, npc.mn.tsleel-vaku]
-        - topicHeardFrom: [topic.mn12-gaoler-test, npc.mn.tsleel-vaku]
-        - not: {npcAlive: npc.mn.tsleel-vaku}
-      - questStage: [quest.main.mn13, ≥, 90]
   failForward:
   - to: 95
     when:
@@ -496,7 +447,7 @@ stages:
   actions:
   - {skill: Sneak, use: pass-unseen, target: the garrison, note: 'seen inside without leave. If the player is caught in the yard or the guardroom without leave, the garrison attacks and it becomes a fight; the trapdoor is not locked (the gaoler comes and goes by it), and the inner door stays shut whatever happens, because its key is not in the fort.'}
   - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: 'optional: Speech 50'}
-  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: optional}
+  - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: 'optional: an Illusion spell cast on him that takes (Courage or Calm) gets his slip'}
   approaches:
   - id: trapdoor
     actions:
@@ -506,50 +457,70 @@ stages:
     - {skill: Speech, use: persuade, target: npc.mn.tsleel-vaku, note: Speech 50 gets the gaoler's slip}
   - id: illusion
     actions:
-    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast before him gets his slip}
+    - {skill: Illusion, use: cast-as-test, target: npc.mn.tsleel-vaku, note: an Illusion spell cast on him that takes (Courage or Calm) gets his slip}
   information:
-    going: I am inside unseen, in the guardroom below the keep. Being seen means a fight with the garrison.
-    next: 'Three things, in any order: look in the store at the top of the stair, speak to the gaoler, try the cellar door.'
+    going: I am inside the fort without the captain's leave; the cellar lies below the keep, by the store's stair or the trapdoor in the yard. Being seen means a fight with the garrison.
+    next: 'Look at the jars in the store at the top of the stair; the gaoler and the cellar door are below it.'
     ways: Stay unseen; persuade the gaoler or test him with Illusion for more (optional).
     carriers:
     - {know: the garrison attacks if it sees me, by: [journal]}
     - {know: the three things, by: [journal, objective, 'marker:thing.mn12.jar-stack', 'marker:npc.mn.tsleel-vaku',
         'marker:door.mn12.inner']}
     - {know: the gaoler will talk, by: ['line:topic.mn12-gaoler-closed', 'marker:npc.mn.tsleel-vaku']}
+- id: 30
+  place: fort-chalkmoth
+  journal: text.journal.mn12.30
+  journalText: "Jars of Hist sap are stacked by the cellar stair, each tied with the knot of the tree-minder of Jal-Veesa,
+    the town whose sick Hist I first saw, in a fort with no Hist of its own. I should try the cellar's inner door at
+    the foot of the stair."
+  objectives:
+  - id: gaoler30
+    text: text.objective.mn12.gaoler20
+    objectiveText: Speak to the gaoler at the foot of the cellar stair.
+    target: npc.mn.tsleel-vaku
+    completeWhen:
+      any:
+      - topicHeardFrom: [topic.mn12-gaoler-closed, npc.mn.tsleel-vaku]
+      - topicHeardFrom: [topic.mn12-gaoler-persuade, npc.mn.tsleel-vaku]
+      - topicHeardFrom: [topic.mn12-gaoler-test, npc.mn.tsleel-vaku]
+      - not: {npcAlive: npc.mn.tsleel-vaku}
+  - id: door30
+    text: text.objective.mn12.door20
+    objectiveText: Try the cellar door.
+    target: door.mn12.inner
+    completeWhen: {flag: flag.mn12.door-tried}
+  successors:
+  - to: 90
+    when: {flag: flag.mn12.door-tried}
+  failForward:
+  - to: 95
+    when:
+      not: {npcAlive: npc.mn.never-writes-twice}
+  learns: [fact.mn12.jal-veesa-sap]
+  information:
+    going: Sap from Jal-Veesa's Hist is stacked by the cellar stair of a fort with no Hist of its own.
+    next: Try the cellar's inner door at the foot of the stair.
+    ways: Persuade the gaoler or test him with Illusion for more (optional).
+    carriers:
+    - {know: whose sap it is, by: [journal, 'look:thing.mn12.jar-stack', 'read:thing.mn12.jar-stack']}
+    - {know: try the door, then the gaoler, by: [journal, objective, 'marker:door.mn12.inner', 'marker:npc.mn.tsleel-vaku']}
 - id: 90
   place: fort-chalkmoth
   journal: text.journal.mn12.90
   journalText: "Jars of Hist sap tied with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first
-    saw, are stacked by the cellar stair, in a fort with no Hist of its own. The order's gaoler turned me away from the
-    inner door, Toh-Wo or not. He said Never-Writes-Twice has its key. Behind the door, something moans. Who is down
-    there, and why the order feeds them sap, I cannot learn here. Back to the order's hunt, the drowned tower that Bell Station's divers know."
+    saw, are stacked by the cellar stair, in a fort with no Hist of its own. The order's gaoler stood between me and the
+    inner door, Toh-Wo or not. The door is locked, no key I carry fits it, and behind it something moans. Who is down
+    there, and why the order feeds them sap, I cannot learn here. Back to the order's hunt."
   ending: complete
   endingId: e-seen
   information:
     going: 'The cellar holds people who moan behind a locked door, fed on sap from Jal-Veesa; Never-Writes-Twice keeps
       the key; why is an open question.'
-    next: Go back to the hunt at Bell Station, east of Lilmoth.
+    next: Go back to the order's hunt.
     ways: One way on.
     carriers:
     - {know: what I found and the open question, by: [journal]}
-    - {know: back to Bell Station, by: [journal]}
-- id: 91
-  place: fort-chalkmoth
-  journal: text.journal.mn12.91
-  journalText: "Jars of Hist sap tied with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first
-    saw, are stacked by the cellar stair, in a fort with no Hist of its own. The order's gaoler turned me away from the
-    inner door, Toh-Wo or not. He said Never-Writes-Twice has its key. Behind the door, something moans. Who is down
-    there, and why the order feeds them sap, I cannot learn here. Back to the hunt for the three seal-stones, at
-    Blackrose Prison, Gemin and Vorannuhl, all marked on my map."
-  ending: complete
-  endingId: e-seen
-  information:
-    going: As at 90.
-    next: Go back to the hunt for the three seal-stones, already marked by MN13.
-    ways: The stones in any order.
-    carriers:
-    - {know: what I found and the open question, by: [journal]}
-    - {know: back to the seal-stones, by: [journal]}
+    - {know: back to the order's hunt, by: [journal]}
 - id: 95
   place: fort-chalkmoth
   journal: text.journal.mn12.95
@@ -600,7 +571,7 @@ topics:
 - id: topic.mn-fort-chalkmoth
   label: What is Fort Chalkmoth?
   person: npc.mn.chalkmoth-captain
-  stages: [10, 15, 20, 25, 90, 91]
+  stages: [10, 15, 20, 25, 30, 90]
   essential: false
   intent: 'Sakeeus-Wan answering the shared topic in his own words. Tells: an old Legion fort on the Chixathe Mesa, the
     high ground above Noota Nara; his garrison of the Archwardens takes a toll on the chalk carts and watches the Sarpa
@@ -610,7 +581,7 @@ topics:
 - id: topic.mn12-sarpa
   label: Who are the Sarpa?
   person: npc.mn.chalkmoth-captain
-  stages: [10, 15, 20, 25, 90, 91]
+  stages: [10, 15, 20, 25, 30, 90]
   essential: false
   intent: 'Sakeeus-Wan. Tells: raiders of the western mesa, Argonians who live by robbing the road; three of them sit
     on the western approach by a cart they robbed, out past the wall. Checks: nothing. Does: nothing.'
@@ -635,7 +606,7 @@ topics:
 - id: topic.mn12-captain-who
   label: Who are you?
   person: npc.mn.chalkmoth-captain
-  stages: [10, 15, 20, 25, 90, 91]
+  stages: [10, 15, 20, 25, 30, 90]
   essential: false
   intent: 'Sakeeus-Wan. Tells: wall captain of Fort Chalkmoth for the Archwardens; his family has kept its keys since
     the Legion left; he trains archers on the wall. On the cellar he says only that the order keeps its own store down
@@ -645,7 +616,7 @@ topics:
 - id: topic.mn12-quartermaster-who
   label: Who are you?
   person: npc.mn.chalkmoth-quartermaster
-  stages: [10, 15, 20, 25, 90, 91]
+  stages: [10, 15, 20, 25, 30, 90]
   essential: false
   intent: 'Theyne Indarys. Tells: the fort''s quartermaster and smith, a Dunmer; he sells iron and steel and arrows;
     his store is his and stays locked. Checks: nothing. Does: nothing.'
@@ -654,7 +625,7 @@ topics:
 - id: topic.mn12-jars
   label: Why are there jars of Hist sap in your store?
   person: npc.mn.chalkmoth-quartermaster
-  stages: [20, 25, 90, 91]
+  stages: [20, 25, 30, 90]
   essential: false
   intent: 'Theyne Indarys, once the player has seen or taken a jar. Tells: they came up the mesa road every season until this one, tied
     with Jal-Veesa''s knot, and go down the stair; the fort has no Hist and its people take their eggs and dead to Noota
@@ -699,17 +670,18 @@ topics:
   label: (the gaoler speaks first) The cellar is closed.
   person: npc.mn.tsleel-vaku
   kind: speaks-first
-  stages: [20, 25]
+  stages: [20, 25, 30]
   essential: true
   intent: 'Tsleel-Vaku, gaoler of the Toh-Reel-Ka, before the inner door. Tells: the cellar is closed to the player, Toh-Wo
-    or not; nobody goes through this door; he carries no key; Never-Writes-Twice keeps it; go back up. Checks: nothing.
-    Does: nothing (the objective completes).'
-  uses: [fact.mn12.closed]
+    or not; nobody goes through this door; he carries no key; Never-Writes-Twice keeps it; anyone can say Toh-Wo:
+    calm him with a spell, or put heart in him, and he might believe the player; go back up. Checks: nothing. Does:
+    nothing (the objective completes).'
+  uses: [fact.mn12.closed, fact.mn12.calm-me]
   new: true
 - id: topic.mn12-gaoler-persuade
   label: (Persuade) I have come a long way. Tell me what is down there.
   person: npc.mn.tsleel-vaku
-  stages: [20, 25]
+  stages: [20, 25, 30]
   essential: false
   intent: 'Tsleel-Vaku. Checks: skillAtLeast [Speech, 50]. Tells, if it holds: "They sleep, and they dream. That is all they
     do down there." Then nothing more. Does: setFlag flag.mn12.slip. Fallback when it fails: he has said what he will
@@ -720,20 +692,21 @@ topics:
 - id: topic.mn12-gaoler-test
   label: (Illusion) Watch, then. You will not refuse me.
   person: npc.mn.tsleel-vaku
-  stages: [20, 25]
+  stages: [20, 25, 30]
   essential: false
   when:
     spellCastNear: [Illusion, npc.mn.tsleel-vaku]
-  intent: 'Tsleel-Vaku, after the player casts an Illusion spell before him (the block "a spell cast in front of a person
-    as a test"; stand-in skillAtLeast [Illusion, 25] until proven). Tells: "They sleep, and they dream. That is all they
+  intent: 'Tsleel-Vaku, after the player casts on him an Illusion spell that takes another person (Courage or Calm; a self-cast such as Clairvoyance does not count; Courage and Calm are sold by the Temple of
+    Dibella''s priestess in Gideon, on the road in MN06 and MN09) (the block "a spell cast in front of a person
+    as a test"). Tells: "They sleep, and they dream. That is all they
     do down there." Does: setFlag flag.mn12.slip. Fallback: the spell did not take; he is not moved.'
-  fallback: The spell did not take; he is not moved.
+  fallback: The spell did not take on him; he is not moved. A spell that calms him or puts heart in him might.
   uses: [fact.mn12.they-dream]
   new: true
 - id: topic.mn12-gaoler-who
   label: Who are you?
   person: npc.mn.tsleel-vaku
-  stages: [20, 25, 90, 91]
+  stages: [20, 25, 30, 90]
   essential: false
   intent: 'Tsleel-Vaku. Tells: a gaoler of the Toh-Reel-Ka, set on this door; the order''s business is the order''s. Checks:
     nothing. Does: nothing.'
@@ -742,7 +715,7 @@ topics:
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
-  stages: [10, 15, 20, 25, 90, 91]
+  stages: [10, 15, 20, 25]
   essential: false
   intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far the hunt has the marker stone from the Stormwidow, which points to a drowned tower off Lilmoth that Bell Station''s divers know; the player''s business at Fort Chalkmoth is their own. Checks: nothing. Does: nothing.'
   uses: []
@@ -763,7 +736,8 @@ review:
       ceiling allows one: the gaoler speaks first, the captain carries a marker and the objective.', answer: 'changed:
       to the ceiling (quest-write §3.8)'}
   - {id: L6, severity: lore, ids: [topics.topic.mn12-gaoler-test], finding: '`spellCastNear` is the owed block''s condition,
-      not yet in the vocabulary.', answer: 'gap: block owed (blocks.md, #73); stand-in Illusion 25'}
+      not yet in the vocabulary.', answer: 'fixed: the block is built (blocks.md, station 25)'}
+  - {id: R1, severity: blocking, ids: [topics.topic.mn12-gaoler-test, facts.fact.mn12.calm-me], finding: 'No Illusion spell that takes another person was on the road for an Illusion opener (Clairvoyance is self-cast), and nobody said that one would serve.', answer: 'changed: the Temple of Dibella''s priestess in Gideon (MN06, MN09) sells Courage and Calm; the gaoler asks to be calmed or heartened by a spell (fact.mn12.calm-me, his own wish, no new custom of the order); Fury cut as an assault; his level fixed at 8 so a novice Calm takes on him; the fallback names what would change it'}
   - {id: L7, severity: lore, ids: [placements.door.mn12.inner], finding: 'thing.mn.cellar-key (Never-Writes-Twice''s)
       is not placed in this quest; the door has no key in the fort.', answer: 'gap: the Use ending''s lane places it if
       it needs it'}

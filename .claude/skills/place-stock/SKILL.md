@@ -167,6 +167,25 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   town's (`<place>.town`).
 - What lies open in a street is the open tier. A source's display of fine or exceptional things in the open goes.
 
+**Food and drink** in a house, a store or on a table are the place's own: by far most of them grown, caught or
+gathered in its region (the region's goods, the kit's food), food travelling least; a carried-in food or drink marks a
+trader's house, a port or a border family and says so in its `why`. Drink travels further than food, but a few
+drinks only are known across the province. Both carry wealth: a labourer's drink in a poor house, a fine one sparingly
+and in rich ones. The dishes they are served in follow [room goods](../../../docs/design/room-goods.md). Each is set dressing seated by hand (`place-dressing`, Furnishing a room); never a whole province's
+larder in one room.
+
+**Books** are content, not decoration. Each is chosen for the room: what its owner would read or keep for their
+trade, faith or story, never a book that fits no one there (a history of the Empire in a reed-cutter's hut). A home
+holds one to three common books; a bookseller, a library, a scribe, a temple or a council hall holds many, still one
+copy of each unless the work is meant to be widely kept and the place is its home, and even then each copy is placed
+differently. Never a whole series outside a bookseller's or a library. A skill book only where its keeper has the
+skill (a trainer, or someone whose story gives it), most rooms none, the exceptional room one, and never the same one
+in a nearby place. `interiors <place> check` names two copies of one book in a room and more than three in a home.
+
+**Unique and quest things** stay where their story placed them: never a source's unique or another quest's thing in a
+room of ours (the split takes them out, section 2). A thing of our own made for the room (a named ledger, a household
+key) is a new row with its reason, named for the place.
+
 **Traders' lists** are fixed: a trader's merchant chest restocks to its own list and nothing else. The gold is the scale's vanilla figure times the place's
 band. The list runs from T1 to the place's ceiling, fewer of each tier upward, within the band's list value. Things
 made here come first and in number; carried-in things are rarer, by road distance.

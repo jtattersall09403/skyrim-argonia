@@ -1,0 +1,64 @@
+{
+ "save_id": "agent-20261129T195601",
+ "place_id": "outpost-m6-m66",
+ "name": "the Owing's cloth mat along the Hist walkway, off the door's arrival point (the mat's frame is longer than the fur bedroll it replaced)",
+ "at": "2026-11-29T19:56:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44231.74,
+     -538701.02,
+     145.653
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 210.543
+    }
+   },
+   "after": {
+    "pos": [
+     -44291.74,
+     -538716.02,
+     145.653
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 210.543
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:56:01Z",
+   "answers": "lead-agent-20261129T195601"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T195601",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T19:56:01Z",
+   "by": "lead"
+  }
+ ]
+}

@@ -1,6 +1,5 @@
 # How the lead guides its lanes
 
-The [tick](tick.md) is about speed and efficiency; this is about quality and preventing bugs.
 The lead is the most capable agent in the stack. It spends that on the lanes' hard calls, throughout their work,
 without redoing what a lane is doing and without burning the owner's allowance.
 
@@ -20,6 +19,10 @@ costly. Simple lanes (a fix, a setting, a clean-up) get the tick and the landing
 flaws in the design (a contradiction, a requirement of the owner's not answered, a cheaper way, how Bethesda does
 it), and what to bring back next. It asks for as many open calls as there are, never a fixed number. It writes
 nothing the lane is writing.
+
+**At every tick.** The [tick](tick.md) carries the same conversation on between the milestones: every 20 minutes
+the lead asks each lane about its approach and about the quality of what is coming, looks at one piece of its
+evidence, and guides it. The design note and the tick are one practice, not two.
 
 **Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
 finished output critically before landing it; a shortfall goes straight back to the same agent.

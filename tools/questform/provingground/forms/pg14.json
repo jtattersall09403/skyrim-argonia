@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg14",
+  "editor_id": "ARG_PG_PG14",
+  "name": "Proving Ground 14: A chest by the hall door",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "The keeper at post 14 wants her chest by the door opened."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I opened the chest. Now out by the door."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I left the hall by its door."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Open the chest by the hall door.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg14.chest"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Leave the hall by its door.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "door.pg14.hall-door-in"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg14.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7300.0,
+    "y": -3740.0,
+    "z": 5868.0,
+    "rz": 3.1416
+   },
+   "name": "Keeper 14"
+  },
+  {
+   "id": "thing.pg14.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7200.0,
+    "y": -3720.0,
+    "z": 5868.0,
+    "rz": 0.0
+   },
+   "contents": []
+  },
+  {
+   "id": "door.pg14.hall-door-in",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040029:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7408.07,
+    "y": -3620.06,
+    "z": 5871.202,
+    "rz": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg14.begin",
+   "speaker": "person.pg14.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 14.",
+   "text": "Station 14: A chest by the hall door.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.thing.pg14.chest.10-20",
+   "kind": "use",
+   "ref": "thing.pg14.chest",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "use.door.pg14.hall-door-in.20-30",
+   "kind": "use",
+   "ref": "door.pg14.hall-door-in",
+   "prerequisite": 20,
+   "sets": 30
+  }
+ ],
+ "must_live": []
+}

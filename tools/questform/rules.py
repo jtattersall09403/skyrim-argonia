@@ -34,7 +34,7 @@ REGARD_MIN, REGARD_MAX = -4, 4
 MAX_WAYS = 50000
 
 RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "placement", "not-placed", "lock", "owner", "contents",
-         "item-id", "journal-text",
+         "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-has-line", "stage-order", "trigger", "speaks-first", "answer", "prompt",
@@ -107,7 +107,9 @@ def _schema(form) -> list[tuple[str, str]]:
 
 
 def _stage_sets(results) -> list[int]:
-    return [r["stage"] for r in results if r["do"] == "set_stage"]
+    """The stages a block of results sets: its set_stage rows, and each button of a choice."""
+    return [r["stage"] for r in results if r["do"] == "set_stage"] + \
+        [b["stage"] for r in results if r["do"] == "choice" for b in r["buttons"]]
 
 
 def start_on(form: dict, others: list[dict] | None) -> set[str] | None:
@@ -146,7 +148,8 @@ class Form:
         self.numbers = sorted(self.stages)
         self.refs = {r["id"]: r for r in f["refs"]}
         self.lines = f["lines"]
-        self.triggers = f["triggers"]
+        self.triggers = [t for t in f["triggers"] if "sets" in t]   # a cast that sets a number moves no stage
+        self.casts = [t for t in f["triggers"] if "sets" not in t]
         self.endings = [n for n, s in self.stages.items() if s["ending"] != "none"]
         self.first_end = min(self.endings) if self.endings else None
 
@@ -317,6 +320,7 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
         return out          # the graph rules below need every named stage and ref to exist
     out += _item_ids(fm)
     out += _journal(fm)
+    out += _ascii(fm)
     out += _graph(fm)
     out += _objectives(fm)
     out += _asked(fm)
@@ -766,6 +770,37 @@ def _lock_owner_contents(fm: Form):
     return out
 
 
+def shown_text(fm: Form):
+    """Every string of the form the player reads in game, with where it is: the quest's name, each stage's journal,
+    each objective, each line's prompt and words, each ref's name and each message a result shows."""
+    yield "the quest's name", fm.f["quest"].get("name")
+    for n, s in sorted(fm.stages.items()):
+        yield f"stage {n}'s journal", s.get("journal")
+    for o in fm.f.get("objectives", []):
+        yield f"objective {o['number']}", o.get("text")
+    for ln in fm.lines:
+        yield f"line {ln['id']}'s prompt", ln.get("prompt")
+        yield f"line {ln['id']}", ln.get("text")
+    for rid, r in fm.refs.items():
+        yield f"ref {rid}'s name", r.get("name")
+    for where, res in _all_results(fm):
+        for x in res:
+            if x["do"] == "show_message":
+                yield f"{where}'s message", x.get("text")
+
+
+def _ascii(fm: Form):
+    """Text the player reads is plain ASCII: the plugin's strings are Windows-1252 and the game's fonts draw the
+    typographer's marks (dashes, curly quotes, the ellipsis) as a box or nothing; write -, ' , " and ... instead."""
+    out = []
+    for where, text in shown_text(fm):
+        bad = sorted({ch for ch in (text or "") if ord(ch) > 126})
+        if bad:
+            out.append(("text-ascii", f"{where} holds {' '.join(f'U+{ord(c):04X}' for c in bad)}: write plain ASCII "
+                                      f"(-, ', \", ...)"))
+    return out
+
+
 def _journal(fm: Form):
     out = []
     for n, s in sorted(fm.stages.items()):
@@ -882,7 +917,15 @@ def _limits(fm: Form):
 
 
 def _switch_results(results):
-    return [r for r in results if r["do"] in ("switch_on", "switch_off")]
+    """The switches the player could see happen: a switch between a fade to black and the fade back is behind the
+    black, so it is not one of them."""
+    out, black = [], False
+    for r in results:
+        if r["do"] == "fade":
+            black = r["to"] == "black"
+        elif r["do"] in ("switch_on", "switch_off") and not black:
+            out.append(r)
+    return out
 
 
 def _away(fm: Form):
@@ -931,6 +974,7 @@ def _completes(fm: Form):
 
 def _death_hostile(fm: Form):
     lives = {m["ref"] for m in fm.f["must_live"]}
+    lives |= {r["ref"] for st in fm.f["stages"] for r in st["results"] if r["do"] == "kill"}   # the quest kills them
     return [("death-hostile", f"trigger {t['id']}: {t['ref']} is neither hostile nor a who-must-live person, and "
              "the kill is not marked the player's choice")
             for t in fm.triggers if t["kind"] == "death" and not fm.refs[t["ref"]].get("hostile")

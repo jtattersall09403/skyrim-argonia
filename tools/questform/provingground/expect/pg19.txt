@@ -1,0 +1,10 @@
+station pg19 ARG_PG_PG19 Station 22: The ending vision
+step 1 ask Keeper 22 to begin
+when stage ARG_PG_PG19 >= 10
+expect enabled alias:ARG_PG_PG19:marker.pg19.stone yes
+expect enabled alias:ARG_PG_PG19:person.pg19.risen no
+step 2 ask him for the ending: black, two messages in turn, then the screen comes back
+when stage ARG_PG_PG19 >= 20
+expect enabled alias:ARG_PG_PG19:marker.pg19.stone no
+expect enabled alias:ARG_PG_PG19:person.pg19.risen yes
+expect quest ARG_PG_PG19 completed

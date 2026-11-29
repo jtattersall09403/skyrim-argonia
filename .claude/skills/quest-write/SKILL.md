@@ -121,7 +121,13 @@ general.md's table of dramatic jobs, never scripted.
 7. **Switching a person or thing on or off** is the result of a line, a take or a use only, for a reference in
    an interior other than the speaker's or the thing's, or across the line between interior and exterior, or, both
    outdoors, at least 18,000 units from it (a town's streets are one exterior: a person who "went ahead" waits in an
-   interior); nothing appears or vanishes in view.
+   interior); nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
+   `endingScene`'s `before`), where a person may go or come beside the player.
+   The other moments a stage can stage: `killNpc` (their who-must-live row closes at the stage before), `showChoice`
+   (a message box after the line has ended, one button per choice, each with its `when`), `setPlayerName` (the
+   character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets
+   its spot at the place), and `spellCastNear` [school, person] on a topic's `when` (the line waits for a spell of
+   that school cast at the person; only spells that land on them count, never a self-cast).
 8. **One person may speak first**: placed a step from the door the player arrives through, they greet the player
    there (the quest's one force-greet), with a marker on them and the same line open as a topic.
 9. **Every check is its own line with its fallback**: the line that passes, then the line said when the check fails,
@@ -186,8 +192,16 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    records it there and never repeats it later. A reminder of a central fact is an optional topic the player can
    ask whenever they like, never a forced line or a later entry. Where the plot keeps a question open on purpose (a mystery), the plan says the
    player knows the question, and the journal writes it down.
-4. **Name the ways through in words.** Where the player may fight, sneak, pick, pickpocket, persuade or pay, the
-   entry or a person's line says so. The marker points at the obvious main route (the person with the key, the
+4. **Name the thing, the place and the obstacle; let the world show the ways.** A journal entry says what must be
+   got or done, where, and what stands in the way (guarded, locked, watched, deep water), never a menu of ways
+   ("fight them, shoot them from the bank, or sneak up"): the player chooses for their build, and lint B22 flags
+   the menu. The ways are shown by what stands there (guards, a lock, a trapdoor) and by people's lines; a way the
+   player could not guess (a back door, a key someone carries) is recorded once in the entry as a fact they learnt
+   ("the key is on Jeeta-Sakka"); where the quest has another route (a back way in, a second entrance, a person who
+   could be asked), the entry may say once that there is one, without the how ("Ah-Zish spoke of an old adit"). The
+   journal only records: every fact and every such mention has its carrier (a line, a thing seen, a note read) at or
+   before the stage whose entry says it, so nothing is learnt first from the journal. The entry is never so vague that a new player cannot say what to get, where, and
+   what is in the way. The marker points at the obvious main route (the person with the key, the
    front door); a sneakier or side way is only mentioned, for the player to find. Every quest has a way for a player
    with no stealth (a fight, Speech or gold, magic), named. Every sneak way says what happens if the player is
    caught (who sees, what they do: hostile, a fine, thrown out, a fight; how the quest still goes on) and whether
@@ -274,11 +288,14 @@ Run until all pass, before anyone else reads the quest:
 
 1. `python3 -m tools.argonia_world.quest_record import <quest>.yaml --dry-run`, then without `--dry-run`. It refuses
    the whole record on any unknown field, wrong type, dangling key or unknown lookup value.
-2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform`: each refused term is printed with where
-   it stands and a hint; re-author it, never work round it.
+2. `python3 -m tools.questform compile <quest id> --out out/<lane>/questform` (for a record kept as its YAML view,
+   `compile <view.yaml>`): each refused term is printed with where it stands and a hint; re-author it, never work
+   round it.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line naming the rule ([quest-form](../../../docs/design/quest-form.md) "The
-   rules" says what each means).
+   rules" says what each means). A `base-key` line means a load-order key is in no plugin or is the wrong kind of
+   record, or an item's name is not the one the game shows (`python3 -m tools.questform.baseindex <key>` says
+   what the key is). Take the key and the name from the index, never from memory.
 4. `python3 -m tools.playtest reach out/<lane>/questform/<quest id>.json` (with the forms of the quests it waits on):
    every stage and ending reached.
 5. `python3 -m tools.argonia_world.adaptation_check | grep <quest id>` and `make questtext`: no line for this

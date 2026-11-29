@@ -50,7 +50,7 @@ Built from: Its main source, Fort Tulis (Journey to Baan Malur), is an Imperial 
 
 It promises the player: Hostile occupants: pirate crew in the hall, stair and jetty (x8); Boss fight: the quartermaster; Boss chest: strong-room chest of prize cargo. <!-- place_give:rainbreaker-keep/0; place_give:rainbreaker-keep/1; place_give:rainbreaker-keep/2 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Pirates who attack strangers, a locked strong room and trapped stairs. A member of Bramman's Brethren is let in. The crews are at peace with the player once they join. <!-- place_note:rainbreaker-keep/dangers --> <!-- place_law:rainbreaker-keep; place_danger:rainbreaker-keep -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Pirates who attack strangers, a locked strong room and trapped stairs. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join. <!-- place_note:rainbreaker-keep/dangers --> <!-- place_law:rainbreaker-keep; place_danger:rainbreaker-keep -->
 
 The nearest stop is the boat stop at Arorha, 1.1 km away across the marsh on foot. No road reaches it. <!-- travel_approach:rainbreaker-keep; road_node:place=rainbreaker-keep -->
 

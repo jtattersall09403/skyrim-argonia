@@ -1,0 +1,244 @@
+{
+ "save_id": "agent-20261129T164207",
+ "place_id": "outpost-m11-m63",
+ "name": "fur bedrolls to cloth sleeping mats (C9, the swap pass)",
+ "at": "2026-11-29T16:42:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK037PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -82365.9,
+     -513376.6,
+     387.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a weir-warden's bedroll in the tent on the high deck (5 wardens: two guards on day and night shifts share one bed)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -82365.9,
+     -513376.6,
+     389.543
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK038PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -82000.9,
+     -513559.6,
+     195.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a weir-warden's bedroll in the tent on the east deck",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -82000.9,
+     -513559.6,
+     197.543
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK039PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -81780.9,
+     -514035.6,
+     195.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a weir-warden's bedroll in the tent on the deck by the landing",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -81780.9,
+     -514035.6,
+     197.543
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK040PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -82290.0,
+     -513790.0,
+     72.125
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a weir-warden's bedroll in the open on the bank by the cook fire, as Ree-An-Wo lays bedrolls by its fire (the fourth bed for five wardens)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -82290.0,
+     -513790.0,
+     74.668
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -82470.0,
+     -514100.0,
+     12.5
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a weir-warden's bedroll in the open on the bank south-west of the cook fire (the fifth bed: five wardens, the two guards one to a bed)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -82470.0,
+     -514100.0,
+     15.043
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     -82846.0,
+     -514060.0,
+     27.5
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the outpost-m11-m63 crime faction's Owing (the worker's mat: lying down on it serves the sentence): native law's sentence, no cell (draft jail)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -82846.0,
+     -514060.0,
+     30.043
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-11-29T16:42:07Z",
+   "answers": "lead-agent-20261129T164207"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T164207",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T16:42:07Z",
+   "by": "lead"
+  }
+ ]
+}

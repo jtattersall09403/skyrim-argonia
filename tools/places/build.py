@@ -244,11 +244,17 @@ class Ids:
     def __call__(self, key: str) -> str:
         self.used.add(key)
         if key not in self.ids:
-            n = len(self.ids)
+            n = max(self.ids.values(), default=self.first - 1) + 1 - self.first   # aliases share an id: never count them
             if n >= BLOCK_SIZE:
                 raise SystemExit(f"form id block full for {self.path}")
             self.ids[key] = self.first + n
         return key_of(PLUGIN, self.ids[key])
+
+    def alias(self, key: str, fk: str) -> None:
+        """A second name for a form already made (`door:<room>` for the ref that leads into a room), so a tool outside
+        the place (a quest form) finds it by a name that says what it is; it takes no id of its own."""
+        self.used.add(key)
+        self.ids[key] = int(fk.rsplit(":", 1)[1], 16)
 
     def local(self, key: str) -> int:
         self(key)
@@ -828,7 +834,8 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
             problem(f"clear.jsonl: {r.get('id')}: no world ref of {r['base']} within {CLEAR_TOL:.0f} units of {x:.0f},{y:.0f}")
             continue
         taken[best["fk"]] = r
-        out.append({"fk": best["fk"], "base": best["base"], "pos": best["pos"], "cell": list(cell_of(*best["pos"][:2]))})
+        out.append({"fk": best["fk"], "base": best["base"], "pos": best["pos"], "cell": list(cell_of(*best["pos"][:2])),
+                    **({"actor": True} if best.get("actor") else {})})   # a world creature: no mesh, nothing to walk round
     return out
 
 
@@ -1095,6 +1102,27 @@ def pair_doors(S: dict) -> list[str]:
     for r in S["refs"]:
         r.pop("src_door", None)
     return notes
+
+
+def named_keys(S: dict, ids: Ids) -> None:
+    """Names in formids.json a quest form finds a place's forms by (`placement.existing`): each room with one way in
+    from outside gets `door:<room>` (its outside door) and `door:<room>-in` (the door's inner face), to lock, open or
+    mark it; a ref whose row carries `formid_key` (a quest state's enable parent) gets `ref:<formid_key>`."""
+    for r in S["refs"]:
+        if r.get("formid_key"):
+            ids.alias(f"ref:{r['formid_key']}", r["fk"])
+    ins: dict[str, list[tuple[dict, dict]]] = {}
+    for r in S["refs"]:
+        t = r.get("teleport")
+        if r["space"] != "exterior" or not t:
+            continue
+        other = next((x for x in S["refs"] if x["fk"] == t["to"]), None)
+        if other is not None and other["space"] != "exterior":
+            ins.setdefault(other["space"], []).append((r, other))
+    for sid, pairs in ins.items():
+        if len(pairs) == 1:
+            ids.alias(f"door:{sid}", pairs[0][0]["fk"])
+            ids.alias(f"door:{sid}-in", pairs[0][1]["fk"])
 
 
 def marker_by(door: dict, partner: dict) -> dict:
@@ -2302,6 +2330,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     notes: list[str] = []
     S = plan_spaces(P, ids, tmp)
     notes += pair_doors(S)
+    named_keys(S, ids)
     for r in P["paths"]:
         r.setdefault("points", [])
     path_cells = set()
@@ -2363,7 +2392,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
             carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
             ext, nav_info = exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid,
-                                              [r["pos"] for r in clear], carry, walk_ext)
+                                              [r["pos"] for r in clear if not r.get("actor")], carry, walk_ext)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
             navs += ext
@@ -2483,6 +2512,12 @@ def kept_problems(pid: str, shard: Path, keep_going: bool) -> bool:
     return keep_going or not probs
 
 
+def written_shards(out: Path, places: list[str]) -> list[str]:
+    """The plans the plugin is written from: each place of this tree's places that has one. The shards folder is
+    shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out."""
+    return sorted(str(p) for p in (out / "shards").glob("*/plan.json") if p.parent.name in set(places))
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places build")
     ap.add_argument("places", nargs="*")
@@ -2551,7 +2586,7 @@ def main(argv: list[str]) -> int:
             log(f"  note: {n}")
     if a.plan:
         return 0
-    shards = sorted(str(p) for p in (out / "shards").glob("*/plan.json"))
+    shards = written_shards(out, variant.game_places(root))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()

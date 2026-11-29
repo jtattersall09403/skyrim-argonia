@@ -36,11 +36,27 @@ that fit who lives here. It is judgement, done looking, never a table or a scrip
    (King of the Murkmire's rustic set for a camp or a poor hut, its finer set for a rich house, a paper or woven
    lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll).
 4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
-   The new piece keeps the old one's pose, owner, flags and seat; its mesh's underside is set where the old one's
-   was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till nothing
-   is listed), the place files that name the old id (a bed a person sleeps in, a work spot, a quest spot: re-point
-   each), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at once.
+   The piece keeps its id, so whatever names it (a bed a person sleeps in, a work spot, a quest spot, the owner's
+   open session) stays right, and its pose, owner, flags and seat; the new mesh's underside is set where the old
+   one's was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till
+   nothing is listed), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at
+   once.
 5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
+
+**Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's
+wealth band (`place-people`) and its size; `swap <place> candidates <bed> --wealth <band>` lists them, the original's
+size first. Ours are the held frames with their pelt cover repainted in held plain cloth, or cut away to the straw
+mattress (`own_bases.BEDS`). Vary the cloth from house to house so a town's beds are not all one colour. Following the
+soft-goods ladder (`docs/design/room-goods.md`), village, raft and Root-Folk households take the undyed covers (the mat
+cloth and natural burlap). Town households take dyed covers: green and blue, with burgundy for the upper bands and
+for houses that trade with the Empire.
+
+| Household | Single | Double |
+|---|---|---|
+| Rich (a council house, a Xanmeer, a rich trader) | Xanmeer stone bed in burgundy, green or blue (`ArgoniaOwn.esp:000A40` to `000A42`) | Xanmeer double (`000A44` to `000A46`) |
+| Middle (a stilt house, a craftsman, a guard post) | the rustic log bed in mat cloth, natural or green (`000A50` to `000A52`); King of the Murkmire's plank bed in natural, burgundy or blue (`000A48` to `000A4A`) | rustic double (`000A54` to `000A56`); plank double (`000A4C` to `000A4E`) |
+| Poor (a fisher's hut, a camp, a servant) | the Ashlander cloth sleeping mat (`CampNewZainab.esp:000036`); the hammock: Journey to Baan Malur's hammock static (`SOMRHammockLegs`, or `SOMRHammock` hung between posts) with `ArgoniaHammockBed` (`000A10`) at its origin; a bare frame, straw mattress and pillow (rustic `000A53`, plank `000A4B`) | bare rustic double (`000A57`), bare plank double (`000A4F`) |
+| Dunmer (a Dunmer household of any band) | Solstheim's Dunmer bed (`SolstheimExpand.esp:07AD0B`) | Solstheim's Dunmer double (`SolstheimExpand.esp:047957`) |
 
 Keep what is nearly fine; prefer a Tropical Skyrim version where there is one; take an easy swap; never laboriously
 replace (decision 0006). A Nordic sign (a Doomstone, a word wall, a shrine of Talos) always goes. The swaps a new

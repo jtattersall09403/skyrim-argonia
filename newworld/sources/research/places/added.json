@@ -1,0 +1,46 @@
+{
+ "records": [
+  {
+   "id": "proving-ground",
+   "name": "Proving Ground",
+   "status": "abandoned",
+   "held_by": "Nobody",
+   "population": 0,
+   "footprint_radius_m": 40.0,
+   "siting": "inland",
+   "danger_band_id": "D1",
+   "importance": 0,
+   "summary": "A clearing with one domed mud hut on dry ground north of Stormhold, set aside as the quest proving ground: the stations where each building block of our quests is walked and recorded (docs/design/block-test.md).",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [
+    {
+     "aspect": "source",
+     "text": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. Still to add: the stations' keepers and things, placed by the stations themselves.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "The block test: the proving ground",
+       "locator": "docs/design/block-test.md"
+      }
+     ]
+    }
+   ],
+   "terrain_needs": [],
+   "gives": [],
+   "at": {
+    "px": 1675.2,
+    "py": 373.5,
+    "cell_x": 0,
+    "cell_y": -58,
+    "world_x": 7200.0,
+    "world_y": -469700.0,
+    "symbol_id": "icon.landmark",
+    "place_kind_id": "landmark",
+    "why": "ours, not on the map: flat dry ground in game cell (1, -115), about 585 m from Stormhold and 369 m from the nearest place, outside the margin band, measured on the world's heights (the proving ground, docs/design/block-test.md)"
+   }
+  }
+ ]
+}

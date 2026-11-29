@@ -13,6 +13,7 @@ import { scaledPrim, wallsOf } from './prims.js';
 import { spotIn, rigid, boxOf, spotsMoved } from './units.js';
 import { dragDelta, dragMode, snapFaces } from './move_map.js';
 import { patrolOf, usersOf, followsLine } from './people.js';
+import { SelectPress } from './select_press.js';
 // what a thing is in a sentence: "bed", "bedroll", "work bench", else its kind
 const plainThing = (base, r) => { const n = `${base?.edid || ''} ${base?.name || ''}`; return /bedroll/i.test(n) ? 'bedroll' : /bed/i.test(n) ? 'bed' : r.kind === 'furniture' ? 'seat or station' : (base?.name || r.kind || 'thing').toLowerCase(); };
 
@@ -127,6 +128,7 @@ export class Tools {
     ring.setAttribute('points', pts.join(' '));
   }
   // ---------- select (ours) ----------
+  get press() { return this._press || (this._press = new SelectPress(this.app, this)); }
   get selectTool() {
     const t = this, a = this.app;
     return this._sel || (this._sel = {
@@ -139,18 +141,14 @@ export class Tools {
         const q = a.quests.pick(e); if (q) { t.use('quests'); a.quests.select(q); return; }
         t.tapPick(e, a.ours, a.selection);
       },
-      // with the pen or the mouse a press on a quest thing's pin or figure picks and drags it, as a finger's tap does
+      // with the pen or the mouse a press on a person or a quest thing picks and drags it (select_press.js), else it lassos
       down: (e) => {
-        if (a.people.dragStart(e)) return;
-        if (a.quests.tool.down(e)) { t.questDrag = true; return; }
+        if (t.press.down(e)) return;
         t.lasso = { pts: [[e.x, e.y]], el: t.svg(e.view, t.opts.selMode === 'box' ? 'rect' : 'polygon', { class: 'lasso' }) };
       },
-      move: (e) => { if (a.people.drag) a.people.dragMove(e); else if (t.questDrag) a.quests.tool.move(e); else t.lassoMove(e); },
-      up: (e) => {
-        if (t.questDrag) { t.questDrag = false; a.quests.tool.up(e); t.use('quests'); a.panels.open('quests'); return; }
-        if (a.people.drag) { const d = a.people.drag; if (Math.hypot(d.at[0] - d.from[0], d.at[1] - d.from[1]) < 8) { a.people.drag = null; return; } a.people.dragEnd(); } else t.lassoEnd(e, a.ours);
-      },
-      cancel: (e) => { if (t.questDrag) { t.questDrag = false; a.quests.tool.cancel(e); } if (a.people.drag) { a.people.drag = null; a.people.refresh(); } t.lasso?.el.remove(); t.lasso = null; t.clearSketch(e.view); },
+      move: (e) => { if (!t.press.move(e)) t.lassoMove(e); },
+      up: (e) => { if (!t.press.up(e)) t.lassoEnd(e, a.ours); },
+      cancel: (e) => { t.press.cancel(e); t.lasso?.el.remove(); t.lasso = null; t.clearSketch(e.view); },
     });
   }
   lassoMove(e) {

@@ -1,0 +1,100 @@
+{
+ "quest": "quest.main.mn12",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn12.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn11/20261118T160524Z-designed/notes.md",
+ "created": "20261129T171257Z",
+ "stages": [
+  10,
+  15,
+  25,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn02.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn03.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn04.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn06.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn07.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn08.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn09.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn10.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn11.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am working on my own errand, outside the order's hunt (which waits at Bell Station). A wounded Unbound scout, Tah-Leesh, said her leader Cuts-the-Old-Knot says to ask what moans in the cellar of Fort Chalkmoth, an Archwarden fort on the Chixathe Mesa above Noota Nara. Never-Writes-Twice dismissed it as a fort like any other. I do not yet know why it matters; it may connect to why the Unbound drain trees. 2. I need to get into the keep and see its cellar. The wall captain at the gate decides who goes in; my marker is on Sakeeus-Wan, so I should talk to them here. 3. I can talk to Sakeeus-Wan. There is a guardroom door I can try, and the keep door is locked; I carry lockpicks, but I do not know the consequences of picking it. Sarpa Raiders are also here and may need fighting. I can also leave and do the Bell Station hunt first. 4. I do not know what moans in the cellar, who the Archwardens really are, what Sarpa Raiders are or why they are here, or whether Sakeeus-Wan is the wall captain. I can find out by looking around and talking to Sakeeus-Wan.",
+  "talk Sakeeus-Wan",
+  "say 4",
+  "say 3",
+  "say 2",
+  "say 1",
+  "answer 1. I am on my own errand to find out what moans in the cellar of Fort Chalkmoth, following Tah-Leesh's hint. Wall captain Sakeeus-Wan of the Archwardens keeps the keep shut to strangers while three Sarpa raiders (Argonian road robbers) rob the chalk carts on the western approach. He says the old prison below the keep and a store in the cellar are the order's business, not his. 2. Kill the three Sarpa raiders on the western approach, past the wall (markers on them), then tell Sakeeus-Wan, who will open the keep and pay a hundred gold. 3. The offered way is to fight the three raiders. The keep door opens only to his key, so picking it is useless. I may sleep in the barracks, and there is a guardroom door I could look into first. I can also leave and do the Bell Station hunt instead. 4. I do not know what moans in the cellar, what the order keeps in its store or old prison, or which order exactly runs it and how it relates to the Archwardens. I could learn by looking in the guardroom, asking people, and getting into the keep.",
+  "use Door to Fort Chalkmoth Guardroom",
+  "answer 1. I am on my own errand to learn what moans in the Chalkmoth cellar. I have walked into the guardroom without the captain's leave, and if the garrison catches me in here they will attack. A gaoler, Tsleel-Vaku, is here; the cellar lies below, and the journal says it can be reached by the store stair or a trapdoor in the yard. 2. See what I can: look at the stack of sap jars (Jal-Veesa Knot) in the quartermaster's store up the stair, speak to the gaoler Tsleel-Vaku at the foot of the cellar stair, and try the locked cellar door. The captain's offer to kill the three Sarpa raiders still stands. 3. I can talk to the gaoler, go up to the store, try or pick the cellar door, look for the yard trapdoor, or go back out and earn lawful entry by killing the raiders. Sneaking risks the garrison attacking. 4. I do not understand Jal-Veesa Knot, why sap jars are stored here, or who is held below. I could find out by examining the jars, talking to the gaoler, and getting through the door.",
+  "talk Tsleel-Vaku",
+  "say 4",
+  "use Door to Quartermaster's Store",
+  "use Stack of Sap Jars (Jal-Veesa Knot)",
+  "answer 1. On my own errand at Chalkmoth, I found jars of Hist sap stacked by the cellar stair, tied with the knot of the tree-minder of Jal-Veesa, whose sick Hist I saw first. The fort has no Hist of its own, so the sap was brought here. It looks like my order, the Toh-Reel-Ka, may be tied to the draining of the trees, but I do not know that yet. 2. Try the cellar's inner door at the foot of the stair and speak to the gaoler Tsleel-Vaku, both in the guardroom. 3. With the gaoler I can try Persuade or Illusion, or just hear his refusal. The cellar door is locked and I carry lockpicks. The journal also mentioned a yard trapdoor. I could take a jar as evidence, or leave and earn the captain's key by killing the raiders. Being caught in here may make the garrison attack. 4. I do not know why the order stores the sap, who the tree-minder's knot implicates or whether the minder sent it willingly, or what moans below. The gaoler or what is behind the door may tell me.",
+  "go Tsleel-Vaku",
+  "say 2",
+  "use Door to Cellar Door",
+  "answer 1. My own errand at Chalkmoth is over. Jars of Hist sap tied with the Jal-Veesa tree-minder's knot are stacked by the cellar stair, in a fort with no Hist. My order, the Toh-Reel-Ka, posts a gaoler on the inner door, and he says Never-Writes-Twice keeps the key. Something moans behind the door. Who is there and why the order feeds them sap I could not learn. 2. The journal says to go back to the order's hunt, which waits at Bell Station, the islet east of Lilmoth reached by boat from Lilmoth. 3. I can go to Bell Station. The cellar door can be picked in principle, but the quest has closed. The Sarpa raiders and the captain's offer were left unfinished, and I do not know if they still count. I could also question Never-Writes-Twice, with caution. 4. I do not know who moans or sleeps and dreams below, why the sap is fed to them, whether the tree-minder supplied it willingly, or how this ties to the Unbound draining trees. Never-Writes-Twice, the Jal-Veesa tree-minder, Tah-Leesh or Cuts-the-Old-Knot might tell me.",
+  "answer Notes for picking up this save. The Cellar Door is complete. At Fort Chalkmoth (Archwarden fort, Chixathe Mesa) I met wall captain Sakeeus-Wan, who offered to open the keep and pay 100 gold if the three Sarpa raiders on the western approach died; I did not kill them or collect. I went in through the guardroom without his leave. In the quartermaster's store upstairs, jars of Hist sap are stacked, tied with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first saw; the fort has no Hist. Gaoler Tsleel-Vaku of my own order, the Toh-Reel-Ka, guards the locked cellar door, says he has no key and that Never-Writes-Twice keeps it. I tried Persuade; the game showed a Speech 50 check whose line, if it holds, is: They sleep, and they dream. That is all they do down there. I did not mark it pass or fail, so treat it as uncertain. Something moans behind the door; I did not get in or pick the lock. Open: who is down there, why the order feeds them sap, Never-Writes-Twice's part (they dismissed the question), whether the tree-minder is complicit, why the Unbound drain trees, where the Eye of Argonia lies. Next: the order's hunt at Bell Station, islet east of Lilmoth by boat from Lilmoth; the divers there should know which drowned tower. Be careful about telling Never-Writes-Twice what you saw. Carried going in: Toh-Wo Rapier, lockpicks, 3 Grey Seal paralysis poison, bronze disc, Old Silver Setting, Unbound note, keystone, Vanins Rubbing, Unbound Recipe for the Seal, about 950 gold; I did not take a sap jar or spend anything."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1215505,
+ "minutes": 0.9,
+ "turns": 20,
+ "tokens": {
+  "input_tokens": 38,
+  "output_tokens": 5725,
+  "cache_read_input_tokens": 153485,
+  "cache_creation_input_tokens": 12219
+ }
+}

@@ -88,38 +88,83 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 
 Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
-(`move`, `turn`, `tilt`, `roll`, `sink`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
+(`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
+The shell is right first (`place-rooms`, Fitting the building outside): every piece set on a table is set again if
+the table moves, so the large pieces are settled before anything goes on them.
 
 1. **Who lives here decides it.** Read the household's people (`place-people`): trade, wealth band, culture, the
-   line of story. Lay the large furniture first, to set each part's use (beds or mats, the hearth and its pot, the
-   table, the workbench, the store); then the small things on the surfaces; then a vignette or two that tells
-   something of them (a net half mended over a stool, two cups and a bowl for a visitor, a sick child's mat by the
-   fire). The furniture says who sleeps here: one bed and two mats is a mother and her young.
-2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason
-   (a trader's one foreign piece, a servant's cot in a rich house). Marsh households sleep on mats, hay and
-   hammocks in a hut or on a stilt deck, beds in a richer house; tableware runs from wood, gourd and clay (poor)
-   through glazed pottery (middle) to fine glazed and metal ware (rich); food is the marsh's own (fish, eggs, roots,
-   saltrice, sap) with traded goods in a trader's house. One to three books in a home, never a series or two of one.
+   line of story, and how many sleep here and of which sex and age. Lay the large furniture first, to set each
+   part's use (beds or mats, the hearth and its pot, the table, the workbench, the store); then the small things on
+   the surfaces; then a vignette or two that tells something of them (a net half mended over a stool, two cups and a
+   bowl for a visitor, a sick child's mat by the fire, a drinker's jugs by his bed and his tally of debts on the
+   table). The furniture says who sleeps here: one bed and two mats is a mother and her young; a double bed and a
+   floor mat are a couple and their grown child; a chest of women's clothes beside a smaller one of men's tells a
+   house of more women than men.
+2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
+   trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
+   better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
+   stilt deck over water sleeps on hammocks, mats, hay and bedrolls; over water, hammocks and mats only; a bed is a
+   richer house's. Floor covers in a marsh house are reed and grass mats, reeds and woven rugs where we hold
+   them, never fur: the swap pass (`place-adapt`) judges floor pelts as it judges fur bedding, with the candidates
+   tool. Tableware and soft goods by culture and band: [room goods](../../../docs/design/room-goods.md), one row per culture, each
+   piece marked canon, extrapolated or chosen from what we hold; take the row, and what tells that culture apart.
 3. **Things stand by something.** Floor-standing things stand against a wall or furniture (within about a metre, as
    96% do in Skyrim's houses); small things go in groups of three or more on a surface or a shelf; nothing stands
-   alone in the middle of the floor or in a way. Stacks lean and vary: shelved books at different depths, some
-   leaning, some laid flat; a heap of baskets each turned its own way.
-4. **Seat each thing on the real surface.** `look place <base> <x,y,z> --within <what it rests on>`, then `probe` it:
-   its feet meet the surface with neither gap nor cut; on a sloped or uneven top, `tilt` and `roll` in small steps
-   until it sits flat, then turn it freely. A soft thing (a sack, a pillow, clothing, a rug, a pelt, a reed bundle)
-   may sink a little into what it lies on, never its seam, and never showing an untextured underside; nothing on a
-   rug sinks into it, and furniture stands wholly on or wholly off a rug. A picked-up thing keeps scale 1; crates,
-   barrels and chests are never scaled; furniture not under 0.9.
-5. **Keep it walkable and lit.** The way from the door to every bed, seat and work spot stays open (`in <room> walk
-   door <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again
-   (`place-streets`). Each added light source carries its light (above); light itself is the owner's in-game call.
-6. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
-   floater, every hard thing cut into another or into a wall, every loose thing alone and every ruled row; mend
-   each. `interiors <place> alike` confirms the room is no copy of another. Then the before and after from the way
-   in, and from the far side; commit the session (`look commit`) room by room.
+   alone in the middle of the floor or in a way. Stacks lean and vary: a heap of baskets each turned its own way.
+   Shelved books look read: leaning on each other, at different depths, some laid flat, broken by a bookend, a pot
+   or a candle of the room's own set, never a row squared to the shelf edge. Hangings: one tapestry or banner
+   design in a room, or two alternating; a great hall may hold more; each hung centred on its wall section, its pole
+   and cords clear of the beams and ceiling.
+4. **Seat each thing on the real surface.** Choose the spot first: a place on the surface flat enough that the
+   thing's whole base rests on one face of it (`look in <room> at <surface> --top` shows the surface's real faces;
+   the uneven tops of rough marsh furniture have few such spots). `look place <base> <x,y,z> --within <what it rests
+   on>`, then `probe` it: its feet meet the surface with neither gap nor cut. On a sloped or uneven top, `tilt` and
+   `roll` in small steps (a degree, then a tenth), dropping it again (`sink` to contact) whenever it floats, until it
+   rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
+   with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
+   on round and square things before bones and skulls, which need the turn first and all three axes.
+5. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
+   filled sack would, but never along its sewn seam and never into the floor so its seam vanishes; a cushion sinks
+   into nothing and nothing sinks into it but a sack or a pillow. Clothing laid on a chest or a bed may sink a little,
+   and its underside (seldom textured) never shows from any angle: look from below eye height. A thick rug sinks
+   into the floor, a fringed one until its fringe barely clears it; nothing on a rug sinks into it, and furniture
+   stands wholly on or wholly off a rug. A round-bottomed bowl or pot is first set level by its own base, then sunk
+   the same small depth everywhere in the room, never so deep the surface shows through its bottom. A thing that
+   lies on another for real (a pelt over a chair, a net over a rail) is placed lying, never left to fall.
+6. **Scale.** A thing a player can pick up keeps scale 1 (dropped again, it comes back at 1); crates, barrels,
+   chests and strongboxes are never scaled; furniture not under 0.9; baskets, urns and jars 0.9 to 1.1; sacks not
+   under 0.75 (a small sack is its own piece); plants and rocks freely. To fit a rug or floor cover to its room,
+   move it first, then swap it for a held one of the right size (`look swap`, the candidates tool); only a cover
+   that neither move nor swap can fit is scaled by hand (`look scale <piece> <s>`, which refuses furniture, standard
+   containers and what a player picks up), and within Skyrim's own range so the weave does not stretch: 0.9 to
+   1.5 (nine in ten of the 295 rugs in Skyrim's interiors we hold; never past 2.1, its largest). A source's cover
+   already scaled past that is drawn back toward it, never further out.
+7. **Lights in a room.** The room's own fixtures carry its light (Lights, above). Light many small sources rather
+   than one strong one, so every piece of furniture is lit by at least one: a hanging lantern lights the room, a
+   candle its table, a lamp the gaps between; a settled room is warm, a ruin or a cave is lit sparingly and left
+   dark between lights, for the player's torch. Keep a thing a hand's breadth off a flame or a lamp's glass (a pot
+   pressed to a candle reads as burning). Skyrim's own rooms light sparingly: a median six lights in a room, two of
+   them casting shadows, and never more than four shadow-casting lights or six lights in all reaching one spot (63
+   vanilla interiors measured); a room of ours keeps within that, and `interiors check` names a spot past it. The room's ambient
+   light and fog are its lighting template (`place-rooms`, Cell settings); judged lit in the studio's night view,
+   light itself is the owner's in-game call.
+8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
+   <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
+   A room's walking mesh).
+9. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+   floater, every hard thing cut into another or into a wall, every loose thing alone, every ruled row, every
+   piece scaled against the rule of 6, every furniture piece half on a rug, two copies of one book or more than
+   three books in a home, more than two tapestry designs, a kit's shell piece off its grid, and a light whose spot too many lights reach;
+   mend each. It also
+   says whether the room holds more pieces than nine in ten of Skyrim's own interiors (`over_refs`: then thin it, or
+   split a great room in two cells) and whether it has a north marker. `interiors <place> alike` confirms the room
+   is no copy of another. Then the hand-over look for a room (`place-look`, The hand-over look: a room); commit the
+   session (`look commit`) room by room.
 
 Never copy a whole arrangement from another room or source (take single pieces, never a set laid out); clutter
-only as the household needs, judged by eye, never to a count.
+only as the household needs, judged by eye against Skyrim's comparable rooms, never to a count. Never build a piece
+we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
+held piece that does the job, or name the gap to the lead.
 
 ## Collision boxes and triggers
 

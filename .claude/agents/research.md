@@ -25,3 +25,4 @@ field notes and skills first, then owned games, mod source, OpenMW's source and 
 - Hand off at 300k context.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
+- Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.

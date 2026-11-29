@@ -10,6 +10,8 @@ import json
 import math
 from pathlib import Path
 
+import re
+
 import numpy as np
 
 CEILING = 330.0      # a room seen from above: what rises more than this over its floor is cut away (the ceiling)
@@ -206,10 +208,14 @@ def stand_inside(floor: Floor, target, toward, want: float, step: float = 24.0, 
     return max(last - 32.0, min(want, 120.0) if last == 0 else 0.0)
 
 
+KIT_FLOOR = re.compile(r"int.*(floor|wall)|(floor|wall).*int|interior", re.I)   # a kit room's own floor or wall piece
+
+
 def held_by_shell(faults: list[dict], pieces: list[dict], gap: float = 8.0) -> list[dict]:
     """A room's faults less the pieces a kit room holds by its walls: an arch, a bust in a niche, a beam set into the
-    shell is fixed to the wall or pillar its box touches, as the room's kit is built; a piece that floats touching
-    nothing of the shell still floats."""
+    shell is fixed to the wall or pillar its box touches, as the room's kit is built (and so is an arch's end, which
+    a span's rule would call unsupported); a piece that floats touching nothing of the shell still floats. A kit's own
+    floor and wall pieces are the room's floor, where the walking mesh lies: never buried in it."""
     from tools.places.look import geom
     floating = {f["id"] for f in faults if f["fault"] == "floats"}
     shell = [geom.aabb(p) for p in pieces if p.get("kind") in ("building", "static") and p.get("model")
@@ -221,7 +227,10 @@ def held_by_shell(faults: list[dict], pieces: list[dict], gap: float = 8.0) -> l
     by = {p["id"]: p for p in pieces}
     out = []
     for f in faults:
-        if f["fault"] == "floats" and f["id"] in by:
+        if f["fault"] == "buried" and f["id"] in by and by[f["id"]].get("kind") in ("building", "static") \
+                and KIT_FLOOR.search(str(by[f["id"]].get("edid") or "")):
+            continue
+        if f["fault"] in ("floats", "unsupported end") and f["id"] in by:
             lo, hi = geom.aabb(by[f["id"]])
             touch = ((S0[:, 0] - gap <= hi[0]) & (lo[0] <= S1[:, 0] + gap) & (S0[:, 1] - gap <= hi[1])
                      & (lo[1] <= S1[:, 1] + gap) & (S0[:, 2] - gap <= hi[2]) & (lo[2] <= S1[:, 2] + gap))

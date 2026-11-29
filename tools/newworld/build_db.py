@@ -295,6 +295,14 @@ def build() -> db.World:
         wx, wy = f.px_to_world(s["px"], s["py"])
         rows.append({"id": pid, "s": s, "sym": sym, "kind": kind, "culture": culture, "cell": (cx, cy),
                      "label": label, "named": named, "world": (wx, wy)})
+    # places of ours the map does not mark (research/places/added.json: each record with its own `at`), after the map's
+    for r in places_r.values():
+        at = r.get("at")
+        if at:
+            rows.append({"id": r["id"], "s": {"px": at["px"], "py": at["py"], "sure": True}, "sym": at["symbol_id"],
+                         "kind": at["place_kind_id"], "culture": at.get("culture_id"),
+                         "cell": (at["cell_x"], at["cell_y"]), "label": None, "named": True,
+                         "world": (at["world_x"], at["world_y"])})
     place_cols = ("status", "held_by", "population", "footprint_radius_m", "siting", "danger_band_id", "importance",
                   "summary", "lore_page", "statement_tier_id")
     for p in rows:  # population is the record's researched estimate; a source's people never replace it (0040)

@@ -1,0 +1,49 @@
+{
+ "quest": "quest.main.mn16",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn16.yaml",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn15/20261118T160533Z-designed/notes.md",
+ "created": "20261129T163134Z",
+ "stages": [
+  10,
+  20,
+  90
+ ],
+ "ended": "complete",
+ "after": [],
+ "milestones": 3,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am after the third and last seal-stone, the worst of the three, in the deep halls of Vorannuhl. I already hold the stones from Blackrose and Gemin. All three go to the Kings Gate at Teku-Sul Spire off Lilmoth. It matters because of the Eye and Root: the Gemin tablet says the Eye, lifted, parts every tree from every other, and used where it sits strengthens them. I do not know what they truly are, or whether Ennodius Vanin is the real master behind this; this screen does not say who I work for. 2. Get the Bronze Key of Vorannuhl from Hesh-Var, a Sarpa raider in the outer yard at Vorannuhl, to open the bronze door to the vault. 3. Pickpocket the key unseen (my Kothringi silver ring helps pockets; if caught at his belt all raiders attack), or kill him and take it. Talking to him first may also be possible, but I do not know yet. The bronze door cannot be picked. 4. I do not know what the Eye and Root are, what the Sarpa raiders want, what the Plague-Dead are doing here, or what the mark on the stone means. I can find out by talking to people here, reading anything I find, and watching the journal.",
+  "look",
+  "journal",
+  "talk Hesh-Var",
+  "talk Sarpa Raider",
+  "pickpocket Hesh-Var win",
+  "answer 1. I am hunting the third seal-stone in the deep halls of Vorannuhl, to take with the Blackrose and Gemin stones to the Kings Gate at Teku-Sul Spire off Lilmoth. I have just lifted the Bronze Key from Hesh-Var unseen. The old household of Vorannuhl are now plague-dead walking the halls, and their lord, a wraith, guards the vault. It matters because of the Eye and Root, though I still do not know what they truly are. This journal does not say who I work for, and I do not know whether Ennodius Vanin is the real master. 2. Open the Vault of the Household with the bronze key and take the seal-stone from the Household Hoard. 3. Against the dead I can fight, slip past them, or turn them with Restoration. They attack whoever they see. 4. I do not know who the household or their wraith lord were, why they are plague-dead, what the mark on the stone means, or what the Eye and Root are. Anything readable or anyone able to talk in the deep halls may explain it.",
+  "go Door to Vault of the Household",
+  "go marker 1",
+  "use Door to Vault of the Household",
+  "talk Lord of Vorannuhl",
+  "use Household's Hoard",
+  "take Seal-Stone of the Kings",
+  "answer 1. I took the third seal-stone from the vault of Vorannuhl, completing The Deepest Hall. The journal says my orders were to bring all three to Never-Writes-Twice in Nesh-Deeka's House in Helstrom. It matters, as far as I know, because of the Eye and Root: the Gemin tablet says the Eye, lifted, parts every tree from every other, and used where it sits strengthens them. 2. Gather all three stones and deliver them. But there are conflicts: my earlier notes say I already hold the Blackrose and Gemin stones, while this journal says those two stay marked on my map until I take them, and the inventory I checked at the start here showed nothing. My notes also say to take the three to the Kings Gate at Teku-Sul Spire off Lilmoth, while this journal says Never-Writes-Twice in Helstrom. I will check the journal to see which holds. 3. If I lack the other two, go to Blackrose Prison and the flooded vaults of Gemin for them. For delivery the journal names Helstrom, my notes name the Kings Gate; I do not know whether this is a real choice or one step before the other. 4. I do not fully know who Never-Writes-Twice is beyond giving the orders, or what the Eye and Root are, or whether Ennodius Vanin is the real master. I can ask Never-Writes-Twice in Helstrom and read the journal and any texts.",
+  "answer Notes for picking up my save. The Deepest Hall is complete. I lifted the Bronze Key of Vorannuhl from Hesh-Var in the outer yard unseen (no fight), unlocked the Vault of the Household, and took the Seal-Stone of the Kings from the Household Hoard. I did not fight the Lord of Vorannuhl; he had nothing to say. The journal now says to bring all three stones to Never-Writes-Twice in Nesh-Deeka's House in Helstrom, as her orders said. It also says the other two stones, in Blackrose Prison and the flooded vaults of Gemin, stay marked on the map until taken. That conflicts with what I came in knowing: that I already held those two stones, with about 50 gold, rapier, lockpicks, 3 Grey Seals, 3 Unbound Seals and the Warden Vault Key. The journal check at the start of this session showed nothing carried and 0 gold, and I have not rechecked since, so open the journal and verify the inventory first. My earlier notes also name the Kings Gate at Teku-Sul Spire off Lilmoth as the destination for the three stones; I do not know how that fits with the Helstrom delivery. The Gemin tablet says the Eye, if lifted, parts every tree from every other, and if used where it sits strengthens them. Still unknown: what the Root and Eye truly are, whether Ennodius Vanin is the real master (his Kothringi silver ring aids locks and pockets), and what is moaning in the Fort Chalkmoth cellar, which I have not checked."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0824165,
+ "minutes": 0.7,
+ "turns": 16,
+ "tokens": {
+  "input_tokens": 30,
+  "output_tokens": 4072,
+  "cache_read_input_tokens": 95645,
+  "cache_creation_input_tokens": 8018
+ }
+}

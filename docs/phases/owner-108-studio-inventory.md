@@ -7,14 +7,11 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 
 ## State note (current truth, for a compaction)
 
-- Lane worktree: `.claude/worktrees/agent-a3c81f0cdc9cbc63c`, branch `worktree-agent-a3c81f0cdc9cbc63c`.
+- Lane worktree: `.claude/worktrees/agent-a3c81f0cdc9cbc63c`, branch `c18-swap` (from origin/main after C18 landed).
 - Machine: heavy steps only through `~/.argonia/bin/heavy`; look calls batched by
-  `~/.argonia/scratch/c18/batch.sh <name> <calls file>` (one slot per batch, the daemon stopped at its end).
-- Every C18 item is actioned and committed; row C18 ticked. Builds and checks: Reed-Sill Weir, Teel-Fen Weir,
-  Ashgate Landing, Jal-Veesa, Karsh-Naal Camp and Helstrom each 17/17 (two reds mended on the way: Reed-Sill's
-  fence seats and moss promise, Karsh-Naal's corner column); scoped gate green.
-- Next: the swap pass (below), on a main that has its tools, when the lead continues this lane; Helstrom is not part
-  of it.
+  `~/.argonia/scratch/c18/batch.sh <name> <calls file>`, the daemon kept up while one place is worked.
+- C18 landed. The second pass (swaps, interiors, leftovers, the held browser test) is committed place by place;
+  the five places' builds and checks run last (job c18-builds).
 
 ## Where things were looked for
 
@@ -34,6 +31,12 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 | A pen or mouse press on a quest thing went to the lasso: quest things could not be picked or dragged with the Select tool (RS-g1, TF-n3) | the press picks and drags the quest thing | a8b2970fe |
 | His hand-moved world tree, moved again by an answer to his note, stopped his session loading (a clear of a plant already cleared) | replays as no change for that note (edits.py and the studio's mirror) | 88d2dd745 |
 | `look op` sent a room's row from his session to the exterior | a raw op keeps the space it names | 343b48459, 552cdfe5b |
+| A swap was a remove and an add under a new id: his open session's moves of the old row would stop it loading, and every bed had to be re-pointed | a swap is one move of the row that changes its base; the row keeps its id | 140be6e99, 5efad2f7d |
+| A session's swapped piece was not drawn until the place files were committed | its new base is sent to the page like an added piece's | 75b6cca57 |
+| `probe --all` held a hanging piece by any box round its top (a tree's crown): a rope ending in the air passed | held only by a mesh at its top | 098264e28 |
+| Karsh-Naal's Naga spear, tribal boots and bracers marked Not allowed (the Forsworn keyword KotM gives them) | an item is judged by its own key, so a piece filed under its true material passes | 5584b594f |
+| The interiors check named a door in its own doorway, and a piece swapped back to the source's as the hand's | both read as the source's arrangement | e401e8b33, bb743eedb |
+| The quest-thing pick under the Select tool was proved only by a browser test over the suite's cap | its own module with a node test; the held browser test removed | c95408c74 |
 
 ## Reed-Sill Weir (outpost-m11-m63), issue #84
 
@@ -50,7 +53,7 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 | TF-n1 | Cut-up, shard-like KotM tree: real or the studio? | unsent, open | the studio's fault, fixed (a8b2970fe); answered |
 | TF-n2 | The evidence chest is unstocked: intentional? | unsent, open | yes: the Owing's evidence chest, empty as Skyrim's are, under the ground; answered, nothing changed |
 | TF-n3 | Cannot select quest things; put the sap-takers and note round the new hide; reeds to the east; sneak past or shoot | unsent, open | pen fault fixed; his hide move never reached the build machine (no autosave of Teel-Fen is held: only the needs warnings he passed were logged), so the hide stands where it was; sap-takers south of the hide 10 to 13 m from the note, facing away; six reed clumps on the creek's edge east of them (dbbc26c4f); answered |
-| TF-n4 | The Hist does not look sick | unsent, open | lane sick-hist (row C6) answers it |
+| TF-n4 | The Hist does not look sick | answered, closed | lane sick-hist (row C6) gave it its sick twin and fouled pool; this row gave the sick state a little ground of its own: two withered grey shrubs and three clumps of dry grey grass round its foot (held Dragonborn pieces, on the sick state only) |
 | TF-gear | Gear marked Not allowed | flag | lane weir-gear (row C8) |
 
 ## Karsh-Naal Camp (tribal-camp-m2-m68), issue #85
@@ -95,11 +98,26 @@ The place-lessons chain runs on a finalised save. Waiting: Ashgate's "ready-to-f
 "For agents to fix weir from" (g1 to g3), Jal-Veesa's autosave (g1 to g3). Drawing lessons before finalise is row C7
 (lane studio-fixes). Nothing of this row waits on it.
 
-## The swap pass on every drafted place (row C9, asked by the lead)
+## The swap pass on every drafted place (row C9, asked by the lead), and their interiors
 
-| Item | What | State | Action |
-|---|---|---|---|
-| SW-all | Pieces plainly of the wrong culture swapped for fitting pieces we hold, by hand and by eye, over his sessions: fur bedrolls, candle lanterns and the Solitude lamp post, vanilla common beds, Karsh-Naal's longhouse beds, chairs, tables and dressers | waits for the place-skills lane's swap tools on main | swap pass per place, then a list per place of what was swapped |
+Each kind of swap was judged once per base and space, looked at, and applied with `--same`; a held piece that did
+not sit cleanly after one adjustment took the source's own piece back (the owner's rule: an easy swap, never a
+laborious one). Every swapped piece keeps its id, so beds people sleep in and his open sessions stay right; his
+sessions at Reed-Sill Weir, Ashgate Landing and Jal-Veesa replay with no conflict.
+
+| Place | Swapped | Kept as the source's, and why |
+|---|---|---|
+| Karsh-Naal Camp | 3 fur bedrolls to CampNewZainab's cloth sleeping mats; every longhouse bed to the same cloth mat on its low frame (the Orcish beds and every held Argonian bed have fur covers; the couple's alcove has two mats, Hesseth re-pointed to the second); 8 Orcish chairs to rustic chairs, the 2 long tables to KotM's table; the cellar's candle lantern to KotM's woven lantern, its Orcish chair to a rustic chair | the longhouse's shelves (forty things on their boards), dressers and end tables (its alcoves), round and square tables and 1 chair: no held piece sat cleanly after one adjustment; the Orcish longhouse shell itself; the cellar's wedged crate taken away |
+| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats; the one at the water's edge moved up onto the dry bank west of the fish rack, at the ground's height; Heeta-daro's mat out from between the scaffold's posts (its frame cut her a pocket of the walking mesh) to the bank beside it | the Black Marsh tents |
+| Teel-Fen Weir | 3 fur bedrolls to cloth sleeping mats; the Owing's mat moved along the Hist walkway off its door's arrival point | nothing else foreign |
+| Jal-Veesa | 2 fur bedrolls (the elders' guest mat too) to cloth sleeping mats; every bed (KotM's fur-covered plank and rustic beds) to our graded fur-free beds by the household's wealth band: middle-band people a plank or rustic log bed with a cloth cover, the poorer ones the bare frame; the Alten bunkhouse's candle lantern to KotM's woven lantern | the dockmaster's two candle lanterns: the woven lantern is twice as wide and cut the cupboard, bed and wall |
+| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed and the last two Nordic beds (the landing's and the barge cook's) to cloth sleeping mats (the Dunmer bed tried first has a fur cover); Dralin Uveran keeps his Solstheim hammock | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
+
+Interiors: no place has buildings sharing one carried interior, and `interiors alike` finds no near-copies at any
+of the five, so no room needed another carried plan. `interiors check` is clean in every room: the Karsh-Naal
+longhouse as settled above, its cellar's wedged crate taken away, the Ashgate hut's bench set clear of its shelf and
+table. The doorways the check named at Jal-Veesa were each door sitting in its own frame, a false finding the check
+no longer makes.
 
 Helstrom is left out of this lane's swap pass: its swap pass, streets, loose houses and ways in (C12, C13) go to a
 dedicated Helstrom agent. What that agent should know from this row:
@@ -109,10 +127,20 @@ dedicated Helstrom agent. What that agent should know from this row:
   tree limbs; they are swap candidates (rope-hung cage lanterns, woven or paper lanterns), each keeping its light.
 - The measure used: each hanging piece's hang point (`shape.Posed.hang_point`) against every other piece's mesh
   points above it; held when a mesh point lies within 40 units across and from 20 below to 60 above the hang point.
-  It is not a tool yet: a hanging piece with nothing over its top is a fault `probe --all` does not report (probe
-  judges a piece by what is under it), named for a tool lane.
+  `probe --all` now reports a hanging piece with nothing over its top by this measure.
 - The handover tool names one owed way blocker at Helstrom (rows C12, C13).
 - His autosave of Helstrom is empty; his one note (n1) is answered and closed.
+
+Checks, fresh builds on main's tools (1911053c8): each of the five is 16 of 17 green; the one red is navmesh "the
+place's join" (the join that fits a place's mesh into the world's shatters one record into many), measured and being
+fixed at the join by the audit's lane; each place needs only a rebuild at the final build once it lands.
+
+Tools mended on the way: a swap keeps the piece's id (one ref.move); the session draws a swapped base at once; a
+move's after tile follows the thing to its new spot; `probe --all` reports a hanging piece with nothing over its top;
+the check's overlap rule lets two things on quest-state parents that no state shows together stand in each other
+(the sick and healed sap pools); `interiors check` passes a door in its own frame and a piece swapped back; filed
+Black Marsh items pass whatever keyword they carry (the Naga spear, boots and bracers); the plugin is written from
+the tree's own places; the held browser test is a node test (select_press); `check` takes several places in one load.
 
 ## Other lanes' rows, left alone
 

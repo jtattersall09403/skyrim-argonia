@@ -37,6 +37,13 @@ side of its deck").
   ladder). A world tree or rock in the way is cleared (`clear.jsonl`); never repaint or reshape the road to suit.
 - A walk that a stack, a fire or a tent now fills is laid again round it, over clear ground, never through it; a
   walk to a door starts at the door's own arrival.
+- A load door is linked to the walking mesh on its own side: the triangle holding its partner's arrival is the
+  mesh's door triangle and the door's own navmesh door link, both written by the build; people path through a door
+  only by that link. The `doors` check fails a door without it.
+- Ground on the walking mesh that nothing links to (no edge link, no door) is left as it is: nobody paths there,
+  as nobody does on Skyrim's own unlinked ground. Nothing of the place stands on such ground: the `navmesh` check
+  fails a stop, patrol point, marker, furniture or door arrival on it, and the fix is to move that thing onto the
+  linked mesh or give its ground a way on.
 - Entrances stay open like ways: a building's door and a tent's open end keep the ground before them clear for a
   walking width and a pace out (no other building, tent, stack or bedroll there), facing the walk they serve. The
   tool checks door ways; a tent's mouth is looked at, `look <place> at <tent> --eye` from the side it opens.
@@ -71,6 +78,20 @@ byte for byte what a full build makes. A hand change does this to it:
 
 A door's triangle is the carried one under its arrival; the build notes an arrival more than a step (64) from the
 mesh.
+
+## A room's walking mesh
+
+Every room has one, as every Skyrim interior does: it is how its people, its guards and what hunts the player move.
+A carried room keeps its source's while that still reaches every arrival and every bed, seat and work spot
+(`place-rooms`, Carried rooms); else, and for every room furnished anew or grown from a kit, the build meshes it.
+What a hand must keep true for it:
+
+- One island: from each door's arrival to every bed, chair, workbench, container a person uses and quest spot, up
+  every stair and ramp, through every inner door (each door on the mesh's edge with its door triangle).
+- Round the furniture, never under it: a table or a bed moved after the mesh was made is meshed again by the build;
+  a gap between two pieces narrower than a person (about 60 units) is closed or opened, never left as a trap.
+- Over water in a flooded room, along its walks and not across its deep water unless the creatures there swim.
+- Walked, not only built: `playwalk --rooms` and `in <room> walk door <thing>` from the way in to each end.
 
 ## Walks, patrols and spots
 
