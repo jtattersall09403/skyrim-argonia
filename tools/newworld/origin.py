@@ -585,8 +585,12 @@ def extent(out: Path, db: Path, shift: Shift) -> dict:
 
 def _is_main(rt: dict) -> bool:
     main = {REPO / "out/newworld", REPO, REPO / "out/places/autosave"}
-    common = Path(os.popen(f"git -C {REPO} rev-parse --path-format=absolute --git-common-dir").read().strip()).parent
-    main |= {common / "out/newworld", common, common / "out/places/autosave"}
+    import subprocess
+    git = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                         capture_output=True, text=True)
+    if git.returncode == 0 and git.stdout.strip():
+        common = Path(git.stdout.strip()).parent
+        main |= {common / "out/newworld", common, common / "out/places/autosave"}
     return any(v is not None and v.resolve() in {m.resolve() for m in main if m.exists()} for v in rt.values())
 
 
@@ -637,9 +641,12 @@ def _load(p: Path):
     import gzip
     raw = gzip.decompress(p.read_bytes()) if p.name.endswith(".gz") else p.read_bytes()
     text = raw.decode("utf-8")
-    if ".jsonl" in p.name:
-        return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
-    return json.loads(text)
+    if ".jsonl" not in p.name:
+        try:
+            return json.loads(text)
+        except ValueError:          # a .json file of rows
+            pass
+    return [json.loads(ln) for ln in text.splitlines() if ln.strip()]
 
 
 def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", "cut.json", "holds.json")) -> dict:
@@ -648,7 +655,7 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
     exactly the offset (a world x or y, a cell, a map cell), every "x,y" key is the same or moved, and nothing else
     differs. Returns {"files", "same", "faults": [...], "moved": {path pattern: count}}."""
     offsets = {shift.by(k): k for k in ("x", "y", "cx", "cy", "mx", "my")}
-    res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0}
+    res = {"files": 0, "same_bytes": 0, "faults": [], "moved": {}, "numbers": 0, "stamps": 0}
 
     def note(path, kind):
         pat = re.sub(r"\[\d+\]", "[]", path)
@@ -662,12 +669,16 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
         return [k, f"{x + shift.dx},{y + shift.dy}", f"{x + shift.dx // 2},{y + shift.dy // 2}"]
 
     def walk(u, v, path, rel):
-        if len(res["faults"]) > 200:
+        if len(res["faults"]) > 100000:
             return
         if isinstance(u, dict) and isinstance(v, dict):
             left = dict(v)
+            # a dict keyed by cells moves all its keys one way: the way that finds the most of them
+            way = max(range(3), key=lambda i: sum(key_moved(k)[min(i, len(key_moved(k)) - 1)] in v for k in u))
             for k, x in u.items():
-                hit = next((c for c in key_moved(k) if c in left), None)
+                c = key_moved(k)
+                hit = c[min(way, len(c) - 1)]
+                hit = hit if hit in left else None
                 if hit is None:
                     res["faults"].append(f"{rel}: {path}.{k} has no counterpart")
                     continue
@@ -695,9 +706,26 @@ def compare_builds(a: Path, b: Path, shift: Shift, skip=("rebuild/", "verify/", 
         elif u != v:
             res["faults"].append(f"{rel}: {path} {str(u)[:60]!r} -> {str(v)[:60]!r}")
 
+    def stamp(path: str) -> bool:     # a stage's key, a time: they name the code and the clock, not the content
+        last = path.rsplit(".", 1)[-1]
+        return last == "key" or last.endswith("_key") or last == "seconds" or ".times." in path
+    _walk = walk
+
+    def walk(u, v, path, rel):        # noqa: F811 (the same walk, stamps passed over)
+        if stamp(path):
+            res["stamps"] += 1
+            return
+        if isinstance(u, dict) and isinstance(v, dict):
+            for k in list(u):
+                if stamp(f"{path}.{k}"):
+                    res["stamps"] += 1
+            u = {k: x for k, x in u.items() if not stamp(f"{path}.{k}")}
+            v = {k: x for k, x in v.items() if not stamp(f"{path}.{k}")}
+        _walk(u, v, path, rel)
+
     for p in sorted(a.rglob("*")):
         rel = str(p.relative_to(a))
-        if not p.is_file() or any(rel.startswith(s) for s in skip):
+        if not p.is_file() or any(rel.startswith(s) for s in skip) or p.name == "key.txt" or p.suffix == ".key":
             continue
         q = b / _row_moved(rel, shift.dy)
         res["files"] += 1
@@ -801,7 +829,7 @@ def main(argv=None) -> int:
         sh = Shift(a.dx, a.dy)
         r = compare_builds(Path(a.before), Path(a.after), sh, skip=("rebuild/", "verify/", "cut.json", "holds.json",
                                                                     "plugin/ArgoniaNewWorld.esm"))
-        print(f"files {r['files']}: {r['same_bytes']} byte-identical; {r['numbers']} numbers compared")
+        print(f"files {r['files']}: {r['same_bytes']} byte-identical; {r['numbers']} numbers compared; {r['stamps']} stage keys and times passed over")
         for k, n in sorted(r["moved"].items()):
             print(f"  moved {n:8d}  {k}")
         faults = list(r["faults"])

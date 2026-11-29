@@ -66,6 +66,11 @@ def source_cell(cx: int, cy: int) -> tuple[int, int]:
     return cx - SHIFT[0], cy - SHIFT[1]
 
 
+def source_map_cell(mx: int, my: int) -> tuple[int, int]:
+    """A map cell (two Skyrim cells a side) in the map's own numbering: what a place's id is named by."""
+    return mx - SHIFT[0] // 2, my - SHIFT[1] // 2
+
+
 def source_key(cx: int, cy: int) -> str:
     """'x,y' of a cell in the map's own numbering: the cell part of a placed reference's identity."""
     sx, sy = source_cell(cx, cy)

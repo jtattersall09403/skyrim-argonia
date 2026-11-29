@@ -811,7 +811,7 @@ def edit(op: str, by: str, edits: Path | None = None, placed_dir: Path | None = 
         nfid = ADD_FIRST + sum(1 for r in rows if r["op"] == "add")
         if nfid > ADD_LAST:
             raise EditError("the form ids for added things are used up")
-        ident, st = f"flora/{cx},{cy}/add{n:06d}", None
+        ident, st = f"flora/{P._frame.source_key(cx, cy)}/add{n:06d}", None
         row.update(id=ident, fid=f"{nfid:06X}")
     else:
         ident, st = find(placed, res, rows, ident, fid, at)

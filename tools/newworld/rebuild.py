@@ -1519,6 +1519,48 @@ def pin_base(tree: Tree, note: str = "", roads: Path | None = None) -> str:
     return str(tree.pin_path)
 
 
+def pin_moved(tree: Tree, dx: int, dy: int) -> str:
+    """Pin the base again after the world's origin was moved by (dx, dy) cells (`python -m tools.newworld.origin
+    apply`): only when the base as it stands, moved back by (-dx, -dy) in a scratch copy, is the pinned base to the
+    byte, and the origin file says the pin's shift plus (dx, dy). The pin keeps every earlier pin's outputs with the
+    move that left it, so the ground is the one the owner approved, under new numbers."""
+    import tempfile
+    from tools.newworld import origin
+    old = tree.pin()
+    if not old.get("outputs"):
+        raise SystemExit(refusal(f"the base has no pin ({BASE_PIN}) to move"))
+    was = old.get("shift_cells", [0, 0])
+    want = [was[0] + dx, was[1] + dy]
+    now = json.loads((tree.repo / "newworld/sources/world_origin.json").read_text())["shift_cells"]
+    if list(now) != want:
+        raise SystemExit(refusal(f"the origin file says {now}; the pin's {was} moved by ({dx}, {dy}) is {want}"))
+    specs = [spec for st in tree.stages if st.base for spec in tree.base_specs(st)]
+    with tempfile.TemporaryDirectory(dir=tree.out) as tmp:
+        back = Path(tmp) / "out"
+        for spec in specs:
+            rel = spec.split(":", 1)[1]
+            src = tree.out / rel
+            for p in ([src] if src.is_file() else sorted(q for q in src.rglob("*") if q.is_file())):
+                q = back / p.relative_to(tree.out)
+                q.parent.mkdir(parents=True, exist_ok=True)
+                if not q.exists():          # a folder's spec and its files' specs name one file twice
+                    os.link(p, q)           # the move back replaces files, never writes into one
+        origin.apply({"out": back / "newworld", "repo": Path(tmp) / "repo", "autosave": None}, origin.Shift(-dx, -dy))
+        t = Tree(repo=tree.repo, out=back, state=Path(tmp) / "state", pin_path=Path(tmp) / "pin.json")
+        t.fresh = True
+        got = t.base_identity()
+    differ = sorted(k for k in old["outputs"] if old["outputs"][k] != got.get(k))
+    if differ:
+        raise SystemExit(refusal("the base moved back is not the pinned base: " + ", ".join(differ[:5])))
+    tree.fresh = True
+    doc = dict(old, shift_cells=want, outputs=dict(sorted(tree.base_identity().items())),
+               moves=[*old.get("moves", []), {"by": [dx, dy], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                              "from_shift": was, "outputs_before": old["outputs"]}])
+    tree.pin_path.write_text(json.dumps(doc, indent=1) + "\n")
+    tree._pin = doc
+    return str(tree.pin_path)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1535,8 +1577,14 @@ def main(argv=None) -> int:
     pb.add_argument(OVERRIDE, dest="regenerate", action="store_true", help="ONLY WHEN THE OWNER HAS ASKED: pin again")
     pb.add_argument("--note", default="", help="what the pin assumes")
     pb.add_argument("--roads", type=Path, help="the road table the base was made from (default: the database's)")
+    pb.add_argument("--moved-by", help="DX,DY: the world's origin was moved by these cells (tools/newworld/origin.py); "
+                                       "pin the moved base once it is proven to be the pinned one moved")
     a = ap.parse_args(argv)
     tree = Tree(regenerate_base=bool(getattr(a, "regenerate", False)))
+    if a.cmd == "pin-base" and a.moved_by:
+        dx, dy = (int(v) for v in a.moved_by.split(","))
+        print(f"pinned the moved base: {pin_moved(tree, dx, dy)}")
+        return 0
     if a.cmd == "pin-base":
         if tree.pin() and not a.regenerate:
             print(refusal(f"the base is pinned already ({BASE_PIN}, {tree.pin().get('pinned_at')}); pinning again would "

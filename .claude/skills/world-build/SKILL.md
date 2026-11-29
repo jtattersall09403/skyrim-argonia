@@ -350,3 +350,36 @@ No finding, check, review or agent's judgement is that word. Then, and only then
 
 Without the override, `run --force` of a base stage, a second `rebuild.sh pin-base` and a run over a broken base
 all refuse, naming the owner as the only one who can ask.
+
+## 12. Moving the world's origin, only on the owner's word
+
+The worldspace's origin is a whole, even number of cells from the map's own (`newworld/sources/world_origin.json`,
+read by `tools/newworld/frame.py`; [the design](../../../docs/design/world-origin.md) holds every store and how it
+moves). Moving it is a relabel: every world position gains the offset in units, every cell number the offset in
+cells, and nothing else changes. Seeds, identities and form ids read the map's frame, so the rebuild after a move
+places the same things with the same ids at the new numbers. The offset is the owner's call.
+
+1. **Prove it on today's data**, in a scratch folder: `python -m tools.newworld.origin prove DX DY --scratch <dir>
+   --autosave out/places/autosave`. It checks the field rules against the data, checks that every difference is the
+   offset, and checks that the round trip is byte-identical. Then run `python -m tools.newworld.origin extent DX DY`
+   to see what lies within 64 cells after the move.
+2. **Bring everything level first**: every place lane landed, the owner's studio tabs closed and his notes actioned
+   (his autosave moves with the rest), the main tree level with `origin/main`, no rebuild running.
+3. **The move**, in the main tree: `python -m tools.newworld.origin apply DX DY --autosave out/places/autosave
+   --the-owner-said-go`. It rewrites the origin, the base's origin fields and cell keys, the held ground, the
+   patches, every place's files and the studio's saves, notes and autosaves.
+4. **Re-pin the base**: `tools/newworld/rebuild.sh pin-base --moved-by DX,DY`. It moves the base back in a scratch
+   copy and refuses unless that copy matches the old pin's digests exactly, then records the offset and the old pin.
+   Commit the moved sources, the places and the pin by path in one commit.
+5. **The rebuild** (section 5): `plan` shows every stage after the base stale, because each one reads the origin.
+   Run the small world first, then `preflight` and `run` under the job guard.
+6. **The places, the LOD, the read-back** (section 7, steps 2 to 7). Republish the Atlas. Extract every built
+   place's ground bundle again, then build and check the place; its files have already moved, so nothing is re-laid.
+   Make the LOD again whole on the play machine: its steps key on the world file's records, so all of them are
+   stale. Regenerate the story explorer.
+7. **Saves**: a save made before the move cannot be loaded into the moved world, and no tool converts one. The owner
+   starts a new game.
+
+To rehearse a move on the small world, build the block twice: once from the stores as they are, once from them
+moved. Then `python -m tools.newworld.origin compare <before> <after> DX DY` compares the two builds. Every file
+and every record of the world file must be the same or differ only by the offset.

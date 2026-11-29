@@ -103,6 +103,70 @@ def test_pin_base_refuses_a_second_pin_without_the_override(tmp_path, monkeypatc
     assert tree.pin_path.read_text() == was
 
 
+def _real_base(tmp_path: Path) -> R.Tree:
+    """A base whose outputs carry an origin, cell keys and row shards, as the province's do."""
+    repo, out, db = tmp_path / "repo", tmp_path / "out", tmp_path / "db"
+    tree = R.Tree(repo=repo, stages=BASE, out=out, db=db, state=out / "newworld/rebuild", pin_path=repo / R.BASE_PIN)
+    for s in BASE:
+        for spec in tree.base_specs(s):
+            p = tree.path_of(spec)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if not p.suffix:
+                p.mkdir(parents=True, exist_ok=True)
+                (p / "cy-079.bin").write_bytes(b"\1" * 64)
+                (p / "cy-080.bin").write_bytes(b"\2" * 64)
+            else:
+                p.write_text(json.dumps({"id": "b1"}))
+    nw = out / "newworld"
+    (nw / "terrain/build.json").write_text(json.dumps({"id": "b1", "sha256": "x", "origin_world_x": -409600.0,
+                                                       "origin_world_y": -319488.0}, indent=1))
+    (nw / "landcover/legend.json").write_text(json.dumps({"origin_world": [-409600.0, -319488.0]}))
+    (nw / "plugin/land/manifest.json").write_text(json.dumps(
+        {"grid": {"origin_x": -409600.0, "origin_y": -319488.0, "cx0": -100, "cx1": -99, "cy_top": -79,
+                  "cy_bottom": -80}, "shards": ["cy-079.bin", "cy-080.bin"]}, indent=1))
+    (nw / "plugin/tex/manifest.json").write_text(json.dumps({"shards": ["cy-079.bin", "cy-080.bin"]}))
+    (nw / "plugin/cells.json").write_text(json.dumps({"cells": {"-100,-79": {"region": "r"}, "-99,-80": {}}}))
+    (nw / "scope_cells.json").write_text("[[-50, -40]]")
+    (nw / "margin_cells.json").write_text("[]")
+    (nw / "water_flow_cells.json").write_text('[{"cell": [-100, -79], "flow_deg": 90}]')
+    (nw / "cell_region.json").write_text('{"-50,-40": "r"}')
+    (repo / "newworld/sources").mkdir(parents=True)
+    (repo / "newworld/sources/world_origin.json").write_text('{"shift_cells": [0, 0]}\n')
+    db.mkdir(parents=True)
+    (db / "road.jsonl").write_text('{"id": "r1"}\n')
+    R.pin_base(tree)
+    return tree
+
+
+def _again(tree):
+    return R.Tree(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path)
+
+
+def test_a_moved_origin_is_pinned_only_when_the_base_moves_back_to_the_pin(tmp_path):
+    from tools.newworld import origin
+    tree = _real_base(tmp_path)
+    before = dict(tree.pin()["outputs"])
+    origin.apply({"out": tree.out / "newworld", "repo": tree.repo, "autosave": None}, origin.Shift(2, 4))
+    assert (tree.out / "newworld/plugin/land/cy-075.bin").read_bytes() == b"\1" * 64
+    assert "broken" in {r["state"] for r in R.plan(_again(tree))}     # moved, the base is not the pin until re-pinned
+    R.pin_moved(_again(tree), 2, 4)
+    pin = json.loads(tree.pin_path.read_text())
+    assert pin["shift_cells"] == [2, 4] and pin["moves"][0]["outputs_before"] == before
+    assert pin["outputs"] != before and {r["state"] for r in R.plan(_again(tree))} == {"base"}
+
+
+def test_a_moved_base_that_changed_more_than_its_numbers_is_refused(tmp_path):
+    from tools.newworld import origin
+    tree = _real_base(tmp_path)
+    origin.apply({"out": tree.out / "newworld", "repo": tree.repo, "autosave": None}, origin.Shift(2, 4))
+    with pytest.raises(SystemExit):                                   # the origin file and the offset disagree
+        R.pin_moved(_again(tree), 2, 6)
+    (tree.out / "newworld/plugin/land/cy-075.bin").write_bytes(b"\3" * 64)
+    with pytest.raises(SystemExit):
+        R.pin_moved(_again(tree), 2, 4)
+    assert "moves" not in json.loads(tree.pin_path.read_text())
+
+
 # ---- a ground patch: only the cells it reaches ---------------------------------------------------------------------
 
 def _plugin(tmp_path: Path, cells=(5, 4)) -> Path:
