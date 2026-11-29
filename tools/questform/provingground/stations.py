@@ -41,17 +41,20 @@ EXPECT = HERE / "expect"
 PLACE = "proving-ground"
 PLUGIN = "ArgoniaProvingGround.esp"
 NW_WORLD = "000800:ArgoniaNewWorld.esm"
-# the proving ground's game cell (2, -113) in the Valley of Storms: dry flat ground about 720 m north of Stormhold
-# and 500 m from any place (measured on the world's heights)
-CX, CY = 10240.0, -460800.0
+# the proving ground's centre in game cell (1, -115), Valley of Storms, measured by its place draft: flat dry ground
+# at 200 to 224 over x 5200..9200 (posts 1 to 10), no water, trees or rocks on the strip, outside the margin band,
+# 369 m from the nearest place and about 585 m from Stormhold
+CX, CY = 7200.0, -469700.0
 PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
 CHEST = "0F8E9C:Skyrim.esm"                    # an empty chest base (no respawn)
 LEVER = "0D2C7B:Skyrim.esm"                    # a pull lever activator
 MARKER = "00003B:Skyrim.esm"                   # an XMarker
-ITEMS = {"token": "03199A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
-         "garlic": "034D22:Skyrim.esm", "note": "0F0B1C:Skyrim.esm", "fang": "03AD64:Skyrim.esm",
+ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
+         "garlic": "034D22:Skyrim.esm", "note": "0F0B1C:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm"}
+# the names the player sees of the items a station gives, takes or asks for (the reader names them from the game)
+ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic"}
 SPELL = "02B96B:Skyrim.esm"                    # Flames: a load-order spell taught under our name
 SPELL_NAME = "Proving Flame"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
@@ -284,7 +287,7 @@ class Form:
 
     def stage(self, n, journal, results=(), ending="none", shown=True):
         self.form["stages"].append({"number": n, "shown": shown, "ending": ending, "results": list(results),
-                                    "journal": journal})
+                                    "journal": journal if shown else None})
 
     def objective(self, n, text, shown, done, targets):
         self.form["objectives"].append({"number": n, "text": text, "shown_at": shown, "completed_at": done,
@@ -309,6 +312,23 @@ class Form:
     def a(self, ref):  # a ref as the recorder names it: its quest's alias
         return f"alias:{self.edid}:{ref}"
 
+    def name_items(self) -> None:
+        """The form's `names`: each item a stage or line gives, takes or asks for that the game names, and that is
+        not one of the form's own refs (a thing's own name is the item's)."""
+        used = set()
+        for blk in [s["results"] for s in self.form["stages"]] + [ln["results"] + ln["conditions"]
+                                                                   for ln in self.form["lines"]]:
+            used |= {x["item"] for x in blk if "item" in x}
+        for r in self.form["refs"]:
+            b = (r["placement"].get("base") or {})
+            if b.get("kind") == "item" and b["id"] in ITEM_NAMES:
+                used.add(b["id"])
+        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted(used) if k in ITEM_NAMES})
+        for r in self.form["refs"]:
+            b = (r["placement"].get("base") or {})
+            if b.get("kind") == "item" and b["id"] in ITEM_NAMES and "text" not in r:
+                r["name"] = ITEM_NAMES[b["id"]]
+
     def expect_text(self) -> str:
         out = [f"station {self.sid} {self.edid} Station {self.st['post']}: {self.st['title']}"]
         for i, (does, when, expect) in enumerate(self.steps, 1):
@@ -318,7 +338,10 @@ class Form:
 
 
 def build(st: dict) -> list[Form]:
-    return globals()["_" + st["id"]](st)
+    forms = globals()["_" + st["id"]](st)
+    for f in forms:
+        f.name_items()
+    return forms
 
 
 def _held(item, to):  # a take whose thing may already be held when its stage begins moves on at once
@@ -328,7 +351,6 @@ def _held(item, to):  # a take whose thing may already be held when its stage be
 def _pg01(st):
     f = Form(st); k = f.keeper(); m = f.ref(f"marker.{f.sid}.post", "marker", "existing_base", MARKER, dx=200)
     fac = f"faction.{f.sid}.hands"
-    f.form["names"].update({ITEMS["token"]: "Proving Token"})
     give = [{"do": "give_item", "item": ITEMS["token"], "count": 1}, {"do": "give_gold", "amount": 10},
             {"do": "set_number", "number": f"{f.sid}.count", "value": 1},
             {"do": "add_number", "number": f"{f.sid}.count", "value": 2},
@@ -393,19 +415,19 @@ def _pg02(st):
 def _pg03(st):
     f = Form(st); k = f.keeper()
     item = ITEMS["salt"]
-    t = f.ref(f"thing.{f.sid}.bowl", "thing", "item", item, dx=300, name="Proving Bowl")
+    t = f.ref(f"thing.{f.sid}.bowl", "thing", "item", item, dx=300)
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 3 wants the bowl lying by his post.", [_held(item, 20)])
-    f.stage(20, "I have the bowl. Keeper 3 will want it.")
-    f.stage(30, "I gave Keeper 3 the bowl.", [{"do": "take_item", "item": item, "count": 1}], ending="completed")
-    f.objective(10, "Take the bowl by Keeper 3's post.", [10], [20], [t])
-    f.objective(20, "Give Keeper 3 the bowl.", [20], [30], [k])
+    f.stage(10, "Keeper 3 wants the salt pile by his post.", [_held(item, 20)])
+    f.stage(20, "I have the salt pile. Keeper 3 will want it.")
+    f.stage(30, "I gave Keeper 3 the salt pile.", [{"do": "take_item", "item": item, "count": 1}], ending="completed")
+    f.objective(10, "Take the salt pile by Keeper 3's post.", [10], [20], [t])
+    f.objective(20, "Give Keeper 3 the salt pile.", [20], [30], [k])
     f.begin(k); f.trigger("take", t, 10, 20)
-    f.line(f"{f.sid}.hand", k, "Here is the bowl.", "Good. Station 3 is done.", 20, 20,
+    f.line(f"{f.sid}.hand", k, "Here is the salt pile.", "Good. Station 3 is done.", 20, 20,
            [{"do": "set_stage", "stage": 30}], [{"is": "item_count_at_least", "item": item, "count": 1}])
     f.step("ask Keeper 3 to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {t} filled"])
-    f.step("take the bowl", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed", f"items player {item} >= 1"])
-    f.step("give Keeper 3 the bowl", [f"stage {f.edid} >= 30"], [f"items player {item} = 0", f"quest {f.edid} completed"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed", f"items player {item} >= 1"])
+    f.step("give Keeper 3 the salt pile", [f"stage {f.edid} >= 30"], [f"items player {item} = 0", f"quest {f.edid} completed"])
     return [f]
 
 
@@ -414,7 +436,7 @@ def _pg04(st):
     h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 4")
     c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=300, contents=[])
     item = ITEMS["note"]
-    n = f.ref(f"thing.{f.sid}.letter", "thing", "item", item, container=c, name="Letter for the Hall")
+    n = f.ref(f"thing.{f.sid}.letter", "thing", "item", item, container=c)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 4 says a letter is in the chest by his post.")
     f.stage(20, "I opened the chest by Keeper 4's post.", [_held(item, 30)])
@@ -436,7 +458,7 @@ def _pg05(st):
     f = Form(st); k = f.keeper(inside=True)
     c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, True, dx=120, contents=[], owner=k)
     item = ITEMS["garlic"]
-    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c, name="Proving Garlic")
+    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
     b = f.ref(f"thing.{f.sid}.book", "thing", "item", ITEMS["note"], True, dx=-120, name="Proving Notes",
               text="Station 5: you read the notes.")
     f.stage(0, "", shown=False)
@@ -462,20 +484,20 @@ def _pg06(st):
     f = Form(st); k = f.keeper()
     d = f.door(f"door.{f.sid}.hall-door", "door:hall", False, lock={"level": "key"})
     d2 = f.door(f"door.{f.sid}.hall-door-in", "door:hall-in", True)
-    item = ITEMS["fang"]
-    t = f.ref(f"thing.{f.sid}.cup", "thing", "item", item, True, dx=60, name="Proving Cup")
+    item = ITEMS["salt"]
+    t = f.ref(f"thing.{f.sid}.salt", "thing", "item", item, True, dx=60)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 5 unlocked the hall door for me.", [{"do": "unlock_door", "ref": d}])
     f.stage(20, "I went into the hall.", [_held(item, 30)])
-    f.stage(30, "I took the cup in the hall. I should go back out.")
+    f.stage(30, "I took the salt pile in the hall. I should go back out.")
     f.stage(40, "I came back out of the hall.", ending="completed")
     f.objective(10, "Go into the hall.", [10], [20], [d])
-    f.objective(20, "Take the cup by the door.", [20], [30], [t])
+    f.objective(20, "Take the salt pile by the door.", [20], [30], [t])
     f.objective(30, "Leave the hall by its door.", [30], [40], [d2])
     f.begin(k); f.trigger("use", d, 10, 20); f.trigger("take", t, 20, 30); f.trigger("use", d2, 30, 40)
     f.step("ask Keeper 5 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
     f.step("go in by the hall door", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
-    f.step("take the cup", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
+    f.step("take the salt pile", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
     f.step("leave by the door", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
     return [f]
 
@@ -483,19 +505,19 @@ def _pg06(st):
 def _pg07(st):
     f = Form(st); k = f.keeper()
     c = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, True, dx=200, enabled=False, hostile=True)
-    item = ITEMS["fang"]
-    t = f.ref(f"thing.{f.sid}.claw", "thing", "item", item, carried_by=c, name="Proving Claw")
+    item = ITEMS["lockpick"]
+    t = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=c)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 12 let a mudcrab loose in the hall.", [{"do": "switch_on", "ref": c}])
     f.stage(20, "I killed the mudcrab.", [_held(item, 30)])
-    f.stage(30, "I took the claw from the mudcrab.", ending="completed")
+    f.stage(30, "I took the lockpick the mudcrab had swallowed.", ending="completed")
     f.objective(10, "Kill the mudcrab in the hall.", [10], [20], [c])
-    f.objective(20, "Take the claw from its body.", [20], [30], [t])
+    f.objective(20, "Take the lockpick from its body.", [20], [30], [t])
     f.begin(k); f.trigger("death", c, 10, 20); f.trigger("take", t, 20, 30)
     f.step("ask Keeper 12 by the hall door to begin, then go in", [f"stage {f.edid} >= 10"],
            [f"enabled {f.a(c)} yes", f"objective {f.edid} 10 shown"])
     f.step("kill the mudcrab", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 10 completed"])
-    f.step("take the claw", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"quest {f.edid} completed"])
+    f.step("take the lockpick", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1", f"quest {f.edid} completed"])
     return [f]
 
 
@@ -505,7 +527,7 @@ def _pg08(st):
     b = f.ref(f"person.{f.sid}.bandit", "person", "template_person", PERSON, dy=1800, enabled=False, name="Proving Bandit")
     cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, dx=300, dy=1800, enabled=False, hostile=True)
     item = ITEMS["lockpick"]
-    key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b, name="Bandit's Pick")
+    key = f.ref(f"thing.{f.sid}.pick", "thing", "item", item, carried_by=b)
     f.form["names"][SPELL] = SPELL_NAME
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 6 taught me a flame and sent me to the bandit up the path outside.",
@@ -565,26 +587,26 @@ def _pg10(st):
     n = f.ref(f"thing.{f.sid}.note", "thing", "item", ITEMS["note"], dx=250, enabled=False, name="Proving Note",
               text="Station 7: the note you were sent out to read.")
     c = f.ref(f"thing.{f.sid}.box", "thing", "existing_base", CHEST, dx=400, enabled=False, contents=[])
-    item = ITEMS["token"]
-    t = f.ref(f"thing.{f.sid}.stone", "thing", "item", item, container=c, name="Proving Stone")
+    item = ITEMS["garlic"]
+    t = f.ref(f"thing.{f.sid}.garlic", "thing", "item", item, container=c)
     sh = f.ref(f"thing.{f.sid}.shrine", "thing", "existing_base", LEVER, dx=550)
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 7 had a note laid out by post 7.", [{"do": "switch_on", "ref": n}, {"do": "switch_on", "ref": c}])
-    f.stage(20, "I read the note. A stone is in the box beside it.", [_held(item, 30)])
-    f.stage(30, "I took the stone. It goes on the shrine.")
-    f.stage(40, "I set the stone on the shrine. Hall Keeper 7 will want to know.")
+    f.stage(20, "I read the note. Garlic is in the box beside it.", [_held(item, 30)])
+    f.stage(30, "I took the garlic. It goes on the shrine.")
+    f.stage(40, "I laid the garlic on the shrine. Hall Keeper 7 will want to know.")
     f.stage(50, "I told Hall Keeper 7. Her lookout outside has gone home.", [{"do": "switch_off", "ref": look}],
             ending="completed")
     f.objective(10, "Read the note by post 7.", [10], [20], [n])
-    f.objective(20, "Take the stone from the box.", [20], [30], [t])
+    f.objective(20, "Take the garlic from the box.", [20], [30], [t])
     f.objective(30, "Use the shrine.", [30], [40], [sh])
     f.objective(40, "Tell Hall Keeper 7 in the hall.", [40], [50], [k])
     f.begin(k); f.trigger("use", n, 10, 20); f.trigger("take", t, 20, 30); f.trigger("use", sh, 30, 40)
-    f.line(f"{f.sid}.tell", k, "The stone is on the shrine.", "Then my lookout can go home. Station 7 is done.", 40, 40,
+    f.line(f"{f.sid}.tell", k, "The garlic is on the shrine.", "Then my lookout can go home. Station 7 is done.", 40, 40,
            [{"do": "set_stage", "stage": 50}])
     f.step("ask Hall Keeper 7 in the hall to begin", [f"stage {f.edid} >= 10"], [f"enabled {f.a(n)} yes", f"enabled {f.a(c)} yes"])
     f.step("go out and read the note by post 7", [f"stage {f.edid} >= 20"], [f"objective {f.edid} 20 shown"])
-    f.step("take the stone from the box", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
+    f.step("take the garlic from the box", [f"stage {f.edid} >= 30"], [f"items player {item} >= 1"])
     f.step("use the shrine", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 30 completed"])
     f.step("tell Hall Keeper 7", [f"stage {f.edid} >= 50"], [f"enabled {f.a(look)} no", f"quest {f.edid} completed"])
     return [f]
@@ -689,13 +711,40 @@ def coverage() -> dict[str, list[str]]:
     return out
 
 
+SITE_CLEAR_UNITS = 21000.0   # 300 m (70 units a metre): the ground keeps clear of every other place by this
+
+
+def site_faults(db: Path = tl.REPO / "newworld/story/data/db") -> list[str]:
+    """The ground's site, in game units: its centre is where its place record says, in a map cell outside the
+    province's margin band (where the world builds no navmesh), and SITE_CLEAR_UNITS from every other place."""
+    import math
+    rows = [json.loads(ln) for ln in (db / "place.jsonl").read_text().splitlines() if ln.strip()]
+    me = next((r for r in rows if r["id"] == PLACE), None)
+    if me is None:
+        return [f"no place record {PLACE}"]
+    out = []
+    if (me["world_x"], me["world_y"]) != (CX, CY):
+        out.append(f"the ground's centre {CX:.0f},{CY:.0f} is not its place record's "
+                   f"{me['world_x']:.0f},{me['world_y']:.0f}")
+    key = f'"x":{me["cell_x"]},"y":{me["cell_y"]},'
+    cell = next((json.loads(ln) for ln in (db / "cell.jsonl").read_text().splitlines() if key in ln), None)
+    if cell is None or cell.get("margin"):
+        out.append(f"the ground's map cell {me['cell_x']},{me['cell_y']} is in the margin band or off the map: "
+                   "the world builds no navmesh there")
+    for r in rows:
+        d = math.hypot(r["world_x"] - CX, r["world_y"] - CY)
+        if r["id"] != PLACE and d < SITE_CLEAR_UNITS:
+            out.append(f"the ground is {d:.0f} units from {r['id']} (keep {SITE_CLEAR_UNITS:.0f} clear)")
+    return out
+
+
 def faults() -> list[str]:
     t = tl.tally()
     have = set(t["shapes"]) | set(t["adjacencies"])
     cov = coverage()
     out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
     out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
-    return out
+    return out + site_faults()
 
 
 def _draft_spots() -> None:

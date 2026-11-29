@@ -17,7 +17,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -113,8 +113,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9440.0,
-    "y": -460800.0,
+    "x": 6400.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -153,8 +153,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9740.0,
-    "y": -460800.0,
+    "x": 6700.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -170,8 +170,7 @@
      "id": "0F0B1C:Skyrim.esm"
     },
     "container": "thing.pg04.chest"
-   },
-   "name": "Letter for the Hall"
+   }
   }
  ],
  "lines": [

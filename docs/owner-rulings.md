@@ -1114,7 +1114,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   diseases are common but mild. Spell Crafting for Skyrim (19697), Natura, Druid Essentials, Mysticism and Spell
   Research are not adopted, for the reasons on the page.
 - **2026-11-29 (#108), the block test (decided by the lead, for the owner to confirm).** The block test is kept and
-  moved to the new world as the proving ground: a clearing with one reed hall in the Valley of Storms, about 720 m north of
+  moved to the new world as the proving ground: a clearing with one reed hall in the Valley of Storms, about 585 m north of
   Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not one
   sequence: 13 small stations, each a tiny quest built like any other, cover every shape and pairing our quests use or
   plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and

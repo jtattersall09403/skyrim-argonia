@@ -6,7 +6,7 @@ expect objective ARG_PG_PG07 10 shown
 step 2 kill the mudcrab
 when stage ARG_PG_PG07 >= 20
 expect objective ARG_PG_PG07 10 completed
-step 3 take the claw
+step 3 take the lockpick
 when stage ARG_PG_PG07 >= 30
-expect items player 03AD64:Skyrim.esm >= 1
+expect items player 00000A:Skyrim.esm >= 1
 expect quest ARG_PG_PG07 completed

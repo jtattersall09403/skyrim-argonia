@@ -12,7 +12,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | Row | Request (short) | Lane | Status |
 |---|---|---|---|
 | A1 | talk-write and every dialogue skill serve the new world; no skill is removed | retire | todo |
-| A2 | The block test: analysed against the modding skills, redesigned to be reliable, moved to the new world with an Argonia travel shout location, testing the blocks our quests need | blocks | todo |
+| A2 | The block test: analysed against the modding skills, redesigned to be reliable, moved to the new world with an Argonia travel shout location, testing the blocks our quests need | blocks | done (the proving ground: 13 stations over every tallied shape, 14 owed; recorder; proven set and check; forms-only seed; old test removed) |
 | A3 | BM&V's Sunshine card and BM&V-world records out of the plugin; BM&V worldspace out of the game; a new game starts in the new world | retire | todo |
 | A4 | Comments in code and build inputs that name moved or deleted files corrected, without staling built places and without a rebuild | retire | todo |
 | A5 | The 56 broken links in story/ fixed and the story explorer republished | retire | todo |

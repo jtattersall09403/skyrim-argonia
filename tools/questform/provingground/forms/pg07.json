@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "00000A:Skyrim.esm": "Lockpick"
+ },
  "quest": {
   "id": "quest.pg.pg07",
   "editor_id": "ARG_PG_PG07",
@@ -17,7 +19,7 @@
    "shown": false,
    "ending": "none",
    "results": [],
-   "journal": ""
+   "journal": null
   },
   {
    "number": 10,
@@ -39,7 +41,7 @@
     {
      "do": "set_stage",
      "stage": 30,
-     "if_held": "03AD64:Skyrim.esm"
+     "if_held": "00000A:Skyrim.esm"
     }
    ],
    "journal": "I killed the mudcrab."
@@ -49,7 +51,7 @@
    "shown": true,
    "ending": "completed",
    "results": [],
-   "journal": "I took the claw from the mudcrab."
+   "journal": "I took the lockpick the mudcrab had swallowed."
   }
  ],
  "objectives": [
@@ -68,7 +70,7 @@
   },
   {
    "number": 20,
-   "text": "Take the claw from its body.",
+   "text": "Take the lockpick from its body.",
    "shown_at": [
     20
    ],
@@ -76,7 +78,7 @@
     30
    ],
    "targets": [
-    "thing.pg07.claw"
+    "thing.pg07.pick"
    ]
   }
  ],
@@ -98,8 +100,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 12640.0,
-    "y": -460800.0,
+    "x": 9600.0,
+    "y": -469700.0,
     "z": 0.0,
     "rz": 0.0
    },
@@ -122,17 +124,17 @@
    "hostile": true
   },
   {
-   "id": "thing.pg07.claw",
+   "id": "thing.pg07.pick",
    "kind": "thing",
    "enabled": true,
    "placement": {
     "base": {
      "kind": "item",
-     "id": "03AD64:Skyrim.esm"
+     "id": "00000A:Skyrim.esm"
     },
     "carried_by": "person.pg07.crab"
    },
-   "name": "Proving Claw"
+   "name": "Lockpick"
   }
  ],
  "lines": [
@@ -164,9 +166,9 @@
    "sets": 20
   },
   {
-   "id": "take.thing.pg07.claw.20-30",
+   "id": "take.thing.pg07.pick.20-30",
    "kind": "take",
-   "ref": "thing.pg07.claw",
+   "ref": "thing.pg07.pick",
    "prerequisite": 20,
    "sets": 30
   }
