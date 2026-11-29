@@ -129,6 +129,34 @@
  "failed": [],
  "stages": [
   {
+   "id": "programme",
+   "name": "The new-art programme: need against cost (29 November)",
+   "verdict": "for your decision",
+   "did": "Every place record (258), the main quests and story lines, and the culture, gear and travel tables were read by cheap reading agents against one fixed question: what does each promise to be visible, do we hold a piece for it, and can it be rewritten or dropped. 1,037 promised things: 695 held, 261 rewritten to a held piece, 30 dropped, 21 needing something made, 20 that would add to the feel, 9 open. Each candidate was scored for need by your three tests and for cost from its Fal fees, agent days and the number of times you would be asked to look.",
+   "looked": "Top left, needed and cheap: faction emblems on banners we hold, Argonian shop signs, two bells, the Eye of Argonia. Then the whip, the Tailfall carvings, the whole-glaive route for the tribes' weapons, root-overgrown Xanmeer pieces and the Root's chamber. Root-grown houses are your call (the proposal, section 8).",
+   "decision": "Nine steps, about $32 in fees and about 15 looks from you. The full proposal is docs/research/new-art/PROPOSAL.md.",
+   "images": [
+    [
+     "lineup.need-plot.jpg",
+     "Need against cost: every candidate; the dashed line is the recommended order"
+    ]
+   ]
+  },
+  {
+   "id": "held-swaps",
+   "name": "Pieces we already hold for what drafting places most (29 November)",
+   "verdict": "swaps, no art",
+   "did": "Lanterns, bedrolls and baskets are what our places hold most after crates, and the drafted places use Skyrim's iron lantern (405 times), its fur bedroll (27) and its common bed (108). The catalogue holds better fits.",
+   "looked": "Top row: ArgonianLakeHouse's rope-hung cage lanterns (1-4), King of the Murkmire's round woven lantern (5), Baan Malur's paper lantern (6), and Skyrim's iron lantern for comparison (8). Bottom row: the cloth Ashlander sleeping mat (9) and Baan Malur's hay bedroll (10) beside Skyrim's fur bedroll (11); Ashlander, Argonian and native baskets (12-15); and King of the Murkmire's only sign, a copy of Riverwood's (16).",
+   "decision": "Swapped in by the drafting step you already ordered (C9); no new art. Only the shop signs remain a gap.",
+   "images": [
+    [
+     "lineup.held-swaps.jpg",
+     "Held pieces that replace Skyrim's lantern, bedroll and baskets"
+    ]
+   ]
+  },
+  {
    "id": "reference",
    "name": "1. What Skyrim measures as",
    "verdict": "pass",

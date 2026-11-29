@@ -21,4 +21,7 @@ dugout canoe test. Each is one half of a measure-and-look stage; nothing they ma
 | `surface.py` | surface | Makes a swatch into a repeating material; wraps a mesh in it by box projection from the real face normals at constant pixels per metre; carries shading as vertex colour; writes light copies for the page |
 | `asset_explorer.py` + `asset_explorer_page.html` | review | Builds the asset explorer's publishable folder `out/newart/explorer-site/` (in the main tree, canonical paths, real copies, no links) from the asset records and `out/newart/explorer/`, with `PUBLISH.json` listing every served path, its size and what to remove; refuses a version off its brief's size. A lane builds; the lead publishes the folder as `PUBLISH.json` lists it. Url and note contract in `asset_explorer.json` |
 
+| `need_plot.py` | planning | Draws the new-art candidates (`docs/research/new-art/candidates.json`: need, cost, Fal fees, agent days, the owner's looks, the recommended order) as one need-against-cost chart: `docs/research/new-art/need-plot.svg` for the proposal and a picture of it for the explorer's line-up |
+| `pending_fal.json` | generation | Fal requests prepared and waiting (for example on credit): each with its exact input, submission key, where its output is saved and what follows; an entry is deleted once its output is saved |
+
 They run in a scratch environment (`out/newart/.venv`: trimesh, pymeshlab, pygltflib, pillow, rtree, embreex, playwright). pymeshlab needs `libOpenGL.so.0` on the library path.

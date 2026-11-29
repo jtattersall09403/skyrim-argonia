@@ -402,6 +402,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Meshy as well as Tripo. The asset explorer is tidied: less on the page, the missing versions made (the hut with
   its door marked by hand, the glaive with grip, wear and end caps), a Meshy example, the person at true scale.
 
+- **2026-11-29, new art (decided by the lead, for the owner to confirm, #108).** Generated buildings are cut no lower
+  than 30,000 triangles where they are looked at closely (the hut's 14,000 cut flattened its roots), and every
+  generated texture is upscaled four times by Real-ESRGAN as a standard step (about a cent); long weapons are
+  generated whole from one reference laid on the diagonal of a square picture, the hand-made shaft route set aside;
+  the pieces drafting places most (lanterns, bedrolls, beds, baskets) are swapped to held pieces, not made. The
+  programme itself, the Root-Folk houses and the record rewrites wait on his reply
+  ([PROPOSAL](research/new-art/PROPOSAL.md)).
+
 ## Writing
 
 - Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models.

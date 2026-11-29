@@ -36,9 +36,13 @@
    [
     "2 end pieces, Tripo H3.1 detailed texture",
     0.8
+   ],
+   [
+    "2 whole-weapon references and 1 Tripo H3.1 model (29 November)",
+    0.7
    ]
   ],
-  "total": 2.65
+  "total": 3.35
  },
  "stages": [
   {
@@ -216,23 +220,26 @@
   {
    "id": "whole-again",
    "name": "6. The whole glaive, again (your notes of 29 November)",
-   "verdict": "owed",
-   "did": "The route now follows your look: the glaive generated in one piece. The new reference is ready: the head's own reference as the image, and the whole weapon laid on the diagonal of a square frame, blade tip in one corner and butt in the other, which gives the head about 40% more pixels than the first try's tall frame (the reason its blade came out a slab). Two references at 2K, then Tripo H3.1 with detailed texture and a 40,000 triangle limit on the better one, then cut to the polearm range (Animated Armoury's halberds 749 to 2,971 triangles, Black Marsh and Valenwood's staves up to 3,909) and its texture upscaled four times.",
-   "looked": "",
-   "decision": "Not yet run: the Fal account ran out of credit when the reference was sent (29 November). The prompt and settings are kept here; once credit is added, one run of about $1.20 makes it.",
-   "prompt": "Game asset reference photo of the WHOLE weapon: a tribal swamp glaive (polearm) about 2.3 m long, with exactly this head (the leaf-shaped knapped obsidian blade with scalloped edges, the pale flint back hook, the split dark hardwood socket bound with three flat sinew bands). The head sits on a straight round dark hardwood shaft, worn smooth where the hands go, with a plain wound cord grip a third of the way up and a small carved bone cap on the butt. Everything wound flat and tight: no loose ends, no dangling strands, no feathers, no tassels, no metal. The weapon lies exactly on the diagonal of a square frame, blade tip at the top right corner and butt cap at the bottom left corner, the whole object inside the frame with a small margin, seen exactly from the side. Old, used, muted colours, matte. Flat even diffuse lighting, no shadows, no highlights, plain mid-grey seamless background, nothing else in the picture.",
+   "verdict": "pass",
+   "did": "The route now follows your look: the glaive generated in one piece. The first whole try had starved the head because the weapon ran up a tall, thin picture. The new reference lays the whole weapon on the diagonal of a square picture (blade tip in one corner, butt in the other), which gives the head about 40% more pixels, and is made from the head's own reference so the head matches. Two references were made and the first kept (the head larger, the hook clearer); Tripo H3.1 made it whole at 37,570 triangles with a 4,096-pixel texture. It was stood upright, sized to the donor's 2.257 m and cut to 12,000 triangles with its texture layout kept.",
+   "looked": "Reads as one finished, used weapon: the flaking on the blade, the pale flint hook, the socket's bindings, the wound grip and the bone cap. A first cut to 4,400 triangles beaded the shaft into lumps, the same fault as the hut's hard cut, so the cut was eased to 12,000. That is above Skyrim's polearms (Animated Armoury's halberds 749 to 2,971, Black Marsh and Valenwood's staves up to 3,909): for the game a hand-made distant version (LOD) or a re-mesh of the shaft would bring it inside the range. The colours are darker than the hand-finished version and will be graded to the game's measured ranges.",
+   "decision": "Kept as the best version. If you agree, one whole picture on the diagonal is the route for the tribes' other weapons.",
    "requests": {
-    "reference": "fal-ai/nano-banana-pro/edit, image ref1, 2 images at 2K, 1:1 (refused: no credit)",
-    "model": "tripo3d/h3.1/image-to-3d, texture_quality detailed, face_limit 40000"
+    "reference": "fal-ai/nano-banana-pro/edit 01a226e5-a8dc-7d82-ae86-1e9abb9f4d60",
+    "model": "tripo3d/h3.1/image-to-3d 01a226e6-6801-7461-bfc8-81fefcb844a7"
    },
    "images": [
     [
-     "stone-glaive.ref-whole.jpg",
-     "The first try's reference: a tall frame starves the head"
+     "stone-glaive.ref-whole-again.jpg",
+     "The two new references; the first was kept"
+    ],
+    [
+     "stone-glaive.look-whole-again.jpg",
+     "The whole weapon at 12,000 triangles"
     ],
     [
      "stone-glaive.look-whole-h31.jpg",
-     "The first whole try"
+     "The first whole try (tall picture): a slab blade"
     ],
     [
      "stone-glaive.look-finished.jpg",
@@ -240,8 +247,14 @@
     ]
    ],
    "models": [
-    "whole-h31"
-   ]
+    "whole-again",
+    "whole-h31",
+    "finished"
+   ],
+   "measured_models": [
+    "whole-again"
+   ],
+   "prompt": "Game asset reference photo of the WHOLE weapon: a tribal swamp glaive (polearm) about 2.3 m long, with exactly this head (...). The weapon lies exactly on the diagonal of a square frame, blade tip at the top right corner and butt cap at the bottom left corner (...). Flat even diffuse lighting, no shadows, plain mid-grey background."
   },
   {
    "id": "game",
@@ -363,13 +376,31 @@
    ]
   }
  ],
- "best": "whole-h31",
+ "best": "whole-again",
  "size": {
   "rule": "height",
   "head_m": 0.8,
   "weapon_m": 2.257
  },
  "versions": [
+  {
+   "id": "whole-again",
+   "label": "Whole weapon (29 November)",
+   "line": "The whole glaive generated in one piece from a reference laid on the diagonal of a square picture, made from the head's own reference so the head matches; sized to the donor's 2.257 m and cut gently to 12,000 triangles.",
+   "made_by": "Tripo H3.1 on Fal",
+   "price_usd": 0.7,
+   "verdict": "kept",
+   "why": "The flaked obsidian blade, the flint hook, the bound socket, the cord grip and the bone butt cap all read, in one piece with nothing loose. Its texture came at 4,096 pixels, about 5,000 pixels per metre over its small surface, sharper than any vanilla weapon needs.",
+   "group": "making",
+   "endpoint": "tripo3d/h3.1/image-to-3d",
+   "options": {
+    "texture": true,
+    "pbr": true,
+    "texture_quality": "detailed",
+    "face_limit": 40000
+   },
+   "request": "01a226e6-6801-7461-bfc8-81fefcb844a7"
+  },
   {
    "id": "head-h31",
    "label": "Generated head",
