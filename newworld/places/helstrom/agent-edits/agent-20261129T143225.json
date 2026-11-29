@@ -1,0 +1,142 @@
+{
+ "save_id": "agent-20261129T143225",
+ "place_id": "helstrom",
+ "name": "two lone candle lanterns hanging in the air beside great cypresses (2 to 3 m from any limb, measured on the meshes) taken away with their lights (the owner's note n1: check for all things like it)",
+ "at": "2026-11-29T14:32:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "id": "helstrom.CPR8ABBKVJTF6MS8EAEMQ4CWVB",
+   "before": {
+    "id": "helstrom.CPR8ABBKVJTF6MS8EAEMQ4CWVB",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -44655.0,
+     -628457.42,
+     1623.88
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEFD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b17"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T14:32:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.YGKDK7VAR5GD0DJR2Q490GAHFX",
+   "before": {
+    "id": "helstrom.YGKDK7VAR5GD0DJR2Q490GAHFX",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -44620.0,
+     -628446.5,
+     1593.38
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEFA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b17"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T14:32:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.FNGV3RRA575EJMFD7E5C1YZF6W",
+   "before": {
+    "id": "helstrom.FNGV3RRA575EJMFD7E5C1YZF6W",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -68830.43,
+     -604539.0,
+     1111.59
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20026C",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w26"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T14:32:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "id": "helstrom.QADQ3EAJSQQV2T05Q5SDY2M7WH",
+   "before": {
+    "id": "helstrom.QADQ3EAJSQQV2T05Q5SDY2M7WH",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -68829.65,
+     -604545.91,
+     1068.34
+    ],
+    "rot": [
+     3.19999,
+     6.28214,
+     1.58876
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20026A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w26"
+   },
+   "space": "exterior",
+   "call": "fault",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T14:32:25Z"
+  }
+ ]
+}
