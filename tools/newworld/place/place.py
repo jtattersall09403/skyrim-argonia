@@ -100,6 +100,7 @@ MANIFEST = OUT / "plugin/land/manifest.json"
 CATALOGUE = OUT / "research/flora_catalogue.json"
 DATA = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
 MO2 = Path(os.environ.get("ARGONIA_STACK") or Path.home() / ".argonia/stack") / "MO2/mods"
+CATALOGUE_PLUGINS = REPO / "out/places/catalogue/plugins"
 ESM = "ArgoniaNewWorld.esm"
 MASTERS = ("Skyrim.esm", "Update.esm", "Black Marsh.esm")
 SEED = 0x5EA7
@@ -236,7 +237,14 @@ def plugin_path(name: str) -> Path:
         q = d / name
         if q.exists():
             return q
-    raise FileNotFoundError(name)
+    # a newworld row's plugin the catalogue unpacked from its archive, as tools/places/extract.py finds it
+    low = name.lower()
+    for d in sorted(CATALOGUE_PLUGINS.iterdir()) if CATALOGUE_PLUGINS.is_dir() else []:
+        for q in d.iterdir():
+            if q.name.lower() == low:
+                return q
+    raise FileNotFoundError(f"{name}: not in {DATA}, {MO2} or {CATALOGUE_PLUGINS} (a worktree needs the main tree's "
+                            "out/places/catalogue linked into its own out/places/)")
 
 
 def canon(key: str) -> str:
