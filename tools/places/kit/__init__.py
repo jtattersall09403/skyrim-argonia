@@ -318,9 +318,111 @@ def room_tris(place_id: str, space: str) -> np.ndarray:
     return np.concatenate(got) if got else np.zeros((0, 3, 3))
 
 
+def room_rows(place_id: str, space: str) -> list[dict]:
+    """A room's refs as the build meshes them (the draft bundle's composition: kept source refs and ours)."""
+    from tools.places import draft_bundle
+    from tools.places.draft import io
+    pdir = io.PLACES / place_id / "spaces" / space
+    info = json.loads((pdir / "space.json").read_text())
+    rows = io.read_jsonl(pdir / "refs.jsonl")
+    if info.get("copy_of"):
+        place = json.loads((io.PLACES / place_id / "place.json").read_text())
+        rows = draft_bundle.copy_space(info, rows, draft_bundle.copy_src(info, io.BUNDLES / f"src.{place['source_id']}"))
+    return [dict(r, fk=r["id"], rot=r.get("rot") or [0.0, 0.0, 0.0], scale=r.get("scale", 1.0)) for r in rows
+            if not r.get("removed") and r.get("pos") and not r.get("disabled")
+            and r.get("kind") not in ("marker", "light", "door", "actor")]
+
+
+def islands(verts: list, tris: list) -> list[dict]:
+    """A walking mesh's islands (triangles sharing an edge), largest first: {tris, lo, hi}."""
+    groups: dict = {}
+    for i, c in enumerate(_components(tris)):
+        groups.setdefault(c, []).append(i)
+    V = np.asarray(verts, float)
+    out = []
+    for ts in groups.values():
+        P = V[np.asarray([tris[i] for i in ts]).ravel()]
+        out.append({"tris": len(ts), "lo": P.min(0).round(1).tolist(), "hi": P.max(0).round(1).tolist()})
+    return sorted(out, key=lambda g: -g["tris"])
+
+
+def room_walk(place_id: str, space: str, points: list) -> dict:
+    """The room's walking mesh as the build makes it (build.recast_refs over its collision, stairs as ramps), before
+    any build: its islands, and the island under each point (an arrival): one island holding every point is a room
+    walkable end to end."""
+    import tempfile
+    from pathlib import Path
+    from tools.places import build
+    from tools.places.draft import io
+    with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
+        V, T = build.recast_refs(room_rows(place_id, space), Path(work), space, ground=True, ramps=True)
+    isl = islands(V, T)
+    Va = np.asarray(V, float)
+    comp = _components(T)
+    where = []
+    for p in points:     # each point's island: the triangle under it in plan, nearest in height (within 96)
+        best = None
+        for i, t in enumerate(T):
+            a, b, c = Va[t[0]], Va[t[1]], Va[t[2]]
+            d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(d) < 1e-9:
+                continue
+            l1 = ((b[1] - c[1]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[1] - c[1])) / d
+            l2 = ((c[1] - a[1]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[1] - c[1])) / d
+            if min(l1, l2, 1 - l1 - l2) < -0.02:
+                continue
+            z = l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2]
+            if abs(z - p[2]) <= 96 and (best is None or abs(z - p[2]) < best[0]):
+                best = (abs(z - p[2]), comp[i])
+        where.append(None if best is None else best[1])
+    sizes: dict = {}
+    for c in comp:
+        sizes[c] = sizes.get(c, 0) + 1
+    return {"triangles": len(T), "islands": isl, "points": [{"at": list(p), "island_tris": sizes.get(w)} for p, w in
+                                                             zip(points, where)],
+            "one": len(set(where)) == 1 and None not in where}
+
+
+def _components(T: list) -> list:
+    par = list(range(len(T)))
+
+    def root(a):
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+    edge: dict = {}
+    for i, t in enumerate(T):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            k = (min(a, b), max(a, b))
+            if k in edge:
+                par[root(i)] = root(edge[k])
+            else:
+                edge[k] = i
+    return [root(i) for i in range(len(T))]
+
+
 def main(argv: list[str] | None = None) -> int:
     if argv is None:
         argv = sys.argv[1:]
+    if argv[:1] == ["walk"]:
+        ap = argparse.ArgumentParser(prog="tools.places.kit walk")
+        ap.add_argument("_")
+        ap.add_argument("place")
+        ap.add_argument("room")
+        ap.add_argument("points", nargs="*", help="x,y,z: each arrival, and a point in each room of the plan")
+        a = ap.parse_args(argv)
+        got = room_walk(a.place, a.room, [[float(v) for v in p.split(",")] for p in a.points])
+        print(f"{a.room}: {got['triangles']} triangles, {len(got['islands'])} islands: "
+              + ", ".join(f"{g['tris']} ({g['lo'][:2]}..{g['hi'][:2]})" for g in got["islands"][:6]))
+        for p in got["points"]:
+            print(f"  {p['at']}: " + (f"on the island of {p['island_tris']} triangles" if p["island_tris"] else "on no mesh"))
+        print("walkable end to end" if got["one"] else "NOT one island under every point")
+        return 0 if got["one"] else 1
+    return _main(argv)
+
+
+def _main(argv: list[str]) -> int:
     if argv[:1] == ["leaks"]:
         ap = argparse.ArgumentParser(prog="tools.places.kit leaks")
         ap.add_argument("_")

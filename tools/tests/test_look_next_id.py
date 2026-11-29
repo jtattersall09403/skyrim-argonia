@@ -18,3 +18,8 @@ def test_next_n_counts_on_from_the_session():
     sess = {"n": 7}
     assert next_n(sc, sess, "PLACE") == 8
     assert sess["n"] == 8
+
+
+def test_next_n_skips_ids_taken_in_another_space():
+    sc = SimpleNamespace(place_id="p", refs={}, files={"spaces": {"exterior": {"refs": [{"id": "p.LOOK001PLACE"}]}}})
+    assert next_n(sc, {}, "PLACE") == 2      # a room's scene still never reuses the exterior's LOOK001PLACE

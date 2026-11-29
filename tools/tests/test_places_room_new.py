@@ -147,6 +147,39 @@ def test_a_thing_in_a_kit_hall_bleeds_only_into_its_real_walls_and_floor():
     assert [(b["id"], b["into"]) for b in got] == [("jar", "hall")]
 
 
+def test_a_stair_with_risers_over_the_climb_is_walked_as_a_ramp(monkeypatch):
+    """Eight treads of 48 rise each (over the agent's 32 climb) along the piece's +X, turned 90 (so along +Y in the
+    room): one ramp strip from the lowest tread to the highest, facing up; a flat landing gets none."""
+    import numpy as np
+    from tools.places import build
+    from tools.places.draft import io
+    monkeypatch.setattr(io, "catalogue_bases", lambda keys, path=None: {"stair": {"edid": "AYLDIntLrgHallStairs01"},
+                                                                        "flat": {"edid": "AYLDIntLrgHall01"}})
+    treads = []
+    for k in range(8):
+        x0, x1, z = -256 + 64 * k, -192 + 64 * k, 48.0 * k
+        treads += [[(x0, -200, z), (x1, -200, z), (x1, 200, z)], [(x0, -200, z), (x1, 200, z), (x0, 200, z)]]
+    local = np.asarray(treads, float)
+
+    def coll(r):
+        rz = r["rot"][2]
+        c, s = np.cos(-rz), np.sin(-rz)
+        R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+        z = local if r["base"] == "stair" else local * [1, 1, 0]
+        return z @ R.T + np.asarray(r["pos"], float)
+    rows = [{"base": "stair", "kind": "static", "pos": [1000.0, 0.0, 0.0], "rot": [0.0, 0.0, np.pi / 2]},
+            {"base": "flat", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0]}]
+    got = build.stair_ramps(rows, coll)
+    assert len(got) >= 2
+    n = np.cross(got[:, 1] - got[:, 0], got[:, 2] - got[:, 0])
+    assert (n[:, 2] > 0).all()                                     # wound to face up
+    P = got.reshape(-1, 3)
+    assert abs(P[:, 2].min() - 0.0) < 1 and abs(P[:, 2].max() - 336.0) < 1   # tread to tread
+    assert np.ptp(P[:, 1]) > 400 and np.ptp(P[:, 0]) < 400          # runs along +Y in the room
+    steep = np.degrees(np.arctan2(np.ptp(P[:, 2]), np.ptp(P[:, 1])))
+    assert steep < 45
+
+
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
     import numpy as np
     from tools.places.look import capture
