@@ -334,14 +334,15 @@
     "kind": "furniture",
     "space": "SeekhatEldersHut",
     "pos": [
-     8300.0,
-     -3150.0,
+     8270.53,
+     -3130.28,
      6799.0
     ],
-    "rot_z": 0.0,
+    "rot_z": 1.5708,
     "tier": "AGENT_INVENTED",
     "why": "free-bed: the guest mat in the elders' hut (place record: 'a mat in the elders' hut'), unowned",
-    "key": "21"
+    "key": "21",
+    "scale": 1
    },
    {
     "base": "King of the Murkmire.esp:11684E",
@@ -1778,7 +1779,8 @@
   "agent-20261123T005820",
   "agent-20261123T011157",
   "agent-20261123T013558",
-  "agent-20261124T202206"
+  "agent-20261124T202206",
+  "agent-20261129T140503"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -1791,5 +1793,17 @@
   "band_steepest_deg": 35.6,
   "source_water_area_m2": 4975,
   "held_by_water": 0
- }
+ },
+ "agent_answers": [
+  {
+   "save": "agent-20261129T140503",
+   "stroke": 1,
+   "answers": "g3",
+   "note": "Bedroll clipped wall",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017"
+   ]
+  }
+ ]
 }
