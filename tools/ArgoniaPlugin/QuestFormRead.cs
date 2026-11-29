@@ -29,7 +29,9 @@ static class QuestFormRead
         var all = mods.Append(mod).ToList();
         Directory.CreateDirectory(outDir);
         var formed = mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript).ToList();
+        Survey.Lap("load");
         var ctx = new Ctx(mod, all, formed, mods);
+        Survey.Lap("context");
         var bad = 0;
         foreach (var q in formed)
         {
@@ -46,6 +48,7 @@ static class QuestFormRead
         foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId))
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
             { bad++; Console.WriteLine($"FAIL questform-read {q.EditorID}: runs a generic script without being a form-built quest"); }
+        Survey.Lap("read");
         Console.WriteLine($"questform-read: {formed.Count - bad} of {formed.Count} form-built quests read back");
         return bad == 0 ? 0 : 1;
     }
@@ -53,7 +56,7 @@ static class QuestFormRead
     sealed class Ctx
     {
         public readonly ISkyrimModGetter Mod; public readonly List<ISkyrimModGetter> All; public readonly List<IQuestGetter> Formed;
-        public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed;
+        public readonly PlacedTable Placed;
         readonly List<ISkyrimModGetter> loaded;
         /// The load order's winner of a reference without our plugin: the same as Placed's unless we override it, then
         /// looked up in the load order alone (only for the few refs a form uses: a whole second table of a world's
@@ -70,12 +73,12 @@ static class QuestFormRead
         public readonly Dictionary<(FormKey, int, int), FormKey> Grid = [];
         public readonly Dictionary<FormKey, (List<Rw> rows, Dictionary<int, (int from, int to)> stages, string qid)> Rows = [];
         public readonly IQuestGetter? Watch;
-        public readonly Dictionary<FormKey, IMajorRecordGetter> Recs = [];
+        public readonly RecordTable Recs;
         public readonly List<string> Labels = [];   // every form-built quest's labels, in the plugin's order
         public Ctx(ISkyrimModGetter mod, List<ISkyrimModGetter> all, List<IQuestGetter> formed, List<ISkyrimModGetter> loaded)
         {
             Mod = mod; All = all; Formed = formed;
-            Placed = Survey.Winners<IPlacedGetter>(all);
+            Placed = Survey.Placed(all);
             this.loaded = loaded;
             foreach (var m in all)
             {
@@ -92,9 +95,7 @@ static class QuestFormRead
                     foreach (var r in c.Persistent.Concat(c.Temporary)) Where[r.FormKey] = (c.FormKey, FormKey.Null, true);
             }
             Watch = mod.Quests.FirstOrDefault(q => q.EditorID == QuestForm.WatchId);
-            foreach (var m in all)
-                foreach (var r in m.EnumerateMajorRecords().Where(r => r is not IPlacedGetter and not INavigationMeshGetter and not IDialogResponsesGetter))
-                    Recs[r.FormKey] = r;
+            Recs = Survey.Records(all);
             foreach (var q in formed)
             {
                 var s = q.VirtualMachineAdapter!.Scripts.Single(x => x.Name == QuestForm.StagesScript);

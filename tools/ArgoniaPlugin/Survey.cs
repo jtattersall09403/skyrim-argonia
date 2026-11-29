@@ -9,12 +9,31 @@ static class Survey
     public static List<ISkyrimModGetter> Load(IEnumerable<string> paths) =>
         paths.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, NoStrings)).ToList();
 
+    /// With ARGONIA_MEMLOG set, one stderr line per step: seconds since start, the managed heap and the process's peak.
+    static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
+    public static void Lap(string step)
+    {
+        if (Environment.GetEnvironmentVariable("ARGONIA_MEMLOG") == null) return;
+        var p = System.Diagnostics.Process.GetCurrentProcess();
+        Console.Error.WriteLine($"memlog {step}: {Clock.Elapsed.TotalSeconds:F1} s, heap {GC.GetTotalMemory(false) >> 20} MB, peak {p.PeakWorkingSet64 >> 20} MB");
+    }
+
     // Localized masters' strings are never read: no game text reaches our plugin (decision 0003).
     static readonly string Empty = Directory.CreateTempSubdirectory("argonia-nostrings").FullName;
     public static readonly Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters NoStrings = new()
     {
         StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = Empty, BsaFolderOverride = Empty },
     };
+
+    /// The load order's winning placed refs, as Winners<IPlacedGetter> gives them, without holding a record object of
+    /// the world's refs: one pass keeps where each ref's winner stands (its plugin and its cell's place in that plugin's
+    /// groups), and a record is read from its cell only when asked for.
+    public static PlacedTable Placed(List<ISkyrimModGetter> mods) => new(mods);
+
+    /// The load order's winning records of every kind but refs, navmeshes and dialogue responses, by form key, read
+    /// only when asked for: one pass keeps each key's winning plugin and record type; a lookup reads that plugin's
+    /// records of that type once (one table per type asked for, never one of every record).
+    public static RecordTable Records(List<ISkyrimModGetter> mods) => new(mods);
 
     public static Dictionary<FormKey, (T rec, ModKey from)> Winners<T>(List<ISkyrimModGetter> mods) where T : class, IMajorRecordGetter
     {

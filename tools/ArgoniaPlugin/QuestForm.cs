@@ -125,7 +125,7 @@ static class QuestForm
     {
         public readonly SkyrimMod Mod = mod; public readonly List<ISkyrimModGetter> Mods = mods; public readonly FormIds Ids = ids;
         public readonly Dictionary<string, Built> Quests = new(StringComparer.Ordinal);
-        public Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed = [];
+        public PlacedTable Placed = null!;   // the load order's winning refs, read only when a form names one
         public Dictionary<FormKey, (INpcGetter rec, ModKey from)> Npcs = [];
         public Dictionary<FormKey, Where> Wheres = [];
         public Dictionary<(FormKey world, int x, int y), FormKey> Grid = [];
@@ -147,9 +147,11 @@ static class QuestForm
     {
         var c = new Ctx(mod, mods, ids);
         if (forms.Count == 0) return [];
-        c.Placed = Survey.Winners<IPlacedGetter>(mods);
+        c.Placed = Survey.Placed(mods);
+        Survey.Lap("build: placed winners");
         c.Npcs = Survey.Winners<INpcGetter>(mods);
         Index(c);
+        Survey.Lap("build: index");
         foreach (var (path, f) in forms)
         {
             var b = new Built { F = f, Qid = QuestIdOf(f), Edid = S(f.GetProperty("quest"), "editor_id"), Kind = S(f.GetProperty("quest"), "kind") };
@@ -164,7 +166,9 @@ static class QuestForm
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); }
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Triggers(c, b); }
         Watch(c);
+        Survey.Lap("build: quests, lines, triggers, watch");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Places(c, b); }
+        Survey.Lap("build: places");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Finish(c, b); }
         Starts.Clear();
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Starts[b.Edid] = Window(c, b); }
