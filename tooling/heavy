@@ -5,10 +5,10 @@ machine has room for it, waiting until it does. Admission is by measured memory,
   - each command has a need, by what it is: a job that loads the whole world through dotnet (a place build, check
     or draft, the plugin tools) needs about 10 GB and only one of those runs at a time; a gate or a test run about
     3 GB; anything else about 1.5 GB;
-  - a command starts when the memory available now, less what the commands admitted in the last minute have not
-    yet taken, covers its need, and the load is not already far over the cores;
-  - when nothing admitted is running a command goes as soon as it fits, and after a quarter of an hour in any case,
-    so nothing waits for ever.
+  - a lighter command starts when the memory available now, less what the commands admitted in the last minute have
+    not yet taken, covers its need (and leaves room for a whole-world job that is waiting);
+  - whole-world jobs take turns, the longest waiting first: one starts when no other is running and about 5 GB is
+    free, and after ten minutes' wait in any case, so none is starved by a stream of lighter jobs.
 
 HEAVY_NEED_MB overrides the need for one call. The state is ~/.argonia/locks/heavy.* (held locks die with the process).
 The copy that runs is ~/.argonia/bin/heavy (every worktree uses the same one); this file is its source.
@@ -49,17 +49,22 @@ def mem_available_mb() -> int:
     return 0
 
 
-def running() -> list:
-    """The live admissions: one file per admitted command, locked by it for as long as it runs."""
+t0 = time.time()
+BIG_FLOOR = 5000      # a whole-world job starts when it is the only one and this much memory is free: it then takes
+                      # what it needs from the lighter jobs' pages; two together are what the kernel kills
+
+
+def held(prefix: str) -> list:
+    """The live files of one kind (run: admitted commands; wait: whole-world jobs queuing), each locked by its owner."""
     out = []
     for n in os.listdir(D):
-        if not n.startswith("heavy.run."):
+        if not n.startswith(prefix):
             continue
         p = os.path.join(D, n)
         try:
             f = open(p, "r+")
             try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)   # nobody holds it: its command is gone
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)   # nobody holds it: its owner is gone
                 os.unlink(p)
             except OSError:
                 out.append(json.loads(f.read() or "{}"))
@@ -69,23 +74,41 @@ def running() -> list:
     return out
 
 
-t0 = time.time()
 gate = open(os.path.join(D, "heavy.admit"), "w")     # one admission decision at a time
+ticket = None
+if big:                                               # whole-world jobs take turns, the longest waiting first
+    ticket = open(os.path.join(D, f"heavy.wait.{os.getpid()}"), "w+")
+    fcntl.flock(ticket, fcntl.LOCK_EX)
+    ticket.write(json.dumps({"t0": t0, "pid": os.getpid()}))
+    ticket.flush()
 mine = None
 live = []
 while mine is None:
     fcntl.flock(gate, fcntl.LOCK_EX)
-    live = running()
+    live = held("heavy.run.")
+    waiting = held("heavy.wait.")
     reserved = sum(r.get("need", 0) for r in live if time.time() - r.get("at", 0) < SETTLE)
     room = mem_available_mb() - reserved
-    fits = room >= need and os.getloadavg()[0] < 3 * CORES and not (big and any(r.get("big") for r in live))
-    # nothing admitted is running: go if it fits, and in any case after a quarter of an hour (never wait for ever)
-    ok = fits or (not live and (room >= need or time.time() - t0 > 900))
-    if ok:
+    calm = os.getloadavg()[0] < 4 * CORES
+    if big:
+        first = min((w.get("t0", t0) for w in waiting), default=t0) >= t0     # nobody has waited longer than I
+        fits = first and not any(r.get("big") for r in live) and (room >= BIG_FLOOR or time.time() - t0 > 600)
+    else:
+        # a lighter job never takes the memory a waiting whole-world job is about to need
+        keep = BIG_FLOOR if waiting and not any(r.get("big") for r in live) else 0
+        fits = (room - keep >= need and calm) or not live
+    if fits:
         mine = open(os.path.join(D, f"heavy.run.{os.getpid()}"), "w+")
         fcntl.flock(mine, fcntl.LOCK_EX)
         mine.write(json.dumps({"need": need, "big": big, "at": time.time(), "cmd": line[:120]}))
         mine.flush()
+        if ticket is not None:
+            name = ticket.name
+            ticket.close()
+            try:
+                os.unlink(name)
+            except OSError:
+                pass
     fcntl.flock(gate, fcntl.LOCK_UN)
     if mine is None:
         time.sleep(5)
