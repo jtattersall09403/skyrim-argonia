@@ -451,6 +451,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 ## Writing
 
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the old version's quests set in Black Marsh &
+  Valenwood's own world (MQ01, LQ25, LQ30, BC01 to BC03), its people's written lines, its opening on the barge and
+  our records in its world are no longer built into the game; their story records are kept, so the change can be
+  undone. A new game always starts in the new world. Black Marsh & Valenwood stays loaded as a mod our places take
+  pieces from, with its own openings switched off.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the skill talk-write now writes the general
   dialogue of everyone in a drafted place of the new world, and the place skills send a place to it after its
   people and stock. Each person's brief is made from the place's own records (its people, the place record, its
