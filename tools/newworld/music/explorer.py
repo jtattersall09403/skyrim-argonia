@@ -80,6 +80,9 @@ def sound_section(sp, sc, regs) -> tuple[str, list[str]]:
            f'{lv["music_lufs"]} LUFS): {E(lv["bed"])}; {E(lv["one_shot"])}; {E(lv["far"])}; {E(lv["alarm"])}. Layers marked '
            f'<span class="tag">ours</span> are new sounds made for this game and play here; the rest are the sound records of '
            f'Skyrim and the mods we use, heard in the game only.</p>',
+           '<p class="feel">To hear every region layered as it will sound, period by period, with its music under it, open the '
+           '<a href="https://studio.jacktat-play.stream/listen/">Listen page</a> on our studio server. It lives there because those mixes '
+           'contain Skyrim\'s and the mods\' own sounds, which we never put on an outside page.</p>',
            '<h3 style="margin-top:1rem">Alarm calls</h3><p class="feel">When a predator is close and no fight has started, the '
            'animals near it raise the alarm from its side: marsh birds squawk and lift off, jungle birds mob and scold, shore birds '
            'pipe and fly, a goat snorts in the hills, and at night the frogs break off and splash away. Each predator calls it '

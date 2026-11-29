@@ -94,6 +94,25 @@ and habitats only; credited in mods/sourcing-register.json (argonia-soundscape).
 (`soundtrack.py build`: sound/fx/argonia/amb/<id>.wav, mono, 44.1 kHz, at each piece's target loudness).
 `python3 tools/newworld/fal_pending.py` makes any piece still `pending` from its brief (plan, take, pick).
 
+## Listening
+
+`python3 -m tools.newworld.soundscape_mix render` (through `~/.argonia/bin/heavy`) renders a 50-second preview per
+region and period, a rain variant for tulmek-washes, murkwood, nushara-bayou and kotherra-mangroves, and one example
+per alarm voice with the call entering at 25 seconds. It works from the same spec the records are built from:
+- looping descriptors play throughout;
+- one-shots are rolled once a second against their chances, each layer heard at least once;
+- our pieces are set to their target loudness, the load order's sounds to their own level less their static
+  attenuation;
+- the weather is Pleasant, or Rainy for a rain variant.
+
+Each mix is keyed by its entries, their files and our kept takes (`plan` lists the keys), so a changed region alone
+renders again. The load order's files come from the game through `ArgoniaPlugin soundfiles` into
+~/.argonia/cache/listen; the mixes, the Listen page and the music beside them go to ~/.argonia/listen.
+
+Every mix holds Skyrim's or a mod's own sounds (no region is ours alone), so they are served only by the place
+studio at /listen/ (owner-only), never published (decision 0003). The page plays any mix with a piece of the
+region's music under it, at the levels it is built to. The music explorer links to it and carries our own sounds.
+
 ## In game
 
 The rebuild's atmosphere stage writes the layered spec, the world file stage builds the records, `soundtrack.py build`

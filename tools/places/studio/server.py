@@ -26,7 +26,7 @@ from tools.places.studio.saves import AUTOSAVE, PLACE_ID, SAVE_ID, Conflict, Sav
 
 ROOT = Path(__file__).resolve().parents[3]
 WEB = Path(__file__).resolve().parent / "web"
-NO_COMPRESS = {".webp", ".png", ".jpg", ".jpeg", ".gz", ".br", ".zip", ".woff2", ".mp4"}
+NO_COMPRESS = {".webp", ".png", ".jpg", ".jpeg", ".gz", ".br", ".zip", ".woff2", ".mp4", ".mp3"}
 RUN_ID = re.compile(r"^[a-z0-9][a-z0-9._@-]{0,127}$")   # @: a variant draft
 warnings.filterwarnings("ignore", category=web.NotAppKeyWarning)
 NOTE_BYTES = 512 * 1024   # a note: 4,000 characters of words and up to 200 things
@@ -838,6 +838,15 @@ async def atlas_file(req: web.Request) -> web.StreamResponse:
     return await send_file(req, p) if p else web.Response(status=404, text="the Atlas has not been built")
 
 
+async def listen_file(req: web.Request) -> web.StreamResponse:
+    """The soundscape's Listen page and its mixes (`python3 -m tools.newworld.soundscape_mix render`, docs/design/
+    soundscape.md "Listening"), served read-only from the machine's own copy: the mixes hold the game's and the mods'
+    sounds, so they are never published elsewhere; 404 when they have not been rendered."""
+    base = Path(os.environ.get("STUDIO_LISTEN", Path.home() / ".argonia" / "listen"))
+    p = inside(base, req.match_info.get("path") or "index.html")
+    return await send_file(req, p) if p else web.Response(status=404, text="the soundscape mixes have not been rendered")
+
+
 def access(req: web.Request, status: int) -> None:
     """One line per request for the page and its scripts in out/places/studio-access.log (not the bundles, assets
     or heartbeats): which device asked for what and what it got, so a page that will not start on one device can
@@ -938,6 +947,7 @@ def make_app(cfg: Config | None = None) -> web.Application:
     r.add_post("/api/clientlog", client_log)
     r.add_get("/api/status", status)
     r.add_get("/atlas/{path:.*}", atlas_file)
+    r.add_get("/listen/{path:.*}", listen_file)
     r.add_get("/", web_file)
     r.add_get("/{path:(?!api/).+}", web_file)
     walk_api.add_routes(app)
