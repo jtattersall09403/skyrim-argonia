@@ -7,12 +7,13 @@ things: our generic scripts (`papyrus/ARG_QuestStages.psc`, `ARG_Effects.psc`, `
 is counted in Skyrim.esm where [quest-block-precedent](../research/skyrim/quest-block-precedent.md) or
 [quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) gives it (decision 0034).
 
-Because every quest is built from the same blocks by the same builder, a block proven once in game is proven for every
-quest. The block test (`tools/questform/blocktest/`, two forms that use every trigger, condition and result) is built
-by every seed, read back, compared with its forms, and walked once in game by the owner. A quest needing anything
-outside these blocks is rewritten (the dramatic jobs table in
-[principles/general.md](../../.claude/skills/quest-write/principles/general.md)); a new block is a change to the
-form, the builder, the reader, the paper game and the block test together, proven once by an owner check.
+Because every quest is built from the same blocks by the same builder, a block's shape proven in game is proven for
+every quest built in that shape. Each shape is proven at the proving ground ([block-test](block-test.md)): a station
+per shape, or per pair of shapes that meet in real quests, walked by the owner on a new game with a recorder that
+logs each step's state; a passed shape enters the proven set at the hash of the builder and scripts it is built
+from, and a quest is built only from proven shapes. A quest needing anything outside these blocks is rewritten (the
+dramatic jobs table in [principles/general.md](../../.claude/skills/quest-write/principles/general.md)); a new block
+is a change to the form, the builder, the reader and the paper game together, with its station at the proving ground.
 
 ## Triggers: what moves a stage
 
@@ -104,8 +105,8 @@ typed: a person on the winning navmesh (`plugin.sh inspect navnear`), a thing on
 
 The owner approved these six on 2026-11-13 and opened them to any quest on 2026-11-16 (the "Only for" column is
 where each was first asked for). None is in the form yet: each is a change to
-the form, the builder, the reader, the paper game and the block test together, proven once by an owner check before
-a quest uses it.
+the form, the builder, the reader and the paper game together, with its station at the proving ground, which the
+owner walks before a quest uses it.
 
 | Block | Only for | Likely engine shape |
 |---|---|---|

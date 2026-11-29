@@ -1,0 +1,33 @@
+{
+ "records": [
+  {
+   "id": "proving-ground",
+   "name": "Proving Ground",
+   "status": "abandoned",
+   "held_by": "Nobody",
+   "population": 0,
+   "footprint_radius_m": 40.0,
+   "siting": "inland",
+   "danger_band_id": "D1",
+   "importance": 0,
+   "summary": "A clearing with one reed hut on dry ground north of Stormhold, set aside as the quest proving ground: the stations where each building block of our quests is walked and recorded (docs/design/block-test.md).",
+   "lore_page": null,
+   "statement_tier_id": "EXTRAPOLATED",
+   "aliases": [],
+   "notes": [],
+   "terrain_needs": [],
+   "gives": [],
+   "at": {
+    "px": 1690.0,
+    "py": 330.0,
+    "cell_x": 1,
+    "cell_y": -57,
+    "world_x": 10240.0,
+    "world_y": -460800.0,
+    "symbol_id": "icon.landmark",
+    "place_kind_id": "landmark",
+    "why": "ours, not on the map: dry flat ground in game cell (2, -113), about 720 m north of Stormhold and 500 m from any place, measured on the world's heights (the proving ground, docs/design/block-test.md)"
+   }
+  }
+ ]
+}
