@@ -24,7 +24,7 @@ each axis. The owner chooses it.
   new row names. The encoded navmesh is decoded and encoded again: each vertex becomes the float32 nearest the moved
   value. Each stage's digest of its own shards is made again exactly as that stage makes it. At a zero shift the
   remake writes nothing.
-- **The rebuild runs nothing again but the world file.** Regenerating is not a relabel. Floating-point arithmetic on
+- **The rebuild runs nothing again but the navmesh and the world file.** Regenerating is not a relabel. Floating-point arithmetic on
   absolute coordinates is not shift-exact, and on the small world a regeneration after a move scattered about 30% of
   cells differently. So each stage whose outputs the move relabelled is re-recorded as current
   (`rebuild.restamp_moved`), but only on the proof made in the same run. Its outputs must be its old outputs moved by
@@ -33,6 +33,17 @@ each axis. The owner chooses it.
   refuses, names the first cause and re-records nothing. The base's pin is made again the same way
   (`rebuild.py pin-base --moved-by`). The world file, its map data and the read-back are then written from the
   relabelled outputs.
+- **The navmesh is remade, not moved** (decided by the lead, 2026-11-29). A place's build remakes the world's navmesh
+  round the place and joins its own to it edge for edge, and that join needs the world's mesh to be the one the
+  navmesh tool makes at the moved numbers. A relabelled float32 vertex differs from it by one float32 step, and the
+  seams no longer link. So after a move the `navmesh` stage runs again at the new origin. The navmesh tool computes
+  in float32 from the absolute grid corner, so the remade mesh is the old one moved in almost every record but not
+  in all: over the province, 12,328 of 12,375 navmeshes have the same triangles and links with vertices within a
+  float32 step, and 47 differ by a few triangles or links. On the small world all 196 match. The walking mesh is
+  nothing the owner placed or sees, every place's own mesh is rebuilt at the final build anyway, and the place
+  builds and checks after the move prove that people's stops, door arrivals and patrols stand on the remade mesh. A
+  shift-exact navmesh tool (computing in cell-local coordinates) would buy exactness that nobody meets, so it is not
+  made.
 
 ## Every store, and how the move treats it
 
@@ -57,7 +68,7 @@ Project Tamriel's map; index = a sample or row counted from a stored origin.
 | Mist, creatures, critters, harvest, dressing | `plugin/refs/mist/`, `plugin/ecology/{,critters/,harvest/}`, `plugin/dressing/` | cell rows | `x`, `y`, `cell`; renamed; manifests' `shard_sha256` remade |
 | Patched land | `plugin/patch/land/` | cell rows | as the land |
 | Map, markers, teleports | `plugin/map/map.json`, `markers.json`, `teleports.json` | cells, units | boxes of cells; the LOD grid made again by `mapdata.lod_settings` from the moved bounds; `x`, `y`, `cell`, `place_cell` |
-| Navmesh | `plugin/navmesh/build.json`, `check.json`, `in/grid.json`, `navm/cy+NNN.jsonl.gz`, `navi.json` | cells, units, encoded records | box and spots; the grid's corner; each NVNM's cell, vertices and grid bounds (float32 nearest the moved value), each NVMI's location and pathing cell; renamed; `sha256` remade. Its working files (`in/` rasters, `rows/`, `cache/`, `stitch/`) are removed, so a later navmesh run makes them again |
+| Navmesh | `plugin/navmesh/build.json`, `check.json`, `navm/cy+NNN.jsonl.gz`, `navi.json` | cells, units, encoded records | relabelled by the move (box and spots; each NVNM's cell, vertices and grid bounds (float32 nearest the moved value), each NVMI's location and pathing cell; renamed; `sha256` remade. Its working files (`in/` rasters, `rows/`, `cache/`, `stitch/`) are removed), then the `navmesh` stage remakes the whole at the moved origin (below) |
 | Held ground | `newworld/sources/terrain_held.json` | place, cells | `cells`; the npz cache under `out/newworld/terrain_held/` is cut again |
 | Ground patches | `newworld/sources/ground_patches.jsonl` | cell | `cell`; the `verts` are cell-local |
 | Place needs, ways owed | `newworld/sources/needs/*.json`, `newworld/places/ways_owed.jsonl` | place | `near.pos`, `at` |

@@ -1359,3 +1359,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   differently far from zero), and would move plants under the drafted places and your clearances. So the tool
   relabels what the stages wrote and proves every file is the old one moved before it marks a stage current.
 - Saves made before the move cannot be carried over; a new game is needed, as it is after this rebuild anyway.
+- After a move of the origin, the world's walking mesh (navmesh) is made again at the new origin, and everything else
+  is moved exactly and proven. The navmesh tool computes in a precision that depends on how far from the origin it
+  works, so the remade mesh matches the old one moved in 12,328 of 12,375 cells and differs by a few triangles or
+  links in 47. No player meets the difference; the place builds and checks after the move prove that people's stops,
+  door arrivals and patrols stand on it. Making the navmesh tool exact under a move would cost half a day for an
+  exactness nobody meets, so it is not done. (Decided by the lead, 2026-11-29, for the owner to see; #108, W1.)

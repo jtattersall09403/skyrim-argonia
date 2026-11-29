@@ -1171,7 +1171,9 @@ def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -
     if pin:
         print(f"base pinned again: {R.pin_moved(tree, shift.dx, shift.dy)}")
     done = R.restamp_moved(tree, shift.dx, shift.dy, before, proven, names)
-    print(f"re-recorded on the proof: {', '.join(done)}")
+    print(f"moved and proven, re-recorded on the proof: {', '.join(done)}")
+    print("navmesh: remade, not moved: the rebuild runs it at the new origin, then the world file and the read-back; "
+          "then every place's build and checks")
     shutil.rmtree(scratch)
     return 0
 
@@ -1353,8 +1355,10 @@ def _nvnm_moved_ok(p0: bytes, p1: bytes, shift: Shift, tol: float) -> str | None
     if (b.grid_xy[0] - a.grid_xy[0], b.grid_xy[1] - a.grid_xy[1]) != (shift.dx, shift.dy):
         return "its cell"
     for va, vb in ((a.verts, b.verts), (np.asarray(a.bounds).reshape(2, 3), np.asarray(b.bounds).reshape(2, 3))):
+        if va.shape != vb.shape:
+            return f"{len(va)} vertices, then {len(vb)}"
         d = np.asarray(vb, np.float64) - np.asarray(va, np.float64)
-        if va.shape != vb.shape or not (np.abs(d[:, 0] - shift.by("x")) <= tol).all() \
+        if not (np.abs(d[:, 0] - shift.by("x")) <= tol).all() \
                 or not (np.abs(d[:, 1] - shift.by("y")) <= tol).all() or not (np.abs(d[:, 2]) <= tol).all():
             return "a vertex or its grid's bounds moved by other than the offset"
     for f in ("tris", "links", "doors", "cover"):

@@ -186,7 +186,8 @@ scratch copy of the build, the origin moved by (-10, 164) cells; the same steps 
 | `tools.newworld.origin apply` (every store relabelled: 2,371 files, 6.4 million numbers) | 0.12 GB, 4 min 23 s |
 | `tools.newworld.origin compare` of two world files (647,599 records) | 3.5 GB, 60 s |
 | `tools.places extract --ground` of two outposts, their `build` and `check` | 5.9 GB, 6 to 7 min |
-| `rebuild.sh small` after a move (`esm`, `readback` alone) | 4.5 min and 3 min |
+| `tools.navmesh build` over the whole province (remade after a move) | 1.6 GB, 32 min under load (about 17 alone) |
+| `rebuild.sh small` after a move (`navmesh`, `esm`, `readback` alone) | 4 min |
 
 tooling/heavy's needs (MEASURED) are these peaks with headroom; a need of 6 GB or more takes the whole-world turn.
 

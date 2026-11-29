@@ -381,8 +381,10 @@ changes with the origin. The offset is the owner's call.
    stage whose outputs it moved, on that proof, with the offset and the old key in the record. A failed proof stops
    the run before any record is written. The old stores are in `<dir>`, and `apply -DX -DY` moves the world back.
 4. **Commit** by path in one commit: the origin, the moved sources, the places, the database tables and the pin.
-5. **The world file** (section 5): `plan` shows only the world file and the read-back stale (`esm`, `readback`,
-   `upload`). Run them under the job guard.
+5. **The navmesh and the world file** (section 5): `plan` shows only `navmesh`, `esm`, `readback` and `upload`
+   stale. The navmesh is remade at the new origin, never moved: a place's build joins its own mesh to the world's
+   edge for edge, which needs the world's mesh to be the one the navmesh tool makes at those numbers. Run them under
+   the job guard.
 6. **The places, the LOD, the read-back** (section 7, steps 2 to 7). Republish the Atlas. Extract every built
    place's ground bundle again from the moved world file, then build and check the place; its files have already
    moved, so nothing is re-laid. Seed the quests again; their spots come from the moved place files. Make the LOD
@@ -393,6 +395,6 @@ changes with the origin. The offset is the owner's call.
 
 **The rehearsal.** On the small world, build the block, then `python -m tools.newworld.origin move DX DY --small
 --out out/newworld-small --db out/newworld-small/db --repo <a scratch copy of the tree> --scratch <dir>`, then
-`rebuild.sh small run` (only `esm` and `readback` run). Then `python -m tools.newworld.origin compare <the block as
+`rebuild.sh small run` (only `navmesh`, `esm` and `readback` run). Then `python -m tools.newworld.origin compare <the block as
 it was> out/newworld-small DX DY`. Every file and every record of the world file must be the same or differ only by
 the offset.
