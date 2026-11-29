@@ -1,0 +1,650 @@
+{
+ "shapes": {
+  "ending.completed": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "ending.failed": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "gate.alive": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "gate.dead": {
+   "used_by": [
+    "MN12",
+    "MN13",
+    "MN19"
+   ]
+  },
+  "gate.gold": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN10",
+    "MN12",
+    "MN14"
+   ]
+  },
+  "gate.item": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "gate.number": {
+   "used_by": [
+    "MN01",
+    "MN12",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "gate.skill": {
+   "used_by": [
+    "MN06",
+    "MN10",
+    "MN12",
+    "MN14"
+   ]
+  },
+  "gate.stage": {
+   "used_by": [
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16"
+   ]
+  },
+  "must_live.fail": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17"
+   ]
+  },
+  "must_live.until": {
+   "used_by": [
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13"
+   ]
+  },
+  "objective.marker:activator": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "objective.marker:book": {
+   "used_by": [
+    "MN15"
+   ]
+  },
+  "objective.marker:container": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN12",
+    "MN14"
+   ]
+  },
+  "objective.marker:creature": {
+   "used_by": [
+    "MN14",
+    "MN18"
+   ]
+  },
+  "objective.marker:door": {
+   "used_by": [
+    "MN01",
+    "MN04",
+    "MN09",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN16",
+    "MN17",
+    "MN18"
+   ]
+  },
+  "objective.marker:marker": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "objective.marker:person": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN16",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "objective.marker:thing": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN12",
+    "MN15"
+   ]
+  },
+  "owed.ending_scene": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "refused.place_entered": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "result.add_number": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.give_gold": {
+   "used_by": [
+    "MN04",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN12",
+    "MN13"
+   ]
+  },
+  "result.give_item": {
+   "used_by": [
+    "MN01",
+    "MN03",
+    "MN10",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "result.give_ownership:container@inside": {
+   "used_by": [
+    "MN05",
+    "MN14"
+   ]
+  },
+  "result.make_enemy": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.make_peace": {
+   "used_by": [
+    "MN14",
+    "MN19"
+   ]
+  },
+  "result.mark_on_map:marker@outside": {
+   "used_by": [
+    "MN04",
+    "MN11",
+    "MN12",
+    "MN13"
+   ]
+  },
+  "result.owed.choice_box": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.owed.fade_gone": {
+   "used_by": [
+    "MN03"
+   ]
+  },
+  "result.owed.kill_npc:person@inside": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.owed.set_player_name": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.own_room": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.raise_skill": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.refused.door_access": {
+   "used_by": [
+    "MN01",
+    "MN18"
+   ]
+  },
+  "result.set_number": {
+   "used_by": [
+    "MN01",
+    "MN09",
+    "MN10",
+    "MN13",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "result.set_rank": {
+   "used_by": [
+    "MN13",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "result.set_stage": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "result.show_message": {
+   "used_by": [
+    "MN03",
+    "MN18"
+   ]
+  },
+  "result.switch_off:activator@inside": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "result.switch_off:person@outside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
+  "result.switch_on:container@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "result.switch_on:creature@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "result.switch_on:person@inside": {
+   "used_by": [
+    "MN10",
+    "MN18"
+   ]
+  },
+  "result.switch_on:person@outside": {
+   "used_by": [
+    "MN11",
+    "MN17"
+   ]
+  },
+  "result.switch_on:thing@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "result.take_gold": {
+   "used_by": [
+    "MN05",
+    "MN14"
+   ]
+  },
+  "result.take_item": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN05",
+    "MN08",
+    "MN11",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "result.teach_spell:load_order_spell": {
+   "used_by": [
+    "MN19"
+   ]
+  },
+  "start.game": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "start.quest_stage": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN15",
+    "MN16",
+    "MN17",
+    "MN18",
+    "MN19"
+   ]
+  },
+  "trigger.death:creature@inside": {
+   "used_by": [
+    "MN18"
+   ]
+  },
+  "trigger.death:person@outside": {
+   "used_by": [
+    "MN14",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN13",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:creature@inside": {
+   "used_by": [
+    "MN14"
+   ]
+  },
+  "trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN06",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN13",
+    "MN14",
+    "MN17",
+    "MN19"
+   ]
+  },
+  "trigger.take:container@outside": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11"
+   ]
+  },
+  "trigger.take:thing@outside": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN12",
+    "MN16"
+   ]
+  },
+  "trigger.use:door@outside": {
+   "used_by": [
+    "MN12",
+    "MN14",
+    "MN18"
+   ]
+  },
+  "trigger.use:read:book@outside": {
+   "used_by": [
+    "MN06",
+    "MN11"
+   ]
+  }
+ },
+ "adjacencies": {
+  "refused.place_entered > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
+  "result.switch_on:person@outside + trigger.death:person@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "result.switch_on:person@outside + trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "result.switch_on:thing@outside + trigger.use:read:book@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside > trigger.death:person@outside": {
+   "used_by": [
+    "MN17"
+   ]
+  },
+  "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN01",
+    "MN13",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN01"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN01",
+    "MN02",
+    "MN03",
+    "MN04",
+    "MN05",
+    "MN08",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN02",
+    "MN03",
+    "MN04"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:container@outside": {
+   "used_by": [
+    "MN05",
+    "MN08"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:thing@outside": {
+   "used_by": [
+    "MN03"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.death:person@outside": {
+   "used_by": [
+    "MN14",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
+   "used_by": [
+    "MN13",
+    "MN17"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:creature@inside": {
+   "used_by": [
+    "MN14"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN02"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN11",
+    "MN12"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN06",
+    "MN10"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.take:thing@outside": {
+   "used_by": [
+    "MN03"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.use:door@outside": {
+   "used_by": [
+    "MN12"
+   ]
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10"
+   ]
+  },
+  "trigger.take:container@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "trigger.take:container@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN09"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN02"
+   ]
+  },
+  "trigger.take:thing@outside > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN02",
+    "MN03"
+   ]
+  },
+  "trigger.use:read:book@outside > trigger.take:container@outside": {
+   "used_by": [
+    "MN06",
+    "MN11"
+   ]
+  }
+ }
+}
