@@ -2,9 +2,11 @@
 """heavy <command...>: run a heavy command (a gate, pytest, a place build, a studio or browser capture run) when the
 machine has room for it, waiting until it does. Admission is by measured memory, not a fixed number of slots:
 
-  - each command has a need, by what it is: a job that loads the whole world through dotnet (a place build, check
-    or draft, the plugin tools) needs about 10 GB and only one of those runs at a time; a gate or a test run about
-    3 GB; anything else about 1.5 GB;
+  - each command has a need, by what it is: the world-reading commands measured since the plugin tools read only
+    what they need (MEASURED below: a place check 3 GB, the stations' read-back 4 GB, questcheck 5 GB, pg-test
+    8 GB; measured peaks on the 15.7 GB build machine, 2026-11-29, docs/machine-moves.md "What the heavy tools
+    need"); any other job that loads the whole world through dotnet about 10 GB; a job of 6 GB or more is a
+    whole-world job and only one of those runs at a time; a gate or a test run about 3 GB; anything else 1.5 GB;
   - a lighter command starts when the memory available now, less what the commands admitted in the last minute have
     not yet taken, covers its need (and leaves room for a whole-world job that is waiting);
   - whole-world jobs take turns, the longest waiting first: one starts when no other is running and about 5 GB is
@@ -35,6 +37,16 @@ COMPILE = any(k in line for k in ("dotnet build", "dotnet restore", "dotnet test
 LIGHT = any(k in line for k in ("atmos sample", "auditstudy", "ownfurn", "soundscape_readback"))
 big = any(k in line for k in BIG) and not COMPILE and not LIGHT
 need = 10000 if big else 3000 if (COMPILE or LIGHT or any(k in line for k in GATE)) else 1500
+# measured needs of the world-reading commands since the plugin tools read only what they need (row M1 of
+# docs/phases/owner-108.md; the table in docs/machine-moves.md, "What the heavy tools need"): peak memory with
+# headroom; only what still peaks above about 6 GB takes the whole-world turn
+MEASURED = (("tools.places check", 3000), ("draft_check", 3000), ("tools.places draft check", 3000),
+            ("questform-read", 4000), ("questcheck", 5000), ("pg-test", 8000))
+if not COMPILE and not LIGHT:
+    for k, mb in MEASURED:
+        if k in line:
+            need, big = mb, mb >= 6000
+            break
 if os.environ.get("HEAVY_NEED_MB"):       # the caller knows better: its number decides, and whether it is a big job
     need = int(os.environ["HEAVY_NEED_MB"])
     big = need >= 6000
