@@ -1,0 +1,129 @@
+{
+ "save_id": "agent-20261129T181704",
+ "place_id": "helstrom",
+ "name": "owner #108: the Market Cave Square's stalls turned to face its middle; a palm taken out of the square's mouth",
+ "at": "2026-11-29T18:17:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.P6K5JJWBRCM5H4A1J0SA99194V",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.P6K5JJWBRCM5H4A1J0SA99194V",
+    "base": "Black Marsh.esm:089DB2",
+    "kind": "tree",
+    "pos": [
+     -49409.64,
+     -608357.58,
+     162.16
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9B9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:17:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK072PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -48950.0,
+     -608650.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -48950.0,
+     -608650.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:17:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK073PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -49650.0,
+     -609100.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -49650.0,
+     -609100.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T18:17:04Z"
+  }
+ ]
+}
