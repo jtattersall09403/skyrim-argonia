@@ -9,6 +9,44 @@
     "name": "Proving Hall",
     "why": "the one room of the proving ground, where the hall stations (posts 11 to 13 and the hall keepers) stand; the stations call it the hall"
    }
+  },
+  "plan": {
+   "source": "King of the Murkmire's Keeba Hollow, Teiba's Hut alone (draft wholesale --take 700 round the hut): one plain domed mud hut with its awning, steps, baskets and its one room, turned to face south onto our path north of post 5; the rest of Keeba Hollow (five more huts, the roots cave, its walls, mine and trees) is not laid. The room is the stations' hall: one way in, an open ground floor for the keepers. Chosen over a bare clearing of added pieces because the hall must be a real carried room with a door pair, and this is the smallest held Argonian hut whose one room fits the hall stations.",
+   "look": [
+    {
+     "line": "a clearing with one hut on dry ground north of Stormhold",
+     "by": "Teiba's Hut (b02, MudHut02ExtMoss over MudHut06ExtMoss) north of the path at post 5 on the Valley of Storms' dry flat; nothing else stands but the posts and the young Hist"
+    },
+    {
+     "line": "the stations where each building block of our quests is walked",
+     "by": "a dirt walk from the arrival west of post 1 east past posts 1 to 10, each post a wooden pole with a banner of its own (ArgoniaPackBannerIncaendoBanner01 to 10), keepers on its south edge, each station's things on its north edge; the hall's spur at post 5; station 6's way north round the hall"
+    },
+    {
+     "line": "a young Hist at post 9 that station 12 kills",
+     "by": "King of the Murkmire's young Hist (HistTree04) and its dead twin in one pose on one enable parent (ref:hist-parent), states hist-living and hist-dead"
+    }
+   ],
+   "gives": [],
+   "structures": [
+    {
+     "structure": "b02",
+     "what": "Teiba's Hut, a domed mud hut with awning and steps, and its room",
+     "verdict": "kept",
+     "why": "relabelled: its room is the Proving Hall where the hall stations stand"
+    },
+    {
+     "structure": "mine",
+     "what": "the source's mine pieces",
+     "verdict": "dropped",
+     "why": "not in the part taken; the record has no use for a mine"
+    },
+    {
+     "structure": "walls",
+     "what": "the source's walls",
+     "verdict": "kept",
+     "why": "only two of its pieces are in the part taken: the hanging feather charms (ALPAWallBasketHangingFeathers03) under the hut's awning, which the judge counts with the walls; they stay on the awning. Keeba Hollow's walls themselves are not in the part taken"
+    }
+   ]
   }
  },
  "fit": {
@@ -86,5 +124,22 @@
   "bundle": "ground.proving-ground",
   "sha": "995d97dfa66e2c14a065403fbafb49372af6fec23c63dcc77e045add9040d0fe",
   "stamp": "e1d8400703f963eb"
+ },
+ "sap": {
+  "added": [
+   {
+    "id": "proving-ground.sap.LOOK011PLACE",
+    "on": "LOOK011PLACE"
+   }
+  ]
+ },
+ "hang": {
+  "added": [
+   {
+    "id": "proving-ground.hang.LOOK011PLACE.0",
+    "base": "King of the Murkmire.esp:2F01D6",
+    "on": "proving-ground.LOOK011PLACE"
+   }
+  ]
  }
 }

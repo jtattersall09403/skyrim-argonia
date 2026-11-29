@@ -469,7 +469,7 @@
 {"src":"King of the Murkmire.esp:1C1C68","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:1D1313","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:1D1314","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
-{"src":"King of the Murkmire.esp:720C68","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
+{"src":"King of the Murkmire.esp:720C68","space":"exterior","status":"dropped","why":"a trigger (defaultSetStageTRIGPlayerOnly, script defaultsetStageTrigSCRIPT) whose activation reaches nothing the place keeps (no ref follows it, it links to none): the source's quest or scene, not ours"}
 {"src":"King of the Murkmire.esp:720C69","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:74479C","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:74479D","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
