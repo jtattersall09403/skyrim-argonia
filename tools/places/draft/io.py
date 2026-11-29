@@ -163,11 +163,22 @@ def is_nordic(key: str, base: dict, review: dict[str, dict]) -> bool:
 def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]:
     """Base rows of the asset catalogue (every source we hold) for keys a bundle lacks (replacements, additions)."""
     path = path or CATALOGUE
-    if not keys or not path.exists():
+    if not keys:
         return {}
-    ix = _catalogue_index(path)
-    got = sorted((ix[k][0], k) for k in keys if k in ix)   # in the file's order, as a read of the whole file meets them
-    return {k: json.loads(ix[k][1]) for _, k in got}
+    out: dict[str, dict] = {}
+    if path.exists():
+        ix = _catalogue_index(path)
+        got = sorted((ix[k][0], k) for k in keys if k in ix)   # in the file's order, as a read of the whole file meets them
+        out = {k: json.loads(ix[k][1]) for _, k in got}
+    missing = set(keys) - set(out)
+    if missing:   # our own bases as the code has them now (a bed added since the catalogue was built), as the bundle knows them
+        from tools.places.assets.catalogue import descriptor, kind
+        from tools.places.own_bases import own_rows
+        for b in own_rows():
+            if b["key"] in missing:
+                out[b["key"]] = dict(b, nordic=False, kind=kind(b), source="argonia", has_model=True,
+                                     text=descriptor(b, "Argonia"))
+    return out
 
 
 _CAT: dict = {}

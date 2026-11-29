@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261129T194643",
+ "place_id": "helstrom",
+ "name": "owner #108: house 16's red lantern back on its porch after the move, house 51's lantern lights back by their lantern after the turns",
+ "at": "2026-11-29T19:46:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G2WFHRD8CBWXYDFA85M9G5CXB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44145.51,
+     -621368.4,
+     487.6
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44351.51,
+     -621687.4,
+     487.6
+    ],
+    "rot": [
+     0,
+     0,
+     8.03599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:46:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AMECAP18GSZJ872JC2YGEPGPCM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -38113.056,
+     -612895.675,
+     326.24
+    ],
+    "rot": [
+     3.21276,
+     6.16067,
+     2.61362
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38137.056,
+     -612878.675,
+     326.24
+    ],
+    "rot": [
+     3.21276,
+     6.16067,
+     2.61362
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T19:46:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Q23J4KPGQ3Q1A96VST36EZ8QTW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -38142.846,
+     -612891.465,
+     384.53
+    ],
+    "rot": [
+     3.0857,
+     6.26625,
+     4.41846
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38140.846,
+     -612909.465,
+     384.53
+    ],
+    "rot": [
+     3.0857,
+     6.26625,
+     4.41846
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T19:46:43Z"
+  }
+ ]
+}

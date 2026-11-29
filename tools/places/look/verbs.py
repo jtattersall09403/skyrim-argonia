@@ -1372,7 +1372,8 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
     for r in rows:
         n = next_n(sc, sess, "SWAP")
         nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
-        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"],
+                  swapped_src=r.get("swapped_src") or r.get("src") or r["id"])
         dz, fp = hands.reseat_dz(sc, r, nr)
         nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
         if (nr.get("seat") or {}).get("mode", "free") != "free":

@@ -2384,7 +2384,7 @@
 {"src":"Black Marsh.esm:1DEE11","space":"exterior","status":"placed","as":"helstrom.QGBNDC7PGKSC0BHBZBPGBHY3RY","rise":-834.99}
 {"src":"Black Marsh.esm:1DEE12","space":"exterior","status":"placed","as":"helstrom.Z59HEZ65Z918A0WZ74EWT8KKQZ","rise":-806.85}
 {"src":"Black Marsh.esm:1DEE1A","space":"exterior","status":"placed","as":"helstrom.4RP7ZEE1075CSBDVMQ39HQ0T4Y","rise":-1229.7}
-{"src":"Black Marsh.esm:1DEE1B","space":"exterior","status":"placed","as":"helstrom.Q14A5KW53T9FP05R3Z4VPVQK6A","rise":-1229.7}
+{"src":"Black Marsh.esm:1DEE1B","space":"exterior","status":"dropped","rise":-1229.7,"why":"its fixture Black Marsh.esm:1DEE1A is left out; a light goes with its fixture"}
 {"src":"Black Marsh.esm:1DEE1C","space":"exterior","status":"placed","as":"helstrom.G81WK3B2PWW5WRB29VCR4Z38FX","rise":-1229.7}
 {"src":"Black Marsh.esm:1DEE1D","space":"exterior","status":"placed","as":"helstrom.ERHTHFZ0JTVXYW01SN2FKG5469","rise":126.3}
 {"src":"Black Marsh.esm:1DEE1E","space":"exterior","status":"placed","as":"helstrom.4TJ0TJDW6HPTVNX3BG4DN7WYYF","rise":126.3}
@@ -2629,7 +2629,7 @@
 {"src":"Black Marsh.esm:1E4202","space":"exterior","status":"placed","as":"helstrom.8ZJ0Z5WBP7R5CZDJRFTBF3T8QV","rise":-681.6}
 {"src":"Black Marsh.esm:1E4203","space":"exterior","status":"placed","as":"helstrom.2JFGJBEFWVG8P2NKS6WSN5Q2ET","rise":-1077.93}
 {"src":"Black Marsh.esm:1E4204","space":"exterior","status":"placed","as":"helstrom.Q23J4KPGQ3Q1A96VST36EZ8QTW","rise":-1229.7}
-{"src":"Black Marsh.esm:1E4205","space":"exterior","status":"placed","as":"helstrom.QNQ3YVBMTW753MDFPC64ARJ8VG","rise":-1229.7}
+{"src":"Black Marsh.esm:1E4205","space":"exterior","status":"dropped","rise":-1229.7,"why":"its fixture Black Marsh.esm:1DEE1A is left out; a light goes with its fixture"}
 {"src":"Black Marsh.esm:1E4206","space":"exterior","status":"placed","as":"helstrom.CN100P8W6QPDP63H7JXAS0SP0T","rise":-1080.2}
 {"src":"Black Marsh.esm:1E4207","space":"exterior","status":"placed","as":"helstrom.6FCNG8A3WSR1YD4MTAZA70XHDD","rise":192.0}
 {"src":"Black Marsh.esm:1E4208","space":"exterior","status":"placed","as":"helstrom.X6B29GF97FCBA1RV1DWMBBBMPY","rise":-1335.0}

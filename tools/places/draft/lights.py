@@ -51,9 +51,18 @@ def fixtures(refs: list[dict], bases: dict) -> dict[str, str]:
     return out
 
 
+def fixtures_of(rows: list[dict]) -> dict[str, dict]:
+    """Our rows by the source piece they stand for: a carried piece by its `src`, and a piece swapped in for one
+    (`look swap`: a torchbug lantern for a candle lantern) by the source piece it replaced (`swapped_src`), so the
+    fixture's light stays bound to its replacement."""
+    out = {r["swapped_src"]: r for r in rows if r.get("swapped_src") and not r.get("removed")}
+    out.update({r["src"]: r for r in rows if r.get("src") and not r.get("removed")})
+    return out
+
+
 def orphans(rows: list[dict], bound: dict[str, str]) -> list[dict]:
     """Our exterior light rows whose source fixture has no row of ours: the light goes with its fixture."""
-    have = {r["src"] for r in rows if r.get("src")}
+    have = set(fixtures_of(rows))
     return [r for r in rows if r.get("src") in bound and bound[r["src"]] not in have]
 
 
@@ -88,7 +97,7 @@ def plan_shift(row: dict) -> tuple[float, float]:
 def follow(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str], turn_of) -> int:
     """Put every bound light of ours at its source offset from its fixture as the fixture now stands. `rows` are our
     exterior rows; `turn_of(cluster id)` is that cluster's turn. Returns the lights moved."""
-    ours = {r["src"]: r for r in rows if r.get("src")}
+    ours = fixtures_of(rows)
     n = 0
     for lid, fid in sorted(bound.items()):
         row, f = ours.get(lid), ours.get(fid)
@@ -105,7 +114,7 @@ def follow(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str], tur
 
 def off_fixture(rows: list[dict], by_src: dict[str, dict], bound: dict[str, str], turn_of) -> list[str]:
     """The check: every bound light of ours stands within OFFSET_TOL of its source offset from its fixture."""
-    ours = {r["src"]: r for r in rows if r.get("src")}
+    ours = fixtures_of(rows)
     bad = []
     for lid, fid in sorted(bound.items()):
         row, f = ours.get(lid), ours.get(fid)
