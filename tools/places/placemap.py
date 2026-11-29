@@ -30,7 +30,10 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # the Atlas's check reads only the keys (tools/newworld/atlas_state.py, system python)
+    np = None
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "placemap v1"
@@ -593,6 +596,16 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
                          "designed": True, "street": None, "space": s.get("space"), "door": s.get("door")})
 
     xs = [v for r, g, a in posed for v in (g.box[0], g.box[2])] or [centre[0]]
+    # what a reader with no studio needs (the Atlas): the structures' poses, the streets and the ground under them
+    keep = {n["ref"] for n in notable}
+    refs = [{"id": r["id"], "kind": r["kind"], "base": r["base"], "pos": [r1(r["pos"][0]), r1(r["pos"][1])],
+             "rot": [0, 0, round(float((r.get("rot") or [0, 0, 0])[2]), 4)], "scale": r.get("scale") or 1} for r, _, _ in posed]
+    have = {x["id"] for x in refs}
+    refs += [{"id": r["id"], "kind": r["kind"], "base": r.get("base"), "pos": [r1(r["pos"][0]), r1(r["pos"][1])], "rot": [0, 0, 0],
+              "scale": r.get("scale") or 1} for r in ext if r["id"] not in have and (r.get("kind") in ("door", "tree") or r["id"] in keep)]
+    model_of = {r["base"]: (bases.get(r["base"]) or {}).get("model", "").lower() for r, _, _ in posed}
+    paths = [{"id": q["id"], "kind": q.get("kind"), "width": q.get("width") or 160,
+              "points": [[r1(v[0]), r1(v[1])] for v in q.get("points") or []]} for q in streets]
     ys = [v for r, g, a in posed for v in (g.box[1], g.box[3])] or [centre[1]]
     return {"key": k, "version": VERSION, "place_id": pid, "title": rec.get("name") or pid,
             "kind": rec.get("place_kind_id"), "centre": [r1(centre[0]), r1(centre[1])], "extent": r1(extent),
@@ -600,7 +613,36 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
             "anchor": meta.get("anchor"), "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "models": models, "structures": st, "doors": doors, "rooms": {s: {"name": room_names[s], "doors": c} for s, c in chain.items()},
             "people": pout, "services": services, "notable": notable, "quests": quests,
-            "roads": roads, "ways_in": ways}
+            "roads": roads, "ways_in": ways, "refs": refs, "base_models": model_of, "paths": paths,
+            "ground": ground_grid(gdir, centre, extent)}
+
+
+def ground_grid(gdir: Path, centre, extent, n: int = 128) -> dict | None:
+    """The ground round the place as a small grid for a reader with no terrain of its own (the Atlas): heights and
+    water levels in game units, int16 little-endian, base64, rows from the south. The place's own land patches are
+    not in it."""
+    import base64
+    try:
+        from tools.places.bundle import Bundle
+        t = Bundle(gdir).space("exterior").terrain
+    except Exception:  # noqa: BLE001 - no ground bundle: the reader draws plain land
+        return None
+    half = 2 * extent + 4000.0
+    x0, y0, step = centre[0] - half, centre[1] - half, 2 * half / n
+    H = np.zeros((n, n), np.int16)
+    W = np.full((n, n), -32768, np.int16)
+    for j in range(n):
+        for i in range(n):
+            x, y = x0 + (i + 0.5) * step, y0 + (j + 0.5) * step
+            h = t.height_at(x, y)
+            H[j, i] = int(max(-32000, min(32000, h))) if h is not None else -32000
+            w = t.water_at(x, y)
+            if w and w.get("height") is not None and abs(w["height"]) < 3e7:
+                W[j, i] = int(max(-32000, min(32000, w["height"])))
+
+    def enc(a):
+        return base64.b64encode(a.astype("<i2").tobytes()).decode()
+    return {"x0": r1(x0), "y0": r1(y0), "step": r1(step), "n": n, "h": enc(H), "w": enc(W)}
 
 
 def unit(v):

@@ -19,6 +19,18 @@
   --bg: #111715; --panel: #172019; --ink: #e2e8e1; --muted: #98a59d; --line: #2d3a33; --chip: #212b25;
   --accent: #e0a24f; --link: #74b9b0; --hilite: rgba(224, 162, 79, .16); color-scheme: dark }
 html, body { height: 100%; }
+/* the place map overlay (js/placemap.js draws inside it; its own tokens fall back to the Atlas's) */
+#pm-overlay { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column;
+  --panel-2: var(--chip); --accent-ink: var(--panel); --shadow: 0 6px 24px rgba(0, 0, 0, .25); --r: 12px; --touch: 44px; --warn: var(--d3); }
+#pm-overlay[hidden] { display: none; }
+#pm-overlay .pm-bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+#pm-overlay .pm-bar span { color: var(--muted); font-size: .88rem; flex: 1; min-width: 200px; }
+#pm-overlay .pm-close { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; }
+#pm-overlay .pm-host { position: relative; flex: 1; min-height: 0; }
+#pm-overlay .pm-wait { padding: 24px; color: var(--muted); }
+.pm-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pm-line span, .pm-none { color: var(--muted); font-size: .86rem; }
+.pm-open { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--accent); color: var(--panel); font: inherit; font-weight: 600; cursor: pointer; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); overflow: hidden; }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100%; }
 .mapwrap { position: relative; min-width: 0; min-height: 0; background: #33463f; touch-action: none; overflow: hidden; }
@@ -470,6 +482,7 @@ function wire() {
   body.querySelectorAll("[data-region]").forEach(b => b.onclick = () => showRegion(b.dataset.region));
   body.querySelectorAll("[data-culture]").forEach(b => b.onclick = () => showCulture(b.dataset.culture));
   body.querySelectorAll("[data-home]").forEach(b => b.onclick = home);
+  body.querySelectorAll("[data-placemap]").forEach(b => b.onclick = () => openPlaceMap(b.dataset.placemap));
   body.querySelectorAll("[data-key]").forEach(b => b.onclick = showKey);
   wireWater();
 }
@@ -494,6 +507,30 @@ function home() {
   <h3>Regions</h3><div class="list">${D.regions.map(r => `<button data-region="${r.id}">${esc(r.n)}</button>`).join("")}</div>${legend}
   <p class="sub" style="margin-top:16px;color:var(--muted);font-size:.86rem">Terrain layer: ${D.terrainKind === "terrain" ? "shaded from the generated heightmap" : "land and water from the map (the heightmap is not built yet)"}.${D.relief ? ` Relief: terrain build ${esc(D.relief.id)}, made ${esc(D.relief.date)} (heightmap ${esc(D.relief.sha)}); the bar at the foot gives the height under the pointer.` : ""}</p>`, "home");
 }
+// A drafted place's own map: the studio's map file and drawing code, copied in when this page was built
+// (tools/places/placemap.py writes the file; web/js/placemap.js draws it in the studio and here)
+function placeMapHtml(id) {
+  const m = (D.placeMaps || {})[id];
+  if (!m) return `<p class="pm-none">No place map yet: this place has not been drafted.</p>`;
+  return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.</span></p>`;
+}
+function openPlaceMap(id) {
+  const m = (D.placeMaps || {})[id]; if (!m) return;
+  let o = document.getElementById("pm-overlay");
+  if (!o) {
+    o = document.createElement("div"); o.id = "pm-overlay"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = `<div class="pm-bar"><b></b><span></span><button class="pm-close" aria-label="Close the place map">Close</button></div><div class="pm-host"></div>`;
+    document.body.append(o);
+    o.querySelector(".pm-close").onclick = () => { o.hidden = true; o.querySelector(".pm-host").innerHTML = ""; };
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !o.hidden) o.querySelector(".pm-close").click(); });
+  }
+  o.hidden = false; o.querySelector(".pm-bar b").textContent = placeById[id] ? placeById[id].n : id;
+  o.querySelector(".pm-bar span").textContent = `Place map, drawn ${m.built} from the place as committed then. The Studio button on any row opens the place in the studio as it stands now.`;
+  const host = o.querySelector(".pm-host"); host.innerHTML = '<p class="pm-wait">Loading the map</p>';
+  Promise.all([fetch(m.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), import("./js/placemap.js")])
+    .then(([data, mod]) => { host.innerHTML = ""; mod.reader(host, data); })
+    .catch(e => { host.innerHTML = `<p class="pm-wait">The map could not be loaded (${esc(String(e.message || e))}).</p>`; });
+}
 function showKey() {
   setBody(`<button class="back" data-home>← Overview</button><h2>The map key</h2><p>What each symbol on Project Tamriel's Black Marsh map means in our world, and why.</p>${D.symbols.map(s => `<div class="note"><h3>${esc(s.label)}</h3><p><i>${esc(s.glyph)}</i>${s.pt ? ` · Project Tamriel's key: ${esc(s.pt)}` : " · not in Project Tamriel's key"}</p><p>${esc(s.meaning)}</p><p style="color:var(--muted)">${esc(s.why)}</p><div class="meta">${tierTag(s.tier)} · ${D.places.filter(p => p.symid === s.id).length} on the map</div></div>`).join("")}`, "key");
 }
@@ -516,6 +553,7 @@ function showPlace(id) {
   <h2>${esc(p.n)}</h2>
   <div class="chips"><span class="chip">${esc(p.kind)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
   ${p.sum ? `<p class="lead">${esc(p.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
+  ${placeMapHtml(p.id)}
   <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${typeof v === "number" ? v : (String(v).startsWith("<") ? v : esc(v))}</dd>`).join("")}</dl>
   <h3>Danger</h3>${p.danger.map(([k, v, id, why]) => `<p><b>${k}</b> ${id ? bandChip(id, v) : esc(v)} <span style="color:var(--muted)">${esc(why)}</span></p>`).join("")}
   ${p.enc && p.enc.length ? `<h3>Encounters near it</h3>${p.enc.map(e => `<p><b>${esc(e.k)}</b>: ${esc(e.d)}, at ${esc(e.spot)} <span class="mono">(${esc(e.at)})</span><br>${bandChip(e.s, e.sl)} <span style="color:var(--muted)">${esc(e.sw)}</span><br>Reward ${bandChip(e.r, e.rl)} <span style="color:var(--muted)">${esc(e.rw)}</span></p>`).join("")}` : ""}

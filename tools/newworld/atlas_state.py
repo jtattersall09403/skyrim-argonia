@@ -24,14 +24,25 @@ TABLES = (
 TEMPLATE = Path("tools/newworld/map_page.html")
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
+MAP_CODE = (Path("tools/places/studio/web/js/placemap.js"), Path("tools/places/studio/web/css/placemap.css"))  # the place maps it draws
 
 
 def sources_hash(root: Path = ROOT) -> str:
     h = hashlib.sha256()
-    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK]:
+    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, *MAP_CODE]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
+    for pid, k in place_map_keys():   # the drafted places' maps the page carries (tools/places/placemap.py)
+        h.update(f"map:{pid}:{k}\0".encode())
     return h.hexdigest()[:16]
+
+
+def place_map_keys() -> list[tuple[str, str]]:
+    """Each drafted place's map key as its map file has it: a place change that redraws a map makes the Atlas
+    behind, so its republish carries the new map."""
+    from tools.places import placemap
+    d = placemap.MAPS
+    return sorted((p.stem, placemap.current_key(p.stem, d) or "-") for p in d.glob("*.json") if "@" not in p.stem) if d.is_dir() else []
 
 
 def record(path: Path = RECORD) -> dict:

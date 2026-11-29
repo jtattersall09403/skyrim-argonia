@@ -172,7 +172,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   closes the map. The minimap sits at the lower right of Our place, can be switched off under the map's Layers tab,
   and a tap on it moves the camera. A road's way in counts as designed when one of the place's own streets or walks
   ends within about ten metres of where the road arrives; otherwise the Ways in list says plainly that no street
-  meets the road there.
+  meets the road there. On the Atlas, a drafted place's panel has an Open the place map button showing the same map,
+  drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
+  reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
+  at that spot.
 
 ## The game
 

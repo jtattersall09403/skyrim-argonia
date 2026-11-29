@@ -22,14 +22,19 @@
   --map-cam: #ff6b5a; --map-sel: #5fe0d2;
 }
 
-/* the Map sheet over the views */
+/* the map's own controls look the same in any page that hosts it (the studio, the Atlas) */
+.pmap button, .minimap button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: 10px; }
+.pmap svg, .minimap svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pmap { font-family: "HarmonyOS Sans", "Segoe UI", Roboto, system-ui, sans-serif; font-size: 16px; color: var(--ink); }
+/* the Map sheet over the views (and filling a reader's own element: the Atlas) */
 .pmap { position: absolute; inset: 8px 8px 8px 84px; z-index: 7; display: grid; grid-template-columns: 1fr clamp(280px, 30vw, 360px);
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
 .pmap[hidden] { display: none; }
+.pmap.pmap-reader { inset: 0; border-radius: 0; border: 0; box-shadow: none; }
 .pmap-main { position: relative; min-width: 0; min-height: 0; background: var(--map-water); }
 .pmap-main canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .pmap-main canvas.dragging { cursor: grabbing; }
-.pmap-title { position: absolute; left: 14px; top: 12px; z-index: 1; pointer-events: none; color: var(--map-label);
+.pmap-title { position: absolute; left: 10px; top: 10px; z-index: 1; pointer-events: none; color: var(--map-label); padding: 6px 12px 8px; border-radius: 12px; background: color-mix(in srgb, var(--map-halo) 85%, transparent); max-width: calc(100% - 90px);
   text-shadow: 0 0 6px var(--map-halo), 0 0 2px var(--map-halo); }
 .pmap-title strong { display: block; font-size: 24px; letter-spacing: .02em; }
 .pmap-title span { font-size: 13px; opacity: .8; }

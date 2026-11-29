@@ -6,7 +6,14 @@
 //
 // Installed over the studio by install(studio): it wraps openPlace, afterEdit, cameraMoved and showSpace, and adds
 // two rail buttons. Nothing it does is an edit, and nothing it does is saved.
-import { getJSON } from './api.js';
+// The studio's API, or nothing in a reader with no studio (the Atlas): there the map comes whole with the page.
+const API = (globalThis.STUDIO_API || '') + '/api';
+async function getJSON(path) {
+  const r = await fetch(API + path, { credentials: 'same-origin' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`GET ${path}: ${r.status}`);
+  return r.json();
+}
 
 const $ = (s, el = document) => el.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
@@ -69,11 +76,11 @@ class Painter {
     const first = this.w <= 1;
     this.w = r.width; this.h = r.height; this.canvas.width = Math.round(r.width * d); this.canvas.height = Math.round(r.height * d);
     this.ctx.setTransform(d, 0, 0, d, 0, 0);
-    if (first && this.want) this.fit(...this.want);
+    if ((first || !this.moved) && this.want) this.fit(...this.want);   // until the reader moves it, the map fits its frame
     this.pm.redraw();
   }
   fit(b, pad = 1.12) {
-    this.want = [b, pad];
+    this.want = [b, pad]; this.moved = false;
     this.c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
     this.s = Math.min(this.w / Math.max(400, (b[2] - b[0]) * pad), this.h / Math.max(400, (b[3] - b[1]) * pad));
   }
@@ -106,18 +113,20 @@ class Painter {
 
 // ---------- the module ---------------------------------------------------------------------------------------------
 export class PlaceMap {
-  constructor(app) {
+  constructor(app, { host = null } = {}) {
+    this.host = host;   // a reader's own element (the Atlas): no studio round it
     this.app = app; this.data = null; this.fp = new Map(); this.asked = new Set(); this.cols = {}; this.p2d = {};
     this.layers = { ...Object.fromEntries(LAYERS.map(([k]) => [k, LAYER_ON[k] ?? true])), ...(JSON.parse(store.get('studio.map.layers.v1') || '{}')) };
     this.sel = null; this.hover = null; this.flash = null; this.tab = 'here';
     if (!document.querySelector('link[href$="placemap.css"]')) {
       const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/placemap.css', import.meta.url).href; document.head.append(l);
     }
-    this.buildSheet(); this.buildMini(); this.addRail();
+    this.buildSheet();
+    if (!host) { this.buildMini(); this.addRail(); }
     const recolour = () => { this.cols = {}; this.groundImg = null; this.redraw(); };
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', recolour);
     new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
-    addEventListener('focus', () => this.refetch());
+    if (!host) addEventListener('focus', () => this.refetch());
   }
   col(name) {
     if (!(name in this.cols)) this.cols[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
@@ -130,7 +139,7 @@ export class PlaceMap {
     const id = this.app.place?.place_id; this.data = null; this.groundImg = null; this.sel = null; this.redraw();
     if (!id) return;
     try {
-      const d = await getJSON(`/place/${encodeURIComponent(id)}/map`, { optional: true });
+      const d = await getJSON(`/place/${encodeURIComponent(id)}/map`);
       if (this.app.place?.place_id !== id) return;
       this.data = d; this.byId = new Map((d?.people || []).map((p) => [p.id, p]));
       for (const [m, f] of Object.entries(d?.models || {})) this.fp.set(m, f);
@@ -146,6 +155,7 @@ export class PlaceMap {
     const f = this.fp.get(m);
     if (f === undefined && !this.asked.has(m) && ['building', 'static'].includes(r.kind)) {
       this.asked.add(m);
+      if (this.host) return null;
       getJSON(`/footprint?model=${encodeURIComponent(m)}`).then((x) => { this.fp.set(m, x?.rings ? x : null); this.redraw(); }).catch(() => {});
     }
     return f || null;
@@ -176,7 +186,7 @@ export class PlaceMap {
     for (const w of this.data?.ways_in || []) { b[0] = Math.min(b[0], w.at[0]); b[1] = Math.min(b[1], w.at[1]); b[2] = Math.max(b[2], w.at[0]); b[3] = Math.max(b[3], w.at[1]); }
     return b;
   }
-  fitAll() { const b = this.bounds(); this.big.fit(b, 1.3); this.mini.fit(b, 1.04); this.groundImg = null; }
+  fitAll() { const b = this.bounds(); this.big.fit(b, 1.3); this.mini?.fit(b, 1.04); this.groundImg = null; }
   edited() { this.version = (this.version || 0) + 1; this.groundImg = this._groundEdit ? null : this.groundImg; this.redraw(); }
 
   // ---------- the ground, drawn once per place (and after a change of the land) ----------
@@ -218,12 +228,12 @@ export class PlaceMap {
   // ---------- drawing a view of the map ----------
   redraw() {
     if (this._raf) return;
-    this._raf = requestAnimationFrame(() => { this._raf = 0; if (!this.sheet.hidden) this.draw(this.big); if (!this.mm.hidden) this.drawMini(); });
+    this._raf = requestAnimationFrame(() => { this._raf = 0; if (!this.sheet.hidden) this.draw(this.big); if (this.mm && !this.mm.hidden) this.drawMini(); });
   }
   draw(P, mini = false) {
     const g = P.ctx, L = mini ? { ground: true, roads: true, streets: true, structures: true, ways: true, notable: true } : this.layers;
     g.clearRect(0, 0, P.w, P.h);
-    g.fillStyle = this.col('--map-water'); g.fillRect(0, 0, P.w, P.h);
+    g.fillStyle = this.col(this.app.reader ? '--map-land-low' : '--map-water'); g.fillRect(0, 0, P.w, P.h);   // a reader knows the ground only near the place
     if (!this.app.model) return;
     const gi = L.ground ? this.ground() : null;
     if (gi) { g.imageSmoothingEnabled = true; g.drawImage(gi.cv, P.sx(gi.b[0]), P.sy(gi.b[3]), (gi.b[2] - gi.b[0]) * P.s, (gi.b[3] - gi.b[1]) * P.s); }
@@ -302,14 +312,14 @@ export class PlaceMap {
     }
     if (L.ways) for (const [i, w] of (this.data?.ways_in || []).entries()) marks.push({ type: 'way', id: i, x: P.sx(w.at[0]), y: P.sy(w.at[1]), way: w, r: mini ? 6 : 11 });
     // labels: the bigger buildings first, never over one another
-    const taken = [];
+    const taken = [], late = [];
     const free = (x0, y0, x1, y1) => { for (const t of taken) if (x0 < t[2] && x1 > t[0] && y0 < t[3] && y1 > t[1]) return false; taken.push([x0, y0, x1, y1]); return true; };
     for (const m of marks) taken.push([m.x - m.r, m.y - m.r, m.x + m.r, m.y + m.r]);
     if (L.ways && !mini && L.labels) for (const m of marks) if (m.type === 'way') {
       const w = m.way, t = w.kind === 'road' ? (w.from?.[0] ? `Road from ${w.from[0]}` : 'Road') : w.kind === 'water' ? 'Boat landing' : 'Rootworm';
       g.font = '600 12px system-ui'; const tw = g.measureText(t).width;
       const ox = -w.look[0] * (tw / 2 + m.r + 8), oy = w.look[1] * (m.r + 12);
-      taken.push([m.x + ox - tw / 2, m.y + oy - 8, m.x + ox + tw / 2, m.y + oy + 8]); P.text(t, m.x + ox, m.y + oy, { size: 12, colour: this.col('--map-way') });
+      taken.push([m.x + ox - tw / 2, m.y + oy - 8, m.x + ox + tw / 2, m.y + oy + 8]); late.push([t, m.x + ox, m.y + oy]);
     }
     if (L.labels && !mini) {
       for (const s of shapes) {
@@ -336,6 +346,7 @@ export class PlaceMap {
         g.strokeStyle = this.col('--map-sel'); g.lineWidth = 3; g.beginPath(); g.arc(m.x, m.y, m.r + 4, 0, 7); g.stroke();
       }
     }
+    for (const [t, x, y] of late) P.text(t, x, y, { size: 12, colour: this.col('--map-way') });   // over the icons
     if (this.flash && performance.now() < this.flash.until) {
       const f = this.flash, k = (f.until - performance.now()) / 1600, x = P.sx(f.pos[0]), y = P.sy(f.pos[1]);
       g.strokeStyle = this.col('--map-sel'); g.lineWidth = 3; g.globalAlpha = Math.min(1, k * 2);
@@ -438,7 +449,8 @@ export class PlaceMap {
       <div class="pmap-tip" hidden></div></div>
       <aside class="pmap-side"><div class="pmap-head"><div class="pmap-tabs" role="tablist"></div>
       <button class="icon-btn small pmap-close" aria-label="Close the map"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pmap-body"></div></aside>`;
-    $('#stage').append(el); this.sheet = el;
+    (this.host || $('#stage')).append(el); this.sheet = el;
+    if (this.host) { el.classList.add('pmap-reader'); $('.pmap-close', el).hidden = true; }
     this.big = new Painter(this, $('canvas', el));
     $('.pmap-close', el).onclick = () => this.close();
     el.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.close(); });
@@ -447,7 +459,7 @@ export class PlaceMap {
   }
   zoom(k, px, py) {
     const P = this.big, [wx, wy] = P.world(px, py);
-    P.s = Math.max(0.004, Math.min(1.2, P.s * k)); const [ax, ay] = P.world(px, py); P.c = [P.c[0] + wx - ax, P.c[1] + wy - ay];
+    P.moved = true; P.s = Math.max(0.004, Math.min(1.2, P.s * k)); const [ax, ay] = P.world(px, py); P.c = [P.c[0] + wx - ax, P.c[1] + wy - ay];
   }
   wireCanvas(cv) {
     const pts = new Map(); let drag = null, moved = false, pinch = null;
@@ -461,7 +473,7 @@ export class PlaceMap {
       pts.set(e.pointerId, [e.offsetX, e.offsetY]);
       if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); this.zoom((pinch.s * d) / pinch.d / this.big.s, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved = true; this.redraw(); return; }
       if (drag && (moved || Math.hypot(e.offsetX - drag.x, e.offsetY - drag.y) > 5)) {
-        moved = true; cv.classList.add('dragging');
+        moved = true; this.big.moved = true; cv.classList.add('dragging');
         this.big.c = [drag.c[0] - (e.offsetX - drag.x) / this.big.s, drag.c[1] + (e.offsetY - drag.y) / this.big.s]; this.redraw();
       }
     });
@@ -523,7 +535,7 @@ export class PlaceMap {
     this.renderSide(); this.redraw(); $('canvas', this.sheet).focus?.();
     this.app.tools?.markRail?.('map');
   }
-  close() { this.sheet.hidden = true; this.hover = null; this.app.tools?.markRail?.(this.app.tools.current); }
+  close() { if (this.host) return; this.sheet.hidden = true; this.hover = null; this.app.tools?.markRail?.(this.app.tools.current); }
 
   // ---------- the sheet's side: what is chosen, Services, Ways in, Layers ----------
   renderSide() {
@@ -557,7 +569,7 @@ export class PlaceMap {
   }
   row(icon, colour, title, sub, go, more = '') {
     const li = document.createElement('li'); li.className = 'map-row'; li.tabIndex = 0;
-    li.innerHTML = `<span class="ic" style="background:${colour}">${svg(icon)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${go ? '<button class="go">Go</button>' : '<span></span>'}${more ? `<span class="more">${more}</span>` : ''}`;
+    li.innerHTML = `<span class="ic" style="background:${colour}">${svg(icon)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${go ? `<button class="go" title="${this.host ? 'Open the studio here' : 'Take the 3D view there'}">${this.host ? 'Studio' : 'Go'}</button>` : '<span></span>'}${more ? `<span class="more">${more}</span>` : ''}`;
     if (go) { $('.go', li).onclick = (e) => { e.stopPropagation(); go(); }; }
     return li;
   }
@@ -739,6 +751,8 @@ export class PlaceMap {
     if (h.type === 'person') { const p = this.byId.get(h.id); return this.goSpot({ space: p.work_space, pos: p.work }, p); }
   }
 
+  // ---------- a reader with no studio (the Atlas): Go opens the studio at the spot ----------
+  readerGo(url) { if (url) window.open(url, '_blank', 'noopener'); }
   // ---------- the rail ----------
   addRail() {
     const rail = $('#rail'); if (!rail) return;
@@ -766,10 +780,64 @@ export function install(app) {
   if (app.placeMap) return app.placeMap;
   const pm = new PlaceMap(app); app.placeMap = pm;
   const wrap = (name, after) => { const f = app[name].bind(app); app[name] = function (...args) { const r = f(...args); try { after(r, ...args); } catch (e) { console.warn('place map', e); } return r; }; };
-  wrap('openPlace', (r) => Promise.resolve(r).then(() => { pm.mmFit = false; pm._fitted = false; pm.version = 0; pm.fp.clear(); pm.asked.clear(); return pm.load(); }).then(() => pm.showMini()).catch(() => {}));
+  // a place is ready when its loading screen goes: the map of that place is read then (once per place opened)
+  const q = new URLSearchParams(location.search), at = q.get('at'), room = q.get('room'), way = q.get('way');
+  let asked = !!(at || room || way != null);
+  const ready = () => {
+    if (!app.ready || !app.place || pm.loadedFor === app.place) return;
+    pm.loadedFor = app.place; pm.mmFit = false; pm._fitted = false; pm.version = 0; pm.fp.clear(); pm.asked.clear();
+    pm.load().then(() => {
+      pm.showMini();
+      if (!asked || !pm.data || app.place.place_id !== q.get('place')) return;
+      asked = false;   // the spot the Atlas asked for, once
+      if (room) pm.goRoom(room); else if (way != null && pm.data.ways_in[+way]) pm.goWay(pm.data.ways_in[+way]);
+      else if (at) { const [x, y] = at.split(',').map(Number); if (isFinite(x) && isFinite(y)) pm.goTo([x, y], { dist: 1600, keepYaw: true }); }
+    }).catch(() => {});
+  };
+  wrap('loading', (r, text) => { if (text === false) setTimeout(ready, 0); });
   wrap('afterEdit', (r, kind, ops) => { const land = (ops || []).some((o) => String(o.op || '').startsWith('land')); if (land) pm.groundImg = null; pm.edited(); if (!pm.sheet.hidden) pm.renderSide(); });
   wrap('cameraMoved', (r, view) => { if (view === app.ours.view && !pm.mm.hidden) pm.redraw(); });
   wrap('showSpace', () => pm.redraw());
-  if (app.ready) pm.load().then(() => pm.showMini());
+  ready();
+  return pm;
+}
+
+// ---------- a reader with no studio: the Atlas ----------
+// The same map, drawn by the same code, from the map file alone: the structures' poses, the streets and a small grid
+// of the ground come in the file (tools/places/placemap.py). Go opens the place in the studio at that spot.
+function gridTerrain(g) {
+  if (!g) return null;
+  const dec = (b) => { const s = atob(b), a = new Int16Array(s.length / 2); for (let i = 0; i < a.length; i++) a[i] = (s.charCodeAt(2 * i) | (s.charCodeAt(2 * i + 1) << 8)) << 16 >> 16; return a; };
+  const H = dec(g.h), W = dec(g.w), n = g.n;
+  const at = (A, x, y) => {
+    const fx = (x - g.x0) / g.step - 0.5, fy = (y - g.y0) / g.step - 0.5;
+    const i = Math.max(0, Math.min(n - 2, Math.floor(fx))), j = Math.max(0, Math.min(n - 2, Math.floor(fy))), u = Math.min(1, Math.max(0, fx - i)), v = Math.min(1, Math.max(0, fy - j));
+    const a = A[j * n + i], b = A[j * n + i + 1], c = A[(j + 1) * n + i], d = A[(j + 1) * n + i + 1];
+    return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
+  };
+  return { heightAt: (x, y) => at(H, x, y), waterAt: (x, y) => { const w = W[Math.max(0, Math.min(n - 1, Math.floor((y - g.y0) / g.step))) * n + Math.max(0, Math.min(n - 1, Math.floor((x - g.x0) / g.step)))]; return w === -32768 ? null : w; } };
+}
+export function reader(host, data, { studio = 'https://studio.jacktat-play.stream' } = {}) {
+  const refs = new Map((data.refs || []).map((r) => [r.id, r]));
+  const app = {
+    reader: true, place: { place_id: data.place_id, title: data.title },
+    model: { spaces: { exterior: { refs } }, paths: new Map((data.paths || []).map((q) => [q.id, q])), quests: null },
+    bases: new Map(Object.entries(data.base_models || {}).map(([k, m]) => [k, { model: m }])), srcBases: null,
+    terrain: gridTerrain(data.ground), ground: { meta: { anchor: data.centre } }, toast() {}, nameOf: () => null, tools: null,
+  };
+  const pm = new PlaceMap(app, { host });
+  pm.data = data; pm.byId = new Map((data.people || []).map((p) => [p.id, p]));
+  for (const [m, f] of Object.entries(data.models || {})) pm.fp.set(m, f);
+  const url = (q) => `${studio}/?place=${encodeURIComponent(data.place_id)}&${q}`;
+  pm.goTo = (pos) => pm.readerGo(url(`at=${Math.round(pos[0])},${Math.round(pos[1])}`));
+  pm.goRef = (id) => { const r = refs.get(id); if (r) pm.goTo(r.pos); };
+  pm.goRoom = (space) => pm.readerGo(url(`room=${encodeURIComponent(space)}`));
+  pm.goWay = (w) => pm.readerGo(url(`way=${data.ways_in.indexOf(w)}`));
+  pm.goSpot = (q) => (q.space && q.space !== 'exterior' ? pm.goRoom(q.space) : pm.goTo(q.pos));
+  pm.goService = (sv) => (sv.space && sv.space !== 'exterior' ? pm.goRoom(sv.space) : pm.servicePos(sv) && pm.goTo(pm.servicePos(sv)));
+  pm.sheet.hidden = false; pm.big.resize(); pm.big.fit(pm.bounds(), 1.3); pm._fitted = true;
+  $('.pmap-title strong', pm.sheet).textContent = data.title;
+  $('.pmap-title span', pm.sheet).textContent = summary(data);
+  pm.renderSide(); pm.redraw();
   return pm;
 }

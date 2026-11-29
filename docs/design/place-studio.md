@@ -1431,6 +1431,14 @@ the room, its people with their work spots drawn), a double tap or Go takes the 
 them by kind in the panel with Services and Ways in tabs; a row shows the thing on the minimap and Go takes the
 camera to it (a way in stands the camera on the road, low, looking in). The minimap in Our place draws the camera and
 the way it looks, follows it, and a tap there moves the camera. Colours are the `--map-*` tokens, light and dark.
+The Atlas (tools/newworld/map_page.py) carries the same maps: at each build it brings every drafted place's map
+level and copies the map files and `web/js/placemap.js` and `web/css/placemap.css` beside the page (places/<id>.json,
+js/, css/); a place's panel offers Open the place map, loaded only when opened and drawn by the same module's
+`reader()` from the file alone (the file carries the structures' poses, the streets and a small grid of the ground
+for this), with the date it was drawn; each row's Open in the studio opens the studio at that spot (`?place=<id>`
+with `&at=x,y`, `&room=<space>` or `&way=<n>`). The Atlas is behind (`tools/newworld/atlas_state.py`) when a map's key
+or that code changes, so `make check` asks for the republish. A published Artifact cannot read the studio's
+signed-in server, so the maps travel with the page.
 Tests: `tools/tests/test_places_placemap.py`.
 
 ## Quest states in the studio
