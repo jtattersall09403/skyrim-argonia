@@ -10,10 +10,11 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 - Lane worktree: `.claude/worktrees/agent-a3c81f0cdc9cbc63c`, branch `worktree-agent-a3c81f0cdc9cbc63c`.
 - Machine: heavy steps only through `~/.argonia/bin/heavy`; look calls batched by
   `~/.argonia/scratch/c18/batch.sh <name> <calls file>` (one slot per batch, the daemon stopped at its end).
-- Every C18 item is actioned and committed. Running: the six touched places' builds and checks
-  (`~/.argonia/scratch/c18/checks.sh`, jobs c18-checks1 and c18-checks2); scoped gate green (c18-gate2).
-- Next: read the check verdicts, mend any red, tick C18; then the swap pass (below) when the lead says its tools
-  are on main.
+- Every C18 item is actioned and committed; row C18 ticked. Builds and checks: Reed-Sill Weir, Teel-Fen Weir,
+  Ashgate Landing, Jal-Veesa, Karsh-Naal Camp and Helstrom each 17/17 (two reds mended on the way: Reed-Sill's
+  fence seats and moss promise, Karsh-Naal's corner column); scoped gate green.
+- Next: the swap pass (below), on a main that has its tools, when the lead continues this lane; Helstrom is not part
+  of it.
 
 ## Where things were looked for
 
