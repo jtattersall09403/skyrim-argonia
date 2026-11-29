@@ -125,14 +125,13 @@ static class QuestForm
     {
         public readonly SkyrimMod Mod = mod; public readonly List<ISkyrimModGetter> Mods = mods; public readonly FormIds Ids = ids;
         public readonly Dictionary<string, Built> Quests = new(StringComparer.Ordinal);
-        public Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed = [];
+        public PlacedTable Placed = null!;   // the load order's winning refs, read only when a form names one
         public Dictionary<FormKey, (INpcGetter rec, ModKey from)> Npcs = [];
         public Dictionary<FormKey, Where> Wheres = [];
         public Dictionary<(FormKey world, int x, int y), FormKey> Grid = [];
         public Dictionary<FormKey, FormKey> CellWorld = [];
         public Dictionary<FormKey, P3Float> Arrivals = [];
         public Dictionary<FormKey, INavigationMeshGetter> NavWin = [];
-        public Dictionary<FormKey, (ICellGetter rec, ModKey from)>? CellWin;
         public Dictionary<FormKey, (string Quest, string Name)> CellNames = [];   // an interior's name, by the first form to name it
         public List<P3Float> Stood = [];   // where the people placed on navmesh stand, so no two share a spot
         public Dictionary<string, (string Quest, string Same, FormKey Placed, FormKey Base, bool Npc, bool Created)> Shared = [];   // a load door: where the player comes out of it
@@ -147,9 +146,11 @@ static class QuestForm
     {
         var c = new Ctx(mod, mods, ids);
         if (forms.Count == 0) return [];
-        c.Placed = Survey.Winners<IPlacedGetter>(mods);
+        c.Placed = Survey.Placed(mods);
+        Survey.Lap("build: placed winners");
         c.Npcs = Survey.Winners<INpcGetter>(mods);
         Index(c);
+        Survey.Lap("build: index");
         foreach (var (path, f) in forms)
         {
             var b = new Built { F = f, Qid = QuestIdOf(f), Edid = S(f.GetProperty("quest"), "editor_id"), Kind = S(f.GetProperty("quest"), "kind") };
@@ -160,11 +161,16 @@ static class QuestForm
             mod.Quests.Add(b.Q);
             c.Quests[b.Qid] = b;
         }
-        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); }
+        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); Survey.Lap("build: quest " + b.Qid); }
+        Survey.Lap("build: quests");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); }
+        Survey.Lap("build: lines");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Triggers(c, b); }
+        Survey.Lap("build: triggers");
         Watch(c);
+        Survey.Lap("build: quests, lines, triggers, watch");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Places(c, b); }
+        Survey.Lap("build: places");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Finish(c, b); }
         Starts.Clear();
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Starts[b.Edid] = Window(c, b); }
@@ -951,12 +957,9 @@ static class QuestForm
     /// The winning navmesh of those cells with the triangle centre nearest the spot (in x and y), or null.
     public static FormKey? NearestMesh(List<ISkyrimModGetter> mods, List<FormKey> cells, P3Float p)
     {
-        var want = cells.ToHashSet();
-        var meshes = mods.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => want.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
-        var win = new Dictionary<FormKey, INavigationMeshGetter>();
-        foreach (var m in mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (meshes.Contains(n.FormKey)) win[n.FormKey] = n;
+        var meshes = Survey.Placed(mods).Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         FormKey? best = null; var bd = float.MaxValue;
-        foreach (var (k, n) in win)
+        foreach (var (k, n) in Survey.Navs(mods).Winners(meshes))
         {
             if (n.Data is not { } d) continue;
             foreach (var t in d.Triangles)
@@ -974,8 +977,7 @@ static class QuestForm
     /// navmesh, the point and its distance; null when none.
     static (FormKey mesh, P3Float at, float dist)? NearestOn(Ctx c, List<FormKey> cells, P3Float p, float dz, bool take = true)
     {
-        var want = cells.ToHashSet();
-        var meshes = c.Mods.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => want.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
+        var meshes = c.Placed.Copies(cells).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
         var navs = Navs(c);
         (FormKey, P3Float, float)? best = null;
         foreach (var k in meshes)
@@ -1028,7 +1030,7 @@ static class QuestForm
     }
     static Dictionary<FormKey, INavigationMeshGetter> Navs(Ctx c)
     {
-        if (c.NavWin.Count == 0) foreach (var m in c.Mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (n.Data != null) c.NavWin[n.FormKey] = n;
+        if (c.NavWin.Count == 0) { Survey.Lap("navs: before"); foreach (var m in c.Mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (n.Data != null) c.NavWin[n.FormKey] = n; Survey.Lap("navs: after"); }
         return c.NavWin;
     }
     /// Whether a walk over the winning navmeshes joins two spots: from the triangle nearest one to the triangle nearest the
@@ -1497,8 +1499,7 @@ static class QuestForm
             if (c.CellNames.TryGetValue(key, out var had) && had.Name != name)
                 throw c.No("place", $"cell {pl.Name} is \"{name}\" here and \"{had.Name}\" in {had.Quest}: give both records one name for it");
             c.CellNames.TryAdd(key, (c.Q, name));
-            c.CellWin ??= Survey.Winners<ICellGetter>(c.Mods);
-            var win = c.CellWin.TryGetValue(key, out var w) ? w.rec : throw c.No("place", $"{pl.Name} is no cell of the load order");
+            var win = c.Placed.TryGetCell(key, out var w) ? w.rec : throw c.No("place", $"{pl.Name} is no cell of the load order");
             var mine = c.Mod.Cells.Records.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells).FirstOrDefault(x => x.FormKey == key);
             var now = mine?.Name?.String ?? win.Name?.String;
             // the census's own name with its settlement after it ("House, Lilmoth") is how the paper game tells places

@@ -221,6 +221,78 @@ static class PlaceCheck
         Console.WriteLine($"placecheck settle: {moves.Count} actors moved off a navmesh with no floor ({string.Join(", ", moves.Keys.Select(k => k.IDString()))})");
     }
 
+    /// The winning refs of every world and interior cell as Check reads them (a deleted copy takes the ref out), each
+    /// kept as plain values (its base, position, flags, its plugin and cell) and its record read from its cell on demand.
+    sealed class LeanRefs
+    {
+        public sealed record Lean(FormKey Key, FormKey Base, float X, float Y, float Z, bool Obj, bool Placed, int Flags, int Cell);
+        public readonly Dictionary<FormKey, Dictionary<FormKey, Lean>> In = [];
+        public readonly Dictionary<FormKey, (FormKey space, string where)> Mine = [];
+        readonly List<ISkyrimModGetter> all;
+        readonly List<(int mod, int world, int block, int sub, int cell)> cells = [];
+        readonly Dictionary<int, Dictionary<FormKey, IPlacedGetter>> read = [];
+        readonly Dictionary<(int, int, int), object> groups = [];
+        readonly Dictionary<FormKey, int> cellWin = [];                  // every cell -> its winner (Winners<ICellGetter>)
+        readonly Dictionary<(FormKey, P2Int), int> gridWin = [];         // a world's grid -> the last exterior cell at it
+        readonly Dictionary<int, ICellGetter> cellRead = [];
+        ICellGetter CellAt(int i) { if (!cellRead.TryGetValue(i, out var c)) { var (mi, wi, bi, si, ci) = cells[i]; cellRead[i] = c = Groups.Cell(all, mi, wi, bi, si, ci, groups); } return c; }
+        public ICellGetter? CellWinner(FormKey k) => cellWin.TryGetValue(k, out var i) ? CellAt(i) : null;
+        public ICellGetter? Exterior(FormKey world, P2Int g) => gridWin.TryGetValue((world, g), out var i) ? CellAt(i) : null;
+        public LeanRefs(List<ISkyrimModGetter> all, ModKey ours)
+        {
+            this.all = all;
+            for (var mi = 0; mi < all.Count; mi++)
+            {
+                var m = all[mi];
+                void Add(FormKey space, string where, ICellGetter c, (int, int, int, int, int) at)
+                {
+                    if (!In.TryGetValue(space, out var d)) In[space] = d = [];
+                    var ci = cells.Count; cells.Add(at);
+                    cellWin[c.FormKey] = ci;
+                    if (at.Item3 >= 0 && at.Item2 >= 0 && c.Grid != null) gridWin[(space, c.Grid.Point)] = ci;
+                    foreach (var r in c.Persistent.Concat(c.Temporary))
+                    {
+                        if ((r.MajorRecordFlagsRaw & 0x20) != 0) { d.Remove(r.FormKey); continue; } // deleted
+                        var (b, pl) = r switch { IPlacedObjectGetter o => (o.Base.FormKey, o.Placement), IPlacedNpcGetter n => (n.Base.FormKey, n.Placement), _ => (FormKey.Null, null) };
+                        var pos = pl?.Position ?? new P3Float();
+                        d[r.FormKey] = new Lean(r.FormKey, b, pos.X, pos.Y, pos.Z, r is IPlacedObjectGetter, pl != null, r.MajorRecordFlagsRaw, ci);
+                        if (m.ModKey == ours && r.FormKey.ModKey == ours) Mine[r.FormKey] = (space, where);
+                    }
+                }
+                var wi = 0;
+                foreach (var w in m.Worldspaces)
+                {
+                    if (w.TopCell != null) Add(w.FormKey, w.EditorID ?? "", w.TopCell, (mi, wi, -1, 0, 0));
+                    var bi = 0;
+                    foreach (var bl in w.SubCells)
+                    {
+                        var si = 0;
+                        foreach (var s in bl.Items) { var ci = 0; foreach (var c in s.Items) Add(w.FormKey, w.EditorID ?? "", c, (mi, wi, bi, si, ci++)); si++; }
+                        bi++;
+                    }
+                    wi++;
+                }
+                var ib = 0;
+                foreach (var bl in m.Cells.Records)
+                {
+                    var si = 0;
+                    foreach (var s in bl.SubBlocks) { var ci = 0; foreach (var c in s.Cells) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c, (mi, -1, ib, si, ci++)); si++; }
+                    ib++;
+                }
+            }
+        }
+        public IPlacedGetter Rec(Lean l)
+        {
+            if (!read.TryGetValue(l.Cell, out var d))
+            {
+                var c = CellAt(l.Cell);
+                read[l.Cell] = d = [];
+                foreach (var r in c.Persistent.Concat(c.Temporary)) if ((r.MajorRecordFlagsRaw & 0x20) == 0) d[r.FormKey] = r;
+            }
+            return d[l.Key];
+        }
+    }
+
     public static List<Result> Check(List<ISkyrimModGetter> all, ModKey ours, Surface.Assets assets)
     {
         Surface.Bases(all);
@@ -239,6 +311,7 @@ static class PlaceCheck
             foreach (var t in m.Trees) containerModels[t.FormKey] = (t.EditorID, t.Model?.File.DataRelativePath.Path, t.ObjectBounds);
         }
         Surface.AddBases(containerModels); // a barrel's lid is a surface too
+        Survey.Lap("check: bases");
 
         // The winning navmeshes that carry data, by parent (world or interior cell).
         var navs = all.SelectMany(m => m.EnumerateMajorRecords<INavigationMeshGetter>().Where(r => r.Data != null)).GroupBy(r => r.FormKey).Select(g => g.Last())
@@ -248,41 +321,22 @@ static class PlaceCheck
                 var parent = d.Parent switch { IWorldspaceNavmeshParentGetter w => w.Parent.FormKey, ICellNavmeshParentGetter c => c.Parent.FormKey, _ => FormKey.Null };
                 return new Nav(parent, d.Triangles.Select(t => (v[t.Vertices.X], v[t.Vertices.Y], v[t.Vertices.Z])).ToList());
             }).ToLookup(n => n.Parent);
+        Survey.Lap("check: navmeshes");
 
-        // The winning refs of every world and interior cell (the last plugin's copy wins), and ours to check.
-        var refsIn = new Dictionary<FormKey, Dictionary<FormKey, IPlacedGetter>>();
-        var mine = new Dictionary<FormKey, (FormKey space, string where)>();
-        foreach (var m in all)
-        {
-            void Add(FormKey space, string where, IEnumerable<IPlacedGetter> rs)
-            {
-                if (!refsIn.TryGetValue(space, out var d)) refsIn[space] = d = [];
-                foreach (var r in rs)
-                {
-                    if ((r.MajorRecordFlagsRaw & 0x20) != 0) { d.Remove(r.FormKey); continue; } // deleted
-                    d[r.FormKey] = r;
-                    if (m.ModKey == ours && r.FormKey.ModKey == ours) mine[r.FormKey] = (space, where);
-                }
-            }
-            foreach (var w in m.Worldspaces)
-            {
-                if (w.TopCell != null) Add(w.FormKey, w.EditorID ?? "", w.TopCell.Persistent.Concat(w.TopCell.Temporary));
-                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items)) Add(w.FormKey, w.EditorID ?? "", c.Persistent.Concat(c.Temporary));
-            }
-            foreach (var c in m.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c.Persistent.Concat(c.Temporary));
-        }
+        // The winning refs of every world and interior cell (the last plugin's copy wins), and ours to check: what the
+        // checks read of each ref is kept as plain values, its record read from its cell only when a check needs it
+        var refsIn = new LeanRefs(all, ours);
+        var mine = refsIn.Mine;
+        Survey.Lap("check: refs");
 
         // The water height under a point: the exterior cell's own, else the world's default; an interior's if it has water.
         var worlds = all.SelectMany(m => m.Worldspaces).GroupBy(w => w.FormKey).ToDictionary(g => g.Key, g => g.Last());
-        var cells = Survey.Winners<ICellGetter>(all);
-        var extCells = all.SelectMany(m => m.Worldspaces.SelectMany(w => w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => c.Grid != null).Select(c => (w.FormKey, c))))
-            .GroupBy(e => (e.FormKey, e.c.Grid!.Point)).ToDictionary(g => g.Key, g => g.Last().c);
         float? Water(FormKey space, float x, float y)
         {
             if (worlds.TryGetValue(space, out var w))
-                return extCells.TryGetValue((space, new P2Int((int)MathF.Floor(x / 4096), (int)MathF.Floor(y / 4096))), out var ec) && ec.WaterHeight is float eh && eh < 1e6f
+                return refsIn.Exterior(space, new P2Int((int)MathF.Floor(x / 4096), (int)MathF.Floor(y / 4096))) is { } ec && ec.WaterHeight is float eh && eh < 1e6f
                     ? eh : w.LandDefaults?.DefaultWaterHeight;
-            return cells.TryGetValue(space, out var c) && c.rec.Flags.HasFlag(Cell.Flag.HasWater) ? c.rec.WaterHeight : null;
+            return refsIn.CellWinner(space) is { } c && c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null;
         }
         // Merchant chests are hidden under the world by design (Bethesda's vendors): not a placement to rest.
         var merchant = all.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).Where(k => !k.IsNull).ToHashSet();
@@ -293,9 +347,9 @@ static class PlaceCheck
         // the land, the water.
         List<Surface.Hit> Under(FormKey space, FormKey self, float x, float y)
         {
-            var near = refsIn[space].Values.OfType<IPlacedObjectGetter>().Where(o => o.Placement != null && (o.MajorRecordFlagsRaw & 0x800) == 0 && o.FormKey != self
-                && types.GetValueOrDefault(o.Base.FormKey) is "STAT" or "FURN" or "ACTI" or "CONT" or "TREE" && !merchant.Contains(o.FormKey) && !(Surface.Base(o.Base.FormKey)?.EditorID ?? "").Contains("Marker", StringComparison.OrdinalIgnoreCase)
-                && MathF.Abs(o.Placement.Position.X - x) < 3000 && MathF.Abs(o.Placement.Position.Y - y) < 3000);
+            var near = refsIn.In[space].Values.Where(o => o.Obj && o.Placed && (o.Flags & 0x800) == 0 && o.Key != self
+                && types.GetValueOrDefault(o.Base) is "STAT" or "FURN" or "ACTI" or "CONT" or "TREE" && !merchant.Contains(o.Key) && !(Surface.Base(o.Base)?.EditorID ?? "").Contains("Marker", StringComparison.OrdinalIgnoreCase)
+                && MathF.Abs(o.X - x) < 3000 && MathF.Abs(o.Y - y) < 3000).Select(o => (IPlacedObjectGetter)refsIn.Rec(o));
             var hits = Surface.UnderRefs(near, assets, x, y, everyCrossing: true);
             float? landZ = worlds.ContainsKey(space) ? Surface.Land(all, space, x, y) : null;
             if (landZ is float lz) hits.Add(new Surface.Hit("land", FormKey.Null, FormKey.Null, null, "", lz, lz));
@@ -335,10 +389,11 @@ static class PlaceCheck
             }
             return true;   // a levelled list or a broken chain: not proven peaceful
         }
+        Survey.Lap("check: cells, npcs");
         var results = new List<Result>();
-        foreach (var (key, (space, where)) in mine.OrderBy(e => e.Value.where).ThenBy(e => refsIn[e.Value.space][e.Key].EditorID))
+        foreach (var (key, (space, where)) in mine.OrderBy(e => e.Value.where).ThenBy(e => refsIn.Rec(refsIn.In[e.Value.space][e.Key]).EditorID))
         {
-            var r = refsIn[space][key];
+            var r = refsIn.Rec(refsIn.In[space][key]);
             if (r.Placement is not { } pl) continue;
             var p = pl.Position;
             string? fail = null, warn = null; string detail; float? fixZ = null; P3Float? moveTo = null;
@@ -380,10 +435,11 @@ static class PlaceCheck
                     }
                 }
                 // the body: a static's or furniture's mesh within 200 whose box holds the actor, crossing its column
-                foreach (var o in refsIn[space].Values.OfType<IPlacedObjectGetter>())
+                foreach (var lo in refsIn.In[space].Values)
                 {
-                    if (o.Placement is not { } op || (o.MajorRecordFlagsRaw & 0x800) != 0 || Dist2(op.Position, p) > 200) continue;
-                    if (types.GetValueOrDefault(o.Base.FormKey) is not ("STAT" or "FURN") || Skip(o.Base.FormKey)) continue;
+                    if (!lo.Obj || !lo.Placed || (lo.Flags & 0x800) != 0 || Dist2(new P3Float(lo.X, lo.Y, lo.Z), p) > 200) continue;
+                    if (types.GetValueOrDefault(lo.Base) is not ("STAT" or "FURN") || Skip(lo.Base)) continue;
+                    var o = (IPlacedObjectGetter)refsIn.Rec(lo); var op = o.Placement!;
                     if (Surface.Base(o.Base.FormKey) is not { } bs || bs.Model is not { } model || bs.ObjectBounds is not { } ob) continue;
                     var s = o.Scale ?? 1; var rot = Surface.RefRot(op.Rotation);
                     var inv = new[] { rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8] };
