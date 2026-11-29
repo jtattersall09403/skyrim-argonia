@@ -3,7 +3,13 @@
  "source_id": "kingofthemurkmire.keebahollowlocation",
  "similar": [],
  "draft": {
-  "vary_interiors": true
+  "vary_interiors": true,
+  "room_names": {
+   "hall": {
+    "name": "Proving Hall",
+    "why": "the one room of the proving ground, where the hall stations (posts 11 to 13 and the hall keepers) stand; the stations call it the hall"
+   }
+  }
  },
  "fit": {
   "pivot": [
@@ -71,7 +77,8 @@
   "navmesh": "source"
  },
  "agent_saves_applied": [
-  "agent-20261129T145455"
+  "agent-20261129T145455",
+  "agent-20261129T145608"
  ],
  "ground": {
   "bundle": "ground.proving-ground",
