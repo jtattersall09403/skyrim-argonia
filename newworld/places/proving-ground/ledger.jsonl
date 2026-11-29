@@ -481,3 +481,19 @@
 {"src":"King of the Murkmire.esp:A6AD33","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:A6AD34","space":"exterior","status":"dropped","why":"outside the part of the source this place takes (within 700 of the pivot)"}
 {"src":"King of the Murkmire.esp:AA3223","space":"exterior","status":"dropped","why":"outside the place's footprint"}
+{"src": "*", "space": "KeebaHouseCrafter", "status": "dropped", "why": "the source's KeebaHouseCrafter room is not carried: only Teiba's Hut is taken, and its door is not laid"}
+{"src": "King of the Murkmire.esp:0A0880", "space": "KeebaHouseCrafter", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "King of the Murkmire.esp:0A0881", "space": "KeebaHouseCrafter", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "King of the Murkmire.esp:0A0882", "space": "KeebaHouseCrafter", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "King of the Murkmire.esp:0A0883", "space": "KeebaHouseCrafter", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "*", "space": "KeebaHouseElder", "status": "dropped", "why": "the source's KeebaHouseElder room is not carried: only Teiba's Hut is taken, and its door is not laid"}
+{"src": "King of the Murkmire.esp:0CC27C", "space": "KeebaHouseElder", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "*", "space": "KeebaHouseFisher", "status": "dropped", "why": "the source's KeebaHouseFisher room is not carried: only Teiba's Hut is taken, and its door is not laid"}
+{"src": "King of the Murkmire.esp:0A5BA6", "space": "KeebaHouseFisher", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "King of the Murkmire.esp:0A5BA7", "space": "KeebaHouseFisher", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "*", "space": "KeebaHouseSnailMinder", "status": "placed", "why": "Teiba's Hut's one room, carried whole as the hall (space hall, the Proving Hall)"}
+{"src": "King of the Murkmire.esp:095FE2", "space": "KeebaHouseSnailMinder", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "*", "space": "KeebaHouseTreeminder", "status": "dropped", "why": "the source's KeebaHouseTreeminder room is not carried: only Teiba's Hut is taken, and its door is not laid"}
+{"src": "King of the Murkmire.esp:090C09", "space": "KeebaHouseTreeminder", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
+{"src": "*", "space": "KeebaRoots", "status": "dropped", "why": "the source's KeebaRoots room is not carried: only Teiba's Hut is taken, and its door is not laid"}
+{"src": "King of the Murkmire.esp:0A84CD", "space": "KeebaRoots", "status": "dropped", "why": "a source person: the proving ground's only people are the stations' keepers"}
