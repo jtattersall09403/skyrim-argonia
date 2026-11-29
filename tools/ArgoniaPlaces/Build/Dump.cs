@@ -68,7 +68,8 @@ static class Dump
                     ["alpha"] = l.Layers?.OfType<IAlphaLayerGetter>().Select(a => new Dictionary<string, object?> { ["quadrant"] = (int)a.Header!.Quadrant, ["texture"] = C.Key(a.Header.Texture.FormKey), ["n"] = a.AlphaLayerData?.Count ?? 0 }).ToList(),
                 });
             }
-            cellsOut.Add(new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["space"] = space, ["grid"] = grid, ["override"] = c.FormKey.ModKey != me, ["navm"] = c.NavigationMeshes.Select(n => C.Key(n.FormKey)).ToList() });
+            cellsOut.Add(new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["space"] = space, ["grid"] = grid, ["override"] = c.FormKey.ModKey != me, ["navm"] = c.NavigationMeshes.Select(n => C.Key(n.FormKey)).ToList(),
+                ["location"] = c.Location.IsNull ? null : C.Key(c.Location.FormKey) });
         }
         foreach (var ws in mod.Worldspaces)
         {
