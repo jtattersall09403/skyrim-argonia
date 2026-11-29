@@ -213,3 +213,10 @@ def test_run_tidies_the_disk_under_the_floor(tmp_path):
     assert r.returncode == 0 and "under the floor" in r.stderr and "started tight" in r.stdout
     assert (tmp_path / "tidied").read_text() == "tidy --disk-only --quiet\n"
     assert guard(tmp_path, "wait", "tight").returncode == 0
+
+
+def test_no_pool_pick(tmp_path):
+    """One play machine (decision 0039): there is no pool to pick from, so --gpu=pick names no machine and is refused."""
+    r = guard(tmp_path, "run", "--gpu=pick", "nopick", "--", "true")
+    assert r.returncode == 2 and "no such game machine: pick" in r.stderr
+    assert "pool.py" not in GUARD.read_text()
