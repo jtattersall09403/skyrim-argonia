@@ -170,8 +170,6 @@ class Nav:
         dp = np.minimum(np.minimum(_seg_d(px, py, a, b), _seg_d(px, py, b, c)), _seg_d(px, py, c, a))
         dp = np.where(inside, 0.0, dp)
         score = np.where(dp <= plan_tol, dp + dz * 0.01, np.inf)
-        flat = np.abs((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])) < 1e-6
-        score = np.where(flat, np.inf, score)   # an emptied triangle (the build's drop_unreachable) holds nothing
         # a point stands at its own level: a scrap of mesh a step or more over it (atop a bedroll in a tent) is taken
         # only where nothing at its level is within reach
         level = np.isfinite(score) & (dz <= STOP_LEVEL)
@@ -357,13 +355,11 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None, own: dict |
         rec = base64.b64decode(e["navm"])
         fid = struct.unpack_from("<I", rec, 12)[0]
         fk = B.key_of(B.WORLD, fid & 0xFFFFFF)
+        if fk in out:
+            continue
         nv = nvnm.decode(next(p for s, p in esm.subrecords(rec[24:]) if s == b"NVNM"))
         wn = ["Skyrim.esm", B.WORLD]
-        wnav = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
-        if fk in out:
-            out[fk].world_version = wnav   # the world file's record the place overrides: what was there before it
-            continue
-        out[fk] = wnav
+        out[fk] = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
         out[fk].world = True
     return out if plan is None else this_place(out, plan, set(world_rows))
 
@@ -897,6 +893,23 @@ def check_people(ctx) -> list[str]:
     return bad
 
 
+def held_triangles(ctx, navs: dict) -> dict:
+    """{mesh key: triangles something of the place stands on}: its markers (people's stops and patrol points among
+    them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
+    streets check, which fails a point off the town's main network."""
+    plan = ctx["plan"]
+    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")]
+    pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
+    pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
+    idx = nav_index(ctx)
+    out: dict = defaultdict(set)
+    for space, p in pts:
+        hit = idx.at(space, p)
+        if hit and hit[0] in navs:
+            out[hit[0]].add(hit[1])
+    return out
+
+
 def check_navmesh(ctx) -> list[str]:
     navs = ctx["navs"]
     mine_navs = {k: n for k, n in navs.items() if not getattr(n, "world", False)}
@@ -939,8 +952,9 @@ def check_navmesh(ctx) -> list[str]:
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
     # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
     from tools.navmesh import contract
+    held = held_triangles(ctx, mine_navs)
     for fk, n in mine_navs.items():
-        b, notes = contract.split_and_stack(fk, n, getattr(n, "world_version", None))
+        b, notes = contract.split_and_stack(fk, n, held.get(fk))
         bad += b
         NOTES.extend(notes)
     bad += contract.size_limit(mine_navs)

@@ -81,6 +81,22 @@ def piece_area(n, p) -> float:
     return float(np.abs(u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]).sum() / 2)
 
 
+def unreachable_pieces(n) -> list[tuple[list[int], float]]:
+    """unreachable(), each piece as its triangles: [(triangles, area)]."""
+    ps = pieces(n)
+    if len(ps) < 2:
+        return []
+    doors = {int(d[0]) for d in getattr(n, "doors", []) or []}
+    out = []
+    for p in ps:
+        if any(int(n.flags[i]) & LINK_BITS[k] for i in p for k in range(3)) or doors & set(p):
+            continue
+        a = piece_area(n, p)
+        if a >= WALKABLE:
+            out.append((p, a))
+    return out
+
+
 def unreachable(n) -> list[tuple[int, float]]:
     """The pieces of a record a person cannot reach: of walkable size (WALKABLE) with no edge link out of the record
     and no door triangle, the record holding other ground (a record that is one piece is the record itself: islands of
@@ -177,18 +193,21 @@ def stacked(navs: dict) -> list[str]:
     return bad
 
 
-def split_and_stack(fk, n, world=None) -> tuple[list[str], list[str]]:
-    """A place's mesh n judged against the world file's record it overrides (`world`, None for a mesh of the place's
-    own): unreachable walkable ground its join made or added is the place's finding; what the world file's own record
-    already held is a note. Stacked pairs are notes only: Skyrim.esm ships them (3% of interior records, 233 pairs, half
-    of them 0 to 7 units apart; 0.8% of exterior records), so the engine copes with them."""
-    split, stack = split_pieces({fk: n}), stacked({fk: n})
-    notes = [f"navmesh {fk}: {len(stack)} stacked pair(s) of walkable triangles (as Skyrim's own meshes hold)"] if stack else []
-    if world is None:
-        return split, notes
-    wp = len(unreachable(world))
-    if len(unreachable(n)) > wp:
-        return [f"{x} (the place's join; the world file's record has {wp})" for x in split], notes
-    if wp:
-        notes.append(f"world navmesh {fk}: {wp} unreachable piece(s) of walkable ground in the world file's own record (the world's to answer)")
-    return [], notes
+def split_and_stack(fk, n, held: set | None = None) -> tuple[list[str], list[str]]:
+    """A place's mesh n: a piece of walkable ground nothing reaches (no link, no door) that holds something of the
+    place (`held`: the triangles under its stops, patrol points, markers, furniture, door arrivals, streets, walks and
+    quest spots) is a finding, a placement on unreachable ground; one with nothing on it is a note, left as it is, as
+    Skyrim leaves its own 2,293 unlinked pieces (nothing paths there either way). Stacked pairs are notes only:
+    Skyrim.esm ships them (3% of interior records, half of them 0 to 7 units apart)."""
+    held = held or set()
+    bad, notes = [], []
+    for p, a in unreachable_pieces(n):
+        if held & set(p):
+            bad.append(f"{fk}: a placement on unreachable ground: a piece of {len(p)} triangles ({a:.0f} units2) holds "
+                       f"something of the place, and nothing links to it (no edge link, no door)")
+        else:
+            notes.append(f"navmesh {fk}: a piece of {len(p)} triangles ({a:.0f} units2) nothing reaches, with nothing on it (left as Skyrim leaves its own)")
+    stack = stacked({fk: n})
+    if stack:
+        notes.append(f"navmesh {fk}: {len(stack)} stacked pair(s) of walkable triangles (as Skyrim's own meshes hold)")
+    return bad, notes

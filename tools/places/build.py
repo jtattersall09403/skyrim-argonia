@@ -1169,8 +1169,6 @@ def tri_near(n, p) -> tuple[int, float]:
     inside = ~(((d1 < 0) | (d2 < 0) | (d3 < 0)) & ((d1 > 0) | (d2 > 0) | (d3 > 0)))
     cen = (a + b + c) / 3
     d = np.where(inside, 0.0, np.hypot(cen[:, 0] - px, cen[:, 1] - py)) + np.abs(cen[:, 2] - pz)
-    flat = np.abs((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])) < 1e-6
-    d = np.where(flat, np.inf, d)   # an emptied triangle (no area, drop_unreachable) holds nothing
     i = int(np.argmin(d))
     return i, float(d[i])
 
@@ -1969,73 +1967,6 @@ def join_seams(navs: list[dict], tol_z: float = 32.0) -> int:
     return joined
 
 
-STREET_HOLD = 192.0   # a street's or walk's point this near a triangle's middle in plan keeps its piece
-HOLD = 64.0   # a point this near a triangle in plan and height together stands on it (a stop, a marker, an arrival)
-
-def drop_unreachable(navs: list[dict], S: dict) -> list[str]:
-    """Each record's pieces that nothing can walk onto are dropped, as the Creation Kit's finalise leaves nothing there:
-    a piece with no edge link out of the record and no door triangle, in a record that holds other ground (a record of
-    one piece is its cell's whole mesh, an island of Skyrim's kind). A piece that holds something people use (a
-    marker, furniture, a door's arrival, a stop or patrol point, a street or a walk) is kept and named: a placement on ground nothing reaches, which the people
-    check then fails. A dropped triangle is emptied where it stands (its three corners one point, no neighbours, no
-    flags), so no triangle is renumbered: records the place does not write link into this one by triangle index."""
-    from tools.navmesh import contract as K
-    from types import SimpleNamespace as NS
-    pts = [r["pos"] for r in S["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")]
-    pts += [r["teleport"]["pos"] for r in S["refs"] if r.get("teleport")]
-    pts += [m["pos"] for m in (S.get("people") or {}).get("markers", []) if m.get("pos")]   # stops and patrol points
-    # the place's streets and walks, in plan: a piece one of them crosses is the place's ground, never dropped
-    flat = []
-    pdir = PLACES / str(S.get("place_id", ""))
-    for name in ("paths.jsonl", "walk.jsonl"):
-        f = pdir / name
-        for ln in (f.read_text().splitlines() if f.exists() else []):
-            if ln.strip():
-                w = json.loads(ln)
-                flat += [q[:2] for q in (w.get("points") or []) + (w.get("outline") or [])]
-    notes = []
-    for n in navs:
-        nv = n["nv"]
-        if len(nv.cover) or not len(nv.tris):
-            continue
-        g = NS(verts=nv.verts, tri=nv.tris["v"].astype(int), flags=nv.tris["flags"].astype(int), edge=nv.tris["e"].astype(int))
-        ps = K.pieces(g)
-        if len(ps) < 2:
-            continue
-        doors = {int(d) for d in nv.doors["tri"]}
-        held = set()
-        for p in pts:
-            t, d = tri_near(nv, p)
-            if t >= 0 and d <= HOLD:
-                held.add(t)
-        if flat:
-            V = np.asarray(nv.verts, float)[np.asarray(nv.tris["v"], int)][:, :, :2]
-            cen = V.mean(axis=1)
-            for q in flat:
-                near = np.hypot(cen[:, 0] - float(q[0]), cen[:, 1] - float(q[1])) <= STREET_HOLD
-                held |= {int(i) for i in np.nonzero(near)[0]}
-        drop = set()
-        for p in ps:
-            if any(g.flags[i] & K.LINK_BITS[k] for i in p for k in range(3)) or doors & set(p):
-                continue
-            if held & set(p):
-                notes.append(f"navmesh {n['fid']:08X}: a piece of {len(p)} triangles holds a stop or an arrival but nothing walks onto it")
-                continue
-            drop |= set(p)
-        if not drop:
-            continue
-        # emptied in place, never renumbered: records outside the place (the world's) link into this one by index
-        tris = nv.tris.copy()
-        for i in drop:
-            tris["v"][i] = tris["v"][i][0]
-            tris["e"][i] = -1
-            tris["flags"][i] = 0
-            tris["cover"][i] = 0
-        nv.tris = tris
-        notes.append(f"navmesh {n['fid']:08X}: {len(drop)} triangles in pieces nothing walks onto emptied")
-    return notes
-
-
 def finish_navmesh(navs: list[dict], S: dict, world_fid: int) -> tuple[list[dict], list[str]]:
     """Door triangles both sides; then each NAVM record and its NVMI."""
     from tools.navmesh import nvnm
@@ -2068,7 +1999,6 @@ def finish_navmesh(navs: list[dict], S: dict, world_fid: int) -> tuple[list[dict
         n = cand[min(near)[1]]
         if add_door_tri(n["nv"], nav_fid(r["fk"]), at) >= 0:
             doors_of.setdefault(n["fid"], []).append(nav_fid(r["fk"]))
-    notes += drop_unreachable(navs, S)
     out = []
     for n in navs:
         nv = n["nv"]
