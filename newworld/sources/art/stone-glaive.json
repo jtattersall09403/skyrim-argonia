@@ -214,6 +214,36 @@
    }
   },
   {
+   "id": "whole-again",
+   "name": "6. The whole glaive, again (your notes of 29 November)",
+   "verdict": "owed",
+   "did": "The route now follows your look: the glaive generated in one piece. The new reference is ready: the head's own reference as the image, and the whole weapon laid on the diagonal of a square frame, blade tip in one corner and butt in the other, which gives the head about 40% more pixels than the first try's tall frame (the reason its blade came out a slab). Two references at 2K, then Tripo H3.1 with detailed texture and a 40,000 triangle limit on the better one, then cut to the polearm range (Animated Armoury's halberds 749 to 2,971 triangles, Black Marsh and Valenwood's staves up to 3,909) and its texture upscaled four times.",
+   "looked": "",
+   "decision": "Not yet run: the Fal account ran out of credit when the reference was sent (29 November). The prompt and settings are kept here; once credit is added, one run of about $1.20 makes it.",
+   "prompt": "Game asset reference photo of the WHOLE weapon: a tribal swamp glaive (polearm) about 2.3 m long, with exactly this head (the leaf-shaped knapped obsidian blade with scalloped edges, the pale flint back hook, the split dark hardwood socket bound with three flat sinew bands). The head sits on a straight round dark hardwood shaft, worn smooth where the hands go, with a plain wound cord grip a third of the way up and a small carved bone cap on the butt. Everything wound flat and tight: no loose ends, no dangling strands, no feathers, no tassels, no metal. The weapon lies exactly on the diagonal of a square frame, blade tip at the top right corner and butt cap at the bottom left corner, the whole object inside the frame with a small margin, seen exactly from the side. Old, used, muted colours, matte. Flat even diffuse lighting, no shadows, no highlights, plain mid-grey seamless background, nothing else in the picture.",
+   "requests": {
+    "reference": "fal-ai/nano-banana-pro/edit, image ref1, 2 images at 2K, 1:1 (refused: no credit)",
+    "model": "tripo3d/h3.1/image-to-3d, texture_quality detailed, face_limit 40000"
+   },
+   "images": [
+    [
+     "stone-glaive.ref-whole.jpg",
+     "The first try's reference: a tall frame starves the head"
+    ],
+    [
+     "stone-glaive.look-whole-h31.jpg",
+     "The first whole try"
+    ],
+    [
+     "stone-glaive.look-finished.jpg",
+     "The hand-finished version you did not like"
+    ]
+   ],
+   "models": [
+    "whole-h31"
+   ]
+  },
+  {
    "id": "game",
    "name": "6. Into the game",
    "verdict": "not done",
@@ -333,7 +363,7 @@
    ]
   }
  ],
- "best": "finished",
+ "best": "whole-h31",
  "size": {
   "rule": "height",
   "head_m": 0.8,
@@ -372,19 +402,19 @@
    "line": "A raised cord grip, a binding collar where the shaft seats into the head's socket, wear along the shaft, a bone butt cap and a carved grip band.",
    "made_by": "By hand: polearm.py finish; the two end pieces by Tripo H3.1",
    "price_usd": 0.93,
-   "verdict": "kept",
-   "why": "Every piece sits on the shaft's real radius; nothing hangs. 2.256 m against the donor's 2.257.",
+   "verdict": "set aside",
+   "why": "Your look (29 November): the hand-made handle, collar and decorations do not look good. Set aside for a glaive generated whole.",
    "group": "making"
   },
   {
    "id": "whole-h31",
-   "label": "Whole weapon generated",
+   "label": "Whole weapon generated (first try)",
    "line": "The whole glaive generated in one piece from one long reference, for comparison.",
    "made_by": "Tripo H3.1 on Fal",
    "price_usd": 0.46,
-   "verdict": "rejected",
-   "why": "The long shape starves the head: the blade came out a blocky slab and two pieces float loose beside it.",
-   "group": "comparison",
+   "verdict": "kept for comparison",
+   "why": "The first whole try, from a reference that ran straight up a tall frame: the shaft and grip are good, the blade is a plain slab and two small pieces float beside it. You found a whole glaive made by hand looked good, so the whole route is now the one to follow, with the reference below.",
+   "group": "making",
    "endpoint": "tripo3d/h3.1/image-to-3d",
    "options": {
     "texture_quality": "detailed",
