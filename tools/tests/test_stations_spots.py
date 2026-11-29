@@ -1,0 +1,99 @@
+"""Where a proving-ground station's spots come from: posts.json's named entries, and the check of the rows the place
+holds against posts.json as it now stands (tools/questform/provingground/stations.py). No world load."""
+import json
+from pathlib import Path
+
+import pytest
+
+from tools.questform.provingground import stations as S
+from tools.questform.provingground import tally as tl
+
+REPO = Path(__file__).resolve().parents[2]
+ZONE = "quest.pg.pg20/zone.pg20.post24"
+SALT = "quest.pg.pg22/thing.pg22.salt"
+
+
+@pytest.fixture
+def place(tmp_path, monkeypatch):
+    d = tmp_path / "newworld/places" / S.PLACE
+    d.mkdir(parents=True)
+    src = REPO / "newworld/places" / S.PLACE
+    for name in ("quests.jsonl", "posts.json", "formids.json"):
+        (d / name).write_bytes((src / name).read_bytes())
+    monkeypatch.setattr(tl, "REPO", tmp_path)
+    from tools.questform import compile as qc
+    monkeypatch.setattr(S, "_spot_of", lambda q, r: qc.spot_at(q, r, S.PLACE, tmp_path / "newworld/places"))
+    S.NEEDS.clear()
+    return d
+
+
+def rows(d):
+    return [json.loads(ln) for ln in (d / "quests.jsonl").read_text().splitlines() if ln.strip()]
+
+
+def save(d, rs):
+    (d / "quests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rs))
+
+
+def posts_of(d):
+    return json.loads((d / "posts.json").read_text())
+
+
+def zone_at():
+    st = next(s for s in S.STATIONS if s["id"] == "pg20")
+    f = S.build(st)[0]
+    return next(r for r in f.form["refs"] if r["id"] == "zone.pg20.post24").get("at")
+
+
+def test_a_trigger_box_takes_the_named_ground_not_arithmetic_on_a_post(place):
+    save(place, [r for r in rows(place) if r["id"] != ZONE])
+    posts = posts_of(place)
+    at = zone_at()
+    assert (at["x"], at["y"], at["z"]) == tuple(posts["trigger_ground"]["at"][k] for k in "xyz")
+    assert at["x"] != posts["posts"]["23"]["things"]["x"] + 400
+    posts["trigger_ground"]["at"]["x"] += 50           # the box follows posts.json
+    (place / "posts.json").write_text(json.dumps(posts))
+    assert zone_at()["x"] == 7250.0
+
+
+def test_a_ground_posts_json_lacks_is_a_need_naming_it(place):
+    save(place, [r for r in rows(place) if r["id"] != ZONE])
+    posts = posts_of(place)
+    del posts["trigger_ground"]
+    (place / "posts.json").write_text(json.dumps(posts))
+    assert zone_at() is None
+    assert "posts.json has no `trigger_ground` ground" in S.NEEDS
+
+
+def test_two_rows_with_one_id_fail_the_check(place):
+    rs = rows(place)
+    save(place, rs + [next(r for r in rs if r["id"] == ZONE)])
+    assert any(f"two rows have the id {ZONE}" in b for b in S.spot_faults())
+
+
+def test_a_drafted_row_with_a_stale_height_fails_and_a_hand_moved_one_does_not(place):
+    rs = rows(place)
+    salt = next(r for r in rs if r["id"] == SALT)
+    posts = posts_of(place)
+    salt["pos"] = [salt["pos"][0], salt["pos"][1], posts["posts"]["25"]["things"]["z"]]   # level with posts.json
+    save(place, rs)
+    assert not [b for b in S.spot_faults() if "pg22.salt" in b]
+    salt["pos"][2] = 0                                  # written from an older posts.json
+    save(place, rs)
+    bad = [b for b in S.spot_faults() if "pg22.salt" in b]
+    assert bad and "hand-owned" in bad[0] and "re-seats" in bad[0]
+    salt["pos"][0] += 300                               # moved by hand in x, y: the place agent's own, left alone
+    save(place, rs)
+    assert not [b for b in S.spot_faults() if "pg22.salt" in b]
+
+
+def test_a_hall_spot_is_posts_jsons_every_time(place):
+    posts = posts_of(place)
+    posts["posts"]["18"] = {"at": {"cell": "00000A:ArgoniaNWPlaces.esp", "interior": True, "x": 1.0, "y": 2.0,
+                                   "z": 3.0, "rz": 0.0}}
+    (place / "posts.json").write_text(json.dumps(posts))
+    assert not [b for b in S.spot_faults() if "hall spot" in b]     # no row: the form takes posts.json's spot
+    save(place, rows(place) + [{"id": "quest.pg.pg20/person.pg20.hall", "quest": "quest.pg.pg20",
+                                "ref": "person.pg20.hall", "space": "hall", "pos": [9.0, 9.0, 9.0], "rot": [0, 0, 0]}])
+    bad = S.spot_faults()
+    assert any("hall spot person.pg20.hall is not posts.json's" in b for b in bad)

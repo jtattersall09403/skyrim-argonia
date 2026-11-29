@@ -258,6 +258,27 @@ def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0, thing: bool
 
 
 
+def _ground(name: str) -> dict | None:
+    """A spot named in posts.json, never arithmetic on another entry: a top-level entry's `at` (`trigger_ground`,
+    `brawl`), or a post's own entry (`post:24` its keeper's `at`, `post:24.things` its things' spot). A name
+    posts.json lacks is a need (NEEDS), named by `stations check`."""
+    try:
+        doc = json.loads((tl.REPO / "newworld/places" / PLACE / "posts.json").read_text())
+    except (OSError, ValueError):
+        doc = {}
+    if name.startswith("post:"):
+        n, _, side = name[5:].partition(".")
+        spot = (doc.get("posts", {}).get(n) or {}).get(side or "at")
+    else:
+        spot = (doc.get(name) or {}).get("at") if isinstance(doc.get(name), dict) else None
+    if not isinstance(spot, dict):
+        NEEDS.append(f"posts.json has no `{name}` ground")
+        return None
+    at = dict(spot)
+    at.pop("rz", None)
+    return at
+
+
 def _spot_of(qid: str, ref: str) -> dict | None:
     """The spot the place studio holds for a station's thing (the place's quests.jsonl row), as a form's `at`."""
     from tools.questform.compile import spot_at
@@ -350,6 +371,7 @@ class Form:
         self.st = st
         self.inside: set[str] = set()
         self.steps: list[tuple[str, list[str], list[str]]] = []
+        self.posts_spot: dict[str, dict | None] = {}     # each outside or hall ref's spot as posts.json now holds it
 
     def ref(self, rid, kind, base_kind, base, inside=False, dx=0.0, dy=0.0, **extra):
         r = {"id": rid, "kind": kind, "enabled": extra.pop("enabled", True),
@@ -360,7 +382,14 @@ class Form:
             r["placement"] = {"base": {"kind": base_kind, "id": base}, "carried_by": extra.pop("carried_by")}
         else:
             post, side = extra.pop("post", self.st["post"]), extra.pop("side", None)
-            at = _spot_of(self.qid, rid) or _spot(post, inside, dx, dy, thing=kind != "person", side=side)
+            ground = extra.pop("ground", None)
+            row_at = _spot_of(self.qid, rid)
+            mark = len(NEEDS)
+            want = _ground(ground) if ground else _spot(post, inside, dx, dy, thing=kind != "person", side=side)
+            self.posts_spot[rid] = want
+            if row_at is not None:
+                del NEEDS[mark:]       # the row stands for it; posts.json's own spot is only compared (spot_faults)
+            at = row_at or want
             if at is not None:
                 r["at"] = at
             if inside:
@@ -941,7 +970,7 @@ def _pg19(st):
 
 def _pg20(st):
     f = Form(st); k = f.keeper()
-    z = f.ref(f"zone.{f.sid}.post24", "marker", "existing_base", ZONE_BASE, dx=400)
+    z = f.ref(f"zone.{f.sid}.post24", "marker", "existing_base", ZONE_BASE, ground="trigger_ground")
     h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 23", post=18)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 23 sent me east along the second row of posts.")
@@ -1159,6 +1188,41 @@ def id_faults() -> list[str]:
     return out
 
 
+def spot_faults() -> list[str]:
+    """The place's quests.jsonl against posts.json as it now stands: no two rows with one id; every hall spot is
+    posts.json's (a hall thing takes it each time); every drafted outside row, whose position came from posts.json,
+    still equals it (x, y, z within 2 units). A row is hand-owned once written and the tool never rewrites it, so a
+    stale one is the place agent's to re-seat."""
+    import math
+    from tools.places import quest_spots
+    rows = quest_spots.read(tl.REPO / "newworld/places" / PLACE)
+    out, by = [], {}
+    for r in rows:
+        if r["id"] in by:
+            out.append(f"quests.jsonl: two rows have the id {r['id']}")
+        by.setdefault(r["id"], r)
+    for st in STATIONS:
+        for f in build(st):
+            for rid, want in f.posts_spot.items():
+                if want is None:
+                    continue
+                sid = quest_spots.spot_id(f.qid, rid)
+                if rid in f.inside:
+                    at = next(r["at"] for r in f.form["refs"] if r["id"] == rid)
+                    if at != want:
+                        out.append(f"{f.sid}: hall spot {rid} is not posts.json's (hall spots come from posts.json every time)")
+                    continue
+                row = by.get(sid)
+                # a drafted row whose x, y are the post's was seated by the tool from posts.json; one moved by hand
+                # in x, y is the place agent's own and is left alone
+                if (row and row.get("drafted") and math.dist(row["pos"][:2], (want["x"], want["y"])) <= 2
+                        and abs(row["pos"][2] - want["z"]) > 2):
+                    out.append(f"quests.jsonl: row {sid} stands at height {row['pos'][2]}, posts.json now holds "
+                               f"{want['z']}; the row is hand-owned once written (the tool never rewrites it): the "
+                               f"place agent re-seats it")
+    return out
+
+
 def faults() -> list[str]:
     t = tl.tally()
     have = set(t["shapes"]) | set(t["adjacencies"])
@@ -1170,7 +1234,7 @@ def faults() -> list[str]:
         build(st)
     out += [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
     seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
-    return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults()
+    return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults()
 
 
 def _draft_spots() -> None:
@@ -1189,6 +1253,7 @@ def _draft_spots() -> None:
                 at = r.get("at")
                 if sid in have or not at or at.get("interior") or r["id"] in f.inside:
                     continue
+                have.add(sid)
                 new.append({"id": sid, "quest": f.qid, "ref": r["id"], "space": "exterior",
                             "pos": [round(at["x"], 1), round(at["y"], 1), round(at["z"], 1)], "rot": [0, 0, 0],
                             "drafted": True, "why": f"station {st['post']} ({st['title']}): its post's spot in posts.json"})

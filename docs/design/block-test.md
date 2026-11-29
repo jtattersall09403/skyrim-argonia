@@ -56,6 +56,13 @@ Teiba's Hut, carried by the place skills) on flat dry ground about 585 m from St
 posts 1 to 10 outside, posts 11 to 13 stand inside the hall, and the young Hist with its dead twin stands at post 9.
 Each station's keeper stands at the station's post.
 
+Every spot a station uses comes from the place's `posts.json`: a post's own entry (its keeper's `at`, its things'
+`things`) or a named ground of its own (a trigger box takes `trigger_ground`, never a post's spot plus an offset). A
+ground `posts.json` lacks is a need `stations check` names. `stations write` seats a first row in the place's
+`quests.jsonl` for each outside thing that has none, and never changes a row once written: the row is the place
+agent's. `stations check` fails on two rows with one id, on a drafted row still at its post's x and y whose height
+differs from `posts.json` now (the place agent re-seats it), and on a hall spot that is not `posts.json`'s.
+
 ## Stations
 
 A **station** is one tiny quest in the one quest form. It is built by the one generic builder like any quest, so no
