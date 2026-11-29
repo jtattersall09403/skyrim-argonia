@@ -1,0 +1,221 @@
+{
+ "save_id": "agent-20261129T163909",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "fur bedrolls to cloth sleeping mats; the cellar's candle lantern to a woven one, its Orcish chair to a rustic Argonian one (C9, the swap pass)",
+ "at": "2026-11-29T16:39:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.6QEYF6K0XGPK6F79S8WQ9TG67D",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -11523.06,
+     -554578.42,
+     294.63
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -11523.06,
+     -554578.42,
+     297.173
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:39:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.G2R2AN99NC35W7C4H0GHYT4J4H",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -11372.15,
+     -554597.26,
+     294.63
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -11372.15,
+     -554597.26,
+     297.173
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T16:39:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.PN6RFN5CXC30F3TTGHBNTYK2H0",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CE",
+    "pos": [
+     -10982.27,
+     -554174.84,
+     294.63
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -10982.27,
+     -554174.84,
+     297.173
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CE"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T16:39:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0678BB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     209.59811,
+     -670.83923,
+     299.85822
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     209.59811,
+     -670.83923,
+     298.962
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern in place of the Nordic candle lantern, its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-11-29T16:39:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DushnikhYalCellar",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.esm0678BBSWAPL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     230.8,
+     -677.64,
+     319.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-11-29T16:39:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:06787E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B8A",
+    "pos": [
+     1269.4052,
+     -1750.122,
+     30.551422
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACC",
+    "pos": [
+     1269.4052,
+     -1750.122,
+     29.916
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042B8A"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-11-29T16:39:09Z"
+  }
+ ]
+}

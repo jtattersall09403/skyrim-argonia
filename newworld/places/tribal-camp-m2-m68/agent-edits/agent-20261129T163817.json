@@ -1,0 +1,1165 @@
+{
+ "save_id": "agent-20261129T163817",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the longhouse furnished from King of the Murkmire's rustic Argonian set in place of the Orcish beds, chairs, tables, dressers, end tables and shelves (C9, the swap pass)",
+ "at": "2026-11-29T16:38:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E49",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B67",
+    "pos": [
+     649.70715,
+     -12.857834,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     649.70715,
+     -12.857834,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4B",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B67",
+    "pos": [
+     877.31445,
+     -257.09546,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     877.31445,
+     -257.09546,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4C",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B67",
+    "pos": [
+     260,
+     -268,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     260,
+     -268,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4D",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B67",
+    "pos": [
+     472,
+     -332,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     472,
+     -332,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B67"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4A",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B02",
+    "pos": [
+     571.2197,
+     56.889397,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     571.2197,
+     56.889397,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E4E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B02",
+    "pos": [
+     776.8462,
+     -153.91995,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     776.8462,
+     -153.91995,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E51",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B02",
+    "pos": [
+     944.33704,
+     -496.11014,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     944.33704,
+     -496.11014,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian bed of King of the Murkmire's set for the Naga levy's longhouse, in place of the Orcish bed",
+    "swapped_from": "Skyrim.esm:042B02"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E32",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042AC7",
+    "pos": [
+     -757.0574,
+     -332.7678,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:B8E6ED",
+    "pos": [
+     -757.0574,
+     -332.7678,
+     0.353
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian double bed of King of the Murkmire's set, in place of the Orcish one",
+    "swapped_from": "Skyrim.esm:042AC7"
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E35",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B8A",
+    "pos": [
+     -884,
+     -312,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACC",
+    "pos": [
+     -884,
+     -312,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042B8A"
+   },
+   "n": 9,
+   "stroke": 4,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E3A",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B8A",
+    "pos": [
+     -761.47034,
+     -45.748257,
+     0.23898506
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACC",
+    "pos": [
+     -761.47034,
+     -45.748257,
+     -0.396
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042B8A"
+   },
+   "n": 10,
+   "stroke": 4,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E92",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042B8A",
+    "pos": [
+     399.23767,
+     87.10529,
+     -0.09457302
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACC",
+    "pos": [
+     399.23767,
+     87.10529,
+     -0.73
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042B8A"
+   },
+   "n": 11,
+   "stroke": 4,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E3F",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042BE8",
+    "pos": [
+     -181.49327,
+     279.8876,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACD",
+    "pos": [
+     -181.49327,
+     279.8876,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042BE8"
+   },
+   "n": 12,
+   "stroke": 5,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E4E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042BE8",
+    "pos": [
+     -372.54175,
+     85.97507,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACD",
+    "pos": [
+     -372.54175,
+     85.97507,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042BE8"
+   },
+   "n": 13,
+   "stroke": 5,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA1D",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042BE8",
+    "pos": [
+     -203.24377,
+     160.57704,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACD",
+    "pos": [
+     -203.24377,
+     160.57704,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042BE8"
+   },
+   "n": 14,
+   "stroke": 5,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E4C",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D2F",
+    "pos": [
+     -309.4331,
+     115.22544,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACE",
+    "pos": [
+     -309.4331,
+     115.22544,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042D2F"
+   },
+   "n": 15,
+   "stroke": 6,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E50",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D2F",
+    "pos": [
+     -496.1484,
+     38.828995,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EACE",
+    "pos": [
+     -496.1484,
+     38.828995,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:042D2F"
+   },
+   "n": 16,
+   "stroke": 6,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E5D",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E8B2B",
+    "pos": [
+     912.7591,
+     -656.2526,
+     -1.678467e-05
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:19DFA1",
+    "pos": [
+     912.7591,
+     -656.2526,
+     -0.635
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian chair of King of the Murkmire's set, in place of the Orcish chair",
+    "swapped_from": "Skyrim.esm:0E8B2B"
+   },
+   "n": 17,
+   "stroke": 7,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E3D",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D30",
+    "pos": [
+     -473.26978,
+     145.55257,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F5",
+    "pos": [
+     -473.26978,
+     145.55257,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian table of King of the Murkmire's set, in place of the Orcish long table",
+    "swapped_from": "Skyrim.esm:042D30"
+   },
+   "n": 18,
+   "stroke": 8,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E3E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D30",
+    "pos": [
+     -301.26968,
+     217.55232,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F5",
+    "pos": [
+     -301.26968,
+     217.55232,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian table of King of the Murkmire's set, in place of the Orcish long table",
+    "swapped_from": "Skyrim.esm:042D30"
+   },
+   "n": 19,
+   "stroke": 8,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E5C",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D3D",
+    "pos": [
+     945.15796,
+     -635.3441,
+     0.00013427735
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC8",
+    "pos": [
+     945.15796,
+     -635.3441,
+     28.831
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian table, in place of the Orcish round table",
+    "swapped_from": "Skyrim.esm:042D3D"
+   },
+   "n": 20,
+   "stroke": 9,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E62",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D32",
+    "pos": [
+     -643.10956,
+     65.14409,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:08EAC8",
+    "pos": [
+     -643.10956,
+     65.14409,
+     28.831
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rustic Argonian table, in place of the Orcish square table",
+    "swapped_from": "Skyrim.esm:042D32"
+   },
+   "n": 21,
+   "stroke": 10,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E37",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042DBB",
+    "pos": [
+     -680,
+     -40,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259ED",
+    "pos": [
+     -680,
+     -40,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian dresser of King of the Murkmire's set, in place of the Orcish dresser",
+    "swapped_from": "Skyrim.esm:042DBB"
+   },
+   "n": 22,
+   "stroke": 11,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E38",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042DBB",
+    "pos": [
+     -528,
+     -344,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259ED",
+    "pos": [
+     -528,
+     -344,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian dresser of King of the Murkmire's set, in place of the Orcish dresser",
+    "swapped_from": "Skyrim.esm:042DBB"
+   },
+   "n": 23,
+   "stroke": 11,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E5E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042DBB",
+    "pos": [
+     766.09,
+     -576.69135,
+     -3.3569337e-05
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259ED",
+    "pos": [
+     766.09,
+     -576.69135,
+     -0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian dresser of King of the Murkmire's set, in place of the Orcish dresser",
+    "swapped_from": "Skyrim.esm:042DBB"
+   },
+   "n": 24,
+   "stroke": 11,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E6E",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042DBB",
+    "pos": [
+     96.0787,
+     -255.30974,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259ED",
+    "pos": [
+     96.0787,
+     -255.30974,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian dresser of King of the Murkmire's set, in place of the Orcish dresser",
+    "swapped_from": "Skyrim.esm:042DBB"
+   },
+   "n": 25,
+   "stroke": 11,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E99",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042DBB",
+    "pos": [
+     767.5027,
+     -39.220455,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259ED",
+    "pos": [
+     767.5027,
+     -39.220455,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian dresser of King of the Murkmire's set, in place of the Orcish dresser",
+    "swapped_from": "Skyrim.esm:042DBB"
+   },
+   "n": 26,
+   "stroke": 11,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E34",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D91",
+    "pos": [
+     -727.9477,
+     -455.8638,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EE",
+    "pos": [
+     -727.9477,
+     -455.8638,
+     -0.031
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian bed-foot chest of King of the Murkmire's set, in place of the Orcish end table",
+    "swapped_from": "Skyrim.esm:042D91"
+   },
+   "n": 27,
+   "stroke": 12,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E93",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D91",
+    "pos": [
+     541.99536,
+     152.17203,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EE",
+    "pos": [
+     541.99536,
+     152.17203,
+     -0.031
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian bed-foot chest of King of the Murkmire's set, in place of the Orcish end table",
+    "swapped_from": "Skyrim.esm:042D91"
+   },
+   "n": 28,
+   "stroke": 12,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E97",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D91",
+    "pos": [
+     378,
+     -371,
+     1
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EE",
+    "pos": [
+     378,
+     -371,
+     0.976
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian bed-foot chest of King of the Murkmire's set, in place of the Orcish end table",
+    "swapped_from": "Skyrim.esm:042D91"
+   },
+   "n": 29,
+   "stroke": 12,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E39",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D44",
+    "pos": [
+     -884,
+     -212,
+     -48
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F3",
+    "pos": [
+     -884,
+     -212,
+     -48.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian shelf of King of the Murkmire's set, in place of the Orcish shelf",
+    "swapped_from": "Skyrim.esm:042D44"
+   },
+   "n": 30,
+   "stroke": 13,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E6F",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D44",
+    "pos": [
+     -248.80722,
+     -293.0738,
+     -4.053889
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F3",
+    "pos": [
+     -248.80722,
+     -293.0738,
+     -4.054
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian shelf of King of the Murkmire's set, in place of the Orcish shelf",
+    "swapped_from": "Skyrim.esm:042D44"
+   },
+   "n": 31,
+   "stroke": 13,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E91",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D44",
+    "pos": [
+     408,
+     176,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F3",
+    "pos": [
+     408,
+     176,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian shelf of King of the Murkmire's set, in place of the Orcish shelf",
+    "swapped_from": "Skyrim.esm:042D44"
+   },
+   "n": 32,
+   "stroke": 13,
+   "at": "2026-11-29T16:38:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E18",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:042D44",
+    "pos": [
+     -385.99216,
+     -270.73453,
+     -45.7652
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259F3",
+    "pos": [
+     -385.99216,
+     -270.73453,
+     -45.765
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "an Argonian shelf of King of the Murkmire's set, in place of the Orcish shelf",
+    "swapped_from": "Skyrim.esm:042D44"
+   },
+   "n": 33,
+   "stroke": 13,
+   "at": "2026-11-29T16:38:17Z"
+  }
+ ]
+}
