@@ -6,7 +6,7 @@ The text below is for the lead to post with `tooling/owner_inbox.py --post` at t
 
 **Walk the quest proving ground: 13 small stations, about 30 minutes, on a new game**
 
-The proving ground is a small clearing with one reed hall, a short way north of Stormhold. Each station there tests one of the
+The proving ground is a small clearing with one domed mud hut, a short way north of Stormhold. Each station there tests one of the
 building blocks our quests are made from, in its simplest form, or two blocks that follow each other in real quests.
 Every station starts when you speak to its keeper and choose "Begin station N". The keeper's post number is on the
 station. A station takes a minute or two.
