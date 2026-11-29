@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261129T142909",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the river-bank cliff shell whose hollow back faced the river taken away, two closed mossy boulders laid on the bank in its place (the owner's note n2)",
+ "at": "2026-11-29T14:29:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.G04PDZ83X7SX0A4974TXTPP7YJ",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.G04PDZ83X7SX0A4974TXTPP7YJ",
+    "base": "King of the Murkmire.esp:02ACCE",
+    "kind": "rock",
+    "pos": [
+     -12454.22,
+     -551031.19,
+     284.92
+    ],
+    "rot": [
+     0,
+     0,
+     7.35398
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85505F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T14:29:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK021PLACE",
+    "base": "King of the Murkmire.esp:3850D9",
+    "kind": "rock",
+    "pos": [
+     -12800.0,
+     -551350.0,
+     141.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -120.0
+    },
+    "why": "a closed mossy boulder on the river bank where the hollow cliff shell stood (the owner's note n2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T14:29:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK022PLACE",
+    "base": "King of the Murkmire.esp:3B8652",
+    "kind": "rock",
+    "pos": [
+     -12350.0,
+     -551150.0,
+     176.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -120.0
+    },
+    "why": "a closed mossy boulder on the river bank where the hollow cliff shell stood (the owner's note n2)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T14:29:09Z"
+  }
+ ]
+}
