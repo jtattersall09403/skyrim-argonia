@@ -64,8 +64,36 @@ The plan of the city, one line each: what runs where and why. Laid by hand on th
   dome (six). Turned: 65 (porch from the bank to the ground east), 51 (to face Dome Lane). Five cave rocks on the road
   and a few palms, a cypress and two small rocks standing in streets taken out; no other building moved.
 
-## The swap pass's bed
+## Each household its own home (chosen by hand; `rehouse` only carries the choice out)
 
-- Every held bed has fur on it but the Dunmer noble bed (wrong for the Root-Folk): the vanilla common beds become
-  CampNewZainab's cloth sleeping mat on its low wooden frame (`CampNewZainab.esp:000036`), the same pick as the other
-  drafted places: plain cloth, no fur, sits on the floor cleanly; two side by side for a couple.
+All seventeen houses were one copied BMV room. Each household now has its own carried home, chosen for who lives
+there and for a domed one-door house outside; no plan is used twice, Nesh-Deeka's house keeps the source's (its
+quest spots stand in it), Ruusa-Wan's safe house keeps it too with a hideout's goods (`interiors alike`: no copies).
+
+| House | Household | Home (King of the Murkmire) | Why |
+|---|---|---|---|
+| Poles-Upriver's | raft-master, W3 | Seekhat Yol fisher's hut | nets, oars and a smoking rack: a boat household |
+| Weighs-Every-Coin's | market trader, W4 | Alten Meerhleel general store | counter and shelves with the sleeping room behind |
+| Meshu-Ka's | the smith, W4 | Seekhat Yol smithy hut | hearth and tool racks |
+| Wujeel's | sap and herb seller, W4 | Lilmoth healer's hut | jars and a mixing bench, the record's pick |
+| Taleeka-Ma's | tree-minder, W3 | Keeba Hollow tree-minder's house | roots and sap pots |
+| Cheeval-Xu's | rootworm caller, W3 | Seekhat Yol tree-minder's hut | the Hist's servants |
+| Nolu-Jeel's | by the tree, W3 | Lilmoth lodging house | a broad room of sleeping places |
+| Kuxeesh's | east district, W3 | Lilmoth Pusbottom bunkhouse | sleeping places along both walls |
+| Gaxeel-Oru's | handwork, W3 | Keeba Hollow crafter's house | bench and baskets |
+| Beelum-Sah's | W3 | Lilmoth stablemaster's house | kitchen by the door, sleeping behind |
+| Jaxuul-Em's | head of the east lane, W3 | Seekhat Yol elder's hut | a high hall with a seat of honour |
+| Kehluk-Aa's | east terraces, W3 | Seekhat Yol guest hut | sleeping places round a hearth |
+| Hameel-Jo's | fishes the channel, W3 | Keeba Hollow fisher's house | nets and traps |
+| Zhasa-Lok's | woodworkers, W3 | Seekhat Yol carpenter's hut | bench, timber and tools |
+| Xaleet-Ur's | snails and eggs, W3 | Keeba Hollow snail-minder's house | baskets and tending pots |
+| Dasheel-Ko's | a trade on the West Road, W3 | Lilmoth workshop house | bench by the door |
+
+## Beds (the swap pass)
+
+- No fur: each house's own bed frames are the graded fur-free beds of their sleepers' wealth (ArgoniaOwn 000Axx):
+  W4 plank or rustic in burgundy, blue or green; W3 green, blue or natural per house; W2 the bare frame; the rest of
+  a household of six on CampNewZainab's cloth mat. The council house has the Xanmeer stone double in burgundy; the
+  lodge, levy post and wardens the plank beds.
+- A better bed when one exists (a quick swap): Weighs-Every-Coin's, Taleeka-Ma's, Nesh-Deeka's, the Boatmen's Lodge's
+  inn room.
