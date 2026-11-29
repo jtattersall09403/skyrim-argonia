@@ -27,6 +27,15 @@ existing boards, which these boards now supply without conversion; the lamp post
 are still ours to paint. Bells and Argonian-style signs still have no source anywhere. The programme stays nine steps,
 about $32 of Fal fees and about 15 looks from you, and the chart is unchanged.
 
+**Beds, corrected the same day.** This proposal said beds were solved by a swap to King of the Murkmire's rustic
+beds. The place agents' swap pass found that every framed bed we hold carries a fur cover, which is what you asked to
+be rid of, so they fell back on the cloth sleeping mat everywhere, and a rich house and a fishing camp slept alike.
+Read inside the models, the fur is a separate part on every one of them (King of the Murkmire's single, double and
+rustic beds, Baan Malur's common bed: three parts named "BedPelt01" over a straw mattress; the Xanmeer bed: one pelt
+part), so a bed without fur needs no new art. Our copy of each bed's record gives those parts a cloth texture we already
+hold, the way Skyrim's own records repaint a part (an "alternate texture"), and the mesh is never edited. Section 4
+grades the beds rich, middle and poor. This adds no Fal cost and no step, and one look from you inside the swap step.
+
 ## 1. The answer in short
 
 1. **We need much less new art than we thought.** A full read of every place record, every main-quest record, every story
@@ -124,7 +133,7 @@ its place (looked at side by side in the explorer's line-up, "held swaps"):
 | Lanterns | Skyrim's iron candle lantern 405 times, Solitude's lamp post 34 (Nordic) | ArgonianLakeHouse's four rope-hung cage lanterns; King of the Murkmire's round woven lantern; Baan Malur's paper lanterns |
 | Lamp posts | Solitude's lamp post | Baan Malur's and Solstheim's wooden light post and lantern hook, carrying the Argonian cage lantern |
 | Bedrolls | Skyrim's fur bedroll 27 times in 5 of 6 places | the cloth Ashlander sleeping mat (Camp New Zainab); Baan Malur's hay bedroll |
-| Beds | Skyrim's common bed 108 times in Helstrom | King of the Murkmire's rustic, single and double beds |
+| Beds | Skyrim's common bed 108 times in Helstrom | Without fur, by record: rich, Solstheim Dunmer Additions' bed (cloth mattress and blanket, no fur) and the Xanmeer bed with its pelt part repainted; middle, King of the Murkmire's rustic, single and double beds with their three pelt parts repainted in held cloth (the Dunmer bedding of Solstheim Dunmer Additions, plain, red or purple, or Skyrim's rugs); poor, the cloth sleeping mat and the hammock |
 | Baskets and gourds | Skyrim's | Ashlander and Here There Be Monsters native baskets, KotM wall baskets, the gourd from the Unofficial Patch |
 
 So test b leaves only one real gap among small pieces: **shop and trade signs** (the room kit, a whole-building
@@ -159,6 +168,14 @@ authors and the modders' resources category; every find with its link, terms and
   us) give the banner cloths. The emblems painted on them (candidate 1) are still ours to make.
 - **Bells:** still nothing. Only wind chimes exist (https://www.nexusmods.com/skyrimspecialedition/mods/122963); no
   bronze, temple or ship's bell and no gong is on Nexus, so the two bells stay candidate 3.
+- **Beds:** no marsh bed without fur exists on Nexus. The nearest are Beds - A Resource Pack
+  (https://www.nexusmods.com/skyrimspecialedition/mods/104232, 20 beds; the description asks that each bed's author be
+  credited) and Stroti's Rustic Furniture Resource (https://www.nexusmods.com/skyrim/mods/24450, older Skyrim; "You may
+  use the meshes and textures for your own mods as long as you give credit and you do not charge money for it"), both
+  European frames. sothasimp's bed replacers (Rustic Repose 138889, Redoran Reverie 132997, Ignoble Beds 114607) and Use
+  Those Blankets (75481) replace Skyrim's own beds for every player and are not resources. Searched: hammock, sleeping
+  platform, reed, woven, wicker, bamboo and cloth beds, tropical, jungle, Argonian, Khajiit and Redguard furniture,
+  furniture and bed resources, in both editions. The beds above are repainted held pieces instead.
 - **Tableware:** nothing for a marsh people. Gourdeous (mods/75911) has gourd vessels; the held gourd and baskets
   already cover the need.
 - **Woven furniture:** Garnet's Wicker Set (https://www.nexusmods.com/skyrim/mods/66282, a free resource with credit,
