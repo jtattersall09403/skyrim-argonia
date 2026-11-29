@@ -476,7 +476,8 @@
   "agent-20261129T173019",
   "agent-20261129T173154",
   "agent-20261129T173540",
-  "agent-20261129T182138"
+  "agent-20261129T182138",
+  "agent-20261129T192608"
  ],
  "draft": {
   "add": [
@@ -1954,6 +1955,26 @@
    "owner_save": "open session",
    "rows": [
     "Black Marsh.esm:1BEC76"
+   ]
+  },
+  {
+   "save": "agent-20261129T192608",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T192608",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m13-m65.DWF5TG9T25XRHY057P8DNA78E2"
+   ]
+  },
+  {
+   "save": "agent-20261129T192608",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T192608",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "Black Marsh.esm:1BEBB1"
    ]
   }
  ]
