@@ -398,7 +398,8 @@
   "agent-20261129T131923",
   "agent-20261129T131925",
   "agent-20261129T131927",
-  "agent-20261129T131928"
+  "agent-20261129T131928",
+  "agent-20261129T164207"
  ],
  "agent_answers": [
   {
@@ -452,6 +453,30 @@
    "owner_save": "open session",
    "rows": [
     "quest.main.mn02/npc.mn02.crocodile-2"
+   ]
+  },
+  {
+   "save": "agent-20261129T164207",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T164207",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.LOOK037PLACE",
+    "outpost-m11-m63.LOOK038PLACE",
+    "outpost-m11-m63.LOOK039PLACE",
+    "outpost-m11-m63.LOOK040PLACE",
+    "outpost-m11-m63.LOOK045PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261129T164207",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T164207",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S"
    ]
   }
  ]
