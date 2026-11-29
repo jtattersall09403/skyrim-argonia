@@ -2388,6 +2388,12 @@ def kept_problems(pid: str, shard: Path, keep_going: bool) -> bool:
     return keep_going or not probs
 
 
+def written_shards(out: Path, places: list[str]) -> list[str]:
+    """The plans the plugin is written from: each place of this tree's places that has one. The shards folder is
+    shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out."""
+    return sorted(str(p) for p in (out / "shards").glob("*/plan.json") if p.parent.name in set(places))
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places build")
     ap.add_argument("places", nargs="*")
@@ -2456,7 +2462,7 @@ def main(argv: list[str]) -> int:
             log(f"  note: {n}")
     if a.plan:
         return 0
-    shards = sorted(str(p) for p in (out / "shards").glob("*/plan.json"))
+    shards = written_shards(out, variant.game_places(root))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()
