@@ -241,7 +241,7 @@ def source_refs(bases, rng, cells, pfx, nbuild, nenter):
     refs.append(ref(f"{pfx}.wall0", bases.get("CollisionMarker", "marker", model=None), "marker",
                     [b0["pos"][0] - 330 * sn, b0["pos"][1] + 330 * c, b0["pos"][2] + 120], list(b0["rot"]),
                     primitive={"type": "Box", "bounds": [400.0, 16.0, 120.0], "color": [255, 255, 0], "unknown": 0.15}))
-    # the second building made a composite house: a porch before it and a bedroll inside it (the draft's unit `h01`
+    # the second building made a composite house: a porch before it and a bedroll inside it (the source structure `h01`
     # holds the building, its door and its porch; the bedroll is in it by standing within it)
     b1 = next(r for r in refs if r["id"] == f"{pfx}.b1")
     c, sn = math.cos(b1["rot"][2]), math.sin(b1["rot"][2])
@@ -352,7 +352,7 @@ def main():
         if "enable_parent" in r:
             nr["enable_parent"] = dict(r["enable_parent"], ref=r["enable_parent"]["ref"].replace("src", "fixplace", 1))
         if r["id"] in ("src.b1", "src.d1", "src.porch1"):
-            nr["cluster"] = "h01"
+            nr["struct"] = "h01"   # the source structure the draft bundle stamps (units.source_units)
         if r["id"] == "src.d1":   # where one arrives coming out of the house
             nr["door"]["arrival"] = [round(x, 2), round(y - 120, 2), round(z, 2)]
         drefs.append(nr)

@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { api } from './api.js';
 import { loadModel } from './objects.js';
 import { figureGeometry } from './people.js';
-import { spotRow, moveOp, turned, keptRow, drawAs } from './quest_ops.js';
+import { spotRow, moveOp, turned, keptRow, drawAs, ownMaterial } from './quest_ops.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const GOLD = '#d4a017', GOLD_SEL = '#ffcf33';
@@ -56,7 +56,7 @@ export class Quests {
           loadModel(it.model, 0, 0, 'other').then((parts) => {
             if (!parts?.length || parts.placeholder || this.markers.get(it.id) !== m) return;
             const real = new THREE.Group();
-            for (const p of parts) real.add(new THREE.Mesh(p.geometry, p.material));
+            for (const p of parts) real.add(new THREE.Mesh(p.geometry, ownMaterial(p.material)));
             m.add(real); m.userData.real = real; this.refresh();
           });
         }
@@ -73,7 +73,7 @@ export class Quests {
       const col = mine ? GOLD_SEL : (KIND_COLOUR[it.kind] || GOLD);
       m.userData.pin.visible = !m.userData.real;   // the real thing drawn: its name label alone marks it
       for (const c of m.userData.pin.children) { c.material.color.set(col); c.material.wireframe = drafted; c.material.transparent = drafted; c.material.opacity = drafted ? 0.6 : 1; }
-      m.userData.real?.traverse((o) => { if (o.isMesh) { o.material.transparent = drafted; o.material.opacity = drafted ? 0.55 : 1; } });
+      m.userData.real?.traverse((o) => { if (o.isMesh) for (const x of [o.material].flat()) { x.transparent = drafted; x.opacity = drafted ? 0.55 : 1; } });
       m.userData.at = [p[0], p[1], z];
     }
     for (const [id, m] of this.markers) if (!seen.has(id)) { m.removeFromParent(); this.markers.delete(id); }

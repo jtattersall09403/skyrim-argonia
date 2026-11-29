@@ -638,6 +638,19 @@ export class Panels {
       sendBox.replaceChildren(ask);
     };
     sendBox.append(sendBtn);
+    // the lessons of his edits so far, without a finalise: each fault edit taught once (tools/places/lessons_now.py)
+    const lessonsBtn = el('<button class="quiet send-lessons-btn">Send lessons from my edits now</button>');
+    lessonsBtn.disabled = off.active;
+    lessonsBtn.onclick = async () => {
+      lessonsBtn.disabled = true;
+      try {
+        await a.autosave?.();
+        const r = await api.lessonsNow(pid);
+        a.toast(r?.edits ? `Sent. An agent is learning from ${r.edits === 1 ? 'one edit' : `${r.edits} edits`} of yours it has not learnt from yet; the place skills change when it ends.` : 'Every edit of yours so far has been learnt from already.', 7000);
+      } catch (e) { a.toast(`The lessons were not sent: ${e.message}. Try again.`, 7000); }
+      lessonsBtn.disabled = false;
+    };
+    sendBox.append(lessonsBtn);
     if (!unsent.length && list.length) sendBox.append(el('<p class="tag">Every note has been sent.</p>'));
     if (off.active) sendBox.append(el('<p class="tag">Offline: notes are kept on this tablet. Sending them to the agent needs the build machine; they go with your offline work when you send it, and arrive unsent.</p>'));
     // the notes kept with changes (the note bar under the views, or History): each with the changes it is about

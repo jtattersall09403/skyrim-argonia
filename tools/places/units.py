@@ -8,9 +8,10 @@
         and boardwalk piece: what its end line meets, the gap along and in height, the verdict (shape.joints)
 
 A house unit is its building body with the platform or deck it stands on, the posts under them, the steps and
-railings at its deck, the doors set in its walls (and the room they lead to) and what rests on, hangs on or is fixed
-to it; a walkway, bridge or dock is a unit of its own whose joins name the units it rests on; a boat, a rack, a stall
-is a small unit. A Hist is one unit: its trunk with its roots, glands, gland roots, flowers, vine floors, the gland
+railings at its deck, the doors set in its walls (two bodies near each other whose doors lead to one room are one
+house) and what rests on, hangs on or is fixed to it (a light or an effect held by a built piece, never by another
+light); a walkway, bridge or dock is a unit of its own whose joins name the units it rests on; a boat, a rack, a
+stall is a small unit. A Hist is one unit: its trunk with its roots, glands, gland roots, flowers, vine floors, the gland
 lights and chimes hung in its crown, and its sap pool, kept in the source's arrangement about the trunk. Other trees,
 rocks, roots and ground cover belong to the ground (a plant standing on a deck excepted).
 Membership comes from contact and support among the SOURCE's pieces at the source's positions (the look tool's
@@ -46,6 +47,7 @@ SILL_TOL = 16.0        # a door's sill against its floor may differ from the sou
 HIGH_DECK = 250.0      # a deck this far over the ground needs steps
 GROUND_LEG = 96.0      # how far a body standing on the ground (no deck) may sink: its foundation
 TOUCH = 16.0
+ROOM_NEAR = 256.0      # two bodies whose doors lead to one room are one house when they stand this near
 SMALL_SINK = 48.0      # a small unit (a rack, a cart) may sink this far into the ground at its lowest corner's ground
 # the word lists are the one classifier's (tools/places/classify.py)
 from tools.places.classify import (BODY_WORDS, DECK_WORDS, GROUND_KINDS, RAIL_WORDS,  # noqa: E402
@@ -154,7 +156,7 @@ def _role0(p: dict) -> str:
         return "door"
     if p.get("kind") in LOOSE and not p.get("model"):
         return "loose"
-    if kind_of(p) in NOT_STRUCTURE:
+    if kind_of(p) in NOT_STRUCTURE or geom.effect(p):
         return "fixture"   # a light, effect, marker, fixture or mound: never a body, deck, post, steps or span
     if STEPS_RE.search(w) and p.get("kind") in ("building", "static"):
         return "steps"
@@ -257,7 +259,8 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
         for b in range(a + 1, len(bodies)):
             if gap(bodies[a], bodies[b]) < -TOUCH:
                 union(a, b)
-    # a door's room joins the bodies its doors are set in (a house with two doors is one house)
+    # a door's room joins the bodies its doors are set in that stand near each other (a house with two doors is one
+    # house; a shared room behind many houses' doors, far apart, joins none of them)
     door_body = {}
     for d in doors:
         near = sorted((gap(d, b), b) for b in bodies)
@@ -267,9 +270,10 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
     for d, b in door_body.items():
         room = (by[d].get("door") or {}).get("to_space")
         if room:
-            if room in by_room:
-                union(bodies.index(b), bodies.index(by_room[room]))
-            by_room[room] = b
+            for o in by_room.get(room, []):
+                if gap(b, o) <= ROOM_NEAR:
+                    union(bodies.index(b), bodies.index(o))
+            by_room.setdefault(room, []).append(b)
     groups: dict = {}
     for i, b in enumerate(bodies):
         groups.setdefault(find(i), []).append(b)
@@ -389,9 +393,9 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
         if p["id"] in unit_of or role0[p["id"]] not in ("loose", "fixture"):
             continue
         x, y, z = p["m"][0][3], p["m"][1][3], p["m"][2][3]
-        for q, u in list(unit_of.items()):
+        for q, u in list(unit_of.items()):   # held by a built piece, never by another light or marker it joined
             lo, hi = boxes[q]
-            if units[u]["kind"] not in ("thing", "hist") and lo[0] - 32 <= x <= hi[0] + 32 and lo[1] - 32 <= y <= hi[1] + 32 and lo[2] - 32 <= z <= hi[2] + 64:
+            if role0[q] not in ("loose", "fixture") and units[u]["kind"] not in ("thing", "hist") and lo[0] - 32 <= x <= hi[0] + 32 and lo[1] - 32 <= y <= hi[1] + 32 and lo[2] - 32 <= z <= hi[2] + 64:
                 add(p["id"], u, "hanging" if p.get("kind") == "light" or role0[p["id"]] == "fixture" else "on")
                 break
 
@@ -454,6 +458,41 @@ def _centre(un, boxes):
     if not ids:
         return (0.0, 0.0)
     return (round(float(np.mean([boxes[i][0][0] for i in ids]))), round(float(np.mean([boxes[i][0][1] for i in ids]))))
+
+
+def geom_src() -> bytes:
+    return Path(geom.__file__).read_bytes() + Path(__file__).with_name("classify.py").read_bytes()
+
+
+def source_units(source_id: str, bundles: Path) -> dict[str, str]:
+    """{source exterior ref id: its unit's id} for every unit of two or more pieces, derived on the source bundle by
+    `derive` and kept beside the bundles, keyed by the source bundle's stamp, the models' measured extents and this rule's code. The
+    studio's tap selects by it (the draft bundle stamps each row's `struct` from it, tools/places/draft_bundle.py)."""
+    import hashlib
+    from tools.places.draft import io
+    bj, fp = bundles / f"src.{source_id}" / "bundle.json", bundles.parent / "footprints.json"
+    if not bj.exists():
+        return {}
+    h = hashlib.sha256(Path(__file__).read_bytes() + geom_src() + bj.read_bytes() + (fp.read_bytes() if fp.exists() else b"-")).hexdigest()[:16]
+    cache = bundles.parent / "units" / f"src.{source_id}.{h}.json"
+    try:
+        return json.loads(cache.read_text())
+    except (OSError, ValueError):
+        pass
+    src = io.load(f"src.{source_id}", bundles)
+    pcs = pieces_of(src.exterior.refs, src.bases, footprint_bounds(bundles.parent))
+    out = {}
+    for un in derive(pcs, src.ground, src.bases):
+        ids = [i for v in un["pieces"].values() for i in v]
+        if len(ids) > 1:
+            out.update({i: un["id"] for i in ids})
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    for old in cache.parent.glob(f"src.{source_id}.*.json"):
+        old.unlink(missing_ok=True)
+    tmp = cache.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out))
+    tmp.replace(cache)
+    return out
 
 
 # ---------- a place ----------

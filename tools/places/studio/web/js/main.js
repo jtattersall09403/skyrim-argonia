@@ -473,7 +473,7 @@ class Studio {
         return { pos: r.pos, r: s * (r.scale ?? 1) * 0.8 };
       }),
     });
-    g.on = this.grassOn(); return g;
+    g.on = this.grassOn() && this.floraOn(); return g;
   }
   grassOn() { return !AGENT && store.get('studio.grass.v1') !== 'off'; }
   // The helpers the game never shows in play (markers.js): drawn and picked while Markers is on (on by default).
@@ -486,8 +486,20 @@ class Studio {
   helperShown(r) { return this.markersOn() || !isHelper(r, this.bases.get(r.base) || this.srcBases?.get(r.base)); }
   setGrass(on) {
     store.set('studio.grass.v1', on ? 'on' : 'off');
-    for (const s of [this.ours, this.src]) s.grass?.setOn(on);
+    for (const s of [this.ours, this.src]) s.grass?.setOn(on && this.floraOn());
   }
+  // Trees and plants (the world's and the place's trees, plants, ground cover and grass): hidden, they are neither
+  // drawn nor picked, so the built things can be seen and worked; kept for this browser session.
+  floraOn() { try { return sessionStorage.getItem('studio.flora.v1') !== 'off'; } catch { return true; } }
+  setFlora(on) {
+    try { sessionStorage.setItem('studio.flora.v1', on ? 'on' : 'off'); } catch { /* the toggle still holds for the page */ this._floraOff = !on; }
+    $('#flora-btn')?.setAttribute('aria-pressed', String(!on));
+    if (!on) { for (const id of [...this.selection]) { const r = this.placeRefsById().get(id); if (r && VEG.has(r.kind)) this.selection.delete(id); } }
+    for (const s of [this.ours, this.src]) s.grass?.setOn(on && this.grassOn());
+    this.refreshSide(this.ours, { grass: false }); if (this.src?.layer) this.refreshSide(this.src, { grass: false });
+    this.tools.selectionChanged();
+  }
+  floraShown(r) { return !VEG.has(r.kind) || (this.floraOn() && !this._floraOff); }
   // world: the world's plants too (after clearing, restoring or a path); grass: regrow it (not during a drag's preview)
   refreshSide(side, { world = true, grass = true } = {}) {
     if (grass) side.grass?.invalidate();
@@ -497,14 +509,15 @@ class Studio {
         for (const r of this.worldRefs) {
           const veg = VEG.has(r.kind) || r.kind === 'rock' || r.kind === 'clutter';
           const off = veg && (this.isCleared(r) || (VEG.has(r.kind) && this.underPath(r)));
+          if (!this.floraShown(r)) continue;
           if (!off) list.push({ ref: r }); else if (this.showCleared) list.push({ ref: r, ghost: true });
         }
         side.world.setRefs(list);
       } else if (side.space !== 'exterior') side.world.setRefs([]);
       this.computeState();
-      side.place.setRefs(this.shownInState([...(this.model.spaces[side.space]?.refs.values() || [])]).filter((r) => this.helperShown(r)).map((r) => ({ ref: this.seated(r) })));
+      side.place.setRefs(this.shownInState([...(this.model.spaces[side.space]?.refs.values() || [])]).filter((r) => this.helperShown(r) && this.floraShown(r)).map((r) => ({ ref: this.seated(r) })));
       this.tools.drawSelection();
-    } else side.layer.setRefs(this.refsOf(side).map((r) => ({ ref: r })));
+    } else side.layer.setRefs(this.refsOf(side).filter((r) => this.floraShown(r)).map((r) => ({ ref: r })));
     side.view.lighting?.invalidate();   // a light added, moved or taken away lights the night view at once
     side.view.redraw();
   }
@@ -694,6 +707,11 @@ class Studio {
     const centreDot = (on) => { store.set('studio.centredot.v1', on ? 'on' : 'off'); $('#views').classList.toggle('no-centre-dot', !on); $('#centre-dot-btn').setAttribute('aria-pressed', String(on)); };
     $('#centre-dot-btn').onclick = () => centreDot($('#views').classList.contains('no-centre-dot'));
     centreDot(store.get('studio.centredot.v1') !== 'off');
+    $('#flora-btn').onclick = () => this.setFlora(!this.floraOn()); $('#flora-btn').setAttribute('aria-pressed', String(!this.floraOn()));
+    // dark by default (the bright scene beside a white page is too much); the choice is kept in this browser
+    const setTheme = (t) => { store.set('studio.theme.v1', t); document.documentElement.dataset.theme = t; $('#theme-btn').setAttribute('aria-pressed', String(t === 'dark')); this.applyTheme?.(); };
+    $('#theme-btn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    $('#theme-btn').setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
     document.querySelectorAll('.view .fs').forEach((b) => { b.onclick = () => { const v = b.closest('.view'); v.classList.toggle('full'); b.setAttribute('aria-pressed', v.classList.contains('full')); }; });
     $('#time').oninput = (e) => this.setTime(Number(e.target.value));
     // each view's day and night switch; with the People tool on it moves the time of day, which both views follow

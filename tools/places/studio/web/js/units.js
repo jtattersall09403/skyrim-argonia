@@ -3,15 +3,17 @@
 // whole. Pure: no three.js, no page; node tests it (test/units.test.mjs).
 //
 // Membership, one rule:
-//   1. a ref's own `unit` names its unit ("" takes it out of every unit); else the draft's `cluster` does;
+//   1. a ref's own `unit` names its unit ("" takes it out of every unit); else its `struct` does: the structure its
+//      source piece belongs to by contact and support among the source's pieces (tools/places/units.py derive,
+//      stamped by the draft bundle), never the draft's `cluster`, which is a whole neighbourhood laid as one;
 //   2. a building in no unit starts its own; a unit lying within another's body (its footprint mostly inside the
-//      body's pieces, its height within) is part of it, as a ship's sail is of its hull, a doorframe of its house and
-//      a tent's bedding cluster of the tent;
+//      body's pieces, its height within) is part of it, as a ship's sail is of its hull and a house's posts of the
+//      house the draft set in its place; two structures from rule 1 are never joined this way;
 //   3. a ref in no unit belongs to the unit of what it is seated `on`; else to the unit whose body piece it stands
 //      within (the smallest), in plan and between that piece's floor and roof (a bedroll inside a tent, a lamp on a
 //      ship's deck);
 // A unit's body is its buildings and its big pieces (200 by 200 units or more), never a marker, an effect or the
-// ground's things; a unit with no such piece is all body.
+// ground's things; a unit with no such piece is all body but its markers and effects (a unit of markers alone has none).
 //   4. plants, trees, ground cover, rocks and people belong to the ground, never to a unit but by their own `unit`.
 // A unit of one piece one sees (its lights and invisible walls aside) is no unit.
 
@@ -52,7 +54,7 @@ export function unitsOf(refs, baseOf, posOf = (r) => r.pos) {
   const of = new Map(), explicit = new Set();
   for (const r of live) {
     if (typeof r.unit === 'string') { explicit.add(r.id); if (r.unit) of.set(r.id, r.unit); }
-    else if (r.cluster && !GROUND.has(r.kind)) of.set(r.id, String(r.cluster));
+    else if (r.struct && !GROUND.has(r.kind)) of.set(r.id, `s.${r.struct}`);
   }
   for (const r of live) if (!of.has(r.id) && !explicit.has(r.id) && r.kind === 'building' && !onOf(r)) of.set(r.id, `u.${r.id}`);
   const groups = () => { const g = new Map(); for (const [id, u] of of) { if (!g.has(u)) g.set(u, []); g.get(u).push(id); } return g; };
@@ -60,7 +62,8 @@ export function unitsOf(refs, baseOf, posOf = (r) => r.pos) {
   // a unit's body: the boxes of its buildings and big pieces (all its pieces when it has none of those)
   const bodyOf = (ids) => {
     const big = ids.filter((id) => { const r = byId.get(id); return !GROUND.has(r.kind) && !helper(r) && (r.kind === 'building' || area(box.get(id)) >= BODY_AREA); });
-    return (big.length ? big : ids).map((id) => box.get(id));
+    const seen = ids.filter((id) => !helper(byId.get(id)));
+    return (big.length ? big : seen).map((id) => box.get(id));
   };
   const bodyArea = (bs) => bs.reduce((s, b) => s + area(b), 0);
   const inBody = (full, bs) => Math.min(area(full), bs.reduce((s, b) => s + overlap(full, b), 0)) / (area(full) || 1);
@@ -69,9 +72,12 @@ export function unitsOf(refs, baseOf, posOf = (r) => r.pos) {
   const order = [...g.keys()].map((u) => ({ u, body: bodyOf(g.get(u)) })).sort((a, b) => bodyArea(b.body) - bodyArea(a.body));
   for (let i = order.length - 1; i > 0; i--) {
     const A = order[i], full = union(A.body);
+    if (!full) continue;
+    const aStruct = g.get(A.u).some((id) => byId.get(id).struct);
     for (let j = 0; j < i; j++) {
       const B = order[j], bz = union(B.body);
-      if (!g.has(B.u) || bodyArea(B.body) < 1.5 * bodyArea(A.body)) continue;
+      if (!bz || !g.has(B.u) || bodyArea(B.body) < 1.5 * bodyArea(A.body)) continue;
+      if (aStruct && g.get(B.u).some((id) => byId.get(id).struct)) continue;   // two structures of the source's contacts stay apart
       if (inBody(full, B.body) < INSIDE || full.z0 > bz.z1 + ROOF || full.z1 < bz.z0 - FLOOR) continue;
       for (const id of g.get(A.u)) if (!explicit.has(id)) of.set(id, B.u);
       g = groups(); break;
@@ -99,7 +105,7 @@ export function unitsOf(refs, baseOf, posOf = (r) => r.pos) {
     const head = blds.length ? blds.reduce((h, id) => (box.get(id).z0 < box.get(h).z0 ? id : h), blds[0])
       : pool.reduce((h, id) => (area(box.get(id)) > area(box.get(h)) ? id : h), pool[0]);
     const hb = baseOf(byId.get(head)) || {};
-    units.set(u, { id: u, head, name: unitName(hb), members: ids, body: union(bodyOf(ids)), box: union(ids.map((id) => box.get(id))) });
+    units.set(u, { id: u, head, name: unitName(hb), members: ids, body: union(bodyOf(ids)) || union(ids.map((id) => box.get(id))), box: union(ids.map((id) => box.get(id))) });
   }
   return { units, of };
 }

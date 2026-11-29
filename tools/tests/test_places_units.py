@@ -301,3 +301,19 @@ def test_a_join_a_step_off_its_source_is_within_a_step_and_more_is_mismatched():
     assert not U.mismatched(73.5, 57.4)                    # 16.1
     assert U.mismatched(-26.4, 4.8) and U.mismatched(59.2, 10.2)
     assert not U.mismatched(None, 3.0)
+
+
+def test_houses_far_apart_whose_doors_share_one_room_stay_two_and_a_light_never_holds_a_light():
+    rows = town()
+    for r in rows:   # one shared room behind both huts' doors (Helstrom's source sends nine houses to one cell)
+        if r.get("door"):
+            r["door"] = {"to_space": "Shared"}
+    BASES["candle"] = {"edid": "CandleLight", "kind": "light", "bounds": [[-200, -200, -200], [200, 200, 200]]}
+    try:   # c1 hangs in hut a; c2 stands only in c1's own box, outside every built piece
+        us = derive(rows + [row("s.c1", "candle", 312, 240, 800), row("s.c2", "candle", 312, 420, 800)])
+    finally:
+        BASES.pop("candle")
+    houses = [u for u in us if u["kind"] == "house"]
+    assert len(houses) == 2 and all(len(u["pieces"]["body"]) == 1 for u in houses)
+    held = {i for u in us for v in u["pieces"].values() for i in v}
+    assert "s.c1" in held and "s.c2" not in held

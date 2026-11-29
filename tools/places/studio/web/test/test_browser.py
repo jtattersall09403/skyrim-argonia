@@ -606,7 +606,7 @@ def test_35_tablet_layout_of_the_new_controls(browser, server, viewport):
     p.page.click("#rail [data-tool=select]")
     house = p.ev("(id) => studio.seated(studio.model.spaces.exterior.refs.get(id)).pos", "fixplace.b1")
     look_at(p, "ours", house, dist=3000, pitch=1.0)
-    p.ev("studio.tools.selectUnit(studio.unitIndex().units.get('h01'))")
+    p.ev("studio.tools.selectUnit(studio.unitIndex().units.get('s.h01'))")
     p.page.wait_for_timeout(200)
     assert p.ev(LAYOUT) == [], f"unit selected: {p.ev(LAYOUT)}"
     p.shot(f"35-unit-{viewport['width']}")
@@ -655,7 +655,7 @@ def test_36_handles_beside_and_controller(browser, server, viewport):
     look_at(pad, "ours", house, dist=3000, pitch=1.0)
     pad.page.wait_for_function("(id) => [...studio.ours.place.groups.values()].some((g) => g.fullParts && g.refs.some((r) => r.id === id))", arg="fixplace.b1")
     for panel in ("open", "closed"):
-        pad.ev("studio.tools.selectUnit(studio.unitIndex().units.get('h01'))")
+        pad.ev("studio.tools.selectUnit(studio.unitIndex().units.get('s.h01'))")
         if panel == "closed":
             pad.ev("studio.panels.close()")
         assert pad.ev("!document.getElementById('panel').hidden") == (panel == "open"), panel

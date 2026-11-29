@@ -4,13 +4,14 @@
   seat:    tools.places.seat.ground_for(place_id).at(x, y)
   ground:  tools.places.ground_check.status() -> {ground_sha, deployed_sha, match, ...}
   runs:    tools.places.finalise.start(place_id, save_id) / read_run(run_dir)
-  notes:   tools.places.notes_batch.start(place_id, places)"""
+  notes:   tools.places.notes_batch.start(place_id, places)
+  lessons: tools.places.lessons_now.start(place_id) when his session holds fault edits no lessons run has taken"""
 from __future__ import annotations
 
 import threading
 from pathlib import Path
 
-from tools.places import assets, finalise, ground_check, notes_batch, seat
+from tools.places import assets, finalise, ground_check, lessons_now, notes_batch, seat
 
 
 def asset(kind: str, *args) -> Path | None:
@@ -54,3 +55,13 @@ def run_read(run_dir: Path) -> dict:
 
 def notes_start(place_id: str, places: Path) -> str:
     return notes_batch.start(place_id, places)
+
+
+def lessons_start(place_id: str, autosave: Path, places: Path) -> dict:
+    """Lessons from his session so far (lessons_now): started only when it holds fault edits not yet learnt from."""
+    try:
+        ops = (__import__("json").loads(autosave.read_text()).get("ops") or []) if autosave.exists() else []
+    except ValueError:
+        ops = []
+    n = len(lessons_now.untaken(ops, places / place_id))
+    return {"edits": n, "job": lessons_now.start(place_id) if n else None}

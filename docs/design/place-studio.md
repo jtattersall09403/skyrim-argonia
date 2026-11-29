@@ -847,11 +847,16 @@ move.
 A unit is what a builder would call one structure: a house with its porch, door, steps and lamps; a ship with its
 masts, rigging, gangplank and what stands on its deck; a tent with its bedrolls and chests. One rule says what is in
 a unit, worked out afresh from the space's refs whenever the place changes:
-1. a ref's own `unit` names its unit (`""` takes it out of every unit); else the draft's `cluster` does (never for a
-   plant, tree, ground cover, rock or person, which belong to the ground);
+1. a ref's own `unit` names its unit (`""` takes it out of every unit); else its `struct` does: the structure its
+   source piece belongs to, found by contact and support among the source's own pieces at the source's positions
+   (`tools/places/units.py` `derive`, the same units the look tool and the checks use; the draft bundle stamps each
+   carried row's `struct` from `units.source_units`, kept per source bundle). Never the draft's `cluster`, which is
+   a whole neighbourhood laid with one transform, and never for a plant, tree, ground cover, rock or person, which
+   belong to the ground;
 2. a building in no unit starts its own; a unit lying at least half inside another's body (its buildings and pieces
    of 200 by 200 units or more, never a marker or an effect), within its height, is part of it, the smaller into the
-   larger: a ship's sail into its hull, a doorframe into its house, a tent's bedding cluster into the tent;
+   larger: a ship's sail into its hull, a house's source posts into the house the draft set in its place; two
+   structures of rule 1 are never joined this way;
 3. a ref still in no unit belongs to the unit of what it is seated `on`, else to the smallest unit whose body piece
    it stands within, in plan and from 48 units under that piece's floor to 16 over its roof (a bedroll inside a tent,
    a lantern on a deck);
@@ -940,7 +945,12 @@ fingers: a second finger makes the pair the view's gesture and lets the handle's
 pan work only sometimes: the handle took the finger and the view saw one). A swipe turns the view about whatever is
 in the middle of the screen as it begins, selected or not (`view.js orbitBegin`): the first surface the middle ray
 meets, a piece's real triangles or else the ground, so close to a wall it turns about the wall and from far off about
-the ground or roof there; the camera does not jump, the turn point slides along the line of sight; with open sky in the middle it lies there 1500 units (about 21 m) off. A small white dot marks the middle of each view, the point a turn goes about; Centre dot in the view's bar turns it off and on (kept in the browser), and the asset explorer has the same dot and toggle.
+the ground or roof there; the camera does not jump, the turn point slides along the line of sight; with open sky in the middle it lies there 1500 units (about 21 m) off. A small white dot marks the middle of each view, the point a turn goes about; Centre dot in the view's bar turns it off and on (kept in the browser), and the asset explorer has the same dot and toggle. Hide plants in the same bar hides the trees, plants, ground cover and grass of the world and of the place: hidden,
+they are neither drawn nor tapped nor lassoed, so the built things can be seen and worked (kept for the browser
+tab's session). Dark switches the studio's panels, lists, dialogs and inputs between the dark look, the default,
+and the light one (kept in the browser; set before the page draws, so there is no white flash). A quest thing drawn
+as its model has materials of its own: a drafted spot draws see-through without touching the placed pieces that
+share its model's look.
 On a laptop's trackpad (`view.js wheel`) two fingers slid move the scene in the screen plane along the camera's right
 and up only, never towards or away from what is looked at at any tilt, eye level included; the scene moves the way a
 page scrolls under the same gesture, sideways as surely as up and down, at the depth of the first surface under the
@@ -1921,6 +1931,17 @@ about 70 s. Two costs remain, each a known next step:
    `docs/skill-fixes.md`, never code edits. If the agent fails or runs over budget the skill is left as it was,
    the chain completes, and the report says to rerun with `--relearn`.
 4. **Report**: `out/places/runs/<run_id>/report.md`, plain English, shown in the studio.
+
+**Lessons as you go.** The owner need not finalise to teach the recipes. The Notes panel's "Send lessons from my
+edits now" (`POST /api/place/<id>/lessons/now`), and every batch of notes he sends, start
+`python -m tools.places lessons-now <place_id>` under `tooling/job_guard.sh` when his autosaved session holds fault
+edits no lessons run has taken yet (none: nothing starts). It runs step 3, Learn, on those edits alone, in its own
+run folder `out/places/runs/<place_id>.lessons.<time>/`, one run of a place at a time. Each edit a Learn step takes
+(here or in a finalise) is written to the place's lessons ledger `edits/lessons-taken.jsonl`, `{key, run, at}`,
+keyed by what the edit does (op, ids, before and after; never its number, time, call or note), and committed with
+the skill change; every later Learn leaves out the edits the ledger holds, so the finalise of a save holding them
+teaches only what is new, and a save whose fault edits were all learnt runs no agent. A run that fails takes
+nothing. Notes, too, need no Save: Send hands them to the notes agent at once (Notes for the agent).
 
 `run_id` is `<place_id>.<save_id>`. Each step writes `<step>.done` in the run folder; a rerun resumes at the first
 step without one. `state.json` (`{run_id, place_id, save_id, state: running|done|failed, step, steps:{...},

@@ -380,9 +380,15 @@ def put_back(run: Run) -> None:
 
 
 def step_learn(run: Run, budget: float, turns: int) -> dict:
+    from tools.places import lessons_now
     save = json.loads(run.save_path.read_text())
-    if not any(op.get("call", "fault") == "fault" for op in save["ops"]):
+    faults = [op for op in save["ops"] if op.get("call", "fault") == "fault"]
+    if not faults:
         return {"status": "nothing to learn", "why": "every edit was marked as a taste call"}
+    learnt = lessons_now.taken(run.place)   # edits a lessons run took mid-session are never learnt twice
+    save["ops"] = [op for op in save["ops"] if op.get("call", "fault") != "fault" or lessons_now.op_key(op) not in learnt]
+    if not any(op.get("call", "fault") == "fault" for op in save["ops"]):
+        return {"status": "nothing to learn", "why": "the lessons from every one of these edits were drawn already, as you went"}
     if not run.skill.exists():
         return {"status": "did not run", "why": f"the place skills' map is not at {run.skill}"}
     started = run.dir / "learn.started"
@@ -438,7 +444,8 @@ def step_learn(run: Run, budget: float, turns: int) -> dict:
             skill.write_text(draft.read_text())
             rewritten.append(skill)
     titles = "; ".join(lz.get("lesson", "")[:90] for lz in lessons.get("lessons", []))
-    paths = [run.skill] + rewritten + ([run.fixes] if run.fixes.exists() else [])
+    taken = lessons_now.mark(run.place, [op for op in save["ops"] if op.get("call", "fault") == "fault"], run.run_id)
+    paths = [run.skill] + rewritten + ([run.fixes] if run.fixes.exists() else []) + [taken]
     sha = commit_skill(run, f"place skills: lessons from {run.place_id} (save {run.save_id}): {titles or 'nothing general'}",
                        paths)
     return {"status": "ok", "commit": sha, "cost_usd": cost, "turns": turns_used}

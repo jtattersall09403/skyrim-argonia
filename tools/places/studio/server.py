@@ -550,7 +550,21 @@ async def notes_send(req: web.Request) -> web.Response:
         return jerr(400, str(e))
     await commit_notes(req.app, pid, f"places: the owner sent {len(out['sent'])} studio note(s) on {pid} ({out['batch']})")
     job = await asyncio.get_running_loop().run_in_executor(None, links.notes_start, pid, cfg.places)
-    return jok(out | {"job": job}, status=202)
+    lessons = None   # each batch also sends the lessons of his edits so far (the served studio only, never a test's)
+    if cfg.commit:
+        lessons = await asyncio.get_running_loop().run_in_executor(None, links.lessons_start, pid, cfg.out / AUTOSAVE / f"{pid}.json", cfg.places)
+    return jok(out | {"job": job, "lessons": lessons}, status=202)
+
+
+async def lessons_now(req: web.Request) -> web.Response:
+    """Send lessons now: the place-lessons agent on his autosaved session's fault edits that no lessons run has taken
+    yet (tools/places/lessons_now.py), with no finalise: {edits, job}."""
+    pid, cfg = req.match_info["place_id"], req.app["cfg"]
+    await body_capped(req, 4096)
+    if not PLACE_ID.match(pid):
+        return jerr(400, "bad place id")
+    out = await asyncio.get_running_loop().run_in_executor(None, links.lessons_start, pid, cfg.out / AUTOSAVE / f"{pid}.json", cfg.places)
+    return jok(out, status=202)
 
 
 async def needs_get(req: web.Request) -> web.Response:
@@ -913,6 +927,7 @@ def make_app(cfg: Config | None = None) -> web.Application:
     r.add_get("/api/place/{place_id}/items", items_get)
     r.add_post("/api/place/{place_id}/notes", notes_post)
     r.add_post("/api/place/{place_id}/notes/send", notes_send)
+    r.add_post("/api/place/{place_id}/lessons/now", lessons_now)
     r.add_get("/api/place/{place_id}/needs", needs_get)
     r.add_get("/api/place/{place_id}/quests", quests_get)
     r.add_post("/api/place/{place_id}/needs/changed", needs_changed_post)

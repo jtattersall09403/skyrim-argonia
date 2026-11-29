@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Place Studio</title>
 <link rel="icon" href="data:,">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('studio.theme.v1') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <link rel="stylesheet" href="css/studio.css">
 <script>
 // Before anything else: tell the server what this page does and what fails (out/places/studio-client.log), so a
@@ -67,6 +68,8 @@ __say('page', { w: innerWidth, h: innerHeight, dpr: window.devicePixelRatio });
         <button id="markers-btn" class="bar-btn" aria-pressed="true" aria-label="Markers: show the helpers the game never shows in play" title="Markers"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg><span>Markers</span></button>
         <button id="walkmesh-btn" class="bar-btn" aria-pressed="false" aria-label="Walking mesh: show where people can walk" title="Walking mesh"><svg viewBox="0 0 24 24"><path d="M3 17 9 7l6 10 6-10"/><path d="M3 17h18M6 12h12"/></svg><span>Walking mesh</span></button>
         <button id="centre-dot-btn" class="bar-btn" aria-pressed="true" aria-label="Centre dot: the point a turn goes about" title="Centre dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="8"/></svg><span>Centre dot</span></button>
+        <button id="flora-btn" class="bar-btn" aria-pressed="false" aria-label="Hide trees and plants: see and pick only what is built" title="Hide trees and plants"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-4 0-6-3-6-6 3 0 6 2 6 6zM12 14c4 0 6-3 6-6-3 0-6 2-6 6z"/><path d="M4 4l16 16"/></svg><span>Hide plants</span></button>
+        <button id="theme-btn" class="bar-btn" aria-pressed="true" aria-label="Dark mode for the studio's panels" title="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Dark</span></button>
         <label id="state-wrap" class="pick state-pick" hidden><span class="pick-label">Quest state</span><select id="state-pick" aria-label="Quest state: the place as the player sees it in each state a quest puts it in"></select></label>
         <span class="bar-gap"></span>
         <button id="show-src" class="bar-btn" hidden aria-label="Show the source place"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Source</span></button>

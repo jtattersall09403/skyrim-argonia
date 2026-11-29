@@ -30,3 +30,10 @@ export function drawAs(item) {
   if (item.kind === 'person') return 'person';
   return item.model ? 'model' : 'pin';
 }
+
+// A quest thing drawn as its model gets materials of its own: a drafted spot is drawn see-through, and the model's
+// materials are shared with every placed piece of the same look (objects.js plainMaterial), so changing them in
+// place would turn every door, crate or cage of that look in the place see-through with it.
+export function ownMaterial(shared) {
+  return Array.isArray(shared) ? shared.map((m) => m.clone()) : shared.clone();
+}

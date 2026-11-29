@@ -37,6 +37,7 @@ export const texUrl = (path, size = 256) => `${BASE}/asset/tex?path=${encodeURIC
 
 const NEEDS_MACHINE = {
   finalise: 'Finalising needs the build machine. Your work is kept on this tablet: when you are back online, send it and finalise from the Offline panel.',
+  lessonsNow: 'Sending lessons needs the build machine. Your edits are kept on this tablet; send them when it is back.',
   sendNotes: 'Sending notes to the agent needs the build machine. Your notes are kept on this tablet and go with your offline work when you send it.',
   run: 'A finalise run can only be followed online.',
   useVariant: 'Choosing which draft is the place needs the build machine: do it when you are back online.',
@@ -98,6 +99,7 @@ const online = {
   note: (id, body) => getJSON(`/place/${id}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   // every unsent note to the agent as one batch, which starts it: {batch, sent, job}
   sendNotes: (id) => getJSON(`/place/${id}/notes/send`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }),
+  lessonsNow: (id) => getJSON(`/place/${id}/lessons/now`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }),
   heartbeat: () => fetch(BASE + '/heartbeat', { method: 'POST', credentials: 'same-origin', keepalive: true }).catch(() => {}),
 };
 // Offline: writes to this device, reads from what it holds (the service worker answers the plain reads).

@@ -22,17 +22,17 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | C2 | A plan for people's appearances: parameterised, hierarchical by tribe and region, heads matching bodies | looks | done (plan docs/design/appearances.md; profiles and resolver built, tested on the six places) |
 | C3 | Place maps in the studio (interactive, made and updated automatically with drafting) and a minimap in the editor | studio-maps | todo |
 | C4 | Agents vary the interior design, layout and furnishing of shared interiors as part of drafting (with Project Tamriel's interior guide) | place-skills | todo |
-| C5 | The unit rule over-selects in Helstrom | studio-fixes | todo |
+| C5 | The unit rule over-selects in Helstrom | studio-fixes | done (a tap selects the source structure by contact and support, never the draft's cluster; Helstrom 1 unit of 944 pieces to 60, largest 18) |
 | C6 | The sick Hist's recolouring made plainly visible (new art allowed for this) | sick-hist | done (sick and dead Hist looks made from its own textures, sick/healed/dead states at Jal-Veesa and outpost-m6-m66) |
-| C7 | Studio workflow: notes, skill updates and agent actions as the owner goes, not only after finalise | studio-fixes | todo |
+| C7 | Studio workflow: notes, skill updates and agent actions as the owner goes, not only after finalise | studio-fixes | done (notes go at once with no Save; Send lessons now and every note batch teach the skills from his session, each edit once, ledger) |
 | C8 | Teel-Fen Weir's gear marked as not allowed reconciled | weir-gear | done (the levy's worn issue allowed above a poor ceiling in the studio and stock check; Heem-Jasa's tunic restocked to plain cloth; the other five places had none) |
 | C9 | Skills: the first step after carrying a source place is like-for-like swaps by hand from the piece index with visual inspection | place-skills | todo |
-| C10 | Studio dark mode, on by default | studio-fixes | todo |
-| C11 | Studio toggle to hide trees and plants | studio-fixes | todo |
+| C10 | Studio dark mode, on by default | studio-fixes | done (dark by default, Dark toggle kept in the browser, no white flash) |
+| C11 | Studio toggle to hide trees and plants | studio-fixes | done (Hide plants: trees, plants, ground cover and grass neither drawn nor picked, kept per tab session) |
 | C12 | Every city has designed ways in from the world's roads, found and jumped to in the studio | studio-maps, city | todo |
 | C13 | Cities are planned around streets, alleys and squares; Helstrom's loose houses and blocked entrances put right | city | todo |
 | C14 | A studio tab to jump to and explore a place's services | studio-maps | todo |
-| C15 | Doors are translucent in the studio: fixed | studio-fixes | todo |
+| C15 | Doors are translucent in the studio: fixed | studio-fixes | done (a drafted quest thing made its model's shared materials see-through; it now has its own) |
 | C16 | The clothing picker chooses Naga and Kothringi dress anywhere: fixed | weir-gear | done (the weapon and armour pickers now keep a people's make to its own, as the clothing picker has since 2026-11-25; a tested check over every place; 26 Naga pieces at Helstrom, Jal-Veesa and the weir replaced) |
 | C17 | CLAUDE.md: never alert the owner that something was not checked in game | lead | done (this file's first commit) |
 | C18 | Every studio note and everything else left in the studio on the drafted places actioned (owner's comment on #108, 2026-11-29: "Also on places: action all the notes and everything on drafted places from the studio") | studio-notes | todo |

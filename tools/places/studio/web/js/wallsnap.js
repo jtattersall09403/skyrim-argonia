@@ -80,7 +80,7 @@ export function lightFor(fix, base, refs, baseOf, table = {}) {
     const [light] = pair, local = localOf(light, f);
     const [pos, rot] = poseFor(local, fix, light);
     const out = JSON.parse(JSON.stringify(light));
-    delete out.id; delete out.src; delete out.cluster; delete out.unit;
+    delete out.id; delete out.src; delete out.cluster; delete out.struct; delete out.unit;
     return { ...out, pos: pos.map((v) => Math.round(v * 100) / 100), rot, layer: 'place' };
   }
   return null;

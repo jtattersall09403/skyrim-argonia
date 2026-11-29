@@ -1,11 +1,13 @@
 ---
 name: place-lessons
-description: Turn the owner's finalised studio edits of one place into better place recipes. Reads the save's fault edits and the owner's notes with the changes they cover, finds the patterns behind them, and rewrites the place sub-skill that owns each class (place-people for edits to who a person is, place-stock for edits to what a place holds) so the next place gets each class right first time; taste edits stay that place's preferences. Run headless by the finalise chain, one run per finalised save.
+description: Turn the owner's studio edits of one place, as he goes or finalised, into better place recipes. Reads the save's fault edits and the owner's notes with the changes they cover, finds the patterns behind them, and rewrites the place sub-skill that owns each class (place-people for edits to who a person is, place-stock for edits to what a place holds) so the next place gets each class right first time; taste edits stay that place's preferences. Run headless by the finalise chain and by lessons-now, each edit taught once.
 ---
 
 # Place lessons
 
-The owner edits an agent's draft of a place in the studio and finalises the save. Every edit is marked `fault`
+The owner edits an agent's draft of a place in the studio; the lessons of his edits are drawn as he goes (from his
+autosaved session, `lessons-now`) and when he finalises the save, each edit once: the inputs hold only the fault
+edits no run has taught yet. Every edit is marked `fault`
 (the builder got it wrong) or `taste` (a preference). Your job is to find what the fault edits say about the
 recipe that produced them, and change the recipe so a fresh agent working on any place gets that whole class of
 thing right first time. The recipe for where things stand, the streets, the rooms, the lights and people's placement

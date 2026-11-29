@@ -95,7 +95,11 @@ things, `tools/newworld/rebuild.sh plan` names each place they reach.
 
 The owner edits the place in the studio; his work is autosaved as he goes and stays his, open, until he chooses to
 save and finalise it (finalise applies it, builds, checks and runs `place-lessons`). Saving and finalising are his
-alone: an agent never saves or finalises for him, and nothing an agent does waits for either.
+alone: an agent never saves or finalises for him, and nothing an agent does waits for either. His notes reach the
+notes agent the moment he sends them, with no Save, and the lessons of his fault edits so far are drawn as he goes
+(the studio's "Send lessons from my edits now", and each batch of notes he sends, run
+`python -m tools.places lessons-now <place>`); each edit is taught once, and his later finalise teaches only the
+rest (`docs/design/place-studio.md`, Lessons as you go).
 
 1. Read submitted notes with `python3 -m tools.places notes` (the studio's "submit for agent"; notes he has not
    submitted are his still). Answer each at once with a narrow change by the skill that owns it, landed on main at

@@ -2,7 +2,7 @@
 // and undo gives the spot back.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spotRow, moveOp, turned, keptRow, drawAs } from '../js/quest_ops.js';
+import { spotRow, moveOp, turned, keptRow, drawAs, ownMaterial } from '../js/quest_ops.js';
 import { modelFromFiles, modelToFiles, applyOp, revertOp } from '../js/edits.js';
 
 const item = { id: 'quest.main.mn04/thing.mn04.cage', quest: 'quest.main.mn04', ref: 'thing.mn04.cage' };
@@ -47,4 +47,14 @@ test('a person is a figure, a thing with a model is the model, anything else a p
   assert.equal(drawAs({ kind: 'person' }), 'person');
   assert.equal(drawAs({ kind: 'door', model: 'a.nif' }), 'model');
   assert.equal(drawAs({ kind: 'thing', model: null }), 'pin');
+});
+
+test("a drafted quest thing's see-through look never reaches the placed pieces that share its model's materials", () => {
+  // doors went see-through in the studio: a drafted quest door set its shared material's opacity in place
+  const mk = () => ({ transparent: false, opacity: 1, clone() { return { ...this }; } });
+  const shared = mk(), parts = [shared, mk()];
+  const own = ownMaterial(shared); own.transparent = true; own.opacity = 0.55;
+  assert.equal(shared.transparent, false); assert.equal(shared.opacity, 1);
+  const many = ownMaterial(parts); many[1].opacity = 0.55;
+  assert.equal(parts[1].opacity, 1); assert.notEqual(many[0], parts[0]);
 });

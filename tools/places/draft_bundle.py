@@ -29,7 +29,7 @@ BUNDLES = ROOT / "out" / "places" / "bundles"
 BASE_TYPE = {"static": "STAT", "door": "DOOR", "furniture": "FURN", "container": "CONT", "light": "LIGH",
              "activator": "ACTI", "plant": "FLOR", "tree": "TREE", "marker": "IDLM", "actor": "NPC_"}
 FILES = ("people", "paths", "clear", "land", "walk", "paint", "states")
-TOOL = "tools/places/draft_bundle.py v9"
+TOOL = "tools/places/draft_bundle.py v10"
 def _catalogue_path(root: Path = ROOT) -> Path:
     """This tree's asset catalogue, else the nearest enclosing tree's (a lane's worktree has none of its own, as
     scene.data_out finds the bundles)."""
@@ -211,6 +211,12 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
     spaces, counts = [], {}
     used: dict[str, int] = {}
     others: list[Path] = []   # the source bundles of rooms copied from other places: their bases too
+    try:
+        from tools.places import units
+        struct = units.source_units(place["source_id"], src.parent)
+    except Exception as e:   # no structures: the studio's tap falls back to its own rule
+        print(f"draft bundle {place_id}: no source units: {e!r}", flush=True)
+        struct = {}
     for sdir in sorted(p for p in (pdir / "spaces").iterdir() if p.is_dir()):
         sid, rows = sdir.name, jsonl(sdir / "refs.jsonl")
         info = json.loads((sdir / "space.json").read_text(encoding="utf-8")) if (sdir / "space.json").exists() else {}
@@ -219,6 +225,8 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
             if copy_src(info, src) != src:
                 others.append(copy_src(info, src))
         info = {"space_id": sid, "type": "exterior" if sid == "exterior" else "interior"} | info
+        if sid == "exterior":   # each carried row's structure, for the studio's tap (units.source_units)
+            rows = [dict(r, struct=struct[r["src"]]) if r.get("src") in struct else r for r in rows]
         if sid == "exterior" and (ground / "spaces" / "exterior" / "space.json").exists():
             info = json.loads((ground / "spaces" / "exterior" / "space.json").read_text()) | info
         (out / "spaces" / sid).mkdir(parents=True, exist_ok=True)
