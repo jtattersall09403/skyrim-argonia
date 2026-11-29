@@ -32,7 +32,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by `infra/gpu-box/places_deploy.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool.
-5. `python3 -m tools.places check <place_id>`: the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
+5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
