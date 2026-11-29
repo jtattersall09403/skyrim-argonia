@@ -1,285 +1,471 @@
-# A more Argonian magic: the decision
+# Magic in Argonia: the proposal
 
-Rewritten whole on 26 November 2026, to answer your request in issue #104. The first version of this page measured
-only the game as it is built today and ignored what our own plan already promises. You caught one case (the spell
-sellers). Checking the rest found 24 places where it contradicted, repeated or overlooked the plan. This version
-starts from the plan. Section 9 lists what was wrong before.
+Rewritten whole on 29 November 2026 to your feedback in issue #108 ("Magic proposal feedback"). This is one proposal,
+not a menu of options. It joins the two you leaned towards: **communion** is the native heart of it (each living Hist
+gives a power for a deed done for its people), and the **deep marsh** breadth (Argonian destruction and conjuration,
+enemies who cast, native sellers in every culture, spellmaking) comes almost entirely from other people's spell mods,
+curated and placed by us. We author only what no mod has: summons of our own marsh creatures, three sludge spells and
+the communion powers themselves.
 
-The evidence is in four notes beside this page:
-[what-the-plan-already-says.md](what-the-plan-already-says.md) (every spell, seller, blessing and power our quests
-and place records already hold, with file and line), [stack-inventory.md](stack-inventory.md) (every spell the game
-has and what can be reused), [lore-of-marsh-magic.md](lore-of-marsh-magic.md) (the lore, culture by culture) and
-[how-magic-mods-are-built.md](how-magic-mods-are-built.md) (how spell mods are made and what each technique costs).
+The evidence sits beside this page: [stack-inventory.md](stack-inventory.md) (every spell the game holds today),
+[what-the-plan-already-says.md](what-the-plan-already-says.md) (every spell, seller and blessing our stories and
+place records already promise), [how-magic-mods-are-built.md](how-magic-mods-are-built.md) (how spell mods work) and
+[lore-of-marsh-magic.md](lore-of-marsh-magic.md) (the lore, culture by culture, rewritten to agree with this page).
 
-## 1. The decision in five lines
+**Words used below.** A *record* is one entry in the game's data. A *tome* is the book that teaches a spell. A *power*
+is used from the shout button, here once a day. A *dependency* is a mod the player downloads and we build on. Our *patch
+plugin* is a file of our own records that changes or uses another mod's records without copying them. *SPID* is
+Spell Perk Item Distributor, already in our stack, which hands spells to kinds of people by a text file. *Hist*: the
+great thinking trees. *Tree-minder*: the Argonian who tends a village's Hist. *Sisei-Xul*: our Argonian order of
+healers, makers and grave-singers.
 
-1. **The plan already holds most of a native magic**, in pieces: Argonian and foreign spell sellers, a blessing from
-   15 Hist trees, an Argonian order that teaches a spell in most of its quests, and the shout button set aside for
-   "Hist communion powers". What is missing is that the pieces are not yet one thing a player would notice.
-2. **You are choosing** how far to go beyond building the plan as written: no further, tie the pieces together with
-   words and looks, grow the Hist's blessing into the communion powers, or go on to a full native list and spellmaking.
-3. **I recommend "Communion"** (the "do more" option), begun with a pilot at one tree, Helstrom's.
-4. **Cost:** no fees, no new visual effects and no new scripts in the first three options. The cost is agent time,
-   which I can only rank (section 7). The fourth option includes the plugin of our own that spellmaking needs.
-5. **The schools are Skyrim's five**, by your ruling of 26 November; Mysticism is cut (section 5).
+## 1. In short
 
-**Words used below.** A record: one entry in the game's data (a spell, an effect, a book). A tome: the book that
-teaches a spell. Magic Expanded: the mod in our list that adds 139 Morrowind-style spells. A power: a spell-like
-ability used with the shout button, usually once a day. Hist: the great thinking trees of Black Marsh. Sap: what a
-Hist bleeds. A tree-minder: the Argonian who tends a village's Hist. A blessing: a helpful effect that lasts eight
-hours, as Skyrim's shrines give. The Sisei-Xul: our Argonian order of healers, makers and grave-singers. The quest
-form: our one way of writing quests as data; it can teach the player a spell or power under a name of ours.
+1. **One magic, five schools**, with a native tradition and a foreign one side by side in every school. Argonians sell
+   and teach lightning, poison, rot, water, stone, healing, cures, hush and stillness; Dunmer and Imperial mages sell the
+   classic fire, frost, shock and atronachs.
+2. **Six mods are added** to Magic Expanded, which we already hold: Odin, Apocalypse, Triumvirate, Elemental
+   Destruction Magic Redux, the alchemy overhaul you named (CACO) and Fourth Era Spell-Crafting for spellmaking. We use
+   a chosen part of each, about 150 spells in all; the rest are never sold, placed or given (section 3).
+3. **Mark and Recall** come in at Morrowind's level: an Apprentice spell for about 40 magicka each, sold by foreign
+   mages (section 6).
+4. **Seventeen Hist trees** each give a power for one small quest of their own, learnt with the shout-learning look and
+   sound (section 8).
+5. **We author 32 things only**: 12 summons of marsh creatures, 3 sludge spells and 17 communion powers, each designed
+   the way Bethesda designs a spell (section 11).
+6. **You have already approved** filling the gaps in what the plan holds (#108). What is left for you is four calls at
+   the end (section 14).
 
-## 2. The problem
+## 2. What is approved already, and what this adds
 
-The spells themselves are Skyrim's and Morrowind's: 258 that a tome teaches (91 from Skyrim, 27 from its add-ons, 139
-from Magic Expanded, plus Levitate). None was made for Black Marsh, and they look the same in a mangrove as on a
-glacier. Skyrim gave its own province a magic of its own, the shouts. We removed them, and decision 0012 set the
-button aside for "Hist communion powers", which nobody has designed since.
+You approved filling the gaps in what the plan already holds (#108). That covers: each planned seller's actual sheet,
+sellers for the cultures that have no magic, a Destruction seller, Master-level spells, the final fight's helps, and the
+endings' strong and lost blessings. Everything the plan already names stays as it is, with its names: the Sisei-Xul's
+Stoneflesh, Detect Dead, Waterbreathing, Circle of Protection, Poison Spray, Paralyze and Sun Fire; the Shadowscales'
+Muffle, Night-Eye and Invisibility; the Lampbearers' Calm, Throw Noise and Clairvoyance; the Eelskins' Telekinesis; House
+Cardruhn's necromancy; the 15 Hist blessings; the three ending powers.
 
-Our plan has grown native magic piece by piece, each for its own reason. Nothing yet says that the pieces are one
-tradition, how a player comes to feel it, or what a mage's whole game looks like from the first tome to the last.
+New in this page, for you to pass: the six mods; the curated sheets; Mark and Recall; the 32 authored records; the 17
+communion deeds and their learning moment; enemies who cast; the ecology changes of section 7.
 
-## 3. Why it matters
+## 3. How we use other people's mods
 
-- **Most of the work is already promised.** Making it read as one native magic is cheap compared with places, people
-  or art, and magic is on screen every minute a mage plays.
-- **The lore is clear and it is not Skyrim's.** Across five games Argonians are good at the same things: Illusion,
-  Mysticism (souls, memory, detection, moving things), Alchemy, healing and water. Destruction and Conjuration are
-  never theirs by nature. Hist magic is said to work "by different rules": given by the tree and carried in the body,
-  not studied. No Mages Guild survives in the province.
-- **Our stories lean on it.** The main quest turns on sap, visions and a tree's blessing, and its three endings change
-  what the trees will give the player. The Sisei-Xul call themselves the province's one native order of magic.
-- **It has to earn its place in play.** Health does not come back by itself in our game, the marsh poisons and sickens,
-  much of what is worth finding is under water, and fights are hard. Each native piece below does one of those jobs.
+**The method.** A chosen mod is a dependency the player downloads, like every mod in our stack. Our patch plugin, built
+from Spriggit records like the rest of `plugin/`, then does four things: it puts the chosen tomes on our sellers' sheets
+and in our loot; it changes a level or a cost where the lore or Morrowind asks for it; it makes our own powers and
+spells that point at the mod's effects; and it leaves everything else alone, so an unchosen spell is simply never sold,
+placed or given. The few mods that slip their tomes into Skyrim's loot lists by a start-up quest have that quest put on
+our vanilla-shutdown list (`mods/allowed-quests.json`, decision 0012), so their tomes never turn up. Nothing of theirs is
+copied into our repository or our files, so decision 0003 is kept and no author's grant is needed: this is how every
+patch on Nexus works.
 
-## 4. What the plan already holds
+**Permissions.** The Nexus API gives a mod's description but not its permissions tab, and the site refuses our fetch of
+the page (HTTP 403). So the table gives what each description says, word for word where it says anything. None of our
+uses needs more than "the player downloads it", which every author allows by publishing. Each adopted mod gets its row
+in `mods/dependencies.json` and its credit in `mods/sourcing-register.json` when it is first laid.
 
-Counted from the place records and the nine story lines (detail and line numbers in
-[what-the-plan-already-says.md](what-the-plan-already-says.md)).
+**Our pinned game version** (1.7.104 with SKSE 2.3.1, decision 0002; `mods/README.md`). A mod of plugin and scripts only
+runs on any version. A mod with an SKSE plugin (a DLL) must be shown to load on 1.7.104 from its own log before we
+adopt it; three of the chosen six have one (CACO, Fourth Era Spell-Crafting and the library it needs).
 
-| Piece | What is planned |
-|---|---|
-| Spell sellers | 13 places. Argonian: the tree-minder's healer at Helstrom (Restoration, Alteration), the tree-minder's pupil at Tsonac (the Stone-Sleepers' stone spells, to Expert), an Agaceph illusionist at Hirecan (to Expert), small Illusion sellers at Icalca, Xibcan and Yina, hedge-mages at Archon and Yulca. Foreign: a Dibellan priestess at Gideon, a Breton dock mage at Lilmoth, an Imperial-descended mage at Soulrest, Dunmer mages at Stormhold and Thorn. Three booksellers also carry tomes |
-| What is not sold | Destruction, by nobody. Conjuration only at Lilmoth and Yulca. Nothing above Expert. Mark and Recall nowhere |
-| Trainers | 17 for magic: Alchemy 7, Illusion 4, Restoration 3, Alteration 3. None for Destruction or Conjuration |
-| Hist blessings | 15 trees, each with its own eight-hour blessing given to someone its people trust: water breathing at six, resist poison or disease at four, and one each of stronger health, stamina, alchemy, heavy armour and resist fire. An Argonian, who already breathes water, gets resist poison at Jal-Veesa. Five foreign shrines stand beside them (Dibella, the Nine, Saint Roris) |
-| The endings | Use the Eye: stronger blessings from every Hist. Take it or give it away: no Hist blesses the player again |
-| Powers | Three, all at the end: the Eye's Gaze (once a day, every foe in sight held still), a storm or a ward from Cuts-the-Old-Knot, and an ally called to the player's side |
-| Spells taught by quests | About 40 across the lines. The Sisei-Xul teach Stoneflesh, Detect Dead, Waterbreathing, Circle of Protection, Poison Spray ("as old marsh fighters used it"), Paralyze and Sun Fire. The Shadowscales teach Muffle, Night-Eye and Invisibility. The Lampbearers teach Calm, Throw Noise and Clairvoyance. An Eelskin teaches Telekinesis. House Cardruhn's teachers, one of them an Argonian, teach the raising and commanding of the dead |
-| Sap | A cup of it shows the player a true vision in the main quest. It is sold by sap-gatherers and herb-sellers in five places as an alchemist's good. It is also dangerous, smuggled, and what the Unbound steal |
-| Spellmaking | You asked for Morrowind's spellmaking back, "unlocked in an Argonian lore friendly way" (13 November). It waits in Phase 5 as a service at a Hist, needing a plugin of ours |
-| How the lore page puts it | "The mage in Argonia is a neighbour with a knack, a Nisswo, a sap-speaker or a tree-minder, never a robed academic"; spells are "bought, found, traded and taught informally" |
+**The soulslike collection.** Its mods change combat, stamina, dodging and animation; none of them edits a spell, a
+magic effect or a tome (stack-inventory, section 1). No conflict is expected with any spell pack below. Odin changes
+vanilla spells' costs and behaviour, which is the one wide change: it touches spells, not the collection's records.
 
-**What that leaves missing:**
+### 3a. Every candidate looked at
 
-- The shout button is empty until the last hour of the game.
-- A blessing is a shrine's eight-hour effect and nothing more; nothing lasting comes from a tree.
-- Eight of the 18 cultures have no magic of any kind in the plan (the Chime-Keepers, the Island of Blackrose, the
-  Three Waters Tribe, the Naka-Desh, the Hutan-Tzel, the Mine-Burners, the Warden Marches, and the Spray-Folk beyond
-  their potions).
-- No native summoning: every Conjuration spell in the plan is an atronach or the dead.
-- Every spell keeps Skyrim's name and look, and no seller has an actual list of spells yet, only a school and a level.
+Searched through the Nexus API (`tooling/nexus_search.py`, the same key our tools use) by school, by feel and job
+(lightning, poison, rot, decay, water, mud, swamp, disease, drain, absorb, plants, nature, spriggans, spirits, ancestors,
+shadow, summons, creatures, healing, Mark and Recall, spellmaking), by Magic category, and by the big authors. Endorsements
+are Nexus's count on 29 November 2026.
 
-## 5. The shape all the options share
+| Mod (link) | What it has | Permissions (description) | Version and our game | Size | Verdict |
+|---|---|---|---|---|---|
+| [Magic Expanded](https://www.nexusmods.com/skyrimspecialedition/mods/133435) (held) | 139 Morrowind and Oblivion spells: poison line, absorb, cures, water walking, swift swim, Mark, Recall, Regeneration, Corrode Armour, Stormcell | none stated | plugin and scripts; loads on 1.7.104 (our row) | 1 MB | **keep, about 60 of its spells** |
+| [Odin](https://www.nexusmods.com/skyrimspecialedition/mods/46000) (Enai Siaion) | improves vanilla spells; 45 Destruction spells incl. a full lightning line (Lightning Bolt, Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury); a Restoration poison line (Spider Touch, Viperbolt, Black Hand, Poison Strikes, Accelerated Decay); Rilm's Cure; Corrosion; Waterbreathing; Selyn's Mist Slippers; Hush, Mute | none stated | plugin and scripts; v3.2.0, Aug 2026 | 30 MB | **adopt** |
+| [Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/1090) (Enai Siaion) | 175 spells; rot and decay (Leech Seed, Necroplague, Horrid Wilting, Decompose, Poisoned Chalice, Wither), Undermine, Lightning Strike, Electrosphere, Reynos' Fins, Ghostwalk, Locate Object, Bone Spirit | none stated | plugin and scripts; v10.3.0, Aug 2026 | 52 MB | **adopt** |
+| [Triumvirate](https://www.nexusmods.com/skyrimspecialedition/mods/39170) (Enai Siaion) | 75 spells in five archetypes; druid (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak) and shadow mage (Draining Touch, Draining Shroud, Darkness, Reveal Secrets, Step Through Shadows) | none stated | plugin and scripts; v1.8.0, 2022 | 46 MB | **adopt, druid and shadow parts** |
+| [Elemental Destruction Magic Redux](https://www.nexusmods.com/skyrimspecialedition/mods/37211) | water line (Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave), earth line (Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth) | "I obtained permission to make this revised version of EDM from reaperix" | plugin, ESL; tomes slipped in by a one-time script | 15 MB | **adopt, water and earth** |
+| [Complete Alchemy and Cooking Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/19924) (kryptopyr) | alchemy rebalance, over 100 ingredients, 51 critters, harvest fixes, poisons and bombs, portable stations (section 4) | "For permissions see the included Credits and Permissions file" | SKSE DLL; v3.0.1, July 2026; "new game required"; its DLL must be shown loading on 1.7.104 | 658 MB | **adopt, if the DLL loads** |
+| [Fourth Era Spell-Crafting](https://www.nexusmods.com/skyrimspecialedition/mods/157287) | spellmaking from known effects, from a book; ESL; "does not edit any vanilla records" | none stated | SKSE DLL; needs Address Library, SKSE Menu Framework (held), Dynamic Persistent Forms; "worked on both 1.5.97 and 1.6" | under 1 MB | **adopt, if it loads** (section 5) |
+| [Spell Crafting for Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/19697) | spellmaking at an altar from about 40 effects, learnt as cantrips | "Please do not upload this work to any other sites without my permission" | SKSE "GrimyTools" DLL; last file Sept 2018 | 4 MB | reject: its 2018 DLL predates our game version (section 5) |
+| [Druid Essentials](https://www.nexusmods.com/skyrim/mods/37665) (Skyrim 2011) | 25 Alteration "arts": Tame Animals, Vine Grip, Geyser Fission, Poison Corridor, Treant Branch, Bark Armor, Water Stride, Wooden Decoy, Serpent Fang, Storm Bow; armour, staves, a house | "Do not use parts of this mod in other mods or upload this mod to other sites" | 2011 game; last updated 2014 | 89 to 107 MB | reject (section 5) |
+| [Natura](https://www.nexusmods.com/skyrimspecialedition/mods/77826) (Darenii) | stone, water, wind, bug-swarm and healing lines; animal summons; "Aspect" powers | none stated | needs Scrambled Bugs, whose only main file is for 1.5.97 | 97 MB | reject: will not work as made on 1.7.104 |
+| [Mysticism](https://www.nexusmods.com/skyrimspecialedition/mods/27839) | a second overhaul of vanilla magic, with Mark and Recall | none stated | plugin; v2.5.0 | 10 MB | reject: two overhauls of the same vanilla spells conflict; Odin is the one |
+| [Necrotic](https://www.nexusmods.com/skyrimspecialedition/mods/101898), [Bloodmoon](https://www.nexusmods.com/skyrimspecialedition/mods/84304) (Darenii) | necrotic summons and corpse spells; blood magic | none stated | need Scrambled Bugs for some effects | 33, 20 MB | reject: Cardruhn's necromancy is already full; blood magic has no home here |
+| [Plague](https://www.nexusmods.com/skyrimspecialedition/mods/62807) | four poison spells | "Requirement: Mysticism" | needs Mysticism | small | reject with Mysticism |
+| [Venomancy](https://www.nexusmods.com/skyrimspecialedition/mods/146585) | a large poison school, perks, bosses | none stated | "Requires The Contest CC"; spells sold at the College | 793 MB | reject: size, a Creation Club need, Skyrim bosses |
+| [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/23488) | large ritual spell pack incl. Necrotic Ooze, Bile Blight | none stated | v4.0.1, 2021; "some locations may conflict" | 510 MB | reject: size and Skyrim locations for two spells |
+| [Lost Grimoire](https://www.nexusmods.com/skyrimspecialedition/mods/4455) | 115 spells incl. polymorphs | none stated | needs Monster Race Crash Fix DLL | 44 MB | reject: an extra DLL for spells the chosen four cover |
+| [Forgotten Magic Redone](https://www.nexusmods.com/skyrimspecialedition/mods/12711) | spells that level with use | none stated | SKSE, SkyUI | 8 MB | reject: spells levelling with use cut across fixed levels |
+| [Shadow Spell Package](https://www.nexusmods.com/skyrimspecialedition/mods/13299) | shadow drains and fears | none stated | SKSE; Dawnguard and Dragonborn | 17 MB | reject: Triumvirate's shadow mage covers it |
+| [Spell Research](https://www.nexusmods.com/skyrimspecialedition/mods/20983) | spells discovered by writing theses in a journal | none stated | SKSE, SkyUI | 28 MB | reject: papers and journals are the bureaucracy you ruled out |
+| [Phenderix Magic Evolved](https://www.nexusmods.com/skyrimspecialedition/mods/172) | 170 spells, magnetism and elements | none stated | plugin | 2 MB | reject: themes foreign to the marsh |
+| [Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/6285) | 100 enchantments | none stated | plugin | 2 MB | not now: enchanting is outside this page |
+| [Simple Mark and Recall](https://www.nexusmods.com/skyrimspecialedition/mods/3736) | Mark and Recall "just like in Morrowind" | "feel free to make translations, upload this to other sites, and generally share this" | plugin, 2017 | under 1 MB | reject: Magic Expanded already holds both |
+| [Translocate](https://www.nexusmods.com/skyrimspecialedition/mods/11467), [Alteration - Mark and Recall](https://www.nexusmods.com/skyrimspecialedition/mods/138974) | named marks; Adept runes | none stated | UIExtensions; plugin | small | reject, same reason |
+| [Summonable Spriggans](https://www.nexusmods.com/skyrimspecialedition/mods/12028), [Conjurable Mudcrabs](https://www.nexusmods.com/skyrimspecialedition/mods/59643), [Anna's Druid Conjuration](https://www.nexusmods.com/skyrimspecialedition/mods/1155), [Conjurer Expansion](https://www.nexusmods.com/skyrimspecialedition/mods/30567) | summons of Skyrim's own beasts by the record method | none stated | plugin only | small | not adopted; they prove the method our marsh summons use (section 10) |
+| [Spriggan Destruction Spell Pack](https://www.nexusmods.com/skyrimspecialedition/mods/16477), [Summon Spriggan and Spriggan Spray](https://www.nexusmods.com/skyrimspecialedition/mods/30369) | spriggan bug-swarm spells | "No custom resources here just an esp" (30369) | plugin | small | reject: named for Skyrim's spriggans; Odin's Black Hand does the swarm |
+| [Wrath of Nature](https://www.nexusmods.com/skyrimspecialedition/mods/26527) | druid transformations, a quest | port with permission | needs Monster Race Crash Fix | 6 MB | reject: a Skyrim quest and transformations |
+| [Altar of Spellmaking](https://www.nexusmods.com/skyrimspecialedition/mods/198525) | Oblivion's altar | none stated | needs Prisma UI; v1.2.0, Nov 2026 | 10 MB | second choice for spellmaking; too new to rely on |
 
-**Two traditions inside Skyrim's schools.** A spell is either *given* (it comes from a tree, a tribe or an order, by
-trust) or *bought* (a tome, from whoever sells it). This is already how the plan works; the options make it visible.
+### 3b. The chosen list, and why
 
-| School | Native in the plan and the lore | Its job for the player |
-|---|---|---|
-| Alteration | water (breathing, swimming, walking on it), the Stone-Sleepers' stone skin, moving things at a distance | wrecks, drowned ruins and the drowned Hist; armour for a caster |
-| Illusion | the Agaceph's stillness, hush and night sight, false sounds, finding the way | the quiet way past a guard or a beast |
-| Restoration | sap healing, curing poison and disease, laying the dead (the grave-singers) | staying alive with no natural healing; the marsh's sicknesses; the dead in ruins |
-| Destruction | poison, as old marsh fighters used it. Fire, frost and lightning come only by quest and scroll | damage that fits the place; no seller of fire is planned and I would add none |
-| Conjuration | nothing native yet. Raising the dead is known to Argonians and breaks no Argonian law; what is hated is a soul kept from its Hist, which to them is slavery again | an ally in a hard fight |
+- **Magic Expanded** (held): the Morrowind feel you asked for, and the plan's tomes already come from it.
+- **Odin**: makes the vanilla spells good and adds the lightning line that the wamasu country needs, a poison line, and
+  the Morrowind-heritage utility spells. It is the one pack that improves what every seller already sells.
+- **Apocalypse**: the only large pack with real rot and decay: spores that drink, plague that spreads from a corpse,
+  wilting, decomposing. It also gives swimming and earth-shaking spells that fit the marsh.
+- **Triumvirate**: its druid fits the Hist forest (snakes, brambles, groves that rise), its shadow mage fits the
+  Shadowscales (drains, darkness, stepping through shadow).
+- **Elemental Destruction Magic Redux**: the water spells you asked for, and an earth line for the Stone-Sleepers.
+- **CACO**: alchemy matters more here than anywhere (section 4).
+- **Fourth Era Spell-Crafting**: spellmaking without a plugin of our own (section 5).
 
-**Five schools (owner, 26 November).** The schools are Skyrim's five. Mysticism is cut as a school and as a quest
-skill: it is not a Skyrim school. The spells Morrowind filed under it (souls, detection, moving things, finding the
-way) stay, in Alteration, Illusion and Conjuration. The lore page, the owner's bar and the quest skills now say so.
+All four spell packs are plugin-and-script mods updated in 2022 to 2026, designed to sit together (Enai Siaion's three
+are made as a set; EDM Redux "should be compatible with essentially every other" pack, its description says).
 
-**Balance.** A native spell is an existing spell's numbers under another name and colour, so the five levels keep
-Skyrim's costs. Sellers carry a short sheet of 12 to 20 spells (Morrowind's median is 15), which also hides Magic
-Expanded's padding (nine Command spells, seventeen Weakness spells) without deleting anything. Nothing is levelled
-against the player. The planned sellers stop at Adept or Expert; the strongest spells stay rewards of the orders.
+## 4. Alchemy: CACO
 
-**Deliverability.** Of Magic Expanded's 145 spells, 84 use only Skyrim's stock effect types and no script; anything
-new is of that kind. Colours are changed only where the colour is stored in the effect's record (108 of the game's
-effect looks are like that); this has not yet been done once in this project, so the pilot tries it. The quest form's
-"teach a spell" step is proven.
+**What it is.** kryptopyr's Complete Alchemy and Cooking Overhaul (v3.0.1, July 2026) rebalances every alchemy effect so
+rare effects come from rare ingredients, adds over 100 ingredients, 51 critters (21 moths and butterflies, 11
+dragonflies, 19 pond fish), harvest amounts that match what is picked, fixes to harvestable plants (the respawn bug),
+potions named strongest to weakest, poisons and alchemical bombs, portable alchemy stations, and a setting for how long
+restoring potions and damaging poisons last (1, 5 or 10 seconds). It needs SKSE and a DLL, and a new game.
 
-**Smaller calls I have made, for you to overrule.** Mark and Recall are not sold: the plan places them nowhere, and
-they would bypass the boats, coaches and the rootworm. Levitate was only in the starting kit as a test (your word, 26 November): it leaves the kit and is placed once in the world as a late reward, where exactly being settled when the chosen option is built. Names of new things are plain
-English ("Histskin" is the model), with Argonian words kept for people, offices and places. Spells that the quests
-already name plainly (Stoneflesh, Turn Undead, Tinur's Hoptoad and the like) keep their names.
+**What we do with it.** Adopt it, once its DLL is shown loading on 1.7.104. Then:
 
-## 6. The options
+1. **Our harvestables gain its yields and effects at once**: every plant in `newworld/sources/ecology/harvestables.json`
+   that is a vanilla flora record takes CACO's numbers without any change of ours.
+2. **Its new ingredients join our marsh** where they belong: the census tool (`tools/newworld/ecology/census.py`) lists
+   its ingredient, flora and critter records; we bind the marsh-fitting ones (pond fish, swamp fungi, insects) into the
+   harvestables, the region flora rows and the traders' kits, and leave the northern ones out.
+3. **Its critters fill empty kinds**: our ecology has critter kinds with no record yet (the mist moth, the torchbug, the
+   salt midge, the gnat cloud and others in `bindings.json`); its moths, dragonflies and pond fish are bound to them where
+   one looks right, judged by eye as the ecology recipe asks.
+4. **Its settings suit our soulslike rule**: health does not come back by itself here, so restoring potions are set to
+   act over 5 seconds; set once in its settings file.
+5. **One setting is turned off**: CACO lets a player harvest blood from dead people. To an Argonian, blood is sap and
+   the soul; harvesting it from the Argonian dead would be the Cardruhns' crime done by the player for a potion. Its
+   blood harvest from people is switched off; blood from beasts stays.
+6. **Its portable station** suits the Black-Tongue alchemists and is sold by Black-Tongue Brews in Lilmoth.
+7. **Ingredients sold by our traders** keep our kits; CACO's renamed potions simply appear under its names.
 
-### Option 0. "The Plan as Written" (do nothing more)
+**If its DLL does not load on 1.7.104**, the rest of this page stands without it, and we wait for its update.
 
-**The point:** build what section 4 lists and stop. That is already more native than Skyrim.
+## 5. Spellmaking
 
-**In game:** you buy healing from Helstrom's tree-minder and Illusion from an Agaceph, a tree blesses you for eight
-hours, the Sisei-Xul teach you as you rise. The spells are Skyrim's by name and look, and the shout button does
-nothing until the ending.
+You asked for Morrowind's spellmaking, "unlocked in an Argonian lore friendly way" (13 November), and the plan holds it
+for Phase 5 as a service at a Hist.
 
-**What it still needs:** each seller's actual list; the repairs of section 8. Small beyond what is already owed.
+| | Spell Crafting for Skyrim (19697) | Our own plugin | Fourth Era Spell-Crafting (157287) |
+|---|---|---|---|
+| How it plays | an altar; you learn each effect by a "cantrip" spell, then combine about 40 effects, setting duration, delivery and area | as we design it | a book of spellmaking; combine effects of spells you know, set magnitude, duration and area; cost from Skyrim's own formula |
+| Runs on 1.7.104 | no: its DLL is from 2018, before our game version | yes, built by us | to be shown; its author says it runs on 1.5.97 and 1.6, and it is built on SKSE Menu Framework, which we already run |
+| Our work | none possible | an SKSE plugin making spell records at runtime, its menu, its save handling: the largest single piece of magic work | gate the book behind a Hist service by our patch and one quest step |
+| Verdict | cannot be used | only if neither mod loads | **adopt** |
 
-### Option 1. "One Voice" (do minimum)
+**The Argonian way in.** The book is never sold. A tree-minder of the Sisei-Xul gives it at Helstrom's Hist once the
+player has done three communion deeds: having heard three trees, the player may shape what they have learnt. This sits
+inside the ceiling: one `give_item` step in the Sisei-Xul's line.
 
-**The point:** change no mechanics. Make the planned pieces read as one tradition.
+**Druid Essentials, for the record.** It is a mod of the 2011 game: using it would need its meshes converted, its
+plugin re-saved for Special Edition and its scripts checked, all on the player's machine, since we may not ship a
+converted file. Its author also forbids using parts of it in other mods, and its spells sit in a house and in places of
+Skyrim. Its best ideas are already in the chosen packs: tame animals (Magic Expanded's Command Creature), vine grip and
+brambles (Triumvirate), water stride (Magic Expanded's Water Walking), a geyser (EDM's Geyser), poisonous growth
+(Triumvirate's Bramble Growth).
 
-**What is built, on top of option 0:**
+## 6. Mark and Recall
 
-- **Sellers' sheets written to the split.** Native sellers carry the native families (water, stone, hush, sap healing,
-  cures, poison); the foreign mages carry the rest. The few sellers the stories assume but the records lack are added
-  (section 8).
-- **Marsh names and descriptions for about 20 Magic Expanded spells** whose names are plainly from elsewhere and which
-  no quest names. Tome descriptions written in a marsh voice for the native families.
-- **The blessings made a family:** one look for a Hist's blessing (the amber-green of the Argonian Histskin effect,
-  which the game already has), one line of words when it is given, so the 15 trees feel like one thing.
-- **The lore page rewritten** to the plan and to your ruling on schools, so quests and dialogue speak of magic the
-  same way everywhere.
+**Morrowind's numbers.** Mark and Recall are Mysticism spells costing 18 magicka each, sold by the Mages Guild
+(UESP's Morrowind spell list: Mark from Farena Arelas and Sirilonwe, Recall from Eraamion at Caldera). One mark at a
+time; Recall returns you to it from anywhere.
 
-**In game:** the same spells, but the world tells you where magic comes from and a tree's blessing looks and sounds
-like nothing a shrine gives.
+**Skyrim's equivalent.** A new Morrowind character has roughly 40 to 90 magicka, so 18 is a fifth to a half of it; a
+new Skyrim character has 100. The same weight in Skyrim is about 40 magicka, at Apprentice level, where any caster can
+use it early but not freely. Magic Expanded's Mark (500 magicka) and Recall (250) are Expert spells: far dearer than
+Morrowind's.
 
-**Cost and confidence:** small. Records and writing. Sure, except the one recolour.
+**The method.** Our patch changes Magic Expanded's own two records: Alteration, Apprentice, 40 magicka each, one mark.
+No new spell and no new script. Sold by the foreign mages, as Morrowind's guild sold them: the Dunmer mages of
+Stormhold and Thorn and the Imperial-descended mage of Soulrest; a scroll of each is sold by the same three. It passes
+by the boats and the rootworm, as it did the silt striders, and that is the point of it.
 
-### Option 2. "Communion" (do more) - recommended
+## 7. Disease and poison in our ecology
 
-**The point:** fill the shout button with what decision 0012 set it aside for, by growing the blessing the plan
-already has. No second system: one tree, two depths.
+Counted from our data on 29 November, by reading which bound creature records carry a disease or a poison on their
+attacks (`newworld/sources/ecology/bindings.json` against the plugins' race and spell records).
 
-**What is built, on top of option 1:**
+- **Disease is common.** 20 of our creature kinds give a disease on a hit: 15 hostile (crocodile, wamasu, storm
+  wamasu, kotu gava, hackwing, alit, stalker cat, tree viper, red wolf, spiny behemoth, voriplasm, lamia, the lamia
+  queen, giant mosquito, swamp leviathan) and 5 that fight when pressed (spitting lizard, marsh rat, kagouti, spike-ox,
+  rootworm). Crocodiles and hackwings live in 12 of the 24 regions, kotu gava in 8. 19 of the 24 regions hold at least
+  one. The lore's own diseases are already real records here: swamp rot (wamasu, voriplasm), sloughskin and bone break
+  fever (kotu gava), Hist fever (behemoth), yellow tick (leviathan, kagouti).
+- **Poison is common too.** 11 kinds have a poisoned bite or spit: kotu gava (8 regions), giant centipede, dreugh,
+  spitting lizard (3 each), giant spider, tree viper, rootworm (2 each), and the miregaunt, marsh giant and grove
+  guardian through their insect swarms. 17 of the 24 regions hold at least one.
+- **Traps and plants: none yet.** None of the eight drafted places holds a poison or disease trap (their dungeons are
+  not drafted), and no harvestable harms by touch.
+- **Hostile people: none yet.** No bound people group casts poison today; section 9 adds them.
 
-- **Communion at the trees.** A tree's people give a trusted stranger its eight-hour blessing, as planned. Someone
-  who has done that tree's people a real service is taken to the scar and comes away with a lasting power of that
-  tree, on the shout button, once a day. One power for each tree that has a character of its own: eight to ten of
-  the 15. The endings treat communion as they already treat blessings: using the Eye strengthens them; taking it or
-  giving it away costs the player every one. That makes the ending's price felt in play, which the plan asks for.
-- **A first list**, each from a stock effect and each kept below the Eye's Gaze, which stays the strongest:
+**What follows.** Cure Disease and Cure Poison are worth having and are sold widely. Resist Poison is worth having:
+with no natural healing, poison damage over time hurts more here than in Skyrim. Resist Disease is weak in any Skyrim
+game, because diseases are mild and cures are cheap: it stays as the three planned blessings and one tome (Magic
+Expanded's Disease Immunity), and no seller pushes it. Two ecology additions are proposed: ruins and caves take Skyrim's
+own disease and poison traps when they are drafted (the trap records exist), and the Naga, the Unbound and the Hist-root
+zealots cast poison and rot (section 9). An Argonian player has Skyrim's 50 per cent disease resistance; every power
+in section 8 still does something for them.
 
-  | Tree | Its blessing in the plan | Communion power (working names) | Its job in play |
-  |---|---|---|---|
-  | Helstrom | resist disease | a breath of spores: those close are held still for a few seconds | breathing room when surrounded |
-  | Truowa | stronger health | sap-mend: health returns for a minute | the emergency heal, in a game with no natural healing |
-  | Tsonac | heavy armour | the sleeper's stone: stone skin for a minute, with no spell cast | a caster who must stand and fight |
-  | Blackrose (the drowned Hist) | water breathing | lake-sight: the living seen through water and walls | diving for wrecks and ruins; scouting |
-  | Korydon (the chime-hung tree) | resist disease | chime-hush: silent steps, and beasts nearby grow calm | the quiet road through a den |
-  | Jal-Veesa | water breathing | the weir's ward: poison and disease cannot take hold for a minute | the sick ground of the Ayleid ruins |
-  | Archon | water breathing, cure disease | current-rider: swim very fast and stand on water | chases, crossings, boardings |
-  | Lilmoth (the feared third Hist) | water breathing, cure disease | the third root's rage: strike harder and be struck harder | the risky choice; sap "makes a fighter stronger" |
-  | Stormhold | resist poison | storm's answer: lightning bites whoever strikes you | punishing close attackers |
+## 8. Communion
 
-- **Each power has its deed.** Your rule is that a thing a quest teaches is used in that quest. So each communion is a
-  stage of a quest that already exists at that town where one does, or one small quest where none does, written
-  through the quest skills. This is the real cost of the option.
-- **A dozen native spells for the gaps the plan itself shows:** a first native summoning (a swarm, from Skyrim's own
-  spriggan effects), a poison and spore line through the five levels to sit beside Poison Spray, and one seller or
-  teacher for each of the cultures that has no magic at all.
+### What "trusted" means in play
 
-**In game:** you do Helstrom's people a service and their minder takes you to the scar. From the first act a player of
-any build is collecting powers that only this province has, and choosing the Eye's fate at the end means choosing
-whether to keep them.
+- **The blessing** is the plan's eight-hour effect at a tree's sap pool. A tree's people give it to any visitor they
+  are not at odds with: activate the pool, as at a Skyrim shrine, unless you are wanted there or have attacked its
+  people. That is all "trusted" ever meant, and it now says so plainly.
+- **Communion** is the lasting power, given once. It is earned by a deed for that tree's people: one small side quest
+  that the tree-minder gives, like seeking out a word wall in Skyrim, without dragon souls. When it is done, the minder
+  tells the player to lay a hand on the scar, and the tree gives its power.
+- **Who can commune.** Any player, of any race: the Hissmir trials show a Hist speaking to non-Argonians, and communion
+  is a hand on the bark, not sap drunk (sap is a bloodlust drug to other races). People who cannot hear a Hist give no
+  communion: Umpholo's lukiul river folk keep their blessing but have no tree that speaks to them, and the Hist-shoot
+  shrines of Sedgeweir, Sedge-Kal, Surkina, Tenmal and Loriasel are cuttings that do not speak. Seafalls lies beyond any
+  Hist's reach.
+- **The endings** treat communion as the plan treats blessings: using the Eye gives every power its stronger form;
+  taking it or giving it away takes every communion power from the player.
 
-**For an Argonian player:** every power above does something an Argonian does not already have. Histskin itself must
-be mended first (section 8).
+### The learning moment
 
-**Cost and confidence:** medium to large. The powers and spells are records and are small. The eight to ten deeds are
-quest writing, which is the larger part. Unproven: the recolour, and how once-a-day powers sit in soulslike fights
-(a record can shorten the wait). The pilot settles both at one tree.
+A new block, `learn_power`, proven once by the block test like every block. When the deed is done the minder says to go
+to the scar, and the marker shows it. A trigger round the tree plays Skyrim's word-wall whisper
+(`QSTWordWallWhisper2DLPSD`) as the player comes near, and the glow loop (`QSTWordWallGlowLPSD`) at the scar. When the
+player activates the scar (an activator of ours placed on the tree by the place's story step), our generic script:
 
-**Why this one:** it is the thing the plan already reserved and never filled, it joins the blessings, the trees, the
-main quest's endings and the shout button into one idea, and it gives every town with a tree something to hand out
-that is not gold or gear.
+1. casts at the player a spell of ours whose effect carries the Greybeards' word-giving look: the streams of light that
+   flow into the player when the Greybeards teach a word (`GreybeardPlayerPowerAbsorbFXS`, effect shader, and
+   `FXGreybeardAbsorbObject`, art object, both Skyrim.esm);
+2. applies the word-learning screen effect (`LearnWordImod`, image space modifier, Skyrim.esm);
+3. plays the word-learnt sound (`UIShoutLearnSingle`);
+4. teaches the power (`teach_spell`) and shows its name.
 
-### Option 3. "The Deep Marsh" (do most)
+The streams at a word wall itself come out of the wall's glyph meshes, which carry a Nordic rune, so they cannot be
+used on a Hist; the Greybeards' version is the same effect with no rune. Every record named is vanilla; the only new
+thing is one verb in the generic quest scripts.
 
-**The point:** make native magic the main magic of the game, and give the player the making of spells.
+### Each tree, its deed and its power
 
-**What is built, on top of option 2:**
+Every deed is a minor quest written in the quest form's own words (a minder's lines, objectives with an area marker,
+and `take`, `use` and `death` triggers), plus where named one of the ceiling additions you approved on 16 November. The
+only new block in all seventeen is `learn_power`. Each grows from what that tree and its people need, as the place record
+already says, and uses what stands there. Four can be **found without being sent**, as a word wall is: the quest starts
+when the player picks up or uses the thing at the site (the approved "a first theft that starts a quest" pattern), and
+the journal then points to the tree. Each power is a once-a-day greater power on the shout button, a different effect
+from every other, below the Eye's Gaze, and worth its slot.
 
-- **Spellmaking at the Hist**, as you asked: a service a tree-minder or a Nisswo offers once the story has earned it,
-  in which the player shapes effects they already know into a spell of their own. It needs a small plugin of our own
-  (the game cannot make a spell record while running) and is already written up for Phase 5.
-- **People and creatures who cast it.** A tribe's hunters use poison and hush, its minders heal, foreign mages throw
-  fire. The plan already has illusion-casting guards at Xibcan; this makes it general. It is what a player who never
-  casts would notice.
-- **A full native list of about 40 spells**, built on the water, lightning, spore and acid effects inside the
-  creature mods we hold. Those mods are used for their models only and their plugins never load, so each spell is
-  made as a record of ours that points at their effect files: more work than copying, and not yet tried.
-- **Spells that answer the place:** stronger in rain or in water. The game has the conditions; reports on two of them
-  conflict, so each is tried first.
-
-**What I have left out:** sap as a caster's fuel. It was in the first version; it cuts against the main quest, where
-sap is sacred, dangerous and stolen.
-
-**Cost and confidence:** large, and the least sure. I would not approve it as a block. I would take spellmaking as
-its own later item, as already planned, and pick the rest from the list after option 2.
-
-## 7. Comparison
-
-| | 0. The Plan as Written | 1. One Voice | 2. Communion | 3. The Deep Marsh |
+| Tree (place, region, people) | What the player does | Blocks | The power | Made from |
 |---|---|---|---|---|
-| New to cast | nothing beyond the plan | nothing | 8 to 10 powers, about 12 spells | those, about 40 more spells, spells of the player's own making |
-| Looks different | no | the blessings | the blessings, the powers, a few spells | much of the native list |
-| The shout button | empty until the ending | empty until the ending | filled from the first act | filled |
-| Cultures with no magic | eight | eight | none | none |
-| Enemies use it | Xibcan's guards | the same | the same | yes |
-| New scripts | none | none | none | a plugin of ours, for spellmaking |
-| Fees | none | none | none | none |
-| Agent effort | owed already | small | medium to large (the deeds are quests) | large |
-| Your checks in game | Histskin | one seller, one blessing | the Helstrom pilot, then a walk | several, for balance |
+| **Helstrom** (Murkwood; the Root-Folk; the capital; Taleeka-Ma) | **Raid**: Veeskhleel, the Ghost People who steal eggs to hatch under their own tree, have taken a clutch from the egg-pool. Find their camp in the forest, take the eggs by force or unseen, lay them in the pool | lines, take, use, learn_power | **Breath of Spores**: every foe within 15 feet held still for 5 seconds | Skyrim's paralysis, the spriggan swarm's look |
+| **Vel-Sapha Stand** (Barsaebica; Root-Folk sap-tappers; a young tree far from the others) | **Hunt or drive off**: a giant snake in the reeds west of the stand takes the egg-tenders' catch (the record). Track it through the reeds and kill it; Calm or Paralyze let a weak fighter strike first | lines, death, learn_power | **Call Vipers**: two tree vipers fight for you for 60 seconds | a summon of the tree viper record we hold |
+| **Archon** (Nushara Bayou; the harbour folk, who swim the harbour as a road) | **Dive**: the harbour families' votive basket went down with a lighter in the harbour mouth among the slaughterfish. Dive and bring it up | lines, take, learn_power | **Swift Swimmer**: swim twice as fast and breathe water for 2 minutes | Magic Expanded's Swift Swim, Skyrim's water breathing |
+| **Aroxhu** (Okuwun-Rahei; the Clay-Mound People; eggs laid in warm clay pits at the roots) | **Brew**: the clay-pit eggs are sickening. The minder asks for a cure brewed by the player at the dye-and-sap alchemy table beside the Hist (the record) from three named marsh ingredients | lines, a potion the player made handed in, learn_power | **Shelter of the Mound**: fire, frost, shock and poison do half harm for 60 seconds | Odin's Resist Elements |
+| **Blackrose** (Tulmek Washes; its Hist lies drowned in the lake) | **Found**: on the leaning minder's platform at drowned Sheh-Ara lies its egg-stone, on which every hatchling was named (the Sheh-Ara record). Picking it up starts the deed; carry it out past the crocodiles and lay it at the drowned tree's roots | take (starts it), use, learn_power | **Drowned Sight**: see the living through water, mud and walls for 60 seconds | Skyrim's Detect Life |
+| **Jarecai** (Banujha Basin; the Mine-Burners; burning is a rite) | **Trial**: the elders let a stranger take a young warrior's trial at the burned mine (the record). Fight the trial's champion in the mine-mouth until he yields | lines, a fight that ends in a yield, learn_power | **Ring of Fire**: a ring of flame round you for 30 seconds burns whoever crosses it | Odin's Wall of Flames |
+| **Korydon** (Ultherus Swamp; the Chime-Keepers in an old Kothringi town) | **Found, then lay the dead**: a cracked Kothringi chime lies in the bead cairn under the oldest footings (the record). Taking it starts the deed: the Kothringi dead rise; put them down, then hang the chime at the Hist-shrine | take (starts it), death, use, learn_power | **Still the Beasts**: for 60 seconds beasts within 30 feet will not attack you | Skyrim's Calm on creatures |
+| **Lilmoth** (Althii; the feared third Hist; two minders who never act alone) | **Proved, then dive**: the two minders will not let a stranger near until both have seen the stranger heal: cast a healing spell on the hurt minder before the other. Then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl | lines, spell cast before a person as a test, take, learn_power | **Battle Fury**: for 30 seconds you strike a third harder and take a third more harm | Skyrim's fortify attack and a weakness effect |
+| **Noota Nara** (Chixathe Mesa; the village that killed a dragon with spears heated in its fire) | **Forge**: the spear-smith's apprentice can make dragonfire spear-tips again with fire salts (the record). Take the salts from the Sarpa roost on the mesa edge, then forge the first tip at the village forge | take, the opened recipe, lines, learn_power | **Burning Strikes**: for 60 seconds your weapon burns for 15 more fire damage | Odin's Shocking Strikes pattern, with fire |
+| **Stormhold** (Valley of Storms; Argonians and Dunmer; the Hist in the square's sap pool) | **Find the thief**: a clutch was taken from the sap pool and each quarter blames the other (the record). Follow the signs to the outlaws' hideout in the Silyanorn tunnels; the eggs are there, and so is the Dunmer boy who sold them. Bring the eggs back; hand him to the Vicecanons or let him go | lines, take, a final choice, learn_power | **Storm Skin**: for 60 seconds lightning strikes whoever is near you for 10 a second | Odin's Lightning Cloak |
+| **Truowa** (Lake Ulaish; the lake harbour) | **Break out**: Fort Gysilla's garrison holds the boat carrying Truowa's eggs (the record). Talk the commander round, steal the key to the boat shed, or fight | lines, take, unlock_door, learn_power | **Healing Sap**: health returns 10 points a second for 30 seconds | Magic Expanded's Regeneration |
+| **Tsonac** (Arnesian Jungle; the Stone-Sleepers; their Hist is asleep) | **Delve and mend**: the tree's dreams turned bad when a mason cut too deep under the mound (the record). Go down through the cut, put down what woke in the old foundations, and set back the cut stone | lines, death, use, switch_on, learn_power | **Stone Skin**: Ebonyflesh's armour for 60 seconds | Skyrim's Ebonyflesh |
+| **Uluo** (Althii; the Three Waters Tribe; raft-masters speak to the pool before a journey) | **Found**: a drifting raft in the back channel holds an old raft-master's speaking-cord. Taking it starts the deed: his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool | take (starts it), lines, learn_power | **Walk the Water**: walk on water and move a third faster for 2 minutes | Magic Expanded's Water Walking and Fortify Speed |
+| **Teel-Fen Weir** (Barsaebica; the Sedge-Wardens; Heem-Jasa) | **The main quest**: the grey paste cleared from the young tree's scar (MQ3); its communion is given once its sap runs | the main quest's own stages, learn_power | **Wall of Trees**: trees rise where you point and block the way for 30 seconds | Triumvirate's Impenetrable Grove |
+| **Jal-Veesa** (Valley of Storms; the Sedge-Wardens; Weeltul) | **Steal from a beast**: once the main quest has healed the tree, Weeltul needs Sithis' beard, the minders' moss, which hangs on Reed-Sill Weir over the shallows the crocodile lies in (both records). Take it from under the crocodile's nose, or kill it | lines, take, learn_power | **Cleanse**: for 60 seconds no poison or disease takes hold, and the magic on you is dispelled | Skyrim's resist poison and disease, Apocalypse's Dispel Magic |
+| **Sarth-Hul Station** (Nha Enasa; Root-Folk keepers of a sapling cut from Helstrom's trees) | **Rescue**: a hunter is lost in the reeds (the record), hurt, among crocodiles and snakes. Find him; heal him or give him a potion, and he walks home | lines, give_item, learn_power | **Hide in the Reeds**: unseen and silent for 30 seconds, broken by any act | Skyrim's Invisibility and Muffle |
+| **Marzai** (Lake Ulaish; the mound's small tree; its minder keeps three camps' eggs) | **Found, a hunt at the water's edge**: a lantern where no boat should be (the record) is a wisp drawing egg-carriers into deep water. Killing it starts and ends the deed; the minder then calls the player to the tree | death (starts it), lines, learn_power | **Blinding Light**: foes within 30 feet are blinded for 10 seconds | Magic Expanded's Mass Blind |
 
-Agent effort is a ranking, not a figure: I cannot estimate it reliably. The pilot is where it gets measured.
+The kinds of deed are raid, hunt, dive, brew, found-and-carry, trial, lay-the-dead, proof, forge, find-the-thief,
+break-out, delve, found-and-return, main quest, theft from a beast, rescue and a hunt by the water. No two powers share an
+effect: two call a helper, but one is a fighter and the other blinds. Seven are for a fight, five for getting about or
+unseen, three for staying alive, and two for shaping a fight.
 
-## 8. Recommendation, next step and repairs
+**Names checked** against your complaint: every power and authored spell has a plain name of the kinds Skyrim uses
+("Breath of Spores" like Breath of Arkay, "Stone Skin", "Walk the Water", "Conjure Wamasu", "Sludge Bolt"). None is a
+made-up compound of two nouns.
 
-Choose **option 2, "Communion"**, begun with a pilot at Helstrom, which is already drafted: its tree-minder's seller
-sheet, its blessing with the new look, and its communion power with the deed that earns it. If the pilot pleases you
-the other trees follow one at a time, each a small piece of finished work. If you choose option 1, nothing is lost:
-option 2 is built on it.
+## 9. The Argonian order of magic: the Sisei-Xul
 
-**Repairs owed whatever you choose** (found while checking, each a place where two of our own records disagree):
+The plan calls the Sisei-Xul the province's one native order of magic: the tree-minders have always taught their
+pupils, and its mother hall is the tree-minders' hall at Helstrom.
 
-- **Histskin probably does nothing.** It speeds natural healing, and our soulslike rule turns natural healing off.
-  Read from the records, not yet tried in game.
-- **The necromancers' entry test** told the player to buy the tome of Conjure Familiar from Thorn's apothecary, who
-  sells ingredients. Settled with this page: the line now names the two sellers the records give Conjuration to, the
-  Breton dock mage at Lilmoth and the hedge-mage at Alten Corimont.
-- **The Eelskins' fifth quest** sent the player to "the outpost's spell-seller" for Muffle at Brackwater Waystation,
-  a smugglers' ruin with no seller. Settled with this page: the line now names Lilmoth's dock mage, who sells Illusion.
-- **The final fight's helps** (a spell that burns the guardian, scrolls of a storm and of a paralysing spell, potions
-  against its venom) are not yet mapped to any existing spell.
-- **The endings' blessings** ("stronger blessings", "no blessing again") need a second strength and a switch on every
-  blessing record.
+- **What its members know.** Marsh medicine, poisons and their cures, grave-singing and the laying of the dead, the
+  Stone-Sleepers' flesh-of-stone spells, and how a tree is heard. Its minders are the people who give communion.
+- **What it teaches** (the plan's spells, unchanged): Stoneflesh, Detect Dead, Waterbreathing, Circle of Protection,
+  Poison Spray, Paralyze and Sun Fire through its quests; Cure Disease and Cure Poison at rank; Turn Undead's claws.
+- **What it sells**, by rank, as Skyrim's College opens its sellers as you rise:
+  - Helstrom (Taleeka-Ma, the hall): Restoration and Alteration to Adept at joining; to Expert from Grave-Singer
+    (Odin's Rilm's Cure, Magic Expanded's Regeneration and Rapid Regeneration, Apocalypse's Ghostwalk).
+  - Aroxhu (the alchemists by the Hist): the native Destruction of poison and rot: Magic Expanded's Viperbolt line,
+    Toxic Cloud and Poison Cloak; Odin's Spider Touch, Black Hand and Accelerated Decay; Apocalypse's Leech Seed and
+    Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank.
+  - Tsonac (Akeeta-Sul's pupil): stone: Stoneflesh, Ironflesh, Ebonyflesh, and EDM's Gravel, Rock Blast, Stalagmite and
+    Boulder for the Stone-Sleepers who build in stone.
+- **What it guards.** The grave-stakes of every village; the bound urn in the mother hall (its secret, quest 8); the
+  sap, against the Unbound; and the book of spellmaking, given only to a player who has heard three trees (section 5).
+- **What it wants.** The dead left in the mud, House Cardruhn broken, the sap kept from thieves, and more hands, which
+  is why it takes in a stranger at all.
+- **Its people in the world.** Grave-singers cast Turn Undead and Circle of Protection against bog blights; its
+  alchemists throw poison in a fight; its healers cast Fast Healing on the hurt.
 
-The second and third are settled; the others are settled with the work they belong to.
+## 10. The schools
 
-## 9. What was wrong in the first version
+Each school has its native families (Argonian, sold and taught by Argonians) and its foreign ones (Dunmer, Imperial,
+Breton). A spell keeps its mod's name. Spells marked *(ours)* are the authored ones of section 11.
 
-- "Nobody sells a spell": true only of the game as built today. Thirteen sellers are planned.
-- "We put nothing in the shouts' place": decision 0012 reserved it for Hist communion powers.
-- The ten "Hist gifts" were designed as a new thing beside the 15 planned blessings, ignored that the endings change
-  blessings, gave an Argonian water breathing, put stone skin with the wrong people, and included a power that shows
-  the way to a goal, against your rule that markers show only an area.
-- Necromancy, soul trap and moving things at a distance were called foreign. In our stories an Argonian teaches the
-  first two, another teaches the third, and raising the dead breaks no Argonian law.
-- "Fire is feared and sold by foreigners": no plan line says feared, and nobody sells Destruction at all.
-- Renaming Stoneflesh and Turn Undead: the quests already name both plainly.
-- "Mark and Recall do not know our world": not checked, and the plan does not use them.
-- The creature mods' spells were to be "brought in whole": their plugins never load.
-- Spellmaking, which you asked for, was left out.
-- "The schools stay five, and the lore supports that": our own lore page and your skill list said six. You have since ruled five.
-- Two proposed names are on our list of names never to reuse (they are King of the Murkmire's own).
+| School | Native families | Foreign families |
+|---|---|---|
+| **Destruction** | *Lightning, as the wamasu has it*: Sparks, Lightning Bolt, Chain Lightning, Thunderbolt (Skyrim); Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury (Odin); Lightning Strike, Electrosphere (Apocalypse); Shock, Stormhand, Stormcell (Magic Expanded). *Poison*: Poison Spray, Viperbolt, Potent and Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch (Magic Expanded); Spider Touch, Black Hand, Poison Strikes (Odin). *Rot and decay*: Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose (Apocalypse); Corrosion, Accelerated Decay (Odin); Corrode Armor, Withering Bolt (Magic Expanded). *Water*: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave (EDM). *Stone*: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth (EDM). *Sludge*: Sludge, Sludge Bolt, Mire *(ours)*. *Drain and absorb*: Absorb Health, Absorb Stamina, Absorb Magicka (Magic Expanded); Draining Touch, Draining Shroud (Triumvirate); Vampiric Drain (Dawnguard). | Fire and frost, Skyrim's and Odin's: Flames to Fire Storm, Frostbite to Blizzard; Magic Expanded's Fire Bite, Cold Touch, Conflagration |
+| **Conjuration** | *Marsh creatures* *(ours)*: Conjure Mudcrab, Conjure Swamp Leech (Novice); Conjure Kotu Gava, Conjure Bog Dog (Apprentice); Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing (Adept); Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti (Expert); Conjure Behemoth, Conjure Storm Wamasu (Master). *Plants and snakes*: Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar (Triumvirate). *The dead*, Cardruhn's and Neeja's: the plan's necromancy, Bone Spirit (Apocalypse). | Familiar and the atronachs; EDM's Earth, Wind and Water Atronachs; bound weapons and armour (Skyrim, Magic Expanded); Dremora Lord |
+| **Alteration** | Water Walking, Water Strider, Swift Swim (Magic Expanded); Waterbreathing, Selyn's Mist Slippers (Odin); Reynos' Fins, Undermine (Apocalypse); Impenetrable Grove (Triumvirate); Stoneflesh, Ironflesh, Ebonyflesh; Telekinesis; Detect Life and Detect Dead | Mark and Recall (Magic Expanded, re-tiered); Paralyze; Magelight; Tinur's Hoptoad and the Slowfall line (Magic Expanded); Locate Object (Apocalypse); Levitate (one placed reward) |
+| **Illusion** | Muffle, Invisibility, Calm, Fear, Pacify, Throw Noise, Clairvoyance; Hush and Mute (Odin), the Agaceph's stillness; Darkness, Reveal Secrets, Step Through Shadows (Triumvirate), the Shadowscales' | Fury, Frenzy, Mayhem, Harmony, Courage; Command Humanoid (Magic Expanded) |
+| **Restoration** | Healing, Fast Healing, Close Wounds; Regeneration, Rapid Regeneration (Magic Expanded); Cure Disease, Cure Poison (Magic Expanded); Rilm's Cure (Odin); Spirit of the Oak (Triumvirate); Turn Undead, Circle of Protection, Sun Fire (grave-singers) | Wards, Healing Hands, Guardian Circle; Dibella's priestess's healing at Gideon |
 
-## 10. What is still not checked
+**Summons of our creatures: the method.** A summon in Skyrim is three records: a copy of the creature's actor record
+marked summonable, a magic effect of the "summon creature" kind pointing at it (cast on a target location, 60 seconds),
+and the spell with its level. Summonable Spriggans, Conjurable Mudcrabs, Anna's Druid Conjuration and Conjurer Expansion
+all do exactly this for Skyrim's beasts, which proves it. Ours copy the creature records we already place (bound in
+`bindings.json`): the mudcrab (Skyrim), the swamp leech and the giant leech (Blackwood), the kotu gava, the bog dog,
+the giant centipede and the kagouti (the Mihail creature mods), the crocodile, the hackwing, the giant snake, the wamasu,
+the storm wamasu and the spiny behemoth (Here There Be Monsters). The lore grounds it: a Hist "summons" miregaunts and
+marsh giants to guard and avenge, and made the behemoth through its sap. Calling what the marsh holds is the Argonian
+conjuration; opening Oblivion is the foreigners'. The behemoth is too large for most rooms and is meant for the open
+marsh; the spell says so.
 
-- Nothing here was tried in game, Histskin included.
-- A record-only recolour has never been made in this project.
-- Other authors' permission pages could not be read automatically. No option copies from their mods.
-- Which quest at each tree's town would carry its communion deed: that is worked out tree by tree, starting with the
-  pilot.
-- The plan's Act II main quests (5 to 12) and three older world-design pages were searched by keyword for magic, not
-  read whole.
+## 11. Names, effects, and the spells we author
+
+**Names.** A spell keeps the name its mod gives it wherever that name makes sense in the marsh, which is nearly always;
+the spells the quests teach keep theirs. Only the 32 things we author are named, and they are named as Bethesda names:
+a plain verb phrase or a plain thing ("Conjure Wamasu", "Sludge Bolt", "Breath of Spores"), never a compound of two
+nouns made up to sound native.
+
+**Removed from the first lore page**, as you asked: telekinesis on rafts, "muffle plus lock", Riddle-Bind, the spell
+that needs two casters, Call the Wind (sailable boats are dropped), and every invented name (Mound-Warm, Glass-Bead
+Ease, Cargo Ease, Courthouse Seal, Scribe's Fire, Herb-Tea Remedy and the rest). Their jobs are done by the existing
+spells under their own names: a lock is Magic Expanded's and Skyrim's lock spells, fire is Firebolt, a herbal cure is
+Cure Disease. The lore page now holds no spell list of its own.
+
+**The authored spells**, designed as Bethesda designs a spell. Costs are those of the Skyrim spell of the same level and
+shape, measured from Skyrim.esm; summons last 60 seconds as Skyrim's do.
+
+| Spell | School, level | Cost | Effect | Delivery | Who uses it | When a player wants it |
+|---|---|---|---|---|---|---|
+| Sludge | Destruction, Novice | 14 a second | 6 poison damage a second; the target slowed by a fifth while held | concentration, aimed | Naga raiders; a starting poisoner | the first marsh spell: slows a charging beast |
+| Sludge Bolt | Destruction, Apprentice | 45 | 25 poison damage and slowed by a third for 5 seconds | fire and forget, aimed | Naga-Kur patrols; Aroxhu's alchemists sell it | stops an archer or a runner |
+| Mire | Destruction, Adept | 90 | 40 poison damage in 15 feet, all slowed by 40 per cent for 8 seconds | fire and forget, area | Hist-root zealots; the Unbound | a crowd at a doorway |
+| Conjure Mudcrab, Conjure Swamp Leech | Conjuration, Novice | 107 | a mudcrab or a swamp leech fights for you | target location | Naka-Desh river folk; children of hunting families | the first summon, a cheap distraction |
+| Conjure Kotu Gava, Conjure Bog Dog | Conjuration, Apprentice | 150 | a kotu gava (poison spit) or a bog dog | target location | Hutan-Tzel hunters | a ranged harrier, a fast biter |
+| Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing | Conjuration, Adept | 214 | a crocodile, a centipede (poison) or a hackwing (flies) | target location | Naga-Kur; sold at Hirecan and Yulca | a strong fighter in water, a poisoner, a flyer against archers |
+| Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti | Conjuration, Expert | 322 | a wamasu (lightning cloak), a giant snake or a kagouti | target location | Naga-Kur shamans; tomes found in the Valley of Storms and Murkwood | the hard fight |
+| Conjure Behemoth, Conjure Storm Wamasu | Conjuration, Master | 358 | a spiny behemoth; a storm wamasu | target location | none sell them: tomes found, one at a Naga-Kur dream-wallow in Murkwood, one at a storm-wamasu nest in the Valley of Storms | the boss fight in the open marsh |
+
+The 17 communion powers are in section 8; each is a greater power (once a day, no magicka), with a stronger copy for
+the "Use" ending. Their magnitudes are those of the spells their effects come from.
+
+## 12. Woven into the province
+
+Who sells, who teaches, who casts, by culture. Places and people are the plan's; a row marked **new** is a gap the plan
+shows and you approved filling.
+
+| Culture (region) | Sells | Teaches | Their people cast | Hostiles there cast |
+|---|---|---|---|---|
+| Root-Folk (Murkwood) | Helstrom: Taleeka-Ma, Restoration and Alteration (section 9) | Okan-Zeel, Restoration; Wujeel, Alchemy | healers Fast Healing; grave-singers Turn Undead | Veeskhleel: Invisibility, Calm; Hist-root zealots: Mire, Horrid Wilting; Naga-Kur: Sludge Bolt, Conjure Crocodile |
+| Hutan-Tzel (Blackwood) | **new**: the naheesh's totem-carver, Conjuration to Adept (the marsh creatures) and Fear | Conjuration to Journeyman | hunters Conjure Bog Dog | Sul-Xan raiders: Conjure Familiar, Soul Trap, Necroplague; Lut-Eileel: Poison Spray |
+| Sedge-Wardens (Valley of Storms, Barsaebica) | **new**: Jal-Veesa's weir-warden, Water and Cure spells to Apprentice | Heem-Jasa, Alchemy | wardens Water Walking | Fenlord undead (Ayleid): frost spells, Wizard Rend (Odin) |
+| Stormhold (Valley of Storms) | Dunmer mage: Alteration and Illusion to Adept (planned), **plus** Destruction and Conjuration to Expert (classic, and the lightning line), Mark and Recall | Alteration | guards Lightning Bolt | crystal-seekers: Lightning Bolt, Stormcell; border bandits: Flames |
+| Agaceph (Okuwun-Rahei, Chixathe) | Hirecan: Illusion to Expert (planned), Hush and Mute; Icalca: Illusion to Apprentice | Illusion to Expert | Paralyze, Calm, Fear on intruders (plan) | Sarpa raiders: none (beasts) |
+| Clay-Mound People (Okuwun-Rahei) | Aroxhu: the Sisei-Xul's poison and rot | Alchemy | spear-bearers Poison Spray | Paatru, Sarpa: none |
+| Spray-Folk (Seafalls) | potions only (plan); **new**: Waterbreathing and Swift Swim scrolls | none | none: beyond any Hist | smugglers: scrolls only |
+| Archon harbour folk (Nushara Bayou) | hedge-mage: Restoration and Alteration to Adept (planned), with the water spells | Restoration | pilots Water Walking | dock thieves: Muffle |
+| Three Waters Tribe (Uluo) | tree-minder's herb stall (plan); **new**: Muffle, Invisibility and Swift Swim to Apprentice | Illusion to Apprentice | raft-masters Water Walking | channel smugglers: Muffle, Fury scrolls |
+| Chime-Keepers (Korydon) | **new**: the chime-smiths' elder, Illusion to Adept (Muffle, Calm, Throw Noise, Darkness) | Illusion | watch Calm on beasts | Kothringi ruin undead: Silence (Magic Expanded) |
+| Naka-Desh (Nha Enasa, Kotherra) | **new**: a river-station elder, Conjure Mudcrab, Conjure Swamp Leech, Water spells to Apprentice | none | gar-fishers summon leeches | tribeless Naga highwaymen: Poison Spray, Viperbolt |
+| Gideon (Kotherra, Blackwood) | Dibellan priestess: Restoration and Illusion to Adept (planned); **new**: the Topal Bay Company's mage, classic Destruction and Conjuration to Adept | Restoration | Imperial guards Fast Healing | frontier raiders: Firebolt |
+| Mine-Burners (Banujha) | **new**: Jarecai's fire-keeper, Fire Rune, Firebolt, Fireball: fire is their rite | Destruction to Journeyman | warriors Firebolt | deserters: Firebolt, Fast Healing |
+| Soulrest (Cape Percar, Topal Bay) | Imperial mage: Alteration and Restoration to Adept (planned), **plus** Destruction and Conjuration to Expert, Mark and Recall | Alteration | city watch Fast Healing | pirates: scrolls (the Brethren do not teach) |
+| Lilmoth (Althii) | Breton dock mage: Conjuration and Illusion to Adept (planned); Black-Tongue Brews, poisons and CACO's portable station | Restoration | retired Shadowscales: Muffle, Invisibility | Pusbottom thieves: Muffle |
+| Blackrose (Tulmek) | **new**: a boardwalk hedge-witch, Illusion and Restoration to Apprentice, Detect Life | none | ferrymen Waterbreathing | Blackguards' heirs: Fury, Frenzy |
+| Stone-Sleepers (Tsonac) | Akeeta-Sul's pupil: Alteration to Expert, stone (section 9) | Alteration | masons Stoneflesh | Dunmer slavers: Firebolt, Paralyze, Conjure Familiar |
+| Warden Marches (the forts) | quartermasters: Healing and Ward scrolls | none | garrison mages Fast Healing, Lightning Bolt | the Rose's outlaws: Flames |
+
+**Thorn** (House Cardruhn's town): its Dunmer enchanter keeps the planned Illusion and Alteration, and adds classic
+Destruction to Adept and Mark and Recall; Cardruhn's necromancy stays in its line. **Yulca** (Alten Corimont) keeps
+its hedge-mage and adds the Adept marsh summons.
+
+**How hostiles get their spells.** SPID hands the spells above to each bound people group by its faction, from one text
+file of ours; creatures already cast their own (the wamasu's lightning, the lamia's cloak, the kotu gava's spit).
+
+**Tomes found, not sold.** Masters are never sold, as in Skyrim. Velothi ruins keep the planned Adept tomes; Ayleid
+ruins of Barsaebica hold the old light and soul spells (Apocalypse's Bone Spirit, Magic Expanded's Mass Soul Trap) and
+an Expert lightning tome; Kothringi ruins hold Illusion (Triumvirate's Darkness, Reveal Secrets); Naga camps hold poison
+tomes; wrecks hold foreign tomes; the two Master summons lie where section 11 says.
+
+## 13. The story and quests that touch it
+
+- **The main quest.** Teel-Fen Weir's and Jal-Veesa's communions follow their healing (MQ2, MQ3). The final fight's
+  helps get their spells: the Toklea elder's tome "that burns the guardian far worse than anything else" is Odin's
+  Lightning Fury (the hydra is weak to shock in its record, to be confirmed at writing, else Fire Storm); the steward's
+  storm scrolls are Stormcell; the paralysing scrolls are Magic Expanded's Paralysis Rune. The endings change every
+  communion power as section 8 says.
+- **The Sisei-Xul's line** gives the book of spellmaking (section 5) and opens its rank sellers (section 9).
+- **House Cardruhn's line**: unchanged; Bone Spirit joins its sellers' sheet at Thorn.
+- **The Shadowscales** add Triumvirate's Darkness and Step Through Shadows as rank rewards beside Muffle, Night-Eye and
+  Invisibility.
+- **The Eelskins**: Telekinesis stays (lifting the pearl box across water, not a raft).
+- **17 communion deeds**: new minor quests, written through the quest skills, one per tree (section 8).
+
+## 14. What it costs to build
+
+Agent effort is given as work, not as hours, which I cannot estimate reliably.
+
+| Piece | What | Size |
+|---|---|---|
+| Stack | six dependency rows and credits; CACO and Fourth Era Spell-Crafting shown loading on 1.7.104; a houseCARL sweep | one stack lane; downloads about 800 MB |
+| Patch plugin | seller sheets for 25 sellers; loot placements; Mark and Recall re-tiered; 3 sludge spells; 12 summons (36 records with their actor copies and tomes); 17 powers and 17 stronger copies; the tome-injecting quests on the shutdown list | about 150 records, one deliver lane |
+| SPID file | spells for about 25 people groups | one small file |
+| The block | `learn_power`, one generic script verb, proven once by the block test | one block lane, and one owner check of the moment in game |
+| Communion deeds | 17 minor quests through quest-write, review and paper playtest | the largest part: quest lanes, a few trees at a time as their places are drafted |
+| Places | the scar activator and each deed's things placed by the place's story step | part of each place's draft |
+| CACO's integration | census, harvestable and critter bindings, trader kits | one ecology lane |
+| Spellmaking | the book gated in the Sisei-Xul's line | one quest step |
+| The rebuild and deploy | plugin rebuild; no world rebuild | at the lead's end-of-batch build |
+
+## 15. Keeping one world: what changes once you pass this
+
+Changed now: "Call the Wind" and the sailable-boat leftovers are taken out of
+`story/lore/topics/wind-turning-kynareth.md`, `story/lore/topics/lost-peoples.md` and `story/lore/README.md`;
+the lore page beside this one is rewritten to agree.
+
+To change once you pass it:
+
+- `story/lore/topics/magic-practice.md`: the two traditions, the five schools and native conjuration as calling the
+  marsh's creatures.
+- Place records (`newworld/story/data/db/place_give.jsonl` and `person.jsonl`): the new sellers of section 12, the
+  extended sheets at Stormhold, Soulrest, Thorn, Gideon and Yulca, and a communion give at each of the 17 trees.
+- `story/design/quests/lines/main-plot.md`: the final fight's helps mapped (section 13); communion after MQ2 and MQ3.
+- `story/design/quests/lines/sisei-xul.md`: the book of spellmaking; the rank sellers.
+- `story/design/quests/lines/shadowscales.md`: the two Triumvirate rank rewards.
+- `docs/design/blocks.md` and `docs/design/quest-form.md`: the `learn_power` block, once proven.
+- `newworld/sources/ecology/`: CACO's critters and ingredients; traps in ruins when they are drafted.
+- `docs/phases/`: spellmaking moves from Phase 5's own plugin to the gated mod.
+
+## 16. Your calls
+
+1. **Odin's changes to vanilla spells.** Odin makes Skyrim's own spells better and cheaper to learn well; it is the
+   pack whose lightning and poison lines we most need, and it cannot be taken without its rebalance. *I recommend yes.*
+2. **Spellmaking by Fourth Era Spell-Crafting** rather than a plugin of our own, given at Helstrom after three
+   communions. *I recommend yes*, falling back to our own plugin only if it will not load on our game version.
+3. **Communion powers taken away by the "Take" and "Give" endings**, as the plan already does with blessings, so the
+   ending's price is felt. *I recommend yes.*
+4. **CACO adopted**, with its blood harvest from people switched off. *I recommend yes*, if its DLL loads on 1.7.104.
+
+Reply on the issue with a yes or a change to each; anything else on this page I will correct from your comments.
