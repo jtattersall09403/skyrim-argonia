@@ -1,36 +1,90 @@
 #!/usr/bin/env python3
-"""heavy <command...>: run a heavy command (a gate, pytest, a place build, a studio or browser capture run) in one of
-HEAVY_SLOTS machine-wide slots (default 3), waiting for a free one. The lock is held by this process and freed when
-the command ends or dies. Prints which slot and how long it waited."""
-import fcntl, os, subprocess, sys, time
-def slots():
-    try:
-        return int(open(os.path.expanduser("~/.argonia/locks/heavy.slots")).read())
-    except Exception:
-        return int(os.environ.get("HEAVY_SLOTS", "3"))
-d = os.path.expanduser("~/.argonia/locks")
-t0 = time.time(); held = None
-# Memory: a command that loads the whole world or the plugin through dotnet takes 7 to 10 GB on this 15 GB machine,
-# so only one of those runs at a time (two at once and the kernel kills one, and its lane runs it again).
+"""heavy <command...>: run a heavy command (a gate, pytest, a place build, a studio or browser capture run) when the
+machine has room for it, waiting until it does. Admission is by measured memory, not a fixed number of slots:
+
+  - each command has a need, by what it is: a job that loads the whole world through dotnet (a place build, check
+    or draft, the plugin tools) needs about 10 GB and only one of those runs at a time; a gate or a test run about
+    3 GB; anything else about 1.5 GB;
+  - a command starts when the memory available now, less what the commands admitted in the last minute have not
+    yet taken, covers its need, and the load is not already far over the cores;
+  - when nothing admitted is running a command goes as soon as it fits, and after a quarter of an hour in any case,
+    so nothing waits for ever.
+
+HEAVY_NEED_MB overrides the need for one call. The state is ~/.argonia/locks/heavy.* (held locks die with the process).
+The copy that runs is ~/.argonia/bin/heavy (every worktree uses the same one); this file is its source.
+"""
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import time
+
+D = os.path.expanduser("~/.argonia/locks")
+os.makedirs(D, exist_ok=True)
+argv = sys.argv[1:]
+line = " ".join(argv)
 BIG = ("tools.places check", "tools.places build", "tools.places draft", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
        "dotnet", "checks.sh", "pg-test", "questform")
-big = None
-if os.environ.get("HEAVY_BIG") != "0" and any(k in " ".join(sys.argv[1:]) for k in BIG):
-    big = open(f"{d}/heavy.big", "w")
-    while True:
+GATE = ("make check", "pytest", "integ108", "lane_land", "lane_commit", "make consistency")
+big = any(k in line for k in BIG)
+need = int(os.environ.get("HEAVY_NEED_MB") or (10000 if big else 3000 if any(k in line for k in GATE) else 1500))
+SETTLE = 60          # seconds an admitted command's need stays reserved before its real use shows in the numbers
+CORES = os.cpu_count() or 4
+
+
+def mem_available_mb() -> int:
+    for row in open("/proc/meminfo"):
+        if row.startswith("MemAvailable:"):
+            return int(row.split()[1]) // 1024
+    return 0
+
+
+def running() -> list:
+    """The live admissions: one file per admitted command, locked by it for as long as it runs."""
+    out = []
+    for n in os.listdir(D):
+        if not n.startswith("heavy.run."):
+            continue
+        p = os.path.join(D, n)
         try:
-            fcntl.flock(big, fcntl.LOCK_EX | fcntl.LOCK_NB); break
-        except OSError:
-            time.sleep(3)
-    print(f"heavy: the one big-memory slot after {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
-while held is None:
-    for i in range(slots()):
-        f = open(f"{d}/heavy.{i}", "w")
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); held = (i, f); break
-        except OSError:
+            f = open(p, "r+")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)   # nobody holds it: its command is gone
+                os.unlink(p)
+            except OSError:
+                out.append(json.loads(f.read() or "{}"))
             f.close()
-    else:
-        time.sleep(3)
-print(f"heavy: slot {held[0]} after {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
-sys.exit(subprocess.call(sys.argv[1:]))
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+t0 = time.time()
+gate = open(os.path.join(D, "heavy.admit"), "w")     # one admission decision at a time
+mine = None
+live = []
+while mine is None:
+    fcntl.flock(gate, fcntl.LOCK_EX)
+    live = running()
+    reserved = sum(r.get("need", 0) for r in live if time.time() - r.get("at", 0) < SETTLE)
+    room = mem_available_mb() - reserved
+    fits = room >= need and os.getloadavg()[0] < 3 * CORES and not (big and any(r.get("big") for r in live))
+    # nothing admitted is running: go if it fits, and in any case after a quarter of an hour (never wait for ever)
+    ok = fits or (not live and (room >= need or time.time() - t0 > 900))
+    if ok:
+        mine = open(os.path.join(D, f"heavy.run.{os.getpid()}"), "w+")
+        fcntl.flock(mine, fcntl.LOCK_EX)
+        mine.write(json.dumps({"need": need, "big": big, "at": time.time(), "cmd": line[:120]}))
+        mine.flush()
+    fcntl.flock(gate, fcntl.LOCK_UN)
+    if mine is None:
+        time.sleep(5)
+print(f"heavy: admitted after {time.time() - t0:.0f}s (needs {need} MB, {mem_available_mb()} MB available, "
+      f"{len(live)} others running)", file=sys.stderr, flush=True)
+rc = subprocess.call(argv)
+try:
+    os.unlink(mine.name)
+except OSError:
+    pass
+sys.exit(rc)

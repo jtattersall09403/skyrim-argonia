@@ -1235,3 +1235,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   household that lives there; where more than three buildings of a place share one source interior (Helstrom's
   eighteen houses are one interior today), the others get a different carried interior that fits the building, and
   every house's rooms are used differently by who lives there. No two rooms may be near copies.
+- **2026-11-29 (in session), journals.** A journal entry does not list the ways to do a thing ("fight them, shoot
+  them from the bank, or sneak up and take the note" is "too much hand holding"): it says what must be got, where
+  from, and that it is guarded; "players will know for their build what their preferred approach will be". Not too
+  vague either: the thing, the place and the obstacle are named. To be fixed "everywhere in quests". He also
+  confirmed that the Eye and the Root are not to be explained again in every quest's journal. In the
+  [owner-bar](../story/design/owner-bar.md).
+- **2026-11-29 (in session), the tick.** The tick is the lead "talking to the lane agents and finding out what
+  patterns and approaches they are using", reasoning about whether any are slower than they could be, and guiding
+  them; commit times and job tables are not that check, and "steps done by hand is exactly what we want a lot of
+  the time" ([tick](../tooling/tick.md)). The heavy-job queue admits by measured memory, not a fixed number of
+  slots ("sounds like an arbitrary number").
