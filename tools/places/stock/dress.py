@@ -52,3 +52,47 @@ def may_wear(garment_row: dict, person) -> bool:
                 not re.search(r.get("match", r"(?!)"), person.trade or "", re.I):
             return False
     return True
+
+
+def may_stock(garment_row: dict, place_id: str | None) -> bool:
+    """True when the place may hold the piece with no wearer named (a trader's list, a body's knife): a people's
+    gear only at that people's own places; an office's piece is anyone's to sell."""
+    people = garment_row.get("people")
+    return not people or place_id in rules()["peoples"][people]["wearers"].get("places", [])
+
+
+def misdressed(place_id: str) -> list[str]:
+    """Every worn piece of the place's stock source (`newworld/sources/stock/places/<place>.json` possessions) that
+    its wearer has no claim to by `may_wear` (a people's dress or arms on someone not of that people, an office's on
+    someone who does not hold it), and every people's piece a container, the ground or a trader's list holds outside
+    that people's places (`may_stock`). Empty when everyone is dressed as their people and office allow."""
+    from types import SimpleNamespace
+    sp, pp = split.STOCK / "places" / f"{place_id}.json", PEOPLE / f"{place_id}.json"
+    if not sp.exists():
+        return []
+    who = {r["id"]: r for r in (json.loads(pp.read_text(encoding="utf-8")).get("people", []) if pp.exists() else [])}
+    gear = split.item_materials()["gear"]
+    bad = []
+    st = json.loads(sp.read_text(encoding="utf-8"))
+    held = [(f"container {c.get('ref')}", c.get("items", [])) for c in st.get("containers", [])] + \
+        [("loose", st.get("loose", []))] + [(f"trader {t.get('person')}", t.get("items", [])) for t in st.get("traders", [])]
+    for where, items in held:
+        for i in items:
+            g = gear.get(i["item"]) or {}
+            if g.get("people") and not may_stock(g, place_id):
+                bad.append(f"{place_id}: {where} holds {i['item']} ({g['people']} gear) outside that people's places")
+    for h in st.get("possessions", []):
+        r = who.get(h.get("person"), {})
+        person = SimpleNamespace(id=h.get("person"), place_id=place_id, race_id=r.get("race"),
+                                 culture_id=r.get("culture_id"), person_role_id=r.get("role"), trade=r.get("trade"))
+        for i in h.get("items", []):
+            g = gear.get(i["item"]) or {}
+            if i.get("worn") and (g.get("people") or g.get("office")) and not may_wear(g, person):
+                bad.append(f"{place_id}: {r.get('name') or h.get('person')} wears {i['item']} "
+                           f"({g.get('people') or g.get('office')} dress) with no claim to it")
+    return bad
+
+
+def places() -> list[str]:
+    """The places with a stock source."""
+    return sorted(p.stem for p in (split.STOCK / "places").glob("*.json"))

@@ -310,10 +310,10 @@
      "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:073E7D",
+     "item": "King of the Murkmire.esp:00ADB5",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
+     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
      "exception": "guard issue: kept as stocked, owner 2026-11-22"
     },
     {
@@ -560,10 +560,10 @@
      "why": "rough fibre clothes (kit resident: plain woven clothes): the sedge cutter, poling out before dawn"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "sedge cutter: a flint cutting knife for the reed beds (kit resident), made here"
+     "why": "sedge cutter: a bone cutting knife for the reed beds (kit resident), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -584,10 +584,10 @@
      "why": "rough fibre clothes, the native weavers' dress (kit weaver: plain woven clothes): she plaits mats from Kuxan-Deel's sedge"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "mat plaiter: a flint knife to trim the sedge (kit weaver), made here"
+     "why": "mat plaiter: a bone knife to trim the sedge (kit weaver), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -632,10 +632,10 @@
      "why": "rough fibre clothes, the native weavers' dress (kit weaver: plain woven clothes): she plaits mats for her mother's stall"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "mat plaiter: a flint knife to trim the sedge (kit weaver), made here"
+     "why": "mat plaiter: a bone knife to trim the sedge (kit weaver), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -698,10 +698,10 @@
      "why": "a plain Saxhleel tunic in the elders' purple (kit resident: plain woven clothes): she tends the elders' hut beside Vosh-Leera"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "tender of the elders' hut: a flint knife for the house (kit resident), made here"
+     "why": "tender of the elders' hut: a bone knife for the house (kit resident), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -728,10 +728,10 @@
      "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:073E7D",
+     "item": "King of the Murkmire.esp:00ADB5",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
+     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
      "exception": "guard issue: kept as stocked, owner 2026-11-22"
     },
     {
@@ -816,10 +816,10 @@
      "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:073E7D",
+     "item": "King of the Murkmire.esp:00ADB5",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
+     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
      "exception": "guard issue: kept as stocked, owner 2026-11-22"
     },
     {
@@ -868,10 +868,10 @@
      "why": "rough fibre clothes, the native weavers' dress (kit weaver: plain woven clothes): she twists sedge fibre into rope"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "rope-twister: a flint knife to cut the cord (kit weaver), made here"
+     "why": "rope-twister: a bone knife to cut the cord (kit weaver), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -946,10 +946,10 @@
      "why": "rough fibre clothes, the native weavers' dress (kit weaver: plain woven clothes): she lays the town's rope by the creek"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "rope-maker: a flint knife to cut the cord (kit weaver), made here"
+     "why": "rope-maker: a bone knife to cut the cord (kit weaver), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -976,10 +976,10 @@
      "why": "rough fibre clothes (kit weaver: plain woven clothes): an old sedge cutter who mends the traps' baskets on her son's step"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "mender of the traps' reed baskets: a small flint knife (kit resident), made here"
+     "why": "mender of the traps' reed baskets: a small bone knife (kit resident), made here; bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",

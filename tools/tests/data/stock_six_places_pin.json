@@ -4,9 +4,9 @@
   "mix": {
    "by_material": {
     "bog-iron": 47,
-    "bone": 21,
+    "bone": 35,
     "copper-steel": 2,
-    "flint": 24,
+    "flint": 10,
     "hide": 6,
     "leather": 7,
     "saxhleel": 1,
@@ -50,11 +50,10 @@
   "mix": {
    "by_material": {
     "bog-iron": 12,
-    "bone": 7,
+    "bone": 14,
     "bonemold": 1,
-    "flint": 14,
-    "leather": 3,
-    "saxhleel": 13,
+    "flint": 7,
+    "saxhleel": 16,
     "wood": 8
    },
    "targets": [
@@ -156,10 +155,10 @@
   "mix": {
    "by_material": {
     "bone": 3,
-    "flint": 3,
+    "flint": 1,
     "leather": 2,
     "saxhleel": 6,
-    "wood": 1
+    "wood": 3
    },
    "targets": [
     [

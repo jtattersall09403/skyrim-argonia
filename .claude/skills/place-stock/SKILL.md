@@ -113,9 +113,15 @@ Write `newworld/sources/stock/places/<place>.json` from the draft and the facts.
 - The baseline is the archetype of role × band × culture: the band's carried gold and clothes, a tool or weapon
   of the trade, and jewellery from W3 up.
 - Each person's gear follows their trade kit and their region (section 4).
-- Clothing follows the wearer's people and office (`item_material.json` `dress`, each rule with its lore source): Naga dress
-  only for the people of a place whose record says they are Naga (a tribeless camp), Kothringi dress only where a record says so (the Chime-Keepers),
-  mage robes only for mages; every other garment is neutral. A new garment whose dress names a people or office is tagged.
+- Dress and arms follow the wearer's people and office (`item_material.json` `dress`, each rule with its lore source):
+  Naga clothes, leathers and flint weapons only for the people of a place whose record says they are Naga (a tribeless
+  camp), Kothringi dress only where a record says so (the Chime-Keepers), mage robes only for mages; every other piece
+  is neutral. With no wearer (a trader's list, a container, the ground) a people's piece is held only at that people's
+  own places. Where a kit's material has only a people's make (flint knives are the Naga's), the next material serves
+  (bone, wood), and a hand pick follows the same rule. A new piece whose make names a people or office is tagged.
+  `dress.misdressed(<place>)` lists every breach of the committed stock; it must be empty (tested).
+- A guard's worn issue may stand above a poor place's ceiling, up to the guard faction's issue tier (T2): the levy
+  issues it, the place does not buy it. Everything else a person holds stays within the place's ceiling.
 - Guards carry the guard's issue, a table of ours (scale.json `guard_issue.table`, which the derive applies and
   `stock reach` checks): the first row that fits the place's kind, culture, holder and ceiling. An Argonian city, town,
   fort, keep or prison of ceiling T3 or more issues BM&V's Argonian scale armour; any other settled Argonian place of

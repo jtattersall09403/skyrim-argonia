@@ -228,7 +228,8 @@ def check_stock(ctx) -> list[str]:
         # a row the items ladder retiered (its tier by the keyword and value rule it was stocked under fits) is owed
         # to the place's restock (out/places/stock-audit/<place>.md), listed and never failing (docs/design/items.md)
         old = R.get(i.get("legacy_tier"), 99)
-        if i.get("significant") and k not in unique_items and R.get(i.get("tier"), 0) > top:
+        # a guard's cap is the faction's issue where it stands above the ceiling: the issue is the guard's, not bought
+        if i.get("significant") and k not in unique_items and R.get(i.get("tier"), 0) > max(top, R.get(cap_tier, 0)):
             (X.setdefault("owed", []).append if old <= top else bad.append)(
                 f"value: {holder}: {i.get('edid')} ({k}) is {i.get('tier')}, above the place's ceiling {X['ceiling']}")
         if cap_tier and i.get("significant") and k != GOLD and k not in unique_items and R.get(i.get("tier"), 0) > R[cap_tier]:

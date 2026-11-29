@@ -132,14 +132,26 @@ def item_facts(key: str, measured: dict | None, cat: dict | None, scale: dict) -
             "measured": False, "why_tier": (f"from {how}" if tier else "not measured yet: finalise measures it")}
 
 
-def allowed(facts: dict, ceiling: str | None, scale: dict) -> tuple[bool, str]:
+def guard_issue_tier(scale: dict) -> str | None:
+    """The guard faction's issue tier (scale.json owner `faction`): what every guard wears whatever the place's wealth."""
+    return next((o.get("issue_tier") for o in scale.get("owner", []) if o.get("id") == "faction"), None)
+
+
+def allowed(facts: dict, ceiling: str | None, scale: dict, guard: bool = False) -> tuple[bool, str]:
     """May the place hold this item? Never-list items and items above the place's ceiling are refused, each with
-    its reason. A tier not yet known is allowed and said so. The words are js/stock.js allowedItem's."""
+    its reason; a guard's worn issue (`guard`) is held to the guard faction's issue tier where it stands above the
+    ceiling, as `stock verify` holds it. A tier not yet known is allowed and said so. The words are js/stock.js
+    allowedItem's."""
     if facts.get("never"):
         return False, f"Not allowed: {facts['never']}."
     rank = tier_rank(scale)
     t = facts.get("tier")
     tl = lambda x: f"{x} {_label(scale, x)}"   # noqa: E731
+    issue = guard_issue_tier(scale) if guard else None
+    if t and issue and ceiling and rank.get(issue, 0) > rank.get(ceiling, 99) and rank.get(t, 0) > rank.get(ceiling, 99):
+        if rank.get(t, 0) > rank.get(issue, 0):
+            return False, f"Not allowed: it is {tl(t)}, above the guard's issue {tl(issue)}."
+        return True, f"Allowed: {tl(t)}, the guard's issue, above this place's ceiling {tl(ceiling)}."
     if t and ceiling and rank.get(t, 0) > rank.get(ceiling, 99):
         return False, f"Not allowed: it is {tl(t)}, above this place's ceiling {tl(ceiling)}."
     if not t:
@@ -193,6 +205,7 @@ def scale_view(scale: dict) -> dict:
             "effort": keep(scale.get("effort", []), ("id", "means", "tier")),
             "container_kinds": [[k, ws] for k, ws in split.get("container_kinds", [])],
             "always_significant_containers": split.get("always_significant_containers", []),
+            "guard_issue_tier": guard_issue_tier(scale),
             "never_why": (scale.get("never") or {}).get("why")}
 
 

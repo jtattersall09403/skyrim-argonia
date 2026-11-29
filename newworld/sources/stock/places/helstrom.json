@@ -1377,9 +1377,9 @@
      "why": "lumberry gatherer and cook: Orange Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)",
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place",
      "worn": true
     },
     {
@@ -1419,9 +1419,9 @@
      "why": "herb-gatherer: Green Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)",
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place",
      "worn": true
     },
     {
@@ -2043,9 +2043,9 @@
    "person": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
    "items": [
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)",
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place",
      "worn": true
     },
     {
@@ -2421,9 +2421,9 @@
      "why": "sap-gatherer: Brown Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)",
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place",
      "worn": true
     },
     {
@@ -3069,10 +3069,10 @@
      "why": "basket-weaver: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting reed and cord (kit weaver)"
+     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3261,10 +3261,10 @@
      "why": "sap-gatherer's apprentice: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)"
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3363,10 +3363,10 @@
      "why": "reed-basket weaver: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting reed and cord (kit weaver)"
+     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3411,10 +3411,10 @@
      "why": "reed-cutter: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting reed and cord (kit weaver)"
+     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3669,10 +3669,10 @@
      "why": "rope-twister: Grey Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting reed and cord (kit weaver)"
+     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -3765,10 +3765,10 @@
      "why": "cook of lumberry cakes: Blue Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)"
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -3813,10 +3813,10 @@
      "why": "lumberry gatherer: Green Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)"
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -3981,10 +3981,10 @@
      "why": "reed-mat weaver: Green Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting reed and cord (kit weaver)"
+     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -4011,10 +4011,10 @@
      "why": "raft-builder's apprentice: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16E",
+     "item": "PrvtI_HeavyArmory.esp:314EFD",
      "count": 1,
      "worn": true,
-     "why": "a flint war axe for cutting poles and planks (kit builder)"
+     "why": "a bone hatchet for cutting poles and planks (kit builder); bone, not flint: the only flint axes are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4071,10 +4071,10 @@
      "why": "sap-gatherer: Orange Tunic (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:16F16A",
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a flint blade for cutting stems, roots and sap-scores (kit gatherer)"
+     "why": "a bone blade for cutting stems, roots and sap-scores (kit gatherer); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
     },
     {
      "item": "Skyrim.esm:03B97C",

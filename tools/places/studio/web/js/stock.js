@@ -48,11 +48,17 @@ export function bandLabel(scale, w) {
   return row ? `${w} ${row.label}` : (w || 'not set');
 }
 // May the place hold this item? As tools/places/studio/stock.py `allowed`: never-list items and items above the
-// place's ceiling are refused with the reason; an item whose tier is not measured yet is allowed and said so.
-export function allowedItem(facts, ceiling, scale) {
+// place's ceiling are refused with the reason; a guard's worn issue (`guard`) is held to the guard faction's issue
+// tier where it stands above the ceiling; an item whose tier is not measured yet is allowed and said so.
+export function allowedItem(facts, ceiling, scale, guard = false) {
   if (!facts) return { ok: true, why: 'Allowed; nothing is known of it yet.' };
   if (facts.never) return { ok: false, why: `Not allowed: ${facts.never}.` };
-  const rank = tierRank(scale), t = facts.tier;
+  const rank = tierRank(scale), t = facts.tier, issue = guard ? scale?.guard_issue_tier : null;
+  const over = (x, y) => (rank[x] || 0) > (rank[y] ?? 99);
+  if (t && issue && ceiling && over(issue, ceiling) && over(t, ceiling)) {
+    if ((rank[t] || 0) > (rank[issue] || 0)) return { ok: false, why: `Not allowed: it is ${tierLabel(scale, t)}, above the guard's issue ${tierLabel(scale, issue)}.` };
+    return { ok: true, why: `Allowed: ${tierLabel(scale, t)}, the guard's issue, above this place's ceiling ${tierLabel(scale, ceiling)}.` };
+  }
   if (t && ceiling && (rank[t] || 0) > (rank[ceiling] ?? 99)) {
     return { ok: false, why: `Not allowed: it is ${tierLabel(scale, t)}, above this place's ceiling ${tierLabel(scale, ceiling)}.` };
   }

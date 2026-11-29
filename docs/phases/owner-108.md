@@ -25,7 +25,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | C5 | The unit rule over-selects in Helstrom | studio-fixes | todo |
 | C6 | The sick Hist's recolouring made plainly visible (new art allowed for this) | sick-hist | todo |
 | C7 | Studio workflow: notes, skill updates and agent actions as the owner goes, not only after finalise | studio-fixes | todo |
-| C8 | Teel-Fen Weir's gear marked as not allowed reconciled | weir-gear | todo |
+| C8 | Teel-Fen Weir's gear marked as not allowed reconciled | weir-gear | done (the levy's worn issue allowed above a poor ceiling in the studio and stock check; Heem-Jasa's tunic restocked to plain cloth; the other five places had none) |
 | C9 | Skills: the first step after carrying a source place is like-for-like swaps by hand from the piece index with visual inspection | place-skills | todo |
 | C10 | Studio dark mode, on by default | studio-fixes | todo |
 | C11 | Studio toggle to hide trees and plants | studio-fixes | todo |
@@ -33,7 +33,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | C13 | Cities are planned around streets, alleys and squares; Helstrom's loose houses and blocked entrances put right | city | todo |
 | C14 | A studio tab to jump to and explore a place's services | studio-maps | todo |
 | C15 | Doors are translucent in the studio: fixed | studio-fixes | todo |
-| C16 | The clothing picker chooses Naga and Kothringi dress anywhere: fixed | weir-gear | todo |
+| C16 | The clothing picker chooses Naga and Kothringi dress anywhere: fixed | weir-gear | done (the weapon and armour pickers now keep a people's make to its own, as the clothing picker has since 2026-11-25; a tested check over every place; 26 Naga pieces at Helstrom, Jal-Veesa and the weir replaced) |
 | C17 | CLAUDE.md: never alert the owner that something was not checked in game | lead | done (this file's first commit) |
 | C18 | Every studio note and everything else left in the studio on the drafted places actioned (owner's comment on #108, 2026-11-29: "Also on places: action all the notes and everything on drafted places from the studio") | studio-notes | todo |
 | L1 | Mods whose authors forbid use with AI found and removed; every dependency's AI clause read from its live page | licence | done (Phitt's Velothi pack refused and removed, no place used it; every row's AI clause read 2026-11-29; gate test tooling/tests/test_ai_clause.py) |

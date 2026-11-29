@@ -97,17 +97,27 @@ class Picker:
         return not re.match(r"^(dlc\d)?cr[a-z]", e) and "nonplayable" not in e and \
             not e.startswith(("dun", "mq", "ms", "da", "tg", "db", "cw", "mg", "c0"))
 
-    def gear(self, tier: str, slot: str, typ: str, prefer: list[str] | None = None) -> dict | None:
+    def whose(self, it, person=None, place_id: str | None = None) -> bool:
+        """The piece is this wearer's to wear (dress.may_wear), or with no wearer the place's to hold (dress.may_stock):
+        a people's or an office's gear, weapons and armour as much as clothes, only for its own."""
+        row = split.item_materials()["gear"].get(it["key"])
+        if not row:
+            return True
+        return dress.may_wear(row, person) if person is not None else dress.may_stock(row, place_id)
+
+    def gear(self, tier: str, slot: str, typ: str, prefer: list[str] | None = None, person=None,
+             place_id: str | None = None) -> dict | None:
         """The ladder's first piece of `slot` (weapon, heavy, light, shield) with keyword `typ` (WeapTypeDagger,
-        ArmorCuirass) at `tier`, else at the nearest tier below: a trade kit's preferred materials first, then the
-        region's local ones, then the tier's own order."""
+        ArmorCuirass) at `tier`, else at the nearest tier below, that is the wearer's or the place's (`whose`): a trade
+        kit's preferred materials first, then the region's local ones, then the tier's own order."""
         rank = [t["id"] for t in self.scale["tiers"]]
         for t in reversed(rank[:rank.index(tier) + 1]):
             base = self.order.get((t, slot), [])
             local = [m for m in base if self.region.get(m) == "local"]
             order = list(dict.fromkeys([m for m in prefer or [] if m in base] + local + base))
             fit = [i for i in self.items if typ in i["keywords"] and split.slot_of(i) == slot and self.ok(i)
-                   and split.item_tier(i, self.scale)[0] == t and split.material_of(i)[0] in order]
+                   and split.item_tier(i, self.scale)[0] == t and split.material_of(i)[0] in order
+                   and self.whose(i, person, place_id)]
             if fit:
                 return min(fit, key=lambda i: (order.index(split.material_of(i)[0]),
                                                i["key"] not in split.item_materials()["gear"],
@@ -134,13 +144,15 @@ class Picker:
                     return pool[min(len(pool) - 1, (max(band_rank, 1) - 1) * len(pool) // top_rank)]
         return None
 
-    def issue_piece(self, materials: list[str], slot: str, cap: str) -> dict | None:
+    def issue_piece(self, materials: list[str], slot: str, cap: str, person=None) -> dict | None:
         """A guard's piece of armour for `slot` (an armour keyword): the first of `materials` (in order) with an
-        unenchanted piece of the ladder at or below tier `cap`, its best tier, then cheapest."""
+        unenchanted piece of the ladder at or below tier `cap` that is the guard's to wear, its best tier, then
+        cheapest."""
         rank = {t["id"]: t["rank"] for t in self.scale["tiers"]}
         for m in materials:
             fit = [i for i in self.items if i["sig"] == "ARMO" and slot in i["keywords"] and self.ok(i)
-                   and split.material_of(i)[0] == m and rank[split.item_tier(i, self.scale)[0]] <= rank[cap]]
+                   and split.material_of(i)[0] == m and rank[split.item_tier(i, self.scale)[0]] <= rank[cap]
+                   and self.whose(i, person)]
             if fit:
                 return min(fit, key=lambda i: (-rank[split.item_tier(i, self.scale)[0]], i["value"], i["key"]))
         return None
@@ -308,7 +320,7 @@ def derive(p: Place) -> dict:
             continue
         if kind == "corpse":
             t = tiers[open_tier]["id"] if place.danger_band_id in ("D0", "D1") else tiers[ceiling]["below"]
-            it = pick.gear(t, "weapon", "WeapTypeDagger")
+            it = pick.gear(t, "weapon", "WeapTypeDagger", place_id=pid)
             out["containers"].append({
                 "ref": ref, "space": space, "kind": kind, "security": "S0", "effort": "E1", "tier": t,
                 "gold": gold_in(*tiers[t]["gold"], 0.0),
@@ -367,7 +379,7 @@ def derive(p: Place) -> dict:
             wm = (issue["set"] or {}).get("weapon_materials")
             tw = tier_cap(issue["tier"] if wm else issue_plain)   # never above the place's ceiling
             prefer = wm or prefer
-        weap = None if guard and issue["set"] and issue["set"].get("weapon") else pick.gear(tw, "weapon", wt, prefer)
+        weap = None if guard and issue["set"] and issue["set"].get("weapon") else pick.gear(tw, "weapon", wt, prefer, person=r)
         if guard and issue["set"] and issue["set"].get("weapon"):
             items.append({"item": issue["set"]["weapon"], "count": 1, "worn": True,
                           "why": f"the levy's issue: the weapon of {issue['why']}"})
@@ -390,14 +402,14 @@ def derive(p: Place) -> dict:
             if not keys:      # a row of materials: each slot's best piece of them, the fallback materials after
                 mats = issue["set"].get("materials", []) + issue["set"].get("fallback", [])
                 cap_t = min(issue["set"]["tier"], ceiling, key=lambda x: rank[x])
-                keys = [a["key"] for a in (pick.issue_piece(mats, slot, cap_t) for slot in ARMOUR_SLOTS) if a]
+                keys = [a["key"] for a in (pick.issue_piece(mats, slot, cap_t, person=r) for slot in ARMOUR_SLOTS) if a]
             for k in keys:
                 items.append({"item": k, "count": 1, "worn": True,
                               "why": f"the levy's issue: {place.name}'s guards wear {issue['why']}"})
         elif guard:
             ti = issue_plain
             for slot in ARMOUR_SLOTS:
-                a = pick.gear(ti, "light", slot)
+                a = pick.gear(ti, "light", slot, person=r)
                 if a:
                     step, prov = provenance(a, "armour")
                     items.append({"item": a["key"], "count": 1, "worn": True,
@@ -441,7 +453,7 @@ def derive(p: Place) -> dict:
                 if kind in ("weapon", "armour"):
                     for typ in types:
                         slots = ["weapon"] if kind == "weapon" else ["shield"] if typ == "ArmorShield" else ["light", "heavy"]
-                        it = next((gear for s in slots if (gear := pick.gear(t, s, typ))), None)   # `gear`: a walrus binds in the loop's scope, never `g` (the give)
+                        it = next((gear for s in slots if (gear := pick.gear(t, s, typ, place_id=pid))), None)   # `gear`: a walrus binds in the loop's scope, never `g` (the give)
                         if it:
                             step, prov = provenance(it, kind)
                             cnt = max(1, int(n * step["count"]))

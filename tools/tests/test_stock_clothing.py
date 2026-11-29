@@ -107,3 +107,41 @@ def test_every_garment_whose_why_names_a_people_or_an_office_is_tagged_with_it()
         assert r.get("people", "") in ("", *dress["peoples"]) and r.get("office", "") in ("", *dress["offices"]), k
     for d in (*dress["peoples"].values(), *dress["offices"].values()):
         assert d["lore"].startswith("story/lore/") and "wearers" in d
+
+
+def test_the_picker_gives_a_peoples_weapons_and_armour_only_to_its_own():
+    """A kit asking for a flint knife gets the Naga's flint only at a Naga camp; elsewhere the next material."""
+    from tools.places.stock.derive import Picker, ladder_records
+    pick = Picker(None, split.scale(), None, ladder_records())
+    gear = split.item_materials()["gear"]
+    naga_knife = {"key": "Here There Be Monsters - Curse of Cipactli.esp:16F16A"}    # a Naga tecpatl, tagged naga
+    assert gear[naga_knife["key"]]["people"] == "naga"
+    assert not pick.whose(naga_knife, _who()) and not pick.whose(naga_knife, None, "jal-veesa")
+    assert pick.whose(naga_knife, _who(place="tribal-camp-m2-m68")) and pick.whose(naga_knife, None, "tribal-camp-m2-m68")
+    if not pick.items:
+        pytest.skip("the ladder's plugins are not on this machine")
+    for kw in ({"person": _who()}, {"person": _who(culture="forest-green", place="helstrom")}, {"place_id": "jal-veesa"}):
+        knife = pick.gear("T1", "weapon", "WeapTypeDagger", ["flint"], **kw)
+        assert knife and gear.get(knife["key"], {}).get("people") is None, (kw, knife)
+        cuirass = pick.gear("T2", "light", "ArmorCuirass", ["leather"], **kw)
+        assert cuirass is None or gear.get(cuirass["key"], {}).get("people") is None, (kw, cuirass)
+    naga = _who(culture="stone-grey", place="tribal-camp-m2-m68")
+    assert gear[pick.gear("T1", "weapon", "WeapTypeDagger", ["flint"], person=naga)["key"]].get("people") == "naga"
+
+
+def test_no_one_wears_a_peoples_dress_or_arms_they_have_no_claim_to():
+    """The committed stock of every place: a Naga or Kothringi piece only on its own people, and none on a trader's
+    list, in a container or on the ground outside that people's places (dress.misdressed)."""
+    from tools.places.stock import dress
+    bad = [x for p in dress.places() for x in dress.misdressed(p)]
+    assert not bad, "\n".join(bad)
+
+
+def test_a_guards_worn_issue_is_allowed_above_a_poor_places_ceiling_in_the_studio():
+    from tools.places.studio import stock as S
+    sc = split.scale()
+    assert S.guard_issue_tier(sc) == "T2"
+    assert not S.allowed({"tier": "T2"}, "T1", sc)[0]
+    assert S.allowed({"tier": "T2"}, "T1", sc, guard=True)[0]
+    assert not S.allowed({"tier": "T3"}, "T1", sc, guard=True)[0]
+    assert S.allowed({"tier": "T3"}, "T3", sc, guard=True)[0]

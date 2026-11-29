@@ -108,11 +108,11 @@ export class Contents {
     const v = f.value != null ? `${f.value} gold` : 'value not measured yet';
     return [KIND[f.kind] || 'Thing', v, tierLabel(this.scale, f.tier)].join(' · ');
   }
-  itemList(holder, get, { worn = false } = {}) {
+  itemList(holder, get, { worn = false, guard = false } = {}) {
     const ol = el('<ol class="history stocklist"></ol>'), row = get();
     if (!row?.items?.length) ol.append(el('<li><span class="what">Nothing yet.</span></li>'));
     for (const it of row?.items || []) {
-      const f = this.item(it.item), name = this.itemName(it.item), ok = allowedItem(f, this.ceiling, this.scale);
+      const f = this.item(it.item), name = this.itemName(it.item), ok = allowedItem(f, this.ceiling, this.scale, guard && !!it.worn);
       const li = el(`<li><span class="what">${it.count} × ${esc(name)}${worn && it.worn ? ' (worn)' : ''}<span class="note">${esc(this.itemNote(f))}</span><span class="note why">Why: ${esc(it.why)}</span>${ok.ok ? '' : `<span class="tag nordic">${esc(ok.why)}</span>`}</span></li>`);
       const r = el('<div class="row"></div>');
       const count = (cur) => cur?.items.find((i) => i.item === it.item)?.count;
@@ -189,7 +189,7 @@ export class Contents {
     const getPos = () => possessionsOf(this.stock, p.id), pos = getPos();
     w.append(el('<h3>What they carry</h3>'));
     if (pos?.why) w.append(el(`<p class="note">${esc(pos.why)}</p>`));
-    w.append(this.itemList('possessions', getPos, { worn: true }));
+    w.append(this.itemList('possessions', getPos, { worn: true, guard: idn.role === 'guard' }));
     w.append(this.adder('possessions', getPos, (cur, id, why) => withItem(cur || newPossessions(p.id), id, 1, why), `possessions:${p.id}`));
     const getTr = () => traderOf(this.stock, p.id), tr = getTr();
     if (tr) {

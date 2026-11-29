@@ -151,6 +151,17 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 - 2026-11-23 (#91): Marque Landing is kept. The Twin Lamps stay: the Chainbreakers are their more militant, interventionist successor and sister organisation. Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again. Lead's decisions under it: the Hollow Tide crew is kept as one crew of Bramman's Brethren; the forms-of-address line keeps its canon groups only.
 
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the studio opens in dark mode; the Dark
+  button on the view bar switches to the light look and the choice is kept in that browser. Hide plants (on the
+  same bar) hides the trees, plants, ground cover and grass of the world and the place and makes them untappable;
+  it is kept for that browser tab's session, so a fresh tab shows the plants again. Tapping a building selects the
+  structure the source place built it as (its body, deck, posts, doors, steps and what hangs on it), worked out from
+  how the source's pieces touch and stand on one another; a run of fence posts is one structure. Every batch of
+  notes he sends also teaches the place skills from his edits so far, and the Notes panel has "Send lessons from my
+  edits now"; each edit is taught once, so a later finalise teaches only what is new.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
+
 ## The game
 
 - Decided by the lead, for the owner to confirm (2026-11-29, #108): climbing on the keyboard starts with W and Left
