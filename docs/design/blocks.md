@@ -84,7 +84,7 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | a door locked or unlocked | the door's lock; a door a result unlocks starts locked | as above |
 | who must live; the message | `ARG_MortalWatch`, one always-running quest with an alias per person, running `ARG_AliasEffects` on the death | Morrowind's death message; DA06's failure box |
 | a person must live until a stage (`must_live` with `to`, a `death` trigger only above it) | the watch's alias script guarded by IfStageAtMost(`to`), so a later death shows nothing and fails nothing; the quest's own `defaultSetStageOnDeathRefAlias` from the later stage moves it on | Morrowind's thread of prophecy, severed only while the person still carries it |
-| nobody unkillable | the seed takes Essential and Protected off every base we or Black Marsh & Valenwood place, and off every alias of ours | the flags live on the base, through Use Base Data templates, and on the alias ([quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) §3) |
+| nobody unkillable | the seed takes Essential and Protected off every base of a person placed in our plugin (the people of our places, whatever mod they were carried from), and off every alias of ours | the flags live on the base, through Use Base Data templates, and on the alias ([quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) §3) |
 
 Every alias is a forced reference to a persistent placed reference, never "find matching". A spot is measured, never
 typed: a person on the winning navmesh (`plugin.sh inspect navnear`), a thing on the modelled surface under it

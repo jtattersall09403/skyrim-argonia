@@ -48,7 +48,7 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   [province-vibe](../../../story/design/province-vibe.md). A room without a load door is a walk-in building from
   `bmv_shell` (by `settlement`, class A first).
 - **Cast**: a recurring person from `story/design/quests/36-cast-roster.md` under `35-cast.md`; a placed person is
-  an `npc` row; a person in neither, nor placed by Black Marsh & Valenwood, is an `invented` persona to add.
+  an `npc` row; a person in neither, nor placed in one of our places, is an `invented` persona to add.
 - **Novelty**: scan the other quests of the line and at the place. The quest collides if it shares its primary shape with
   a quest of the same region packet, faction line, reversal or resolution; then differentiate it, merge it or drop it.
   Declare `touches` (shared people, places, numbers, things). No primary shape over about a fifth of a line, nor in

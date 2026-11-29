@@ -20,7 +20,7 @@ using Mutagen.Bethesda.Skyrim;
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
 //                it; a create-in-container target counts as on (the form's rule objective-target-on, tools/questform/rules.py)
-//   mortal       (whole plugin) no base of a person placed by us or by Black Marsh & Valenwood (through Use Base Data
+//   mortal       (whole plugin) no base of a person placed in our plugin (our places' people, whatever mod they were carried from) (through Use Base Data
 //                templates) is Essential or Protected in its winning record, and no alias of a quest of ours is either
 sealed class FA
 {

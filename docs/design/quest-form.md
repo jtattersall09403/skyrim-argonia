@@ -304,7 +304,7 @@ kind: the main quest's ("... the main story can no longer be finished ...") and 
 can no longer be finished ..."); a row's `message`, when given, must be its kind's own.
 
 **Nobody essential or protected.** At the end of the seed `Mortality.Clear` takes Essential and Protected off the base
-of every person placed by us or by Black Marsh & Valenwood (through Use Base Data templates) and off every alias of our
+of every person placed in our plugin (the people of our places, whatever mod they were carried from) (through Use Base Data templates) and off every alias of our
 quests. `questcheck` reads it back.
 
 **Form ids** come from `plugin/questform-formids.json` (block `questform`, `0x800000-0x8FFFFF`), by name, so adding a

@@ -25,7 +25,7 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 `tooling/job_guard.sh run seed -- bash tools/ArgoniaPlugin/plugin.sh seed`, then `tooling/job_guard.sh wait seed`.
 The seed compiles every record that fits, builds every form into `plugin/Argonia` (Spriggit YAML, our source), and
-makes every person of ours and of Black Marsh & Valenwood killable. The block test is not in it: `seed --blocktest`
+makes every person of our places killable. The block test is not in it: `seed --blocktest`
 adds it for an in-game diagnosis only, and that tree is never committed or deployed
 ([block-test](../../../docs/design/block-test.md)).
 

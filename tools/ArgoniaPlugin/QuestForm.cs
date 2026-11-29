@@ -1586,15 +1586,15 @@ static class QuestForm
 }
 
 // Nobody is essential or protected (docs/research/skyrim/quest-form-engine-facts.md §3): at the end of the seed, every
-// person of ours, every base a person placed by us or by Black Marsh & Valenwood takes those flags from (through Use
-// Base Data templates), and every alias of a quest of ours is cleared of both. questcheck's `mortal` reads it back.
+// person of ours, every base a person placed in our plugin (the people of our places, whatever mod they were carried
+// from) takes those flags from (through Use Base Data templates), and every alias of a quest of ours is cleared of both. questcheck's `mortal` reads it back.
 static class Mortality
 {
     const NpcConfiguration.Flag Both = NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected;
     const QuestAlias.Flag AliasBoth = QuestAlias.Flag.Essential | QuestAlias.Flag.Protected;
-    /// The plugins whose placed people are ours to keep mortal: ours, and Black Marsh & Valenwood's.
-    public static bool Watched(ModKey m, ModKey ours) => m == ours || m.FileName.String.StartsWith("Black Marsh", StringComparison.OrdinalIgnoreCase)
-        || m.FileName.String.StartsWith("Valenwood", StringComparison.OrdinalIgnoreCase);
+    /// The plugin whose placed people are ours to keep mortal: ours, which holds every person of our places, placed by
+    /// us or carried into a place from a source mod.
+    public static bool Watched(ModKey m, ModKey ours) => m == ours;
 
     /// The record each placed person of the watched plugins takes Essential and Protected from: its base, or through a
     /// template with Use Base Data, the end of that chain.
