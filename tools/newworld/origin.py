@@ -260,7 +260,7 @@ def m_cellrow(e, d, path):          # a row with a "cell": [cx, cy] and cell-loc
 # exterior. The space is the nearest enclosing "space" (a door's far end: "to_space"); a place's own rows are the
 # exterior unless they say otherwise. What is in the source place's own frame (the fit's pivot, the districts' `at`,
 # a room's cut, a seat's footprint) never moves.
-POS_KEYS = {"pos", "arrival", "points", "outline", "polygon", "line", "anchor", "to"}
+POS_KEYS = {"pos", "arrival", "points", "outline", "polygon", "line", "anchor", "to", "face"}
 LINKS = {"room", "door"}   # a door's or a room link's own "space" names where it leads; its arrival is this side's
 NOT_WORLD = {"wholesale", "cut", "seat", "pivot", "source", "src", "foot", "box", "rot"}
 
@@ -569,6 +569,10 @@ STORES = (
     Store("the origin", "repo", "newworld/sources/world_origin.json", m_origin, how="shift_cells += (dx, dy)"),
     Store("held ground", "repo", "newworld/sources/terrain_held.json", m_held, how="each place's cells"),
     Store("ground patches", "repo", "newworld/sources/ground_patches.jsonl", m_cellrow, jsonl=True, how="cell"),
+    Store("added places", "repo", "newworld/sources/research/places/added.json",
+          lambda e, d, p: [_db_fields(DB_TABLES["place"])(e, r["at"], f"{p}.records[].at")
+                           for r in d.get("records", []) if isinstance(r.get("at"), dict)],
+          how="a place the map does not mark: its at's world_x/y and map cell"),
     Store("place needs", "repo", "newworld/sources/needs/*.json", m_place_tree, how="a need's spot (near.pos)"),
     Store("ways owed", "repo", "newworld/places/ways_owed.jsonl", m_place_tree, jsonl=True, how="each owed way's at"),
     Store("place files", "repo", "newworld/places/*/*.json", m_place_tree, how="exterior vectors (place.json fit, draft adds, arrival)"),
@@ -679,10 +683,15 @@ def digests_fixed(out: Path) -> list[Path]:
     def north_first(d: Path) -> list[Path]:
         return sorted(d.glob("cy*.jsonl"), key=lambda p: -int(p.name[2:6]))
 
+    def replace(p: Path, text: str) -> None:   # a new file put in place: never written into (it may be a hard link)
+        tmp = p.with_name(p.name + ".origin-tmp")
+        tmp.write_text(text)
+        os.replace(tmp, p)
+
     def put(p: Path, doc: dict, **dump) -> None:
         text = json.dumps(doc, **dump)
         if p.read_text() != text:
-            p.write_text(text)
+            replace(p, text)
             wrote.append(p)
     for d in ("placed/flora", "refs/flora"):
         man = out / "plugin" / d / "manifest.json"
@@ -719,7 +728,7 @@ def digests_fixed(out: Path) -> list[Path]:
         doc["sha256"] = h.hexdigest()
         new = re.sub(r'("sha256":\s*")[0-9a-f]{64}(")', lambda m: m.group(1) + doc["sha256"] + m.group(2), text, count=1)
         if new != text:
-            (nav / "build.json").write_text(new)
+            replace(nav / "build.json", new)
             wrote.append(nav / "build.json")
     return wrote
 
