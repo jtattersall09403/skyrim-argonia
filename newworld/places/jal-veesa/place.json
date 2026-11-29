@@ -1781,7 +1781,8 @@
   "agent-20261123T013558",
   "agent-20261124T202206",
   "agent-20261129T140503",
-  "agent-20261129T165053"
+  "agent-20261129T165053",
+  "agent-20261129T173028"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -1847,6 +1848,17 @@
     "King of the Murkmire.esp:0FCE24",
     "jal-veesa.esp0FCE23SWAPL",
     "jal-veesa.esp0FCE24SWAPL"
+   ]
+  },
+  {
+   "save": "agent-20261129T173028",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T173028",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0FCE23",
+    "King of the Murkmire.esp:0FCE24"
    ]
   }
  ]
