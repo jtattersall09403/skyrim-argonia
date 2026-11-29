@@ -1,0 +1,13 @@
+station pg21 ARG_PG_PG21 Station 24: A brawl that ends in a yield
+step 1 ask Keeper 24 to begin
+when stage ARG_PG_PG21 >= 10
+expect objective ARG_PG_PG21 10 shown
+step 2 say Fists, then: he fights you
+when stage ARG_PG_PG21 >= 20
+expect objective ARG_PG_PG21 20 shown
+step 3 beat him with your fists: he drops to a knee and yields, alive
+when stage ARG_PG_PG21 >= 30
+expect objective ARG_PG_PG21 30 shown
+step 4 speak with him
+when stage ARG_PG_PG21 >= 40
+expect quest ARG_PG_PG21 completed

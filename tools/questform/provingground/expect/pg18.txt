@@ -1,0 +1,7 @@
+station pg18 ARG_PG_PG18 Station 21: The character menu at a stage
+step 1 ask Keeper 21 to begin
+when stage ARG_PG_PG18 >= 10
+expect objective ARG_PG_PG18 10 shown
+step 2 say you will give your name: the character menu opens; change the name and close it
+when stage ARG_PG_PG18 >= 20
+expect quest ARG_PG_PG18 completed

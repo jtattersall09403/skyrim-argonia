@@ -128,6 +128,9 @@ Every quest is one form built by one generic builder into the same shape of reco
   builder or a generic script drops the shapes built from it until their station is walked again.
 - **A new block** changes the form, the builder, the reader and the paper game together, gets its station in
   `tools/questform/provingground/stations.py`, and is used by a quest only once the owner has walked that station.
+- **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box
+  (defaultSetStageTRIG with vanilla's set-stage trigger script), a ref anchored at the place, so the place's quest
+  spots give it its spot like any quest thing; the box is made by the form, never by the place.
 - **Quests of the new world are seeded forms-only** over the new world's load order (`seed-forms`, the game's masters,
   `ArgoniaNewWorld.esm` and `ArgoniaNWPlaces.esp`, `tools/questform/provingground/loadorder.py`): the proving
   ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and the opening act and every quest after

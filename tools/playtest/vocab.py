@@ -246,4 +246,11 @@ RESULTS = {
     "raise_skill": _r_skill,
     "open_recipe": _r_recipe,
     "learn_ingredient": _r_ingredient,
+    "kill": lambda g, q, r, _: [] if r["ref"] in g.s["dead"] else [f"{g.name(r['ref'])} is dead."] + g.kill(r["ref"]),
+    "fade": lambda g, q, r, _: ["[The screen fades to black.]" if r["to"] == "black" else "[The screen fades back in.]"],
+    "character_menu": lambda g, q, r, _: ["[The character menu opens: you choose how you look and give your name.]"],
+    "choice": lambda g, q, r, sp: g.open_choice(q, r, sp),
+    # a brawl: the person fights with fists until beaten, then yields (fight <who> win), never dies of it
+    "brawl": lambda g, q, r, _: (g.s.setdefault("brawling", []).append(r["ref"]), [f"{g.name(r['ref'])} puts up their fists and comes at you."])[1],
+    "learn_power": lambda g, q, r, sp: ["[The air shakes, as at a word wall. Light runs into you.]"] + _r_spell(True)(g, q, r, sp),
 }

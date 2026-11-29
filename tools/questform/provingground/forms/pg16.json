@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg16",
+  "editor_id": "ARG_PG_PG16",
+  "name": "Proving Ground 16: A fade to black after which a person is gone",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Hall Keeper 16 says her guest will be gone once I leave the hall."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "fade",
+     "to": "black"
+    },
+    {
+     "do": "switch_off",
+     "ref": "person.pg16.guest"
+    },
+    {
+     "do": "fade",
+     "to": "clear"
+    }
+   ],
+   "journal": "I left the hall. When the dark lifted, the guest was gone."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Leave the hall by its door.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "door.pg16.hall-in"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg16.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 960.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "name": "Keeper 16"
+  },
+  {
+   "id": "person.pg16.guest",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 1120.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "name": "Hall Guest 16"
+  },
+  {
+   "id": "door.pg16.hall-in",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040029:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 1160.0,
+    "y": 0.0,
+    "z": 0.0
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg16.begin",
+   "speaker": "person.pg16.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 16.",
+   "text": "Station 16: A fade to black after which a person is gone.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.door.pg16.hall-in.10-20",
+   "kind": "use",
+   "ref": "door.pg16.hall-in",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

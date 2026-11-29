@@ -1,0 +1,10 @@
+station pg20 ARG_PG_PG20 Station 23: An arrival moves the quest
+step 1 ask Keeper 23 to begin
+when stage ARG_PG_PG20 >= 10
+expect objective ARG_PG_PG20 10 shown
+step 2 walk east to the next post
+when stage ARG_PG_PG20 >= 20
+expect objective ARG_PG_PG20 20 shown
+step 3 tell Hall Keeper 23
+when stage ARG_PG_PG20 >= 30
+expect quest ARG_PG_PG20 completed

@@ -15,7 +15,8 @@ using Mutagen.Bethesda.Skyrim;
 //                defaultSetStageOnPlayerAcquire, defaultSetStageAliasScript, defaultSetStageOnCloseBook,
 //                defaultSetStageOnDeathRefAlias; every response of the quest's topics carries no script but ARG_LineEffects
 //   package      the quest's aliases carry at most one package in all, and it has the ForceGreet template (03C1C4:Skyrim.esm)
-//   zones-scenes no placed reference of ours carries defaultSetStageTrigScript, and no scene has the quest as its quest
+//   zones-scenes no placed reference of ours carries defaultSetStageTrigScript but the quest's own arrival boxes (OwnZone),
+//                and no scene has the quest as its quest
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
@@ -32,7 +33,7 @@ sealed class FQ
     public string Edid = "", Key = ""; public bool Watch, RunOnce; public List<string> Scripts = []; public List<FA> Aliases = [];
     public List<(int op, string what, float num)> Rows = []; public Dictionary<int, (int from, int to)> StageRows = [];
     public Dictionary<int, List<int>> Targets = []; // objective index -> target alias ids
-    public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<string> ZoneRefs = [];
+    public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<(string id, bool own)> Zones = [];
     public HashSet<string> StartOn = []; // references left on by every stage of another quest that starts this one
 }
 static partial class QuestCheck
@@ -74,9 +75,20 @@ static partial class QuestCheck
         foreach (var t in all.Where(t => t != ForceGreetKey)) yield return FFail(q, "package", $"a package has template {t ?? "none"}, not ForceGreet");
     }
 
+    /// An arrival's box as QuestForm builds it: the forced reference of one of the quest's aliases, on defaultSetStageTRIG,
+    /// a box primitive, and vanilla's set-stage trigger script with this quest, the stage and its prerequisite only.
+    public static bool OwnZone(IPlacedObjectGetter r, FormKey quest, HashSet<FormKey> forced)
+    {
+        var s = r.VirtualMachineAdapter!.Scripts.Where(x => x.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (s.Count != 1 || r.VirtualMachineAdapter.Scripts.Count != 1) return false;
+        var names = s[0].Properties.Select(p => p.Name).OrderBy(n => n, StringComparer.Ordinal).ToList();
+        return forced.Contains(r.FormKey) && r.Base.FormKey == QuestForm.ZoneBase && r.Primitive is { Type: PlacedPrimitive.TypeEnum.Box }
+            && names.SequenceEqual(["myQuest", "prereqStageOPT", "stage"])
+            && s[0].Properties.OfType<IScriptObjectPropertyGetter>().All(p => p.Object.FormKey == quest);
+    }
     public static IEnumerable<string> FZonesScenes(FQ q)
     {
-        foreach (var z in q.ZoneRefs) yield return FFail(q, "zones-scenes", $"placed reference {z} carries defaultSetStageTrigScript");
+        foreach (var (z, own) in q.Zones.Where(z => !z.own)) yield return FFail(q, "zones-scenes", $"placed reference {z} carries defaultSetStageTrigScript and is not one of the quest's arrivals (a box of its own on defaultSetStageTRIG, its alias's reference, the script naming only this quest, a stage and its prerequisite)");
         if (q.Scenes > 0) yield return FFail(q, "zones-scenes", $"{q.Scenes} scene(s) have this quest as their quest");
     }
 
@@ -192,10 +204,11 @@ static partial class QuestCheck
                     fq.Responses.Add((t.EditorID ?? t.FormKey.ToString(), (r.VirtualMachineAdapter?.Scripts.Select(s => s.Name) ?? []).Concat(
                         r.VirtualMachineAdapter?.ScriptFragments is { } sf ? new[] { sf.OnBegin?.ScriptName, sf.OnEnd?.ScriptName }.Where(n => !string.IsNullOrEmpty(n)).Select(n => n!) : []).Distinct().ToList()));
             fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey);
+            var forced = q.Aliases.Select(a => a.ForcedReference.FormKey).Where(k => !k.IsNull).ToHashSet();
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())
-                if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals("defaultSetStageTrigScript", StringComparison.OrdinalIgnoreCase)
+                if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)
                     && s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => p.Object.FormKey == q.FormKey)) == true)
-                    fq.ZoneRefs.Add(r.EditorID ?? r.FormKey.ToString());
+                    fq.Zones.Add((r.EditorID ?? r.FormKey.ToString(), OwnZone(r, q.FormKey, forced)));
             fqs.Add(fq);
         }
         SetStartOn(fqs);
@@ -264,6 +277,8 @@ static partial class QuestCheck
         T("aliases fail: neither forced nor created", true, FAliases, q => q.Aliases[0].Forced = null);
         T("runonce fail", true, FRunOnce, q => q.RunOnce = false);
         T("zones-scenes fail: a scene", true, FZonesScenes, q => q.Scenes = 1);
+        T("zones-scenes pass: the quest's own arrival", false, FZonesScenes, q => q.Zones.Add(("box", true)));
+        T("zones-scenes fail: a box that is not an arrival", true, FZonesScenes, q => q.Zones.Add(("box", false)));
         if (MortalRule([("a", false, false)]).Any() || !MortalRule([("b", true, false)]).Any()) { bad++; Console.WriteLine("SELFTEST FAIL mortal"); }
         return bad;
     }

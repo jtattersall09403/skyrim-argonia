@@ -21,6 +21,7 @@ UNITS_PER_M = 70.0
 NEAR = 1500.0
 SPEAKS_FIRST_NEAR = 1500.0
 MAX_COMMANDS = 60
+ZONE_HALF = 600.0                       # an arrival box's half size in units (QuestForm.cs ZoneHalf)
 # The message on a must-live death, by the quest's kind (docs/research/writing/morrowind-level-scripting.md section 5, the
 # recommended text; the builder's message boxes carry the same words).
 MESSAGES = {
@@ -484,6 +485,26 @@ class Game:
             out += fn(self, q, r, speaker)
         return out
 
+    def open_choice(self, q, r, speaker) -> list[str]:
+        """A message box with buttons: the buttons whose conditions hold now are shown, each keeping its number;
+        nothing else can be done until one is pressed (`choose`)."""
+        shown = [(i, b) for i, b in enumerate(r["buttons"]) if self.holds(q, b["conditions"], speaker)]
+        self.s["choice"] = {"quest": q, "buttons": [{"label": b["label"], "stage": b["stage"]} for _, b in shown]}
+        return ["[Message box] " + r["text"]] + [f"  {n}. [{b['label']}]" for n, (_, b) in enumerate(shown, 1)] + \
+            ["Pick a button: choose <label or number>"]
+
+    def choose(self, arg) -> str:
+        c = self.s.get("choice")
+        if not c:
+            return "There is no message box with buttons open."
+        a, bs = arg.lower().strip().strip("'\""), c["buttons"]
+        b = bs[int(a) - 1] if a.isdigit() and 0 < int(a) <= len(bs) else \
+            next((x for x in bs if x["label"].lower() == a), None)
+        if b is None:
+            return "That is not one of the buttons."
+        self.s["choice"] = None
+        return "\n".join([f"You press [{b['label']}]."] + self._set_stage(c["quest"], b["stage"], None))
+
     def holds(self, q, conds, speaker) -> bool:
         """Every condition holds; `not: true` turns a condition round."""
         for c in conds:
@@ -614,7 +635,9 @@ class Game:
         verb, arg = words[0].lower(), " ".join(words[1:])
         fn = {"look": self.look, "journal": self.journal, "magic": self.magic, "map": self.map, "go": self.go, "talk": self.talk,
               "say": self.say, "take": self.take, "use": self.use, "fight": self.fight, "pick": self.pick,
-              "pickpocket": self.pickpocket, "wait": self.wait}.get(verb)
+              "pickpocket": self.pickpocket, "wait": self.wait, "choose": self.choose, "cast": self.cast}.get(verb)
+        if self.s.get("choice") and verb != "choose":
+            return "A message box is open. Pick one of its buttons first: choose <label or number>."
         if fn is None:
             return f"'{verb}' is not something you can do here. Commands: look, journal, magic, map, go, talk, say, take, " \
                    "use, fight, pick, pickpocket, wait."
@@ -858,7 +881,18 @@ class Game:
         self.s["pos"] = dict(target)
         self.s["opened"] = []
         self._visit()
-        return "\n".join([how] + ([] if self.quiet else [self.look()]) + self._speaks_first())
+        return "\n".join([how] + self._arrive() + ([] if self.quiet else [self.look()]) + self._speaks_first())
+
+    def _arrive(self) -> list[str]:
+        """An arrival's trigger box: the player now stands within its box (QuestForm's half sizes, 600 units)."""
+        out = []
+        for q, f in self.forms.items():
+            for t in f["triggers"]:
+                p = self._pos(t["ref"]) if t["kind"] == "arrive" else None
+                d = _dist(self.s["pos"], p) if p else None
+                if d is not None and d <= ZONE_HALF and self._trig_open(q, t):
+                    out += self._set_stage(q, t["sets"], None)
+        return out
 
     def _shut(self, target) -> str | None:
         """Going into another interior: when every door of the run that leads there is locked and no key of one is
@@ -1100,6 +1134,27 @@ class Game:
             out += self._set_stage(q, t["sets"], None)
         return out
 
+    def cast(self, arg) -> str:
+        """A spell of a school cast on a person near you: each cast trigger on that person for that school sets its
+        number, or its stage once its prerequisite is done (ARG_AliasEffects's magic event)."""
+        school, _, who = arg.partition(" at ")
+        school = school.strip().title()
+        if school not in ("Alteration", "Conjuration", "Destruction", "Illusion", "Restoration") or not who.strip():
+            return "Say what you cast and at whom: cast <Alteration|Conjuration|Destruction|Illusion|Restoration> at <who>."
+        e, err = self._find(who, [x for x in self._visible() if self.ents[x]["kind"] == "person"])
+        if err or e is None:
+            return err or f"Nobody called '{who.strip()}' is near you."
+        out = [f"You cast a spell of {school} at {self.name(e)}."]
+        for q, f in self.forms.items():
+            for t in f["triggers"]:
+                if t["kind"] != "cast" or t["ref"] != e or t["school"] != school:
+                    continue
+                if "number" in t:
+                    self.s["numbers"][t["number"]] = 1
+                elif self._trig_open(q, t):
+                    out += self._set_stage(q, t["sets"], None)
+        return "\n".join(out)
+
     def fight(self, arg) -> str:
         words = arg.split()
         outcome = words[-1].lower() if words and words[-1].lower() in ("win", "lose", "flee") else None
@@ -1110,6 +1165,12 @@ class Game:
             return err or f"Nobody called '{' '.join(words[:-1])}' is near you."
         if not self._alive(e):
             return f"{self.name(e)} is already dead."
+        if e in self.s.get("brawling", []):
+            if outcome == "lose":
+                return f"{self.name(e)} knocks you down and stands back: the brawl is lost. Try again."
+            if outcome == "win":
+                self.s["brawling"].remove(e)
+                return "\n".join([f"{self.name(e)} drops to one knee and yields."] + self._fire("yield", e))
         if outcome == "lose":
             return "You died. You load your last save."
         if outcome == "flee":

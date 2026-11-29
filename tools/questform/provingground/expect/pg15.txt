@@ -1,0 +1,11 @@
+station pg15 ARG_PG_PG15 Station 15: A choice on a message box, then a hearing after a fade
+step 1 ask Hall Keeper 15 to begin
+when stage ARG_PG_PG15 >= 10
+expect objective ARG_PG_PG15 10 shown
+step 2 take the garlic: a box with two buttons opens (Ask for a hearing, Walk away)
+when stage ARG_PG_PG15 >= 20
+expect done ARG_PG_PG15 20
+step 3 press Ask for a hearing: the screen goes black, the hearing's message shows, the screen comes back
+when stage ARG_PG_PG15 >= 30
+expect done ARG_PG_PG15 30
+expect quest ARG_PG_PG15 completed

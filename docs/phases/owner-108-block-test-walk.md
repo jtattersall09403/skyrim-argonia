@@ -4,7 +4,7 @@ The text below is for the lead to post with `tooling/owner_inbox.py --post` at t
 
 ---
 
-**Walk the quest proving ground: 14 small stations, about 30 minutes, on a new game**
+**Walk the quest proving ground: 24 small stations, about 50 minutes, on a new game**
 
 The proving ground is a small clearing with one domed mud hut, a short way north of Stormhold. Each station there tests one of the
 building blocks our quests are made from, in its simplest form, or two blocks that follow each other in real quests.
@@ -46,6 +46,33 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   by the door, then leave the hall by its door.
 - **Post 9, The Hist's two states.** Ask Hall Keeper 9 to give the word, then go out to post 9: the young tree should
   now be dead.
+- **Post 15 (inside the hall), A choice on a message box.** Ask Hall Keeper 15 to begin and take the garlic by her. A
+  box asks how you plead and shows two buttons, "Ask for a hearing" and "Walk away". A third button, "Never shown",
+  must not appear. Press "Ask for a hearing": the screen goes black, a message about the hearing shows, and the
+  screen comes back. PASS is the station completed.
+- **Post 16 (inside the hall), A fade after which a person is gone.** Ask Hall Keeper 16 to begin, then leave the
+  hall by its door. The screen goes black and comes back, and her guest, who stood beside her, is gone when you look
+  in again.
+- **Post 17 (inside the hall), A stage that kills a person.** Ask Hall Keeper 17 to begin, then ask her to say the
+  word. The man beside her falls dead at once, and the station completes.
+- **Post 21 (second row, north of post 1), The character menu.** Ask Keeper 21 to begin, then say you will give
+  your name. The character menu opens, the one a new game opens. Change your name, close the menu, and the
+  station completes.
+- **Post 22, The ending vision.** Ask Keeper 22 to begin, then ask him for the ending. The screen goes black, two
+  messages show one after the other, and the screen comes back. The salt pile by him is gone and a person called
+  Risen 22 now stands beside him.
+- **Post 23, An arrival.** Ask Keeper 23 to begin, then walk east to the next post. As you reach it the journal moves
+  on, with no line said. Then go into the hall and tell Hall Keeper 23.
+- **Post 24, A brawl.** Ask Keeper 24 to begin, then say "Fists, then.". He fights you. Beat him with your fists:
+  he drops to one knee and yields, alive. Speak with him again and the station completes. If he dies, that is a FAIL.
+- **Post 25, A spell as a test.** Ask Keeper 25 to begin. Cast an Illusion spell at him, such as Calm or Fear
+  (Courage also works), then ask "Did you see it?": he says he saw. Then cast Frostbite at the target beside him.
+  Any other Destruction spell must not count. Then take the salt.
+- **Post 26, A power learnt.** Ask Keeper 26 to begin, then ask for the power. You see the light and hear the sound of
+  a word wall, and "Proving Frost" appears among your powers and spells.
+- **Post 27, A quest found at its site.** With no one asking, take the book by post 27: a quest starts and asks you to
+  tell Keeper 27. Do so. Then kill the mudcrab by post 27: a second quest starts, and you tell the second Keeper 27 just
+  south of the first.
 - **Post 10, Who must live (walk this one last, because it kills).** Ask Keeper 10 to begin and speak with his
   witness. Then kill Keeper 10. The station should fail, as it is meant to, with the message you would see if a main
   quest's person died. That ending counts as a PASS.
@@ -54,4 +81,4 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
 the PASS or FAIL lines, because we read them from the logs. If a station failed, we fix that one block, rebuild only
 the plugin and ask you to walk that one station again on a new game.
 
-**Cost:** about 30 minutes of play on the play machine, about $0.30 of machine time.
+**Cost:** about 50 minutes of play on the play machine, about $0.50 of machine time.

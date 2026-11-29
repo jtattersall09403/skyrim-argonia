@@ -1,0 +1,192 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg20",
+  "editor_id": "ARG_PG_PG20",
+  "name": "Proving Ground 23: An arrival moves the quest",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 23 sent me east along the second row of posts."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I reached the post east of Keeper 23. Now the hall."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I told Hall Keeper 23 I had been out east."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Walk east to the next post.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg20.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Tell Hall Keeper 23 you went.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg20.hall"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg20.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6000.0,
+    "y": -468900.0,
+    "z": 0.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 23"
+  },
+  {
+   "id": "zone.pg20.post24",
+   "kind": "marker",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "033F50:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6400.0,
+    "y": -468900.0,
+    "z": 0.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "person.pg20.hall",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 2400.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "name": "Hall Keeper 23"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg20.begin",
+   "speaker": "person.pg20.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 23.",
+   "text": "Station 23: An arrival moves the quest.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg20.went",
+   "speaker": "person.pg20.hall",
+   "kind": "topic",
+   "prompt": "I went east.",
+   "text": "Good. Station 23.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "arrive.zone.pg20.post24.10-20",
+   "kind": "arrive",
+   "ref": "zone.pg20.post24",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

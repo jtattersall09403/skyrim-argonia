@@ -1,0 +1,124 @@
+"""The blocks built from the owed list (blocks.md, "How each owed block is built"): each station's form is played
+through the paper game to its completed ending, and each record term compiles to its block."""
+import json
+from pathlib import Path
+
+import pytest
+
+from tools.playtest import game as G
+from tools.questform import compile as qc
+from tools.questform import rules
+
+REPO = Path(__file__).resolve().parents[2]
+FORMS = REPO / "tools/questform/provingground/forms"
+
+
+def station(sid):
+    return json.loads((FORMS / f"{sid}.json").read_text())
+
+
+def play(forms, at):
+    names = {}
+    for f in forms:
+        names.update(f.get("names") or {})
+        for r in f["refs"]:
+            names.setdefault(r["id"], r.get("name") or r["id"].rsplit(".", 1)[-1].title())
+    g = G.Game(forms, {"names": names, "places": {}, "talkers": [], "doors": {}})
+    g.begin(at=at)
+    return g
+
+
+def say(g, who, prompt):
+    g.do(f"talk #{who}")
+    return g.do(f"say {prompt}")
+
+
+def done(g, f):
+    return g.s["quests"][f["quest"]["id"]]["done"]
+
+
+@pytest.mark.parametrize("sid", ["pg15", "pg16", "pg17", "pg18", "pg19", "pg20", "pg21", "pg22", "pg23", "pg24a",
+                                 "pg24b"])
+def test_each_new_station_passes_its_rules(sid):
+    assert rules.check(station(sid)) == []
+
+
+def test_a_choice_shows_only_the_buttons_whose_conditions_hold_and_sets_the_pressed_ones_stage():
+    f = station("pg15")
+    g = play([f], f["refs"][0]["id"])
+    say(g, f["refs"][0]["id"], "1")
+    out = g.do("take #" + f["refs"][1]["id"])
+    assert "Never shown" not in out and "Walk away" in out
+    assert g.do("journal").startswith("A message box is open")
+    out = g.do("choose Ask for a hearing")
+    assert "fades to black" in out and "fades back in" in out
+    assert 30 in done(g, f) and 31 not in done(g, f)
+
+
+def test_a_kill_moves_the_quest_by_the_persons_death():
+    f = station("pg17")
+    k = f["refs"][0]["id"]
+    g = play([f], k)
+    say(g, k, "1")
+    say(g, k, "1")
+    assert {20, 30} <= set(done(g, f))
+
+
+def test_a_brawl_ends_in_a_yield_not_a_death():
+    f = station("pg21")
+    k = f["refs"][0]["id"]
+    g = play([f], k)
+    say(g, k, "1")
+    say(g, k, "1")
+    out = g.do(f"fight #{k} win")
+    assert "yields" in out and k not in g.s["dead"] and 30 in done(g, f)
+
+
+def test_a_cast_of_the_school_opens_the_line_and_a_named_cast_sets_the_stage():
+    f = station("pg22")
+    k, o = f["refs"][0]["id"], f["refs"][1]["id"]
+    g = play([f], k)
+    say(g, k, "1")
+    g.do(f"cast Illusion at #{k}")
+    say(g, k, "1")
+    assert 20 in done(g, f)
+    g.do(f"cast Destruction at #{o}")
+    assert 30 in done(g, f)
+
+
+def test_an_arrival_moves_the_quest_when_the_player_reaches_the_box():
+    f = station("pg20")
+    k, z = f["refs"][0]["id"], f["refs"][1]["id"]
+    g = play([f], k)
+    say(g, k, "1")
+    g.s["pos"] = dict(g._pos(z))
+    assert g._arrive() and 20 in done(g, f)
+
+
+def _compiler(rec):
+    c = qc.Compiler.__new__(qc.Compiler)
+    c.qid, c.rec, c.refused, c.used_refs = rec["id"], rec, [], set()
+    c.casts, c.zones, c.rows = {}, {}, {}
+    c.use = lambda ref, where: ref
+    return c
+
+
+def test_record_terms_compile_to_their_blocks():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    out = c.results([{"fadeToBlack": True}, {"disableRef": "npc.a"}, {"killNpc": "npc.b"}, {"setPlayerName": True}],
+                    "stage 10")
+    assert [r["do"] for r in out] == ["fade", "switch_off", "kill", "character_menu", "fade"]
+    out = c.results([{"endingScene": "use", "before": [{"enableRef": "npc.c"}], "messages": ["One.", "Two."]}], "s")
+    assert [r["do"] for r in out] == ["fade", "switch_on", "show_message", "show_message", "fade"]
+    gate = c.gate({"spellCastNear": ["Illusion", "npc.d"]}, "topic t")
+    assert gate == [{"is": "number_compare", "number": "cast.mnxx.d.illusion", "op": "=", "value": 1}]
+    assert list(c.casts.values())[0]["school"] == "Illusion"
+
+
+def test_a_choice_buttons_any_is_one_button_per_case_never_two_at_once():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    ch = c.choice({"text": "Pick.", "buttons": [{"label": "Use", "sets": 31, "when": {"any": [
+        {"flag": ["flag.a", False]}, {"not": {"npcAlive": "npc.b"}}]}}, {"label": "Take", "sets": 40}]}, "s")
+    assert [b["label"] for b in ch["buttons"]] == ["Use", "Use", "Take"]
+    assert ch["buttons"][1]["conditions"] == [{"is": "number_compare", "number": "flag.a", "op": "!=", "value": 0},
+                                              {"is": "dead", "ref": "npc.b"}]
