@@ -1347,3 +1347,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Skyrim's linked pieces). Pieces that are linked, and smaller scraps, are not faults. Skyrim's own data ships 18
   exterior records in several pieces, and the engine accepts them. The place answers for the unreachable ground its
   join made; ground already cut off in the world file's own record is reported as the world's.
+- 2026-11-29, decided by the lead, for the owner to see (#108, D3): when a place is built, a piece of walking mesh
+  that nothing reaches and nothing of the place stands on is emptied, as the Creation Kit's finalise would leave
+  nothing there. "Nothing reaches" means no link and no door; "nothing stands on" means no stop, marker, furniture,
+  door arrival, street or walk. A piece that holds any of those is kept and named, because it is a placement on ground
+  nobody can reach. Floors stacked close together inside a mesh are noted, not failed: Skyrim ships them in 3% of its
+  interior meshes, half of those under 8 units apart.

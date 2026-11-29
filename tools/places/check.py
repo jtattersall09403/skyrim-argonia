@@ -170,6 +170,8 @@ class Nav:
         dp = np.minimum(np.minimum(_seg_d(px, py, a, b), _seg_d(px, py, b, c)), _seg_d(px, py, c, a))
         dp = np.where(inside, 0.0, dp)
         score = np.where(dp <= plan_tol, dp + dz * 0.01, np.inf)
+        flat = np.abs((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])) < 1e-6
+        score = np.where(flat, np.inf, score)   # an emptied triangle (the build's drop_unreachable) holds nothing
         # a point stands at its own level: a scrap of mesh a step or more over it (atop a bedroll in a tent) is taken
         # only where nothing at its level is within reach
         level = np.isfinite(score) & (dz <= STOP_LEVEL)

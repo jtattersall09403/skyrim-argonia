@@ -1,7 +1,7 @@
 """Navmesh contract checks, each a pure function over decoded meshes (objects with verts, tri, flags, edge, links, fk).
 
 split_pieces: no walkable piece of a record that nothing links to (no edge link, no door).
-stacked: two walkable triangles over each other in plan with less than STACK_GAP units between them.
+stacked: two walkable triangles over each other in plan with less than STACK_GAP units between them (a note).
 """
 from __future__ import annotations
 
@@ -179,20 +179,16 @@ def stacked(navs: dict) -> list[str]:
 
 def split_and_stack(fk, n, world=None) -> tuple[list[str], list[str]]:
     """A place's mesh n judged against the world file's record it overrides (`world`, None for a mesh of the place's
-    own): the place answers for pieces and stacked pairs its join made or added (findings), and the world for what its
-    own record already held (notes, never failing the place)."""
-    one = {fk: n}
-    split, stack = split_pieces(one), stacked(one)
+    own): unreachable walkable ground its join made or added is the place's finding; what the world file's own record
+    already held is a note. Stacked pairs are notes only: Skyrim.esm ships them (3% of interior records, 233 pairs, half
+    of them 0 to 7 units apart; 0.8% of exterior records), so the engine copes with them."""
+    split, stack = split_pieces({fk: n}), stacked({fk: n})
+    notes = [f"navmesh {fk}: {len(stack)} stacked pair(s) of walkable triangles (as Skyrim's own meshes hold)"] if stack else []
     if world is None:
-        return split + stack, []
-    bad, notes = [], []
-    wp, ws = len(unreachable(world)), len(stacked({fk: world}))
+        return split, notes
+    wp = len(unreachable(world))
     if len(unreachable(n)) > wp:
-        bad += [f"{x} (the place's join; the world file's record has {wp})" for x in split]
-    elif wp:
+        return [f"{x} (the place's join; the world file's record has {wp})" for x in split], notes
+    if wp:
         notes.append(f"world navmesh {fk}: {wp} unreachable piece(s) of walkable ground in the world file's own record (the world's to answer)")
-    if len(stack) > ws:
-        bad += [f"{x} (the place's join; the world file's record has {ws} such pairs)" for x in stack]
-    elif ws:
-        notes.append(f"world navmesh {fk}: {ws} stacked pairs in the world file's own record (the world's to answer)")
-    return bad, notes
+    return [], notes

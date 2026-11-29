@@ -197,6 +197,9 @@ class Walkable:
             return np.zeros(0, int), np.zeros(0), np.zeros(0)
         c = c[self.dry[c]]
         t = self.T[c]
+        # an emptied triangle (no area: the build's drop_unreachable) holds nothing
+        live = np.abs((t[:, 1, 0] - t[:, 0, 0]) * (t[:, 2, 1] - t[:, 0, 1]) - (t[:, 1, 1] - t[:, 0, 1]) * (t[:, 2, 0] - t[:, 0, 0])) > 1e-6
+        c, t = c[live], t[live]
         a, b, cc = t[:, 0, :2], t[:, 1, :2], t[:, 2, :2]
         q = np.asarray(p[:2], float)
 
