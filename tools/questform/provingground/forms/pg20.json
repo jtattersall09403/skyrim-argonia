@@ -131,6 +131,13 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7100.0,
+    "y": -4160.0,
+    "z": 5868.0
+   },
    "name": "Hall Keeper 23"
   }
  ],

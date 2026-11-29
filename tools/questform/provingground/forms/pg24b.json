@@ -64,7 +64,16 @@
      "rule": "navmesh"
     }
    },
-   "name": "Keeper 27"
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10200.0,
+    "y": -470800.0,
+    "z": 260.5,
+    "rz": 0.0
+   },
+   "name": "Keeper 27",
+   "side": "beside"
   },
   {
    "id": "creature.pg24b.crab",
@@ -79,6 +88,14 @@
      "place": "proving-ground",
      "rule": "navmesh"
     }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 9700.0,
+    "y": -470800.0,
+    "z": 248.0,
+    "rz": 0.0
    },
    "hostile": true
   }

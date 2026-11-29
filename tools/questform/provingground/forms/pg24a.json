@@ -70,6 +70,14 @@
      "rule": "navmesh"
     }
    },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10000.0,
+    "y": -470800.0,
+    "z": 248.0,
+    "rz": 0.0
+   },
    "name": "Keeper 27"
   },
   {
@@ -85,6 +93,14 @@
      "place": "proving-ground",
      "rule": "surface"
     }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 10350.0,
+    "y": -470510.0,
+    "z": 266.4,
+    "rz": 0.0
    },
    "text": "Station 27: whoever finds this, tell the keeper by the post."
   }

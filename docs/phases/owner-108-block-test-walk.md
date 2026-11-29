@@ -74,7 +74,7 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   a word wall, and "Proving Frost" appears among your powers and spells.
 - **Post 27, A quest found at its site.** With no one asking, take the book by post 27: a quest starts and asks you to
   tell Keeper 27. Do so. Then kill the mudcrab by post 27: a second quest starts, and you tell the second Keeper 27 just
-  south of the first.
+  east of the first.
 - **Post 10, Who must live (walk this one last, because it kills).** Ask Keeper 10 to begin and speak with his
   witness. Then kill Keeper 10. The station should fail, as it is meant to, with the message you would see if a main
   quest's person died. That ending counts as a PASS.

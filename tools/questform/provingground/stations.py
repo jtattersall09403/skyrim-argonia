@@ -240,13 +240,13 @@ def _posts() -> dict:
 NEEDS: list[str] = []      # spots a station needs that posts.json lacks: `stations check` names them
 
 
-def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0, thing: bool = False) -> dict | None:
+def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0, thing: bool = False, side: str | None = None) -> dict | None:
     """A station's spot from the place's posts.json, never a computed placeholder: outside a keeper or person at the
     post's `at`, a thing at its `things`; inside the hall a keeper at `at`, what stands beside them at `beside`. A
     second thing of one post is (dx, dy) off that spot. A post posts.json lacks is a need the place agent seats by
     hand (NEEDS, named by `stations check`)."""
     row = _posts().get(str(post))
-    side = "beside" if inside and (dx or dy) else "things" if thing and not inside else "at"
+    side = side or ("beside" if inside and (dx or dy) else "things" if thing and not inside else "at")
     if not row or side not in row or bool(row[side].get("interior")) != inside:
         NEEDS.append(f"post {post}{' (hall)' if inside else ''} has no `{side}` spot in posts.json")
         return None
@@ -359,7 +359,8 @@ class Form:
         elif "carried_by" in extra:
             r["placement"] = {"base": {"kind": base_kind, "id": base}, "carried_by": extra.pop("carried_by")}
         else:
-            at = _spot_of(self.qid, rid) or _spot(extra.pop("post", self.st["post"]), inside, dx, dy, thing=kind != "person")
+            at = _spot_of(self.qid, rid) or _spot(extra.pop("post", self.st["post"]), inside, dx, dy, thing=kind != "person",
+                                                     side=extra.pop("side", None))
             if at is not None:
                 r["at"] = at
             if inside:
@@ -1037,7 +1038,7 @@ def _pg23(st):
 def _pg24(st):
     a, b = Form(st, "a"), Form(st, "b")
     k = a.keeper()
-    kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, dx=0, dy=-200, name="Keeper 27")
+    kb = b.ref(f"person.{b.sid}.keeper", "person", "template_person", PERSON, name="Keeper 27", side="beside")
     t = a.ref(f"thing.{a.sid}.note", "thing", "item", ITEMS["note"], dx=200,
               text="Station 27: whoever finds this, tell the keeper by the post.")
     crab = b.ref(f"creature.{b.sid}.crab", "person", "template_person", CREATURE, dx=-300, hostile=True)
@@ -1055,7 +1056,7 @@ def _pg24(st):
     a.step("tell Keeper 27", [f"stage {a.edid} >= 20"], [f"quest {a.edid} completed"])
     b.step("kill the mudcrab by post 27: a second quest starts", [f"stage {b.edid} >= 10"],
            [f"objective {b.edid} 10 shown"])
-    b.step("tell Keeper 27 (the second one, just south)", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
+    b.step("tell Keeper 27 (the second one, just east)", [f"stage {b.edid} >= 20"], [f"quest {b.edid} completed"])
     return [a, b]
 
 
