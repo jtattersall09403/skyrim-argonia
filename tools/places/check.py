@@ -662,6 +662,10 @@ def check_overlap(ctx) -> list[str]:
                "bounds": r.get("bounds"), "model": r.get("model")} for r in m["refs"].values() if r["fk"] in rows]
     from tools.places import states as ST
     sts = ST.load(ctx["place_dir"]) if ctx.get("place_dir") else []
+    for t in things:   # a build row names its enable parent by form key: as the place's id, as the states name it
+        ep = t.get("enable_parent")
+        if ep and not isinstance(ep, dict):
+            t["enable_parent"] = {"ref": rows.get(ep, {}).get("id", ep), "flags": str(t.get("enable_parent_flags") or "0")}
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)]
 
 
