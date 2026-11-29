@@ -1,15 +1,22 @@
 {"base":"ArgoniaNewWorld.esm:0023BF","pos":[7240.4,-469278.1,204.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4AC2B2"}
 {"base":"ArgoniaNewWorld.esm:0023C0","pos":[4777.5,-469289.8,181.2],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:24CE8B"}
 {"base":"ArgoniaNewWorld.esm:0023C0","pos":[7250.3,-469387.6,208],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:52E600"}
+{"base":"ArgoniaNewWorld.esm:0023C5","pos":[6102.4,-471136.7,220.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4A86C6"}
+{"base":"ArgoniaNewWorld.esm:0023D5","pos":[5927.1,-471142.8,211.3],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:64C98B"}
 {"base":"ArgoniaNewWorld.esm:0023ED","pos":[7809,-468554.6,191.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:65D59F"}
 {"base":"ArgoniaNewWorld.esm:0023ED","pos":[7857.5,-468640.1,193.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:4A0D40"}
 {"base":"ArgoniaNewWorld.esm:002430","pos":[7300.1,-469231.4,208.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3F6031"}
+{"base":"ArgoniaNewWorld.esm:002431","pos":[4997.5,-469291.7,262.2],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:212778"}
 {"base":"ArgoniaNewWorld.esm:00243B","pos":[7702.9,-468695.7,180.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:572D5C"}
 {"base":"ArgoniaNewWorld.esm:00243B","pos":[7820.4,-468729.1,183.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:691D05"}
+{"base":"ArgoniaNewWorld.esm:00244C","pos":[5560.4,-470627.9,456.2],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:6A6D16"}
+{"base":"ArgoniaNewWorld.esm:002450","pos":[5457.9,-470584.8,210.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:5E1302"}
 {"base":"ArgoniaNewWorld.esm:020B4B","pos":[-1693.2,-477615.4,320],"by":"hand","ref":"ArgoniaNewWorld.esm:F954F8","why":"a hostile wanderer of the world's ecology within 170 m of the posts: the proving ground has nothing hostile but the stations' own bandit and mudcrab"}
 {"base":"ArgoniaNewWorld.esm:020DE0","pos":[-323.5,-463376.8,218.7],"by":"hand","ref":"ArgoniaNewWorld.esm:F0FE77","why":"a hostile wanderer of the world's ecology within 170 m of the posts: the proving ground has nothing hostile but the stations' own bandit and mudcrab"}
 {"base":"ArgoniaNewWorld.esm:020DE8","pos":[-707.9,-466520.6,518],"by":"hand","ref":"ArgoniaNewWorld.esm:F9C70F","why":"a hostile wanderer of the world's ecology within 170 m of the posts: the proving ground has nothing hostile but the stations' own bandit and mudcrab"}
 {"base":"Black Marsh.esm:11DC5A","pos":[4424,-469468,152],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4990A9"}
 {"base":"Black Marsh.esm:11DC5A","pos":[4572.1,-469352,116.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:585433"}
 {"base":"Black Marsh.esm:11DC5A","pos":[4639.7,-469376.6,131.3],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6174B1"}
+{"base":"Black Marsh.esm:11DC5A","pos":[11347.6,-470391.1,306.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:69D4FD"}
+{"base":"Black Marsh.esm:11DC5A","pos":[11398.6,-470594.8,350.1],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:59F190"}
 {"base":"Black Marsh.esm:12066A","pos":[8400.3,-468219.5,170.1],"by":"draft","why":"its body lies across a street","ref":"ArgoniaNewWorld.esm:623AD4"}

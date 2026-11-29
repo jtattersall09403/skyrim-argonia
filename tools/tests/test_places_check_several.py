@@ -47,6 +47,32 @@ def test_one_place_error_raises(monkeypatch):
         run(monkeypatch, ["a"], boom={"a"})
 
 
+def _nav(fk, space, cell):
+    n = C.Nav.__new__(C.Nav)
+    n.fk, n.space, n.cell = fk, space, cell
+    return n
+
+
+def test_shared_navs_give_each_place_what_a_one_place_call_gives(monkeypatch, tmp_path):
+    """Place B's room and exterior mesh are in the shared plugin: each place sees only its own, whatever ran before."""
+    def plugin():
+        return {"a1": _nav("a1", "exterior", (0, 0)), "ar": _nav("ar", "roomA", (0, 0)),
+                "b1": _nav("b1", "exterior", (9, 9)), "br": _nav("br", "roomB", (9, 9))}
+    plans = {"A": {"navmesh": {"navm": [{"cell": [0, 0]}]}, "interiors": [{"fk": "roomA"}]},
+             "B": {"navmesh": {"navm": [{"cell": [9, 9]}]}, "interiors": [{"fk": "roomB"}]}}
+
+    def view(pid, own):
+        navs = C.load_navs(tmp_path, {}, plans[pid], own)
+        return {k: (n.space, n.cell, getattr(n, "world", False)) for k, n in navs.items()}
+    monkeypatch.setattr(C, "plugin_navs", lambda esp: plugin())
+    alone = {p: view(p, None) for p in plans}
+    shared = plugin()
+    for first, second in (("A", "B"), ("B", "A")):
+        for p in (first, second):
+            assert view(p, shared) == alone[p]
+    assert set(alone["A"]) == {"a1", "ar"} and set(alone["B"]) == {"b1", "br"}
+
+
 def test_load_navs_copies_shared_plugin_navs(monkeypatch, tmp_path):
     n = C.Nav.__new__(C.Nav)
     n.fk, n.space, n.cell = "f", "exterior", (0, 0)

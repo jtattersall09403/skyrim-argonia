@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261129T172924",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the cellar's crate set clear of the trapdoor ladder and the cave rock",
+ "at": "2026-11-29T17:29:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0EBA07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     149.069,
+     -1158.198,
+     305.946
+    ],
+    "rot": [
+     0,
+     0,
+     1.5000001
+    ],
+    "scale": 0.89,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     164.069,
+     -1128.198,
+     305.946
+    ],
+    "rot": [
+     0,
+     0,
+     1.5000001
+    ],
+    "scale": 0.89,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:29:24Z"
+  }
+ ]
+}

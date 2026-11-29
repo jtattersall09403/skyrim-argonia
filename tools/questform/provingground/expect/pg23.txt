@@ -1,0 +1,8 @@
+station pg23 ARG_PG_PG23 Station 26: A power learnt with the word wall's look
+step 1 ask Keeper 26 to begin
+when stage ARG_PG_PG23 >= 10
+expect objective ARG_PG_PG23 10 shown
+step 2 ask him for the power: the word wall's light and sound, then the power is yours
+when stage ARG_PG_PG23 >= 20
+expect spell 02B96B:Skyrim.esm known
+expect quest ARG_PG_PG23 completed

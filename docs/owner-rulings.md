@@ -55,6 +55,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
   Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
   like hides.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the quest blocks once owed are built as Skyrim's
+  own quests build them, each with a station at the proving ground. Some points are for you to confirm. The main
+  quest's ending is a fade to black, the switches behind it, the vision's messages and the fade back, and is not a
+  scene with speakers, because nobody speaks in it. MN14's duel is a real fight that ends when the gate-captain yields,
+  not a tavern brawl with fists. The player's name is entered in the character menu opened at that stage, as
+  Skyrim's opening does. Five blocks stay unbuilt until a quest is written that uses them: the first theft and a
+  visitor who wakes you (the thieves' line), a called ally and a defence with an hour to prepare (the Chainbreakers'
+  line), a place that changes (the merchants' line), and a potion the player made. To tell a made potion by its
+  effect needs our own SKSE plugin, which is built with the first quest that needs it.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
@@ -1365,3 +1374,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   links in 47. No player meets the difference; the place builds and checks after the move prove that people's stops,
   door arrivals and patrols stand on it. Making the navmesh tool exact under a move would cost half a day for an
   exactness nobody meets, so it is not done. (Decided by the lead, 2026-11-29, for the owner to see; #108, W1.)
+- 2026-11-29, decided by the lead, for the owner to see (#108, D3): a place's walking mesh is judged on what a
+  player meets. The fault is walkable ground that nothing links to, not how many pieces a mesh record has. A piece of
+  at least 4,415 square units with no link to a neighbouring mesh and no door is a fault (that is the smallest 1% of
+  Skyrim's linked pieces). Pieces that are linked, and smaller scraps, are not faults. Skyrim's own data ships 18
+  exterior records in several pieces, and the engine accepts them. The place answers for the unreachable ground its
+  join made; ground already cut off in the world file's own record is reported as the world's.

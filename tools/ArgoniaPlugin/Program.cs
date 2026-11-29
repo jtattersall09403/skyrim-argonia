@@ -17,6 +17,7 @@ switch (args.FirstOrDefault())
     case "spells": return SpellStudy.Run(args[1..]);
     case "seat": Seat.Run(args[1..]); break;
     case "blockstudy": BlockTestStudy.Run(args[1]); break;
+    case "owedstudy": OwedStudy.Run(args[1]); break;
     case "surface": Surface.Run(args[1..]); break;
     case "asset": File.WriteAllBytes(args[2], new Surface.Assets(args[3..]).Read(args[1]) ?? throw new FileNotFoundException(args[1])); break; // read only, to a scratch path
     case "inspect": Inspect.Run(args[1], args[2..]); break;

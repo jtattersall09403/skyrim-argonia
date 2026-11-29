@@ -1,0 +1,62 @@
+{
+ "save_id": "agent-20261129T214252",
+ "place_id": "outpost-m11-m63",
+ "name": "Heeta-daro's mat up the bank off the camp path",
+ "at": "2026-11-29T21:42:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK040PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82785.0,
+     -513845.0,
+     75.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 3.543
+    }
+   },
+   "after": {
+    "pos": [
+     -82785.0,
+     -513730.0,
+     75.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 3.543
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:42:52Z",
+   "answers": "lead-agent-20261129T214252"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T214252",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T21:42:52Z",
+   "by": "lead"
+  }
+ ]
+}

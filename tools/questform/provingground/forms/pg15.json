@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
+ "quest": {
+  "id": "quest.pg.pg15",
+  "editor_id": "ARG_PG_PG15",
+  "name": "Proving Ground 15: A choice on a message box, then a hearing after a fade",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20,
+     "if_held": "034CDF:Skyrim.esm"
+    }
+   ],
+   "journal": "Hall Keeper 15 says the salt by her decides my case."
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "choice",
+     "text": "Station 15: how do you plead?",
+     "buttons": [
+      {
+       "label": "Ask for a hearing",
+       "stage": 30,
+       "conditions": []
+      },
+      {
+       "label": "Never shown",
+       "stage": 31,
+       "conditions": [
+        {
+         "is": "number_compare",
+         "number": "pg15.heard",
+         "op": "=",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "label": "Walk away",
+       "stage": 31,
+       "conditions": []
+      }
+     ]
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "fade",
+     "to": "black"
+    },
+    {
+     "do": "set_number",
+     "number": "pg15.heard",
+     "value": 1
+    },
+    {
+     "do": "show_message",
+     "text": "Station 15: the hearing, behind the black."
+    },
+    {
+     "do": "fade",
+     "to": "clear"
+    }
+   ],
+   "journal": "I asked for a hearing and was heard."
+  },
+  {
+   "number": 31,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I walked away."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Take the salt by Hall Keeper 15.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg15.salt"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg15.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7800.0,
+    "y": -3860.0,
+    "z": 5868.0
+   },
+   "name": "Keeper 15"
+  },
+  {
+   "id": "thing.pg15.salt",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034CDF:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7680.0,
+    "y": -3760.0,
+    "z": 5868.0
+   },
+   "name": "Salt Pile"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg15.begin",
+   "speaker": "person.pg15.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 15.",
+   "text": "Station 15: A choice on a message box, then a hearing after a fade.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "take.thing.pg15.salt.10-20",
+   "kind": "take",
+   "ref": "thing.pg15.salt",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

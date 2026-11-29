@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261129T215924",
+ "place_id": "outpost-m13-m65",
+ "name": "the hut's free bed (the promised unowned cloth mat) clear of the bench and the door's way in, on the floor between the rug and the stool",
+ "at": "2026-11-29T21:59:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK033PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -430.0,
+     -2170.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -400.0,
+     -2250.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:59:24Z",
+   "answers": "lead-agent-20261129T215924"
+  },
+  {
+   "op": "ref.move",
+   "space": "AshgateHut",
+   "id": "outpost-m13-m65.LOOK033PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -400.0,
+     -2250.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -400.0,
+     -2250.0,
+     -109.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T21:59:24Z",
+   "answers": "lead-agent-20261129T215924"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T215924",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T21:59:24Z",
+   "by": "lead"
+  }
+ ]
+}

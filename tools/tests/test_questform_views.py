@@ -43,10 +43,10 @@ def _first(rec):
     return rec["stages"][0]
 
 
-def test_standing_in_a_place_is_refused_and_arriving_is_the_owed_block(world, tmp_path, mn04):
+def test_standing_in_a_place_is_refused_and_arriving_is_built(world, tmp_path, mn04):
     rec = copy.deepcopy(mn04)
     refused, owed = lint(world, tmp_path, rec)
-    assert refused == [] and [r[0] for r in owed] == ["placeEntered"]
+    assert refused == [] and owed == []
     _first(rec)["successors"].insert(0, {"to": 20, "when": {"inSettlement": "tribal-camp-m2-m68"}})
     assert [r[0] for r in lint(world, tmp_path, rec)[0]] == ["inSettlement"]
 
@@ -84,9 +84,9 @@ def test_a_value_of_the_wrong_kind_is_refused_not_a_crash(world, tmp_path, mn04)
     assert [r[0] for r in lint(world, tmp_path, rec)[0]] == ["record"]
 
 
-def test_an_owed_block_is_owed_not_refused(world, tmp_path, mn04):
+def test_the_blocks_once_owed_now_fit(world, tmp_path, mn04):
     rec = copy.deepcopy(mn04)
     _first(rec).setdefault("onEnter", []).append({"endingScene": "use", "messages": ["The trees heal."]})
     _first(rec)["onEnter"].append({"setPlayerName": True})
     refused, owed = lint(world, tmp_path, rec)
-    assert refused == [] and sorted(r[0] for r in owed) == ["endingScene", "placeEntered", "setPlayerName"]
+    assert refused == [] and owed == []

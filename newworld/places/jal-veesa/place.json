@@ -336,7 +336,7 @@
     "pos": [
      8270.53,
      -3130.28,
-     6799.0
+     6801.54
     ],
     "rot_z": 1.5708,
     "tier": "AGENT_INVENTED",
@@ -693,6 +693,22 @@
    }
   ],
   "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.0DM6AFASR1VYJAF6383G5ADYFK",
+     "jal-veesa.STATE.SICKHIST"
+    ],
+    "why": "the sick Hist twin stands in the living tree's pose, so the source's walkway runs through its root flare as it runs through the living tree's and the dead twin's (accepted with them, section and playwalk 2026-11-21)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK039PLACE",
+     "jal-veesa.STATE.SICKHIST"
+    ],
+    "why": "Weeltul's sap spigot is driven into the Hist's east root, and the sick twin has the living tree's roots in the same pose: its shank stands in the wood as it does in the living tree's (accepted with it, eye view from the deck 2026-11-24)"
+   },
    {
     "check": "overlap",
     "ids": [
@@ -1780,7 +1796,10 @@
   "agent-20261123T011157",
   "agent-20261123T013558",
   "agent-20261124T202206",
-  "agent-20261129T140503"
+  "agent-20261129T140503",
+  "agent-20261129T165053",
+  "agent-20261129T173028",
+  "agent-20261129T192024"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -1803,6 +1822,280 @@
    "owner_save": "open session",
    "rows": [
     "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.F4P5E0382SKCVR4YKKBP7NRRTJ"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 3,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F7A6A"
+   ]
+  },
+  {
+   "save": "agent-20261129T165053",
+   "stroke": 4,
+   "answers": "lead-agent-20261129T165053",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0FCE23",
+    "King of the Murkmire.esp:0FCE24",
+    "jal-veesa.esp0FCE23SWAPL",
+    "jal-veesa.esp0FCE24SWAPL"
+   ]
+  },
+  {
+   "save": "agent-20261129T173028",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T173028",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0FCE23",
+    "King of the Murkmire.esp:0FCE24"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 1,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2775"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 2,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2776"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 3,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2778"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 4,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2788"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 5,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2789"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 6,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0FCDFC"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 7,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:0F2657"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 8,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1C1D19"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 9,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1C1D1A"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 10,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1C1D1B"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 11,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1C1D1C"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 12,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1A31F5"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 13,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1A31F6"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 14,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:19DF97"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 15,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:19DF98"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 16,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:19DF9A"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 17,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1C6F1E"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 18,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1BCAE8"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 19,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1BCAFB"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 20,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1A8455"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 21,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:1A845F"
+   ]
+  },
+  {
+   "save": "agent-20261129T192024",
+   "stroke": 22,
+   "answers": "lead-agent-20261129T192024",
+   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "owner_save": "open session",
+   "rows": [
+    "King of the Murkmire.esp:198CEB"
    ]
   }
  ]

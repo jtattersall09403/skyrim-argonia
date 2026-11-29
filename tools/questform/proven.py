@@ -39,7 +39,8 @@ SCRIPTS = {   # the generic scripts each family of shapes runs in the engine (bl
 }
 CREATURE_WORDS = ("crab", "crocodile", "snake", "viper", "slaughterfish", "wisp", "spider", "drake", "wolf", "bear",
                   "skeever", "dreugh", "netch", "kagouti", "guar", "wamasu", "creature", "beast")
-REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownership", "mark_on_map", "change_regard"}
+REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownership", "mark_on_map", "change_regard",
+           "kill"}
 GATE = {"stage_is": "gate.stage", "stage_at_least": "gate.stage", "stage_done": "gate.stage",
         "number_compare": "gate.number", "in_faction": "gate.rank", "rank_at_least": "gate.rank",
         "item_count_at_least": "gate.item", "gold_at_least": "gate.gold", "skill_at_least": "gate.skill",
@@ -132,11 +133,36 @@ def form_shapes(form: dict) -> set[str]:
             out.add(f"trigger.use:{k}@{R.where(t['ref'])}")
         elif t["kind"] == "death":
             out.add(f"trigger.death:{R.kind(t['ref'])}@{R.where(t['ref'])}")
+        elif t["kind"] == "arrive":
+            out.add(f"trigger.arrive:marker@{R.where(t['ref'])}")
+        elif t["kind"] == "yield":
+            out.add(f"trigger.yield:person@{R.where(t['ref'])}")
+        elif t["kind"] == "cast":
+            out.add(f"trigger.cast:person@{R.where(t['ref'])}" if "sets" in t else "gate.cast")
+        # a quest found at its site: running from the game's start at a hidden stage 0, a take or a death there moves it
+        if st["by"] == "game" and st["stage"] == 0 and t.get("prerequisite") == 0 and t["kind"] in ("take", "death"):
+            out.add("start.found:" + t["kind"])
     for s in form.get("stages") or []:
         if s.get("ending") in ("completed", "failed"):
             out.add(f"ending.{s['ending']}")
-        for r in s.get("results") or []:
+        res, black, behind, said = [], False, [], 0
+        for r in s.get("results") or []:     # what a fade to black hides is one shape with the fade
+            if r.get("do") == "fade":
+                black = r["to"] == "black"
+            elif black and r.get("do") in ("switch_on", "switch_off"):
+                behind.append(r)
+                continue
+            elif black and r.get("do") == "show_message":
+                said += 1
+            res.append(r)
+        if behind:
+            out.add("result.ending_scene" if said >= 2 else "result.fade_gone")
+        elif said >= 2 and any(r.get("do") == "fade" for r in res):
+            out.add("result.ending_scene")
+        for r in res:
             op = r.get("do")
+            if op == "fight_to_yield":    # the fight's start: its shape is the yield trigger's
+                continue
             if op == "set_stage":
                 if s.get("shown") is not False or not r.get("if_held"):
                     out.add("result.set_stage") if not r.get("if_held") else None

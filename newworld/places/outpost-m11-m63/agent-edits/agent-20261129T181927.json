@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261129T181927",
+ "place_id": "outpost-m11-m63",
+ "name": "the bank's cloth sleeping mat up off the water's edge onto dry ground by the cook fire, beside the other mat there",
+ "at": "2026-11-29T18:19:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82470.0,
+     -514100.0,
+     15.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "after": {
+    "pos": [
+     -82450.0,
+     -513880.0,
+     15.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:27Z",
+   "answers": "lead-agent-20261129T181927"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82450.0,
+     -513880.0,
+     15.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "after": {
+    "pos": [
+     -82465.0,
+     -513835.0,
+     15.043
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:19:27Z",
+   "answers": "lead-agent-20261129T181927"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T181927",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T18:19:27Z",
+   "by": "lead"
+  }
+ ]
+}

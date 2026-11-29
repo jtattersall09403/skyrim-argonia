@@ -1,0 +1,62 @@
+{
+ "save_id": "agent-20261129T194612",
+ "place_id": "outpost-m11-m63",
+ "name": "Heeta-daro's cloth mat out from between the scaffold's posts (its frame cut her a pocket of the walking mesh no one could reach) to the open bank west of the fish rack, beside the other mats, at the ground's height",
+ "at": "2026-11-29T19:46:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK040PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82290.0,
+     -513790.0,
+     74.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 2.543
+    }
+   },
+   "after": {
+    "pos": [
+     -82785.0,
+     -513845.0,
+     68.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -3.457
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:46:12Z",
+   "answers": "lead-agent-20261129T194612"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T194612",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T19:46:12Z",
+   "by": "lead"
+  }
+ ]
+}

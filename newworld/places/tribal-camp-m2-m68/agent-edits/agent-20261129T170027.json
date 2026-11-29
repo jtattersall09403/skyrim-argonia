@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261129T170027",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the ruin top's west bust raised with its column to where the other corners' busts sit; the cellar's crate moved off the trapdoor ladder it cut into",
+ "at": "2026-11-29T17:00:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.QJ0PBNYSYN13EQHJK23MFYJB8E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -12467.2,
+     -553051.0,
+     313.5
+    ],
+    "rot": [
+     0,
+     0,
+     6.28319
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -12467.2,
+     -553051.0,
+     385.5
+    ],
+    "rot": [
+     0,
+     0,
+     6.28319
+    ],
+    "scale": 0.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:00:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0EBA07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     139.06871,
+     -1128.1985,
+     305.946
+    ],
+    "rot": [
+     0,
+     0,
+     1.5000001
+    ],
+    "scale": 0.89,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     149.069,
+     -1158.198,
+     305.946
+    ],
+    "rot": [
+     0,
+     0,
+     1.5000001
+    ],
+    "scale": 0.89,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T17:00:27Z"
+  }
+ ]
+}

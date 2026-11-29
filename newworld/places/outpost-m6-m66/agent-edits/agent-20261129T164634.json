@@ -1,0 +1,123 @@
+{
+ "save_id": "agent-20261129T164634",
+ "place_id": "outpost-m6-m66",
+ "name": "fur bedrolls to cloth sleeping mats (C9, the swap pass)",
+ "at": "2026-11-29T16:46:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF23BEDROLL",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -41850.6,
+     -537896.7,
+     90.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a warden's bedroll in the waterside tent (five people live at the weir: each has a bed)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -41850.6,
+     -537896.7,
+     92.543
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:46:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF24BEDROLL",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     -41800.0,
+     -538029.8,
+     90.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a warden's bedroll in the waterside tent (five people live at the weir: each has a bed)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -41800.0,
+     -538029.8,
+     92.543
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T16:46:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     -44231.74,
+     -538701.02,
+     143.11
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 208.0
+    },
+    "why": "the outpost-m6-m66 crime faction's Owing (the worker's mat: lying down on it serves the sentence): native law's sentence, no cell (draft jail)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -44231.74,
+     -538701.02,
+     145.653
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 210.543
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T16:46:34Z"
+  }
+ ]
+}

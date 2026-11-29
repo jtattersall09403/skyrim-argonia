@@ -1,0 +1,260 @@
+{
+ "save_id": "agent-20261129T165053",
+ "place_id": "jal-veesa",
+ "name": "fur bedrolls to cloth sleeping mats; the Alten houses' candle lanterns to woven ones (C9, the swap pass)",
+ "at": "2026-11-29T16:50:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.F4P5E0382SKCVR4YKKBP7NRRTJ",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     -52730.9,
+     -503951.4,
+     496.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the jal-veesa crime faction's Owing (the worker's mat: lying down on it serves the sentence): native law's sentence, no cell (draft jail)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     -52730.9,
+     -503951.4,
+     498.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a plain cloth sleeping mat in place of a Nordic fur bedroll (no fur bedding at a Black Marsh camp)",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "jal-veesa.1C08XYCB9Z9FGDH2W0ETQFC017",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B3CD",
+    "pos": [
+     8270.53,
+     -3130.28,
+     6799
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "free-bed: the guest mat in the elders' hut (place record: 'a mat in the elders' hut'), unowned",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "CampNewZainab.esp:000036",
+    "pos": [
+     8270.53,
+     -3130.28,
+     6801.543
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the elders' guest mat as a plain cloth sleeping mat, not a Nordic fur bedroll",
+    "swapped_from": "Skyrim.esm:03B3CD"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     7820.244,
+     -4521.897,
+     5990.7646
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     7820.244,
+     -4521.897,
+     5989.869
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern, as the town's other houses have, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCE23",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     7702.225,
+     -4339.805,
+     5839.798
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     7702.225,
+     -4339.805,
+     5838.902
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern, as the town's other houses have, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenDockmasterHouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.esp0FCE23SWAPL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     7714.06,
+     -4358.66,
+     5859.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCE24",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     8099.413,
+     -4206.607,
+     5902.801
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     8099.413,
+     -4206.607,
+     5901.905
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern, as the town's other houses have, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  },
+  {
+   "op": "ref.add",
+   "space": "AltenDockmasterHouse",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.esp0FCE24SWAPL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     8114.76,
+     -4222.74,
+     5922.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-11-29T16:50:53Z",
+   "answers": "lead-agent-20261129T165053"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T165053",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T16:50:53Z",
+   "by": "lead"
+  }
+ ]
+}

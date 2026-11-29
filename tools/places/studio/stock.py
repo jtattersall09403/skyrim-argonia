@@ -113,7 +113,9 @@ def item_facts(key: str, measured: dict | None, cat: dict | None, scale: dict) -
     material or the scale's lists, else unknown until finalise measures it)."""
     cat = cat or {}
     if measured:
-        nv = never_of(cat or {"edid": measured.get("edid"), "keywords": [measured.get("material")] if measured.get("material") else []}, scale)
+        # read by its own key, so a Black Marsh piece filed under its true material passes whatever keyword it carries
+        nv = never_of({**(cat or {"edid": measured.get("edid"), "keywords": [measured.get("material")] if measured.get("material") else []}),
+                       "key": key}, scale)
         return {"id": key, "edid": measured.get("edid"), "name": cat.get("name") or measured.get("name") or measured.get("edid"),
                 "kind": measured.get("item_kind_id"), "record": measured.get("record"), "value": measured.get("value"),
                 "tier": measured.get("stock_tier_id"), "significant": bool(measured.get("significant")),
@@ -128,7 +130,7 @@ def item_facts(key: str, measured: dict | None, cat: dict | None, scale: dict) -
         kind, sig = "clutter", False
     tier, how = _listed_tier(cat, scale)
     return {"id": key, "edid": cat.get("edid"), "name": cat.get("name") or cat.get("edid") or key, "kind": kind,
-            "record": cat.get("type"), "value": cat.get("value"), "tier": tier, "significant": sig, "never": never_of(cat, scale),
+            "record": cat.get("type"), "value": cat.get("value"), "tier": tier, "significant": sig, "never": never_of(dict(cat, key=key), scale),
             "measured": False, "why_tier": (f"from {how}" if tier else "not measured yet: finalise measures it")}
 
 

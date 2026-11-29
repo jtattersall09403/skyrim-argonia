@@ -70,3 +70,28 @@ Weir, stand on the camp's landing and look south-east across the pool.
   lantern's light raised to its lantern, and the small tent with its tree moved where you set it. The gangplank's
   turn was your taste and is left as yours.
 - Your save "ready-to-finalise" is waiting for you to finalise it when you choose.
+
+## Second pass: the swap pass and the sick Hist (a line for each issue)
+
+- **Teel-Fen Weir (#87):** your note on the sick Hist is answered: the young Hist now stands as its own sick tree,
+  its trunk blotched grey and black and its crown thinned to a few dying orange leaves, with a fouled sap pool, and the
+  ground round its foot is dying with it: two withered grey shrubs and some dry grey grass, which are gone once it is
+  healed. In the studio, switch the state to see the healed and the dead tree. The camp's three fur bedrolls are now
+  plain cloth sleeping mats; the one on the Hist walkway lies a little further along it, clear of the way in.
+- **Reed-Sill Weir (#84):** the six fur bedrolls are now plain cloth sleeping mats; the one that lay at the water's edge is up on the dry
+  bank west of the fish-drying rack, and Heeta-daro's mat, which lay between the watch platform's posts where no one
+  could walk to it, lies beside it. Your unsaved work still opens as you left it.
+- **Jal-Veesa (#88):** every bed is now without fur, as good as its household can afford: the better-off sleep in
+  plank or log beds with a cloth cover, the poorer on the bare frame. The two fur bedrolls (the elders' guest mat
+  too) are cloth sleeping mats, and the Alten
+  bunkhouse's candle lantern is a woven Argonian lantern. The dockmaster's house keeps its two candle lanterns,
+  because no lantern we hold fits where they stand.
+- **Karsh-Naal Camp (#85):** the three fur bedrolls are cloth sleeping mats. In the longhouse every bed is now the same
+  plain cloth sleeping mat on a low frame (the Orcish beds and every Argonian bed we hold have fur covers), with two
+  mats side by side for the couple; its chairs and long tables are rustic Argonian ones. The shelves, dressers, end
+  tables and small tables stay the longhouse's own, because the Argonian pieces cut into its alcoves and beams. The Naga spear, tribal boots and bracers the camp's people carry are no longer
+  marked "not allowed" in the studio.
+- **Ashgate Landing (#86):** the twelve fur bedrolls are Dunmer cloth sleeping mats, the five candle lanterns are
+  Dunmer paper lanterns with their lights, and the three Nordic fur beds (the barge hold's, the barge cook's and one on the landing) are cloth sleeping mats.
+  Dralin Uveran keeps his hammock. The Imperial tents and
+  the barge stay, as right for a Dunmer gang-master's camp. Your unsaved work still opens as you left it.

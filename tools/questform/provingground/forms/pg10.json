@@ -173,7 +173,7 @@
     "interior": false,
     "x": 7600.0,
     "y": -469840.0,
-    "z": 0.0,
+    "z": 216.0,
     "rz": 0.0
    },
    "name": "Proving Lookout"
@@ -197,7 +197,7 @@
     "interior": false,
     "x": 7750.0,
     "y": -469550.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 0.0
    },
    "text": "Station 7: the note you were sent out to read."
@@ -221,7 +221,7 @@
     "interior": false,
     "x": 7880.0,
     "y": -469540.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 3.1416
    },
    "contents": []
@@ -257,7 +257,7 @@
     "interior": false,
     "x": 7450.0,
     "y": -469540.0,
-    "z": 0.0,
+    "z": 208.0,
     "rz": 3.1416
    }
   }

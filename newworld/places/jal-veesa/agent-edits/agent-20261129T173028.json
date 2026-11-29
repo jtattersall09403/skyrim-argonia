@@ -1,0 +1,90 @@
+{
+ "save_id": "agent-20261129T173028",
+ "place_id": "jal-veesa",
+ "name": "the dockmaster's house keeps its candle lanterns (no held lantern fits where they stand)",
+ "at": "2026-11-29T17:30:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCE23",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     7702.225,
+     -4339.805,
+     5838.902
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern, as the town's other houses have, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "after": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     7702.225,
+     -4339.805,
+     5839.798
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's candle lanterns: the woven lantern is twice as wide and cuts the cupboard, the bed and the wall where these stand",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T17:30:28Z",
+   "answers": "lead-agent-20261129T173028"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCE24",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "pos": [
+     8099.413,
+     -4206.607,
+     5901.905
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire's woven lantern, as the town's other houses have, in place of a Nordic candle lantern; its light kept",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "after": {
+    "base": "Skyrim.esm:02D847",
+    "pos": [
+     8099.413,
+     -4206.607,
+     5902.801
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "back to the source's candle lanterns: the woven lantern is twice as wide and cuts the cupboard, the bed and the wall where these stand",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T17:30:28Z",
+   "answers": "lead-agent-20261129T173028"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T173028",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T17:30:28Z",
+   "by": "lead"
+  }
+ ]
+}

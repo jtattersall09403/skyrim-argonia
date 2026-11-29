@@ -108,3 +108,5 @@ def test_a_stroke_that_adds_a_piece_from_another_plugin_sends_its_base_to_the_pa
            {"op": "ref.add", "ref": {"base": "Gone.esp:000002"}}]
     assert daemon.Daemon.added_bases(None, ops) == [tent]
     assert daemon.Daemon.added_bases(None, [{"op": "ref.remove", "id": "y"}]) == []
+    swap = [{"op": "ref.move", "id": "z", "before": {"base": "Old.esp:1"}, "after": {"base": "Other.esp:000001"}}]
+    assert daemon.Daemon.added_bases(None, swap) == [tent], "a swap's new base is drawn as its model too"

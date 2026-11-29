@@ -71,6 +71,8 @@ COMMANDS_FORMS = """  {play} 'look'                     where you are, who and w
   {play} 'say <topic, answer or its number>'      pick a topic or an answer while talking
   {play} 'take <thing>'   {play} 'use <thing or door>'   {play} 'wait'
   {play} 'fight <who> win|lose|flee'    you choose how a fight ends (losing means you load your last save)
+  {play} 'cast <school> at <who>'   cast a spell of that school (Illusion, Destruction, ...) at a person near you
+  {play} 'choose <button>'          press a button of an open message box
   {play} 'pick <lock> win|fail'   {play} 'pickpocket <person>'"""
 
 

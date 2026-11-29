@@ -33,7 +33,7 @@ foundation: 'Built from the main plot (§5 quest 12, passed by the owner). The p
   stage (quest-write §3.4) with three objectives. The fort''s main source, Fort Neugrad, gives the keep (its Adept lock
   serves as the store''s door) and the prison below it (the cellar), whose passage door is set as the trapdoor in the
   yard and comes up into the guardroom. The gaoler''s test is the "spell cast in front of a person as a test" block
-  (owner, #73), to be proven once; until proven the gate stands in as Illusion 25. The plot has two people speak first
+  (owner, #73), built as station 25 of the proving ground. The plot has two people speak first
   (the wall captain at the gate and the gaoler); the ceiling allows one, so the gaoler speaks first (every way in meets
   him) and the captain stands at the gate with a marker and the objective. The cellar''s question stays open: the player
   learns only that sap from Jal-Veesa is stored by the stair in a fort with no Hist, the gaoler''s "they sleep, and they
@@ -698,7 +698,7 @@ topics:
     spellCastNear: [Illusion, npc.mn.tsleel-vaku]
   intent: 'Tsleel-Vaku, after the player casts on him an Illusion spell that takes another person (Courage or Calm; a self-cast such as Clairvoyance does not count; Courage and Calm are sold by the Temple of
     Dibella''s priestess in Gideon, on the road in MN06 and MN09) (the block "a spell cast in front of a person
-    as a test"; stand-in skillAtLeast [Illusion, 25] until proven). Tells: "They sleep, and they dream. That is all they
+    as a test"). Tells: "They sleep, and they dream. That is all they
     do down there." Does: setFlag flag.mn12.slip. Fallback: the spell did not take; he is not moved.'
   fallback: The spell did not take on him; he is not moved. A spell that calms him or puts heart in him might.
   uses: [fact.mn12.they-dream]
@@ -736,7 +736,7 @@ review:
       ceiling allows one: the gaoler speaks first, the captain carries a marker and the objective.', answer: 'changed:
       to the ceiling (quest-write §3.8)'}
   - {id: L6, severity: lore, ids: [topics.topic.mn12-gaoler-test], finding: '`spellCastNear` is the owed block''s condition,
-      not yet in the vocabulary.', answer: 'gap: block owed (blocks.md, #73); stand-in Illusion 25'}
+      not yet in the vocabulary.', answer: 'fixed: the block is built (blocks.md, station 25)'}
   - {id: R1, severity: blocking, ids: [topics.topic.mn12-gaoler-test, facts.fact.mn12.calm-me], finding: 'No Illusion spell that takes another person was on the road for an Illusion opener (Clairvoyance is self-cast), and nobody said that one would serve.', answer: 'changed: the Temple of Dibella''s priestess in Gideon (MN06, MN09) sells Courage and Calm; the gaoler asks to be calmed or heartened by a spell (fact.mn12.calm-me, his own wish, no new custom of the order); Fury cut as an assault; his level fixed at 8 so a novice Calm takes on him; the fallback names what would change it'}
   - {id: L7, severity: lore, ids: [placements.door.mn12.inner], finding: 'thing.mn.cellar-key (Never-Writes-Twice''s)
       is not placed in this quest; the door has no key in the fort.', answer: 'gap: the Use ending''s lane places it if

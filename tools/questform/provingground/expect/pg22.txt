@@ -1,0 +1,13 @@
+station pg22 ARG_PG_PG22 Station 25: A spell cast in front of a person as a test
+step 1 ask Keeper 25 to begin
+when stage ARG_PG_PG22 >= 10
+expect objective ARG_PG_PG22 10 shown
+step 2 cast an Illusion spell at him (Calm, Fear or Courage), then ask Did you see it?
+when stage ARG_PG_PG22 >= 20
+expect objective ARG_PG_PG22 20 shown
+step 3 cast Frostbite at the target
+when stage ARG_PG_PG22 >= 30
+expect objective ARG_PG_PG22 30 shown
+step 4 take the salt
+when stage ARG_PG_PG22 >= 40
+expect quest ARG_PG_PG22 completed

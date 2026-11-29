@@ -1,0 +1,810 @@
+{
+ "save_id": "agent-20261129T192024",
+ "place_id": "jal-veesa",
+ "name": "every bed of Jal-Veesa without fur, graded by its household's wealth: plank and rustic log beds with cloth covers for the middle band, bare ones for the poorer households (the King of the Murkmire beds had fur covers)",
+ "at": "2026-11-29T19:20:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2775",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     7369.218,
+     -3569.8252,
+     6072.719
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A48",
+    "pos": [
+     7369.218,
+     -3569.8252,
+     6072.719
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Vaxu-Teel, who leads the levy's day watch (middle band): a plank bed with a natural cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2776",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DC",
+    "pos": [
+     7369.38,
+     -3754.843,
+     6072.6523
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4B",
+    "pos": [
+     7369.38,
+     -3754.843,
+     6072.652
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a levy bunk: the bare plank bed (poor band), no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2778",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DC",
+    "pos": [
+     7325.368,
+     -4082.32,
+     6072.719
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4B",
+    "pos": [
+     7325.368,
+     -4082.32,
+     6072.719
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a levy bunk: the bare plank bed (poor band), no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2788",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     7981.9355,
+     -4477.961,
+     5839.4985
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4B",
+    "pos": [
+     7981.9355,
+     -4477.961,
+     5839.498
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a spare levy bunk: the bare plank bed, no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2789",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DC",
+    "pos": [
+     7547.8774,
+     -4477.961,
+     5839.4985
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4B",
+    "pos": [
+     7547.8774,
+     -4477.961,
+     5839.498
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a spare levy bunk: the bare plank bed, no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCDFC",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DF",
+    "pos": [
+     7610.629,
+     -4273.361,
+     5839.798
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4C",
+    "pos": [
+     7610.629,
+     -4273.361,
+     5839.798
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the dockmaster's household (middle band): a plank double bed with a natural cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DF"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenGeneralStore",
+   "id": "King of the Murkmire.esp:0F2657",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     6940.6294,
+     -5262.9478,
+     5839.998
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4B",
+    "pos": [
+     6940.6294,
+     -5262.9478,
+     5839.998
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the store's spare bed: the bare plank bed, no fur",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "id": "King of the Murkmire.esp:1C1D19",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     7668.8335,
+     -4605.33,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A51",
+    "pos": [
+     7668.8335,
+     -4605.33,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Sells-Dry-Fish (middle band): a rustic log bed with a natural cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EADA"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "id": "King of the Murkmire.esp:1C1D1A",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     7981.5156,
+     -4605.33,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A52",
+    "pos": [
+     7981.5156,
+     -4605.33,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Weeltul the tree-minder (middle band): a rustic log bed with a green cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "id": "King of the Murkmire.esp:1C1D1B",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     8502.0205,
+     -4353.0986,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8502.0205,
+     -4353.0986,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a poorer household's bed: the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EADA"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "id": "King of the Murkmire.esp:1C1D1C",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8504.145,
+     -4083.137,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8504.145,
+     -4083.137,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a poorer household's bed: the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatCarpenterHut",
+   "id": "King of the Murkmire.esp:1A31F5",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8593.695,
+     -2878.4768,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A50",
+    "pos": [
+     8593.695,
+     -2878.4768,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Dazhul-Tei (middle band): a rustic log bed with a cloth mat cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatCarpenterHut",
+   "id": "King of the Murkmire.esp:1A31F6",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8332.497,
+     -2906.7603,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8332.497,
+     -2906.7603,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a poorer household's bed: the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "King of the Murkmire.esp:19DF97",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8509.419,
+     -4082.5813,
+     6745.5947
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8509.419,
+     -4082.5813,
+     6745.595
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the egg-tenders' beds (poor band): the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "King of the Murkmire.esp:19DF98",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     8503.294,
+     -4357.5635,
+     6745.5947
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8503.294,
+     -4357.5635,
+     6745.595
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the egg-tenders' beds (poor band): the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EADA"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEggTendersQuarters",
+   "id": "King of the Murkmire.esp:19DF9A",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     7702.0464,
+     -3916.5168,
+     6745.5947
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     7702.0464,
+     -3916.5168,
+     6745.595
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the egg-tenders' beds (poor band): the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EADA"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F1E",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:B8E6ED",
+    "pos": [
+     8081.5303,
+     -3237.158,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A56",
+    "pos": [
+     8081.5303,
+     -3237.158,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the elders' head Vosh-Leera (middle band): a rustic log double bed with a green cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:B8E6ED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "King of the Murkmire.esp:1BCAE8",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:B8E6ED",
+    "pos": [
+     8735.996,
+     -3312.276,
+     6783.451
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A54",
+    "pos": [
+     8735.996,
+     -3312.276,
+     6783.451
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the fishers' couple (middle band): a rustic log double bed with a cloth mat cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:B8E6ED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "King of the Murkmire.esp:1BCAFB",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8156.218,
+     -3199.0957,
+     6787.599
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8156.218,
+     -3199.0957,
+     6787.599
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a poorer household's bed: the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatSmithyHut",
+   "id": "King of the Murkmire.esp:1A8455",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8048.422,
+     -3165.925,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A51",
+    "pos": [
+     8048.422,
+     -3165.925,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Taxhu-Neel (middle band): a rustic log bed with a natural cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatSmithyHut",
+   "id": "King of the Murkmire.esp:1A845F",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EADA",
+    "pos": [
+     8049.2847,
+     -3427.7517,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8049.2847,
+     -3427.7517,
+     6799.001
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a poorer household's bed: the bare rustic log bed on its straw, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EADA"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatTreeminderHut",
+   "id": "King of the Murkmire.esp:198CEB",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAD9",
+    "pos": [
+     8199.884,
+     -3177.697,
+     6798.0386
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A52",
+    "pos": [
+     8199.884,
+     -3177.697,
+     6798.039
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Keeshu-Ra the ruin-warden (middle band): a rustic log bed with a green cloth cover, no fur",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-11-29T19:20:24Z",
+   "answers": "lead-agent-20261129T192024"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T192024",
+   "text": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
+   "at": "2026-11-29T19:20:24Z",
+   "by": "lead"
+  }
+ ]
+}

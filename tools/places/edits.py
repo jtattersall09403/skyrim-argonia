@@ -48,6 +48,7 @@ SOURCE_ORDER = {"identities": {"households": ("id",), "people": ("id",)},
                           "traders": ("person",), "deliveries": ("give_seq", "by", "person", "ref", "status", "why")}}
 CALLS = ("fault", "taste")
 MOVE_FIELDS = ("pos", "rot", "scale", "seat", "primitive", "unit")
+SWAP_FIELDS = ("base", "why", "swapped_from")   # a like-for-like swap (look swap): the row keeps its id, its base changes
 UNIT_FIELDS = MOVE_FIELDS + ("door",)   # a unit's member also carries its door's arrival, turned with the unit
 TOL = 1e-3  # game units and radians; a before that differs by less than this matches
 
@@ -152,8 +153,8 @@ def check_op(op: dict) -> None:
         _need(op, "id", "before")
     elif kind == "ref.move":
         _need(op, "id", "before", "after")
-        if set(op["before"]) != set(op["after"]) or not set(op["after"]) <= set(MOVE_FIELDS) or not op["after"]:
-            raise EditError(f"op {op['n']} (ref.move): before and after must name the same fields of {MOVE_FIELDS}")
+        if set(op["before"]) != set(op["after"]) or not set(op["after"]) <= set(MOVE_FIELDS + SWAP_FIELDS) or not op["after"]:
+            raise EditError(f"op {op['n']} (ref.move): before and after must name the same fields of {MOVE_FIELDS + SWAP_FIELDS}")
     elif kind == "unit.move":
         _need(op, "unit", "refs")
         for m in op["refs"]:

@@ -6,6 +6,7 @@ import copy
 import json
 import math
 import os
+import re
 import time
 from pathlib import Path
 
@@ -161,11 +162,9 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
-        if vw and verb == "swap":   # the after view looks at the piece that now stands where the old one did
-            moved = {s["old"]: s["new"] for s in res.get("swaps") or []}
-            vw = [moved.get(w, w) for w in vw]
-        if vw:
-            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
+        if vw:   # a move's after is framed on the thing where it now is, the same camera carried with it
+            cam = moved_cam(before["cam"], mv) if verb == "move" else before["cam"]
+            after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=cam, space=space)
             p = _out(place, f"{verb}-before-after")
             res["png"] = _save(draw.pair(before["img"], after["img"], "before", f"after {verb}"), p)
         return res
@@ -211,6 +210,19 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
 
 
 # ---------- views ----------
+def moved_cam(cam: dict | None, d) -> dict | None:
+    """A camera carried by a move's shift: its eye, target and line moved with the thing it looks at."""
+    if not cam:
+        return cam
+    out = copy.deepcopy(cam)
+    for k in ("pos", "target"):
+        if k in out:
+            out[k] = [round(float(v) + float(dv), 2) for v, dv in zip(out[k], d)] + list(out[k][3:])
+    if out.get("line"):
+        out["line"] = [[float(v) + float(dv) for v, dv in zip(pt, d)] + list(pt[3:]) for pt in out["line"]]
+    return out
+
+
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
     d.open(place)
@@ -1241,13 +1253,32 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     raise ValueError(verb)
 
 
+def riders_kept(sc, carrier: str, dz: float) -> list[dict]:
+    """What is seated `on` a piece whose height changes by dz while it stays where it is (a lantern's light, when the
+    lantern is swapped and raised to keep its underside): one ref.move per rider setting its seat's dz so the seat
+    still gives the height it has."""
+    if not dz:
+        return []
+    space_rows = sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values()
+    out = []
+    for q in space_rows:
+        s = q.get("seat") or {}
+        if q.get("removed") or s.get("mode") != "on" or s.get("on") != carrier:
+            continue
+        ns = dict(s, dz=round(float(s.get("dz", 0.0)) - dz, 3))
+        out.append({"op": "ref.move", "space": sc.space, "id": q["id"], "call": "fault",
+                    "before": {"pos": copy.deepcopy(q["pos"]), "seat": copy.deepcopy(s)},
+                    "after": {"pos": copy.deepcopy(q["pos"]), "seat": ns}})
+    return out
+
+
 def _swap(sc, rows, pos, o, sess) -> list[dict]:
     """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
-    like-for-like swap pass, place-adapt): one ref.remove and one ref.add per piece, the new row keeping the old one's
-    pose, scale, seat, ownership, flags and door, at a height that puts the new mesh's underside where the old one's
-    was (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
-    gives each swap's footprint before and after, what the new mesh cuts into, and the place files that name the old
-    id (a bed a person sleeps in, a quest spot) so they are re-pointed."""
+    like-for-like swap pass, place-adapt): one ref.move per piece that changes its base, so the row keeps its id (a
+    bed a person sleeps in, a quest spot or the owner's open session naming it stay right), its pose, scale, seat,
+    ownership, flags and door, at a height that puts the new mesh's underside where the old one's was
+    (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
+    gives each swap's footprint before and after and what the new mesh cuts into."""
     why = str(o.get("why") or "").strip()
     if len(pos) < 2 or not why:
         raise ValueError('swap <piece> <base> [--same] --why "<why the new piece fits this place>"')
@@ -1262,17 +1293,17 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         raise ValueError(f"{new_base} is not in the catalogue (`python -m tools.places swap <place> candidates <piece>`)")
     ops, report = [], []
     for r in rows:
-        n = next_n(sc, sess, "SWAP")
-        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
-        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        nr = dict(copy.deepcopy(r), base=new_base, why=why, swapped_from=r.get("swapped_from") or r["base"])
         dz, fp = hands.reseat_dz(sc, r, nr)
         nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
         if (nr.get("seat") or {}).get("mode", "free") != "free":
             nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
-        ops.append({"op": "ref.remove", "space": sc.space, "id": r["id"], "call": "fault", "before": copy.deepcopy(r)})
-        ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": nr})
+        keys = ("base", "pos", "seat", "why", "swapped_from")
+        ops.append({"op": "ref.move", "space": sc.space, "id": r["id"], "call": "fault",
+                    "before": {k: copy.deepcopy(r.get(k)) for k in keys}, "after": {k: copy.deepcopy(nr.get(k)) for k in keys}})
+        ops += riders_kept(sc, r["id"], dz)
         from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
-        lit = light_row(nr, f"{nr['id']}L", sc.space == "exterior")
+        lit = light_row(nr, f"{sc.place_id}.{re.sub(r'[^A-Za-z0-9]', '', nr['id'].split('.')[-1])}SWAPL", sc.space == "exterior")
         kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
             (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
         if lit and not kept:
@@ -1280,10 +1311,10 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         from tools.places import swap as swap_tool
         mo = swap_tool.markers((sc.piece(r) or {}).get("model")) if r.get("kind") == "furniture" else None
         mn = swap_tool.markers((sc.piece(nr) or {}).get("model")) if r.get("kind") == "furniture" else None
-        report.append({"old": r["id"], "new": nr["id"], "dz": round(dz, 1), **fp,
+        report.append({"id": r["id"], "from": r["base"], "to": new_base, "dz": round(dz, 1), **fp,
                        **({"markers_before": mo, "markers_after": mn, "keeps_use": swap_tool.keeps_markers(mo, mn)}
                           if r.get("kind") == "furniture" else {}),
-                       "bleeds_into": hands.cuts_into(sc, r, nr), "named_by": hands.named_by(sc, r["id"])})
+                       "bleeds_into": hands.cuts_into(sc, r, nr)})
     if ops:
         ops[0]["_swaps"] = report[:12]
     return ops
