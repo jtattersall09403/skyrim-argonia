@@ -1,5 +1,52 @@
 # Magic in Argonia: the proposal
 
+## What changed in this pass (2026-11-29)
+
+This pass answered your point that some mods were judged too quickly. Every mod in the table of section 3a, adopted or
+rejected, was opened: its plugin was read for the real spell list (what each spell does, its school, tier, cost and
+delivery), its DLLs were checked against our game by the stack's own check (`tools/stack_check.py`), its Nexus
+description was quoted for permissions, and 27 more mods found by searching by function were read the same way. The
+item-by-item evidence, with a verdict on each spell we would want or could take, is in
+[candidates-item-by-item.md](candidates-item-by-item.md). The searches are in section 3c.
+
+**What changes of what you were told:**
+
+1. **CACO cannot be used on our game, so your fourth call changes (section 16).** Its three SKSE plugins (potion
+   handling, magic extender and attack data) ship as 24 files, one set for each of eight game versions, from 1.5.97 to
+   1.6.1179 and VR. All 24 fail the stack's check for 1.7.104; none lists it. CACO's own page says that without the
+   matching plugins "potion-making and bombs" do not work. The first proposal said "adopt if the DLL loads"; it does not.
+   Section 4 now adopts **Apothecary** (alchemy rebalance, plugin only, 13,275 endorsements) and **Harvest Overhaul
+   Redone** (plant and creature yields, plugin only) instead. What this loses is stated in section 4: CACO's 100
+   ingredients and 51 critters.
+2. **The number of mods is seven, not six, and "about 150 spells" was too high.** Counting the spells we take by name:
+   Magic Expanded 59, Odin 11, Apocalypse 9, Triumvirate 10, Elemental Destruction 19, so about 108 spells of theirs
+   (Odin also improves Skyrim's own spells). Seven mods are added to Magic Expanded: Odin, Apocalypse, Triumvirate,
+   Elemental Destruction Magic Redux, Fourth Era Spell-Crafting, Apothecary and Harvest Overhaul Redone.
+3. **Spell Crafting for Skyrim has no port, fork or successor** (twelve name and description searches, section 5). Its
+   plugin file `GrimyTools.dll` is the old query form that the loader refuses. Fourth Era Spell-Crafting stays your
+   choice, and its plugin, the Dynamic Persistent Forms library it needs and the SKSE Menu Framework we already hold all
+   pass the check. One new fact: by default the mod makes the enchanting teacher at the College of Winterhold hand out
+   its book free; our patch turns that one dialogue off, so the Sisei-Xul's gift at Helstrom is the only way in.
+4. **Natura's rejection reason was wrong.** The first proposal said its Scrambled Bugs requirement had only a 1.5.97
+   build. It has an Anniversary Edition build and a 1.7.99-and-later patch (Scrambled Updates), and both pass the check.
+   Natura is still not adopted, now for cost and overlap (section 3a); that is a different reason, not a new decision.
+5. **Venomancy's rejection reason was wrong.** Its base game does not need the Creation Club content; only an optional
+   add-on does. Its author's page says its permissions are open. It is still not adopted: 793 MB of assets, two perk
+   frameworks, and our twelve summons are not the same creatures (section 3a).
+6. **School and tier corrections.** Odin's Black Hand is Restoration, and Apocalypse's rot spells are Restoration
+   (Leech Seed, Necroplague, Horrid Wilting, Decompose) and Alteration (Wither), not Destruction as sections 10 and 9
+   first listed them. The Argonian poison and rot families therefore sit in Destruction and Restoration together.
+7. **Spells added or ruled out by name.** Added: Odin's Thundering Grasp and Lightning Nova (the lightning line had no
+   Expert step) and Elemental Destruction's Earthquake (a Master stone spell). Ruled out by name: Apocalypse's
+   Milestones (five anchors would undo the one mark that passes the boats) and Odin's one-spell Mark and Recall.
+8. **Magic Expanded's costs are uneven.** Nine of the 59 spells we take sit at Novice or Apprentice yet cost more than
+   the 100 magicka a new character has (Command Creature 568, Command Lesser Creature 265, Drain Stamina 290, Bound
+   Greatsword 168 and others). The patch plugin re-costs them with Mark and Recall (section 3b).
+9. **No mod found makes the new Hist powers' learning moment, or summons our marsh creatures.** Nine groups of
+   searches by function (section 3c) confirm the `learn_power` block and the twelve authored summons are still needed.
+
+## Introduction
+
 Rewritten whole on 29 November 2026 to your feedback in issue #108 ("Magic proposal feedback"). This is one proposal,
 not a menu of options. It joins the two you leaned towards: **communion** is the native heart of it (each living Hist
 gives a power for a deed done for its people), and the **deep marsh** breadth (Argonian destruction and conjuration,
@@ -7,7 +54,8 @@ enemies who cast, native sellers in every culture, spellmaking) comes almost ent
 curated and placed by us. We author only what no mod has: summons of our own marsh creatures, three sludge spells and
 the communion powers themselves.
 
-The evidence sits beside this page: [stack-inventory.md](stack-inventory.md) (every spell the game holds today),
+The evidence sits beside this page: [candidates-item-by-item.md](candidates-item-by-item.md) (every candidate mod's
+spells and effects, with a verdict on each item we would want), [stack-inventory.md](stack-inventory.md) (every spell the game holds today),
 [what-the-plan-already-says.md](what-the-plan-already-says.md) (every spell, seller and blessing our stories and
 place records already promise), [how-magic-mods-are-built.md](how-magic-mods-are-built.md) (how spell mods work) and
 [lore-of-marsh-magic.md](lore-of-marsh-magic.md) (the lore, culture by culture, rewritten to agree with this page).
@@ -24,9 +72,10 @@ healers, makers and grave-singers.
 1. **One magic, five schools**, with a native tradition and a foreign one side by side in every school. Argonians sell
    and teach lightning, poison, rot, water, stone, healing, cures, hush and stillness; Dunmer and Imperial mages sell the
    classic fire, frost, shock and atronachs.
-2. **Six mods are added** to Magic Expanded, which we already hold: Odin, Apocalypse, Triumvirate, Elemental
-   Destruction Magic Redux, the alchemy overhaul you named (CACO) and Fourth Era Spell-Crafting for spellmaking. We use
-   a chosen part of each, about 150 spells in all; the rest are never sold, placed or given (section 3).
+2. **Seven mods are added** to Magic Expanded, which we already hold: Odin, Apocalypse, Triumvirate, Elemental
+   Destruction Magic Redux, Apothecary (alchemy, in place of CACO, which cannot load on our game) with Harvest
+   Overhaul Redone (yields), and Fourth Era Spell-Crafting for spellmaking. We use a chosen part of each, about 108
+   spells of theirs in all (59 from Magic Expanded); the rest are never sold, placed or given (section 3).
 3. **Mark and Recall** come in at Morrowind's level: an Apprentice spell for about 40 magicka each, sold by foreign
    mages (section 6).
 4. **Seventeen Hist trees** each give a power for one small quest of their own, each a different kind of deed, learnt
@@ -34,7 +83,7 @@ healers, makers and grave-singers.
 5. **We author 32 things only**: 12 summons of marsh creatures, 3 sludge spells and 17 communion powers, each designed
    the way Bethesda designs a spell (section 11).
 6. **You have already approved** filling the gaps in what the plan holds (#108). What is left for you is four calls at
-   the end (section 14).
+   the end (section 16).
 
 ## 2. What is approved already, and what this adds
 
@@ -45,7 +94,7 @@ Stoneflesh, Detect Dead, Waterbreathing, Circle of Protection, Poison Spray, Par
 Muffle, Night-Eye and Invisibility; the Lampbearers' Calm, Throw Noise and Clairvoyance; the Eelskins' Telekinesis; House
 Cardruhn's necromancy; the 15 Hist blessings; the three ending powers.
 
-New in this page, for you to pass: the six mods; the curated sheets; Mark and Recall; the 32 authored records; the 17
+New in this page, for you to pass: the seven mods; the curated sheets; Mark and Recall; the 32 authored records; the 17
 communion deeds and their learning moment; enemies who cast; the ecology changes of section 7.
 
 ## 3. How we use other people's mods
@@ -54,19 +103,29 @@ communion deeds and their learning moment; enemies who cast; the ecology changes
 from Spriggit records like the rest of `plugin/`, then does four things: it puts the chosen tomes on our sellers' sheets
 and in our loot; it changes a level or a cost where the lore or Morrowind asks for it; it makes our own powers and
 spells that point at the mod's effects; and it leaves everything else alone, so an unchosen spell is simply never sold,
-placed or given. The few mods that slip their tomes into Skyrim's loot lists by a start-up quest have that quest put on
-our vanilla-shutdown list (`mods/allowed-quests.json`, decision 0012), so their tomes never turn up. Nothing of theirs is
+placed or given. The mods that slip their tomes into Skyrim's loot lists by a start-up quest have that quest put on
+our vanilla-shutdown list (`mods/allowed-quests.json`, decision 0012), so their tomes never turn up: measured, these
+are Odin's `ODN_PopulateLists_Script`, Apocalypse's `WB_PopulateLists_Quest`, Triumvirate's
+`TVR_PopulateSpellBooks2_Quest` and Elemental Destruction's `ZZEDMStartQuest`. The other quests in those plugins (8 in
+Odin, 24 in Apocalypse, 17 in Triumvirate) run the spells' own features, such as Apocalypse's Locate Object trackers,
+and stay allowed for the spells we take. Nothing of theirs is
 copied into our repository or our files, so decision 0003 is kept and no author's grant is needed: this is how every
 patch on Nexus works.
 
 **Permissions.** The Nexus API gives a mod's description but not its permissions tab, and the site refuses our fetch of
-the page (HTTP 403). So the table gives what each description says, word for word where it says anything. None of our
-uses needs more than "the player downloads it", which every author allows by publishing. Each adopted mod gets its row
-in `mods/dependencies.json` and its credit in `mods/sourcing-register.json` when it is first laid.
+the page (HTTP 403). So the table gives what each description says, word for word where it says anything, and every row
+ends "permissions panel: owner to read" in the evidence file. None of our uses needs more than "the player downloads
+it", which every author allows by publishing. Only one route needs more: carrying a record out of a mod we do not
+depend on (section 3d). Each adopted mod gets its row in `mods/dependencies.json` and its credit in
+`mods/sourcing-register.json` when it is first laid.
 
 **Our pinned game version** (1.7.104 with SKSE 2.3.1, decision 0002; `mods/README.md`). A mod of plugin and scripts only
-runs on any version. A mod with an SKSE plugin (a DLL) must be shown to load on 1.7.104 from its own log before we
-adopt it; three of the chosen six have one (CACO, Fourth Era Spell-Crafting and the library it needs).
+runs on any version. A mod with an SKSE plugin (a DLL) must pass the stack's own DLL check for 1.7.104
+(`tools/stack_check.py`, which reads each file's exports and flags). Of the seven chosen, only Fourth Era
+Spell-Crafting has a DLL; it and the two libraries under it (Dynamic Persistent Forms, and the SKSE Menu Framework we
+already hold) pass. The other chosen mods are plugin and scripts and need no check. The same check refused the DLLs of
+CACO (all 24 files) and of Spell Crafting for Skyrim, and passed Scrambled Bugs and Scrambled Updates, Alchemy Plus and
+Altar of Spellmaking (full table in the evidence file, section E). This is a reading of the files, not a game run.
 
 **The soulslike collection.** Its mods change combat, stamina, dodging and animation; none of them edits a spell, a
 magic effect or a tome (stack-inventory, section 1). It ships no overhaul of vanilla spells and no perk overhaul: its
@@ -77,90 +136,165 @@ one wide change: it touches spells, not the collection's records.
 
 ### 3a. Every candidate looked at
 
-Searched through the Nexus API (`tooling/nexus_search.py`, the same key our tools use) by school, by feel and job
-(lightning, poison, rot, decay, water, mud, swamp, disease, drain, absorb, plants, nature, spriggans, spirits, ancestors,
-shadow, summons, creatures, healing, Mark and Recall, spellmaking), by Magic category, and by the big authors. Endorsements
-are Nexus's count on 29 November 2026.
+Found through the Nexus API (`tooling/nexus_search.py` and the v2 query, the same key our tools use) by school, by feel
+and job, by Magic category and by the big authors, then by function in this pass (section 3c). Endorsements are Nexus's
+count on 29 November 2026. Every row below has its full spell and effect list, with a verdict on each item, in
+[candidates-item-by-item.md](candidates-item-by-item.md). Where the plugin could be read, the counts are the plugin's own.
+Permission words are quoted from the mod's description; the permissions panel cannot be read by us, so for every row
+the owner can read it on the page (panel: owner to read).
 
 | Mod (link) | What it has | Permissions (description) | Version and our game | Size | Verdict |
 |---|---|---|---|---|---|
-| [Magic Expanded](https://www.nexusmods.com/skyrimspecialedition/mods/133435) (held) | 139 Morrowind and Oblivion spells: poison line, absorb, cures, water walking, swift swim, Mark, Recall, Regeneration, Corrode Armour, Stormcell | none stated | plugin and scripts; loads on 1.7.104 (our row) | 1 MB | **keep, about 60 of its spells** |
-| [Odin](https://www.nexusmods.com/skyrimspecialedition/mods/46000) (Enai Siaion) | improves vanilla spells; 45 Destruction spells incl. a full lightning line (Lightning Bolt, Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury); a Restoration poison line (Spider Touch, Viperbolt, Black Hand, Poison Strikes, Accelerated Decay); Rilm's Cure; Corrosion; Waterbreathing; Selyn's Mist Slippers; Hush, Mute | none stated | plugin and scripts; v3.2.0, Aug 2026 | 30 MB | **adopt** |
-| [Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/1090) (Enai Siaion) | 175 spells; rot and decay (Leech Seed, Necroplague, Horrid Wilting, Decompose, Poisoned Chalice, Wither), Undermine, Lightning Strike, Electrosphere, Reynos' Fins, Ghostwalk, Locate Object, Bone Spirit | none stated | plugin and scripts; v10.3.0, Aug 2026 | 52 MB | **adopt** |
-| [Triumvirate](https://www.nexusmods.com/skyrimspecialedition/mods/39170) (Enai Siaion) | 75 spells in five archetypes; druid (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak) and shadow mage (Draining Touch, Draining Shroud, Darkness, Reveal Secrets, Step Through Shadows) | none stated | plugin and scripts; v1.8.0, 2022 | 46 MB | **adopt, druid and shadow parts** |
-| [Elemental Destruction Magic Redux](https://www.nexusmods.com/skyrimspecialedition/mods/37211) | water line (Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave), earth line (Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth) | "I obtained permission to make this revised version of EDM from reaperix" | plugin, ESL; tomes slipped in by a one-time script | 15 MB | **adopt, water and earth** |
-| [Complete Alchemy and Cooking Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/19924) (kryptopyr) | alchemy rebalance, over 100 ingredients, 51 critters, harvest fixes, poisons and bombs, portable stations (section 4) | "For permissions see the included Credits and Permissions file" | SKSE DLL; v3.0.1, July 2026; "new game required"; its DLL must be shown loading on 1.7.104 | 658 MB | **adopt, if the DLL loads** |
-| [Fourth Era Spell-Crafting](https://www.nexusmods.com/skyrimspecialedition/mods/157287) | spellmaking from known effects, from a book; ESL; "does not edit any vanilla records" | none stated | SKSE DLL; needs Address Library, SKSE Menu Framework (held), Dynamic Persistent Forms; "worked on both 1.5.97 and 1.6" | under 1 MB | **adopt, if it loads** (section 5) |
-| [Spell Crafting for Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/19697) | spellmaking at an altar from about 40 effects, learnt as cantrips | "Please do not upload this work to any other sites without my permission" | SKSE "GrimyTools" DLL; last file Sept 2018 | 4 MB | reject: its 2018 DLL predates our game version (section 5) |
-| [Druid Essentials](https://www.nexusmods.com/skyrim/mods/37665) (Skyrim 2011) | 25 Alteration "arts": Tame Animals, Vine Grip, Geyser Fission, Poison Corridor, Treant Branch, Bark Armor, Water Stride, Wooden Decoy, Serpent Fang, Storm Bow; armour, staves, a house | "Do not use parts of this mod in other mods or upload this mod to other sites" | 2011 game; last updated 2014 | 89 to 107 MB | reject (section 5) |
-| [Natura](https://www.nexusmods.com/skyrimspecialedition/mods/77826) (Darenii) | stone, water, wind, bug-swarm and healing lines; animal summons; "Aspect" powers | none stated | needs Scrambled Bugs, whose only main file is for 1.5.97 | 97 MB | reject: will not work as made on 1.7.104 |
-| [Mysticism](https://www.nexusmods.com/skyrimspecialedition/mods/27839) | a second overhaul of vanilla magic, with Mark and Recall | none stated | plugin; v2.5.0 | 10 MB | reject: two overhauls of the same vanilla spells conflict; Odin is the one |
-| [Necrotic](https://www.nexusmods.com/skyrimspecialedition/mods/101898), [Bloodmoon](https://www.nexusmods.com/skyrimspecialedition/mods/84304) (Darenii) | necrotic summons and corpse spells; blood magic | none stated | need Scrambled Bugs for some effects | 33, 20 MB | reject: Cardruhn's necromancy is already full; blood magic has no home here |
-| [Plague](https://www.nexusmods.com/skyrimspecialedition/mods/62807) | four poison spells | "Requirement: Mysticism" | needs Mysticism | small | reject with Mysticism |
-| [Venomancy](https://www.nexusmods.com/skyrimspecialedition/mods/146585) | a large poison school, perks, bosses | none stated | "Requires The Contest CC"; spells sold at the College | 793 MB | reject: size, a Creation Club need, Skyrim bosses |
-| [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/23488) | large ritual spell pack incl. Necrotic Ooze, Bile Blight | none stated | v4.0.1, 2021; "some locations may conflict" | 510 MB | reject: size and Skyrim locations for two spells |
-| [Lost Grimoire](https://www.nexusmods.com/skyrimspecialedition/mods/4455) | 115 spells incl. polymorphs | none stated | needs Monster Race Crash Fix DLL | 44 MB | reject: an extra DLL for spells the chosen four cover |
-| [Forgotten Magic Redone](https://www.nexusmods.com/skyrimspecialedition/mods/12711) | spells that level with use | none stated | SKSE, SkyUI | 8 MB | reject: spells levelling with use cut across fixed levels |
-| [Shadow Spell Package](https://www.nexusmods.com/skyrimspecialedition/mods/13299) | shadow drains and fears | none stated | SKSE; Dawnguard and Dragonborn | 17 MB | reject: Triumvirate's shadow mage covers it |
-| [Spell Research](https://www.nexusmods.com/skyrimspecialedition/mods/20983) | spells discovered by writing theses in a journal | none stated | SKSE, SkyUI | 28 MB | reject: papers and journals are the bureaucracy you ruled out |
-| [Phenderix Magic Evolved](https://www.nexusmods.com/skyrimspecialedition/mods/172) | 170 spells, magnetism and elements | none stated | plugin | 2 MB | reject: themes foreign to the marsh |
+| [Magic Expanded](https://www.nexusmods.com/skyrimspecialedition/mods/133435) (held) | 152 spell records: poison line, absorb and drain, cures, water walking, swift swim, Mark, Recall, Regeneration, Command lines, bound armour, runes, Stormcell | none stated | plugin and scripts; v5.1; our row | 1 MB | **keep, 59 spells** |
+| [Odin](https://www.nexusmods.com/skyrimspecialedition/mods/46000) (Enai Siaion) | improves 116 vanilla spells and adds 125 (199 records with their helpers): a lightning line from Lightning Grasp to Lightning Fury, a Restoration poison line (Spider Touch, Viperbolt, Black Hand, Poison Strikes, Toxic Cloud, Poison Nova), Waterbreathing, Resist Elements, Hush and Mute, a one-spell Mark and Recall | none stated | plugin and scripts; v3.2.0, Aug 2026 | 30 MB | **adopt, 11 new spells and its fixes** |
+| [Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/1090) (Enai Siaion) | 373 records: rot and decay in Restoration and Alteration (Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose), Undermine, Bone Spirit, Ghostwalk, Locate Object, Milestones | none stated | plugin and scripts; v10.3.0, Aug 2026 | 52 MB | **adopt, 9 spells** |
+| [Triumvirate](https://www.nexusmods.com/skyrimspecialedition/mods/39170) (Enai Siaion) | 185 records in five archetypes; the druid (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak) and the shadow mage (Darkness, Reveal Secrets, Step Through Shadows, Possession) | none stated | plugin and scripts; v1.8.0, 2022 | 46 MB | **adopt, 10 spells** |
+| [Elemental Destruction Magic Redux](https://www.nexusmods.com/skyrimspecialedition/mods/37211) | 55 records: water (Rapids to Tidal Wave), stone (Gravel to Earthquake), wind, three atronachs and three thralls | "I obtained permission to make this revised version of EDM from reaperix" | plugin, ESL; tomes slipped in by one start quest | 15 MB | **adopt, 19 spells (water, stone, atronachs)** |
+| [Fourth Era Spell-Crafting](https://www.nexusmods.com/skyrimspecialedition/mods/157287) | spellmaking from known effects (and learnt potion effects), from a book; ESL; "does not edit any vanilla records" | none stated | SKSE plugin passes the check; needs Address Library, SKSE Menu Framework (held), Dynamic Persistent Forms | under 1 MB | **adopt** (section 5) |
+| [Apothecary](https://www.nexusmods.com/skyrimspecialedition/mods/52130) (Simon Magus, DeltaRider, Oreo) | alchemy rebalance: normalised ingredient strengths, 310 potion and poison records, restore potions over 10 seconds, removes useless effects; no new ingredients | none stated | plugin only; v1.3.9, 2024 | small | **adopt** (section 4) |
+| [Harvest Overhaul Redone](https://www.nexusmods.com/skyrimspecialedition/mods/2398) (Lyu) | believable yields from plants, and from creatures in its Plants and Creatures module | "ONLY available on the Nexus! If you find it anywhere else it was stolen" | plugin and scripts, FOMOD; v1.0.2, 2021 | 4 MB | **adopt** (section 4) |
+| [Complete Alchemy and Cooking Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/19924) (kryptopyr) | 100 ingredients, 51 critters, harvest, poisons, bombs | "For permissions see the included Credits and Permissions file" | v3.0.1, 2026; all 24 SKSE plugin files refused for 1.7.104 | 658 MB | **dropped: cannot load** (section 4) |
+| [Spell Crafting for Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/19697) | spellmaking at an altar from about 40 effects, learnt as cantrips | "Please do not upload this work to any other sites without my permission" | 2018; its `GrimyTools.dll` refused (old query form) | 4 MB | reject: cannot load; **no port or successor exists** (section 5) |
+| [Altar of Spellmaking](https://www.nexusmods.com/skyrimspecialedition/mods/198525) (akisar), [Simple Obvious Spell-Crafting 2](https://www.nexusmods.com/skyrimspecialedition/mods/117332), [Spellshaping](https://www.nexusmods.com/skyrimspecialedition/mods/29522) | an altar that combines spells (Prisma UI; its author says the code is AI-written; DLL passes); a stronger-version crafter; a menu to retune any spell | none stated | v1.2.0 Nov 2026; v0.3 2024; v1.3.5 2020 | 10 MB; small | second choice for spellmaking is the altar; the others do not combine effects |
+| [Druid Essentials](https://www.nexusmods.com/skyrim/mods/37665) (2011 game) | 75 records; 10 Alteration arts (Serpent Fang, Vine, Pollen and Petrify Infusions, Bark Armor, Absorbing Branch, Entangle Bash, Storm Bow), a house, armour | "Do not use parts of this mod in other mods or upload this mod to other sites" | 2011 game; last 2014 | 107 MB | reject: permission forbids using parts |
+| [Natura](https://www.nexusmods.com/skyrimspecialedition/mods/77826) (Darenii) | 211 records: stone, water and wind lines of five tiers, a locust-swarm line, healing springs, plant spells, animal summons, 17 perks | none stated | needs Scrambled Bugs plus Scrambled Updates on 1.7.104 (both pass the check) | 97 MB | reject: three extra mods and a patch for lines EDM and Odin already hold; its locust line is the one thing with no equal (section 3c) |
+| [Mysticism](https://www.nexusmods.com/skyrimspecialedition/mods/27839) (Simon Magus) | 451 records: a full overhaul in the Morrowind template, a five-tier Restoration poison school, Mark and Recall in Conjuration, the Master spell "Black Marsh" | none stated; "I do not recommend combining Mysticism with Odin and will not offer support" | plugin; v2.5.0 | 10 MB | reject: two overhauls of the same vanilla spells; Odin is the one |
+| [Plague](https://www.nexusmods.com/skyrimspecialedition/mods/62807) | Wither, Contagion, Gangrene, Creeping Death | "Requirement: Mysticism" (its plugin lists Mysticism's as a master) | needs Mysticism | small | reject with Mysticism |
+| [Venomancy](https://www.nexusmods.com/skyrimspecialedition/mods/146585) | 862 records, a large poison school with Giant Snake, Giant Centipede, Dread Leech and Voriplasm summons, two perk trees, bosses | "permissions for this mod are open" | plugin and scripts; needs Custom Skills Framework; only its Web Mother add-on needs the Creation Club | 793 MB | reject: size and perk frameworks; our summons are other creatures |
+| [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/23488) | 1,037 records, a game-sized ritual spell mod | none stated | v4.0.1, 2021; stations in Skyrim cities | 510 MB | reject: no marsh family |
+| [Lost Grimoire](https://www.nexusmods.com/skyrimspecialedition/mods/4455) | 289 records, polymorphs, locust swarms, poison seeds, Will-o-Wisp, Pocket Dimension | none stated | needs Monster Race Crash Fix | 44 MB | reject: an extra DLL for spells the chosen mods cover |
+| [Forgotten Magic Redone](https://www.nexusmods.com/skyrimspecialedition/mods/12711), [Shadow Spell Package](https://www.nexusmods.com/skyrimspecialedition/mods/13299), [Spell Research](https://www.nexusmods.com/skyrimspecialedition/mods/20983) | spells that level with use; shadow drains and curses; theses written in a journal | none stated | SKSE and SkyUI | 8, 17, 28 MB | reject: levelling spells, covered by Triumvirate, and the journal bureaucracy you ruled out |
+| [Phenderix Magic Evolved](https://www.nexusmods.com/skyrimspecialedition/mods/172), [Phenderix Elements](https://www.nexusmods.com/skyrimspecialedition/mods/78034) | 335 and 72 records; magnetism, Skyrim city teleports, day-long Skyrim animal summons | none stated | plugin | 2, 15 MB | reject: themes foreign to the marsh |
+| [Necrotic](https://www.nexusmods.com/skyrimspecialedition/mods/101898), [Bloodmoon](https://www.nexusmods.com/skyrimspecialedition/mods/84304), [Necrom](https://www.nexusmods.com/skyrimspecialedition/mods/86292) (Darenii) | necrotic summons and corpse spells; blood magic; Apocrypha tentacles | none stated | plugin; Scrambled Bugs helps their perks | 33, 20, 36 MB | reject: Cardruhn's necromancy is full; blood magic and Apocrypha have no home |
 | [Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/6285) | 100 enchantments | none stated | plugin | 2 MB | not now: enchanting is outside this page |
-| [Simple Mark and Recall](https://www.nexusmods.com/skyrimspecialedition/mods/3736) | Mark and Recall "just like in Morrowind" | "feel free to make translations, upload this to other sites, and generally share this" | plugin, 2017 | under 1 MB | reject: Magic Expanded already holds both |
-| [Translocate](https://www.nexusmods.com/skyrimspecialedition/mods/11467), [Alteration - Mark and Recall](https://www.nexusmods.com/skyrimspecialedition/mods/138974) | named marks; Adept runes | none stated | UIExtensions; plugin | small | reject, same reason |
-| [Summonable Spriggans](https://www.nexusmods.com/skyrimspecialedition/mods/12028), [Conjurable Mudcrabs](https://www.nexusmods.com/skyrimspecialedition/mods/59643), [Anna's Druid Conjuration](https://www.nexusmods.com/skyrimspecialedition/mods/1155), [Conjurer Expansion](https://www.nexusmods.com/skyrimspecialedition/mods/30567) | summons of Skyrim's own beasts by the record method | none stated | plugin only | small | not adopted; they prove the method our marsh summons use (section 10) |
-| [Spriggan Destruction Spell Pack](https://www.nexusmods.com/skyrimspecialedition/mods/16477), [Summon Spriggan and Spriggan Spray](https://www.nexusmods.com/skyrimspecialedition/mods/30369) | spriggan bug-swarm spells | "No custom resources here just an esp" (30369) | plugin | small | reject: named for Skyrim's spriggans; Odin's Black Hand does the swarm |
-| [Wrath of Nature](https://www.nexusmods.com/skyrimspecialedition/mods/26527) | druid transformations, a quest | port with permission | needs Monster Race Crash Fix | 6 MB | reject: a Skyrim quest and transformations |
-| [Altar of Spellmaking](https://www.nexusmods.com/skyrimspecialedition/mods/198525) | Oblivion's altar | none stated | needs Prisma UI; v1.2.0, Nov 2026 | 10 MB | second choice for spellmaking; too new to rely on |
+| Mark and Recall mods: [Simple](https://www.nexusmods.com/skyrimspecialedition/mods/3736), [Translocate](https://www.nexusmods.com/skyrimspecialedition/mods/11467), [Alteration - Mark and Recall](https://www.nexusmods.com/skyrimspecialedition/mods/138974), [The Lost Art](https://www.nexusmods.com/skyrimspecialedition/mods/14285), [Fast Travel Menu](https://www.nexusmods.com/skyrimspecialedition/mods/22494), [Teleport Tomes](https://www.nexusmods.com/skyrimspecialedition/mods/43666), [Passage](https://www.nexusmods.com/skyrimspecialedition/mods/8881) | one-mark pairs at 100 to 360 magicka; named marks; menus of up to 1,000 places; Skyrim city teleports | Simple: "feel free to make translations, upload this to other sites, and generally share this"; others none stated | plugin; Translocate needs UIExtensions | small | reject: Magic Expanded's pair re-tiered does the job |
+| Summons: [Summonable Spriggans](https://www.nexusmods.com/skyrimspecialedition/mods/12028), [Conjurable Mudcrabs](https://www.nexusmods.com/skyrimspecialedition/mods/59643), [Anna's Druid Conjuration](https://www.nexusmods.com/skyrimspecialedition/mods/1155), [Conjurer Expansion](https://www.nexusmods.com/skyrimspecialedition/mods/30567), [Calling of the Conjurer](https://www.nexusmods.com/skyrimspecialedition/mods/702), [Liam's](https://www.nexusmods.com/skyrimspecialedition/mods/29873) | summons of Skyrim's own beasts by the record method; 30 to 224 spells each | none stated | plugin only | small to 84 MB | not adopted; they prove the method our marsh summons use (section 10) |
+| Spriggan spells: [Spriggan Destruction Spell Pack](https://www.nexusmods.com/skyrimspecialedition/mods/16477), [Summon Spriggan and Spriggan Spray](https://www.nexusmods.com/skyrimspecialedition/mods/30369), [Wrath of Nature](https://www.nexusmods.com/skyrimspecialedition/mods/26527) | spriggan swarm spells; druid transformations | "No custom resources here just an esp" (30369); "I DO their have permission to port" (26527) | plugin; Wrath needs Monster Race Crash Fix | small | reject: Skyrim spriggans and a Skyrim quest; Odin's Black Hand does the swarm |
+| New this pass: [Poison Spells](https://www.nexusmods.com/skyrimspecialedition/mods/25497), [Abyssal Wind Magic](https://www.nexusmods.com/skyrimspecialedition/mods/96352), [Utility Magic Package](https://www.nexusmods.com/skyrimspecialedition/mods/28018), [Storm Calling Magic 2](https://www.nexusmods.com/skyrimspecialedition/mods/89643), [The Dark Path](https://www.nexusmods.com/skyrimspecialedition/mods/15880), [The Noiral Reborn](https://www.nexusmods.com/skyrimspecialedition/mods/16098), [Telekinetics](https://www.nexusmods.com/skyrimspecialedition/mods/29605) | a complete poison tier set; 12 poison and wind spells; Purge, Nostrum, Antidote and Panacea cures; 22 lightning spells; Mosquito Swarm and Plague; druid forms; fifteen telekinesis spells | Poison Spells: "You are free to release compatibility versions or bug fixes"; others none stated | plugin only | 4 to 83 MB | reject each: each duplicates a chosen line or is Nordic or Daedric (reasons per spell in the evidence file) |
+| New this pass: [Midas Skyrim SE](https://www.nexusmods.com/skyrimspecialedition/mods/39388), [Necromage Conjuration](https://www.nexusmods.com/skyrimspecialedition/mods/18806), [Thunderchild](https://www.nexusmods.com/skyrimspecialedition/mods/1460), [Alchemy Plus](https://www.nexusmods.com/skyrimspecialedition/mods/80882), [IHarvest](https://www.nexusmods.com/skyrimspecialedition/mods/27789) | an upload without its author's permission; undead summons from Mihail's creatures; 29 shouts learnt by meditating at Kyne's statue; potion naming and rounding; a Harvest spell | Midas: the uploader "tried to contact the original author for his/her permission"; IHarvest: "WTFPL licensed"; others none stated | plugin; Alchemy Plus DLL passes | 1 to 211 MB | reject each (Midas for want of permission; IHarvest because it removes the walking our harvestables are for) |
 
 ### 3b. The chosen list, and why
 
-Seven magic mods is a lot for a player to install and for us to keep working together, so the design says which parts
+Eight magic mods is a lot for a player to install and for us to keep working together, so the design says which parts
 carry it. The **minimum set** is what this page cannot do without; the **extended set** adds whole features, each of
 which can be left out without breaking anything else. Where two mods offer the same line of spells, the line is taken
 from one only (the right-hand column), and the other's version is never sold.
 
 | Mod | Set | Lines taken from it, and only from it | What we lose without it |
 |---|---|---|---|
-| Magic Expanded (held) | minimum | poison (Poison Spray, the Viperbolt line, Toxic Cloud, Poison Cloak, Poisonous Touch); drain and absorb; cures; Regeneration; swimming and water walking; Mark and Recall; Command Creature; Silence, Blind | already in the plan's quests and in our stack |
-| Odin | minimum | lightning beyond vanilla's five (Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury); Waterbreathing; Resist Elements; Hush and Mute; Black Hand (the insect swarm); Shocking Strikes; and the improved vanilla spells | the wamasu country's lightning line, the Agaceph's Hush, the tome of Waterbreathing the quests ask for, and better vanilla spells |
-| Apocalypse | minimum | rot and decay (Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose); Undermine; Bone Spirit; Ghostwalk; Locate Object | every rot and decay spell you asked for; no other mod has them |
-| Elemental Destruction Magic Redux | minimum | water (Rapids to Tidal Wave) and stone (Gravel to Wall of Earth); its three atronachs for the foreign sellers | the water attacks you asked for, and the Stone-Sleepers' stone line |
-| Triumvirate | extended | the druid's plants and snakes (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak); the shadow mage's Darkness, Reveal Secrets, Step Through Shadows | the Hist forest's growing spells and the Shadowscales' two rank rewards; Teel-Fen's power falls back to EDM's Wall of Earth |
-| CACO | extended | alchemy (section 4) | the alchemy overhaul and its critters; nothing else rests on it |
+| Magic Expanded (held) | minimum | poison (Poison Spray, the Viperbolt line, Toxic Cloud, Poison Cloak, Poisonous Touch); drain and absorb; cures; Regeneration; swimming, hopping and water walking; Mark and Recall; Command Creature and Humanoid; Silence, Blind; Dispel; runes; bound armour | already in the plan's quests and in our stack |
+| Odin | minimum | lightning beyond vanilla's (Lightning Grasp, Charged Storm, Thundering Grasp, Lightning Nova, Lightning Fury); Waterbreathing; Resist Elements; Hush and Mute; Black Hand (the insect swarm, a Restoration spell); Shocking Strikes; and the improved vanilla spells | the wamasu country's lightning line, the Agaceph's Hush, the tome of Waterbreathing the quests ask for, and better vanilla spells |
+| Apocalypse | minimum | rot and decay (Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose); Undermine; Bone Spirit; Ghostwalk; Locate Object | every rot and decay spell you asked for; no other mod we can hold has them |
+| Elemental Destruction Magic Redux | minimum | water (Rapids to Tidal Wave) and stone (Gravel to Earthquake); its three atronachs for the foreign sellers | the water attacks you asked for, and the Stone-Sleepers' stone line |
+| Triumvirate | extended | the druid's plants and snakes (Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak); the shadow mage's Darkness, Reveal Secrets, Step Through Shadows, Possession | the Hist forest's growing spells and the Shadowscales' two rank rewards; Teel-Fen's power falls back to EDM's Wall of Earth |
+| Apothecary and Harvest Overhaul Redone | extended | alchemy balance and harvest yields (section 4) | the alchemy rebalance and the yields; nothing else rests on them |
 | Fourth Era Spell-Crafting | extended | spellmaking (section 5) | spellmaking, unless we build our own plugin |
 
-So Apocalypse's lightning, Odin's poison line, Odin's Rilm's Cure, Apocalypse's Reynos' Fins and Odin's Selyn's Mist
-Slippers are left unused: Odin, Magic Expanded and Magic Expanded do those lines. All four spell packs are plugin-and-script
-mods, updated between 2022 and 2026; Enai Siaion makes his three as a set, and EDM Redux's description says it "should
-be compatible with essentially every other" spell mod.
+Odin's poison line (Spider Touch, Viperbolt, Viperblast, Poison Strikes, Toxic Cloud, Poison Nova), Odin's Rilm's Cure,
+Selyn's Mist Slippers and one-spell Mark and Recall are left unused because Magic Expanded does those lines; Apocalypse's
+lightning bolts, Reynos' Fins and Milestones are left unused because Odin or Magic Expanded does them. All four spell packs are plugin-and-script
+mods, updated between 2022 and 2026; Enai Siaion makes his three as a set (Odin's page says Odin's Mark and Recall is a
+lower level variant of Apocalypse's Milestones), and EDM Redux's description says it "should be compatible with
+essentially every other" spell mod.
 
-## 4. Alchemy: CACO
+**Magic Expanded's costs.** Its spells carry fixed costs set in the Morrowind style, and nine of the 59 we take are at
+Novice or Apprentice yet cost more than the 100 magicka a new character has: Command Lesser Creature 265, Command
+Creature 568, Drain Stamina 290, Invigoration 145, Swift Swim 129, Resist Poison 126, Slowfall 107, Bound Warhammer 168
+and Bound Greatsword 168. The patch plugin re-costs these (with Mark and Recall) so each costs what a vanilla spell of
+that level costs; no other taken spell needs it.
 
-**What it is.** kryptopyr's Complete Alchemy and Cooking Overhaul (v3.0.1, July 2026) rebalances every alchemy effect so
-rare effects come from rare ingredients, adds over 100 ingredients, 51 critters (21 moths and butterflies, 11
-dragonflies, 19 pond fish), harvest amounts that match what is picked, fixes to harvestable plants (the respawn bug),
-potions named strongest to weakest, poisons and alchemical bombs, portable alchemy stations, and a setting for how long
-restoring potions and damaging poisons last (1, 5 or 10 seconds). It needs SKSE and a DLL, and a new game.
+### 3c. Searches by function, 29 November 2026
 
-**What we do with it.** Adopt it, once its DLL is shown loading on 1.7.104. Then:
+Nine groups, each by what a spell does rather than by name, all through the Nexus API; the queries and every result are
+in the evidence file, section F. The result in short:
 
-1. **Our harvestables gain its yields and effects at once**: every plant in `newworld/sources/ecology/harvestables.json`
-   that is a vanilla flora record takes CACO's numbers without any change of ours.
-2. **Its new ingredients join our marsh** where they belong: the census tool (`tools/newworld/ecology/census.py`) lists
-   its ingredient, flora and critter records; we bind the marsh-fitting ones (pond fish, swamp fungi, insects) into the
-   harvestables, the region flora rows and the traders' kits, and leave the northern ones out.
-3. **Its critters fill empty kinds**: our ecology has critter kinds with no record yet (the mist moth, the torchbug, the
-   salt midge, the gnat cloud and others in `bindings.json`); its moths, dragonflies and pond fish are bound to them where
-   one looks right, judged by eye as the ecology recipe asks.
-4. **Its settings suit our soulslike rule**: health does not come back by itself here, so restoring potions are set to
-   act over 5 seconds; set once in its settings file.
-5. **One setting is turned off**: CACO lets a player harvest blood from dead people. To an Argonian, blood is sap and
-   the soul; harvesting it from the Argonian dead would be the Cardruhns' crime done by the player for a potion. Its
-   blood harvest from people is switched off; blood from beasts stays.
-6. **Its portable station** suits the Black-Tongue alchemists and is sold by Black-Tongue Brews in Lilmoth.
-7. **Ingredients sold by our traders** keep our kits; CACO's renamed potions simply appear under its names.
+1. **Spellmaking under other names, and ports or successors of Spell Crafting for Skyrim** (12 queries): none exists;
+   Fourth Era Spell-Crafting, the altar mod, Simple Obvious Spell-Crafting 2 and Spellshaping are the alternatives.
+2. **Alchemy overhauls** (3 queries and a category sweep): Apothecary found and adopted; Alchemy Plus found (a naming
+   and rounding mod, not a CACO replacement); CACO's DLLs refused.
+3. **Harvest integrations** (2 queries): Harvest Overhaul Redone adopted; IHarvest judged not taken.
+4. **Mark and Recall other than Magic Expanded** (4 queries and a sweep): ten mods and Odin's, Apocalypse's, Mysticism's
+   and Phenderix's own pairs; none beats Magic Expanded's pair re-tiered.
+5. **Summons of swamp and marsh creatures** (6 queries and a read of every summon spell found): the only marsh-type
+   summons are Venomancy's Giant Snake, Giant Centipede, Dread Leech and Voriplasm, Conjurable Mudcrabs, Phenderix's
+   Slaughterfish and Mudcrab, Lost Grimoire's Will-o-Wisp, Calling of the Conjurer's Mudcrab and Wisp, Triumvirate's
+   Call Rattlesnakes. No mod summons a crocodile, kotu gava, wamasu, kagouti, hackwing or bog dog, so the twelve
+   authored summons stand.
+6. **Water, poison, plant, disease and bog magic** (12 queries and two category sweeps of 400 and 160 mods): nine new
+   spell mods read; none replaces a chosen line.
+7. **Word-wall and power-learning mods** (8 queries): Thunderchild's meditation at Kyne's statue is the nearest, and
+   Nordic; no mod teaches a power by laying a hand on a tree.
+8. **Argonian, Hist and Black Marsh magic** (7 queries): no spell mod is made for them; only Mysticism has a spell named
+   Black Marsh.
+9. **Lightning** (2 queries and the plugin reads): Odin's line is chosen; Storm Calling Magic 2 and Apocalypse's bolts
+   judged and not needed.
 
-**If its DLL does not load on 1.7.104**, the rest of this page stands without it, and we wait for its update.
+### 3d. What taking an item from a mod we do not adopt would need
+
+A single spell can be had in three ways: carry the whole mod as a dependency and have our patch plugin hide the rest;
+write our own copy of the effect (nothing of theirs copied); or carry their record into our plugin, which needs the
+author's permission. None is needed for what we chose. The items judged and left, with what each would cost:
+
+| Item | From | What it would need |
+|---|---|---|
+| Locust swarm line (Locust Spray to Locust Invasion) | Natura | the whole mod (97 MB), Scrambled Bugs and Scrambled Updates, and a patch hiding about 190 spells; no permission words, so no copying |
+| Giant Snake and Giant Centipede summons | Venomancy | whole mod 793 MB with Custom Skills Framework; the author's description says permissions are open, but the spells use his own copies of Mihail's creatures, not our records |
+| Black Marsh, Venomfang, Miasma | Mysticism | the whole overhaul, which cannot sit beside Odin; so none |
+| Wither, Contagion, Gangrene, Creeping Death | Plague | Mysticism too; so none |
+| Poisonbite (a Novice poison) | Poison Spells | the mod (34 MB) and a patch; the description allows compatibility versions and bug fixes only; our Sludge fills the slot |
+| Purge, Nostrum, Antidote, Panacea (graded cures) | Utility Magic Package | one small plugin and a patch; a re-tier of Magic Expanded's two cures does the same |
+| Mosquito Swarm (a Novice insect swarm) | The Dark Path | one small plugin; Black Hand is chosen |
+| Conjure Will-o-Wisp, Phantom Mudcrab | Lost Grimoire | the mod (44 MB) and Monster Race Crash Fix if any polymorph spell is ever left on; neither is wanted |
+| Teslasphere, Mage's Fury, Lightning Flood, Tonitrus, Maelstrom | Storm Calling Magic 2 | one ESL; duplicates Odin's tiers |
+
+So the answer to "does a rejected mod hold a few things better than what was chosen" is: two things came close and are
+named here so the owner can overrule, the locust line (Natura) and the graded cures (Utility Magic Package). Neither beats
+what we hold by enough to add a dependency.
+
+## 4. Alchemy: Apothecary and Harvest Overhaul Redone (CACO cannot load)
+
+**Why not CACO.** You named kryptopyr's Complete Alchemy and Cooking Overhaul, and the first proposal adopted it "if its
+DLL loads on 1.7.104". Its main file was opened this pass. It carries three SKSE plugins (`DP_Extender` for potion
+handling, `MagExtender` and `ExATKDataPlugin`), each built once per game version: Steam 1.5.97, 1.6.353, 1.6.640,
+1.6.1130, 1.6.1170, GOG 1.6.658 and 1.6.1179, and VR 1.4.15, 24 files in all. The stack's own check refuses every one for
+1.7.104: the 1.5.97 and VR files are the old query form, and each 1.6 file lists its own version and nothing else, with no
+address-library flag. The mod's page says that without the matching plugin "potion-making and bombs" do not work.
+Alchemy Plus (an SKSE plugin that does load) is recommended on CACO's page as a replacement for "some or all of CACO's
+potion handling", but nothing in its text says it covers CACO's bombs and potion effects, so CACO plus Alchemy Plus is
+not shown to work and is not proposed.
+
+**What we adopt instead.**
+
+- **Apothecary** (Simon Magus, DeltaRider and Oreo; plugin only, no SKSE plugin, 13,275 endorsements). It normalises
+  every ingredient's strength so no ingredient is a trap or a prize, cuts the gold value of made and generic potions,
+  rebalances generic potions to match made ones, and removes useless effects to make room for new ones. Restoring potions
+  restore 30 a second for 10 seconds; Fortify Health, Magicka and Stamina give 100 for 300 seconds; the Resist potions give
+  50 per cent for 60 seconds; Waterbreathing and Waterwalking last 60 seconds. It adds no ingredient. It holds 310 potion
+  and poison records, 115 ingredient records, 120 leveled lists and one controller quest (`MAG_GeneralControllerQuest`),
+  which stays allowed.
+- **Harvest Overhaul Redone** (Lyu; plugin and scripts, FOMOD, 14,976 endorsements): plants give the amount that shows
+  in the picture, with a chance of more; the "Plants and Creatures" module does the same for creatures. It needs the
+  three DLC and USSEP, which the stack holds.
+
+**What we do with them.**
+
+1. **Our harvestables gain Harvest Overhaul Redone's yields at once**: every plant in
+   `newworld/sources/ecology/harvestables.json` that is a vanilla flora record takes its amounts without any change of
+   ours. Creatures from other mods keep their own tables.
+2. **Ingredient strengths are Apothecary's**: the census tool (`tools/newworld/ecology/census.py`) reads the effect
+   lists after the patch, so the harvestables and the traders' kits show the new numbers.
+3. **Restoring potions act over 10 seconds**, which is what Apothecary's own tables give: health does not come back by
+   itself here, so a potion is a heal over time, not an instant refill. No setting is needed.
+4. **Black-Tongue Brews in Lilmoth** sells poisons and potions from our kits; there is no portable station (that was
+   CACO's); the plan's alchemy tables (Aroxhu's by the Hist, and the shops') are the stations.
+5. **No blood harvest from the dead.** Neither mod adds harvesting of blood or organs from people, so the Argonian
+   concern in the first proposal (blood is sap and the soul) has nothing to switch off.
+6. **Spellmaking meets alchemy**: Fourth Era Spell-Crafting lets a player learn a potion's effect while brewing and use it
+   in a spell (section 5); Apothecary's normalised effect list is what that draws on.
+
+**What this loses against the first proposal:** CACO's 100 new ingredients and 51 critters (moths, dragonflies, pond
+fish). The ecology's empty critter kinds (the mist moth, torchbug, salt midge, gnat cloud) stay empty of mod records; the
+spells do not depend on them.
 
 ## 5. Spellmaking
 
@@ -169,21 +303,32 @@ for Phase 5 as a service at a Hist.
 
 | | Spell Crafting for Skyrim (19697) | Our own plugin | Fourth Era Spell-Crafting (157287) |
 |---|---|---|---|
-| How it plays | an altar; you learn each effect by a "cantrip" spell, then combine about 40 effects, setting duration, delivery and area | as we design it | a book of spellmaking; combine effects of spells you know, set magnitude, duration and area; cost from Skyrim's own formula |
-| Runs on 1.7.104 | no: its DLL is from 2018, before our game version | yes, built by us | to be shown; its author says it runs on 1.5.97 and 1.6, and it is built on SKSE Menu Framework, which we already run |
-| Our work | none possible | an SKSE plugin making spell records at runtime, its menu, its save handling: the largest single piece of magic work | gate the book behind a Hist service by our patch and one quest step |
-| Verdict | cannot be used | only if neither mod loads | **adopt** |
+| How it plays | an altar; you learn each effect by a "cantrip" spell, then combine about 40 effects (up to five in a spell), setting duration, delivery and area; 25 custom spells | as we design it | a book of spellmaking; combine the effects of spells you know and of potions you have learnt, set magnitude, duration and area, school and visuals; cost from Skyrim's own formula; forget spells |
+| Runs on 1.7.104 | no: its `GrimyTools.dll` exports only the old query function, which the loader refuses | yes, built by us | yes by the stack's check (signature flag with the struct-safe flag set); so do the Dynamic Persistent Forms plugin and SKSE Menu Framework it needs; its page says it ran on 1.5.97 and 1.6.1170 |
+| Our work | none possible | an SKSE plugin making spell records at runtime, its menu, its save handling: the largest single piece of magic work | gate the book behind a Hist service by our patch and one quest step; turn off its one dialogue at the College |
+| Verdict | cannot be used; **no port, fork or successor exists** | only if neither mod loads | **adopt** |
+
+**Looked for and not found.** Twelve name and description searches (section 3c) found no later build, fork or successor of
+Spell Crafting for Skyrim (the 2018 mod is itself the Special Edition port of the 2011 one). Three mods do something near:
+**Altar of Spellmaking** (Nexus 198525, v1.2.0, 12 November 2026) combines spells at an altar placed in a vanilla cave; its
+plugin passes the check, it needs Prisma UI (not in our stack), it is less than three weeks old and its author says its code was
+written by AI; it is the second choice, not the first. **Simple Obvious Spell-Crafting 2** makes a stronger version of a
+spell you know and does not combine effects. **Spellshaping** retunes any spell in a menu. Neither is Morrowind's
+spellmaking.
 
 **The Argonian way in.** The book is never sold. A tree-minder of the Sisei-Xul gives it at Helstrom's Hist once the
 player has done three communion deeds: having heard three trees, the player may shape what they have learnt. This sits
-inside the ceiling: one `give_item` step in the Sisei-Xul's line.
+inside the ceiling: one `give_item` step in the Sisei-Xul's line. The mod's own offer (by default Sergius Turrianus at the
+College of Winterhold hands the book out free, by one dialogue branch in its one quest) is turned off by our patch, so
+the Helstrom gift is the only way in.
 
-**Druid Essentials, for the record.** It is a mod of the 2011 game: using it would need its meshes converted, its
-plugin re-saved for Special Edition and its scripts checked, all on the player's machine, since we may not ship a
-converted file. Its author also forbids using parts of it in other mods, and its spells sit in a house and in places of
-Skyrim. Its best ideas are already in the chosen packs: tame animals (Magic Expanded's Command Creature), vine grip and
-brambles (Triumvirate), water stride (Magic Expanded's Water Walking), a geyser (EDM's Geyser), poisonous growth
-(Triumvirate's Bramble Growth).
+**Druid Essentials, for the record.** It is a mod of the 2011 game: using it would need its meshes converted, its plugin
+re-saved for Special Edition and its scripts checked, all on the player's machine, since we may not ship a converted
+file. Its plugin has 75 spell records, ten of them school spells (Serpent Fang, the Vine, Pollen and Petrify Infusions,
+Bark Armor, Absorbing Branch, Entangle Bash, Storm Bow). Its author forbids using parts of it in other mods, and its
+spells sit in a house and in places of Skyrim. Its best ideas are already in the chosen packs: tame animals (Magic
+Expanded's Command Creature), vine grip and brambles (Triumvirate), water stride (Magic Expanded's Water Walking), a
+geyser (EDM's Geyser), poisonous growth (Triumvirate's Bramble Growth).
 
 ## 6. Mark and Recall
 
@@ -207,6 +352,14 @@ No new spell and no new script. Sold by the foreign mages, as Morrowind's guild 
 Stormhold and Thorn and the Imperial-descended mage of Soulrest; a scroll of each is sold by the same three. It passes
 by the boats and the rootworm, as it did the silt striders, and that is the point of it.
 
+**The other pairs, measured.** Odin has one combined spell (Expert, 900 magicka: place an anchor, or return to it).
+Apocalypse's Milestones (Master, 1,400) places up to five anchors and teleports between them, which would undo the one
+mark that must pass the boats, so it is never sold, placed or given. Mysticism has Mark (350) and Recall (360) in
+Conjuration at Expert; Phenderix Magic Evolved has an Adept pair at 160; Alteration - Mark and Recall an Adept pair at 200
+that also takes followers; Simple Mark and Recall a levelless pair at 100; Translocate Novice marks at 103 that you
+name, with one mark per rank by default; The Lost Art Expert at 360 and 280; the Fast Travel Menu a menu of up to 1,000
+named places. Each is dearer, more numerous or less Morrowind than the two records we hold, so none is adopted.
+
 ## 7. Disease and poison in our ecology
 
 Counted from our data on 29 November, by reading which bound creature records carry a disease or a poison on their
@@ -225,7 +378,11 @@ attacks (`newworld/sources/ecology/bindings.json` against the plugins' race and 
   not drafted), and no harvestable harms by touch.
 - **Hostile people: none yet.** No bound people group casts poison today; section 9 adds them.
 
-**What follows.** Cure Disease and Cure Poison are worth having and are sold widely. Resist Poison is worth having:
+**What follows.** Cure Disease and Cure Poison are worth having and are sold widely; Magic Expanded's own are Expert
+(500 magicka) and Adept (250), so the patch re-tiers both with its other re-costs (section 3b). Utility Magic Package has
+a graded set (Purge at Apprentice, Nostrum at Adept, Antidote at Expert, Panacea at Master) with stamina and magicka
+penalties on the cheap ones; it was weighed and not taken, since a re-tiered Cure Poison does the same without a new
+dependency (section 3d). Resist Poison is worth having:
 with no natural healing, poison damage over time hurts more here than in Skyrim. Resist Disease is weak in any Skyrim
 game, because diseases are mild and cures are cheap: it stays as the three planned blessings and one tome (Magic
 Expanded's Disease Immunity), and no seller pushes it. Two ecology additions are proposed: ruins and caves take Skyrim's
@@ -271,7 +428,8 @@ streaming into the player, the same screen effect and the same sound. Could a sm
 buried in the bark, give the true wall streams? Its streams start from the glowing word, so the word would show or the
 streams would come out of nowhere, and a cut-down copy of Bethesda's mesh would be a game file we may not ship
 (decision 0003). My judgement: no; the Greybeards' effect is the right one. Every record named is vanilla; the only new
-thing is one verb in the generic quest scripts.
+thing is one verb in the generic quest scripts. No mod found teaches a power by any object but a wall: Thunderchild's
+shouts are learnt by meditating at Kyne's statue in High Hrothgar, which is Nordic, so the block stays ours (section 3c).
 
 ### Each tree, its deed and its power
 
@@ -350,9 +508,9 @@ pupils, and its mother hall is the tree-minders' hall at Helstrom.
 - **What it sells**, by rank, as Skyrim's College opens its sellers as you rise:
   - Helstrom (Taleeka-Ma, the hall): Restoration and Alteration to Adept at joining; to Expert from Grave-Singer
     (Magic Expanded's Regeneration and Rapid Regeneration, Apocalypse's Ghostwalk).
-  - Aroxhu (the alchemists by the Hist): the native Destruction of poison and rot: Magic Expanded's Viperbolt line,
-    Toxic Cloud and Poison Cloak; Odin's Black Hand; our Sludge line; Apocalypse's Leech Seed and
-    Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank.
+  - Aroxhu (the alchemists by the Hist): the native poison and rot, in Destruction and Restoration: Magic Expanded's
+    Viperbolt line, Toxic Cloud and Poison Cloak; our Sludge line (Destruction); Odin's Black Hand, Apocalypse's Leech Seed
+    and Horrid Wilting from Leaf-Hand (Restoration); Necroplague and Decompose at the top rank.
   - Tsonac (Akeeta-Sul's pupil): stone: Stoneflesh, Ironflesh, Ebonyflesh, and EDM's Gravel, Rock Blast, Stalagmite and
     Boulder for the Stone-Sleepers who build in stone.
 - **What it guards.** The grave-stakes of every village; the bound urn in the mother hall (its secret, quest 8); the
@@ -369,11 +527,11 @@ Breton). A spell keeps its mod's name. Spells marked *(ours)* are the authored o
 
 | School | Native families | Foreign families |
 |---|---|---|
-| **Destruction** | *Lightning, as the wamasu has it*: Sparks, Lightning Bolt, Chain Lightning, Thunderbolt, Lightning Storm (Skyrim); Lightning Grasp, Lightning Rune, Charged Storm, Lightning Fury (Odin). *Poison*: Poison Spray, Viperbolt, Potent and Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch (Magic Expanded). *Insect swarm*: Black Hand (Odin). *Rot and decay*: Wither, Leech Seed, Necroplague, Horrid Wilting, Decompose (Apocalypse). *Water*: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave (EDM). *Stone*: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth (EDM). *Sludge*: Sludge, Sludge Bolt, Mire *(ours)*. *Drain and absorb*: Absorb Health, Absorb Stamina, Absorb Magicka (Magic Expanded). | Fire and frost, Skyrim's as Odin improves them: Flames to Fire Storm, Frostbite to Blizzard |
-| **Conjuration** | *Marsh creatures* *(ours)*: Conjure Mudcrab, Conjure Swamp Leech (Novice); Conjure Kotu Gava, Conjure Bog Dog (Apprentice); Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing (Adept); Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti (Expert); Conjure Behemoth, Conjure Storm Wamasu (Master). *Plants and snakes*: Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar (Triumvirate). *The dead*, Cardruhn's and Neeja's: the plan's necromancy, Bone Spirit (Apocalypse). | Familiar and the atronachs; EDM's Earth, Wind and Water Atronachs; bound weapons and armour (Skyrim, Magic Expanded); Dremora Lord |
-| **Alteration** | Water Walking, Water Strider, Swift Swim (Magic Expanded); Waterbreathing (Odin); Undermine (Apocalypse); Impenetrable Grove (Triumvirate); Stoneflesh, Ironflesh, Ebonyflesh; Telekinesis; Detect Life and Detect Dead | Mark and Recall (Magic Expanded, re-tiered); Paralyze; Magelight; Tinur's Hoptoad and the Slowfall line (Magic Expanded); Locate Object (Apocalypse); Levitate (one placed reward) |
+| **Destruction** | *Lightning, as the wamasu has it*: Sparks, Lightning Bolt, Chain Lightning, Thunderbolt, Lightning Storm (Skyrim); Lightning Grasp, Charged Storm, Thundering Grasp, Lightning Nova, Lightning Fury (Odin). *Poison*: Poison Spray, Viperbolt, Potent and Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch (Magic Expanded). *Water*: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave (EDM). *Stone*: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth, Earthquake (EDM). *Sludge*: Sludge, Sludge Bolt, Mire *(ours)*. *Drain*: Drain Stamina, Drain Magicka (Magic Expanded). Insect swarm and rot are Restoration spells in their mods and sit in that row. | Fire and frost, Skyrim's as Odin improves them: Flames to Fire Storm, Frostbite to Blizzard |
+| **Conjuration** | *Marsh creatures* *(ours)*: Conjure Mudcrab, Conjure Swamp Leech (Novice); Conjure Kotu Gava, Conjure Bog Dog (Apprentice); Conjure Crocodile, Conjure Giant Centipede, Conjure Hackwing (Adept); Conjure Wamasu, Conjure Giant Snake, Conjure Kagouti (Expert); Conjure Behemoth, Conjure Storm Wamasu (Master). *Snakes*: Call Rattlesnakes (Triumvirate). *The dead*, Cardruhn's and Neeja's: the plan's necromancy. | Familiar and the atronachs; EDM's Earth, Wind and Water Atronachs; bound weapons and armour (Skyrim, Magic Expanded); Dremora Lord |
+| **Alteration** | Water Walking, Water Strider, Swift Swim (Magic Expanded); Waterbreathing (Odin); Wither and Undermine (Apocalypse); Impenetrable Grove (Triumvirate); Stoneflesh, Ironflesh, Ebonyflesh; Telekinesis; Detect Life and Detect Dead | Mark and Recall (Magic Expanded, re-tiered); Paralyze; Magelight; Tinur's Hoptoad and the Slowfall line (Magic Expanded); Locate Object (Apocalypse); Levitate (one placed reward) |
 | **Illusion** | Muffle, Invisibility, Calm, Fear, Pacify, Throw Noise, Clairvoyance; Hush and Mute (Odin), the Agaceph's stillness; Darkness, Reveal Secrets, Step Through Shadows (Triumvirate), the Shadowscales' | Fury, Frenzy, Mayhem, Harmony, Courage; Command Humanoid (Magic Expanded) |
-| **Restoration** | Healing, Fast Healing, Close Wounds; Regeneration, Rapid Regeneration (Magic Expanded); Cure Disease, Cure Poison (Magic Expanded); Spirit of the Oak (Triumvirate); Turn Undead, Circle of Protection, Sun Fire (grave-singers) | Wards, Healing Hands, Guardian Circle; Dibella's priestess's healing at Gideon |
+| **Restoration** | Healing, Fast Healing, Close Wounds; Regeneration, Rapid Regeneration (Magic Expanded); Cure Disease, Cure Poison (Magic Expanded); Absorb Health, Absorb Magicka, Absorb Stamina (Magic Expanded); *Insect swarm*: Black Hand (Odin); *Rot and decay*: Leech Seed, Necroplague, Horrid Wilting, Decompose (Apocalypse); *Plants*: Parasitic Growth, Spirit of Thornbriar, Bramble Growth, Spirit of the Oak (Triumvirate); Bone Spirit (Apocalypse, for Cardruhn's sellers); Turn Undead, Circle of Protection, Sun Fire (grave-singers) | Wards, Healing Hands, Guardian Circle; Dibella's priestess's healing at Gideon |
 
 **Summons of our creatures: the method.** A summon in Skyrim is three records: a copy of the creature's actor record
 marked summonable, a magic effect of the "summon creature" kind pointing at it (cast on a target location, 60 seconds),
@@ -438,7 +596,7 @@ shows and you approved filling.
 | Gideon (Kotherra, Blackwood) | Dibellan priestess: Restoration and Illusion to Adept (planned); **new**: the Topal Bay Company's mage, classic Destruction and Conjuration to Adept | Restoration | Imperial guards Fast Healing | frontier raiders: Firebolt |
 | Mine-Burners (Banujha) | **new**: Jarecai's fire-keeper, Fire Rune, Firebolt, Fireball: fire is their rite | Destruction to Journeyman | warriors Firebolt | deserters: Firebolt, Fast Healing |
 | Soulrest (Cape Percar, Topal Bay) | Imperial mage: Alteration and Restoration to Adept (planned), **plus** Destruction and Conjuration to Expert, Mark and Recall | Alteration | city watch Fast Healing | pirates: scrolls (the Brethren do not teach) |
-| Lilmoth (Althii) | Breton dock mage: Conjuration and Illusion to Adept (planned); Black-Tongue Brews, poisons and CACO's portable station | Restoration | retired Shadowscales: Muffle, Invisibility | Pusbottom thieves: Muffle |
+| Lilmoth (Althii) | Breton dock mage: Conjuration and Illusion to Adept (planned); Black-Tongue Brews, poisons and potions | Restoration | retired Shadowscales: Muffle, Invisibility | Pusbottom thieves: Muffle |
 | Blackrose (Tulmek) | **new**: a boardwalk hedge-witch, Illusion and Restoration to Apprentice, Detect Life | none | ferrymen Waterbreathing | Blackguards' heirs: Fury, Frenzy |
 | Stone-Sleepers (Tsonac) | Akeeta-Sul's pupil: Alteration to Expert, stone (section 9) | Alteration | masons Stoneflesh | Dunmer slavers: Firebolt, Paralyze, Conjure Familiar |
 | Warden Marches (the forts) | quartermasters: Healing and Ward scrolls | none | garrison mages Fast Healing, Lightning Bolt | the Rose's outlaws: Flames |
@@ -475,13 +633,13 @@ Agent effort is given as work, not as hours, which I cannot estimate reliably.
 
 | Piece | What | Size |
 |---|---|---|
-| Stack | six dependency rows and credits; CACO and Fourth Era Spell-Crafting shown loading on 1.7.104; a houseCARL sweep | one stack lane; downloads about 800 MB |
-| Patch plugin | seller sheets for 25 sellers; loot placements; Mark and Recall re-tiered; 3 sludge spells; 12 summons (36 records with their actor copies and tomes); 17 powers and 17 stronger copies; the tome-injecting quests on the shutdown list | about 150 records, one deliver lane |
+| Stack | seven dependency rows and credits (Odin, Apocalypse, Triumvirate, EDM Redux, Fourth Era Spell-Crafting with its library Dynamic Persistent Forms, Apothecary, Harvest Overhaul Redone); the DLLs of Fourth Era Spell-Crafting and DPF already pass the stack check, a game load is the owner check; a houseCARL sweep | one stack lane; downloads about 150 MB (CACO's 658 MB is gone) |
+| Patch plugin | seller sheets for 25 sellers; loot placements; Mark and Recall re-tiered and nine other Magic Expanded spells re-costed; 3 sludge spells; 12 summons (36 records with their actor copies and tomes); 17 powers and 17 stronger copies; the tome-injecting quests on the shutdown list | about 150 records, one deliver lane |
 | SPID file | spells for about 25 people groups | one small file |
 | The blocks | two new: `learn_power` (one generic script verb) and a deed found at its site; plus five owed blocks you already approved (a yield, a spell cast as a test, a potion handed in, a message-box choice, and the first-theft pattern the found deed shares an engine with), each proven once by the block test | one block lane, and one owner check of each in game |
 | Communion deeds | 17 minor quests through quest-write, review and paper playtest | the largest part: quest lanes, a few trees at a time as their places are drafted |
 | Places | the scar activator and each deed's things placed by the place's story step | part of each place's draft |
-| CACO's integration | census, harvestable and critter bindings, trader kits | one ecology lane |
+| Alchemy integration | the census reads Apothecary's ingredient effects; harvestables take Harvest Overhaul Redone's yields; trader kits | a small ecology step (no critter bindings now) |
 | Spellmaking | the book gated in the Sisei-Xul's line | one quest step |
 | The rebuild and deploy | plugin rebuild; no world rebuild | at the lead's end-of-batch build |
 
@@ -501,17 +659,22 @@ To change once you pass it:
 - `story/design/quests/lines/sisei-xul.md`: the book of spellmaking; the rank sellers.
 - `story/design/quests/lines/shadowscales.md`: the two Triumvirate rank rewards.
 - `docs/design/blocks.md` and `docs/design/quest-form.md`: the `learn_power` block, once proven.
-- `newworld/sources/ecology/`: CACO's critters and ingredients; traps in ruins when they are drafted.
+- `newworld/sources/ecology/`: Apothecary's ingredient effects (census) and Harvest Overhaul Redone's yields; traps in ruins when they are drafted.
 - `docs/phases/`: spellmaking moves from Phase 5's own plugin to the gated mod.
 
 ## 16. Your calls
 
 1. **Odin's changes to vanilla spells.** Odin makes Skyrim's own spells better and cheaper to learn well; it is the
-   pack whose lightning and poison lines we most need, and it cannot be taken without its rebalance. *I recommend yes.*
+   pack whose lightning line, Waterbreathing, Resist Elements, Hush and Mute we most need, and it cannot be taken without
+   its rebalance. *I recommend yes.*
 2. **Spellmaking by Fourth Era Spell-Crafting** rather than a plugin of our own, given at Helstrom after three
-   communions. *I recommend yes*, falling back to our own plugin only if it will not load on our game version.
+   communions. *I recommend yes*. Its plugin, the library under it and the menu framework pass the stack's check for our game; we fall
+   back to our own plugin only if it fails to load when first played.
 3. **Communion powers taken away by the "Take" and "Give" endings**, as the plan already does with blessings, so the
    ending's price is felt. *I recommend yes.*
-4. **CACO adopted**, with its blood harvest from people switched off. *I recommend yes*, if its DLL loads on 1.7.104.
+4. **Alchemy by Apothecary and Harvest Overhaul Redone, instead of CACO.** This is a change from what you were told: CACO
+   was named and the first page recommended it, but all 24 of its SKSE plugin files are refused for our game, and its
+   own page says potion-making and bombs then fail (section 4). You lose CACO's ingredients and critters. *I recommend
+   yes.*
 
 Reply on the issue with a yes or a change to each; anything else on this page I will correct from your comments.
