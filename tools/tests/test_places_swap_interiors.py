@@ -176,12 +176,14 @@ def test_swap_keeps_pose_and_owner_and_seats_the_new_underside_where_the_old_was
            "rot": [0, 0, 1.2], "scale": 1, "owner": {"owner": "X:1"}, "flags": ["persistent"], "seat": {"mode": "free"}}
     sc = _Room([old], {"OrcBed": (140, 200, 70, 0.0), "MarshBed": (150, 210, 66, -6.0)})
     ops = verbs._swap(sc, [old], ["Skyrim.esm:000001", "MarshBed"], {"why": "a marsh bed"}, {})
-    assert [o["op"] for o in ops] == ["ref.remove", "ref.add"]
-    new = ops[1]["ref"]
-    assert new["base"] == "MarshBed" and new["rot"] == [0, 0, 1.2] and new["owner"] == {"owner": "X:1"}
-    assert new["pos"][:2] == [100.0, 50.0] and math.isclose(new["pos"][2], 16.0, abs_tol=0.01)   # its model starts 6 under
+    assert [o["op"] for o in ops] == ["ref.move"] and ops[0]["id"] == old["id"]   # the row keeps its id: who names it stays right
+    row = dict(old, **ops[0]["after"])
+    assert row["base"] == "MarshBed" and row["swapped_from"] == "OrcBed" and row["why"] == "a marsh bed"
+    assert row["rot"] == [0, 0, 1.2] and row["owner"] == {"owner": "X:1"} and row["flags"] == ["persistent"]
+    assert row["pos"][:2] == [100.0, 50.0] and math.isclose(row["pos"][2], 16.0, abs_tol=0.01)   # its model starts 6 under
+    assert ops[0]["before"]["base"] == "OrcBed" and ops[0]["before"]["pos"] == old["pos"]
     rep = ops[0]["_swaps"][0]
-    assert rep["old"] == old["id"] and rep["footprint_after"] != rep["footprint_before"]
+    assert rep["id"] == old["id"] and rep["to"] == "MarshBed" and rep["footprint_after"] != rep["footprint_before"]
     try:
         verbs._swap(sc, [old], ["Skyrim.esm:000001", "NoSuchBase"], {"why": "x"}, {})
         raise AssertionError("an unknown base is refused")

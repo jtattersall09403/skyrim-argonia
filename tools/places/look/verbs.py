@@ -6,6 +6,7 @@ import copy
 import json
 import math
 import os
+import re
 import time
 from pathlib import Path
 
@@ -1243,11 +1244,11 @@ def _hand(sc, verb, args, sess) -> list[dict]:
 
 def _swap(sc, rows, pos, o, sess) -> list[dict]:
     """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
-    like-for-like swap pass, place-adapt): one ref.remove and one ref.add per piece, the new row keeping the old one's
-    pose, scale, seat, ownership, flags and door, at a height that puts the new mesh's underside where the old one's
-    was (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
-    gives each swap's footprint before and after, what the new mesh cuts into, and the place files that name the old
-    id (a bed a person sleeps in, a quest spot) so they are re-pointed."""
+    like-for-like swap pass, place-adapt): one ref.move per piece that changes its base, so the row keeps its id (a
+    bed a person sleeps in, a quest spot or the owner's open session naming it stay right), its pose, scale, seat,
+    ownership, flags and door, at a height that puts the new mesh's underside where the old one's was
+    (hands.reseat_dz: geometry, never the boxes). `--same` swaps every piece of that base in the space. The answer
+    gives each swap's footprint before and after and what the new mesh cuts into."""
     why = str(o.get("why") or "").strip()
     if len(pos) < 2 or not why:
         raise ValueError('swap <piece> <base> [--same] --why "<why the new piece fits this place>"')
@@ -1262,17 +1263,16 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         raise ValueError(f"{new_base} is not in the catalogue (`python -m tools.places swap <place> candidates <piece>`)")
     ops, report = [], []
     for r in rows:
-        n = next_n(sc, sess, "SWAP")
-        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "edid")}
-        nr.update(id=f"{sc.place_id}.LOOK{n:03d}SWAP", base=new_base, why=why, tier="AGENT_INVENTED", swapped_from=r["base"])
+        nr = dict(copy.deepcopy(r), base=new_base, why=why, swapped_from=r.get("swapped_from") or r["base"])
         dz, fp = hands.reseat_dz(sc, r, nr)
         nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
         if (nr.get("seat") or {}).get("mode", "free") != "free":
             nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
-        ops.append({"op": "ref.remove", "space": sc.space, "id": r["id"], "call": "fault", "before": copy.deepcopy(r)})
-        ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": nr})
+        keys = ("base", "pos", "seat", "why", "swapped_from")
+        ops.append({"op": "ref.move", "space": sc.space, "id": r["id"], "call": "fault",
+                    "before": {k: copy.deepcopy(r.get(k)) for k in keys}, "after": {k: copy.deepcopy(nr.get(k)) for k in keys}})
         from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
-        lit = light_row(nr, f"{nr['id']}L", sc.space == "exterior")
+        lit = light_row(nr, f"{sc.place_id}.{re.sub(r'[^A-Za-z0-9]', '', nr['id'].split('.')[-1])}SWAPL", sc.space == "exterior")
         kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
             (p["m"][0][3], p["m"][1][3], p["m"][2][3]), r["pos"]) <= 64]   # the old fixture's own light stays lit
         if lit and not kept:
@@ -1280,10 +1280,10 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         from tools.places import swap as swap_tool
         mo = swap_tool.markers((sc.piece(r) or {}).get("model")) if r.get("kind") == "furniture" else None
         mn = swap_tool.markers((sc.piece(nr) or {}).get("model")) if r.get("kind") == "furniture" else None
-        report.append({"old": r["id"], "new": nr["id"], "dz": round(dz, 1), **fp,
+        report.append({"id": r["id"], "from": r["base"], "to": new_base, "dz": round(dz, 1), **fp,
                        **({"markers_before": mo, "markers_after": mn, "keeps_use": swap_tool.keeps_markers(mo, mn)}
                           if r.get("kind") == "furniture" else {}),
-                       "bleeds_into": hands.cuts_into(sc, r, nr), "named_by": hands.named_by(sc, r["id"])})
+                       "bleeds_into": hands.cuts_into(sc, r, nr)})
     if ops:
         ops[0]["_swaps"] = report[:12]
     return ops
