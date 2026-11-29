@@ -53,7 +53,7 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 | TF-n1 | Cut-up, shard-like KotM tree: real or the studio? | unsent, open | the studio's fault, fixed (a8b2970fe); answered |
 | TF-n2 | The evidence chest is unstocked: intentional? | unsent, open | yes: the Owing's evidence chest, empty as Skyrim's are, under the ground; answered, nothing changed |
 | TF-n3 | Cannot select quest things; put the sap-takers and note round the new hide; reeds to the east; sneak past or shoot | unsent, open | pen fault fixed; his hide move never reached the build machine (no autosave of Teel-Fen is held: only the needs warnings he passed were logged), so the hide stands where it was; sap-takers south of the hide 10 to 13 m from the note, facing away; six reed clumps on the creek's edge east of them (dbbc26c4f); answered |
-| TF-n4 | The Hist does not look sick | unsent, open | lane sick-hist (row C6) answers it |
+| TF-n4 | The Hist does not look sick | answered, closed | lane sick-hist (row C6) gave it its sick twin and fouled pool; this row gave the sick state a little ground of its own: two withered grey shrubs and three clumps of dry grey grass round its foot (held Dragonborn pieces, on the sick state only) |
 | TF-gear | Gear marked Not allowed | flag | lane weir-gear (row C8) |
 
 ## Karsh-Naal Camp (tribal-camp-m2-m68), issue #85
@@ -108,10 +108,10 @@ sessions at Reed-Sill Weir, Ashgate Landing and Jal-Veesa replay with no conflic
 | Place | Swapped | Kept as the source's, and why |
 |---|---|---|
 | Karsh-Naal Camp | 3 fur bedrolls to CampNewZainab's cloth sleeping mats; every longhouse bed to the same cloth mat on its low frame (the Orcish beds and every held Argonian bed have fur covers; the couple's alcove has two mats, Hesseth re-pointed to the second); 8 Orcish chairs to rustic chairs, the 2 long tables to KotM's table; the cellar's candle lantern to KotM's woven lantern, its Orcish chair to a rustic chair | the longhouse's shelves (forty things on their boards), dressers and end tables (its alcoves), round and square tables and 1 chair: no held piece sat cleanly after one adjustment; the Orcish longhouse shell itself; the cellar's wedged crate taken away |
-| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats; the one at the water's edge moved up the bank by the cook fire | the Black Marsh tents |
-| Teel-Fen Weir | 3 fur bedrolls to cloth sleeping mats | nothing else foreign |
-| Jal-Veesa | 2 fur bedrolls (the elders' guest mat too) to cloth sleeping mats; the Alten bunkhouse's candle lantern to KotM's woven lantern | the dockmaster's two candle lanterns: the woven lantern is twice as wide and cut the cupboard, bed and wall |
-| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed to a cloth sleeping mat (the Dunmer bed tried first has a fur cover) | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
+| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats; the one at the water's edge moved up onto the dry bank west of the fish rack, at the ground's height; Heeta-daro's mat out from between the scaffold's posts (its frame cut her a pocket of the walking mesh) to the bank beside it | the Black Marsh tents |
+| Teel-Fen Weir | 3 fur bedrolls to cloth sleeping mats; the Owing's mat moved along the Hist walkway off its door's arrival point | nothing else foreign |
+| Jal-Veesa | 2 fur bedrolls (the elders' guest mat too) to cloth sleeping mats; every bed (KotM's fur-covered plank and rustic beds) to our graded fur-free beds by the household's wealth band: middle-band people a plank or rustic log bed with a cloth cover, the poorer ones the bare frame; the Alten bunkhouse's candle lantern to KotM's woven lantern | the dockmaster's two candle lanterns: the woven lantern is twice as wide and cut the cupboard, bed and wall |
+| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed and the last two Nordic beds (the landing's and the barge cook's) to cloth sleeping mats (the Dunmer bed tried first has a fur cover); Dralin Uveran keeps his Solstheim hammock | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
 
 Interiors: no place has buildings sharing one carried interior, and `interiors alike` finds no near-copies at any
 of the five, so no room needed another carried plan. `interiors check` is clean in every room: the Karsh-Naal
@@ -127,10 +127,16 @@ dedicated Helstrom agent. What that agent should know from this row:
   tree limbs; they are swap candidates (rope-hung cage lanterns, woven or paper lanterns), each keeping its light.
 - The measure used: each hanging piece's hang point (`shape.Posed.hang_point`) against every other piece's mesh
   points above it; held when a mesh point lies within 40 units across and from 20 below to 60 above the hang point.
-  It is not a tool yet: a hanging piece with nothing over its top is a fault `probe --all` does not report (probe
-  judges a piece by what is under it), named for a tool lane.
+  `probe --all` now reports a hanging piece with nothing over its top by this measure.
 - The handover tool names one owed way blocker at Helstrom (rows C12, C13).
 - His autosave of Helstrom is empty; his one note (n1) is answered and closed.
+
+Tools mended on the way: a swap keeps the piece's id (one ref.move); the session draws a swapped base at once; a
+move's after tile follows the thing to its new spot; `probe --all` reports a hanging piece with nothing over its top;
+the check's overlap rule lets two things on quest-state parents that no state shows together stand in each other
+(the sick and healed sap pools); `interiors check` passes a door in its own frame and a piece swapped back; filed
+Black Marsh items pass whatever keyword they carry (the Naga spear, boots and bracers); the plugin is written from
+the tree's own places; the held browser test is a node test (select_press); `check` takes several places in one load.
 
 ## Other lanes' rows, left alone
 
