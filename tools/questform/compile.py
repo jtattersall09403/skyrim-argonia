@@ -954,7 +954,8 @@ def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | 
         cell, interior = NW_WORLD, False
     else:
         try:
-            local = json.loads((places / place / "formids.json").read_text()).get(f"space:{space}")
+            from tools.places import formids
+            local = formids.read(places / place).get(f"space:{space}")
         except (OSError, ValueError):
             local = None
         if local is None:

@@ -24,6 +24,21 @@ static class Talk
 
     static ConditionFloat Cond(ConditionData d, CompareOperator op) => new() { CompareOperator = op, ComparisonValue = 1, Data = d };
 
+    /// A place's form ids, read as tools/places/formids.py writes them: formids.json and its parts formids.N.json,
+    /// one map; a key in two parts is an error.
+    public static Dictionary<string, uint> PlaceFormIds(string placeDir)
+    {
+        var files = new List<string> { Path.Combine(placeDir, "formids.json") };
+        files.AddRange(Directory.GetFiles(placeDir, "formids.*.json")
+            .Select(f => (f, n: int.TryParse(Path.GetFileName(f)[8..^5], out var k) ? k : -1)).Where(t => t.n > 0)
+            .OrderBy(t => t.n).Select(t => t.f));
+        var ids = new Dictionary<string, uint>(StringComparer.Ordinal);
+        foreach (var f in files.Where(File.Exists))
+            foreach (var p in JsonDocument.Parse(File.ReadAllText(f)).RootElement.EnumerateObject())
+                if (!ids.TryAdd(p.Name, p.Value.GetUInt32())) throw new InvalidOperationException($"{f}: form id key {p.Name} is in two parts");
+        return ids;
+    }
+
     /// Builds the place talk of `talkDir` into ARG_Talk; `placesDir` holds each place's formids.json. Nothing is built
     /// (0 returned) when the store is absent. A person with no ref in formids.json, an unknown topic or an empty line
     /// stops the build.
@@ -37,12 +52,12 @@ static class Talk
         foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
         {
             var place = Path.GetFileName(dir);
-            var fids = JsonDocument.Parse(File.ReadAllText(Path.Combine(placesDir, place, "formids.json"))).RootElement;
+            var fids = PlaceFormIds(Path.Combine(placesDir, place));
             foreach (var f in Directory.GetFiles(dir, "*.tsv").OrderBy(f => f, StringComparer.Ordinal))
             {
                 var person = Path.GetFileNameWithoutExtension(f);
-                if (!fids.TryGetProperty("actor:" + person, out var local)) throw new InvalidOperationException($"talk: {person} has no placed ref (actor:{person}) in {place}/formids.json");
-                var who = new FormKey(ModKey.FromFileName(PlacesEsp), local.GetUInt32());
+                if (!fids.TryGetValue("actor:" + person, out var local)) throw new InvalidOperationException($"talk: {person} has no placed ref (actor:{person}) in {place}/formids.json");
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), local);
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
                 {
                     var tab = ln.IndexOf('\t');

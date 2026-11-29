@@ -238,7 +238,8 @@ class Ids:
         if self.first + BLOCK_SIZE > 0xFFFFFF:
             raise SystemExit("form id blocks exhausted")
         self.path = places / place_id / "formids.json"
-        self.ids: dict[str, int] = json.loads(self.path.read_text()) if self.path.exists() else {}
+        from tools.places import formids
+        self.ids: dict[str, int] = formids.read(places / place_id)
         self.used: set[str] = set()
 
     def __call__(self, key: str) -> str:
@@ -255,7 +256,8 @@ class Ids:
         return self.ids[key]
 
     def save(self) -> None:
-        atomic_json(self.path, self.ids)
+        from tools.places import formids   # in parts past formids.PART_BYTES: formids.json, formids.1.json, ...
+        formids.write(self.path.parent, self.ids)
 
 
 # ---- inputs ---------------------------------------------------------------------------------------------------------
@@ -288,6 +290,11 @@ def place_key(pdir: Path, world_key: str) -> str:
 # the place's files no build step reads: the time log, the promise list and the quest states (the checks read those
 # two: checked_files), the owner's saves and notes (edits/), prose; and its form ids, which the build writes
 NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "states.jsonl", "formids.json"}
+
+
+def formids_part(name: str) -> bool:
+    from tools.places import formids
+    return formids.is_part(name)
 CHECKED_TOO = ("promises.jsonl", "states.jsonl")
 
 
@@ -296,7 +303,7 @@ def built_files(pdir: Path) -> dict[str, str]:
     out = {}
     for p in sorted(pdir.rglob("*")):
         rel = p.relative_to(pdir)
-        if p.is_file() and p.name not in NOT_BUILT and "edits" not in rel.parts and p.suffix != ".md":
+        if p.is_file() and p.name not in NOT_BUILT and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
             out[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 

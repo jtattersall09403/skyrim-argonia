@@ -45,7 +45,9 @@ def nav_path(pid: str, out: Path) -> Path | None:
 def files_at(places: Path, pid: str) -> float | None:
     """When the place files last changed (its edits folder aside: saves and notes are not the place yet)."""
     d = places / pid
-    ts = [p.stat().st_mtime for p in d.rglob("*") if p.is_file() and "edits" not in p.relative_to(d).parts and p.name != "formids.json"]
+    from tools.places import formids
+    ts = [p.stat().st_mtime for p in d.rglob("*") if p.is_file() and "edits" not in p.relative_to(d).parts
+          and not formids.is_part(p.name)]
     return max(ts) if ts else None
 
 

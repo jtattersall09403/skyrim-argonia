@@ -40,7 +40,7 @@ import json
 import math
 from pathlib import Path
 
-from tools.places import edits
+from tools.places import edits, formids
 from tools.places.draft import geom, interiors, io, lights, seating
 from tools.places.seat import Ground, seat_all
 
@@ -679,7 +679,7 @@ RUN = {"fit": fit, "ground": ground_stage, "pieces": pieces, "seating": seating_
 def snapshot(pdir: Path) -> dict[str, str]:
     return {str(p.relative_to(pdir)): p.read_text(encoding="utf-8") for p in sorted(pdir.rglob("*"))
             if p.is_file() and p.suffix in (".json", ".jsonl") and "edits" not in p.relative_to(pdir).parts
-            and p.name != BUILT}
+            and not formids.is_part(p.name)}
 
 
 def restore(pdir: Path, snap: dict[str, str]) -> None:
