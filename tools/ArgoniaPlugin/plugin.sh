@@ -89,7 +89,7 @@ case "${1:-}" in
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" || diffs=1; done
     [ -z "${diffs:-}" ] || { echo "pg-test: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json
-    tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | tail -3
+    tool questcheck out/ArgoniaProvingGround.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)"
     "$py" -m tools.questform proven "$tmp"/read ;;
   seed)
     forms; loadorder

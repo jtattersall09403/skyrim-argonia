@@ -95,3 +95,8 @@ def test_each_station_shape_is_one_it_covers():
         # things in the hall read as outside until the place's draft gives the hall its cell
         extra = {s for s in extra if not s.endswith("@outside") or stations._room_cell()}
         assert not extra, (f.name, extra)
+
+
+def test_a_check_over_no_quest_fails(tmp_path):
+    """Pointed at a directory with no form (the wrong place), the check fails rather than passing on nothing."""
+    assert proven.main([str(tmp_path)]) == 1

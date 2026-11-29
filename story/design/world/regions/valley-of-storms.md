@@ -296,13 +296,15 @@ A landmark, about 80 m across, sited on inland, whose culture the data does not 
 
 
 
+Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. <!-- place_note:proving-ground/source -->
+
 It promises the player nothing in its record. <!-- place_give:proving-ground -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band.  <!-- place_law:proving-ground; place_danger:proving-ground -->
 
 The nearest stop is the boat stop at Stormhold, 590 m away across the marsh on foot. No road reaches it. <!-- travel_approach:proving-ground; road_node:place=proving-ground -->
 
-What it will be built from: the data does not say.
+It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." <!-- place_source:proving-ground/0; source_place:kingofthemurkmire.keebahollowlocation -->
 
 ## What ranges it
 

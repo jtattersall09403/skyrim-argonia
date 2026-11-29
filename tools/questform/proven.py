@@ -226,6 +226,9 @@ def main(argv: list[str]) -> int:
         print(("FAIL " if doc["strict"] else "report ") + b)
     mode = "refuses" if doc["strict"] else "reports (strict once the owner's first walk is recorded)"
     print(f"proven: {len(files)} quest(s), {len(bad)} shape(s) not proven; the check {mode}")
+    if not files:     # a check over no quest proves nothing: the caller pointed it at the wrong place
+        print("FAIL proven: no quest form to check in " + " ".join(argv))
+        return 1
     return 1 if bad and doc["strict"] else 0
 
 

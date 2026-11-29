@@ -14,7 +14,20 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
-   "notes": [],
+   "notes": [
+    {
+     "aspect": "source",
+     "text": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "The block test: the proving ground",
+       "locator": "docs/design/block-test.md"
+      }
+     ]
+    }
+   ],
    "terrain_needs": [],
    "gives": [],
    "at": {
