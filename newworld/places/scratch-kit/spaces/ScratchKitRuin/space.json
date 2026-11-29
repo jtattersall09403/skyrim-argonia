@@ -1,0 +1,17 @@
+{
+ "space_id": "ScratchKitRuin",
+ "copy_of": "kingofthemurkmire.loreisianlocation/LoreisianInt01",
+ "name": "Loreisian",
+ "door_from": "scratch-kit.PPA4ZVD1D0Y3Z29A7Q4D7MNS3A",
+ "parent": "exterior",
+ "room": null,
+ "added": true,
+ "cut": {
+  "box": [
+   -900,
+   2700,
+   600,
+   3300
+  ]
+ }
+}
