@@ -15,7 +15,7 @@ from tools.places.look import canopy, capture, draw, framing, geom, hands, room
 from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
-VIEWS = ("at", "orbit", "walk", "section", "overview")
+VIEWS = ("at", "orbit", "walk", "section", "overview", "along")
 HANDS = ("move", "turn", "tilt", "roll", "sink", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
@@ -222,7 +222,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     pos, o = _opts(args, {"from": True, "eye": False, "high": False, "top": False, "plain": False, "size": True,
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
-                          "once": False, "grid": False, "distance": True, "stand": True, "own-light": False})
+                          "once": False, "grid": False, "distance": True, "stand": True, "own-light": False,
+                          "no-plants": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -263,6 +264,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
 
     def shot(c, th_=None):   # each frame judged by its id buffer; the built mesh over it when asked
         t1 = time.time()
+        c = c | ({"noplants": True} if o.get("no-plants") else {})
         img_, r_ = raw_shot(c | {"ids": True, "subject": [p_["id"] for p_ in (th_ or {}).get("pieces", [])][:400]})
         t2 = time.time()
         if r_.get("census"):
@@ -296,7 +298,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             pt = [float(v) for v in str(o["stand"]).split(",")]
             if len(pt) not in (2, 3):
                 raise ValueError("--stand takes x,y or x,y,z")
-            c = framing.stand_camera(sc.everything(), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h)
+            c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h)
             c |= {"grass": bool(o.get("grass")), "space": space}
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
@@ -341,6 +343,34 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             png, files = save_panels(_out(place, f"orbit-{_slug(th['name'])}"), tiles, 2)
             img = tiles[0]
             res = {"png": png, "panels": files, "thing": th["name"], "tiles": caps}
+    elif verb == "along":   # a street judged end to end: standing on it at eye height, looking along it
+        line = along_line(sc, pos)
+        n = max(1, int(o.get("n", 3)))
+        tiles, caps, rms = [], [], []
+        for k, (st, ahead) in enumerate(along_stops(line, n)):
+            th = sc.resolve(f"{ahead[0]:.0f},{ahead[1]:.0f}")
+            try:
+                c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), sc.ground, st, th["lo"], th["hi"], w, h)
+            except ValueError as e:
+                caps.append({"stop": k, "at": [round(v) for v in st[:2]], "capture": "failed", "why": str(e)})
+                continue
+            c |= {"grass": bool(o.get("grass")), "space": space}
+            img, r = shot(c, th)
+            rms.append(r["ms"])
+            sco = r.get("score") or {"capture": "good"}
+            if not plain:
+                img, _ = draw.annotate(img, c, sc, th, faults, f"along {k + 1}/{n} from {st[0]:.0f},{st[1]:.0f}",
+                                       grid=bool(o.get("grid")))
+            tiles.append(img)
+            caps.append({"stop": k, "at": [round(v) for v in st[:2]], "looking_at": [round(v) for v in ahead[:2]]} | sco)
+        timing |= {"shot_ms": rms}
+        if not tiles:
+            raise ValueError("along: no stop on the line had ground to stand on: " + "; ".join(x.get("why", "") for x in caps))
+        res = {"cam": None, "img": draw.sheet(tiles, min(3, len(tiles))) if keep else None}
+        if not keep:
+            png, files = save_panels(_out(place, f"along-{_slug(pos[0])}"), tiles, min(3, len(tiles)))
+            img = tiles[0]
+            res = {"png": png, "panels": files, "tiles": caps}
     elif verb == "walk":
         a, b = sc.resolve(pos[0]), sc.resolve(pos[1])
         pa, pb = _point(a), _point(b)
@@ -492,7 +522,7 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
         sc._names = {p["id"]: {"edid": p.get("edid"), "kind": p.get("kind")} for p in sc.everything()}
     ins = None
     if not c.get("ortho"):
-        ins = _blocker(sc, inside)(c["pos"], (c.get("canopy") or {}).get("z"))
+        ins = _blocker(sc, inside, bool(c.get("noplants")))(c["pos"], (c.get("canopy") or {}).get("z"))
     subj = {p["id"] for p in (th or {}).get("pieces", [])}
     near, on = {}, None
     if not c.get("ortho"):
@@ -545,10 +575,19 @@ def lit_fill(inside: bool, o: dict) -> bool:
     return bool(o.get("lit")) or (inside and not o.get("own-light"))
 
 
-def _blocker(sc, inside):
-    if not hasattr(sc, "_blocked"):
-        sc._blocked = framing.blocker(sc.everything(), None if inside else sc.ground)
-    return sc._blocked
+PLANT_KINDS = {"tree", "plant", "groundcover"}   # what --no-plants leaves out, as the studio's hide-plants switch
+
+
+def drawn(sc, no_plants: bool = False) -> list[dict]:
+    """The pieces a view draws: every one, or with --no-plants all but the trees, plants and ground cover."""
+    return [p for p in sc.everything() if p.get("kind") not in PLANT_KINDS] if no_plants else sc.everything()
+
+
+def _blocker(sc, inside, no_plants: bool = False):
+    key = "_blocked_np" if no_plants else "_blocked"
+    if not hasattr(sc, key):
+        setattr(sc, key, framing.blocker(drawn(sc, no_plants), None if inside else sc.ground))
+    return getattr(sc, key)
 
 
 def helper_label(sc):
@@ -610,7 +649,7 @@ def make_cam(sc, place, th, side, height, w, h, o, inside, scale, gz) -> dict | 
     t = np.asarray(c["target"], float)
     away = np.asarray(c["pos"], float)[:2] - t[:2]
     want = float(np.linalg.norm(away))
-    st = framing.stand(t, away, want, floor_fn(sc, place, inside), _blocker(sc, inside))
+    st = framing.stand(t, away, want, floor_fn(sc, place, inside), _blocker(sc, inside, bool(o.get("no-plants"))))
     if st is None:
         return None
     c["pos"] = st["pos"]
@@ -844,6 +883,42 @@ def draw_w():
 
 def draw_h():
     return VIEW_H
+
+
+ALONG_AHEAD = 1600.0   # an along view looks this far down the line from where it stands
+
+
+def along_line(sc, pos: list[str]) -> list:
+    """The line an `along` view walks: a path row by its id (or the id's last characters) or its name, else the
+    points given as x,y."""
+    if len(pos) == 1 and "," not in pos[0]:
+        want = pos[0].lower()
+        for p in sc.files.get("paths") or []:
+            if p.get("points") and (p["id"].lower().endswith(want) or str(p.get("name") or "").lower() == want):
+                return [q[:2] for q in p["points"]]
+        raise ValueError(f"along: no path {pos[0]!r} (a path's id, its last characters or its name; or x,y points)")
+    pts = [[float(v) for v in q.split(",")[:2]] for q in pos]
+    if len(pts) < 2:
+        raise ValueError("along <path id or name> | <x1,y1> <x2,y2> ...")
+    return pts
+
+
+def along_stops(line: list, n: int, ahead: float = ALONG_AHEAD) -> list[tuple]:
+    """n stops spread along a line from its start, each with the point `ahead` further on (or the line's end):
+    [(stand xy, look-at xy)]."""
+    P = np.asarray(line, float)
+    seg = np.hypot(*(P[1:] - P[:-1]).T)
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    L = float(cum[-1]) or 1.0
+
+    def at(d):
+        d = min(max(d, 0.0), L)
+        i = min(int(np.searchsorted(cum, d, side="right")) - 1, len(seg) - 1)
+        t = (d - cum[i]) / (seg[i] or 1.0)
+        return P[i] + (P[i + 1] - P[i]) * t
+    span = max(L - min(ahead, L / 2), 0.0)
+    return [(at(span * k / max(n - 1, 1) if n > 1 else 0.0).tolist(), at(span * k / max(n - 1, 1) + ahead if n > 1 else ahead).tolist())
+            for k in range(n)]
 
 
 def save_panels(png: str, tiles: list, cols: int) -> tuple[str, list[str]]:
@@ -1127,7 +1202,7 @@ def hand(sc, verb, args, sess) -> list[dict]:
 
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
-                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False})
+                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1300,16 +1375,23 @@ def _place(sc, pos, o, sess) -> list[dict]:
     return [{"op": "ref.add", "space": sc.space, "call": "fault", "ref": r} for r in [row] + ([lit] if lit else [])]
 
 
+LEVEL_CORE = 0.6   # `land --level`: the share of the radius made level; the rest eases back to the ground
+
+
 def land_ops(files: dict, ground, pos, o) -> list[dict]:
     """`land <x,y> <radius> <dz> --why "<why>"`: raise (dz > 0) or lower the ground by dz at x,y, easing to nothing at
-    radius (a cosine), as one land.patch per cell the circle reaches: a mound under legs, a bank at a walk's end. Inside
+    radius (a cosine), as one land.patch per cell the circle reaches: a mound under legs, a bank at a walk's end.
+    `land <x,y> <radius> --level <z> --why "<why>"`: the ground made level at z over the inner LEVEL_CORE of the
+    circle (a square, a yard a crowd stands on), eased back to the ground as it was at the radius. Inside
     the place's footprint only; every vertex's patch stays within the draft check's land bound (`fit.patch_max`, 105)
     and the stroke is refused when it would pass it. `undo` takes it back like any stroke."""
     why = str(o.get("why") or "").strip()
-    if len(pos) < 3 or not why:
-        raise ValueError('land <x,y> <radius> <dz> --why "<why>"')
+    level = o.get("level")
+    if len(pos) < (2 if level not in (None, True) else 3) or not why:
+        raise ValueError('land <x,y> <radius> <dz> --why "<why>"  or  land <x,y> <radius> --level <z> --why "<why>"')
     x0, y0 = (float(v) for v in pos[0].split(",")[:2])
-    rad, dz = float(pos[1]), float(pos[2])
+    rad = float(pos[1])
+    dz = float(pos[2]) if level in (None, True) else 0.0
     place = files["place"]
     bound = float((place.get("fit") or {}).get("patch_max", 105.0))
     centre = (place.get("fit") or {}).get("anchor")
@@ -1331,8 +1413,17 @@ def land_ops(files: dict, ground, pos, o) -> list[dict]:
     for gx in range(int(math.floor((x0 - rad) / 128)), int(math.ceil((x0 + rad) / 128)) + 1):
         for gy in range(int(math.floor((y0 - rad) / 128)), int(math.ceil((y0 + rad) / 128)) + 1):
             d = math.dist((gx * 128, gy * 128), (x0, y0))
-            if d < rad:
+            if d >= rad:
+                continue
+            if level in (None, True):
                 add[(gx, gy)] = round(dz * (0.5 + 0.5 * math.cos(math.pi * d / rad)), 1)
+            else:   # level: the whole difference inside the core, eased to nothing at the radius
+                h = ground.vertex(gx, gy) if ground is not None else None
+                if h is None:
+                    continue
+                core = rad * LEVEL_CORE
+                ease = 1.0 if d <= core else 0.5 + 0.5 * math.cos(math.pi * (d - core) / (rad - core))
+                add[(gx, gy)] = round((float(level) - h) * ease, 1)
     per: dict = {}
     for (gx, gy), a in add.items():
         if not a:

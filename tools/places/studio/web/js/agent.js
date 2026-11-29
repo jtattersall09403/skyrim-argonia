@@ -302,6 +302,10 @@ export function install(studio) {
       c.up.set(...(cam.up || [0, 0, 1])); c.position.copy(L(cam.pos)); c.lookAt(L(cam.target)); c.updateMatrixWorld(); c.updateProjectionMatrix();
       c.userData.focus = L(cam.target);
       if (studio.ours.grass) studio.ours.grass.root.visible = !!cam.grass;
+      // --no-plants: the studio's hide-plants switch for this shot (trees, plants and ground cover neither drawn nor
+      // picked), so a street in the forest shows the built town; put back as it was after the shot
+      const floraBack = cam.noplants && studio.floraOn?.() ? () => studio.setFlora(true) : null;
+      if (floraBack) studio.setFlora(false);
       // the editor's helpers (light bulbs, collision boxes) only when asked: the agent judges what the player sees
       for (const l of [studio.ours.place, studio.ours.world]) l?.setShowLights(!!cam.helpers);
       // people (the place's and the quests') as their stand-in figures, as the state shows them, without the helpers
@@ -373,6 +377,7 @@ export function install(studio) {
       cut?.();
       for (const m of hidden) m.visible = true;
       r.clippingPlanes = []; r.setScissorTest(true);
+      floraBack?.();
       const info = { calls: r.info.render.calls, triangles: r.info.render.triangles, render_ms: Math.round(tr - tw), png_ms: Math.round(tid - tr), ids_ms: Math.round(tdone - tid) };
       return { png, ms: Math.round(performance.now() - t0), draw_ms: Math.round(performance.now() - tw), waits, census: counts, people: figures.map((f) => f.name), ...info, ...(idp || {}) };
     },
