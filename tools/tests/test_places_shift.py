@@ -61,3 +61,9 @@ def test_every_outside_row_moves_together_and_the_old_ground_is_let_go(tmp_path)
     assert json.loads((p / "agent-edits" / "a.json").read_text())["ops"][0]["ref"]["pos"] == [1001.0, -499.0, 21.0]
     assert (p / "land.jsonl").read_text() == "" and (p / "clear.jsonl").read_text() == ""
     assert [r["by"] for r in let_go["land.jsonl"]] == ["agent"] and let_go["clear.jsonl"] == []
+    assert let_go["stages"] == ["sap", "clearance"]          # no carried ground: the ground stage is not run
+
+
+def test_whole_numbers_keep_their_text():
+    assert shift._xy([-79800, -516610, -28.2], 0.0, 0.0) == [-79800, -516610, -28.2]
+    assert shift._xy([1, 2], 0.5, 0.0) == [1.5, 2]

@@ -122,6 +122,15 @@ and walkway end against what it meets.
 Enforced by the checks: nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`,
 `overlap` and `land` checks, `seat <place_id>` reporting 0 refs moved.
 
+## A place that moves
+
+When a drafted place's site moves (the record moved after a `site` fault), the place moves whole:
+`python -m tools.places extract --ground <place_id> --force`, then `python -m tools.places shift <place_id> <dx> <dy>
+[dz]`. Every outside row moves by the one vector (pieces, door landings, quest spots, walks, walking zones, paint,
+people's outside stops, the fit, added buildings, the arrival point); the old site's land and clear rows are let go
+and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
+rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
+
 ## 5. Clear the world's plants
 
 `python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a

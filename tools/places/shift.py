@@ -18,7 +18,8 @@ outside position of the place's files moves by the same vector, so what stood to
 What stood on the old ground is let go and laid again on the new: land.jsonl (the carried ground and every bowl or
 mound) and clear.jsonl (the world's plants and creatures at the old site) are emptied, and the stages `ground`,
 `sap` and `clearance` run on the place as it now stands, then `seat` reseats every piece. A hand-made land row or
-clear row is listed as dropped, to be made again where it is needed. The ground bundle must cover the new site
+clear row is listed as dropped, to be made again where it is needed; the `ground` stage runs only for a place that
+carried its source's ground (rows by `ground`). The ground bundle must cover the new site
 (`extract --ground <place_id> --force` after the record moved); the stages are refused when it does not.
 """
 from __future__ import annotations
@@ -33,11 +34,17 @@ from tools.places.draft import io
 OUTSIDE_KEYS = ("pos", "points", "outline", "route", "arrival", "to_pos")
 
 
+def _add(v, d):
+    """v + d, an integer kept an integer when the sum is whole (the files keep their own text)."""
+    n = round(v + d, 2)
+    return int(n) if isinstance(v, int) and n == int(n) else n
+
+
 def _xy(p, dx, dy, dz=0.0):
     if isinstance(p, list) and len(p) >= 2 and all(isinstance(v, (int, float)) for v in p[:2]):
-        out = [round(p[0] + dx, 2), round(p[1] + dy, 2), *p[2:]]
+        out = [_add(p[0], dx), _add(p[1], dy), *p[2:]]
         if dz and len(out) >= 3 and isinstance(out[2], (int, float)):
-            out[2] = round(out[2] + dz, 2)
+            out[2] = _add(out[2], dz)
         return out
     return p
 
@@ -153,9 +160,14 @@ def shift_files(pdir: Path, dx: float, dy: float, dz: float = 0.0) -> dict:
     let_go = {}
     for name in ("land.jsonl", "clear.jsonl"):
         rows = _rows(pdir / name)
-        let_go[name] = [r for r in rows if r.get("by") not in ("draft", "sap", "wholesale", "ground", None)]
+        let_go[name] = [r for r in rows if r.get("by") not in ("draft", "sap", "ground", None)]
+        if name == "land.jsonl":
+            let_go["stages"] = ["ground"] * any(r.get("by") in ("ground", None) for r in rows) + ["sap", "clearance"]
         if (pdir / name).exists():
             (pdir / name).write_text("")
+    if (pdir / "place.json").exists() and (pdir / "spaces").is_dir():
+        from tools.places import edits     # the files in the contract's one order and text, as the studio writes them
+        edits.write_place(pdir, edits.load_place(pdir))
     return let_go
 
 
@@ -179,7 +191,7 @@ def main(argv: list[str]) -> int:
     let_go = shift_files(pdir, dx, dy, dz)
     print(f"shift {pid}: every outside row moved by {dx:.0f}, {dy:.0f}" + (f", {dz:.0f} up" if dz else ""))
     for name, rows in let_go.items():
-        for r in rows:
+        for r in rows if name != "stages" else []:
             print(f"  dropped from {name} (made by hand at the old site): {r.get('id') or r.get('ref') or r.get('base')}"
                   f" {r.get('why', '')}")
     anchor = json.loads((pdir / "place.json").read_text())["fit"]["anchor"]
@@ -189,7 +201,7 @@ def main(argv: list[str]) -> int:
         return 1
     from tools.places.draft import stages
     from tools.places.seat import reseat_place
-    for st in ("ground", "sap", "clearance"):
+    for st in let_go["stages"]:
         stages.run(st, pid, log=lambda *_: None)
         print(f"  stage {st}: laid again")
     print(f"  seat: {reseat_place(pid)} refs moved")
