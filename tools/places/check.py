@@ -943,6 +943,10 @@ def check_streets(ctx) -> list[str]:
         ways = [W_.line(b) for b in fail] + bad
         ctx["streets"]["blocked"] = len(fail)
         ctx["streets"]["owed"] = len(owed)
+        from tools.places import townplan   # no house on the road; a city's ways in met and every porch on a walk
+        plan = townplan.faults(ctx["place_id"])
+        ways += plan
+        ctx["streets"]["town_plan"] = len(plan)
     return ([f"street {s} point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for s, q in st]
             + [f"{who}: patrol point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for who, q in pa]
             + ways)
