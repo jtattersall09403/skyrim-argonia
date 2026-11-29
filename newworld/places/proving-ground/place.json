@@ -70,7 +70,9 @@
   "laid": "2026-11-29T14:52:42Z",
   "navmesh": "source"
  },
- "agent_saves_applied": [],
+ "agent_saves_applied": [
+  "agent-20261129T145455"
+ ],
  "ground": {
   "bundle": "ground.proving-ground",
   "sha": "995d97dfa66e2c14a065403fbafb49372af6fec23c63dcc77e045add9040d0fe",
