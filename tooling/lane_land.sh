@@ -41,7 +41,11 @@ for _ in 1 2 3; do
   # sees them through a link to the main tree's out/, put there for the gate and removed after.
   linked=""
   if [ "$wt" != "$main" ] && [ ! -L "$wt/out" ]; then
-    [ -e "$wt/out" ] && die "refused: $wt/out is a real directory; delete it (generated) so the gate can link the shared out/"
+    # A lane's own out/ is generated (ignored by git): cleared here so the gate can link the shared one.
+    if [ -e "$wt/out" ]; then
+      git -C "$wt" check-ignore -q out || die "refused: $wt/out is tracked or not ignored; look at it before landing"
+      rm -rf "$wt/out"
+    fi
     ln -s "$main/out" "$wt/out"; linked=1
   fi
   grc=0; (cd "$wt" && ${LANE_GATE:-make check GATE_BASE=origin/main}) || grc=$?
