@@ -254,6 +254,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "owed.hidden_marker": {
+   "used_by": [
+    "MN04"
+   ]
+  },
   "owed.kill_npc": {
    "used_by": [],
    "planned_by": [
@@ -315,11 +320,6 @@
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines",
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
-   ]
-  },
-  "refused.place_entered": {
-   "used_by": [
-    "MN04"
    ]
   },
   "result.add_number": {
@@ -829,6 +829,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "owed.hidden_marker > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN04"
+   ]
+  },
   "owed.spell_test > trigger.take:thing@outside": {
    "used_by": [],
    "planned_by": [
@@ -851,11 +856,6 @@
    "used_by": [],
    "planned_by": [
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
-   ]
-  },
-  "refused.place_entered > trigger.line:topic:person@inside": {
-   "used_by": [
-    "MN04"
    ]
   },
   "result.open_recipe + trigger.take:thing@inside": {

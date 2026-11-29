@@ -97,6 +97,21 @@ def test_each_station_shape_is_one_it_covers():
         assert not extra, (f.name, extra)
 
 
+def test_the_base_index_finds_a_missing_key_a_wrong_kind_and_a_wrong_name():
+    from tools.questform import baseindex
+    idx = {"034CDF:Skyrim.esm": {"sig": "INGR", "edid": "SaltPile", "name": "Salt Pile"},
+           "01412F:Skyrim.esm": {"sig": "NPC_", "edid": "Neetrenaza", "name": "Neetrenaza"}}
+    form = _form("pg03")
+    assert baseindex.form_faults(form, idx) == []
+    form["refs"][1]["placement"]["base"]["id"] = "0F8E9C:Skyrim.esm"      # no such base
+    form["refs"][0]["placement"]["base"]["id"] = "034CDF:Skyrim.esm"      # an ingredient as a person's template
+    form["names"]["034CDF:Skyrim.esm"] = "Proving Bowl"                   # not the name the game shows
+    bad = baseindex.form_faults(form, idx)
+    assert any("0F8E9C:Skyrim.esm is in no plugin" in b for b in bad)
+    assert any("is a INGR, not one of ['NPC_']" in b for b in bad)
+    assert any("the game names it 'Salt Pile'" in b for b in bad)
+
+
 def test_a_check_over_no_quest_fails(tmp_path):
     """Pointed at a directory with no form (the wrong place), the check fails rather than passing on nothing."""
     assert proven.main([str(tmp_path)]) == 1

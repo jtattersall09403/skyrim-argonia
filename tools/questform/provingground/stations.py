@@ -197,11 +197,12 @@ OWED = [
      "covers": ["owed.defence_hour"]},
     {"id": "ow14", "block": "place_change", "title": "A place that changes after a line ends",
      "covers": ["owed.place_change"]},
+    {"id": "ow15", "block": "hidden_marker", "title": "An objective with no marker until you reach its place",
+     "covers": ["owed.hidden_marker", "owed.hidden_marker > trigger.line:topic:person@inside"]},
 ]
 
 # shapes a record holds that the form refuses: no station; the record is rewritten (quest-write)
-REFUSED = ["refused.place_entered", "result.refused.door_access",
-           "refused.place_entered > trigger.line:topic:person@inside"]
+REFUSED = ["result.refused.door_access"]
 
 
 # --- building one station's form ---------------------------------------------------------------------------------

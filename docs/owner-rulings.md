@@ -1219,5 +1219,5 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and
   logs every step, and the log comes to us with the saves. A quest is built only from shapes a walk has proven, and a
   change to the builder or a generic script sends its shapes back to their station. The check only reports until
-  the owner's first walk is recorded, and refuses from then on. The fourteen blocks not yet built have their stations
+  the owner's first walk is recorded, and refuses from then on. The fifteen blocks not yet built have their stations
   written and are added the day each block is. The old test on Lilmoth's dock is removed.

@@ -87,12 +87,13 @@ That is 13 stations and about 30 minutes for the whole walk. The order puts the 
 owner can stop anywhere: whatever he has walked is recorded as proven. A station is walked again alone on a new
 game of its own, because none depends on another.
 
-Fourteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
+Fifteen blocks are approved but not yet built: a power learnt at a tree's scar, a fight that ends in a yield, a
 spell cast as a test, a potion handed in, a choice on a message box with a hearing after it, a fade after which a
-person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, a
-quest found at its site, a first theft and a visitor who wakes you, an ally called by a power, a defence with an
-hour to prepare, and a place that changes. The main quest needs four of them: the name, the choice, the fade and
-the ending vision. The communion deeds and the faction lines need the rest. Each has its station written in the
+person is gone, a stage that kills a person, your name set from a conversation, the main quest's ending vision, an
+objective with no marker until you reach its place, a quest found at its site, a first theft and a visitor who
+wakes you, an ally called by a power, a defence with an hour to prepare, and a place that changes. The main quest
+needs eight of them: the choice, the yield, the arrival with no marker, the spell test, the ending vision, the kill,
+the name and the fade. The communion deeds and the faction lines need the rest. Each has its station written in the
 table now, under `OWED`, with what the station will check. Its station is built the day its block is, and no quest
 can use the block before the owner has walked that station.
 

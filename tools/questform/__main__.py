@@ -35,7 +35,22 @@ def check_file(p: Path, others: list[dict] | None = None) -> list[tuple[str, str
         form = json.loads(Path(p).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         return [("schema", f"{p}: not readable JSON ({e})")]
-    return rules.check(form, others)
+    return rules.check(form, others) + base_keys(form)
+
+
+def base_keys(form: dict) -> list[tuple[str, str]]:
+    """A new-world form's load-order keys and item names held to the load order itself (tools/questform/baseindex.py):
+    a key in no plugin or of the wrong kind, or a name the game does not show, before any seed. A machine without the
+    game's plugins skips it."""
+    text = json.dumps(form)
+    if "ArgoniaNewWorld.esm" not in text and "ArgoniaNWPlaces.esp" not in text:
+        return []
+    from tools.questform import baseindex
+    try:
+        idx = baseindex.new_world()
+    except (OSError, SystemExit, ImportError):
+        return []
+    return [("base-key", e) for e in baseindex.form_faults(form, idx)]
 
 
 _ALL: dict[int, list[dict]] = {}
