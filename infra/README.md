@@ -20,7 +20,7 @@ Build-VM agents assume frequent interruption: every job is resumable (`tooling/j
 1. `play.<domain>` sits behind Cloudflare Access (owner's email only; `gpu-box/cloudflare_gate.py`).
 2. The Worker `cloudflare/play-switch.js` starts the machine if it is stopped.
 3. Moonlight-Web and Sunshine (`gpu-box/moonlight-web.ps1`, `sunshine-apps.json`) stream it, with our touch pad `argonia.js` (`stream-client/`: `src/`, `build.sh`, `deploy.sh`, `install.ps1`).
-4. The owner picks a card, "Argonia" or "Vanilla Skyrim" (`gpu-box/make-cards.ps1`), which runs `stack.ps1 play-modded`.
+4. The owner picks a card, "Argonia: New World" or "Vanilla Skyrim" (`gpu-box/make-cards.ps1`), which runs `stack.ps1 play-newworld` or `play-vanilla`. `deploy.sh` replaces the machine's Sunshine app list with `gpu-box/sunshine-apps.json` and the cards with `make-cards.ps1`'s, so a card dropped from either goes at the next deploy.
 5. `gpu-box/saves-sync.ps1` copies saves to the saves bucket every 5 minutes.
 6. `gpu-box/idle-stop.ps1` stops the machine after 15 minutes idle.
 
