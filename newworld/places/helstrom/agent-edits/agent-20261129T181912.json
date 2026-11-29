@@ -1,0 +1,311 @@
+{
+ "save_id": "agent-20261129T181912",
+ "place_id": "helstrom",
+ "name": "owner #108: house 51 turned again so its porch faces north to Dome Lane",
+ "at": "2026-11-29T18:19:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TAGP9SMN6XS8JTDJ3BPW3AGAYG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37625.906,
+     -613994.954,
+     479.94
+    ],
+    "rot": [
+     0,
+     0,
+     4.26519
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -37625.906,
+     -614201.625,
+     479.94
+    ],
+    "rot": [
+     0,
+     0,
+     1.1236
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37453.526,
+     -614931.264,
+     365.8
+    ],
+    "rot": [
+     0,
+     0,
+     6.06519
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -37798.286,
+     -613265.315,
+     365.8
+    ],
+    "rot": [
+     0,
+     0,
+     2.9236
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MFBB65SK524K6MCDWQZGNVX3DJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37118.676,
+     -615297.004,
+     394.81
+    ],
+    "rot": [
+     0,
+     0,
+     3.66519
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38133.136,
+     -612899.575,
+     394.81
+    ],
+    "rot": [
+     0,
+     0,
+     0.5236
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G81WK3B2PWW5WRB29VCR4Z38FX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -38071.566,
+     -615332.054,
+     140.55
+    ],
+    "rot": [
+     0,
+     0,
+     3.66519
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -37180.246,
+     -612864.525,
+     140.55
+    ],
+    "rot": [
+     0,
+     0,
+     0.5236
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AMECAP18GSZJ872JC2YGEPGPCM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37138.756,
+     -615300.904,
+     326.24
+    ],
+    "rot": [
+     3.07043,
+     0.12252,
+     5.75521
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38113.056,
+     -612895.675,
+     326.24
+    ],
+    "rot": [
+     3.21276,
+     6.16067,
+     2.61362
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.E2S28N9WE7V1P5QJ05DP21ZVPM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37078.556,
+     -615227.024,
+     120.48
+    ],
+    "rot": [
+     0,
+     0,
+     3.66519
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38173.256,
+     -612969.555,
+     120.48
+    ],
+    "rot": [
+     0,
+     0,
+     0.5236
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Q23J4KPGQ3Q1A96VST36EZ8QTW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -37108.966,
+     -615305.114,
+     384.53
+    ],
+    "rot": [
+     3.19749,
+     0.01694,
+     1.27687
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -38142.846,
+     -612891.465,
+     384.53
+    ],
+    "rot": [
+     3.0857,
+     6.26625,
+     4.41846
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-29T18:19:12Z"
+  }
+ ]
+}
