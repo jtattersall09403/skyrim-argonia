@@ -99,8 +99,11 @@ static class NewWorld
         "check" => Check(a[1], a[2], a[3]),
         "navmesh" => NewWorldNavmesh.Run(a[1..]),
         "travel" => NewWorldTravel.Try(a[1], a[2], a.Length > 3 ? a[3] : null),
+        "pluginpath" => PrintPath(ForeignCopy.PluginPath(a[1], a[2])),
         _ => throw new ArgumentException("newworld write|check"),
     };
+
+    static int PrintPath(string p) { Console.WriteLine(p); return 0; }
 
     static int Write(string manPath, string data, string outPath, string idsPath)
     {

@@ -57,6 +57,13 @@ sealed class ForeignCopy : IDisposable
     public ISkyrimModGetter Plugin(string file)
     {
         if (plugins.TryGetValue(file, out var p)) return p;
+        return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(PluginPath(data, file), SkyrimRelease.SkyrimSE, Survey.NoStrings);
+    }
+
+    /// Where a plugin a record names lies: Data, the staged mods, the asset mods, the catalogue's unpacked plugins;
+    /// by its name as written, then in any case. `newworld pluginpath <data> <file>` prints it.
+    public static string PluginPath(string data, string file)
+    {
         var path = Path.Combine(data, file);
         if (!File.Exists(path))
         {
@@ -77,7 +84,7 @@ sealed class ForeignCopy : IDisposable
                     .SelectMany(d => Directory.EnumerateFiles(d)).FirstOrDefault(f => string.Equals(Path.GetFileName(f), file, StringComparison.OrdinalIgnoreCase)) ?? "";
             if (path == "") throw new FileNotFoundException($"{file} not in {data}, the staged mods, the asset mods nor the catalogue's unpacked plugins ({unpacked}; a worktree needs the main tree's out/places/catalogue linked into its own out/places/)");
         }
-        return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.NoStrings);
+        return path;
     }
 
     readonly Dictionary<string, FileIndex> index = new(StringComparer.OrdinalIgnoreCase);
