@@ -126,6 +126,13 @@ static class AuditStudy
                 var g = w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).Where(c => c.Grid != null && c.Landscape != null).Select(c => c.Grid!.Point).ToList();
                 if (g.Count == 0) continue;
                 Console.WriteLine($"WORLD\t{m.ModKey.FileName}\t{w.EditorID}\tcells {g.Count}\tx {g.Min(p => p.X)}..{g.Max(p => p.X)}\ty {g.Min(p => p.Y)}..{g.Max(p => p.Y)}\tbeyond 64: {g.Count(p => Math.Abs(p.X) > 64 || Math.Abs(p.Y) > 64)}");
+                // where it is played: the cells with a navmesh, and those with a placed actor
+                var cellsOf = w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).Where(c => c.Grid != null).ToList();
+                var nav = cellsOf.Where(c => c.NavigationMeshes.Count > 0).Select(c => c.Grid!.Point).ToList();
+                var act = cellsOf.Where(c => c.Persistent.Concat(c.Temporary).Any(r => r is IPlacedNpcGetter)).Select(c => c.Grid!.Point).ToList();
+                foreach (var (what, l) in new[] { ("navmesh", nav), ("actors", act) })
+                    if (l.Count > 0)
+                        Console.WriteLine($"WORLD\t{m.ModKey.FileName}\t{w.EditorID}\t{what} cells {l.Count}\tx {l.Min(p => p.X)}..{l.Max(p => p.X)}\ty {l.Min(p => p.Y)}..{l.Max(p => p.Y)}\tbeyond 64 on x: {l.Count(p => Math.Abs(p.X) > 64)}\ton y: {l.Count(p => Math.Abs(p.Y) > 64)}");
             }
 
         // DOOR: load doors (a teleport) in interiors: how many carry a navmesh door link (XNDP)

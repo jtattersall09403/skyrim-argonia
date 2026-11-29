@@ -19,8 +19,14 @@ the limit on the east-west axis, people and horses "sink into and pop out of the
 either axis and facing away from the origin, harvesting, doors and attacks stop working, and that second fault
 "definitively killed the idea of a large Tamriel worldspace". Nobody has published a measurement of either fault, and
 nobody knows its cause. It is not the precision of the game's numbers: at our distance a position is still stored to
-about a sixteenth of a unit. How far Bethesda's own worldspaces and the big world mods we hold reach is being
-measured with our record reader and is added here when it lands.
+about a sixteenth of a unit. What everyone else does, measured with our record reader (`auditstudy`) on the
+cells that hold a walking mesh or a person, which is where a world is played:
+- Bethesda's worldspaces, all 50 of them, keep play inside the limit. Skyrim's Tamriel runs from column -48 to 52 and
+  row -34 to 45. Solstheim's land records reach column 127, but beyond 64 it is sea floor only, with no walking mesh
+  and nobody on it.
+- King of the Murkmire's Black Marsh is built exactly to the edge: land from -63 to 63 on both axes.
+- Black Marsh & Valenwood splits its Black Marsh into three worldspaces, each within 36 cells of its origin.
+- Nothing we hold, Bethesda's or a mod's, puts play beyond 64 cells.
 
 **Where our world is.** Black Marsh sits where Project Tamriel's map puts it, south of Skyrim's origin. Every one of
 our 38,520 cells is more than 64 cells south of the origin (rows -79 to -258). 2,818 of our land cells are also more
