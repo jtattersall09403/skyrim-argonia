@@ -347,22 +347,32 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         line = along_line(sc, pos)
         n = max(1, int(o.get("n", 3)))
         tiles, caps, rms = [], [], []
-        for k, (st, ahead) in enumerate(along_stops(line, n)):
+        for k, (st0, ahead) in enumerate(along_stops(line, n)):
             th = sc.resolve(f"{ahead[0]:.0f},{ahead[1]:.0f}")
-            try:
-                c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), sc.ground, st, th["lo"], th["hi"], w, h)
-            except ValueError as e:
-                caps.append({"stop": k, "at": [round(v) for v in st[:2]], "capture": "failed", "why": str(e)})
+            img = c = sco = None
+            why = []
+            for st in along_tries(st0, ahead, sc.ground):   # a crown or a leaf over the stop: a pace on or back, then lower
+                try:
+                    c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), sc.ground, st, th["lo"], th["hi"], w, h)
+                except ValueError as e:
+                    why.append(str(e))
+                    continue
+                c |= {"grass": bool(o.get("grass")), "space": space}
+                img, r = shot(c, th)
+                rms.append(r["ms"])
+                sco = r.get("score") or {"capture": "good"}
+                if sco.get("capture") != "failed" or not along_plant_fault(sco.get("why")):
+                    break
+                why.append(sco.get("why") or "")
+            if img is None:
+                caps.append({"stop": k, "at": [round(v) for v in st0[:2]], "capture": "failed", "why": "; ".join(why)})
                 continue
-            c |= {"grass": bool(o.get("grass")), "space": space}
-            img, r = shot(c, th)
-            rms.append(r["ms"])
-            sco = r.get("score") or {"capture": "good"}
             if not plain:
-                img, _ = draw.annotate(img, c, sc, th, faults, f"along {k + 1}/{n} from {st[0]:.0f},{st[1]:.0f}",
+                img, _ = draw.annotate(img, c, sc, th, faults, f"along {k + 1}/{n} from {c['pos'][0]:.0f},{c['pos'][1]:.0f}",
                                        grid=bool(o.get("grid")))
             tiles.append(img)
-            caps.append({"stop": k, "at": [round(v) for v in st[:2]], "looking_at": [round(v) for v in ahead[:2]]} | sco)
+            caps.append({"stop": k, "at": [round(v) for v in c["pos"][:2]], "looking_at": [round(v) for v in ahead[:2]],
+                         "tried": len(why) + 1} | sco)
         timing |= {"shot_ms": rms}
         if not tiles:
             raise ValueError("along: no stop on the line had ground to stand on: " + "; ".join(x.get("why", "") for x in caps))
@@ -921,6 +931,29 @@ def along_line(sc, pos: list[str]) -> list:
     if len(pts) < 2:
         raise ValueError("along <path id or name> | <x1,y1> <x2,y2> ...")
     return pts
+
+
+ALONG_PACE = 160.0    # an along stop under a crown steps this far on or back along the line
+ALONG_LOW_EYE = 70.0  # and last stands with the eye this high over the ground (a crouch under low leaves)
+
+
+def along_plant_fault(why) -> bool:
+    """A failed along capture that a pace or a lower eye mends: the camera in a tree's crown or a plant at the lens."""
+    w = str(why or "").lower()
+    return "crown" in w or ("lens" in w and any(k in w for k in ("tree", "palm", "tropic", "cypress", "plant", "fern", "shrub", "hist")))
+
+
+def along_tries(st, ahead, ground) -> list:
+    """Where an along stop may stand: the stop, a pace on toward what it looks at, a pace back, then the stop again
+    with a low eye (x, y, z)."""
+    d = np.asarray(ahead[:2], float) - np.asarray(st[:2], float)
+    u = d / (float(np.linalg.norm(d)) or 1.0)
+    on, back = (np.asarray(st[:2]) + u * ALONG_PACE).tolist(), (np.asarray(st[:2]) - u * ALONG_PACE).tolist()
+    out = [list(st[:2]), on, back]
+    h = ground.height(st[0], st[1]) if ground is not None else None
+    if h is not None:
+        out.append([st[0], st[1], float(h) + ALONG_LOW_EYE])
+    return out
 
 
 def along_stops(line: list, n: int, ahead: float = ALONG_AHEAD) -> list[tuple]:

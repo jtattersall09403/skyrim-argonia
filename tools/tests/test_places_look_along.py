@@ -39,6 +39,25 @@ def test_along_line_by_id_name_or_points():
         verbs.along_line(sc, ["nothing"])
 
 
+class _Flat:
+    def height(self, x, y):
+        return 100.0
+
+
+def test_a_stop_under_a_crown_steps_on_then_back_then_crouches():
+    tries = verbs.along_tries([0, 0], [1000, 0], _Flat())
+    assert tries[0] == [0, 0]
+    assert tries[1] == pytest.approx([verbs.ALONG_PACE, 0])
+    assert tries[2] == pytest.approx([-verbs.ALONG_PACE, 0])
+    assert tries[3] == pytest.approx([0, 0, 100.0 + verbs.ALONG_LOW_EYE])
+
+
+def test_which_failures_a_pace_mends():
+    assert verbs.along_plant_fault("the camera is inside a tree's crown (ANW_BMN_01cypress2)")
+    assert verbs.along_plant_fault("01tROPICAL2 lies 0 u from the lens and covers 45% of it")
+    assert not verbs.along_plant_fault("no ground is drawn")
+
+
 def test_no_plants_draws_only_the_built():
     sc = _Sc()
     assert [p["id"] for p in verbs.drawn(sc, True)] == ["b"]
