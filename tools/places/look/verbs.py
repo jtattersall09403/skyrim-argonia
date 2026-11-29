@@ -521,7 +521,7 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
                 on = "the camera stands on or inside its own subject"
     s = capture.score(scored, r["table"], r["id0"], subj, r.get("wide"), sc._names, ins,
                       ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on,
-                      backdrop=room_shells(sc) if inside else None)
+                      backdrop=room_shells(sc) if inside else None, eye_in_room=bool(inside and not c.get("ortho")))
     return s, ids
 
 

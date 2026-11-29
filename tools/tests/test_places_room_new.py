@@ -199,6 +199,19 @@ def test_a_moved_doors_spur_starts_at_its_new_arrival():
     assert spur["points"][0] == [600.0, 300.0]
 
 
+def test_an_eye_in_a_room_that_sees_the_void_fails():
+    import numpy as np
+    from tools.places.look import capture
+    ids = np.full((10, 10), 100, np.int64)
+    ids[6:, :] = capture.NOTHING                   # the lower part of the frame shows nothing
+    table = [("hall", None)]
+    s = capture.score(ids, table, 100, set(), None, {}, ground_needed=False, backdrop={"hall"}, eye_in_room=True)
+    assert s["capture"] == "failed" and "void" in s["why"]
+    ids[6:, :] = 100
+    assert capture.score(ids, table, 100, set(), None, {}, ground_needed=False, backdrop={"hall"},
+                         eye_in_room=True)["capture"] == "good"
+
+
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
     import numpy as np
     from tools.places.look import capture

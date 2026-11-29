@@ -92,7 +92,8 @@ def _plan(p: dict) -> float:
     return max(p["hi"][0] - p["lo"][0], p["hi"][1] - p["lo"][1]) * s
 
 
-KIT_PLAN = 256.0     # a kit hall or chamber (a room built from a kit): at least this wide in plan ...
+ROOM_VOID = 0.05     # inside a room, more of the frame than this showing nothing fails the capture
+KIT_PLAN = 256.0    # a kit hall or chamber (a room built from a kit): at least this wide in plan ...
 KIT_HEIGHT = 200.0   # ... and floor-to-ceiling tall is a piece of the room's shell, as a wider whole shell is
 
 
@@ -265,7 +266,7 @@ def _size(p: dict) -> float:
 
 def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict | None, names: dict,
           inside: str | None = None, ground_needed: bool = True, part: bool = False, near: dict | None = None,
-          on_subject: str | None = None, backdrop: set | None = None) -> dict:
+          on_subject: str | None = None, backdrop: set | None = None, eye_in_room: bool = False) -> dict:
     """The capture's score. backdrop: ids drawn behind everything as the room itself (a room's shell, a cave mound
     round it), never counted as covering the lens. names: ref id -> {edid, kind} for the occluder list. part: the view frames a part of its
     subject (a tall thing's base), so what is seen is measured against the subject inside the frame. near: ref id ->
@@ -324,6 +325,9 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
         why.append(inside)
     if ground_needed and land + water == 0:
         why.append("no ground is drawn")
+    if eye_in_room and sky / n > ROOM_VOID:   # an eye in a room: nothing is background
+        why.append(f"the void fills {sky / n:.0%} of the frame: the eye stands outside the room's shell or under its "
+                   f"floor, or the room is open there")
     if occ and occ[0][1] / n > LENS:
         o = res["occluders"][0]
         why.append(f"{o['edid'] or o['piece']} ({o['kind']}) covers {o['share']:.0%} of the lens")
