@@ -19,7 +19,8 @@ named cell is found by its editor id, so `coc` never passes cell numbers through
 `ArgoniaPlugin nwmap apply` (lod.sh map, a world.sh stage) names each cell and places the marker;
 `nwmap check` reads both back.
 
-The landing: the heightmap sample nearest the place's centre, inside the place's own cell (the cell holding the
+The landing: the heightmap sample nearest the place's centre (or its drafter's arrival point,
+`newworld/places/<id>/arrival.json`), inside the place's own cell (the cell holding the
 centre), whose height and its eight neighbours' are at least LAND_MIN above the water, gentle (SLOPE_MAX a sample),
 and CLEAR from every placed object (a built place's buildings by their footprints, its land patches applied to the
 ground: newworld/places/<id>/, the places plugin's own content); when the own cell has none, the nearest such sample in the cells around (named
@@ -220,6 +221,16 @@ def surface(g: su.Grid, x: float, y: float, own: tuple[int, int]) -> dict:
             "own_cell": True, "surface": True}
 
 
+def arrival(built: Path | None, place_id: str) -> dict | None:
+    """A place's own arrival point, `newworld/places/<id>/arrival.json` `{x, y, face?: [x, y], why}`: where its
+    drafter wants the travel to land (a proving ground's first post, not its middle), facing `face`."""
+    f = built / place_id / "arrival.json" if built else None
+    if not f or not f.exists():
+        return None
+    a = json.loads(f.read_text())
+    return {"x": float(a["x"]), "y": float(a["y"]), "face": a.get("face")}
+
+
 def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_refs: bool = True) -> dict:
     """The teleports of the land in `plugin`. `write=False, world_refs=False` is the early proof (`landings`): no
     file is written and the world's placed objects, not yet placed on this land, keep nothing clear."""
@@ -250,7 +261,14 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
         own = (int(p["world_x"] // su.CELL_UNITS), int(p["world_y"] // su.CELL_UNITS))
         if not (g.cx0 <= own[0] < g.cx0 + g.cells_x and g.cy_bottom <= own[1] <= g.cy_top):
             raise ValueError(f"{p['id']} lies outside the land grid")
-        lnd = landing(g, h, refs, p["world_x"], p["world_y"], own)
+        arr = arrival(built, p["id"])
+        if arr:     # the drafter's own arrival point: the landing is the clear ground nearest it, in its cell
+            own = (int(arr["x"] // su.CELL_UNITS), int(arr["y"] // su.CELL_UNITS))
+            lnd = landing(g, h, refs, arr["x"], arr["y"], own)
+            if lnd and arr.get("face"):
+                lnd["rot_z"] = round(math.atan2(arr["face"][0] - lnd["x"], arr["face"][1] - lnd["y"]), 5)
+        else:
+            lnd = landing(g, h, refs, p["world_x"], p["world_y"], own)
         if lnd is None:
             if not p.get("on_water"):
                 raise ValueError(f"{p['id']}: no dry landing within {SEARCH_CELLS} cells")

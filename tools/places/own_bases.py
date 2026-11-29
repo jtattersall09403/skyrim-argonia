@@ -133,14 +133,88 @@ REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 # The hammock bed (blocks.md, the hammock bed): the held hammocks (Black Marsh North.esp `01hammock`, Journey to Baan
 # Malur `SOMRHammock`) are statics with no sleep marker. Journey to Baan Malur's own answer is the one used here: the
 # hammock static stays the look and a furniture of the mod's (SOMRHammockLeft, named Hammock, a single sleeper's half
-# of vanilla's commonbed01 markers) lies at the same spot. Ours is a copy of that furniture under our name; a draft
+# of vanilla's commonbed01 markers) lies at the same spot. Ours is a copy of that furniture under our name with one
+# change: its model is vanilla's invisible lie-down marker (furniture/invisible/laydownmarker01.nif, the same single
+# sleep marker as commonbed01), since commonbed01 itself is a fur-covered bed that would show inside the net. A draft
 # places it at the hammock's origin, the hammock static beside it unchanged.
 HAMMOCK_BED = f"{PLUGIN}:000A10"
 FURNITURE = {
     HAMMOCK_BED: {"edid": "ArgoniaHammockBed", "copy": "Journey to Baan Malur.esp:0FFA2B", "name": "Hammock",
-                  "model": "furniture/common/commonbed01.nif", "bounds": [[-84, -88, 0], [52, 88, 74]],
-                  "keywords": ["RaceToScale"]},
+                  "model": "furniture/invisible/laydownmarker01.nif", "model_file": "furniture/invisible/laydownmarker01.nif",
+                  "bounds": [[-84, -88, 0], [52, 88, 74]], "keywords": ["RaceToScale"]},
 }
+
+
+# Beds without fur (blocks.md, the cloth bed): every framed bed we hold lays its cover as separate pelt parts over a
+# straw mattress, a pillow and a frame. Our bed is a copy of the mod's bed furniture (markers, keywords, flags, sleep
+# interaction all kept) whose pelt parts' alternate textures (MODS) point at a texture set of a held cloth with that
+# cloth's own normal map (a pelt's normal map under a cloth colour still reads as fur). The mesh is never edited.
+# Cloths, each a flat weave with its own normal map: the Ashlanders' sleeping-mat sheet (Camp New Zainab, the cloth the
+# poor already sleep on) and the game's dyed burlap (natural, green, burgundy, dark blue: the Creation Club resource
+# pack's generic burlap). "Bare" lays our clear set over the pelt parts (their alpha test cuts them away whole, as the
+# dead Hist's crown), leaving the straw mattress and pillow. Looked at and refused: Skyrim's rugs 07 and 08 (a streaked
+# weave over a pelt's folds reads as hide) and Solstheim's Dunmer bedding (plainly Dunmer: Dunmer households take
+# Solstheim's own beds, HELD_BEDS).
+_BURLAP = "textures/_resourcepack/_genericmaterials/burlap/"
+BED_CLOTHS = {   # name: (texture set key, diffuse, normal)
+    "Mat": (f"{PLUGIN}:000A30", "textures/vvardenfell/sheet01.dds", "textures/vvardenfell/sheet01_n.dds"),
+    "Natural": (f"{PLUGIN}:000A31", _BURLAP + "burlap01natural_d.dds", _BURLAP + "burlap01_n.dds"),
+    "Green": (f"{PLUGIN}:000A32", _BURLAP + "burlap01green_d.dds", _BURLAP + "burlap01_n.dds"),
+    "Burgundy": (f"{PLUGIN}:000A33", _BURLAP + "burlap01burgundy_d.dds", _BURLAP + "burlap01_n.dds"),
+    "Blue": (f"{PLUGIN}:000A34", _BURLAP + "burlap01bluedark_d.dds", _BURLAP + "burlap01_n.dds"),
+}
+for _n, (_k, _d, _nm) in BED_CLOTHS.items():
+    TEXTURE_SETS[_k] = {"edid": f"ArgoniaBedCloth{_n}", "diffuse": _d, "normal": _nm}
+BED_CLOTHS["Bare"] = (CLEAR_TXST, TEXTURE_SETS[CLEAR_TXST]["diffuse"], None)
+
+# The frames (stem, source furniture, model, bounds, size, wealth band, the cover's parts as (shape, 3D index), the
+# cloths it is made in). Wealth bands are place-people's: rich, middle, poor. Bounds are the model's.
+_X1, _X2 = (("Furniture_Bed:6", 6),), (("Furniture_Bed_Double:6", 6),)
+BED_FRAMES = (
+    ("XanmeerBed", "King of the Murkmire.esp:5DD308", "architecture/xanmeer/furniture/xanmeer_murkmire_bed_covered.nif",
+     [[-84, -133, -1], [87, 133, 158]], "single", "rich", _X1, ("Burgundy", "Green", "Blue")),
+    ("XanmeerBedDouble", "King of the Murkmire.esp:5DD30B",
+     "architecture/xanmeer/furniture/xanmeer_murkmire_bed_covered_double.nif",
+     [[-119, -133, -1], [121, 133, 158]], "double", "rich", _X2, ("Burgundy", "Green", "Blue")),
+    ("Bed", "King of the Murkmire.esp:0259DB", "argonia/furniture/bedsingle01.nif", [[-84, -92, 0], [87, 90, 74]],
+     "single", "middle", (("BedPelt01:0", 2), ("BedPelt01:1", 3), ("BedPelt01:2", 4)), ("Natural", "Burgundy", "Blue", "Bare")),
+    ("BedDouble", "King of the Murkmire.esp:0259DE", "argonia/furniture/beddouble01.nif", [[-116, -94, 0], [119, 89, 74]],
+     "double", "middle", (("BedPelt01:0", 0), ("BedPelt01:1", 1), ("BedPelt01:2", 2)), ("Natural", "Burgundy", "Blue", "Bare")),
+    ("RusticBed", "King of the Murkmire.esp:08EAD8", "argonia/furniture/rusticbed.nif", [[-84, -81, 0], [87, 81, 66]],
+     "single", "middle", (("BedPelt01:0", 2), ("BedPelt01:1", 3)), ("Mat", "Natural", "Green", "Bare")),
+    ("RusticBedDouble", "King of the Murkmire.esp:B8E6ED", "argonia/furniture/rusticbeddouble.nif",
+     [[-116, -80, 0], [119, 76, 66]], "double", "middle", (("BedPelt01:0", 0), ("BedPelt01:1", 1), ("BedPelt01:2", 2)),
+     ("Mat", "Natural", "Green", "Bare")),
+)
+BED_BASE = 0x000A40
+BEDS: dict[str, dict] = {}
+for _i, (_stem, _src, _model, _bounds, _size, _band, _parts, _cloths) in enumerate(BED_FRAMES):
+    for _j, _c in enumerate(_cloths):
+        BEDS[f"{PLUGIN}:{BED_BASE + _i * 4 + _j:06X}"] = {
+            "edid": f"Argonia{_stem}{_c}", "copy": _src, "name": "Bed", "model": _model, "bounds": _bounds,
+            "keywords": ["RaceToScale"], "size": _size, "wealth": "poor" if _c == "Bare" else _band, "cloth": _c,
+            "swaps": [[sh, ix, BED_CLOTHS[_c][0]] for sh, ix in _parts]}
+FURNITURE.update(BEDS)
+# every held bed model whose cover is pelt parts (the frames above and Journey to Baan Malur's Dagon Fel common beds):
+# the swap pass reads a base of one of them as fur unless it is ours
+FUR_BED_MODELS = {f[2] for f in BED_FRAMES} | {"morrowind/sheogorad/dagon fel/commonbed01.nif",
+                                              "morrowind/sheogorad/dagon fel/commonbeddouble01.nif"}
+
+# Beds of the marsh by wealth band, held as they are and ours (place-adapt, the swap pass): rich the Xanmeer stone beds
+# in cloth, middle King of the Murkmire's wooden beds in cloth, poor the bare frames and the Ashlanders' cloth sleeping
+# mat (Camp New Zainab); Solstheim's Dunmer beds (fur-free as made, Dunmer in look) for Dunmer households.
+HELD_BEDS = {
+    "SolstheimExpand.esp:047957": {"wealth": "rich", "size": "double", "culture": "dunmer"},
+    "SolstheimExpand.esp:07AD0B": {"wealth": "rich", "size": "single", "culture": "dunmer"},
+    "CampNewZainab.esp:000036": {"wealth": "poor", "size": "single"},   # the Ashlander cloth sleeping mat (a bedroll)
+    HAMMOCK_BED: {"wealth": "poor", "size": "single"},   # placed with a hammock static (blocks.md, the hammock bed)
+}
+
+
+def bed_band(key: str) -> dict | None:
+    """A bed's wealth band and size ({wealth, size}) when it is one of the marsh's graded beds, else None."""
+    b = BEDS.get(key) or HELD_BEDS.get(key)
+    return {"wealth": b["wealth"], "size": b["size"]} if b else None
 
 
 # Weathered twins (blocks.md, the weathered twin): King of the Murkmire's pattern, one extra static per model with a
@@ -279,7 +353,8 @@ def own_rows() -> list[dict]:
     return [{"key": k, "edid": a["edid"], "type": "ACTI", "model": a["model"], "bounds": a["bounds"],
              "name": None, "plugin": PLUGIN, "keywords": [], "water": look(a["water"])} for k, a in ACTIVATORS.items()] + [
         {"key": k, "edid": f["edid"], "type": "FURN", "model": f["model"], "bounds": f["bounds"], "name": f["name"],
-         "plugin": PLUGIN, "keywords": f["keywords"]} for k, f in FURNITURE.items()] + [
+         "plugin": PLUGIN, "keywords": f["keywords"]} | ({"alt_tex": _swap_rows(f)} if f.get("swaps") else {})
+        for k, f in FURNITURE.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
          "plugin": PLUGIN, "keywords": []} for k, t in TWINS.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
@@ -320,8 +395,16 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]})
     for k in [u for u in used if u in FURNITURE]:
         f = FURNITURE[k]
+        for tk in [t for _, _, t in f.get("swaps") or []]:
+            if tk not in fk:
+                fk[tk] = ids(f"txst:own:{tk}")
+                t = TEXTURE_SETS[tk]
+                out.append({"kind": "txst", "fk": fk[tk], "edid": f"{t['edid']}_{tag}", "diffuse": t["diffuse"]}
+                           | ({"normal": t["normal"]} if t.get("normal") else {}))
         fk[k] = ids(f"furn:own:{k}")
-        out.append({"kind": "furniture", "fk": fk[k], "edid": f"{f['edid']}_{tag}", "copy": f["copy"]})
+        out.append({"kind": "furniture", "fk": fk[k], "edid": f"{f['edid']}_{tag}", "copy": f["copy"]}
+                   | ({"swaps": [[sh, ix, fk[t]] for sh, ix, t in f["swaps"]]} if f.get("swaps") else {})
+                   | ({"model_file": f["model_file"]} if f.get("model_file") else {}))
     for k in [u for u in used if u in TWINS]:
         t = TWINS[k]
         if t["material"] not in fk:
@@ -340,3 +423,30 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         if r.get("base") in fk:
             r["base"] = fk[r["base"]]
     return out
+
+
+def furniture_check(keys=None) -> list[dict]:
+    """Each furniture of ours (the beds, the hammock) made as the writer makes it and compared with its source field by
+    field (ArgoniaPlacesBuild ownfurn, Own.Check): one row each with fields_equal, model_file_equal, model_data_equal,
+    other_alt_equal and the swaps it carries."""
+    import tempfile
+    from tools.places import build
+    rows = [{"edid": f["edid"], "copy": f["copy"]} | ({"swaps": [[sh, ix, t] for sh, ix, t in f["swaps"]]}
+                                                     if f.get("swaps") else {})
+            | ({"model_file": f["model_file"]} if f.get("model_file") else {})
+            for k, f in FURNITURE.items() if keys is None or k in keys]
+    build.build_tool()
+    with tempfile.TemporaryDirectory() as d:
+        src, out = Path(d) / "rows.json", Path(d) / "out.json"
+        src.write_text(json.dumps(rows))
+        build.tool("ownfurn", str(src), str(out))
+        return json.loads(out.read_text())
+
+
+def texture_files_missing() -> list[str]:
+    """Every texture path our texture sets name that resolves to no file in the load order (loose or archive); our
+    derived textures (textures/argonia/) are made on the machine and are left out."""
+    from tools.places.assets.resolve import default, norm
+    r = default()
+    return sorted({p for t in TEXTURE_SETS.values() for p in (t["diffuse"], t.get("normal")) if p
+                   and not p.startswith("textures/argonia/") and r.where(norm(p, "textures")) is None})

@@ -71,8 +71,13 @@ def minor_with_message(f):
     f["quest"]["kind"] = "minor"
 
 
+def curly_quote_in_a_line(f):
+    line(f, "contact.ask")["text"] += " “The roll” — ask anyone…"
+
+
 @pytest.mark.parametrize("breaks, rule", [
     (no_journal, "journal-text"),
+    (curly_quote_in_a_line, "text-ascii"),
     (minor_with_message, "main-message"),
     (too_many_results, "result-limits"),
     (target_off, "objective-target-on"),

@@ -162,6 +162,9 @@ JUDGED = {
     "kothringi-ruin-m23-m76": ("kingofthemurkmire.rootwhispervillagelocation",
                                "an emptied tiered village on stone footings for the dead town above a stream; the "
                                "Dunmer lava caves it was matched to are the wrong place"),
+    "proving-ground": ("kingofthemurkmire.keebahollowlocation",
+                       "Teiba's Hut alone, one plain domed Argonian hut whose one room holds every hall station, carried "
+                       "onto the dry clearing; the rest of Keeba Hollow is left behind"),
 }
 for _pid, (_sid, _why) in JUDGED.items():
     FIXED[_pid] = (_sid, re.compile("^" + re.escape(_sid) + "$"))
@@ -715,6 +718,22 @@ def source_rows(sid: str, c: dict) -> tuple[dict, dict | None]:
     return src, ext
 
 
+def merge_pinned(rows: list[dict], new: dict[str, list[dict]]) -> list[dict]:
+    """The match rows with each pinned place's rows replaced by its new ranked rows, in place; a place added after the
+    last full match has no rows yet, and its ranked rows are added."""
+    out, done = [], set()
+    for r in rows:
+        if r["place_id"] not in new:
+            out.append(r)
+        elif r["place_id"] not in done:
+            out += new[r["place_id"]]
+            done.add(r["place_id"])
+    for pid in new:
+        if pid not in done:
+            out += new[pid]
+    return out
+
+
 def pin(place_ids: list[str]) -> int:
     """Apply FIXED to the named places in the committed match without re-matching the rest: each named place's rows
     are rewritten (rank 0 its pinned source), every other place keeps its rows, and the source rows follow the
@@ -743,13 +762,7 @@ def pin(place_ids: list[str]) -> int:
         pairs = rank_rows(i, p, j, total, parts, cands, fixed, gives)
         new[p["id"]] = [r for r, _ in pairs]
         named.update({r["source_place_id"]: c for r, c in pairs})
-    out, done = [], set()
-    for r in rows:
-        if r["place_id"] not in new:
-            out.append(r)
-        elif r["place_id"] not in done:
-            out += new[r["place_id"]]
-            done.add(r["place_id"])
+    out = merge_pinned(rows, new)
     by_sid = {c["source_id"]: c for c in cands}
     alloc = {r["place_id"]: r["source_place_id"] for r in out if r["rank"] == 0}
     check_unique([by_sid[s] for s in alloc.values() if s in by_sid])

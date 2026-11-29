@@ -25,9 +25,10 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 `tooling/job_guard.sh run seed -- bash tools/ArgoniaPlugin/plugin.sh seed`, then `tooling/job_guard.sh wait seed`.
 The seed compiles every record that fits, builds every form into `plugin/Argonia` (Spriggit YAML, our source), and
-makes every person of our places killable. The block test is not in it: `seed --blocktest`
-adds it for an in-game diagnosis only, and that tree is never committed or deployed
-([block-test](../../../docs/design/block-test.md)).
+makes every person of our places killable. The proving ground's stations are not in it: they
+are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and deployed only for a walk
+([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
+a shape no walk has proven is named with the station to walk, and once the proven set is strict the seed refuses it.
 
 - **The seed builds the whole tree**, so a lane seeds in its own worktree (main's quests and its own) and a lead
   seeds once more on the merged tree before deploy. Quests the lead has named as being rewritten whole (`rewriting`
@@ -50,7 +51,8 @@ adds it for an in-game diagnosis only, and that tree is never committed or deplo
 3. `python3 -m tools.questform diff out/<lane>/questform/<quest>.json out/<lane>/built/<quest>.json` for each quest,
    to zero differences. A difference means the build or the design is wrong: fix the one that is, never both.
 4. `bash tools/ArgoniaPlugin/plugin.sh questcheck` and `bash tools/ArgoniaPlugin/plugin.sh placecheck`: 0 failures
-   (every quest's stages, starts, endings, offers and doors; every person on navmesh and not inside a static, every
+   (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
+   a quest teaches free of conditions tied to its own quest; every person on navmesh and not inside a static, every
    thing resting on its surface).
 5. `bash tools/ArgoniaPlugin/plugin.sh inspect silent`: every person the plugin places has a line.
 
@@ -60,9 +62,28 @@ The scripts in `papyrus/` (`ARG_QuestStages`, `ARG_Effects`, `ARG_LineEffects`, 
 quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. Recompile only
 when a `.psc` changed (a new operation, a fix): `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
-an unchanged set. A new operation is added to the block test (`tools/questform/blocktest/`), which `plugin.sh
-questform-test` builds and reads back off game; in game it is proven by the owner's walk of the first real quest
-that uses it. Never compile or deploy while the owner streams.
+an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
+non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old
+code and property values. A changed script also drops every shape built from it out of the proven set; the stations
+that cover those shapes are walked again (below). A new operation gets its station in
+`tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
+uses it before the owner has walked that station. Never compile or deploy while the owner streams.
+
+### Proving a block
+
+A block is proved at the proving ground ([block-test](../../../docs/design/block-test.md)), never by a real quest's
+walk.
+
+1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. Each line names a shape the
+   quest uses that is not proven and the station that proves it. Ask for those stations' walk before the quest's
+   own walk.
+2. **When the owner has walked**, fetch the `ArgoniaProof-*.log` files from the saves pool and run
+   `python3 -m tools.questform proven --record <logs>`. Commit `proven.json` with the logs' names.
+3. **For each FAIL**, read its first mismatch and every check of that step in the log, and fix the block at its
+   source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
+   `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. Post the one
+   station to walk again on a new game.
+4. Repeat until it passes. Then the quests built on that block are walked as usual (section 6).
 
 ## 5. Play the built quest
 

@@ -35,7 +35,9 @@ static class NewWorldAtmosphere
         var modKey = ModKey.FromFileName("ArgoniaNewWorld.esm");
         var mod = new SkyrimMod(modKey, SkyrimRelease.SkyrimSE);
         mod.ModHeader.Flags |= SkyrimModHeader.HeaderFlag.Master;
-        var allowed = new[] { "Skyrim.esm", "Update.esm", "Black Marsh.esm" }.Select(f => ModKey.FromFileName(f)).ToList();
+        // the world's own masters (a copied descriptor can name a DLC's sound category or output model)
+        var allowed = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm" }
+            .Select(f => ModKey.FromFileName(f)).ToList();
         using var fc = new ForeignCopy(mod, allowed, data, 0x900);
         var (clim, lists) = Build(mod, fc, plugDir);
         var ws = new Worldspace(new FormKey(modKey, 0x800), SkyrimRelease.SkyrimSE)
@@ -51,6 +53,7 @@ static class NewWorldAtmosphere
                 EditorID = "ANW_Region_" + r.Name.Replace("-", "_"), Worldspace = new FormLinkNullable<IWorldspaceGetter>(ws.FormKey),
                 Weather = RegionWeatherOf(lists(r.Name)), Sounds = RegionSoundsOf(r.Name),
             });
+        NewWorldAlarm.Attach(mod, ws, fc);   // the alarm calls' records over the same regions
         var dir = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outPath))!, ".writing"); Directory.CreateDirectory(dir);
         var tmp = Path.Combine(dir, Path.GetFileName(outPath));
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(allowed.Append(modKey).ToList()).WithDataFolder(data)
@@ -189,10 +192,24 @@ static class NewWorldAtmosphere
                 var sp = e.GetProperty("copy").GetString()!.Split(':');
                 var d = (SoundDescriptor)fc.Find(sp[0], sp[1]).Duplicate(K(e.GetProperty("formid").GetUInt32()));
                 d.EditorID = e.GetProperty("edid").GetString();
-                // a copy's window: `hours` [a, b) (the soundscape's periods, wrapping midnight when a > b), else the old day/night gate
-                var (a, b) = e.TryGetProperty("hours", out var hs) ? (hs[0].GetSingle(), hs[1].GetSingle())
-                    : e.GetProperty("gate").GetString() == "day" ? (6f, 20f) : (20f, 6f);
-                Hours(d, a, b);
+                // a copy's window: `hours` [a, b) in place of its own (the soundscape's periods, wrapping midnight when a > b);
+                // `hours` null keeps the descriptor's own; no `hours` at all is the old day/night gate
+                if (e.TryGetProperty("hours", out var hs) && hs.ValueKind == JsonValueKind.Null) { }
+                else
+                {
+                    var (a, b) = hs.ValueKind == JsonValueKind.Array ? (hs[0].GetSingle(), hs[1].GetSingle())
+                        : e.GetProperty("gate").GetString() == "day" ? (6f, 20f) : (20f, 6f);
+                    d.Conditions.RemoveAll(x => x.Data is IGetCurrentTimeConditionDataGetter);
+                    Hours(d, a, b);
+                }
+                // a hushed layer falls quiet while an alarm holds ANW_AlarmHush above 0 (Skyrim gates an ambient sound on a
+                // global the same way: AMBrCivilWarCatapultsDistant); its loops on the slow envelope fade out and back in
+                if (e.TryGetProperty("hush", out var hu) && hu.GetBoolean())
+                {
+                    d.Conditions.Add(new ConditionFloat { Data = new GetGlobalValueConditionData { Global = { Link = { FormKey = NewWorldAlarm.HushGlobal(mod).FormKey } } },
+                        CompareOperator = CompareOperator.EqualTo, ComparisonValue = 0 });
+                    if (d.LoopAndRumble is { } lr && lr.Loop != SoundDescriptor.LoopType.None) lr.Loop = SoundDescriptor.LoopType.EnvelopeSlow;
+                }
                 mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;
             }
         // our own pieces (soundscape.py; files under Data\Sound\fx\argonia\amb): a descriptor shaped as Skyrim's marsh day
@@ -207,6 +224,15 @@ static class NewWorldAtmosphere
                 d.SoundFiles.Clear();
                 d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(e.GetProperty("file").GetString()!));
                 d.StaticAttenuation = (float)e.GetProperty("attenuation_db").GetDouble();
+                // pitch and volume variance against repetition (Skyrim's one-shots: 3 to 10 %, 6 to 16 dB); a far call on
+                // Bethesda's distant output model (SOMMono08000WolfHowlDistant) in place of the marsh bird's 2,000 units
+                if (e.TryGetProperty("freq_variance_pct", out var fv)) d.PercentFrequencyVariance = (sbyte)fv.GetInt32();
+                if (e.TryGetProperty("db_variance", out var dv)) d.Variance = (byte)dv.GetInt32();
+                if (e.TryGetProperty("output", out var om) && om.ValueKind == JsonValueKind.String)
+                {
+                    var o = om.GetString()!.Split(':');
+                    d.OutputModel.SetTo(fc.Get(o[0], o[1]));
+                }
                 var hs = e.GetProperty("hours");
                 Hours(d, hs[0].GetSingle(), hs[1].GetSingle());
                 mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;

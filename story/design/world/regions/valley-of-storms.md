@@ -1,6 +1,6 @@
 # Valley of Storms
 
-**Valley of Storms** lies in the north of the province: rolling river plain of mounds and ravines. The Shadowfen's northern frontier country around Stormhold: a rolling, ravine-cut plain of mounds, reed beds and river branches beside the Morrowind border. It borders Barsaebica to the west, Murkwood to the south, Chixathe Mesa to the south-east and Arnesian Jungle to the east. It holds 14 places; the region's row gives it to The Shadowfen Border (Stormhold). <!-- region:valley-of-storms; cell:region=valley-of-storms -->
+**Valley of Storms** lies in the north of the province: rolling river plain of mounds and ravines. The Shadowfen's northern frontier country around Stormhold: a rolling, ravine-cut plain of mounds, reed beds and river branches beside the Morrowind border. It borders Barsaebica to the west, Murkwood to the south, Chixathe Mesa to the south-east and Arnesian Jungle to the east. It holds 15 places; the region's row gives it to The Shadowfen Border (Stormhold). <!-- region:valley-of-storms; cell:region=valley-of-storms -->
 
 ## Its nature
 
@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (14%), undergrowth (11%), 
 
 Argonians and the oldest Dunmer minority in the province, with Veesa-Teeleel reed-wardens to the west. <!-- region_note:valley-of-storms/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (6 places, about 121 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (3 places, about 32 people) and The Warden Marches (1 place, about 10 people); 4 places carry no culture in the data. <!-- place:region=valley-of-storms -->
+The places here belong to The Shadowfen Border (Stormhold) (6 places, about 121 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (3 places, about 32 people) and The Warden Marches (1 place, about 10 people); 5 places carry no culture in the data. <!-- place:region=valley-of-storms -->
 
 ## Its history, faith, trade and the present
 
@@ -32,7 +32,7 @@ River and road trade with Morrowind and Alten Corimont, saltrice, crystals and r
 
 A frontier of causeway farms, Archwarden forts and a Vicecanon-run city, still the province's working border with Morrowind. <!-- region_note:valley-of-storms/present -->
 
-Law here, place by place: 10 under native law, 3 under no law and 1 under foreign law. <!-- place_law:region=valley-of-storms -->
+Law here, place by place: 10 under native law, 4 under no law and 1 under foreign law. <!-- place_law:region=valley-of-storms -->
 
 ## Its places
 
@@ -290,13 +290,29 @@ The nearest stop is the rootworm stop at Jal-Veesa, 90 m away across the marsh o
 
 It is to be built from Ruins in Black Marsh North.esp (a ruin imperial: 1 building, 0 interiors, 5 residents, 5 hostile, about 23 m across). The source reads: "Ruins: a ruin imperial built in imperial style with shrine pieces. 5 people live there, 5 hostile. By water." Similar sources: Nightcaller Temple (ruin imperial, 620 buildings, 1 interior), Old Laboratory (ruin imperial, 427 buildings, 1 interior) and Tamriel 18,35 (ruin imperial, 10 buildings, 0 interiors). <!-- place_source:imperial-ruin-m7-m61/0; source_place:blackmarshnorth.marker.ruins; place_source:imperial-ruin-m7-m61/1; place_source:imperial-ruin-m7-m61/2; place_source:imperial-ruin-m7-m61/3 -->
 
+### Proving Ground
+
+A landmark, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is abandoned, held by nobody; nobody lives there. It is drafted: its place files are in newworld/places/proving-ground. <!-- place:proving-ground -->
+
+
+
+Built from: Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone: unlike Lujei and Arorha, which take Keeba Hollow's stilt village, the Proving Ground keeps none of the village round the hut. The rest is our own clearing: a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut is replaced with King of the Murkmire's reed and plank. Still to add: the stations' keepers and things, placed by the stations themselves. <!-- place_note:proving-ground/source -->
+
+It promises the player nothing in its record. <!-- place_give:proving-ground -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band.  <!-- place_law:proving-ground; place_danger:proving-ground -->
+
+The nearest stop is the boat stop at Stormhold, 590 m away across the marsh on foot. No road reaches it. <!-- travel_approach:proving-ground; road_node:place=proving-ground -->
+
+It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." Similar sources: Haj-Uxith (homestead, 7 buildings, 0 interiors), Root Whisper Village (homestead, 8 buildings, 0 interiors) and Traitors Post (homestead, 2 buildings, 0 interiors). <!-- place_source:proving-ground/0; source_place:kingofthemurkmire.keebahollowlocation; place_source:proving-ground/1; place_source:proving-ground/2; place_source:proving-ground/3 -->
+
 ## What ranges it
 
 Risky away from the roads: crocodiles, Naga bands and the haunted ruins. The northern road is mostly safe. <!-- region_note:valley-of-storms/dangers -->
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 6% safe, 8% settled, 50% wild and 36% dangerous. <!-- region:valley-of-storms; cell:region=valley-of-storms -->
 
-Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: the Unbound's hired Naga guards at the fire); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61 -->
+Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: the Unbound's hired Naga guards at the fire); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Nobody). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
 
 ## Hooks the data already holds
 

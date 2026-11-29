@@ -2110,7 +2110,7 @@
   "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3",
   "version": "0.1.0 (row argonia-soundtrack, sound/fx/argonia/amb)",
   "licence": "our own: ElevenLabs Sound Effects v3 outputs through fal.ai belong to the requester, commercial use allowed (fal terms)",
-  "used_by": "the NewWorld profile: far creature calls in the region soundscapes and the alarm calls (docs/design/soundscape.md)",
+  "used_by": "the NewWorld profile: far creature calls and the mangrove mud flats in the region soundscapes, and the alarm calls, ground (mobbing) and aerial (the seet) (docs/design/soundscape.md; research sources in docs/research/soundscape/FINDINGS.md)",
   "linked_or_forked_by": "none: built by tools/newworld/music/soundtrack.py into the same private pack as the music, never committed (decision 0003)",
   "notes": "prompts are our own descriptions of real-world animals and habitats (newworld/sources/soundscape/pieces.json); every other soundscape layer is a sound record of the load order (Skyrim, Tropical Skyrim, King of the Murkmire), referenced, never copied."
  },

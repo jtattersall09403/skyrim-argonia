@@ -46,18 +46,7 @@ static class Own
                         if (a.NewTexture.IsNull || !Cache.TryResolve<ITextureSetGetter>(a.NewTexture.FormKey, out _))
                             a.NewTexture.SetTo(clear);
                 }
-                if (r.TryGetProperty("swaps", out var sw))   // [shape, 3D index, texture set]: the row for that shape set, or added
-                {
-                    st.Model ??= new Model();
-                    st.Model.AlternateTextures ??= new();
-                    foreach (var w in sw.EnumerateArray())
-                    {
-                        var (name, index, set) = (w[0].GetString()!, w[1].GetInt32(), C.Fk(w[2].GetString()!));
-                        var a = st.Model.AlternateTextures.FirstOrDefault(x => x.Name == name && x.Index == index);
-                        if (a == null) st.Model.AlternateTextures.Add(a = new AlternateTexture { Name = name, Index = index });
-                        a.NewTexture.SetTo(set);
-                    }
-                }
+                if (r.TryGetProperty("swaps", out var sw)) st.Model = Swap(st.Model, sw);
                 if (r.TryGetProperty("material", out var mt))   // a weathered twin: the directional material, at its angle
                 {
                     st.Material.SetTo(C.Fk(mt.GetString()!));
@@ -78,11 +67,12 @@ static class Own
                 });
                 continue;
             }
-            if (kind == "furniture")   // a copy of a mod's furniture (the hammock bed: its sleep markers kept)
+            if (kind == "furniture")   // a copy of a mod's furniture, every field kept (the hammock bed, a cloth bed: its pelt parts' alternate textures our cloth)
             {
                 var src = C.Fk(r.GetProperty("copy").GetString()!);
-                var f = (Furniture)ctx.Fc.Plugin(src.ModKey.FileName).Furniture.First(x => x.FormKey == src).Duplicate(fk);
-                f.EditorID = r.GetProperty("edid").GetString();
+                var f = MakeFurniture(ctx.Fc.Plugin(src.ModKey.FileName).Furniture.First(x => x.FormKey == src), fk,
+                    r.GetProperty("edid").GetString()!, r.TryGetProperty("swaps", out var sw) ? sw : null,
+                    r.TryGetProperty("model_file", out var mf) ? mf.GetString() : null);
                 ctx.Localize(f);
                 ctx.Mod.Furniture.Add(f);
                 continue;
@@ -117,6 +107,74 @@ static class Own
                 });
             }
         }
+    }
+
+    /// A model's alternate textures with `swaps` ([shape, 3D index, texture set]) set: the row for that shape set, or added.
+    static Model Swap(Model? model, JsonElement swaps)
+    {
+        model ??= new Model();
+        model.AlternateTextures ??= new();
+        foreach (var w in swaps.EnumerateArray())
+        {
+            var (name, index, set) = (w[0].GetString()!, w[1].GetInt32(), C.Fk(w[2].GetString()!));
+            var a = model.AlternateTextures.FirstOrDefault(x => x.Name == name && x.Index == index);
+            if (a == null) model.AlternateTextures.Add(a = new AlternateTexture { Name = name, Index = index });
+            a.NewTexture.SetTo(set);
+        }
+        return model;
+    }
+
+    /// Our furniture: the source's record under our key and editor id, its model's alternate textures swapped, or its
+    /// model another with the same markers (the hammock bed: vanilla's invisible lie-down marker).
+    public static Furniture MakeFurniture(IFurnitureGetter src, FormKey fk, string edid, JsonElement? swaps, string? modelFile = null)
+    {
+        var f = (Furniture)src.Duplicate(fk);
+        f.EditorID = edid;
+        if (modelFile != null) f.Model = new Model { File = modelFile.Replace('/', '\\').Replace("meshes\\", "") };
+        if (swaps is { } sw) f.Model = Swap(f.Model, sw);
+        return f;
+    }
+
+    /// `ownfurn <rows.json> <out.json>`: each furniture of ours (rows: {edid, copy, swaps}, keys of a scratch plugin)
+    /// made as the writer makes it and compared with its source field by field: every field but the form key, the
+    /// editor id and the model's alternate textures equal, the model's file and data equal, and its alternate
+    /// textures the source's with only the swapped shapes changed.
+    public static int Check(string rowsPath, string outPath)
+    {
+        var rows = JsonDocument.Parse(File.ReadAllText(rowsPath)).RootElement;
+        var mk = ModKey.FromFileName("ArgoniaOwnCheck.esp");
+        uint next = 0x800;
+        var res = new List<Dictionary<string, object?>>();
+        var mask = new Furniture.TranslationMask(defaultOn: true) { FormKey = false, EditorID = false, Model = false };
+        foreach (var r in rows.EnumerateArray())
+        {
+            var key = C.Fk(r.GetProperty("copy").GetString()!);
+            var src = C.Open(key.ModKey.FileName).Furniture.First(x => x.FormKey == key);
+            var sw = r.TryGetProperty("swaps", out var s) ? s : (JsonElement?)null;
+            var f = MakeFurniture(src, new FormKey(mk, next++), r.GetProperty("edid").GetString()!, sw,
+                r.TryGetProperty("model_file", out var mf) ? mf.GetString() : null);
+            var swapped = sw is { } w ? w.EnumerateArray().Select(x => (x[0].GetString()!, x[1].GetInt32())).ToHashSet() : new();
+            var srcAlt = (src.Model?.AlternateTextures ?? (IReadOnlyList<IAlternateTextureGetter>)Array.Empty<IAlternateTextureGetter>())
+                .Where(a => !swapped.Contains((a.Name, a.Index))).Select(a => $"{a.Name}|{a.Index}|{a.NewTexture.FormKey}").OrderBy(x => x);
+            var ourAlt = (f.Model?.AlternateTextures ?? new()).Where(a => !swapped.Contains((a.Name, a.Index)))
+                .Select(a => $"{a.Name}|{a.Index}|{a.NewTexture.FormKey}").OrderBy(x => x);
+            var ourSwaps = (f.Model?.AlternateTextures ?? new()).Where(a => swapped.Contains((a.Name, a.Index)))
+                .Select(a => new object[] { a.Name, a.Index, C.Key(a.NewTexture.FormKey) }).ToList();
+            res.Add(new()
+            {
+                ["edid"] = f.EditorID, ["copy"] = C.Key(key),
+                ["fields_equal"] = f.Equals(src, mask),
+                ["unmasked_equal"] = f.Equals(src),   // false: the key and editor id differ (the comparison is not blind)
+                ["model_file_equal"] = f.Model?.File.DataRelativePath == src.Model?.File.DataRelativePath,
+                ["model_data_equal"] = (f.Model?.Data ?? Array.Empty<byte>()).SequenceEqual(src.Model?.Data?.ToArray() ?? Array.Empty<byte>()),
+                ["other_alt_equal"] = srcAlt.SequenceEqual(ourAlt),
+                ["swaps"] = ourSwaps, ["model_file"] = f.Model?.File.DataRelativePath.ToString(),
+                ["markers"] = src.Markers?.Count ?? 0, ["keywords"] = src.Keywords?.Count ?? 0,
+                ["flags"] = src.Flags?.ToString(), ["interaction_keyword"] = C.Key(src.InteractionKeyword.FormKey),
+            });
+        }
+        File.WriteAllText(outPath, JsonSerializer.Serialize(res, new JsonSerializerOptions { WriteIndented = true }));
+        return 0;
     }
 
     /// one member of a MATO from JSON: a colour or vector [x, y, z] (single-pass colour is three floats), or a number

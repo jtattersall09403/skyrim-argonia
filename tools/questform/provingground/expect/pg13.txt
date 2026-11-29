@@ -1,0 +1,11 @@
+station pg13 ARG_PG_PG13 Station 10: Who must live (walk last: it kills)
+step 1 ask Keeper 10 to begin
+when stage ARG_PG_PG13 >= 10
+expect objective ARG_PG_PG13 10 shown
+step 2 speak with the witness
+when stage ARG_PG_PG13 >= 20
+expect objective ARG_PG_PG13 20 shown
+step 3 kill Keeper 10
+when stage ARG_PG_PG13 >= 90
+expect quest ARG_PG_PG13 failed
+expect done ARG_PG_PG13 90

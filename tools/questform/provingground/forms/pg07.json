@@ -1,0 +1,228 @@
+{
+ "version": 1,
+ "names": {
+  "00000A:Skyrim.esm": "Lockpick"
+ },
+ "quest": {
+  "id": "quest.pg.pg07",
+  "editor_id": "ARG_PG_PG07",
+  "name": "Proving Ground 12: A creature let loose in the hall",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "person.pg07.crab"
+    }
+   ],
+   "journal": "Keeper 12 let a mudcrab loose in the hall."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I went into the hall after the mudcrab."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40,
+     "if_held": "00000A:Skyrim.esm"
+    }
+   ],
+   "journal": "I killed the mudcrab."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I took the lockpick the mudcrab had swallowed."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Go into the hall.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "door.pg07.hall-door"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Kill the mudcrab in the hall.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg07.crab"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Take the lockpick from its body.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "thing.pg07.pick"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg07.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 7220.0,
+    "y": -469510.0,
+    "z": 0.0,
+    "rz": 4.7124
+   },
+   "name": "Keeper 12"
+  },
+  {
+   "id": "door.pg07.hall-door",
+   "kind": "door",
+   "enabled": true,
+   "placement": {
+    "existing": "040024:ArgoniaNWPlaces.esp"
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": 6999.78,
+    "y": -469320.53,
+    "z": 244.95,
+    "rz": 6.3416
+   }
+  },
+  {
+   "id": "person.pg07.crab",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "0E4011:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "0400B0:ArgoniaNWPlaces.esp",
+    "interior": true,
+    "x": 7405.0,
+    "y": -4280.0,
+    "z": 5868.0,
+    "rz": 0.0
+   },
+   "hostile": true
+  },
+  {
+   "id": "thing.pg07.pick",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "00000A:Skyrim.esm"
+    },
+    "carried_by": "person.pg07.crab"
+   },
+   "name": "Lockpick"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg07.begin",
+   "speaker": "person.pg07.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 12.",
+   "text": "Station 12: A creature let loose in the hall.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "use.door.pg07.hall-door.10-20",
+   "kind": "use",
+   "ref": "door.pg07.hall-door",
+   "prerequisite": 10,
+   "sets": 20
+  },
+  {
+   "id": "death.person.pg07.crab.20-30",
+   "kind": "death",
+   "ref": "person.pg07.crab",
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "take.thing.pg07.pick.30-40",
+   "kind": "take",
+   "ref": "thing.pg07.pick",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

@@ -156,6 +156,7 @@ IDSPACE_ECOLOGY = IDSPACE + "#ecology"
 IDSPACE_DRESSING = IDSPACE + "#dressing"
 FORMIDS = "src:newworld/sources/world_formids.json"       # the world file's form ids by name: the writer adds, never changes
 BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/spaces/exterior/refs.jsonl",
+                "src:newworld/places/*/arrival.json",
                 "src:tools/places/__init__.py", "src:tools/places/variant.py")   # which folders are built places
 DBPY = "src:tools/argonia_world/db.py"
 # the world's origin: every position the map's frame gives, and every seed and identity read in the map's frame

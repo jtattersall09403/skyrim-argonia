@@ -7,12 +7,13 @@ things: our generic scripts (`papyrus/ARG_QuestStages.psc`, `ARG_Effects.psc`, `
 is counted in Skyrim.esm where [quest-block-precedent](../research/skyrim/quest-block-precedent.md) or
 [quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) gives it (decision 0034).
 
-Because every quest is built from the same blocks by the same builder, a block proven once in game is proven for every
-quest. The block test (`tools/questform/blocktest/`, two forms that use every trigger, condition and result) is built
-by every seed, read back, compared with its forms, and walked once in game by the owner. A quest needing anything
-outside these blocks is rewritten (the dramatic jobs table in
-[principles/general.md](../../.claude/skills/quest-write/principles/general.md)); a new block is a change to the
-form, the builder, the reader, the paper game and the block test together, proven once by an owner check.
+Because every quest is built from the same blocks by the same builder, a block's shape proven in game is proven for
+every quest built in that shape. Each shape is proven at the proving ground ([block-test](block-test.md)): a station
+per shape, or per pair of shapes that meet in real quests, walked by the owner on a new game with a recorder that
+logs each step's state; a passed shape enters the proven set at the hash of the builder and scripts it is built
+from, and a quest is built only from proven shapes. A quest needing anything outside these blocks is rewritten (the
+dramatic jobs table in [principles/general.md](../../.claude/skills/quest-write/principles/general.md)); a new block
+is a change to the form, the builder, the reader and the paper game together, with its station at the proving ground.
 
 ## Triggers: what moves a stage
 
@@ -104,8 +105,8 @@ typed: a person on the winning navmesh (`plugin.sh inspect navnear`), a thing on
 
 The owner approved these six on 2026-11-13 and opened them to any quest on 2026-11-16 (the "Only for" column is
 where each was first asked for). None is in the form yet: each is a change to
-the form, the builder, the reader, the paper game and the block test together, proven once by an owner check before
-a quest uses it.
+the form, the builder, the reader and the paper game together, with its station at the proving ground, which the
+owner walks before a quest uses it.
 
 | Block | Only for | Likely engine shape |
 |---|---|---|
@@ -134,21 +135,81 @@ before its first use. The middle column is where each was first asked for:
 | a hearing after a fade | the Lampbearers' cases and the Chainbreakers' last quest | a fade, the player moved to the hearing room, the magistrate speaking first |
 | a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things enabled and disabled away from the player |
 
+## How each owed block is built
+
+The recipe each owed block is built to, from how Skyrim's own quests build the same thing. Each is still proven once
+at its block-test station before a quest uses it; the station is named in the block test's walk note. What every
+block shares: the work runs in a stage's rows or an alias event, never in a script of the quest's own; conditions are
+only ever AND-ed (a row with the OR flag binds to the row after it before the ANDs around it, so an "A or B" is two
+lines, never an OR row); a reused vanilla spell or effect is checked for conditions that tie it to its own quest
+(`questcheck` rule `spell-gated`).
+
+- **A choice on a message box.** A Message record of ours with the Message Box flag and one button per choice, each
+  button with its own conditions (a hidden button keeps its place: the numbers of the buttons after it do not move).
+  `Show()` waits for the player and returns the pressed button's number in the record's list; the row that shows it
+  is followed by one SetStage per button. It is shown from a stage's rows once the line that leads to it has ended,
+  never from inside a conversation. `Debug.MessageBox` is not a choice: it does not wait and returns nothing.
+- **A fight that ends in a yield.** Skyrim's brawl, as Skyrim.esm builds it (`DGIntimidateQuest`, measured): a
+  quest of its own (priority 90) whose opponent alias joins the brawl faction (`DGIntimidateFaction`, 04CFA6) and
+  carries `DGIntimidateAliasScript` with the unarmed weapon, and whose player alias carries `DGIntimidatePlayerScript`.
+  Both aliases are Essential while the fight runs: a beaten opponent drops to bleedout instead of dying, and that
+  bleedout is the yield, which sets the fight's stage; the fight quest stops at the yield, its aliases clear, and the
+  person is mortal again. Fists only: a drawn weapon or a spell turns it into an assault. Only an opponent whose voice
+  type is in the brawl's voice list (`VoicesBrawling`, 19 voice types) says the challenge and the yield, so our
+  opponent is given a voice of that list, and the victory reply is our own line for our opponent (vanilla's names only
+  its own people). The Essential flag lives on the fight's own alias, never on the person, and only for the fight:
+  in any other fight the person can die. This is not an exception to "nobody is essential", which is about the people
+  the story lets the player kill: the flag is the brawl's mechanism for the fight's length. `questcheck`'s `mortal`
+  rule refuses an Essential alias on any quest of ours; the fight quest's two aliases are the one shape it allows,
+  and only on a quest whose every ending and yield stage stops it.
+- **An ending scene.** A Scene record owned by the quest: its actors are the quest's aliases by alias number, its
+  phases run in order, its actions name an actor by alias number and a topic of the Scene subtype (SCEN) whose one
+  response carries that speaker's condition. It is started from a stage's rows (`Start()`), never "Begin on Quest
+  Start", which stops a scene from being started again. `ForceStart()` ends any other scene its actors are in;
+  `Start()` waits. The fade is an image space modifier applied and removed around the change (`FadeToBlackImod`),
+  the music a music type added for the scene and removed at its end; the last phase's end sets the stage.
+- **An arrival with no marker until found.** The objective is shown with no target; the next stage, whose objective
+  carries the marker, is set by the player arriving. For a room: the player's alias's location-change event naming the
+  room's location (every carried room has the location of the ground it is entered from, `Write.cs RoomLocations`);
+  for a place outdoors, whose location is its whole region, a trigger box at the place with vanilla's
+  player-only set-stage trigger script.
+- **The player's first theft starts a quest.** An always-running quest's player alias registers for the tracked stat
+  "Items Stolen" (`RegisterForTrackedStatsEvent`); the first event starts the quest. The story manager is used only
+  where a story event exists: its own node under the event's branch node (never a change to a vanilla node), the
+  quest's event code on the quest, no Run Once on a quest the manager starts more than once.
+- **A stage that kills a named person.** The person's who-must-live row closes at the stage before (`must_live` with
+  `to`), then the stage's row kills the person's alias (`Kill()`), which fires the person's death triggers as any death.
+- **A fade after which a person is gone.** The fade in, the person disabled behind it (a row like `switch_off`), the
+  fade out; the person is disabled, never deleted, so a later stage can bring them back.
+- **The player's name set from a conversation.** The name entry opened by a stage's rows after the line ends; a line
+  that then names the player uses the player's alias in a text token (`<Alias=Player>`), and an alias used in a token
+  carries the Stores Text flag.
+- **Learning a power with the word-wall look.** The word wall's own activator and effect shader played at the place,
+  then the power taught by `teach_spell`; a vanilla power reused under our name passes `spell-gated`.
+
 ## Place blocks: records of ours the place layer mints
 
 Our own bases (`tools/places/own_bases.py`, key `ArgoniaOwn.esp:...`) are copies of a held record under our name; the
 draft places them by key, the build (`plan_own`, `Own.cs`) gives each place its own copy and swaps the refs' base. Each
 is proven once, then copied by adding a row to its table.
 
+### The cloth bed
+
+A held bed whose cover is pelt parts (King of the Murkmire's single, double, rustic and Xanmeer beds) becomes a bed
+without fur by a copy of its furniture record whose model's alternate textures point those parts at a texture set of a
+held cloth with the cloth's own normal map (`own_bases.BEDS`, written by `Own.cs` like the Hist's state statics). The
+copy keeps every other field (markers, keywords, flags, sleep interaction); `own_bases.furniture_check()` proves it
+field by field. No mesh is edited and no texture is made. Which bed for which household: `place-adapt`, the swap pass.
+
 ### The hammock bed
 
 A held hammock (Black Marsh North `01hammock`, Journey to Baan Malur `SOMRHammock`) is a static with no sleep marker.
 Place the hammock static as the look and `ArgoniaHammockBed` (`own_bases.HAMMOCK_BED`) at the hammock's origin, same
-rotation. The bed is a copy of Journey to Baan Malur's `SOMRHammockLeft` (one sleeper, vanilla `commonbed01` markers);
-a second sleeper is a second ref of the bed turned half a metre aside. Precedent: that mod places exactly this pair
-(a hammock static and a bed furniture); vanilla puts invisible furniture in odd frames (`DA11AltarInvisibleBed`,
-`InvisibleChair*`). If the bed's own mesh shows through the net, swap its model for the invisible
-`furniture/invisible/laydownmarker01.nif` in the table. Owner check: stand at one placed hammock, press activate, and
+rotation. The bed is a copy of Journey to Baan Malur's `SOMRHammockLeft` (one sleeper) with its model set to vanilla's
+invisible `furniture/invisible/laydownmarker01.nif`, which has the same single sleep marker as the mod's `commonbed01`
+(a fur bed that would show inside the net). A second sleeper is a second ref of the bed turned half a metre aside.
+Precedent: that mod places exactly this pair (a hammock static and a bed furniture), and vanilla puts invisible
+furniture in odd frames (`DA11AltarInvisibleBed`, `InvisibleChair*`). Owner check: stand at one placed hammock, press activate, and
 the player lies down in the net.
 
 ### The weathered twin

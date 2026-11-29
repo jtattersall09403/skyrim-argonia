@@ -3,7 +3,8 @@ files (DLLs, plugins, meshes) and the records the log names. The rules are Phost
 ported by Ciltress's skyrim-modding-tools-core (vendor/, GPL-3.0); report.ts is our entry over them.
 
     python3 -m tools.crashlog <crash-*.log> [--json]     one log on this machine
-    python3 -m tools.crashlog --play [--json]           the play machine's newest crash log, fetched over SSH first
+    python3 -m tools.crashlog --play [--json]           the play machine's newest crash log, fetched over SSH first,
+                                                        with that launch's Papyrus.0.log kept beside it
 
 The play machine's Crash Logger writes `crash-<time>.log` (and older builds `.txt`) to
 Documents/My Games/Skyrim Special Edition/SKSE. A log names where the game crashed, not always why: read the first
@@ -23,6 +24,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SKSE = r"$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE"
+PAPYRUS = r"$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"
+KEEP = Path.home() / ".argonia/logs/play"
 
 
 def report(log: Path) -> dict:
@@ -42,6 +45,26 @@ def fetch_latest(dest: Path) -> Path | None:
     local = dest / Path(name[-1].replace("\\", "/")).name
     subprocess.run([str(run), "get", name[-1].replace("\\", "/"), str(local)], check=True)
     return local
+
+
+def keep_papyrus(crash: Path) -> Path | None:
+    """The Papyrus log of the launch that crashed, kept on this machine: the game overwrites Papyrus.0.log at every
+    launch, so a script's errors and stack dumps before the crash are lost unless fetched with the crash log."""
+    run = REPO / "infra/gpu-box/run.sh"
+    ps = f"if (Test-Path '{PAPYRUS}') {{ (Resolve-Path '{PAPYRUS}').Path }}"
+    name = subprocess.run([str(run), "ps", ps], capture_output=True, text=True).stdout.strip().splitlines()
+    if not name:
+        return None
+    KEEP.mkdir(parents=True, exist_ok=True)
+    local = KEEP / f"{crash.stem}.papyrus.log"
+    if subprocess.run([str(run), "get", name[-1].replace("\\", "/"), str(local)]).returncode != 0:
+        return None
+    return local
+
+
+def papyrus_counts(lines: list[str]) -> dict:
+    """A Papyrus log's errors and stack dumps, counted."""
+    return {"errors": sum("error:" in ln.lower() for ln in lines), "stack_dumps": sum("dumping stack" in ln.lower() for ln in lines)}
 
 
 def text(r: dict) -> str:
@@ -76,6 +99,11 @@ def main(argv: list[str] | None = None) -> int:
             print("no crash log", file=sys.stderr)
             return 2
         r = report(log)
+        if a.play and (pap := keep_papyrus(log)):
+            r["papyrus"] = {"file": str(pap), **papyrus_counts(pap.read_text(errors="replace").splitlines())}
+    if not a.json and r.get("papyrus"):
+        p = r["papyrus"]
+        print(f"papyrus log: {p['file']} ({p['errors']} errors, {p['stack_dumps']} stack dumps)")
     print(json.dumps(r, indent=1, ensure_ascii=False) if a.json else text(r))
     return 0
 
