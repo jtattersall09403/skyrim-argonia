@@ -1,0 +1,203 @@
+{
+ "save_id": "agent-20261129T200343",
+ "place_id": "outpost-m6-m66",
+ "name": "the sick Hist given a little ground of its own, on the sick state only: two withered grey shrubs and three clumps of dry grey grass round its foot (held Dragonborn pieces), beside its fouled sap pool",
+ "at": "2026-11-29T20:03:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK015PLACE",
+    "base": "Dragonborn.esm:019B16",
+    "kind": "tree",
+    "pos": [
+     -44880.0,
+     -538520.0,
+     26.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.0
+    },
+    "why": "the sick state: a shrub withered grey at the sick Hist's west foot, the ground round the tree dying with it",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "outpost-m6-m66.STATE.SICK",
+     "flags": "0"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:03:43Z",
+   "answers": "lead-agent-20261129T200343"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK016PLACE",
+    "base": "Dragonborn.esm:019B16",
+    "kind": "tree",
+    "pos": [
+     -44700.0,
+     -538430.0,
+     27.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.0
+    },
+    "why": "the sick state: a second withered shrub at the sick Hist's north foot",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "outpost-m6-m66.STATE.SICK",
+     "flags": "0"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T20:03:43Z",
+   "answers": "lead-agent-20261129T200343"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK017PLACE",
+    "base": "Dragonborn.esm:016E24",
+    "kind": "tree",
+    "pos": [
+     -44830.0,
+     -538450.0,
+     23.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.0
+    },
+    "why": "the sick state: grass gone grey and dry round the sick Hist's foot",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "outpost-m6-m66.STATE.SICK",
+     "flags": "0"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T20:03:43Z",
+   "answers": "lead-agent-20261129T200343"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK018PLACE",
+    "base": "Dragonborn.esm:016E25",
+    "kind": "tree",
+    "pos": [
+     -44640.0,
+     -538500.0,
+     22.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.0
+    },
+    "why": "the sick state: grass gone grey and dry round the sick Hist's foot",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "outpost-m6-m66.STATE.SICK",
+     "flags": "0"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T20:03:43Z",
+   "answers": "lead-agent-20261129T200343"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK019PLACE",
+    "base": "Dragonborn.esm:016E24",
+    "kind": "tree",
+    "pos": [
+     -44860.0,
+     -538630.0,
+     24.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.0
+    },
+    "why": "the sick state: grass gone grey and dry round the sick Hist's foot",
+    "tier": "AGENT_INVENTED",
+    "enable_parent": {
+     "ref": "outpost-m6-m66.STATE.SICK",
+     "flags": "0"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T20:03:43Z",
+   "answers": "lead-agent-20261129T200343"
+  }
+ ],
+ "notes": [
+  {
+   "id": "lead-agent-20261129T200343",
+   "text": "n4 (#108): the sick Hist reads sick beside the healed one",
+   "at": "2026-11-29T20:03:43Z",
+   "by": "lead"
+  }
+ ]
+}
