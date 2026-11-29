@@ -1341,3 +1341,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
   is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
   fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
+- 2026-11-29, decided by the lead, for the owner to see (#108, D3): a place's walking mesh is judged on what a
+  player meets. The fault is walkable ground that nothing links to, not how many pieces a mesh record has. A piece of
+  at least 4,415 square units with no link to a neighbouring mesh and no door is a fault (that is the smallest 1% of
+  Skyrim's linked pieces). Pieces that are linked, and smaller scraps, are not faults. Skyrim's own data ships 18
+  exterior records in several pieces, and the engine accepts them. The place answers for the unreachable ground its
+  join made; ground already cut off in the world file's own record is reported as the world's.

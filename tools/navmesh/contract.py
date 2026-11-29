@@ -1,6 +1,6 @@
 """Navmesh contract checks, each a pure function over decoded meshes (objects with verts, tri, flags, edge, links, fk).
 
-split_pieces: a NAVM record is one connected piece (separate pieces are separate records joined by NAVI islands).
+split_pieces: no walkable piece of a record that nothing links to (no edge link, no door).
 stacked: two walkable triangles over each other in plan with less than STACK_GAP units between them.
 """
 from __future__ import annotations
@@ -10,6 +10,29 @@ import numpy as np
 STACK_GAP = 64.0
 WATER = 0x200
 LINK_BITS = (1, 2, 4)
+
+
+def pieces(n) -> list[list[int]]:
+    """The pieces of one mesh (each a list of its triangles), joined by internal neighbour edges only, largest first."""
+    t = len(n.tri)
+    lab = list(range(t))
+
+    def f(i):
+        while lab[i] != i:
+            lab[i] = lab[lab[i]]
+            i = lab[i]
+        return i
+    for i in range(t):
+        for k in range(3):
+            e = int(n.edge[i][k])
+            if 0 <= e < t and not int(n.flags[i]) & LINK_BITS[k]:
+                a, b = f(i), f(e)
+                if a != b:
+                    lab[max(a, b)] = min(a, b)
+    groups: dict[int, list[int]] = {}
+    for i in range(t):
+        groups.setdefault(f(i), []).append(i)
+    return sorted(groups.values(), key=len, reverse=True)
 
 
 def components(n) -> list[int]:
@@ -49,13 +72,42 @@ def size_limit(navs: dict) -> list[str]:
     return bad
 
 
+WALKABLE = 4415.0   # units^2: a piece smaller than the smallest 1% of Skyrim.esm's linked exterior pieces is a scrap
+
+
+def piece_area(n, p) -> float:
+    v = np.asarray(n.verts, float)[np.asarray(n.tri)[p]]
+    u, w = v[:, 1, :2] - v[:, 0, :2], v[:, 2, :2] - v[:, 0, :2]
+    return float(np.abs(u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]).sum() / 2)
+
+
+def unreachable(n) -> list[tuple[int, float]]:
+    """The pieces of a record a person cannot reach: of walkable size (WALKABLE) with no edge link out of the record
+    and no door triangle, the record holding other ground (a record that is one piece is the record itself: islands of
+    Skyrim's own are whole records). [(triangles, area)], largest first."""
+    ps = pieces(n)
+    if len(ps) < 2:
+        return []
+    doors = {int(d[0]) for d in getattr(n, "doors", []) or []}
+    out = []
+    for p in ps:
+        if any(int(n.flags[i]) & LINK_BITS[k] for i in p for k in range(3)) or doors & set(p):
+            continue
+        a = piece_area(n, p)
+        if a >= WALKABLE:
+            out.append((len(p), a))
+    return out
+
+
 def split_pieces(navs: dict) -> list[str]:
+    """Walkable ground no person can reach: a piece with no link and no door (pieces that are linked, and scraps, are
+    no finding: Skyrim's own data ships multi-piece records)."""
     bad = []
     for n in navs.values():
-        s = components(n)
-        if len(s) > 1:
-            bad.append(f"{n.fk}: {len(s)} disconnected pieces in one navmesh record (triangles {s}); Skyrim's exterior "
-                       f"records are one piece (14,422 of 14,440): join each piece or give it its own record")
+        u = unreachable(n)
+        if u:
+            bad.append(f"{n.fk}: {len(u)} piece(s) of walkable ground with no edge link and no door, nobody can reach "
+                       f"them ({', '.join(f'{t} triangles, {a:.0f} units2' for t, a in u[:6])})")
     return bad
 
 
@@ -134,11 +186,11 @@ def split_and_stack(fk, n, world=None) -> tuple[list[str], list[str]]:
     if world is None:
         return split + stack, []
     bad, notes = [], []
-    wp, ws = len(components(world)), len(stacked({fk: world}))
-    if len(components(n)) > max(wp, 1):
+    wp, ws = len(unreachable(world)), len(stacked({fk: world}))
+    if len(unreachable(n)) > wp:
         bad += [f"{x} (the place's join; the world file's record has {wp})" for x in split]
-    elif wp > 1:
-        notes.append(f"world navmesh {fk}: {wp} disconnected pieces in the world file's own record (the world's to answer)")
+    elif wp:
+        notes.append(f"world navmesh {fk}: {wp} unreachable piece(s) of walkable ground in the world file's own record (the world's to answer)")
     if len(stack) > ws:
         bad += [f"{x} (the place's join; the world file's record has {ws} such pairs)" for x in stack]
     elif ws:

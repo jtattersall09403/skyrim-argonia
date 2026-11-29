@@ -22,12 +22,19 @@ def square(fk, z=0.0, extra=0.0):
     return mesh(fk, v, t)
 
 
-def test_split_good_and_bad():
-    assert K.split_pieces({"a": square("a")}) == []
+def test_split_flags_walkable_ground_nothing_links_to():
+    assert K.split_pieces({"a": square("a")}) == []                       # one piece: the record itself
+    # a linked square and a walkable triangle (5,000 units2) with no link: the triangle is unreachable
     v = [[0, 0, 0], [100, 0, 0], [100, 100, 0], [0, 100, 0], [500, 0, 0], [600, 0, 0], [600, 100, 0]]
-    t = [(0, 1, 2, -1, -1, 1, 0), (0, 2, 3, 0, -1, -1, 0), (4, 5, 6, -1, -1, -1, 0)]
-    out = K.split_pieces({"b": mesh("b", v, t)})
-    assert len(out) == 1 and "b:" in out[0] and "[2, 1]" in out[0]
+    t = [(0, 1, 2, 0, -1, 1, 1), (0, 2, 3, 0, -1, -1, 0), (4, 5, 6, -1, -1, -1, 0)]
+    out = K.split_pieces({"b": mesh("b", v, t, [(0, "x", 0)])})
+    assert len(out) == 1 and "b:" in out[0] and "1 piece(s)" in out[0]
+    # the same with the lone piece a scrap (50 units2): no finding
+    v2 = v[:4] + [[500, 0, 0], [510, 0, 0], [510, 10, 0]]
+    assert K.split_pieces({"c": mesh("c", v2, t, [(0, "x", 0)])}) == []
+    # the lone piece linked out of the record: no finding
+    t3 = t[:2] + [(4, 5, 6, 1, -1, -1, 1)]
+    assert K.split_pieces({"d": mesh("d", v, t3, [(0, "x", 0), (0, "y", 0)])}) == []
 
 
 def link_pair(gap):
