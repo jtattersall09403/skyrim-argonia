@@ -82,6 +82,12 @@ def faults(place_id: str, M: dict | None = None, share_at=None, kind: str | None
     from tools.places import placemap
     from tools.places.planview import PORCH_WALK, porch_rows
     if M is None:
+        from tools.places import draft_bundle
+        try:   # the map of the place files as they stand: the draft bundle brought level first, as `placemap` does
+            if placemap.BUNDLES.is_relative_to(placemap.ROOT):
+                draft_bundle.build(place_id, placemap.PLACES, placemap.BUNDLES)
+        except Exception:  # noqa: BLE001 - the last good draft bundle still maps
+            pass
         placemap.ensure(place_id)
         M = json.loads((placemap.MAPS / f"{place_id}.json").read_text())
     if share_at is None:
