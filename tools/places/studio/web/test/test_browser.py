@@ -918,3 +918,29 @@ def touch_the_same_with_or_without_a_selection(pad):
     assert out[False][0] == out[False][1] == out[True][0] == out[True][1], out
     pad.ev("studio.selection.clear(); studio.tools.selectionChanged()")
     assert not pad.errors, pad.errors
+
+
+def test_38_pen_picks_and_drags_a_quest_thing(pad):
+    """With the Select tool a pen tap on a quest thing's pin selects it, and a pen drag from it moves its spot (the
+    owner could not pick quest things with the pen: the press went to the lasso, which picks only the place's own)."""
+    pad.page.click("#rail [data-tool=select]")
+    c = pad.ev("(() => { const r = [...studio.model.spaces.exterior.refs.values()][0]; return studio.seated(r).pos; })()")
+    spot = [c[0] + 600, c[1] + 600, c[2]]
+    pad.ev("""(p) => { studio.quests.data = { items: [{ id: 'quest.test/thing.test', quest: 'quest.test', ref: 'thing.test', kind: 'thing',
+                 name: 'Test jar', code: 'T1', appears: { words: 'always' } }], spots: [] };
+               studio.model.quests.set('quest.test/thing.test', { id: 'quest.test/thing.test', quest: 'quest.test', ref: 'thing.test',
+                 space: 'exterior', pos: p, rot: [0, 0, 0] });
+               studio.quests.setShown(true); }""", spot)
+    look_at(pad, "ours", spot)
+    pad.ev("studio.quests.refresh()")
+    x, y = pad.screen("ours", [spot[0], spot[1], spot[2] + 120])
+    pad.pen_tap(x, y)
+    assert pad.ev("studio.quests.sel") == "quest.test/thing.test", "a pen tap picks the quest thing"
+    pad.page.click("#rail [data-tool=select]")
+    n0 = len(pad.ops())
+    pad.pen_drag([(x, y), (x + 40, y), (x + 80, y + 10)])
+    moved = pad.ev("studio.model.quests.get('quest.test/thing.test').pos")
+    assert len(pad.ops()) == n0 + 1 and pad.ops()[-1]["op"].startswith("quest."), pad.ops()[-1:]
+    assert abs(moved[0] - spot[0]) > 20, (moved, spot)
+    pad.ev("studio.undo ? studio.undo() : null")
+    assert not pad.errors, pad.errors

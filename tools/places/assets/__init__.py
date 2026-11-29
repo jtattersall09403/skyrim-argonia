@@ -85,7 +85,7 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
         key = _key(("missing:" + k + json.dumps(bounds)).encode(), _mesh.VERSION)
     elif swap:
         key = _key((key + f"|swap{_mesh.SWAP_VERSION}:" + json.dumps(swap, sort_keys=True)).encode(), _mesh.VERSION)
-    glb = cache.path("mesh", key, f"l{level}.glb")
+    glb = cache.path("mesh", key, f"l{level}.glb" if level < 1 else f"l{level}v{_mesh.LIGHT_VERSION}.glb")
     side = glb.with_suffix(".json")
     if glb.exists() and side.exists():
         cache.touch(glb)

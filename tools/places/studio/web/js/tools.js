@@ -139,10 +139,18 @@ export class Tools {
         const q = a.quests.pick(e); if (q) { t.use('quests'); a.quests.select(q); return; }
         t.tapPick(e, a.ours, a.selection);
       },
-      down: (e) => { if (a.people.dragStart(e)) return; t.lasso = { pts: [[e.x, e.y]], el: t.svg(e.view, t.opts.selMode === 'box' ? 'rect' : 'polygon', { class: 'lasso' }) }; },
-      move: (e) => { if (a.people.drag) a.people.dragMove(e); else t.lassoMove(e); },
-      up: (e) => { if (a.people.drag) { const d = a.people.drag; if (Math.hypot(d.at[0] - d.from[0], d.at[1] - d.from[1]) < 8) { a.people.drag = null; return; } a.people.dragEnd(); } else t.lassoEnd(e, a.ours); },
-      cancel: (e) => { if (a.people.drag) { a.people.drag = null; a.people.refresh(); } t.lasso?.el.remove(); t.lasso = null; t.clearSketch(e.view); },
+      // with the pen or the mouse a press on a quest thing's pin or figure picks and drags it, as a finger's tap does
+      down: (e) => {
+        if (a.people.dragStart(e)) return;
+        if (a.quests.tool.down(e)) { t.questDrag = true; return; }
+        t.lasso = { pts: [[e.x, e.y]], el: t.svg(e.view, t.opts.selMode === 'box' ? 'rect' : 'polygon', { class: 'lasso' }) };
+      },
+      move: (e) => { if (a.people.drag) a.people.dragMove(e); else if (t.questDrag) a.quests.tool.move(e); else t.lassoMove(e); },
+      up: (e) => {
+        if (t.questDrag) { t.questDrag = false; a.quests.tool.up(e); t.use('quests'); a.panels.open('quests'); return; }
+        if (a.people.drag) { const d = a.people.drag; if (Math.hypot(d.at[0] - d.from[0], d.at[1] - d.from[1]) < 8) { a.people.drag = null; return; } a.people.dragEnd(); } else t.lassoEnd(e, a.ours);
+      },
+      cancel: (e) => { if (t.questDrag) { t.questDrag = false; a.quests.tool.cancel(e); } if (a.people.drag) { a.people.drag = null; a.people.refresh(); } t.lasso?.el.remove(); t.lasso = null; t.clearSketch(e.view); },
     });
   }
   lassoMove(e) {

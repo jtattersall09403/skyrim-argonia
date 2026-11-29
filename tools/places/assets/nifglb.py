@@ -36,6 +36,7 @@ from tools.places.assets.glb import Builder
 NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin" / "nifdump"))
 VERSION = 8  # bump when the GLB this writes changes; it is part of every cache key
 LIGHT_TRIS = 1500
+LIGHT_VERSION = 2  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept
 ALPHA_BLEND, ALPHA_TEST = 0x1, 0x200
 TREE_ANIM = 1 << 29
 
@@ -120,6 +121,14 @@ def _simplify(s: dict, ratio: float) -> dict:
     return t
 
 
+def simplifiable(s: dict) -> bool:
+    """Whether the light model may thin a shape: an opaque, one-sided surface. A leaf, vine or moss card is a flat
+    plane cut out by its texture's alpha; collapsing its edges tears the plane and smears its UVs, so the cut-out
+    falls apart into shards. Such shapes (alpha-tested, blended or two-sided) are kept whole at every level."""
+    al = s.get("alpha") or {}
+    return not (al.get("flags", 0) & (ALPHA_TEST | ALPHA_BLEND)) and not (s.get("shader") or {}).get("two_sided")
+
+
 def is_effect(s: dict) -> bool:
     """An effect shader's shape, or a lit plane textured from the effects folder (a fire's heat-haze plane, whose
     "diffuse" is a refraction normal map and would be drawn as a rainbow sheet)."""
@@ -173,7 +182,7 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None) -> tuple[b
     full = sum(s["tris"] for s in shapes)
     if level >= 1 and full > LIGHT_TRIS:
         ratio = 1.0 - max(LIGHT_TRIS, full // 4) / full
-        shapes = [_simplify(s, ratio) for s in shapes]
+        shapes = [_simplify(s, ratio) if simplifiable(s) else s for s in shapes]
     g = Builder()
     textures = set()
     for s in shapes:
