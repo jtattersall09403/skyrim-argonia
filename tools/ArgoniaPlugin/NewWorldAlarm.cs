@@ -18,14 +18,18 @@ using Noggog;
 //     each gated on the player's region (IsPlayerInRegion), the hours of its voice, the target's keyword ANW_AlarmPredator, the
 //     target out of combat and alive, and no cooldown on the target; plus a cooldown effect (keyword
 //     ANW_AlarmCooldown, the spec's seconds) so a predator standing near calls the alarm once per cooldown;
-//   - ANW_AlarmPredator goes on every ecology actor whose kind is in the spec's predators (NewWorld.Ecology).
+//   - ANW_AlarmPredator goes on every ecology actor whose kind is in the spec's predators (NewWorld.Ecology), and
+//     ANW_AlarmPredatorAir on those in air_predators: the aerial voice (the seet) answers only them, the mobbing never;
+//   - the hush: ANW_AlarmHushEffect in the call holds the global ANW_AlarmHush up for the spec's hush_s by the generic
+//     ANW_GlobalForDuration script; the frog and insect layers' sound copies are gated on it (NewWorldAtmosphere).
 // Ids: 0x090380 + i (the idspace row `soundscape`). Never levelled: nothing here reads the player's level.
 static class NewWorldAlarm
 {
     public const uint IdBase = 0x090380, IdEnd = 0x0903FF;
     public static JsonElement? Spec;                     // atmosphere.json "alarm" (soundscape.py spec)
     public static Dictionary<string, FormKey> SoundKeys = new();
-    static Keyword? predator;
+    static Keyword? predator, air;
+    static GlobalShort? hush;
     static readonly FormKey PlayerRef = FormKey.Factory("000014:Skyrim.esm");
     // a voice still waiting for its own piece plays the load order's nearest call
     static readonly Dictionary<string, (string plugin, string edid)> Fallback = new()
@@ -51,6 +55,25 @@ static class NewWorldAlarm
         }
         n.Keywords ??= new();
         if (!n.Keywords.Any(k => k.FormKey == predator.FormKey)) n.Keywords.Add(predator.ToLink());
+        // a predator that hunts from the air: the aerial voice (the seet) answers it, not the mobbing
+        if (s.TryGetProperty("air_predators", out var ap) && ap.EnumerateArray().Any(p => p.GetString() == kind))
+        {
+            var a = Air(mod);
+            if (!n.Keywords.Any(k => k.FormKey == a.FormKey)) n.Keywords.Add(a.ToLink());
+        }
+    }
+
+    // The global the hushed soundscape layers are gated on (NewWorldAtmosphere): above 0 while an alarm's hush runs.
+    public static GlobalShort HushGlobal(SkyrimMod mod)
+    {
+        if (hush is null) { hush = new GlobalShort(K(mod, 8), SkyrimRelease.SkyrimSE) { EditorID = "ANW_AlarmHush", Data = 0 }; mod.Globals.Add(hush); }
+        return hush;
+    }
+
+    static Keyword Air(SkyrimMod mod)
+    {
+        if (air is null) { air = new Keyword(K(mod, 10), SkyrimRelease.SkyrimSE) { EditorID = "ANW_AlarmPredatorAir" }; mod.Keywords.Add(air); }
+        return air;
     }
 
     public static int Attach(SkyrimMod mod, Worldspace ws, ForeignCopy fc)
@@ -76,13 +99,17 @@ static class NewWorldAlarm
         var hours = s.GetProperty("hours");
         float H(string w, int i) => hours.GetProperty(w)[i].GetSingle();
         var land = new List<string>();
+        List<string>? aerial = null;
         foreach (var v in s.GetProperty("voices").EnumerateObject())
         {
             var rs = v.Value.EnumerateArray().Select(x => x.GetString()!).Where(loc.ContainsKey).ToList();
+            if (v.Name == "aerial") { aerial = rs; continue; }
             voices.Add((v.Name, rs, H("day", 0), H("day", 1)));
             if (v.Name != "coast") land.AddRange(rs);
         }
         voices.Add(("night", land, H("night", 0), H("night", 1)));
+        if (aerial is not null) voices.Add(("aerial", aerial, H("day", 0), H("day", 1)));
+        var airKw = Air(mod);
         uint i = 0x10;
         int made = 0;
         foreach (var (voice, regions, a, b) in voices)
@@ -98,6 +125,17 @@ static class NewWorldAlarm
             {
                 d.SoundFiles.Clear();
                 d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>($"fx\\argonia\\amb\\{pid}.wav"));
+            }
+            // pitch and volume variance against repetition, and the piece's output model (the aerial call spread wide)
+            if (ours)
+            {
+                if (pc.TryGetProperty("freq_variance_pct", out var fv)) d.PercentFrequencyVariance = (sbyte)fv.GetInt32();
+                if (pc.TryGetProperty("db_variance", out var dv)) d.Variance = (byte)dv.GetInt32();
+                if (pc.TryGetProperty("output", out var om) && om.ValueKind == JsonValueKind.String)
+                {
+                    var o = om.GetString()!.Split(':');
+                    d.OutputModel.SetTo(fc.Get(o[0], o[1]));
+                }
             }
             mod.SoundDescriptors.Add(d);
             var marker = new SoundMarker(K(mod, i + 1), SkyrimRelease.SkyrimSE) { EditorID = $"ANW_AlarmSoun_{voice}" };
@@ -129,6 +167,9 @@ static class NewWorldAlarm
                 foreach (var h in Hours(a, b)) fx.Conditions.Add(h);
                 fx.Conditions.Add(Cond(new GetGlobalValueConditionData { Global = { Link = { FormKey = sw.FormKey } } }, mode));
                 Target(fx.Conditions, cool.FormKey);
+                // the air and the ground sound different: the aerial voice only for a flying predator, the mobbing never for one
+                if (voice != "night")
+                    fx.Conditions.Add(Cond(new HasKeywordConditionData { Keyword = { Link = { FormKey = airKw.FormKey } } }, voice == "aerial" ? 1 : 0));
                 call.Effects.Add(fx);
                 made++;
             }
@@ -146,6 +187,25 @@ static class NewWorldAlarm
             Keywords = new() { cool.ToLink() },
         };
         mod.MagicEffects.Add(ce);
+        // the hush: when a predator calls, the frogs and insects near the player fall quiet for the spec's seconds. No record
+        // can raise a global and no condition on the player sees a predator near, so a generic script effect holds the global
+        // (ANW_GlobalForDuration: +1 at its start, -1 at its end); without the script the calls still play and nothing hushes
+        var hg = HushGlobal(mod);
+        var he = new MagicEffect(K(mod, 9), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "ANW_AlarmHushEffect",
+            Flags = MagicEffect.Flag.Painless | MagicEffect.Flag.HideInUI | MagicEffect.Flag.NoArea | MagicEffect.Flag.NoMagnitude
+                    | MagicEffect.Flag.NoHitEvent | MagicEffect.Flag.NoDeathDispel,
+            Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script),
+            CastType = CastType.Concentration, TargetType = TargetType.Aimed,
+            MagicSkill = ActorValue.None, ResistValue = ActorValue.None, SecondActorValue = ActorValue.None,
+            VirtualMachineAdapter = new VirtualMachineAdapter { Scripts = { new ScriptEntry { Name = "ANW_GlobalForDuration",
+                Properties = { new ScriptObjectProperty { Name = "Held", Object = hg.ToLink() } } } } },
+        };
+        mod.MagicEffects.Add(he);
+        var hfx = new Effect { BaseEffect = he.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = s.GetProperty("hush_s").GetInt32() } };
+        Target(hfx.Conditions, cool.FormKey);
+        call.Effects.Add(hfx);
         var cfx = new Effect { BaseEffect = ce.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = (int)cooldown } };
         Target(cfx.Conditions, cool.FormKey);
         call.Effects.Add(cfx);

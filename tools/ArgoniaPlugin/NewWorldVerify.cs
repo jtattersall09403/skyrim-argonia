@@ -119,6 +119,10 @@ static class NewWorldVerify
                 hit_sounds = mod.MagicEffects.Where(e => e.EditorID?.StartsWith("ANW_AlarmCall_") == true && !e.EditorID.EndsWith("_Script"))
                     .Count(e => (e.Sounds ?? []).Count == 1),
                 predators = mod.Npcs.Count(n => n.Keywords?.Any(k => Ed(k.FormKey) == "ANW_AlarmPredator") == true),
+                air_predators = mod.Npcs.Count(n => n.Keywords?.Any(k => Ed(k.FormKey) == "ANW_AlarmPredatorAir") == true),
+                // the hushed soundscape layers: our sound copies gated on the global ANW_AlarmHush
+                hushed = mod.SoundDescriptors.Count(d => d.EditorID?.EndsWith("_hush") == true
+                    && d.Conditions.Any(c => c.Data is IGetGlobalValueConditionDataGetter g && Ed(g.Global.Link.FormKey) == "ANW_AlarmHush")),
             },
             ["locations"] = mod.Locations.Select(l => new
             {
