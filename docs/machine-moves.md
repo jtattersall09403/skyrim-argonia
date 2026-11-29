@@ -165,6 +165,7 @@ sha256 before and after (the plugins, form ids, read-back forms, questcheck outp
 | Command | Before | After |
 |---|---|---|
 | `tools.places check jal-veesa` (end to end) | 9.6 GB, 134 s | 1.6 GB, 45 s |
+| `tools.places build outpost-m11-m63` (end to end, with its navmesh steps) | not measured (its writer 5.6 GB) | 3.4 GB, 136 s (48 s of it waiting on the place lock) |
 | places `dump` (the check's world read) | 11.4 GB, 47 s | 1.5 GB, 18-25 s |
 | places `write` (the build's plugin, seven shards) | 5.6 GB, 42-47 s | 3.4 GB, 36-56 s |
 | places `world` (a build's cell facts) | 0.5 GB, 2 s | 0.5 GB, 2 s |
