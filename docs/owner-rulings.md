@@ -487,6 +487,17 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   programme itself, the Root-Folk houses and the record rewrites wait on his reply
   ([PROPOSAL](research/new-art/PROPOSAL.md)).
 
+- **2026-11-29, Helstrom as a city (decided by the lead, for the owner to confirm, #108).** The world's road through
+  the west districts is Helstrom's main street, as in Skyrim's towns, and it goes on as the Hist Road to the Hist
+  Square. The old walks' trunk is the narrower Market Street. The East Causeway brings the three roads that meet
+  north-east of the city in over a rope bridge. Each way in is marked by carved totems, Xanmeer banners and a lamp post.
+  The main streets and the lanes are painted, because a city whose streets cannot be seen is a plain visible fault
+  under the "least ground repainting" ruling. Six houses that stood on the world road's painted bed were moved off it
+  to front the road, and eight cave rocks lying on it were taken away. Fourteen houses that shared one copied room
+  each now have a home of their own from King of the Murkmire, chosen for who lives there. Nesh-Deeka's house keeps
+  the source's room because its quest spots stand in it. Every bed has no fur: the graded beds go by the sleepers'
+  wealth, with cloth mats for the rest of each household.
+
 ## Writing
 
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the old version's quests set in Black Marsh &
