@@ -162,9 +162,6 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             p_, _o = _opts(act, {"until-feet-buried": False, "depth": True, "force": False})
             mv = [float(v) for v in p_[1:4]] if verb == "move" else [0.0, 0.0, float(res["dz"] or 0)]
             res["decks"] = hands.deck_heights(sc, _rows(sc, sc.resolve(p_[0])), *mv)
-        if vw and verb == "swap":   # the after view looks at the piece that now stands where the old one did
-            moved = {s["old"]: s["new"] for s in res.get("swaps") or []}
-            vw = [moved.get(w, w) for w in vw]
         if vw:
             after = view(d, place, sess["strokes"], vw[0], vw[1:], keep=True, cam=before["cam"], space=space)
             p = _out(place, f"{verb}-before-after")
