@@ -30,7 +30,9 @@ static class QuestFormRead
         Directory.CreateDirectory(outDir);
         var formed = mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript).ToList();
         // a form's fight quests (QuestForm.FightQuest) are read with the form that starts them
+        Survey.Lap("load");
         var ctx = new Ctx(mod, all, formed, mods);
+        Survey.Lap("context");
         var bad = 0;
         foreach (var q in formed)
         {
@@ -47,6 +49,7 @@ static class QuestFormRead
         foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId && !formed.Any(f => q.EditorID?.StartsWith(f.EditorID + "_Fight_") == true)))
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
             { bad++; Console.WriteLine($"FAIL questform-read {q.EditorID}: runs a generic script without being a form-built quest"); }
+        Survey.Lap("read");
         Console.WriteLine($"questform-read: {formed.Count - bad} of {formed.Count} form-built quests read back");
         return bad == 0 ? 0 : 1;
     }
@@ -54,29 +57,28 @@ static class QuestFormRead
     sealed class Ctx
     {
         public readonly ISkyrimModGetter Mod; public readonly List<ISkyrimModGetter> All; public readonly List<IQuestGetter> Formed;
-        public readonly Dictionary<FormKey, (IPlacedGetter rec, ModKey from)> Placed;
+        public readonly PlacedTable Placed;
         readonly List<ISkyrimModGetter> loaded;
         /// The load order's winner of a reference without our plugin: the same as Placed's unless we override it, then
-        /// looked up in the load order alone (only for the few refs a form uses: a whole second table of a world's
-        /// millions of refs costs more memory than the build machine has beside other lanes).
+        /// looked up in the load order alone (a second table of the refs' winners, kept as plain values, made only
+        /// when a form uses a ref our plugin overrides).
         public IPlacedGetter? OrigOf(FormKey k)
         {
             if (k.ModKey == Mod.ModKey) return null;   // a reference of ours has no winner without us
             if (Placed.TryGetValue(k, out var p) && p.from != Mod.ModKey) return p.rec;
-            for (var i = loaded.Count - 1; i >= 0; i--)
-                if (loaded[i].EnumerateMajorRecords<IPlacedGetter>().FirstOrDefault(r => r.FormKey == k) is { } r) return r;
-            return null;
+            return (without ??= Survey.Placed(loaded)).TryGetValue(k, out var o) ? o.rec : null;
         }
+        PlacedTable? without;
         public readonly Dictionary<FormKey, (FormKey cell, FormKey world, bool interior)> Where = [];
         public readonly Dictionary<(FormKey, int, int), FormKey> Grid = [];
         public readonly Dictionary<FormKey, (List<Rw> rows, Dictionary<int, (int from, int to)> stages, string qid)> Rows = [];
         public readonly IQuestGetter? Watch;
-        public readonly Dictionary<FormKey, IMajorRecordGetter> Recs = [];
+        public readonly RecordTable Recs;
         public readonly List<string> Labels = [];   // every form-built quest's labels, in the plugin's order
         public Ctx(ISkyrimModGetter mod, List<ISkyrimModGetter> all, List<IQuestGetter> formed, List<ISkyrimModGetter> loaded)
         {
             Mod = mod; All = all; Formed = formed;
-            Placed = Survey.Winners<IPlacedGetter>(all);
+            Placed = Survey.Placed(all);
             this.loaded = loaded;
             foreach (var m in all)
             {
@@ -93,9 +95,7 @@ static class QuestFormRead
                     foreach (var r in c.Persistent.Concat(c.Temporary)) Where[r.FormKey] = (c.FormKey, FormKey.Null, true);
             }
             Watch = mod.Quests.FirstOrDefault(q => q.EditorID == QuestForm.WatchId);
-            foreach (var m in all)
-                foreach (var r in m.EnumerateMajorRecords().Where(r => r is not IPlacedGetter and not INavigationMeshGetter and not IDialogResponsesGetter))
-                    Recs[r.FormKey] = r;
+            Recs = Survey.Records(all);
             foreach (var q in formed)
             {
                 var s = q.VirtualMachineAdapter!.Scripts.Single(x => x.Name == QuestForm.StagesScript);
@@ -692,9 +692,9 @@ static class QuestFormRead
         var cell = CellOf(c, k, rec);
         var p = rec switch { IPlacedNpcGetter n => n.Placement!.Position, IPlacedObjectGetter o => o.Placement!.Position, _ => default };
         var near = QuestForm.Neighbours(c.Grid, cell, c.Where[k].world, c.Where[k].interior, p).ToHashSet();
-        var meshes = c.All.SelectMany(m => m.EnumerateMajorRecords<ICellGetter>().Where(x => near.Contains(x.FormKey))).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
-        foreach (var m in Enumerable.Reverse(c.All))
-            foreach (var nav in m.EnumerateMajorRecords<INavigationMeshGetter>().Where(n => meshes.Contains(n.FormKey) && n.Data != null))
+        var meshes = c.Placed.Copies(near).SelectMany(x => x.NavigationMeshes.Select(n => n.FormKey)).ToHashSet();
+        // whether any plugin's copy of those navmeshes has the triangle (the plugins' order cannot change the answer)
+        foreach (var nav in Survey.Navs(c.All).Copies(meshes).Where(n => n.Data != null))
             {
                 var v = nav.Data!.Vertices;
                 foreach (var t in nav.Data.Triangles)
