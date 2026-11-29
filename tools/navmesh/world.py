@@ -62,9 +62,9 @@ class Land:
         return g.cx0, g.cy_bottom, g.cx0 + g.cells_x - 1, g.cy_top
 
 
-def table_cells(path: Path = CELL_TABLE) -> dict[tuple[int, int], dict]:
+def table_cells(path: Path | None = None) -> dict[tuple[int, int], dict]:
     out = {}
-    for ln in path.read_text().splitlines():
+    for ln in (path or CELL_TABLE).read_text().splitlines():   # read at the call: the small world re-roots it
         if ln.strip():
             r = json.loads(ln)
             out[(r["x"], r["y"])] = r

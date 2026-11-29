@@ -36,7 +36,9 @@ REAL = REPO / "out" / "newworld"
 REAL_DB = REPO / "newworld/story/data/db"
 ROOT = REPO / "out" / "newworld-small"
 PLUGIN = "out/newworld-small/plugin"
-BLOCK = (4, -134, 16, 16)        # south-west cell x, y; cells east, cells north
+from tools.newworld import frame as _frame  # noqa: E402
+# south-west cell x, y (the map's own numbering, made the world's by its origin); cells east, cells north
+BLOCK = (4 + _frame.SHIFT[0], -134 + _frame.SHIFT[1], 16, 16)
 # What the block was chosen to hold; `cut` and the `holds` check prove each on every run, so a world that changes
 # under the block says so instead of testing less.
 HOLDS = ("three regions (valley-of-storms, chixathe-mesa, arnesian-jungle) and the seams between them; still water "

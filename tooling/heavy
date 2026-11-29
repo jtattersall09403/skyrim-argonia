@@ -42,8 +42,14 @@ need = 10000 if big else 3000 if (COMPILE or LIGHT or any(k in line for k in GAT
 # headroom; only what still peaks above about 6 GB takes the whole-world turn
 MEASURED = (("tools.places check", 3000), ("tools.places build", 5000), ("draft_check", 3000), ("tools.places draft check", 3000),
             ("questform-read", 4000), ("questcheck", 5000), ("pg-test", 8000),
-            # the world file's own writer and the world rebuild load the whole province (not yet measured to a
-            # number: seen above 5 GB and rising two minutes in): they take the whole-world turn
+            # the world file's steps, measured over the whole province (2026-11-29, docs/machine-moves.md): the
+            # writer 6.0 GB and the map step 5.2 GB take the whole-world turn; the read-back 1.6 GB does not
+            ("world.sh write", 7000), ("world.sh map", 6500), ("world.sh check", 2500),
+            # the origin's move: its relabel 0.12 GB; its world-file comparer 3.5 GB
+            ("tools.newworld.origin compare", 4000), ("tools.newworld.origin", 1500),
+            # the navmesh over the whole province: 1.6 GB, 17 to 32 minutes
+            ("tools.navmesh build", 2500),
+            # the world rebuild loads the whole province: the whole-world turn
             ("world.sh", 10000), ("rebuild.sh", 10000), ("newworld write", 10000))
 if not COMPILE and not LIGHT:
     for k, mb in MEASURED:
