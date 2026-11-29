@@ -138,23 +138,39 @@ proven when an agent builds with it:
    properties); its owner walk check reuses the block's state assertions as its own checklist.
 4. A changed block (its builder output or generic script) leaves the proven set until the block test is walked again.
 
-## Follow-up, specified: a room made new from a kit (parked by the lead until the place lanes land)
+## A room made new from a kit (as built)
 
-Today a room is always a copy of a source cell entered by that cell's own way out. A room made new (an empty cell
-whose lighting, sound and flags come from a named source cell of the same kit, every piece ours) needs:
+A room made new is an empty copy of a source cell of the kit: its header (lighting template, sound, flags) and none
+of its refs; every piece, its way in among them, is ours. Recipe: `.claude/skills/place-kit-rooms/SKILL.md`, and
+`place-rooms` (when to make one rather than carry one).
 
-1. `room.cut` `{"empty": true}`: `tools/places/build.py in_cut` and `tools/places/draft/interiors.py in_cut` keep
-   nothing (the copy's header stays the source cell's); `check.py` rooms check expects no source refs.
-2. The way in as an added door: `room.door` may name a `draft.add` door row standing in the room (`space`, `pos`
-   [x, y, z], `base`, `arrival` [x, y, z]) instead of a source door; `draft/adds.py room()` pairs it with the outside
-   door as it pairs a back door, and stops requiring a way out among the source's loads; `draft_bundle.py` and the
-   build's `doors` check read it the same way.
-3. The navmesh: the build meshes the room from our refs' collision (the cut path, `room_mesh` empty), one island
-   reaching every arrival.
-4. Tests: an empty copy keeps the source header and no refs; a room whose only door is added builds with its door
-   paired both ways; the `doors`/`rooms` checks pass on it; the scratch run below repeated with an empty cell.
-5. Skill: `place-rooms` gains "A room made new" (an empty copy, its door added) and `place-kit-rooms` says to start
-   from it where no cell of the kit has a usable entrance.
+- `room.cut` `{"empty": true}`: `build.in_cut` keeps nothing, `draft/interiors.kept` keeps nothing, and through them
+  `draft_bundle.copy_space` and the build's `rooms` check expect no source refs.
+- The way in: `room.door` names the key (or id) of an added door row standing in the room (`space`, `pos`, `rot_z`,
+  `base`, `arrival`); `draft/adds.py room()` pairs it with the outer door both ways, persistent, landing facing
+  away from the door; the build's `doors` check reads it as any pair.
+- The navmesh: the build meshes the room from our pieces' collision (no source mesh), one island.
+- The look tools: the room's floor is its laid pieces' highest walked surface (`look/room.pieces_floor`), never the
+  source cell's navmesh; a kit hall counts as the room's shell (`look/capture.shell`: never a blocker in a capture,
+  and measured by its real walls and floor in `interiors check`'s bleed test); the walk's eye is never stepped out
+  through a one-sided wall, and in a room the walk stops on the room's floor.
+- Sealed: `python -m tools.places.kit leaks <place> <room>` casts rays from every floor point a player stands at
+  (clear of the walls) and lists any that meet no geometry; `unjoined` proves openings meet, this proves the eye sees
+  no void.
+- Tests: `tools/tests/test_places_room_new.py` (an empty copy keeps the header and no refs; a room whose only door
+  is added is paired both ways and needs one; the rooms and doors checks pass on it; the floor from the pieces; a kit
+  hall is shell; a thing bleeds only into a hall's real walls), `test_kit.py` (a closed box is sealed, a box with a
+  wall gone leaks), `test_look_next_id.py` (a hand id in a room never takes one of another space).
+
+The proof (a scratch place `scratch-kit`, deleted after): "Sunken Ayleid Ruin", a copy of `LoreisianInt01` made
+empty, entered from a door outside by an added Ayleid door (`AYLDLDoor02`) at the top of King of the Murkmire's own
+stair entrance. Four rooms, laid by hand from the Ayleid kit and its mossy and wet-stone variants: the entrance stair
+and passage; a four-way crossing with a south alcove; a burial room 320 units down a large-hall stair (a hall and a
+dead end: the catacomb-wall piece was dropped when the leak check found it open at its side); a shrine of Auriel 320
+units up a stair past a gate frame. `kit.unjoined` empty and `kit leaks` "sealed" (13 pieces); welkynd clusters with
+their paired lights in each room, a sarcophagus and grave jars, the sun pedestal and candle plates, fallen stone and
+tiles along the passages; `interiors check` found no floater, bleeder or lone thing. The build planned the room's
+navmesh: "the source has no navmesh over the kept room; generated (297 triangles)".
 
 ## Our bridge today, for a waitUntil recorder (row A2)
 

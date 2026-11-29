@@ -48,6 +48,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F5 | FreeClimb set to W + Left Shift | stack | done (freeclimb row: Entry W+LShift, Hop LShift, wall-run Alt; controls.md true) |
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
+| K1 | A room made entirely new from a kit (not only a carried room grown by kit pieces): built, proven and in the place skills | kit-rooms | done (empty copy + added door through draft, build and checks; kit leaks, kit walk, stair ramps, reach-only mesh; a four-room Ayleid ruin built, walked and looked at, then removed; place-kit-rooms, place-rooms, place-system) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 **Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths

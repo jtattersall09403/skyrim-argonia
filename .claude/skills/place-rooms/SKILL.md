@@ -1,6 +1,6 @@
 ---
 name: place-rooms
-description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
+description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, a room made new from a kit when no held cell serves, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
 ---
 
 # Rooms
@@ -29,10 +29,19 @@ Where the door opens onto a porch, set the door `on` its building and the arriva
 `python3 -m tools.places draft add <place_id>`: it copies the room, pairs the doors and removes every further way
 out. A room's own inner door (a cellar off a hall) is kept by copying the cell whole.
 
-## A room grown from a kit
+## A room made new, or grown from a kit
 
-A ruin, a hall or a chamber that no source cell holds as it is: a copied cell of the same kit grown by its pieces
-(`place-kit-rooms`), then paired and named here like any other.
+Carry a room wherever a held cell serves the record as it is, or with a strip, a cut or its furnishing redone. Make
+one new only when none does: a ruin, a cave run or a chamber the story needs whose plan no held cell has.
+
+- **Made new**: the door row's `room` with `cut` `{"empty": true}` copies only the source cell's header (lighting
+  template, sound, flags), none of its refs; `door` names the key of an added door row standing in the room
+  (`space`, `pos`, `rot_z`, `base`, `arrival` [x, y, z] on its floor), and `draft add` pairs it with the outer door
+  both ways. Every piece is laid by hand from the kit (`place-kit-rooms`).
+- **Grown**: a cut copy keeping the source's entrance, extended by the kit's pieces (`place-kit-rooms`).
+
+Either is then lit, named, furnished and looked at here like any other room; the build meshes its navmesh from the
+pieces laid.
 
 ## A room inside another, a back door
 
