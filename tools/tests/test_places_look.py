@@ -929,6 +929,20 @@ def test_a_town_s_section_is_its_middle_at_a_readable_scale_and_its_subject_what
     assert survey.section_verdict({"capture": "failed", "subject_seen": 0.0, "why": "not drawn"})["capture"] == "failed"
 
 
+def test_a_swap_that_raises_a_lantern_keeps_its_light_where_it_burns():
+    """A lantern swapped for a taller one is raised to keep its underside; the light seated on it keeps its height,
+    its seat's dz lowered by the same amount, so the seat check still finds it where it is."""
+    from types import SimpleNamespace
+    from tools.places.look.verbs import riders_kept
+    light = {"id": "p.L", "pos": [0.0, 0.0, 145.0], "seat": {"mode": "on", "on": "p.LANTERN", "dz": -16.6}}
+    other = {"id": "p.X", "pos": [0.0, 0.0, 10.0], "seat": {"mode": "on", "on": "p.DECK", "dz": 3.0}}
+    sc = SimpleNamespace(space="exterior", files={"spaces": {"exterior": {"refs": [light, other]}}})
+    ops = riders_kept(sc, "p.LANTERN", 17.0)
+    assert [o["id"] for o in ops] == ["p.L"]
+    assert ops[0]["after"] == {"pos": [0.0, 0.0, 145.0], "seat": {"mode": "on", "on": "p.LANTERN", "dz": -33.6}}
+    assert riders_kept(sc, "p.LANTERN", 0.0) == []
+
+
 def test_a_moves_after_view_is_framed_on_the_thing_where_it_now_is():
     """The before and after of a move: the same camera, carried with the thing, so the after shows it at its new
     spot, not the empty ground it left."""

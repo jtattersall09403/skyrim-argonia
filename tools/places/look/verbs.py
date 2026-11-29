@@ -1253,6 +1253,25 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     raise ValueError(verb)
 
 
+def riders_kept(sc, carrier: str, dz: float) -> list[dict]:
+    """What is seated `on` a piece whose height changes by dz while it stays where it is (a lantern's light, when the
+    lantern is swapped and raised to keep its underside): one ref.move per rider setting its seat's dz so the seat
+    still gives the height it has."""
+    if not dz:
+        return []
+    space_rows = sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else sc.refs.values()
+    out = []
+    for q in space_rows:
+        s = q.get("seat") or {}
+        if q.get("removed") or s.get("mode") != "on" or s.get("on") != carrier:
+            continue
+        ns = dict(s, dz=round(float(s.get("dz", 0.0)) - dz, 3))
+        out.append({"op": "ref.move", "space": sc.space, "id": q["id"], "call": "fault",
+                    "before": {"pos": copy.deepcopy(q["pos"]), "seat": copy.deepcopy(s)},
+                    "after": {"pos": copy.deepcopy(q["pos"]), "seat": ns}})
+    return out
+
+
 def _swap(sc, rows, pos, o, sess) -> list[dict]:
     """`swap <piece> <base> [--same] --why "<why>"`: the piece's model changed for another held base's, by hand (the
     like-for-like swap pass, place-adapt): one ref.move per piece that changes its base, so the row keeps its id (a
@@ -1282,6 +1301,7 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
         keys = ("base", "pos", "seat", "why", "swapped_from")
         ops.append({"op": "ref.move", "space": sc.space, "id": r["id"], "call": "fault",
                     "before": {k: copy.deepcopy(r.get(k)) for k in keys}, "after": {k: copy.deepcopy(nr.get(k)) for k in keys}})
+        ops += riders_kept(sc, r["id"], dz)
         from tools.places.light_pairs import light_row   # a lantern swapped in carries its light as the game places it
         lit = light_row(nr, f"{sc.place_id}.{re.sub(r'[^A-Za-z0-9]', '', nr['id'].split('.')[-1])}SWAPL", sc.space == "exterior")
         kept = [p for p in sc.pieces if p.get("kind") == "light" and math.dist(
