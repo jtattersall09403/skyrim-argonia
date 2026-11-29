@@ -83,7 +83,7 @@ ancestral tomb, Ordinator, Dunmer shrine, Imperial Cult. Permissions are from de
 | Fills | Candidate (id, author, endorsements, format) | Permission line |
 |---|---|---|
 | Dunmer swamp-fit architecture (Hlaalu: plaster, timber, stilted shacks) | Morrowind Hlaalu Architecture 157997 (Angelio, 17, SE; v2 29 MB); Den of Fen Assorted Asset pack 167214 (Fenruss, 1, SE, 1.3 GB, remeshed Vvardenfell buildings); Silgrad Hlaalu Overhaul 168071 (Angelio, 67, SE) uses it with MAL permission | 157997 "all with proper credit"; 167214 none read |
-| Velothi, shack and trama kit remapped to vanilla textures | Phitt's Morrowind Resources Remapped 107571 (pancake, 5, SE, Velothi Resources 32 MB, alternate shack kit) | "freely use if you credit pancake, phitt, tamira, mihail" |
+| Velothi, shack and trama kit | Refused: Phitt's Morrowind Resources Remapped 107571 forbids use in any mod that uses AI; use Dragonborn's Raven Rock and Tel Mithryn kits (Bethesda), Morrowind Hlaalu Architecture 157997 and the Phitt Sheogorad pieces BM&V and Journey to Baan Malur already carry | Bethesda's own; 157997 "all with proper credit" |
 | Morrowind-style stilted and mushroom pieces, lanterns | Phitt's Sheogorad Resource Parts One/Two (skyrim:59632, 60125; Phitt+Tamira, 466/435, 2011); Phitt's Morrowind Style Lanterns 4736 (104, SE) | lanterns: free to use with credit, no money; Sheogorad: "none in paid mods", read the Terms of Use |
 | Telvanni fungus towers | Telvanni Tower Resources skyrim:34882 (Earrindo, 134, 2011, 5.8 MB) | "freely used if credited" |
 | Redoran rooms | Redoran architecture resource skyrim:81475 (anothersunday, 31, 2011) | resource only, needs Dragonborn |
@@ -151,7 +151,7 @@ low stone footings", Vandrel "stone barn, mud-plaster house on a mound", Stormho
   house colours from the Great House capes and banners.
 - Hero buildings: Dunmer hall at Julo (Aldyne Ulvarys: hall, great roll room), Stormhold Dunmer quarter and Vicecanon court,
   Ashgate gang-master's hut, an Archon Dunmer chandler's house, a tomb shrine tended by Archon families.
-- Difficulty: medium; Hlaalu resources (157997, 107571, s3) give a donor base, hand work removes ash-stone reading.
+- Difficulty: medium; Hlaalu resources (157997, Raven Rock, s3) give a donor base, hand work removes ash-stone reading.
   Today's risk: Markarth as the Stormhold source (F1).
 
 ### 4.4 Khajiit and Bosmer (people without places)

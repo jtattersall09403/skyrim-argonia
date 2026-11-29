@@ -173,7 +173,7 @@ TWINS = _twins()
 
 
 # Model-only packs (asset-only rows with no plugin: Ships and Boats of Tamriel, Incaendo's banners, Morrowind Hlaalu
-# Architecture, Phitt's Velothi resources): one static of ours per chosen model, key and bounds in
+# Architecture and the others the file names): one static of ours per chosen model, key and bounds in
 # newworld/sources/own/pack_statics.json ({key: {edid, model, pack, bounds}}; keys ArgoniaOwn.esp:00C000 up), the model
 # path as the pack lays it under meshes/. The writer makes a plain static of that model (kind "modelstatic").
 PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "pack_statics.json"

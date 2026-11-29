@@ -67,7 +67,6 @@ on a skinned tail with a read-back render. A pack that ships models without reco
 | Ships and Boats of Tamriel (SE 41653) | credit, not for profit | 56 statics: Breton, Imperial and Redguard boats, a city ferry, galleons, wrecks, anchors |
 | Incaendo's Banner Resource (SE 17604) | modders' resource | 59 banners, for the emblems of track B |
 | Morrowind Hlaalu Architecture (SE 157997) | credit | 113 statics: Hlaalu houses, towers, docks, walls |
-| Phitt's Velothi Resources (SE 107571) | credit | 17 statics: Velothi towers, walls, bridge, houses |
 | GKB Green Trees (2011, 19268) | credit, never renamed | 503 statics: jungle, palm and cypress trees; 14 of the 48 looked at fit Black Marsh (cypress 1-5, date, fan and beach palms) |
 | Harvestables (2011, 15108) | free to use | 28 statics: marshmerrow, saltrice, sugarcane, hackle-lo, stoneflower, trama root |
 | Stroti's Stilt House (2011, 61824) | free mods only | a raised stilt house and its door |

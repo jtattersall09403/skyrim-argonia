@@ -43,7 +43,7 @@ def test_pack_statics_are_unique_own_keys_and_planned_as_model_statics():
     assert len({a["edid"] for a in ps.values()}) == len(ps)
     assert not set(ps) & (set(ob.TWINS) | set(ob.STATICS) | set(ob.FURNITURE) | set(ob.ACTIVATORS))
     assert {a["pack"] for a in ps.values()} == {"ships-and-boats-of-tamriel", "incaendo-banner-resource",
-                                                "morrowind-hlaalu-architecture", "phitt-velothi-resources", "gkb-green-trees", "harvestables",
+                                                "morrowind-hlaalu-architecture", "gkb-green-trees", "harvestables",
                                                     "strotis-stilt-house", "argonian-war-tails", "ama-argonian-mercenary-armor",
                                                     "histbone-bonewood-argonian-armors", "ayleid-ruins-building-kit"}
     k = next(iter(ps))

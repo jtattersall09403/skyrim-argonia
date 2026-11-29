@@ -401,6 +401,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   he needs to know and the decision he is taking, with costs and the quickest, best-value wins first. Ask about
   Meshy as well as Tripo. The asset explorer is tidied: less on the page, the missing versions made (the hut with
   its door marked by hand, the glaive with grip, wear and end caps), a Meshy example, the person at true scale.
+- 2026-11-29 (#108, decided by the lead, for the owner to confirm): a mod whose author forbids its use in mods made
+  with AI is never used, since this project is written by AI agents and ships AI-made music. Phitt's Morrowind
+  Resources Remapped (the Velothi Resources file, Nexus 107571, by pancake) says at the top of its page "NOT TO BE
+  USED IN MODS WHICH MAKE USE OF AI IN ANY CAPACITY.", so it was removed: its dependency row, its 17 Velothi statics
+  (towers, walls, a bridge, houses, doors) and its unpacked files. No place used them. Velothi and Dunmer building comes
+  instead from Dragonborn's Raven Rock and Tel Mithryn kits (Bethesda's own), Morrowind Hlaalu Architecture, and the
+  older Phitt Sheogorad pieces that Black Marsh & Valenwood and Journey to Baan Malur already carry (their pages set
+  no such term). Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate
+  now fails on a row without that dated reading. King of the Murkmire asks that addons made from it use no AI; it
+  stays in use on the owner's own permission of 2026-09-24 and his ruling to use it as planned.
 
 - **2026-11-29, new art (decided by the lead, for the owner to confirm, #108).** Generated buildings are cut no lower
   than 30,000 triangles where they are looked at closely (the hut's 14,000 cut flattened its roots), and every

@@ -2000,10 +2000,11 @@
   "name": "Phitt's Morrowind Resources Remapped SSE (Velothi Resources file)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/107571",
   "version": "i1.0.2 (file 531201)",
-  "licence": "credit required",
-  "used_by": "new world places (asset-only models)",
+  "licence": "refused: its author forbids use with AI",
+  "used_by": "nothing: refused and removed 2026-11-29 (#108)",
   "linked_or_forked_by": "assets copied by our records; not redistributed",
-  "notes": "Credit: pancake. credit phitt, tamira, mihail."
+  "notes": "Refused. The author (pancake) writes in bold at the top of the Nexus description (Nexus API v1, read 2026-11-29): \"NOT TO BE USED IN MODS WHICH MAKE USE OF AI IN ANY CAPACITY.\" This project is made by AI agents, so the pack is never used; its 17 statics were taken out of newworld/sources/own/pack_statics.json, and no place used them.",
+  "refused": true
  },
  {
   "name": "GKB Green Trees",
