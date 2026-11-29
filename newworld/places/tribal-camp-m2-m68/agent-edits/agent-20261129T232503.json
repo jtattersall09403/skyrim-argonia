@@ -1,0 +1,31 @@
+{
+ "save_id": "agent-20261129T232503",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "a worn step in the knoll bank under the north watch tower ramp foot (land, +24 eased over 100 units), so the foot meets the ground and the tower deck can be climbed",
+ "at": "2026-11-29T23:25:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -3,
+    -135
+   ],
+   "verts": [
+    [
+     19,
+     11,
+     120.8,
+     141.0
+    ]
+   ],
+   "call": "fault",
+   "note": "a worn step in the knoll's bank under the north watch tower's ramp foot, so the foot meets the ground instead of standing 27 units over it and the tower deck can be climbed",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:25:03Z"
+  }
+ ]
+}

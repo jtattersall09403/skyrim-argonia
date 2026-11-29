@@ -32,6 +32,7 @@ from tools.places import build as B
 from tools.places.people import TRAVEL_STOP
 
 SEAT_TOL = 8.0  # units: one VHGT step
+XMARKER = "Skyrim.esm:00003B"   # the plain marker: an enable parent or a handle, walked to only when a package names it
 STOP_PLAN_TOL, STOP_Z_TOL = 96.0, 128.0  # a routine stop or arrival point is on navmesh within these
 STOP_LEVEL = 48.0   # a stop stands on mesh within this of its own height when any is within reach (a step)
 DECK_TOL = 48.0  # a line's point over a deck stands on a triangle within this of the deck's own surface
@@ -917,7 +918,11 @@ def held_triangles(ctx, navs: dict) -> dict:
     them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
     streets check, which fails a point off the town's main network."""
     plan = ctx["plan"]
-    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")]
+    # a plain XMarker no package goes to (a quest state's enable parent, a source's own enable or map marker) is a
+    # handle in the record, not a spot anyone walks to
+    went = {p.get(k) for p in (ctx.get("dump") or {}).get("packages", []) for k in ("location", "target")}
+    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")
+           and not (r.get("base") == XMARKER and r.get("fk") not in went)]
     pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
     pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
     idx = nav_index(ctx)
