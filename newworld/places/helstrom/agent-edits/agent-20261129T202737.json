@@ -1,0 +1,1853 @@
+{
+ "save_id": "agent-20261129T202737",
+ "place_id": "helstrom",
+ "name": "owner #108: the four larger homes' beds made the graded fur-free beds of their sleepers' wealth",
+ "at": "2026-11-29T20:27:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "King of the Murkmire.esp:0F2775",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2775",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7369.218,
+     -3569.8252,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F2775",
+    "owner": {
+     "owner": "King of the Murkmire.esp:8DB95D",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK628SWAP",
+    "base": "ArgoniaOwn.esp:000A51",
+    "kind": "furniture",
+    "pos": [
+     7369.218,
+     -3569.8252,
+     6073.072
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:8DB95D",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Cheeval-Xu (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:0F2775"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "King of the Murkmire.esp:0F2776",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2776",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7369.38,
+     -3754.843,
+     6072.6523
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:0F2776",
+    "owner": {
+     "owner": "King of the Murkmire.esp:0FCD24",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK629SWAP",
+    "base": "ArgoniaOwn.esp:000A51",
+    "kind": "furniture",
+    "pos": [
+     7369.38,
+     -3754.843,
+     6073.005
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "owner": {
+     "owner": "King of the Murkmire.esp:0FCD24",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Tsiraxi (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:0F2776"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "King of the Murkmire.esp:0F2778",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2778",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7325.368,
+     -4082.32,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:0F2778",
+    "owner": {
+     "owner": "King of the Murkmire.esp:0FCD25",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK630SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7325.368,
+     -4082.32,
+     6073.142
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "owner": {
+     "owner": "King of the Murkmire.esp:0FCD25",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Taxeel-Wan (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:0F2778"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "King of the Murkmire.esp:0F2788",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2788",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7981.9355,
+     -4477.961,
+     5839.4985
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:0F2788",
+    "owner": {
+     "owner": "King of the Murkmire.esp:0F7B01",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK631SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7981.9355,
+     -4477.961,
+     5839.851
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:0F7B01",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Ohanga-Tsei (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:0F2788"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "King of the Murkmire.esp:0F2789",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:0F2789",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7547.8774,
+     -4477.961,
+     5839.4985
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "King of the Murkmire.esp:0F2789",
+    "owner": {
+     "owner": "King of the Murkmire.esp:0F2640",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK632SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7547.8774,
+     -4477.961,
+     5839.851
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "owner": {
+     "owner": "King of the Murkmire.esp:0F2640",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Nuxeeka (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:0F2789"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK245SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK245SWAP",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9582.386,
+     -6851.7427,
+     6089.714
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:86F2D5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the plain cloth sleeping mat on its low frame for the source bed (ALPAFurnSingleBed01L): no fur in Root-Folk homes (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:898892"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.9",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK633SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     9582.386,
+     -6851.7427,
+     6087.171
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:86F2D5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "CampNewZainab.esp:000036",
+    "swapped_src": "King of the Murkmire.esp:898892",
+    "why": "the bed of Lumeexa (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 6,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK246SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK246SWAP",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     10215.953,
+     -6285.211,
+     5842.341
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:88E1F5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the plain cloth sleeping mat on its low frame for the source bed (ALPAFurnSingleBed01L): no fur in Root-Folk homes (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:898895"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.9",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK634SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     10215.953,
+     -6285.211,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:88E1F5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "CampNewZainab.esp:000036",
+    "swapped_src": "King of the Murkmire.esp:898895",
+    "why": "the bed of Ooxa-Leet (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK247SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK247SWAP",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9605.275,
+     -7173.192,
+     5842.341
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:78715A",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the plain cloth sleeping mat on its low frame for the source bed (ALPAFurnDoubleBed01L): no fur in Root-Folk homes (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DF",
+    "swapped_src": "King of the Murkmire.esp:898897"
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.9",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK635SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     9605.275,
+     -7173.192,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:78715A",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "CampNewZainab.esp:000036",
+    "swapped_src": "King of the Murkmire.esp:898897",
+    "why": "the bed of Kuxeesh (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 8,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6DD2",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6DD2",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7498.774,
+     -5432.096,
+     5916.6255
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6DD2",
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK636SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     7498.774,
+     -5432.096,
+     5916.978
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Aleesh-Ta (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:AC6DD2"
+   },
+   "n": 18,
+   "stroke": 9,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6DD7",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6DD7",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5466.747,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6DD7",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK637SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5466.747,
+     5649.081
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Jaxuul-Em (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:AC6DD7"
+   },
+   "n": 20,
+   "stroke": 10,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6DE0",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6DE0",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259E0",
+    "kind": "furniture",
+    "pos": [
+     7072.6743,
+     -5454.7173,
+     6260.7134
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6DE0",
+    "owner": {
+     "owner": "King of the Murkmire.esp:AC6DC5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 11,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK638SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7072.6743,
+     -5454.7173,
+     6261.066
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:AC6DC5",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Soorka (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259E0",
+    "swapped_src": "King of the Murkmire.esp:AC6DE0"
+   },
+   "n": 22,
+   "stroke": 11,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6DFE",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6DFE",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6DFE",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK639SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5214.765,
+     5649.081
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Veexa-Oon (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:AC6DFE"
+   },
+   "n": 24,
+   "stroke": 12,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6E25",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6E25",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7411.22,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6E25",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 25,
+   "stroke": 13,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK640SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7411.22,
+     -5214.765,
+     5649.081
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Yeelu (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:AC6E25"
+   },
+   "n": 26,
+   "stroke": 13,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "King of the Murkmire.esp:AC6E31",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:AC6E31",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5917.6924
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:AC6E31",
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 27,
+   "stroke": 14,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK641SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5918.045
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Tsoonu-Ba (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:AC6E31"
+   },
+   "n": 28,
+   "stroke": 14,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF08",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF08",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     5165.275,
+     -6544.6562,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF08",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK642SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     5165.275,
+     -6544.6562,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Xaleet-Ur (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:2EAF08"
+   },
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF09",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF09",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     5172.7534,
+     -6948.0933,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF09",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK643SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     5172.7534,
+     -6948.0933,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Naseeta-Bo (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:2EAF09"
+   },
+   "n": 32,
+   "stroke": 16,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF15",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF15",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     4608,
+     -7632,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF15",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 33,
+   "stroke": 17,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK644SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4608,
+     -7632,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Fuleeka (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:2EAF15"
+   },
+   "n": 34,
+   "stroke": 17,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF16",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF16",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     4352,
+     -7632,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF16",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 35,
+   "stroke": 18,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK645SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4352,
+     -7632,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Ruzeel-Ai (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:2EAF16"
+   },
+   "n": 36,
+   "stroke": 18,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF18",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF18",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     4822.878,
+     -6502.3867,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF18",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK646SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4822.878,
+     -6502.3867,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Gojeel-Mur (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:2EAF18"
+   },
+   "n": 38,
+   "stroke": 19,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "King of the Murkmire.esp:2EAF19",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:2EAF19",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     4731.618,
+     -6963.208,
+     5840
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:2EAF19",
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 39,
+   "stroke": 20,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK647SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4731.618,
+     -6963.208,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:251471",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Vexaa (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:2EAF19"
+   },
+   "n": 40,
+   "stroke": 20,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F68",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:781F68",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7223.767,
+     -5634.781,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:781F68",
+    "owner": {
+     "owner": "King of the Murkmire.esp:2E5CE1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 41,
+   "stroke": 21,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK648SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     7223.767,
+     -5634.781,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:2E5CE1",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Dasheel-Ko (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:781F68"
+   },
+   "n": 42,
+   "stroke": 21,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F7C",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:781F7C",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7102.9175,
+     -5213.211,
+     5648
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:781F7C",
+    "owner": {
+     "owner": "King of the Murkmire.esp:12227F",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 43,
+   "stroke": 22,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK649SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     7102.9175,
+     -5213.211,
+     5648.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:12227F",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Hurixa-Pen (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:781F7C"
+   },
+   "n": 44,
+   "stroke": 22,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F82",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:781F82",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DF",
+    "kind": "furniture",
+    "pos": [
+     6823.435,
+     -5316.929,
+     6004.6733
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:781F82",
+    "owner": {
+     "owner": "King of the Murkmire.esp:78713E",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 45,
+   "stroke": 23,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK650SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     6823.435,
+     -5316.929,
+     6004.673
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:78713E",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Epeela (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DF",
+    "swapped_src": "King of the Murkmire.esp:781F82"
+   },
+   "n": 46,
+   "stroke": 23,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F8B",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:781F8B",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7665.3276,
+     -5398.3833,
+     5904
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:781F8B",
+    "owner": {
+     "owner": "King of the Murkmire.esp:787154",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 47,
+   "stroke": 24,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK651SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7665.3276,
+     -5398.3833,
+     5904.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:787154",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Kuzuul-Se (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:781F8B"
+   },
+   "n": 48,
+   "stroke": 24,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F8E",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:781F8E",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7101.424,
+     -5200.763,
+     6164
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:781F8E",
+    "owner": {
+     "owner": "King of the Murkmire.esp:2E5CE0",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 49,
+   "stroke": 25,
+   "at": "2026-11-29T20:27:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK652SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7101.424,
+     -5200.763,
+     6164.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:2E5CE0",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Lassi-Oom (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:781F8E"
+   },
+   "n": 50,
+   "stroke": 25,
+   "at": "2026-11-29T20:27:37Z"
+  }
+ ]
+}

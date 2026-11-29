@@ -557,15 +557,15 @@
     "dz": -264.6,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothMerchantManor02Barracks",
      "space": "01ArgonianHouseinside.12",
      "arrival": [
       -42338.2,
       -611174.6
      ],
      "rehoused": {
-      "from": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse03",
-      "why": "Jaxuul-Em's great dome heads the east lane: Seekhat Yol's elder's hut, a high-roofed hall with a hearth and a seat of honour, fits the district's first house"
+      "from": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+      "why": "Jaxuul-Em's household of six in the east district's great dome: the elder's hut held one bed; a Murkmire house of six sleeping places under one roof holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -665,15 +665,15 @@
     "dz": -184.5,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
       -53782.5,
       -606582.9
      ],
      "rehoused": {
-      "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
-      "why": "Xaleet-Ur's household keeps the marsh's snails and eggs: Keeba Hollow's snail-minder's house, baskets and tending pots by the hearth"
+      "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
+      "why": "Xaleet-Ur's household of six: the snail-minder's house held three sleeping places; a Murkmire timber house of seven, beside the work it lives by, holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -692,15 +692,15 @@
     "dz": -193.8,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
       -53121.7,
       -603190.8
      ],
      "rehoused": {
-      "from": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
-      "why": "Dasheel-Ko's household works at a trade on the West Road: Lilmoth's small workshop house, a bench by the door and a sleeping corner behind"
+      "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
+      "why": "Dasheel-Ko's household of six on the West Road: the workshop held two sleeping places; a Murkmire house of five beds and a floor for a mat holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -2256,7 +2256,12 @@
   "agent-20261129T193434",
   "agent-20261129T193716",
   "agent-20261129T194643",
-  "agent-20261129T200039"
+  "agent-20261129T200039",
+  "agent-20261129T202737",
+  "agent-20261129T203155",
+  "agent-20261129T203209",
+  "agent-20261129T203218",
+  "agent-20261129T210153"
  ],
  "wholesale": {
   "offset": 180.0,
