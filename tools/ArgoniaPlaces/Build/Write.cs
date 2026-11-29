@@ -232,6 +232,9 @@ static class Write
                 cell.EditorID = I.GetProperty("edid").GetString();
                 cell.Name = new TranslatedString(Language.English, I.GetProperty("name").GetString() ?? cell.EditorID);
                 if (S(I, "owner") is { } ow) cell.Owner.SetTo(ctx.Link(ow));
+                // a room's public flag as the plan sets it (a home or shop private, an inn or barracks public), as Skyrim's towns
+                if (I.TryGetProperty("public", out var pub) && pub.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                    cell.Flags = pub.GetBoolean() ? cell.Flags | Cell.Flag.PublicArea : cell.Flags & ~Cell.Flag.PublicArea;
                 interiors[I.GetProperty("space").GetString()!] = cell;
                 AddInterior(mod, cell);
             }

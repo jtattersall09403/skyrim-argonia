@@ -35,7 +35,13 @@ out. A room's own inner door (a cellar off a hall) is kept by copying the cell w
   `space` set, with `room` and an `arrival` [x, y, z] on the room's floor.
 - A further way in is a pair of added doors: one in the room, one outside naming it in `pair`, each with `arrival`.
 - Put every inner door on a wall whose floor the source's navmesh covers.
-- A door's lock is its row's `lock` ({level, key, flags}); the key's keeper is a stock row (`place-stock`).
+- Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
+  lives and works in each: a home is owned by its household and private, its way-in door locked on the inner side by
+  the household's richest member (W1 none, W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is private and
+  locked Adept; an inn, a spell-trader's hall and a room only guards live in are public and open; every member or
+  worker carries the room's key. A room nobody lives or works in is left as the source has it.
+- A door's own lock is its row's `lock` ({level, key, flags}) and a room's own owner its space's `owner`: either one
+  set by hand stands over the rule. A container's key keeper is a stock row (`place-stock`).
 
 ## Look inside
 

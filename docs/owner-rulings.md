@@ -1132,3 +1132,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   CACO's blood harvest from people is switched off; Resist Disease is kept to the three blessings and one tome, since
   diseases are common but mild. Spell Crafting for Skyrim (19697), Natura, Druid Essentials, Mysticism and Spell
   Research are not adopted, for the reasons on the page.
+
+## 2026-11-29: homes and shops lock as Skyrim's do (decided by the lead, for the owner to confirm (#108))
+
+- Every lived-in home of a place is owned by its household and is private; its front door is locked on the inside,
+  more strongly the richer the household (the poorest not at all, then Novice, Apprentice, Adept, Expert), and
+  everyone in the household carries the key. A shop is private and locked at Adept, its key with whoever works it.
+  An inn, a tree-minder's or healer's hall and the guards' quarters are public and never locked. This holds in
+  native villages and camps too, as Skyrim locks its Orc longhouses. Measured from Skyrim in
+  docs/research/skyrim/routines-and-locks.md.
+- About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun.
+
+## 2026-11-29: people's looks (decided by the lead, for the owner to confirm (#108))
+
+- People's looks are resolved from a hierarchy of profiles (province, race, culture or people, household, person) by
+  where a person comes from, never where they live; each takes one of eight look templates of their culture and sex,
+  no face shared within a household; story people and leaders get faces of their own. The plan is
+  docs/design/appearances.md, with the three calls for the owner at its end.

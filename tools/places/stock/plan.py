@@ -358,6 +358,9 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
         if not any(c.get("who") == who for c in (people or {}).get("containers", [])):
             problem(f"stock: trader row of {who}, who has no merchant chest (no trader-* service in people.jsonl)")
 
+    # rooms: owner, public flag, the way-in door's lock and its key with every member (stock/doors.py)
+    lock_doors(P, S, people, st, ids, out, npc_of, households_used)
+
     # household factions: one of ours per owning household, every member at rank 0
     for hid in sorted(households_used):
         fk = ids(f"fact:household:{hid}")
@@ -370,6 +373,46 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                      "outfits": len(out["outfits"]), "keys": len(out["keys"]), "kept_loose": len(out["kept_loose"]),
                      "placed_loose": len(out["placed_loose"]), "taken_out": len(out["taken_out"])}
     return out
+
+
+def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict, households_used: set) -> None:
+    """Each lived-in or worked room as Skyrim keeps its towns' (stock/doors.py): owned by its household (a shop with no
+    household by its trader's vendor faction), public only for an inn or barracks, and its way-in door locked by the
+    household's wealth (Adept for a shop) with a key of ours in every holder's inventory. What a hand already set (a
+    room's owner, a door's lock) stands."""
+    from tools.places.stock import doors
+    pid = P["place"]["place_id"]
+    persons = {k: {"household_id": getattr(p, "household_id", None), "wealth": getattr(p, "person_wealth_band_id", None)} for k, p in st.persons.items()}
+    households = {k: {"home_space": getattr(h, "home_space", None)} for k, h in (getattr(st, "households", None) or {}).items()}
+    rooms = doors.kinds(P.get("people") or [], households, persons)
+    vendor = {f["fk"] for f in (people or {}).get("factions", []) if f.get("vendor")}
+    for I in S.get("interiors") or []:
+        room = rooms.get(I["space"])
+        if room is None:
+            continue
+        if not I.get("owner"):
+            if room["household"]:
+                households_used.add(room["household"])
+                I["owner"] = ids(f"fact:household:{room['household']}")
+            elif room.get("trader") in npc_of:
+                I["owner"] = next((f["faction"] for f in npc_of[room["trader"]]["factions"] if f["faction"] in vendor), None)
+        I["public"] = room["kind"] == "public"
+        lvl = doors.level(room)
+        holders = [h for h in room["holders"] if h in npc_of]
+        if lvl is None or not holders:
+            continue
+        for d in doors.way_in(S["refs"], I["space"]):
+            if d.get("lock"):
+                continue
+            kfk = ids(f"keym:door:{I['space']}")
+            if not any(k["fk"] == kfk for k in out["keys"]):
+                out["keys"].append({"fk": kfk, "edid": f"ANP_{pid}_Key{len(out['keys']) + 1:03d}", "from": KEY_TEMPLATE,
+                                    "name": f"{I.get('name') or I['space']} Key", "opens": d["fk"],
+                                    "held": {"people": holders}})
+                for h in holders:
+                    npc_of[h].setdefault("inventory", []).append({"item": kfk, "count": 1})
+            d["lock"] = {"level": st.locks.get(lvl, doors.LEVELS[lvl]), "key": kfk}
+            d["persistent"] = True
 
 
 def unlink(refs: list[dict], lost: set) -> None:

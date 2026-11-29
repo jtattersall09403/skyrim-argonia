@@ -114,6 +114,10 @@ def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
     # keys of ours: where each is built (a person's inventory, a container's contents, a ref of it lying loose)
     key_fks = {k["fk"] for k in (plan.get("stock") or {}).get("keys", [])}
     built["lock_keys"] = {k: c["lock_key"] for k, c in built["containers"].items() if c.get("lock_key")}
+    for r in plan["refs"]:   # a room's way-in door locked by stock/doors.py: its key is with the room's people
+        d = built_refs.get(r["fk"])
+        if d is not None and d.get("contents") is None and d.get("lock_key"):
+            built["lock_keys"][("door", r["fk"])] = d["lock_key"]
     held = defaultdict(list)
     for who, n in built["npcs"].items():
         held.update({a: held[a] + [("person", who)] for a, _ in n["inventory"] if a in key_fks})

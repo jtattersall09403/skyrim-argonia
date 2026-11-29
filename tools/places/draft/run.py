@@ -1316,6 +1316,7 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
     for p in folk:
         if p["id"] in filled:
             p["base_from"] = pick_base("resident")
+    people.evenings_at_inn(folk)                           # half the town's evenings at the inn, as Skyrim's
     people.rebase(folk, src.npcs, pool, pool_npcs, who)   # each person on a base of their identity's sex and race
     # the source's own actors: stand-ins for ours, or left to the town rule
     base_users: dict[str, list[str]] = {}

@@ -61,7 +61,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    point against the ship's deck and hold: `look <place> at <person>` per stop.
 7. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
-8. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The
+8. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. Where
+   the place has an inn, half its adults spend the late evening there (the `people` stage moves their last wander
+   of the day into the inn's room); the rest stay out or at home. The
    `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
    `{<role>: {space, pos}}`.
 

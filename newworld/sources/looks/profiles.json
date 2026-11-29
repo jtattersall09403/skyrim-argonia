@@ -1,0 +1,46 @@
+{
+  "about": "People's looks (docs/design/appearances.md): a hierarchy of profiles, province > race > culture > household > person. A level names only what it changes. Ranges are [low, high]; choices are {name: weight}. Part and tint names are our own names for sets that the look-template builder maps to Skyrim head parts and tint layers; nothing here is a form key yet.",
+  "pool": {"default": 8, "min": 4, "why": "Look templates per race, culture and sex. Eight faces a sex per culture keeps any household and any place of under eight people of one culture and sex free of repeats; Helstrom (110 Root-Folk) repeats each face about seven times across the city, as Skyrim's guards and townsfolk templates repeat."},
+  "province": {
+    "weight": [20, 80],
+    "age": {"adult": 6, "elder": 1},
+    "complexion": [0.2, 0.8]
+  },
+  "races": {
+    "ArgonianRace": {"heads": {"plain": 3, "ridged": 2, "frilled": 2, "horned": 2}, "markings": {"none": 3, "stripes": 2, "neck": 2, "brow": 1}, "skin": "argonian"},
+    "DarkElfRace": {"heads": {"plain": 1}, "hair": {"short": 2, "long": 1, "bald": 1}, "markings": {"none": 3, "warpaint": 1}, "skin": "dunmer"},
+    "ImperialRace": {"heads": {"plain": 1}, "hair": {"short": 2, "long": 1, "bald": 1}, "markings": {"none": 1}, "skin": "imperial"},
+    "BretonRace": {"heads": {"plain": 1}, "hair": {"short": 2, "long": 2}, "markings": {"none": 1}, "skin": "breton"},
+    "KhajiitRace": {"heads": {"plain": 1}, "hair": {"short": 1, "braids": 1}, "markings": {"none": 1, "stripes": 2}, "skin": "khajiit"},
+    "WoodElfRace": {"heads": {"plain": 1}, "hair": {"short": 1, "long": 2}, "markings": {"none": 2, "warpaint": 1}, "skin": "bosmer"},
+    "RedguardRace": {"heads": {"plain": 1}, "hair": {"short": 2, "bald": 1}, "markings": {"none": 1}, "skin": "redguard"},
+    "NordRace": {"heads": {"plain": 1}, "hair": {"short": 1, "long": 2}, "markings": {"none": 1}, "skin": "nord"},
+    "HighElfRace": {"heads": {"plain": 1}, "hair": {"short": 1, "long": 1}, "markings": {"none": 1}, "skin": "altmer"},
+    "OrcRace": {"heads": {"plain": 1}, "hair": {"short": 1, "bald": 1}, "markings": {"none": 1, "warpaint": 1}, "skin": "orc"}
+  },
+  "cultures": {
+    "forest-green": {"why": "Root-Folk of Helstrom, under the Hist canopy: deep green scales, horned crowns", "palette": {"moss": 3, "leaf": 2, "bark": 1}, "heads": {"horned": 3, "ridged": 2, "plain": 1}},
+    "jade": {"why": "Sedge-Wardens of the north: pale jade, frilled, light build", "palette": {"jade": 3, "sedge": 1}, "heads": {"frilled": 3, "plain": 1}, "weight": [10, 50]},
+    "stone-grey": {"why": "Shadowfen border folk: grey-brown, plain heads, heavier", "palette": {"slate": 2, "mud": 2}, "heads": {"plain": 2, "ridged": 1}, "weight": [40, 90]},
+    "crimson-red": {"why": "Warden Marches garrison folk: red-brown, brow markings of the forts", "palette": {"rust": 2, "clay": 1}, "markings": {"brow": 3, "none": 1}},
+    "gold": {"why": "Archon harbour folk: amber scales, fins", "palette": {"amber": 3, "sand": 1}, "heads": {"frilled": 2, "plain": 1}},
+    "indigo": {"why": "Naka-Desh river folk: blue-black, striped", "palette": {"ink": 2, "river": 2}, "markings": {"stripes": 3, "none": 1}},
+    "lime": {"why": "Agaceph: small and slight, pale yellow-green", "palette": {"lime": 3}, "heads": {"plain": 2, "ridged": 1}, "weight": [0, 30]},
+    "magenta": {"why": "Hutan-Tzel of the Panther River: dark plum, neck markings", "palette": {"plum": 2, "ink": 1}, "markings": {"neck": 3, "none": 1}},
+    "olive": {"why": "Blackrose islanders: olive and mixed; many not Argonian", "palette": {"olive": 2, "mud": 1}},
+    "oxblood": {"why": "Chime-Keepers of the Kothringi towns: oxblood red, ridged", "palette": {"oxblood": 3}, "heads": {"ridged": 3, "plain": 1}},
+    "pale-green": {"why": "Gideon frontier Lukiul: plain, Imperial-dressed, muted green", "palette": {"sage": 3}, "heads": {"plain": 3}, "markings": {"none": 3}},
+    "pearl": {"why": "Spray-Folk of Seafalls: pale pearl-grey, frilled", "palette": {"pearl": 3, "sand": 1}, "heads": {"frilled": 3, "plain": 1}},
+    "plum": {"why": "Three Waters Tribe: purple-brown, striped", "palette": {"plum": 2, "bark": 1}, "markings": {"stripes": 2, "none": 1}},
+    "rose": {"why": "Lilmoth coast: reddish-pink, mixed with a foreign dock population", "palette": {"rose": 2, "clay": 1}},
+    "rust": {"why": "Clay-Mound People of Aroxhu: rust-orange, heavy", "palette": {"rust": 3}, "weight": [50, 100]},
+    "sky-blue": {"why": "Stone-Sleepers of Tsonac: blue-grey, horned", "palette": {"slate": 1, "sky": 3}, "heads": {"horned": 3, "plain": 1}},
+    "steel-blue": {"why": "Mine-Burners of the Banujha: soot-dark steel blue, brow markings", "palette": {"steel": 3, "ink": 1}, "markings": {"brow": 2, "none": 1}},
+    "umber": {"why": "Soulrest and the Topal coast: umber brown, plain", "palette": {"bark": 2, "mud": 2}, "heads": {"plain": 2, "ridged": 1}}
+  },
+  "peoples": {
+    "naga": {"why": "Naga (lore: large, crocodile-snouted, dark): the heaviest build and darkest scales of any Argonian", "palette": {"ink": 3, "mud": 1}, "heads": {"horned": 3, "ridged": 1}, "weight": [80, 100]},
+    "paatru": {"why": "Paatru (lore: amphibious, frog-like): no asset for the shape; pale wet greens and frilled heads", "palette": {"lime": 2, "pearl": 1}, "heads": {"frilled": 3}, "weight": [20, 60]},
+    "sarpa": {"why": "Sarpa (lore: winged): no wings exist in our assets; not placed as people until an asset exists", "unplaceable": true}
+  }
+}
