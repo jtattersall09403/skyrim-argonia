@@ -10,7 +10,7 @@ test('errors, rejections and context loss reach the client log', () => {
   const main = js('main.js'), view = js('view.js');
   assert.match(main, /addEventListener\('error',[^\n]*report\('error'/);
   assert.match(main, /addEventListener\('unhandledrejection',[^\n]*report\('rejection'/);
-  assert.match(main, /onRendererEvent\(\(stage, extra\) => report\(stage, extra\)\)/);
+  assert.match(main, /onRendererEvent\(\(stage, extra\) => \{? ?report\(stage, extra\)/);   // the context events also reach the studio (contextEvent)
   assert.match(view, /webglcontextlost[^\n]*shared\.onEvent\?\.\('context-lost'/);
   assert.match(view, /webglcontextrestored[^\n]*shared\.onEvent\?\.\('context-restored'/);
 });

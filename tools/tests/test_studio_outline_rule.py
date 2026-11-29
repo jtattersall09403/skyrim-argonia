@@ -8,6 +8,8 @@ SRC = (Path(__file__).resolve().parents[1] / "places/studio/web/js/objects.js").
 
 
 def test_the_outline_is_a_back_face_rim_and_no_line_drawing():
-    body = SRC[SRC.index("  outlineOf(refs) {"):SRC.index("  worldBox(ref) {")]
-    assert "THREE.BackSide" in body and "normalMatrix * normal" in body, "a rim pushed out along the normals"
+    body = SRC[SRC.index("  outlineOf(refs"):SRC.index("  worldBox(ref) {")]
+    shader = SRC[SRC.index("const OUTLINE_VS = "):SRC.index("const OUTLINE_FS = ")]   # the rim's shader, shared by its colours
+    assert "THREE.BackSide" in body and "OUTLINE_VS" in body and "normalMatrix * normal" in shader, \
+        "a rim pushed out along the normals"
     assert not re.search(r"EdgesGeometry|LineSegments|WireframeGeometry|wireframe", body), "no lines over the surfaces"
