@@ -136,9 +136,9 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 800.0,
-    "y": 0.0,
-    "z": 0.0
+    "x": 7500.0,
+    "y": -3900.0,
+    "z": 5868.0
    },
    "name": "Keeper 15"
   },
@@ -159,9 +159,9 @@
    "at": {
     "cell": "0400B0:ArgoniaNWPlaces.esp",
     "interior": true,
-    "x": 960.0,
-    "y": 0.0,
-    "z": 0.0
+    "x": 7660.0,
+    "y": -3900.0,
+    "z": 5868.0
    },
    "name": "Garlic"
   }

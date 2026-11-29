@@ -234,13 +234,18 @@ def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0) -> dict | N
         room = _room_cell()
         if room is None:
             return None
-        return {"cell": room, "interior": True, "x": (post - 10) * 160.0 + dx, "y": dy, "z": 0.0}
+        x, y = HALL_POSTS.get(post, ((post - 10) * 160.0, 0.0))
+        return {"cell": room, "interior": True, "x": x + dx, "y": y + dy, "z": HALL_FLOOR if post in HALL_POSTS else 0.0}
     if post > 20:       # the second row: posts 21 to 30, ROW2 units north of posts 1 to 10
         post, dy = post - 20, dy + ROW2
     return {"cell": NW_WORLD, "interior": False, "x": CX - 2400 + post * 400 + dx, "y": CY + dy, "z": 0.0}
 
 
 ROW2 = 800.0
+# the hall's free floor for the stations whose things have no row in the place's quests.jsonl yet: one table, so a
+# move to the posts the place's draft marks is one edit (the hall's floor stands at HALL_FLOOR)
+HALL_FLOOR = 5868.0
+HALL_POSTS = {15: (7500.0, -3900.0), 16: (7560.0, -4180.0), 17: (7140.0, -4180.0), 23: (7620.0, -3760.0)}
 
 
 def _spot_of(qid: str, ref: str) -> dict | None:
@@ -791,7 +796,7 @@ def _pg15(st):
 
 def _pg16(st):
     f = Form(st); k = f.keeper(inside=True)
-    w = f.ref(f"person.{f.sid}.guest", "person", "template_person", PERSON, True, dx=160, name="Hall Guest 16")
+    w = f.ref(f"person.{f.sid}.guest", "person", "template_person", PERSON, True, dx=-160, name="Hall Guest 16")
     d = f.door(f"door.{f.sid}.hall-in", "door:hall-in", True)
     f.stage(0, "", shown=False)
     f.stage(10, "Hall Keeper 16 says her guest will be gone once I leave the hall.")
@@ -861,7 +866,7 @@ def _pg19(st):
 def _pg20(st):
     f = Form(st); k = f.keeper()
     z = f.ref(f"zone.{f.sid}.post24", "marker", "existing_base", ZONE_BASE, dx=400)
-    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, dx=320, name="Hall Keeper 23")
+    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 23")
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 23 sent me east along the second row of posts.")
     f.stage(20, "I reached the post east of Keeper 23. Now the hall.")
