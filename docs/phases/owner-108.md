@@ -11,12 +11,12 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 
 | Row | Request (short) | Lane | Status |
 |---|---|---|---|
-| A1 | talk-write and every dialogue skill serve the new world; no skill is removed | retire | todo |
+| A1 | talk-write and every dialogue skill serve the new world; no skill is removed | retire | done (bd240cb67: talk_place builds a drafted place's talkers and speaker briefs, tested on Teel-Fen Weir; talk-write rewritten for the new world and routed from place-system and quest-system; skills freed of BM&V-only steps; none removed) |
 | A2 | The block test: analysed against the modding skills, redesigned to be reliable, moved to the new world with an Argonia travel shout location, testing the blocks our quests need | blocks | todo |
-| A3 | BM&V's Sunshine card and BM&V-world records out of the plugin; BM&V worldspace out of the game; a new game starts in the new world | retire | todo |
-| A4 | Comments in code and build inputs that name moved or deleted files corrected, without staling built places and without a rebuild | retire | todo |
-| A5 | The 56 broken links in story/ fixed and the story explorer republished | retire | todo |
-| A6 | The "placed by us or by Black Marsh & Valenwood" killable wording and code sorted | retire | todo |
+| A3 | BM&V's Sunshine card and BM&V-world records out of the plugin; BM&V worldspace out of the game; a new game starts in the new world | retire | done (f2baf8243, 1ca705a58, 13e7069ad: Sunshine card dropped, applied by deploy.sh; BM&V-world records, Talk block, opening and BM&V-world quests retired from the seed, kept form ids unchanged; a new game starts in the new world; seed and round trip clean) |
+| A4 | Comments in code and build inputs that name moved or deleted files corrected, without staling built places and without a rebuild | retire | done (25fddc3da: tooling/dead_paths.py in make guard, 0 dead paths; stale set 16 of 28 before and after, place code key unchanged; 8 build-keyed files allow-listed until the final rebuild) |
+| A5 | The 56 broken links in story/ fixed and the story explorer republished | retire | done (75dd4f37d: 62 broken links to 0; story explorer republished to the same url) |
+| A6 | The "placed by us or by Black Marsh & Valenwood" killable wording and code sorted | retire | done (1eb5d3784: our places' people are made killable whatever mod they came from; docs and quest skills say so) |
 | B1 | The magic proposal rewritten as one proposal from broad mod research (Nexus API): alchemy mod 19924, spellmaking mod 19697, nature arts mod 37665, Magic Expanded, Mark and Recall at Morrowind's level, Argonian destruction and conjuration, communion designed per tree and tree minder with the word-wall effect, the Argonian magic faction, disease and poison in the ecology checked, Call the Wind out, naming faults fixed | magic | done (one proposal from Nexus research; communion per tree; owner note for #105) |
 | C1 | People's routines and door locking checked against Skyrim | routines | done (study docs/research/skyrim/routines-and-locks.md; rooms owned, private, locked by wealth with keys; evenings at the inn) |
 | C2 | A plan for people's appearances: parameterised, hierarchical by tribe and region, heads matching bodies | looks | done (plan docs/design/appearances.md; profiles and resolver built, tested on the six places) |
