@@ -1120,7 +1120,8 @@ def hand(sc, verb, args, sess) -> list[dict]:
     """One stroke's ops, in the space the scene is of."""
     ops = _hand(sc, verb, args, sess)
     for op in ops:
-        op["space"] = sc.space
+        if verb != "op" or not op.get("space"):   # a raw op keeps the space it names (a room's row from his session)
+            op["space"] = sc.space
     return ops
 
 
@@ -1352,7 +1353,8 @@ def land_ops(files: dict, ground, pos, o) -> list[dict]:
 
 def _raw_ops(pos) -> list[dict]:
     """`op <file.json>`: one stroke of the studio's own ops (a list, or one op), as the owner's studio writes them
-    (people's spots, paths, quest spots, rows of any kind); `edits.apply` checks them at commit."""
+    (people's spots, paths, quest spots, rows of any kind), each in the space it names, else the scene's; `edits.apply`
+    checks them at commit."""
     import json
     got = json.loads(Path(pos[0]).read_text())
     ops = got if isinstance(got, list) else [got]
@@ -1360,7 +1362,6 @@ def _raw_ops(pos) -> list[dict]:
         if "op" not in op:
             raise ValueError(f"an op needs its kind: {op}")
         op.setdefault("call", "fault")
-        op.setdefault("space", "exterior")
     return ops
 
 
