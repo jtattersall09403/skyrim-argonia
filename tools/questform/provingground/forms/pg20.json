@@ -111,8 +111,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7200.0,
-    "y": -470800.0,
+    "x": 7350.0,
+    "y": -470510.0,
     "z": 0.0,
     "rz": 0.0
    }
@@ -130,13 +130,6 @@
      "place": "proving-ground",
      "rule": "navmesh"
     }
-   },
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 6800.0,
-    "y": -470800.0,
-    "z": 0.0
    },
    "name": "Hall Keeper 23"
   }

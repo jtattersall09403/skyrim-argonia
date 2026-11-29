@@ -64,14 +64,6 @@
      "rule": "navmesh"
     }
    },
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 15600.0,
-    "y": -469900.0,
-    "z": 0.0,
-    "rz": 0.0
-   },
    "name": "Keeper 27"
   },
   {
@@ -87,14 +79,6 @@
      "place": "proving-ground",
      "rule": "navmesh"
     }
-   },
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": 15300.0,
-    "y": -469700.0,
-    "z": 0.0,
-    "rz": 0.0
    },
    "hostile": true
   }

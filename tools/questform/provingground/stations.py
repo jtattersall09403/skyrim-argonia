@@ -237,29 +237,25 @@ def _posts() -> dict:
         return {}
 
 
-def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0) -> dict | None:
-    """A station's spot: its post's spot in the place's posts.json, moved by (dx, dy); inside the hall, a thing set
-    off its keeper takes the post's `beside` spot. Before a post is marked: outside along the ground's path, 400
-    units a post; inside the hall's free floor (HALL_POSTS), or no `at` before the hall has its cell."""
+NEEDS: list[str] = []      # spots a station needs that posts.json lacks: `stations check` names them
+
+
+def _spot(post: int, inside: bool, dx: float = 0.0, dy: float = 0.0, thing: bool = False) -> dict | None:
+    """A station's spot from the place's posts.json, never a computed placeholder: outside a keeper or person at the
+    post's `at`, a thing at its `things`; inside the hall a keeper at `at`, what stands beside them at `beside`. A
+    second thing of one post is (dx, dy) off that spot. A post posts.json lacks is a need the place agent seats by
+    hand (NEEDS, named by `stations check`)."""
     row = _posts().get(str(post))
-    if row:
-        at = dict(row["beside"] if inside and (dx or dy) and "beside" in row else row["at"])
-        if not (inside and (dx or dy) and "beside" in row):
-            at["x"], at["y"] = at["x"] + dx, at["y"] + dy
-        at.pop("rz", None)
-        return at
-    if inside:
-        room = _room_cell()
-        if room is None:
-            return None
-        x, y = HALL_POSTS.get(post, ((post - 10) * 160.0, 0.0))
-        return {"cell": room, "interior": True, "x": x + dx, "y": y + dy, "z": HALL_FLOOR if post in HALL_POSTS else 0.0}
-    return {"cell": NW_WORLD, "interior": False, "x": CX - 2400 + post * 400 + dx, "y": CY + dy, "z": 0.0}
+    side = "beside" if inside and (dx or dy) else "things" if thing and not inside else "at"
+    if not row or side not in row or bool(row[side].get("interior")) != inside:
+        NEEDS.append(f"post {post}{' (hall)' if inside else ''} has no `{side}` spot in posts.json")
+        return None
+    at = dict(row[side])
+    if side != "beside":
+        at["x"], at["y"] = at["x"] + dx, at["y"] + dy
+    at.pop("rz", None)
+    return at
 
-
-# the hall's free floor for a hall station the place's posts do not mark (the floor stands at HALL_FLOOR)
-HALL_FLOOR = 5868.0
-HALL_POSTS = {15: (7500.0, -3900.0), 16: (7560.0, -4180.0), 17: (7140.0, -4180.0), 23: (7620.0, -3760.0)}
 
 
 def _spot_of(qid: str, ref: str) -> dict | None:
@@ -363,7 +359,7 @@ class Form:
         elif "carried_by" in extra:
             r["placement"] = {"base": {"kind": base_kind, "id": base}, "carried_by": extra.pop("carried_by")}
         else:
-            at = _spot_of(self.qid, rid) or _spot(self.st["post"], inside, dx, dy)
+            at = _spot_of(self.qid, rid) or _spot(extra.pop("post", self.st["post"]), inside, dx, dy, thing=kind != "person")
             if at is not None:
                 r["at"] = at
             if inside:
@@ -945,7 +941,7 @@ def _pg19(st):
 def _pg20(st):
     f = Form(st); k = f.keeper()
     z = f.ref(f"zone.{f.sid}.post24", "marker", "existing_base", ZONE_BASE, dx=400)
-    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 23")
+    h = f.ref(f"person.{f.sid}.hall", "person", "template_person", PERSON, True, name="Hall Keeper 23", post=18)
     f.stage(0, "", shown=False)
     f.stage(10, "Keeper 23 sent me east along the second row of posts.")
     f.stage(20, "I reached the post east of Keeper 23. Now the hall.")
@@ -1168,14 +1164,18 @@ def faults() -> list[str]:
     cov = coverage()
     out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
     out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
+    NEEDS.clear()
+    for st in STATIONS:
+        build(st)
+    out += [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
     seeding = bool(__import__("os").environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
     return out + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults()
 
 
 def _draft_spots() -> None:
-    """A first spot outside for every station thing with no row in the place's quests.jsonl, along the ground's
-    path by post (marked drafted, with its why); rows already there, the owner's or the drafter's, are never
-    changed. Things in the hall get theirs from the place draft's quests stage once the hall is laid."""
+    """A first spot outside for every station thing with no row in the place's quests.jsonl, from its post in
+    posts.json (marked drafted, with its why); rows already there, the owner's, the drafter's or the place agent's, are
+    never changed. Things in the hall take their post's spot each time from posts.json."""
     from tools.places import quest_spots
     d = tl.REPO / "newworld/places" / PLACE
     d.mkdir(parents=True, exist_ok=True)
@@ -1190,7 +1190,7 @@ def _draft_spots() -> None:
                     continue
                 new.append({"id": sid, "quest": f.qid, "ref": r["id"], "space": "exterior",
                             "pos": [round(at["x"], 1), round(at["y"], 1), round(at["z"], 1)], "rot": [0, 0, 0],
-                            "drafted": True, "why": f"station {st['post']} ({st['title']}): its post along the path"})
+                            "drafted": True, "why": f"station {st['post']} ({st['title']}): its post's spot in posts.json"})
     if new:
         with (d / quest_spots.FILE).open("a", encoding="utf-8") as fh:
             for row in new:

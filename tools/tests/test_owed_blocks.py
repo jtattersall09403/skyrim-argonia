@@ -40,7 +40,7 @@ def done(g, f):
 @pytest.mark.parametrize("sid", ["pg15", "pg16", "pg17", "pg18", "pg19", "pg20", "pg21", "pg22", "pg23", "pg24a",
                                  "pg24b"])
 def test_each_new_station_passes_its_rules(sid):
-    assert rules.check(station(sid)) == []
+    assert [f for f in rules.check(station(sid)) if f[0] != "not-placed"] == []   # a spot is the place agent's
 
 
 def test_a_choice_shows_only_the_buttons_whose_conditions_hold_and_sets_the_pressed_ones_stage():
@@ -122,3 +122,20 @@ def test_a_choice_buttons_any_is_one_button_per_case_never_two_at_once():
     assert [b["label"] for b in ch["buttons"]] == ["Use", "Use", "Take"]
     assert ch["buttons"][1]["conditions"] == [{"is": "number_compare", "number": "flag.a", "op": "!=", "value": 0},
                                               {"is": "dead", "ref": "npc.b"}]
+
+
+def test_stations_write_leaves_every_existing_spot_row_byte_for_byte(tmp_path, monkeypatch):
+    from tools.questform.provingground import stations as S
+    from tools.questform.provingground import tally as tl
+    place = tmp_path / "newworld/places" / S.PLACE
+    place.mkdir(parents=True)
+    src = REPO / "newworld/places" / S.PLACE
+    for name in ("quests.jsonl", "posts.json", "formids.json"):
+        (place / name).write_bytes((src / name).read_bytes())
+    before = (place / "quests.jsonl").read_bytes()
+    monkeypatch.setattr(tl, "REPO", tmp_path)
+    S._draft_spots()
+    after = (place / "quests.jsonl").read_bytes()
+    assert after.startswith(before)
+    S._draft_spots()
+    assert (place / "quests.jsonl").read_bytes() == after

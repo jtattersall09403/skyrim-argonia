@@ -175,7 +175,7 @@
     "interior": false,
     "x": 7200.0,
     "y": -467900.0,
-    "z": 0.0,
+    "z": 162.0,
     "rz": 3.1416
    },
    "name": "Proving Bandit"
@@ -199,7 +199,7 @@
     "interior": false,
     "x": 7500.0,
     "y": -467900.0,
-    "z": 0.0,
+    "z": 163.8,
     "rz": 3.1416
    },
    "hostile": true
