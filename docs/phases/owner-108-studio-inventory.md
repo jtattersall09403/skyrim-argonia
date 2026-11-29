@@ -7,14 +7,11 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 
 ## State note (current truth, for a compaction)
 
-- Lane worktree: `.claude/worktrees/agent-a3c81f0cdc9cbc63c`, branch `worktree-agent-a3c81f0cdc9cbc63c`.
+- Lane worktree: `.claude/worktrees/agent-a3c81f0cdc9cbc63c`, branch `c18-swap` (from origin/main after C18 landed).
 - Machine: heavy steps only through `~/.argonia/bin/heavy`; look calls batched by
-  `~/.argonia/scratch/c18/batch.sh <name> <calls file>` (one slot per batch, the daemon stopped at its end).
-- Every C18 item is actioned and committed; row C18 ticked. Builds and checks: Reed-Sill Weir, Teel-Fen Weir,
-  Ashgate Landing, Jal-Veesa, Karsh-Naal Camp and Helstrom each 17/17 (two reds mended on the way: Reed-Sill's
-  fence seats and moss promise, Karsh-Naal's corner column); scoped gate green.
-- Next: the swap pass (below), on a main that has its tools, when the lead continues this lane; Helstrom is not part
-  of it.
+  `~/.argonia/scratch/c18/batch.sh <name> <calls file>`, the daemon kept up while one place is worked.
+- C18 landed. The second pass (swaps, interiors, leftovers, the held browser test) is committed place by place;
+  the five places' builds and checks run last (job c18-builds).
 
 ## Where things were looked for
 
@@ -34,6 +31,12 @@ done (with its commit). The lines for his issues are in [owner-108-studio-replie
 | A pen or mouse press on a quest thing went to the lasso: quest things could not be picked or dragged with the Select tool (RS-g1, TF-n3) | the press picks and drags the quest thing | a8b2970fe |
 | His hand-moved world tree, moved again by an answer to his note, stopped his session loading (a clear of a plant already cleared) | replays as no change for that note (edits.py and the studio's mirror) | 88d2dd745 |
 | `look op` sent a room's row from his session to the exterior | a raw op keeps the space it names | 343b48459, 552cdfe5b |
+| A swap was a remove and an add under a new id: his open session's moves of the old row would stop it loading, and every bed had to be re-pointed | a swap is one move of the row that changes its base; the row keeps its id | 140be6e99, 5efad2f7d |
+| A session's swapped piece was not drawn until the place files were committed | its new base is sent to the page like an added piece's | 75b6cca57 |
+| `probe --all` held a hanging piece by any box round its top (a tree's crown): a rope ending in the air passed | held only by a mesh at its top | 098264e28 |
+| Karsh-Naal's Naga spear, tribal boots and bracers marked Not allowed (the Forsworn keyword KotM gives them) | an item is judged by its own key, so a piece filed under its true material passes | 5584b594f |
+| The interiors check named a door in its own doorway, and a piece swapped back to the source's as the hand's | both read as the source's arrangement | e401e8b33, bb743eedb |
+| The quest-thing pick under the Select tool was proved only by a browser test over the suite's cap | its own module with a node test; the held browser test removed | c95408c74 |
 
 ## Reed-Sill Weir (outpost-m11-m63), issue #84
 
@@ -95,11 +98,26 @@ The place-lessons chain runs on a finalised save. Waiting: Ashgate's "ready-to-f
 "For agents to fix weir from" (g1 to g3), Jal-Veesa's autosave (g1 to g3). Drawing lessons before finalise is row C7
 (lane studio-fixes). Nothing of this row waits on it.
 
-## The swap pass on every drafted place (row C9, asked by the lead)
+## The swap pass on every drafted place (row C9, asked by the lead), and their interiors
 
-| Item | What | State | Action |
-|---|---|---|---|
-| SW-all | Pieces plainly of the wrong culture swapped for fitting pieces we hold, by hand and by eye, over his sessions: fur bedrolls, candle lanterns and the Solitude lamp post, vanilla common beds, Karsh-Naal's longhouse beds, chairs, tables and dressers | waits for the place-skills lane's swap tools on main | swap pass per place, then a list per place of what was swapped |
+Each kind of swap was judged once per base and space, looked at, and applied with `--same`; a held piece that did
+not sit cleanly after one adjustment took the source's own piece back (the owner's rule: an easy swap, never a
+laborious one). Every swapped piece keeps its id, so beds people sleep in and his open sessions stay right; his
+sessions at Reed-Sill Weir, Ashgate Landing and Jal-Veesa replay with no conflict.
+
+| Place | Swapped | Kept as the source's, and why |
+|---|---|---|
+| Karsh-Naal Camp | 3 fur bedrolls to CampNewZainab's cloth sleeping mats; in the longhouse 4 of 7 single beds to King of the Murkmire's rustic beds, 8 Orcish chairs to rustic chairs, the 2 long tables to KotM's table; the cellar's candle lantern to KotM's woven lantern, its Orcish chair to a rustic chair | the longhouse's shelves (forty things on their boards), dressers and end tables (its alcoves), round and square tables, double bed, 3 single beds and 1 chair: no held piece sat cleanly after one adjustment; the Orcish longhouse shell itself |
+| Reed-Sill Weir | 6 fur bedrolls to cloth sleeping mats | the Black Marsh tents |
+| Teel-Fen Weir | 3 fur bedrolls to cloth sleeping mats | nothing else foreign |
+| Jal-Veesa | 2 fur bedrolls (the elders' guest mat too) to cloth sleeping mats; the Alten bunkhouse's candle lantern to KotM's woven lantern | the dockmaster's two candle lanterns: the woven lantern is twice as wide and cut the cupboard, bed and wall |
+| Ashgate Landing | 12 fur bedrolls to Dunmer cloth sleeping mats; 5 candle lanterns to Baan Malur's Dunmer paper lanterns, lights kept; the hold's Nordic bed to a Dunmer bed | the Imperial tents, barge and candelabra: right for a Dunmer gang-master's trade camp |
+
+Interiors: no place has buildings sharing one carried interior, and `interiors alike` finds no near-copies at any
+of the five, so no room needed another carried plan. `interiors check` is clean in every room: the Karsh-Naal
+longhouse as settled above, its cellar's wedged crate taken away, the Ashgate hut's bench set clear of its shelf and
+table. The doorways the check named at Jal-Veesa were each door sitting in its own frame, a false finding the check
+no longer makes.
 
 Helstrom is left out of this lane's swap pass: its swap pass, streets, loose houses and ways in (C12, C13) go to a
 dedicated Helstrom agent. What that agent should know from this row:
