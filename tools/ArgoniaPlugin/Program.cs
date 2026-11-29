@@ -29,6 +29,8 @@ switch (args.FirstOrDefault())
     case "nwmap": return NewWorldMap.Run(args[1..]);
     case "placecheck": return PlaceCheck.Run(args[1], args[2..]);
     case "questcheck": return args.Length > 1 && args[1] == "--selftest" ? QuestCheck.SelfTest() : QuestCheck.Run(args[1], args[2], args[3..]);
+    case "mortal": return args.Length > 1 && args[1] == "--selftest" ? MortalityTest.Run() : 2;
+    case "talk": return args.Length > 1 && args[1] == "--selftest" ? Talk.SelfTest() : 2;
     case "questform": return QuestFormTest.Run(args[1..]);
     case "questform-read": return QuestFormRead.Run(args[1], args[2], args[3..]);
     default: Console.Error.WriteLine("ArgoniaPlugin seed <out.esp> <plugins...> | list <esp> <md> | survey <plugins...> | study|quests|cell|find ..."); return 2;

@@ -16,6 +16,11 @@ come from the quest record. Each brief is built from records alone:
 - the echo window (the place is one window: the player hears its people one after another): each fact of the place
   has one holder, the person whose work or story it belongs to; the others are pointed to the holder.
 
+The written lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>` per line; the topics
+and their menu prompts in `newworld/story/talk/topics.json`) and built into the running quest ARG_Talk by the seed
+(tools/ArgoniaPlugin/Talk.cs `Talk.Place`), each person's INFOs gated to their placed ref (`actor:<person id>` of the
+place's formids.json).
+
     python3 -m tools.argonia_world.talk_place talkers --place outpost-m6-m66
     python3 -m tools.argonia_world.talk_place briefs  --place outpost-m6-m66 --out DIR   # one BRIEF per talker
     python3 -m tools.argonia_world.talk_place brief   --place outpost-m6-m66 --person ID --out BRIEF.md

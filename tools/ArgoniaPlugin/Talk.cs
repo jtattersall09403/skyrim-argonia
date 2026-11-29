@@ -8,8 +8,140 @@ using Mutagen.Bethesda.Skyrim;
 
 // Talk: the running quest ARG_Talk and its silent voice type, which the new world's places talk through, and the voice
 // every person we place gets when its base has none (a base with no voice leaves the person with no dialogue at all).
+//
+// The place talk store: newworld/story/talk/<place id>/<person id>.tsv, one line `<topic>\t<text>` (several lines of one
+// topic are that topic's responses in order), the person id as in the place's people source; topics.json beside the
+// places holds each topic's menu prompt. Place builds it into ARG_Talk: the person's placed ref is `actor:<person id>` of
+// newworld/places/<place id>/formids.json (its local form id, in ArgoniaNWPlaces.esp). A greeting is one Hello INFO per
+// person and standing (GetRelationshipRank with the player below 1 for talk.greet-stranger, 1 or more for
+// talk.greet-friend, as Skyrim.esm's own); any other topic is one top-level player topic of ARG_Talk with one INFO per
+// person. Each INFO is gated GetIsReference to the person's ref. Form ids come from the quest form registry, so they keep
+// for life. `talk --selftest` builds the fixture store tools/tests/fixtures/talk_place and reads it back.
 static class Talk
 {
+    public const string PlacesEsp = "ArgoniaNWPlaces.esp";
+    static readonly FormKey PlayerKey = FormKey.Factory("000014:Skyrim.esm");
+
+    static ConditionFloat Cond(ConditionData d, CompareOperator op) => new() { CompareOperator = op, ComparisonValue = 1, Data = d };
+
+    /// Builds the place talk of `talkDir` into ARG_Talk; `placesDir` holds each place's formids.json. Nothing is built
+    /// (0 returned) when the store is absent. A person with no ref in formids.json, an unknown topic or an empty line
+    /// stops the build.
+    public static int Place(SkyrimMod mod, string talkDir, string placesDir, FormIds ids)
+    {
+        if (!Directory.Exists(talkDir)) { Console.WriteLine($"talk: no place talk at {talkDir}"); return 0; }
+        var prompts = JsonDocument.Parse(File.ReadAllText(Path.Combine(talkDir, "topics.json"))).RootElement.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!);
+        var q = mod.Quests.FirstOrDefault(x => x.EditorID == "ARG_Talk") ?? throw new InvalidOperationException("talk: no ARG_Talk quest to hold the place talk");
+        FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
+        var rows = new List<(string topic, string person, FormKey who, List<string> lines)>();
+        foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
+        {
+            var place = Path.GetFileName(dir);
+            var fids = JsonDocument.Parse(File.ReadAllText(Path.Combine(placesDir, place, "formids.json"))).RootElement;
+            foreach (var f in Directory.GetFiles(dir, "*.tsv").OrderBy(f => f, StringComparer.Ordinal))
+            {
+                var person = Path.GetFileNameWithoutExtension(f);
+                if (!fids.TryGetProperty("actor:" + person, out var local)) throw new InvalidOperationException($"talk: {person} has no placed ref (actor:{person}) in {place}/formids.json");
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), local.GetUInt32());
+                foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
+                {
+                    var tab = ln.IndexOf('\t');
+                    var topic = tab < 0 ? "" : ln[..tab].Trim(); var text = tab < 0 ? "" : ln[(tab + 1)..].Trim();
+                    if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
+                    if (text.Length == 0) throw new InvalidOperationException($"talk: {person} {topic}: an empty line");
+                    if (rows.Count > 0 && rows[^1].person == person && rows[^1].topic == topic) rows[^1].lines.Add(text);
+                    else rows.Add((topic, person, who, [text]));
+                }
+            }
+        }
+        var infos = 0;
+        DialogTopic? hello = null;
+        foreach (var g in rows.GroupBy(r => r.topic).OrderBy(g => g.Key, StringComparer.Ordinal))
+        {
+            var greet = g.Key is "talk.greet-stranger" or "talk.greet-friend";
+            DialogTopic t;
+            if (greet)
+            {
+                if (hello == null)
+                {
+                    hello = new DialogTopic(Key("hello"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_Hello", Priority = 50 };
+                    hello.Quest.SetTo(q.FormKey);
+                    hello.Category = DialogTopic.CategoryEnum.Misc; hello.Subtype = DialogTopic.SubtypeEnum.Hello; hello.SubtypeName = new RecordType("HELO");
+                    mod.DialogTopics.Add(hello);
+                }
+                t = hello;
+            }
+            else
+            {
+                var id = "ARG_Talk_" + string.Concat(g.Key.Split('.')[1].Split('-').Select(p => char.ToUpper(p[0]) + p[1..]));
+                var branch = new DialogBranch(Key($"branch:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id + "Branch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
+                t = new DialogTopic(Key($"topic:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id, Name = prompts[g.Key], Priority = 50 };
+                branch.Quest.SetTo(q.FormKey); branch.StartingTopic.SetTo(t.FormKey);
+                t.Quest.SetTo(q.FormKey); t.Branch.SetTo(branch.FormKey);
+                t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
+                mod.DialogBranches.Add(branch); mod.DialogTopics.Add(t);
+            }
+            foreach (var r in g.OrderBy(r => r.person, StringComparer.Ordinal))
+            {
+                var info = new DialogResponses(Key($"info:{g.Key}:{r.person}"), SkyrimRelease.SkyrimSE) { Flags = new DialogResponseFlags() };
+                if (!greet) info.Prompt = prompts[g.Key];
+                byte n = 1;
+                foreach (var piece in r.lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
+                var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who);
+                info.Conditions.Add(Cond(d, CompareOperator.EqualTo));
+                if (greet)
+                {
+                    var rank = new GetRelationshipRankConditionData(); rank.TargetNpc.Link.SetTo(PlayerKey);
+                    info.Conditions.Add(Cond(rank, g.Key == "talk.greet-friend" ? CompareOperator.GreaterThanOrEqualTo : CompareOperator.LessThan));
+                }
+                t.Responses.Add(info); infos++;
+            }
+        }
+        Console.WriteLine($"talk: {rows.Select(r => r.person).Distinct().Count()} people, {rows.Select(r => r.topic).Distinct().Count()} topics, {infos} responses");
+        return infos;
+    }
+
+    public static int SelfTest()
+    {
+        var fx = Path.Combine("tools", "tests", "fixtures", "talk_place");
+        var mod = new SkyrimMod(ModKey.FromFileName("Argonia.esp"), SkyrimRelease.SkyrimSE);
+        Add(mod);
+        var reg = Path.Combine(Path.GetTempPath(), $"talk-selftest-ids-{Environment.ProcessId}.json");
+        File.WriteAllText(reg, "{\"blocks\":{\"questform\":\"0x800000-0x8FFFFF\"},\"ids\":{}}");
+        int infos;
+        try { infos = Place(mod, Path.Combine(fx, "talk"), Path.Combine(fx, "places"), FormIds.Load(reg)); }
+        finally { File.Delete(reg); }
+        Generate.InfoOrder(mod);
+        var dir = Directory.CreateTempSubdirectory("talk-selftest").FullName;
+        var path = Path.Combine(dir, "Argonia.esp");
+        var fails = new List<string>();
+        void Check(bool ok, string what) { if (!ok) fails.Add(what); }
+        try
+        {
+            mod.BeginWrite.ToPath(path).WithNoLoadOrder().WithExtraIncludedMasters([ModKey.FromFileName(PlacesEsp)]).Write();
+            var back = (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE);
+            var rec = back.DialogTopics.SelectMany(t => t.Responses.Select(r => (t, r))).ToList();
+            Check(infos == 4 && rec.Count == 4, $"4 responses, built {infos} read back {rec.Count}");
+            var ana = FormKey.Factory("010001:" + PlacesEsp); var bo = FormKey.Factory("010002:" + PlacesEsp);
+            static bool Gated(IDialogResponsesGetter r, FormKey who, CompareOperator? rank) =>
+                r.Conditions.Any(c => c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo)
+                && (rank == null || r.Conditions.Any(c => c.Data is IGetRelationshipRankConditionDataGetter && c.CompareOperator == rank && c is IConditionFloatGetter f && f.ComparisonValue == 1));
+            var hello = rec.Where(x => x.t.EditorID == "ARG_Talk_Hello").Select(x => x.r).ToList();
+            Check(hello.Count == 2, "two Hello responses");
+            Check(hello.Any(r => Gated(r, ana, CompareOperator.LessThan) && r.Responses[0].Text.String == "Stranger line."), "Ana's stranger greeting: her ref, rank < 1");
+            Check(hello.Any(r => Gated(r, ana, CompareOperator.GreaterThanOrEqualTo) && r.Responses[0].Text.String == "Friend line."), "Ana's friend greeting: her ref, rank >= 1");
+            var self = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Self").ToList();
+            Check(self.Count == 1 && self[0].Name?.String == "Yourself" && self[0].Responses.Count == 2, "one top-level Yourself topic with two responses");
+            Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, ana, null) && r.Responses.Count == 2 && r.Responses[1].Text.String == "Second line."), "Ana's two lines are one INFO, in order");
+            Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, bo, null) && r.Responses[0].Text.String == "Bo speaks."), "Bo's response is gated to Bo's ref");
+            Check(back.DialogBranches.Count == 1 && back.DialogBranches.First().Flags == DialogBranch.Flag.TopLevel, "one top-level branch");
+        }
+        finally { Directory.Delete(dir, true); }
+        foreach (var f in fails) Console.WriteLine("FAIL " + f);
+        Console.WriteLine(fails.Count == 0 ? "talk selftest: PASS" : $"talk selftest: {fails.Count} FAIL");
+        return fails.Count == 0 ? 0 : 1;
+    }
+
     public static void Add(SkyrimMod mod)
     {
         var q = mod.Quests.AddNew("ARG_Talk");
