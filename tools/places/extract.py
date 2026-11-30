@@ -218,6 +218,11 @@ def run(job: dict, force: bool = False) -> Path:
         meta["place"] = job["place"]
         meta["radius_m"] = job["radius_m"]
     write_json(tmp / "bundle.json", meta)
+    if job["kind"] == "ground":   # the frame of the world its positions are in, told from them (studio/frames.py)
+        from tools.places.studio import frames
+        meta = frames.stamp_bundle(meta, tmp, REPO / "newworld" / "places" / str(job["place"]["id"]).split("@")[0],
+                                   BUNDLES.parent, REPO / "newworld" / "sources")
+        write_json(tmp / "bundle.json", meta)
     publish(tmp, final)
     c = meta["counts"]
     print(f"{job['bundle_id']}: {len(meta['cells'])} cells, {len(meta['spaces'])} spaces, {c['refs']} refs, "

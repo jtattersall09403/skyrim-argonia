@@ -143,6 +143,22 @@ def test_a_bundle_says_the_frame_it_was_built_in(tmp_path):
     assert frames.bundle_shift(d, places / "helstrom", out, sources) == MOVE
 
 
+def test_a_ground_bundle_is_told_by_its_anchor_not_the_worlds_refs_round_it(tmp_path):
+    """Helstrom's ground: its anchor at the place, its refs the world's over 949 cells reaching far past the place."""
+    out, sources = tmp_path / "out", world(tmp_path, MOVE)
+    frames.known(out, world(tmp_path / "w0", (0, 0)))
+    places = place_dir(tmp_path, MOVE)
+    b = _bundle(tmp_path / "g", "ground", MOVE)
+    far = [{"id": f"w{i}", "pos": [-29929 + MOVE[0] * U + (i % 31 - 15) * 4096, -633002 + MOVE[1] * U + (i // 31 - 15) * 4096, 0]}
+           for i in range(961)]
+    (b / "spaces" / "exterior" / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in far))
+    assert frames.bundle_shift(b, places / "helstrom", out, sources) == MOVE
+    meta = frames.stamp_bundle(json.loads((b / "bundle.json").read_text()), b, places / "helstrom", out, sources)
+    assert frames.shift_of(meta["frame"]) == MOVE
+    old = _bundle(tmp_path / "old", "ground", (0, 0))   # read from a world file built before the move
+    assert frames.bundle_shift(old, places / "helstrom", out, sources) == (0, 0)
+
+
 def test_work_made_on_a_stale_bundle_is_converted_by_the_bundles_frame(tmp_path):
     """An old cached page that opened a stale bundle stamps its work with that bundle's frame: it lands in the place."""
     batch = tablet_batch() | {"frame": frames.stamp((0, 0))}

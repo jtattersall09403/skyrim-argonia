@@ -189,18 +189,24 @@ def bundle_shift(bdir: Path, place_dir: Path, out: Path, sources: Path) -> tuple
     """The frame a draft or ground bundle was built in: its own `frame` stamp, else by the same evidence as unstamped
     work (a ground bundle's anchor and either bundle's exterior refs, against the place's committed extent at each
     shift the world has had; a draft copies its ground's anchor, so only its refs speak for it). None when that
-    cannot be told."""
+    cannot be told. `stamp_bundle` writes the answer into a bundle as it is built."""
     try:
         meta = json.loads((bdir / "bundle.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if "frame" in meta:
+    if meta.get("frame"):
         return shift_of(meta["frame"])
     pts = []
     a = meta.get("anchor")
-    if meta.get("kind") == "ground" and isinstance(a, list) and len(a) >= 2:
-        pts.append((float(a[0]), float(a[1])))
+    if meta.get("kind") == "ground":
+        # the ground's anchor is the place's own centre; its refs are the world's round it, reaching cells beyond the
+        # place's committed extent, so they say nothing of the frame
+        if isinstance(a, list) and len(a) >= 2:
+            pts.append((float(a[0]), float(a[1])))
+        bdir = None
     try:
+        if bdir is None:
+            raise OSError
         with open(bdir / "spaces" / "exterior" / "refs.jsonl", encoding="utf-8") as f:
             for i, ln in enumerate(f):
                 if i >= 400:
@@ -216,3 +222,11 @@ def bundle_shift(bdir: Path, place_dir: Path, out: Path, sources: Path) -> tuple
     cur = current(sources)
     fits = [s for s in known(out, sources) if _inside(pts, box, (cur[0] - s[0], cur[1] - s[1]))]
     return fits[0] if len(fits) == 1 else None
+
+
+def stamp_bundle(meta: dict, bdir: Path, place_dir: Path, out: Path, sources: Path) -> dict:
+    """A draft or ground bundle's meta with `frame`: the frame its positions are in, told from what it holds (never
+    assumed from the world's origin now: a ground read from a world file built before a move is in the old frame).
+    The bundle.json in `bdir` must already hold the meta's anchor and kind; None when it cannot be told."""
+    bs = bundle_shift(bdir, place_dir, out, sources)
+    return meta | {"frame": stamp(bs) if bs else None}
