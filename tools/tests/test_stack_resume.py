@@ -172,3 +172,20 @@ def test_send_tar_resends_only_unmarked_parts(tmp_path, monkeypatch):
     assert sorted(p.name for p in machine.iterdir()) == first  # only the lost part came back
     stack.send_tar(src, out, "m", "d2")  # new content: markers of d1 are dropped
     assert not (out / "parts" / "m-d1").exists()
+
+
+def test_a_laid_rar_whose_files_went_is_laid_again(tmp_path):
+    """A marked rar whose files were removed under it (a tidy's cut during a restage) is laid again, not trusted."""
+    calls, get, unrar, ls = rig(tmp_path)
+
+    def refuse(inner, data):
+        if inner.name == "Data2.rar":
+            raise SystemExit("no room")
+        unrar(inner, data)
+
+    with pytest.raises(SystemExit):  # Data2's lay refused: Data1 stays marked
+        run_stage(tmp_path, "k1", get, refuse, ls)
+    (tmp_path / "data" / "Data1.rar.out").unlink()
+    calls.clear()
+    run_stage(tmp_path, "k1", get, unrar, ls)
+    assert calls == ["get Data1.rar", "Data1.rar", "get Data2.rar", "Data2.rar"]

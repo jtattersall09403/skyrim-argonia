@@ -165,11 +165,15 @@ def unused(mods: Path, refs: set[str], arcs: set[str], rows: set[str] | None = N
 
 
 def pushed_rows(stack: Path = STACK) -> set[str]:
-    """Rows staged under their key whose laid files the play machine already has (stack.py push's sent.json)."""
+    """Rows staged under their key whose laid files the play machine already has (stack.py push's sent.json). A row
+    with stage progress on disk (stack.py's progress/<row>.json, cleared when the stage finishes) is being laid
+    again: its old staged record still matches what was sent, but its folder is the new copy half laid, never cut."""
     sent_f = stack / "push" / "sent.json"
     sent = json.loads(sent_f.read_text()) if sent_f.exists() else {}
     out = set()
     for n, d in sent.items():
+        if (stack / "progress" / f"{n}.json").exists():
+            continue
         hf = stack / "staged" / f"{n}.files.json"
         if hf.exists():
             own = json.loads(hf.read_text())

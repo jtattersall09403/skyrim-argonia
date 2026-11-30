@@ -407,8 +407,14 @@ def stage_nested(m, key, archive, work, data, progress, get_fn=inner_archive, un
     r.path.parent.mkdir(parents=True, exist_ok=True)
     for name in m["nested"]:
         if r.done(f"rar:{name}"):
-            print(f"  {m['id']}: {name} already laid (resumed)", flush=True)
-            continue
+            kept = r.listing(name)
+            gone = [p for p in (json.loads(kept.read_text()) if kept.exists() else {})
+                    if not (data / p).is_file() and not left_out_on_purpose(p.lower(), m)]
+            if not gone:
+                print(f"  {m['id']}: {name} already laid (resumed)", flush=True)
+                continue
+            print(f"  {m['id']}: {name} was laid but {len(gone)} of its files are gone (e.g. {gone[0]}): laid again",
+                  flush=True)
         inner = get_fn(m, archive, name, work / name)
         try:
             listing = list_fn(inner)

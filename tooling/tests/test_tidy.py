@@ -468,3 +468,17 @@ def test_pack_cut_keeps_what_anything_names(tmp_path):
     odd = b"\x00" + "dishes°.nif".encode("cp1252") + b"\x00" + b'{"model": "22mjymeshes/b1.nif"}'
     assert {pack_cut.norm(x) for x in pack_cut.names(odd)} == {"dishes°.nif", "22mjymeshes\\b1.nif"}
     assert pack_cut.plan(tmp_path / "nostack") == []  # nothing pushed: nothing cut, no scan
+
+
+def test_pack_cut_leaves_a_row_mid_stage(tmp_path):
+    """A row being laid again (stage progress on disk) is never cut, though its old staged record was pushed."""
+    import hashlib
+    import json
+    import pack_cut
+    for d in ("staged", "push", "progress"):
+        (tmp_path / d).mkdir()
+    (tmp_path / "staged" / "bmv.files.json").write_text(json.dumps({"a": "h"}))
+    (tmp_path / "push" / "sent.json").write_text(json.dumps({"bmv": hashlib.sha256(b"ah").hexdigest()}))
+    assert pack_cut.pushed_rows(tmp_path) == {"bmv"}
+    (tmp_path / "progress" / "bmv.json").write_text("{}")
+    assert pack_cut.pushed_rows(tmp_path) == set()
