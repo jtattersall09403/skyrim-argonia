@@ -10007,6 +10007,35 @@
    }
   },
   {
+   "id": "jokerine-misc-resources",
+   "group": "art",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 801,
+    "file": 794
+   },
+   "name": "Jokerine's Misc Resources - All-In-One Super Bundle (its sign boards, 'Only Signs v2', inside)",
+   "author": "Jokerine",
+   "version": "the bundle (Nexus file 794, the mod's only file)",
+   "why": "plain hanging shop and tavern sign boards that our painted Argonian trade marks go on (new art, docs/phases/nw-art.md A7)",
+   "required": true,
+   "profile": "play",
+   "licence": "free to use (its description: the pieces are 'free to use')",
+   "permission_summary": "A modders' resource; our marks are painted on copies of its boards, credited.",
+   "ai_clause": "none found (page read 2026-11-29, docs/research/new-art/need/nexus-test-b.md)",
+   "permission_ask": false,
+   "permission_evidence": "docs/research/new-art/need/nexus-test-b.md",
+   "runtime": "meshes and textures only",
+   "conflicts": "none: new forms only",
+   "linked_or_forked_by": "our sign records point at its meshes with our textures",
+   "plugins": [],
+   "check": "the mod's only file on the Nexus files tab is the All-In-One bundle (file 794, read 2026-11-30), which holds the sign boards; its archive name and sha256 recorded by stack.py fetch --record; it ships no plugin we load",
+   "asset_only": true,
+   "archive": "Jokerine's Misc Resources - All-In-One Super Bundle-801-.rar",
+   "size_kb": 22596,
+   "sha256": "388aa8a938610e4afe8d90d6e4e47699cdd681a1e21ec1de3a967fc428a4a2f1"
+  },
+  {
    "id": "simple-straw-hats",
    "group": "newworld",
    "source": {
