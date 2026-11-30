@@ -1303,7 +1303,8 @@ def hand(sc, verb, args, sess) -> list[dict]:
 
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
-                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True})
+                          "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
+                          "grade": False, "width": True, "shoulder": True, "ends": True})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1311,6 +1312,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     if verb == "op":
         return _raw_ops(pos)
     if verb == "land":
+        if o.get("grade"):
+            return land_grade_ops(sc.files, sc.ground, pos, o)
         return land_ops(sc.files, sc.ground, pos, o)
     if verb == "paint":
         from tools.places.look import paintverb
@@ -1568,6 +1571,96 @@ def land_ops(files: dict, ground, pos, o) -> list[dict]:
                     if abs(b + a) > cap:
                         raise ValueError(f"land: vertex {gx},{gy} would be patched by {b + a:.0f}, past the land bound {cap:.0f}: "
                                          "bring the unit down instead")
+                    per.setdefault((cx, cy), []).append([row, col, b, round(b + a, 3)])
+    return [{"op": "land.patch", "cell": [cx, cy], "verts": sorted(v), "call": "fault", "note": why}
+            for (cx, cy), v in sorted(per.items())]
+
+
+def grade_heights(points, width: float, shoulder: float, ends, natural):
+    """The graded ground of a strip laid along `points` [(x, y), ...]: {(gx, gy): height} for every 128-unit ground
+    vertex within width/2 + shoulder of the line. The bed (within width/2) runs an even grade from ends[0] to ends[1]
+    along the line, level across; the shoulder blends from the bed's height back to `natural(gx, gy)` (the ground as it
+    stands) with a smoothstep, a cut's bank or a fill's batter. Vertices `natural` gives no height for are left out."""
+    segs, total = [], 0.0
+    for a, b in zip(points, points[1:]):
+        ln = math.dist(a, b)
+        segs.append((a, b, ln, total))
+        total += ln
+    if total <= 0:
+        raise ValueError("land --grade needs a course of at least two different points")
+    half, reach = width / 2.0, width / 2.0 + shoulder
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    out = {}
+    for gx in range(int(math.floor((min(xs) - reach) / 128)), int(math.ceil((max(xs) + reach) / 128)) + 1):
+        for gy in range(int(math.floor((min(ys) - reach) / 128)), int(math.ceil((max(ys) + reach) / 128)) + 1):
+            px, py = gx * 128.0, gy * 128.0
+            best = None
+            for (a, b, ln, s0) in segs:
+                t = 0.0 if ln == 0 else max(0.0, min(1.0, ((px - a[0]) * (b[0] - a[0]) + (py - a[1]) * (b[1] - a[1])) / ln ** 2))
+                d = math.dist((px, py), (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+                if best is None or d < best[0]:
+                    best = (d, s0 + t * ln)
+            d, s = best
+            if d > reach:
+                continue
+            bed = ends[0] + (ends[1] - ends[0]) * s / total
+            if d <= half:
+                out[(gx, gy)] = bed
+                continue
+            h = natural(gx, gy)
+            if h is None:
+                continue
+            w = (d - half) / shoulder if shoulder > 0 else 1.0
+            k = w * w * (3 - 2 * w)
+            out[(gx, gy)] = bed + (h - bed) * k
+    return out
+
+
+def land_grade_ops(files: dict, ground, pos, o) -> list[dict]:
+    """`land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"`: a road's bed or a
+    causeway graded along a course laid by hand: level across `width`, an even grade from the course's first point to
+    its last (`--ends`, else the ground's heights there), the shoulders blended back to the ground over `shoulder` (a
+    cut's bank or a fill's batter). Written as land.patch rows like any land stroke, bounded the same way."""
+    why = str(o.get("why") or "").strip()
+    pts = [tuple(float(v) for v in p.split(",")[:2]) for p in pos]
+    if len(pts) < 2 or not why or o.get("width") in (None, True):
+        raise ValueError('land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends z0,z1] --why "<why>"')
+    width, shoulder = float(o["width"]), float(o.get("shoulder") or 0.0)
+    if o.get("ends") not in (None, True):
+        ends = [float(v) for v in str(o["ends"]).split(",")]
+    else:
+        ends = [ground.height(*pts[0]), ground.height(*pts[-1])]
+        if None in ends:
+            raise ValueError("land --grade: no ground at the course's ends; give --ends z0,z1")
+    want = grade_heights(pts, width, shoulder, ends, ground.vertex)
+    place = files["place"]
+    bound = float((place.get("fit") or {}).get("patch_max", 105.0))
+    from tools.places.draft.check import land_bound
+    cur: dict = {}
+    cell_bound: dict = {}
+    for r in files.get("land") or []:
+        c = (int(r["cell"][0]), int(r["cell"][1]))
+        cell_bound.setdefault(c, land_bound(r, place))
+        for v in r["verts"]:
+            k = (c[0], c[1], int(v[0]), int(v[1]))
+            cur[k] = cur.get(k, 0.0) + float(v[2])
+    per: dict = {}
+    for (gx, gy), z in want.items():
+        h = ground.vertex(gx, gy)
+        if h is None:
+            continue
+        a = round(z - h, 1)
+        if not a:
+            continue
+        for cx in {gx // 32, (gx - 1) // 32}:
+            for cy in {gy // 32, (gy - 1) // 32}:
+                col, row = gx - cx * 32, gy - cy * 32
+                if 0 <= col <= 32 and 0 <= row <= 32 and (cx, cy) in ground.cells:
+                    b = round(cur.get((cx, cy, row, col), 0.0), 3)
+                    cap = cell_bound.get((cx, cy), bound)
+                    if abs(b + a) > cap:
+                        raise ValueError(f"land --grade: vertex {gx},{gy} would be patched by {b + a:.0f}, past the land "
+                                         f"bound {cap:.0f}: lay the course where the ground allows, or a gentler grade")
                     per.setdefault((cx, cy), []).append([row, col, b, round(b + a, 3)])
     return [{"op": "land.patch", "cell": [cx, cy], "verts": sorted(v), "call": "fault", "note": why}
             for (cx, cy), v in sorted(per.items())]
