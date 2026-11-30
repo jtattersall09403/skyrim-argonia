@@ -187,7 +187,8 @@ def mix_section(out: Path, regs) -> str:
          f'and a fight by day with one of the battle pieces. What is not rendered: dawn, morning, evening and dusk, rain in the '
          f'other regions, fights in the other regions, and the boss fight music. Where a region has several exploring pieces, '
          f'the game picks one at random; each track names the piece it uses.</p>',
-         '<p class="feel">Under each track is the list of its layers, with how loud each one sits in the mix (in LUFS: the '
+         '<p class="feel">These mixes are compressed more than the music tracks above, so that they all fit on the page. '
+         'Under each track is the list of its layers, with how loud each one sits in the mix (in LUFS: the '
          'closer to 0, the louder). If one layer sounds wrong, tell us its name.</p>']
     by = {}
     for n, m in man.items():
@@ -215,7 +216,7 @@ def mix_section(out: Path, regs) -> str:
                 rows.append(f'<tr><td>{E(LAYER_WORD.get(l["layer"], l["layer"]))}</td><td>{E(name)}'
                             f'{" <span class=tag>ours</span>" if l["ours"] else ""}</td><td>{E(how)}</td><td>{lvl}</td></tr>')
             o.append(f'<li class="track"><div class="head"><h3>{E(head)}</h3><span class="meta">{m["lufs"]:.1f} LUFS overall</span></div>'
-                     f'<audio controls preload="none" src="mix/{n}.mp3"></audio>'
+                     f'<audio controls preload="none"><source src="mix/{n}{C.EXT}" type="{C.MIME}"></audio>'
                      f'<details><summary>Layers and their levels</summary><div class="wrap"><table class="layers"><tr><th>Layer</th>'
                      f'<th>Sound</th><th>How it plays</th><th>Level in the mix (LUFS)</th></tr>{"".join(rows)}</table></div></details></li>')
         o.append("</ol></div>")

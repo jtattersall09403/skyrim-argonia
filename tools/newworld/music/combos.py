@@ -41,7 +41,12 @@ from tools.newworld import soundscape as S  # noqa: E402
 from tools.newworld import soundscape_mix as M  # noqa: E402
 from tools.newworld.music import soundtrack as T  # noqa: E402
 
-VERSION = "2"
+VERSION = "3"
+# the page holds at most 256 MiB, most of it the music: 93 mixes of 120 s fit at 64 kbit/s (about 0.94 MB each).
+# AAC-LC in .m4a plays in Safari and Chrome from a plain audio element; measured on three quiet mixes against the
+# 112 kbit/s MP3 it keeps 63-74 % of the energy above 8 kHz where MP3 at 64 kbit/s keeps 40 % (Opus kept more but is
+# not sure to play in Safari on an iPad)
+ENCODE, EXT, MIME = ["-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"], ".m4a", "audio/mp4"
 MIX_SECONDS, SR = 120, 44100
 PAGE_GAIN_DB = 1.5   # the loudest one-shot (the mud-flat crackle) peaks at 0.3 dBTP at +5: kept under -3
 MUSIC_CATEGORY_DB = -10.03   # AudioCategoryMUS 0.7 x default slider 0.5 x _AudioCategoryMaster 0.9
@@ -90,7 +95,7 @@ def combos() -> list[dict]:
 
 def key(c: dict, files: dict) -> str:
     P = S.pieces()
-    parts = {"v": VERSION, "s": MIX_SECONDS, "h": [PAGE_GAIN_DB, MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
+    parts = {"v": VERSION, "s": MIX_SECONDS, "h": [ENCODE, PAGE_GAIN_DB, MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
              "files": {e["src"]: files.get(e["src"]) for e in c["entries"]},
              "kept": {e["src"]: [P[e["src"][6:]].get(k) for k in ("kept", "target_lufs", "highpass_hz")]
                       for e in c["entries"] if e["src"].startswith("piece:")}}
@@ -203,8 +208,8 @@ def render(c: dict, src: dict, k: str, dst: Path) -> dict:
     mix[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
     peak = float(np.abs(mix).max())
     dst.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "libmp3lame",
-                    "-b:a", "112k", str(dst)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
+    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *ENCODE,
+                    str(dst)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
     lufs, tp = T.loudness(dst)
     ent = {e["src"]: e for e in c["entries"]}
     layers = []
@@ -227,7 +232,7 @@ def run(out: Path, dry: bool = False) -> list[tuple[str, bool]]:
     res = []
     for c in cs:
         k = key(c, files)
-        f = out / "mix" / f"{c['name']}.mp3"
+        f = out / "mix" / f"{c['name']}{EXT}"
         cur = man.get(c["name"], {}).get("key") == k and f.exists()
         res.append((c["name"], cur))
         if dry or cur:
