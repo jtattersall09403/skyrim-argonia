@@ -1,0 +1,86 @@
+{
+ "save_id": "agent-20261130T003359",
+ "place_id": "helstrom",
+ "name": "Kehluk-Aa's bed a rustic frame where the source's bed stood, eased off the hut wall",
+ "at": "2026-11-30T00:33:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK533SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A48",
+    "pos": [
+     7668.833,
+     -4605.33,
+     6745.435
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Kehluk-Aa (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A50",
+    "pos": [
+     7668.833,
+     -4605.33,
+     6745.788
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Kehluk-Aa's bed where the source's bed stood: the rustic frame fits the curve of the hut wall, which the longer plank bed ran into",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T00:33:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK533SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7668.833,
+     -4605.33,
+     6745.788
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7653.833,
+     -4605.33,
+     6745.788
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T00:33:59Z"
+  }
+ ]
+}
