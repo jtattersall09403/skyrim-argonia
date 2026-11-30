@@ -88,7 +88,6 @@ class RoadPaint:
 
     @classmethod
     def load(cls, terrain_json) -> "RoadPaint":
-        import base64
         import json
         from pathlib import Path
         p = Path(terrain_json)
@@ -96,8 +95,15 @@ class RoadPaint:
             return cls({})
         d = json.loads(p.read_text())
         road = {k for k, v in (d.get("ltex") or {}).items() if "track" in str(v.get("edid") or "").lower()}
-        share: dict = {}
         cells = d["cells"] if isinstance(d.get("cells"), list) else list((d.get("cells") or {}).values())
+        out = cls._from_cells(cells, road)
+        out.road = road
+        return out
+
+    @classmethod
+    def _from_cells(cls, cells, road) -> "RoadPaint":
+        import base64
+        share: dict = {}
         for c in cells:
             quads: dict = {}
             for lay in c.get("layers") or []:
@@ -123,6 +129,32 @@ class RoadPaint:
                     r, cc = divmod(int(k), 17)
                     share[(c["cell"][0] * 32 + qx * 16 + cc, c["cell"][1] * 32 + qy * 16 + r)] = float(got[k])
         return cls(share)
+
+    def painted(self, rows: list[dict]) -> "RoadPaint":
+        """The road as the place layer's ground shows it: the place's own paint (`paint.jsonl`, laid by the build over
+        the world, tools/places/paint.py `plan`) over the world's road at each vertex it reaches: the world's share
+        times (1 - the paint's total), plus what the paint lays of a road texture. A bed the place paints out is no
+        bed; one it paints in is."""
+        from tools.places import paint as pt
+        if not rows:
+            return self
+        road = getattr(self, "road", set())
+        share = dict(self.share)
+        for (cx, cy), (P, W) in pt.plan(rows).items():
+            laid = sum((w for k, w in W.items() if k in road), np.zeros(P.shape))
+            for r in range(pt.VERTS):
+                for c in range(pt.VERTS):
+                    if P[r, c] <= 1e-4:
+                        continue
+                    key = (cx * 32 + c, cy * 32 + r)
+                    v = share.get(key, 0.0) * (1 - P[r, c]) + laid[r, c]
+                    if v > 0.01:
+                        share[key] = float(v)
+                    else:
+                        share.pop(key, None)
+        out = RoadPaint(share)
+        out.road = road
+        return out
 
     def at(self, x: float, y: float) -> float:
         """The road's share at a point, between the four ground vertices about it."""
@@ -274,9 +306,16 @@ def _mesh_levels(S: np.ndarray, mesh, Z: np.ndarray, given: list) -> np.ndarray:
     return out
 
 
-def road_paint(place_id: str, bundles=None) -> RoadPaint:
+def road_paint(place_id: str, bundles=None, places=None) -> RoadPaint:
+    """The world's road under a place as its built ground shows it: the world's paint (the ground bundle) with the
+    place's own `paint.jsonl` laid over it (`RoadPaint.painted`), as the build lays it."""
+    import json
     from tools.places.draft import io
-    return RoadPaint.load((bundles or io.BUNDLES) / f"ground.{place_id}" / "spaces" / "exterior" / "terrain.json")
+    base = RoadPaint.load((bundles or io.BUNDLES) / f"ground.{place_id.split('@')[0]}" / "spaces" / "exterior"
+                          / "terrain.json")
+    pf = (places or io.PLACES) / place_id / "paint.jsonl"
+    rows = [json.loads(line) for line in pf.read_text(encoding="utf-8").splitlines() if line.strip()] if pf.exists() else []
+    return base.painted(rows)
 
 
 def ways(files: dict) -> list[dict]:
@@ -655,7 +694,7 @@ def _place_blockers(place_id: str, places=None, bundles=None, mesh=None) -> list
     world = [dict(p, world=True) for p in (piece(r, bases) for r in look.world_rows(wrefs, bases)) if p.get("resolved")]
     if mesh is None:      # the place's last built walking mesh, when it has one
         mesh = NavGrid.load(Path(bundles).parents[0] / "nav" / f"{place_id}.json")
-    return blockers(files, pieces + world, G, spots(files), mesh, road_paint(place_id, bundles))
+    return blockers(files, pieces + world, G, spots(files), mesh, road_paint(place_id, bundles, places))
 
 
 def place_blockers(place_id: str, places=None, bundles=None, mesh=None) -> list[dict]:

@@ -82,6 +82,12 @@ back of another building.
 4. **Nothing on the road.** No building stands on the world road's painted bed: move it off to front the road (by
    the least shift that clears the bed and the street's shoulder, then seat it and look); a rock on a city's road
    goes. The ways check misses this where the walking mesh goes round the house; the streets check does not.
+   Where the world's road runs on through the carried town (the world drew it before the town stood there), the town
+   is never cut for it: the road comes up to the town's way in and the town's ground takes over. Paint the road out
+   under the town's pieces with the place's own ground (`look <place> paint "<mud or the town's ground>" --polygon
+   ...`, its edge feathered at the way in so the road runs up to the town rather than stopping short), and let the
+   town's streets and boardwalks carry the walker on; the checks read the road as the built ground shows it, the
+   place's paint over the world's. Look from above and at eye height at each way in.
 5. **Every porch on a walk.** A house whose porch faces a bank, a wall or the back of another building is turned or
    moved to face a street or lane, rather than a lane bent round to its back; a cluster gets one lane with a small
    shared yard its porches face; a house standing alone keeps its own short walk. Door walks end on their street.
