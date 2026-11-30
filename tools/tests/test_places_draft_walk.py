@@ -756,3 +756,17 @@ def test_the_streets_stage_refuses_to_change_who_lives_where(tmp_path, monkeypat
     with pytest.raises(walk.HomesMoved):
         walk.join("p", places=tmp_path)
     assert (p / "people.jsonl").read_text() == before
+
+
+def test_a_point_off_the_network_says_what_it_is_laid_on():
+    import numpy as np
+    from tools.places.draft.walk import off_network_cause
+    bank = lambda x, y: x * 1.2               # land rising 1.2 in 1: a 50-degree bank
+    main = np.array([[60.0, 60.0, 0.0], [500.0, 0.0, 0.0]])
+    s = off_network_cause([0.0, 0.0, 132.0], bank, main)
+    assert "laid on a bank of 50 degrees: too steep to walk" in s
+    assert "laid 132 units above the ground" in s
+    assert "the main walkable mesh is 85 units north-east" in s
+    flat = lambda x, y: 10.0
+    s = off_network_cause([0.0, 0.0, 20.0], flat, main)
+    assert "on land of 0 degrees" in s and "above the ground" not in s
