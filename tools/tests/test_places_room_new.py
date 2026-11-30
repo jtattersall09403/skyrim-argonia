@@ -117,6 +117,25 @@ def _quads(qs):
     return np.asarray(V, float), np.asarray(T)
 
 
+def _solid(hx, hy, h):
+    """A closed box (a jar, a bed) whose faces all turn outward, as a modelled thing's skin does."""
+    import numpy as np
+    x, y = (-hx, hx), (-hy, hy)
+    qs = [[(x[0], y[0], 0), (x[1], y[0], 0), (x[1], y[1], 0), (x[0], y[1], 0)],
+          [(x[0], y[0], h), (x[1], y[0], h), (x[1], y[1], h), (x[0], y[1], h)],
+          [(x[0], y[0], 0), (x[1], y[0], 0), (x[1], y[0], h), (x[0], y[0], h)],
+          [(x[0], y[1], 0), (x[1], y[1], 0), (x[1], y[1], h), (x[0], y[1], h)],
+          [(x[0], y[0], 0), (x[0], y[1], 0), (x[0], y[1], h), (x[0], y[0], h)],
+          [(x[1], y[0], 0), (x[1], y[1], 0), (x[1], y[1], h), (x[1], y[0], h)]]
+    out = []
+    for q in qs:
+        a, b, c = (np.asarray(v, float) for v in q[:3])
+        if np.dot(np.cross(b - a, c - a), np.mean(q, axis=0) - (0, 0, h / 2)) < 0:
+            q = q[::-1]
+        out.append(q)
+    return _quads(out)
+
+
 def test_a_thing_in_a_kit_hall_bleeds_only_into_its_real_walls_and_floor():
     """A jar standing in a hall's open middle is no bleeder (the hall's box holds it, its walls do not); pushed
     into a wall it is."""
@@ -131,10 +150,7 @@ def test_a_thing_in_a_kit_hall_bleeds_only_into_its_real_walls_and_floor():
     floor = [[(-s - t, -s, 0), (s + t, -s, 0), (s + t, s, 0), (-s - t, s, 0)]]
     vault = [[(-s, -s, h), (-s, s, h), (s, s, h), (s, -s, h)]]    # faces down, into the room
     shape.register("test/khall.nif", *_quads(floor + walls + vault))
-    jar = [[(-20, -20, 0), (20, -20, 0), (20, 20, 0), (-20, 20, 0)], [(-20, -20, 60), (20, -20, 60), (20, 20, 60), (-20, 20, 60)],
-           [(-20, -20, 0), (20, -20, 0), (20, -20, 60), (-20, -20, 60)], [(-20, 20, 0), (20, 20, 0), (20, 20, 60), (-20, 20, 60)],
-           [(-20, -20, 0), (-20, 20, 0), (-20, 20, 60), (-20, -20, 60)], [(20, -20, 0), (20, 20, 0), (20, 20, 60), (20, -20, 60)]]
-    shape.register("test/kjar.nif", *_quads(jar))
+    shape.register("test/kjar.nif", *_solid(20, 20, 60))
     eye = np.eye(4)
 
     def piece(i, model, kind, x, lo, hi):
@@ -143,7 +159,7 @@ def test_a_thing_in_a_kit_hall_bleeds_only_into_its_real_walls_and_floor():
         return {"id": i, "model": model, "kind": kind, "m": m.tolist(), "lo": lo, "hi": hi, "edid": i}
     hall = piece("hall", "test/khall.nif", "static", 0.0, [-s - t, -s, 0], [s + t, s, h])
     assert interiors.bleeders([hall, piece("jar", "test/kjar.nif", "clutter", 0.0, [-20, -20, 0], [20, 20, 60])]) == []
-    got = interiors.bleeders([hall, piece("jar", "test/kjar.nif", "clutter", 300.0, [-20, -20, 0], [20, 20, 60])])
+    got = interiors.bleeders([hall, piece("jar", "test/kjar.nif", "clutter", 260.0, [-20, -20, 0], [20, 20, 60])])
     assert [(b["id"], b["into"]) for b in got] == [("jar", "hall")]
 
 
@@ -288,10 +304,7 @@ def test_a_bed_under_a_thatch_domes_curve_is_in_its_air_and_one_through_it_bleed
     c = Va[Ta].mean(1)
     assert (np.einsum("ij,ij->i", n[:segs * rings], c[:segs * rings]) < 0).all()   # the dome faces inward
     shape.register("test/dome.nif", Va, Ta)
-    bed = [[(-90, -50, 0), (90, -50, 0), (90, 50, 0), (-90, 50, 0)], [(-90, -50, 60), (90, -50, 60), (90, 50, 60), (-90, 50, 60)],
-           [(-90, -50, 0), (90, -50, 0), (90, -50, 60), (-90, -50, 60)], [(-90, 50, 0), (90, 50, 0), (90, 50, 60), (-90, 50, 60)],
-           [(-90, -50, 0), (-90, 50, 0), (-90, 50, 60), (-90, -50, 60)], [(90, -50, 0), (90, 50, 0), (90, 50, 60), (90, -50, 60)]]
-    shape.register("test/bed.nif", *_quads(bed))
+    shape.register("test/bed.nif", *_solid(90, 50, 60))
 
     def piece(i, model, kind, x, lo, hi):
         m = np.eye(4)
@@ -301,6 +314,29 @@ def test_a_bed_under_a_thatch_domes_curve_is_in_its_air_and_one_through_it_bleed
     assert interiors.bleeders([dome, piece("bed", "test/bed.nif", "furniture", 250.0, [-90, -50, 0], [90, 50, 60])]) == []
     got = interiors.bleeders([dome, piece("bed", "test/bed.nif", "furniture", 390.0, [-90, -50, 0], [90, 50, 60])])
     assert [(b["id"], b["into"]) for b in got] == [("bed", "dome")]
+
+
+def test_a_bed_free_under_a_low_sloping_roof_is_clean_wherever_it_stands():
+    """Helstrom's huts: a bed standing free under the low side of a sloping roof, with a loft face over its head, is no
+    bleeder wherever it is moved; the roof's eave brought down through the bed is."""
+    import numpy as np
+    from tools.places import interiors, shape
+    # the hut's shell: a floor, a lean-to roof from 300 high at x -400 down to 90 at x +400, a loft board at 75 over x 300..400
+    shell = [[(-400, -300, 0), (400, -300, 0), (400, 300, 0), (-400, 300, 0)],
+             [(-400, -300, 300), (-400, 300, 300), (400, 300, 90), (400, -300, 90)],
+             [(300, -300, 75), (400, -300, 75), (400, 300, 75), (300, 300, 75)]]
+    shape.register("test/leanto.nif", *_quads(shell))
+    shape.register("test/bed2.nif", *_solid(90, 50, 60))
+
+    def piece(i, model, kind, x, z, lo, hi):
+        m = np.eye(4)
+        m[0, 3], m[2, 3] = x, z
+        return {"id": i, "model": model, "kind": kind, "m": m.tolist(), "lo": lo, "hi": hi, "edid": i}
+    hut = piece("hut", "test/leanto.nif", "static", 0.0, 0.0, [-400, -300, 0], [400, 300, 300])
+    for x in (-150.0, 0.0, 120.0, 180.0):          # free on the floor under the slope: never in the shell
+        assert interiors.bleeders([hut, piece("bed", "test/bed2.nif", "furniture", x, 0.0, [-90, -50, 0], [90, 50, 60])]) == []
+    got = interiors.bleeders([hut, piece("bed", "test/bed2.nif", "furniture", 300.0, 30.0, [-90, -50, 0], [90, 50, 60])])
+    assert [(b["id"], b["into"]) for b in got] == [("bed", "hut")]   # raised into the loft board: the board cuts it
 
 
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
