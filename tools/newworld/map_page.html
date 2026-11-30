@@ -133,8 +133,8 @@ const placeById = Object.fromEntries(D.places.map(p => [p.id, p]));
 // ---- layers ----
 const LAYERS = [
   ["base", "Terrain"], ["pt", "Original map"], ["regions", "Regions"], ["danger", "Danger"],
-  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"]];
-const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false };
+  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"], ["limit", "Worldspace limit"]];
+const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false, limit: false };
 try { Object.assign(on, JSON.parse(localStorage.getItem("bm-layers") || "{}")); } catch (e) {}
 function drawLayerButtons() {
   $("#layers").innerHTML = LAYERS.map(([k, n]) => `<button aria-pressed="${!!on[k]}" data-k="${k}">${n}</button>`).join("");
@@ -142,7 +142,7 @@ function drawLayerButtons() {
     const k = b.dataset.k; on[k] = !on[k];
     if (k === "pt" && on.pt) on.base = false; if (k === "base" && on.base) on.pt = false;
     try { localStorage.setItem("bm-layers", JSON.stringify(on)); } catch (e) {}
-    drawLayerButtons(); draw(); if (state.view === "home") home();
+    drawLayerButtons(); draw(); if (k === "limit") { if (on.limit) showLimit(); else home(); } else if (state.view === "home") home();
   });
 }
 
@@ -247,6 +247,7 @@ function draw() {
     poly(r.p); ctx.stroke(); ctx.setLineDash([]);
   }
   if (on.travel) travelLinks();
+  if (on.limit) drawLimit();
   ctx.restore();
   if (on.places) for (const p of D.places) glyph(p);
   if (on.travel) travelStops();
@@ -484,6 +485,7 @@ function wire() {
   body.querySelectorAll("[data-home]").forEach(b => b.onclick = home);
   body.querySelectorAll("[data-placemap]").forEach(b => b.onclick = () => openPlaceMap(b.dataset.placemap));
   body.querySelectorAll("[data-key]").forEach(b => b.onclick = showKey);
+  wireLimit();
   wireWater();
 }
 const bandChip = (id, text) => id ? `<span class="chip band" style="background:${BANDCOL(id)}">${esc(text || id)}</span>` : "";
@@ -503,7 +505,7 @@ function home() {
   setBody(`<p class="lead">This is Project Tamriel's map of Black Marsh, the Argonian homeland, turned into the base of our new worldspace. Every symbol on it is a place in the database below, researched as it stands in 4E 201.</p>
   <div class="stats"><div><b>${n}</b><span>places</span></div><div><b>${D.regions.length}</b><span>regions</span></div><div><b>${Object.keys(D.cultures).length}</b><span>cultures</span></div><div><b>${km}</b><span>km of road</span></div><div><b>${D.cells.length}</b><span>cells, 117 m a side</span></div><div><b>${researched}</b><span>places researched</span></div></div>
   <p>Drag to move, pinch or scroll to zoom. Tap a place to read about it; tap open ground to read about its region. Switch layers above: <i>Original map</i> shows Project Tamriel's drawing, <i>Danger</i> colours each cell by its ground danger, and a ring round a place says how it meets you.</p>
-  <p><button class="chip" data-key>The map key: what every symbol means</button> ${WB.length ? `<button class="chip" data-water>Water: kinds and flow, and the water editor</button>` : ""}</p>
+  <p><button class="chip" data-key>The map key: what every symbol means</button> <button class="chip" data-limit>Worldspace limit: where the playable square sits</button> ${WB.length ? `<button class="chip" data-water>Water: kinds and flow, and the water editor</button>` : ""}</p>
   <h3>Regions</h3><div class="list">${D.regions.map(r => `<button data-region="${r.id}">${esc(r.n)}</button>`).join("")}</div>${legend}
   <p class="sub" style="margin-top:16px;color:var(--muted);font-size:.86rem">Terrain layer: ${D.terrainKind === "terrain" ? "shaded from the generated heightmap" : "land and water from the map (the heightmap is not built yet)"}.${D.relief ? ` Relief: terrain build ${esc(D.relief.id)}, made ${esc(D.relief.date)} (heightmap ${esc(D.relief.sha)}); the bar at the foot gives the height under the pointer.` : ""}</p>`, "home");
 }
@@ -700,6 +702,7 @@ function waterAt(mx, my) {       // page units -> the body under that point, rea
 
 // drawing tools take a single pen, mouse or finger; two fingers still move and zoom the map
 function toolDown(e) {
+  if (limitDown(e)) return true;
   if (W2.mode === "pan" || ptrs.size) return false;
   const [mx, my] = toMap(e.offsetX, e.offsetY);
   cv.setPointerCapture(e.pointerId); W2.toolPtr = e.pointerId;
@@ -707,6 +710,7 @@ function toolDown(e) {
   return true;
 }
 function toolMove(e) {
+  if (limitMove(e)) return true;
   if (W2.toolPtr !== e.pointerId) return false;
   const [mx, my] = toMap(e.offsetX, e.offsetY);
   if (W2.stroke) { const n = W2.stroke.length; if (Math.hypot(mx - W2.stroke[n - 2], my - W2.stroke[n - 1]) * view.s > 4) W2.stroke.push(mx, my); }
@@ -714,6 +718,7 @@ function toolMove(e) {
   draw(); return true;
 }
 function toolUp(e, cancel) {
+  if (limitUp(e)) return true;
   if (W2.toolPtr !== e.pointerId) return false;
   W2.toolPtr = null;
   if (!cancel && W2.stroke) savePaint(W2.stroke);
@@ -728,7 +733,9 @@ function toolUp(e, cancel) {
 (async () => {
   let db = null, user = null;
   try { db = await window.claude?.use?.("db"); user = await window.claude?.use?.("user"); } catch (e) {}
-  if (!db) { W2.status = "View only: the shared store is not available here, so edits cannot be saved."; refreshWaterPanel(); return; }
+  if (!db) { W2.status = "View only: the shared store is not available here, so edits cannot be saved."; LIM.status = "View only here: your choice cannot be saved from this view."; refreshWaterPanel(); if (state.view === "limit") showLimit(); return; }
+  LIM.db = db;
+  db.collection("origin_choices").onSnapshot(snap => { LIM.saved = snap.docs.map(d => d.data()).sort((a, b) => String(b.at).localeCompare(String(a.at))); if (state.view === "limit") showLimit(true); draw(); }, () => {});
   W2.db = db; try { W2.me = user ? await user.id() : null; } catch (e) {}
   const timer = setTimeout(() => { W2.status = "The shared store is slow to answer; edits will show when it does."; refreshWaterPanel(); }, 10000);
   db.collection("water_edits").onSnapshot(snap => { clearTimeout(timer); W2.raw = snap.docs.map(d => [d.id, d.data()]); resolveEdits(); W2.status = ""; buildWaterOverlay(); draw(); refreshWaterPanel(); },
@@ -821,6 +828,117 @@ function wireWater() {
   body.querySelectorAll("[data-bdel]").forEach(b => b.onclick = () => deletePaint(b.dataset.bdel));
   body.querySelectorAll("[data-bgo]").forEach(b => b.onclick = () => { const st = W2.paint[b.dataset.bgo]; goTo(st.pts[0] * WS, st.pts[1] * WS, 3); });
   body.querySelectorAll("[data-water]").forEach(b => b.onclick = () => { if (!on.water) { on.water = true; drawLayerButtons(); } showWaterHome(); });
+}
+
+// ---- the worldspace limit: the square the game plays properly inside, 64 Skyrim cells each way from the world's
+// origin. The owner slides it, sees what falls outside, and saves where he wants it with a note (collection
+// origin_choices, one document per save; docs/design/world-origin.md). Positions are Skyrim cells, even only. ----
+const LM = D.limit || { half: 64, rec: [0, 0], now: [0, 0], land: [] };
+const LIM = { o: LM.rec.slice(), db: null, saved: [], status: "", drag: null, note: "" };
+try { const o = JSON.parse(localStorage.getItem("bm-limit") || "null"); if (o && o.length === 2) LIM.o = o; } catch (e) {}
+const limPx = (cx, cy) => [F.x0 + cx / 2 * F.cell, F.y0 - cy / 2 * F.cell];   // a Skyrim cell corner on the map
+const limIn = (o, cx, cy) => cx >= o[0] - LM.half && cx < o[0] + LM.half && cy >= o[1] - LM.half && cy < o[1] + LM.half;
+const placeCell = p => [Math.floor((p.x - F.x0) / F.cell * 2), -Math.floor((p.y - F.y0) / F.cell * 2) - 1];
+function limitCount(o) {
+  let land = 0, all = 0;
+  for (const [mx, my, n] of LM.land) { all += n; if (limIn(o, mx * 2, my * 2) && limIn(o, mx * 2 + 1, my * 2 + 1)) land += n; }
+  const out = D.places.filter(p => { const c = placeCell(p); return !limIn(o, c[0], c[1]); });
+  return { land, all, out };
+}
+function limitWhere(o) {       // in words: how far the origin moves from where it is now, and the nearest place to it
+  const dx = o[0] - LM.now[0], dy = o[1] - LM.now[1];
+  const [x, y] = limPx(o[0], o[1]); let best = null, bd = 1e18;
+  for (const p of D.places) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd && !p.n.startsWith("Unnamed")) { bd = d; best = p; } }
+  const km = Math.sqrt(bd) / F.cell * 2 * 58.5 / 1000;
+  const mv = !dx && !dy ? "where it is now" : [dx ? `${Math.abs(dx)} cells ${dx > 0 ? "east" : "west"}` : "", dy ? `${Math.abs(dy)} cells ${dy > 0 ? "north" : "south"}` : ""].filter(Boolean).join(" and ") + " of where it is now";
+  return { mv, near: best ? `${km < 1 ? "beside" : km.toFixed(0) + " km from"} ${best.n}` : "" };
+}
+function drawLimit() {
+  const o = LIM.o, [x0, y1] = limPx(o[0] - LM.half, o[1] - LM.half), [x1, y0] = limPx(o[0] + LM.half, o[1] + LM.half), [ox, oy] = limPx(o[0], o[1]);
+  ctx.save();
+  ctx.fillStyle = "rgba(20,10,10,.42)"; ctx.beginPath(); ctx.rect(x0 - 1e5, y0 - 1e5, 2e5 + (x1 - x0), 2e5 + (y1 - y0)); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.fill("evenodd");
+  ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3 / view.s; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.lineWidth = 1 / view.s; ctx.setLineDash([6 / view.s, 5 / view.s]); ctx.beginPath(); ctx.moveTo(x0, oy); ctx.lineTo(x1, oy); ctx.moveTo(ox, y0); ctx.lineTo(ox, y1); ctx.stroke(); ctx.setLineDash([]);
+  const [rx, ry] = limPx(LM.rec[0], LM.rec[1]);
+  if (rx !== ox || ry !== oy) { ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.5 / view.s; ctx.setLineDash([3 / view.s, 3 / view.s]); const [a, b] = limPx(LM.rec[0] - LM.half, LM.rec[1] + LM.half); ctx.strokeRect(a, b, x1 - x0, y1 - y0); ctx.setLineDash([]); }
+  const sv = LIM.saved[0]; if (sv && sv.origin && (sv.origin[0] !== o[0] || sv.origin[1] !== o[1])) { ctx.strokeStyle = "#7fe3a0"; ctx.lineWidth = 2 / view.s; const [a, b] = limPx(sv.origin[0] - LM.half, sv.origin[1] + LM.half); ctx.strokeRect(a, b, x1 - x0, y1 - y0); }
+  ctx.fillStyle = "#ffd34d"; ctx.strokeStyle = "#1c2420"; ctx.lineWidth = 2 / view.s; ctx.beginPath(); ctx.arc(ox, oy, 11 / view.s, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#ff3df0"; ctx.lineWidth = 3 / view.s;
+  for (const p of D.places) { const c = placeCell(p); if (!limIn(o, c[0], c[1])) { ctx.beginPath(); ctx.arc(p.x, p.y, 9 / view.s, 0, 7); ctx.stroke(); } }
+  ctx.restore();
+}
+// the square is dragged by its yellow centre handle or by any of its edges; anywhere else still moves the map
+function limitHit(e) {
+  if (!on.limit) return false;
+  const [mx, my] = toMap(e.offsetX, e.offsetY), o = LIM.o, r = 14 / view.s;
+  const [ox, oy] = limPx(o[0], o[1]), [x0, y1] = limPx(o[0] - LM.half, o[1] - LM.half), [x1, y0] = limPx(o[0] + LM.half, o[1] + LM.half);
+  if (Math.hypot(mx - ox, my - oy) < r * 1.3) return true;
+  const inX = mx > x0 - r && mx < x1 + r, inY = my > y0 - r && my < y1 + r;
+  return (inY && (Math.abs(mx - x0) < r || Math.abs(mx - x1) < r)) || (inX && (Math.abs(my - y0) < r || Math.abs(my - y1) < r));
+}
+function limitDown(e) {
+  if (ptrs.size || !limitHit(e)) return false;
+  const [mx, my] = toMap(e.offsetX, e.offsetY);
+  cv.setPointerCapture(e.pointerId); LIM.drag = { id: e.pointerId, mx, my, o: LIM.o.slice() }; return true;
+}
+function limitMove(e) {
+  if (!LIM.drag || LIM.drag.id !== e.pointerId) return false;
+  const [mx, my] = toMap(e.offsetX, e.offsetY), d = LIM.drag;
+  const o = [d.o[0] + Math.round((mx - d.mx) / F.cell) * 2, d.o[1] - Math.round((my - d.my) / F.cell) * 2];
+  if (o[0] !== LIM.o[0] || o[1] !== LIM.o[1]) { LIM.o = o; draw(); if (state.view === "limit") showLimit(true); }
+  return true;
+}
+function limitUp(e) {
+  if (!LIM.drag || LIM.drag.id !== e.pointerId) return false;
+  LIM.drag = null; try { localStorage.setItem("bm-limit", JSON.stringify(LIM.o)); } catch (x) {}
+  return true;
+}
+function showLimit(keep) {
+  const ta = $("#limnote"); if (ta) LIM.note = ta.value;
+  const scroll = body.scrollTop;
+  const o = LIM.o, c = limitCount(o), w = limitWhere(o), atRec = o[0] === LM.rec[0] && o[1] === LM.rec[1];
+  const kinds = out => out.map(p => `<button data-place="${p.id}">${esc(p.n)} <small>${esc(D.regionNames[p.reg] || p.reg)}</small></button>`).join("");
+  const sv = LIM.saved[0];
+  const html = `<button class="back" data-home>← Overview</button>
+  <h2>The worldspace limit</h2>
+  <p>Skyrim plays properly only within 64 cells (about 3.7 km) of a world's origin in each direction. The yellow square is that area: 7.5 km a side. Everything darkened lies outside it, and each place outside it has a bright pink ring.</p>
+  <p><b>To move the square</b>, drag the yellow dot at its centre or any of its edges. Dragging anywhere else moves the map as usual. The dot is where the world's origin would be. The square moves in steps of two cells.</p>
+  <div class="stats"><div><b>${c.all ? Math.round(100 * c.land / c.all) : 0}%</b><span>of the province's land inside</span></div><div><b>${D.places.length - c.out.length}</b><span>places inside</span></div><div><b>${c.out.length}</b><span>places outside</span></div></div>
+  <p class="wstatus">The origin here would be <b>${esc(w.mv)}</b>${w.near ? `, ${esc(w.near)}` : ""}. ${atRec ? "This is the agent's recommended position." : "The white dashed square is the agent's recommended position."}</p>
+  <p>${atRec ? "" : `<button class="chipbtn" data-limrec>Back to the recommended position</button> `}<button class="chipbtn" data-limfit>Show the whole square</button></p>
+  <h3>Places outside the square (${c.out.length})</h3>
+  ${c.out.length ? `<div class="list">${kinds(c.out)}</div>` : `<p>None: every place is inside.</p>`}
+  <h3>Tell the agent</h3>
+  <p>Slide the square to where you want it, write a note if you like, and press the button. The agent reads it from here; nothing in the world changes until you have confirmed it on the owner issue.</p>
+  <textarea id="limnote" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)" placeholder="A note for the agent (optional): what you want done with what falls outside, or anything else"></textarea>
+  <p><button class="chipbtn" data-limsave style="background:#ffd34d;color:#1c2420;border-color:transparent;font-weight:700">I want it here</button></p>
+  ${LIM.status ? `<p class="wstatus">${esc(LIM.status)}</p>` : ""}
+  ${sv ? `<h3>Your last saved choice</h3><p>Saved ${esc(String(sv.at || "").slice(0, 16).replace("T", " "))} UTC, shown as the green square${sv.origin && sv.origin[0] === o[0] && sv.origin[1] === o[1] ? " (it is where the yellow square is now)" : ""}: ${sv.land_share != null ? Math.round(sv.land_share * 100) + "% of the land inside, " : ""}${(sv.places_outside || []).length} places outside.${sv.note ? ` Your note: “${esc(sv.note)}”` : ""}</p><p><button class="chipbtn" data-limgo>Put the square back there</button></p>` : ""}`;
+  setBody(html, "limit"); $("#limnote").value = LIM.note; if (keep) body.scrollTop = scroll;
+}
+function limitFit() {
+  const o = LIM.o, [x0, y1] = limPx(o[0] - LM.half - 8, o[1] - LM.half - 8), [x1, y0] = limPx(o[0] + LM.half + 8, o[1] + LM.half + 8);
+  const cw = wrap.clientWidth, ch = wrap.clientHeight;
+  view.s = Math.min(cw / (x1 - x0), ch / (y1 - y0)); view.x = cw / 2 - view.s * (x0 + x1) / 2; view.y = ch / 2 - view.s * (y0 + y1) / 2; draw();
+}
+async function limitSave() {
+  const ta = $("#limnote"); if (ta) LIM.note = ta.value;
+  if (!LIM.db) { LIM.status = "Not saved: the shared store is not available in this view."; showLimit(true); return; }
+  const o = LIM.o, c = limitCount(o), at = new Date().toISOString();
+  const doc = { at, origin: o, origin_from_now: [o[0] - LM.now[0], o[1] - LM.now[1]], origin_on_source_map: [o[0] - LM.now[0] + LM.src[0], o[1] - LM.now[1] + LM.src[1]],
+    recommended: LM.rec, half_cells: LM.half, note: LIM.note.trim(), land_share: c.all ? c.land / c.all : null, places_outside: c.out.map(p => p.id) };
+  LIM.status = "Saving…"; showLimit(true);
+  try { await LIM.db.collection("origin_choices").doc(at.replace(/[^0-9]/g, "")).set(doc); LIM.status = "Saved. The agent will read it."; LIM.note = ""; }
+  catch (e) { LIM.status = "Not saved: " + (e && e.message || e); }
+  showLimit(true);
+}
+function wireLimit() {
+  const set = o => { LIM.o = o.slice(); try { localStorage.setItem("bm-limit", JSON.stringify(LIM.o)); } catch (x) {} draw(); showLimit(true); };
+  body.querySelectorAll("[data-limit]").forEach(b => b.onclick = () => { if (!on.limit) { on.limit = true; try { localStorage.setItem("bm-layers", JSON.stringify(on)); } catch (x) {} drawLayerButtons(); } limitFit(); showLimit(); });
+  body.querySelectorAll("[data-limrec]").forEach(b => b.onclick = () => set(LM.rec));
+  body.querySelectorAll("[data-limfit]").forEach(b => b.onclick = limitFit);
+  body.querySelectorAll("[data-limgo]").forEach(b => b.onclick = () => set(LIM.saved[0].origin));
+  body.querySelectorAll("[data-limsave]").forEach(b => b.onclick = limitSave);
 }
 
 // ---- search ----

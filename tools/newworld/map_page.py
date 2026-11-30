@@ -99,6 +99,34 @@ KIND_LABEL = {"ocean": "Open sea", "shallow-coast": "Shallow coast", "bay": "Bay
               "blackwater-swamp": "Blackwater swamp"}
 
 
+LIMIT_RECOMMENDED = (10, -166)   # on the source map's own numbering: the agent's recommended origin (#111)
+
+
+def limit_data() -> dict:
+    """The worldspace-limit layer's data (docs/design/world-origin.md): the limit in Skyrim cells, the recommended
+    origin and the origin as it stands (both in the world's present numbering), and the province's dry land as
+    [map cell x, map cell y, dry Skyrim cells of its four], so the page can count what a position holds."""
+    from tools.newworld import origin as org
+    rec = [LIMIT_RECOMMENDED[0] + f.SHIFT[0], LIMIT_RECOMMENDED[1] + f.SHIFT[1]]
+    out = {"half": org.LIMIT, "rec": rec, "now": [0, 0], "src": [-f.SHIFT[0], -f.SHIFT[1]], "land": []}
+    hm, scope, margin = f.OUT / "terrain/heightmap.npy", f.OUT / "scope_cells.json", f.OUT / "margin_cells.json"
+    if not (hm.exists() and scope.exists() and margin.exists()):
+        return out
+    b = json.loads((f.OUT / "terrain/build.json").read_text())
+    h = np.load(hm, mmap_mode="r")
+    ny, nx = (h.shape[0] - 1) // 32, (h.shape[1] - 1) // 32
+    dry = np.asarray(h[:ny * 32, :nx * 32]).reshape(ny, 32, nx, 32).max(axis=(1, 3)) > b["water_level_units"]
+    cx0, cy0 = int(b["origin_world_x"]) // org.CELL, int(b["origin_world_y"]) // org.CELL - 1
+    province = {tuple(c) for c in json.loads(scope.read_text())} - {tuple(c) for c in json.loads(margin.read_text())}
+    n: dict = defaultdict(int)
+    for y, x in zip(*np.nonzero(dry)):
+        m = ((int(x) + cx0) // 2, (cy0 - int(y)) // 2)
+        if m in province:
+            n[m] += 1
+    out["land"] = [[mx, my, k] for (mx, my), k in sorted(n.items())]
+    return out
+
+
 def water_layer(region_names: dict) -> list:
     """The classified water bodies (tools/newworld/water_kinds.py) for the water editor, indexed by their number in
     the body raster (published beside the page as water_index.png at full resolution, for tapping)."""
@@ -240,6 +268,7 @@ def data(w: db.World) -> dict:
     bl = [{"k": k[0], "p": [round(v, 1) for xy in simplify(pts, 0.8) for v in xy]} for k, pts in borders.items()]
     frame = {"x0": f.X0_PX * SCALE, "y0": f.Y0_PX * SCALE, "cell": f.PX_PER_CELL * SCALE}
     return {
+        "limit": limit_data(),
         "places": places, "regions": regs, "cells": cells, "roads": roads, "borders": bl, "frame": frame,
         "cultures": {c.id: {"n": c.name, "hex": c.glyph_hex, "tint": c.tint_hex, "people": c.people,
                             "about": c.about, "why": c.why, "tier": c.statement_tier_id} for c in cultures.values()},

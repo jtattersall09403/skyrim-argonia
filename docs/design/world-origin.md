@@ -45,6 +45,17 @@ each axis. The owner chooses it.
   shift-exact navmesh tool (computing in cell-local coordinates) would buy exactness that nobody meets, so it is not
   made.
 
+## Where the owner chooses it
+
+The Atlas has a layer, **Worldspace limit**: the square of 64 cells each way that the game plays properly inside,
+drawn over the map, starting at the recommended origin (`map_page.LIMIT_RECOMMENDED`, on the source map's numbering).
+The owner slides it by its centre or an edge, reads the share of the province's land and the places inside and
+outside, and presses "I want it here" with a note. Each press is one document of the Atlas's database, collection
+`origin_choices`: `at`, `origin` (Skyrim cells in the world's present numbering), `origin_on_source_map`,
+`origin_from_now`, `note`, `land_share`, `places_outside`. An agent reads them with the ArtifactData tool (list,
+the Atlas's url, that collection); the newest is his choice. The shift to give `origin move` is minus
+`origin_from_now`. A choice in the Atlas is not yet the owner's word to move: he confirms on the owner issue.
+
 ## Every store, and how the move treats it
 
 Kinds: units = absolute world units; cell = a Skyrim cell (4096 units); map cell = 8192 units; px = a pixel of
