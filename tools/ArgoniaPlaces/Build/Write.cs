@@ -163,6 +163,7 @@ static class Write
                               + ItemLadder.Write(mod, fc, _ => fc.NextIdTake(), ladder).line);
         Phase("items ladder");
         var ctx = new Ctx { Mod = mod, Fc = fc, World = world };
+        var navOf = new Dictionary<string, (string pid, string raw)>();   // each navmesh written -> the place and bytes
         var madeBy = new Dictionary<FormKey, string>();   // each record of ours -> the place whose plan first made it
         foreach (var r in mod.EnumerateMajorRecords()) madeBy[r.FormKey] = "none (the items ladder)";
         People.Fc = fc;
@@ -352,7 +353,17 @@ static class Write
             var meta = Meta(nav.GetProperty("masters").EnumerateArray().Select(e => e.GetString()!), nav.GetProperty("self").GetString()!);
             foreach (var n in nav.GetProperty("navm").EnumerateArray())
             {
-                var rec = NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(n.GetProperty("record").GetString()!), meta));
+                // a world cell two places' grounds both reach is carried by each plan: the same bytes are one record,
+                // written once; two places that changed it differently cannot both be written
+                var raw = n.GetProperty("record").GetString()!;
+                var navKey = C.Key(NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta)).FormKey);
+                if (navOf.TryGetValue(navKey, out var was))
+                {
+                    if (was.raw == raw) { Console.WriteLine($"write: navmesh {navKey}: {pid} carries it as {was.pid} does; written once"); continue; }
+                    throw new InvalidDataException($"navmesh {navKey}: {was.pid} and {pid} both change it, differently: one place's ground must stop short of the other's");
+                }
+                navOf[navKey] = (pid, raw);
+                var rec = NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta));
                 rec.IsCompressed = true;
                 var space = n.GetProperty("space").GetString()!;
                 if (space == "exterior") { var c = n.GetProperty("cell"); Ext(c[0].GetInt32(), c[1].GetInt32()).NavigationMeshes.Add(rec); }
