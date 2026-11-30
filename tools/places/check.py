@@ -676,7 +676,9 @@ def check_overlap(ctx) -> list[str]:
         ep = t.get("enable_parent")
         if ep and not isinstance(ep, dict):
             t["enable_parent"] = {"ref": rows.get(ep, {}).get("id", ep), "flags": str(t.get("enable_parent_flags") or "0")}
-    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)]
+    from tools.places import outline_overlap as OO   # large things on their traced outlines, never their boxes
+    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)] \
+        + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts))
 
 
 def rests(a: dict, b: dict) -> bool:
