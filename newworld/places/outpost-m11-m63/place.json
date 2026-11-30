@@ -268,6 +268,14 @@
      "outpost-m11-m63.LOOK016PLACE"
     ],
     "why": "the log walk laid along the top of the woven weir's fences, which carry it: the weir is the fences with the walk on them (section 070159754-0001)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.LOOK020PLACE",
+     "outpost-m11-m63.LOOK021PLACE"
+    ],
+    "why": "the weir's two log walks meet end to end over the middle of the creek, the end of one laid over the end of the other as King of the Murkmire lays its log walks, so the walk along the weir top has no gap; seen from above beyond the bend (165021709-0028)"
    }
   ],
   "owing_chest": {
@@ -444,7 +452,8 @@
   "agent-20261130T162547",
   "agent-20261130T162549",
   "agent-20261130T162735",
-  "agent-20261130T165515"
+  "agent-20261130T165515",
+  "agent-20261130T171353"
  ],
  "agent_answers": [
   {

@@ -1,24 +1,34 @@
 # Reed-Sill Weir (outpost-m11-m63): state
 
-**What it is.** A Veesa-Teeleel weir-wardens' camp of five on a creek's north bank: Ree-An-Wo's low cypress
-platform group (King of the Murkmire), pale hide tents on the decks, a cook fire at the landing, a woven weir with a
-log walk downstream, where MN02's two young crocodiles and two mudcrabs guard Sithis' beard. Outpost; native law
-(the Owing). No rooms.
+**What it is.** A Veesa-Teeleel weir-wardens' camp of five on the north bank of a creek's pool: Ree-An-Wo's low
+cypress platform group (King of the Murkmire), pale hide tents on the decks, a cook fire at the landing. The woven
+weir with its log walk stands beyond the creek's bend, about 100 m east of the decks, where MN02's two young
+crocodiles and two mudcrabs guard Sithis' beard. Outpost; native law (the Owing). No rooms.
 
-**Owner's open session.** Autosave rev 49 (218 ops) and named save "for-agents-to-fix-weir-from". Every weir row he
-moved carries an answer (g1: crocodile-1, Sithis' beard; g2: crocodile-2; g3: the weir group); `replay` shows no
-conflict. Strokes on those rows are committed `--answers g1|g2|g3`; the mudcrabs and offal stones are not his rows.
+**Owner's open session.** Autosave rev 49 (218 ops) and the named save "for-agents-to-fix-weir-from". Every weir
+row he moved carries an answer (g1: crocodile-1 and Sithis' beard; g2: crocodile-2; g3: the weir group). `replay`
+shows no conflict: 1 row stands where he left it, and it is not a weir row. Strokes on his rows are committed with
+`--answers g1|g2|g3`.
 
 **Pass 2026-11-30 (lead: #108 spacing).**
-- [ ] hostiles row in draft.plan, person by person
-- [ ] weir group moved east along the creek, >= 60 m and unseen from every stop and the arrival
-- [ ] law chest beside Zee-nassa's tent (she leads the wardens), draft.owing_chest, `draft jail`
-- [ ] the world's rocks in path.01, path.02 and the road cleared (clear.jsonl); LOOK020/021 overlap
-- [ ] the three let-go clear rows' spots looked at
-- [ ] indoors: outpost with no building, no share owed (plan `indoors` row)
-- [ ] spacing clean; build + check; captures; land
+- [x] the hostiles and indoors rows in draft.plan, person by person
+- [x] the weir group moved beyond the bend with a mirror-rigid frame (fixed parts), loose things placed on the
+  unseen north bank; spacing: 0 failing (98 to 121 m, none in sight of a stop or the way in)
+- [x] the lying trunks laid along the banks (g3); clearance run for the new ground
+- [x] the law's chest on Zee-nassa's deck beside her tent; `draft jail` fixed (rack, doubled mat) with tests
+- [x] Ula-ja's and Nur-daro's backstories reworded (the wardens keep off the weir while the crocodiles hold it);
+  promises p09 to p13; people tables and digest regenerated
+- [ ] Dee-kai onto a male base (ArgonianMaleBoat 045E50); the others' bases match their sex
+- [ ] `draft people` again once the lead's fixed sha is on main (it reset Dee-kai's landing day)
+- [ ] the world's rocks 4CA5E7 (path.01, path.02) and 6B69E0 (the road) cleared; the LOOK020/021 overlap
+- [ ] the three let-go clear rows' spots looked at (they were the trunks' old world spots at the old weir)
+- [ ] captures; build and check; land
 
-**Last check verdicts (main, rebuilt at the new origin).** 16 green; streets failing on two world rocks
-(4CA5E7 in path.01 and path.02; 6B69E0 on the road). Spacing: 10 hostile findings, 1 depth (the chest).
+**Last check verdicts (main, rebuilt at the new origin).** 16 green; streets failing on the two world rocks.
 
 **Decisions.**
+- The weir goes east along the creek past the bend, where the banks hide the water from every stop (the zone map
+  in scratch, from the spacing tool's own Sight). Mirror placement so the moss is at the north (camp-side) end and
+  the crocodiles lie downstream of it: the player meets the moss first, as the quest's sneak needs.
+- The wardens' routines stay at the camp (the owner wants no contact with the crocodiles); the prose gives way.
+- The thief's sack stays with the reeds at the weir's north end.
