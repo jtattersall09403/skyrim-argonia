@@ -136,12 +136,16 @@
    "mod": "apocalypse"
   },
   {
-   "file": "Elemental Destruction.esp",
+   "file": "Elemental Destruction Magic Redux.esp",
    "mod": "elemental-destruction-redux"
   },
   {
    "file": "Triumvirate - Mage Archetypes.esp",
    "mod": "triumvirate"
+  },
+  {
+   "file": "Dynamic Persistent Forms.esp",
+   "mod": "dynamic-persistent-forms"
   },
   {
    "file": "EM03SpellCrafting.esp",
@@ -152,7 +156,7 @@
    "mod": "apothecary"
   },
   {
-   "file": "Harvest Overhaul Redone.esp",
+   "file": "HarvestOverhaul_Redone.esp",
    "mod": "harvest-overhaul-redone"
   },
   {
@@ -3467,14 +3471,13 @@
    "why": "the lightning line, Waterbreathing, Resist Elements, Hush and Mute, Black Hand and its rebalance of vanilla spells (owner, #105; docs/phases/nw-magic.md)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "d6dc5858fd805c1bb8d1d954c9f810dd83e590db1ea7a4b17d37cddb5739de0e",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (plugin and scripts, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Odin - Skyrim Magic Overhaul.esp"
    ],
@@ -3509,14 +3512,13 @@
    "why": "the rot and decay spells, Undermine, Bone Spirit, Ghostwalk, Locate Object (docs/phases/nw-magic.md)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "738181f46eb4e6bdcdfc9da9093972454a2a6e16c354c627a4ceef9bd1894848",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (plugin and scripts, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Apocalypse - Magic of Skyrim.esp"
    ],
@@ -3549,16 +3551,15 @@
    "why": "the water and stone destruction lines and three atronachs (docs/phases/nw-magic.md)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "66687a8943ffbfb6921ff24c81c3ad28e9aa69a6cad0f2fd3896c887820c5fca",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (ESL-flagged plugin, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
-    "Elemental Destruction.esp"
+    "Elemental Destruction Magic Redux.esp"
    ],
    "ai_clause_evidence": {
     "read": "2026-11-30",
@@ -3591,14 +3592,13 @@
    "why": "the druid's growing spells and the shadow mage's Darkness, Reveal Secrets, Step Through Shadows, Possession (extended set; docs/phases/nw-magic.md)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "085ab582474ed9725fbcca8b3977988aadd4e2cd5600ead8a41fc00e3aa94e26",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (plugin and scripts, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Triumvirate - Mage Archetypes.esp"
    ],
@@ -3631,14 +3631,13 @@
    "why": "the library Fourth Era Spell-Crafting needs",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "8e9173392491db99a0b6b8377a82d53f97cc4e2cbfafbdae23ddc7277fdd80f1",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "SKSE plugin DynamicPersistentForms.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "ai_clause_evidence": {
     "read": "2026-11-30",
     "method": "Nexus API v1 description and summary of skyrimspecialedition/116001",
@@ -3650,7 +3649,10 @@
     "description_lines": "none found",
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
    },
-   "ai_clause": "none found (page read 2026-11-30)"
+   "ai_clause": "none found (page read 2026-11-30)",
+   "plugins": [
+    "Dynamic Persistent Forms.esp"
+   ]
   },
   {
    "id": "fourth-era-spell-crafting",
@@ -3668,14 +3670,13 @@
    "why": "spellmaking, its book given only at Helstrom after three communions (owner, #105; docs/phases/nw-magic.md)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "67c32a03f2d55bf20d1ebfcb8d7055e63e98383cf2ab7a596e22fe7006df690b",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "SKSE plugin EM03SpellCrafting.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29); needs Address Library, Engine Fixes, SKSE Menu Framework, Dynamic Persistent Forms",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "EM03SpellCrafting.esp"
    ],
@@ -3693,7 +3694,10 @@
     ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
    },
-   "ai_clause": "none found (page read 2026-11-30)"
+   "ai_clause": "none found (page read 2026-11-30)",
+   "pick": [
+    "Fourth Era Spell-Crafting/*"
+   ]
   },
   {
    "id": "apothecary",
@@ -3711,14 +3715,13 @@
    "why": "alchemy balance in place of CACO, which cannot load on 1.7.104 (owner, #105)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "413e35817f23ecda7d39118e4199f657cc85e4f7b41365e1ca76dab320954933",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (plugin, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Apothecary.esp"
    ],
@@ -3753,18 +3756,16 @@
    "why": "plant and creature yields (FOMOD module: Plants and Creatures) (owner, #105)",
    "required": true,
    "profile": "play",
-   "sha256": null,
+   "sha256": "f015baaa1c43e5a947ee685759dacb6507ef7a9e0b00c32d0b605b6c78b4e789",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
    "runtime": "data only (plugin and scripts, no DLL)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
-    "Harvest Overhaul Redone.esp"
+    "HarvestOverhaul_Redone.esp"
    ],
-   "fomod": "Plants and Creatures",
    "ai_clause_evidence": {
     "read": "2026-11-30",
     "method": "Nexus API v1 description and summary of skyrimspecialedition/2398",
@@ -3778,7 +3779,15 @@
     ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
    },
-   "ai_clause": "none found (page read 2026-11-30)"
+   "ai_clause": "none found (page read 2026-11-30)",
+   "pick": [
+    "00 Required Files/Interface/*",
+    "00 Required Files/Meshes/*",
+    "00 Required Files/Scripts/*",
+    "00 Required Files/Textures/*",
+    "01 Main Modules/02 Plants and Creatures/*"
+   ],
+   "pick_note": "the FOMOD's Plants and Creatures module, without the flora respawn fix, patches or optionals"
   },
   {
    "id": "freeclimb",
