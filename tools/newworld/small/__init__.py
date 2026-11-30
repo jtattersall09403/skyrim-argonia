@@ -551,6 +551,9 @@ def play(root: Path = ROOT) -> Path:
     (out / "map/LODSettings").mkdir(parents=True)
     _atomic(out / PLAY_ESM, rename_world((plug / REAL_ESM).read_bytes()))
     shutil.copyfile(plug / f"map/LODSettings/{REAL_WORLD}.lod", out / f"map/LODSettings/{PLAY_WORLD}.lod")
+    for f in sorted((plug / "map/LODSettings").glob("*.lod")):   # each isle's own (worldspaces.py write_lod), its name kept
+        if f.stem != REAL_WORLD:
+            shutil.copyfile(f, out / "map/LODSettings" / f.name)
     old, new = REAL_ESM.replace(".", "").lower(), PLAY_ESM.replace(".", "").lower()
     n = 0
     for f in sorted((plug / "map").glob("DynDOLOD_SSE_*")):
