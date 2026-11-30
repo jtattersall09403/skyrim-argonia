@@ -99,6 +99,14 @@ def test_the_owing_works_at_the_landing_and_returns_the_player_to_the_street_bes
     assert jail.work_spot(people_ + [{"id": "t.r2", "work": {"pos": [900.0, 900.0]}}])[0] == (900.0, 900.0)
 
 
+def test_a_point_at_the_joint_of_two_dock_sections_stands_on_the_planks_not_under_them():
+    dock = {"key": "S:dock", "edid": "DockStrSol01", "bounds": [[-167, -256, -438], [161, 256, 69]]}
+    things = [{"id": "t.a", "base": "S:dock", "kind": "building", "pos": [0.0, 0.0, 158.0], "rot": [0, 0, 0], "walk": 0.1},
+              {"id": "t.b", "base": "S:dock", "kind": "building", "pos": [0.0, 470.0, 158.0], "rot": [0, 0, 0], "walk": 0.1}]
+    z, piece = jail.stand(0.0, 240.0, things, {"S:dock": dock}, Ground())
+    assert piece is not None and z == 158.1
+
+
 def test_the_owings_mat_is_the_marshs_poor_cloth_mat_not_nordic_fur():
     from tools.places import own_bases
     assert own_bases.HELD_BEDS[jail.OWING_MAT] == {"wealth": "poor", "size": "single"}
