@@ -13,6 +13,9 @@ Three checks, each finding naming the thing, where it stands, what it is too nea
   EYE units over the ground at both ends, the line sampled every SAMPLE units, blocked by the ground or by a solid
   piece's mesh (its underside to its top over the sample's 16-unit cell: shape.py, never a box). A placement off at
   the start (`enabled: false`, switched on by a stage) passes: what a stage brings in may stand among the people.
+  A hostile-held place (its record's disposition `hostile` in place_danger: a camp whose own people attack) keeps
+  its quest hostiles and what they guard among its people, so those are not judged; its hidden things and the
+  world's ecology still are.
 - depth: a quest thing, a quest person or a container, furniture, activator or marker of the place more than
   DEEP under its ground (outdoors the land, in a room its floor), or a chest nothing in play opens (its row `unseen`, a
   merchant chest) more than CHEST_DEEP; or a quest thing more than HIGH over the ground with no solid piece under it.
@@ -81,6 +84,29 @@ def place_kind(place_id: str, db: Path = DB) -> str:
         if r.get("id") == rec:
             return r.get("place_kind_id") or "outpost"
     return "outpost"
+
+
+def disposition(place_id: str, db: Path = DB) -> str | None:
+    """The place record's disposition (place_danger.disposition_id: friendly, wary, hostile, ...)."""
+    from tools.places import variant
+    rec = variant.record_id(place_id)
+    for r in jsonl(db / "place_danger.jsonl"):
+        if r.get("place_id") == rec:
+            return r.get("disposition_id")
+    return None
+
+
+def judged(things: list[dict], hostile_held: bool) -> list[dict]:
+    """What the hostile rule reads of a place's quest things: its hostiles, its hidden things and what a hostile
+    guards (a quest thing within GROUP_M of one). In a hostile-held place the hostiles are its own people and what
+    they guard is theirs: only its hidden things are judged."""
+    hostiles = [t for t in things if t["what"] == "hostile"]
+    hidden = [t for t in things if t["what"] == "hidden"]
+    if hostile_held:
+        return hidden
+    guarded = [dict(t, what="hidden (guarded by a hostile)") for t in things if t["what"] == "thing" and any(
+        math.dist(t["pos"][:2], h["pos"][:2]) < GROUP_M * M for h in hostiles)]
+    return hostiles + hidden + guarded
 
 
 def placements(records: list[dict]) -> dict[tuple[str, str], dict]:
@@ -331,19 +357,21 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
             friendly_quest.append({"name": name, "pos": pos[:2], "what": "spot"})
         elif p.get("kind") in ("thing", "container"):
             things.append({"id": q["id"], "name": name, "what": "thing", "pos": pos})
-    hostiles = [t for t in things if t["what"] == "hostile"]
-    guarded = [dict(t, what="hidden (guarded by a hostile)") for t in things if t["what"] == "thing" and any(
-        math.dist(t["pos"][:2], h["pos"][:2]) < GROUP_M * M for h in hostiles)]
-    judged = hostiles + [t for t in things if t["what"] == "hidden"] + guarded
+    held = disposition(place_id) == "hostile"
+    judged_ = judged(things, held)
     st = st + friendly_quest
     centre = np.mean([s["pos"] for s in st], axis=0).tolist() if st else [0.0, 0.0]
     if ecology:
         for row in ecology_near(centre, (SIGHT_M + float(files["place"].get("radius_m") or 60)) * M):
             z = row.get("z", sc.ground.height(row["x"], row["y"]) or 0.0)
-            judged.append({"id": row["id"], "name": f"the world's {row['kind']}", "what": "hostile (world ecology)",
+            judged_.append({"id": row["id"], "name": f"the world's {row['kind']}", "what": "hostile (world ecology)",
                            "pos": [row["x"], row["y"], z], "person": True, "water": str(row.get("hab", "")).startswith("water")})
     S = Sight(sc.ground, sc.pieces + sc.world) if sight else None
-    found = hostile_findings(judged, st, kind, S)
+    found = hostile_findings(judged_, st, kind, S)
+    if held:
+        n = sum(1 for t in things if t["what"] == "hostile")
+        found.append({"check": "held", "say": f"a hostile-held place (its record's disposition is hostile): its {n} "
+                                              f"quest hostiles and what they guard stand among its people, not judged"})
     for r in refs.values():
         if r.get("kind") in DEPTH_KINDS and r.get("pos"):
             items.append({"id": r["id"], "name": f"{r.get('kind')} {r['id'].split('.')[-1]}", "pos": r["pos"],
@@ -368,7 +396,7 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
     acc = {i for a in ((files["place"].get("draft") or {}).get("accepted_checks") or []) if a.get("check") == "spacing"
            for i in a.get("ids") or []}
     failing = [f for f in found if f["check"] in ("hostile", "depth") and f.get("id") not in acc]
-    return {"place": place_id, "kind": kind, "stops": len(st), "findings": found, "failing": len(failing)}
+    return {"place": place_id, "kind": kind, "hostile_held": held, "stops": len(st), "findings": found, "failing": len(failing)}
 
 
 def main(argv: list[str]) -> int:

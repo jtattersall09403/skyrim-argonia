@@ -91,7 +91,9 @@
      "verdict": "kept",
      "why": "a plank walk off the low platform; nothing of a mine stands"
     }
-   ]
+   ],
+   "hostiles": "A hostile-held camp, not a friendly place: its record's disposition is hostile (\"a camp whose own people attack: the Unbound's hired Naga guards at the fire\"), held by tribeless Naga the Unbound pay to guard the sap (main-plot section 5, quest 4: \"The camp is the Unbound's\"). MN04's three Naga guards stand from the start at the longhouse fire and its door among the camp's own people, as a bandit camp's do; the player comes as an intruder. Person by person: Jeeta-Sakka, the hired guard who took the Unbound's coin first, keeps the day watch at the longhouse fire with the cage key and is MN04's Jeeta-Sakka, one of the four the player fights. Mazh-Teel, hired the same way, keeps the night watch between the fires and fights beside them. Hesseth counts the jars and the coin and speaks for the camp, with no chief. Ozhi-Rak carries the jars in, Druuz poles them away, Nakhoo fishes the creek, Sileeth hunts and Vuxalt keeps the bone shrine. These six are the band's people, paid from the same coin and no fighters: they work at the fire camp south of the ruin, about 25 m from the guards' fire, and keep to the longhouse after noon. They see the guards all day and know the caged Sesk (Sileeth watches the cage), and what they see is their own camp's business. Nothing is hidden here from the people: the cage stands about 25 m west of the guards' fire across the open mud, at the camp's far edge, so a quiet player can reach it, as the plot asks. The rule of a friendly place's distance does not apply; `spacing` reads the disposition. The guards and the camp's people must stand on one side in the game (a shared faction), and that is the quest build's to give.",
+   "indoors": "A hut camp: about 60% of a person's day in the longhouse. The six residents work their trades at their spots by the fire camp 8 to 12 and are in the longhouse after (Hesseth counts the pay in the cellar), 67% of their day indoors; the two guards keep their watches outdoors. No service, so no share of services; no law, so no law chest."
   },
   "accepted": [
    {
@@ -121,14 +123,6 @@
    }
   ],
   "accepted_checks": [
-   {
-    "check": "overlap",
-    "ids": [
-     "DushnikhYalLonghouse/Skyrim.esm:097E3B",
-     "tribal-camp-m2-m68.LOOK0230000"
-    ],
-    "why": "The couple's second cloth sleeping mat lies on the longhouse's rug, as the double bed it shares the alcove with did: a mat on a rug, nothing cut into anything (interiors check clean)."
-   },
    {
     "check": "overlap",
     "ids": [
@@ -316,6 +310,8 @@
   "agent-20261129T173201",
   "agent-20261129T181709",
   "agent-20261129T232503",
-  "agent-20261129T233235"
+  "agent-20261129T233235",
+  "agent-20261130T161333",
+  "agent-20261130T161438"
  ]
 }

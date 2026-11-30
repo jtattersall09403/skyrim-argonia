@@ -39,6 +39,16 @@ def test_far_enough_but_in_plain_sight_fails_and_a_hill_between_passes():
     assert not far                                     # beyond SIGHT_M nobody of the place sees it
 
 
+def test_a_hostile_held_place_keeps_its_hostiles_and_what_they_guard_among_its_people():
+    things = [foe(2 * S.M), {"id": "q/jars", "name": "jars", "what": "thing", "pos": [3 * S.M, 0.0, 0.0]},
+              {"id": "q/hide", "name": "hide", "what": "hidden", "pos": [5 * S.M, 0.0, 0.0]}]
+    friendly = {t["id"]: t["what"] for t in S.judged(things, False)}
+    assert friendly == {"q/foe": "hostile", "q/hide": "hidden", "q/jars": "hidden (guarded by a hostile)"}
+    held = S.judged(things, True)
+    assert [t["id"] for t in held] == ["q/hide"]
+    assert S.hostile_findings(held, STOP, "tribal-camp", None)[0]["id"] == "q/hide"
+
+
 def test_depth_allows_two_metres_and_an_unseen_stock_chest_fifteen():
     items = [{"id": "a", "name": "chest a", "pos": [0, 0, -100.0]},
              {"id": "b", "name": "chest b", "pos": [0, 0, -2048.0]},

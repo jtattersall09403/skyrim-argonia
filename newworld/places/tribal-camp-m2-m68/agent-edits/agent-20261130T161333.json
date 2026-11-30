@@ -1,0 +1,1138 @@
+{
+ "save_id": "agent-20261130T161333",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal's six residents work their trades at the fire camp 8 to 13 and keep to the longhouse after (Hesseth counts the pay in the cellar): a hut camp's day, about 60% indoors",
+ "at": "2026-11-30T16:13:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.5M6BY4FP7QPYAMZNP3M5SWF84N",
+    "name": "Druuz",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:74476C",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.5M6BY4FP7QPYAMZNP3M5SWF84N",
+    "name": "Druuz",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:74476C",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Druuz works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.62Z5T9BK5AG21A4P08BR3XGXSM",
+    "name": "Ozhi-Rak",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "partner"
+    },
+    "base_from": "King of the Murkmire.esp:74476D",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E32",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -43949,
+      125864
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E32",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -43949,
+        125864
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.62Z5T9BK5AG21A4P08BR3XGXSM",
+    "name": "Ozhi-Rak",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "partner"
+    },
+    "base_from": "King of the Murkmire.esp:74476D",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E32",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -43949,
+      125864
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E32",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Ozhi-Rak works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
+    "name": "Hesseth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "tribal-camp-m2-m68.LOOK0230000",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "tribal-camp-m2-m68.LOOK0230000",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44191,
+        125804
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
+    "name": "Hesseth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "head"
+    },
+    "base_from": "King of the Murkmire.esp:9AD9DA",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "tribal-camp-m2-m68.LOOK0230000",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "tribal-camp-m2-m68.LOOK0230000",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Hesseth works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY",
+    "name": "Vuxalt",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1306",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4D",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44331,
+      125642
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4D",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44331,
+        125642
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY",
+    "name": "Vuxalt",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1306",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4D",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44331,
+      125642
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4D",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Vuxalt works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.MRBME68XR0QSKQ2K3MXFT36RFQ",
+    "name": "Nakhoo",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12F5",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E51",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E51",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44191,
+        125804
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.MRBME68XR0QSKQ2K3MXFT36RFQ",
+    "name": "Nakhoo",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12F5",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E51",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E51",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Nakhoo works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT",
+    "name": "Sileeth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1305",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4E",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4E",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 5,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 13,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT",
+    "name": "Sileeth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1305",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4E",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4E",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalCellar",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Sileeth works their trade at their spot by the fire camp 8 to 13, then keeps to the longhouse",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-30T16:13:33Z"
+  }
+ ]
+}

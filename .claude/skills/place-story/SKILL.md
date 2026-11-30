@@ -60,6 +60,11 @@ unseen carries `unseen: true` there with its reason, and the spacing check tests
 - What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is
   off until that stage: its placement has `enabled: false` and the stage's result switches it on. Only such a
   placement may stand among the place's people; everything there from the start obeys the rule.
+- A hostile-held place (its record's disposition is `hostile`: a bandit camp, a hired guards' camp, a place whose
+  own people attack) keeps its quest hostiles and what they guard among its people, as Skyrim's bandit camps do;
+  `spacing` reads the disposition and judges there only its hidden things and the world's beasts. Its `hostiles`
+  row says person by person who each of its people is to the hostiles (hired, captive, follower) and whether each
+  fights the player, and the place's people and the quest's hostiles stand on one side in the game.
 - A hostile group and what it guards move as one: the group's spot is chosen first by the rules above; inside it,
   sneak-past distances and cover follow `story/design/owner-bar.md` (a sneak way is truly possible: guards few and
   far enough from the thing, cover between).
