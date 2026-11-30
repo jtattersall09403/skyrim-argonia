@@ -181,7 +181,17 @@
     "fault": "floats",
     "why": "the sap pot stands on the Hist's root flare in the crook under the spigot (sections west to east and south to north through the pot: its base on the root's top at z 88 to 91); the probe lets no tree hold a thing up from below, so a pot on a root reads as floating"
    }
-  ]
+  ],
+  "owing_chest": {
+   "space": "exterior",
+   "pos": [
+    -74520.0,
+    142160.0,
+    87.0
+   ],
+   "rz": 2.2,
+   "why": "on the waterside platform's deck beside the wardens' tent, at the foot of Hulzeeth's and Vasha-Ree's sleeping mats: the weir-wardens keep the law here, and Hulzeeth leads them on watch (place-routines, The law)"
+  }
  },
  "fit": {
   "pivot": [

@@ -75,7 +75,7 @@ actionPlan:
   reason: three Unbound sap-takers at the reed hide
 - skill: Archery
   use: shoot-from-cover
-  reason: a stand of reeds on the slope east of the sap-takers gives cover to shoot from
+  reason: a stand of reeds on the rise's far slope, east of the sap-takers, gives cover to shoot from
 - skill: Destruction
   use: fight-people
   reason: the sap-takers are light fighters at a fixed level
@@ -579,7 +579,7 @@ stages:
 - id: 50
   place: outpost-m6-m66
   journal: text.journal.mn03.50
-  journalText: "Heem-Jasa showed me her young tree's scar. It closed three nights ago over a grey paste that none of her people put there. Someone drained the tree and sealed it. Strangers who call themselves the Unbound keep jars at the reed hide by the lone dead tree, the hide from my vision: it stands beside a pool over the rise west of the weir. I need to take their jars and any orders kept with them. The hide has no door or lock, but they will fight me if they see me."
+  journalText: "Heem-Jasa showed me her young tree's scar. It closed three nights ago over a grey paste that none of her people put there. Someone drained the tree and sealed it. Strangers who call themselves the Unbound keep jars at the reed hide by the lone dead tree. It is the hide from my vision, and it stands beside a pool over the rise west of the weir. I need to take their jars and any orders kept with them. The hide has no door or lock, but they will fight me if they see me."
   objectives:
   - id: hide
     text: text.objective.mn03.hide
@@ -604,8 +604,8 @@ stages:
   learns:
   - fact.mn03.paste
   - fact.mn03.hide
-  directions: The reed hide stands by a lone dead tree at the edge of a pool, west of the weir over the rise and out of
-    sight of the platform.
+  directions: The reed hide stands by a lone dead tree at the edge of a pool, some 180 m west of the weir. Climb the low
+    rise west of the camp and go down its far side to the pool. The platform cannot be seen from there.
   information:
     going: The young tree was drained and sealed with a grey paste by people, not by sickness. The strangers at the hide
       keep jars of sap.
@@ -936,12 +936,11 @@ topics:
   essential: true
   intent: 'Heem-Jasa. Tells: she shows the player the young tree''s scar, low on the trunk on the platform side: three nights
     ago it closed over a grey paste, and none of her people put it there. Something was pressed into the cut. The tree was
-    drained, then sealed. Strangers come and go at the reed hide by the lone dead tree, west of the weir over the rise
-    beside a pool; the wardens keep away from them. There are three. A warden heard one call the others "Unbound"; Heem-Jasa
+    drained, then sealed. Strangers come and go at the reed hide by the lone dead tree. It stands beside a pool west of
+    the weir, over the rise. The wardens keep away from them. There are three. A warden heard one call the others "Unbound"; Heem-Jasa
     takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player can go at
-    them, shoot them from the reeds on the slope east of them, or creep round to the hide''s open west side by the pool
-    where they stack their jars. She teaches alchemy and
-    sells swamp fungus and remedies, but only to kin and to those who are straight with her. Does: sets stage 50. Checks:
+    them or shoot them from the reeds east of them on the rise''s far slope. A player who would rather not fight can creep
+    round to the hide''s open west side by the pool, where they stack their jars. She teaches alchemy and sells swamp fungus and remedies, but only to kin and to those who are straight with her. Does: sets stage 50. Checks:
     nothing.'
   uses:
   - fact.mn03.paste
