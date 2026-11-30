@@ -68,7 +68,7 @@
  ],
  "containers": [
   {
-   "ref": "Black Marsh.esm:1DE603",
+   "ref": "King of the Murkmire.esp:1C1C95",
    "space": "01ArgonianHouseinside",
    "kind": "dresser",
    "security": "S1",
@@ -89,7 +89,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside"
   },
   {
-   "ref": "Black Marsh.esm:1DE733",
+   "ref": "King of the Murkmire.esp:0F265D",
    "space": "01ArgonianHouseinside.2",
    "kind": "dresser",
    "security": "S3",
@@ -111,7 +111,7 @@
    "lock": "Adept"
   },
   {
-   "ref": "Black Marsh.esm:1DE68F",
+   "ref": "King of the Murkmire.esp:1CC124",
    "space": "01ArgonianHouseinside.3",
    "kind": "dresser",
    "security": "S3",
@@ -138,7 +138,7 @@
    "lock": "Adept"
   },
   {
-   "ref": "Black Marsh.esm:1DE87B",
+   "ref": "King of the Murkmire.esp:4161CA",
    "space": "01ArgonianHouseinside.4",
    "kind": "dresser",
    "security": "S3",
@@ -170,7 +170,7 @@
    "lock": "Adept"
   },
   {
-   "ref": "Black Marsh.esm:1DE7D7",
+   "ref": "King of the Murkmire.esp:090BC4",
    "space": "01ArgonianHouseinside.5",
    "kind": "dresser",
    "security": "S1",
@@ -191,7 +191,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.5"
   },
   {
-   "ref": "Black Marsh.esm:1E44AB",
+   "ref": "King of the Murkmire.esp:0F7B07",
    "space": "01ArgonianHouseinside.6",
    "kind": "chest",
    "security": "S1",
@@ -212,7 +212,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.6"
   },
   {
-   "ref": "Black Marsh.esm:1E4311",
+   "ref": "King of the Murkmire.esp:87453F",
    "space": "01ArgonianHouseinside.7",
    "kind": "dresser",
    "security": "S1",
@@ -259,7 +259,7 @@
    ]
   },
   {
-   "ref": "Black Marsh.esm:1DE91F",
+   "ref": "King of the Murkmire.esp:898899",
    "space": "01ArgonianHouseinside.9",
    "kind": "dresser",
    "security": "S1",
@@ -858,7 +858,7 @@
    ]
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:09B559",
    "space": "01ArgonianHouseinside.10",
    "kind": "dresser",
    "security": "S1",
@@ -879,7 +879,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.10"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:89DCA0",
    "space": "01ArgonianHouseinside.11",
    "kind": "dresser",
    "security": "S1",
@@ -900,7 +900,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.11"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:AC6E1C",
    "space": "01ArgonianHouseinside.12",
    "kind": "dresser",
    "security": "S1",
@@ -921,7 +921,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.12"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:1C1D25",
    "space": "01ArgonianHouseinside.13",
    "kind": "dresser",
    "security": "S1",
@@ -942,7 +942,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.13"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:0A5B55",
    "space": "01ArgonianHouseinside.14",
    "kind": "dresser",
    "security": "S1",
@@ -963,7 +963,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.14"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:1A31F8",
    "space": "01ArgonianHouseinside.15",
    "kind": "dresser",
    "security": "S1",
@@ -984,7 +984,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.15"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:2EAF36",
    "space": "01ArgonianHouseinside.16",
    "kind": "dresser",
    "security": "S1",
@@ -1005,7 +1005,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.16"
   },
   {
-   "ref": "Black Marsh.esm:1E4354",
+   "ref": "King of the Murkmire.esp:781F92",
    "space": "01ArgonianHouseinside.17",
    "kind": "dresser",
    "security": "S1",
@@ -1028,118 +1028,6 @@
  ],
  "loose": [
   {
-   "id": "Black Marsh.esm:1DE621",
-   "space": "01ArgonianHouseinside",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE622",
-   "space": "01ArgonianHouseinside",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE748",
-   "space": "01ArgonianHouseinside.2",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.2",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE767",
-   "space": "01ArgonianHouseinside.2",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.2",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE6A4",
-   "space": "01ArgonianHouseinside.3",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.3",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE6C3",
-   "space": "01ArgonianHouseinside.3",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.3",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE890",
-   "space": "01ArgonianHouseinside.4",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.4",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE8AF",
-   "space": "01ArgonianHouseinside.4",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.4",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE7EC",
-   "space": "01ArgonianHouseinside.5",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.5",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE80B",
-   "space": "01ArgonianHouseinside.5",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.5",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1E430A",
-   "space": "01ArgonianHouseinside.6",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.6",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1E43E5",
-   "space": "01ArgonianHouseinside.6",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.6",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1E42BA",
-   "space": "01ArgonianHouseinside.7",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.7",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1E447B",
-   "space": "01ArgonianHouseinside.7",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.7",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
    "id": "Black Marsh.esm:1E436F",
    "space": "01ArgonianHouseinside.8",
    "item": "Skyrim.esm:09659B",
@@ -1153,22 +1041,6 @@
    "item": "Skyrim.esm:09659B",
    "count": 1,
    "owner_faction": "helstrom.household.01ArgonianHouseinside.8",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE934",
-   "space": "01ArgonianHouseinside.9",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.9",
-   "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
-  },
-  {
-   "id": "Black Marsh.esm:1DE953",
-   "space": "01ArgonianHouseinside.9",
-   "item": "Skyrim.esm:09659B",
-   "count": 1,
-   "owner_faction": "helstrom.household.01ArgonianHouseinside.9",
    "why": "kept: a household's light for the night, ordinary (T1) and owned by the household, so taking it is stealing"
   },
   {
