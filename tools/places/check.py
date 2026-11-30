@@ -1041,8 +1041,14 @@ def check_streets(ctx) -> list[str]:
         plan = townplan.faults(ctx["place_id"])
         ways += plan
         ctx["streets"]["town_plan"] = len(plan)
-    return ([f"street {s} point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for s, q in st]
-            + [f"{who}: patrol point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for who, q in pa]
+    gz = ground(ctx)[0]
+
+    def why(q):
+        if W.on(q):   # on the network itself: the line reaches it from the point before too steeply
+            return " (on the main walkable mesh, but reached from the point before by a climb or drop steeper than a walk)"
+        return W.why(q) + W.cause(q, gz)
+    return ([f"street {s} point {[round(v) for v in q]} is off the built walkable network{why(q)}" for s, q in st]
+            + [f"{who}: patrol point {[round(v) for v in q]} is off the built walkable network{why(q)}" for who, q in pa]
             + ways)
 
 

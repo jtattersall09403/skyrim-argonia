@@ -106,6 +106,34 @@ MEND_GAP = 2048.0      # a stretch on the network shorter than this between two 
 #                        off the network either side of a short stretch is seldom at the right level in between)
 
 
+WALK_SLOPE_DEG = 45.0   # Skyrim's walkable angle (tools.navmesh.params.MAX_SLOPE_DEG)
+CLIMB = 32.0            # a step an actor climbs (tools.navmesh.params.AGENT_CLIMB)
+COMPASS = ("east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east")
+
+
+def off_network_cause(p, ground, main_cent: np.ndarray) -> str:
+    """A street or patrol point off the main network, said in words: ` (laid on a bank of 51 degrees: too steep to
+    walk; laid 132 units above the ground; the main walkable mesh is 60 units north-east)`. The slope is the land's
+    over 128 units round the point; the height is the line's over the land, said when more than a climb."""
+    x, y = float(p[0]), float(p[1])
+    bits = []
+    g = ground(x, y)
+    if g is not None:
+        h = [ground(x + 64, y), ground(x - 64, y), ground(x, y + 64), ground(x, y - 64)]
+        if None not in h:
+            deg = math.degrees(math.atan(max(abs(h[0] - h[1]), abs(h[2] - h[3])) / 128.0))
+            bits.append(f"laid on a bank of {deg:.0f} degrees: too steep to walk" if deg > WALK_SLOPE_DEG
+                        else f"on land of {deg:.0f} degrees")
+        if len(p) > 2 and p[2] is not None and float(p[2]) - g > CLIMB:
+            bits.append(f"laid {float(p[2]) - g:.0f} units above the ground")
+    if len(main_cent):
+        d = np.hypot(main_cent[:, 0] - x, main_cent[:, 1] - y)
+        i = int(np.argmin(d))
+        ang = math.degrees(math.atan2(main_cent[i, 1] - y, main_cent[i, 0] - x)) % 360
+        bits.append(f"the main walkable mesh is {d[i]:.0f} units {COMPASS[int((ang + 22.5) // 45) % 8]}")
+    return f" ({'; '.join(bits)})" if bits else ""
+
+
 class Walkable:
     """The built exterior navmesh (ours and the world's round the place) as one index: each triangle's walked
     component and whether it is the town's main network (the largest component over doors, as `check` finds it);
@@ -188,6 +216,12 @@ class Walkable:
         if lv and lv[-1][2] == math.inf:
             return " (over open water: no deck and no dry triangle over it)"
         return ""
+
+    def cause(self, p, ground) -> str:
+        """What a point off the network is laid on, in words: the land's slope under it against the walkable angle,
+        its height over the land when more than a climb, and the nearest dry triangle of the main network (how far,
+        which way). `ground(x, y)` is the built land's height (None off it)."""
+        return off_network_cause(p, ground, self.cent[self.main & self.dry])
 
     def _cands(self, p, tol: float):
         """(triangle indices, plan distance, the mesh's height at p) of the dry triangles within `tol` of p in plan."""
