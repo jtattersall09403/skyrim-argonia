@@ -27,9 +27,12 @@ shows no conflict: 1 row stands where he left it, and it is not a weir row. Stro
 - [x] the three let-go clear rows' spots looked at: the world's willow and a fallen dead tree on the pool's far
   bank, natural (letgo-spots.png)
 - [x] captures in ~/.argonia/scratch/places/outpost-m11-m63/
-- [ ] once the rock reader fix is on main: rebase, build and check once, handover, land
+- [x] rebased on 72f5cf316 (rock reader, spacing sight rule, jail check); Dee-kai's evening spot (the owner's,
+  under the landing deck's posts, unreachable) moved 1.5 m onto the landing deck (g1)
+- [ ] landed by the lead (place_land held while Helstrom's check is red)
 
-**Last check verdicts (main, rebuilt at the new origin).** 16 green; streets failing on the two world rocks.
+**Last check verdicts (this branch, 2026-11-30 evening).** draft check PASS; all 17 build checks 0 failures;
+spacing 0 failing (13 stops); replay 0 conflicts, no row of his moved without an answer.
 
 **Decisions.**
 - The weir goes east along the creek past the bend, where the banks hide the water from every stop (the zone map
