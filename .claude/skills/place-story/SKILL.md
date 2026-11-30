@@ -30,6 +30,9 @@ A quest person who lives in the place is cast as the place's person in that role
 
 ## Who sees what: hostiles and hidden things
 
+The rule holds for everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
+inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
+
 A friendly place stays friendly, and what its people could see they would have dealt with. Two kinds of spot are
 placed against the place's own people, its **friendly stops** (every bed, work spot, day spot and wander centre of
 its people, its quest people who are not hostile, its outdoor doors, its landing and travel arrival, its map marker):

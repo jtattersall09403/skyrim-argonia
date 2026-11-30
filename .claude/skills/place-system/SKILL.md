@@ -31,7 +31,10 @@ record or asset content into a place file.
   adaptation, where an added building stands, people's spots, quest spots, what is accepted after looking.
 - **The tools** lay the baseline, carry what works, measure and check. Their checks are the floor, never the finish.
 - **Hand placement is authoritative** for every later tool (`place-change`).
-- **The owner judges look.** He edits and notes the place in the studio; what he changed is never moved again.
+- **The owner judges look.** He edits and notes the place in the studio; what he changed is never moved again, with
+  one exception: a rule of his made after he placed a thing governs it. Where his own placement breaks such a rule
+  (a hostile within the distance of a friendly stop), the agent moves it the least distance that meets the rule,
+  along the line he chose, and tells him what moved and why.
 
 ## The order of work, and which skill to open
 

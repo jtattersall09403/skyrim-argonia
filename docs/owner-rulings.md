@@ -1526,3 +1526,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   a town's and a fifth of a village's to it in the late evening; a place with no inn sends nobody and gains no inn
   for this; about half its adults are at home and the rest outdoors or at work. The draft's people stage applies the
   inn share by the place's kind (`evenings_at_inn(folk, kind)`).
+
+## 2026-11-30: a ruling of his is applied for him, to his own placements too
+
+- His words (in session): "Mudcrabs - move them wherever they should be moved, don't make me do it. Same for
+  anything resulting from stuff I've ruled on (like in this case the ruling about hostiles in friendly places)".
+- What was wrong: at Ashgate Landing two mudcrabs stood 26 m and 37 m from the nearest beds where his own hand had
+  put them, and the lead left them there and told him to move them himself, on the rule that what he places is
+  never moved.
+- The rule now: a ruling of his governs everything it covers, his own earlier placements included. Agents make
+  every change that follows from a ruling without handing it back to him: the least change that meets the rule,
+  reported in plain words (what moved, from where to where, why). "What he placed is never moved" still holds
+  for taste and look; it gives way only to a rule he made afterwards (skills place-system and place-story).
