@@ -91,3 +91,18 @@ def test_a_flat_stop_on_a_pier_stands_on_its_planks_not_the_mud_under_it():
     assert people.stop_height(0.0, 240.0, things, {"S:dock": dock}, mud) == 158.1     # the joint
     assert people.stop_height(2000.0, 0.0, things, {"S:dock": dock}, mud) == 40.0
     assert people.stop_height(0.0, 100.0, [], {}, mud) == 40.0
+
+
+def test_a_stop_by_karsh_naals_fire_stays_on_the_ground_and_helstroms_boardwalk_is_stood_on():
+    """The real rows: Karsh-Naal's fire pit (LOOK008PLACE, FXfireWithEmbersLogs01, its box 312 units tall) is never
+    stood on; Helstrom's boardwalk off the council house's porch (walkway02, deck 64 over its origin) is."""
+    fire = {"id": "tribal-camp-m2-m68.LOOK008PLACE", "base": "Skyrim.esm:04318B", "kind": "static",
+            "pos": [-43668.0, 127686.0, 275.98], "rot": [0.0, 0.0, 0.0], "scale": 1}
+    fire_base = {"key": "Skyrim.esm:04318B", "edid": "FXfireWithEmbersLogs01",
+                 "model": "effects/fxfirewithemberslogs01.nif", "bounds": [[-93, -129, -126], [140, 61, 186]]}
+    assert people.stop_height(-43668.0, 127686.0, [fire], {fire["base"]: fire_base}, lambda x, y: 230.78) == 230.78
+    walk = {"id": "helstrom.WZP84AFDFNRTBKGKFKGQ6T4HYJ", "base": "King of the Murkmire.esp:1616CD", "kind": "static",
+            "pos": [-63352.5, 53708.2, 90.46], "rot": [0.0, 0.0, 0.0], "scale": 1.0, "walk": 64.0}
+    walk_base = {"key": walk["base"], "model": "argonia/blackwood/walkway02.nif",
+                 "bounds": [[-523, -34, -389], [-87, 798, 119]]}
+    assert people.stop_height(-63640.8, 54297.4, [walk], {walk["base"]: walk_base}, lambda x, y: 144.0) == 154.46

@@ -97,7 +97,10 @@ def sk(local: str) -> str:
 def stop_height(x: float, y: float, things: list[dict], bases: dict, ground_z) -> float:
     """Where one stands at (x, y): the deck of a walked piece built there (a pier, a walkway), by the jail's own test
     (tools/places/draft/jail.py `stand`, the pieces' whole footprints), else the land (`ground_z(x, y)`)."""
-    from tools.places.draft import jail as dj
+    from tools.places.draft import geom, jail as dj
+    # only a walked piece (a deck, walkway, pier, platform or floor plate, its deck measured from its mesh's
+    # triangles: geom.walk) is stood on; a fire pit, brazier, crate or rock never, whatever its box
+    things = [t for t in things if t.get("walk") is not None or geom.walk(bases.get(t.get("base")) or {}) is not None]
     if not things:
         return ground_z(x, y)
     g = type("G", (), {"height": staticmethod(ground_z), "water": staticmethod(lambda x_, y_: None)})
