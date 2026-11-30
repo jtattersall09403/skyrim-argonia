@@ -43,7 +43,7 @@ from tools.newworld.music import soundtrack as T  # noqa: E402
 
 VERSION = "2"
 MIX_SECONDS, SR = 120, 44100
-PAGE_GAIN_DB = 5.0
+PAGE_GAIN_DB = 1.5   # the loudest one-shot (the mud-flat crackle) peaks at 0.3 dBTP at +5: kept under -3
 MUSIC_CATEGORY_DB = -10.03   # AudioCategoryMUS 0.7 x default slider 0.5 x _AudioCategoryMaster 0.9
 AMBIENT_CATEGORY_DB = -1.83  # AudioCategoryAMB/AMBr 1.0 x AudioCategorySFX 0.9 (slider 1.0) x _AudioCategoryMaster 0.9
 RARE = ["murkwood", "valley-of-storms", "barsaebica"]   # the regions of the six drafted places of Act I
