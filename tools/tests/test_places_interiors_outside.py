@@ -19,5 +19,15 @@ def test_a_mat_past_the_walls_is_outside():
     assert interiors.outside(shell + [inside, past], mine={"p.LOOK1PLACE"}) == []
 
 
+def test_a_kit_halls_pieces_are_its_shell():
+    # a room grown from a kit: its corridor and stair pieces hold the room as its walls do; a light down the hall is in
+    room = [_piece("w", "building", "XanmeerIntWall01A", 0, 0, (-500, -20, 0), (500, 20, 300)),
+            _piece("f", "building", "XanmeerIntRoomFloor01", 0, 400, (-500, -400, -10), (500, 400, 0)),
+            _piece("h", "building", "XanmeerIntHall2way01", 0, 1100, (-128, -300, 0), (128, 300, 300)),
+            _piece("s", "building", "XanmeerIntHallStairs01", 0, 1600, (-128, -200, -200), (128, 200, 100))]
+    light = _piece("p.LOOK9PLACE", "light", "XanmeerLightGold", 0, 1500)
+    assert interiors.outside(room + [light]) == []
+
+
 def test_a_room_with_no_shell_is_not_judged():
     assert interiors.outside([_piece("m", "furniture", "Bed", 0, 0)]) == []
