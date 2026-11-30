@@ -704,7 +704,7 @@ def apply(place_files: dict, ops: list, source=None) -> dict:
         if (_row_id(op), op.get("note_group") or op.get("note")) in undone:
             continue   # a later request of his undid this change of his: kept as no change
         try:
-            _apply_one(files, _rebased(files, op, answered) if answered else op)
+            _apply_one(files, _rebased(files, op, answered))
         except EditConflict:
             if not _answered_note(op, answered):
                 raise
@@ -760,9 +760,10 @@ def _answered_note(op: dict, answered: dict) -> bool:
 
 def _rebased(files, op, answered: dict):
     """An owner's op replayed over a draft an agent changed in answer to him (his session saved, or opened, after
-    the answer landed): a move or removal of a row the agent answered, whose `before` no longer fits, is his edit
-    over the row as it stands now (his favour), except when the agent's answer names this op's own note: then the
-    answer, made over his edit, stands and his op is kept as no change. Any other op is as given."""
+    the answer landed): a move or removal of a row that still stands, whose `before` no longer fits (an agent changed
+    the row after his hand placed it, in answer to him or not), is his edit over the row as it stands now (his
+    favour: what his hand placed stays where he put it), except when the agent's answer names this op's own note:
+    then the answer, made over his edit, stands and his op is kept as no change. Any other op is as given."""
     if op["op"] == "unit.move":
         return _rebased_unit(files, op, answered)
     if op["op"] == "veg.clear":
@@ -770,14 +771,14 @@ def _rebased(files, op, answered: dict):
     if op["op"] in ROW_EDITS:
         return _rebased_row(files, op, answered)
     rid = op.get("id")
-    if op["op"] not in ("ref.move", "ref.remove") or rid not in answered:
+    if op["op"] not in ("ref.move", "ref.remove"):
         return op
     rows = (files["spaces"].get(op["space"]) or {}).get("refs") or []
     i = _find(rows, rid)
     if i is None or rows[i].get("removed"):
         return op
     row = rows[i]
-    mine = _note_of(op) in answered[rid]
+    mine = _note_of(op) in answered.get(rid, ())
     if op["op"] == "ref.move" and mine:   # the answer, made over his session, stands: his op is kept as no change
         before = {k: copy.deepcopy(row.get(k)) for k in op["before"]}
         return dict(op, before=before, after=copy.deepcopy(before))

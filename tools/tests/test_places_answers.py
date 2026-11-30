@@ -114,11 +114,20 @@ def test_his_open_session_replays_over_the_agents_answers(fx):
     got = {r["id"]: r["pos"][0] for r in out["spaces"]["exterior"]["refs"]}
     assert abs(got[a_id] - (ra["pos"][0] + 107.0)) < 1e-6      # g8 answered: the answer stands
     assert abs(got[b_id] - (rb["pos"][0] + 50.0)) < 1e-6       # g6 not the answer's note: his edit wins
-    # a row nobody answered that no longer fits is still a conflict
-    other = dict(move(ra, 1.0), n=3, call="fault", id=refs[2]["id"], before={"pos": [0.0, 0.0, 0.0]})
+    # a row an agent changed without answering him (a re-laid weir), which his session had moved: what his hand
+    # placed stays where he put it, and the rest of his session replays after it
+    rc = next(x for x in drafted["spaces"]["exterior"]["refs"] if x["id"] == refs[2]["id"])
+    his = [rc["pos"][0] + 400.0, rc["pos"][1] - 20.0, rc["pos"][2]]
+    other = {"op": "ref.move", "space": "exterior", "id": refs[2]["id"], "n": 3, "call": "fault",
+             "before": {"pos": [0.0, 0.0, 0.0]}, "after": {"pos": his}}
+    out = edits.apply_save(drafted, dict(session, ops=[other]))
+    assert next(x for x in out["spaces"]["exterior"]["refs"] if x["id"] == refs[2]["id"])["pos"] == his
+    # a row the agent removed is still a conflict: nothing of his is moved silently
+    gone = {"op": "ref.move", "space": "exterior", "id": "fx.no-such-row", "n": 5, "call": "fault",
+            "before": {"pos": [0.0, 0.0, 0.0]}, "after": {"pos": his}}
     import pytest
     with pytest.raises(edits.EditConflict):
-        edits.apply_save(drafted, dict(session, ops=[other]))
+        edits.apply_save(drafted, dict(session, ops=[gone]))
 
 
 def test_an_answer_that_makes_his_change_keeps_his_ops_as_no_change(fx):

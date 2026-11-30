@@ -212,8 +212,9 @@ export function rebaseOp(m, op) {
   if (op.op === 'veg.clear') return rebaseClear(m, op);
   if (['person.edit', 'quest.edit', 'walk.edit', 'path.edit'].includes(op.op)) return rebaseRow(m, op);
   if (op.op !== 'ref.move' && op.op !== 'ref.remove') return op;
+  // a row that still stands, changed since his op was made (by an agent, in answer to him or not): his edit over the
+  // row as it stands (what his hand placed stays where he put it), unless the answer names this op's own note
   const notes = answersOn(m, op.id);
-  if (!notes.size) return op;
   const r = m.spaces[op.space || 'exterior']?.refs.get(op.id);
   if (!r || r.removed) return op;
   if (op.op === 'ref.remove') return same(r, op.before) ? op : { ...op, before: clone(r) };

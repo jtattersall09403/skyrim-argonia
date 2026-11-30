@@ -1,6 +1,7 @@
 // An owner's open session replayed over a draft an agent changed in answer to his notes (edits.py _rebased, the
 // same rule): an op of the answered note is kept as no change, an op of another note on an answered row is his edit
-// over the row as it stands, an op on a row nobody answered that no longer fits stops the load.
+// over the row as it stands, an op on a row an agent changed without answering is his edit over the row as it stands
+// too (what his hand placed stays where he put it), and an op on a row that is gone stops the load.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,11 +40,14 @@ test('his session replays over the agent\'s answers', () => {
   assert.equal(m.spaces.exterior.refs.get(b).pos[0], was.b[0] + 3);
 });
 
-test('a row nobody answered that no longer fits still stops the load', () => {
+test('a row an agent changed without answering him keeps his move; a row that is gone stops the load', () => {
   const { files, c } = drafted();
   const m = modelFromFiles(files), log = new EditLog(m);
   const err = log.load([{ n: 1, op: 'ref.move', space: 'exterior', id: c, before: { pos: [0, 0, 0] }, after: { pos: [1, 0, 0] } }]);
-  assert.ok(err);
+  assert.equal(err, null);
+  assert.deepEqual(m.spaces.exterior.refs.get(c).pos, [1, 0, 0]);
+  const m2 = modelFromFiles(drafted().files), log2 = new EditLog(m2);
+  assert.ok(log2.load([{ n: 1, op: 'ref.move', space: 'exterior', id: 'no-such-row', before: { pos: [0, 0, 0] }, after: { pos: [1, 0, 0] } }]));
 });
 
 test('an op of an answered note on a row the answer removed is kept as no change', () => {
