@@ -51,8 +51,11 @@ a fallen trunk between, at any distance it could be made out. That is so for:
 
 Where the answer is "nothing: it is part of the marsh", sight does not matter and only the distance applies.
 Mudcrabs on a far bank, crocodiles along a creek, a beast's lair across the water: the people know they are there
-and keep off, as they would in life. Say which answer applies in the plan's `hostiles` row; a thing that must be
-unseen carries `unseen: true` there with its reason, and the spacing check tests sight for those rows alone.
+and keep off, as they would in life. Say which answer applies in the plan's `hostiles` row,
+`{id, what, where, unseen, reasoning}`, where `id` is the thing's id as the spacing check prints it (the quest row's
+id, or the world ecology row's). By default a hidden thing and a hostile person must be unseen and a creature or a
+beast need not; `unseen: true` or `false` overrides the default, with the reason in `reasoning`. The spacing check
+tests sight for what must be unseen alone and prints, for each thing, which rule applied and why.
 
 - The rule holds for everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
   inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.

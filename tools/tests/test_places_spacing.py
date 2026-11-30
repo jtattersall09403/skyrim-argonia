@@ -35,7 +35,7 @@ def test_far_enough_but_in_plain_sight_fails_and_a_hill_between_passes():
     assert len(seen) == 1 and seen[0].get("sight") and "plain sight" in seen[0]["say"]
     hid = S.hostile_findings([foe(90 * S.M)], STOP, "outpost", S.Sight(Flat(hill=(40 * S.M, 50 * S.M)), []))
     assert not hid
-    far = S.hostile_findings([foe(200 * S.M)], STOP, "outpost", S.Sight(Flat(), []))
+    far = S.hostile_findings([foe(450 * S.M)], STOP, "outpost", S.Sight(Flat(), []))
     assert not far                                     # beyond SIGHT_M nobody of the place sees it
 
 

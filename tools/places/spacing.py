@@ -9,7 +9,10 @@ Three checks, each finding naming the thing, where it stands, what it is too nea
 - hostile: a hostile (a quest placement with `hostile`, a hostile of the world's ecology near the place) or a hidden
   thing (a quest row `hidden`, or a quest thing standing within GROUP_M of a hostile: what it guards) nearer than
   the place kind's distance to a friendly stop (beds, work and routine stops, day spots of its people, its quest
-  people who are not hostile, its outdoor doors, its map marker), or in sight of a stop within SIGHT_M: the eye
+  people who are not hostile, its outdoor doors, its map marker); and, for a thing that must be unseen alone, in
+  sight of a stop within SIGHT_M. Must be unseen, by default: a hidden thing and a hostile person; a creature or a
+  beast need the distance alone. A row of the plan's hostiles (`draft.plan.hostiles`: {id, unseen, reasoning}, `id`
+  the quest row's id or the ecology row's id as this check prints it) overrides the default either way. The eye
   EYE units over the ground at both ends, the line sampled every SAMPLE units, blocked by the ground or by a solid
   piece's mesh (its underside to its top over the sample's 16-unit cell: shape.py, never a box). A placement off at
   the start (`enabled: false`, switched on by a stage) passes: what a stage brings in may stand among the people.
@@ -42,7 +45,7 @@ M = 70.0                       # units to the metre
 HOSTILE_M = {"city": 75.0, "town": 75.0}     # every other kind of place: DEFAULT_M
 DEFAULT_M = 60.0
 WATER_M = 30.0                 # a hostile swimming in open water
-SIGHT_M = 150.0                # a stop further off than this sees nothing that matters
+SIGHT_M = 400.0                # a thing that must be unseen is judged from every stop this near: anything it could be made out at
 GROUP_M = 20.0                 # a quest thing this near a hostile is what the hostile guards
 EYE = 110.0                    # eye height over the ground, units
 THING_H = 40.0                 # a thing is seen at this height over where it stands
@@ -107,6 +110,16 @@ def judged(things: list[dict], hostile_held: bool) -> list[dict]:
     guarded = [dict(t, what="hidden (guarded by a hostile)") for t in things if t["what"] == "thing" and any(
         math.dist(t["pos"][:2], h["pos"][:2]) < GROUP_M * M for h in hostiles)]
     return hostiles + hidden + guarded
+
+
+def creature(p: dict) -> bool:
+    """A quest placement that is a creature or a beast, not a person: not a person at all, or a person whose ref, name
+    or template names a creature (the quest form's own creature words)."""
+    if p.get("kind") != "person":
+        return True
+    from tools.questform.proven import CREATURE_WORDS
+    words = " ".join(str(v) for v in (p.get("ref"), p.get("name"), (p.get("base") or {}).get("id"))).lower()
+    return any(w in words for w in CREATURE_WORDS)
 
 
 def placements(records: list[dict]) -> dict[tuple[str, str], dict]:
@@ -199,8 +212,25 @@ class Sight:
 
 
 # ---------- the checks ----------
-def hostile_findings(things: list[dict], st: list[dict], kind: str, sight: Sight | None) -> list[dict]:
-    """things: {id, name, what (hostile|hidden), pos (x, y, z), water?}. Each nearer than the rule or seen."""
+def must_be_unseen(t: dict, rows: list[dict] | None = None) -> tuple[bool, str]:
+    """Whether a judged thing is sight-tested, and the rule that says so: the plan's hostiles row for it (`unseen`,
+    with its reasoning) where there is one, else the default by kind (a hidden thing and a hostile person: yes; a
+    creature or a beast: no)."""
+    for r in rows or []:
+        if isinstance(r, dict) and r.get("id") == t["id"] and isinstance(r.get("unseen"), bool):
+            why = str(r.get("reasoning") or r.get("why") or "no reason given").strip()
+            return r["unseen"], f"the plan's hostiles row: unseen {str(r['unseen']).lower()} ({why[:120]})"
+    if t["what"].startswith("hidden"):
+        return True, "default: a thing the story needs unfound"
+    if t.get("creature"):
+        return False, "default: a creature or beast, part of the marsh: the distance alone"
+    return True, "default: a hostile person"
+
+
+def hostile_findings(things: list[dict], st: list[dict], kind: str, sight: Sight | None,
+                     rows: list[dict] | None = None, rules: list[dict] | None = None) -> list[dict]:
+    """things: {id, name, what (hostile|hidden), pos (x, y, z), water?, creature?}. Each nearer than the rule, or seen
+    where it must be unseen (must_be_unseen); `rules`, when given, gets a row per thing saying which rules applied."""
     need = HOSTILE_M.get(kind, DEFAULT_M)
     out = []
     for t in things:
@@ -209,11 +239,15 @@ def hostile_findings(things: list[dict], st: list[dict], kind: str, sight: Sight
         if not near:
             continue
         d, s = near[0]
+        unseen, why = must_be_unseen(t, rows)
+        (rules if rules is not None else []).append({"check": "rule", "id": t["id"], "unseen": unseen,
+                    "say": f"{t['name']} ({t['what']}): {lim:.0f} m distance, nearest stop {d:.0f} m; sight "
+                           + ("tested" if unseen else "not tested") + f": {why}"})
         if d < lim:
             out.append({"check": "hostile", "id": t["id"], "what": t["what"],
                         "say": f"{t['name']} ({t['what']}) stands {d:.0f} m from {lab(s)}; the rule is "
                                f"{lim:.0f} m for {art(kind)}: {lim - d:.0f} m short", "near": s, "m": round(d, 1)})
-        if sight is None:
+        if sight is None or not unseen:
             continue
         tz = t["pos"][2] + (EYE if t.get("person") else THING_H)
         for d2, s2 in near:
@@ -350,7 +384,8 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
         if p.get("enabled") is False:
             continue                                        # a stage brings it: it may stand among the people
         if p.get("hostile"):
-            things.append({"id": q["id"], "name": name, "what": "hostile", "pos": pos, "person": p.get("kind") == "person"})
+            things.append({"id": q["id"], "name": name, "what": "hostile", "pos": pos, "person": p.get("kind") == "person",
+                           "creature": creature(p)})
         elif q.get("hidden"):
             things.append({"id": q["id"], "name": name, "what": "hidden", "pos": pos})
         elif p.get("kind") == "person":
@@ -365,9 +400,13 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
         for row in ecology_near(centre, (SIGHT_M + float(files["place"].get("radius_m") or 60)) * M):
             z = row.get("z", sc.ground.height(row["x"], row["y"]) or 0.0)
             judged_.append({"id": row["id"], "name": f"the world's {row['kind']}", "what": "hostile (world ecology)",
-                           "pos": [row["x"], row["y"], z], "person": True, "water": str(row.get("hab", "")).startswith("water")})
+                            "pos": [row["x"], row["y"], z], "person": True, "creature": True,
+                            "water": str(row.get("hab", "")).startswith("water")})
     S = Sight(sc.ground, sc.pieces + sc.world) if sight else None
-    found = hostile_findings(judged_, st, kind, S)
+    draft = files["place"].get("draft") or {}
+    rules: list[dict] = []
+    found = hostile_findings(judged_, st, kind, S, (draft.get("plan") or {}).get("hostiles"), rules)
+    found += rules
     if held:
         n = sum(1 for t in things if t["what"] == "hostile")
         found.append({"check": "held", "say": f"a hostile-held place (its record's disposition is hostile): its {n} "
@@ -393,10 +432,25 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
                 for r in room.refs.values() if r.get("kind") in DEPTH_KINDS and r.get("pos") and r["id"].startswith(place_id)]
         found += depth_findings(rit, LowestFloor(room.ground))
     found += indoor_findings(files, kind)
-    acc = {i for a in ((files["place"].get("draft") or {}).get("accepted_checks") or []) if a.get("check") == "spacing"
-           for i in a.get("ids") or []}
+    acc = {i for a in (draft.get("accepted_checks") or []) if a.get("check") == "spacing" for i in a.get("ids") or []}
+    found += stale_accepts(acc, found)
     failing = [f for f in found if f["check"] in ("hostile", "depth") and f.get("id") not in acc]
     return {"place": place_id, "kind": kind, "hostile_held": held, "stops": len(st), "findings": found, "failing": len(failing)}
+
+
+def stale_accepts(acc: set, found: list[dict]) -> list[dict]:
+    """An accepted id no finding names any more: most often a creature's sight finding, which is no longer made (sight
+    is tested only for what must be unseen). Said plainly, never failing: drop the id from draft.accepted_checks."""
+    named = {f.get("id") for f in found if f["check"] in ("hostile", "depth")}
+    rules = {f["id"]: f for f in found if f["check"] == "rule"}
+    out = []
+    for i in sorted(acc - named):
+        r = rules.get(i)
+        why = ("its sight is not tested now (" + r["say"].split(": ", 2)[-1] + ") and it meets the distance"
+               if r is not None and not r["unseen"] else "nothing this check finds names it now")
+        out.append({"check": "stale accept", "id": i,
+                    "say": f"draft.accepted_checks accepts {i} for spacing, but {why}: drop it from the row"})
+    return out
 
 
 def main(argv: list[str]) -> int:

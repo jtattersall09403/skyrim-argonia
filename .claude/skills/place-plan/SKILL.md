@@ -104,7 +104,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
 ```
 {source, differs?: [{place, takes, turn_and_approach, landmark, prunes, adds, dressing_and_people}], look: [{line, by}], gives: [{kind, by}],
  structures: [{cluster | structure, what, verdict: kept|dropped, why}], indoors: {kind, services, day, buildings},
- hostiles: [{what, where, reasoning}]}
+ hostiles: [{id, what, where, unseen?, reasoning}]}
 ```
 
 - `source`: which source, why, and how this place differs from others on it.
