@@ -1409,3 +1409,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   square's position himself with the Atlas's Worldspace limit layer and confirms on the issue; nothing is built
   before that. A move is always described to him as where the origin goes on the map, never as a shift of the
   province's numbers.
+
+## 2026-11-30: the world's origin chosen, the isles as worldspaces of their own (owner, #111)
+
+- The origin goes where the owner put it on the Atlas: map cell (8, -166), just east of Julo on Lake Ulaish. He chose
+  it so that both outer isles are wholly outside the mainland's square and a little more of the Gideon area is
+  inside. He did not run the in-game test; the move is made on his word.
+- Aphon Isle and Skeith Isle are each a worldspace of their own, reached only by the authored travel routes. From an
+  isle the mainland is seen in the distance (distant land), and an invisible wall keeps the player from walking or
+  swimming to it. Both isles are on the Argonia travel power.
+- The mainland has an invisible wall at the limit.
+- His note on two wrecks: the Brindle Gull (east) comes slightly closer to the coast; the Grey Heron (west, near
+  Aphon Isle) moves into Topal Bay inside the mainland's worldspace if the player reaches it from the mainland, and
+  stays with Aphon's worldspace if from the isle.
+- The story, quests, places and everything else the move or a place's move touches are reconciled in the same piece
+  of work, and the rebuild owed from #108 runs with it.
+- The Atlas's place maps are mended (they showed grey with a few icons).
