@@ -448,7 +448,9 @@ static class NewWorld
             var n = (Npc)src.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "eco:" + name)));
             var kit = name.Contains('~') ? "_" + name.Split('~')[1].Split('@')[0] : "";
             var sized = name.Contains('/') ? "_" + name.Split('/')[1] : "";   // one record at a second size (ecology/place.py)
-            n.EditorID = $"ANW_Eco_{src.EditorID}_{a.GetProperty("band").GetString()}{kit}{sized}";
+            // the suffix ecology/place.py gives (band, kit, casting group, size): one editor id an actor
+            n.EditorID = a.TryGetProperty("edid_suffix", out var es) ? $"ANW_Eco_{src.EditorID}_{es.GetString()}"
+                : $"ANW_Eco_{src.EditorID}_{a.GetProperty("band").GetString()}{kit}{sized}";
             if (a.TryGetProperty("kind", out var kd)) NewWorldAlarm.Mark(mod, n, kd.GetString()!);   // predators raise the alarm calls
             var cfg = n.Configuration;
             cfg.Level = new NpcLevel { Level = (short)a.GetProperty("level").GetInt32() };

@@ -109,6 +109,25 @@ def cast_tag(key: str, cast: dict) -> str:
     return "+" + re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-") if cast.get(key) else ""
 
 
+def edid_suffix(name: str, band: str) -> str:
+    """What follows "ANW_Eco_<source's editor id>_" in an actor's record (the world writer, NewWorld.cs): its band, its
+    kit (`~tier`), the group it casts for when it has no kit (`+group`, cast_tag) and its second size (`/size`), so no
+    two actors share one editor id."""
+    head = name.split("/", 1)[0].rsplit("@", 1)[0]
+    kit = "_" + head.split("~", 1)[1] if "~" in head else ("+" + head.split("+", 1)[1] if "+" in head else "")
+    sized = "_" + name.split("/", 1)[1] if "/" in name else ""
+    return f"{band}{kit}{sized}"
+
+
+def same_record(actors) -> list[str]:
+    """Two actors the world writer would name alike (one source, one editor id suffix): the read-back finds a record
+    by its editor id, so the second would stand on the first's level and spells."""
+    by = defaultdict(list)
+    for a in actors:
+        by[(a["src"], a.get("edid_suffix") or edid_suffix(a["name"], a["band"]))].append(a["name"])
+    return [f"actors {', '.join(v)} would share one editor id" for v in by.values() if len(v) > 1]
+
+
 def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
@@ -349,7 +368,7 @@ def build(out: Path) -> dict:
         if name in actors and actors[name]["level"] != lvl:   # one record serving kinds of two sizes: an actor a size
             name += f"/{p['size']}"
         gear = p.pop("gear", None)
-        actors[name] = {"name": name, "src": src, "band": band, "level": lvl,
+        actors[name] = {"name": name, "src": src, "band": band, "level": lvl, "edid_suffix": edid_suffix(name, band),
                         "health_mult": BAND_HEALTH[band], "kind": p["kind"], "size": p["size"],
                         "damage_bonus": 0 if p["people"] else toughness.bonus(src, p["size"], band, tough)}
         if gear:
@@ -656,6 +675,7 @@ def check(out: Path) -> int:
     arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
     kinds = legend["kinds"]
     faults, seen, per_cell = [], set(), Counter()
+    faults += same_record(acts.values())
     found: list = []
     n = 0
     for f in sorted(d.glob("cy*.jsonl"), key=_frame.source_path_key):
