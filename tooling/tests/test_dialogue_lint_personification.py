@@ -81,7 +81,8 @@ def test_flags_a_who_says_clause_squeezed_into_a_noun_phrase():
         "A wreck the fishers call cursed lies off the point.",
         "They found a ruin no one remembers building.",
         "He was the man the camp says drowned.",
-        "a door the elders swear leads nowhere",
+        "a figurehead its crew swears by",
+        "around a Hist they say is asleep",
     ]
     missed = [s for s in flagged if not RX25.search(s)]
     assert not missed, missed
@@ -99,6 +100,11 @@ def test_leaves_plain_relatives_and_ordinary_reported_speech():
         "Tell the elder the guards say it is cursed.",
         "The way the guards say it makes me wary.",
         "the answer the player would say",
+        "I know that they say it is cursed.",
+        "On this dock they call me the Broker.",
+        "A warden heard the strangers called the Unbound.",
+        "The word for the tribes they claimed.",
+        "The Hist, they say, is asleep.",
     ]
     noisy = [s for s in clean if RX25.search(s)]
     assert not noisy, noisy

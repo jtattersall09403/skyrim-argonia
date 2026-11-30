@@ -380,7 +380,7 @@ stages:
 - id: 20
   place: kothringi-ruin-m25-m80
   journal: text.journal.mn09.20
-  journalText: "In the Unbound's packs were bottles of the grey paste they call \"the seal\". It is a paralysis poison. It numbs a tree's scar shut. The Unbound drain a tree and then poison it. If they wanted the trees dead they could
+  journalText: "In the Unbound's packs were bottles of a grey paste. They call it \"the seal\". It is a paralysis poison. It numbs a tree's scar shut. The Unbound drain a tree and then poison it. If they wanted the trees dead they could
     kill them, so why seal a tree they drain? Now the tomb. The keystone should open its door."
   onEnter:
   - setFlag:
