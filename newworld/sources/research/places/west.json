@@ -10675,7 +10675,18 @@
      "detail": "clams on the sand round the hull",
      "count": 1
     }
-   ]
+   ],
+   "at": {
+    "px": 592.0,
+    "py": 1610.0,
+    "cell_x": -27,
+    "cell_y": -89,
+    "world_x": -214630.4,
+    "world_y": -722944.0,
+    "symbol_id": "icon.shipwreck",
+    "place_kind_id": "shipwreck",
+    "why": "moved from the map's mark (Skyrim cell (-67, -15) after the origin move, outside the mainland's wall) into Topal Bay off Olvani (owner, #111, 2026-11-30: the player dives to it from Olvani's jetty): 30 m of water at the centre and water all round for 60 m, measured on the world's heights; 3.5 cells inside the wall, about 210 m south of Olvani"
+   }
   },
   {
    "id": "shipwreck-m36-m95",

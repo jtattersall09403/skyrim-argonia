@@ -292,10 +292,13 @@ def build() -> db.World:
         base = slug(label) if named else "{}-{}-{}".format(kind, *f.source_map_cell(cx, cy)).replace("--", "-m")  # the map's own cell
         seen[base] += 1
         pid = base if seen[base] == 1 else f"{base}-{seen[base]}"
+        if places_r.get(pid, {}).get("at"):
+            continue    # moved off its mark: its record's `at` places it, under the same id (below)
         wx, wy = f.px_to_world(s["px"], s["py"])
         rows.append({"id": pid, "s": s, "sym": sym, "kind": kind, "culture": culture, "cell": (cx, cy),
                      "label": label, "named": named, "world": (wx, wy)})
-    # places of ours the map does not mark (research/places/added.json: each record with its own `at`), after the map's
+    # places of ours the map does not mark (research/places/added.json) and places moved off their mark (any research
+    # record with an `at`), each at its own `at`, after the map's
     for r in places_r.values():
         at = r.get("at")
         if at:

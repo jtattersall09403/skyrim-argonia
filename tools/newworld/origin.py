@@ -568,10 +568,10 @@ STORES = (
     Store("the origin", "repo", "newworld/sources/world_origin.json", m_origin, how="shift_cells += (dx, dy)"),
     Store("held ground", "repo", "newworld/sources/terrain_held.json", m_held, how="each place's cells"),
     Store("ground patches", "repo", "newworld/sources/ground_patches.jsonl", m_cellrow, jsonl=True, how="cell"),
-    Store("added places", "repo", "newworld/sources/research/places/added.json",
+    Store("placed places", "repo", "newworld/sources/research/places/*.json",
           lambda e, d, p: [_db_fields(DB_TABLES["place"])(e, r["at"], f"{p}.records[].at")
                            for r in d.get("records", []) if isinstance(r.get("at"), dict)],
-          how="a place the map does not mark: its at's world_x/y and map cell"),
+          how="a place the map does not mark, or one moved off its mark: its at's world_x/y and map cell"),
     Store("place needs", "repo", "newworld/sources/needs/*.json", m_place_tree, how="a need's spot (near.pos)"),
     Store("ways owed", "repo", "newworld/places/ways_owed.jsonl", m_place_tree, jsonl=True, how="each owed way's at"),
     Store("place files", "repo", "newworld/places/*/*.json", m_place_tree, how="exterior vectors (place.json fit, draft adds, arrival)"),
