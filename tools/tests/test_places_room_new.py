@@ -124,12 +124,12 @@ def test_a_thing_in_a_kit_hall_bleeds_only_into_its_real_walls_and_floor():
     from tools.places import interiors, shape
     s, h, t = 256.0, 320.0, 96.0
     walls = []
-    for x0 in (-s - t, s):     # two thick side walls along Y
+    for x0 in (-s - t, s):     # two thick side walls along Y, each face turned out of the solid
         x1 = x0 + t
-        walls += [[(x0, -s, 0), (x0, s, 0), (x0, s, h), (x0, -s, h)], [(x1, -s, 0), (x1, s, 0), (x1, s, h), (x1, -s, h)],
+        walls += [[(x0, -s, h), (x0, s, h), (x0, s, 0), (x0, -s, 0)], [(x1, -s, 0), (x1, s, 0), (x1, s, h), (x1, -s, h)],
                   [(x0, -s, h), (x1, -s, h), (x1, s, h), (x0, s, h)]]
     floor = [[(-s - t, -s, 0), (s + t, -s, 0), (s + t, s, 0), (-s - t, s, 0)]]
-    vault = [[(-s, -s, h), (-s, s, h), (s, s, h), (s, -s, h)]]
+    vault = [[(-s, -s, h), (-s, s, h), (s, s, h), (s, -s, h)]]    # faces down, into the room
     shape.register("test/khall.nif", *_quads(floor + walls + vault))
     jar = [[(-20, -20, 0), (20, -20, 0), (20, 20, 0), (-20, 20, 0)], [(-20, -20, 60), (20, -20, 60), (20, 20, 60), (-20, 20, 60)],
            [(-20, -20, 0), (20, -20, 0), (20, -20, 60), (-20, -20, 60)], [(-20, 20, 0), (20, 20, 0), (20, 20, 60), (-20, 20, 60)],
@@ -259,6 +259,48 @@ def test_a_room_walks_side_look_into_its_own_wall_is_a_wall_not_a_failure():
     ev = {"near": {"edid": "AYLDIntLrgHallDeadEnd02", "kind": "static", "share": 0.9, "dist": 60.0}}
     assert playwalk.classify("left", "at a hall", ev, inside=True)["verdict"] == "wall"
     assert playwalk.classify("left", "at a hall", ev, inside=False)["verdict"] == "failed"
+
+
+def test_a_bed_under_a_thatch_domes_curve_is_in_its_air_and_one_through_it_bleeds():
+    """A carried hut's shell is a dome curving down to its floor round the whole room: a bed under the curve near the
+    edge stands in the room's air, never in the shell; a bed pushed out through the dome is in it."""
+    import numpy as np
+    from tools.places import interiors, shape
+    R, rings, segs = 400.0, 12, 32
+    V = [(0.0, 0.0, R)]
+    for a in range(1, rings + 1):
+        el = np.pi / 2 * (1 - a / rings)          # from the crown down to the floor
+        for k in range(segs):
+            az = 2 * np.pi * k / segs
+            V.append((R * np.cos(el) * np.cos(az), R * np.cos(el) * np.sin(az), R * np.sin(el)))
+    T = []
+    for k in range(segs):                         # wound to face into the dome (its inside is the room)
+        T.append((0, 1 + (k + 1) % segs, 1 + k))
+    for a in range(rings - 1):
+        for k in range(segs):
+            p, q = 1 + a * segs + k, 1 + a * segs + (k + 1) % segs
+            T += [(p, q, q + segs), (p, q + segs, p + segs)]
+    base = len(V)
+    V += [(-R, -R, 0.0), (R, -R, 0.0), (R, R, 0.0), (-R, R, 0.0)]
+    T += [(base, base + 1, base + 2), (base, base + 2, base + 3)]
+    Va, Ta = np.asarray(V, float), np.asarray(T)
+    n = np.cross(Va[Ta[:, 1]] - Va[Ta[:, 0]], Va[Ta[:, 2]] - Va[Ta[:, 0]])
+    c = Va[Ta].mean(1)
+    assert (np.einsum("ij,ij->i", n[:segs * rings], c[:segs * rings]) < 0).all()   # the dome faces inward
+    shape.register("test/dome.nif", Va, Ta)
+    bed = [[(-90, -50, 0), (90, -50, 0), (90, 50, 0), (-90, 50, 0)], [(-90, -50, 60), (90, -50, 60), (90, 50, 60), (-90, 50, 60)],
+           [(-90, -50, 0), (90, -50, 0), (90, -50, 60), (-90, -50, 60)], [(-90, 50, 0), (90, 50, 0), (90, 50, 60), (-90, 50, 60)],
+           [(-90, -50, 0), (-90, 50, 0), (-90, 50, 60), (-90, -50, 60)], [(90, -50, 0), (90, 50, 0), (90, 50, 60), (90, -50, 60)]]
+    shape.register("test/bed.nif", *_quads(bed))
+
+    def piece(i, model, kind, x, lo, hi):
+        m = np.eye(4)
+        m[0, 3] = x
+        return {"id": i, "model": model, "kind": kind, "m": m.tolist(), "lo": lo, "hi": hi, "edid": i}
+    dome = piece("dome", "test/dome.nif", "static", 0.0, [-R, -R, 0], [R, R, R])
+    assert interiors.bleeders([dome, piece("bed", "test/bed.nif", "furniture", 250.0, [-90, -50, 0], [90, 50, 60])]) == []
+    got = interiors.bleeders([dome, piece("bed", "test/bed.nif", "furniture", 390.0, [-90, -50, 0], [90, 50, 60])])
+    assert [(b["id"], b["into"]) for b in got] == [("bed", "dome")]
 
 
 def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
