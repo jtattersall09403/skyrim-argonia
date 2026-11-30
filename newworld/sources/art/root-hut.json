@@ -161,7 +161,7 @@
    "id": "gentle-upscale",
    "name": "3b. A gentler cut and an upscaled texture (your notes of 29 November)",
    "verdict": "pass",
-   "did": "Two changes you asked for. The cut: the generation was cut again from 39,104 to 30,000 triangles (the earlier shell kept 14,000), with the same tool and settings, at the same size. Skyrim's own exterior houses carry roughly 10,000 to 30,000 triangles, so 30,000 is at the top of the game's range, right for a building looked at closely; a plain hut copied many times would sit nearer 20,000. The texture: the generator's 1,940 by 856 pixel texture was enlarged four times by two upscalers on Fal, Real-ESRGAN x4 and Recraft Crisp, without retexturing; the model and its texture layout are untouched.",
+   "did": "Two changes you asked for. The cut: the generation was cut again from 39,104 to 30,000 triangles (the earlier shell kept 14,000), with the same tool and settings, at the same size. Skyrim's own exterior houses carry roughly 10,000 to 30,000 triangles, so 30,000 is at the top of the game's range, right for a building looked at closely; a plain hut copied many times would sit nearer 20,000. The textures: the model carries two, a 2,048-pixel colour texture and a 2,048-pixel normal map, and both were enlarged without retexturing by tools/newart/upscale.py: the colour texture by Real-ESRGAN x4 on Fal, the normal map by a filter with its directions made whole again, each brought to 4,096 pixels, the ceiling of the game's own buildings. A first try (29 November) had sent a capture sheet of the hut to the upscaler in place of its texture, so the hut was drawn mostly flat grey; the tool now refuses any copy that is not the same picture made larger, and covers every texture of the model.",
    "measured_models": [
     "shell-gentle",
     "shell-gentle-upscaled"
@@ -195,8 +195,11 @@
     "shell-gentle-upscaled"
    ],
    "requests": {
-    "esrgan": "fal-ai/esrgan 01a226c9-ca89-77d2-8898-f6e3cf17568f",
+    "esrgan": "fal-ai/esrgan 01a22c71-c85b-7c11-bf54-27409025ba6b (30 November, the colour texture itself)",
     "recraft": "fal-ai/recraft/upscale/crisp 01a226c9-a3af-7550-b12a-0a90d3cdc9aa"
+   },
+   "measured": {
+    "upscale_check": "colour 2048 to 4096, correlation 0.981; normal 2048 to 4096, correlation 0.989"
    }
   },
   {

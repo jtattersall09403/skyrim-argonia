@@ -3489,7 +3489,7 @@
     },
     {
      "aspect": "look",
-     "text": "Dunmer stone houses with scalloped roofs and a standing bell-tower stump, wrapped in vines.",
+     "text": "Dunmer stone houses with scalloped roofs and a standing watch-tower stump, wrapped in vines.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3533,7 +3533,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "An Ayiin child dropped her egg-charm, a carved shell on a cord, into a cellar while hiding from her brothers and a Velothi bronze bell lies in the fallen tower that a Thorn smith will pay well for.",
+     "text": "An Ayiin child dropped her egg-charm, a carved shell on a cord, into a cellar while hiding from her brothers and a chest of old Velothi bronze fittings, hinges and lamp-chains lies in the fallen tower; a Thorn smith will pay well for the metal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3555,7 +3555,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Cormaris (Journey to Baan Malur), is a ruined Dunmer and Imperial settlement of 28 buildings with 8 hostiles and no interior, which fits the town above ground. It holds no cellars, so the cellars and the bell-tower crypt are added as interiors built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur), the silted ones with placed water to the knee. Its three Nordic pieces are replaced with Dunmer stone. Still to add: the standing tower stump, the vine cover and the gate where shells are left.",
+     "text": "Its main source, near Cormaris (Journey to Baan Malur), is a ruined Dunmer and Imperial settlement of 28 buildings with 8 hostiles and no interior, which fits the town above ground. It holds no cellars, so the cellars and the tower crypt are added as interiors built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur), the silted ones with placed water to the knee. Its three Nordic pieces are replaced with Dunmer stone. Still to add: the standing tower stump, the bronze-fittings chest in the fallen tower, the vine cover and the gate where shells are left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3580,13 +3580,13 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "a skeletal Velothi captain in the bell-tower crypt",
+     "detail": "a skeletal Velothi captain in the tower crypt",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the bell-tower crypt",
+     "detail": "boss chest in the tower crypt",
      "count": 1
     },
     {
@@ -3800,7 +3800,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Sarpa raider of the outer yard carries a key of Velothi bronze that opens the deep vault, and the hunters of Noota Nara will pay for the bell that hangs silent in the high tower.",
+     "text": "A Sarpa raider of the outer yard carries a key of Velothi bronze that opens the deep vault, and the hunters of Noota Nara will pay for the bronze arrowheads still racked in the high tower's armoury.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3822,7 +3822,7 @@
     },
     {
      "aspect": "source",
-     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its silent bell, the outer yard where the map marker stands and the fungus over the halls.",
+     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its armoury of racked arrows, the outer yard where the map marker stands and the fungus over the halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

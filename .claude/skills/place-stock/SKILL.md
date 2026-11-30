@@ -78,7 +78,8 @@ Everything of gear is made of a material of ours, and the material decides where
    their race's overlay. The kit says what they carry, what they wear, what their store keeps, the food in the house,
    and what they would never own. A household's store follows its head's kit. Where the facts call for something
    outside the kit (a dead husband's sword over the door), keep it with an `exception` on the row that gives the
-   reason in words.
+   reason in words. A tribe's signature weapon is its kit's first weapon slot: the made weapon where
+   `newworld/sources/art/weapon-stand-ins.json` names one as `made`, else the held stand-in it names.
 
 Worked examples:
 

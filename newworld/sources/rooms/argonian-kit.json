@@ -1,0 +1,3524 @@
+{
+ "about": "The Argonian room kit: paired one-piece interior shells (KotM, Cipactli, ArgonianLakeHouse) with the partitions that subdivide them, indexed from the catalogue (out/places/catalogue/bases.jsonl) by model path. Shell origins are the mesh origin; positions in layouts are local to a shell placed at its origin, heading 0 or 90 (clockwise from above). Wall pieces stand with their origin at the floor height (their mesh runs 4 below to 250 above). Floor rects are the measured walkable floor from the mesh triangles (floor geometry), else the bounds shrunk 12 units for walls; layouts are laid by the rect, not yet eye-checked except where a proof is recorded. Edid is the first base of the model; colour variants (variants) share the model.",
+ "grid": 64,
+ "shells": [
+  {
+   "key": "King of the Murkmire.esp:0105DA",
+   "edid": "MudHut01Int01",
+   "model": "argonia/mudhuts/mudhutint01.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -487,
+     -363,
+     -2
+    ],
+    [
+     487,
+     335,
+     698
+    ]
+   ],
+   "footprint_units": [
+    974,
+    698
+   ],
+   "height": 700,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:01FA2C",
+    "edid": "MudHut01Ext",
+    "model": "argonia/mudhuts/mudhut01.nif",
+    "footprint": [
+     708,
+     932
+    ]
+   },
+   "wealth": "poor",
+   "wealth_why": "one-room mud hut, 974x698, KotM hut for a fisher or snail-minder",
+   "floor_rect": {
+    "x0": -475,
+    "y0": -351,
+    "x1": 475,
+    "y1": 323,
+    "z": 0,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -114.0,
+        -281.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -114.0,
+        -142.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -114.0,
+        56.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -114.0,
+        253.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [673] units against a 674 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -190.0,
+        -281.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -190.0,
+        -142.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -190.0,
+        56.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -190.0,
+        253.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        142.0,
+        -281.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        142.0,
+        -142.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        142.0,
+        56.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        142.0,
+        253.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [673, 673] units against a 674 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -114.0,
+        -223,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:0105DB",
+   "edid": "MudHut01Int02",
+   "model": "argonia/mudhuts/mudhutint02.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -460,
+     -469,
+     -13
+    ],
+    [
+     726,
+     411,
+     895
+    ]
+   ],
+   "footprint_units": [
+    1186,
+    880
+   ],
+   "height": 908,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:01FA2D",
+    "edid": "MudHut02Ext",
+    "model": "argonia/mudhuts/mudhut02.nif",
+    "footprint": [
+     946,
+     980
+    ]
+   },
+   "wealth": "middle",
+   "wealth_why": "mud hut with a side annex (bounds reach x 727), 860x700 floor",
+   "floor_rect": {
+    "x0": -375,
+    "y0": -295,
+    "x1": 335,
+    "y1": 407,
+    "z": 0,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        -211.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        -72.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -105.0,
+        126.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        323.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [673] units against a 702 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -105.0,
+        -167,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:0105DC",
+   "edid": "MudHut01Int03",
+   "model": "argonia/mudhuts/mudhutint03.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -336,
+     -250,
+     -13
+    ],
+    [
+     351,
+     320,
+     492
+    ]
+   ],
+   "footprint_units": [
+    687,
+    570
+   ],
+   "height": 505,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:01FA2F",
+    "edid": "MudHut03Ext",
+    "model": "argonia/mudhuts/mudhut03.nif",
+    "footprint": [
+     1298,
+     1308
+    ]
+   },
+   "wealth": "poor",
+   "wealth_why": "smallest mud hut, 571x531 floor",
+   "floor_rect": {
+    "x0": -263,
+    "y0": -248,
+    "x1": 308,
+    "y1": 283,
+    "z": 0,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -46.0,
+        -180.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -46.0,
+        18.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -46.0,
+        215.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [534] units against a 531 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -46.0,
+        -120,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:050D7D",
+   "edid": "MudHut05Int",
+   "model": "argonia/mudhuts/smpodint01.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -421,
+     -366,
+     -343
+    ],
+    [
+     416,
+     444,
+     487
+    ]
+   ],
+   "footprint_units": [
+    837,
+    810
+   ],
+   "height": 830,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:050D7B",
+    "edid": "MudHut05Ext",
+    "model": "argonia/mudhuts/smpodext01.nif",
+    "footprint": [
+     710,
+     672
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.hiddennestplayerhomeextlocation:HiddenNestPlayerhome",
+    "kingofthemurkmire.keebahollowlocation:KeebaHouseCrafter",
+    "kingofthemurkmire.keebahollowlocation:KeebaHouseSnailMinder",
+    "kingofthemurkmire.keebahollowlocation:KeebaHouseTreeminder"
+   ],
+   "source_cell_count": 4,
+   "wealth": "middle",
+   "wealth_why": "pod hut 709x626 floor, a craft or tending house",
+   "floor_rect": {
+    "x0": -363,
+    "y0": -252,
+    "x1": 346,
+    "y1": 374,
+    "z": -325,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -94.0,
+        -136.0,
+        -325
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -94.0,
+        120.0,
+        -325
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -94.0,
+        317.0,
+        -325
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [651] units against a 626 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -94.0,
+        -124,
+        -325
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:050D7E",
+   "edid": "MudHut06Int",
+   "model": "argonia/mudhuts/smpodint02.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -518,
+     -542,
+     -364
+    ],
+    [
+     443,
+     432,
+     335
+    ]
+   ],
+   "footprint_units": [
+    961,
+    974
+   ],
+   "height": 699,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:050D7C",
+    "edid": "MudHut06Ext",
+    "model": "argonia/mudhuts/smpodext02.nif",
+    "footprint": [
+     952,
+     978
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.keebahollowlocation:KeebaHouseFisher"
+   ],
+   "source_cell_count": 1,
+   "wealth": "middle",
+   "wealth_why": "pod hut 871x813 floor, roomy for a family",
+   "floor_rect": {
+    "x0": -478,
+    "y0": -473,
+    "x1": 393,
+    "y1": 340,
+    "z": -340,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -147.0,
+        -403.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -147.0,
+        -264.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -147.0,
+        -66.0,
+        -340
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -147.0,
+        131.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -147.0,
+        270.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [812] units against a 813 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -217.0,
+        -403.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -217.0,
+        -264.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -217.0,
+        -66.0,
+        -340
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -217.0,
+        131.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -217.0,
+        270.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        88.0,
+        -403.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        88.0,
+        -264.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        88.0,
+        -66.0,
+        -340
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        88.0,
+        131.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        88.0,
+        270.0,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [812, 812] units against a 813 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -147.0,
+        -345,
+        -340
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:050D7A",
+   "edid": "MudHut04Int",
+   "model": "argonia/mudhuts/manorint.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -919,
+     -383,
+     190
+    ],
+    [
+     641,
+     489,
+     1435
+    ]
+   ],
+   "footprint_units": [
+    1560,
+    872
+   ],
+   "height": 1245,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:045C4E",
+    "edid": "MudHut04Ext",
+    "model": "argonia/mudhuts/manorext.nif",
+    "footprint": [
+     1383,
+     1054
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.keebahollowlocation:KeebaHouseElder"
+   ],
+   "source_cell_count": 1,
+   "wealth": "rich",
+   "wealth_why": "three-storey elder manor, 1561x873 bounds, the largest mud shell",
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:157322",
+   "edid": "MurkmireHouse01int",
+   "model": "argonia/blackwood/house1in.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -307,
+     -184,
+     58
+    ],
+    [
+     291,
+     184,
+     338
+    ]
+   ],
+   "footprint_units": [
+    598,
+    368
+   ],
+   "height": 280,
+   "variants": 2,
+   "exterior": {
+    "key": "King of the Murkmire.esp:046DD8",
+    "edid": "MurkmireHouse01Beige",
+    "model": "argonia/blackwood/house1.nif",
+    "footprint": [
+     654,
+     478
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothApothecaryHouse"
+   ],
+   "source_cell_count": 1,
+   "wealth": "poor",
+   "wealth_why": "one-room stilt house 599x368, a single household",
+   "floor_rect": {
+    "x0": -295,
+    "y0": -172,
+    "x1": 279,
+    "y1": 172,
+    "z": 60,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -77.0,
+        -128.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -77.0,
+        70.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [395] units against a 344 span"
+    },
+    {
+     "name": "modder's partitioned shell",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionInt02",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "bounds equal the shell's (same origin and size): the shell is replaced by this piece"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:157323",
+   "edid": "MurkmireHouse02int",
+   "model": "argonia/blackwood/house2in.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -813,
+     -321,
+     58
+    ],
+    [
+     322,
+     613,
+     416
+    ]
+   ],
+   "footprint_units": [
+    1135,
+    934
+   ],
+   "height": 358,
+   "variants": 3,
+   "exterior": {
+    "key": "King of the Murkmire.esp:0D45E8",
+    "edid": "MurkmireHouse02Orange",
+    "model": "argonia/blackwood/house2.nif",
+    "footprint": [
+     1183,
+     1049
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothGlassFoundry",
+    "kingofthemurkmire.lilmothlocation:LilmothLumberworksBarracksInt"
+   ],
+   "source_cell_count": 2,
+   "wealth": "middle",
+   "wealth_why": "stilt house 1135x935 bounds, an L, a family house",
+   "floor_rect": {
+    "x0": -801,
+    "y0": -309,
+    "x1": 310,
+    "y1": 601,
+    "z": 60,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -379.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -379.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -379.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -379.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [907] units against a 910 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -468.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -468.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -468.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -468.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -79.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -79.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -79.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -79.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [907, 907] units against a 910 span"
+    },
+    {
+     "name": "modder's partitioned shell",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionInt05",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "bounds equal the shell's (same origin and size): the shell is replaced by this piece"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:01AC0B",
+   "edid": "MurkmireHousePartionInt06",
+   "model": "argonia/blackwood/house2inb.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -1345,
+     -321,
+     58
+    ],
+    [
+     322,
+     613,
+     416
+    ]
+   ],
+   "footprint_units": [
+    1667,
+    934
+   ],
+   "height": 358,
+   "variants": 3,
+   "exterior": {
+    "key": "King of the Murkmire.esp:0D45E8",
+    "edid": "MurkmireHouse02Orange",
+    "model": "argonia/blackwood/house2.nif",
+    "footprint": [
+     1183,
+     1049
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothLumberworks",
+    "kingofthemurkmire.lilmothlocation:LilmothTaverna",
+    "kingofthemurkmire.marker.lilmoth:LilmothTaverna"
+   ],
+   "source_cell_count": 3,
+   "wealth": "middle",
+   "wealth_why": "house2in with its annex, 1668x935 bounds (long, L-shaped, so only the unobstructed run is measured)",
+   "floor_rect": {
+    "x0": -1333,
+    "y0": -309,
+    "x1": 310,
+    "y1": 601,
+    "z": 60,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -709.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -709.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -709.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -709.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [907] units against a 910 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -840.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -840.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -840.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -840.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -265.0,
+        -180.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -265.0,
+        76.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -265.0,
+        332.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -265.0,
+        530.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [907, 907] units against a 910 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -709.0,
+        -181,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:157324",
+   "edid": "MurkmireHouse03intA",
+   "model": "argonia/blackwood/house3in.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -309,
+     -323,
+     58
+    ],
+    [
+     304,
+     173,
+     340
+    ]
+   ],
+   "footprint_units": [
+    613,
+    496
+   ],
+   "height": 282,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:157320",
+    "edid": "MurkmireHouse03",
+    "model": "argonia/blackwood/house3.nif",
+    "footprint": [
+     684,
+     729
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.altenmeerhleellocation:AltenDockmasterHouse"
+   ],
+   "source_cell_count": 1,
+   "wealth": "poor",
+   "wealth_why": "small stilt house 614x498",
+   "floor_rect": {
+    "x0": -297,
+    "y0": -311,
+    "x1": 292,
+    "y1": 161,
+    "z": 60,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -73.0,
+        -203.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -73.0,
+        53.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [512] units against a 472 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -73.0,
+        -183,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    },
+    {
+     "name": "modder's partitioned shell",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionInt03",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "bounds equal the shell's (same origin and size): the shell is replaced by this piece"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:157326",
+   "edid": "MurkmireHouse04int",
+   "model": "argonia/blackwood/house4in.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -403,
+     -351,
+     58
+    ],
+    [
+     403,
+     351,
+     504
+    ]
+   ],
+   "footprint_units": [
+    806,
+    702
+   ],
+   "height": 446,
+   "variants": 4,
+   "exterior": {
+    "key": "King of the Murkmire.esp:0413FF",
+    "edid": "MurkmireHouse04Cypress",
+    "model": "argonia/blackwood/house4.nif",
+    "footprint": [
+     888,
+     705
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothHealerHutInt",
+    "kingofthemurkmire.lilmothlocation:LilmothShipwrightInt"
+   ],
+   "source_cell_count": 2,
+   "wealth": "middle",
+   "wealth_why": "square stilt house 808x702, the modder's own two-room plan exists",
+   "floor_rect": {
+    "x0": -391,
+    "y0": -339,
+    "x1": 391,
+    "y1": 339,
+    "z": 60,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -94.0,
+        -267.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -94.0,
+        -128.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -94.0,
+        70.0,
+        60
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -94.0,
+        267.0,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [673] units against a 678 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -94.0,
+        -211,
+        60
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    },
+    {
+     "name": "modder's partitioned shell",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionInt04",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "bounds equal the shell's (same origin and size): the shell is replaced by this piece"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:4161A8",
+   "edid": "MurkmireHouse08Int",
+   "model": "argonia/blackwood/hausneu01innen.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -540,
+     -536,
+     0
+    ],
+    [
+     560,
+     427,
+     806
+    ]
+   ],
+   "footprint_units": [
+    1100,
+    963
+   ],
+   "height": 806,
+   "variants": 2,
+   "exterior": {
+    "key": "King of the Murkmire.esp:4161A7",
+    "edid": "MurkmireHouse08Red",
+    "model": "argonia/blackwood/hausneu01.nif",
+    "footprint": [
+     1515,
+     1148
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothBookstoreInt",
+    "kingofthemurkmire.lilmothlocation:LilmothStablemasterHouseInt"
+   ],
+   "source_cell_count": 2,
+   "wealth": "rich",
+   "wealth_why": "two-level timber house 1101x964, 806 tall",
+   "floor_rect": {
+    "x0": -541,
+    "y0": -524,
+    "x1": 436,
+    "y1": 428,
+    "z": 20,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -170.0,
+        -454.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -170.0,
+        -315.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -170.0,
+        -176.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -170.0,
+        22.0,
+        20
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -170.0,
+        219.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -170.0,
+        358.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [951] units against a 952 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -248.0,
+        -454.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -248.0,
+        -315.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -248.0,
+        -176.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -248.0,
+        22.0,
+        20
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -248.0,
+        219.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -248.0,
+        358.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        94.0,
+        -454.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        94.0,
+        -315.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        94.0,
+        -176.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        94.0,
+        22.0,
+        20
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        94.0,
+        219.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        94.0,
+        358.0,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [951, 951] units against a 952 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -170.0,
+        -396,
+        20
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:4161A5",
+   "edid": "MurkmireHouse06IntBeige",
+   "model": "argonia/blackwood/hausneu02innen.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -488,
+     -475,
+     0
+    ],
+    [
+     699,
+     740,
+     1121
+    ]
+   ],
+   "footprint_units": [
+    1187,
+    1215
+   ],
+   "height": 1121,
+   "variants": 4,
+   "exterior": {
+    "key": "King of the Murkmire.esp:05CCD1",
+    "edid": "MurkmireHouse06Beige",
+    "model": "argonia/blackwood/hausneu02.nif",
+    "footprint": [
+     1237,
+     1238
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothMerchantManor01",
+    "kingofthemurkmire.lilmothlocation:LilmothMerchantManor02",
+    "kingofthemurkmire.lilmothlocation:LilmothOliisIronFoundryBunkhouse",
+    "kingofthemurkmire.lilmothlocation:LilmothPlantationManor"
+   ],
+   "source_cell_count": 4,
+   "wealth": "rich",
+   "wealth_why": "tall two-level house 1188x1216, 1121 tall, the grandest house shell",
+   "floor_rect": {
+    "x0": -484,
+    "y0": -369,
+    "x1": 608,
+    "y1": 736,
+    "z": 0,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -414.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -274.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -136.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        62.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        260.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        398.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        538.0,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [1090] units against a 1092 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -414.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -274.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -136.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        62.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        260.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        398.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        538.0,
+        -38.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -414.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -274.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -136.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        62.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        260.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        398.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        538.0,
+        349.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [1090, 1090] units against a 1092 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -356,
+        51.0,
+        0
+       ],
+       "heading": 0,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:5758C0",
+   "edid": "MurkmireRoundHut01Int",
+   "model": "argonia/blackwood/roundhut01int.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -400,
+     -413,
+     -365
+    ],
+    [
+     406,
+     439,
+     458
+    ]
+   ],
+   "footprint_units": [
+    806,
+    852
+   ],
+   "height": 823,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:5758BD",
+    "edid": "MurkmireRoundHut01",
+    "model": "argonia/blackwood/roundhut01.nif",
+    "footprint": [
+     948,
+     948
+    ]
+   },
+   "wealth": "poor",
+   "wealth_why": "round hut, 806x854, one circular room",
+   "floor_rect": {
+    "x0": -270,
+    "y0": -270,
+    "x1": 270,
+    "y1": 270,
+    "z": -90,
+    "source": "inscribed square of a circular floor"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -65.0,
+        -142,
+        -90
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect inscribed square of a circular floor"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:B842AF",
+   "edid": "MurkmireRoundHut01VarInt",
+   "model": "argonia/blackwood/roundhut01varint.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -400,
+     -413,
+     -365
+    ],
+    [
+     406,
+     439,
+     458
+    ]
+   ],
+   "footprint_units": [
+    806,
+    852
+   ],
+   "height": 823,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:5758BD",
+    "edid": "MurkmireRoundHut01",
+    "model": "argonia/blackwood/roundhut01.nif",
+    "footprint": [
+     948,
+     948
+    ]
+   },
+   "wealth": "poor",
+   "wealth_why": "round hut variant",
+   "floor_rect": {
+    "x0": -270,
+    "y0": -270,
+    "x1": 270,
+    "y1": 270,
+    "z": -90,
+    "source": "inscribed square of a circular floor"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -65.0,
+        -142,
+        -90
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect inscribed square of a circular floor"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:5758C1",
+   "edid": "MurkmireRoundHut02Int",
+   "model": "argonia/blackwood/roundhut02int.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -400,
+     -413,
+     -365
+    ],
+    [
+     406,
+     439,
+     466
+    ]
+   ],
+   "footprint_units": [
+    806,
+    852
+   ],
+   "height": 831,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:5758BE",
+    "edid": "MurkmireRoundHut02",
+    "model": "argonia/blackwood/roundhut02.nif",
+    "footprint": [
+     948,
+     948
+    ]
+   },
+   "wealth": "poor",
+   "wealth_why": "round hut variant, taller",
+   "floor_rect": {
+    "x0": -270,
+    "y0": -270,
+    "x1": 270,
+    "y1": 270,
+    "z": -90,
+    "source": "inscribed square of a circular floor"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -65.0,
+        -142,
+        -90
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect inscribed square of a circular floor"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:102B4A",
+   "edid": "MurkmireHouse07OrangeInt02",
+   "model": "argonia/blackwood/shiveringhouse_01_inside.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -651,
+     -399,
+     -40
+    ],
+    [
+     464,
+     218,
+     945
+    ]
+   ],
+   "footprint_units": [
+    1115,
+    617
+   ],
+   "height": 985,
+   "variants": 6,
+   "exterior": {
+    "key": "King of the Murkmire.esp:0D45DE",
+    "edid": "MurkmireHouse07LightBlue",
+    "model": "argonia/blackwood/shiveringhouse_02.nif",
+    "footprint": [
+     1379,
+     823
+    ]
+   },
+   "source_cells": [
+    "kingofthemurkmire.lilmothlocation:LilmothBakeryInt",
+    "kingofthemurkmire.lilmothlocation:LilmothBanditTavern",
+    "kingofthemurkmire.lilmothlocation:LilmothBrewmasterHouse",
+    "kingofthemurkmire.lilmothlocation:LilmothCogworksBunkhouse",
+    "kingofthemurkmire.lilmothlocation:LilmothGlassworksOverseerHouse",
+    "kingofthemurkmire.lilmothlocation:LilmothGreasySleeperInt01",
+    "kingofthemurkmire.lilmothlocation:LilmothImperialImportsInt",
+    "kingofthemurkmire.lilmothlocation:LilmothIronworkersBarracksInt"
+   ],
+   "source_cell_count": 20,
+   "wealth": "middle",
+   "wealth_why": "long single-storey house 1054x609 floor with a loft above",
+   "floor_rect": {
+    "x0": -609,
+    "y0": -391,
+    "x1": 445,
+    "y1": 218,
+    "z": 0,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -208.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -208.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -208.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [651] units against a 609 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -293.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -293.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -293.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        76.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        76.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        76.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [651, 651] units against a 609 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -208.0,
+        -263,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "King of the Murkmire.esp:0FD93D",
+   "edid": "MurkmireHouse07OrangeInt01",
+   "model": "argonia/blackwood/shiveringhouse_02_inside.nif",
+   "plugin": "King of the Murkmire.esp",
+   "bounds": [
+    [
+     -651,
+     -399,
+     -40
+    ],
+    [
+     464,
+     218,
+     945
+    ]
+   ],
+   "footprint_units": [
+    1115,
+    617
+   ],
+   "height": 985,
+   "variants": 1,
+   "exterior": {
+    "key": "King of the Murkmire.esp:0D45DE",
+    "edid": "MurkmireHouse07LightBlue",
+    "model": "argonia/blackwood/shiveringhouse_02.nif",
+    "footprint": [
+     1379,
+     823
+    ]
+   },
+   "wealth": "middle",
+   "wealth_why": "same shell as 01 (matching exterior shiveringhouse_02)",
+   "floor_rect": {
+    "x0": -609,
+    "y0": -391,
+    "x1": 445,
+    "y1": 218,
+    "z": 0,
+    "source": "floor geometry"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -208.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -208.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -208.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [651] units against a 609 span"
+    },
+    {
+     "name": "three rooms (sleep | hearth | store/work)",
+     "rooms": 3,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -293.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -293.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -293.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        76.0,
+        -284.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        76.0,
+        -28.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        76.0,
+        170.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry; wall runs [651, 651] units against a 609 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -208.0,
+        -263,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry"
+    }
+   ]
+  },
+  {
+   "key": "Here There Be Monsters - Curse of Cipactli.esp:029E44",
+   "edid": "CIPHTBMVillageHut1Interior",
+   "model": "here there be monsters - curse of cipactli/architecture/villages/argonian/bamboohut01_int.nif",
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "bounds": [
+    [
+     -287,
+     -349,
+     -64
+    ],
+    [
+     287,
+     349,
+     346
+    ]
+   ],
+   "footprint_units": [
+    574,
+    698
+   ],
+   "height": 410,
+   "variants": 1,
+   "exterior": {
+    "key": "Here There Be Monsters - Curse of Cipactli.esp:00F471",
+    "edid": "CIPHTBMVillageHut1",
+    "model": "here there be monsters - curse of cipactli/architecture/villages/argonian/bamboohut01.nif",
+    "footprint": [
+     574,
+     577
+    ]
+   },
+   "source_cells": [
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior05",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior07",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior08",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior10",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior12",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior14",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior15",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior17"
+   ],
+   "source_cell_count": 9,
+   "wealth": "poor",
+   "wealth_why": "bamboo hut 700x700, Cipactli",
+   "floor_rect": {
+    "x0": -338,
+    "y0": -338,
+    "x1": 338,
+    "y1": 338,
+    "z": 0,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        -267.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        -128.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -81.0,
+        70.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        267.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [673] units against a 676 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -81.0,
+        -210,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    }
+   ]
+  },
+  {
+   "key": "Here There Be Monsters - Curse of Cipactli.esp:029E45",
+   "edid": "CIPHTBMVillageHut2Interior",
+   "model": "here there be monsters - curse of cipactli/architecture/villages/argonian/bamboohut02_int.nif",
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "bounds": [
+    [
+     -287,
+     -349,
+     -64
+    ],
+    [
+     287,
+     349,
+     346
+    ]
+   ],
+   "footprint_units": [
+    574,
+    698
+   ],
+   "height": 410,
+   "variants": 1,
+   "exterior": {
+    "key": "Here There Be Monsters - Curse of Cipactli.esp:00F472",
+    "edid": "CIPHTBMVillageHut2",
+    "model": "here there be monsters - curse of cipactli/architecture/villages/argonian/bamboohut02.nif",
+    "footprint": [
+     574,
+     577
+    ]
+   },
+   "source_cells": [
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior01",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior03",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior04",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior06",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior09",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior11",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior13",
+    "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0:CIPHTBMHutInterior16"
+   ],
+   "source_cell_count": 8,
+   "wealth": "poor",
+   "wealth_why": "bamboo hut 700x700 (variant), Cipactli",
+   "floor_rect": {
+    "x0": -338,
+    "y0": -338,
+    "x1": 338,
+    "y1": 338,
+    "z": 0,
+    "source": "bounds"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        -267.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        -128.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -81.0,
+        70.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -81.0,
+        267.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds; wall runs [673] units against a 676 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -81.0,
+        -210,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect bounds"
+    }
+   ]
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:000023",
+   "edid": "00GV_MudHut01Int",
+   "model": "gv_meshes/argoniannest/mudhut01intnew.nif",
+   "plugin": "ArgonianLakeHouse.esl",
+   "bounds": [
+    [
+     -460,
+     -469,
+     -13
+    ],
+    [
+     726,
+     411,
+     895
+    ]
+   ],
+   "footprint_units": [
+    1186,
+    880
+   ],
+   "height": 908,
+   "variants": 1,
+   "exterior": {
+    "key": "ArgonianLakeHouse.esl:000033",
+    "edid": "00GV_MudHut01",
+    "model": "gv_meshes/argoniannest/mudhut01.nif",
+    "footprint": [
+     416,
+     454
+    ]
+   },
+   "wealth": "middle",
+   "wealth_why": "lake house, same shell as mudhutint02",
+   "floor_rect": {
+    "x0": -375,
+    "y0": -295,
+    "x1": 335,
+    "y1": 407,
+    "z": 0,
+    "source": "floor geometry (same mesh as mudhutint02)"
+   },
+   "layouts": [
+    {
+     "name": "open",
+     "rooms": 1,
+     "pieces": [],
+     "measured": "none needed"
+    },
+    {
+     "name": "two rooms (sleep | hearth)",
+     "rooms": 2,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        -211.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        -72.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall03Door",
+       "pos": [
+        -105.0,
+        126.0,
+        0
+       ],
+       "heading": 90,
+       "door": true
+      },
+      {
+       "piece": "MurkmireHousePartionIntWall02",
+       "pos": [
+        -105.0,
+        323.0,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry (same mesh as mudhutint02); wall runs [673] units against a 702 span"
+    },
+    {
+     "name": "screened sleeping end (one wall, a gap to walk through)",
+     "rooms": 1,
+     "pieces": [
+      {
+       "piece": "MurkmireHousePartionIntWall03",
+       "pos": [
+        -105.0,
+        -167,
+        0
+       ],
+       "heading": 90,
+       "door": false
+      }
+     ],
+     "measured": "by floor rect floor geometry (same mesh as mudhutint02)"
+    }
+   ]
+  }
+ ],
+ "partitions": [
+  {
+   "key": "King of the Murkmire.esp:036070",
+   "edid": "MurkmireHousePartionIntWall03",
+   "model": "argonia/blackwood/wall01.nif",
+   "bounds": [
+    [
+     -128,
+     -12,
+     -4
+    ],
+    [
+     128,
+     12,
+     250
+    ]
+   ],
+   "kind": "wall",
+   "span_units": 256,
+   "variants": 8
+  },
+  {
+   "key": "King of the Murkmire.esp:036071",
+   "edid": "MurkmireHousePartionIntWall03Door",
+   "model": "argonia/blackwood/walldoor01.nif",
+   "bounds": [
+    [
+     -128,
+     -22,
+     -4
+    ],
+    [
+     128,
+     22,
+     250
+    ]
+   ],
+   "kind": "wall",
+   "span_units": 256,
+   "variants": 8
+  },
+  {
+   "key": "King of the Murkmire.esp:01063E",
+   "edid": "MurkmireHousePartionIntWall01",
+   "model": "argonia/blackwood/housepartionwall.nif",
+   "bounds": [
+    [
+     -253,
+     -127,
+     58
+    ],
+    [
+     -244,
+     -17,
+     256
+    ]
+   ],
+   "kind": "wall",
+   "span_units": 110,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:010640",
+   "edid": "MurkmireHousePartionIntWall01Window",
+   "model": "argonia/blackwood/housepartionwallwindow.nif",
+   "bounds": [
+    [
+     -254,
+     17,
+     58
+    ],
+    [
+     -243,
+     128,
+     256
+    ]
+   ],
+   "kind": "wall-window",
+   "span_units": 110,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:01063F",
+   "edid": "MurkmireHousePartionIntWall02",
+   "model": "argonia/blackwood/housepartionwallwide.nif",
+   "bounds": [
+    [
+     -62,
+     136,
+     58
+    ],
+    [
+     75,
+     144,
+     256
+    ]
+   ],
+   "kind": "wall-wide",
+   "span_units": 139,
+   "variants": 8
+  },
+  {
+   "key": "King of the Murkmire.esp:010641",
+   "edid": "MurkmireHousePartionIntWall02Window",
+   "model": "argonia/blackwood/housepartionwallwidewindow.nif",
+   "bounds": [
+    [
+     -62,
+     136,
+     58
+    ],
+    [
+     75,
+     147,
+     256
+    ]
+   ],
+   "kind": "wall-window",
+   "span_units": 139,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:0C41D8",
+   "edid": "MurkmirePlankWall03A",
+   "model": "argonia/blackwood/plankwall01a.nif",
+   "bounds": [
+    [
+     -371,
+     -4,
+     -131
+    ],
+    [
+     123,
+     -4,
+     131
+    ]
+   ],
+   "kind": "plank-wall",
+   "span_units": 494,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:0C41DA",
+   "edid": "MurkmirePlankWall03B",
+   "model": "argonia/blackwood/plankwall01b.nif",
+   "bounds": [
+    [
+     -371,
+     -4,
+     -131
+    ],
+    [
+     123,
+     8,
+     131
+    ]
+   ],
+   "kind": "plank-wall",
+   "span_units": 494,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:0C41DB",
+   "edid": "MurkmirePlankWall04A",
+   "model": "argonia/blackwood/plankwall02a.nif",
+   "bounds": [
+    [
+     -371,
+     -4,
+     -131
+    ],
+    [
+     372,
+     -4,
+     131
+    ]
+   ],
+   "kind": "plank-wall",
+   "span_units": 743,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:0C41DC",
+   "edid": "MurkmirePlankWall04B",
+   "model": "argonia/blackwood/plankwall02b.nif",
+   "bounds": [
+    [
+     -371,
+     -4,
+     -131
+    ],
+    [
+     372,
+     8,
+     131
+    ]
+   ],
+   "kind": "plank-wall",
+   "span_units": 743,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:0C941D",
+   "edid": "MurkmirePlankWall01B",
+   "model": "argonia/blackwood/plankwall03a.nif",
+   "bounds": [
+    [
+     -124,
+     -131,
+     4
+    ],
+    [
+     123,
+     131,
+     4
+    ]
+   ],
+   "kind": "plank-wall",
+   "span_units": 247,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:00AF44",
+   "edid": "MudHutDoorway02",
+   "model": "argonia/blackwood/doorframe.nif",
+   "bounds": [
+    [
+     -66,
+     24,
+     -89
+    ],
+    [
+     89,
+     56,
+     121
+    ]
+   ],
+   "kind": "doorframe",
+   "span_units": 155,
+   "variants": 2
+  },
+  {
+   "key": "King of the Murkmire.esp:1370B9",
+   "edid": "MudHutDoorway03",
+   "model": "argonia/blackwood/doorframeb.nif",
+   "bounds": [
+    [
+     -96,
+     -10,
+     -9
+    ],
+    [
+     94,
+     20,
+     290
+    ]
+   ],
+   "kind": "doorframe",
+   "span_units": 192,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:01FA32",
+   "edid": "MudHut02IntFloor01",
+   "model": "argonia/mudhuts/mudhutintfloor01.nif",
+   "bounds": [
+    [
+     -429,
+     -429,
+     -32
+    ],
+    [
+     429,
+     430,
+     0
+    ]
+   ],
+   "kind": "floor",
+   "span_units": 860,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:01FA34",
+   "edid": "MudHutStairs02",
+   "model": "argonia/mudhuts/mudhutintstairs.nif",
+   "bounds": [
+    [
+     -304,
+     92,
+     -260
+    ],
+    [
+     325,
+     364,
+     -9
+    ]
+   ],
+   "kind": "stair",
+   "span_units": 630,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:050D80",
+   "edid": "MudHutStairs01",
+   "model": "argonia/mudhuts/stairs02.nif",
+   "bounds": [
+    [
+     -114,
+     -41,
+     -258
+    ],
+    [
+     128,
+     41,
+     6
+    ]
+   ],
+   "kind": "stair",
+   "span_units": 242,
+   "variants": 2
+  },
+  {
+   "key": "King of the Murkmire.esp:025C36",
+   "edid": "MudHutStairs03",
+   "model": "argonia/mudhuts/stairs01.nif",
+   "bounds": [
+    [
+     -86,
+     -76,
+     -78
+    ],
+    [
+     86,
+     77,
+     78
+    ]
+   ],
+   "kind": "stair",
+   "span_units": 172,
+   "variants": 2
+  },
+  {
+   "key": "King of the Murkmire.esp:010639",
+   "edid": "MurkmireHousePartionInt01",
+   "model": "argonia/blackwood/housepartion01.nif",
+   "bounds": [
+    [
+     -276,
+     -184,
+     58
+    ],
+    [
+     322,
+     184,
+     365
+    ]
+   ],
+   "kind": "partition-shell",
+   "span_units": 598,
+   "variants": 2
+  },
+  {
+   "key": "King of the Murkmire.esp:01063A",
+   "edid": "MurkmireHousePartionInt02",
+   "model": "argonia/blackwood/housepartion02.nif",
+   "bounds": [
+    [
+     -307,
+     -184,
+     58
+    ],
+    [
+     291,
+     184,
+     338
+    ]
+   ],
+   "kind": "partition-shell",
+   "span_units": 599,
+   "variants": 2
+  },
+  {
+   "key": "King of the Murkmire.esp:01063B",
+   "edid": "MurkmireHousePartionInt03",
+   "model": "argonia/blackwood/housepartion03.nif",
+   "bounds": [
+    [
+     -309,
+     -323,
+     58
+    ],
+    [
+     304,
+     173,
+     340
+    ]
+   ],
+   "kind": "partition-shell",
+   "span_units": 614,
+   "variants": 1
+  },
+  {
+   "key": "King of the Murkmire.esp:01063C",
+   "edid": "MurkmireHousePartionInt04",
+   "model": "argonia/blackwood/housepartion04.nif",
+   "bounds": [
+    [
+     -403,
+     -351,
+     58
+    ],
+    [
+     403,
+     351,
+     504
+    ]
+   ],
+   "kind": "partition-shell",
+   "span_units": 808,
+   "variants": 8
+  },
+  {
+   "key": "King of the Murkmire.esp:01063D",
+   "edid": "MurkmireHousePartionInt05",
+   "model": "argonia/blackwood/housepartion05.nif",
+   "bounds": [
+    [
+     -813,
+     -321,
+     58
+    ],
+    [
+     322,
+     613,
+     416
+    ]
+   ],
+   "kind": "partition-shell",
+   "span_units": 1135,
+   "variants": 2
+  }
+ ]
+}

@@ -16,3 +16,7 @@ Implement the rest of the quests for the main quest and the faction quests, in t
 ## Magic in this phase (added by the lead)
 
 - The endings change communion powers (Use: stronger copies; Take and Give: taken) (M31); the final fight's helps get their spells (M32); the Sisei-Xul's spellmaking gift and rank sellers, the Shadowscales' and Cardruhn's spells, where not built in nw-08 (M33, M34). The rows are in [nw-magic](nw-magic.md).
+
+## New art in this phase (added by the lead)
+
+- Main quests 6 and 19 name the made Eye, its setting and the glass copy in place of the garnet and the pedestal (A9). The rows are in [nw-art](nw-art.md).

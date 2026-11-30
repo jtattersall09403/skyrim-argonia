@@ -131,7 +131,7 @@ placements:
 - {ref: door.mn.nesh-deeka-house, kind: door, placeName: Nesh-Deeka's House, anchor: {place: helstrom, rule: surface, need: the door of the quiet house}}
 - {ref: marker.mn13.lilmoth, kind: marker, placeName: Lilmoth, anchor: {place: lilmoth, rule: surface, need: the boat quay}}
 - {ref: marker.mn13.bell-station, kind: marker, placeName: Bell Station, anchor: {place: bell-station, rule: surface, need: the plank landing with
-      the ship's bell on its post}}
+      the lantern mast}}
 - {ref: npc.mn.meer-tasi, kind: person, name: Meer-Tasi, base: {kind: template_person, id: invented}, enabled: true,
   anchor: {place: bell-station, rule: navmesh, need: 'the steward''s counter by the landing'}}
 - {ref: npc.mn.bell-diver, kind: person, name: Sees-Below, base: {kind: template_person, id: invented}, enabled: true, anchor: {
@@ -203,7 +203,7 @@ stages:
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
   directions: Take the boats from Helstrom by Truowa and Uluo to Lilmoth, then the station's boat east over the open water to Bell Station,
-    timber huts and a lantern mast on a bare rock islet, with a ship's bell on a post at its landing.
+    timber huts and a lantern mast on a bare rock islet, with a plank landing below the mast.
   information:
     going: The order hunts the Eye of Argonia, the old kings' jewel that can heal every sick Hist; it lies at the Root, where the roots of every Hist meet under the sea, and the Unbound want it first. The order's hunt goes on; the marker stone's tower is a drowned spire off Lilmoth. My own errand to Fort Chalkmoth
       is open beside it.

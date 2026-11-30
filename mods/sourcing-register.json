@@ -2151,6 +2151,15 @@
   "notes": "author meh321. Credited for its engine bug fixes; we ship nothing of it."
  },
  {
+  "name": "Jokerine's Misc Resources (Nexus 801)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/801",
+  "version": "Only Signs v2 (mods/dependencies.json row jokerine-misc-resources)",
+  "licence": "free to use (its description)",
+  "used_by": "the trade signs of every trader in the new world: our painted marks on its boards (nw-art A7)",
+  "linked_or_forked_by": "our sign records reuse its boards with our textures",
+  "notes": "author Jokerine. Credited for the sign boards."
+ },
+ {
   "name": "Odin - Skyrim Magic Overhaul (Nexus 46000)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=793864",
   "version": "3.2.0 (mods/dependencies.json row odin)",

@@ -607,8 +607,8 @@ topics:
   person: npc.mn.never-writes-twice
   stages: [90]
   essential: false
-  intent: 'Never-Writes-Twice. Tells: a salvage station of huts on a bare islet east of Lilmoth, named for the ship''s
-    bell at its landing; Lilmoth''s merchant council keeps a crew of divers there who bring up bronze and stones from the
+  intent: 'Never-Writes-Twice. Tells: a salvage station of huts on a bare islet east of Lilmoth, named for the
+    diving bell an Imperial salvage company once worked there; Lilmoth''s merchant council keeps a crew of divers there who bring up bronze and stones from the
     drowned spires; its steward weighs every find and sells potions for breathing water; the boat goes from Lilmoth.
     Checks: nothing. Does: nothing.'
   uses: [fact.mn11.lilmoth-spires]

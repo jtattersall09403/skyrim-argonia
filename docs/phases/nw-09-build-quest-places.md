@@ -22,3 +22,7 @@ Include some between-place NPC encounters relevant to these places (research Mor
 ## Magic in this phase (added by the lead)
 
 - Each place's magic as in nw-06 (M14, M16, M17, M35); the tomes found in its ruins, camps and wrecks, and Skyrim's disease and poison traps in its dungeons (M20, M21); the scars and deeds at its trees (M28, M29). The rows are in [nw-magic](nw-magic.md).
+
+## New art in this phase (added by the lead)
+
+- Teku-Sul Spire's draft makes the Root's chamber and the Eye of Argonia with its plinth, and posts the owner's checks (A9, A14), with the overgrown Xanmeer trial if no earlier Xanmeer has had it (A13): `place-plan` step 3 lists them from the record; the banners of Rainbreaker Keep, Bramman's Watch, Marque Landing and Blackrose Prison (A6); signs and the room kit as in nw-08 (A7, A15). The rows are in [nw-art](nw-art.md).

@@ -84,6 +84,17 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 - A promised shrine blessing is carried by the source's Hist or shrine, a Hist placed by hand, else a young Hist the
   tools add in the town's middle; look at it.
 
+## Banners and signs
+
+- A faction the record names at the place (who holds it, who meets there) shows its emblem on a held banner, flag or
+  tapestry, hung where Skyrim hangs a hold's banners: over the gate, in the hall behind the seat, on the keep's wall.
+  The emblem pieces are the made ones of the faction (`newworld/sources/art/`, the asset explorer's emblems); a
+  faction with none made yet hangs nothing rather than another's. A secret order (the Toh-Reel-Ka, the
+  Shadowscales) shows none.
+- Every trader the record gives hangs the sign of its trade at its door, on the board and bracket over the door or
+  on a post beside it, the made trade marks on the sourced boards; never another culture's sign (Whiterun's, Riverwood's).
+- Each is hung by Hang on a wall (Lights, above) and looked at from the street at eye level.
+
 ## Furnishing a room
 
 Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye

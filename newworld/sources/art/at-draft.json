@@ -1,0 +1,27 @@
+{
+ "about": "New art that is made when a place that needs it is drafted, not before (the owner, #94, 2026-11-30: 'do them at the point we actually need them ... make it so I don't have to remember'). Each row names the places it is owed at by their record (an id, a kind, or a word in the record's notes), the step of place-plan where the drafter stops, what is made and whether the owner judges it then. `python3 -m tools.newart.at_draft <place_id>` lists what a place owes; place-plan runs it at step 3. A row is closed by `ruling` (the owner's answer, with its date and issue) or by `made` (the art's asset id); from then on the drafter uses the made pieces, or, if the owner said no, the held ones, and the row is no longer owed anywhere. The rows are A11, A13, A14 and A9 of docs/phases/nw-art.md.",
+ "rows": [
+  {"id": "tailfall-carvings", "action": "A11",
+   "match": {"place_id": ["lilmothiit-ruin-23-m103"]},
+   "what": "The Lilmothiit carved doorposts (a ring of tails) and the lintel with the kit-fable, made on the held Lilmothiit doorway pieces by the proposal's recipe (section 9): one reference picture, the carving as a normal and colour texture on the held door frame, mossy and silted states. About $1.",
+   "owner_check": false, "ruling": null, "made": null},
+  {"id": "overgrown-xanmeer", "action": "A13",
+   "match": {"note_words": ["xanmeer"]},
+   "what": "The trial of root-overgrown Xanmeer pieces: six of the held Xanmeer ruin pieces this place uses, made overgrown with Hist roots in the mossy and silted states we already make (the proposal, section 6, step 8). Laid in this place's draft beside the plain pieces, captured at 2, 8 and 30 m, and the owner asked whether all Xanmeers take them. About $6.",
+   "owner_check": true,
+   "owner_question": "Root-overgrown Xanmeer ruin pieces, first tried at <place>: here are six pieces in the place beside the plain ones (captures). Reply 'overgrown everywhere' to use them in every Xanmeer from now on, 'not these' to keep the plain pieces, or say what to change.",
+   "ruling": null, "made": null},
+  {"id": "root-chamber", "action": "A14",
+   "match": {"place_id": ["sunken-ruin-23-m112"]},
+   "what": "The Root's chamber (main quests 18 and 19, the room 'The Root' of Teku-Sul Spire): great Hist roots meeting round the Eye's plinth, made as the chamber's centre pieces on the carried West Xanmeer room (the proposal, sections 6 step 9 and 7). Shown to the owner as captures of the chamber with the Eye in place. About $8.",
+   "owner_check": true,
+   "owner_question": "The Root's chamber at Teku-Sul Spire, where the main quest ends: captures of the chamber with the roots and the Eye in place. Reply 'chamber as made', or say what to change; 'held only' keeps the carried room with the held root pieces.",
+   "ruling": null, "made": null},
+  {"id": "eye-of-argonia", "action": "A9",
+   "match": {"place_id": ["sunken-ruin-23-m112"]},
+   "what": "The Eye of Argonia, its setting, its root plinth (made with the Root's chamber) and the glass copy sold in Gideon (the proposal, section 7). About $3; the owner looks at the reference picture, the model, and the chamber with the Eye in place.",
+   "owner_check": true,
+   "owner_question": "The Eye of Argonia: the reference picture and the model, beside the garnet it replaces. Reply 'Eye as made', or say what to change.",
+   "ruling": null, "made": null}
+ ]
+}

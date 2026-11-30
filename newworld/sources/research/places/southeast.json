@@ -6650,7 +6650,7 @@
     },
     {
      "aspect": "look",
-     "text": "A long plank house on posts with a tiled roof, paddies like green mirrors, a boat landing and a bell on a post.",
+     "text": "A long plank house on posts with a tiled roof, paddies like green mirrors, a boat landing and a lantern on a post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6755,7 +6755,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Cormar Crossing (Journey to Baan Malur), is a Dunmer farm of five interiors, a storehouse, grain silo, farmhouse, cornerclub and guardhouse, which fits a rice estate with its great house and huts. The farmhouse serves as the great house and the storehouse as the old cellar, behind a door the family has walled up with placed boards and stone. Cormar Crossing's Nordic timber barns and fences are replaced with the painted plank houses on posts of Alten Meerhleel (King of the Murkmire) and Seekhat Yol's reed thatch. Still to add: the long plank house on posts with a tiled roof, the paddies and dykes, the boat landing, the bell on its post, the veranda with its hearth pot and the planters' strongbox.",
+     "text": "Its main source, Cormar Crossing (Journey to Baan Malur), is a Dunmer farm of five interiors, a storehouse, grain silo, farmhouse, cornerclub and guardhouse, which fits a rice estate with its great house and huts. The farmhouse serves as the great house and the storehouse as the old cellar, behind a door the family has walled up with placed boards and stone. Cormar Crossing's Nordic timber barns and fences are replaced with the painted plank houses on posts of Alten Meerhleel (King of the Murkmire) and Seekhat Yol's reed thatch. Still to add: the long plank house on posts with a tiled roof, the paddies and dykes, the boat landing, the lantern on its post, the veranda with its hearth pot and the planters' strongbox.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11787,7 +11787,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A working station on a bare islet at sea, east of Lilmoth, named for the ship's bell at its landing that calls the divers in. Its divers swim down to the drowned spires. No other settlement stands in Benthic Yobesh.",
+     "text": "A working station on a bare islet at sea, east of Lilmoth, named for the diving bell an Imperial salvage company worked here before the Knahaten Flu, long since sold for scrap; a lantern on the landing mast now calls the divers in. Its divers swim down to the drowned spires. No other settlement stands in Benthic Yobesh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11876,7 +11876,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonian bell-divers, a steward of the Archein line and a few hired Khajiit and Imperial specialists.",
+     "text": "Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11960,7 +11960,7 @@
     },
     {
      "aspect": "look",
-     "text": "Timber huts and a lantern mast on a bare rock islet, a plank landing with boats drawn up, diving gear drying on racks and a ship's bell hung on a post at the landing.",
+     "text": "Timber huts and a lantern mast on a bare rock islet, a plank landing with boats drawn up, diving gear drying on racks and the lantern mast at the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12044,7 +12044,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is the small Argonian dock below the town: four painted plank houses on platforms with walkways, boats and a moored ship, the size of an eight-crew station. It is set on the islet's shore as the landing; its Bunkhouse interior of bunks, tables and bar stools serves as the crew hut and its General Store interior with a bar counter as the steward's counter, where the main quest's steward stands. Delta Ferry uses the same dock as a ferry landing; Bell Station sets it on a bare islet with the diving gear and the bell. Still to add: the islet's bare rock, the diving racks with the gear drying on them, the lantern mast and the ship's bell on a post at the landing.",
+     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is the small Argonian dock below the town: four painted plank houses on platforms with walkways, boats and a moored ship, the size of an eight-crew station. It is set on the islet's shore as the landing; its Bunkhouse interior of bunks, tables and bar stools serves as the crew hut and its General Store interior with a bar counter as the steward's counter, where the main quest's steward stands. Delta Ferry uses the same dock as a ferry landing; Bell Station sets it on a bare islet with the diving gear and the lantern mast. Still to add: the islet's bare rock, the diving racks with the gear drying on them, and the lantern mast at the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12231,7 +12231,7 @@
     },
     {
      "aspect": "present",
-     "text": "Divers avoid it; the bell-tenders at Bell Station will not send divers past the rim.",
+     "text": "Divers avoid it; the station-keepers at Bell Station will not send divers past the rim.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12777,7 +12777,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonian divers tap its stern lantern three times for luck as they pass, the way they touch the bell at Bell Station.",
+     "text": "Argonian divers tap its stern lantern three times for luck as they pass, the way they touch the landing mast at Bell Station.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13919,7 +13919,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a brass bell-cord token from Bell Station.",
+     "text": "A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a carved diver's token from Bell Station.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13950,7 +13950,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Alten Meerhleel (King of the Murkmire), is twenty-eight Argonian ruin pieces of the salt-marsh graveyard with no interior, which serve as the broken stones at the spire's foot. The leaning spire and its upper galleries are built from the pool: Xanmeer tower pieces outside, and inside a short gallery of Xanmeer interior pieces with a water plane, laid out unlike the Teku-Sul and Thul-Kesh spires so the four spires do not repeat. Still to add: the lean of the tower, the weed, the nests, the dreugh hoard and the dead diver's kit with its brass bell-cord token at the foot of the stair.",
+     "text": "Its main source, near Alten Meerhleel (King of the Murkmire), is twenty-eight Argonian ruin pieces of the salt-marsh graveyard with no interior, which serve as the broken stones at the spire's foot. The leaning spire and its upper galleries are built from the pool: Xanmeer tower pieces outside, and inside a short gallery of Xanmeer interior pieces with a water plane, laid out unlike the Teku-Sul and Thul-Kesh spires so the four spires do not repeat. Still to add: the lean of the tower, the weed, the nests, the dreugh hoard and the dead diver's kit with its carved diver's token at the foot of the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14114,7 +14114,7 @@
     },
     {
      "aspect": "people",
-     "text": "Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of a bell-chain cut from below.",
+     "text": "Dreugh scouts live in the upper rooms, watch the water and keep carved prizes taken from divers. Bell Station's divers tell of an anchor chain cut from below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14275,7 +14275,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A dreugh keeps a carved prize in the spire's crown; a cut bell-chain hangs beside it, and the bell below still holds the remains of its crew that the scouts left.",
+     "text": "A dreugh keeps a carved prize in the spire's crown; a cut anchor chain hangs beside it, and the salvage boat sunk below still holds the remains of its crew that the scouts left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14306,7 +14306,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), gives the Argonian, ruin and Imperial pieces of the silt-buried base; it has no interior, so the spire is built from the pool. Teeth of Sithis (King of the Murkmire) lends its Halls interior as the dreugh-held rooms and the crown, given a water plane, and its Xanmeer pieces make the spire. The base's Nordic pieces are replaced with more of Teeth of Sithis's Xanmeer stone. Still to add: the silt around the base, the coral on the crown, the carved prize, the cut bell-chain and the bell with its crew's remains.",
+     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), gives the Argonian, ruin and Imperial pieces of the silt-buried base; it has no interior, so the spire is built from the pool. Teeth of Sithis (King of the Murkmire) lends its Halls interior as the dreugh-held rooms and the crown, given a water plane, and its Xanmeer pieces make the spire. The base's Nordic pieces are replaced with more of Teeth of Sithis's Xanmeer stone. Still to add: the silt around the base, the coral on the crown, the carved prize, the cut anchor chain and the sunken salvage boat with its crew's remains.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14747,7 +14747,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it in the Stone-Nest age, and the station was built over it for that reason. The first bell hung from a platform at its foot.",
+     "text": "Argonians raised it in the Stone-Nest age, and the station was built over it for that reason. The station's first diving platform stood at its foot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14888,7 +14888,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Divers touch the platform's bell-cord before going down and pray to Sithis and the water-spirits. The crew's grave is left unstripped by the station's custom.",
+     "text": "Divers touch the old platform's mooring post before going down and pray to Sithis and the water-spirits. The crew's grave is left unstripped by the station's custom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14981,7 +14981,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A failed crew's cache lies in the lower gallery under its trapped lock; the station's first bell hangs by the spire.",
+     "text": "A failed crew's cache lies in the lower gallery under its trapped lock; the station's first diving platform lies wrecked by the spire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15012,7 +15012,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -10,-56 (King of the Murkmire), is eight pieces of ship planks, an Imperial wreck and shore waves with no interior, which serve as the wrecked planking of the old salvage platform at the spire's foot; the shore waves are dropped. The spire and its lower gallery of grave-rooms where the crew lies are built from the pool, from Xanmeer tower pieces and Xanmeer interior pieces with a water plane. Still to add: the anchor chains run from Bell Station, the first bell on its post, the bell-cord on the platform and the trapped lock on the crew's cache.",
+     "text": "Its main source, ArgoniaWorld -10,-56 (King of the Murkmire), is eight pieces of ship planks, an Imperial wreck and shore waves with no interior, which serve as the wrecked planking of the old salvage platform at the spire's foot; the shore waves are dropped. The spire and its lower gallery of grave-rooms where the crew lies are built from the pool, from Xanmeer tower pieces and Xanmeer interior pieces with a water plane. Still to add: the anchor chains run from Bell Station, the mooring post on the platform and the trapped lock on the crew's cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -90,8 +90,9 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-11](phases/nw-11-build-everywhere-else.md) | everywhere else |
 | [nw-12](phases/nw-12-implement-remaining-quests.md) | the remaining quests |
 | [nw-magic](phases/nw-magic.md) | magic, delivered through the phases above as each meets it (#105) |
+| [nw-art](phases/nw-art.md) | new art, delivered through the phases above as each meets it (#94) |
 
-Beside the phases runs one proposal awaiting the owner: new art ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)).
+New art is the owner's approved programme ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)), delivered by [nw-art](phases/nw-art.md).
 
 ## 5. Risks, named
 

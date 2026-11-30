@@ -231,8 +231,8 @@ armour workbench, which serve as it): two iron ingots and a salt pile from Coldb
 Skyrim's ingredient, which Coldbrine's record gives). The spike is a dagger of ours under our name, with Skyrim's
 silver-weapon keyword, so the undead take extra harm from it as they do from Skyrim's silver swords. Skeletons walk
 the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's children have seen torches there at night.
-The house has raised a Velothi captain in the bell-tower crypt to guard a cache (Balormaak's main source is a ruined
-Dunmer and Imperial settlement with no interior, so the cellars and the bell-tower crypt are interiors added from the
+The house has raised a Velothi captain in the tower crypt to guard a cache (Balormaak's main source is a ruined
+Dunmer and Imperial settlement with no interior, so the cellars and the tower crypt are interiors added from the
 Velothi tomb pieces of Redeyn Ancestral Tomb in Journey to Baan Malur, the silted cellars with water to the knee set
 into them; the captain is the record's boss, Skyrim's skeleton under our name). The player forges three spikes and
 goes in. The journal says the player may fight through the skeletons in the cellars or sneak past them in the silt.
@@ -450,7 +450,7 @@ player plays one line or the other.
 | Tazhul | pulled stakes and bog blights on the trap-line path, and one dropped stake on the path north | 5. Drag-Marks to Joxhi | The player lays the blights and follows the path. | the egg-minder tells them; Detect Dead shows the blights; a marker on the path |
 | Joxhi | the buried Ayleid hall (Root Whisper Village's hall interior), with three of the house's men and the bundle of Tazhul's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
-| Balormaak | the raised Velothi captain in the bell-tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
+| Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
 | Wreck of the Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. The Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
 | Hiss-Bank Camp | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
