@@ -25,4 +25,4 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 
 ## Last checks
 - draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
-- build + check jv-build3: 15/17 (promises, stock: stale tables, now refreshed); jv-build4 running.
+- build + check jv-build5: 17/17 green, built check current.
