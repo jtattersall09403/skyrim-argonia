@@ -1891,12 +1891,12 @@
   "owing_chest": {
    "space": "LevyPost",
    "pos": [
-    9720.0,
-    -5858.0,
-    6064.0
+    9735.0,
+    -5545.0,
+    5840.0
    ],
    "rz": 1.5708,
-   "why": "the levy keeps what the Owing takes from a thief in its post, in the loft against the east wall between the two east beds, as Skyrim keeps its stolen goods chest in each hold's jail room (the ground floor is furnished wall to wall)"
+   "why": "the levy keeps what the Owing takes from a thief in its post: on the ground floor against the east wall, between the corner and the armour shelf, as Skyrim keeps its stolen goods chest in each hold's jail room"
   }
  },
  "fit": {
