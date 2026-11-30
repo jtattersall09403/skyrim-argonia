@@ -5440,6 +5440,16 @@
      "kind": "fishing",
      "detail": "the marsh pools below the mounds",
      "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the Sisei-Xul's alchemists by the Hist: Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Shelter of the Mound (fire, frost, shock and poison do half harm for 60 seconds), given once by the clay-pit minder for a deed: the clay-pit eggs sicken; brew a cure at the dye-and-sap table beside the Hist from three named marsh ingredients and hand it in",
+     "count": 1
     }
    ]
   },
@@ -7787,6 +7797,11 @@
      "kind": "treasure",
      "detail": "a wreck-salvage store on the shoals",
      "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the potion seller: Waterbreathing and Swift Swim scrolls",
+     "count": 1
     }
    ]
   },
@@ -10084,7 +10099,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems",
+     "detail": "the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing)",
      "count": 1
     },
     {

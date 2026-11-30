@@ -57,6 +57,23 @@ A spell not on this page is not in the game. Three gaps are listed at the end.
 | Alteration | Equilibrium, Magelight, Candlelight, Waterbreathing | Mark and Recall; Teleportation (a short jump to where the caster points); Grip Time and Slow Time; Speed Clock and Slow Clock (the day runs faster or slower) |
 | Illusion | Clairvoyance | none |
 
+## Added by the other magic mods
+
+Odin, Apocalypse, Elemental Destruction Magic Redux and Triumvirate add these, and our patch adds the marsh's own;
+nothing else of theirs is sold, placed or given. Who sells and teaches each, and where tomes lie, is in
+`newworld/sources/magic/magic.json`.
+
+| School | Spells | Use |
+|---|---|---|
+| Destruction | Lightning Grasp, Charged Storm, Thundering Grasp, Lightning Nova, Lightning Fury, Shocking Strikes (Odin); Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave; Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth, Earthquake (Elemental Destruction); Sludge, Sludge Bolt, Mire (ours) | combat |
+| Conjuration | Earth, Wind and Water Atronachs (Elemental Destruction); Call Rattlesnakes (Triumvirate); Conjure Mudcrab, Swamp Leech, Kotu Gava, Bog Dog, Crocodile, Giant Centipede, Hackwing, Wamasu, Giant Snake, Kagouti, Behemoth, Storm Wamasu (ours) | combat |
+| Alteration | Waterbreathing as a tome (Odin); Wither, Undermine, Locate Object (Apocalypse); Impenetrable Grove (Triumvirate) | combat, other |
+| Illusion | Hush and Mute (Odin); Darkness, Reveal Secrets, Step Through Shadows, Possession (Triumvirate) | theft and stealth, combat |
+| Restoration | Resist Elements, Black Hand (Odin); Leech Seed, Necroplague, Horrid Wilting, Decompose, Bone Spirit, Ghostwalk (Apocalypse); Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Spirit of the Oak (Triumvirate) | combat, necromancy (Bone Spirit) |
+
+The seventeen Hist powers of communion are greater powers, one per living tree, learnt by a deed (the same file,
+`communion`). Spellmaking (Fourth Era Spell-Crafting) is a book the Sisei-Xul give after three communions.
+
 ## Gaps
 
 - **Chameleon.** No spell in the game gives it. It exists only as an enchantment, so the thieves' ring of

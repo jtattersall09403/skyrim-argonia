@@ -302,6 +302,11 @@
      "kind": "coach-stop",
      "detail": "carters at the east gate, with lizard-drawn carts on the old roads",
      "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the Topal Bay Company's mage: classic Destruction and Conjuration to Adept",
+     "count": 1
     }
    ]
   },
@@ -6190,6 +6195,11 @@
      "kind": "treasure",
      "detail": "a sap-gatherer's lost pack in the reeds",
      "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the station's keeper for a deed: a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home",
+     "count": 1
     }
    ]
   },
@@ -8076,6 +8086,21 @@
     {
      "kind": "cooking-pot",
      "detail": "the council hall hearth",
+     "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the fire-keeper: Fire Rune, Firebolt, Fireball",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Destruction, Journeyman trainer, the fire-keeper",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Ring of Fire (a ring of flame round you for 30 seconds burns whoever crosses it), given once by the elders for a deed: take a young warrior's trial at the burned mine; fight its champion until he yields",
      "count": 1
     }
    ]

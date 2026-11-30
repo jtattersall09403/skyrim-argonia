@@ -128,6 +128,34 @@
    "mod": "magic-expanded"
   },
   {
+   "file": "Odin - Skyrim Magic Overhaul.esp",
+   "mod": "odin"
+  },
+  {
+   "file": "Apocalypse - Magic of Skyrim.esp",
+   "mod": "apocalypse"
+  },
+  {
+   "file": "Elemental Destruction.esp",
+   "mod": "elemental-destruction-redux"
+  },
+  {
+   "file": "Triumvirate - Mage Archetypes.esp",
+   "mod": "triumvirate"
+  },
+  {
+   "file": "EM03SpellCrafting.esp",
+   "mod": "fourth-era-spell-crafting"
+  },
+  {
+   "file": "Apothecary.esp",
+   "mod": "apothecary"
+  },
+  {
+   "file": "Harvest Overhaul Redone.esp",
+   "mod": "harvest-overhaul-redone"
+  },
+  {
    "file": "FreeClimb.esp",
    "mod": "freeclimb"
   },
@@ -3424,6 +3452,335 @@
    }
   },
   {
+   "id": "odin",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 46000,
+    "file": 793864
+   },
+   "name": "Odin - Skyrim Magic Overhaul",
+   "author": "Enai Siaion",
+   "version": "3.2.0",
+   "archive": "Odin - Skyrim Magic Overhaul 46000 3.2.0.7z",
+   "size_kb": 30000,
+   "why": "the lightning line, Waterbreathing, Resist Elements, Hush and Mute, Black Hand and its rebalance of vanilla spells (owner, #105; docs/phases/nw-magic.md)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (plugin and scripts, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Odin - Skyrim Magic Overhaul.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/46000",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/46000",
+    "description_lines": [
+     "Hallowed Strikes:"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "apocalypse",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 1090,
+    "file": 793875
+   },
+   "name": "Apocalypse - Magic of Skyrim",
+   "author": "Enai Siaion",
+   "version": "10.3.0",
+   "archive": "Apocalypse - Magic of Skyrim 1090 10.3.0.7z",
+   "size_kb": 52000,
+   "why": "the rot and decay spells, Undermine, Bone Spirit, Ghostwalk, Locate Object (docs/phases/nw-magic.md)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (plugin and scripts, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Apocalypse - Magic of Skyrim.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/1090",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/1090",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "elemental-destruction-redux",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 37211,
+    "file": 324214
+   },
+   "name": "Elemental Destruction Magic Redux",
+   "author": "reaperix (revised)",
+   "version": "1.2.0",
+   "archive": "Elemental Destruction Magic Redux 37211 1.2.0.7z",
+   "size_kb": 15000,
+   "why": "the water and stone destruction lines and three atronachs (docs/phases/nw-magic.md)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (ESL-flagged plugin, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Elemental Destruction.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/37211",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/37211",
+    "description_lines": [
+     "I obtained permission to make this revised version of EDM from reaperix."
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "triumvirate",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 39170,
+    "file": 237933
+   },
+   "name": "Triumvirate - Mage Archetypes",
+   "author": "Enai Siaion",
+   "version": "1.8.0",
+   "archive": "Triumvirate - Mage Archetypes 39170 1.8.0.7z",
+   "size_kb": 46000,
+   "why": "the druid's growing spells and the shadow mage's Darkness, Reveal Secrets, Step Through Shadows, Possession (extended set; docs/phases/nw-magic.md)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (plugin and scripts, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Triumvirate - Mage Archetypes.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/39170",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/39170",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "dynamic-persistent-forms",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 116001,
+    "file": 494598
+   },
+   "name": "Dynamic Persistent Forms",
+   "author": "SkyrimThiago",
+   "version": "2.21",
+   "archive": "Dynamic Persistent Forms 116001 2.21.7z",
+   "size_kb": 1000,
+   "why": "the library Fourth Era Spell-Crafting needs",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "SKSE plugin DynamicPersistentForms.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/116001",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/116001",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "fourth-era-spell-crafting",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 157287,
+    "file": 690661
+   },
+   "name": "Fourth Era Spell-Crafting",
+   "author": "Ezmeralda",
+   "version": "1.0",
+   "archive": "Fourth Era Spell-Crafting 157287 1.0.7z",
+   "size_kb": 1000,
+   "why": "spellmaking, its book given only at Helstrom after three communions (owner, #105; docs/phases/nw-magic.md)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "SKSE plugin EM03SpellCrafting.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29); needs Address Library, Engine Fixes, SKSE Menu Framework, Dynamic Persistent Forms",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "EM03SpellCrafting.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/157287",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/157287",
+    "description_lines": [
+     "﻿ ﻿- His response is a simple spliced line, no ai was used.",
+     "I know some people still want a SkyUi Mcm for reasons like Mcm Recorder, and I will make an optional file that adds one. Just didn't want to delay uploading when the main mod was already functional."
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "apothecary",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 52130,
+    "file": 447818
+   },
+   "name": "Apothecary - An Alchemy Overhaul",
+   "author": "Simon Magus, DeltaRider and Oreo",
+   "version": "1.3.9",
+   "archive": "Apothecary - An Alchemy Overhaul 52130 1.3.9.7z",
+   "size_kb": 2000,
+   "why": "alchemy balance in place of CACO, which cannot load on 1.7.104 (owner, #105)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (plugin, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Apothecary.esp"
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/52130",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/52130",
+    "description_lines": [
+     "Apothecary removes several potion effects from the game. Sometimes, these potion effects were removed for balance reasons (Fortify Smithing and Fortify Enchanting); sometimes, they were only removed because they were redundant with a new or existing effect (Damage Magicka Regeneration, Fortify Light Armor). Removing these effects allowed us to add our new effects with minimizing changes to existin"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
+   "id": "harvest-overhaul-redone",
+   "group": "magic",
+   "source": {
+    "nexus": "skyrimspecialedition",
+    "mod": 2398,
+    "file": 230540
+   },
+   "name": "Harvest Overhaul Redone",
+   "author": "Lyu",
+   "version": "1.0.2",
+   "archive": "Harvest Overhaul Redone 2398 1.0.2.7z",
+   "size_kb": 4000,
+   "why": "plant and creature yields (FOMOD module: Plants and Creatures) (owner, #105)",
+   "required": true,
+   "profile": "play",
+   "sha256": null,
+   "licence": "none stated",
+   "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
+   "permission_ask": false,
+   "runtime": "data only (plugin and scripts, no DLL)",
+   "conflicts": "houseCARL sweep owed at the first stage",
+   "linked_or_forked_by": "none: depended on as the player’s own download",
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "plugins": [
+    "Harvest Overhaul Redone.esp"
+   ],
+   "fomod": "Plants and Creatures",
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/2398",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/2398",
+    "description_lines": [
+     "(The only exception being modgames.net. They have my permission!)"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
+  },
+  {
    "id": "freeclimb",
    "group": "traversal",
    "source": {
@@ -3617,9 +3974,11 @@
     "quote": "none found"
    },
    "permissions_evidence": {
-    "read": "2026-11-29",
+    "read": "2026-11-30",
     "method": "Nexus API v1 description of skyrimspecialedition/33261",
-    "description_lines": "none found",
+    "description_lines": [
+     "Microsoft Visual C++ Redistributable for Visual Studio 2022 x64"
+    ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
    },
    "sha256": "798f8ca8a7f52343705fec694f56888c45864d4b4e5f52a822a4f8a6d1062333"

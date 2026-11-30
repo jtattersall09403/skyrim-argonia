@@ -363,7 +363,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves",
+     "detail": "Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves; magic sheet: adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim)",
      "count": 1
     },
     {
@@ -469,6 +469,11 @@
     {
      "kind": "player-home",
      "detail": "A stilt house behind the wharves for sale to a trusted buyer",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Swift Swimmer (swim twice as fast and breathe water for 2 minutes), given once by the harbour Hist's minder for a deed: the harbour families' votive basket went down with a lighter in the harbour mouth among slaughterfish; dive and bring it up",
      "count": 1
     }
    ]
@@ -826,7 +831,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems",
+     "detail": "Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems; magic sheet: poisons and potions from the kits (no tomes)",
      "count": 1
     },
     {
@@ -919,6 +924,11 @@
      "kind": "treasure",
      "detail": "Salvage from the drowned Imperial villas",
      "count": 3
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Bind the Dying (for 30 seconds a foe up to level 40 dealt a killing blow turns and fights for you, then falls), given once by the two minders for a deed: heal the hurt minder before the other by a spell; then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl",
+     "count": 1
     }
    ]
   },
@@ -1346,6 +1356,21 @@
      "kind": "treasure",
      "detail": "A smuggler's stashed cargo in the reed edge",
      "count": 2
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the tree-minder's herb stall: Muffle, Invisibility and Swift Swim to Apprentice",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Illusion, Journeyman (to Apprentice spells) trainer, the tree-minder",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Walk the Water (walk on water and move a third faster for 2 minutes), given once by the tree-minder for a deed: taking an old raft-master's speaking-cord from a drifting raft starts it; his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool",
+     "count": 1
     }
    ]
   },
