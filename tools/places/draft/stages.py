@@ -496,6 +496,9 @@ def people_stage(st: Standing, log=print) -> None:
     moved = people.work_stops(st.files["people"])
     if moved:
         log(f"draft people {st.place_id}: the work hours at the work stop for {', '.join(moved)}")
+    set_ = people.days(st.files["people"], place_record(st.place_id)[0].get("place_kind_id"))
+    if set_:
+        log(f"draft people {st.place_id}: the day and the late evening by the kind of place for {len(set_)} people")
     people.apply_identities(st.files["people"], who)
 
 

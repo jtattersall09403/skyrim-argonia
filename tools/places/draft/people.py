@@ -444,34 +444,99 @@ def routine(role: str, bed: dict, work: dict, eat: dict, wander: dict, shift: st
             {"start": 21, "hours": 3, "kind": "wander", "at": wander}]
 
 
-# The share of a place's adults who spend the late evening at its inn, by kind of place, as measured in Skyrim.esm and
-# Update.esm (docs/research/skyrim/town-life.md, section 10): a city a quarter, a town four in ten, a smaller place a
-# fifth. A place with no inn room moves nobody.
-INN_SHARE = {"city": 0.25, "town": 0.4}
-INN_SHARE_SMALL = 0.2
+# A day and an evening by the kind of place, as measured in Skyrim.esm, Update.esm and King of the Murkmire
+# (docs/research/skyrim/town-life.md). Our kinds of place map onto the measured rows:
+MEASURED_KIND = {"city": "city", "town": "town", "farm": "farm", "homestead": "farm", "estate": "farm",
+                 "tribal-camp": "stronghold", "outlaw-camp": "stronghold", "fort": "stronghold", "keep": "stronghold",
+                 "prison": "stronghold"}   # everything else (village, hamlet, outpost, mine, camp...) is "village"
+
+# Section 7, "Idle hours indoors": the share of a named person's hours with no work that are spent indoors. Farms have
+# no row of their own there; they take the villages' (King of the Murkmire's villages, 35%).
+IDLE_INDOORS = {"city": 0.78, "town": 0.62, "stronghold": 0.45, "village": 0.35, "farm": 0.35}
+
+# Section 10, the late evening's person-times: (inn, own home, another's home, outdoors) with an inn and with none.
+# Work, hall, travelling and no package are left out and the four shares taken over their sum. A city with no inn and
+# a farm or stronghold with one are not measured: they take the town's row with no inn and the village's with an inn.
+EVENINGS = {
+    "city": {True: (21, 53, 1, 9), False: (0, 15, 0, 47)},
+    "town": {True: (39, 33, 3, 13), False: (0, 15, 0, 47)},
+    "village": {True: (27, 4, 0, 60), False: (0, 48, 0, 24)},
+    "farm": {True: (27, 4, 0, 60), False: (0, 65, 0, 35)},
+    "stronghold": {True: (27, 4, 0, 60), False: (0, 90, 0, 10)},
+}
+EVENING_WHERE = ("inn", "home", "other-home", "outdoors")
 
 
-def evenings_at_inn(folk: list[dict], kind: str | None = None) -> list[str]:
-    """The share of the place's working and resident adults that its kind of place has (`INN_SHARE`) spend the late
-    evening at the inn, as Skyrim's townsfolk do (Riverwood: Alvor 21x2, Lucan 20x4, Hod 19x3 at the Sleeping Giant;
-    Ivarstead: Jofthor 18x4, Temba 20x4 at the Vilemyr): each one's last stop of the day from 20, a wander, moves into
-    the inn's room. Chosen by a stable hash of the person's id; guards, the innkeeper and anyone whose evening is not a
-    wander keep theirs; a place with no inn room moves nobody. Returns who moved."""
+def _draw(salt: str, pid: str) -> float:
+    """A stable number in [0, 1) for one person and one decision."""
+    return int(hashlib.sha1(f"{salt}:{pid}".encode()).hexdigest()[:12], 16) / float(1 << 48)
+
+
+def measured_kind(kind: str | None) -> str:
+    return MEASURED_KIND.get(kind or "", "village")
+
+
+def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None) -> dict[str, tuple]:
+    """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-routines rule 8).
+    A grown-up with no trade spends the day (their wander from 8) in their own home's room by the measured share of
+    idle hours indoors, else outdoors at the town; people with a trade keep their work stop. The last wander of the
+    day (from 20) goes to the inn, the person's own home, another household's home or outdoors by the measured shares
+    with and without an inn; a place with no inn sends nobody to one. Each choice is a stable hash of the person's id,
+    one salt per decision, so a rerun gives the same. Guards, the innkeeper and a person whose row says
+    `routine_hand` (a routine set by hand) keep theirs. Returns {id: (day, evening)} of the people it set."""
     inn = next(((p.get("work") or {}).get("space") for p in folk
                 if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
     if inn is None:
-        return []
-    moved = []
+        has_inn = False
+    elif has_inn is None:
+        has_inn = True
+    row = measured_kind(kind)
+    shares = EVENINGS[row][bool(has_inn)]
+    total = float(sum(shares))
+    town = next((p["work"] for p in folk if p.get("role") == "resident" and (p.get("work") or {}).get("pos")), None) \
+        or {"space": "exterior", "radius": 1024}
+
+    def home_of(p):
+        h = p.get("home")
+        return h if h not in (None, "exterior", inn) else None
+    homes = sorted({h for h in (home_of(p) for p in folk) if h})
+    out: dict[str, tuple] = {}
     for p in folk:
-        if p.get("role") in ("guard", "innkeeper") or not p.get("routine"):
+        if p.get("role") in ("guard", "innkeeper") or not p.get("routine") or p.get("routine_hand"):
             continue
-        if int(hashlib.sha1(p["id"].encode()).hexdigest(), 16) % 100 >= INN_SHARE.get(kind or "", INN_SHARE_SMALL) * 100:
-            continue
-        last = max(p["routine"], key=lambda st: st["start"])
-        if last["kind"] == "wander" and last["start"] >= 20:
-            last["at"] = {"space": inn, "radius": 1024}
-            moved.append(p["id"])
-    return moved
+        home = home_of(p)
+        day = None
+        if p.get("role") == "resident":
+            st = next((s for s in p["routine"] if s.get("kind") == "wander" and s.get("start") == 8), None)
+            if st is not None:
+                indoors = bool(home) and _draw("day-indoors", p["id"]) < IDLE_INDOORS[row]
+                st["at"] = {"space": home, "radius": 1024} if indoors else dict(town)
+                day = "home" if indoors else "outdoors"
+        evening = None
+        last = max(p["routine"], key=lambda s: s["start"])
+        if last.get("kind") == "wander" and last["start"] >= 20:
+            x, acc, evening = _draw("evening", p["id"]) * total, 0.0, "outdoors"
+            for where, sh in zip(EVENING_WHERE, shares):
+                acc += sh
+                if x < acc:
+                    evening = where
+                    break
+            others = [h for h in homes if h != home]
+            if evening == "other-home" and not others:
+                evening = "home"
+            if evening == "home" and not home:
+                evening = "outdoors"
+            if evening == "inn":
+                last["at"] = {"space": inn, "radius": 1024}
+            elif evening == "home":
+                last["at"] = {"space": home, "radius": 1024}
+            elif evening == "other-home":
+                last["at"] = {"space": others[int(_draw("other-home", p["id"]) * len(others))], "radius": 1024}
+            else:
+                last["at"] = dict(town)
+        if day or evening:
+            out[p["id"]] = (day, evening)
+    return out
 
 
 def guard_count(buildings: int) -> int:

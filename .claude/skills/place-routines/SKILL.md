@@ -62,12 +62,21 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 7. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
 8. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
-   evening (18:00 to 23:00) goes by the kind of place (town-life section 10). A place with an inn sends a share of its
-   adults there: a city a quarter, a town four in ten, a village a fifth (`INN_SHARE`; the `people` stage moves each
-   one's last wander of the day into the inn's room). A place with no inn sends nobody anywhere in its stead, and
-   never gains an inn for this rule: about half its adults are at home (a town or village), two thirds or more on a
-   farm, in a camp or at a stronghold, and the rest are outdoors at a fire, a bench, a work yard or the road, or at
-   their work. The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
+   day and the late evening go by the kind of place, and the `people` stage sets both (`people.days`):
+   - By day a person with a trade is at their work stop (a trade with a room works in that room); a grown-up with no
+     trade is in their own home's room for the share of idle hours Skyrim spends indoors (town-life section 7: a
+     city 78%, a town 62%, a stronghold or camp 45%, a village or farm 35%) and outdoors in the town the rest.
+     Nobody's day is spent at the inn.
+   - The late evening (the last wander, from 20) goes to the inn, the person's own home, another household's home or
+     outdoors by town-life section 10's shares for the kind of place, with an inn and without (`people.EVENINGS`):
+     a city with its inn sends about a quarter to it and two thirds home; a town with an inn four in ten to it and a
+     third home; a place with no inn sends nobody to an inn and never gains one for this rule, and its people are at
+     home (a town a quarter, a village two thirds, a farm two thirds, a stronghold nine tenths) or outdoors.
+   - Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
+     their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
+     is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
+     the person's row so the stage leaves it. Redo one place's days with `python -m tools.places draft people <place>`.
+   The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
    `{<role>: {space, pos}}`.
 
 ## Services and travel stops

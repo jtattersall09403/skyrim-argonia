@@ -1211,7 +1211,7 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
         pid = io.mint(place_id, "person", role, str(n))
         bed_at = {"space": bed["space"], "ref": bed["ref"], "radius": 128} if bed else town
         eat = people.guard_eat(bed) if home == "exterior" else {"space": home, "radius": 1024} if home else town
-        wander = {"space": inn_space, "radius": 1024} if inn_space and role != "innkeeper" else town
+        wander = town     # where the evening is spent is the kind of place's (people.days)
         services_ids = [g["kind"] for g in sp["gives"]]
         fr = [{"faction": crime, "rank": 0}, {"faction": f"{place_id}.town", "rank": 0}]
         if any(k.startswith("trader-") or k == "inn-room" for k in services_ids):
@@ -1306,8 +1306,7 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
                          "base_from": pick_base("resident"), "role": "resident", "home": sid, "bed": bed_at,
                          "work": town, "services": [], "faction_ranks": [{"faction": crime, "rank": 0},
                                                                           {"faction": f"{place_id}.town", "rank": 0}],
-                         "routine": people.routine("resident", bed_at, town, {"space": sid, "radius": 1024},
-                                                   {"space": inn_space, "radius": 1024} if inn_space else town)})
+                         "routine": people.routine("resident", bed_at, town, {"space": sid, "radius": 1024}, town)})
             n += 1
     # then the open beds, until the place holds the record's population (and the guards draft.guards keeps)
     keep_free = set(dec.get("free_beds") or []) | {rent_bed}
@@ -1316,7 +1315,7 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
     for p in folk:
         if p["id"] in filled:
             p["base_from"] = pick_base("resident")
-    people.evenings_at_inn(folk, rec.get("place_kind_id"))   # the evenings at the inn Skyrim's kind of place has
+    people.days(folk, rec.get("place_kind_id"))   # the day and the late evening Skyrim's kind of place has
     people.rebase(folk, src.npcs, pool, pool_npcs, who)   # each person on a base of their identity's sex and race
     # the source's own actors: stand-ins for ours, or left to the town rule
     base_users: dict[str, list[str]] = {}

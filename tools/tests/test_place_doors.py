@@ -59,14 +59,62 @@ def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock():
     assert inn["owner"] == "Hand.esp:000001" and inn["public"] is True and "lock" not in refs[2]
 
 
-def test_evenings_at_the_inn_by_kind_of_place():
-    folk = [{"id": "x.inn", "role": "innkeeper", "work": {"space": "Inn"}, "routine": [{"start": 0, "hours": 24, "kind": "work"}]}]
-    for i in range(20):
-        folk.append({"id": f"x.{i}", "role": "resident",
-                     "routine": dpeople.routine("resident", {"space": "H"}, {"space": "exterior"}, {"space": "H"}, {"space": "exterior"})})
-    moved = dpeople.evenings_at_inn(folk, "town")
-    assert 3 <= len(moved) <= 13
-    for p in folk[1:]:
-        last = max(p["routine"], key=lambda s: s["start"])
-        assert (last["at"] == {"space": "Inn", "radius": 1024}) == (p["id"] in moved)
-    assert dpeople.evenings_at_inn([f for f in folk if f["role"] != "innkeeper"]) == []
+TOWN = {"space": "exterior", "pos": [0.0, 0.0], "radius": 1024}
+
+
+def _folk(n: int, inn: bool, trade: int = 0) -> list[dict]:
+    """n adults in 10 homes (H0..H9), the first `trade` of them merchants, and an innkeeper when `inn`."""
+    folk = [{"id": "x.inn", "role": "innkeeper", "home": "Inn", "work": {"space": "Inn"},
+             "routine": [{"start": 0, "hours": 24, "kind": "work", "at": {"space": "Inn"}}]}] if inn else []
+    for i in range(n):
+        home = f"H{i % 10}"
+        role = "merchant" if i < trade else "resident"
+        work = {"space": home, "radius": 1024} if role == "merchant" else dict(TOWN)
+        folk.append({"id": f"x.person.{i}", "role": role, "home": home, "work": work,
+                     "routine": dpeople.routine(role, {"space": home}, work, {"space": home}, dict(TOWN))})
+    return folk
+
+
+def _evening(p):
+    return max(p["routine"], key=lambda s: s["start"])["at"]
+
+
+def test_evenings_by_kind_of_place_follow_the_measure():
+    """Shares of 200 adults within 7 points of town-life.md section 10's row (taken over inn, home, another's home,
+    outdoors) for every kind, with an inn and without; nobody at an inn where there is none."""
+    for kind in ("city", "town", "village", "farm", "tribal-camp"):
+        for inn in (True, False):
+            folk = _folk(200, inn)
+            got = dpeople.days(folk, kind)
+            want = dpeople.EVENINGS[dpeople.measured_kind(kind)][inn]
+            for where, sh in zip(dpeople.EVENING_WHERE, want):
+                share = sum(1 for d, e in got.values() if e == where) / 200
+                assert abs(share - sh / sum(want)) <= 0.07, (kind, inn, where, share)
+            if not inn:
+                assert all(_evening(p).get("space") != "Inn" for p in folk)
+            for p in folk[inn:]:
+                d, e = got[p["id"]]
+                at = _evening(p)
+                if e == "home":
+                    assert at["space"] == p["home"]          # a person's own home is theirs
+                elif e == "other-home":
+                    assert at["space"] not in (p["home"], "Inn") and at["space"].startswith("H")
+                elif e == "inn":
+                    assert at["space"] == "Inn"
+                else:
+                    assert at == TOWN
+
+
+def test_day_and_evening_are_stable_and_skip_hand_set_and_trades():
+    a, b = _folk(200, True, trade=20), _folk(200, True, trade=20)
+    b[5]["routine_hand"] = True
+    b[5]["routine"][-1]["at"] = {"space": "H9", "radius": 5}
+    ga, gb = dpeople.days(a, "town"), dpeople.days(b, "town")
+    assert {k: v for k, v in ga.items() if k != b[5]["id"]} == gb and b[5]["routine"][-1]["at"]["radius"] == 5
+    assert ga == dpeople.days(a, "town")                     # the same result twice
+    day = [st["at"] for p in a[21:] for st in p["routine"] if st["kind"] == "wander" and st["start"] == 8]
+    indoors = sum(1 for at in day if at["space"] != "exterior") / len(day)
+    assert abs(indoors - dpeople.IDLE_INDOORS["town"]) <= 0.07
+    for p in a[1:21]:                                         # people with a trade keep their work stop
+        assert ga[p["id"]][0] is None
+        assert next(st for st in p["routine"] if st["kind"] == "work")["at"] == p["work"]
