@@ -9,7 +9,7 @@ Generated audio is never committed (decision 0003).
 
   soundtrack.py keep <slot> <file>   put our kept take of a slot into the bucket (ours/)
   soundtrack.py check                list every slot and which source fills it; red on an empty slot; measure every
-                                     slot of the built pack (its target loudness, `target_lufs` or -16, within 3 LU, peak above -10 dBFS)
+                                     slot of the built pack (its target loudness, `target_lufs` or TARGET_LUFS, within 3 LU, peak 6 dB over it)
   soundtrack.py build                convert each slot to 44.1 kHz 16-bit stereo WAV at the target loudness (stings
                                      cut to their length with a fade), tar as music/argonia/<slot>.wav, put the tar in
                                      the private mod cache (only when every slot measures audible) as built-argonia-soundtrack.tar with its sha256, and write
@@ -117,6 +117,15 @@ def convert(src, dst, sting, ex=None, target=TARGET_LUFS):
         else ["-af", f"loudnorm=I={target}:TP={TRUE_PEAK}:LRA=11"]
     subprocess.run([FFMPEG, "-v", "error", "-y", *(excerpt_input(ex) if ex else []), "-i", str(src), *cut,
                     "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(dst)], check=True)
+    # loudnorm's single pass is dynamic and lands 1-2 LU off on music; one measured gain sets the slot on its target
+    short = target - loudness(dst)[0]
+    if abs(short) > 0.3:
+        tmp = Path(str(dst) + ".pre.wav")
+        Path(dst).replace(tmp)
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(tmp), "-af",
+                        f"volume={round(short, 2)}dB,alimiter=limit={round(10 ** (TRUE_PEAK / 20), 4)}:level=false",
+                        "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(dst)], check=True)
+        tmp.unlink()
 
 
 def gain_to(src, dst, target, channels=1, highpass=None):
