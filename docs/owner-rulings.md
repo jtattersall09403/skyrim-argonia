@@ -1479,3 +1479,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the balance of indoor and outdoor services, and of where people work, is measured in Skyrim and King of the
   Murkmire by kind of place and followed.
 - A quest marker on a place map shows a plain name and what it is there for, never an id.
+
+## 2026-11-30: placing hostile and hidden things at a place (owner, #108, third reply)
+
+- Hostile people and creatures are never placed in or right beside a friendly place: it "renders it not actually
+  friendly and would just feel kind of stupid anyway" (the Unbound's hide at Teel-Fen Weir; a crocodile and a mudcrab
+  on Ashgate Landing's dock; the weir and the crocodiles at Reed-Sill Weir).
+- A thing the story needs hidden is placed where the people of the place could not plainly see it and go to it: "if
+  they could see it they would obviously just go and check it out and find the notes, not to mention get into a
+  fight". It is "further away and unseen from the main place".
+- This is a rule of place drafting from now on: "Drafters need to be intentionally thinking about this stuff and
+  about spacing and the local semantic logic of it all."
+- Nothing of a place stands far under the ground (an evidence chest about 100 m underground at Teel-Fen Weir):
+  checked at every place.
+- In the studio the owner must be able to see and move every quest person and quest thing of a place (the Unbound
+  sap-takers, the note).
+- Helstrom's boat that clips another: dropped, or moved to the other side of the pier. Teel-Fen Weir's hide: beside
+  the other area of water to the west.
+- Work of his lost with the closed tablet tab is not chased further: he will check the places again.
