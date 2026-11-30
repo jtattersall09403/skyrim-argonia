@@ -1502,3 +1502,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   cats climb", "the temple people pray at"; "a Hist its people say is asleep" is an extension of it, "its people"
   being the second noun. One rule covers both, and it directs the writer to **varied** other constructions, shapes
   and ways of phrasing: "varied is important".
+- 2026-11-30 (owner, in session, on hidden chests): "you decide what's best to do for us". Decided by the lead, for
+  the owner to see: a merchant's stock chest is hidden under the floor or ground at the depth Skyrim uses (its own
+  stand a median of about 2 m down outdoors, 9 m at most), never tens of metres; a chest of goods taken from the
+  player under native law follows Skyrim's jails: in a room of the place where the player can reach it if our design
+  lets him recover the goods, hidden only if nothing in play ever opens it by hand; the studio labels a hidden chest
+  as hidden and leaves it off the place map; anything else more than 2 m under its ground is a finding at every
+  place.
