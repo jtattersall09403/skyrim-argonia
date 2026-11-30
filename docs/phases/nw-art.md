@@ -53,8 +53,8 @@ $28. Spent so far: about $0.76 (29 November's trials, $0.75; 30 November's upsca
 | A4 | pinch to zoom | The asset explorer's two-finger pinch on a phone zooms again (the orbit controls' zoom had been switched off with the wheel); a touch test in the gate; the lead republishes to its url | none | now | tools/newart/asset_explorer_page.html; tools/tests/test_newart_explorer_pinch.py | done (e9db907a4); republish owed |
 | A5 | the grey Root house; "not just one texture" | The upscale redone over both of the Root house's textures (the first had sent a capture sheet in place of its colour texture); `tools/newart/upscale.py` covers every texture of every material, caps at 4,096 pixels (the game's measured ceiling) and refuses a copy that is not the same picture made larger; the standard step of section 10 | none | now | tools/newart/upscale.py; PROPOSAL §10 | done (600774fbb); republish owed |
 | A6 | faction emblems | Emblems of the seven factions and the two scratched marks, painted onto held banner, flag and tapestry models (Incaendo's banner packs) by the recipe of §9; on his one sheet; placed by `place-dressing` wherever a record names a faction's banner | `art-stack` landed | make 1, launched by the lead straight after #111's move (the brief below) | place-dressing, Banners and signs; nw-08, nw-09 | owed |
-| A7 | shop and trade signs | Jokerine's Misc Resources ("Only Signs v2") as a mod row and credit; our trade marks (smith, alchemist, inn, general trader, sap seller, healer, boatman, the Company's factor) painted on its boards; one sheet; hung by `place-dressing` at every trader's door; Helstrom's Whiterun alchemy sign swapped at its next change | stack (the mod row), then make 1 | make 1; hung from then in every draft, and Helstrom, Jal-Veesa and Ashgate Landing at their next change | place-dressing, Banners and signs; nw-06, nw-08 to nw-11 | owed |
-| A8 | bells | No bell made. Every hook, look and give that needed one re-authored to what we hold (Balormaak, Vorannuhl, Bell Station, Naxiil-Ru, Va-Seeth and Zeshul-Tha Spires, the shipwreck at 25-m111, Dunhallow Plantation, Orji-Hael), by `place-research` and its deliverability test; Balormaak's quest text follows | none | stack | branch `art-stack` | owed |
+| A7 | shop and trade signs | Jokerine's Misc Resources ("Only Signs v2") added whole by *make 1* as its mod row (its credit is in the register already; the row's draft is `~/.argonia/scratch/art/jokerine-row.json`): the file id read from the Nexus files tab first, then the archive name and sha256 by `stack.py fetch --record`; our trade marks (smith, alchemist, inn, general trader, sap seller, healer, boatman, the Company's factor) painted on its boards; one sheet; hung by `place-dressing` at every trader's door; Helstrom's Whiterun alchemy sign swapped at its next change | none | make 1; hung from then in every draft, and Helstrom, Jal-Veesa and Ashgate Landing at their next change | place-dressing, Banners and signs; nw-06, nw-08 to nw-11 | owed |
+| A8 | bells | No bell made. Every hook, look and give that needed one re-authored to what we hold (Balormaak, Vorannuhl, Bell Station, Naxiil-Ru, Va-Seeth and Zeshul-Tha Spires, the shipwreck at 25-m111, Dunhallow Plantation, Orji-Hael), by `place-research` and its deliverability test; Balormaak's quest text follows | none | stack | branch `art-stack` | done (landed on main with the rebuild at the new origin) |
 | A9 | Eye of Argonia | The Eye, its setting, its root plinth and the glass copy (§7); made at Teku-Sul Spire's draft with the Root's chamber; the glass copy and the setting go into main quests 6 and 19 when they are built | Teku-Sul Spire drafted | at draft (nw-09); the quests' records name the models in nw-10 | at-draft.json `eye-of-argonia`; nw-09, nw-10 | owed |
 | A10 | whip | No whip made. The Three Waters Tribe's kit is filled by Animated Armoury's iron and steel whips (`NewArmoury.esp:31BDDD`, `:31BDDE`), already on the item ladder; the need table's whip row corrected | none | now | need/NEED-TABLE.md; kits.json tribe-plum | done |
 | A11 | tailfall carvings | The Lilmothiit carved doorposts and lintel, made when Tailfall Mound is drafted | Tailfall Mound drafted | at draft (nw-11) | at-draft.json `tailfall-carvings`; nw-11 | owed |
@@ -65,7 +65,7 @@ $28. Spent so far: about $0.76 (29 November's trials, $0.75; 30 November's upsca
 | A21 | Argonian room kit | A tool that writes a shell piece's collision (MOPP) for a made Argonian shell, owed at the first building that no held shell of the kit fits: `place-rooms` step 1 makes the drafter name that building to the lead, which is the trigger; the made shell then goes through the recipe of §9 | a building no held shell fits, named by the place-rooms step | at draft (the first such building) | place-rooms, Each household its own room, step 1 | owed |
 | A22 | Argonian room kit | The thin class: small poor huts (under 100 m2) have 5 held shells and 16 plans against about 250 small homes; three or four made small shells (reed and mud, poor and middle), each with its exterior, by the recipe of §9, and the collision-writing tool they need (A21) made for them | *make 1* done | before nw-11 drafts its first village (the phase with most small homes); the lead briefs it from this row when nw-11 starts | nw-11; place-rooms step 1 | owed |
 | A16 | Project Tamriel's interior guides | Their rules (one culture's set per room, rich, middle and poor never mixed, tableware by culture and wealth, shacks and raised homes on mats and hammocks, the interior fits its exterior, a 64-unit grid, make rather than cobble) merged with the kit into one recipe in `place-rooms` and `place-dressing` | none | now | PROPOSAL §8; place-rooms; place-dressing | done |
-| A17 | Root-Folk's houses | Rewritten to what we hold: the forest culture lives "on stilts and in mud-and-reed huts among the roots"; Helstrom, Guxal and the outposts at m23-m80 and 22-m77 say the same; their places keep their sources' mud and stilt houses | none | stack | branch `art-stack` | owed |
+| A17 | Root-Folk's houses | Rewritten to what we hold: the forest culture lives "on stilts and in mud-and-reed huts among the roots"; Helstrom, Guxal and the outposts at m23-m80 and 22-m77 say the same; their places keep their sources' mud and stilt houses | none | stack | branch `art-stack` | done (landed on main) |
 | A18 | all | The need table's rows for the bells, the whip and the Root-Folk's houses brought to these rulings | none | now | need/NEED-TABLE.md | done |
 | A19 | "make it so I won't have to remember" | A row pointing here in each phase file whose work meets new art: nw-06, nw-08, nw-09, nw-10, nw-11 | none | now | those files | done |
 | A20 | "make it so I won't have to remember" | The skills that meet new art name its data: place-plan (step 3 runs at_draft), place-rooms (the kit), place-dressing (banners and signs), place-stock (the stand-ins) | none | now | the skills | done |
@@ -75,11 +75,12 @@ $28. Spent so far: about $0.76 (29 November's trials, $0.75; 30 November's upsca
 On the build VM, the main tree level with origin, no rebuild running:
 
 1. `tooling/lane_land.sh <worktree>` with the branch `art-stack` (its commits: the bell hooks re-authored in the place
-   research records and the story text that names them; the Root-Folk's culture line and four place records; the
-   Jokerine's Misc Resources row in `mods/dependencies.json` and its credit). The row's plugin and file names are read
-   from the archive at the first fetch.
-2. `python3 infra/gpu-box/stack.py fetch --record` (the new row's archive and sha256; commit them), `stack.py stage`,
-   `stack.py push`.
+   research records and the story text that names them; the Root-Folk's culture line and four place records). Done:
+   merged to main with today's rebuild at the new origin.
+2. A mod row is never committed to `mods/dependencies.json` without a real file id: `stack.py` reads every row's
+   archive, so one row without it stops plan, fetch and stage for all. The making lane that needs a mod writes its row
+   whole (the file id from the Nexus files tab), runs `python3 infra/gpu-box/stack.py fetch --record` for its archive
+   name and sha256, and commits the row only then; `stack.py stage` and `push` follow.
 3. `tools/newworld/rebuild.sh plan`, then the rebuild straight after the origin's move: `db` and what reads the place
    notes run (no ground stage).
 4. `python3 -m tools.newworld.story_explorer` and republish to its url (the culture line and the hooks changed); the
@@ -93,8 +94,9 @@ On the build VM, the main tree level with origin, no rebuild running:
 One deliver lane; Fal budget $6, with each batch's fees reported before the next is sent; nothing else spent.
 Inputs: the proposal's [§9](../research/new-art/PROPOSAL.md) (the recipe and the acceptance checklist) and §10 (the
 upscale step, `tools/newart/upscale.py` over every texture); the factions and their marks in PROPOSAL §5 row 1 and
-`story/design/quests/lines/*.md`; the trades in §5 row 2; Incaendo's banner packs (held) and Jokerine's sign boards
-(the `art-stack` row); `weapon-measures.md` and `weapon-stand-ins.json`.
+`story/design/quests/lines/*.md`; the trades in §5 row 2; Incaendo's banner packs (held) and Jokerine's sign boards,
+whose mod row this lane adds whole first (A7: the file id from the Nexus files tab, then `stack.py fetch --record`, then
+the commit; the draft row is `~/.argonia/scratch/art/jokerine-row.json`); `weapon-measures.md` and `weapon-stand-ins.json`.
 Work: (1) the nine emblems as flat designs on one reference sheet, painted onto the held banner, flag and tapestry
 textures (every texture of each model, never one), graded to the game's measured colour band; (2) the eight trade
 marks on the sourced boards the same way; (3) each as an asset record in `newworld/sources/art/` with its versions in
