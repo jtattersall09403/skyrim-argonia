@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261130T015138",
+ "place_id": "helstrom",
+ "name": "the road's dressing rocks seated back on the bank's foot, the bed clear",
+ "at": "2026-11-30T01:51:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK696PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -56017.0,
+     -600112.0,
+     294.379
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55924.0,
+     -600053.0,
+     294.379
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:51:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK697PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -55870.0,
+     -600304.0,
+     229.417
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55786.0,
+     -600233.0,
+     229.417
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:51:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK698PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -55735.0,
+     -600505.0,
+     116.074
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55651.0,
+     -600434.0,
+     116.074
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:51:38Z"
+  }
+ ]
+}
