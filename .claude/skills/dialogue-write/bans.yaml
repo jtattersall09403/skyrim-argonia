@@ -241,6 +241,24 @@
   - Pull the lever. The gate rises.
   detect: (?i)(?<!to ad)(?<!includin)[a-z,)"']:\s+(?:it|they|he|she|we|you|i|this|that|these|those|there|(?:the|a|an|its|their|his|her|our|your|my)\s+[a-z-]+)\s+[a-z]+
   severity: error
+- id: B24-thing-means
+  rule: >-
+    A thing never "means", "shows", "says", "tells", "suggests", "proves", "indicates", "reveals" or "points to"
+    something: that is personification, and it compresses what a person saw and made of it into one clipped
+    sentence. Say who saw what, and what they made of it, in full sentences: "In the vision, I saw a stack of jars at
+    the entrance of a concealed hide. It looked like someone might be keeping stolen sap in them." A person (I, we,
+    the old man, Ussa-Rekh) may say, show, tell and suggest; a jar, a track, a mark, a hide, a letter or a silence may not.
+  bad:
+    - Jars by a hide mean someone is keeping sap.
+    - Fresh tracks at the ford show that the patrol has passed.
+    - A cold hearth says the camp was left in a hurry.
+    - The empty barrels suggest the smugglers have gone.
+  good:
+    - In the vision, I saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in them.
+    - At the ford I saw fresh tracks. I took it that the patrol had passed that way.
+    - The hearth was cold when I reached the camp, so I thought the people there had left in a hurry.
+    - Every barrel in the shed was empty. I guessed that the smugglers had gone.
+  detect: (?i)\b(?:[a-z-]+\s+)?(?:jar|jars|hearth|hearths|hide|hides|track|tracks|footprint|footprints|print|prints|mark|marks|sign|signs|scratch|scratches|smoke|blood|bone|bones|body|bodies|ash|ashes|stain|stains|wound|wounds|scar|scars|wreckage|silence|absence|presence|light|lights|lamp|lamps|candle|candles|sack|sacks|crate|crates|barrel|barrels|cask|casks|net|nets|rope|ropes|boat|boats|wake|trail|trails|burn|burns|ruin|ruins|vision|dream|omen|omens|symbol|symbols|carving|carvings|glyph|glyphs|painting|banner|banners|flag|flags|stack|stacks|pile|piles|pattern|patterns|shape|shapes|shadow|shadows|stones|stone|cairn|cairns|chalk|bloodstain|bloodstains|corpse|corpses|empty\s+\w+|state|condition|fact|facts|rumou?rs?|story|stories|report|reports|letter|letters|note|notes|map|maps|book|books|ledger|ledgers|entry|entries|number|numbers|sound|sounds|noise|noises|smell|stench|taste|colou?r|fire|fires|lock|locks|chain|chains|cage|cages|key|keys|wall|walls|water|mud|reeds|moss|sap|stump|stumps|tree|trees|root|roots|hist|hists|nest|nests|egg|eggs|pool|pools)(?:\s+(?:by|at|in|on|of|near|under|beside|behind|inside|outside|around|across|from|with)\s+(?:the|a|an|its|their|his|her|our|your|my|this|that)?\s*(?:[a-z-]+\s+)?[a-z-]+)?\s+(?:mean|means|meant|show|shows|showed|shown|prove|proves|proved|proven|tell|tells|told|say|says|said|suggest|suggests|suggested|indicate|indicates|indicated|reveal|reveals|revealed|imply|implies|implied|hint|hints|hinted|betray|betrays|betrayed|confirm|confirms|confirmed|point\s+to|points\s+to|pointed\s+to|speak\s+of|speaks\s+of|spoke\s+of|announce|announces|announced|warn|warns|warned|promise|promises|promised|declare|declares|declared|admit|admits|admitted|give\s+away|gives\s+away|gave\s+away)\b
 - id: B19-im-to
   rule: 'A journal''s call to action varies: "I''m to" at most once in a quest record''s journal text. Use "I should", "I need to", "I must", "she asked me to", "I was told to", "Dralin told me that I should", "I promised to", "it falls to me to", "I mean to", "the next thing is to", "I ought to", "I had better", "he wants me to", "I said I would"
     or another shape.'

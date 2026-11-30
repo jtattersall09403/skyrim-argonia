@@ -330,6 +330,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   agents are too concise about buying and selling, so say in full who gave what to whom for what ("sold the course
   of the best ship" meant telling other privateers where it would sail, for gold). Lint B14 to B17; rules in
   [style-core](text/style-core.md).
+- (OR 2026-11-30, story explorer note on MN03) A thing "meaning", "showing", "saying", "telling", "suggesting" or "proving" something is the same fault as
+  personification, and it is also the trap of trying to be too concise. The owner's note on MN03: "'Jars by a hide
+  mean' is a sort of pseudo-personification. AI seems to be obsessed with nouns performing verbs. It is also falling
+  foul of the classic 'AI trying to be too concise' trap. I would phrase this sort of thing more like 'In the vision, I
+  saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
+  them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24).
 - No personification, no verbless fragments, no dangling modifiers, nothing opaque to the player; British
   punctuation (OR "Writing"; walk 4).
 - Every story, quest and line passes through our text rules: the owner finds "a lot of annoying AI writing style"

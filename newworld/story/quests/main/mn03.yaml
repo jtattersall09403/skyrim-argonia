@@ -14,7 +14,7 @@ settlement: outpost-m6-m66
 anchorPlaces:
 - jal-veesa
 - outpost-m6-m66
-premise: Vosh-Leera's cup of sap shows the player a young Hist and a reed hide; at Teel-Fen Weir they find the young tree's
+premise: In the vision from Vosh-Leera's cup of sap the player sees a young Hist and a reed hide; at Teel-Fen Weir they find the young tree's
   scar sealed with a grey paste, take a jar and a note from the hide's sap-takers, and tell the tree's minder the truth
   or a comfort.
 costTier: M
@@ -108,7 +108,7 @@ truth:
     a question; she means the stranger to drink it and ask where the sickness is.
 facts:
 - id: fact.mn03.vision
-  claim: The sap showed a young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree.
+  claim: In the vision, the player saw a young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree.
   from: t3
 - id: fact.mn03.teel-fen
   claim: The place is Teel-Fen Weir, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own.
@@ -515,7 +515,7 @@ stages:
   learns:
   - fact.mn03.vision
   information:
-    going: The sap showed me a young Hist by a woven weir and a platform of tents, and a reed hide by a lone dead tree.
+    going: In the vision from the sap, I saw a young Hist by a woven weir and a platform of tents, and a reed hide by a lone dead tree.
     next: Tell Vosh-Leera what I saw, one thing at a time.
     ways: One way.
     carriers:
@@ -566,7 +566,7 @@ stages:
   directions: Teel-Fen Weir is south of Jal-Veesa down the creek, a short walk; its tents stand on a platform round
     the young tree beside a woven weir.
   information:
-    going: The vision showed Teel-Fen Weir, whose young Hist grew from Jal-Veesa's roots.
+    going: In the vision, I saw Teel-Fen Weir, whose young Hist grew from Jal-Veesa's roots.
     next: Go south to Teel-Fen Weir and speak to Heem-Jasa, its tree-minder.
     ways: One way.
     carriers:
@@ -898,7 +898,7 @@ topics:
   essential: true
   intent: 'Vosh-Leera. Tells: that is Teel-Fen Weir, a weir-wardens'' camp of the Sedge-Wardens a short walk south of the
     town down the creek, where a young Hist grew from the roots of Jal-Veesa''s own tree. Its minder is Heem-Jasa; go to
-    her on the platform round the tree. Jars by a hide mean someone is keeping sap; the player is to see what Heem-Jasa
+    her on the platform round the tree. In the vision the player saw a stack of jars at the entrance of a concealed hide, and it looked like someone might be keeping stolen sap in them; the player is to see what Heem-Jasa
     knows first, and be careful at the hide. Does: sets stage 40. Checks: nothing.'
   uses:
   - fact.mn03.teel-fen
@@ -952,7 +952,7 @@ topics:
   stages: [60]
   essential: true
   intent: "Heem-Jasa. Tells: if the player went to the hide before speaking to her, she first shows them the closed
-    scar and the grey paste in it, as topic.mn03-heem-scar tells, and says a warden heard the strangers called the
+    scar and the grey paste in it, as topic.mn03-heem-scar tells it, and she says a warden heard the strangers called the
     Unbound; she sees the note and the jar, if the player has one, and knows it is her tree's sap. She asks whether her
     tree will live (a question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does:
     nothing."

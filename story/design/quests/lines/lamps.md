@@ -342,7 +342,7 @@ washes died this year, each with one cut to the throat and nothing taken. One di
 Mound and one in his boat; the last died at Tarak Shan, where the dead men met. The journal says: "Search the halls
 of Tarak Shan." The marker leads to the ruin. A feather-serpent dens in the great hall (checked: Tarak Shan's source is Teeth of Sithis from King of the Murkmire, an Argonian ruin of tiered halls with three interiors, of which the halls interior serves as the serpent's den and the two xanmeer interiors lie past it). The
 player kills it, or slips past it, to the west xanmeer, where the last man died. There they find a hatchling's
-practice blade, a brass chain link and the dead men's sale-notes. The notes say they sold Shadow-born hatchlings to
+practice blade, a brass chain link and the dead men's sale-notes. In the notes the dead men wrote that they sold Shadow-born hatchlings to
 "the rice buyer of Lilmoth" and carried them on "the Silt-Orrel boats". Back in Soulrest, Teesh-Vaal tells the player
 that the Shadowscales are gone, and the journal records that she would not look at the link. The player can make her
 speak: an Expert Speech check (75), or showing her the link, the blade and the notes together. She admits that she

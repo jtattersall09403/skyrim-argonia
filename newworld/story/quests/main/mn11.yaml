@@ -102,7 +102,7 @@ truth:
   what: Never-Writes-Twice reads the marker stone's seven towers as the drowned spires off Lilmoth and sends the player
     to the divers of Bell Station. Asked about Fort Chalkmoth, she says it is a fort like any other. She lies (plot §3).
 playerStart: [The player is a Toh-Wo of the Toh-Reel-Ka and reports to Never-Writes-Twice at the back of Nesh-Deeka's
-    House in Helstrom., 'The parchment map from Vicrium shows seven towers in the sea and a crag shaped like a tooth on
+    House in Helstrom., 'On the parchment map from Vicrium the player can see seven towers in the sea and a crag shaped like a tooth on
     an island; Never-Writes-Twice named the crag as the Grey Tooth on Skeith Isle and marked it.', 'The Unbound, led by
     Cuts-the-Old-Knot, drain Hist sap for a draught to kill whatever guards the Root, and seal the trees they drain with
     a grey paste, a paralysis poison; the player''s journal asks why they seal trees they drain.', 'Ennodius Vanin, the
@@ -119,7 +119,7 @@ facts:
   from: t2}
 - {id: fact.mn11.scouts-search, claim: Unbound scouts camp in the Stormwidow's sand-filled hold and search its ballast
     crates., from: t3}
-- {id: fact.mn11.marker-stone, claim: 'The kings'' marker stone shows seven drowned towers, with one of them marked.',
+- {id: fact.mn11.marker-stone, claim: 'The player can see on the kings'' marker stone seven drowned towers, with one of them marked.',
   from: t1}
 - {id: fact.mn11.recipe, claim: 'The seal is Cuts-the-Old-Knot''s paralysis poison, made to her written recipe.', from: t3}
 - {id: fact.mn11.cellar-words, claim: 'Cuts-the-Old-Knot says that whoever serves the Toh-Reel-Ka should ask what moans
@@ -253,8 +253,9 @@ clues:
 - {id: k5, form: thing, carrier: thing.mn11.scout-scrap, gives: [fact.mn11.cellar-words], supports: [c2]}
 - {id: k6, form: line, carrier: npc.mn.never-writes-twice, gives: [fact.mn11.fort-like-any], supports: [c2]}
 shapeData:
-  route: Helstrom by boat to Archon and on to Arorha; on foot across Skeith Isle to the Grey Tooth (about 980 m), then
-    to the Stormwidow on the south-west beach (about 820 m from Arorha), and back by boat to Helstrom
+  route: Helstrom by boat to Archon and on to Arorha; the boat from Arorha to Skeith Isle's south-west beach; on foot to
+    the Grey Tooth (about 300 m), then to the Stormwidow on the same beach (about 180 m from the landing), and back by the
+    boat to Arorha and the boats to Helstrom
   hazards: the Collector's three hired men at the goat-path and in the cave; three Unbound scouts and the hold's mudcrabs
     at the wreck
   goal: the kings' marker stone
@@ -295,7 +296,8 @@ stages:
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
   directions: Take the boats from Helstrom by Truowa and Uluo down to Archon and on round the coast to Arorha. From Arorha's quay the Grey
-    Tooth is the grey-green spire standing over Skeith Isle; walk to its south face, where a goat-path climbs from a campfire.
+    Tooth is the grey-green spire standing over Skeith Isle; take the boat across to the isle's south-west beach and walk
+    to its south face, where a goat-path climbs from a campfire.
     The cave is on the north face, round the foot of the crag.
   actions:
   - {skill: One-Handed, use: fight-guards, target: the Collector's hired men, note: three sell-swords of fixed level; Two-Handed,
@@ -312,7 +314,7 @@ stages:
   information:
     going: The order hunts the Eye of Argonia, the old kings' jewel that can heal every sick Hist; it lies at the Root, where the roots of every Hist meet under the sea, and the Unbound want it first. I am a Toh-Wo of the Toh-Reel-Ka on the hunt for the Root and the Eye. The parchment map led to the Grey Tooth
       on Skeith Isle, and the Collector's men got there first.
-    next: Go to the Grey Tooth (boat to Archon, then Arorha, then on foot) and see what the Collector's men found in the
+    next: Go to the Grey Tooth (boat to Archon, then Arorha, then the boat across to the isle) and see what the Collector's men found in the
       cave on its north face.
     ways: Fight the three hired men (any weapon or magic), or pass them by stealth.
     carriers:
@@ -426,7 +428,7 @@ stages:
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
   learns: [fact.mn11.cellar-words]
-  directions: Boat from Arorha to Archon and up the rivers to Helstrom; Nesh-Deeka's House is the quiet house where the
+  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Nesh-Deeka's House is the quiet house where the
     order's handler stands, and Never-Writes-Twice stands at its back.
   information:
     going: I have the marker stone. The Unbound's leader wants the order's people to ask what moans in the cellar of Fort
@@ -460,7 +462,7 @@ stages:
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
   learns: [fact.mn11.cellar-words]
-  directions: Boat from Arorha to Archon and up the rivers to Helstrom; Never-Writes-Twice stands at the back of Nesh-Deeka's
+  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Never-Writes-Twice stands at the back of Nesh-Deeka's
     House.
   information:
     going: I have the marker stone. Cuts-the-Old-Knot wants the order's people to ask what moans in the cellar of Fort
@@ -483,7 +485,7 @@ stages:
   ending: complete
   endingId: e-reported
   information:
-    going: The marker stone points to a drowned spire off Lilmoth; Bell Station's divers will know which. Never-Writes-Twice
+    going: The marker on the stone points to a drowned spire off Lilmoth, and Bell Station's divers will know which. Never-Writes-Twice
       calls Fort Chalkmoth a fort like any other, though the scout asked what moans in its cellar.
     next: 'Two things are open, in either order: the order''s hunt, at Bell Station (MN13), and my own errand to see the
       cellar of Fort Chalkmoth (MN12).'
@@ -520,7 +522,7 @@ endings:
 terms:
 - {term: the Grey Tooth, meets: '10, journal', told: 'journal 10: the tooth-shaped crag, the seamark of Skeith Isle', ask: topic.mn11-errand}
 - {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the island the crag stands on, reached
-    from Arorha', ask: topic.mn11-errand}
+    by the boat from Arorha', ask: topic.mn11-errand}
 - {term: the Stormwidow, meets: '20, read:thing.mn.collector-rubbing', told: 'the rubbing and journal 20: a ship beached
     on Skeith Isle''s south-west shore', ask: topic.mn11-scout-who}
 - {term: the kings' marker stone, meets: '30, take', told: 'its name and journal 30: carved with seven towers in water,
@@ -542,7 +544,7 @@ topics:
   stages: [10, 20, 30, 35, 40]
   essential: true
   intent: 'Never-Writes-Twice. Tells: the crag on the map is the Grey Tooth, the seamark of Skeith Isle, a grey-green spire
-    sailors steer by; take the boat to Archon and on to Arorha, and walk across to it; the Collector''s hired men are
+    sailors steer by; take the boat to Archon and on to Arorha, and the boat from Arorha across to the isle; the Collector''s hired men are
     camped at the foot of its goat-path and dig in a small cave on its north face, so he knows something; find what they
     found, and fight them or slip past as you like. Checks: nothing. Does: nothing.'
   uses: [fact.mn11.collector-men]

@@ -112,7 +112,7 @@ the recorded view that a shipless power charters the pirates it cannot beat
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
 | **Ma'jirra**, a Khajiit captain who runs the bay crew from Soulrest's mangrove landing and recruits for the Brethren | the bay free of Company ships and her crew paid | she sailed for the Company before she sailed for the Brethren, on Gallus Ostorius's ship. She left it with his strongbox. Canon makes many of the Southern Sea's pirates Khajiit (`soulrest.md:52-55`) |
-| **Wazei-Vos, called One-Eye**, captain of the Brethren at Bramman's Watch | the Company broken and Gideon's quay hers | she takes the name of the old pirate captain of Alten Corimont (`alten-corimont.md:45`). She has known for years what the *Stormwidow*'s letter says: a copy came to her from the dead captain's mate. She waited for a hand who could fetch the original |
+| **Wazei-Vos, called One-Eye**, captain of the Brethren at Bramman's Watch | the Company broken and Gideon's quay hers | she takes the name of the old pirate captain of Alten Corimont (`alten-corimont.md:45`). She has known for years what is written in the *Stormwidow*'s letter: a copy came to her from the dead captain's mate. She waited for a hand who could fetch the original |
 | **Bar-Neeus**, bosun of Bramman's Watch | a newcomer who can fight | he has lost two crews to the Company and trusts nobody he has not fought |
 | **Selvo Arenim**, a Dunmer, quartermaster of Bramman's Watch | the Watch's store full | he runs the Brethren's prize store in Kelp-Mouth Cave and sells scrolls to members |
 | **Hasha-Jeen**, master of Marque Landing and Rainbreaker Keep | the Archon coast's grudge paid | he sailed on Dravos Indrelo's deck as a chartered privateer the night the *Stormwidow* died, and came over to the Brethren later. He says he was never there. He sank the *Brindle Gull* |
@@ -272,7 +272,7 @@ wound, and with fists it is a brawl. Either way Bar-Neeus yields when beaten. If
 yields and may ask again; the custom allows it. *Leads on:* One-Eye, in the view-house, takes the player on as a hand
 of the Watch and tells them of the outpost on Skeith Isle, on the far side of the province. Its master, Hasha-Jeen,
 has a job that his crews have failed at: the *Stormwidow*'s strongbox. One-Eye gives the player six bottles of the
-*Pride*'s brandy (Skyrim's Cyrodilic brandy) to sell on the way, and two scrolls of Water Walking. The journal marks
+*Pride*'s brandy (Skyrim's Cyrodilic brandy) to sell on the way. The journal marks
 Alten Corimont and Marque Landing.
 
 **7. The Widow's Strongbox** (Alten Corimont, the free port on the great lake; Marque Landing, the Brethren's camp
@@ -283,9 +283,10 @@ journal sends the player to the beached ship's hold, where the Khajiit fence buy
 the town's source, Murkmire in Black Marsh & Valenwood, is a town on the water with a ship among its interiors, and
 that interior serves as the beached ship's hold and tavern; the fence is placed in it). Inside the port nobody draws a blade, by the captain of the port's rule, and two Company men
 drinking in the tavern only watch the player go. From Alten Corimont the player walks east to Arorha on Hatandros
-Bight, reads Water Walking at its quay (checked: Arorha's source, Keeba Hollow in King of the Murkmire, is an Argonian
-village by water with a few dock pieces, which serve as the quay) and walks across the strait to Skeith Isle. A player
-without a scroll swims, past the slaughterfish under Marque Landing's jetty (checked: Marque Landing's main source,
+Bight and takes the boat from its quay across the strait to Skeith Isle (checked: Arorha's source, Keeba Hollow in King of the Murkmire, is an Argonian
+village by water with a few dock pieces, which serve as the quay; the boat is the network's crossing to the south-west
+beach below Hollow Tide Camp). From the beach the player walks north along the shore to Marque Landing, whose jetty
+has slaughterfish under it (checked: Marque Landing's main source,
 Bonestrewn Grove in King of the Murkmire, is a camp of hide tents and cypress scaffold walkways on posts over the
 water among old Imperial ruins, with no stilt house and no interior, so the jetty and the moored hulks are named
 additions of Skyrim's ship pieces, and the slaughterfish are creatures the camp is given). Hasha-Jeen meets the player on the jetty and speaks first. He
@@ -322,8 +323,9 @@ His lookouts are wary (checked: the camp's main source, New Zainab, is a Dunmer 
 yurts are replaced by open lean-tos of reed and hide from Bonestrewn Grove, and one yurt interior serves as his hut),
 and the journal warns that they shoot strangers who come in without a word. The player gives
 One-Eye's word at the camp's edge; that line makes peace with the smugglers' faction, and the player walks in.
-Rajeel-Kosh gives the player the cargo and two scrolls of Water Walking. The watch searches goods on the road. The
-journal names the three ways, and the player chooses as they come:
+Rajeel-Kosh gives the player the cargo and two scrolls of Water Walking. The player takes the boat from the beach below
+the camp back to Arorha. The watch searches goods on the road. The journal names the three ways, and the player
+chooses as they come:
 
 - *By the road, paying.* The warden at the gate stops the player and speaks first (checked: no source of the post has a
   blockhouse, so the blockhouse of one room is a named addition built of Black Marsh & Valenwood's Imperial stone and
@@ -339,7 +341,7 @@ At Ysan the buyer on the jetty takes the cargo and pays the player 200 gold (che
 Nordic hamlet, so the landing is drawn from Ree-An-Wo in King of the Murkmire, an Argonian hamlet by water, and the
 stone jetty is a named addition). *Leads on:* Rajeel-Kosh's crew will
 fight for One-Eye when the war begins. Hasha-Jeen tells the player the Archon coast has one more score to
-settle for the Brethren: the *Black Kestrel*. The journal marks Marque Landing.
+settle for the Brethren: the *Black Kestrel*. The journal marks Marque Landing (the boat from Arorha to the isle).
 
 **9. The Black Kestrel** (Marque Landing, the Brethren's camp of hide tents and cypress walkways on Skeith Isle; the *Black Kestrel* at anchor off
 the island's north shore). This is the line's second boarding at sea, and a harder one. The *Black Kestrel* is the
@@ -379,8 +381,8 @@ the stern ports, only the captain does. The player fights them with blade and sh
 of the gun deck. The chest holds 600 gold in Akaviri coin and an Akaviri blade, *the Resolute* (Skyrim's Blades
 sword under our name), enchanted with frost. *Leads on:* Hasha-Jeen sends the coin to One-Eye and gives the player
 the blade. He says Rajeel-Kosh and he cannot agree about the *Brindle Gull*, and one of them must have her strongbox
-before the war. The journal marks the wreck of the *Brindle Gull* on the Kornakim shoals, a swim north from the
-landing.
+before the war. The journal marks the wreck of the *Brindle Gull* on the Kornakim shoals, off the mainland north of Arorha:
+the boat from the isle to Arorha, then a walk up the coast and a short swim out.
 
 **11. The Brindle Gull** (Wreck of the Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
 the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Hasha-Jeen says his privateers sank
@@ -391,7 +393,8 @@ key, which opens from the hatch's own side). The player lifts the bar
 and goes in. Inside, the drowned crew and their captain (Skyrim's draugr, under our name) fight. The player fights
 them in the deckhouse. The strongbox key is on the drowned captain. The player now knows, and Rajeel-Kosh does not, that
 the crew were shut in before she sank, and only the Brethren knew where she lay. The journal says so. The player then
-chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp:
+chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp, back on the isle by the boat from
+Arorha:
 
 - *To Hasha-Jeen.* He gives the player a fifth of it, 150 gold, and makes them Mate in One-Eye's name. Rajeel-Kosh
   keeps his word on the war, and nothing more.
@@ -503,7 +506,7 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Olvani | the Brethren's boatman at the jetty (the ferry to Aphon Isle) | 6. Bramman's Watch | The player crosses to the Watch. | he speaks of the isle; the marker on the jetty |
 | Bramman's Watch | Bar-Neeus on the landing, One-Eye in the view-house, Selvo's counter (the source's tower and the added room) | 6. Bramman's Watch | The player fights the bosun and takes One-Eye's job. | Bar-Neeus speaks first; the marker on the view-house |
 | Alten Corimont | the Khajiit fence in the beached ship's hold | 7. The Widow's Strongbox | The player sells the brandy. | the marker on the beached ship |
-| Arorha | the quay the player walks out from | 7 | The player crosses to Skeith Isle. | the journal; the marker on Marque Landing |
+| Arorha | the quay the player takes the boat from | 7 | The player crosses to Skeith Isle. | the journal; the marker on Marque Landing |
 | Marque Landing | Hasha-Jeen on the jetty, his boatman (the jetty is a named addition) | 7; 8; 9; 11 | The player takes Hasha-Jeen's jobs and is rowed out to the *Kestrel*. | Hasha-Jeen speaks first; the marker on the jetty |
 | Wreck of the Stormwidow | the strongbox in the stern cabin under mudcrabs, with the brass key in it, and four scavengers on the deck (the stern cabin by its own door; never the hold) | 7. The Widow's Strongbox | The player kills the scavengers on the deck and takes the key. | the marker on the stern deck; the key is a named thing |
 | The Grey Tooth | the goat-path and a cairn on the summit with a small iron box under it, holding the letter of marque (named additions; never the north-face cave) | 7. The Widow's Strongbox | The player opens the box with the brass key. | the marker on the summit; the letter is a named thing |

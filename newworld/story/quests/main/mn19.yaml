@@ -336,7 +336,7 @@ stages:
     - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
     - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen Weir the young tree's pool grows warm again.
       In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
-    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Every tree shows them everything again.
+    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
       The Xeech-Leel's rule is made fast for another age.
   - setFlag:
     - flag.mn.trees-healed
@@ -401,7 +401,7 @@ stages:
     - The roots under your hand warm. Light runs out along them, away into the dark, to every tree in the marsh.
     - At Jal-Veesa the grey bark softens and the scar weeps sap. At Teel-Fen Weir the young tree's pool grows warm again.
       In Lilmoth, in Gideon, in a hundred villages, the trees stand green.
-    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Every tree shows them everything again.
+    - Far off, in the cellar of Fort Chalkmoth, the dreamers stir and begin to speak. Through every tree they see everything again.
       The Xeech-Leel's rule is made fast for another age.
   - setFlag:
     - flag.mn.trees-healed

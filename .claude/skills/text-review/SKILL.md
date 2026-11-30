@@ -13,7 +13,8 @@ One review per change set: one `reader` pass, the truth reader for quest and tal
    culture register only when dialogue is in scope) and `Mode: prose`. For dialogue and journal text the brief names
    these checks, each a hit with a rewrite:
    - personification: a thing, place, document, institution or abstraction doing a person's act (hears, wants, adds,
-     knows, decides, says);
+     knows, decides, says), among them a thing that "means", "shows", "says", "tells", "suggests" or "proves" something
+     (B24): the rewrite says who saw what and what they made of it, in full sentences, never compressed;
    - a question or demand put to the player with no reply topic listed beside the line;
    - an offer, hand-over or promise with no `sets` listed beside the line;
    - a fact two speakers of the same place and stage window both state;

@@ -161,7 +161,10 @@ taken without their finds. Never paste Morrowind lines into the repo.
 2. Run the Find agents (section 3) and read their picks.
 3. Write each topic's wordings and the listener variants it needs, modelling shape and cadence on the picks. Give
    every act to a person: a roll, a hold, a town, a ship or a law never hears, wants, adds, knows or decides (B01);
-   name who does it, or state the plain fact.
+   name who does it, or state the plain fact. A thing never means, shows, says, tells, suggests or proves something
+   either (B24: "jars by a hide mean someone is keeping sap"): say who saw what and what they made of it, in full
+   sentences ("I saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping
+   stolen sap in them."), never compressed into one clipped clause.
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`

@@ -300,7 +300,7 @@ placements:
     need: Nesh-Deeka in Nesh-Deeka's House
 conclusions:
 - id: c1
-  statement: The map shows the way to the Root runs by a tooth-shaped crag and seven sea towers.
+  statement: On the map, the way to the Root is marked as running by a tooth-shaped crag and seven sea towers.
   clues:
   - k1
   - k2

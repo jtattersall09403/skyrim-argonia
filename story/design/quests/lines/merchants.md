@@ -221,7 +221,7 @@ The player mines six iron ore from the upper veins (a pickaxe is sold at Soulres
 Soulrest's harbour smelter and forges three boarding swords at the Imperial-quarter forge (Smithing; checked: Soulrest's main source, Solitude from Skyrim, has a smithy interior with a forge and an anvil,
 and the harbour smelter is a named addition, Skyrim's smelter placed at the quay). *Leads on:* Gallus takes the swords for his crew. He says the smugglers of
 Hollow Tide Camp on Skeith Isle carry the Brethren's goods, and the Company has hired a boat at Arorha to land the
-player there. Arorha's boatmen row to the isle for nobody else; the Company pays them well. The journal marks Arorha's
+player there. Arorha's boatmen make the crossing for anyone's fare; the Company has paid this one to land the player quietly. The journal marks Arorha's
 quay (the boats from Soulrest to Lilmoth, Archon and Arorha) and the camp.
 
 **7. The Hollow Tide** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle). The Company's boatman at Arorha
@@ -238,7 +238,7 @@ men. He talks before he fights. The player chooses:
   Isle answer (quest 13). He stays at the camp as the player's fence.
 
 *Leads on:* Nuxal-Tei says the Company will open a post on Cape Percar at the ruined fort of Wrackmoth, to watch the
-bay. Outlaws have camped in it. The journal marks it (the boats back to Soulrest, then a short walk north).
+bay. Outlaws have camped in it. The journal marks it (the boat back to Arorha, the boats on to Soulrest, then a short walk north).
 
 **8. A Post at Wrackmoth** (Wrackmoth, a ruined Imperial fort on the cape's north coast). Six outlaws camp in the
 yard under a captain in the gatehouse. Mudcrabs and crocodiles (Black Marsh & Valenwood's) lie in the flooded gate
@@ -262,13 +262,14 @@ with Waterbreathing, the player comes up behind them near the shaft head. The pl
 upper gallery, smelts it at Soulrest's harbour smelter, and makes four signets at Wrackmoth's forge (Smithing).
 *Leads on:* the Company opens the mine with its own miners. Nuxal-Tei pays 300 gold. Opilia herself sends for the
 player. The Septim warship off Skeith Isle carries an Akaviri chest that the Company claims. The journal marks the
-wreck and Seafalls (the boats to Archon, then to Seafalls).
+wreck and Seafalls (the boats to Archon, then to Seafalls; the wreck by the boat from Arorha to Skeith Isle).
 
 **10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off Skeith Isle). Seafalls' pilot-elder knows where the *Resolute Crest* lies
 and sells potions of Waterbreathing (checked: Seafalls' main source, Seekhat Yol in King of the Murkmire, is an
 Argonian village by water whose huts serve as the pilot-elder's house and the trader's). Two of Skeith's divers have died in
-her. The player dives. Air has stayed inside the hull (checked: no source place of the wreck fits, so the hull is the ship of Pilgrims Trench from Skyrim, set upright on the
+her. She tells the player the wreck lies off Skeith Isle's east shore. The player takes the boat from Arorha to the
+isle, walks across it and dives from the east shore. Air has stayed inside the hull (checked: no source place of the wreck fits, so the hull is the ship of Pilgrims Trench from Skyrim, set upright on the
 deep shelf, and the decks and lower hold are a named addition, an interior built from Skyrim's ship pieces behind a
 hull door). Six drowned marines (Skyrim's
 draugr, under our name) guard the main deck and their captain stands on the quarterdeck. The player fights them in

@@ -134,7 +134,7 @@ facts:
     see her through them. Some have died of it.
   from: t2
 - id: fact.mn17.healing-for-dreamers
-  claim: A sick tree shows the dreamers nothing; a healed one shows them everything. The stones "kept safe" mean only the
+  claim: The dreamers see nothing through a sick tree and everything through a healed one. Because the order keeps the stones safe, only the
     order can ever reach the Eye.
   from: t1
 - id: fact.mn17.lift
@@ -791,7 +791,7 @@ stages:
         warned me here'
       by:
       - line:topic.mn17-cuts-truth
-    - know: what healing and the stones mean for the order
+    - know: what the order wants the healing and the stones for
       by:
       - line:topic.mn17-cuts-truth
       - ask:topic.mn17-what-order-wants
@@ -1030,8 +1030,8 @@ topics:
     She grants the order its reason: no second Umbriel, the flying city that the An-Xileel called down on Lilmoth with Lilmoth''s
     mad Hist in 4E 48, whose dead killed the city''s people. But the Xeech-Leel, the party that has ruled Black Marsh since
     the An-Xileel fell and that made the Toh-Reel-Ka, took the marsh by being not the An-Xileel and now rule unseen through
-    the trees as the An-Xileel did. The healing the player was sent to do is for the dreamers: a sick tree shows them nothing,
-    a healed one shows them everything, and the stones "kept safe" mean only the order can ever reach the Eye. She wants
+    the trees as the An-Xileel did. The healing the player was sent to do is for the dreamers: the dreamers see nothing through a sick tree,
+    and everything through a healed one, and because the order keeps the stones safe, only the order can ever reach the Eye. She wants
     the Eye lifted, which parts the trees, ends the dreams and breaks the order; many trees will die of it, with the villages
     under them, and she will not pretend otherwise. She asks the player to stand with her or fight her here (answers: topic.mn17-fight,
     topic.mn17-believe). Does: sets stage 30.'

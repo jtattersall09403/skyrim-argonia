@@ -103,7 +103,7 @@ asking what they do.
 
 **What the Toh-Reel-Ka want of the Eye.** They want the Unbound stopped and Cuts-the-Old-Knot dead. They want the
 Root found and the player to use the Eye where it sits, to heal the trees. They say that this saves the villages,
-which is true. They do not say that a sick or sealed tree shows the dreamers nothing, so a healed tree is a tree
+which is true. They do not say that the dreamers see nothing through a sick or sealed tree, so a healed tree is a tree
 they can see through again. Then the Root's chamber is to be sealed for good, and the three seal-stones that open
 its gate are to be "kept safe" by the Toh-Reel-Ka, so that nobody but them can reach the Eye again.
 
@@ -550,8 +550,8 @@ she was never seen here. She never meant a tree to die of her seal, and some hav
 
 She grants the order its reason, which is to stop another Umbriel. She also says what it costs, and what the
 Xeech-Leel have become: a party that took the marsh by being not the An-Xileel, now ruling unseen through the trees
-as the An-Xileel did. The healing they ordered is for the dreamers, she says. A sick tree shows them nothing, and a
-healed one shows them everything. The stones they want "kept safe" mean that only they can ever reach the Eye. She
+as the An-Xileel did. The healing they ordered is for the dreamers, she says. Through a sick tree they see nothing, and through a
+healed one they see everything. Because they keep the stones "safe", only they can ever reach the Eye. She
 wants the Eye lifted, which parts the trees, ends the dreams and breaks the order. She admits that many trees will
 die of it, perhaps three in ten, with the villages under them, and that she does not know which. The player then
 fights her here or goes on with her.
@@ -679,7 +679,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 8 | boats to Blackrose and Lujei Ferry; Toklea is about 480 m over the water from Lujei Ferry, and Zul-Etha about 340 m on foot from Mir-Xal's landing (boat from Blackrose) |
 | 9 | the rootworm to Gideon; Eurydike is about 460 m on foot from Gideon |
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |
-| 11 | boats to Archon and Arorha; the Grey Tooth is about 980 m and the Stormwidow about 820 m on foot across Skeith Isle from Arorha |
+| 11 | boats to Archon and Arorha, then the boat to Skeith Isle's south-west beach; the Grey Tooth is about 300 m and the Stormwidow about 180 m on foot from the landing |
 | 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
@@ -710,7 +710,7 @@ place its rows, and the place is built to them.
 | Teel-Fen Weir | the same Hist dead and blackened, its platform empty | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Jal-Veesa | its Hist dead and blackened, its people gone | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Karsh-Naal Camp | a whole cage at the camp's west edge with Sesk in it, its key on a guard who stands at the fire (Skyrim's long metal cage, in the draft) | 4. The Sap Camp | The player sees the cage on arrival, speaks to Sesk, then opens the cage by picking it, stealing the key or killing the guards, and Sesk talks. | its look on arrival and the journal; markers on Sesk, then the cage and the guard |
-| Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The jars show the player this is where the sap goes. | their look |
+| Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
 | Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar) | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
 | Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The Handler; 6. The Glass Eye; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
 | Helstrom | a quiet house south of the city tree by the city landing, its door showing "Nesh-Deeka's House" (the source city's one-room Argonian house 8, with its tables, benches, beds, enchanter and locked chest), where the handler, Nesh-Deeka, stands by the table and Never-Writes-Twice at the back | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |

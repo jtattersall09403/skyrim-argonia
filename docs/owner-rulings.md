@@ -1425,3 +1425,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - The story, quests, places and everything else the move or a place's move touches are reconciled in the same piece
   of work, and the rebuild owed from #108 runs with it.
 - The Atlas's place maps are mended (they showed grey with a few icons).
+- 2026-11-30 (story explorer note, MN03 "The quest, beat by beat"): A thing "meaning", "showing", "saying", "telling", "suggesting" or "proving" something is the same fault as
+  personification, and it is also the trap of trying to be too concise. The owner's note on MN03: "'Jars by a hide
+  mean' is a sort of pseudo-personification. AI seems to be obsessed with nouns performing verbs. It is also falling
+  foul of the classic 'AI trying to be too concise' trap. I would phrase this sort of thing more like 'In the vision, I
+  saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
+  them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24). The writing rules, the
+  text, dialogue and quest skills and the prose linter (B24) carry it; the quest records and plot pages were swept.

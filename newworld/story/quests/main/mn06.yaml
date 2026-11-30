@@ -463,7 +463,7 @@ stages:
     - skill: Pickpocket
       use: pickpocket
       target: Ovinius Calo
-      note: "his Note from the South Watch says the same. If the player is caught at his pocket, Ovinius shouts for
+      note: "his Note from the South Watch, also in his pocket, says the same. If the player is caught at his pocket, Ovinius shouts for
         Gideon's watch: as in Skyrim, the player pays the fine or fights the watch; he will still tell the truth for 20
         gold or a little Speech."
   information:

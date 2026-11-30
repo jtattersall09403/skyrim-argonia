@@ -187,7 +187,7 @@ stages:
   objectives:
   - id: steward
     text: text.objective.mn13.steward
-    objectiveText: Ask Meer-Tasi, the steward of Bell Station, which tower the marker stone shows.
+    objectiveText: Ask Meer-Tasi, the steward of Bell Station, which tower the marker stone is set at.
     target: npc.mn.meer-tasi, npc.mn.bell-diver
     completeWhen:
       questStage: [quest.main.mn13, ≥, 20]
@@ -222,7 +222,7 @@ stages:
   objectives:
   - id: diver
     text: text.objective.mn13.diver
-    objectiveText: Ask Sees-Below, Bell Station's head diver, which tower the marker stone shows.
+    objectiveText: Ask Sees-Below, Bell Station's head diver, which tower the marker stone is set at.
     target: npc.mn.bell-diver
     completeWhen:
       questStage: [quest.main.mn13, ≥, 15]
@@ -454,7 +454,7 @@ terms:
 - {term: Reel-Ka, meets: '90, line:topic.mn13-report', told: '"Warrior", the order''s third rank', ask: topic.mn-ranks}
 topics:
 - id: topic.mn13-which-tower
-  label: Which tower does this stone show? (the seven towers in the sea)
+  label: Which tower is this stone set at? (the seven towers in the sea)
   person: npc.mn.meer-tasi
   stages: [10]
   essential: true
@@ -467,7 +467,7 @@ topics:
   uses: [fact.mn13.teku-sul, fact.mn13.dive]
   new: true
 - id: topic.mn13-diver-tower
-  label: Which tower does this stone show?
+  label: Which tower is this stone set at?
   person: npc.mn.bell-diver
   stages: [11]
   essential: true
@@ -583,7 +583,7 @@ topics:
   person: npc.mn.never-writes-twice
   stages: [10, 20, 30, 90]
   essential: false
-  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the marker stone points to a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
+  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the tower the marker stone is set at is a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
   uses: []
   new: false
 review:

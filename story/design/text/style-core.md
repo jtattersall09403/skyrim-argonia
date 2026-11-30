@@ -46,7 +46,7 @@ apply the same fix across a whole set, and keep a speaker's voice.
 tapestry, intricate, delve, realm, pivotal*); `it-is-said`, `not-x-but-y`,
 `self-gloss`, `ellipsis`; `feelings-formula` and `soft-idiom` ("quietly
 resentful", "gets by", "leave alone"); `eat-figurative` ("a road that eats
-iron"); `within-span` ("would move within a season"); `personified-thing`;
+iron"); `within-span` ("would move within a season"); `personified-thing`; B24 (a thing that means, shows, says, tells, suggests or proves);
 `nobody-somebody`; `rather-than`; `call-what`; `squashed-relative`;
 `fight-place` (B15: a place as the object of fight, kill, clear or sneak past). Capped: `hold-place` (B14: *hold* or
 *keep* for occupying a place, more than twice in a file fails); `im-to` (B19: "I'm to" in journal text more than once
@@ -85,7 +85,12 @@ For each sentence, ask what else it is doing; any answer is a finding.
    is done and leave out what is not.
 7. **Personified things.** Ports, roads, rivers, houses and the marsh do not
    pay, want, remember or wait. Name the people who act, or state the
-   physical fact. Institutions may act.
+   physical fact. Institutions may act. The same fault is a thing that
+   "means", "shows", "says", "tells", "suggests" or "proves" something ("jars
+   by a hide mean someone is keeping sap"), and it is compressed besides. Say
+   who saw what and what they made of it, in full sentences: "In the vision, I
+   saw a stack of jars at the entrance of a concealed hide. It looked like
+   someone might be keeping stolen sap in them." Lint B24.
 8. **Antithesis and negation.** "Not a shrine but a warning"; "everyone knows
    and nobody says"; a colon reveal ("one purpose: fear"); a question
    answered in the next clause. Say the true half as a plain sentence.
