@@ -313,7 +313,8 @@ def stand(x: float, y: float, things: list[dict], bases: dict, ground) -> tuple[
     low = max(g, w) if w is not None else g
     tops = []
     for t in things:
-        if t.get("kind") not in WALKABLE or math.dist(t["pos"][:2], (x, y)) > 2048 or not overlap.inside([x, y, 0.0], t, bases, z=False):
+        # the deck's whole footprint, unshrunk: a point at the joint of two dock sections stands on the planks
+        if t.get("kind") not in WALKABLE or math.dist(t["pos"][:2], (x, y)) > 2048 or not overlap.inside([x, y, 0.0], t, bases, z=False, shrink=1.0):
             continue
         b = overlap.box(t, bases)
         top, bottom = t["pos"][2] + b[1][2], t["pos"][2] + b[0][2]
