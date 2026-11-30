@@ -123,8 +123,16 @@ The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds
 - A foreign law jails, in the copied room holding the jail kit; the tools place the prisoner's bed, the jail marker,
   the release point and the two evidence chests. Look at the cell (`look at`).
 - A native law has the Owing (labour served in place of a jail, `docs/design/law.md`): a work spot where the place's labour is done with a bedroll, a return spot at least
-  384 units off on a street, the stolen goods chest under the ground, our Owing line and resist line for the
+  384 units off on a street, the stolen goods chest, our Owing line and resist line for the
   place's guards, who must share one guard faction (`<place>.guard` in `people.jsonl`). Look at both spots.
+- The stolen goods chest keeps what the law takes from a thief: the goods go back to their owners, and a player who
+  dares may break in and take them back, as Skyrim keeps its stolen goods chest in each hold's jail room. Give it a
+  spot before the `jail` stage runs: `place.json` `draft.owing_chest` `{space, pos, rz?}`, in the room of whoever
+  keeps the law (the elder's house, the council hall, the guards' post), on its floor against a wall. The stage
+  lays it there, locked and owned by the crime faction, and refuses without the spot.
+- Only a chest nothing in play opens by hand (a merchant's stock) stands under the floor, out of sight, at Skyrim's
+  depth (60 to 320 units); its row carries `unseen: true`, which the studio labels "hidden stock chest (not seen in
+  game)" and the place map leaves out.
 
 Enforced by the checks: a bed for every sleeper, an unowned bed to rent, guards out of the inn, every resident in
 one household under one roof, every service given and worked (`draft check`; the build's `people`, `services` and

@@ -60,7 +60,9 @@ the stolen goods and the release are the engine's:
 - **What it needs from a place**: a **work spot** (a marker where the sentence is shown being served: a channel
   being dredged, a boardwalk under repair, a field, a kiln) and a **return spot** (the faction's exterior jail
   marker: where the player stands when it ends, in the open near the elder's house or the landing). It also needs
-  the faction's stolen-goods container, which is out of reach and belongs to the council, and a follower wait marker. No cell, no jail
+  the faction's stolen-goods container, locked, belonging to the council and standing in the room of whoever keeps
+  the law (as Skyrim's stolen goods chest stands in each hold's jail room, where a player may break in for what was
+  taken), and a follower wait marker. No cell, no jail
   outfit and no player-inventory container are needed, because the player's belongings are not taken.
 - **What vanilla takes, and whether it fits**: the bounty is cleared (fits); stolen goods stay with the faction and
   go back to their owners (fits: the sentence repays the harm); days pass by the size of the bounty (fits: a season

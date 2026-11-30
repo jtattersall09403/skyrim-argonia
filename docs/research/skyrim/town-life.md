@@ -226,8 +226,10 @@ doors set into hillsides. A thing high over the land stands on a rock, a bridge 
 tell a floater, so a thing above the ground is judged against the solid pieces under it.
 Merchant chests (editor id `Merchant*`), units under: outdoors 11, at 60, 73, 77, 80, 130, 138, 164, 171, 320, 423
 and 616 under the land (median 138); indoors 80, against the median height of their room's furniture (a rough
-floor), 85 at the 10th percentile, 160 median, deepest 1,027 (15 m). Skyrim's jail evidence and belongings chests
-stand in rooms of the jail, not under ground. Cellars, mines and caves
+floor), 85 at the 10th percentile, 160 median, deepest 1,027 (15 m). The jails' chests stand in their rooms: every
+hold's `EvidenceChestStolenGoods` and `EvidenceChestPlayerInventory` beside each other in the jail (Dawnstar,
+Falkreath, Morthal barracks; Riften, Solitude jails; Dragonsreach's basement; Windhelm's Bloodworks; Cidhna Mine), on
+the floor, within reach of a player who breaks out. None is hidden. Cellars, mines and caves
 are interiors, measured against their own floors.
 
 ## Rules our drafter follows
@@ -265,4 +267,5 @@ are interiors, measured against their own floors.
     stands in open water at least 30 m off, never at a dock, landing or work spot.
 25. What a story needs left unfound stands as far and as hidden as a hostile, inside its den where it has one.
 26. A placed thing stands at most 2 m under its ground or floor (section 9); a chest the player must never reach (a
-    merchant's, the Owing's stolen goods) about 2 to 5 m under (60 to 320 units), never deeper than 15 m.
+    merchant's stock) about 1 to 5 m under (60 to 320 units), never deeper than 15 m. A jail's stolen goods and
+    belongings chests stand in a room of the jail, where the player can reach them.

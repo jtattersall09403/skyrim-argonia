@@ -38,8 +38,11 @@ time passed by the bounty, the stolen goods taken, the release), outside, with n
   - the return spot: the faction's exterior marker (JAIL and WAIT): the point of the place's streets nearest the
     work spot that stands RETURN_MIN from it at least, on the piece built there, else the ground; its teleport leads
     to the work spot's marker and back.
-  - the stolen goods chest (STOL): out of reach, CHEST_DEPTH under the return spot, owned by the faction, empty and
-    never respawning. No player-inventory chest and no jail outfit: the Owing takes nothing of the player's.
+  - the stolen goods chest (STOL): where the place keeps what the law takes, at the spot the drafter gives in
+    place.json `draft.owing_chest` ({space, pos, rz?}: a room of the elder, the council or the guards, or a spot by
+    them), locked, owned by the faction, empty and never respawning. A player may break in and take back what was
+    taken, as Skyrim's EvidenceChestStolenGoods stands in each hold's jail room. The stage refuses without the spot;
+    it never buries the chest. No player-inventory chest and no jail outfit: the Owing takes nothing of the player's.
 The stage writes the rows of what it adds (each with its `why`) and place.json's crime row: `law`, `law_why`, and
 `jail` (foreign) or `owing` (native).
 """
@@ -54,9 +57,7 @@ from tools.places.draft import geom
 from tools.places.draft import interiors, io, overlap
 
 RETURN_MIN = 384.0      # the return spot stands this far from the work spot at least
-CHEST_DEPTH = 320.0     # the Owing's stolen goods chest stands this far under the return spot: Skyrim's unseen
-#                         merchant chests stand 60 to 616 units under the land, median 138, and at most 1,027
-#                         under a room's floor (docs/research/skyrim/town-life.md, 9): out of reach, not lost
+CHEST_LOCK = {"level": "Adept", "key": None, "flags": "0"}   # Skyrim's jail chests are locked
 STAND_REACH = 640.0     # a piece reaching down to the ground or the water whose top stands within this above it may be stood on
 OWING_WHY = "the {place} crime faction's Owing ({what}): native law's sentence, no cell (draft jail)"
 JAIL_WORD = re.compile(r"jail|prison|gaol", re.I)
@@ -392,8 +393,13 @@ def street_points(paths: list[dict], step: float = 64.0):
             yield tuple(pts[-1][:2])
 
 
-def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: list[dict], bases: dict, ground) -> dict:
-    """The Owing's spots: {work: [x, y, z], work_how, back: [x, y, z], bed: [x, y, z], chest: [x, y, z]}."""
+def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: list[dict], bases: dict, ground,
+               chest: dict | None = None) -> dict:
+    """The Owing's spots: {work: [x, y, z], work_how, back: [x, y, z], bed: [x, y, z], chest: {space, pos, rz}}.
+    `chest` is the drafter's `draft.owing_chest`; without it the plan refuses."""
+    if not chest or not chest.get("pos"):
+        raise ValueError(f"{place_id}: give the stolen goods chest a spot of the place: place.json draft.owing_chest "
+                         "{space, pos, rz?} in a room of the elder, the council or the guards (place-routines, The law)")
     spot, how = work_spot(people)
     wx, wy = dry_spot(spot, paths, things, bases, ground)
     if (wx, wy) != spot:
@@ -422,7 +428,8 @@ def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: lis
     if bed is None:
         raise ValueError(f"{place_id}: no floor beside the Owing's work spot clear of the place's things for its bedroll")
     return {"work": work, "work_how": how, "back": back, "bed": bed,
-            "chest": [back[0], back[1], round(back[2] - CHEST_DEPTH, 2)]}
+            "chest": {"space": chest.get("space") or "exterior", "pos": [float(v) for v in chest["pos"][:3]],
+                      "rz": float(chest.get("rz") or 0.0)}}
 
 
 def owing(st, crime: dict, log=print) -> None:
@@ -431,7 +438,8 @@ def owing(st, crime: dict, log=print) -> None:
     ext = st.files["spaces"]["exterior"]["refs"]
     for b in (STOLEN_CHEST, PRISON_MARKER, BEDROLL):
         st.bases.setdefault(b, {"key": b, "edid": "", "bounds": None})
-    got = plan_owing(pid, [r for r in ext if not r.get("removed")], st.files["people"], st.files.get("paths") or [], st.bases, st.G)
+    got = plan_owing(pid, [r for r in ext if not r.get("removed")], st.files["people"], st.files.get("paths") or [], st.bases, st.G,
+                     ((st.files.get("place") or {}).get("draft") or {}).get("owing_chest"))
     back_id, work_id = io.mint(pid, "owing", "return"), io.mint(pid, "owing", "work")
     bed_id, chest_id = io.mint(pid, "owing", "bed"), io.mint(pid, "owing", STOLEN_CHEST)
     face = round(math.atan2(got["back"][0] - got["work"][0], got["back"][1] - got["work"][1]) % (2 * math.pi), 5)
@@ -446,8 +454,14 @@ def owing(st, crime: dict, log=print) -> None:
         row(work_id, PRISON_MARKER, "marker", got["work"], f"the work spot: {got['work_how']}",
             door={"to_space": "exterior", "to_ref": back_id, "to_pos": got["back"], "to_rot": [0.0, 0.0, face]}),
         row(bed_id, BEDROLL, "furniture", got["bed"], "the worker's mat: lying down on it serves the sentence"),
-        row(chest_id, STOLEN_CHEST, "container", got["chest"], "the stolen goods chest, out of reach", owner=f"{pid}.crime"),
     ]
+    ch = row(chest_id, STOLEN_CHEST, "container", got["chest"]["pos"],
+             "the stolen goods chest, locked: where the place keeps what the law takes", rz=got["chest"]["rz"],
+             owner=f"{pid}.crime", lock=dict(CHEST_LOCK))
+    if got["chest"]["space"] == "exterior":
+        ext.append(ch)
+    else:
+        st.files["spaces"][got["chest"]["space"]]["refs"].append(ch)
     from tools.places.seat import seat_all
     seat_all(ext, st.G)   # each row rests on its deck as the seating stage has it
     crime["owing"] = {"work": work_id, "return": back_id, "bed": bed_id, "stolen": chest_id, "work_at": got["work_how"]}
