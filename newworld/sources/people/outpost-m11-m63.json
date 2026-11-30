@@ -59,7 +59,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He stands the night on the log walk and throws the offal in below the weir at dawn. He leaves the first fish of the dawn at the Hist-shoot post's landing and eats afterwards.",
+     "text": "He keeps the night watch over the camp and throws the offal in below the weir at dawn. He leaves the first fish of the dawn at the Hist-shoot post's landing and eats afterwards.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/faith",
@@ -140,7 +140,7 @@
     "role": "lodger"
    },
    "role": "resident",
-   "trade": "weir-warden of the levy; walks the log walk at dusk",
+   "trade": "weir-warden of the levy; counts the traps at dusk",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -148,7 +148,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He walks the slick log walk at dusk to count the traps with the day watch. He has fallen in twice this season and the others call him the eel.",
+     "text": "He walked the slick log walk at dusk to count the traps. Then young crocodiles took the water under the weir, and now the wardens keep off the log walk and he counts the traps on the landing. He has fallen in twice this season, and the other wardens call him the eel for it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people",
