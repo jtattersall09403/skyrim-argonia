@@ -347,6 +347,8 @@ def main(argv: list[str]) -> int:
     cmd, rest = (argv[0] if argv else "plan"), argv[1:]
     if cmd == "take":
         src, rest = Path(rest[0]), rest[1:]
+    before_bake = "--before-bake" in rest   # check: a missing bake is the deploy's own next step, not a finding yet
+    rest = [a for a in rest if a != "--before-bake"]
     people, findings, res = gather(OUT, only=rest or None)
     if cmd == "plan":
         for e in people:
@@ -361,7 +363,7 @@ def main(argv: list[str]) -> int:
     elif cmd == "take":
         print(json.dumps(take_baked(src, people)))
     elif cmd == "check":
-        findings += built_findings(people, res)
+        findings += [f for f in built_findings(people, res) if not (before_bake and f[0] == "not_baked")]
     else:
         print(__doc__)
         return 2

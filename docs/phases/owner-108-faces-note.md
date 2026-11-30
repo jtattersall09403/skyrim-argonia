@@ -1,41 +1,32 @@
 # Faces for the people of built places: design note (owner #108, answer 3, 2026-11-30)
 
-## What a player sees today
+## What a player saw before
 
-The place builder makes each person's record by copying a source mod's person (`People.cs`, `src.Duplicate`) under a
-new form id of `ArgoniaNWPlaces.esp`. The copy keeps the source's race, head parts, morphs, tints and template link
-and flags unchanged. Skyrim reads a person's face from two baked files named by the record's own plugin and form id
-(`facegeom/<plugin>/<id>.nif`, `facetint/<plugin>/<id>.dds`). So:
-
-- a copy whose template chain passes Traits (Use Traits) draws its face from the template's files, which the source
-  mod ships: it looks right today;
-- every other copy has no files under `ArgoniaNWPlaces.esp`, and the game draws the dark-face fault (a head of the
-  wrong shade against the body).
+The place builder made each person's record by copying a source mod's person (`People.cs`, `src.Duplicate`) under a
+new form id of `ArgoniaNWPlaces.esp`, keeping the source's race, head parts, morphs, tints and template. Skyrim reads
+a face from two baked files named by the record's own plugin and form id, so a copy not templated with Use Traits
+had none and showed the dark face. Measured on the seven built places: 138 of 165 people had no face to draw from at
+all (their Black Marsh.esm source people have no baked face in the player's files), and Helstrom's 110 stood on four
+source people, about thirty to a face.
 
 ## How Bethesda and the mods do it
 
-Skyrim.esm gives generic people (guards, bandits, many townsfolk) a face by Use Traits on templates with baked faces,
-and bakes a face for each named person. Our source mods do the same for their own people. Our copies are named people
-whose look is the source person's look, unchanged.
+Skyrim.esm gives generic people a face by Use Traits on templates with baked faces, and bakes a face for each named
+person. With four source people to copy from, a template pool of copies would still repeat faces; the cure is a look
+of each person's own, baked.
 
-## The design chosen
+## The design built
 
-A copy with an unchanged look has, byte for byte, the source person's face. So the build makes our two files from the
-source person's own baked pair, read from the player's copy of the source mod (loose or in its archive), with the one
-path inside the head mesh that names the tint file rewritten to our plugin and id. The files are derived files made on
-the machine from the player's own files (decision 0014), as the Hist's sick textures are: `tools/places/faces.py`
-writes them to `~/.argonia/derived/argonia-faces`, keyed by each source pair's hash, and `places_deploy.sh` makes and
-sends them to `ours\derived-NewWorld\argonia-faces`, which `stack.ps1` lays over every mod. A person whose face comes
-from a template gets no files; the check proves the template's pair exists. The deploy fails by the person's name when
-anyone of a built place has no face.
+1. Each person gets their own look (`tools/places/looks.py` `person_look`): drawn by their id from the profiles of
+   their race, tribe or people, every part, tint preset and morph inside what the race's own records and Skyrim's own
+   people of that race use (`newworld/sources/looks/race_parts.json`, measured by `ArgoniaPlacesBuild racelooks`). A
+   named or quest person's authored `look` in the people source wins. `People.cs` writes the look into the record.
+2. Everyone with a look is baked by the Creation Kit (`CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp`, the
+   `facegen` stage of `infra/gpu-box/records_jobs.ps1` and `.sh`), keyed per person by the record's face signature,
+   so a rerun bakes only new or changed faces. `--one` is the one-person proof of the command form.
+3. A person kept on the source's own look wears the source's baked face, copied on the build machine from the
+   player's files with the tint path inside the head mesh made ours (no Creation Kit).
+4. `tools/places/faces.py` lists every person's face and its findings; `places_deploy.sh` refuses a place with one
+   before anything is sent, bakes after the plugin is laid, lays the faces and checks again.
 
-No Creation Kit step is needed for these people. The kit's `-ExportFaceGenData` bake stays the route for a person
-whose look we change (the look templates of `docs/design/appearances.md` section 5), when that is built.
-
-## Open calls and leaning
-
-1. Copy now, bake later: the copy route is exact while no look is changed, runs here with no play machine time, and
-   costs nothing. Leaning: yes.
-2. Where the check lives: in `places_deploy.sh` (it fails before anything is sent) and as
-   `python -m tools.places.faces check`, not in the seventeen place checks (they read the plugin, the faces are a
-   deploy-time file set). Leaning: yes.
+The made files are derived files (decision 0014): never committed, kept on the build machine and the play machine.

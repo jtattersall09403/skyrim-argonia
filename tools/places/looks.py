@@ -1,5 +1,7 @@
-"""People's looks (docs/design/appearances.md), first block: the profile hierarchy and the resolver. Nothing here
-writes into a place or a plugin.
+"""People's looks (docs/design/appearances.md): the profile hierarchy, each person's own look (`person_look`, which
+the place build puts into the plan and People.cs writes into the record; tools/places/faces.py has it baked) and its
+check (`look_findings`). The pool resolver below (`resolve_place`, `template_look`) is kept for a look template a
+place may share.
 
 A person resolves from who they are, never from where they live: race, then their people (Naga, Paatru) or their
 culture (`culture_id`, their origin), then their household, then themselves. The result is a look template: one of a

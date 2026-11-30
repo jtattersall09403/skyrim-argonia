@@ -2,8 +2,8 @@
 
 The owner asked for people's appearances to be made from a configuration, not by hand one by one: bodies and faces
 that always match, Argonian looks that differ by tribe and region with variation person to person, built as a
-hierarchy, and remembering that not everyone who lives in a region comes from it. This is the plan, with its first
-building block built (the profiles and the resolver, writing nothing into any place yet).
+hierarchy, and remembering that not everyone who lives in a region comes from it. This is the plan and how it is built:
+each person's own look written into their record and baked by the build (sections 3 and 5).
 
 ## What changed in this pass (2026-11-29)
 
@@ -13,7 +13,7 @@ Sarpa, Kothringi and Lilmothiit; section 4 now lists them with what each adds, w
 what each needs and the author's own permission words, counts what our source mods hold (no Argonian head part at all,
 one Naga race that is a relabelled Argonian), names a real part for every culture in the ten-metre table, answers the
 three unplaced peoples and rewrites the owner's calls. Permission panels on Nexus cannot be read by a tool: those are
-the owner's to read, link by link. Everything else in sections 1 to 3 and 5 stands.
+the owner's to read, link by link.
 
 
 ## 1. How Skyrim does it, and why heads stop matching bodies
@@ -46,33 +46,36 @@ only what it changes: head sets, markings, scale palette, complexion range, weig
   Bretons, Bosmer and the rest the region records name) go through the same hierarchy with simpler race profiles; a
   culture's Argonian looks never reach a person of another race.
 - **The household** shares the family's culture and so its palette, but never a face.
-- **The person** takes one look template of the pool for their race, culture and sex, chosen by a stable hash of
-  their id; no two people of one household share a template, and no two people of one place while the pool has a
-  free one (`tools/places/looks.py`).
+- **The person** gets their own look, drawn from the merged profile by their own id (`tools/places/looks.py`
+  `person_look`, section 3); no two people of one place share one.
 
-Worked example: a Naga woman living in Helstrom resolves to the pool `ArgonianRace/naga/female`; the Naga profile gives
+Worked example: a Naga woman living in Helstrom resolves through the Naga profile, which gives
 her the heaviest build (weight 80 to 100), the darkest palette and a horned head; Helstrom's Root-Folk profile is
 never read for her.
 
-## 3. Pool of look templates, or a baked face for everyone
+## 3. A look and a baked face for everyone
 
-The numbers: 258 places hold 2,129 people; the six drafted places hold 165 (Helstrom 110 Root-Folk, Jal-Veesa 32
-Sedge-Wardens). With 18 cultures and two sexes, an average culture-and-sex has about 60 people across the province.
+The numbers: 258 places hold 2,129 people; the seven built places hold 165 (Helstrom 110 Root-Folk, Jal-Veesa 22
+Sedge-Wardens). The place builder makes each person by copying a source mod's person, and our source mods hold only a
+handful of Argonians (Helstrom's 110 stand on four source people), so a copy's own face would repeat a face thirty
+times in one city, and most of those source people have no baked face at all.
 
-- **The pool (recommended).** Eight look templates per race, culture and sex: 18 x 2 x 8 = 288 Argonian templates,
-  plus about 4 per sex for each other race living in the province (about 60): some 350 hidden records, each baked
-  once. Each template is resolved from the config by its own seed (`template_look`), so the variety is the
-  config's, and every person on it takes it whole by Use Traits, weight included. A household and a small place
-  never repeat a face; a city like Helstrom shows each face of a culture about seven times across 110 people, about
-  as often as Skyrim's townsfolk templates repeat. Weight therefore varies by template: the eight templates of a pool
-  are spread across its weight range.
-- **A face for everyone (the other honest option).** The Creation Kit exports any number of faces in one batch, so
-  baking all 2,129 people is one longer run (about an hour), roughly six times the files (on the player's machine,
-  decision 0014), and every person's record change then needs a re-bake. It gives no repeats at all. It is the
-  better look but the larger and more fragile build; the pool can be grown into it later by raising the pool size,
-  with no change to the config.
-- **Story people and leaders** are unique: authored by hand (a row of their own in the people source naming its
-  look choices), resolved by the same rules, baked in the same batch.
+- **Each person has their own look.** `tools/places/looks.py` `person_look` draws every choice from the merged profile
+  by the person's own id: head set, markings, palette, weight, the eighteen face morphs, nose, eyes and mouth. Every
+  choice is a part the race itself allows, measured from the load order (`newworld/sources/looks/race_parts.json`,
+  made by `ArgoniaPlacesBuild racelooks`): the race's playable head parts by type, its tint masks and their preset
+  colours, and the span of each morph over the load order's own people of that race and sex (Skyrim's 69 Argonians
+  span nearly the whole range; a look is drawn from the middle three-fifths of it). A palette is the race's own
+  skin-tone preset nearest the palette's colour (`palettes` in `profiles.json`). The same person always gets the same
+  look, and no two people of one place share one.
+- **Named and quest people** keep an authored look: a `look` object in their row of the people source
+  (`newworld/sources/people/<place>.json`) names any of `heads`, `markings`, `palette`, `weight`, and each one it
+  names wins over the drawn choice.
+- **Everyone with a look is baked.** The Creation Kit exports any number of faces in one run, so the cost of a face
+  for everyone is play-machine minutes, not a design. Only a person kept on the source's own look (no row in the
+  people source) wears the source person's baked face, copied (section 5).
+- **Other races** go through the same rules with their own race profile (hair long, short or bald by the hair part's
+  name).
 
 ## 4. What the cultures look like at ten metres, and what delivers each
 
@@ -197,37 +200,41 @@ Nothing in the table needs a mod we cannot name; what the owner must still do is
 - **Lilmothiit: usable as a dependency as it stands.** [The Lilmothiit](https://www.nexusmods.com/skyrimspecialedition/mods/40049) (FoxinTale, 40049, several fur colours) states no restriction on use and says the tail textures come from the Fallout 4 Vulpine Race "(used with permission)" and the Inari HDT tails with permission, so the permission chain belongs to the author, not to us as a dependency. [Lilmothiit Race, lore friendly vulpine race](https://www.nexusmods.com/skyrimspecialedition/mods/68786) (giggityninja, 68786) is the second source (it "Requires RaceCompatibility", 2853); two more exist, [180828](https://www.nexusmods.com/skyrimspecialedition/mods/180828) and [69873](https://www.nexusmods.com/skyrimspecialedition/mods/69873) (needs Aetherius). Panel: owner to read. Lore has them extinct, so place only hidden nomads, never a town.
 - **Naga: no race mod exists, and we do not need one.** Mihail's Naga Bandits ([29655](https://www.nexusmods.com/skyrimspecialedition/mods/29655), with the [Playable Naga add-on](https://www.nexusmods.com/skyrimspecialedition/mods/30893)) is a creature-style Naga of Mihail's, not the lore's Argonian Naga; not used. The lore (story/lore/tribes.md) holds the Naga as "taller, wider-faced, 7-8 ft, beady-eyed, needle-fanged", and the Argonian Account calls them "puff adders with legs and arms" (story/lore/topics/loading-facts.md, `fact.naga-puff-adders`). The lore says puff adder, not crocodile (the crocodiles belong to the Dead-Water tribe's pets), so the look is a broad, flat, heavy head, not a long snout. What reads as Naga at ten metres, from the parts we found: (1) size first: the biggest build of any people and the heaviest weight, with Racial Body Morphs ([20684](https://www.nexusmods.com/skyrimspecialedition/mods/20684)) giving the Naga a taller skeleton (this is a body-wide change, so it is in the plan as a second source until proven in a check); (2) a wide, deep jaw and snout from the Argonian Creation Extended sliders (114579), set on the broad side; (3) the darkest tint (ink) with Flawn's overlays (33883) for a two-tone back and neck; (4) spines along the jaw and neck from Hana's Basic Beards (71274), the puff-adder ruff; (5) small snout horns from Argonian Face Horns (115265); (6) no crest and no frills, which belong to other peoples. Fangs are not delivered by any part found: the Creation Extended page names an "Overly detailed Argonian Maws" patch mod, which was not looked up. Dread Tentacles (39112) is not adopted.
 
-## 5. Building it (cost and order)
+## 5. How a person gets a face in the game
 
-1. **Built now**: the profiles file and the resolver with its tests on the six places' people
-   (`tools/places/looks.py`, `tools/tests/test_looks.py`). Writes nothing.
-2. **The look-template builder** (Build/People.cs and a `looks` stage): one hidden NPC record per template from
-   its look (a vanilla Argonian or other-race base, the named head set mapped to head-part form ids, the palette to
-   the skin-tone tint colour, markings to tint layers, the weight); each person's base gets Use Traits on their
-   template. One to two days.
-3. **The bake**: runs with the final load order loaded and our plugin the active file, after the records are final
-   (decision 0018 allows the Creation Kit for FaceGen). In the Creation Kit, select the actors from the Actors
-   tree (the bake key does not act on search results); headless, use the Creation Kit's `-ExportFaceGenData`
-   switch. Both halves of a pair (the head mesh and the tint texture) always come from one bake. Traits-templated
-   people, races without a FaceGen head and chargen presets are not baked: their template root is. An hour of the
-   play machine.
-4. **The check** before the owner sees anyone is `facegen_check` (`tools/places/looks.py`), over every person and
-   the baked files, one finding per person per class: `bake_absent` (neither file), `mesh_absent`, `tint_absent`,
-   `split_bake` (the two files from different bakes), `stale_bake` (a file older than the record's last change, or
-   the face baked differs from the record's head parts, morphs, face parts, tints, head texture or texture
-   lighting), `inert` (a file present for a person who is not baked) and `orphan` (a file that matches no person).
-   The folder is the plugin that defines the record, never the one that wins the conflict; the file is `00` and
-   the six hex digits of the local id, `.nif` for the head and `.dds` for the tint. Then one capture of each look
-   template beside its body, read by a reader agent for a head that does not match its neck or body. A failing
-   template is re-baked, never hand-fixed. After a re-bake the owner's look in game is the proof; a file check is
-   not.
-5. **The studio** shows a person's look as their template's capture and its words ("Sedge-Warden, female, frilled,
-   jade, slight") in the People panel; a person's look can be changed there by naming another template of their pool
-   or, for a story person, by editing their own look row.
+Every step runs by itself from the place build to the places deploy; nobody bakes, copies or lays a face by hand.
+
+1. **The look.** The place build (`tools/places/people.py`) puts each person's `look` (section 3) into the plan, and
+   `tools/ArgoniaPlaces/Build/People.cs` writes it into the person's record: head parts (the race's defaults with the
+   drawn eyes and crest or hair), face morphs and face parts, the skin-tone and marking tint layers, the skin colour
+   and the weight, with Use Traits off so the person draws their own face. A person with no look keeps the source
+   person's face exactly: the build refuses a copy that changes its race, sex, head parts, weight, morphs or tints.
+2. **The faces plan.** `python -m tools.places.faces plan` reads the built plugin and sorts every person of every
+   built place into one of three: `bake` (their own look, or a record of ours with no baked face to copy), `copy` (an
+   unchanged look whose source person has a baked pair in the player's files) or `template` (Use Traits on a template
+   whose pair the source mod ships).
+3. **The copies.** `python -m tools.places.faces build` makes each copy's pair from the source person's own pair, read
+   from the player's copy of the mod (loose or in its archive), with the tint path inside the head mesh made ours. It
+   writes `~/.argonia/derived/argonia-faces/` and its `bake.json`, the people still to bake.
+4. **The bake.** `infra/gpu-box/records_jobs.sh facegen` sends the bake list to the play machine and runs the Creation
+   Kit's FaceGen export headless (`CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp`) on the places plugin the
+   NewWorld stack has laid, then brings each listed person's pair back into `argonia-faces`, stamped with the record's
+   face signature. A rerun bakes only who is missing or whose record changed since. `--one` bakes the first listed
+   person and prints what was made: the proof of the command on a new machine, run before the full list.
+5. **The check and the lay.** `infra/gpu-box/places_deploy.sh` runs `faces build` and `faces check` before sending
+   anything and refuses the deploy on any finding, by place and name: `no_face` (a pair to copy or a template's pair
+   is not in the player's files), `not_baked` (a bake is missing or stale), `not_built` (a copy is missing or stale),
+   `same_look` (two people of one place with one look), `outside_race` (a part, preset or morph the race does not
+   allow), `twin` (two people of one place on one source face), `levelled` (a face through a levelled list) and
+   `row_mismatch` (the record's race or sex is not its people row's). It then sends `argonia-faces` to
+   `ours\derived-NewWorld\argonia-faces`, which `stack.ps1` lays over every mod. The made files are derived files
+   (decision 0014): never committed, kept on the build machine and the play machine.
+6. **The look in game** is the owner's to judge; a face he rejects is changed in its look row and baked again, never
+   fixed by hand.
 
 ## 6. The owner's calls (with recommendations)
 
-1. **A pool of eight faces per culture and sex, or a baked face for everyone.** Recommended: the pool now, grown later.
+1. **A pool of faces or a face for everyone.** Settled: each person has their own look and baked face (section 3).
 2. **Adopt a set of Argonian shape and look mods so that the tribes differ in shape as well as colour.** Earlier this
    document said our stack could only vary colour, markings and weight; that was wrong, because the first search was
    thin. The part pool in section 4.2 delivers horns, fins, crests, frills, feathers, whiskers, spines, snout shape,

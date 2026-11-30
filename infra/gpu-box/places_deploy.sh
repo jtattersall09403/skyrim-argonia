@@ -57,12 +57,13 @@ mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet bu
 dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
-# every person's face (tools/places/faces.py, decision 0014): each copied person's baked pair made here from the
-# source person's own, a templated person drawing its template's; checked before anything is sent, so a person with
-# no face, two people of one place with one face, or a record that is not its people row fails here by name
+# every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
+# unchanged source face made here, then checked before anything is sent, so a person with no face, two people of one
+# place with one look or one face, a look the race does not allow, or a record that is not its people row fails here
+# by name; the people whose own look needs a bake are baked after the lay below
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
 "$hs_py" -m tools.places.faces build
-"$hs_py" -m tools.places.faces check | grep -v -e '^#' | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
+"$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
 run="$here/run.sh"
@@ -77,8 +78,22 @@ run="$here/run.sh"
 "$hs_py" -m tools.places.hist_states build
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-hist-states -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-hist-states | Out-Null' >/dev/null
 "$run" put "$hs_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-hist-states/ >/dev/null
-"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
-for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done
+send_faces() {
+  "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
+  for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done
+  return 0
+}
+stack_on() { "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\stack.ps1 -World NewWorld on; if ($LASTEXITCODE) { exit $LASTEXITCODE }'; }
+send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
-"$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\stack.ps1 -World NewWorld on; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
+stack_on
+# the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
+# facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full
+todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
+if [ "$todo" != 0 ]; then
+  "$here/records_jobs.sh" facegen
+  send_faces
+  stack_on
+fi
+"$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
 echo "PLACES DEPLOY OK"

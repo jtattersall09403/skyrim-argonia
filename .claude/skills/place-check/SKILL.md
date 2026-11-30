@@ -31,7 +31,11 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 4. `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by `infra/gpu-box/places_deploy.sh`. A `plugin` failure naming records of
-   our own plugin means it was written by an older build: build again with this tree's tool.
+   our own plugin means it was written by an older build: build again with this tree's tool. Then
+   `python3 -m tools.places.faces plan <place_id>`: every person has a face (their own look, baked; a copy of an
+   unchanged source face; or a template's) and no finding (`same_look`, `outside_race`, `twin`, `row_mismatch`,
+   `no_face`, `levelled`); the places deploy refuses a place with one, and bakes and lays the faces itself
+   (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
 5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`).

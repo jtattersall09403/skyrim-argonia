@@ -36,6 +36,29 @@ What is still missing, and what I am doing about it: (the lead fills in)
 
 ## 3. When are the faces made, and is it when a place is finalised?
 
+"The appearance bake" is the Creation Kit's face export. Skyrim needs it to draw each person's face: for every person
+it writes two files, a head shape and a skin-tone picture, and the game draws the face from them. The Creation Kit is
+on the play machine, the Windows machine we play on, so the bake runs there.
+
+Until today it never ran. Nothing in our tools started it, and the people of the six drafted places were copies of a
+few people from the source mods, under new record numbers, with no face files of their own. I measured what that
+means: 138 of the 165 would have shown the dark or grey face, because the Black Marsh people they were copied from
+have no face files either, and the rest wore a borrowed face. Helstrom's 110 people stood on four source people, so
+thirty of them would have shared one face.
+
+Now each face is made when the places are put into the game, with no hand step. When a place is built, every person
+gets their own look from the tribe and region settings: the shape and horns of the head, the face shape, the scale
+colour and markings, and the build. Every choice is one that Skyrim's own Argonians use, and no two people of a place
+share a look. The places deploy then runs the Creation Kit's face export on the play machine for everyone whose face
+is new or whose look changed, brings the faces back, and lays them into the game with the place. It refuses to put a
+place into the game if anyone in it would have no face, or if two people of one place would share one, and it names
+the person.
+
+Finalising a place in the studio does not make faces; the next places deploy does, for the places it puts into the
+game. The first bake of the 165 people runs at today's deploy.
+
+## 3. When are the faces made, and is it when a place is finalised?
+
 "The appearance bake" is the Creation Kit's face export, which Skyrim needs to make each person's face: for every
 person it writes two files, a head shape and a skin-tone picture, and the game draws the face from them. It runs on
 the play machine, the Windows machine that has the Creation Kit, from the finished plugin, and our plan says it takes
@@ -103,23 +126,17 @@ What is still missing, and what I am doing about it: (the lead fills in)
 - The measure's numbers are in `town-life.md` section 10, with the settlement-by-settlement shares; the program's
   output is not kept (nothing from the game is committed).
 
-## Answer 3: evidence and the gap
+## Answer 3: evidence and how it is closed
 
-- What it is: the Creation Kit's FaceGen export, two files a person (`facegeom/<plugin>/<form id>.nif` and
-  `facetint/<plugin>/<form id>.dds`), step 3 of `docs/design/appearances.md` section 5, allowed by decision 0018 and
-  required by decision 0014 (an NPC without them gets the dark-face fault); headless by the Creation Kit's
-  `-ExportFaceGenData` switch, on the play machine; about an hour for all the templates, or for all 2,129 people (the
-  document's estimate, not measured).
-- Built: step 1, `newworld/sources/looks/profiles.json` and `tools/places/looks.py` (the resolver and `facegen_check`,
-  tested in `tools/tests/test_looks.py` on the six places and on fixtures). Not built: step 2 (the look-template
-  builder in `tools/ArgoniaPlaces/Build/People.cs` and a `looks` stage; `People.cs` makes each actor base by
-  duplicating its source actor and never reads a look) and step 3 (`infra/gpu-box/records_jobs.ps1` has the stages
-  `papyrus` and `bsarch` only; no script runs the export). No tool calls `facegen_check`.
-- Never run: no face files under any plugin name of ours exist in the stack (searched `facegeom` folders); the six
-  places' people stand on copies of actors of Black Marsh.esm, King of the Murkmire.esp, Black Marsh North.esp and
-  Skyrim.esm under new form ids.
-- The gap: nothing runs the bake. Smallest change: step 2 (Use Traits on a hidden look template per person's pool, so
-  about 350 templates are baked, not 2,129) and one `facegen` stage in `records_jobs.ps1` and `.sh`, run by
-  `infra/gpu-box/places_deploy.sh` after the plugin is copied, that exports the faces for every person whose
-  `facegen_check` finding is `bake_absent`, stale or split, and fails the deploy on a finding. If the lead wants the
-  faces sooner than the pool, the same stage over the 165 people's own records closes it for these six alone.
+- Measured over the seven built places (`python -m tools.places.faces plan` on the build before the look step): of
+  165 people, 134 were copies of four Black Marsh.esm people (00FF4D, 02A1EE, 160E6A, 069B09) that have no baked
+  face in the player's files, 2 of Skyrim.esm with none found, 2 drew from our own template ArgoniaNWPlaces.esp:00134D
+  with none; 13 groups of people shared one source face (Helstrom 31, 31 and 30). Dee-kai
+  (outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T): record female, people row male.
+- Built: each person's own look (`tools/places/looks.py` `person_look`, measured race limits in
+  `newworld/sources/looks/race_parts.json`), written into the record by `People.cs`; `tools/places/faces.py`
+  (plan, copies of an unchanged source face, bake list, take, check); the `facegen` stage in
+  `infra/gpu-box/records_jobs.ps1` and `.sh`; the check and bake wired into `infra/gpu-box/places_deploy.sh`.
+  Design: `docs/design/appearances.md` sections 3 and 5; note `docs/phases/owner-108-faces-note.md`.
+- Unproven until the deploy: the Creation Kit's `-ExportFaceGenData:<plugin>` argument form (in our research lists,
+  never run by us). `records_jobs.sh facegen --one` is the one-person proof.
