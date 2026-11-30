@@ -24,7 +24,7 @@ native law.
 - The guards are built VeryAggressive and share no faction with the camp's people.
 
 **Last check (2026-11-30).**
-- Build and check: 17 of 17 green, with 5 accepted overlaps. The built check is current.
+- Build and check on origin/main 74d943b8a: 17 of 17 green, with 5 accepted overlaps. The built check is current. Jeeta-Sakka now stands beside the longhouse fire at (-43570, 127760), not on its centre.
 - `spacing`: 0 failing.
 - `draft people` (fixed stage): 6 kept as hand-set; indoors at 13:00 67% (measure 64%), at 21:00 67% (measure 65%).
 - `handover`: clean.
