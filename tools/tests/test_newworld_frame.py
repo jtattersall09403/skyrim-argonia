@@ -27,16 +27,18 @@ def sample(g: su.Grid, x: float, y: float) -> tuple[int, int]:
 def test_a_place_keeps_its_game_coordinates_and_cell_when_the_grid_grows():
     for pid, cell in (("helstrom", (-8, -148)), ("stormhold", (-4, -124))):
         p = PLACES[pid]
-        assert (int(p["world_x"] // su.CELL_UNITS), int(p["world_y"] // su.CELL_UNITS)) == cell
-        (ro, co), (rn, cn) = sample(OLD, p["world_x"], p["world_y"]), sample(NEW, p["world_x"], p["world_y"])
+        wx, wy = f.source_xy(p["world_x"], p["world_y"])        # the grids are the map's own frame; the world's origin moves
+        assert (int(wx // su.CELL_UNITS), int(wy // su.CELL_UNITS)) == cell
+        assert f.source_cell(int(p["world_x"] // su.CELL_UNITS), int(p["world_y"] // su.CELL_UNITS)) == cell
+        (ro, co), (rn, cn) = sample(OLD, wx, wy), sample(NEW, wx, wy)
         assert (rn - ro, cn - co) == (512, 512)                      # the grid grew at the origin corner
         for g, (r, c) in ((OLD, (ro, co)), (NEW, (rn, cn))):         # the cell's own samples hold the place in both
             r0, r1 = g.cell_rows(cell[1])
             c0, c1 = g.cell_cols(cell[0])
             assert r0 <= r <= r1 and c0 <= c <= c1
             # and a sample's game coordinates come from the grid's own origin
-            assert abs(g.origin_x + c * su.VERTEX_SPACING_UNITS - p["world_x"]) <= 64
-            assert abs(g.origin_y - r * su.VERTEX_SPACING_UNITS - p["world_y"]) <= 64
+            assert abs(g.origin_x + c * su.VERTEX_SPACING_UNITS - wx) <= 64
+            assert abs(g.origin_y - r * su.VERTEX_SPACING_UNITS - wy) <= 64
     assert (OLD.cx0, OLD.cy_top) == (-84, -95) and (NEW.cx0, NEW.cy_top) == (-100, -79)
 
 

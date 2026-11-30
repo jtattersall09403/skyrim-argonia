@@ -788,7 +788,7 @@ DOC_FIELDS = {"licence", "permission_summary", "ai_clause", "permission_ask", "p
               "conflicts", "linked_or_forked_by", "plugins",
               "name", "why", "note", "drop_note", "keep_note", "vanilla_note",
               "permissions_evidence", "ai_clause_evidence", "author", "settings_why", "settings_note", "install_note",
-              "drop_why", "contents", "required"}
+              "drop_why", "contents", "required", "pick_note"}
 LAID_FIELDS = {"id", "group", "source", "profile", "sha256", "version", "archive", "size_kb", "asset_only", "from",
                "pick", "pick_to", "masters", "ini", "convert_le", "install", "drop", "drop_nonascii", "check", "files",
                "fomod", "vanilla_files", "nested", "inner_rars"}
@@ -796,7 +796,9 @@ LAID_FIELDS = {"id", "group", "source", "profile", "sha256", "version", "archive
 # stamp is rewritten under the current key; the second is the first plus the two fields 2026-11-29 added
 _PRE = {"licence", "permission_summary", "ai_clause", "permission_ask", "permission_evidence", "runtime",
         "conflicts", "linked_or_forked_by", "plugins", "name", "why", "note", "drop_note", "keep_note", "vanilla_note"}
-EARLIER_DOC = (_PRE, _PRE | {"permissions_evidence", "ai_clause_evidence"})
+_PRE2 = _PRE | {"permissions_evidence", "ai_clause_evidence"}
+# the third is the current set before pick_note (a note on a row's pick, added 2026-11-30)
+EARLIER_DOC = (_PRE, _PRE2, DOC_FIELDS - {"pick_note"})
 
 
 def stage_key(m, doc=DOC_FIELDS) -> str:

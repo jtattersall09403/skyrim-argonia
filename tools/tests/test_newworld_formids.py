@@ -1,6 +1,7 @@
 """The world plugin's form id registry (newworld/sources/world_formids.json, ArgoniaPlugin FormIds.cs): the committed
 file is whole and in its one form, its blocks stand clear of the ids placed by formula, and the registry's rules hold
-(`formids selftest`: a re-place, a land texture or a blend more, a full block, the file's bytes)."""
+(`formids selftest`: a re-place, a land texture or a blend more, a full block, the file's bytes). A region name may end
+in `@<isle>`: an isle's copy of a mainland region (docs/design/worldspaces.md, Regions)."""
 import json
 import os
 import re
@@ -16,7 +17,7 @@ FILE = REPO / "newworld/sources/world_formids.json"
 DOTNET = Path.home() / ".dotnet"
 # ids placed by formula (tools/newworld/idspace.py: every allocator's range): no block may reach into them
 FORMULA = {k: v for k, v in idspace.SPAN.items() if k not in idspace.REGISTRY and k != "seeded"}
-NAME = re.compile(r"(copy:[0-9A-F]{6}:.+\.es[pml]|alttex:[0-9A-F]{6}:.+\.es[pml]:\d+|ltex:\S+|watr:\S+|blend#[0-9a-f]{12}|region:[\w-]+|location:[\w-]+|eco:.+@D\d.*|eco-damage:-?\d+|eco-outfit:.+@D\d.*|harvest(-ingr)?:\w+|travel:[\w:-]+|smithing:.+|smithing-new:\w+)")
+NAME = re.compile(r"(copy:[0-9A-F]{6}:.+\.es[pml]|alttex:[0-9A-F]{6}:.+\.es[pml]:\d+|ltex:\S+|watr:\S+|blend#[0-9a-f]{12}|region:[\w-]+(@[\w-]+)?|location:[\w-]+|eco:.+@D\d.*|eco-damage:-?\d+|eco-outfit:.+@D\d.*|harvest(-ingr)?:\w+|travel:[\w:-]+|smithing:.+|smithing-new:\w+)")
 
 
 def span(s: str) -> tuple[int, int]:
