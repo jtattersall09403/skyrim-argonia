@@ -457,6 +457,36 @@ def home_beds(st: Standing) -> dict[str, list[str]]:
     return out
 
 
+def days_guard(st: Standing, set_: dict, inside) -> None:
+    """The day and evening stops the people stage wrote stand in the place's footprint and no nearer a hostile of
+    the place's quests than the spacing rule (tools/places/spacing.py); else the stage fails."""
+    from tools.places import quest_spots, spacing
+    from tools.places.draft import people
+    _, _, where = people.footprint(st.place, st.ext)
+    kind = spacing.place_kind(st.place_id)
+    need = spacing.HOSTILE_M.get(kind, spacing.DEFAULT_M) * spacing.M
+    pl = spacing.placements(quest_spots.records())
+    hostiles = [q["pos"][:2] for q in st.files.get("quests") or []
+                if (q.get("space") or "exterior") == "exterior" and q.get("pos")
+                and (pl.get((q.get("quest"), q.get("ref"))) or {}).get("hostile")
+                and (pl.get((q.get("quest"), q.get("ref"))) or {}).get("enabled") is not False]
+    bad = []
+    for p in st.files["people"]:
+        if p["id"] not in set_:
+            continue
+        day, evening = set_[p["id"]]
+        last = max(p.get("routine") or [], key=lambda s: s["start"])
+        wrote = [s for s in p.get("routine") or [] if s.get("kind") == "wander" and s.get("start") == 8 and day]
+        for s_ in wrote + ([last] if evening else []):
+            if not inside(s_.get("at")):
+                bad.append(f"{p['id']} {s_['start']}:00 stands outside the place's footprint")
+            q = where(s_.get("at"))
+            if q and any(math.dist(q, h) < need for h in hostiles):
+                bad.append(f"{p['id']} {s_['start']}:00 stands within {need / spacing.M:.0f} m of a hostile")
+    if bad:
+        raise StageError(f"draft people {st.place_id}: " + "; ".join(bad[:8]))
+
+
 def people_stage(st: Standing, log=print) -> None:
     from tools.places import identities
     from tools.places.draft import people
@@ -496,9 +526,15 @@ def people_stage(st: Standing, log=print) -> None:
     moved = people.work_stops(st.files["people"])
     if moved:
         log(f"draft people {st.place_id}: the work hours at the work stop for {', '.join(moved)}")
-    set_ = people.days(st.files["people"], place_record(st.place_id)[0].get("place_kind_id"))
-    if set_:
-        log(f"draft people {st.place_id}: the day and the late evening by the kind of place for {len(set_)} people")
+    spots, inside = people.public_spots(st.place, st.ext)
+    kind = place_record(st.place_id)[0].get("place_kind_id")
+    got = people.days(st.files["people"], kind, spots=spots, inside=inside)
+    log(f"draft people {st.place_id}: the day and the late evening by the kind of place ({kind}): "
+        f"{len(got['set'])} set, {len(got['hand'])} kept as hand-set (routine_hand), {len(got['left'])} with no "
+        f"wander to set; outdoors at {len(spots)} public spots; indoors at 13:00 {got['shares']['13']:.0%} "
+        f"(measure {got['shares']['measure13']:.0%}), at 21:00 {got['shares']['21']:.0%} "
+        f"(measure {got['shares']['measure21']:.0%})")
+    days_guard(st, got["set"], inside)
     people.apply_identities(st.files["people"], who)
 
 

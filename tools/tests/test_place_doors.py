@@ -85,7 +85,7 @@ def test_evenings_by_kind_of_place_follow_the_measure():
     for kind in ("city", "town", "village", "farm", "tribal-camp"):
         for inn in (True, False):
             folk = _folk(200, inn)
-            got = dpeople.days(folk, kind)
+            got = dpeople.days(folk, kind)["set"]
             want = dpeople.EVENINGS[dpeople.measured_kind(kind)][inn]
             for where, sh in zip(dpeople.EVENING_WHERE, want):
                 share = sum(1 for d, e in got.values() if e == where) / 200
@@ -109,12 +109,56 @@ def test_day_and_evening_are_stable_and_skip_hand_set_and_trades():
     a, b = _folk(200, True, trade=20), _folk(200, True, trade=20)
     b[5]["routine_hand"] = True
     b[5]["routine"][-1]["at"] = {"space": "H9", "radius": 5}
-    ga, gb = dpeople.days(a, "town"), dpeople.days(b, "town")
-    assert {k: v for k, v in ga.items() if k != b[5]["id"]} == gb and b[5]["routine"][-1]["at"]["radius"] == 5
-    assert ga == dpeople.days(a, "town")                     # the same result twice
-    day = [st["at"] for p in a[21:] for st in p["routine"] if st["kind"] == "wander" and st["start"] == 8]
-    indoors = sum(1 for at in day if at["space"] != "exterior") / len(day)
-    assert abs(indoors - dpeople.IDLE_INDOORS["town"]) <= 0.07
+    ga, gb = dpeople.days(a, "town")["set"], dpeople.days(b, "town")
+    assert gb["hand"] == [b[5]["id"]] and b[5]["routine"][-1]["at"]["radius"] == 5
+    assert {k: v for k, v in ga.items() if k != b[5]["id"]} == gb["set"]
+    assert ga == dpeople.days(a, "town")["set"]              # the same result twice
+    sh = dpeople.days(a, "town")["shares"]            # the whole place's day lands on the measure, work rooms and all
+    assert abs(sh["13"] - dpeople.DAY_INDOORS["town"]) <= 0.05 and sh["measure13"] == dpeople.DAY_INDOORS["town"]
+    spots = [{"space": "exterior", "ref": f"s{i}", "radius": 512} for i in range(9)]
+    c = _folk(90, True)
+    dpeople.days(c, "city", spots=spots)
+    for hour in (13, 21):                              # spread over the public spots: a few to a point at any hour
+        at = [str(s["at"]) for p in c for s in [dpeople.stop_at(p, hour)] if s and s["at"]["space"] == "exterior"]
+        assert at and max(at.count(x) for x in set(at)) <= 6, (hour, len(at))
     for p in a[1:21]:                                         # people with a trade keep their work stop
         assert ga[p["id"]][0] is None
         assert next(st for st in p["routine"] if st["kind"] == "work")["at"] == p["work"]
+
+
+def test_days_on_jal_veesa_and_ashgate_shapes():
+    """Jal-Veesa: residents with a trade (a work ref 256 across: a weir, the boat-wright's yard) keep their day; one
+    working at a ruin outside the place spends an outdoors evening at a public spot of the place, never the ruin.
+    Ashgate Landing: tent camp people (home "exterior", a bed outdoors) spend an evening at home at their own bed."""
+    ext = [{"id": f"j.hut{i}", "pos": [1000.0 * i, 0.0, 0.0], "kind": "static"} for i in range(5)] + [
+        {"id": "j.weir", "pos": [500.0, 300.0, 0.0], "kind": "static"},
+        {"id": "j.ruin", "pos": [13200.0, 0.0, 0.0], "kind": "static"},          # 160 m east of the middle
+        {"id": "j.pot", "pos": [2000.0, 500.0, 0.0], "kind": "furniture"},
+        {"id": "j.tent0", "pos": [3000.0, -500.0, 0.0], "kind": "furniture"}]
+    place = {"radius_m": 120, "stations": {"found": {"cooking-pot": ["j.pot"]}}}
+    spots, inside = dpeople.public_spots(place, ext)
+    assert spots == [{"space": "exterior", "ref": "j.pot", "radius": 512}]
+    assert not inside({"space": "exterior", "ref": "j.ruin"}) and inside({"space": "Hut"})
+
+    def person(i, work, home="Hut", bed=None):
+        w = dict(work)
+        return {"id": f"j.person.{i}", "role": "resident", "home": home, "work": w, "bed": bed or {"space": home},
+                "routine": dpeople.routine("resident", bed or {"space": home}, w, {"space": home}, dict(w))}
+    weir = {"space": "exterior", "ref": "j.weir", "radius": 256}
+    ruin = {"space": "exterior", "ref": "j.ruin", "radius": 256}
+    folk = [person(i, weir) for i in range(40)] + [person(100 + i, ruin) for i in range(40)]
+    tent = {"space": "exterior", "ref": "j.tent0", "radius": 128}
+    folk += [person(200 + i, {"space": "exterior", "pos": [2000.0, 0.0], "radius": 1024}, "exterior", tent)
+             for i in range(40)]
+    got = dpeople.days(folk, "tribal-camp", spots=spots, inside=inside)
+    for p in folk[:80]:
+        assert got["set"][p["id"]][0] is None                       # a trade keeps its day at its work stop
+        assert next(s for s in p["routine"] if s["start"] == 8)["at"] == p["work"]
+    for p in folk:
+        e, at = got["set"][p["id"]][1], p["routine"][-1]["at"]
+        if e == "outdoors":
+            assert at == (weir if p["work"] == weir else spots[0])
+        if e != "home" or p["home"] != "exterior":
+            assert inside(at), (p["id"], at)
+    tents = [p for p in folk[80:] if got["set"][p["id"]][1] == "home"]
+    assert len(tents) >= 20 and all(p["routine"][-1]["at"]["ref"] == "j.tent0" for p in tents)

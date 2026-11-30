@@ -63,9 +63,12 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    made only for sleeping; a camp's people eat at its fire.
 8. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
    day and the late evening go by the kind of place, and the `people` stage sets both (`people.days`):
-   - By day a person with a trade is at their work stop (a trade with a room works in that room); a grown-up with no
-     trade is in their own home's room for the share of idle hours Skyrim spends indoors (town-life section 7: a
-     city 78%, a town 62%, a stronghold or camp 45%, a village or farm 35%) and outdoors in the town the rest.
+   - By day a person with a trade (a work stop of their own: a room, a station, a weir, a stall; whatever their
+     role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
+     stop, or only the town-wide wander spot) is in their own home's room or outdoors, split so the whole place's
+     day lands on town-life section 7's "Day indoors" for its kind (a city 73%, a town 63%, a stronghold or camp 64%,
+     a village or farm 40%): the work rooms count first and the tradeless make up the rest. The stage prints the
+     place's share indoors at 13:00 and 21:00 beside the measure.
      Nobody's day is spent at the inn.
    - The late evening (the last wander, from 20) goes to the inn, the person's own home, another household's home or
      outdoors by town-life section 10's shares for the kind of place, with an inn and without (`people.EVENINGS`):
@@ -73,6 +76,12 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      third home; a place with no inn sends nobody to an inn and never gains one for this rule, and its people are at
      home (about two thirds) or outdoors. A measured row resting on fewer than three settlements or twenty adults
      is pooled with its nearest kind (town-life section 10, "Thin rows").
+   - Home is the person's own room, or for a tent's or camp's sleeper their own bed. Outdoors is a spot of the place
+     itself: the person's own outdoor work stop when it stands in the place's footprint (`radius_m` round the middle
+     of its pieces), else one of its public outdoor spots (its stations standing outdoors and its map marker),
+     spread over them by the person's hash; never a spot outside the footprint. The stage fails when a stop it
+     writes stands outside the footprint or nearer a quest's hostile than the spacing rule, and prints how many
+     people it set, kept as hand-set and left.
    - Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
      their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
      is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on

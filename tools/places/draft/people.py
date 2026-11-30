@@ -452,9 +452,9 @@ MEASURED_KIND = {"city": "city", "town": "town", "farm": "farm", "homestead": "f
                  "tribal-camp": "stronghold", "outlaw-camp": "stronghold", "fort": "stronghold", "keep": "stronghold",
                  "prison": "stronghold"}   # everything else (village, hamlet, outpost, mine, camp...) is "village"
 
-# Section 7, "Idle hours indoors": the share of a named person's hours with no work that are spent indoors. Farms have
-# no row of their own there; they take the villages' (King of the Murkmire's villages, 35%).
-IDLE_INDOORS = {"city": 0.78, "town": 0.62, "stronghold": 0.45, "village": 0.35, "farm": 0.35}
+# Section 7, "Day indoors": the share of a named person's day (8 to 20) spent indoors, the whole place's. Farms have
+# no row of their own there; they take the villages' (King of the Murkmire's villages, 40%, 10 settlements, 48 people).
+DAY_INDOORS = {"city": 0.73, "town": 0.63, "stronghold": 0.64, "village": 0.40, "farm": 0.40}
 
 # Section 10, the late evening's person-times: (inn, own home, another's home, outdoors), each row with the
 # settlements and adults it rests on. Work, hall, travelling and no package are left out and the four shares taken
@@ -494,14 +494,28 @@ def measured_kind(kind: str | None) -> str:
     return MEASURED_KIND.get(kind or "", "village")
 
 
-def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None) -> dict[str, tuple]:
+def has_trade(p: dict) -> bool:
+    """A person with a work stop of their own: a room, a station, a weir, a stall. A town-wide wander spot (outdoors,
+    1024 or more across) or no work at all is no trade."""
+    w = p.get("work")
+    if not isinstance(w, dict) or not w:
+        return False
+    return not ((w.get("space") or "exterior") == "exterior" and float(w.get("radius") or 0) >= 1024)
+
+
+def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None, spots: list[dict] | None = None,
+         inside=None) -> dict:
     """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-routines rule 8).
-    A grown-up with no trade spends the day (their wander from 8) in their own home's room by the measured share of
-    idle hours indoors, else outdoors at the town; people with a trade keep their work stop. The last wander of the
-    day (from 20) goes to the inn, the person's own home, another household's home or outdoors by the measured shares
-    with and without an inn; a place with no inn sends nobody to one. Each choice is a stable hash of the person's id,
-    one salt per decision, so a rerun gives the same. Guards, the innkeeper and a person whose row says
-    `routine_hand` (a routine set by hand) keep theirs. Returns {id: (day, evening)} of the people it set."""
+    A person with a trade keeps their day at their work stop. A grown-up with no trade spends the day (their wander
+    from 8) in their own home's room by the measured share of idle hours indoors, else outdoors. The last wander of
+    the day (from 20) goes to the inn, the person's own home (a tent's people to their own bed), another household's
+    home or outdoors by the measured shares with and without an inn; a place with no inn sends nobody to one.
+    Outdoors is the person's own outdoor work stop when it stands in the place (`inside(spot)`), else one of the
+    place's public outdoor `spots` (its fire, pot, shrine, landing), chosen by the person's hash so people spread
+    over them; with none given, the stop stays as it is. Each choice is a stable hash of the person's id, one salt per
+    decision. Guards, the innkeeper and a person whose row says `routine_hand` keep theirs.
+    Returns {"set": {id: (day, evening)}, "hand": [ids kept as hand-set], "left": [ids with no day or evening to
+    set]}."""
     inn = next(((p.get("work") or {}).get("space") for p in folk
                 if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
     if inn is None:
@@ -511,25 +525,52 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None)
     row = measured_kind(kind)
     shares = EVENINGS[row][bool(has_inn)]
     total = float(sum(shares))
-    town = next((p["work"] for p in folk if p.get("role") == "resident" and (p.get("work") or {}).get("pos")), None) \
-        or {"space": "exterior", "radius": 1024}
+    spots = [s for s in (spots or []) if inside is None or inside(s)]
 
-    def home_of(p):
+    def room_of(p):
         h = p.get("home")
         return h if h not in (None, "exterior", inn) else None
-    homes = sorted({h for h in (home_of(p) for p in folk) if h})
-    out: dict[str, tuple] = {}
-    for p in folk:
-        if p.get("role") in ("guard", "innkeeper") or not p.get("routine") or p.get("routine_hand"):
+
+    def home_spot(p):
+        if room_of(p):
+            return {"space": room_of(p), "radius": 1024}
+        b = p.get("bed")
+        if isinstance(b, dict) and (b.get("space") or "exterior") == "exterior" and (b.get("ref") or b.get("pos")):
+            return {**b, "radius": 256}        # a tent's or a camp's sleeper: at their own bed
+        return None
+
+    def outdoors(p, cur):
+        w = p.get("work")
+        if has_trade(p) and (w.get("space") or "exterior") == "exterior" and (inside is None or inside(w)):
+            return dict(w)
+        if spots:
+            return dict(spots[int(_draw("outdoors", p["id"]) * len(spots))])
+        return cur
+    homes = sorted({h for h in (room_of(p) for p in folk) if h})
+    adults = [p for p in folk if p.get("role") not in ("guard", "innkeeper") and p.get("routine")]
+
+    def day_stop(p):
+        return next((s for s in p["routine"] if s.get("kind") == "wander" and s.get("start") == 8), None)
+    # the tradeless people with a room of their own make up the place's day indoors to the measure: the share of
+    # them indoors is what the rest (work rooms, outdoor trades, hand-set days) leave to reach DAY_INDOORS
+    free = [p for p in adults if not p.get("routine_hand") and day_stop(p) is not None and not has_trade(p)
+            and room_of(p)]
+    fixed_in = sum(1 for p in adults if p not in free and indoor_at(p, 13))
+    want = DAY_INDOORS[row] * len(adults) - fixed_in
+    # exactly that many, the first by each person's hash: a small place lands on the measure as a big one does
+    indoors_ids = {p["id"] for p in sorted(free, key=lambda p: _draw("day-indoors", p["id"]))[:max(0, round(want))]}
+    out: dict = {"set": {}, "hand": [], "left": []}
+    for p in adults:
+        if p.get("routine_hand"):
+            out["hand"].append(p["id"])
             continue
-        home = home_of(p)
+        home, room = home_spot(p), room_of(p)
         day = None
-        if p.get("role") == "resident":
-            st = next((s for s in p["routine"] if s.get("kind") == "wander" and s.get("start") == 8), None)
-            if st is not None:
-                indoors = bool(home) and _draw("day-indoors", p["id"]) < IDLE_INDOORS[row]
-                st["at"] = {"space": home, "radius": 1024} if indoors else dict(town)
-                day = "home" if indoors else "outdoors"
+        st = day_stop(p)
+        if st is not None and not has_trade(p):
+            indoors = p["id"] in indoors_ids
+            st["at"] = {"space": room, "radius": 1024} if indoors else outdoors(p, st.get("at"))
+            day = "home" if indoors else "outdoors"
         evening = None
         last = max(p["routine"], key=lambda s: s["start"])
         if last.get("kind") == "wander" and last["start"] >= 20:
@@ -539,7 +580,7 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None)
                 if x < acc:
                     evening = where
                     break
-            others = [h for h in homes if h != home]
+            others = [h for h in homes if h != room]
             if evening == "other-home" and not others:
                 evening = "home"
             if evening == "home" and not home:
@@ -547,14 +588,71 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None)
             if evening == "inn":
                 last["at"] = {"space": inn, "radius": 1024}
             elif evening == "home":
-                last["at"] = {"space": home, "radius": 1024}
+                last["at"] = dict(home)
             elif evening == "other-home":
                 last["at"] = {"space": others[int(_draw("other-home", p["id"]) * len(others))], "radius": 1024}
             else:
-                last["at"] = dict(town)
+                last["at"] = outdoors(p, last.get("at"))
         if day or evening:
-            out[p["id"]] = (day, evening)
+            out["set"][p["id"]] = (day, evening)
+        else:
+            out["left"].append(p["id"])
+    n = len(adults) or 1
+    out["shares"] = {"13": round(sum(indoor_at(p, 13) for p in adults) / n, 2), "measure13": DAY_INDOORS[row],
+                     "21": round(sum(indoor_at(p, 21) for p in adults) / n, 2),
+                     "measure21": round(sum(shares[:3]) / total, 2)}
     return out
+
+
+def stop_at(p: dict, hour: int) -> dict | None:
+    """The routine stop that covers `hour` (a stop may run past midnight)."""
+    for s in p.get("routine") or []:
+        if (hour - s["start"]) % 24 < s["hours"]:
+            return s
+    return None
+
+
+def indoor_at(p: dict, hour: int) -> bool:
+    s = stop_at(p, hour)
+    return bool(s) and ((s.get("at") or {}).get("space") or "exterior") != "exterior"
+
+
+def footprint(place: dict, ext: list[dict]):
+    """(centre (x, y), radius in units, spot -> (x, y) or None) of a place: its middle (place.json `fit.anchor`, else
+    the median of its own outdoor pieces) and place.json `radius_m` (70 units to the metre)."""
+    import statistics
+    by = {r["id"]: r for r in ext}
+    own = [r["pos"] for r in ext if r.get("pos") and not r.get("removed") and r.get("layer", "place") != "world"]
+    anchor = (place.get("fit") or {}).get("anchor")     # where the draft set the source's middle on our ground
+    centre = (float(anchor[0]), float(anchor[1])) if anchor else \
+        (statistics.median(q[0] for q in own), statistics.median(q[1] for q in own)) if own else (0.0, 0.0)
+    radius = float(place.get("radius_m") or 60) * 70.0
+
+    def where(spot):
+        if not isinstance(spot, dict) or (spot.get("space") or "exterior") != "exterior":
+            return None
+        q = spot.get("pos") or (by.get(spot.get("ref")) or {}).get("pos")
+        return (float(q[0]), float(q[1])) if q else None
+    return centre, radius, where
+
+
+def public_spots(place: dict, ext: list[dict]) -> tuple[list[dict], callable]:
+    """The place's public outdoor spots where people spend time outdoors (its stations standing outdoors: the cooking
+    pot or fire, the tanning rack, the shrine's Hist; its map marker), each inside the footprint, else its middle;
+    and `inside(spot)`: whether a spot stands in the footprint (an indoor spot always does)."""
+    centre, radius, where = footprint(place, ext)
+
+    def inside(spot):
+        if isinstance(spot, dict) and (spot.get("space") or "exterior") != "exterior":
+            return True
+        q = where(spot)
+        return q is not None and math.dist(q, centre) <= radius
+    by = {r["id"]: r for r in ext}
+    found = ((place.get("stations") or {}).get("found") or {})
+    ids = [i for k in sorted(found) for i in found[k] or [] if i in by and not by[i].get("removed")]
+    ids += [r["id"] for r in ext if r.get("map_marker") and not r.get("removed")]
+    spots = [s for s in ({"space": "exterior", "ref": i, "radius": 512} for i in dict.fromkeys(ids)) if inside(s)]
+    return spots or [{"space": "exterior", "pos": [round(centre[0], 1), round(centre[1], 1)], "radius": 512}], inside
 
 
 def guard_count(buildings: int) -> int:

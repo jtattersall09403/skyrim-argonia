@@ -94,6 +94,16 @@ def sk(local: str) -> str:
     return f"Skyrim.esm:{local}"
 
 
+def stop_height(x: float, y: float, things: list[dict], bases: dict, ground_z) -> float:
+    """Where one stands at (x, y): the deck of a walked piece built there (a pier, a walkway), by the jail's own test
+    (tools/places/draft/jail.py `stand`, the pieces' whole footprints), else the land (`ground_z(x, y)`)."""
+    from tools.places.draft import jail as dj
+    if not things:
+        return ground_z(x, y)
+    g = type("G", (), {"height": staticmethod(ground_z), "water": staticmethod(lambda x_, y_: None)})
+    return float(dj.stand(x, y, things, bases, g)[0])
+
+
 class Bad(Exception):
     """A fault of one person's row: listed as a problem, the rest still planned."""
 
@@ -185,8 +195,23 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             if at.get("space", "exterior") != "exterior":
                 raise Bad(f"people.jsonl: a stop in {at['space']} at {at['pos']} has no height: a room has no ground to "
                           f"seat it on; give [x, y, z] or name a ref")
-            at["pos"] = [at["pos"][0], at["pos"][1], ground_z(*at["pos"])]
+            at["pos"] = [at["pos"][0], at["pos"][1], stand_z(*at["pos"])]
         return at
+
+    walked: dict = {}
+
+    def stand_z(x, y):
+        """A 2-D stop's height: the deck of the walked piece under it (a pier, a walkway: jail.stand, the pieces'
+        whole footprints), else the built land."""
+        if "things" not in walked:
+            try:
+                from tools.places.draft.stages import Standing
+                st = Standing(pid)
+                walked["things"] = [r for r in st.ext if not r.get("removed")]
+                walked["bases"] = st.bases
+            except Exception:  # noqa: BLE001  no draft bundle to read the pieces from: the land alone
+                walked["things"], walked["bases"] = [], {}
+        return stop_height(x, y, walked["things"], walked["bases"], ground_z)
 
     def place_at(at: dict, why: str) -> str:
         """A routine stop's target: the named ref of the place, else a persistent XMarkerHeading of ours there."""

@@ -78,3 +78,16 @@ def test_a_guard_of_a_jail_less_town_speaks_no_arrest_lines_and_a_stop_by_space_
     B.PROBLEMS.clear()
     out = people.plan({"place": {"place_id": "t"}, "people": [row]}, S, Ids(), facts(), [])
     assert out["actors"][0]["pos"] == [7.0, 7.0, 7.0]  # by the door, not at the jail marker
+
+
+def test_a_flat_stop_on_a_pier_stands_on_its_planks_not_the_mud_under_it():
+    """A 2-D outdoor stop (the raft-master's on Helstrom's pier) takes the pier's deck by jail.stand's whole-footprint
+    test, at the joint of two sections too; off the pier it takes the land."""
+    dock = {"key": "S:dock", "edid": "DockStrSol01", "bounds": [[-167, -256, -438], [161, 256, 69]]}
+    things = [{"id": "t.a", "base": "S:dock", "kind": "building", "pos": [0.0, 0.0, 158.0], "rot": [0, 0, 0], "walk": 0.1},
+              {"id": "t.b", "base": "S:dock", "kind": "building", "pos": [0.0, 470.0, 158.0], "rot": [0, 0, 0], "walk": 0.1}]
+    mud = lambda x, y: 40.0  # noqa: E731
+    assert people.stop_height(0.0, 100.0, things, {"S:dock": dock}, mud) == 158.1
+    assert people.stop_height(0.0, 240.0, things, {"S:dock": dock}, mud) == 158.1     # the joint
+    assert people.stop_height(2000.0, 0.0, things, {"S:dock": dock}, mud) == 40.0
+    assert people.stop_height(0.0, 100.0, [], {}, mud) == 40.0

@@ -31,10 +31,11 @@ def thing(ref: dict, bases: dict) -> dict:
             "edid": base.get("edid"), "model": base.get("model"), "bounds": list(b[0]) + list(b[1]) if b else None}
 
 
-def inside(p, ref: dict, bases: dict, z: bool = True, pad: float = 0.0) -> bool:
-    """Whether point p stands inside ref's record box, by the build's `obb_contains`. `pad` widens it in plan."""
+def inside(p, ref: dict, bases: dict, z: bool = True, pad: float = 0.0, shrink: float = SHRINK) -> bool:
+    """Whether point p stands inside ref's record box, by the build's `obb_contains`. `pad` widens it in plan;
+    `shrink` (the overlap test's own by default) 1.0 for the whole footprint."""
     t = thing(ref, bases)
-    return C.obb_contains(t, p, SHRINK, pad, z) and C.stands_in_solid(t, p)
+    return C.obb_contains(t, p, shrink, pad, z) and C.stands_in_solid(t, p)
 
 
 def _reach(ref: dict, bases: dict) -> float:

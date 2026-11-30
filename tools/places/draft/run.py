@@ -815,6 +815,9 @@ def draft(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, r
     counts["add"] = stages.run("add", place_id, places, bundles, log=lambda *_: None)
     st = stages.Standing(place_id, places, bundles)
     names.apply(st, lambda *_: None, gives)
+    # the day and the late evening Skyrim's kind of place has, over the place's own public spots (the people stage's)
+    spots, inside = people.public_spots(st.place, st.ext)
+    people.days(st.files["people"], rec.get("place_kind_id"), spots=spots, inside=inside)
     st.write()
     # a first spot for each quest thing the records put here (never over the owner's)
     counts["quests"] = stages.run("quests", place_id, places, bundles, log=lambda *_: None)
@@ -1318,7 +1321,6 @@ def draft_people(place_id, rec, gives, src, bases, our, spaces, clusters, fit, o
     for p in folk:
         if p["id"] in filled:
             p["base_from"] = pick_base("resident")
-    people.days(folk, rec.get("place_kind_id"))   # the day and the late evening Skyrim's kind of place has
     people.rebase(folk, src.npcs, pool, pool_npcs, who)   # each person on a base of their identity's sex and race
     # the source's own actors: stand-ins for ours, or left to the town rule
     base_users: dict[str, list[str]] = {}
