@@ -155,33 +155,59 @@ WALL_CELLS = 8     # two wall faces this many 16-unit cells apart or nearer are 
 
 
 def _wall_cells(s):
-    """A shell's wall cells and the height band each wall holds there (zlo, zhi; nan: no wall): its surface points
-    between a hand over its floor and a hand under its top (a hall's open cells hold only its floor and its vault;
-    an arch overhead holds only its own band), the thickness between a wall's two faces filled in."""
+    """A shell's wall cells and the height band each wall holds there (zlo, zhi; nan: no wall): the cells its upright
+    faces stand in (a hall's open cells hold only its floor and its vault, a dome's curve over the room is roof, not
+    wall), and the solid between two upright faces turned away from each other (a wall's two sides; two faces turned
+    toward each other bound a passage, which is air)."""
     import numpy as np
     from tools.places import shape
-    P = s.P
+    P, N = s.P, s.N
+    up = np.abs(N[:, 2]) < 0.5
+    P, N = P[up], N[up]
     i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
     j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
     ok = (i >= 0) & (i < s.walk_low.shape[0]) & (j >= 0) & (j < s.walk_low.shape[1])
-    i, j, z = i[ok], j[ok], P[ok, 2]
-    fl, top = s.walk_low[i, j], s.top[i, j]
-    mid = np.where(np.isnan(fl), True, z > fl + 40.0) & (z < top - 40.0)
-    lo = np.full(s.walk_low.shape, np.inf)
-    hi = np.full(s.walk_low.shape, -np.inf)
-    np.minimum.at(lo, (i[mid], j[mid]), z[mid])
-    np.maximum.at(hi, (i[mid], j[mid]), z[mid])
+    i, j, z, N = i[ok], j[ok], P[ok, 2], N[ok]
+    shp = s.walk_low.shape
+    lo = np.full(shp, np.inf)
+    hi = np.full(shp, -np.inf)
+    np.minimum.at(lo, (i, j), z)
+    np.maximum.at(hi, (i, j), z)
+    nx, ny = np.zeros(shp), np.zeros(shp)     # each face cell's facing, summed
+    np.add.at(nx, (i, j), N[:, 0])
+    np.add.at(ny, (i, j), N[:, 1])
     face = np.isfinite(lo)
-    for axis in (0, 1):    # a wall's two faces hold its thickness between them (a cloud is surface only)
-        F, L, H = (face, lo, hi) if axis == 0 else (face.T, lo.T, hi.T)
+    for axis, Nn in ((0, nx), (1, ny)):
+        F, L, H, D = (face, lo, hi, Nn) if axis == 0 else (face.T, lo.T, hi.T, Nn.T)
         for k in range(F.shape[1]):
             idx = np.flatnonzero(F[:, k])
             for a, b in zip(idx[:-1], idx[1:]):
-                if 1 < b - a <= WALL_CELLS:
+                if 1 < b - a <= WALL_CELLS and D[a, k] < 0 < D[b, k]:   # the low side faces down the axis, the high up
                     L[a + 1:b, k] = np.minimum(L[a + 1:b, k], max(L[a, k], L[b, k]))
                     H[a + 1:b, k] = np.maximum(H[a + 1:b, k], min(H[a, k], H[b, k]))
     occ = np.isfinite(lo) & (hi >= lo)
     return np.where(occ, lo, np.nan), np.where(occ, hi, np.nan)
+
+
+def _roofed(s) -> dict:
+    """A shell's level faces per cell: {(i, j): [[z, sign of the face's normal z], ...]} (faces within 60 degrees of
+    level). A point whose nearest such face above faces down stands under the room's ceiling or roof, in its air: a
+    thatch dome curves down to the floor round its whole room, and its curve over a bed is roof, not wall."""
+    import numpy as np
+    from tools.places import shape
+    got = getattr(s, "_roofed", None)
+    if got is not None:
+        return got
+    P, N = s.P, s.N
+    lvl = np.abs(N[:, 2]) > 0.5
+    P, nz = P[lvl], N[lvl, 2]
+    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
+    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
+    out: dict = {}
+    for a, b_, z, n in zip(i.tolist(), j.tolist(), P[:, 2].tolist(), np.sign(nz).tolist()):
+        out.setdefault((a, b_), []).append((z, n))
+    s._roofed = {k: np.asarray(v, float) for k, v in out.items()}
+    return s._roofed
 
 
 def shell_cut_depth(s, b, margin: float = BLEED) -> float:
@@ -207,11 +233,22 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     if not len(P):
         return 0.0
     fl = s.walk_low[i, j]
-    under = np.where(np.isnan(fl), -1.0, fl - P[:, 2])
+    # under the floor only where the floor passes through the thing: a walked face over its top is a roof's outside
+    # or a loft (the lowest walked face of a column with no floor is the roof's top), never a floor it sank under
+    under = np.where(np.isnan(fl) | (fl > float(b.hi[2])), -1.0, fl - P[:, 2])
     free = np.argwhere(~occ)
     wall = np.full(len(P), -1.0)
     inw = occ[i, j] & np.where(np.isnan(fl), True, P[:, 2] > fl + margin)
     inw &= (P[:, 2] >= np.nan_to_num(zlo[i, j], nan=np.inf) - margin) & (P[:, 2] <= np.nan_to_num(zhi[i, j], nan=-np.inf))
+    if inw.any():   # under the room's own ceiling or roof (its nearest level face over the point faces down) is air
+        roof = _roofed(s)
+        for k in np.flatnonzero(inw):
+            zs = roof.get((int(i[k]), int(j[k])))
+            if zs is None:
+                continue
+            over = zs[zs[:, 0] > P[k, 2]]
+            if len(over) and over[np.argmin(over[:, 0]), 1] < 0:
+                inw[k] = False
     if inw.any() and len(free):
         q = np.stack([i[inw], j[inw]], 1)
         d = np.sqrt(((q[:, None, :] - free[None, :, :]) ** 2).sum(-1)).min(1) * shape.CELL - shape.CELL / 2
