@@ -184,6 +184,14 @@ def test_the_server_converts_a_tablet_batch_and_records_what_a_browser_holds(tmp
             far["ops"][0]["after"]["pos"] = [5_000_000, 0, 0]
             r = await c.put("/api/place/helstrom/saves/autosave", json=far)
             assert r.status == 409 and (await r.json()).get("quarantined")
+            # a save at a revision the server has moved on from (a tab that opened another place first, 28 November):
+            # refused, kept whole with its reason, and logged
+            stale = tablet_batch() | {"rev": 23, "frame": frames.stamp(MOVE)}
+            r = await c.put("/api/place/helstrom/saves/autosave", json=stale)
+            j = await r.json()
+            assert r.status == 409 and j["kept"].endswith(".json")
+            kept = json.loads((out / "quarantine" / "helstrom" / j["kept"]).read_text())
+            assert [o["id"] for o in kept["body"]["ops"]] == [o["id"] for o in stale["ops"]] and "another tab" in kept["why"]
             r = await c.post("/api/held", json={"browser": "tablet-1", "places": {
                 "outpost-m11-m63": {"saves": 1, "ops": 23, "since": "2026-11-24T10:00:00Z"}}})
             assert r.status == 200
@@ -198,3 +206,10 @@ def test_the_server_converts_a_tablet_batch_and_records_what_a_browser_holds(tmp
     from tools.places.studio import held
     said = held.lines(out, "outpost-m11-m63")
     assert len(said) == 1 and "23 ops" in said[0] and "since 2026-11-24" in said[0]
+    log = [json.loads(x) for x in (out / "studio-writes.log").read_text().splitlines()]
+    assert [(r["kind"], r["status"]) for r in log if r["place"] == "helstrom"] == [
+        ("autosave", 200), ("autosave", 200), ("autosave", 409), ("autosave", 409)]
+    assert all(r["bytes"] > 0 for r in log) and "another tab" in log[3]["reason"]
+    from tools.places import held as held_cli
+    monkeypatch.setattr(held_cli, "OUT", out)
+    assert any("autosave refused" in x and "another tab" in x for x in held_cli.refused_writes("helstrom"))

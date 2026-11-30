@@ -470,17 +470,22 @@ async def save_put(req: web.Request) -> web.Response:
         return jerr(409, f"this work was kept on the build machine but not applied: {r}. An agent will place it by "
                          "hand; nothing is lost", quarantined=str(r.path.name), current={"quarantined": True})
     locks = req.app["locks"]
+
+    def refused(status: int, msg: str, **extra) -> web.Response:
+        # a save not stored is never dropped: kept whole beside its reason, for him and for us (`places held`)
+        kept = frames.quarantine(cfg0.out, pid, f"refused-{sid}", body, msg)
+        return jerr(status, msg, kept=kept.name, **extra)
     async with locks.setdefault(pid, asyncio.Lock()):
         if finalising(req.app, pid, sid):
-            return jerr(409, "this save is being finalised, so it can no longer change; save under a new name",
-                        current={"final": True})
+            return refused(409, "this save is being finalised, so it can no longer change; save under a new name",
+                           current={"final": True})
         try:
             save = req.app["saves"].write(pid, sid, body)
         except Conflict as c:
-            return jerr(409, "this save was written by another tab or session since you loaded it; "
-                             "reload it, or save under a new name", current=c.current)
+            return refused(409, "another tab or session stored this place's save since this tab read it",
+                           current=c.current)
         except ValueError as e:
-            return jerr(400, str(e))
+            return refused(400, str(e))
     p = req.app["saves"].path(pid, sid)
     if save.get("repeat"):   # the same tablet write sent again: already stored, nothing new to keep
         return jok({"save_id": sid, "rev": save["rev"], "at": save["at"], "kept": "repeat"})
@@ -899,6 +904,38 @@ def access(req: web.Request, status: int) -> None:
         pass
 
 
+WRITES_MAX = 5_000_000   # bytes: then the log is rotated to .1 (the one before it dropped), never wiped
+WRITE_KIND = (("/saves/autosave", "autosave"), ("/saves/", "save"), ("/notes/send", "notes-send"), ("/notes", "note"),
+              ("/needs/changed", "need-change"), ("/finalise", "finalise"), ("/lessons/now", "lessons"))
+
+
+def writes(req: web.Request, r: web.Response | None, status: int | None = None, reason: str = "") -> None:
+    """One JSON line per write of the owner's (a save, the autosave, a note, a need change, a finalise) in
+    out/places/studio-writes.log: when, which place, what kind, how big, the status and the reason for any refusal.
+    `python -m tools.places held` reads it."""
+    if req.method not in ("PUT", "POST") or not req.path.startswith("/api/place/"):
+        return
+    status = r.status if r is not None else status
+    if r is not None and status >= 400:
+        try:
+            reason = json.loads(r.body).get("error", "") if isinstance(r.body, (bytes, bytearray)) else ""
+        except (ValueError, AttributeError):
+            reason = ""
+    parts = req.path.split("/")
+    kind = next((k for frag, k in WRITE_KIND if frag in req.path), "other")
+    row = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "place": parts[3] if len(parts) > 3 else "",
+           "kind": kind, "path": req.path[:200], "bytes": req.content_length or 0, "status": status,
+           "reason": str(reason)[:300], "agent": req.headers.get("User-Agent", "")[:120]}
+    log = req.app["cfg"].out / "studio-writes.log"
+    try:
+        if log.exists() and log.stat().st_size > WRITES_MAX:
+            os.replace(log, log.with_name(log.name + ".1"))
+        with open(log, "a") as f:
+            f.write(json.dumps(row) + "\n")
+    except OSError:
+        pass
+
+
 @web.middleware
 async def errors(req: web.Request, handler):
     sv = req.app["served"]   # what is in flight and when the last write came: a restart waits for both (served.py)
@@ -908,11 +945,16 @@ async def errors(req: web.Request, handler):
     try:
         r = await handler(req)
         access(req, r.status)
+        writes(req, r)
         return r
     except web.HTTPException as e:
         access(req, e.status)
+        writes(req, None, e.status, e.reason)
         if req.path.startswith("/api/"):
             return jerr(e.status, e.reason)
+        raise
+    except Exception as e:
+        writes(req, None, 500, f"{type(e).__name__}: {e}")
         raise
     finally:
         sv["inflight"] -= 1

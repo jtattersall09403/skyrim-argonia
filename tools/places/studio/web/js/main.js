@@ -137,6 +137,7 @@ class Studio {
     if (text === false) { l.hidden = true; return; } l.hidden = false; $('#loading-text').textContent = text;
   }
   async openPlace(id, checkKey = true) {
+    await this.leavePlace();
     this.place = this.places.find((p) => p.place_id === id); this.placeFit = normaliseFit(this.place.fit);
     $('#use-variant').hidden = !this.place.variant_of;
     this.loading(`Loading ${this.place.title || id}: the ground`);
@@ -623,6 +624,16 @@ class Studio {
   findRef(id) { for (const s of Object.values(this.model.spaces)) if (s.refs.has(id)) return s.refs.get(id); return null; }
   describe(op) { return describe(op, (k) => this.nameOf(k)); }
   // ---------- saves ----------
+  // What belongs to one place's session (its saves' revisions, whether it was finalised, unsaved edits, the
+  // selection): the place left is saved first, then all of it starts afresh for the next, so nothing of one place's
+  // session is ever sent as another's.
+  async leavePlace() {
+    if (this.place && this.dirtySave && !this.finalised && this.log) { clearTimeout(this.autoT); try { await this.autosave(); } catch { /* said on the line */ } }
+    clearTimeout(this.autoT); clearTimeout(this.reopenTimer);
+    this.revs = {}; this.finalised = false; this.dirtySave = false; this.saveError = null;
+    this.selection = new Set(); this.srcSel = [];
+    if (this.panels) this.panels.droppedFor = null;
+  }
   markUnsaved() {
     if (AGENT) return;
     this.dirtySave = true; this.saveState('unsaved');
@@ -630,8 +641,9 @@ class Studio {
   }
   saveState(s) {
     const el = $('#save-state'); el.dataset.state = s;
-    el.textContent = { saved: 'All changes saved', unsaved: 'Unsaved changes', saving: 'Saving…', failed: 'Not saved: the studio server did not answer. Retrying.',
-      conflict: 'Not saved: this place was saved from another tab. Reload to carry on from there.', tablet: 'Kept on this tablet' }[s];
+    el.textContent = { saved: 'Stored on the build machine', unsaved: 'Unsaved changes', saving: 'Saving…',
+      failed: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open. Trying again.`,
+      conflict: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open.`, tablet: 'Kept on this tablet' }[s];
   }
   saveBody(save_id, name, final = false) {
     return { save_id, place_id: this.place.place_id, name, at: new Date().toISOString(), final, rev: this.revs[save_id] || 0,
@@ -649,11 +661,29 @@ class Studio {
     if (this.finalised) return;
     this.saveState('saving');
     try {
-      const r = await this.putSave('autosave', 'Autosave');
-      if (r.conflict) { this.saveState('conflict'); return; }
-      this.dirtySave = false; this.saveState(r.kept === 'tablet' ? 'tablet' : 'saved');
+      let r = await this.putSave('autosave', 'Autosave');
+      if (r.conflict) r = await this.autosaveConflict(r);
+      if (r.conflict) { this.saveError = r.error || 'the build machine refused it'; this.saveState('conflict'); return; }
+      this.dirtySave = false; this.saveError = null; this.saveState(r.kept === 'tablet' ? 'tablet' : 'saved');
+      if (r.keptAs) this.toast(`Your work is stored as "${r.keptAs}", beside the work another tab saved for this place.`, 12000);
     }
-    catch { this.saveState('failed'); clearTimeout(this.autoT); this.autoT = setTimeout(() => this.autosave(), 5000); }
+    catch (e) { this.saveError = e?.message || 'the studio server did not answer'; this.saveState('failed'); clearTimeout(this.autoT); this.autoT = setTimeout(() => this.autosave(), 5000); }
+  }
+  // The server's autosave moved on from the revision this tab holds. Read it: when it holds nothing this session lacks
+  // (empty, or every op of it is in this session), this session is sent again at its revision; otherwise both are
+  // kept: this session as a new named save beside it. Never a reload, never his work dropped.
+  async autosaveConflict(r) {
+    let theirs = null;
+    try { theirs = await api.save(this.place.place_id, 'autosave'); } catch { return r; }
+    if (!theirs) { this.revs.autosave = 0; return this.putSave('autosave', 'Autosave'); }
+    const mine = new Set(this.log.applied().map((o) => JSON.stringify(o)));
+    const covered = !theirs.final && (theirs.ops || []).every((o) => mine.has(JSON.stringify(o)));
+    if (covered) { this.revs.autosave = theirs.rev || 0; return this.putSave('autosave', 'Autosave'); }
+    const when = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12), sid = `kept-${when}`;
+    const k = await api.putSave(this.place.place_id, sid, { ...this.saveBody(sid, `Kept from this tab (${new Date().toLocaleString()})`), rev: 0 });
+    if (k.conflict) return k;
+    this.revs.autosave = theirs.rev || 0;
+    return { ...k, keptAs: sid };
   }
   // Write a save at the rev this tab last read; the server answers 409 when another tab moved it on.
   async putSave(sid, name, final = false) {

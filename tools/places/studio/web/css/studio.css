@@ -45,6 +45,8 @@ select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); b
 .save-state { font-size: 14px; color: var(--muted); min-width: 9em; }
 .save-state[data-state="unsaved"] { color: var(--warn); }
 .save-state[data-state="saving"] { color: var(--muted); }
+/* not stored on the build machine: red, and it stays red until a save is stored */
+.save-state[data-state="failed"], .save-state[data-state="conflict"] { color: #fff; background: #b3261e; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
 .warn { background: var(--warn); color: #fff; padding: 10px 16px; font-size: 15px; }
 /* offline (offline_ui.js): one calm line under the top bar, the panel's progress, the button's state */
 .offline-line { display: flex; align-items: center; gap: 12px; padding: 4px 16px; background: var(--panel-2); color: var(--ink); font-size: 15px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }

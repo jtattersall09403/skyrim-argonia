@@ -616,6 +616,16 @@ save is the list up to the cursor.
 notes:[{id, text, at}]}`.
 `rev` is raised by the server on every write. The autosave is the same shape at `out/places/autosave/<place_id>.json`
 (on disk and in the private bucket, never committed).
+A save's revision, whether it was finalised, the unsaved edits and the selection belong to one place's session: the
+page saves the place it leaves, then starts them afresh for the place it opens (`leavePlace`), so one place's
+revision is never sent as another's. When the server's autosave has moved on (another tab), the page reads it: if it
+holds nothing this session lacks, the session is sent again at its revision; otherwise this session is kept as a new
+named save (`kept-<when>`) beside it; never a reload. The status line says "Stored on the build machine" only on the
+server's answer with a revision; a save not stored is said in red, with the server's reason, and stays red until one
+is stored. The server keeps every save it refuses whole with its reason (`out/places/quarantine/<place>/...-refused-
+<save>.json`) and logs every write of the owner's (saves, the autosave, notes, need changes, finalise) as one JSON line
+in `out/places/studio-writes.log` (time, place, kind, bytes, status, the reason for a refusal; rotated to `.1` past 5
+MB, never wiped); `python -m tools.places held` lists the refusals of the last fourteen days.
 A commit of only `edits/` files is gated by one cheap check, `python -m tools.places.edits_valid` (each file parses and passes the schema); the scoped gate picks no other test or stage for them (gate_map.toml, the `only` rule).
 An op: `{n, at, op, space, call: "fault"|"taste", note_group?, stroke?, ...payload with before and after}`.
 

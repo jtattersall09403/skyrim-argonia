@@ -56,7 +56,9 @@ const online = {
       method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 409) return { conflict: true, ...j };
-    if (!r.ok) throw Object.assign(new Error(j.error || `saving: ${r.status}`), { status: r.status });
+    if (!r.ok) throw Object.assign(new Error(j.error || `the build machine answered ${r.status}`), { status: r.status });
+    // stored only when the server says so: an answer with no revision (a sign-in page, a proxy) is not a store
+    if (typeof j.rev !== 'number') throw Object.assign(new Error('the build machine did not confirm it stored the save'), { status: r.status });
     return j;
   },
   finalise: (id, save_id) => getJSON(`/place/${id}/finalise`, {
