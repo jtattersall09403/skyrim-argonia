@@ -1,4 +1,5 @@
 {"id":"cite-culture-forest-green","kind":"reasoning","title":"culture:forest-green","locator":"culture:forest-green"}
+{"id":"cite-newworld-sources-magic-magic-json","kind":"dossier","title":"newworld/sources/magic/magic.json","locator":"newworld/sources/magic/magic.json"}
 {"id":"cite-newworld-story-quests-main-mn01-yaml","kind":"dossier","title":"newworld/story/quests/main/mn01.yaml","locator":"newworld/story/quests/main/mn01.yaml"}
 {"id":"cite-newworld-story-quests-main-mn03-yaml","kind":"dossier","title":"newworld/story/quests/main/mn03.yaml","locator":"newworld/story/quests/main/mn03.yaml"}
 {"id":"cite-newworld-story-quests-main-mn04-yaml","kind":"dossier","title":"newworld/story/quests/main/mn04.yaml","locator":"newworld/story/quests/main/mn04.yaml"}
@@ -50,6 +51,7 @@
 {"id":"cite-place-give-helstrom-8","kind":"reasoning","title":"place_give:helstrom/8","locator":"place_give:helstrom/8"}
 {"id":"cite-place-give-jal-veesa-0","kind":"reasoning","title":"place_give:jal-veesa/0","locator":"place_give:jal-veesa/0"}
 {"id":"cite-place-give-jal-veesa-1","kind":"reasoning","title":"place_give:jal-veesa/1","locator":"place_give:jal-veesa/1"}
+{"id":"cite-place-give-jal-veesa-10","kind":"reasoning","title":"place_give:jal-veesa/10","locator":"place_give:jal-veesa/10"}
 {"id":"cite-place-give-jal-veesa-2","kind":"reasoning","title":"place_give:jal-veesa/2","locator":"place_give:jal-veesa/2"}
 {"id":"cite-place-give-jal-veesa-3","kind":"reasoning","title":"place_give:jal-veesa/3","locator":"place_give:jal-veesa/3"}
 {"id":"cite-place-give-jal-veesa-4","kind":"reasoning","title":"place_give:jal-veesa/4","locator":"place_give:jal-veesa/4"}
@@ -57,6 +59,7 @@
 {"id":"cite-place-give-jal-veesa-6","kind":"reasoning","title":"place_give:jal-veesa/6","locator":"place_give:jal-veesa/6"}
 {"id":"cite-place-give-jal-veesa-7","kind":"reasoning","title":"place_give:jal-veesa/7","locator":"place_give:jal-veesa/7"}
 {"id":"cite-place-give-jal-veesa-8","kind":"reasoning","title":"place_give:jal-veesa/8","locator":"place_give:jal-veesa/8"}
+{"id":"cite-place-give-jal-veesa-9","kind":"reasoning","title":"place_give:jal-veesa/9","locator":"place_give:jal-veesa/9"}
 {"id":"cite-place-give-outpost-m11-m63-0","kind":"reasoning","title":"place_give:outpost-m11-m63/0","locator":"place_give:outpost-m11-m63/0"}
 {"id":"cite-place-give-outpost-m11-m63-3","kind":"reasoning","title":"place_give:outpost-m11-m63/3","locator":"place_give:outpost-m11-m63/3"}
 {"id":"cite-place-give-outpost-m13-m65-0","kind":"reasoning","title":"place_give:outpost-m13-m65/0","locator":"place_give:outpost-m13-m65/0"}

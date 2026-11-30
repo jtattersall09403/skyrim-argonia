@@ -244,3 +244,4 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "seat", "sub": "", "kind": "editing", "start": 1796065360.86, "end": 1796065360.95, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "jal-veesa", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "build", "sub": "", "kind": "building", "start": 1796065365.75, "end": 1796065430.24, "secs": 64.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "jal-veesa", "counts": {"refs": 1789, "dotnet_s": 26}}
 {"t": "cmd", "place": "jal-veesa", "verb": "check", "sub": "", "kind": "checking", "start": 1796065431.64, "end": 1796065499.68, "secs": 68.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "jal-veesa", "counts": {"dotnet_s": 23, "checks_green": 15, "checks": 17}}
+{"t": "phase", "at": 1796065546.06, "name": "check: tables refreshed", "note": "", "pass": "p1796054333"}
