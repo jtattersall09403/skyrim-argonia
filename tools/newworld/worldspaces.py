@@ -154,10 +154,8 @@ def make(cfg: dict, land: set, regions: dict, places: list[dict]) -> dict:
         dx, dy = s["offset"]
         poly = [[(p[0] + dx) * CELL, (p[1] + dy) * CELL] for p in outline(mask)]
         bx0, by0, bx1, by1 = s["box"]
-        sx0, sy0, sx1, sy1 = s["scenery_box"]
         plan_isles.append({k: s[k] for k in ("index", "id", "edid", "name", "regions", "box", "offset", "scenery_box")}
                           | {"border": poly, "map_box": [bx0 + dx, by0 + dy, bx1 + dx, by1 + dy],
-                             "bounds": [(sx0 + dx) * CELL, (sy0 + dy) * CELL, (sx1 + 1 + dx) * CELL, (sy1 + 1 + dy) * CELL],
                              "water_left_cells": _water_left(mask, mainland_land)})
     plan = {"schema": 1, "mainland": {"edid": m["edid"], "name": m.get("name", m["edid"]), "limit_box": [lx0, ly0, lx1, ly1],
                                       "border": [[p[0] * CELL, p[1] * CELL] for p in outline(main_mask)],

@@ -157,3 +157,27 @@ def test_a_config_box_is_in_the_maps_numbering_and_takes_the_shift():
     out = w._boxes_in_world(cfg, (-8, 166))
     assert out["mainland"]["limit_box"] == [-4, 32, 1, 47] and out["isles"][0]["box"] == [2, 32, 11, 47]
     assert "box" not in out["isles"][1] and cfg["mainland"]["limit_box"] == [4, -134, 9, -119]
+
+
+def test_wrld_bounds_are_their_cells_as_skyrims_are():
+    """NewWorldWorldspaces.cs `selftest`: a WRLD's NAM0/NAM9 (cells in Mutagen, x4096 on disk) enclose its grid cells,
+    an isle's exactly (Skyrim.esm: Tamriel's cells x -57..61 -> -57..62); bounds written in units (4096 times too
+    wide: DynDOLOD's Worldspace-Bounds error on the isles) or missing a cell fail."""
+    import os
+    import subprocess
+    from pathlib import Path
+    import pytest
+    dotnet = Path.home() / ".dotnet"
+    if not dotnet.exists():
+        pytest.skip("~/.dotnet is absent")
+    env = {**os.environ, "DOTNET_ROOT": str(dotnet), "PATH": f"{dotnet}:{os.environ['PATH']}",
+           "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
+    repo = Path(__file__).resolve().parents[2]
+    out = repo / "out" / "tools" / "ArgoniaPlugin"
+    b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=repo, env=env,
+                       capture_output=True, text=True)
+    assert b.returncode == 0, b.stdout[-2000:]
+    r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "newworld", "worldspaces", "selftest"], cwd=repo, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "worldspaces selftest: PASS" in r.stdout

@@ -29,7 +29,7 @@ static class NewWorldWorldspaces
     static readonly string[] LodMechs = { "tree", "object", "lodmodel", "own" };
 
     record Isle(int Index, string Id, string Edid, string Name, int X0, int Y0, int X1, int Y1, int Dx, int Dy,
-                int[] Scenery, int[] MapBox, int[] Bounds, List<P2Float> Border);
+                int[] Scenery, int[] MapBox, List<P2Float> Border);
     record Plan(string Main, int[] Limit, List<P2Float> MainBorder, List<Isle> Isles)
     {
         public int Of(int cx, int cy)
@@ -54,7 +54,7 @@ static class NewWorldWorldspaces
             var b = Ints(s.GetProperty("box")); var o = Ints(s.GetProperty("offset"));
             isles.Add(new Isle(s.GetProperty("index").GetInt32(), s.GetProperty("id").GetString()!, s.GetProperty("edid").GetString()!,
                 s.GetProperty("name").GetString()!, b[0], b[1], b[2], b[3], o[0], o[1], Ints(s.GetProperty("scenery_box")),
-                Ints(s.GetProperty("map_box")), Ints(s.GetProperty("bounds")), Poly(s.GetProperty("border"))));
+                Ints(s.GetProperty("map_box")), Poly(s.GetProperty("border"))));
         }
         if (isles.Count > 2) throw new InvalidDataException("the id space holds two isles");
         return new Plan(m.GetProperty("edid").GetString()!, Ints(m.GetProperty("limit_box")), Poly(m.GetProperty("border")), isles);
@@ -65,7 +65,8 @@ static class NewWorldWorldspaces
         "apply" => Apply(a[1], a[2], a[3], a[4], a[5]),
         "applied" => Applied(a[1], a[2]),
         "check" => Check(a[1], a[2], a.Length > 3 ? a[3] : null),
-        _ => throw new ArgumentException("newworld worldspaces apply <esm> <plan> <mapdir> <data> <formids> | applied <esm> <plan> | check <esm> <plan> [<before esm>]"),
+        "selftest" => SelfTest(),
+        _ => throw new ArgumentException("newworld worldspaces apply <esm> <plan> <mapdir> <data> <formids> | applied <esm> <plan> | check <esm> <plan> [<before esm>] | selftest"),
     };
 
     static int Applied(string esm, string planPath)
@@ -74,6 +75,62 @@ static class NewWorldWorldspaces
         using var mod = SkyrimMod.CreateFromBinaryOverlay(esm, Rel);
         var have = mod.Worldspaces.Select(w => w.EditorID).ToHashSet();
         return plan.Isles.Count > 0 && plan.Isles.All(s => have.Contains(s.Edid)) ? 0 : 1;
+    }
+
+    // A WRLD's bounds (NAM0/NAM9) as Skyrim.esm's worldspaces carry them: the south-west corner of its lowest cell to the
+    // north-east corner of its highest (Tamriel: cells x -57..61 -> -57..62), the persistent cell not counted. Mutagen
+    // reads and writes them in cells (x4096 on disk); DynDOLOD's Worldspace-Bounds check refuses a span over 512 cells.
+    public static (P2Float Min, P2Float Max) CellBounds(IEnumerable<ICellGetter> cells)
+    {
+        var g = cells.Where(c => c.Grid != null && !c.MajorFlags.HasFlag(Cell.MajorFlag.Persistent)).Select(c => c.Grid!.Point).ToList();
+        if (g.Count == 0) throw new InvalidDataException("a worldspace without a grid cell has no bounds");
+        return (new P2Float(g.Min(p => p.X), g.Min(p => p.Y)), new P2Float(g.Max(p => p.X) + 1, g.Max(p => p.Y) + 1));
+    }
+
+    // The bounds' faults of one worldspace: they must enclose every grid cell it holds; an isle's must be exactly its
+    // cells' (the mainland's are its map grid's, NewWorldMap); neither may span more than 256 cells (DynDOLOD's warning).
+    public static List<string> BoundsFaults(IWorldspaceGetter w, IEnumerable<ICellGetter> cells, bool exact)
+    {
+        var (lo, hi) = CellBounds(cells);
+        var (a, b) = (w.ObjectBoundsMin, w.ObjectBoundsMax);
+        var f = new List<string>();
+        if (a.X > lo.X || a.Y > lo.Y || b.X < hi.X || b.Y < hi.Y) f.Add($"{w.EditorID}: bounds {a}..{b} do not enclose its cells {lo}..{hi}");
+        else if (exact && (a != lo || b != hi)) f.Add($"{w.EditorID}: bounds {a}..{b} are not its cells' {lo}..{hi}");
+        if (b.X - a.X > 256 || b.Y - a.Y > 256) f.Add($"{w.EditorID}: bounds {a}..{b} span more than 256 cells");
+        return f;
+    }
+
+    // The bounds rule on made-up worldspaces: Tamriel's own numbers, an isle's exact cells, and the faults DynDOLOD refused
+    // (the bounds written in units where Mutagen means cells: 4096 times too wide) and a box that misses a cell.
+    static int SelfTest()
+    {
+        var mk = ModKey.FromNameAndExtension("BoundsTest.esm");
+        uint id = 0x800;
+        Cell C(int x, int y, bool persistent = false) => new(new FormKey(mk, id++), Rel) { Grid = new CellGrid { Point = new P2Int(x, y) }, MajorFlags = persistent ? Cell.MajorFlag.Persistent : 0 };
+        Worldspace W(float x0, float y0, float x1, float y1) => new(new FormKey(mk, id++), Rel) { EditorID = "W", ObjectBoundsMin = new P2Float(x0, y0), ObjectBoundsMax = new P2Float(x1, y1) };
+        var tam = new[] { C(-57, -43), C(61, 50), C(0, 0, true) };
+        var isle = new[] { C(-12, -8), C(3, 7), C(0, 0, true), C(-30, 40, true) };
+        var cases = new (string, bool, Worldspace, Cell[], bool)[]
+        {
+            ("Tamriel's own bounds", true, W(-57, -43, 62, 51), tam, true),
+            ("an isle's exact cells", true, W(-12, -8, 4, 8), isle, true),
+            ("an isle's bounds in units (the fault)", false, W(-155648, -163840, 147456, 163840), isle, false),
+            ("an isle's bounds one cell short", false, W(-12, -8, 3, 8), isle, true),
+            ("an isle's bounds wider than its cells", false, W(-13, -8, 4, 8), isle, true),
+            ("a mainland's grid wider than its cells", true, W(-14, -8, 4, 8), isle, false),
+        };
+        var bad = 0;
+        foreach (var (name, pass, w, cs, exact) in cases)
+        {
+            var f = BoundsFaults(w, cs, exact);
+            var ok = (f.Count == 0) == pass;
+            Console.WriteLine($"  {(ok ? "PASS" : "FAIL")} {name}: {(f.Count == 0 ? "no fault" : string.Join("; ", f))}");
+            if (!ok) bad++;
+        }
+        var (lo, hi) = CellBounds(tam);
+        if (lo != new P2Float(-57, -43) || hi != new P2Float(62, 51)) { Console.WriteLine($"  FAIL Tamriel's cells give {lo}..{hi}"); bad++; }
+        Console.WriteLine(bad == 0 ? "worldspaces selftest: PASS" : $"worldspaces selftest: {bad} FAIL");
+        return bad == 0 ? 0 : 1;
     }
 
     static IEnumerable<Cell> Cells(Worldspace ws) => ws.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items);
@@ -196,8 +253,6 @@ static class NewWorldWorldspaces
             w.EditorID = s.Edid;
             w.Name = new TranslatedString(Language.English, s.Name);
             w.TopCell = new Cell(new FormKey(mk, IdIsleWorld + 4 * (uint)s.Index + 1), Rel) { Flags = Cell.Flag.HasWater, Grid = new CellGrid { Point = new P2Int(0, 0) }, MajorFlags = Cell.MajorFlag.Persistent };
-            w.ObjectBoundsMin = new P2Float(s.Bounds[0], s.Bounds[1]);
-            w.ObjectBoundsMax = new P2Float(s.Bounds[2], s.Bounds[3]);
             var md = main.MapData!;
             w.MapData = new WorldspaceMap
             {
@@ -316,7 +371,13 @@ static class NewWorldWorldspaces
         mod.Regions.Add(Border(new FormKey(mk, IdMainBorder), plan.Main + "BorderRegion", main.FormKey, plan.MainBorder));
         foreach (var s in plan.Isles) mod.Regions.Add(Border(new FormKey(mk, IdIsleWorld + 4 * (uint)s.Index + 2), s.Edid + "BorderRegion", isleWs[s.Index].FormKey, s.Border));
         Blocks(main, mainCells);
-        foreach (var s in plan.Isles) { Blocks(isleWs[s.Index], isleCells[s.Index]); mod.Worldspaces.Add(isleWs[s.Index]); }
+        foreach (var s in plan.Isles)
+        {
+            var w = isleWs[s.Index];
+            Blocks(w, isleCells[s.Index]);
+            (w.ObjectBoundsMin, w.ObjectBoundsMax) = CellBounds(isleCells[s.Index]);
+            mod.Worldspaces.Add(w);
+        }
         ids.Save();
         var lo = mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mk).ToList();
         var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
@@ -363,6 +424,12 @@ static class NewWorldWorldspaces
         Console.WriteLine($"  {(life == 0 ? "PASS" : "FAIL")} scenery cells hold no actor, navmesh or region: {life} do");
         Console.WriteLine($"  {(regionsBad == 0 ? "PASS" : "FAIL")} every cell's regions name its own worldspace: {regionsBad} do not");
         if (life > 0) fails.Add("scenery life"); if (regionsBad > 0) fails.Add("regions");
+        foreach (var (name, w) in wsBy)
+        {
+            var bf = BoundsFaults(w, cellsOf[name], name != plan.Main);
+            Console.WriteLine($"  {(bf.Count == 0 ? "PASS" : "FAIL")} {name}: bounds (NAM0/NAM9, cells) {w.ObjectBoundsMin}..{w.ObjectBoundsMax} {(bf.Count == 0 ? "enclose its cells" : string.Join("; ", bf))}");
+            fails.AddRange(bf);
+        }
         foreach (var s in plan.Isles)
         {
             var cs = cellsOf[s.Edid];
