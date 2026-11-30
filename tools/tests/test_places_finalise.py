@@ -112,10 +112,27 @@ def test_agent_fails_chain_completes(repo):
     assert "--relearn" in st["report_md"] and "over its budget" in st["report_md"]
 
 
-def test_conflicting_save_stops_at_record(repo):
+def test_his_move_of_a_row_changed_since_applies_over_it(repo):
+    """His move of a row that changed after he made it (an agent's change): what his hand placed stands (edits._rebased)."""
     r, agent = repo
     save = r / "newworld/places/fixture/edits/s1.json"
     s = json.loads(save.read_text())
+    op = s["ops"][0]
+    if op["op"] != "ref.move":
+        pytest.skip("the fixture's first op is not a move")
+    op["before"]["pos"] = [1, 2, 3]
+    save.write_text(json.dumps(s))
+    p = run_chain(r, agent)
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    assert "s1" in json.loads((r / "newworld/places/fixture/place.json").read_text()).get("saves_applied", [])
+
+
+def test_conflicting_save_stops_at_record(repo):
+    """A move of a row that is gone (an agent removed it) still stops the finalise at the record step, and says so."""
+    r, agent = repo
+    save = r / "newworld/places/fixture/edits/s1.json"
+    s = json.loads(save.read_text())
+    s["ops"][0]["id"] = "fixture.no-such-row"
     s["ops"][0]["before"]["pos"] = [1, 2, 3]
     save.write_text(json.dumps(s))
     p = run_chain(r, agent)

@@ -56,8 +56,11 @@ def test_a_quest_thing_is_seen_picked_and_dragged(server, how):
         page.add_init_script("try { localStorage.setItem('studio.intro.v1', '1'); } catch (e) {}")
         page.goto(f"{server.url}/?place={PID}")
         page.wait_for_function("window.studio && studio.ready && studio.log && studio.quests.data", timeout=600000, polling=500)
-        page.evaluate("() => { const b = [...document.querySelectorAll('#start button')].find((x) => /builder's draft|Continue/.test(x.textContent)); if (b) b.click(); }")
-        page.wait_for_function("document.getElementById('start').hidden", timeout=60000, polling=500)
+        # the start sheet, if the place has saved work, may come a moment later: started from the draft whenever it shows
+        page.wait_for_timeout(3000)
+        page.wait_for_function("""() => { const b = [...document.querySelectorAll('#start button')].find((x) => /builder's draft/.test(x.textContent));
+            if (b) b.click(); return document.getElementById('start').hidden && studio.place; }""", timeout=60000, polling=500)
+        page.wait_for_timeout(2000)
         it = page.evaluate("""() => { const it = studio.quests.items().find((i) => !i.place_person && studio.quests.spot(i) && (studio.quests.spot(i).space || 'exterior') === 'exterior');
             studio.quests.show(it.id); studio.quests.sel = null; studio.quests.refresh(); return { id: it.id, name: it.name, about: it.about }; }""")
         assert it["name"] and not it["name"].startswith(("npc.", "thing.", "marker.")) and it["about"]
