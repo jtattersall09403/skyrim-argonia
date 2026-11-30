@@ -902,6 +902,10 @@ def cmd_stage(a):
             apply_ini(m, data)
             apply_files(m, data)
             apply_vanilla(m, data)
+            if not getattr(a, "into", None):
+                freed = share_with_assets(data, ASSETS / m["id"])
+                if freed:
+                    print(f"  {m['id']}: {freed >> 20} MB shared with its asset folder")
             kf.write_text(json.dumps({"key": key, "fomod": taken}))
             if resume is not None:
                 resume.clear()
@@ -993,6 +997,32 @@ def cmd_stage(a):
         (STACK / installed_name(profile)).write_text(json.dumps({"rows": record, "plugins": plugins, "files": files}, indent=0))
         print(f"profile {profile}: {len(names) - 1} mods, {len(plugins)} plugins, {len(files)} files")
     return restaged - {"pandora-output"}
+
+
+ASSETS = pathlib.Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games" / "skyrimse" / "newworld-assets"))
+
+
+def share_with_assets(data, assets):
+    """A staged row's files that its asset folder (newworld-assets/<row>, the place tools' copy) holds byte for byte
+    become hard links to the asset folder's file, so the disk holds one copy (pack_cut already counts a shared file
+    as freeing nothing). The asset file keeps its inode; only the staged name is replaced. Returns bytes freed."""
+    import filecmp
+    freed = 0
+    if not assets.is_dir():
+        return 0
+    for f in data.rglob("*"):
+        a = assets / f.relative_to(data)
+        if not (f.is_file() and not f.is_symlink() and a.is_file()):
+            continue
+        sf, sa = f.stat(), a.stat()
+        if sf.st_ino == sa.st_ino or sf.st_size != sa.st_size or not filecmp.cmp(f, a, shallow=False):
+            continue
+        tmp = f.with_name(f.name + ".lnk")
+        tmp.unlink(missing_ok=True)
+        os.link(a, tmp)
+        os.replace(tmp, f)
+        freed += sf.st_size if sf.st_nlink == 1 else 0
+    return freed
 
 
 def stack_dirs(a):

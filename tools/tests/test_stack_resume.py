@@ -174,6 +174,20 @@ def test_send_tar_resends_only_unmarked_parts(tmp_path, monkeypatch):
     assert not (out / "parts" / "m-d1").exists()
 
 
+def test_a_staged_row_shares_identical_files_with_its_asset_folder(tmp_path):
+    data, assets = tmp_path / "mods" / "r", tmp_path / "assets" / "r"
+    for root in (data, assets):
+        (root / "meshes").mkdir(parents=True)
+        (root / "meshes" / "same.nif").write_bytes(b"abcd")
+    (data / "meshes" / "differs.nif").write_bytes(b"new!")
+    (assets / "meshes" / "differs.nif").write_bytes(b"old!")
+    (data / "only.esp").write_bytes(b"x")
+    assert stack.share_with_assets(data, assets) == 4
+    assert (data / "meshes" / "same.nif").stat().st_ino == (assets / "meshes" / "same.nif").stat().st_ino
+    assert (data / "meshes" / "differs.nif").read_bytes() == b"new!"
+    assert stack.share_with_assets(data, assets) == 0  # already shared: nothing again
+
+
 def test_a_laid_rar_whose_files_went_is_laid_again(tmp_path):
     """A marked rar whose files were removed under it (a tidy's cut during a restage) is laid again, not trusted."""
     calls, get, unrar, ls = rig(tmp_path)
