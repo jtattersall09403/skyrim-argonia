@@ -262,7 +262,7 @@ stages:
 
         USE IT where it sits, as the order ordered. Every tree is healed and the roots stay joined. The order''s dreamers
         see through every tree again, and its rule is made fast. The gate gives the stones back, for Never-Writes-Twice.
-        If Cuts-the-Old-Knot lives, the sap that she drank will carry the Eye''s power through her, and she will die.
+        If Cuts-the-Old-Knot lives, the sap in her blood will carry the Eye''s power through her, and she will die.
 
 
         TAKE IT. Every tree is parted from every other for good. About three trees in ten die, with their villages. The
@@ -328,7 +328,7 @@ stages:
 - id: 30
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.30
-  journalText: "I used the Eye where it sits. I saw the trees of the marsh heal, every one. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk sap, and it carried the Eye's power through her. The Kings' Gate gave the three
+  journalText: "I used the Eye where it sits. I saw the trees of the marsh heal, every one. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, and it carried the Eye's power through her. The Kings' Gate gave the three
     stones back to me as it closed. Never-Writes-Twice wants them back, in Nesh-Deeka's House in Helstrom."
   onEnter:
   - endingScene: use

@@ -587,7 +587,7 @@ topics:
   - 10
   essential: true
   intent: 'Hums-the-Long-Note. Tells: she does, but a song is paid for. Her family''s carved grave-stake lies in a chest
-    in the drowned street of Zul-Etha, a carting village that the washes drowned, reached from Mir-Xal''s quay by walking south-east;
+    in the drowned street of Zul-Etha, a carting village, reached from Mir-Xal''s quay by walking south-east;
     crocodiles and an old bull lie on its three roof peaks. Kill them from a roof or with arrows, calm them with Illusion,
     or swim under them unseen. Raise the stake and she will tell. Does: sets stage 20.'
   new: true

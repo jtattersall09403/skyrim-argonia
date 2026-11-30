@@ -525,7 +525,7 @@ endings:
   seen: the main quest's message that the thread of the hunt is broken; the world goes on
 terms:
 - {term: the Grey Tooth, meets: '10, journal', told: 'journal 10: the tooth-shaped crag, the seamark of Skeith Isle', ask: topic.mn11-errand}
-- {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the crag''s island, reached by the boat from Arorha', ask: topic.mn11-errand}
+- {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the island where the crag stands, reached by the boat from Arorha', ask: topic.mn11-errand}
 - {term: the Stormwidow, meets: '20, read:thing.mn.collector-rubbing', told: 'the rubbing and journal 20: a ship beached
     on Skeith Isle''s south-west shore', ask: topic.mn11-scout-who}
 - {term: the kings' marker stone, meets: '30, take', told: 'its name and journal 30: carved with seven towers in water,

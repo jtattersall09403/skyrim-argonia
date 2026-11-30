@@ -548,7 +548,7 @@ topics:
   intent: "Nesh-Deeka. Tells: the pick and tower is Vicrium's mark, an old ochre and alum mine in the clay country
     behind Seafalls, in Okuwun Rahei in the east; the knights kept a strongbox there. She says she knew the Unbound had
     got into Eurydike. She says it as a thing she simply knows, and does not say how; only if the player asks how she
-    knows does she answer \"We listen\" and change the subject. and turns back to the mine. She does not know why the Unbound drain trees and then seal them, a poison pressed into a tree that is wanted only for its sap; madness or spite, she supposes,
+    knows does she answer \"We listen\" and change the subject. and turns back to the mine. She does not know why the Unbound drain trees and then seal them, a poison pressed into a tree whose only use to them is its sap; madness or spite, she supposes,
     and it does not matter beside the Eye. She pays 100 gold. Does: sets stage 90."
   new: true
 - id: topic.mn-how-she-knows

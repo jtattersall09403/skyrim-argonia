@@ -895,7 +895,7 @@ topics:
     the player can reach her). Tells: the crews who drain the trees are the Unbound, a cult of the tribeless, and their
     leader is Cuts-the-Old-Knot, an Argonian woman; she never stays where her crews are. Sesk drew sap for them: cut
     the scar, fill the jars, press the grey paste in after. They call the paste \"the seal\"; she never knew what is in
-    it, and she was told never to leave a scar open. The jars come here and go on to Cuts-the-Old-Knot. The sap is for a draught that she brews, and the draught is for something to do with \"the Eye\"; Sesk never learned what. She wants
+    it, and she was told never to leave a scar open. The jars come here and go on to Cuts-the-Old-Knot. She brews the sap into a draught, and the draught is for something to do with \"the Eye\"; Sesk never learned what. She wants
     out, with the price of a boat, and goes now, before the guards look round. Does: sets stage 30. Checks: nothing."
   uses:
   - fact.mn04.unbound
@@ -954,7 +954,7 @@ topics:
   intent: "Vosh-Leera. Tells: she hears it all: the Unbound, Cuts-the-Old-Knot, a draught, \"the Eye\", the seal. This
     is more than a herald can judge. The order's handler for this country is Nesh-Deeka, who keeps a quiet house in
     Helstrom, the oldest city, far to the south, where the Xeech-Leel's council sits; the door bears her name. The road
-    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm longer than a boat, with clear flesh, that races through the tunnels that the Hist roots make under the mud and the swamp water. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's root pool there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist pool in the middle of the town; the
+    there runs through deadly country, so the player is to ride the rootworm, and she tells them what it is: a worm longer than a boat, with clear flesh, that races through the tunnels of the Hist roots under the mud and the swamp water. It swallows a rider whole and digests so slowly that a rider could live in its belly for months. The rider watches through its clear flesh for bubbles, which mean an air pocket, and pushes up through its soft skin there to get off. Where its tunnels pass under a tree's root pool there is such a pocket, and a root-tender who knows when a worm passes takes the fare and shows the rider where to go down. Here the root-tender is Weeltul, at the Hist pool in the middle of the town; the
     fare is twenty-five gold. At Helstrom it comes up in the pool under the city tree, and the root-tender there can
     point the way to Nesh-Deeka's House. She pays the player a hundred gold. Does: sets stage 40, whose start gives the
     gold. Checks: nothing."

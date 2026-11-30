@@ -134,7 +134,7 @@ A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. I
 
 A lakeshore village on the west bank, with Lujei Ferry just to its west, facing Blackrose across the channel. <!-- place_note:lujei/overview --> Its elders pay the island core for protection and keep the ferry crew, who report to them. <!-- place_note:lujei/present --> Lujei's families are Argonian fishers on the west bank of the channel, among them a few descended from the old Imperial prison's inmates. <!-- place_note:lujei/people --> A fishing village that grew into the island's west landing after the late-3E rebellion, when the city could no longer keep a bridge there. <!-- place_note:lujei/history -->
 
-Stilt houses on a muddy shore, a fish-drying rack frame, a lantern post at the landing, a tarred pole-boat yard. <!-- place_note:lujei/look --> Lujei lives on fish, eels and cut reeds from the channel shallows and on the ferry fare and the hire of its pole-boats. <!-- place_note:lujei/economy --> Lujei's tree-minder knows every egg of the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right. <!-- place_note:lujei/faith -->
+Stilt houses on a muddy shore, a fish-drying rack frame, a lantern post at the landing, a tarred pole-boat yard. <!-- place_note:lujei/look --> Lujei lives on fish, eels and cut reeds from the channel shallows and on the ferry fare and the hire of its pole-boats. <!-- place_note:lujei/economy --> Lujei's tree-minder knows every egg laid by the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right. <!-- place_note:lujei/faith -->
 
 Built from: Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors, among them a fisher's hut that serves as the ferry families' cookhouse; a few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Arorha also uses Keeba Hollow, built up on red clay mounds; Lujei keeps the stilts low over mud and adds no mounds or kilns, and it is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard. The Proving Ground also uses Keeba Hollow, but takes only Teiba's Hut, set alone in a clearing of its own with no village round it. <!-- place_note:lujei/source -->
 
@@ -520,7 +520,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Lujei.**
 
 - A missing ferryman, a toll quarrel with the island core, a night crossing with a passenger's sealed chest. <!-- place_note:lujei/hooks -->
-- Lujei's tree-minder knows every egg of the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. <!-- place_note:lujei/faith -->
+- Lujei's tree-minder knows every egg laid by the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. <!-- place_note:lujei/faith -->
 
 **Natai.**
 

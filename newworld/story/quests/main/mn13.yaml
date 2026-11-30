@@ -153,7 +153,7 @@ placements:
   anchor: {place: sunken-ruin-23-m112, rule: surface, need: the end of the gallery in the Halls}}
 - {ref: npc.mn.priest-ghost, kind: person, name: Ghost of Sul-Xeeth, base: {kind: template_person, id: 'a ghost of Skyrim''s
       (ghost shader) under our name'}, enabled: true, anchor: {place: sunken-ruin-23-m112, rule: navmesh, need: 'before
-      the gate, a step from the east halls'' door'}}
+      the gate, a step from the door out of the east halls'}}
 - {ref: marker.mn13.blackrose-prison, kind: marker, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
 - {ref: marker.mn13.gemin, kind: marker, placeName: Gemin, anchor: {place: gemin, rule: surface, need: the ruin's entrance}}
 - {ref: marker.mn13.vorannuhl, kind: marker, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer

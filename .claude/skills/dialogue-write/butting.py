@@ -273,7 +273,6 @@ def _second_subject(toks, nj, i, rs, n1):
     if k >= n or not _is_word(toks[k][2]):
         return None
     # the guards: a fronted adverbial opens the clause ("In the morning the guards left")
-    first = toks[rs][2].lower()
     j0 = rs
     while j0 < i and toks[j0][2].lower() in CONJ:
         j0 += 1

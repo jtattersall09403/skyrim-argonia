@@ -395,7 +395,7 @@ locked room serves as the quartermaster's store, and a door out of the prison is
 - *The captain's price.* The wall captain stands at the gate under a marker. He tells the player his terms when they
   ask. A Toh-Wo of the Toh-Reel-Ka may sleep in the barracks, but the keep is closed to strangers until the Sarpa
   raiders on the western approach stop robbing the chalk carts. The player kills the three raiders (King of the
-  Murkmire's Argonian raiders, which our ecology records as Sarpa), and the captain gives them the keep's
+  Murkmire's Argonian raiders, tied in our ecology to the Sarpa), and the captain gives them the keep's
   key and 100 gold. The keep's door opens only to that key and cannot be picked. The journal also says a quiet
   visitor might find another way in: the trapdoor in the yard behind the barracks, out of the walls' sight, has no
   marker and is not locked, because the gaoler comes and goes by it. A player who goes that way (Sneak) and is seen
@@ -476,7 +476,7 @@ every root, and whoever lifts it parts the trees. The kings trusted neither act 
 journal marks the last stone.
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
-bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, which our ecology records as Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
+bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
 kills him for it; raiders who catch the player at his belt all attack. The vault's bronze door takes only its key. The
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls are the Desecrated Ancestral Tomb from Caves of Morrowind, a large Dunmer tomb

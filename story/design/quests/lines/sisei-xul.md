@@ -4,8 +4,7 @@ This page is the plot of the Argonian order of healers, makers and grave-singers
 the owner's notes in [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md)
 and revised on 2026-11-17 to his story explorer notes on the other lines. Its rival's plot is
 [House Cardruhn](house-cardruhn.md), and the two pages tell one war from its two sides. Every quest is set in a place
-whose record and source place give what it needs. Whatever a quest asks of a place is said in brackets, with the source
-place gives it and how we know. We know it from that source place's real buildings, interiors and placed pieces, and from the pieces added to it because the source has none.
+whose record and source place give what it needs. Each thing a quest asks of a place is marked in brackets with the source place that gives it, and how we know. We know it from that source place's real buildings, interiors and placed pieces, and from the pieces added to it because the source has none.
 Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the
 additions listed in section 9.
 
