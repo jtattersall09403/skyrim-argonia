@@ -3,7 +3,11 @@
 Our Papyrus scripts: quest-stage fragments, alias and trigger scripts, and the glue a record cannot do
 (PLAN Phase 3 settles the shapes). Compiled on the play machine by
 `infra/gpu-box/records_jobs.sh papyrus` (the Creation Kit's compiler against its `Scripts.zip`, never committed);
-the `.pex` files are build outputs and are sent by `infra/gpu-box/deploy.sh`.
+the `.pex` files are build outputs and are sent by `infra/gpu-box/deploy.sh`. Every script is also compiled on the build VM
+before that, in seconds, by `python3 tooling/papyrus_compile.py check` (Caprica with `tooling/caprica-linux.patch`, built by
+`tooling/papyrus_compile.py build` under `~/.argonia/tools/caprica`, against the Creation Kit's `Scripts.zip` unpacked once under
+`~/.argonia/ref/vanilla-scripts`, never committed): it fails with the file, line and error, and the gate runs it when a
+script changes. A script it passes still goes through the Creation Kit's compiler, which makes the shipped `.pex`.
 
 | Script | What it does |
 |---|---|

@@ -61,7 +61,10 @@ a shape no walk has proven is named with the station to walk, and once the prove
 
 The scripts in `papyrus/` (`ARG_QuestStages`, `ARG_Effects`, `ARG_LineEffects`, `ARG_AliasEffects`) serve every
 quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. Recompile only
-when a `.psc` changed (a new operation, a fix): `tooling/job_guard.sh run papyrus -- bash
+when a `.psc` changed (a new operation, a fix). First `python3 tooling/papyrus_compile.py check` on the build VM: it
+compiles every script under `papyrus/` against the game's script sources in seconds and fails with the file, line
+and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`
+whenever `papyrus/` changes). Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save keeps its old

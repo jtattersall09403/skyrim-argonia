@@ -1,0 +1,480 @@
+diff --git a/Caprica/common/ByteSwap.h b/Caprica/common/ByteSwap.h
+index c7873a4..11a7226 100644
+--- a/Caprica/common/ByteSwap.h
++++ b/Caprica/common/ByteSwap.h
+@@ -1,29 +1,30 @@
+ #pragma once
+ #include <cassert>
++#include <cstdint>
+ #include <type_traits>
+ // These are backported from STL C++23
+ namespace caprica {
+ constexpr uint16_t _Byteswap_ushort(const uint16_t _Val) noexcept {
+-  if (std::_Is_constant_evaluated())
++  if (std::is_constant_evaluated())
+     return static_cast<unsigned short>((_Val << 8) | (_Val >> 8));
+   else
+-    return _byteswap_ushort(_Val);
++    return __builtin_bswap16(_Val);
+ }
+ 
+ constexpr uint32_t _Byteswap_ulong(const uint32_t _Val) noexcept {
+-  if (std::_Is_constant_evaluated())
++  if (std::is_constant_evaluated())
+     return (_Val << 24) | ((_Val << 8) & 0x00FF'0000) | ((_Val >> 8) & 0x0000'FF00) | (_Val >> 24);
+   else
+-    return _byteswap_ulong(_Val);
++    return __builtin_bswap32(_Val);
+ }
+ 
+ constexpr uint64_t _Byteswap_uint64(const uint64_t _Val) noexcept {
+-  if (std::_Is_constant_evaluated()) {
++  if (std::is_constant_evaluated()) {
+     return (_Val << 56) | ((_Val << 40) & 0x00FF'0000'0000'0000) | ((_Val << 24) & 0x0000'FF00'0000'0000) |
+            ((_Val << 8) & 0x0000'00FF'0000'0000) | ((_Val >> 8) & 0x0000'0000'FF00'0000) |
+            ((_Val >> 24) & 0x0000'0000'00FF'0000) | ((_Val >> 40) & 0x0000'0000'0000'FF00) | (_Val >> 56);
+   } else {
+-    return _byteswap_uint64(_Val);
++    return __builtin_bswap64(_Val);
+   }
+ }
+ 
+diff --git a/Caprica/common/CapricaReportingContext.cpp b/Caprica/common/CapricaReportingContext.cpp
+index a90694c..a6e1b0b 100644
+--- a/Caprica/common/CapricaReportingContext.cpp
++++ b/Caprica/common/CapricaReportingContext.cpp
+@@ -6,7 +6,6 @@
+ 
+ #include <common/CapricaConfig.h>
+ 
+-#include <Windows.h>
+ 
+ namespace caprica {
+ 
+@@ -18,8 +17,6 @@ void CapricaReportingContext::pushToErrorStream(std::string&& msg, bool isError)
+ }
+ 
+ void CapricaReportingContext::breakIfDebugging() {
+-  if (IsDebuggerPresent())
+-    __debugbreak();
+ }
+ 
+ void CapricaReportingContext::exitIfErrors() {
+diff --git a/Caprica/common/CaselessStringComparer.cpp b/Caprica/common/CaselessStringComparer.cpp
+index b377d71..ec3b24c 100644
+--- a/Caprica/common/CaselessStringComparer.cpp
++++ b/Caprica/common/CaselessStringComparer.cpp
+@@ -1,6 +1,6 @@
+ #include <common/CaselessStringComparer.h>
+ 
+-#include <intrin.h>
++#include <immintrin.h>
+ 
+ namespace caprica {
+ 
+@@ -57,8 +57,7 @@ bool pathEq(const identifier_ref& a, const identifier_ref& b) {
+   return caselessEq(std::string_view(a.data(), a.size()), std::string_view(b.data(), b.size()));
+ }
+ 
+-alignas(128) static const __m128i spaces { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',
+-                                           ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' };
++alignas(128) static const __m128i spaces = _mm_set1_epi8(' ');
+ 
+ template <bool isNullTerminated>
+ ALWAYS_INLINE bool CaselessIdentifierEqual::equal(const char* a, const char* b, size_t len) {
+diff --git a/Caprica/common/FSUtils.cpp b/Caprica/common/FSUtils.cpp
+index 8c2c8c0..25f4a4a 100644
+--- a/Caprica/common/FSUtils.cpp
++++ b/Caprica/common/FSUtils.cpp
+@@ -1,8 +1,9 @@
+ #include <common/FSUtils.h>
+ 
+ #include <fcntl.h>
+-#include <io.h>
++#include <unistd.h>
+ 
++#include <algorithm>
+ #include <cstring>
+ #include <filesystem>
+ #include <future>
+diff --git a/Caprica/common/IntrusiveLinkedList.h b/Caprica/common/IntrusiveLinkedList.h
+index 1c8e183..57b6ce0 100644
+--- a/Caprica/common/IntrusiveLinkedList.h
++++ b/Caprica/common/IntrusiveLinkedList.h
+@@ -111,10 +111,11 @@ private:
+     Iterator(T* mFront) : cur(mFront) { }
+   };
+ 
++private:
+   template <typename T2>
+-  friend struct ConstLockstepIteratorWrapper;
++  struct ConstLockstepIteratorWrapper;
+   template <typename T2>
+-  friend struct LockstepIteratorWrapper;
++  struct LockstepIteratorWrapper;
+ 
+ public:
+   template <typename T2>
+diff --git a/Caprica/common/UtilMacros.h b/Caprica/common/UtilMacros.h
+index 19c4171..6577f5b 100644
+--- a/Caprica/common/UtilMacros.h
++++ b/Caprica/common/UtilMacros.h
+@@ -6,5 +6,6 @@
+ #define NEVER_INLINE __declspec(noinline)
+ 
+ #else
+-#error TODO: Add appropriate defines for GCC/Clang.
++#define ALWAYS_INLINE inline __attribute__((always_inline))
++#define NEVER_INLINE __attribute__((noinline))
+ #endif
+diff --git a/Caprica/common/allocators/ChainedPool.h b/Caprica/common/allocators/ChainedPool.h
+index b3a1a05..b145ad2 100644
+--- a/Caprica/common/allocators/ChainedPool.h
++++ b/Caprica/common/allocators/ChainedPool.h
+@@ -17,7 +17,7 @@ struct ChainedPool {
+ 
+   char* allocate(size_t size);
+   template <typename T, typename... Args>
+-  __declspec(allocator) T* make(Args&&... args) {
++  T* make(Args&&... args) {
+     if (std::is_trivially_destructible<T>::value) {
+       auto t = allocate(sizeof(T));
+       __assume(t != nullptr);
+diff --git a/Caprica/common/allocators/ReffyStringPool.cpp b/Caprica/common/allocators/ReffyStringPool.cpp
+index 26bd081..2e76632 100644
+--- a/Caprica/common/allocators/ReffyStringPool.cpp
++++ b/Caprica/common/allocators/ReffyStringPool.cpp
+@@ -1,7 +1,7 @@
+ #include <common/allocators/ReffyStringPool.h>
+ 
+ #include <assert.h>
+-#include <intrin.h>
++#include <immintrin.h>
+ 
+ namespace caprica { namespace allocators {
+ 
+diff --git a/Caprica/main.cpp b/Caprica/main.cpp
+index 2977f0a..2d572dd 100644
+--- a/Caprica/main.cpp
++++ b/Caprica/main.cpp
+@@ -27,7 +27,7 @@
+ #include <pex/PexReader.h>
+ #include <pex/PexWriter.h>
+ 
+-#include <Windows.h>
++#include <strings.h>
+ 
+ namespace conf = caprica::conf;
+ namespace FSUtils = caprica::FSUtils;
+@@ -92,14 +92,6 @@ static const std::unordered_set FAKE_SKYRIM_SCRIPTS_SET = {
+ 
+ bool handleImports(const std::vector<ImportDir>& f, caprica::CapricaJobManager* jobManager);
+ 
+-PapyrusCompilationNode* getNode(const PapyrusCompilationNode::NodeType& nodeType,
+-                                CapricaJobManager* jobManager,
+-                                const std::filesystem::path& baseOutputDir,
+-                                const std::filesystem::path& curDir,
+-                                const std::filesystem::path& absBaseDir,
+-                                const WIN32_FIND_DATA& data,
+-                                bool strictNS);
+-
+ PapyrusCompilationNode* getNode(const PapyrusCompilationNode::NodeType& nodeType,
+                                 CapricaJobManager* jobManager,
+                                 const std::filesystem::path& baseOutputDir,
+@@ -149,26 +141,27 @@ bool addFilesFromDirectory(const IInputFile& input,
+   const auto DOT = std::string_view(".");
+ 
+   while (dirs.size()) {
+-    HANDLE hFind;
+-    WIN32_FIND_DATA data;
+     auto curDir = dirs.back();
+     dirs.pop_back();
+     auto curSearchPattern = absBaseDir / curDir / "*";
+     caprica::caseless_unordered_identifier_ref_map<PapyrusCompilationNode *> namespaceMap{};
+     namespaceMap.reserve(8000);
+ 
+-    hFind = FindFirstFileA(curSearchPattern.string().c_str(), &data);
+-    if (hFind == INVALID_HANDLE_VALUE) {
++    std::error_code dirEc;
++    std::filesystem::directory_iterator dirIt(absBaseDir / curDir, dirEc);
++    if (dirEc) {
+       std::cout << "An error occurred while trying to iterate the files in '" << curSearchPattern << "'!" << std::endl;
+       return false;
+     }
+-
+-    do {
+-      std::string_view filenameRef = data.cFileName;
++    std::vector<std::filesystem::directory_entry> entries(begin(dirIt), end(dirIt));
++    std::sort(entries.begin(), entries.end());
++    for (const auto& entry : entries) {
++      const std::string fileNameStr = entry.path().filename().string();
++      std::string_view filenameRef = fileNameStr;
+       if (filenameRef != DOT && filenameRef != DOTDOT) {
+-        if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
++        if (entry.is_directory()) {
+           if (recursive)
+-            dirs.push_back(curDir / data.cFileName);
++            dirs.push_back(curDir / fileNameStr);
+         } else {
+           auto ext = FSUtils::extensionAsRef(filenameRef);
+           bool skip = false;
+@@ -194,8 +187,10 @@ bool addFilesFromDirectory(const IInputFile& input,
+               break;
+           }
+           if (!skip) {
+-            PapyrusCompilationNode* node =
+-                getNode(nodeType, jobManager, baseOutputDir, curDir, absBaseDir, data, !input.requiresRemap());
++            const time_t lastMod = std::chrono::duration_cast<std::chrono::seconds>(
++                                       entry.last_write_time().time_since_epoch()).count() + 11644473600LL - 11644473600LL;
++            PapyrusCompilationNode* node = getNode(nodeType, jobManager, baseOutputDir, curDir, absBaseDir,
++                                                   fileNameStr, lastMod, (size_t)entry.file_size(), !input.requiresRemap());
+ 
+             namespaceMap.emplace(caprica::identifier_ref(node->baseName), node);
+             if (!gBaseFound && !baseDirMap.empty()) {
+@@ -207,8 +202,7 @@ bool addFilesFromDirectory(const IInputFile& input,
+           }
+         }
+       }
+-    } while (FindNextFileA(hFind, &data));
+-    FindClose(hFind);
++    }
+ 
+     if (conf::Papyrus::game > GameID::Skyrim) {
+       if (!namespaceMap.empty()) {
+@@ -275,36 +269,6 @@ PapyrusCompilationNode* getNode(const PapyrusCompilationNode::NodeType& nodeType
+   return node;
+ }
+ 
+-PapyrusCompilationNode* getNode(const PapyrusCompilationNode::NodeType& nodeType,
+-                                CapricaJobManager* jobManager,
+-                                const std::filesystem::path& baseOutputDir,
+-                                const std::filesystem::path& curDir,
+-                                const std::filesystem::path& absBaseDir,
+-                                const WIN32_FIND_DATA& data,
+-                                bool strictNS) {
+-  const auto lastModTime = [](FILETIME ft) -> time_t {
+-    ULARGE_INTEGER ull;
+-    ull.LowPart = ft.dwLowDateTime;
+-    ull.HighPart = ft.dwHighDateTime;
+-    return ull.QuadPart / 10000000ULL - 11644473600ULL;
+-  }(data.ftLastWriteTime);
+-  const auto fileSize = [](DWORD low, DWORD high) {
+-    ULARGE_INTEGER ull;
+-    ull.LowPart = low;
+-    ull.HighPart = high;
+-    return ull.QuadPart;
+-  }(data.nFileSizeLow, data.nFileSizeHigh);
+-  return getNode(nodeType,
+-                 jobManager,
+-                 baseOutputDir,
+-                 curDir,
+-                 absBaseDir,
+-                 data.cFileName,
+-                 lastModTime,
+-                 fileSize,
+-                 strictNS);
+-}
+-
+ bool handleImports(const std::vector<ImportDir>& f, caprica::CapricaJobManager* jobManager) {
+   // Skyrim hacks; we need to import Skyrim's fake scripts into the global namespace first.
+   if (conf::Papyrus::game == GameID::Skyrim) {
+diff --git a/Caprica/main_options.cpp b/Caprica/main_options.cpp
+index 5347c94..53d84a3 100644
+--- a/Caprica/main_options.cpp
++++ b/Caprica/main_options.cpp
+@@ -1,4 +1,5 @@
+ 
++#include <strings.h>
+ #include <boost/program_options.hpp>
+ #include <boost/property_tree/ini_parser.hpp>
+ #include <boost/property_tree/json_parser.hpp>
+@@ -313,7 +314,7 @@ bool parseCommandLineArguments(int argc, char* argv[], caprica::CapricaJobManage
+     po::variables_map vm;
+     // scan argv for `-pcompiler`
+     for (int i = 1; i < argc; i++) {
+-      if (_stricmp(argv[i], "--pcompiler") == 0 || _stricmp(argv[i], "-pcompiler") == 0) {
++      if (strcasecmp(argv[i], "--pcompiler") == 0 || strcasecmp(argv[i], "-pcompiler") == 0) {
+         default_style = pcompiler_style;
+         break;
+       }
+diff --git a/Caprica/papyrus/PapyrusCompilationContext.cpp b/Caprica/papyrus/PapyrusCompilationContext.cpp
+index 493b97e..7ad5057 100644
+--- a/Caprica/papyrus/PapyrusCompilationContext.cpp
++++ b/Caprica/papyrus/PapyrusCompilationContext.cpp
+@@ -2,7 +2,9 @@
+ 
+ #include <fcntl.h>
+ #include <filesystem>
+-#include <io.h>
++#include <fcntl.h>
++#include <strings.h>
++#include <unistd.h>
+ #include <iostream>
+ 
+ #include <common/allocators/AtomicChainedPool.h>
+@@ -82,17 +84,17 @@ void PapyrusCompilationNode::FileReadJob::run() {
+   }
+   if (parent->filesize < std::numeric_limits<uint32_t>::max()) {
+     auto buf = readAllocator.allocate(parent->filesize + 1);
+-    auto fd = _open(parent->sourceFilePath.c_str(), _O_BINARY | _O_RDONLY | _O_SEQUENTIAL);
++    auto fd = open(parent->sourceFilePath.c_str(), O_RDONLY);
+     if (fd != -1) {
+-      auto len = _read(fd, (void*)buf, (uint32_t)parent->filesize);
++      auto len = read(fd, (void*)buf, (uint32_t)parent->filesize);
+       parent->readFileData = std::string_view(buf, len);
+-      if (_eof(fd) == 1) {
+-        _close(fd);
++      if (len == (decltype(len))parent->filesize) {
++        close(fd);
+         // Need this to be null terminated.
+         buf[parent->filesize] = '\0';
+         return;
+       }
+-      _close(fd);
++      close(fd);
+     }
+   }
+   {
+@@ -126,7 +128,7 @@ std::string_view findScriptName(const std::string_view& data, const std::string_
+       next = data.size() - 1;
+     auto line = data.substr(last, next - last);
+     auto begin = line.find_first_not_of(" \t");
+-    if (strnicmp(line.substr(begin, startstring.size()).data(), startstring.data(), startstring.size()) == 0) {
++    if (strncasecmp(line.substr(begin, startstring.size()).data(), startstring.data(), startstring.size()) == 0) {
+       auto first = line.find_first_not_of(" \t", startstring.size() + begin);
+       return line.substr(first, line.find_first_of(" \t", first) - first);
+     }
+@@ -169,7 +171,7 @@ void PapyrusCompilationNode::FileParseJob::run() {
+     case NodeType::PasCompile: {
+       // check the object name with the reportedname
+       auto nsName = FSUtils::pathToObjectName(parent->reportedName);
+-      if (_strnicmp(parent->objectName.c_str(), nsName.c_str(), parent->objectName.size()) != 0) {
++      if (strncasecmp(parent->objectName.c_str(), nsName.c_str(), parent->objectName.size()) != 0) {
+         if (parent->strictNS) {
+           CapricaReportingContext::logicalFatal(
+               "{}: The script namespace '{}' does not match the expected namespace '{}'.\n"
+diff --git a/Caprica/papyrus/PapyrusFunctionParameter.h b/Caprica/papyrus/PapyrusFunctionParameter.h
+index eeff622..e5c644a 100644
+--- a/Caprica/papyrus/PapyrusFunctionParameter.h
++++ b/Caprica/papyrus/PapyrusFunctionParameter.h
+@@ -49,6 +49,7 @@ private:
+   template <typename T>
+   template <typename T2>
+   friend struct IntrusiveLinkedList<T>::LockstepIterator;
++  public:
+   PapyrusFunctionParameter* next { nullptr };
+ };
+ 
+diff --git a/Caprica/papyrus/PapyrusScript.cpp b/Caprica/papyrus/PapyrusScript.cpp
+index 4f66f63..75cf046 100644
+--- a/Caprica/papyrus/PapyrusScript.cpp
++++ b/Caprica/papyrus/PapyrusScript.cpp
+@@ -1,7 +1,7 @@
+ #include <papyrus/PapyrusScript.h>
+ 
+-#include <lmcons.h>
+-#include <Windows.h>
++#include <unistd.h>
++#include <cstdlib>
+ 
+ #include <common/CapricaConfig.h>
+ #include <common/EngineLimits.h>
+@@ -20,22 +20,16 @@ pex::PexFile* PapyrusScript::buildPex(CapricaReportingContext& repCtx) const {
+   pex->sourceFileName = pex->alloc->allocateString(sourceFileName);
+ 
+   static std::string computerName = []() -> std::string {
+-    char compNameBuf[MAX_COMPUTERNAME_LENGTH + 1];
+-    DWORD compNameBufLength = sizeof(compNameBuf);
+-    if (!GetComputerNameA(compNameBuf, &compNameBufLength))
+-      CapricaReportingContext::logicalFatal("Failed to get the computer name!");
+-    return std::string(compNameBuf, compNameBufLength);
++    char buf[256] = {0};
++    if (gethostname(buf, sizeof(buf) - 1) != 0)
++      return std::string("localhost");
++    return std::string(buf);
+   }();
+   pex->computerName = computerName;
+ 
+   static std::string userName = []() -> std::string {
+-    char userNameBuf[UNLEN + 1];
+-    DWORD userNameBufLength = sizeof(userNameBuf);
+-    if (!GetUserNameA(userNameBuf, &userNameBufLength))
+-      CapricaReportingContext::logicalFatal("Failed to get the user name!");
+-    if (userNameBufLength > 0)
+-      userNameBufLength--;
+-    return std::string(userNameBuf, userNameBufLength);
++    const char* u = std::getenv("USER");
++    return std::string(u ? u : "user");
+   }();
+   pex->userName = userName;
+ 
+diff --git a/Caprica/papyrus/PapyrusValue.h b/Caprica/papyrus/PapyrusValue.h
+index 3071c47..e0fce68 100644
+--- a/Caprica/papyrus/PapyrusValue.h
++++ b/Caprica/papyrus/PapyrusValue.h
+@@ -11,6 +11,7 @@
+ #include <pex/PexValue.h>
+ 
+ namespace caprica { namespace papyrus {
++struct PapyrusResolutionContext;
+ 
+ enum class PapyrusValueType {
+   Invalid = -1,
+diff --git a/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.h b/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.h
+index eb129e4..d6315ff 100644
+--- a/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.h
++++ b/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.h
+@@ -29,6 +29,7 @@ struct PapyrusFunctionCallExpression final : public PapyrusExpression {
+     template <typename T>
+     template <typename T2>
+     friend struct IntrusiveLinkedList<T>::LockstepIterator;
++    public:
+     Parameter* next { nullptr };
+   };
+   PapyrusIdentifier function;
+diff --git a/Caprica/papyrus/parser/PapyrusLexer.cpp b/Caprica/papyrus/parser/PapyrusLexer.cpp
+index 7f26afe..7a3026f 100644
+--- a/Caprica/papyrus/parser/PapyrusLexer.cpp
++++ b/Caprica/papyrus/parser/PapyrusLexer.cpp
+@@ -1,3 +1,4 @@
++#include <immintrin.h>
+ #include <papyrus/parser/PapyrusLexer.h>
+ 
+ #include <cassert>
+@@ -475,9 +476,7 @@ StartOver:
+         getChar();
+       }
+ 
+-      static const __m128i identifierChars = {
+-        'a', 'z', 'A', 'Z', '0', '9', '_', '_', ':', ':', '\0',
+-      };
++      static const __m128i identifierChars = _mm_setr_epi8('a', 'z', 'A', 'Z', '0', '9', '_', '_', ':', ':', 0, 0, 0, 0, 0, 0);
+ 
+       int idx = 0;
+       do {
+diff --git a/Caprica/pex/PexFile.h b/Caprica/pex/PexFile.h
+index 2155f3a..ff4d735 100644
+--- a/Caprica/pex/PexFile.h
++++ b/Caprica/pex/PexFile.h
+@@ -29,7 +29,7 @@ struct PapyrusScript;
+ namespace pex {
+ 
+ constexpr uint32_t PEX_MAGIC_NUM = 0xFA57C0DE;
+-constexpr uint32_t PEX_MAGIC_NUM_BE = 0xDE57C0FA;
++constexpr uint32_t PEX_MAGIC_NUM_BE = 0xDEC057FA;
+ 
+ struct PexFile final {
+   allocators::ChainedPool* alloc;
+diff --git a/Caprica/pex/PexFunctionBuilder.cpp b/Caprica/pex/PexFunctionBuilder.cpp
+index c37ffa5..8773f2a 100644
+--- a/Caprica/pex/PexFunctionBuilder.cpp
++++ b/Caprica/pex/PexFunctionBuilder.cpp
+@@ -84,7 +84,7 @@ PexLocalVariable* PexFunctionBuilder::internalAllocateTempVar(const PexString& t
+     CapricaReportingContext::logicalFatal("Exceeded the maximum number of temp vars possible in a function!");
+   if (currentTempI > std::numeric_limits<int>::max())
+     CapricaReportingContext::logicalFatal("Exceeded the maximum number of temp vars possible in a function!");
+-  if (_itoa_s((int)currentTempI, buf + PrefixLength, sizeof(buf) - PrefixLength, 10) != 0)
++  if (snprintf(buf + PrefixLength, sizeof(buf) - PrefixLength, "%d", (int)currentTempI) < 0)
+     CapricaReportingContext::logicalFatal("Failed to convert the current temp var index to a string!");
+   currentTempI++;
+ 

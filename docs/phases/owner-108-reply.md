@@ -78,8 +78,13 @@ end. The rebuild is now running, as the last part of this reply explains.
 - Beds without fur: 22 beds on six frames, in the studio's catalogue.
 - The plugin tools now read only what they need of the world, so quest and place builds are no longer killed for
   memory (a place check from 9.6 GB to 1.6 GB).
-- **Not yet done:** the script compile check you allowed today. I will post here when it works. It needs more than a
-  tool install, as I will say then.
+- The script compile check you allowed is built and working on the build machine. It compiles all 12 of our scripts in
+  `papyrus/` in under a second and, on a copy with a misspelt function, fails with the file and line ("ARG_LineEffects.psc
+  (17, 14:18): Unresolved function name 'Runn'"). It uses the open-source Caprica compiler, made to build on Linux with a
+  small patch of ours (`tooling/caprica-linux.patch`), and the game's own script sources, which were copied once from
+  the play machine and are never committed. The gate runs it whenever a script changes. For the three scripts I
+  compared, its compiled output has the same instructions as the Creation Kit's. The Creation Kit's compiler still
+  makes the scripts that ship. The recipe is in `papyrus/README.md` and the quest-build skill.
 
 **New art proposal feedback**
 

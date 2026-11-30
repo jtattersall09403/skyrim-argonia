@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Compile every Papyrus script of ours on the build machine, so a script mistake is found before the final build.
+
+    tooling/papyrus_compile.py build          make the compiler (Caprica, MIT, with our Linux patch) under ~/.argonia/tools/caprica
+    tooling/papyrus_compile.py check [DIR..]  compile every .psc under papyrus/ (or the given folders) against the game's
+                                              script sources; exit 1 with file (line, column): the error on any mistake
+
+The compiler is Orvid/Caprica at the commit pinned below, built with clang after `tooling/caprica-linux.patch` (the
+Windows-only calls replaced by the standard library and POSIX; nothing else changed). The game's script sources are the
+Creation Kit's `Scripts.zip`, copied once from the play machine and unpacked under ~/.argonia/ref/vanilla-scripts (a game
+file: never committed). The Creation Kit's own compiler on the play machine (infra/gpu-box/records_jobs.sh papyrus)
+stays the one that makes the shipped .pex; this check is the early one. Output goes to a throwaway folder and every
+script must leave a compiled file there, since a compiler can report success and write nothing.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+HOME = Path(os.environ.get("HOME", "/home/ubuntu"))
+TOOLS = HOME / ".argonia" / "tools" / "caprica"
+SRC, BUILD = TOOLS / "src", TOOLS / "build-clang"
+EXE = BUILD / "Caprica" / "Caprica"
+SOURCES = HOME / ".argonia" / "ref" / "vanilla-scripts" / "Source" / "Scripts"
+FLAGS = SOURCES / "TESV_Papyrus_Flags.flg"
+PIN = "e4dee0860914d75e770d3f9ab374f7aba474b701"
+PATCH = REPO / "tooling" / "caprica-linux.patch"
+CXXFLAGS = "-fms-extensions -fpermissive -w -msse4.2"
+
+
+def ready() -> str:
+    """Empty when the compiler and the sources are in place, else what is missing and how to get it."""
+    if not EXE.exists():
+        return f"the compiler is not built: run tooling/papyrus_compile.py build ({EXE})"
+    if not FLAGS.exists():
+        return (f"the game's script sources are missing ({SOURCES}): copy the Creation Kit's Scripts.zip from the play "
+                f"machine to ~/.argonia/ref/vanilla-scripts/ and unpack it there")
+    return ""
+
+
+def build() -> int:
+    TOOLS.mkdir(parents=True, exist_ok=True)
+    if not SRC.exists():
+        subprocess.run(["git", "clone", "-q", "https://github.com/Orvid/Caprica.git", str(SRC)], check=True)
+    subprocess.run(["git", "-C", str(SRC), "checkout", "-q", "-f", PIN], check=True)
+    subprocess.run(["git", "-C", str(SRC), "apply", str(PATCH)], check=True)
+    BUILD.mkdir(exist_ok=True)
+    env = dict(os.environ, CXX="clang++")
+    subprocess.run(["cmake", str(SRC), "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_CXX_FLAGS={CXXFLAGS}"],
+                   cwd=BUILD, env=env, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["make", f"-j{os.cpu_count() or 2}"], cwd=BUILD, check=True, stdout=subprocess.DEVNULL)
+    print(f"built {EXE}")
+    return 0
+
+
+def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
+    """(0, summary) when every script compiled; (1, the compiler's errors) otherwise."""
+    why = ready()
+    if why:
+        return 2, why
+    scripts = sorted(p for d in dirs for p in d.rglob("*.psc"))
+    if not scripts:
+        return 0, "no scripts"
+    out = Path(tempfile.mkdtemp(prefix="papyrus-check-"))
+    try:
+        imports = ";".join([str(SOURCES), *map(str, dirs)])
+        r = subprocess.run([str(EXE), "-g", "skyrim", "-f", str(FLAGS), "-i", imports, "-o", str(out), "-q",
+                            "--ignorecwd", *map(str, dirs)], capture_output=True, text=True, cwd=out)
+        text = (r.stdout + r.stderr).strip()
+        missing = [p.stem for p in scripts if not (out / f"{p.stem}.pex").exists()]
+        errors = [ln for ln in text.splitlines() if "Error" in ln]
+        if r.returncode or errors or missing:
+            lines = errors or ([text] if text else [])
+            if missing:
+                lines.append("no compiled file for: " + ", ".join(missing))
+            return 1, "\n".join(lines)
+        return 0, f"{len(scripts)} scripts compiled"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def main(argv: list[str]) -> int:
+    cmd = argv[0] if argv else "check"
+    if cmd == "build":
+        return build()
+    if cmd != "check":
+        print(__doc__)
+        return 2
+    dirs = [Path(a).resolve() for a in argv[1:]] or [REPO / "papyrus"]
+    rc, msg = compile_dirs(dirs)
+    print(msg, file=sys.stderr if rc else sys.stdout)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
