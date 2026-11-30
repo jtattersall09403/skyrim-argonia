@@ -234,8 +234,10 @@ async def asset(req: web.Request, kind: str, args: tuple, cache: str = "public, 
         return jerr(404, str(e))
     if p is None or not p.exists():
         return jerr(404, f"no such {kind}")
-    if f".{assets_retry()}." in p.name:   # a stand-in for a conversion that will be tried again: never kept
-        cache = "no-store"
+    if f".{assets_retry()}." in p.name:
+        # the conversion could not run now (the converter timed out or was killed on a busy machine): not the model's
+        # fault, so the viewer is told to ask again, never handed the stand-in box it would keep for the session
+        return web.Response(status=202, text="converting", headers={"Retry-After": "3", "Cache-Control": "no-store"})
     return await send_file(req, p, cache=cache)
 
 

@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REAL = True           # read the converted models; a test sets it False to measure only registered meshes and boxes
 _REG: dict[str, np.ndarray] = {}      # fixture or hand-given meshes: model -> tris (n, 3, 3)
 _MODEL: dict[str, "Model"] = {}
+WOOD = "#wood"
 _UNREAD: dict[str, str] = {}
 
 
@@ -236,8 +237,12 @@ def _glb_key_fresh(model: str) -> tuple[str | None, str | None]:
 
 
 def model(name: str | None, lo=None, hi=None) -> Model:
-    """The model's cloud: from the registered mesh, the disk cache, or its converted model's triangles (cached)."""
+    """The model's cloud: from the registered mesh, the disk cache, or its converted model's triangles (cached). A name
+    ending WOOD ("....nif#wood") is the model's solid part alone (outline.model_tris wood=True: a tree's trunk, a log,
+    a stump, without its alpha-tested leaves, branches, ivy and splinters)."""
     k = str(name or "").lower()
+    part = WOOD if k.endswith(WOOD) else ""
+    mk = k[:-len(part)] if part else k
     if k in _MODEL:
         return _MODEL[k]
     m = None
@@ -247,12 +252,12 @@ def model(name: str | None, lo=None, hi=None) -> Model:
     elif k and not REAL:
         why = "real models off (a test)"
     elif k:
-        key, why = _glb_key(k)
+        key, why = _glb_key(mk)
         if key:
-            f = cache_dir() / f"{key}.npz"
+            f = cache_dir() / f"{key}{part.replace('#', '-')}.npz"
             if not f.exists():
                 from tools.places.look import outline
-                T = outline.model_tris(k)
+                T = outline.model_tris(mk, wood=True) if part else outline.model_tris(mk)
                 if T is not None and len(T):
                     P, N, s = cloud(T)
                     f.parent.mkdir(parents=True, exist_ok=True)
@@ -271,6 +276,10 @@ def model(name: str | None, lo=None, hi=None) -> Model:
                           load=lambda z=z: (z["DP"], z["DN"].astype(np.float32) / 127.0), hull=z["H"])
                 m._D = None
                 m._Dload = m._load
+    if m is None and part:            # no solid part (a bush of leaf cards): nothing, never its box
+        m = Model(np.zeros((0, 3), np.float32), np.zeros((0, 3), np.float32), SPACING, False)
+        _MODEL[k] = m
+        return m
     if m is None and k:
         _UNREAD[k] = why or "unreadable"
     if m is None:

@@ -12,20 +12,21 @@ from tools.places.look import geom
 _TRIS: dict[str, np.ndarray | None] = {}
 
 
-def model_tris(model: str | None) -> np.ndarray | None:
+def model_tris(model: str | None, wood: bool = False) -> np.ndarray | None:
     """The model's triangles in its own frame (n, 3, 3), read from the studio's converted model; None for a model the
     converter could not read (its stand-in box). A shape that moves on its own (node extras `moves`: a rock's circling
     birds, drawn at their rest pose tens of metres out) is not where the model stands and is left out, unless nothing
-    else is drawn."""
+    else is drawn. `wood`: the solid part alone, the shapes drawn opaque (a tree's bark, a log, a stump; its leaves,
+    branches, ivy and splinters are alpha-tested cards one sees through), None when it has none."""
     if not model:
         return None
-    k = str(model).lower()
+    k = str(model).lower() + ("#wood" if wood else "")
     if k not in _TRIS:
         got = None
         try:
             from tools.places import assets
             from tools.places.assets import glb
-            info = assets.mesh_info(k)
+            info = assets.mesh_info(str(model).lower())
             if info.get("tris") and not info.get("placeholder"):
                 j, b = glb.read(open(info["glb"], "rb").read())
                 parts = []
@@ -33,6 +34,8 @@ def model_tris(model: str | None) -> np.ndarray | None:
                 for n in [n for n in nodes if not (n.get("extras") or {}).get("moves")] or nodes:
                     m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
                     for p in j["meshes"][n["mesh"]]["primitives"]:
+                        if wood and j["materials"][p["material"]].get("alphaMode") in ("MASK", "BLEND"):
+                            continue
                         P = glb.accessor(j, b, p["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]
                         idx = glb.accessor(j, b, p["indices"]).reshape(-1, 3)
                         parts.append(P[idx])

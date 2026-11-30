@@ -23,9 +23,10 @@ export const getJsonl = async (p, o) => parseJsonl(await getText(p, o));
 
 // A converted mesh: the server may answer 202 + Retry-After while it converts; wait and ask again.
 // `alt`: a base key whose alternate textures make its own variant of the model (the base's alt_tex).
-export async function getMesh(model, { tries = 30, signal, level = 0, alt = null } = {}) {
+// a model still converting (202) is asked for again for up to `waitMs`: on a busy machine a conversion can wait minutes
+export async function getMesh(model, { waitMs = 300000, signal, level = 0, alt = null } = {}) {
   const extra = alt ? `&alt=${encodeURIComponent(alt)}` : '';
-  for (let i = 0; i < tries; i++) {
+  for (const t0 = performance.now(); performance.now() - t0 < waitMs;) {
     const r = await fetch(`${BASE}/asset/mesh?model=${encodeURIComponent(model)}&level=${level}${extra}`, { signal, credentials: 'same-origin' });
     if (r.status === 200) return r.arrayBuffer();
     if (r.status !== 202) throw new Error(`mesh ${model}: ${r.status}`);

@@ -170,7 +170,10 @@ class Sight:
     def __init__(self, ground, pieces: list[dict]):
         from tools.places.look import geom
         self.ground = ground
-        self.pieces = [p for p in pieces if geom.solid(p) and p.get("kind") not in ("plant", "tree", "groundcover", "light", "clutter")]
+        from tools.places import shape
+        # a tree stands in the way by its wood alone (trunk, log, stump: its opaque shapes), never by its leaves
+        self.pieces = [dict(p, model=p["model"] + shape.WOOD) if p.get("kind") == "tree" and p.get("model") else p
+                       for p in pieces if geom.solid(p) and p.get("kind") not in ("plant", "groundcover", "light", "clutter")]
         self._posed = {}
         self._box = {}
         for p in self.pieces:
