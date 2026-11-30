@@ -70,3 +70,5 @@ def test_no_bed_takes_a_descriptor_whose_files_no_mod_ships():
     assert any("vossa satl" in k for k in allowed)   # the files SILENT stands for are still the allowed-missing ones
     used = {e["sound"] for es in sound.load_beds()["beds"].values() for e in es}
     assert not used & sound.SILENT, sorted(used & sound.SILENT)
+    # the frog chorus keeps its designed density on the descriptors that sound
+    assert abs(sum(e["chance"] for e in sound.load_beds()["beds"]["frog-chorus"]) - 0.045) < 1e-9

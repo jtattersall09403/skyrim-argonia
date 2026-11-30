@@ -4,14 +4,14 @@
   "frog-chorus": [
    {
     "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress01LPSD",
-    "chance": 0.01,
+    "chance": 0.03,
     "flags": "Pleasant, Cloudy, Rainy, Snowy",
     "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
     "hours": ""
    },
    {
     "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress02LPSD",
-    "chance": 0.01,
+    "chance": 0.015,
     "flags": "Pleasant, Cloudy, Rainy, Snowy",
     "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
     "hours": ""

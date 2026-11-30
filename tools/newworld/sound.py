@@ -161,6 +161,9 @@ def measure(st: dict) -> dict:
 # descriptors whose every file no mod of the load order ships (newworld/sources/assets_missing_allowed.json names the
 # files): in a bed they would be a silent layer, so a bed never takes them
 SILENT = {f"{K}AMBrFrogsForestCypress0{i}LPSD" for i in range(3, 8)}   # sound\\fx\\vossa satl\\*.wav, not in the mod
+# chances set over the source region's: the frog chorus keeps its designed density (seven descriptors, 0.045 a second
+# in all) on the two that sound; Cypress01 holds Skyrim's marsh frogs, so it carries the larger share
+CHANCE = {f"{K}AMBrFrogsForestCypress01LPSD": 0.03, f"{K}AMBrFrogsForestCypress02LPSD": 0.015}
 
 
 def expand(st: dict) -> dict:
@@ -177,7 +180,7 @@ def expand(st: dict) -> dict:
                 if not got:
                     raise SystemExit(f"{bed}: {p['region']} has no sound {p['prefix']}*")
                 for s in got:
-                    ents.append({"sound": s["sound"], "chance": round(s["chance"], 4), "flags": s["flags"], "source": p["region"]})
+                    ents.append({"sound": s["sound"], "chance": CHANCE.get(s["sound"], round(s["chance"], 4)), "flags": s["flags"], "source": p["region"]})
             else:
                 ents.append({"sound": p["sndr"], "chance": p["chance"], "flags": p["flags"], "source": p["why"]})
         for e in ents:
