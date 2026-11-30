@@ -10,21 +10,19 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - Living tree 7SWK and amber pool are HEALED-only; SICKHIST and SICKPOOL are SICK-only; the sap tap LOOK039PLACE
   stands in sick and healed (STATE.DEAD opposite).
 
-## Pass 2026-11-30 (issue #108): one shrine, indoors, law chest, overlaps, new gives
-Decisions:
-- Shrine: the 8 "shrines" were glands+roots matched by run.SHRINE_EDID (fixed: living HistTree/Trunk only). The
-  `stations` stage now writes found.shrine (shrine_carrier); `draft.shrine.ref` = LOOK039PLACE, the sap tap where
-  Weeltul kneels: the one ref in both living states; the pool is a water activator the shrine swap would strip.
-- New gives today: 9 trader-spells (the weir-warden) -> Jeshun-Tal (role spell-trader, sells from his house);
-  10 communion -> Weeltul (resident give; the deed quest is nw-07 M30). communion is NOT_A_PLACE_SERVICE.
-- Trader: AltenGeneralStore is named "Jetty Market" (draft.room_names), so record and map agree; check by eye.
-- Indoors plan (town: services 70%, day 60%): trainer Keeshu-Ra in her house, spells in Jeshun-Tal's, elders,
-  plaiters, rope-makers at home; outdoor workers home at midday; Vaxu-Teel leads the watch from the bunkhouse.
-- Law chest: AltenBunkhouse (the levy's post).
-Done: tool fixes (shrine rule, communion, spacing; blessing read from the record's words, Shrine.cs compiled);
-`draft stations` -> found.shrine [LOOK039PLACE]; promises p33/p34 and p31 re-pointed (promises --check clean);
-14 overlaps judged by sections and accepted (rock footings LOOK001-004 under 4W48's posts; the rest Seekhat Yol's
-own joins, unmoved); 2 stale acceptances removed; routines by hand (agent-20261130T165739, routine_hand):
-spacing = services in 3/3, day in 61%, 0/10 rooms empty; `draft people` gave Weeltul communion.
-Next: chest in AltenBunkhouse + draft jail; road pieces (walkway05 0M114 on the south branch; docksends 5J47/AJ8S
-on the high north pier over the main road); furnish Jeshun-Tal's spell counter, Keeshu-Ra's training room; build+check.
+## Pass 2026-11-30 (issue #108)
+- Shrine: one, the sap tap LOOK039PLACE (`draft.shrine.ref`, written to stations.found by `draft stations`); the
+  eight gland rows were matched by an old rule (fixed). The blessing is read from the record's words (waterbreathing,
+  resist poison for an Argonian).
+- Gives 9 (trader-spells) -> Jeshun-Tal, spell-trader, sells from his house ("Weir-Warden's House"; scrolls and a
+  primer on his table; trader row in the stock source); 10 (communion) -> Weeltul; deed quest owed (nw-magic M30).
+- Indoors (town): services in 3/3, day 61%, 0/10 rooms empty; every routine hand-set (routine_hand).
+- Law chest: AltenBunkhouse, north wall (7962, -3478), front to the room.
+- Overlaps: 14 pairs accepted after sections (rock footings, Seekhat Yol's own joins).
+- Road: the world road's bed in town is two fragments (landing boardwalk, north pier); painted out as the town's
+  verge (paint rows by agent); boardwalk and pier stand as carried (the move was reverted at the lead's ruling).
+- Tables refreshed (give_delivery, trader); story explorer and Atlas want republishing (lead).
+
+## Last checks
+- draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
+- build + check jv-build3: 15/17 (promises, stock: stale tables, now refreshed); jv-build4 running.
