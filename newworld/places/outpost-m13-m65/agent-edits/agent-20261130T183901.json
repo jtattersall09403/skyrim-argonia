@@ -1,0 +1,32 @@
+{
+ "save_id": "agent-20261130T183901",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate Landing: the world's boulder 6C9F4A restored (its clearing answered a false streets finding, mended on main 78857976a)",
+ "at": "2026-11-30T18:39:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "veg.restore",
+   "call": "fault",
+   "note": "the world's boulder (ANW_KotM_ArgoniaRockL01) restored: its clearing answered a false streets finding (the mesh reader gave the rock a 100 m extent; mended on main 78857976a); by eye the camp path at the jetty foot was open",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002400",
+     "pos": [
+      -133508.3,
+      154456.1,
+      -77.5
+     ],
+     "ref": "ArgoniaNewWorld.esm:6C9F4A",
+     "why": "world rock in the camp path at the jetty's land end (streets check, after the rebuild at the new origin)",
+     "by": "agent"
+    }
+   ],
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:39:01Z"
+  }
+ ]
+}
