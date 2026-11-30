@@ -17,6 +17,13 @@ static class Shrine
 
     static TranslatedString T(string s) => new(Language.English, s);
 
+    static string OneEffect(JsonElement s)
+    {
+        var mg = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(s.GetProperty("mgef").GetRawText())!;
+        mg["magnitude"] = s.GetProperty("spell").GetProperty("magnitude");
+        return JsonSerializer.Serialize(mg);
+    }
+
     public static void Build(Write.Ctx ctx, JsonElement rows)
     {
         var mod = ctx.Mod;
@@ -24,7 +31,10 @@ static class Shrine
         {
             // one magic effect per blessed value the record names (its own fortify effect on that actor value)
             var made = new List<(MagicEffect m, JsonElement row)>();
-            foreach (var mg in s.GetProperty("mgefs").EnumerateArray())
+            // a shard planned before the blessing was read from the record holds one "mgef" and the spell's magnitude
+            var mgefs = s.TryGetProperty("mgefs", out var many) ? many.EnumerateArray().ToList()
+                : new List<JsonElement> { JsonDocument.Parse(OneEffect(s)).RootElement };
+            foreach (var mg in mgefs)
             {
                 var m = (MagicEffect)Cache.Resolve<IMagicEffectGetter>(C.Fk(mg.GetProperty("from").GetString()!)).Duplicate(C.Fk(mg.GetProperty("fk").GetString()!));
                 m.EditorID = mg.GetProperty("edid").GetString();
