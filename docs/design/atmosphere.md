@@ -22,6 +22,11 @@ Sources: `newworld/sources/atmosphere/` and the identity sheets, `newworld/sourc
   own copy of the vanilla weather of the same kind in the Bethesda regional set the class's family names (marsh:
   Hjaalmarch's MA; forest: the Rift's FF; upland: the Reach's RE; coast: CO), the load order's winner, with its own
   four image spaces; the set has four volumetric lightings shared by its non-rain kinds.
+- **Weather only on the research regions.** A city's or town's music region (`ANW_RegionMus_*`, docs/design/music.md)
+  carries sound data alone and no weather list, so the cell keeps its research region's weather. Bethesda's way,
+  measured on Skyrim.esm (2026-11-30): of its 317 REGN, 53 carry weather; its town audio regions (AudioExtTundraCity,
+  AudioExtReachCity, AudioExtSolitudeCity, AudioExtForestFallCity, AudioExtForestPineTownRegion) carry sound data alone.
+  The read-back counts REGN per research region, a weather list on each, and no weather on the music regions.
 - **One climate.** The worldspace's climate (one per worldspace in the engine) carries the tropical day and the
   default list: the set of a region of the default class and band (`classes.json` `climate`).
 

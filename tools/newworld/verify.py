@@ -374,13 +374,21 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         w = H.get("world") or {}
         cw = w.get("climate_weathers") or []
         rep.row("atmosphere", "the world's climate has weathers", f"{w.get('climate')}: {len(cw)}", bool(cw))
-        regs = H["regions"]
+        # a research region is ANW_Region_*; a city's or town's music region (ANW_RegionMus_*) carries sound data
+        # alone, as Skyrim.esm's town audio regions do (AudioExtTundraCity ...: docs/design/atmosphere.md)
+        regs = [r for r in H["regions"] if r["edid"].startswith("ANW_Region_")]
+        mus = [r for r in H["regions"] if r["edid"].startswith("ANW_RegionMus_")]
         want = len(intent["regions"]) if intent else None
         rep.row("atmosphere", "REGN per research region", f"{len(regs)}/{want}", bool(regs) and len(regs) == want,
                 "" if regs else "no REGN in the ESM yet (world/cells.py regions not written)")
         noweather = [r["edid"] for r in regs if not r["weathers"]]
         if regs:
-            rep.row("atmosphere", "every REGN has a weather list", len(noweather), not noweather, f"e.g. {noweather[:3]}")
+            rep.row("atmosphere", "every research region's REGN has a weather list", len(noweather), not noweather, f"e.g. {noweather[:3]}")
+        other = [r["edid"] for r in H["regions"] if r not in regs and r not in mus]
+        withw = [r["edid"] for r in mus if r["weathers"]]
+        rep.row("atmosphere", "every other REGN is a city's or town's music region with no weather list (the research region's weather holds)",
+                f"{len(mus)} music, {len(withw)} with weathers, {len(other)} other", not withw and not other,
+                f"e.g. {(withw + other)[:3]}" if withw or other else "")
         nreg = [k for k, c in cells.items() if not c["region"]]
         rep.row("atmosphere", "every cell links a region", f"{len(cells) - len(nreg)}/{len(cells)}", not nreg)
         from tools.newworld import atmosphere  # our weathers read back: fields, region lists, climate, distinct, warm
