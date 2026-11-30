@@ -9,6 +9,10 @@
    "AltenGeneralStore": {
     "name": "Jetty Market",
     "why": "the market the record promises at the jetty (trader-general: reed boats, mats, rope and dried fish at the jetty market); the source's name, Meerhleel Market, names the source town"
+   },
+   "SeekhatFishersHut": {
+    "name": "Weir-Warden's House",
+    "why": "the house where Jeshun-Tal, the weir-warden, sells Water and Cure spells by day (trader-spells, give 9: 'the weir-warden'); his household lives in it, so the door names the warden, not the sheet he sells"
    }
   },
   "add": [
