@@ -216,7 +216,7 @@ def with_owing(c):
     owing = {"topic": GO_TO_JAIL, "info": k(0x80), "prompt": OWING_PROMPT}
     jail = {"exterior": k(60), "wait": k(60), "marker": k(61), "stolen": k(62), "bed": k(64), "space": "exterior", "owing": owing}
     p["people"]["crime_faction"] = {"fk": crime, "edid": "ANP_t_CrimeFaction", "law": "native", "jail": jail}
-    pos = {60: [2050.0, 1520.0, 800.0], 61: [2000.0, 1500.0, 800.0], 62: [2050.0, 1520.0, -1248.0], 64: [2000.0, 1650.0, 800.0]}
+    pos = {60: [2050.0, 1520.0, 800.0], 61: [2000.0, 1500.0, 800.0], 62: [2050.0, 1520.0, 800.0], 64: [2000.0, 1650.0, 800.0]}
     p["refs"] += [{"fk": k(n), "id": f"t.owing{n}", "kind": kind, "space": "exterior", "pos": pos[n], "rot": [0, 0, 0],
                    "seat": {"mode": "free"}} for n, kind in ((60, "marker"), (61, "marker"), (62, "container"), (64, "furniture"))]
     base = {"base": "Skyrim.esm:000004", "base_type": "DOOR", "base_edid": "PrisonMarker", "model": None, "rot": [0, 0, 0],
@@ -251,7 +251,7 @@ def test_native_laws_owing_as_built_passes():
     assert not res["jail"], res["jail"]
 
 
-@pytest.mark.parametrize("what", ["missing", "inventory", "reach", "line", "late", "anyone", "fragment", "mat"])
+@pytest.mark.parametrize("what", ["missing", "inventory", "buried", "line", "late", "anyone", "fragment", "mat"])
 def test_a_broken_owing_fails(what):
     c = with_owing(ctx())
     d = c["dump"]
@@ -260,8 +260,8 @@ def test_a_broken_owing_fails(what):
         c["plan"]["people"]["crime_faction"]["jail"] = None
     elif what == "inventory":
         next(x for x in d["factions"] if x["fk"] == k(30))["inventory"] = k(62)
-    elif what == "reach":
-        next(x for x in d["refs"] if x["fk"] == k(62))["pos"] = [2050.0, 1520.0, 760.0]
+    elif what == "buried":   # the chest stands in the law-keeper's room or by their tent, never under the ground
+        next(x for x in d["refs"] if x["fk"] == k(62))["pos"] = [2050.0, 1520.0, -1248.0]
     elif what == "line":
         d["topics"][-2]["infos"] = []
     elif what == "late":

@@ -58,7 +58,8 @@ TRADE_JOB = {"trader-general": "JobMerchantFaction", "trader-blacksmith": "JobBl
              "trader-bookseller": "JobMiscFaction", "fence": "JobFenceFaction"}
 NOT_A_PLACE_SERVICE = {"combat-foes", "combat-boss", "combat-creature", "treasure", "boss-chest", "gold-hoard", "unique-item",
                        "harvest-common", "harvest-rare", "fishing", "ore-vein", "skill-book", "spell-tome", "word-wall",
-                       "standing-stone", "free-bed", "follower", "player-home", "altar-power"}
+                       "standing-stone", "free-bed", "follower", "player-home", "altar-power",
+                       "communion"}   # a Hist's communion is learnt in its deed's quest (learn_power), not served at the place
 
 
 # ---- geometry -------------------------------------------------------------------------------------------------------
@@ -1682,8 +1683,9 @@ def check_jail(ctx) -> list[str]:
             continue
         if not owing and c.get("space") != space:
             bad.append(f"evidence chest {k}: in {c.get('space')}, not the jail {space}")
-        if owing and inner is not None and not c["pos"][2] < inner["pos"][2] - 1024:
-            bad.append(f"the Owing's stolen goods chest at {[round(v) for v in c['pos']]} is within reach")
+        if owing and inner is not None and c["pos"][2] < inner["pos"][2] - 1024:   # it stands in the law-keeper's room or by their tent
+            bad.append(f"the Owing's stolen goods chest at {[round(v) for v in c['pos']]} is buried: "
+                       f"give it a spot (place.json draft.owing_chest) and run draft jail again")
         if c.get("contents"):
             bad.append(f"evidence chest {k}: holds {len(c['contents'])} things (it starts empty)")
         if c.get("respawns"):
