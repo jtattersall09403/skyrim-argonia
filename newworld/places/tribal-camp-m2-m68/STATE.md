@@ -23,6 +23,10 @@ native law.
 - Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
 - The guards are built VeryAggressive and share no faction with the camp's people.
 
-**Last check.** `spacing`: 0 failing. The promises check passes.
+**Last check (2026-11-30).**
+- Build and check: 17 of 17 green, with 5 accepted overlaps. The built check is current.
+- `spacing`: 0 failing.
+- `draft people`: changes nothing, because the residents' routines are marked `routine_hand`.
+- `handover`: clean.
 
-**Next.** Land with `tooling/place_land.sh`, then read the built check.
+**Next.** Nothing is owed by the place. The quest lane owns the guards' faction and Jeeta-Sakka's casting.
