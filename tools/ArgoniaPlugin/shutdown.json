@@ -112,6 +112,12 @@
       "ccBGSSSE025_StaadaQuest",
       "ccBGSSSE025_MiscQuest_AmberMadnessGear",
       "ccBGSSSE025_MiscQuest_Nerveshatter"
+    ],
+    "magic mods' tome injectors (docs/phases/nw-magic.md M3: their tomes reach only our sellers and loot)": [
+      "ODN_PopulateLists_Script",
+      "WB_PopulateLists_Quest",
+      "TVR_PopulateSpellBooks2_Quest",
+      "ZZEDMStartQuest"
     ]
   },
   "story_nodes_off": {

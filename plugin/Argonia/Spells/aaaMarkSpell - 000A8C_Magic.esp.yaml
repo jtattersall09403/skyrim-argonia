@@ -1,0 +1,19 @@
+FormKey: 000A8C:Magic.esp
+EditorID: aaaMarkSpell
+Name:
+  TargetLanguage: English
+  Value: Mark
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 40
+Flags:
+- ManualCostCalc
+ChargeTime: 3
+CastType: FireAndForget
+HalfCostPerk: 0C44B7:Skyrim.esm
+Effects:
+- BaseEffect: 000A8B:Magic.esp
+  Data: {}

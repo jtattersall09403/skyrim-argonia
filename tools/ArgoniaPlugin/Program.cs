@@ -15,6 +15,7 @@ switch (args.FirstOrDefault())
     case "gives": GiveStudy.Run(args[1..]); break;
     case "lockstudy": LockStudy.Run(args[1..]); break;
     case "spells": return SpellStudy.Run(args[1..]);
+    case "magicstudy": return MagicStudy.Run(args[1..]);
     case "seat": Seat.Run(args[1..]); break;
     case "blockstudy": BlockTestStudy.Run(args[1]); break;
     case "owedstudy": OwedStudy.Run(args[1]); break;

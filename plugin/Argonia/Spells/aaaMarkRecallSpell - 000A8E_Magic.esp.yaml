@@ -1,0 +1,19 @@
+FormKey: 000A8E:Magic.esp
+EditorID: aaaMarkRecallSpell
+Name:
+  TargetLanguage: English
+  Value: Recall
+MenuDisplayObject: 0A6459:Skyrim.esm
+EquipmentType: 013F45:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 40
+Flags:
+- ManualCostCalc
+ChargeTime: 4
+CastType: FireAndForget
+HalfCostPerk: 0C44B7:Skyrim.esm
+Effects:
+- BaseEffect: 000A8D:Magic.esp
+  Data: {}

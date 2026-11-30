@@ -1,0 +1,22 @@
+FormKey: 000A5D:Magic.esp
+EditorID: aaaCommandCreatureSpell1
+Name:
+  TargetLanguage: English
+  Value: Command Lesser Creature
+MenuDisplayObject: 1097CD:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 53
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Range: 50
+HalfCostPerk: 0F2CA9:Skyrim.esm
+Effects:
+- BaseEffect: 000A5C:Magic.esp
+  Data:
+    Magnitude: 50
+    Duration: 60

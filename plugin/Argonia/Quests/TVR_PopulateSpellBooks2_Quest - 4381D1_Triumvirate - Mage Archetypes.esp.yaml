@@ -1,0 +1,288 @@
+FormKey: 4381D1:Triumvirate - Mage Archetypes.esp
+EditorID: TVR_PopulateSpellBooks2_Quest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: TVR_PopulateSpellBooks_Script
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DanicaPureSpring
+      Object: 01A69F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DLC1VendorChestFlorentius
+      Object: 00F82C:Dawnguard.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DLC2dunFrostmoonVendorChest
+      Object: 01F9E5:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DLC2MerchantTelMithrynNelothChest
+      Object: 0177C3:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DLC2SkaalBlacksmithChest
+      Object: 01F898:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DLC2SkaalMerchantChest
+      Object: 01F88E:Dragonborn.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Dravynea
+      Object: 01B08B:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: dunHunterFroki
+      Object: 0185F5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Hamal
+      Object: 01E766:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: JobMerchantFaction
+      Object: 051596:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Jora
+      Object: 01B11F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffConjuration00
+      Object: 0351DA:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffConjuration25
+      Object: 0351DB:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffConjuration25NPC
+      Object: 0E0FD9:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffConjuration75
+      Object: 0351DD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffConjuration75NPC
+      Object: 0E0FDC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction00
+      Object: 10E4F5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction25
+      Object: 03521E:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction25NPC
+      Object: 0E0FD7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction50
+      Object: 03525C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction50NPC
+      Object: 0E0FDD:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffDestruction75
+      Object: 0EDDD2:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffIllusion00
+      Object: 0352AC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffIllusion25
+      Object: 0352F7:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffIllusion50
+      Object: 035311:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffIllusion75
+      Object: 035312:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffRestoration25
+      Object: 035313:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LItemStaffRestoration75
+      Object: 035316:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Maramal
+      Object: 019DD5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantDBSanctuaryMerchantChest
+      Object: 0ABD9F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantDushnikhYalWiseWomanChest
+      Object: 09E12A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantKynesgroveDravyneaChest
+      Object: 442445:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantLargashburAtubChest
+      Object: 0ACB6D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantMarkarthHagsCureChest
+      Object: 094381:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantMorKhazgurWiseWomanChest
+      Object: 09E46A:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantMorthalFalionsChest
+      Object: 09DA57:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantNarzulburWiseWomanChest
+      Object: 0B3FDE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantSolitudeSybilleStentorChest
+      Object: 0B2038:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantWCollegeEnthirChest
+      Object: 0EE9F8:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantWhiterunFarengarsChest
+      Object: 0ABB42:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantWindhelmWuunferthsChest
+      Object: 0A3F1D:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MerchantWinterholdNelacarChest
+      Object: 0E7BCE:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MQ304Froki
+      Object: 0185F5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Nura
+      Object: 019DCC:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Rorlund
+      Object: 0198A5:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Runil
+      Object: 019820:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TGFenceMerchantChestGulumEi
+      Object: 0D883C:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Any_Message_ModReady
+      Object: 44244A:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Cleric_D000_Staff_SolarRay
+      Object: 41EC68:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Cleric_Faction_ServicesHamal
+      Object: 43D331:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Cleric_Faction_ServicesMaramal
+      Object: 44243B:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Cleric_Faction_ServicesRorlund
+      Object: 442435:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Cleric_Faction_ServicesRunil
+      Object: 442434:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Conversion_Quest
+      Object: 1CDEC9:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Druid_Faction_ServicesDanicaPurespring
+      Object: 43D32E:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Druid_Faction_ServicesDravynea
+      Object: 442444:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Druid_Faction_ServicesFroki
+      Object: 442441:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Druid_R025_Staff_ParasiticGrowth
+      Object: 41EC67:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Druid_R075_Staff_BrambleGrowth
+      Object: 41EC91:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shadow_D000_Staff_DrainingTouch
+      Object: 419B19:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shadow_I025_Staff_Darkness
+      Object: 419B1A:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_C000_Staff_CreateWaterTotem
+      Object: 4149FD:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_C025_Staff_CreateTreeTotem
+      Object: 4149FE:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_C075_Staff_CreateEarthTotem
+      Object: 4149FF:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_Faction_ServicesJora
+      Object: 442438:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_Faction_ServicesNura
+      Object: 442447:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_R025_Staff_SpiritFire
+      Object: 4149FA:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Shaman_R075_Staff_SpiritStorm
+      Object: 4149FB:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Cleric_Destruction
+      Object: 43D31D:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Cleric_Illusion
+      Object: 43D31F:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Druid_Alteration
+      Object: 43D320:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Druid_Conjuration
+      Object: 43D321:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Druid_Restoration
+      Object: 43D322:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shadow_Alteration
+      Object: 43D323:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shadow_Destruction
+      Object: 43D324:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shadow_Illusion
+      Object: 43D325:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shaman_Alteration
+      Object: 43D326:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shaman_Conjuration
+      Object: 43D327:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Shaman_Restoration
+      Object: 43D328:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Warlock_Conjuration
+      Object: 43D329:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Warlock_Destruction
+      Object: 43D32A:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Tomes_Litem_Warlock_Illusion
+      Object: 43D32B:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: TVR_UpdateRate
+      Data: 30
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_D000_Staff_EldritchBlast
+      Object: 419B42:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_D025_Staff_Balefire
+      Object: 419B43:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_D050_Staff_WitchBolt
+      Object: 419B44:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_D075_Staff_Cloudkill
+      Object: 419B45:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_I000_Staff_Weaken
+      Object: 419B4D:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_I025_Staff_Frailty
+      Object: 419B4A:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_I050_Staff_IronMaiden
+      Object: 419B4B:Triumvirate - Mage Archetypes.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: TVR_Warlock_I075_Staff_LifeTap
+      Object: 419B4C:Triumvirate - Mage Archetypes.esp
+  Versioning:
+  - Break0
+  ExtraBindDataVersion: 0
+  FileName: ''
+Flags:
+- 0x10
+- RunOnce
+Filter: TVR\
+NextAliasID: 0

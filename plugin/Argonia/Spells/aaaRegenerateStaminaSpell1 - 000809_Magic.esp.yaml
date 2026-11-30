@@ -1,0 +1,22 @@
+FormKey: 000809:Magic.esp
+EditorID: aaaRegenerateStaminaSpell1
+Name:
+  TargetLanguage: English
+  Value: Invigoration
+MenuDisplayObject: 0A0E7D:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 103
+Flags:
+- ManualCostCalc
+- NoDualCastModification
+ChargeTime: 0.5
+CastType: FireAndForget
+HalfCostPerk: 0F2CAA:Skyrim.esm
+Effects:
+- BaseEffect: 00081C:Magic.esp
+  Data:
+    Magnitude: 25
+    Duration: 300

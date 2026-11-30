@@ -1,0 +1,19 @@
+FormKey: 000A9C:Magic.esp
+EditorID: aaaCureDiseaseSpell
+Name:
+  TargetLanguage: English
+  Value: Cure Disease
+MenuDisplayObject: 0A0E7D:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 88
+Flags:
+- ManualCostCalc
+- NoDualCastModification
+CastType: FireAndForget
+HalfCostPerk: 0C44C7:Skyrim.esm
+Effects:
+- BaseEffect: 000819:Magic.esp
+  Data: {}

@@ -59,6 +59,7 @@ case "${1:-}" in
     "${spriggit[@]}" serialize -i "$esp" -o "$rt/y" -g SkyrimSE "${spr[@]}" >/dev/null
     diff -r "$yaml" "$rt/y" && echo "round trip clean: $(find "$yaml" -name '*.yaml' | wc -l) yaml files"
     tool list "$esp" docs/research/skyrim/argonia-esp-records.md "${lo[@]}" ;;
+  magicstudy) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool magicstudy "$2" "${lo[@]}" ;;  # the spells, effects, quests, books and people the magic patch reads (MagicStudy.cs)
   surface) loadorder; tool surface "$2" "$3" "${lo[@]}" ;;
   inspect) loadorder; [ -f "$esp" ] && lo+=("$esp"); tool inspect "$2" "${lo[@]}" ;;  # the load order, our built ESP last
   questcheck) build; tool questcheck "$esp" papyrus "${lo[@]}"

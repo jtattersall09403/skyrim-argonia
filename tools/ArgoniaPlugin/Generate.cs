@@ -133,6 +133,7 @@ static class Generate
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         Talk.Place(mod, Environment.GetEnvironmentVariable("TALK_DIR") ?? Path.Combine("newworld", "story", "talk"), Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places"), ids); // the places' talk, in ARG_Talk
         ids.Save();
+        Magic.Build(mod, mods); // the magic patch: other mods' spells re-costed and re-tiered (Magic.cs)
         Talk.Voices(mod, mods); // every person we place has a voice, the quests' people too
         Mortality.Clear(mod, mods); // nobody essential or protected, after every builder
         // Every object rests on the surface under it (PlaceCheck: floating or sunk more than 10 moves onto it); after every builder.

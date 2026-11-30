@@ -1,0 +1,13 @@
+{
+ "about": "What the magic patch (tools/ArgoniaPlugin/Magic.cs, run by plugin.sh seed) writes into Argonia.esp. `recost`: a spell of another mod overridden in place, by editor id, to a cost (manual) and a half-cost perk, its effects to a minimum skill level; the cost is the highest a vanilla spell of the same school, level and delivery costs in the load order (measured by plugin.sh magicstudy '^SpellTome'). Spells of the proposal's list already within that range are left as they are (Swift Swim 129, Resist Poison 126 and Slowfall 107 against Alteration Apprentice self 194; Bound Warhammer and Greatsword 168 against Bound Battleaxe 168). docs/phases/nw-magic.md M7 to M9.",
+ "recost": [
+  {"spell": "aaaMarkSpell", "cost": 40, "perk": "AlterationApprentice25", "level": 25, "why": "Mark at Morrowind's level: Apprentice, 40 of a new character's 100 magicka (M8)"},
+  {"spell": "aaaMarkRecallSpell", "cost": 40, "perk": "AlterationApprentice25", "level": 25, "why": "Recall, as Mark (M8)"},
+  {"spell": "aaaCureDiseaseSpell", "cost": 88, "perk": "RestorationApprentice25", "level": 25, "why": "re-tiered to Apprentice, sold widely: Restoration Apprentice fire-and-forget self, 88 (M9)"},
+  {"spell": "aaaCurePoisonSpell", "cost": 88, "perk": "RestorationApprentice25", "level": 25, "why": "as Cure Disease (M9)"},
+  {"spell": "aaaCommandCreatureSpell1", "cost": 53, "perk": "IllusionNovice00", "why": "Command Lesser Creature, Novice: Illusion Novice fire-and-forget aimed, 53 (M7)"},
+  {"spell": "aaaCommandCreatureSpell2", "cost": 99, "perk": "IllusionApprentice25", "why": "Command Creature, Apprentice: Illusion Apprentice fire-and-forget aimed, 99 (M7)"},
+  {"spell": "aaaDrainStaminaSpell", "cost": 51, "perk": "DestructionApprentice25", "why": "Drain Stamina, Apprentice: Destruction Apprentice fire-and-forget aimed, 51 (M7)"},
+  {"spell": "aaaRegenerateStaminaSpell1", "cost": 103, "perk": "RestorationNovice00", "why": "Invigoration, Novice: the highest Novice fire-and-forget self, 103 (M7)"}
+ ]
+}
