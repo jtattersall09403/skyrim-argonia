@@ -1,0 +1,369 @@
+{
+ "save_id": "agent-20261130T004817",
+ "place_id": "helstrom",
+ "name": "Meshu-Ka's smithy: two share a double along the north wall, its shelf beside the south bed, a mat on the east floor clear of the shelves; every sleeper with a way from the door",
+ "at": "2026-11-30T00:48:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1CC12A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8071.437,
+     -3297.4778,
+     6817.883
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8050.437,
+     -3060.478,
+     6817.883
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK510SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A4A",
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Meshu-Ka (W4), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4E",
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Meshu-Ka's household: two share a plank double in blue under the north wall, so every sleeper has a way from the door in the crowded smithy",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK661PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7915.0,
+     -3420.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8715.0,
+     -3190.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK662PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK662PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7915.0,
+     -3230.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK510SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK510SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8070.422,
+     -3199.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1CC125",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8029.025,
+     -3296.4048,
+     6881.909
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8029.025,
+     -3380.405,
+     6881.909
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK510SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8070.422,
+     -3199.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8070.422,
+     -3216.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-30T00:48:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK661PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8715.0,
+     -3190.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8715.0,
+     -3270.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-30T00:48:17Z"
+  }
+ ]
+}
