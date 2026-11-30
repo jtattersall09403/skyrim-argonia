@@ -22,6 +22,8 @@ static class MagicStudy
             {
                 var m = mgef.TryGetValue(e.BaseEffect.FormKey, out var x) ? x.rec : null;
                 Console.WriteLine($"  eff\t{e.BaseEffect.FormKey}\t{m?.EditorID}\t{m?.MagicSkill}\tlvl={m?.MinimumSkillLevel}\tbase={m?.BaseCost}\tmag={e.Data?.Magnitude}\tarea={e.Data?.Area}\tdur={e.Data?.Duration}\t{m?.Archetype?.Type}");
+                foreach (var c in e.Conditions.Concat(m?.Conditions ?? []))
+                    Console.WriteLine($"    cond\t{c.Data.GetType().Name.Replace("ConditionData", "")}\t{c.CompareOperator}\t{(c as IConditionFloatGetter)?.ComparisonValue}\t{c.Flags}\t{string.Join(",", c.Data.EnumerateFormLinks().Select(l => l.FormKey))}");
             }
         }
         foreach (var (fk, (m, from)) in mgef)

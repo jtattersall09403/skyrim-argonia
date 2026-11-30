@@ -5,6 +5,12 @@
  },
  "ids": {
   "magic": {
+   "effect:ARG_SpellMire:0": "0x90005E",
+   "effect:ARG_SpellMire:1": "0x90005F",
+   "effect:ARG_SpellSludge:0": "0x90005A",
+   "effect:ARG_SpellSludge:1": "0x90005B",
+   "effect:ARG_SpellSludgeBolt:0": "0x90005C",
+   "effect:ARG_SpellSludgeBolt:1": "0x90005D",
    "power:ARG_PowerBindTheDying": "0x900012",
    "power:ARG_PowerBindTheDyingStrong": "0x900013",
    "power:ARG_PowerBlindingLight": "0x900024",

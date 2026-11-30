@@ -102,7 +102,25 @@ static class Magic
                 s.Flags |= SpellDataFlag.ManualCostCalc;
                 s.HalfCostPerk.SetTo(Perk(r.GetProperty("perk").GetString()!));
                 s.Effects.Clear();
-                foreach (var e in r.GetProperty("effects").EnumerateArray()) s.Effects.Add(EffectOf(mgef, e));
+                int i = 0;
+                foreach (var e in r.GetProperty("effects").EnumerateArray())
+                {
+                    var eff = EffectOf(mgef, e);
+                    // an effect of the spell's own school: a copy of the named effect with its school (the skill it
+                    // trains and the menu it shows in) and its minimum level set, as Skyrim gives each school its own
+                    if (e.TryGetProperty("school", out var sc))
+                    {
+                        var (src, _) = mgef[eff.BaseEffect.FormKey];
+                        var own = src.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", $"effect:{edid}:{i}")));
+                        own.EditorID = $"{edid}Effect{i}";
+                        own.MagicSkill = Enum.Parse<ActorValue>(sc.GetString()!);
+                        own.MinimumSkillLevel = e.GetProperty("level").GetUInt32();
+                        mod.MagicEffects.Add(own);
+                        eff.BaseEffect.SetTo(own.FormKey);
+                    }
+                    s.Effects.Add(eff);
+                    i++;
+                }
                 mod.Spells.Add(s);
                 var t = r.GetProperty("tome");
                 var b = tomeT.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", "tome:" + edid)));

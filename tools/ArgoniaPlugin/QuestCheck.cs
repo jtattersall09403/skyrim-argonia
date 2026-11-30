@@ -669,6 +669,19 @@ static partial class QuestCheck
                     if (effects.TryGetValue(e.BaseEffect.FormKey, out var em) && em.rec.MinimumSkillLevel != lv.GetUInt32())
                         bad.Add($"FAIL magic: {id}'s effect {em.rec.EditorID} is at skill {em.rec.MinimumSkillLevel}, the patch says {lv}");
         }
+        // our own spells and summons: built, and every effect of each trains the school the patch names
+        var root = JsonDocument.Parse(File.ReadAllText(Magic.PatchPath)).RootElement;
+        foreach (var part in new[] { "spells", "summons" })
+            if (root.TryGetProperty(part, out var rows))
+                foreach (var r in rows.EnumerateArray())
+                {
+                    var id = r.GetProperty("edid").GetString()!; n++;
+                    if (!spells.TryGetValue(id, out var w)) { bad.Add($"FAIL magic: {id} not built"); continue; }
+                    if (!r.TryGetProperty("school", out var sc)) continue;
+                    foreach (var e in w.rec.Effects)
+                        if (effects.TryGetValue(e.BaseEffect.FormKey, out var em) && em.rec.MagicSkill.ToString() != sc.GetString())
+                            bad.Add($"FAIL magic: {id}'s effect {em.rec.EditorID} trains {em.rec.MagicSkill}, the patch says {sc}");
+                }
         Console.WriteLine($"questcheck magic: {n} patched spells read back, {bad.Count} wrong");
         return bad;
     }

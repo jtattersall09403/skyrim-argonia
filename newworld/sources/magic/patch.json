@@ -67,18 +67,23 @@
     {
      "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
      "mag": 6,
-     "dur": 1
+     "dur": 1,
+     "school": "Destruction",
+     "level": 0
     },
     {
      "mgef": "Magic.esp:aaaSlowMovementFFAimed",
      "mag": 20,
-     "dur": 1
+     "dur": 1,
+     "school": "Destruction",
+     "level": 0
     }
    ],
    "tome": {
     "name": "Spell Tome: Sludge",
     "value": 50
-   }
+   },
+   "school": "Destruction"
   },
   {
    "edid": "ARG_SpellSludgeBolt",
@@ -90,18 +95,23 @@
     {
      "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
      "mag": 25,
-     "dur": 0
+     "dur": 0,
+     "school": "Destruction",
+     "level": 25
     },
     {
      "mgef": "Magic.esp:aaaSlowMovementFFAimed",
      "mag": 33,
-     "dur": 5
+     "dur": 5,
+     "school": "Destruction",
+     "level": 25
     }
    ],
    "tome": {
     "name": "Spell Tome: Sludge Bolt",
     "value": 96
-   }
+   },
+   "school": "Destruction"
   },
   {
    "edid": "ARG_SpellMire",
@@ -114,19 +124,24 @@
      "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
      "mag": 40,
      "dur": 0,
-     "area": 15
+     "area": 15,
+     "school": "Destruction",
+     "level": 50
     },
     {
      "mgef": "Magic.esp:aaaSlowMovementFFAimedArea",
      "mag": 40,
      "dur": 8,
-     "area": 15
+     "area": 15,
+     "school": "Destruction",
+     "level": 50
     }
    ],
    "tome": {
     "name": "Spell Tome: Mire",
     "value": 345
-   }
+   },
+   "school": "Destruction"
   }
  ],
  "strong": 1.5,
@@ -202,10 +217,11 @@
    "name": "Still the Beasts",
    "place": "korydon",
    "sources": [
-    "Odin - Skyrim Magic Overhaul.esp:ODN_Ill_Calm5_Spell_Harmony"
+    "Skyrim.esm:#082A3A"
    ],
    "area": 30,
-   "dur": 60
+   "dur": 60,
+   "why": "Kyne's Peace's own effects, so only animals are calmed (its conditions: ActorTypeAnimal, not undead or commanded)"
   },
   {
    "edid": "ARG_PowerBindTheDying",
@@ -329,7 +345,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Mudcrab",
     "value": 49
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureSwampLeech",
@@ -340,7 +357,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Swamp Leech",
     "value": 49
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureKotuGava",
@@ -351,7 +369,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Kotu Gava",
     "value": 96
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureBogDog",
@@ -362,7 +381,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Bog Dog",
     "value": 96
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureCrocodile",
@@ -373,7 +393,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Crocodile",
     "value": 345
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureGiantCentipede",
@@ -384,7 +405,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Giant Centipede",
     "value": 345
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureHackwing",
@@ -395,7 +417,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Hackwing",
     "value": 345
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureWamasu",
@@ -406,7 +429,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Wamasu",
     "value": 660
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureGiantSnake",
@@ -417,7 +441,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Giant Snake",
     "value": 660
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureKagouti",
@@ -428,7 +453,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Kagouti",
     "value": 660
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureBehemoth",
@@ -439,7 +465,8 @@
    "tome": {
     "name": "Spell Tome: Conjure Behemoth",
     "value": 1200
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_SpellConjureStormWamasu",
@@ -450,14 +477,17 @@
    "tome": {
     "name": "Spell Tome: Conjure Storm Wamasu",
     "value": 1200
-   }
+   },
+   "school": "Conjuration"
   },
   {
    "edid": "ARG_PowerCallVipers",
    "name": "Call Vipers",
    "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMSnake1",
    "power": true,
-   "place": "outpost-m16-m68"
+   "place": "outpost-m16-m68",
+   "school": "Conjuration"
   }
- ]
+ ],
+ "about_school": "Each spell's and summon's `school` is read back by questcheck: every effect of the built spell trains that school."
 }

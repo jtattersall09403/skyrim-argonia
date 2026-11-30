@@ -1,24 +1,30 @@
 # Argonia.esp: every record, read back from the built plugin
 
-Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp, ArgoniaNewWorld.esm. 318 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
+Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp, ArgoniaNewWorld.esm. 324 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
 
 | Group | Kind | Change | Records (editor id, form id) |
 |---|---|---|---|
 | ours | global | new | ARG_VanillaStoryManager `000800:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellMireEffect1 `90005F:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureKotuGavaEffect `90002F:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureStormWamasuEffect `900053:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellMireEffect0 `90005E:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureWamasuEffect `900043:Argonia.esp` |
 | ours | MagicEffect | new | ARG_PowerCallVipersEffect `900057:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureHackwingEffect `90003F:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellSludgeEffect1 `90005B:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellSludgeBoltEffect0 `90005C:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureBehemothEffect `90004F:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureGiantCentipedeEffect `90003B:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureCrocodileEffect `900037:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureGiantSnakeEffect `900047:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureKagoutiEffect `90004B:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellSludgeBoltEffect1 `90005D:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureSwampLeechEffect `90002B:Argonia.esp` |
 | ours | MagicEffect | new | ARG_NoHealthRegenEffect `000C16:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureMudcrabEffect `900027:Argonia.esp` |
 | ours | MagicEffect | new | ARG_SpellConjureBogDogEffect `900033:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellSludgeEffect0 `90005A:Argonia.esp` |
 | ours | Spell | new | ARG_PowerDrownedSightStrong `90000D:Argonia.esp` |
 | ours | Spell | new | ARG_PowerCallVipersStrong `900059:Argonia.esp` |
 | ours | Spell | new | ARG_PowerCleanseStrong `900021:Argonia.esp` |

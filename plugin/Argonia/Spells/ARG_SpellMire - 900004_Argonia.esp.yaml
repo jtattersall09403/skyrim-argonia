@@ -15,11 +15,11 @@ CastType: FireAndForget
 TargetType: Aimed
 HalfCostPerk: 0C44C0:Skyrim.esm
 Effects:
-- BaseEffect: 00091E:Magic.esp
+- BaseEffect: 90005E:Argonia.esp
   Data:
     Magnitude: 40
     Area: 15
-- BaseEffect: 0009F9:Magic.esp
+- BaseEffect: 90005F:Argonia.esp
   Data:
     Magnitude: 40
     Area: 15
