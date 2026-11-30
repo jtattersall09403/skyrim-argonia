@@ -1595,7 +1595,8 @@ def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names
         if p is None:
             return False
         p = str(p.parent.resolve() / p.name)
-        return p in proven or any(q.startswith(p + "/") or fnmatch.fnmatch(q, p) for q in proven)
+        flat = p.replace("/**/", "/")          # `needs/**/*` reads the files straight under the folder too
+        return p in proven or any(q.startswith(p + "/") or fnmatch.fnmatch(q, p) or fnmatch.fnmatch(q, flat) for q in proven)
     docs = []
     for name in names:
         s = tree.by_name[name]

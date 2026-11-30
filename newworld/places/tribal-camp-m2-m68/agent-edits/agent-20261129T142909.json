@@ -16,8 +16,8 @@
     "base": "King of the Murkmire.esp:02ACCE",
     "kind": "rock",
     "pos": [
-     -12454.22,
-     -551031.19,
+     -45222.22,
+     128904.81,
      284.92
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "King of the Murkmire.esp:3850D9",
     "kind": "rock",
     "pos": [
-     -12800.0,
-     -551350.0,
+     -45568.0,
+     128586.0,
      141.21
     ],
     "rot": [
@@ -79,8 +79,8 @@
     "base": "King of the Murkmire.esp:3B8652",
     "kind": "rock",
     "pos": [
-     -12350.0,
-     -551150.0,
+     -45118.0,
+     128786.0,
      176.73
     ],
     "rot": [

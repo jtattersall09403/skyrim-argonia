@@ -15,8 +15,8 @@
     "base": "King of the Murkmire.esp:0263CC",
     "kind": "static",
     "pos": [
-     -10685.0,
-     -552210.0,
+     -43453.0,
+     127726.0,
      271.25
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "King of the Murkmire.esp:0263CC",
     "kind": "static",
     "pos": [
-     -10399.0,
-     -552210.0,
+     -43167.0,
+     127726.0,
      404.82
     ],
     "rot": [
@@ -79,8 +79,8 @@
     "base": "King of the Murkmire.esp:0263CC",
     "kind": "static",
     "pos": [
-     -10113.0,
-     -552210.0,
+     -42881.0,
+     127726.0,
      538.33
     ],
     "rot": [

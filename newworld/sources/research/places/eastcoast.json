@@ -3381,10 +3381,10 @@
    "at": {
     "px": 2974.0,
     "py": 812.0,
-    "cell_x": 33,
-    "cell_y": -69,
-    "world_x": 273203.2,
-    "world_y": -559513.6,
+    "cell_x": 29,
+    "cell_y": 14,
+    "world_x": 240435.2,
+    "world_y": 120422.4,
     "symbol_id": "icon.shipwreck",
     "place_kind_id": "shipwreck",
     "why": "moved from the map's mark (Skyrim cell (63, 25) after the origin move, on the mainland's wall) to the Kornakim shoals closer to the coast (owner, #111, 2026-11-30): 24 m of water at the centre and water all round for 60 m, measured on the world's heights; 5 cells inside the mainland's wall, about 160 m off Kornakim"

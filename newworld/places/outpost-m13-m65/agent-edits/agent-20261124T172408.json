@@ -15,23 +15,23 @@
     "note": "the floor of the small tent by the bank where Chee-jeem sleeps, walked out east of its mouth to the open ground: the tent cut the mesh under its canvas",
     "outline": [
      [
-      -101062.0,
-      -528108.0,
+      -133830.0,
+      151828.0,
       191.25
      ],
      [
-      -100562.0,
-      -528108.0,
+      -133330.0,
+      151828.0,
       225.62
      ],
      [
-      -100562.0,
-      -527928.0,
+      -133330.0,
+      152008.0,
       214.38
      ],
      [
-      -101062.0,
-      -527928.0,
+      -133830.0,
+      152008.0,
       183.12
      ]
     ],
@@ -44,23 +44,23 @@
     "note": "the floor of the east small tent, where Chee-jeem sleeps, walked out to the open ground south of it: the mesh was cut away under its canvas when its ground was levelled",
     "outline": [
      [
-      -99620.0,
-      -528300.0,
+      -132388.0,
+      151636.0,
       282.0
      ],
      [
-      -99450.0,
-      -528300.0,
+      -132218.0,
+      151636.0,
       309.0
      ],
      [
-      -99450.0,
-      -528000.0,
+      -132218.0,
+      151936.0,
       231.0
      ],
      [
-      -99620.0,
-      -528000.0,
+      -132388.0,
+      151936.0,
       210.0
      ]
     ],
@@ -82,23 +82,23 @@
     "space": "exterior",
     "outline": [
      [
-      -100898,
-      -528320,
+      -133666,
+      151616,
       215.75
      ],
      [
-      -100398,
-      -528320,
+      -133166,
+      151616,
       253.12
      ],
      [
-      -100398,
-      -528200,
+      -133166,
+      151736,
       241.62
      ],
      [
-      -100898,
-      -528200,
+      -133666,
+      151736,
       210.38
      ]
     ],

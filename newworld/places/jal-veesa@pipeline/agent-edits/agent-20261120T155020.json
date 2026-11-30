@@ -16,8 +16,8 @@
     "base": "King of the Murkmire.esp:050D80",
     "kind": "building",
     "pos": [
-     -56677.12,
-     -504750.97,
+     -89445.12,
+     175185.03,
      723.6
     ],
     "rot": [
@@ -51,8 +51,8 @@
     "base": "King of the Murkmire.esp:15732E",
     "kind": "building",
     "pos": [
-     -56781.33,
-     -504482.67,
+     -89549.33,
+     175453.33,
      647.99
     ],
     "rot": [
@@ -86,8 +86,8 @@
     "base": "King of the Murkmire.esp:15732E",
     "kind": "building",
     "pos": [
-     -56808.05,
-     -504661.36,
+     -89576.05,
+     175274.64,
      689.33
     ],
     "rot": [
@@ -120,8 +120,8 @@
     "base": "King of the Murkmire.esp:15732E",
     "kind": "building",
     "pos": [
-     -56874.67,
-     -504466.67,
+     -89642.67,
+     175469.33,
      644.39
     ],
     "rot": [
@@ -154,8 +154,8 @@
     "base": "King of the Murkmire.esp:1616D5",
     "kind": "building",
     "pos": [
-     -52174.03,
-     -506801.13,
+     -84942.03,
+     173134.87,
      46.99
     ],
     "rot": [
@@ -195,8 +195,8 @@
     "base": "King of the Murkmire.esp:050D80",
     "kind": "building",
     "pos": [
-     -52613.12,
-     -506339.97,
+     -85381.12,
+     173596.03,
      571.6
     ],
     "rot": [
@@ -228,8 +228,8 @@
     "base": "King of the Murkmire.esp:157332",
     "kind": "building",
     "pos": [
-     -52578.27,
-     -506257.97,
+     -85346.27,
+     173678.03,
      529.31
     ],
     "rot": [

@@ -13,8 +13,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002519",
      "pos": [
-      -45342.2,
-      -618198.3,
+      -78110.2,
+      61737.7,
       257.9
      ],
      "ref": "ArgoniaNewWorld.esm:23EE58"
@@ -22,8 +22,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002501",
      "pos": [
-      -63674.8,
-      -595734.5,
+      -96442.8,
+      84201.5,
       322.3
      ],
      "ref": "ArgoniaNewWorld.esm:276B75"
@@ -31,8 +31,8 @@
     {
      "base": "ArgoniaNewWorld.esm:00250B",
      "pos": [
-      -63043.9,
-      -594289.4,
+      -95811.9,
+      85646.6,
       173.0
      ],
      "ref": "ArgoniaNewWorld.esm:2E1723"
@@ -40,8 +40,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002511",
      "pos": [
-      -63682.5,
-      -592219.4,
+      -96450.5,
+      87716.6,
       244.1
      ],
      "ref": "ArgoniaNewWorld.esm:2ED2F3"
@@ -49,8 +49,8 @@
     {
      "base": "ArgoniaNewWorld.esm:00251A",
      "pos": [
-      -51430.9,
-      -600563.9,
+      -84198.9,
+      79372.1,
       120.0
      ],
      "ref": "ArgoniaNewWorld.esm:3AAF66"
@@ -58,8 +58,8 @@
     {
      "base": "ArgoniaNewWorld.esm:0023B0",
      "pos": [
-      -51822.6,
-      -600706.8,
+      -84590.6,
+      79229.2,
       301.7
      ],
      "ref": "ArgoniaNewWorld.esm:447AD4"
@@ -67,8 +67,8 @@
     {
      "base": "ArgoniaNewWorld.esm:0024D0",
      "pos": [
-      -52983.1,
-      -593324.0,
+      -85751.1,
+      86612.0,
       184.8
      ],
      "ref": "ArgoniaNewWorld.esm:48C181"
@@ -76,8 +76,8 @@
     {
      "base": "ArgoniaNewWorld.esm:0023B1",
      "pos": [
-      -51284.7,
-      -599985.9,
+      -84052.7,
+      79950.1,
       31.3
      ],
      "ref": "ArgoniaNewWorld.esm:55042D"
@@ -85,8 +85,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002511",
      "pos": [
-      -62639.7,
-      -597341.1,
+      -95407.7,
+      82594.9,
       314.4
      ],
      "ref": "ArgoniaNewWorld.esm:5AA19C"
@@ -94,8 +94,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002511",
      "pos": [
-      -62449.4,
-      -597293.1,
+      -95217.4,
+      82642.9,
       311.6
      ],
      "ref": "ArgoniaNewWorld.esm:5E3CAC"
@@ -103,8 +103,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002501",
      "pos": [
-      -62166.8,
-      -598926.5,
+      -94934.8,
+      81009.5,
       280.4
      ],
      "ref": "ArgoniaNewWorld.esm:656DFD"
@@ -112,8 +112,8 @@
     {
      "base": "ArgoniaNewWorld.esm:0023C7",
      "pos": [
-      -51173.8,
-      -600829.9,
+      -83941.8,
+      79106.1,
       11.6
      ],
      "ref": "ArgoniaNewWorld.esm:677ED2"
@@ -121,8 +121,8 @@
     {
      "base": "ArgoniaNewWorld.esm:002500",
      "pos": [
-      -48460.7,
-      -614992.3,
+      -81228.7,
+      64943.7,
       183.8
      ],
      "ref": "ArgoniaNewWorld.esm:6D2EEE"

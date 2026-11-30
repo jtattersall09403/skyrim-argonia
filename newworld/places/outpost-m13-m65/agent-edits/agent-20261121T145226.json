@@ -16,8 +16,8 @@
     "base": "Black Marsh.esm:09AEAD",
     "kind": "building",
     "pos": [
-     -99950.0,
-     -529050.0,
+     -132718.0,
+     150886.0,
      308.4
     ],
     "rot": [
@@ -48,8 +48,8 @@
     "base": "Black Marsh.esm:084B30",
     "kind": "building",
     "pos": [
-     -98800.0,
-     -527400.0,
+     -131568.0,
+     152536.0,
      259.5
     ],
     "rot": [
@@ -80,8 +80,8 @@
     "base": "Journey to Baan Malur.esp:04442B",
     "kind": "building",
     "pos": [
-     -98800.0,
-     -528300.0,
+     -131568.0,
+     151636.0,
      337.0
     ],
     "rot": [
@@ -112,8 +112,8 @@
     "base": "Journey to Baan Malur.esp:044433",
     "kind": "building",
     "pos": [
-     -98800.0,
-     -529200.0,
+     -131568.0,
+     150736.0,
      413.0
     ],
     "rot": [
@@ -144,8 +144,8 @@
     "base": "Journey to Baan Malur.esp:04443F",
     "kind": "building",
     "pos": [
-     -97900.0,
-     -528300.0,
+     -130668.0,
+     151636.0,
      382.75
     ],
     "rot": [

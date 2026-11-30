@@ -5,8 +5,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5200.0,
-    "y": -469840.0,
+    "x": -27568.0,
+    "y": 210096.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -14,8 +14,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5350.0,
-    "y": -469550.0,
+    "x": -27418.0,
+    "y": 210386.0,
     "z": 218.9,
     "rz": 0.0
    }
@@ -24,8 +24,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5600.0,
-    "y": -469840.0,
+    "x": -27168.0,
+    "y": 210096.0,
     "z": 224.0,
     "rz": 0.0
    },
@@ -33,8 +33,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5750.0,
-    "y": -469550.0,
+    "x": -27018.0,
+    "y": 210386.0,
     "z": 219.5,
     "rz": 0.0
    }
@@ -43,8 +43,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6000.0,
-    "y": -469840.0,
+    "x": -26768.0,
+    "y": 210096.0,
     "z": 224.0,
     "rz": 0.0
    },
@@ -52,8 +52,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6150.0,
-    "y": -469550.0,
+    "x": -26618.0,
+    "y": 210386.0,
     "z": 218.9,
     "rz": 0.0
    }
@@ -62,8 +62,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6400.0,
-    "y": -469840.0,
+    "x": -26368.0,
+    "y": 210096.0,
     "z": 224.0,
     "rz": 0.0
    },
@@ -71,8 +71,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6550.0,
-    "y": -469550.0,
+    "x": -26218.0,
+    "y": 210386.0,
     "z": 216.0,
     "rz": 0.0
    }
@@ -81,8 +81,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6800.0,
-    "y": -469840.0,
+    "x": -25968.0,
+    "y": 210096.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -90,8 +90,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6950.0,
-    "y": -469550.0,
+    "x": -25818.0,
+    "y": 210386.0,
     "z": 210.9,
     "rz": 0.0
    }
@@ -100,8 +100,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7200.0,
-    "y": -469840.0,
+    "x": -25568.0,
+    "y": 210096.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -109,8 +109,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7350.0,
-    "y": -469550.0,
+    "x": -25418.0,
+    "y": 210386.0,
     "z": 208.0,
     "rz": 0.0
    }
@@ -119,8 +119,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7600.0,
-    "y": -469840.0,
+    "x": -25168.0,
+    "y": 210096.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -128,8 +128,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7750.0,
-    "y": -469550.0,
+    "x": -25018.0,
+    "y": 210386.0,
     "z": 208.0,
     "rz": 0.0
    }
@@ -138,8 +138,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8000.0,
-    "y": -469840.0,
+    "x": -24768.0,
+    "y": 210096.0,
     "z": 208.0,
     "rz": 0.0
    },
@@ -147,8 +147,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8150.0,
-    "y": -469550.0,
+    "x": -24618.0,
+    "y": 210386.0,
     "z": 207.2,
     "rz": 0.0
    }
@@ -157,8 +157,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8400.0,
-    "y": -469840.0,
+    "x": -24368.0,
+    "y": 210096.0,
     "z": 208.0,
     "rz": 0.0
    },
@@ -166,8 +166,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8550.0,
-    "y": -469550.0,
+    "x": -24218.0,
+    "y": 210386.0,
     "z": 204.7,
     "rz": 0.0
    }
@@ -176,8 +176,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8800.0,
-    "y": -469840.0,
+    "x": -23968.0,
+    "y": 210096.0,
     "z": 206.0,
     "rz": 0.0
    },
@@ -185,8 +185,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8950.0,
-    "y": -469550.0,
+    "x": -23818.0,
+    "y": 210386.0,
     "z": 200.0,
     "rz": 0.0
    }
@@ -259,8 +259,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5200.0,
-    "y": -470800.0,
+    "x": -27568.0,
+    "y": 209136.0,
     "z": 201.0,
     "rz": 0.0
    },
@@ -268,8 +268,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 5350.0,
-    "y": -470510.0,
+    "x": -27418.0,
+    "y": 209426.0,
     "z": 222.4,
     "rz": 0.0
    }
@@ -278,8 +278,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6000.0,
-    "y": -470800.0,
+    "x": -26768.0,
+    "y": 209136.0,
     "z": 232.0,
     "rz": 0.0
    },
@@ -287,8 +287,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6150.0,
-    "y": -470510.0,
+    "x": -26618.0,
+    "y": 209426.0,
     "z": 224.0,
     "rz": 0.0
    }
@@ -297,8 +297,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6800.0,
-    "y": -470800.0,
+    "x": -25968.0,
+    "y": 209136.0,
     "z": 224.0,
     "rz": 0.0
    },
@@ -306,8 +306,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 6950.0,
-    "y": -470510.0,
+    "x": -25818.0,
+    "y": 209426.0,
     "z": 224.0,
     "rz": 0.0
    }
@@ -316,8 +316,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7600.0,
-    "y": -470800.0,
+    "x": -25168.0,
+    "y": 209136.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -325,8 +325,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 7750.0,
-    "y": -470510.0,
+    "x": -25018.0,
+    "y": 209426.0,
     "z": 216.0,
     "rz": 0.0
    }
@@ -335,8 +335,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8400.0,
-    "y": -470800.0,
+    "x": -24368.0,
+    "y": 209136.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -344,8 +344,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 8550.0,
-    "y": -470510.0,
+    "x": -24218.0,
+    "y": 209426.0,
     "z": 208.5,
     "rz": 0.0
    }
@@ -354,8 +354,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9200.0,
-    "y": -470800.0,
+    "x": -23568.0,
+    "y": 209136.0,
     "z": 208.0,
     "rz": 0.0
    },
@@ -363,8 +363,8 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 9350.0,
-    "y": -470510.0,
+    "x": -23418.0,
+    "y": 209426.0,
     "z": 216.0,
     "rz": 0.0
    }
@@ -373,8 +373,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10000.0,
-    "y": -470800.0,
+    "x": -22768.0,
+    "y": 209136.0,
     "z": 248.0,
     "rz": 0.0
    },
@@ -382,16 +382,16 @@
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10150.0,
-    "y": -470510.0,
+    "x": -22618.0,
+    "y": 209426.0,
     "z": 266.4,
     "rz": 0.0
    },
    "beside": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": 10200.0,
-    "y": -470800.0,
+    "x": -22568.0,
+    "y": 209136.0,
     "z": 260.5,
     "rz": 0.0
    }
@@ -402,8 +402,8 @@
   "at": {
    "cell": "000800:ArgoniaNewWorld.esm",
    "interior": false,
-   "x": 7200.0,
-   "y": -470800.0,
+   "x": -25568.0,
+   "y": 209136.0,
    "z": 216.0,
    "rz": 0.0
   },
@@ -415,8 +415,8 @@
   "at": {
    "cell": "000800:ArgoniaNewWorld.esm",
    "interior": false,
-   "x": 7600.0,
-   "y": -470800.0,
+   "x": -25168.0,
+   "y": 209136.0,
    "z": 216.0,
    "rz": 0.0
   },
@@ -428,8 +428,8 @@
   "at": {
    "cell": "000800:ArgoniaNewWorld.esm",
    "interior": false,
-   "x": 10800.0,
-   "y": -470800.0,
+   "x": -21968.0,
+   "y": 209136.0,
    "z": 306.0,
    "rz": 0.0
   },

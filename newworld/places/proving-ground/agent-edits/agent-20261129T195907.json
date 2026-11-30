@@ -15,8 +15,8 @@
     "base": "ArgoniaOwn.esp:00C042",
     "kind": "static",
     "pos": [
-     5200.0,
-     -470952.0,
+     -27568.0,
+     208984.0,
      435.0
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     5200.0,
-     -470978.0,
+     -27568.0,
+     208958.0,
      170.75
     ],
     "rot": [
@@ -79,8 +79,8 @@
     "base": "ArgoniaOwn.esp:00C043",
     "kind": "static",
     "pos": [
-     6000.0,
-     -470952.0,
+     -26768.0,
+     208984.0,
      475.5
     ],
     "rot": [
@@ -111,8 +111,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     6000.0,
-     -470978.0,
+     -26768.0,
+     208958.0,
      212.88
     ],
     "rot": [
@@ -143,8 +143,8 @@
     "base": "ArgoniaOwn.esp:00C044",
     "kind": "static",
     "pos": [
-     6800.0,
-     -470952.0,
+     -25968.0,
+     208984.0,
      470.0
     ],
     "rot": [
@@ -175,8 +175,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     6800.0,
-     -470978.0,
+     -25968.0,
+     208958.0,
      209.0
     ],
     "rot": [
@@ -207,8 +207,8 @@
     "base": "ArgoniaOwn.esp:00C045",
     "kind": "static",
     "pos": [
-     7600.0,
-     -470952.0,
+     -25168.0,
+     208984.0,
      462.0
     ],
     "rot": [
@@ -239,8 +239,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     7600.0,
-     -470978.0,
+     -25168.0,
+     208958.0,
      202.12
     ],
     "rot": [
@@ -271,8 +271,8 @@
     "base": "ArgoniaOwn.esp:00C046",
     "kind": "static",
     "pos": [
-     8400.0,
-     -470952.0,
+     -24368.0,
+     208984.0,
      462.0
     ],
     "rot": [
@@ -303,8 +303,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     8400.0,
-     -470978.0,
+     -24368.0,
+     208958.0,
      201.0
     ],
     "rot": [
@@ -335,8 +335,8 @@
     "base": "ArgoniaOwn.esp:00C047",
     "kind": "static",
     "pos": [
-     9200.0,
-     -470952.0,
+     -23568.0,
+     208984.0,
      454.0
     ],
     "rot": [
@@ -367,8 +367,8 @@
     "base": "Journey to Baan Malur.esp:0854AB",
     "kind": "building",
     "pos": [
-     9200.0,
-     -470978.0,
+     -23568.0,
+     208958.0,
      193.0
     ],
     "rot": [

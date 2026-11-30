@@ -10,8 +10,8 @@
    79300.0
   ],
   "anchor": [
-   -100200.0,
-   -528350.0
+   -132968.0,
+   151586.0
   ],
   "rot_deg": 340.0,
   "cost": 0.0,
@@ -488,8 +488,8 @@
     "base": "Skyrim.esm:027FE8",
     "kind": "door",
     "pos": [
-     -102475.55,
-     -526610.3
+     -135243.55,
+     153325.7
     ],
     "rot_z": 0.0292,
     "on": "outpost-m13-m65.LOOK006PLACE",
@@ -500,8 +500,8 @@
      "door": "Black Marsh.esm:1BECCD",
      "space": "01dock3to4",
      "arrival": [
-      -102202.3,
-      -527470.0,
+      -134970.3,
+      152466.0,
       100.0
      ],
      "drop": {
@@ -523,8 +523,8 @@
     "base": "Dragonborn.esm:03ABD2",
     "kind": "door",
     "pos": [
-     -99366.84,
-     -529299.53
+     -132134.84,
+     150636.47
     ],
     "rot_z": 2.52863,
     "on": "outpost-m13-m65.LOOK012PLACE",
@@ -535,8 +535,8 @@
      "door": "Journey to Baan Malur.esp:2D06BE",
      "space": "AshgateHut",
      "arrival": [
-      -99935.0,
-      -528790.0
+      -132703.0,
+      151146.0
      ],
      "cut": {
       "box": [

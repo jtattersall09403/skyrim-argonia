@@ -14,8 +14,8 @@
     "ref": "npc.mn02.crocodile-1",
     "space": "exterior",
     "pos": [
-     -79800,
-     -516610,
+     -112568,
+     163326,
      -28.2
     ],
     "rot": [
@@ -31,8 +31,8 @@
     "ref": "npc.mn02.crocodile-1",
     "space": "exterior",
     "pos": [
-     -82860.0,
-     -514300.0,
+     -115628.0,
+     165636.0,
      -23.8
     ],
     "rot": [
@@ -58,8 +58,8 @@
     "ref": "thing.mn02.sithis-beard",
     "space": "exterior",
     "pos": [
-     -80000,
-     -516470,
+     -112768,
+     163466,
      25.9
     ],
     "rot": [
@@ -75,8 +75,8 @@
     "ref": "thing.mn02.sithis-beard",
     "space": "exterior",
     "pos": [
-     -82974.0,
-     -514200.0,
+     -115742.0,
+     165736.0,
      77.0
     ],
     "rot": [

@@ -15,8 +15,8 @@
     "base": "Journey to Baan Malur.esp:04442B",
     "kind": "building",
     "pos": [
-     -99900.0,
-     -529150.0,
+     -132668.0,
+     150786.0,
      230.0
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "Journey to Baan Malur.esp:018D79",
     "kind": "building",
     "pos": [
-     -99928.5,
-     -528964.2,
+     -132696.5,
+     150971.8,
      302.8
     ],
     "rot": [

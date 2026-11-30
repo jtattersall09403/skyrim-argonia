@@ -16,8 +16,8 @@
     "base": "King of the Murkmire.esp:15731E",
     "kind": "building",
     "pos": [
-     -51400.0,
-     -510900.0
+     -84168.0,
+     169036.0
     ],
     "rot_z": 1.1854,
     "tier": "AGENT_INVENTED",
@@ -30,8 +30,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -51586.6,
-     -510986.1
+     -84354.6,
+     168949.9
     ],
     "rot_z": 1.1854,
     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
@@ -42,8 +42,8 @@
      "door": "King of the Murkmire.esp:0F2625",
      "space": "AltenGeneralStore",
      "arrival": [
-      -51446.6,
-      -517288.1
+      -84214.6,
+      162647.9
      ]
     },
     "why": "the jetty market's door, where Alten Meerhleel sets it on its market house, into a copy of Meerhleel Market",
@@ -54,8 +54,8 @@
     "base": "King of the Murkmire.esp:01FA35",
     "kind": "building",
     "pos": [
-     -50600,
-     -517700
+     -83368,
+     162236
     ],
     "rot_z": 0.7854,
     "dz": -40.0,
@@ -67,8 +67,8 @@
     "base": "King of the Murkmire.esp:01FA35",
     "kind": "building",
     "pos": [
-     -50250,
-     -518050
+     -83018,
+     161886
     ],
     "rot_z": 0.7854,
     "dz": -40.0,
@@ -80,8 +80,8 @@
     "base": "King of the Murkmire.esp:01FA35",
     "kind": "building",
     "pos": [
-     -49900,
-     -518400
+     -82668,
+     161536
     ],
     "rot_z": 0.7854,
     "dz": -40.0,
@@ -93,8 +93,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -49910.0,
-     -519252.0
+     -82678.0,
+     160684.0
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -107,8 +107,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -49660.0,
-     -519252.0
+     -82428.0,
+     160684.0
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -121,8 +121,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -49410.0,
-     -519252.0
+     -82178.0,
+     160684.0
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -135,8 +135,8 @@
     "base": "King of the Murkmire.esp:157321",
     "kind": "building",
     "pos": [
-     -53600.0,
-     -510300.0
+     -86368.0,
+     169636.0
     ],
     "rot_z": 3.3832,
     "tier": "AGENT_INVENTED",
@@ -149,8 +149,8 @@
     "base": "King of the Murkmire.esp:157397",
     "kind": "building",
     "pos": [
-     -53691.5,
-     -510671.5
+     -86459.5,
+     169264.5
     ],
     "rot_z": 3.3832,
     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
@@ -164,8 +164,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -53167.6,
-     -510496.4
+     -85935.6,
+     169439.6
     ],
     "rot_z": 4.954,
     "on": "jal-veesa.Y5TZQ6TKAQCM3X9ERW37TETSZW",
@@ -176,8 +176,8 @@
      "door": "King of the Murkmire.esp:0F2755",
      "space": "AltenBunkhouse",
      "arrival": [
-      -53047.6,
-      -510530.4
+      -85815.6,
+      169405.6
      ]
     },
     "why": "the bunkhouse door, where Alten Meerhleel sets it, into a copy of Alten Meerhleel Lodging House",
@@ -188,8 +188,8 @@
     "base": "King of the Murkmire.esp:157320",
     "kind": "building",
     "pos": [
-     -52700.0,
-     -511000.0
+     -85468.0,
+     168936.0
     ],
     "rot_z": 0.727,
     "tier": "AGENT_INVENTED",
@@ -202,8 +202,8 @@
     "base": "King of the Murkmire.esp:157397",
     "kind": "building",
     "pos": [
-     -52763.2,
-     -511071.0
+     -85531.2,
+     168865.0
     ],
     "rot_z": 0.727,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
@@ -217,8 +217,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -52556.3,
-     -510855.6
+     -85324.3,
+     169080.4
     ],
     "rot_z": 3.8686,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
@@ -229,8 +229,8 @@
      "door": "King of the Murkmire.esp:0FCDE5",
      "space": "AltenDockmasterHouse",
      "arrival": [
-      -52461.3,
-      -516057.6
+      -85229.3,
+      163878.4
      ]
     },
     "why": "the house's door, where Alten Meerhleel sets it, into a copy of Mexhira's House",
@@ -241,8 +241,8 @@
     "base": "Skyrim.esm:0A56FD",
     "kind": "static",
     "pos": [
-     -52200,
-     -510200
+     -84968,
+     169736
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -253,8 +253,8 @@
     "base": "Skyrim.esm:0A56FD",
     "kind": "static",
     "pos": [
-     -51850,
-     -510350
+     -84618,
+     169586
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -265,8 +265,8 @@
     "base": "Skyrim.esm:0A56FD",
     "kind": "static",
     "pos": [
-     -51500.0,
-     -510200.0
+     -84268.0,
+     169736.0
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -279,8 +279,8 @@
     "base": "King of the Murkmire.esp:1AD601",
     "kind": "furniture",
     "pos": [
-     -51850.0,
-     -509950.0
+     -84618.0,
+     169986.0
     ],
     "rot_z": 0.0,
     "tier": "AGENT_INVENTED",
@@ -293,8 +293,8 @@
     "base": "Journey to Baan Malur.esp:0960CD",
     "kind": "static",
     "pos": [
-     -55500.0,
-     -506900.0
+     -88268.0,
+     173036.0
     ],
     "rot_z": 0.6,
     "tier": "AGENT_INVENTED",
@@ -307,8 +307,8 @@
     "base": "Journey to Baan Malur.esp:0960CD",
     "kind": "static",
     "pos": [
-     -55250.0,
-     -507150.0
+     -88018.0,
+     172786.0
     ],
     "rot_z": 0.6,
     "tier": "AGENT_INVENTED",
@@ -321,8 +321,8 @@
     "base": "Journey to Baan Malur.esp:0960CD",
     "kind": "static",
     "pos": [
-     -49800,
-     -503000
+     -82568,
+     176936
     ],
     "rot_z": 0.6,
     "tier": "AGENT_INVENTED",
@@ -348,8 +348,8 @@
     "base": "King of the Murkmire.esp:11684E",
     "kind": "building",
     "pos": [
-     -55200.0,
-     -510300.0
+     -87968.0,
+     169636.0
     ],
     "rot_z": 4.7124,
     "dz": -80.0,
@@ -361,8 +361,8 @@
     "base": "King of the Murkmire.esp:0259D2",
     "kind": "door",
     "pos": [
-     -54994.4,
-     -510033.0
+     -87762.4,
+     169903.0
     ],
     "rot_z": 3.1416,
     "scale": 1.1,
@@ -375,8 +375,8 @@
      "space": "SeekhatEggTendersQuarters",
      "whole": true,
      "arrival": [
-      -54994.4,
-      -510143.0
+      -87762.4,
+      169793.0
      ]
     },
     "why": "the hut's door, where Seekhat Yol sets it, into a copy of the egg-tenders' quarters (its other way out removed)",
@@ -386,8 +386,8 @@
     "base": "King of the Murkmire.esp:035B34",
     "kind": "static",
     "pos": [
-     -56511.0,
-     -505472.0
+     -89279.0,
+     174464.0
     ],
     "rot_z": 1.5708,
     "stop": "rootworm-stop",
@@ -403,8 +403,8 @@
     "base": "Skyrim.esm:10638E",
     "kind": "activator",
     "pos": [
-     -49660.0,
-     -519002.0
+     -82428.0,
+     160934.0
     ],
     "rot_z": 0.0,
     "dz": 226.75,
@@ -961,8 +961,8 @@
    -162783.5
   ],
   "anchor": [
-   -52858.9,
-   -503951.4
+   -85626.9,
+   175984.6
   ],
   "rot_deg": 0.0,
   "cost": 10627.604,
@@ -973,8 +973,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -989,8 +989,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -999,8 +999,8 @@
     "cost_before": 0.0,
     "cost_after": 0.0,
     "rejoined_from": [
-     -53213.7,
-     -503804.4
+     -85981.7,
+     176131.6
     ]
    },
    "b03": {
@@ -1009,8 +1009,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1019,8 +1019,8 @@
     "cost_before": 46.875,
     "cost_after": 46.875,
     "rejoined_from": [
-     -52587.4,
-     -503679.9
+     -85355.4,
+     176256.1
     ]
    },
    "b04": {
@@ -1029,8 +1029,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1045,8 +1045,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1061,8 +1061,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1077,8 +1077,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1093,8 +1093,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1109,8 +1109,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1125,8 +1125,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1141,8 +1141,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1151,8 +1151,8 @@
     "cost_before": 0.0,
     "cost_after": 0.0,
     "rejoined_from": [
-     -53039.9,
-     -504132.4
+     -85807.9,
+     175803.6
     ]
    },
    "s06": {
@@ -1161,8 +1161,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1171,8 +1171,8 @@
     "cost_before": 0.0,
     "cost_after": 0.0,
     "rejoined_from": [
-     -52504.1,
-     -504098.4
+     -85272.1,
+     175837.6
     ]
    },
    "s07": {
@@ -1181,8 +1181,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1197,8 +1197,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1213,8 +1213,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1229,8 +1229,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1245,8 +1245,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1261,8 +1261,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1277,8 +1277,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1293,8 +1293,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1309,8 +1309,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,
@@ -1325,8 +1325,8 @@
      -162783.5
     ],
     "to": [
-     -52858.9,
-     -503951.4
+     -85626.9,
+     175984.6
     ],
     "rot": 0.0,
     "dx": 0.0,

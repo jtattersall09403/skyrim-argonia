@@ -15,8 +15,8 @@
     "base": "Skyrim.esm:0E1FC1",
     "kind": "activator",
     "pos": [
-     -56182.0,
-     -505472.0,
+     -88950.0,
+     174464.0,
      1266.0
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "King of the Murkmire.esp:394B35",
     "kind": "clutter",
     "pos": [
-     -56160.0,
-     -505461.0,
+     -88928.0,
+     174475.0,
      1221.0
     ],
     "rot": [
@@ -79,8 +79,8 @@
     "base": "King of the Murkmire.esp:394B35",
     "kind": "clutter",
     "pos": [
-     -56148.0,
-     -505477.0,
+     -88916.0,
+     174459.0,
      1221.0
     ],
     "rot": [

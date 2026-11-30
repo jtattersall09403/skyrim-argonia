@@ -1,4 +1,4 @@
 {
  "about": "The world's origin against the source map's own (tools/newworld/frame.py; docs/design/world-origin.md): every world position is the map's plus shift_cells x 4096 units, every Skyrim cell number the map's plus shift_cells (half that for a map cell). Both are even. Written only by `python -m tools.newworld.origin apply`.",
- "shift_cells": [0, 0]
+ "shift_cells": [-8, 166]
 }

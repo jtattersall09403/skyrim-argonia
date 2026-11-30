@@ -15,8 +15,8 @@
     "base": "King of the Murkmire.esp:10A52B",
     "kind": "clutter",
     "pos": [
-     -43330.0,
-     -537990.0,
+     -76098.0,
+     141946.0,
      100.0
     ],
     "rot": [
@@ -47,8 +47,8 @@
     "base": "King of the Murkmire.esp:10A52B",
     "kind": "clutter",
     "pos": [
-     -45190.0,
-     -540450.0,
+     -77958.0,
+     139486.0,
      225.0
     ],
     "rot": [
@@ -79,8 +79,8 @@
     "base": "King of the Murkmire.esp:10A52C",
     "kind": "clutter",
     "pos": [
-     -41620.0,
-     -537980.0,
+     -74388.0,
+     141956.0,
      106.0
     ],
     "rot": [
@@ -111,8 +111,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -41000.0,
-     -541000.0,
+     -73768.0,
+     138936.0,
      -20.5
     ],
     "rot": [
@@ -143,8 +143,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -40800.0,
-     -541000.0,
+     -73568.0,
+     138936.0,
      -40.5
     ],
     "rot": [
@@ -175,8 +175,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -40600.0,
-     -541000.0,
+     -73368.0,
+     138936.0,
      -56.5
     ],
     "rot": [
@@ -207,8 +207,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -40400.0,
-     -541000.0,
+     -73168.0,
+     138936.0,
      -55.0
     ],
     "rot": [
@@ -239,8 +239,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -40200.0,
-     -541000.0,
+     -72968.0,
+     138936.0,
      -39.5
     ],
     "rot": [
@@ -271,8 +271,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -40000.0,
-     -541000.0,
+     -72768.0,
+     138936.0,
      -14.0
     ],
     "rot": [
@@ -303,8 +303,8 @@
     "base": "King of the Murkmire.esp:03615B",
     "kind": "static",
     "pos": [
-     -40980,
-     -540680.0,
+     -73748,
+     139256.0,
      -12
     ],
     "rot": [
@@ -335,8 +335,8 @@
     "base": "King of the Murkmire.esp:03615B",
     "kind": "static",
     "pos": [
-     -40550,
-     -540680.0,
+     -73318,
+     139256.0,
      -12
     ],
     "rot": [
@@ -367,8 +367,8 @@
     "base": "King of the Murkmire.esp:03615B",
     "kind": "static",
     "pos": [
-     -40120,
-     -540680.0,
+     -72888,
+     139256.0,
      -12
     ],
     "rot": [
@@ -399,8 +399,8 @@
     "base": "Skyrim.esm:10638E",
     "kind": "activator",
     "pos": [
-     -40500,
-     -540850.0,
+     -73268,
+     139086.0,
      0.0
     ],
     "rot": [
@@ -431,8 +431,8 @@
     "base": "King of the Murkmire.esp:15B1ED",
     "kind": "tree",
     "pos": [
-     -43260.0,
-     -542140.0,
+     -76028.0,
+     137796.0,
      108.5
     ],
     "rot": [
@@ -463,8 +463,8 @@
     "base": "King of the Murkmire.esp:10A52C",
     "kind": "clutter",
     "pos": [
-     -43000.0,
-     -542300.0,
+     -75768.0,
+     137636.0,
      152.0
     ],
     "rot": [
@@ -495,8 +495,8 @@
     "base": "Skyrim.esm:0C2C13",
     "kind": "static",
     "pos": [
-     -43120.0,
-     -542390.0,
+     -75888.0,
+     137546.0,
      129.2
     ],
     "rot": [
@@ -527,8 +527,8 @@
     "base": "Skyrim.esm:08632A",
     "kind": "clutter",
     "pos": [
-     -43060.0,
-     -542220.0,
+     -75828.0,
+     137716.0,
      145.8
     ],
     "rot": [
@@ -559,8 +559,8 @@
     "base": "Skyrim.esm:08632A",
     "kind": "clutter",
     "pos": [
-     -43150.0,
-     -542230.0,
+     -75918.0,
+     137706.0,
      148.4
     ],
     "rot": [
@@ -591,8 +591,8 @@
     "base": "Dragonborn.esm:039F87",
     "kind": "container",
     "pos": [
-     -42940.0,
-     -542440.0,
+     -75708.0,
+     137496.0,
      117.2
     ],
     "rot": [
@@ -624,8 +624,8 @@
     "base": "King of the Murkmire.esp:5515ED",
     "kind": "static",
     "pos": [
-     -45192.12,
-     -540480.54,
+     -77960.12,
+     139455.46,
      207.34
     ],
     "rot": [
@@ -656,8 +656,8 @@
     "base": "King of the Murkmire.esp:08EADA",
     "kind": "furniture",
     "pos": [
-     -45192.1,
-     -540480.5,
+     -77960.1,
+     139455.5,
      207.3
     ],
     "rot": [
@@ -689,8 +689,8 @@
     "base": "King of the Murkmire.esp:5515ED",
     "kind": "static",
     "pos": [
-     -45221.71,
-     -540411.28,
+     -77989.71,
+     139524.72,
      207.34
     ],
     "rot": [
@@ -721,8 +721,8 @@
     "base": "King of the Murkmire.esp:08EADA",
     "kind": "furniture",
     "pos": [
-     -45221.7,
-     -540411.3,
+     -77989.7,
+     139524.7,
      207.3
     ],
     "rot": [
@@ -753,8 +753,8 @@
     "base": "Skyrim.esm:03B3CD",
     "kind": "furniture",
     "pos": [
-     -41680,
-     -537920,
+     -74448,
+     142016,
      88.0
     ],
     "rot": [
@@ -785,8 +785,8 @@
     "base": "Skyrim.esm:03B3CD",
     "kind": "furniture",
     "pos": [
-     -41550,
-     -538040,
+     -74318,
+     141896,
      88.0
     ],
     "rot": [
@@ -817,8 +817,8 @@
     "base": "King of the Murkmire.esp:1AD5CF",
     "kind": "clutter",
     "pos": [
-     -43900.0,
-     -537700.0,
+     -76668.0,
+     142236.0,
      75.1
     ],
     "rot": [
@@ -849,8 +849,8 @@
     "base": "Skyrim.esm:04318B",
     "kind": "static",
     "pos": [
-     -43899.4,
-     -537701.3,
+     -76667.4,
+     142234.7,
      121.1
     ],
     "rot": [
@@ -881,8 +881,8 @@
     "base": "Skyrim.esm:0AF8BA",
     "kind": "light",
     "pos": [
-     -43901.8,
-     -537701.8,
+     -76669.8,
+     142234.2,
      183.4
     ],
     "rot": [
@@ -913,8 +913,8 @@
     "base": "King of the Murkmire.esp:1AD604",
     "kind": "clutter",
     "pos": [
-     -43884.5,
-     -537598.8,
+     -76652.5,
+     142337.2,
      75.1
     ],
     "rot": [
@@ -945,8 +945,8 @@
     "base": "King of the Murkmire.esp:1AD601",
     "kind": "furniture",
     "pos": [
-     -43884.5,
-     -537598.8,
+     -76652.5,
+     142337.2,
      75.1
     ],
     "rot": [
@@ -977,8 +977,8 @@
     "base": "Dragonborn.esm:02000A",
     "kind": "clutter",
     "pos": [
-     -43895.2,
-     -537681.6,
+     -76663.2,
+     142254.4,
      76.1
     ],
     "rot": [
@@ -1009,8 +1009,8 @@
     "base": "King of the Murkmire.esp:00AF40",
     "kind": "clutter",
     "pos": [
-     -43770.0,
-     -537968.0,
+     -76538.0,
+     141968.0,
      75.1
     ],
     "rot": [
@@ -1041,8 +1041,8 @@
     "base": "Skyrim.esm:01769A",
     "kind": "static",
     "pos": [
-     -43670.0,
-     -537560.0,
+     -76438.0,
+     142376.0,
      51.6
     ],
     "rot": [
@@ -1073,8 +1073,8 @@
     "base": "King of the Murkmire.esp:0AAE85",
     "kind": "furniture",
     "pos": [
-     -41980,
-     -538280,
+     -74748,
+     141656,
      88.0
     ],
     "rot": [

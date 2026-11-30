@@ -33,10 +33,10 @@
    "at": {
     "px": 1675.2,
     "py": 373.5,
-    "cell_x": 0,
-    "cell_y": -58,
-    "world_x": 7200.0,
-    "world_y": -469700.0,
+    "cell_x": -4,
+    "cell_y": 25,
+    "world_x": -25568.0,
+    "world_y": 210236.0,
     "symbol_id": "icon.landmark",
     "place_kind_id": "landmark",
     "why": "ours, not on the map: flat dry ground in game cell (1, -115), about 585 m from Stormhold and 369 m from the nearest place, outside the margin band, measured on the world's heights (the proving ground, docs/design/block-test.md)"

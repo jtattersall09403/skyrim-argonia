@@ -15,8 +15,8 @@
     "base": "King of the Murkmire.esp:394B35",
     "kind": "clutter",
     "pos": [
-     -44630.0,
-     -538600.0,
+     -77398.0,
+     141336.0,
      86.5
     ],
     "rot": [
@@ -51,8 +51,8 @@
     "base": "King of the Murkmire.esp:5E24AF",
     "kind": "static",
     "pos": [
-     -44622.0,
-     -538600.0,
+     -77390.0,
+     141336.0,
      91.0
     ],
     "rot": [

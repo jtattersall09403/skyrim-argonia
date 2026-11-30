@@ -42,8 +42,8 @@
     "base": "Dragonborn.esm:03C364",
     "kind": "container",
     "pos": [
-     -33500.0,
-     -626900.0
+     -66268.0,
+     53036.0
     ],
     "name": "Sealed Spring",
     "need": 1,
@@ -86,8 +86,8 @@
     "base": "King of the Murkmire.esp:0CF38A",
     "kind": "clutter",
     "pos": [
-     -36150.0,
-     -627000.0
+     -68918.0,
+     52936.0
     ],
     "rot_z": 1.5708,
     "dz": -20.0,
@@ -101,8 +101,8 @@
     "base": "Skyrim.esm:000010",
     "kind": "marker",
     "pos": [
-     -35650.0,
-     -627450.0
+     -68418.0,
+     52486.0
     ],
     "map_marker": "Rootworm Landing (Helstrom)",
     "need": 11,
@@ -114,8 +114,8 @@
     "base": "King of the Murkmire.esp:05CCD1",
     "kind": "building",
     "pos": [
-     -31300.0,
-     -625900.0
+     -64068.0,
+     54036.0
     ],
     "rot_z": 4.7124,
     "need": 6,
@@ -127,8 +127,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -30973.1,
-     -625647.0
+     -63741.1,
+     54289.0
     ],
     "rot_z": 4.7124,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
@@ -140,8 +140,8 @@
      "door": "King of the Murkmire.esp:864AD2",
      "space": "XeechLeelCouncilHouse",
      "arrival": [
-      -30872.8,
-      -625638.6
+      -63640.8,
+      54297.4
      ],
      "drop": {
       "King of the Murkmire.esp:864C11": "Lilmoth's strong box of levelled gems and jewellery: nothing levelled is placed (decision 0035); the council's gold is the strongroom's, placed by its quest"
@@ -154,8 +154,8 @@
     "base": "King of the Murkmire.esp:1616CD",
     "kind": "static",
     "pos": [
-     -30584.5,
-     -626227.8
+     -63352.5,
+     53708.2
     ],
     "rot_z": 0.0,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
@@ -170,8 +170,8 @@
     "base": "King of the Murkmire.esp:0D45E5",
     "kind": "building",
     "pos": [
-     -32969.7,
-     -625700.8
+     -65737.7,
+     54235.2
     ],
     "rot_z": 1.5708,
     "need": 6,
@@ -183,8 +183,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -32849.8,
-     -625257.0
+     -65617.8,
+     54679.0
     ],
     "rot_z": 4.7124,
     "on": "helstrom.EZK9HHJ7SHHNK293XWGKGR71BN",
@@ -197,8 +197,8 @@
      "space": "XeechLeelWardensQuarters",
      "whole": true,
      "arrival": [
-      -32749.8,
-      -625257.0
+      -65517.8,
+      54679.0
      ]
     },
     "why": "the wardens' quarters' door, where Lilmoth sets the barracks' ground door, into a copy of Dragonthorn Manor Barracks (its beds for the council's wardens)",
@@ -223,16 +223,16 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -32045.0,
-     -625681.0
+     -64813.0,
+     54255.0
     ],
     "rot_z": 1.5708,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
     "dz": 8.86,
     "pair": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
     "arrival": [
-     -32180.0,
-     -625681.0
+     -64948.0,
+     54255.0
     ],
     "need": 6,
     "tier": "AGENT_INVENTED",
@@ -356,8 +356,8 @@
     "base": "Black Marsh North.esp:07308C",
     "kind": "building",
     "pos": [
-     -56500.0,
-     -589000.0
+     -89268.0,
+     90936.0
     ],
     "rot_z": 5.49779,
     "scale": 0.78,
@@ -370,8 +370,8 @@
     "base": "King of the Murkmire.esp:05CCD1",
     "kind": "building",
     "pos": [
-     -33112.0,
-     -623412.0
+     -65880.0,
+     56524.0
     ],
     "rot_z": 4.7124,
     "tier": "AGENT_INVENTED",
@@ -382,8 +382,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -32785.1,
-     -623159.0
+     -65553.1,
+     56777.0
     ],
     "rot_z": 4.7124,
     "on": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
@@ -394,8 +394,8 @@
      "door": "King of the Murkmire.esp:0CE762",
      "space": "MarketSmithy",
      "arrival": [
-      -32684.8,
-      -623150.6
+      -65452.8,
+      56785.4
      ],
      "whole": true
     },
@@ -406,8 +406,8 @@
     "base": "King of the Murkmire.esp:05CCD1",
     "kind": "building",
     "pos": [
-     -36408.0,
-     -621704.0
+     -69176.0,
+     58232.0
     ],
     "rot_z": 4.7124,
     "tier": "AGENT_INVENTED",
@@ -418,8 +418,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -36081.1,
-     -621451.0
+     -68849.1,
+     58485.0
     ],
     "rot_z": 4.7124,
     "on": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
@@ -430,8 +430,8 @@
      "door": "King of the Murkmire.esp:85F791",
      "space": "LevyPost",
      "arrival": [
-      -35980.8,
-      -621442.6
+      -68748.8,
+      58493.4
      ]
     },
     "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
@@ -441,8 +441,8 @@
     "base": "Black Marsh.esm:084B54",
     "kind": "building",
     "pos": [
-     -35853.2,
-     -628500.4
+     -68621.2,
+     51435.6
     ],
     "rot_z": 0.0,
     "dz": -8.0,
@@ -454,8 +454,8 @@
     "base": "Black Marsh.esm:084B55",
     "kind": "building",
     "pos": [
-     -35433.2,
-     -628340.4
+     -68201.2,
+     51595.6
     ],
     "rot_z": 0.0,
     "dz": -8.0,
@@ -467,8 +467,8 @@
     "base": "Black Marsh.esm:084B56",
     "kind": "building",
     "pos": [
-     -35513.2,
-     -628960.4
+     -68281.2,
+     50975.6
     ],
     "rot_z": 0.0,
     "dz": -8.0,
@@ -481,8 +481,8 @@
     "base": "Black Marsh.esm:084B56",
     "kind": "building",
     "pos": [
-     -37200.0,
-     -628150.0
+     -69968.0,
+     51786.0
     ],
     "rot_z": 2.35619,
     "dz": -8.0,
@@ -495,8 +495,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -41127.9,
-     -615793.9
+     -73895.9,
+     64142.1
     ],
     "rot_z": 0.5528,
     "scale": 1.3,
@@ -506,8 +506,8 @@
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
-      -41538.5,
-      -615608.0
+      -74306.5,
+      64328.0
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -522,8 +522,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -41642.2,
-     -617087.2
+     -74410.2,
+     62848.8
     ],
     "rot_z": 0.1528,
     "scale": 1.3,
@@ -533,8 +533,8 @@
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
-      -42092.8,
-      -617075.8
+      -74860.8,
+      62860.2
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -549,8 +549,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -42085.1,
-     -610801.6
+     -74853.1,
+     69134.4
     ],
     "rot_z": 5.436,
     "scale": 1.3,
@@ -560,8 +560,8 @@
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothMerchantManor02Barracks",
      "space": "01ArgonianHouseinside.12",
      "arrival": [
-      -42338.2,
-      -611174.6
+      -75106.2,
+      68761.4
      ],
      "rehoused": {
       "from": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
@@ -576,8 +576,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -46976.4,
-     -609533.1
+     -79744.4,
+     70402.9
     ],
     "rot_z": 5.03599,
     "scale": 1.3,
@@ -587,8 +587,8 @@
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
      "space": "01ArgonianHouseinside.13",
      "arrival": [
-      -47064.3,
-      -609975.2
+      -79832.3,
+      69960.8
      ],
      "rehoused": {
       "from": "bmv.helstrom/01ArgonianHouseinside",
@@ -603,8 +603,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -50186.0,
-     -606371.0
+     -82954.0,
+     73565.0
     ],
     "rot_z": 5.836,
     "scale": 1.3,
@@ -614,8 +614,8 @@
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
-      -50564.3,
-      -606616.0
+      -83332.3,
+      73320.0
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
@@ -630,8 +630,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -52795.1,
-     -607696.9
+     -85563.1,
+     72239.1
     ],
     "rot_z": 2.35281,
     "scale": 1.3,
@@ -641,8 +641,8 @@
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
-      -52520.7,
-      -607339.3
+      -85288.7,
+      72596.7
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -657,8 +657,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -54122.5,
-     -606878.8
+     -86890.5,
+     73057.2
     ],
     "rot_z": 2.5528,
     "scale": 1.3,
@@ -668,8 +668,8 @@
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
-      -53782.5,
-      -606582.9
+      -86550.5,
+      73353.1
      ],
      "rehoused": {
       "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
@@ -684,8 +684,8 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -52702.2,
-     -603025.8
+     -85470.2,
+     76910.2
     ],
     "rot_z": 6.036,
     "scale": 1.3,
@@ -695,8 +695,8 @@
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
-      -53121.7,
-      -603190.8
+      -85889.7,
+      76745.2
      ],
      "rehoused": {
       "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
@@ -711,8 +711,8 @@
     "base": "King of the Murkmire.esp:056D53",
     "kind": "door",
     "pos": [
-     -55015.1,
-     -590484.9
+     -87783.1,
+     89451.1
     ],
     "rot_z": 5.49779,
     "dz": 0.0,
@@ -722,8 +722,8 @@
      "door": "King of the Murkmire.esp:840718",
      "space": "HelstromXanmeer",
      "arrival": [
-      -54838.3,
-      -590661.7
+      -87606.3,
+      89274.3
      ],
      "cut": {
       "box": [
@@ -800,8 +800,8 @@
     "base": "King of the Murkmire.esp:05BF2B",
     "kind": "building",
     "pos": [
-     -55133.2,
-     -590201.4
+     -87901.2,
+     89734.6
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
@@ -813,8 +813,8 @@
     "base": "King of the Murkmire.esp:05BF2C",
     "kind": "building",
     "pos": [
-     -55298.6,
-     -590366.8
+     -88066.6,
+     89569.2
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
@@ -826,8 +826,8 @@
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -54746.4,
-     -590286.9
+     -87514.4,
+     89649.1
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
@@ -839,8 +839,8 @@
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -55213.1,
-     -590753.6
+     -87981.1,
+     89182.4
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
@@ -1745,8 +1745,8 @@
    {
     "name": "The Hist Square",
     "at": [
-     -36000,
-     -628300
+     -68768,
+     51636
     ],
     "r": 1300,
     "why": "the city tree's plaza, the centre the record implies: the Hist with its sap pool on its north-east, the market's four stalls on its south side, the smithy, the council house and the wardens to its east, the landing to its south-east; surfaced in the road material, with lamp posts at its corners and benches facing the Hist; the Hist Road, Root Lane and the Landing Walk end in it"
@@ -1754,8 +1754,8 @@
    {
     "name": "The Market Cave Square",
     "at": [
-     -49600,
-     -608750
+     -82368,
+     71186
     ],
     "r": 600,
     "why": "the level ground on Market Street before the Market Cave's mouth, under the terrace bank: surfaced with a sharp edge, two of the cave market's stalls at its east and south edges fronting its middle, a bench at its west edge, lamp posts at two corners; Market Street comes in from the north and leaves to the south, the East Causeway a short walk north"
@@ -1763,8 +1763,8 @@
    {
     "name": "The Landing",
     "at": [
-     -31300,
-     -631200
+     -64068,
+     48736
     ],
     "r": 700,
     "why": "the pier head where the raft-masters tie up and the boatmen's lodge lies moored: the arrival by water"
@@ -1772,8 +1772,8 @@
    {
     "name": "The Xanmeer Gate",
     "at": [
-     -53300,
-     -592900
+     -86068,
+     87036
     ],
     "r": 800,
     "why": "the junction where the world road from the north meets the Xanmeer Road under the old Xanmeer: the arrival from Gaxu-Reet and the north"
@@ -1786,8 +1786,8 @@
    73216.7
   ],
   "anchor": [
-   -46174.0,
-   -615339.0
+   -78942.0,
+   64597.0
   ],
   "rot_deg": 300.0,
   "districts": [

@@ -16,8 +16,8 @@
     "base": "King of the Murkmire.esp:0D72B9",
     "kind": "tree",
     "pos": [
-     -81610.0,
-     -514060.0,
+     -114378.0,
+     165876.0,
      20.25
     ],
     "rot": [
@@ -49,8 +49,8 @@
     "base": "King of the Murkmire.esp:01FA38",
     "kind": "static",
     "pos": [
-     -81665.0,
-     -514010.0,
+     -114433.0,
+     165926.0,
      21.12
     ],
     "rot": [
@@ -81,8 +81,8 @@
     "base": "King of the Murkmire.esp:0D72B9",
     "kind": "tree",
     "pos": [
-     -81460.0,
-     -514060.0,
+     -114228.0,
+     165876.0,
      24.25
     ],
     "rot": [
@@ -113,8 +113,8 @@
     "base": "King of the Murkmire.esp:01FA38",
     "kind": "static",
     "pos": [
-     -81515.0,
-     -514010.0,
+     -114283.0,
+     165926.0,
      24.81
     ],
     "rot": [

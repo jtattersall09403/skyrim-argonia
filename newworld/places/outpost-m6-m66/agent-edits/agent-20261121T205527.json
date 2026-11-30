@@ -16,8 +16,8 @@
     "base": "King of the Murkmire.esp:672FEB",
     "kind": "clutter",
     "pos": [
-     -41913.23,
-     -538713.33,
+     -74681.23,
+     141222.67,
      26.91
     ],
     "rot": [
@@ -49,8 +49,8 @@
     "base": "King of the Murkmire.esp:672FE6",
     "kind": "clutter",
     "pos": [
-     -41852.23,
-     -538747.84,
+     -74620.23,
+     141188.16,
      33.0
     ],
     "rot": [
@@ -82,8 +82,8 @@
     "base": "King of the Murkmire.esp:15B1ED",
     "kind": "tree",
     "pos": [
-     -43260.0,
-     -542140.0,
+     -76028.0,
+     137796.0,
      108.5
     ],
     "rot": [
@@ -114,8 +114,8 @@
     "base": "King of the Murkmire.esp:15B1EF",
     "kind": "tree",
     "pos": [
-     -43260.0,
-     -542140.0,
+     -76028.0,
+     137796.0,
      88.5
     ],
     "rot": [
@@ -146,8 +146,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -43110.0,
-     -542125.0,
+     -75878.0,
+     137811.0,
      144.4
     ],
     "rot": [
@@ -178,8 +178,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -42890.0,
-     -542125.0,
+     -75658.0,
+     137811.0,
      123.2
     ],
     "rot": [
@@ -210,8 +210,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -43110.0,
-     -542475.0,
+     -75878.0,
+     137461.0,
      112.6
     ],
     "rot": [
@@ -242,8 +242,8 @@
     "base": "King of the Murkmire.esp:1AD5F2",
     "kind": "static",
     "pos": [
-     -42890.0,
-     -542475.0,
+     -75658.0,
+     137461.0,
      105.2
     ],
     "rot": [
@@ -274,8 +274,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43244.3,
-     -542211.1,
+     -76012.3,
+     137724.9,
      140.8
     ],
     "rot": [
@@ -306,8 +306,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43213.6,
-     -542089.3,
+     -75981.6,
+     137846.7,
      148.0
     ],
     "rot": [
@@ -338,8 +338,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43120.6,
-     -541982.1,
+     -75888.6,
+     137953.9,
      140.9
     ],
     "rot": [
@@ -370,8 +370,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42982.6,
-     -542040.6,
+     -75750.6,
+     137895.4,
      139.3
     ],
     "rot": [
@@ -402,8 +402,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42857.0,
-     -542036.3,
+     -75625.0,
+     137899.7,
      125.3
     ],
     "rot": [
@@ -434,8 +434,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42728.2,
-     -542095.7,
+     -75496.2,
+     137840.3,
      112.0
     ],
     "rot": [
@@ -466,8 +466,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42746.0,
-     -542244.6,
+     -75514.0,
+     137691.4,
      98.9
     ],
     "rot": [
@@ -498,8 +498,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42706.9,
-     -542363.9,
+     -75474.9,
+     137572.1,
      89.8
     ],
     "rot": [
@@ -530,8 +530,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42728.2,
-     -542504.3,
+     -75496.2,
+     137431.7,
      80.0
     ],
     "rot": [
@@ -562,8 +562,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42876.1,
-     -542528.6,
+     -75644.1,
+     137407.4,
      99.2
     ],
     "rot": [
@@ -594,8 +594,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -42979.9,
-     -542599.3,
+     -75747.9,
+     137336.7,
      96.9
     ],
     "rot": [
@@ -626,8 +626,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43120.6,
-     -542617.9,
+     -75888.6,
+     137318.1,
      103.8
     ],
     "rot": [
@@ -658,8 +658,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43185.1,
-     -542482.6,
+     -75953.1,
+     137453.4,
      117.9
     ],
     "rot": [
@@ -690,8 +690,8 @@
     "base": "Black Marsh.esm:11DC5A",
     "kind": "static",
     "pos": [
-     -43281.9,
-     -542402.6,
+     -76049.9,
+     137533.4,
      126.7
     ],
     "rot": [
@@ -722,8 +722,8 @@
     "base": "King of the Murkmire.esp:1AD5D3",
     "kind": "clutter",
     "pos": [
-     -43150.0,
-     -542180.0,
+     -75918.0,
+     137756.0,
      152.0
     ],
     "rot": [
@@ -754,8 +754,8 @@
     "base": "King of the Murkmire.esp:1AD5D3",
     "kind": "clutter",
     "pos": [
-     -42850.0,
-     -542410.0,
+     -75618.0,
+     137526.0,
      111.6
     ],
     "rot": [
@@ -787,8 +787,8 @@
     "base": "King of the Murkmire.esp:071A84",
     "kind": "rock",
     "pos": [
-     -46544.66,
-     -538529.93,
+     -79312.66,
+     141406.07,
      387.92
     ],
     "rot": [
@@ -819,8 +819,8 @@
     "base": "King of the Murkmire.esp:02ACCB",
     "kind": "rock",
     "pos": [
-     -46536.92,
-     -539687.98,
+     -79304.92,
+     140248.02,
      40.85
     ],
     "rot": [
@@ -851,8 +851,8 @@
     "base": "King of the Murkmire.esp:02ACD1",
     "kind": "rock",
     "pos": [
-     -45873.55,
-     -538477.55,
+     -78641.55,
+     141458.45,
      217.11
     ],
     "rot": [

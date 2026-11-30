@@ -390,20 +390,20 @@
   ]
  },
  "outputs": {
-  "out:newworld/cell_region.json": "831bd5a9045ebbe93304",
-  "out:newworld/landcover": "4dc6090dd6e3f9eda54b",
+  "out:newworld/cell_region.json": "8b41f4c14acd9980055d",
+  "out:newworld/landcover": "7ea68ffd76ffa90eda18",
   "out:newworld/landcover/key.txt": "f4976909c1700173e714",
-  "out:newworld/landcover/legend.json": "b38ec483e42df023b3ba",
-  "out:newworld/margin_cells.json": "f4cd4c066104e9163c20",
-  "out:newworld/plugin/cells.json": "0af2d3a897f34f494c29",
-  "out:newworld/plugin/land": "bf5970b4c993da91eadd",
+  "out:newworld/landcover/legend.json": "47a12be4f569bd91e29a",
+  "out:newworld/margin_cells.json": "dd804a2e3f01b192cd69",
+  "out:newworld/plugin/cells.json": "d139b30e9155d4a95e0f",
+  "out:newworld/plugin/land": "8dc54f11451fa40c9dfe",
   "out:newworld/plugin/land/limited.npy": "6f7c39d70633d83d9ffe",
-  "out:newworld/plugin/land/manifest.json": "b1fef15e8c5433420a2a",
-  "out:newworld/plugin/tex": "764dbc6bc7d345827714",
-  "out:newworld/plugin/tex/manifest.json": "019d7829bee35d4a2a7a",
+  "out:newworld/plugin/land/manifest.json": "98e0e361a08ac349a14f",
+  "out:newworld/plugin/tex": "e1d3d0c9d92bdd6c830c",
+  "out:newworld/plugin/tex/manifest.json": "44eb13ead24ef6c54b41",
   "out:newworld/plugin/tex/materials.json": "30063ba7a65f1812c213",
-  "out:newworld/scope_cells.json": "78ecb3f1c395714e3aca",
-  "out:newworld/terrain/build.json": "4952688e831a58aefbe7",
+  "out:newworld/scope_cells.json": "3247bc4e90f5fcfbbb7a",
+  "out:newworld/terrain/build.json": "1202686c7e0ba2dfca66",
   "out:newworld/terrain/character.json": "78097eb61d10fb779e53",
   "out:newworld/terrain/check.json": "879f6dc607afea5d8b6f",
   "out:newworld/terrain/heightmap.npy": "11e61844e2afc47b8836",
@@ -414,6 +414,50 @@
   "out:newworld/water_check.json": "6fb1e28d34156924840b",
   "out:newworld/water_classified.json": "d052cd1b3a54fdd5a4aa",
   "out:newworld/water_classified.png": "3b963048ba29a4a1dcd3",
-  "out:newworld/water_flow_cells.json": "8a593e275f80f0d551e2"
- }
+  "out:newworld/water_flow_cells.json": "31d7e517c51f7f528b92"
+ },
+ "shift_cells": [
+  -8,
+  166
+ ],
+ "moves": [
+  {
+   "by": [
+    -8,
+    166
+   ],
+   "at": "2026-11-30T13:08:37Z",
+   "from_shift": [
+    0,
+    0
+   ],
+   "outputs_before": {
+    "out:newworld/cell_region.json": "831bd5a9045ebbe93304",
+    "out:newworld/landcover": "4dc6090dd6e3f9eda54b",
+    "out:newworld/landcover/key.txt": "f4976909c1700173e714",
+    "out:newworld/landcover/legend.json": "b38ec483e42df023b3ba",
+    "out:newworld/margin_cells.json": "f4cd4c066104e9163c20",
+    "out:newworld/plugin/cells.json": "0af2d3a897f34f494c29",
+    "out:newworld/plugin/land": "bf5970b4c993da91eadd",
+    "out:newworld/plugin/land/limited.npy": "6f7c39d70633d83d9ffe",
+    "out:newworld/plugin/land/manifest.json": "b1fef15e8c5433420a2a",
+    "out:newworld/plugin/tex": "764dbc6bc7d345827714",
+    "out:newworld/plugin/tex/manifest.json": "019d7829bee35d4a2a7a",
+    "out:newworld/plugin/tex/materials.json": "30063ba7a65f1812c213",
+    "out:newworld/scope_cells.json": "78ecb3f1c395714e3aca",
+    "out:newworld/terrain/build.json": "4952688e831a58aefbe7",
+    "out:newworld/terrain/character.json": "78097eb61d10fb779e53",
+    "out:newworld/terrain/check.json": "879f6dc607afea5d8b6f",
+    "out:newworld/terrain/heightmap.npy": "11e61844e2afc47b8836",
+    "out:newworld/terrain/inputs.json": "a8e50183e1144bc2a7c5",
+    "out:newworld/terrain/places_terrain.json": "756c2d141f7d693b73bb",
+    "out:newworld/terrain/water_bodies.png": "33aa6f3d37c521648613",
+    "out:newworld/water_bodies.json": "78a6799f417e8a53e52a",
+    "out:newworld/water_check.json": "6fb1e28d34156924840b",
+    "out:newworld/water_classified.json": "d052cd1b3a54fdd5a4aa",
+    "out:newworld/water_classified.png": "3b963048ba29a4a1dcd3",
+    "out:newworld/water_flow_cells.json": "8a593e275f80f0d551e2"
+   }
+  }
+ ]
 }
