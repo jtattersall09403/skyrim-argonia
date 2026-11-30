@@ -1,5 +1,2 @@
-{"base":"ArgoniaNewWorld.esm:0023D6","pos":[-133652.1,153377.6,-12.7],"why":"building (where the owner moved the mess tent and its neighbours, g9)","ref":"ArgoniaNewWorld.esm:2DB23F","by":"agent"}
-{"base":"ArgoniaNewWorld.esm:002407","pos":[-133717.9,153433.2,33.3],"why":"building (where the owner moved the mess tent and its neighbours, g9)","ref":"ArgoniaNewWorld.esm:4E83D5","by":"agent"}
-{"base":"Black Marsh.esm:11DC5A","pos":[-133564.5,153211.2,79.2],"why":"inside a placed footprint (where the owner moved the mess tent and its neighbours, g9)","ref":"ArgoniaNewWorld.esm:39F49C","by":"agent"}
-{"base":"Black Marsh.esm:11DC5A","pos":[-133555.2,153320.6,53],"why":"inside a placed footprint (where the owner moved the mess tent and its neighbours, g9)","ref":"ArgoniaNewWorld.esm:40724A","by":"agent"}
-{"base":"Black Marsh.esm:11DC5A","pos":[-133437.5,153129.3,93.2],"why":"inside a placed footprint (where the owner moved the mess tent and its neighbours, g9)","ref":"ArgoniaNewWorld.esm:51EF76","by":"agent"}
+{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-133844.3,153714.1,26.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:3D05A1"}
+{"base":"ArgoniaNewWorld.esm:002407","pos":[-134172.7,153038.1,35.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:288CC9"}
