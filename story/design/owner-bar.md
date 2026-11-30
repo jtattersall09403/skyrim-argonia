@@ -372,3 +372,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - A paper player's finding that a fix clears is folded into the skill that produced the fault (OR 2026-11-12).
 - Review findings are weighed by what the player would notice (OR 2026-11-11). Reviews of look are the owner's
   (OR, #43).
+
+- **No who-says-what clause squeezed inside a noun phrase** (owner, #108, 2026-11-30): never "a town built around a
+  Hist its people say is asleep". It is awkward to read, it squashes in too much, and it is overused. Say it in a
+  variety of ways by context: "According to the people who live there, the Hist around which the town is built has
+  been asleep for [x years]"; or "The town is built around a sleeping Hist". Like the journal and thing-means rules,
+  this is the fault of trying to be too concise.
+- **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
+  and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
+  document is not given a full check and review pass.

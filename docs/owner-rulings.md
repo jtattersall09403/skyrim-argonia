@@ -1461,3 +1461,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - A texture job on a model covers every texture the model uses: "each model is very much not just one texture".
 - The proposal is rewritten once more to this, and delivered through the world build by a phase file of its own with
   pointers in the other phases and the skills, as magic is (#105).
+
+## 2026-11-30: text, music, issues and place drafts (owner, #108, second reply)
+
+- Banned in all writing: a clause of who-says-what squeezed inside a noun phrase, as in "a town built around a Hist
+  its people say is asleep". It is awkward, it packs in too much, and it is overused. Say it in a variety of ways:
+  "According to the people who live there, the Hist around which the town is built has been asleep for [x years]",
+  or "The town is built around a sleeping Hist". It is "another example of agents trying to be too concise".
+- The text-writing rules apply to every text a person reads, not only in-game text: artefacts, plans, research
+  documents, issue posts. The lead and every sub-agent follow them while writing; no tokens are spent on a full
+  check and review of documents.
+- The owner is happy with the new music in the explorer.
+- "Allow the compile check": a script compile check may be installed on the build machine (build packages there).
+- When work on an issue the owner opened is finished, the reply goes on that issue, section by section of his
+  request; a new issue is never opened for it (#115 should have been a reply on #108).
+- A place must give the player reasons to go into its buildings ("otherwise what's the point of having them?"):
+  the balance of indoor and outdoor services, and of where people work, is measured in Skyrim and King of the
+  Murkmire by kind of place and followed.
+- A quest marker on a place map shows a plain name and what it is there for, never an id.
