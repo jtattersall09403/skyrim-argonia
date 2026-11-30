@@ -1,0 +1,215 @@
+{
+ "save_id": "agent-20261130T014132",
+ "place_id": "helstrom",
+ "name": "five beds eased off the hut walls, partitions and a neighbour bed they were pressed into",
+ "at": "2026-11-30T01:41:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK534SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8519.021,
+     -4285.099,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8489.021,
+     -4285.099,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:41:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK536SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8508.145,
+     -4157.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8478.145,
+     -4157.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:41:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK630SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7297.368,
+     -4082.32,
+     6073.142
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7327.368,
+     -4082.32,
+     6073.142
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:41:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK523SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9542.593,
+     -6645.634,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9572.593,
+     -6645.634,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T01:41:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.LOOK590SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7580.73,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7610.73,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T01:41:32Z"
+  }
+ ]
+}
