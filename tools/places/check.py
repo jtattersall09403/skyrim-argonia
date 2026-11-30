@@ -625,6 +625,15 @@ def check_seat(ctx) -> list[str]:
     return bad
 
 
+FLAT_HIGH = 12.0   # units: a thing no taller than this lies on the floor (a rug, an ash scatter), never stands in one
+
+
+def flat(t: dict) -> bool:
+    """Whether a thing lies flat on the floor: its record box no taller than FLAT_HIGH at its scale."""
+    b = t.get("bounds")
+    return bool(b) and (b[5] - b[2]) * float(t.get("scale") or 1.0) <= FLAT_HIGH
+
+
 def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
                   states: list[dict] | None = None) -> list[tuple[dict, dict]]:
     """Every (a, b) of solids in one space where a's origin stands inside b's box and the source did not have them so.
@@ -643,6 +652,8 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
                 grid[(b["space"], i, j)].append(b)
     out = []
     for a in solid:
+        if flat(a):
+            continue  # a rug or scatter lying on the floor stands inside nothing: a bed or table is set on it
         for b in grid.get((a["space"], math.floor(a["pos"][0] / 1024), math.floor(a["pos"][1] / 1024)), ()):
             if a is b or a.get("id") == b.get("id"):
                 continue
