@@ -3,7 +3,7 @@ the theme, exploration, battle and sting pieces), then the city and town music g
 brief, and the soundscape: per region its layers by period of the day, our own sounds playable.
 
     python3 tools/newworld/music/explorer.py <out dir>   write <out>/index.html and fetch the new pieces' audio beside it
-                                                          (city and town takes from nw/music/ours, our sounds from nw/sound/ours)
+                                                          (city and town takes from nw/music/ours; our sounds from nw/sound/ours, set to their levels here)
 
 Then publish <out>/index.html with the new files to the same url (docs/design/music.md "The explorer"). The base's own
 audio files are already published and stay. The load order's sounds are Bethesda's and the mod authors' files and are
@@ -13,9 +13,14 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.newworld.music import soundtrack as T  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 URL = "https://claude.ai/artifact/TSNTV8nfnLwojg5Xv2g1va"
@@ -43,6 +48,29 @@ def load():
     return mp, sp, sc, names, regs
 
 
+AUDITION_LUFS = -20.0   # the copies on this page are played alone, so they are set louder than they sit in the game
+
+
+def plain(text):
+    """A piece's brief as the page shows it: the signature tune named in words, never the briefs' shorthand 'the call'."""
+    return re.sub(r"\bthe call\b", "the signature tune", text)
+
+
+def region_style(text):
+    m = re.match(r"Regional colour of the ([^:]+): (.*)", text)
+    return f"the {m.group(1)}: {m.group(2)}" if m else text
+
+
+def low_share(path):
+    """Percent of a file's energy below 150 Hz (a phone speaker plays almost nothing there), from its spectrum."""
+    import numpy as np
+    pcm = subprocess.run([T.FFMPEG, "-v", "error", "-i", str(path), "-ac", "1", "-ar", "44100", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(pcm, np.float32)
+    power, hz = np.abs(np.fft.rfft(x)) ** 2, np.fft.rfftfreq(len(x), 1 / 44100)
+    return round(100 * power[hz < 150].sum() / power.sum())
+
+
 def region_name(regs, r):
     return regs.get(r, {}).get("name") or r.replace("-", " ").title()
 
@@ -52,16 +80,16 @@ def music_section(mp, names, regs) -> tuple[str, list[str]]:
     files, out = [], ['<section><h2>Cities and towns</h2>',
                       '<p class="note">Each city has its own piece, heard anywhere inside its footprint; every town of a region shares '
                       'the region\'s town piece; villages and smaller places keep the exploring music. Each piece keeps the shared '
-                      'palette and the call (the game), takes its region\'s colour from that region\'s exploring pieces (the region) '
-                      'and is written from the place\'s record (its own). Grouped by region.</p>']
+                      'palette and the signature tune that runs through all our music (the four notes described at the top), takes the style of '
+                      'its region from that region\'s exploring pieces, and is written from the place\'s own record. Grouped by region.</p>']
     for r in sorted({p["region"] for p in places}, key=lambda r: region_name(regs, r)):
         out.append(f'<h3 style="margin-top:1.2rem">{E(region_name(regs, r))}</h3><ol class="tracks">')
         for p in sorted((q for q in places if q["region"] == r), key=lambda q: (q["role"], q["id"])):
             title = names[p["place"]]["name"] if p.get("place") else f"Towns of {region_name(regs, r)}"
             m = p.get("measured") or {}
-            meta = f'{m["pulse_bpm"]} BPM · {m["lufs"]} LUFS as made' if m else "still to make"
+            meta = f'{m["pulse_bpm"]} BPM · {m["lufs"]} LUFS as made' if m else "still to make"  # beats per minute; loudness
             out.append(f'<li class="track"><div class="head"><h3>{E(title)}</h3><span class="meta">{E(p["role"])} · {E(meta)}</span></div>'
-                       f'<p class="feel">{E(p["brief"])}</p><p class="ref">Region colour: {E(p["hierarchy"]["region"])}.</p>')
+                       f'<p class="feel">{E(plain(p["brief"]))}</p><p class="ref">Style of its region, {E(region_style(p["hierarchy"]["region"]))}.</p>')
             if not p.get("pending"):
                 out.append(f'<audio controls preload="none" src="{p["id"]}.mp3"></audio>')
                 files.append(p["id"])
@@ -71,18 +99,30 @@ def music_section(mp, names, regs) -> tuple[str, list[str]]:
     return "".join(out), files
 
 
-def sound_section(sp, sc, regs) -> tuple[str, list[str]]:
+def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
     P = {p["id"]: p for p in sp["pieces"]}
     files = [p["id"] for p in sp["pieces"] if not p.get("pending")]
-    lv = sc["levels"]
+    table = ""
+    if rows:
+        table = ('<h3 style="margin-top:1rem">How loud each sound is</h3><p class="feel">Loudness is measured in LUFS: the closer '
+                 'to 0, the louder, and every 6 LU less is about half as loud to the ear. Our music is set to -16. A sound made by the '
+                 'model comes out at whatever level it likes, so each one is set to its own target in the game build. The last column is '
+                 'the share of the sound\'s energy below 150 Hz, the deep rumble a phone speaker cannot play; a sound with most of its '
+                 'energy there is cut at 150 Hz first, so the part that is heard is set to the target. The copies you play on this page '
+                 f'are all raised to {AUDITION_LUFS:g} LUFS so each can be heard on its own; in the game they sit at the "In the game" level.</p>'
+                 '<div class="wrap"><table class="layers"><tr><th>Sound</th><th>As the model made it</th><th>In the game</th>'
+                 '<th>Target</th><th>Energy below 150 Hz, as made</th><th>Energy below 150 Hz, in the game</th></tr>'
+                 + "".join(f"<tr><td>{E(r['id'].replace('-', ' '))}</td><td>{r['raw']:.1f}</td><td>{r['game']:.1f}</td><td>{r['target']:g}</td>"
+                           f"<td>{r['low_raw']}%</td><td>{r['low_game']}%</td></tr>" for r in rows) + "</table></div>")
     out = ['<section><h2>Soundscape</h2>',
-           f'<p class="note">Each region\'s natural sound by period of the day, in layers. Levels against the music (built to '
-           f'{lv["music_lufs"]} LUFS): {E(lv["bed"])}; {E(lv["one_shot"])}; {E(lv["far"])}; {E(lv["alarm"])}. Layers marked '
-           f'<span class="tag">ours</span> are new sounds made for this game and play here; the rest are the sound records of '
-           f'Skyrim and the mods we use, heard in the game only.</p>',
+           '<p class="note">The soundscape is the natural sound of each region, by period of the day, built in layers. A bed is a '
+           'sound that loops all the time underneath, such as rain or insects. A far sound is a creature heard now and then from a long '
+           'way off. An alarm is the cry of animals that see a predator. Layers marked <span class="tag">ours</span> are new sounds made '
+           'for this game and play here; the rest are the sounds of Skyrim and the mods we use, heard in the game only. In the game our '
+           'beds sit 14 LU under the music, our far sounds 12 LU under it and our alarms 2 LU under it, so the alarm is heard over the bed.</p>',
            '<p class="feel">To hear every region layered as it will sound, period by period, with its music under it, open the '
            '<a href="https://studio.jacktat-play.stream/listen/">Listen page</a> on our studio server. It lives there because those mixes '
-           'contain Skyrim\'s and the mods\' own sounds, which we never put on an outside page.</p>',
+           'contain Skyrim\'s and the mods\' own sounds, which we never put on an outside page.</p>', table,
            '<h3 style="margin-top:1rem">Alarm calls</h3><p class="feel">When a predator is close and no fight has started, the '
            'animals near it raise the alarm from its side: marsh birds squawk and lift off, jungle birds mob and scold, shore birds '
            'pipe and fly, a goat snorts in the hills, and at night the frogs break off and splash away. A hunter in the air gets '
@@ -116,20 +156,40 @@ def sound_section(sp, sc, regs) -> tuple[str, list[str]]:
     return "".join(out), files
 
 
+def sound_files(sp, out: Path) -> list[dict]:
+    """Each of our sounds as the page serves it (set to AUDITION_LUFS, cut at its own high-pass if it has one) and its numbers:
+    as made, as the game build sets it, and the share of its energy below 150 Hz in each."""
+    rows = []
+    with tempfile.TemporaryDirectory() as t:
+        for p in (q for q in sp["pieces"] if not q.get("pending")):
+            raw, game, wav = Path(t) / "raw.mp3", Path(t) / "game.wav", Path(t) / "page.wav"
+            subprocess.run(["aws", "s3", "cp", f"{BUCKET}/nw/sound/ours/{p['id']}.mp3", str(raw), "--region", "eu-west-2",
+                            "--only-show-errors"], check=True)
+            T.gain_to(raw, game, p["target_lufs"], highpass=p.get("highpass_hz"))
+            T.gain_to(raw, wav, AUDITION_LUFS, highpass=p.get("highpass_hz"))
+            subprocess.run([T.FFMPEG, "-v", "error", "-y", "-i", str(wav), "-c:a", "libmp3lame", "-q:a", "4",
+                            str(out / f"{p['id']}.mp3")], check=True)
+            rows.append({"id": p["id"], "target": p["target_lufs"], "raw": T.loudness(raw)[0], "game": T.loudness(game)[0],
+                         "low_raw": low_share(raw), "low_game": low_share(game)})
+    return rows
+
+
 def build(out: Path) -> list[str]:
     mp, sp, sc, names, regs = load()
     base = (Path(__file__).parent / "explorer_base.html").read_text()
+    out.mkdir(parents=True, exist_ok=True)
+    rows = sound_files(sp, out)
     ms, mfiles = music_section(mp, names, regs)
-    ss, sfiles = sound_section(sp, sc, regs)
+    ss, sfiles = sound_section(sp, sc, regs, rows)
     page = base.replace("</style>\n<main>", "</style>\n" + EXTRA_CSS + "\n<main>", 1) + ms + ss + "\n</main>\n<script>\n" \
         'document.addEventListener("play",function(ev){document.querySelectorAll("audio").forEach(function(a){if(a!==ev.target)a.pause()})},true);\n' \
         "</script>\n"
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page)
-    for f in mfiles + sfiles:
+    for f in mfiles:
         if not (out / f"{f}.mp3").exists():
-            src = f"{BUCKET}/nw/music/ours/{f}.mp3" if f in mfiles else f"{BUCKET}/nw/sound/ours/{f}.mp3"
-            subprocess.run(["aws", "s3", "cp", src, str(out / f"{f}.mp3"), "--region", "eu-west-2", "--only-show-errors"], check=True)
+            subprocess.run(["aws", "s3", "cp", f"{BUCKET}/nw/music/ours/{f}.mp3", str(out / f"{f}.mp3"), "--region", "eu-west-2",
+                            "--only-show-errors"], check=True)
     return mfiles + sfiles
 
 
