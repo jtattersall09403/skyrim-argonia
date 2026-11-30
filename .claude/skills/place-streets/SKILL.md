@@ -163,7 +163,11 @@ The build's `streets`, `doors`, `navmesh` and `people` checks list a walk or pat
 a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<check>.txt`; `python3 -m tools.places
 check <place_id> --reach [person]` says what is cut off from what. Mend the cause: a flight or ramp missing to an
 added thing, an arrival off its deck (put it on the deck), a moved unit whose ends no longer meet, a patrol point
-over pruned ground. A finding seen to be right is accepted (`place-check`).
+over pruned ground. A street or patrol point's finding says what it is laid on. "Laid on a bank of N degrees: too
+steep to walk" means re-lay the line onto the walkable mesh it names (so many units, which way), or ease the bank
+with the land brush. "Laid N units above the ground" means the line's height is wrong, or it needs the deck or stair
+it expects. "On the main walkable mesh, but reached from the point before by a climb or drop" means a step between
+two points is too steep: add a point, or follow the slope. A finding seen to be right is accepted (`place-check`).
 
 Enforced by the checks: every door on a path, every arrival clear and on ground or a deck, every walk and patrol
 point on the main walked network, and the road and every walk clear of solid things and spots
