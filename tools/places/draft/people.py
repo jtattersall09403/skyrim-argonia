@@ -201,6 +201,18 @@ def service_people(gives: list[dict], routes: dict[str, list[str]] | None = None
     return people
 
 
+MAGIC = Path(__file__).resolve().parents[3] / "newworld/sources/magic/magic.json"
+
+
+def minder(place_id: str | None, path: Path = MAGIC) -> str | None:
+    """The name of the person who minds the place's Hist and gives its communion (magic.json `communion`)."""
+    try:
+        rows = json.loads(path.read_text()).get("communion") or []
+    except (OSError, ValueError):
+        return None
+    return next((r.get("minder") for r in rows if r.get("place_id") == place_id), None)
+
+
 def give_to_residents(folk: list[dict], gives: list[dict], identities: dict[str, dict], hist: str | None = None,
                       routes: dict[str, list[str]] | None = None) -> list[str]:
     """A promise a townsman keeps beside his own life (a rootworm stop's handler, a follower: role `resident` in
@@ -213,6 +225,16 @@ def give_to_residents(folk: list[dict], gives: list[dict], identities: dict[str,
         if PERSON_GIVES.get(g["give_kind_id"]) != "resident" or any(
                 s.get("seq") == g["seq"] for p in folk for s in p.get("services") or []):
             continue
+        named = minder(g.get("place_id")) if g["give_kind_id"] == "communion" else None
+        if named:
+            name_of = {p["id"]: (identities.get(p["id"]) or {}).get("name") or p.get("name") for p in folk}
+            m = next((p for p in folk if name_of[p["id"]] == named), None)
+            if m is not None:      # the Hist's minder gives its communion, whatever their trade or role
+                m["services"] = (m.get("services") or []) + [service_row(g, routes)]
+                out.append(m["id"])
+                continue
+            print(f"draft people {g.get('place_id')}: the communion's minder {named} (magic.json) is not a person "
+                  "of the place: given by the trade match instead")
         tok = _tokens(g["give_kind_id"] + " " + (g.get("detail") or ""))
         res = [p for p in folk if p.get("role") == "resident"]
         if not res:
