@@ -117,3 +117,29 @@ def test_a_base_with_a_texture_repair_is_planned_as_our_copy_of_it(tmp_path):
     # NewWorld.cs places the repaired base as ANW_BM_01MANGROVE: the flag and the billboard go to that record
     assert (mine["edid"], mine["plugin"], mine["key"], mine["mech"]) == ("ANW_BM_01MANGROVE", "ArgoniaNewWorld.esm", None, "tree")
     assert (masters["edid"], masters["plugin"], masters["key"], masters["mech"]) == ("01MANGROVE2", "Black Marsh.esm", "11FE77:Black Marsh.esm", "tree")
+
+
+def test_coverage_reads_every_worldspace_and_fails_one_without_its_lists(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(lodplan, "far_form", lambda *a, **k: ([], []))
+    plugin, logs = tmp_path / "plugin", tmp_path / "logs"
+    (plugin / "map").mkdir(parents=True)
+    logs.mkdir()
+    (plugin / "worldspaces.json").write_text(json.dumps({"mainland": {"edid": "ArgoniaBlackMarsh"}, "isles": [{"edid": "ArgoniaAphonIsle"}]}))
+    plan = [{"edid": "Palm", "mech": "tree", "model": "t\\palm.nif", "refs": 5},
+            {"edid": "Cliff", "mech": "object", "model": "r\\cliff.nif", "refs": 5}]
+    (plugin / "map" / "lodplan.json").write_text(json.dumps({"bases": plan}))
+
+    def lists(world, bills, rows):
+        (logs / f"DynDOLOD_SSE_BillboardsUsed_{world}.txt").write_text("".join(f"{e} [TREE:0A000001] Billboard found x\n" for e in bills))
+        (logs / f"LODGen_SSE_Export_{world}.txt").write_text(
+            "".join("\t".join(["x"] * 9 + [e, "x", "x", "meshes\\r\\cliff.nif", "meshes\\r\\cliff.nif", "", "", "x"]) + "\n" for e in rows))
+    # the isle sorts first and holds none of the mainland's bases: they still count, from the mainland's lists
+    lists("ArgoniaAphonIsle", ["Other"], ["Other"])
+    lists("ArgoniaBlackMarsh", ["Palm"], ["Cliff"])
+    assert lodplan.coverage(plugin, logs) == 0
+    assert json.loads((logs / "coverage.json").read_text())["missing"] == []
+    # an isle whose lists the run did not make or fetch is a fault of its own
+    for f in logs.glob("*_ArgoniaAphonIsle.txt"):
+        f.unlink()
+    assert lodplan.coverage(plugin, logs) == 1

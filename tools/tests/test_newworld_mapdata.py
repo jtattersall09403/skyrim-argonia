@@ -81,3 +81,15 @@ def test_a_marker_stands_over_the_ground_in_game_units():
     h = np.array([[20, -30]], np.int32)  # limited.npy: VHGT steps (Helstrom's marsh is 20 steps, 160 units)
     assert mapdata.marker_z(h, 0, 0, 0.0) == 160.0 + 64.0
     assert mapdata.marker_z(h, 0, 1, 0.0) == 64.0  # over the water where the ground is under it
+
+
+def test_an_isle_without_its_distant_land_fails_the_check():
+    d = "argoniatestisle"
+    full = {f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\objects\\{d}.4.0.0.bto", f"meshes\\terrain\\{d}\\trees\\{d}.4.0.0.btt"}
+    for lvl in mapdata.LEVELS:
+        stem = f"{d}.{lvl}.0.0"
+        full |= {f"meshes\\terrain\\{d}\\{stem}.btr", f"textures\\terrain\\{d}\\{stem}.dds", f"textures\\terrain\\{d}\\{stem}_n.dds"}
+    assert mapdata.check_world("ArgoniaTestIsle", full, terrain=True) == 0
+    for gone in (f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\trees\\{d}.4.0.0.btt", f"textures\\terrain\\{d}\\{d}.8.0.0_n.dds"):
+        assert mapdata.check_world("ArgoniaTestIsle", full - {gone}, terrain=True) == 1
+    assert mapdata.check_world("ArgoniaTestIsle", set(), terrain=True) == 1 + len(mapdata.LEVELS) + 2

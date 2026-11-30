@@ -58,11 +58,12 @@ else
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
 fi
 # the worldspaces the file holds (docs/design/worldspaces.md: the mainland, then each isle, from the plan beside it),
-# made in one run of each tool; WORLD stays the first, which names the small world's file
+# made in one run of each tool; WORLD stays the first, which names the small world's file (its mainland renamed, its
+# test isle kept, so the small proof makes and checks an isle's distant land as the real run does)
 WORLDS=$WORLD
-if [ -z "$SMALL" ] && [ -f "$src/worldspaces.json" ]; then
-  WORLDS=$("$PY" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join([p["mainland"]["edid"]] + [s["edid"] for s in p["isles"]]))' "$src/worldspaces.json")
-  PSX="-World $WORLDS"
+if [ -f "$src/worldspaces.json" ]; then
+  WORLDS=$("$PY" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join([sys.argv[2]] + ([s["edid"] for s in p["isles"]] if p.get("split", True) else [])))' "$src/worldspaces.json" "$WORLD")
+  if [ -n "$SMALL" ]; then PSX="-World $WORLDS -Small"; else PSX="-World $WORLDS"; fi
 fi
 MW=${MWORK//\\//}   # the machine's work folder with forward slashes, for scp
 esm=$plug/$ESM; lod=$plug/map/LODSettings/$WORLD.lod

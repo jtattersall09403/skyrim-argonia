@@ -103,7 +103,8 @@ own: a change reaches only the steps that read it.
 The small world is one 16 by 16 cell block of the real build with one of everything the plan has a rule for,
 written by the real writer (the skill `world-build`, section 5). `lod.sh selftest` runs this whole stage on it
 (preflight, prepare, terrain with the mesh pass, TexGen, DynDOLOD with the rules and LOD models, collect, check,
-coverage) under its own names: the world `ArgoniaSmallWorld` in `ArgoniaSmallWorld.esm`, `out/newworld-small/lod/`
+coverage) on its mainland and its test isle `ArgoniaTestIsle`, so an isle's distant land is made and checked as
+in the real run, under its own names: the world `ArgoniaSmallWorld` in `ArgoniaSmallWorld.esm`, `out/newworld-small/lod/`
 here, `C:\argonia\lod-small\` there, with a game folder of its own that the tools are pointed at (hard links to
 the game's Data without our LOD mod). It never lays the profile and never writes the game's Data or the real
 LOD's folders and keys. About ten minutes from nothing; a step proven for today's code is skipped.
@@ -175,8 +176,11 @@ long step starts on a red preflight.
 
 ## 7. The checks after
 
-- `out/newworld/lod/check.txt`: every expected terrain mesh and texture a level is in the laid folder; then the
-  coverage: every base planned for a billboard has one, every base planned for object LOD is in DynDOLOD's export
+- `out/newworld/lod/check.txt`, for every worldspace of `worldspaces.json` (the mainland and each isle): its
+  `.lod`, its terrain at every level with each mesh's two textures (the mainland's every expected file), its
+  object and tree LOD; then each world's DynDOLOD lists (billboards found, export rows), a world without them a
+  fault; then the coverage over all the worlds' lists together: every base planned for a billboard has one in
+  some world, every base planned for object LOD is in some world's DynDOLOD export
   drawn from the model planned, every rule of ours matched references; then the far forms: every billboard drawn
   is of a base the plan draws as a tree (a stale one means the LOD predates a drop or a rename: a fresh run mends
   it), made from that base's own model and of its size, and every base's own LOD model of its full model's size

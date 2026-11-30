@@ -242,9 +242,32 @@ def check(plugin: Path, listing: Path) -> int:
         bad += len(miss)
         print(f"level {lvl:2}: expected {len(files)}, found {len(files) - len(miss)}"
               + (f"; missing e.g. {miss[:3]}" if miss else ""))
-    lod = f"lodsettings\\{WORLD}.lod".lower()
-    print(f"LODSettings\\{WORLD}.lod: {'found' if lod in have else 'MISSING'}")
-    return 1 if bad or lod not in have else 0
+    from tools.newworld.world import lodplan
+    for w in lodplan.worlds(plugin):
+        bad += check_world(w, have, terrain=w != WORLD)
+    return 1 if bad else 0
+
+
+def check_world(w: str, have: set[str], terrain: bool) -> int:
+    """One worldspace's distant land in the derived listing: its .lod, (for an isle, whose cells the mainland's grid
+    does not give) terrain at every level with each mesh's two textures, and its object and tree LOD."""
+    bad = 0
+    lod = f"lodsettings\\{w}.lod".lower()
+    print(f"LODSettings\\{w}.lod: {'found' if lod in have else 'MISSING'}")
+    bad += lod not in have
+    d = w.lower()
+    if terrain:
+        for lvl in LEVELS:
+            btr = [f for f in have if f.startswith(f"meshes\\terrain\\{d}\\{d}.{lvl}.") and f.endswith(".btr")]
+            unpaired = [f for f in btr if not {f"textures\\terrain\\{d}\\{f.rsplit(chr(92), 1)[1][:-4]}{x}.dds" for x in ("", "_n")} <= have]
+            print(f"{w} level {lvl:2}: {len(btr)} terrain meshes"
+                  + (f", {len(unpaired)} without their textures e.g. {unpaired[:2]}" if unpaired else ""))
+            bad += (not btr) + len(unpaired)
+    for kind, ext in (("objects", ".bto"), ("trees", ".btt")):
+        n = sum(1 for f in have if f.startswith(f"meshes\\terrain\\{d}\\{kind}\\") and f.endswith(ext))
+        print(f"{w} {kind} LOD: {n} {ext}" + ("" if n else "  FAIL none"))
+        bad += not n
+    return bad
 
 
 def main(argv: list[str]) -> int:

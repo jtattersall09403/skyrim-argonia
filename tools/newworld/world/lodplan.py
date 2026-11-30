@@ -295,28 +295,45 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None) -> tuple[list[
     return rows, targets, bases
 
 
-def read_back(logs: Path) -> tuple[dict, dict, set[str]]:
-    """The last DynDOLOD run: billboard found per base editor id, the LOD4 model of each object-LOD base editor id,
-    and the full models whose LOD models it used (a model whose LOD rows name *_lod*.nif)."""
+def worlds(plugin: Path) -> list[str]:
+    """The worldspaces the world file holds, as lod.sh passes them to the tools: the mainland, then each isle
+    (worldspaces.json beside the file, docs/design/worldspaces.md); the mainland alone while the file is one world."""
+    p = plugin / "worldspaces.json"
+    if p.exists():
+        plan = json.loads(p.read_text())
+        if plan.get("split", True):
+            return [plan["mainland"]["edid"]] + [s["edid"] for s in plan.get("isles", [])]
+    from tools.newworld.world import mapdata
+    return [mapdata.WORLD]
+
+
+def read_back(logs: Path, names: list[str] | None = None) -> tuple[dict, dict, set[str]]:
+    """The last DynDOLOD run over every worldspace: billboard found per base editor id (found in any world), the LOD4
+    model of each object-LOD base editor id, and the full models whose LOD models it used (a model whose LOD rows
+    name *_lod*.nif)."""
     bb = {}
-    for ln in _logfile(logs, "DynDOLOD_SSE_BillboardsUsed").read_text(errors="replace").splitlines():
-        m = re.match(r"(\S+) \[(\w+):(\w+)\] Billboard (found|not found)", ln)
-        if m:
-            bb[m[1].lower()] = m[4] == "found"
+    for f in _logfiles(logs, "DynDOLOD_SSE_BillboardsUsed", names):
+        for ln in f.read_text(errors="replace").splitlines():
+            m = re.match(r"(\S+) \[(\w+):(\w+)\] Billboard (found|not found)", ln)
+            if m:
+                bb[m[1].lower()] = bb.get(m[1].lower(), False) or m[4] == "found"
     obj, own = {}, set()
-    for ln in _logfile(logs, "LODGen_SSE_Export").read_text(errors="replace").splitlines():
-        p = ln.split("\t")
-        if len(p) == 17:
-            obj.setdefault(p[9].lower(), re.sub(r"^meshes\\", "", p[13].lower()))
-            if any("_lod" in x.lower() for x in p[13:16]):
-                own.add(re.sub(r"^meshes\\", "", p[12].lower()))
+    for f in _logfiles(logs, "LODGen_SSE_Export", names):
+        for ln in f.read_text(errors="replace").splitlines():
+            p = ln.split("\t")
+            if len(p) == 17:
+                obj.setdefault(p[9].lower(), re.sub(r"^meshes\\", "", p[13].lower()))
+                if any("_lod" in x.lower() for x in p[13:16]):
+                    own.add(re.sub(r"^meshes\\", "", p[12].lower()))
     return bb, obj, own
 
 
-def _logfile(logs: Path, stem: str) -> Path:
-    """The run's <stem>_<world>.txt (ArgoniaBlackMarsh, or ArgoniaSmallWorld in the selftest)."""
-    hits = sorted(logs.glob(f"{stem}_*.txt"))
-    return hits[0] if hits else logs / f"{stem}_ArgoniaBlackMarsh.txt"
+def _logfiles(logs: Path, stem: str, names: list[str] | None = None) -> list[Path]:
+    """The run's <stem>_<world>.txt, one per worldspace: those named (each must exist: a missing one is read as
+    empty, so its bases count as got none), or every one the folder holds."""
+    if names:
+        return [logs / f"{stem}_{w}.txt" for w in names if (logs / f"{stem}_{w}.txt").exists()]
+    return sorted(logs.glob(f"{stem}_*.txt"))
 
 
 def model_extent(model: str, read) -> tuple[float, float] | None:
@@ -349,15 +366,19 @@ BILLBOARD_H, BILLBOARD_W = (0.55, 1.4), (0.3, 1.75)
 OWN_AXIS = (0.7, 1.4)  # a base's own LOD model against its full model, each axis (measured 0.82 to 1.01)
 
 
-def far_form(plan: dict, logs: Path, read=None, extent=model_extent) -> tuple[list[str], list[str]]:
+def far_form(plan: dict, logs: Path, read=None, extent=model_extent, names: list[str] | None = None) -> tuple[list[str], list[str]]:
     """The far form each placed base is drawn with, against its full model: (stale, faults).
     stale: a billboard drawn for a base the plan no longer draws as a tree (taken away or replanned since the LOD
     run: a fresh tree LOD alone mends it). faults: a billboard made from another model (its file stem is not the
     model's), or of another size (BILLBOARD_H/W); a base's own LOD model of another size (OWN_AXIS)."""
     read = read or resolver()
     rows = {r["edid"].lower(): r for r in plan["bases"]}
-    stale, faults = [], []
-    for ln in _logfile(logs, "DynDOLOD_SSE_BillboardsUsed").read_text(errors="replace").splitlines():
+    stale, faults, seen = [], [], set()
+    lines = [ln for f in _logfiles(logs, "DynDOLOD_SSE_BillboardsUsed", names) for ln in f.read_text(errors="replace").splitlines()]
+    for ln in lines:
+        if ln in seen:  # a tree on the mainland and an isle is listed by each world's run
+            continue
+        seen.add(ln)
         m = re.match(r"(\S+) \[(\w+):(\w+)\] Billboard found (\S+?\.dds) \w+ ([\d.]+)x([\d.]+)", ln)
         if not m:
             continue
@@ -391,13 +412,24 @@ def far_form(plan: dict, logs: Path, read=None, extent=model_extent) -> tuple[li
 
 def coverage(plugin: Path, logs: Path, read=None) -> int:
     plan = json.loads((plugin / "map" / "lodplan.json").read_text())
-    stale, far = far_form(plan, logs, read)
+    names = worlds(plugin)
+    # each worldspace's run read back: a world without its lists got no tree or object LOD at all
+    absent = []
+    for w in names:
+        have = [f"{stem}_{w}.txt" for stem in ("DynDOLOD_SSE_BillboardsUsed", "LODGen_SSE_Export") if (logs / f"{stem}_{w}.txt").exists()]
+        nb = sum(1 for f in have if f.startswith("DynDOLOD") for ln in (logs / f).read_text(errors="replace").splitlines() if "Billboard found" in ln)
+        nr = sum(1 for f in have if f.startswith("LODGen") for ln in (logs / f).read_text(errors="replace").splitlines() if len(ln.split("\t")) == 17)
+        print(f"{w}: {nb} billboards found, {nr} object LOD rows")
+        if len(have) < 2 or not nb or not nr:
+            absent.append(w)
+            print(f"  FAIL {w}: DynDOLOD's lists of it are missing or empty (its tree and object LOD were not made or not fetched)")
+    stale, far = far_form(plan, logs, read, names=names)
     print(f"far forms: {len(stale)} stale billboards (a fresh tree LOD mends them), {len(far)} far forms unlike their model")
     for x in stale[:40]:
         print("  FAIL stale:", x)
     for x in far[:40]:
         print("  FAIL far form:", x)
-    bb, obj, own = read_back(logs)
+    bb, obj, own = read_back(logs, names)
     got = collections.Counter()
     miss = []
     for r in plan["bases"]:
@@ -433,7 +465,7 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     print(f"large bases planned for LOD that got none: {len(miss)}")
     for m in miss[:40]:
         print("  FAIL", m)
-    return 1 if miss or dead or stale or far else 0
+    return 1 if miss or dead or stale or far or absent else 0
 
 
 def preflight(plugin: Path, lodmodels: Path, read=None) -> int:
