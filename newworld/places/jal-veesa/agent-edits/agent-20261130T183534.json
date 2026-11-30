@@ -1,0 +1,154 @@
+{
+ "save_id": "agent-20261130T183534",
+ "place_id": "jal-veesa",
+ "name": "Jeshun-Tal's house furnished for the spells he sells (trader-spells): a pile of Argonian scrolls, a single scroll and a restoration primer on the round table where he sits with a buyer",
+ "at": "2026-11-30T18:35:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "SeekhatFishersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK043PLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     8150.0,
+     -3468.0,
+     6847.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.43633
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    },
+    "why": "the weir-warden's spell scrolls and a restoration primer on the table where he sits with a buyer, selling Water and Cure spells (trader-spells, give 9)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:35:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatFishersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK044PLACE",
+    "base": "King of the Murkmire.esp:7A6226",
+    "kind": "clutter",
+    "pos": [
+     8186.0,
+     -3446.0,
+     6847.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    },
+    "why": "the weir-warden's spell scrolls and a restoration primer on the table where he sits with a buyer, selling Water and Cure spells (trader-spells, give 9)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T18:35:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "SeekhatFishersHut",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK045PLACE",
+    "base": "Skyrim.esm:02FBB7",
+    "kind": "clutter",
+    "pos": [
+     8182.0,
+     -3482.0,
+     6847.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    },
+    "why": "the weir-warden's spell scrolls and a restoration primer on the table where he sits with a buyer, selling Water and Cure spells (trader-spells, give 9)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T18:35:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "jal-veesa.LOOK045PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8182.0,
+     -3482.0,
+     6847.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    }
+   },
+   "after": {
+    "pos": [
+     8164.0,
+     -3476.0,
+     6847.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:1BCAFC"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T18:35:34Z"
+  }
+ ]
+}
