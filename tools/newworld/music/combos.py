@@ -43,10 +43,10 @@ from tools.newworld.music import soundtrack as T  # noqa: E402
 
 VERSION, MIX_VERSION = "4", "1"
 # the page holds at most 256 MiB, most of it the music: 93 mixes of 120 s fit at 64 kbit/s (about 0.94 MB each).
-# AAC-LC in .m4a plays in Safari and Chrome from a plain audio element; measured on three quiet mixes against the
+# AAC-LC (an .mp4 file: the page host serves .mp4, not .m4a) plays in Safari and Chrome from a plain audio element; measured on three quiet mixes against the
 # 112 kbit/s MP3 it keeps 63-74 % of the energy above 8 kHz where MP3 at 64 kbit/s keeps 40 % (Opus kept more but is
 # not sure to play in Safari on an iPad)
-ENCODE, EXT, MIME = ["-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"], ".m4a", "audio/mp4"
+ENCODE, EXT, MIME = ["-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart"], ".mp4", "audio/mp4"
 MIX_SECONDS, SR = 120, 44100
 PAGE_GAIN_DB = 1.5   # the loudest one-shot (the mud-flat crackle) peaks at 0.3 dBTP at +5: kept under -3
 MUSIC_CATEGORY_DB = -10.03   # AudioCategoryMUS 0.7 x default slider 0.5 x _AudioCategoryMaster 0.9
