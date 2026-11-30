@@ -23,7 +23,8 @@ The rules the verbs enforce:
                                                           (an item from the text of an issue he opened: --comment-id 0)
   owner_inbox.py --item-state N --item K --state open|doing [--note TEXT]
   owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
-  owner_inbox.py --confirm N --item K --commit SHA --body-file F    post the confirmation on N; the item is done
+  owner_inbox.py --confirm N --item K[,K...] --commit SHA --body-file F   post one confirmation on N; the items are done
+  owner_inbox.py --confirm N --item K[,K...] --confirm-url U          the confirming comment is already on N
   owner_inbox.py --status N                               post one comment listing every open and doing item of N
   owner_inbox.py --post check|call --title T --body-file F (--on N | --new-topic WHY) [--part 0]
   owner_inbox.py --comment N --body-file F
@@ -256,13 +257,18 @@ def comment(number, body, op="comment"):
     return url
 
 
-def confirm(issue, k, sha, body):
+def confirm(issue, ks, sha, body, url=""):
+    """Confirm one item, or several that finished together in one comment (K,K,...). With `url`, the confirming
+    comment is already on the issue (one comment written for several items) and nothing is posted."""
     rows = load()
-    r = find_item(rows, issue, k)
-    if not landed(sha):
+    rs = [find_item(rows, issue, k) for k in ks]
+    if sha and not landed(sha):
         raise SystemExit(f"{sha} is not on origin/main: an item is confirmed once its work has landed")
-    url = comment(issue, f"**Done: {r['item']}** ({sha})\n\n{body}")
-    r.update(state="done", commit=sha, confirm=url, confirmed_at=now())
+    if not url:
+        head = "; ".join(r["item"] for r in rs)
+        url = comment(issue, f"**Done: {head}**" + (f" ({sha})" if sha else "") + f"\n\n{body}")
+    for r in rs:
+        r.update(state="done", commit=sha or r.get("commit", ""), confirm=url, confirmed_at=now())
     save(rows)
 
 
@@ -433,10 +439,11 @@ def main():
         save(rows)
         show(rows, a.item_state)
     elif a.confirm:
-        if not (a.item and a.commit and body):
-            p.error("--confirm N needs --item K, --commit SHA (landed on main) and --body-file F (what was done, "
-                    "where he can see it, what is still open)")
-        confirm(a.confirm, int(a.item), a.commit, body)
+        if not (a.item and ((a.commit and body) or a.confirm_url)):
+            p.error("--confirm N needs --item K[,K...] and either --commit SHA (landed on main) with --body-file F "
+                    "(what was done, where he can see it, what is still open), or --confirm-url U of the comment "
+                    "already on the issue that confirms them")
+        confirm(a.confirm, [int(k) for k in a.item.split(",")], a.commit or "", body, a.confirm_url)
     elif a.status:
         status(a.status)
     elif a.stop_check:
