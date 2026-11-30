@@ -123,11 +123,17 @@ def open_page(ctx, url, choose=None):
     page.wait_for_timeout(500)
     if page.locator("#start .sheet").is_visible():
         if choose:
-            page.get_by_role("button", name=choose).click()
+            press(page, choose)
         else:
-            page.get_by_role("button", name="Start from the builder's draft").click()
+            press(page, "Start from the builder's draft")
         page.wait_for_function("document.getElementById('start').hidden", timeout=60000, polling=500)
     return page
+
+
+def press(page, name):
+    """A button by its accessible name, pressed by the page's own click (see tap)."""
+    page.get_by_role("button", name=name).wait_for(timeout=60000)
+    page.evaluate("""(n) => [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || b.textContent.trim()) === n).click()""", name)
 
 
 def offline_page(ctx, url, choose=None):
@@ -141,7 +147,7 @@ def offline_page(ctx, url, choose=None):
     page.wait_for_timeout(500)
     assert page.evaluate("import('/js/offline.js').then((m) => m.off.active)")
     if page.locator("#start .sheet").is_visible():
-        page.get_by_role("button", name=choose or "Start from the builder's draft").click()
+        press(page, choose or "Start from the builder's draft")
         page.wait_for_function("document.getElementById('start').hidden", timeout=60000, polling=500)
     return page
 
@@ -183,7 +189,7 @@ def keep_note(page, words):
     page.evaluate("studio.panels.open('notes')")
     page.wait_for_selector("#panel-body textarea.note-text")
     page.fill("#panel-body textarea.note-text", words)
-    page.get_by_role("button", name="Keep the note", exact=True).click()
+    page.evaluate("() => [...document.querySelectorAll('#panel-body button')].find((b) => b.textContent.trim() === 'Keep the note').click()")
     page.wait_for_function(f"[...document.querySelectorAll('#panel-body .free-notes li')].some((li) => li.textContent.includes({json.dumps(words)}))", timeout=30000, polling=500)
 
 
