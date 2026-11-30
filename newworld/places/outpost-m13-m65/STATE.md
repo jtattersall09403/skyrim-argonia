@@ -14,20 +14,21 @@ mudcrabs off the dock to the pool's far bank (g4). Save and finalise are his alo
 
 ## Pass 2026-11-30 (owner #108: no hostiles in a friendly place)
 - Crocodile moved to the river bank SW behind the camp's hill (-139300, 146150): 97 m, seen from no stop.
-- Mudcrabs kept at his spots (lead's ruling): accepted in draft.accepted_checks (spacing) with the reason "the
-  owner's own placement (his note g4, autosave ops 55 to 59)". Crab 1: 37 m from Kee-tul's bed; crab 2: 26 m from
-  Okee-teel's bed; open pool water between, nothing else.
+- Mudcrabs (owner's ruling: his rule governs his own placements; creatures need the distance, not sight): moved
+  up the pool's north bank as answers to g4, crab 1 25 m to (-130164, 156527), 62 m from Kee-tul's bed; crab 2
+  37 m to (-132446, 157236), 61 m from Xil-neeus's bed.
 - Markers DQ0W.. and M8WB.. raised onto the ground (were 2.3 and 2.8 m under).
-- World rock ArgoniaNewWorld.esm:6C9F4A (rockl01, its mesh reaching the camp path at the jetty foot) cleared.
+- World rock 6C9F4A was cleared for a false streets finding (mesh reader), then restored; ways clear with it.
 - Promise p25 points at MN01's reworded trade line; stale BOARDINGPLANK/LOOK007 overlap acceptance removed.
 - LOOK006/LOOK007 (hull and masts of one ship) stay accepted: one ship in two models.
 - g9's five let-go clear rows: the rebuilt world places no plant within 400 units of them; nothing in the tent.
 - draft.plan has its hostiles and indoors rows; outpost: eat and sleep indoors where the household has a building.
 
 ## Last verdicts
-- spacing: 0 failing (two mudcrab rows accepted as the owner's). promises --check PASS. draft plan PASS.
-- build and check 2026-11-30: 17/17 green (before: streets, overlap, promises red). replay: 0 conflicts.
-- draft people (684927e45): 0 rows changed, 5 hand rows kept (n4 answers). Lead may ask a narrow rerun.
+- spacing: 2 failing, both the sight test on the mudcrabs (switched off for creatures by a tool lane); no distance
+  finding. promises --check PASS. draft plan PASS.
+- build and check 2026-11-30 evening: 17/17 green. replay: 0 conflicts (g4: 5 ops kept as answered).
+- draft people (fixed stage): 0 rows changed; all 15 routines held as agent answers to his notes (g13, n4).
 - captures: ~/.argonia/scratch/places/outpost-m13-m65/ (dock from arrival, crabs, croc from each stop, barge).
 
 ## Decisions
