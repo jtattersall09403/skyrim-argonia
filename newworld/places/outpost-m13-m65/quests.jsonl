@@ -1,5 +1,5 @@
 {"id":"quest.main.mn01/marker.mn01.ashgate-landing","quest":"quest.main.mn01","ref":"marker.mn01.ashgate-landing","space":"exterior","pos":[-134011.49,152364.46,87.55],"rot":[0,0,-1.5732],"drafted":true,"why":"set by hand on the bank at the landing's land end, where the barge is boarded and the camp's path begins"}
-{"id":"quest.main.mn01/npc.mn01.mudcrab-1","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-1","space":"exterior","pos":[-131364.3,155227.08,13.88],"rot":[0,0,1.6]}
-{"id":"quest.main.mn01/npc.mn01.mudcrab-2","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-2","space":"exterior","pos":[-133346.1,154836.43,15.31],"rot":[0,0,1.4]}
+{"id":"quest.main.mn01/npc.mn01.mudcrab-1","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-1","space":"exterior","pos":[-130164.0,156527.0,-23.38],"rot":[0,0,1.6]}
+{"id":"quest.main.mn01/npc.mn01.mudcrab-2","quest":"quest.main.mn01","ref":"npc.mn01.mudcrab-2","space":"exterior","pos":[-132446.0,157236.0,-1.25],"rot":[0,0,1.4]}
 {"id":"quest.main.mn01/npc.mn01.young-crocodile","quest":"quest.main.mn01","ref":"npc.mn01.young-crocodile","space":"exterior","pos":[-139300.0,146150.0,3.13],"rot":[0,0,3.6]}
 {"id":"quest.main.mn01/thing.mn01.hold-door","quest":"quest.main.mn01","ref":"thing.mn01.hold-door","space":"exterior","pos":[-135243.55,153325.7,50.59],"rot":[0,0,0],"drafted":true,"why":"by the door of Barge Hold (the words: hold, dock, door, barge, hold)"}

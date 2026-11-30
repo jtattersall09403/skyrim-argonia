@@ -1,0 +1,100 @@
+{
+ "save_id": "agent-20261130T181818",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate Landing (owner's ruling, in session: his rule on hostiles governs his own placements too): the two MN01 mudcrabs moved along the pool's north bank, upstream towards the bend, the least distance that puts each 60 m from every friendly stop (crab 1 25 m along, crab 2 37 m along)",
+ "at": "2026-11-30T18:18:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn01/npc.mn01.mudcrab-1",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.mudcrab-1",
+    "space": "exterior",
+    "pos": [
+     -130164.0,
+     156527.0,
+     -23.38
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ]
+   },
+   "before": {
+    "id": "quest.main.mn01/npc.mn01.mudcrab-1",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.mudcrab-1",
+    "space": "exterior",
+    "pos": [
+     -131364.3,
+     155227.08,
+     13.88
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:18:18Z",
+   "answers": "g4"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn01/npc.mn01.mudcrab-2",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -132446.0,
+     157236.0,
+     -1.25
+    ],
+    "rot": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "before": {
+    "id": "quest.main.mn01/npc.mn01.mudcrab-2",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -133346.1,
+     154836.43,
+     15.31
+    ],
+    "rot": [
+     0,
+     0,
+     1.4
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T18:18:18Z",
+   "answers": "g4"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g4",
+   "text": "Creatures cluttering the landing",
+   "at": "2026-11-30T18:18:18Z",
+   "by": "owner"
+  }
+ ]
+}
