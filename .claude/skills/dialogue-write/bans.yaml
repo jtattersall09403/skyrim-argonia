@@ -296,3 +296,27 @@
   - East of here... a little over a hundred paces.
   - It's "the Owing". Ask anyone.
   detect: '[^\x00-\x7e]'
+- id: B25-squeezed-who-says
+  rule: >-
+    Never squeeze a clause of who says, thinks, calls, believes or claims something into a noun phrase as a contact
+    relative clause ("a town built around a Hist its people say is asleep", "a wreck the fishers call cursed",
+    "a ruin no one remembers building", "the man the camp says drowned"). It is awkward to read, packs in too much and
+    is overused. Say it in full, and vary the form by context: "According to the people who live there, the Hist
+    around which the town is built has been asleep for forty years"; "The town is built around a sleeping Hist";
+    "The fishers call the wreck cursed"; "Nobody remembers who built the ruin". Never one replacement pattern used
+    everywhere.
+  bad:
+    - a town built around a Hist its people say is asleep
+    - a wreck the fishers call cursed
+    - a ruin no one remembers building
+    - the man the camp says drowned
+  good:
+    - According to the people who live there, the Hist around which the town is built has been asleep for forty years.
+    - The town is built around a sleeping Hist.
+    - Its people say the Hist is asleep.
+    - The fishers call the wreck cursed.
+    - Nobody remembers who built the ruin.
+    - the Hist that its people say is asleep
+    - Tell the elder the guards say it is cursed.
+    - The way the guards say it makes me wary.
+  detect: (?i)(?<!\btell[ ])(?<!\btold[ ])(?<!\bask[ ])(?<!\basked[ ])(?<!\bgive[ ])(?<!\bgave[ ])(?<!\bshow[ ])(?<!\bshowed[ ])\b(?:a|an|the|this|that|these|those|one|each|every|another|some)[ ](?:(?!(?:its|their|his|her|our|my|your|the|a|an|no|that|which|who|whom|whose|is|are|was|were|and|or|of|in|on|at|by|for|with|from|unless|until|when|where|if|than|but|so|because|while|as|to|not|would|will|can|could|should|must|may|might|do|does|did|has|have|had|be|been|it|they|we|you|i|he|she|this|these|those)\b)[a-z'-]+[ ]){1,3}?(?<!\bway[ ])(?<!\bword[ ])(?<!\bwords[ ])(?<!\bthing[ ])(?<!\bthings[ ])(?<!\bstory[ ])(?<!\bstories[ ])(?<!\btale[ ])(?<!\btales[ ])(?<!\bname[ ])(?<!\bnews[ ])(?<!\brumour[ ])(?<!\brumours[ ])(?<!\brumor[ ])(?<!\brumors[ ])(?<!\bmatter[ ])(?<!\brest[ ])(?<!\bsame[ ])(?:(?:its|their|his|her|our|my|your)[ ](?!(?:its|their|his|her|our|my|your|the|a|an|no|that|which|who|whom|whose|is|are|was|were|and|or|of|in|on|at|by|for|with|from|unless|until|when|where|if|than|but|so|because|while|as|to|not|would|will|can|could|should|must|may|might|do|does|did|has|have|had|be|been|it|they|we|you|i|he|she|this|these|those)\b)[a-z'-]+|the[ ](?:fishers|fisher|villagers|villager|locals|camp|town|village|tribe|clan|elders|elder|guards|guard|hunters|hunter|priests|priest|sailors|traders|trader|crew|crews|people|folk|argonians|argonian|dunmer|nords|legion|imperials|scouts|raiders|smugglers|farmers|miners|keepers|shamans|healers|wise|old|children|neighbours|neighbors|travellers|travelers|settlers|house|families|family|kin|hatchlings|natives|outsiders|strangers|soldiers|merchants|sailors|boatmen|ferrymen|warriors|hist-speakers|speakers|singers|storytellers|tellers)|no[ ]one|nobody|everyone|everybody|folk|people|locals)[ ](?:say|says|said|call|calls|called|think|thinks|thought|believe|believes|believed|claim|claims|claimed|swear|swears|swore|reckon|reckons|reckoned|remember|remembers|remembered|whisper|whispers|whispered|insist|insists|insisted|fear|fears|feared|know[ ]as|knows[ ]as|known[ ]as)\b

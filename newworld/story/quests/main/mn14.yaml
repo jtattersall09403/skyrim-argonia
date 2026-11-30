@@ -827,7 +827,7 @@ terms:
   ask: topic.mn14-heirs
 - term: the Rose
   meets: 10, line:topic.mn14-gate
-  told: what the prison's people call Blackrose Prison
+  told: that the prison's own people call Blackrose Prison "the Rose"
   ask: topic.mn14-heirs
 - term: raj-kaal
   meets: 10, journal

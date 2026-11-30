@@ -15,6 +15,10 @@ One review per change set: one `reader` pass, the truth reader for quest and tal
    - personification: a thing, place, document, institution or abstraction doing a person's act (hears, wants, adds,
      knows, decides, says), among them a thing that "means", "shows", "says", "tells", "suggests" or "proves" something
      (B24): the rewrite says who saw what and what they made of it, in full sentences, never compressed;
+   - a who-says clause squeezed into a noun phrase (B25: "a town built around a Hist its people say is asleep"): the
+     rewrite varies by context, a sentence of its own ("According to the people who live there, the Hist around which
+     the town is built has been asleep for forty years") or the plain noun ("a sleeping Hist"), never one pattern
+     repeated across the set;
    - a question or demand put to the player with no reply topic listed beside the line;
    - an offer, hand-over or promise with no `sets` listed beside the line;
    - a fact two speakers of the same place and stage window both state;

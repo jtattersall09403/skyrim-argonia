@@ -336,6 +336,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   foul of the classic 'AI trying to be too concise' trap. I would phrase this sort of thing more like 'In the vision, I
   saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
   them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24).
+- **No who-says-what clause squeezed inside a noun phrase** (owner, #108, 2026-11-30): never "a town built around a
+  Hist its people say is asleep" (nor "a wreck the fishers call cursed", "a ruin no one remembers building"). It is
+  awkward to read, it squashes in too much, and it is overused. Say it in a variety of ways by context: "According to
+  the people who live there, the Hist around which the town is built has been asleep for [x years]"; or "The town is
+  built around a sleeping Hist"; or "The fishers call the wreck cursed". Like the journal and thing-means rules, this
+  is the fault of trying to be too concise. Lint B25.
 - No personification, no verbless fragments, no dangling modifiers, nothing opaque to the player; British
   punctuation (OR "Writing"; walk 4).
 - Every story, quest and line passes through our text rules: the owner finds "a lot of annoying AI writing style"
@@ -373,11 +379,6 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Review findings are weighed by what the player would notice (OR 2026-11-11). Reviews of look are the owner's
   (OR, #43).
 
-- **No who-says-what clause squeezed inside a noun phrase** (owner, #108, 2026-11-30): never "a town built around a
-  Hist its people say is asleep". It is awkward to read, it squashes in too much, and it is overused. Say it in a
-  variety of ways by context: "According to the people who live there, the Hist around which the town is built has
-  been asleep for [x years]"; or "The town is built around a sleeping Hist". Like the journal and thing-means rules,
-  this is the fault of trying to be too concise.
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

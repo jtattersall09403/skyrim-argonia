@@ -76,7 +76,7 @@ anchors, preferring answers that explain something we already have to build.
 | ID | Faction | Status |
 |---|---|---|
 | G4.1 | **An-Xileel** | `DECIDED` 2026-11-17: fell after 4E 48. → an-xileel.md, state §1 |
-| G4.2 | **Archeins** (canon explicitly flags this gap) | `FILLED` — the *name* is now an insult nobody claims; the *families* largely survive, stripped of Imperial titles, rebranded, performing the same functions for the state. → state §2 |
+| G4.2 | **Archeins** (canon explicitly flags this gap) | `FILLED` — the *name* is now an insult, and nobody claims it; the *families* largely survive, stripped of Imperial titles, rebranded, performing the same functions for the state. → state §2 |
 | G4.3 | **Shadowscales** | `FILLED` — a last generation. Archon closed 4E 187, the last known Shadowscale dies 4E 201, the Black-Tongues have had nowhere to send hatchlings for fourteen years, and the Dark Brotherhood wants the school back. → sithis-nisswo-shadowscales, guilds-and-orders §3 |
 | G4.4 | **Clutch of Nisswo** | `FILLED` — alive, itinerant, partially filling the ku-vastei vacuum, and structurally unable to become a judiciary because it has no central governance by design. → state §2 |
 | G4.5 | **The Wild Ones** | `FILLED` — **not an organisation**: a category the An-Xileel named and claimed, the opposite number to *Lukiul*. Now a slur in both directions. One `AGENT_INVENTED` extension (surviving vigil-communities) raised as **Round 2 Q6**. → guilds-and-orders §5 |

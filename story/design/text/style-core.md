@@ -46,7 +46,7 @@ apply the same fix across a whole set, and keep a speaker's voice.
 tapestry, intricate, delve, realm, pivotal*); `it-is-said`, `not-x-but-y`,
 `self-gloss`, `ellipsis`; `feelings-formula` and `soft-idiom` ("quietly
 resentful", "gets by", "leave alone"); `eat-figurative` ("a road that eats
-iron"); `within-span` ("would move within a season"); `personified-thing`; B24 (a thing that means, shows, says, tells, suggests or proves);
+iron"); `within-span` ("would move within a season"); `personified-thing`; B24 (a thing that means, shows, says, tells, suggests or proves); B25 (who says, calls or believes something squeezed into a noun phrase);
 `nobody-somebody`; `rather-than`; `call-what`; `squashed-relative`;
 `fight-place` (B15: a place as the object of fight, kill, clear or sneak past). Capped: `hold-place` (B14: *hold* or
 *keep* for occupying a place, more than twice in a file fails); `im-to` (B19: "I'm to" in journal text more than once
@@ -137,7 +137,16 @@ For each sentence, ask what else it is doing; any answer is a finding.
     for a betrayal. Write "the company told the privateers where the best ship
     would sail, for gold", "she sold the Collector the key for fifty gold".
     Lint B17 warns on the bare forms.
-21. **Modern idiom.** "Okay", "issue", "leverage", "infrastructure", "reach
+21. **The who-says clause squeezed into a noun phrase.** "A town built around a
+    Hist its people say is asleep", "a wreck the fishers call cursed", "a ruin
+    no one remembers building", "the man the camp says drowned". It is awkward
+    to read, packs in too much and is overused. Say who says it in a sentence
+    of its own, and vary the form with the context: "According to the people
+    who live there, the Hist around which the town is built has been asleep for
+    forty years"; "The town is built around a sleeping Hist"; "The fishers call
+    the wreck cursed". Never one replacement used everywhere, which becomes the
+    next overused shape. Lint B25.
+22. **Modern idiom.** "Okay", "issue", "leverage", "infrastructure", "reach
     out", "ordinary until it isn't". The plain word a fourth-era speaker
     could hold.
 
