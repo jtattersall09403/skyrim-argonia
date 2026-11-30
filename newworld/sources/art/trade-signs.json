@@ -1,0 +1,158 @@
+{
+ "id": "trade-signs",
+ "name": "Trade signs",
+ "short": "Signs",
+ "order": 4,
+ "kind": "Painted sign texture on a sourced model",
+ "status": "Made for your look on the sheet. Not yet in the game: once you approve, each becomes a sign record pointing at Jokerine's board with our texture, hung by place-dressing at every trader's door.",
+ "summary": "Eight trade marks painted on Jokerine's blank sign board (Jokerine's Misc Resources, now a mod row), each beside the game's Whiterun alchemist's sign.",
+ "need": {
+  "verdict": "make (approved, #94)",
+  "why": "Every trader a place record gives needs a sign at the door; the game's own signs are Nordic and carry Nordic names."
+ },
+ "brief": {
+  "text": "A picture per trade, no words, painted on the plain board as old paint worn along the grain."
+ },
+ "fees": {
+  "note": "Fal list prices: nano-banana-2 $0.08 an image, Real-ESRGAN about a cent an image; read 30 November 2026.",
+  "lines": [
+   [
+    "8 stencil images (7 kept, the factor's dropped)",
+    0.64
+   ],
+   [
+    "Real-ESRGAN over the eight boards",
+    0.01
+   ]
+  ]
+ },
+ "stages": [
+  {
+   "id": "stencils",
+   "name": "1. Stencils",
+   "verdict": "pass",
+   "did": "One flat mark per trade by Fal (nano-banana-2); the Company's factor uses the Topal Bay Company's own emblem, so the factor's door and the Company's banner agree (its own stencil had a cross on its sail and was dropped).",
+   "looked": "Each trade reads from its picture alone; no letters.",
+   "decision": "Seven stencils and the Company's emblem kept.",
+   "requests": {
+    "smith": "fal-ai/nano-banana-2 01a22d35-e6e6-7a00-8912-74d4f70a448f",
+    "alchemist": "fal-ai/nano-banana-2 01a22d35-e6ed-7721-8520-071563cdd53d",
+    "inn": "fal-ai/nano-banana-2 01a22d35-e6c9-7bc2-b814-35a7b5a557a2",
+    "trader": "fal-ai/nano-banana-2 01a22d35-e6c7-71d1-bd4f-4ea9034f2f5f",
+    "sap seller": "fal-ai/nano-banana-2 01a22d35-e74c-7361-835d-c0f6b9013932",
+    "healer": "fal-ai/nano-banana-2 01a22d36-0a70-77c2-acfa-e2dfca8e66d9",
+    "boatman": "fal-ai/nano-banana-2 01a22d36-0ae6-7273-af3f-c6660b739550",
+    "factor (dropped)": "fal-ai/nano-banana-2 01a22d36-0b85-7351-83ae-b7d2262177b9",
+    "upscale": "fal-ai/esrgan 01a22d52-0b23-78b1-be0f-e5b517c5938d"
+   }
+  },
+  {
+   "id": "painted",
+   "name": "2. Painted onto Jokerine's blank board",
+   "verdict": "for your look",
+   "did": "Each mark painted into the board's panel of Jokerine's blank inn sign (its own colour texture): the paint takes the wood's light and dark and is worn through in streaks along the grain. The frame, post and hangers keep their own textures; the board's normal map is Jokerine's own, used as it is.",
+   "looked": "Captured beside the game's Whiterun alchemist's sign at 2, 8 and 30 m: every mark reads at 8 m.",
+   "images": [
+    [
+     "trade-signs.cap-sg1.png",
+     "Smith, alchemist, inn, trader beside the game's sign"
+    ],
+    [
+     "trade-signs.cap-sg2.png",
+     "Sap seller, healer, boatman, the Company's factor"
+    ]
+   ]
+  },
+  {
+   "id": "sharpness",
+   "name": "3. Sharpness",
+   "verdict": "pass",
+   "did": "Real-ESRGAN x2 on Fal over the painted board texture: 1,024 by 1,024, matching the original shrunk back at 0.98 or better on every channel. The model draws the upscaled copy."
+  }
+ ],
+ "best": "sign-smith",
+ "versions": [
+  {
+   "id": "game-neighbour",
+   "label": "The game's own, for comparison",
+   "line": "The game's own Whiterun alchemist's sign (clutter/signage/whiterun/signwralchemyshop01).",
+   "made_by": "Skyrim's own model and textures",
+   "price_usd": 0,
+   "verdict": "reference",
+   "why": "The line-up neighbour every piece is judged beside."
+  },
+  {
+   "id": "sign-smith",
+   "label": "Smith",
+   "line": "A hammer over an anvil, in near-black.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [47.8, 7.3] on a field of [68.3, 20.0]; the mark covers 31% of its field; the texture 1024 by 1024 (sign-smith.up.png)."
+  },
+  {
+   "id": "sign-alchemist",
+   "label": "Alchemist",
+   "line": "A flask, a mortar and pestle and a sprig, in dark green.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [54.6, 27.2] on a field of [68.3, 20.0]; the mark covers 25% of its field; the texture 1024 by 1024 (sign-alchemist.up.png)."
+  },
+  {
+   "id": "sign-inn",
+   "label": "Inn",
+   "line": "A tankard and a loaf, in faded red.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [54.4, 56.4] on a field of [68.3, 20.0]; the mark covers 33% of its field; the texture 1024 by 1024 (sign-inn.up.png)."
+  },
+  {
+   "id": "sign-trader",
+   "label": "General trader",
+   "line": "A tied sack and a balance, in ochre.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [57.6, 59.2] on a field of [68.3, 20.0]; the mark covers 28% of its field; the texture 1024 by 1024 (sign-trader.up.png)."
+  },
+  {
+   "id": "sign-sap",
+   "label": "Sap seller",
+   "line": "A drop falling from a leaf into a lidded jar, in amber.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [61.6, 80.9] on a field of [68.3, 20.0]; the mark covers 25% of its field; the texture 1024 by 1024 (sign-sap.up.png)."
+  },
+  {
+   "id": "sign-healer",
+   "label": "Healer",
+   "line": "An open hand holding a leaf with a drop, in blue-green.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [57.7, 27.5] on a field of [68.3, 20.0]; the mark covers 38% of its field; the texture 1024 by 1024 (sign-healer.up.png)."
+  },
+  {
+   "id": "sign-boatman",
+   "label": "Boatman",
+   "line": "A dugout canoe with a crossed paddle over two waves, in dark blue.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [54.9, 28.6] on a field of [68.3, 20.0]; the mark covers 16% of its field; the texture 1024 by 1024 (sign-boatman.up.png)."
+  },
+  {
+   "id": "sign-factor",
+   "label": "The Company's factor",
+   "line": "The Topal Bay Company's own ring and ship, in its blue.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [56.0, 56.1] on a field of [68.3, 20.0]; the mark covers 39% of its field; the texture 1024 by 1024 (sign-factor.up.png)."
+  }
+ ],
+ "failed": []
+}

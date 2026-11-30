@@ -7,6 +7,7 @@ usage: held.py data/path.nif|/path/to/mod/meshes/x.nif out.glb [max_texture_px=1
 import json, sys
 from pathlib import Path
 import numpy as np, trimesh
+from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.places.assets.nifglb import dump
 from tools.places.assets.resolve import default
@@ -28,20 +29,23 @@ def reader(key: str):
     return str(f.relative_to(mod)).lower(), read
 
 
-def held(key: str, out: str, px: int = 1024) -> dict:
-    key, read = reader(key); d = dump(read(key)); sc = trimesh.Scene(); tris = 0
+def held(key: str, out: str, px: int = 1024, override: dict = None) -> dict:
+    """override: {texture data path: a picture file} drawn in place of that texture (a painted copy of it)."""
+    key, read = reader(key); ov = {k.lower().replace("\\", "/"): Path(v) for k, v in (override or {}).items()}; d = dump(read(key)); sc = trimesh.Scene(); tris = 0
     for i, s in enumerate(d["shapes"]):
         if s.get("hidden") or (s.get("shader") or {}).get("type") != "BSLightingShaderProperty" or s.get("P") is None: continue
         T = np.eye(4); T[:3, :] = np.array(s["m"], float).reshape(3, 4)          # the shape's transform to the root, rows of rotation and scale with the translation last
         mesh = trimesh.Trimesh(np.asarray(s["P"], float), np.asarray(s["I"]), process=False)
         uv = np.asarray(s["UV"], float) * np.asarray(s["shader"].get("uv_scale", [1, 1])) + np.asarray(s["shader"].get("uv_offset", [0, 0]))
         tex = [t.lower().replace("\\", "/") for t in s.get("tex") or []]
-        img = decode(read(tex[0])) if tex and tex[0] and read(tex[0]) else None
+        img = Image.open(ov[tex[0]]) if tex and tex[0] in ov else decode(read(tex[0])) if tex and tex[0] and read(tex[0]) else None
         nrm = decode(read(tex[1])) if len(tex) > 1 and tex[1] and read(tex[1]) else None
-        if img is not None: img = img.convert("RGB"); img.thumbnail((px, px))
+        at = s.get("alpha") or {}; cut = img is not None and "A" in img.getbands() and bool(at.get("flags", 0) & 0x200)   # the shape's alpha test (a ragged cloth's cut edge)
+        cutoff = at.get("threshold", 128) / 255
+        if img is not None: img = img.convert("RGBA" if cut else "RGB"); img.thumbnail((px, px))
         if nrm is not None: nrm = nrm.convert("RGB"); nrm.thumbnail((px // 2, px // 2))
         uv[:, 1] = 1 - uv[:, 1]
-        mesh.visual = trimesh.visual.TextureVisuals(uv=uv, material=trimesh.visual.material.PBRMaterial(baseColorTexture=img, normalTexture=nrm, metallicFactor=0.0, roughnessFactor=0.85, doubleSided=bool(s["shader"].get("two_sided"))))
+        mesh.visual = trimesh.visual.TextureVisuals(uv=uv, material=trimesh.visual.material.PBRMaterial(baseColorTexture=img, normalTexture=nrm, metallicFactor=0.0, roughnessFactor=0.85, alphaMode="MASK" if cut else None, alphaCutoff=cutoff if cut else None, doubleSided=bool(s["shader"].get("two_sided"))))
         mesh.apply_transform(T); sc.add_geometry(mesh, node_name=f"shape{i}"); tris += len(mesh.faces)
     sc.apply_transform(ZUP_TO_YUP @ np.diag([1 / UNITS_PER_M] * 3 + [1]))
     b = sc.bounds; sc.apply_translation([-(b[0][0] + b[1][0]) / 2, -b[0][1], -(b[0][2] + b[1][2]) / 2]); sc.export(out)

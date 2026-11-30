@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#2b2d31;font:13px sans-serif;color:#eee} .r{display:flex;gap:3px;margin:3px} .c{position:relative;width:384px;height:256px}
+.c span{position:absolute;left:4px;top:3px;background:#000a;padding:1px 5px} .n{width:150px;padding:6px;font-size:14px}
+</style></head><body><div id="g"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+// One row per piece: the game's own neighbour on the left, the piece on the right, 1.2 m apart on one ground, under
+// one daylight; seen front-on and flat-lit, then from a standing eye (1.7 m) at 2, 8 and 30 m, then from three-quarter.
+const q=new URLSearchParams(location.search), rows=JSON.parse(q.get('rows')), ref=q.get('ref');
+const V=[['flat-lit, front',null],['2 m',2],['8 m',8],['30 m',30],['three-quarter, 4 m',-4]];
+const L=new THREE.GLTFLoader(), load=u=>new Promise((ok,bad)=>L.load(u,g=>ok(g.scene),undefined,bad));
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(384,256); R.outputEncoding=THREE.sRGBEncoding;
+(async()=>{try{
+ const refm=await load(ref);
+ for(const [name,url] of rows){
+  const row=document.createElement('div'); row.className='r'; row.innerHTML=`<div class="n">${name}</div>`; document.getElementById('g').appendChild(row);
+  const m=await load(url);
+  for(const [lab,d] of V){
+   const sc=new THREE.Scene(); sc.background=new THREE.Color(0x8fa3b5);
+   const a=refm.clone(), b=m.clone(); a.position.x=-0.6-new THREE.Box3().setFromObject(a).getSize(new THREE.Vector3()).x/2; b.position.x=0.6+new THREE.Box3().setFromObject(b).getSize(new THREE.Vector3()).x/2; sc.add(a,b);
+   const H=Math.max(new THREE.Box3().setFromObject(a).max.y,new THREE.Box3().setFromObject(b).max.y);
+   [a,b].forEach(o=>o.traverse(x=>{if(x.isMesh){x.material=x.material.clone();x.material.side=THREE.DoubleSide; if(d===null){const t=x.material.map;x.material=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:x.material.transparent,alphaTest:0.5});}}}));
+   const g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x5d5a48,roughness:1})); g.rotation.x=-Math.PI/2; sc.add(g);
+   sc.add(new THREE.HemisphereLight(0xdfe8f0,0x4a4636,0.75)); const s=new THREE.DirectionalLight(0xfff2dd,0.9); s.position.set(3,8,6); sc.add(s);
+   const cam=new THREE.PerspectiveCamera(d===null?20:45,384/256,0.05,500), cx=b.position.x-0.3;
+   if(d===null){cam.position.set(cx,H/2,(H+1.5)/0.36*1.1);cam.lookAt(cx,H/2,0);}
+   else if(d>0){cam.position.set(cx,1.7,d);cam.lookAt(cx,Math.min(H*0.6,1.7+(H*0.6-1.7)),0);}
+   else{cam.position.set(cx+(-d)*0.7,1.7,(-d)*0.7);cam.lookAt(cx,H*0.55,0);}
+   R.render(sc,cam); const im=new Image(); im.src=R.domElement.toDataURL();
+   const c=document.createElement('div'); c.className='c'; c.appendChild(im); c.insertAdjacentHTML('beforeend',`<span>${lab}</span>`); row.appendChild(c);
+  }
+ }
+ document.title='done';}catch(e){document.title='error';console.log(e);}})();
+</script></body></html>

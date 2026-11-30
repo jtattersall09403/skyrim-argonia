@@ -1,0 +1,176 @@
+{
+ "id": "faction-emblems",
+ "name": "Faction emblems",
+ "short": "Emblems",
+ "order": 3,
+ "kind": "Painted banner texture on a held model",
+ "status": "Made for your look on the sheet. Not yet in the game: once you approve, each becomes a banner record of ours pointing at Incaendo's model with our texture, hung by place-dressing wherever a place names the faction.",
+ "summary": "The seven factions' emblems and the two secret orders' scratched marks, each painted onto one of Incaendo's held banners, every one shown beside the game's own banner.",
+ "need": {
+  "verdict": "make (approved, #94)",
+  "why": "The factions' halls, camps and forts are drafted from now; their banners say whose a place is."
+ },
+ "brief": {
+  "text": "Nine flat designs, painted into held cloth so the cloth's own weave, folds and wear show through; the two secret marks scratched, not printed."
+ },
+ "fees": {
+  "note": "Fal list prices: nano-banana-2 $0.08 an image, Real-ESRGAN about a cent an image; read 30 November 2026.",
+  "lines": [
+   [
+    "11 stencil images (9 kept)",
+    0.88
+   ],
+   [
+    "Real-ESRGAN, tried and refused for cloth",
+    0.01
+   ]
+  ]
+ },
+ "stages": [
+  {
+   "id": "stencils",
+   "name": "1. Stencils",
+   "verdict": "pass",
+   "did": "One flat black-on-white design per faction from a written brief grounded in its story page, by Fal (nano-banana-2). Two came back wrong and were made again: the Eelskins' as a photograph of a carving on wood, the Lampbearers' as a modern storm lantern.",
+   "looked": "Each reads as its subject at thumbnail size; no letters; the scratched marks read as knife strokes.",
+   "decision": "Nine stencils kept.",
+   "requests": {
+    "archwardens": "fal-ai/nano-banana-2 01a22d34-9b3c-7e82-9974-9a65d8acc878",
+    "topal-bay-company": "fal-ai/nano-banana-2 01a22d34-9b81-7b91-a5fb-749e624b40e8",
+    "lampbearers (refused: a modern storm lantern)": "fal-ai/nano-banana-2 01a22d34-9b3c-7d13-a4c8-1fa637d420c0",
+    "lampbearers": "fal-ai/nano-banana-2 01a22d35-e6c9-7e40-b8bf-e77abe808bf3",
+    "brammans-brethren": "fal-ai/nano-banana-2 01a22d34-9b92-7820-aad7-b99691337e3e",
+    "blackguards-heirs": "fal-ai/nano-banana-2 01a22d34-9b8f-7c60-ac8d-c42c2ab34d56",
+    "sisei-xul": "fal-ai/nano-banana-2 01a22d34-9b6a-7e51-b27e-ea24a5c35bab",
+    "house-cardruhn": "fal-ai/nano-banana-2 01a22d34-9b96-7061-acc8-6f5af0bf8770",
+    "eelskins (refused: a photograph of wood)": "fal-ai/nano-banana-2 01a22d34-9bc4-7721-90ac-dc20b9ec4941",
+    "eelskins": "fal-ai/nano-banana-2 01a22d35-e6ce-7fe2-a1b9-5c3ff9f66106",
+    "chainbreakers": "fal-ai/nano-banana-2 01a22d35-e6f0-7182-be25-d6a695fb474a",
+    "upscale tried, banners": "fal-ai/esrgan 01a22d52-0b23-7702-a479-8fd212fcca7a, 01a22d52-0b26-7dd1-aa72-10ef7e679e67"
+   },
+   "prompt": "See each request's prompt in fal's history; the shared tail: 'Flat solid black ink silhouette on a plain white background, centered, bold simple shapes readable at a small size, slightly irregular hand-cut stencil edges, no text, no letters, no border, no shading, no gradient, no texture.'"
+  },
+  {
+   "id": "painted",
+   "name": "2. Painted onto the held banners",
+   "verdict": "for your look",
+   "did": "Each stencil laid into the colour texture of one of Incaendo's banners (held): dyed (the dye times the cloth's own weave and folds, worn thinner in patches) or, for the two secret marks, scraped pale and broken where the blade skipped. The banner's cut edge (its alpha) and the game's shared cloth normal map are kept as they are.",
+   "measured": "Per piece in its version line: the mark's median lightness and chroma against its cloth's.",
+   "looked": "Captured beside the game's own red banner, flat-lit and from a standing eye at 2, 8 and 30 m and from three-quarter. Every mark reads at 8 m; at 30 m the banner reads as a coloured cloth, as the game's own does.",
+   "images": [
+    [
+     "faction-emblems.cap-em1.png",
+     "Five banners beside the game's red banner: flat-lit, 2 m, 8 m, 30 m, three-quarter"
+    ],
+    [
+     "faction-emblems.cap-em2.png",
+     "The other four, the two scratched marks last"
+    ],
+    [
+     "faction-emblems.cap-em3.png",
+     "The two on bare linen beside the game's printed Solitude banner: the dye skips the raised threads, as print does"
+    ]
+   ]
+  },
+  {
+   "id": "sharpness",
+   "name": "3. Sharpness",
+   "verdict": "pass",
+   "did": "Real-ESRGAN (x2, on Fal) was tried over all nine colour textures; shrunk back, its copies matched the originals by only 0.81 to 0.94 (the check asks 0.9): it smooths away the cloth's fine weave. So the cloth is enlarged here (Lanczos, 1,024 by 2,048) and the mark painted at that size from the 2,048-pixel stencil, which keeps the weave and makes the mark's edge sharp. The normal map is the game's own file, used as it is (nothing of it is shipped)."
+  }
+ ],
+ "best": "archwardens",
+ "versions": [
+  {
+   "id": "game-neighbour",
+   "label": "The game's own, for comparison",
+   "line": "The game's own red banner (clutter/banners/genericbannerred01).",
+   "made_by": "Skyrim's own model and textures",
+   "price_usd": 0,
+   "verdict": "reference",
+   "why": "The line-up neighbour every piece is judged beside."
+  },
+  {
+   "id": "archwardens",
+   "label": "The Archwardens",
+   "line": "The wardens of forts, roads and tolls kept by the ruling Xeech-Leel: a stone arch with a toll chain across it and a marsh leaf above, bone-white on green cloth.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 47",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [86.8, 40.1] on a field of [54.4, 75.0]; the mark covers 36% of its field; the texture 1024 by 2048 (archwardens.png)."
+  },
+  {
+   "id": "topal-bay-company",
+   "label": "The Topal Bay Company",
+   "line": "The Gideon trading house of Imperial descent: a cog ship on three waves in a ring, blue dye on bare linen.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [63.6, 33.9] on a field of [83.9, 39.0]; the mark covers 31% of its field; the texture 1024 by 2048 (topal-bay-company.png)."
+  },
+  {
+   "id": "lampbearers",
+   "label": "The Lampbearers",
+   "line": "Soulrest's investigators: a hanging iron lantern with its flame and four short rays, amber on black.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 05",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [76.6, 78.7] on a field of [33.7, 1.0]; the mark covers 22% of its field; the texture 1024 by 2048 (lampbearers.png)."
+  },
+  {
+   "id": "brammans-brethren",
+   "label": "Bramman's Brethren",
+   "line": "The pirates of Aphon Isle: a long-snouted reptile skull over a crossed boathook and cutlass, bone-white on dark brown.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 42",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [85.2, 29.8] on a field of [38.6, 15.0]; the mark covers 25% of its field; the texture 1024 by 2048 (brammans-brethren.png)."
+  },
+  {
+   "id": "blackguards-heirs",
+   "label": "The Blackguards' heirs",
+   "line": "The descendants of Blackrose Prison's inmates: a black rose whose stem is a chain ending in a broken shackle, on bare linen.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [51.1, 12.2] on a field of [83.9, 39.0]; the mark covers 16% of its field; the texture 1024 by 2048 (blackguards-heirs.png)."
+  },
+  {
+   "id": "sisei-xul",
+   "label": "The Sisei-Xul",
+   "line": "The order of marsh medicine and the rites of the dead: a leaf cupping a drop over a burial urn, cream on teal.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 45",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [87.7, 25.8] on a field of [52.6, 76.0]; the mark covers 22% of its field; the texture 1024 by 2048 (sisei-xul.png)."
+  },
+  {
+   "id": "house-cardruhn",
+   "label": "House Cardruhn",
+   "line": "The Dunmer traders of Thorn: an open hand holding a ring inside a spiked Dunmer shield, ash-white on purple.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 43",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [84.2, 25.5] on a field of [34.8, 75.0]; the mark covers 26% of its field; the texture 1024 by 2048 (house-cardruhn.png)."
+  },
+  {
+   "id": "eelskins",
+   "label": "The Eelskins (scratched mark)",
+   "line": "The thieves of the south: an eel biting its tail, scraped pale into dark blue cloth with knife strokes, broken where the blade skipped.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 44",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [87.6, 7.2] on a field of [31.6, 76.0]; the mark covers 9% of its field; the texture 1024 by 2048 (eelskins.png)."
+  },
+  {
+   "id": "chainbreakers",
+   "label": "The Chainbreakers (scratched mark)",
+   "line": "The band that frees people held under long debt: three chain links, the middle one broken, scraped pale into ochre cloth.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 46",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "Mark lightness and chroma [77.3, 52.3] on a field of [52.6, 75.0]; the mark covers 5% of its field; the texture 1024 by 2048 (chainbreakers.png)."
+  }
+ ],
+ "failed": []
+}
