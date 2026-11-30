@@ -17,6 +17,9 @@ async function getJSON(path) {
 
 const $ = (s, el = document) => el.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
+// A quest thing's plain name: the map's own, else (a map drawn before names were carried) its ref's last part in
+// words; never an id.
+export const questName = (q) => q.name || String(q.thing || '').split('.').pop().replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private */ } } };
 const UPM = 70;   // game units a metre
@@ -520,7 +523,7 @@ export class PlaceMap {
     }
     if (h.type === 'service') { const s = d.services[h.id]; return `<b>${esc(s.word)}</b><br><small>${esc(s.who || '')}${s.detail ? `: ${esc(s.detail)}` : ''}</small>`; }
     if (h.type === 'way') { const w = d.ways_in[h.id]; return `<b>${esc(w.label)}</b><br><small>${w.designed ? 'meets the place\'s own streets' : 'no street of the place meets it'}</small>`; }
-    if (h.type === 'quest') { const q = d.quests.find((x) => x.id === h.id); return `<b>${esc(q.thing)}</b><br><small>${esc(q.quest)}</small>`; }
+    if (h.type === 'quest') { const q = d.quests.find((x) => x.id === h.id); return `<b>${esc(questName(q))}</b><br><small>${esc(q.about || '')}</small>`; }
     if (h.type === 'notable') { const n = d.notable.find((x) => x.ref === h.id); return `<b>${esc(NOTABLE[n.what] || n.name)}</b>`; }
     if (h.type === 'person') { const p = this.byId.get(h.id); return `<b>${esc(p.name)}</b><br><small>${esc(p.role || '')}: works here</small>`; }
     return '';
@@ -608,7 +611,7 @@ export class PlaceMap {
     if (h.type === 'way') { const w = data.ways_in[h.id]; d.innerHTML = `<h2>${esc(w.label)}</h2>`; ul.append(this.wayRow(w)); d.append(ul); return d; }
     if (h.type === 'person') { const p = this.byId.get(h.id); d.innerHTML = `<h2>${esc(p.name)}</h2><p class="sub">${esc(p.role || '')}</p>`; ul.append(this.personRow(p)); d.append(ul); return d; }
     if (h.type === 'quest') {
-      const q = data.quests.find((x) => x.id === h.id); d.innerHTML = `<h2>${esc(q.thing)}</h2><p class="sub">${esc(q.quest)}</p><p>${esc(q.why || '')}</p>`;
+      const q = data.quests.find((x) => x.id === h.id); d.innerHTML = `<h2>${esc(questName(q))}</h2><p class="sub">${esc(q.about || '')}</p>`;
       ul.append(this.row('quest', 'var(--map-quest)', 'Go to it', q.space === 'exterior' ? 'outside' : `in ${data.rooms[q.space]?.name || q.space}`, () => this.goSpot(q))); d.append(ul); return d;
     }
     if (h.type === 'notable') {

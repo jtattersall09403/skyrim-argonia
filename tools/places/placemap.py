@@ -533,11 +533,19 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
 
     # quest spots
     quests = []
+    from tools.places import quest_spots
+    try:   # what each is and is for, in plain words, from the quest records (quest_spots.plain, about)
+        told = {i["id"]: i for i in quest_spots.payload(pid, PLACES, url="")["items"]}
+    except Exception:  # noqa: BLE001 - a map is still drawn without the words
+        told = {}
     for q in jsonl(PLACES / pid / "quests.jsonl"):
         if not q.get("pos"):
             continue
         sp = q.get("space") or "exterior"
+        it = told.get(q["id"], {})
         quests.append({"id": q["id"], "quest": q.get("quest"), "thing": q.get("ref"), "space": sp,
+                       "name": it.get("name") or quest_spots._words(q.get("ref") or ""),
+                       "about": it.get("about"), "hostile": bool(it.get("hostile")),
                        "pos": [r1(v) for v in q["pos"]], "why": q.get("why"),
                        "door": outside_door(sp) if sp != "exterior" else None,
                        "outside": ref_pos({"space": sp})[0] if sp != "exterior" else None})

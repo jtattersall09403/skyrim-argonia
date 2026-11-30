@@ -1513,8 +1513,17 @@ parents (each of ours carried from a source ref). An edit made while a state oth
 
 A quest record's placement anchored at the place (`anchor: {place: <id>, rule, need, room?}` in
 `newworld/story/quests/`) is the quest's, not the place's: a caged prisoner, the cage door, a quest's guards. The
-Quests tool on the rail shows them as their own layer, gold pins (purple for a person) with "Quest: <name> (<quest>)"
-over each, drawn in the space their spot is in and switched on or off with one button (remembered on the device). The
+Quests tool on the rail shows them as their own layer: a person as a standing figure (purple), a thing as its own
+model where its base resolves, else a gold pin, each with its plain name over it ("Unbound Sap-Taker (hostile), quest
+MN03"), drawn in the space their spot is in, on at every visit and switched off for the visit with one button in the
+Quests panel. Every one is drawn whatever the quest state shown: one not in the world in that state (people a stage
+brings, a note taken later) is drawn faint and labelled so, and is picked and moved like the rest. A tap on any part
+of it (its model, its figure or its pin, else within 40 pixels of its foot, middle or top: `quests.pick`,
+`quest_ops.nearestOnScreen`) selects it. Names are never ids: `quest_spots.plain` takes the placement's own name,
+else the name the record's `things` or `cast` give its ref, else the ref's last part in words, and `quest_spots.about`
+writes one sentence of what it is for ("Note to the Sap-Takers, MN03 The First Dream: on a crate on the hide's open
+west side ...; used at stage 50: Take the note from the reed hide ..."), which the card, the place map's marker and
+its panel show. The
 Quests panel lists them by quest; each says what it is, what the story asks for (`need`, its room), when it is in the
 world (from the start of the game, or the stage or ending that switches it on, and the one that switches it off),
 where it stands now or that it is not placed yet, and links to its quest and that stage in the story explorer

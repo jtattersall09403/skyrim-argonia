@@ -6,6 +6,8 @@ export class SelectPress {
   // true when the press is taken (a person or a quest thing); false leaves it to the lasso
   down(e) {
     const a = this.app;
+    // a quest thing whose own shape is under the press comes first (a quest person standing by a place person)
+    if (a.quests.pick(e) && a.quests.hit === 'ray' && a.quests.tool.down(e)) { this.quest = true; return true; }
     if (a.people.dragStart(e)) return true;
     if (a.quests.tool.down(e)) { this.quest = true; return true; }
     return false;

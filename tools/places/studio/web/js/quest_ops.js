@@ -31,6 +31,24 @@ export function drawAs(item) {
   return item.model ? 'model' : 'pin';
 }
 
+// The quest thing a tap lands on, from screen points: each candidate {id, pts: [{x, y, behind}]} (its foot, its
+// middle and its top), the nearest within `radius` pixels of the tap; null when none. A tap on any part of a person
+// or a thing picks it, not only one point above it.
+export function nearestOnScreen(cands, x, y, radius = 40) {
+  let best = null, bd = radius;
+  for (const c of cands) for (const p of c.pts) {
+    if (p.behind) continue;
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < bd) { bd = d; best = c.id; }
+  }
+  return best;
+}
+
+// One plain line for a quest thing's label in the view: its name, hostile, and its quest's code; never an id.
+export function labelOf(it) {
+  return `${it.name}${it.hostile ? ' (hostile)' : ''}, quest ${it.code || ''}`.trim();
+}
+
 // A quest thing drawn as its model gets materials of its own: a drafted spot is drawn see-through, and the model's
 // materials are shared with every placed piece of the same look (objects.js plainMaterial), so changing them in
 // place would turn every door, crate or cage of that look in the place see-through with it.

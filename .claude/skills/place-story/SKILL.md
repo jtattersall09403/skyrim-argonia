@@ -19,6 +19,12 @@ never changed. Read its `unresolved` list and look at each spot (`look at <spot 
 words name (a guard at the fire, the key holder at the door) and commit it. A quest thing with no spot
 after the stage names nothing the place holds: give the place the thing the words name, or fix the words.
 
+In the studio every quest thing and quest person is drawn on the Quests layer whatever the quest state (faint where
+the state shown has it out of the world), named in plain words with what it is for. The owner moves one by tapping it
+and dragging it, or Place and a tap on the ground, and turns it with Turn left and Turn right: each is a `quest.edit`
+of its row in `quests.jsonl`, the one spot the quest builder reads, applied by finalise; an agent moves one the same
+way in the look session (`look <place> op` with a `quest.edit`), never by editing a copy of the spot.
+
 A quest person who lives in the place is cast as the place's person in that role: one person, never two
 (`place-people`).
 

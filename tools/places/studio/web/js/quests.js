@@ -7,20 +7,19 @@ import * as THREE from 'three';
 import { api } from './api.js';
 import { loadModel } from './objects.js';
 import { figureGeometry } from './people.js';
-import { spotRow, moveOp, turned, keptRow, drawAs, ownMaterial } from './quest_ops.js';
+import { spotRow, moveOp, turned, keptRow, drawAs, ownMaterial, nearestOnScreen, labelOf } from './quest_ops.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const GOLD = '#d4a017', GOLD_SEL = '#ffcf33';
 const KIND_COLOUR = { person: '#b45ad6', door: GOLD, thing: GOLD, container: GOLD, marker: '#2aa198' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
-const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* a private window */ } } };
 const TURN = Math.PI / 12;   // 15 degrees a press
 
 export class Quests {
   constructor(app) {
     this.app = app; this.data = null; this.sel = null; this.armed = null; this.drag = null; this.markers = new Map();
-    this.shown = store.get('studio.quests.shown') !== 'off';
+    this.shown = true;   // on at every visit: a switch turned off once never hides them on the next
     const pin = new THREE.ConeGeometry(45, 160, 12).rotateX(-Math.PI / 2).translate(0, 0, 80);   // point down on the spot
     this.geo = { pin, head: new THREE.SphereGeometry(55, 14, 10).translate(0, 0, 195), face: new THREE.BoxGeometry(14, 120, 14).translate(0, 60, 12), figure: figureGeometry() };
   }
@@ -36,7 +35,7 @@ export class Quests {
   // where the item stands now: the model's row (the committed spot with this session's edits over it)
   spot(it) { return this.a.model?.quests.get(it.id) || null; }
   // ---------- drawing ----------
-  setShown(on) { this.shown = on; store.set('studio.quests.shown', on ? 'on' : 'off'); this.refresh(); }
+  setShown(on) { this.shown = on; this.refresh(); }
   refresh() {
     const a = this.a, v = a.ours?.view; if (!v || !a.model) return;
     const seen = new Set();
@@ -64,7 +63,10 @@ export class Quests {
       const drafted = !!s.drafted;
       if (m.parent !== v.overlay) v.overlay.add(m);
       const mine = this.sel === it.id, p = this.drag?.id === it.id ? this.drag.pos : s.pos, h = this.drag?.id === it.id ? this.drag.heading : (s.rot?.[2] || 0);
-      m.visible = this.shown && (s.space || 'exterior') === a.ours.space && !a.questState?.hidden.has(it.id) && !a.questState?.hidden.has(s.ref);
+      // drawn whatever the quest state: one not in the world in the state shown is drawn faint, and is still picked
+      // and moved (the owner places a quest's people before the stage that brings them)
+      const away = !!(a.questState?.hidden.has(it.id) || a.questState?.hidden.has(s.ref)); m.userData.away = away;
+      m.visible = this.shown && (s.space || 'exterior') === a.ours.space;
       // a spot with no height (0) is seated on the ground by the build: drawn on the ground, not buried under it
       const z = !p[2] && (s.space || 'exterior') === 'exterior' && a.terrain ? (a.terrain.heightAt(p[0], p[1]) ?? p[2]) : p[2];
       m.position.set(p[0] - a.ours.origin[0], p[1] - a.ours.origin[1], z - a.ours.origin[2]);
@@ -72,8 +74,8 @@ export class Quests {
       m.scale.setScalar(mine ? 1.3 : 1);
       const col = mine ? GOLD_SEL : (KIND_COLOUR[it.kind] || GOLD);
       m.userData.pin.visible = !m.userData.real;   // the real thing drawn: its name label alone marks it
-      for (const c of m.userData.pin.children) { c.material.color.set(col); c.material.wireframe = drafted; c.material.transparent = drafted; c.material.opacity = drafted ? 0.6 : 1; }
-      m.userData.real?.traverse((o) => { if (o.isMesh) for (const x of [o.material].flat()) { x.transparent = drafted; x.opacity = drafted ? 0.55 : 1; } });
+      for (const c of m.userData.pin.children) { c.material.color.set(col); c.material.wireframe = drafted; c.material.transparent = drafted || away; c.material.opacity = away ? 0.4 : drafted ? 0.6 : 1; }
+      m.userData.real?.traverse((o) => { if (o.isMesh) for (const x of [o.material].flat()) { x.transparent = drafted || away; x.opacity = away ? 0.4 : drafted ? 0.55 : 1; } });
       m.userData.at = [p[0], p[1], z];
     }
     for (const [id, m] of this.markers) if (!seen.has(id)) { m.removeFromParent(); this.markers.delete(id); }
@@ -94,19 +96,27 @@ export class Quests {
       if (q.behind || q.x < 0 || q.y < 0 || q.x > v.el.clientWidth || q.y > v.el.clientHeight) continue;
       const t = document.createElementNS(NS, 'text');
       t.setAttribute('class', `who name quest${this.sel === it.id ? ' sel' : ''}`); t.setAttribute('x', q.x); t.setAttribute('y', q.y); t.setAttribute('text-anchor', 'middle');
-      t.textContent = `Quest: ${it.name} (${it.code})${this.spot(it)?.drafted ? ' (drafted)' : ''}`; svg.append(t);
+      t.textContent = `${labelOf(it)}${this.spot(it)?.drafted ? ' (drafted)' : ''}${m.userData.away ? ' (not in the world at this quest state)' : ''}`; svg.append(t);
     }
   }
   // ---------- picking, dragging, placing ----------
+  // A tap on any part of a quest thing picks it: first its own drawn shape under the tap (the model, the figure or
+  // the pin), else the nearest of its foot, middle and top within 40 pixels (a small note on a crate, seen from far).
   pick(e) {
+    this.hit = null;
     if (!this.shown) return null;
-    let best = null, bd = 40;
-    for (const [id, m] of this.markers) {
-      if (!m.visible) continue;
-      const q = e.view.toScreen([m.userData.at[0], m.userData.at[1], m.userData.at[2] + 120]), d = Math.hypot(q.x - e.x, q.y - e.y);
-      if (d < bd) { bd = d; best = id; }
+    const shown = [...this.markers.values()].filter((m) => m.visible);
+    if (e.ray && shown.length) {
+      const rc = this._rc || (this._rc = new THREE.Raycaster()); rc.ray.copy(e.ray); rc.near = 0; rc.far = Infinity;
+      for (const h of rc.intersectObjects(shown, true)) {
+        let o = h.object, seen = true;   // a hidden pin under a drawn model is not hit
+        while (o && !o.userData?.quest) { seen = seen && o.visible; o = o.parent; }
+        if (seen && o?.userData?.quest) { this.hit = 'ray'; return o.userData.quest; }
+      }
     }
-    return best;
+    this.hit = 'near';
+    return nearestOnScreen(shown.map((m) => ({ id: m.userData.quest,
+      pts: [0, 90, 180].map((dz) => e.view.toScreen([m.userData.at[0], m.userData.at[1], m.userData.at[2] + dz])) })), e.x, e.y, 40);
   }
   groundPoint(e) {
     const g = e.ground(); if (!g) return null;
@@ -164,6 +174,7 @@ export class Quests {
         : 'Not placed yet: press Place, then tap the ground where it should stand.';
     const draft = s?.drafted ? `<p class="q-drafted"><strong>Drafted, not yet checked by you:</strong> ${esc(s.why || 'no reason given')}</p>` : '';
     li.innerHTML = `<div class="q-head"><span class="tag">${esc(it.kind_word || it.kind)}</span> <strong>${esc(it.name)}</strong>${it.hostile ? ' <span class="tag">hostile</span>' : ''}${it.lock ? ` <span class="tag">lock: ${esc(it.lock.level)}</span>` : ''}</div>
+      ${it.about ? `<p class="q-about">${esc(it.about)}</p>` : ''}
       ${it.orphan ? '' : `<p class="q-need"><strong>The story asks for:</strong> ${esc(it.need || '(no words given)')}${it.room ? ` <em>(in ${esc(it.room)})</em>` : ''}</p>`}
       ${draft}<ul class="q-when">${this.when(it)}</ul><p class="q-where">${where}</p><div class="row q-buttons"></div>`;
     const btns = li.querySelector('.q-buttons'), b = (label, fn, cls = '') => { const x = el(`<button class="${cls}">${esc(label)}</button>`); x.onclick = (e) => { e.stopPropagation(); fn(); }; btns.append(x); return x; };

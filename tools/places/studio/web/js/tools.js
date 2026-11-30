@@ -137,8 +137,11 @@ export class Tools {
       wantsDrag: (e) => e.pointerType === 'pen' || e.pointerType === 'mouse' || !!a.people.pick(e),
       // a person is picked first, then a quest thing's pin, then the place's own things under them
       tap: (e) => {
+        // a quest thing whose own shape is under the tap first, then a person, then a quest thing near the tap
+        const q = a.quests.pick(e);
+        if (q && a.quests.hit === 'ray') { t.use('quests'); a.quests.select(q); return; }
         const pid = a.people.pick(e); if (pid) { a.people.select(pid); return; }
-        const q = a.quests.pick(e); if (q) { t.use('quests'); a.quests.select(q); return; }
+        if (q) { t.use('quests'); a.quests.select(q); return; }
         t.tapPick(e, a.ours, a.selection);
       },
       // with the pen or the mouse a press on a person or a quest thing picks and drags it (select_press.js), else it lassos

@@ -5,13 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SelectPress } from '../js/select_press.js';
 
-function app({ person = false, quest = false } = {}) {
+function app({ person = false, quest = false, onShape = false } = {}) {
   const calls = [];
   const a = {
     calls,
     people: { drag: null, dragStart: () => { if (person) a.people.drag = { at: [0, 0], from: [0, 0] }; return person; },
       dragMove: () => calls.push('person.move'), dragEnd: () => calls.push('person.end'), refresh: () => {} },
-    quests: { tool: { down: () => { calls.push('quest.down'); return quest; }, move: () => calls.push('quest.move'),
+    quests: { hit: null, pick: () => { a.quests.hit = onShape ? 'ray' : 'near'; return quest ? 'q' : null; }, tool: { down: () => { calls.push('quest.down'); return quest; }, move: () => calls.push('quest.move'),
       up: () => calls.push('quest.up'), cancel: () => calls.push('quest.cancel') } },
     panels: { open: (n) => calls.push(`panel:${n}`) },
   };
@@ -49,4 +49,12 @@ test('a press on nothing of either is left to the lasso, and a cancelled quest d
   pq.down({}); pq.cancel({});
   assert.deepEqual(q.a.calls, ['quest.down', 'quest.cancel']);
   assert.equal(pq.up({}), false);
+});
+
+test('a quest person whose own shape is under the press is picked before a place person beside it', () => {
+  const { a, tools } = app({ person: true, quest: true, onShape: true });
+  const p = new SelectPress(a, tools);
+  assert.equal(p.down({}), true);
+  assert.deepEqual(a.calls, ['quest.down']);
+  assert.equal(a.people.drag, null);
 });

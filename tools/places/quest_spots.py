@@ -256,10 +256,12 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
                      "url": link(url, s["code"], s["stage"])} for s in offs]
             room = a.get("room")
             person = cast.get(r["ref"])
+            name, role, stages = plain(q, r)
             items.append({
                 "id": sid, "quest": q["id"], "code": q.get("code"), "title": _one(q.get("title")), "ref": r["ref"],
                 "kind": r.get("kind"), "kind_word": KIND_WORD.get(r.get("kind"), r.get("kind")),
-                "name": r.get("name") or r.get("placeName") or r["ref"],
+                "name": name, "role": role, "stages": stages,
+                "about": about(name, r, q, a, role, stages),
                 "base": (r.get("base") or {}).get("id") if isinstance(r.get("base"), dict) else r.get("base"),
                 "model": model_of(r.get("base") or ref_base.get(r["ref"]), rows, r.get("kind")) if r.get("kind") in ("thing", "container", "door", "marker") else None,
                 "need": _one(a.get("need")), "room": room, "space": rooms.get(str(room).lower(), "exterior") if room else "exterior",
@@ -275,6 +277,42 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
                           "spot": r, "appears": {"words": "No quest record places this here any more: clear its spot."},
                           "gone": [], "space": r.get("space", "exterior"), "kind": "thing", "kind_word": "thing", "model": None})
     return {"place_id": place_id, "explorer": url, "items": items, "spots": spots}
+
+
+def _words(ref: str) -> str:
+    """A ref's last part as words, for a thing the record names nowhere: thing.mn.sap-jar -> "Sap jar"."""
+    w = str(ref).rsplit(".", 1)[-1].replace("-", " ").strip()
+    return (w[:1].upper() + w[1:]) if w else str(ref)
+
+
+def plain(q: dict, r: dict) -> tuple[str, str | None, list[dict]]:
+    """(plain name, role, [{stage, text}]) of one placement of a quest record: its own name, else the name the record's
+    things or cast give its ref, else its ref's last part in words (never the id alone); the cast's role; and each
+    stage whose objective targets it."""
+    ref = r.get("ref")
+    thing = next((t for t in q.get("things") or [] if isinstance(t, dict) and t.get("id") == ref), {})
+    who = next((c for c in q.get("cast") or [] if isinstance(c, dict) and ref in (c.get("id"), c.get("ref"))), {})
+    persona = who.get("persona") if isinstance(who.get("persona"), dict) else {}
+    name = r.get("name") or r.get("placeName") or thing.get("name") or who.get("name") or persona.get("name") or _words(ref)
+    stages = []
+    for st in q.get("stages") or []:
+        for o in st.get("objectives") or [] if isinstance(st, dict) else []:
+            if isinstance(o, dict) and o.get("target") == ref:
+                stages.append({"stage": st.get("id"), "text": _one(o.get("objectiveText") or o.get("text") or "")})
+    return str(name), _one(persona.get("role")) or None, stages
+
+
+def about(name: str, r: dict, q: dict, anchor: dict, role: str | None, stages: list[dict]) -> str:
+    """One plain sentence of what a quest thing is and what it is for: "Unbound Sap-Taker (hostile), MN03 The First
+    Dream: at the reed hide ...; the player meets it at stage 20: ...". Never an id alone."""
+    head = name + (" (hostile)" if r.get("hostile") else "")
+    parts = [role if role and role.lower() != name.lower() else "", _one(anchor.get("need"))]
+    what = "; ".join(p for p in parts if p)
+    s = f"{head}, {q.get('code')} {_one(q.get('title'))}" + (f": {what}" if what else "")
+    if stages:
+        first = stages[0]
+        s += f"; used at stage {first['stage']}" + (f": {first['text']}" if first["text"] else "")
+    return s
 
 
 def check(place_id: str, places: Path = PLACES, quests: Path = QUESTS) -> list[str]:
