@@ -87,6 +87,16 @@ static class NewWorldMap
         var mk = Json(Path.Combine(mapDir, "markers.json")).GetProperty("markers");
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
         var ws = mod.Worldspaces.Single(w => w.EditorID == World);
+        // a file the worldspaces step has split (NewWorldWorldspaces.cs) holds its markers and teleport cells in their
+        // own worldspaces already, moved there with their cells: only the LOD plan is applied again (lod.sh map, after
+        // the far-off models change it)
+        if (mod.Worldspaces.Count > 1)
+        {
+            var (f1, b1, r1) = LodPlan(mod, mapDir, data);
+            WriteBack(mod, esm, data);
+            Console.WriteLine($"nwmap apply: the file is split into {mod.Worldspaces.Count} worldspaces: the LOD plan alone: Has Tree LOD set on {f1} statics, {b1} billboards forced, {r1} object LOD rules");
+            return 0;
+        }
         ws.MapData ??= new WorldspaceMap();
         ws.MapData.UsableDimensions = new P2Int(mp.GetProperty("usable")[0].GetInt32(), mp.GetProperty("usable")[1].GetInt32());
         ws.MapData.NorthwestCellCoords = P(mp.GetProperty("nw"));
@@ -123,6 +133,14 @@ static class NewWorldMap
         }
         var nCoc = Teleports(mod, ws, mapDir);
         var (nFlag, nBill, nRule) = LodPlan(mod, mapDir, data);
+        WriteBack(mod, esm, data);
+        Console.WriteLine($"nwmap apply: {k} map markers, MNAM NW{ws.MapData.NorthwestCellCoords} SE{ws.MapData.SoutheastCellCoords} usable {ws.MapData.UsableDimensions} cam {ws.MapData.CameraMinHeight}/{ws.MapData.CameraMaxHeight}/{ws.MapData.CameraInitialPitch}");
+        Console.WriteLine($"  {nCoc} named teleport cells with a COCMarkerHeading; LOD plan: Has Tree LOD set on {nFlag} statics, {nBill} billboards forced, {nRule} object LOD rules");
+        return 0;
+    }
+
+    static void WriteBack(SkyrimMod mod, string esm, string data)
+    {
         var lo = mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mod.ModKey).ToList();
         var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
         var tmpDir = Path.Combine(dir, ".writing-map"); Directory.CreateDirectory(tmpDir);
@@ -130,9 +148,20 @@ static class NewWorldMap
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
         File.Move(tmp, esm, true);
         Directory.Delete(tmpDir);
-        Console.WriteLine($"nwmap apply: {k} map markers, MNAM NW{ws.MapData.NorthwestCellCoords} SE{ws.MapData.SoutheastCellCoords} usable {ws.MapData.UsableDimensions} cam {ws.MapData.CameraMinHeight}/{ws.MapData.CameraMaxHeight}/{ws.MapData.CameraInitialPitch}");
-        Console.WriteLine($"  {nCoc} named teleport cells with a COCMarkerHeading; LOD plan: Has Tree LOD set on {nFlag} statics, {nBill} billboards forced, {nRule} object LOD rules");
-        return 0;
+    }
+
+    const int CELL = 4096;
+
+    // Each worldspace's offset from the mainland's numbering (the plan worldspaces.json beside a split file): the
+    // check reads every marker and teleport cell in the mainland's frame, where markers.json and teleports.json are
+    static Dictionary<string, (int, int)> Offsets(string esm)
+    {
+        var res = new Dictionary<string, (int, int)> { [World] = (0, 0) };
+        var plan = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esm))!, "worldspaces.json");
+        if (File.Exists(plan))
+            foreach (var s in Json(plan).GetProperty("isles").EnumerateArray())
+                res[s.GetProperty("edid").GetString()!] = (s.GetProperty("offset")[0].GetInt32(), s.GetProperty("offset")[1].GetInt32());
+        return res;
     }
 
     static IEnumerable<Cell> Cells(IWorldspaceGetter ws) =>
@@ -275,13 +304,18 @@ static class NewWorldMap
         var bd = mp.GetProperty("bounds");
         if (ws.ObjectBoundsMin.X != bd[0].GetInt32() || ws.ObjectBoundsMin.Y != bd[1].GetInt32() || ws.ObjectBoundsMax.X != bd[2].GetInt32() || ws.ObjectBoundsMax.Y != bd[3].GetInt32()) fails.Add($"bounds {ws.ObjectBoundsMin}..{ws.ObjectBoundsMax}");
         if (ws.WorldMapOffsetScale != 1f) fails.Add($"bounds {ws.ObjectBoundsMin}..{ws.ObjectBoundsMax}; ONAM scale {ws.WorldMapOffsetScale}, not 1");
-        var refs = (ws.TopCell?.Persistent ?? []).OfType<IPlacedObjectGetter>().Where(r => r.MapMarker != null).ToDictionary(r => r.EditorID ?? "", r => r);
+        var off = Offsets(esm);
+        var refs = new Dictionary<string, IPlacedObjectGetter>(); var shiftOf = new Dictionary<string, (int, int)>();
+        foreach (var w in mod.Worldspaces.Where(w => off.ContainsKey(w.EditorID ?? "")))
+            foreach (var r in (w.TopCell?.Persistent ?? []).OfType<IPlacedObjectGetter>().Where(r => r.MapMarker != null))
+            { refs[r.EditorID ?? ""] = r; shiftOf[r.EditorID ?? ""] = off[w.EditorID!]; }
         int disc = 0;
         foreach (var m in mk)
         {
             var id = "ANW_MapMarker_" + m.GetProperty("place").GetString()!.Replace("-", "_");
             if (!refs.TryGetValue(id, out var r)) { fails.Add($"{id} missing"); continue; }
-            var p = r.Placement!.Position;
+            var (sx, sy) = shiftOf[id];
+            var p = new P3Float(r.Placement!.Position.X - sx * CELL, r.Placement.Position.Y - sy * CELL, r.Placement.Position.Z);
             if (Math.Abs(p.X - m.GetProperty("x").GetDouble()) > 1 || Math.Abs(p.Y - m.GetProperty("y").GetDouble()) > 1 || Math.Abs(p.Z - m.GetProperty("z").GetDouble()) > 1) fails.Add($"{id} at {p}");
             if (r.MapMarker!.Name?.String != m.GetProperty("name").GetString()) fails.Add($"{id} name {r.MapMarker.Name?.String}");
             if (r.Base.FormKey != MapMarkerBase) fails.Add($"{id} base {r.Base.FormKey}");
@@ -295,7 +329,14 @@ static class NewWorldMap
         int named = 0;
         if (JsonIf(Path.Combine(mapDir, "teleports.json")) is { } tp)
         {
-            var byGrid = ws.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).ToDictionary(c => (c.Grid!.Point.X, c.Grid.Point.Y));
+            // every worldspace's own cells (a scenery copy, 0xE00000.., is none), by their number in the mainland's frame
+            var byGrid = new Dictionary<(int, int), ICellGetter>(); var cellShift = new Dictionary<(int, int), (int, int)>();
+            foreach (var w in mod.Worldspaces.Where(w => off.ContainsKey(w.EditorID ?? "")))
+                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => mod.Worldspaces.Count == 1 || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF))
+                {
+                    var (ox, oy) = off[w.EditorID!];
+                    byGrid[(c.Grid!.Point.X - ox, c.Grid.Point.Y - oy)] = c; cellShift[(c.Grid.Point.X - ox, c.Grid.Point.Y - oy)] = (ox, oy);
+                }
             var seen = new HashSet<string>();
             foreach (var t in tp.GetProperty("teleports").EnumerateArray())
             {
@@ -306,7 +347,8 @@ static class NewWorldMap
                 if (c.EditorID != name) { fails.Add($"cell {g} named {c.EditorID}, not {name}"); continue; }
                 var m = c.Temporary.OfType<IPlacedObjectGetter>().Where(r => r.Base.FormKey == CocMarkerBase).ToList();
                 if (m.Count != 1) { fails.Add($"{name}: {m.Count} COC markers"); continue; }
-                var p = m[0].Placement!.Position;
+                var (tx, ty) = cellShift[(g[0].GetInt32(), g[1].GetInt32())];
+                var p = new P3Float(m[0].Placement!.Position.X - tx * CELL, m[0].Placement!.Position.Y - ty * CELL, 0);
                 if (Math.Abs(p.X - t.GetProperty("x").GetDouble()) > 1 || Math.Abs(p.Y - t.GetProperty("y").GetDouble()) > 1) fails.Add($"{name} marker at {p}");
                 named++;
             }

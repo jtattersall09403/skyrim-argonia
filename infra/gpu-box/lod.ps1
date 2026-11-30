@@ -40,6 +40,9 @@ param([Parameter(Mandatory)][ValidateSet('prepare', 'resources', 'terrain', 'tex
       [ValidateSet('Low', 'Medium')][string]$Preset = 'Medium',
       [string]$World = 'ArgoniaBlackMarsh', [int]$TimeoutMin = 180)
 $ErrorActionPreference = 'Stop'
+# -World names one worldspace or several, comma-separated (docs/design/worldspaces.md: the mainland and each isle);
+# every tool makes them in one run. $World, the first, names the world file of the small test world.
+$Worlds = @($World -split ',' | ? { $_ }); $World = $Worlds[0]
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
 $Root = 'C:\argonia'
@@ -153,19 +156,21 @@ function Set-Check($proc, $text, [bool]$on) {
   $now = [int][W]::SendMessage($b, 0x00F0, [IntPtr]::Zero, [IntPtr]::Zero) -eq 1
   if ($now -ne $on) { Say "toggle '$text' to $on"; [void][W]::SendMessage($b, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) }
 }
-# The worldspace check list: only $World checked. A VCL TCheckListBox toggles its current item on a space key.
+# The worldspace check list: only $Worlds checked. A VCL TCheckListBox toggles its current item on a space key.
 function Pick-World($proc) {
   $end = (Get-Date).AddSeconds(120)
   do { $lb = Controls $proc | ? { [W]::Cls($_) -like '*CheckListBox*' } | Select -First 1; if (-not $lb) { Start-Sleep 1 } }
   while (-not $lb -and (Get-Date) -lt $end)
   if (-not $lb) { Dump $proc 'no worldspace list'; throw "${Step}: no worldspace check list" }
   $items = [W]::Items($lb); Say "worldspaces: $($items -join ' | ')"
-  $i = [array]::FindIndex([string[]]$items, [Predicate[string]] { param($s) $s -match "\b$World\b" })
-  if ($i -lt 0) { throw "${Step}: $World not in the worldspace list" }
+  $ix = foreach ($w in $Worlds) {
+    $i = [array]::FindIndex([string[]]$items, [Predicate[string]] { param($s) $s -match "\b$w\b" })
+    if ($i -lt 0) { throw "${Step}: $w not in the worldspace list" }
+    $i }
   # DynDOLOD's list is set before it starts (Set-DynDOLOD-Worlds: ours ticked, every other world unticked); no toggle.
-  if ($Step -eq 'dyndolod') { Say "worldspaces: only $World ticked by the preset file"; return }
+  if ($Step -eq 'dyndolod') { Say "worldspaces: only $($Worlds -join ', ') ticked by the preset file"; return }
   # xLODGen opens with only Tamriel (item 0) ticked: untick it, tick ours.
-  foreach ($j in @(0, $i)) {
+  foreach ($j in @(0) + @($ix)) {
     if ($j -eq 0 -and $items[0] -notmatch 'Tamriel') { continue }
     [void][W]::SendMessage($lb, 0x0186, [IntPtr]$j, [IntPtr]::Zero)  # LB_SETCURSEL
     [void][W]::SendMessage($lb, 0x0102, [IntPtr]0x20, [IntPtr]::Zero)  # WM_CHAR ' '
@@ -177,18 +182,19 @@ function Pick-World($proc) {
 $DynPreset = "$Tools\dyndolod\DynDOLOD\Edit Scripts\DynDOLOD\Presets\DynDOLOD_SSE_Default.ini"
 function Set-DynDOLOD-Worlds {
   if (-not (Test-Path $DynPreset)) { throw "${Step}: no $DynPreset to set the worldspaces in" }
-  $rows = New-Object System.Collections.Generic.List[string]; $sec = ''; $worlds = $false; $ours = $false; $at = -1
+  $rows = New-Object System.Collections.Generic.List[string]; $sec = ''; $worlds = $false; $at = -1
+  $seen = New-Object System.Collections.Generic.List[string]
   foreach ($l in Get-Content $DynPreset) {
     if ($l -match '^\[(.+)\]$') { $sec = $Matches[1]; $worlds = $false }
     elseif ($sec -eq 'DynDOLOD' -and $l -match '^NearGrid=') { $worlds = $true; $at = $rows.Count + 1 }
     elseif ($sec -eq 'DynDOLOD' -and $worlds -and $l -match '^([^=]+)=[01]$') {
-      if ($Matches[1] -eq $World) { $l = "$World=1"; $ours = $true } else { $l = "$($Matches[1])=0" } }
+      if ($Matches[1] -in $Worlds) { $l = "$($Matches[1])=1"; $seen.Add($Matches[1]) } else { $l = "$($Matches[1])=0" } }
     # the preset also saves the output path of the run before, and DynDOLOD exports to it whatever -o: says
     elseif ($sec -eq 'DynDOLOD' -and $l -match '^OutputPath=') { $l = "OutputPath=$($Out.dyndolod)\" }
     $rows.Add($l)
   }
   if ($at -lt 0) { throw "${Step}: no NearGrid line in $DynPreset" }
-  if (-not $ours) { $rows.Insert($at, "$World=1") }
+  foreach ($w in $Worlds) { if ($w -notin $seen) { $rows.Insert($at, "$w=1") } }
   Set-Content $DynPreset $rows -Encoding ASCII
   $on = @(Get-Content $DynPreset | ? { $_ -match '^[A-Za-z0-9_]+=1$' } | ? { $l2 = $_; $rows.IndexOf($l2) -ge $at })
   Say "worldspaces in the preset at 1: $($on -join ', ')"
@@ -205,7 +211,7 @@ function Set-TexGen-Output {
 # Fails the step at once when DynDOLOD starts LODGen for any world but ours (its Logs\LODGen_SSE_<world>_log.txt).
 function Assert-Only-Ours($since) {
   $bad = Get-ChildItem "$Tools\dyndolod\DynDOLOD\Logs" -Filter 'LODGen_SSE_*_log.txt' -EA SilentlyContinue | ? { $_.LastWriteTime -gt $since } |
-    % { $_.Name -replace '^LODGen_SSE_', '' -replace '(_TerrainUnderside)?_log\.txt$', '' } | ? { $_ -ne $World } | Sort -Unique
+    % { $_.Name -replace '^LODGen_SSE_', '' -replace '(_TerrainUnderside)?_log\.txt$', '' } | ? { $_ -notin $Worlds } | Sort -Unique
   if ($bad) { throw "${Step}: DynDOLOD is generating other worlds: $($bad -join ', ')" }
 }
 # xLODGen's finish line can come back unreadable from its window, and then never matches. The run is also over when
@@ -224,7 +230,7 @@ function Terrain-Settled($proc) {
 # Fails the terrain step as soon as xLODGen writes a world folder (meshes|textures\terrain\<world>) other than ours.
 function Assert-Terrain-Ours {
   $bad = foreach ($d in 'meshes\terrain', 'textures\terrain') { Get-ChildItem "$($Out.terrain)\$d" -Directory -EA SilentlyContinue | % Name }
-  $bad = @($bad | ? { $_ -ne $World } | Sort -Unique)
+  $bad = @($bad | ? { $_ -notin $Worlds } | Sort -Unique)
   if ($bad) { throw "${Step}: xLODGen is generating other worlds: $($bad -join ', ')" }
 }
 # Pop-ups: a known one gets its named answer; any other stops the step.
@@ -359,11 +365,13 @@ function Link-Resources {  # into Data while the tools run
 # worldspace only when Data\LODSettings\<WRLD>.lod exists, and the game reads it to place the LOD. It lives in the
 # derived folder, so the profile lays it with the rest; prepare also copies it into Data for the tools.
 function Lay-LodSettings {
-  $src = "$Work\$World.lod"
-  if (-not (Test-Path $src)) { throw "${Step}: no $src (lod.sh sends it)" }
   New-Item -ItemType Directory -Force "$Mod\LODSettings" | Out-Null
-  Copy-Item $src "$Mod\LODSettings\$World.lod" -Force
-  Say "lodsettings: $Mod\LODSettings\$World.lod ($((Get-Item $src).Length) bytes)"
+  foreach ($w in $Worlds) {
+    $src = "$Work\$w.lod"
+    if (-not (Test-Path $src)) { throw "${Step}: no $src (lod.sh sends it)" }
+    Copy-Item $src "$Mod\LODSettings\$w.lod" -Force
+    Say "lodsettings: $Mod\LODSettings\$w.lod ($((Get-Item $src).Length) bytes)"
+  }
 }
 
 # The world's LOD plan files (NewWorldMap.cs from tools/newworld/world/lodplan.py, sent by lod.sh to $Work): the TexGen
@@ -384,9 +392,10 @@ function Lay-DynDOLOD-Data {
 # keeps its options only in its GUI, so its own LODGen input (LODGen_Terrain_<world>.txt, written by the run) is
 # rewritten with these keys and LODGen run again on the same height data: the meshes replaced, the textures kept.
 $TerrainMesh = [ordered]@{}; foreach ($q in $Settings.terrain.post.meshes.PSObject.Properties) { $TerrainMesh[$q.Name] = $q.Value }
-function Set-TerrainMeshes {
+function Set-TerrainMeshes { foreach ($w in $Worlds) { Set-TerrainMeshes-Of $w } }
+function Set-TerrainMeshes-Of($World) {
   $dir = "$Tools\xlodgen\xLODGen\Edit Scripts"
-  $src = "$Work\out\terrain-lodgen-input.txt"
+  $src = "$Work\out\terrain-lodgen-input-$World.txt"
   if (-not (Test-Path $src)) { throw "terrain: no $src (kept from xLODGen's run)" }
   $lines = foreach ($l in Get-Content $src) {
     if ($l -match '^([A-Za-z0-9]+)=' -and $TerrainMesh.Contains($Matches[1])) { "$($Matches[1])=$($TerrainMesh[$Matches[1]])" } else { $l } }
@@ -396,7 +405,7 @@ function Set-TerrainMeshes {
   Say "terrain meshes: LODGen again with $(($TerrainMesh.GetEnumerator() | % { "$($_.Key)=$($_.Value)" }) -join ' ')"
   $t0 = Get-Date
   $p = Start-Process "$dir\LODGenx64.exe" -ArgumentList "`"$txt`"" -WorkingDirectory $dir -PassThru -NoNewWindow `
-         -RedirectStandardOutput "$Work\logs\terrain-lodgen.txt" -RedirectStandardError "$Work\logs\terrain-lodgen-err.txt"
+         -RedirectStandardOutput "$Work\logs\terrain-lodgen-$World.txt" -RedirectStandardError "$Work\logs\terrain-lodgen-err-$World.txt"
   $null = $p.Handle  # PowerShell 5.1 keeps ExitCode only when the handle was taken before the exit
   if (-not $p.WaitForExit($TimeoutMin * 60000)) { $p | Stop-Process -Force; throw "terrain: LODGen not done in $TimeoutMin min" }
   $n = @(Get-ChildItem "$($Out.terrain)\meshes\terrain\$World" -Filter *.btr | ? { $_.LastWriteTime -gt $t0 }).Count
@@ -425,7 +434,7 @@ function Preflight {
   $ram = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 1); Say "ram free $ram GB"
   if ($ram -lt 8) { $f.Add("machine: $ram GB of memory free, under 8") }
   foreach ($x in Get-ChildItem $Work -File -Filter 'DynDOLOD_SSE_*' -EA SilentlyContinue) { Say "have $($x.Name) $((Get-FileHash $x.FullName -Algorithm SHA256).Hash.ToLower())" }
-  foreach ($x in $WorldFile, "$Work\$World.lod") {
+  foreach ($x in @($WorldFile) + @($Worlds | % { "$Work\$_.lod" })) {
     if (Test-Path $x) { Say "have $(Split-Path $x -Leaf) $((Get-FileHash $x -Algorithm SHA256).Hash.ToLower())" } else { $f.Add("input: no $x (lod.sh send)") } }
   # DynDOLOD's preset: written as before every run, then read back: only our world may stand at 1
   try {
@@ -434,7 +443,7 @@ function Preflight {
       if ($l -match '^\[(.+)\]$') { $sec = $Matches[1]; $at = $false } elseif ($sec -eq 'DynDOLOD' -and $l -match '^NearGrid=') { $at = $true }
       elseif ($sec -eq 'DynDOLOD' -and $at -and $l -match '^([^=]+)=1$') { $Matches[1] } })
     Say "preset worlds at 1: $($on -join ', ')"
-    if (($on -join ',') -ne $World) { $f.Add("preset: DynDOLOD's preset holds $($on -join ', ') at 1, not $World alone") }
+    if ((@($on | Sort) -join ',') -ne (@($Worlds | Sort) -join ',')) { $f.Add("preset: DynDOLOD's preset holds $($on -join ', ') at 1, not $($Worlds -join ', ') alone") }
   } catch { $f.Add("preset: $($_.Exception.Message)") }
   $n = @(Get-ChildItem "$LodModels\meshes" -Recurse -File -Filter *_lod_*.nif -EA SilentlyContinue).Count; Say "have lodmodels $n"
   foreach ($l in $f) { Say "FAULT $l" }
@@ -464,8 +473,8 @@ switch ($Step) {
     foreach ($s in @($Out.Keys)) { if ($s -notin $kept -or -not ((Test-Path "$Work\out\$s.key") -or (Test-Path "$Work\out\$s-tool.key") -or (Test-Path "$Work\out\$s-running.key"))) { Clear-Output $s } }
     Lay-LodSettings
     & $Stack
-    if ($Small) { Lay-Small-Data; Copy-Into-Data "$Work\$World.lod" "LODSettings\$World.lod" }
-    if (-not (Test-Path "$Data\LODSettings\$World.lod")) { throw "prepare: LODSettings\$World.lod not laid in Data" }
+    if ($Small) { Lay-Small-Data; foreach ($w in $Worlds) { Copy-Into-Data "$Work\$w.lod" "LODSettings\$w.lod" } }
+    foreach ($w in $Worlds) { if (-not (Test-Path "$Data\LODSettings\$w.lod")) { throw "prepare: LODSettings\$w.lod not laid in Data" } }
     if (-not (Test-Path "$Data\$(Split-Path $WorldFile -Leaf)")) { throw "prepare: $(Split-Path $WorldFile -Leaf) not in Data (lod.sh sends it)" }
     Link-Resources
     # the outputs that stand, into the fresh Data: DynDOLOD culls under the terrain LOD and reads TexGen's textures
@@ -537,7 +546,7 @@ switch ($Step) {
     if ($txt -notmatch 'finished|generation done') { throw 'terrain: xLODGen did not finish' }
     $p | Stop-Process -Force
     # xLODGen's own LODGen input beside its output: the mesh pass reads it, whenever it runs
-    Copy-Item "$Tools\xlodgen\xLODGen\Edit Scripts\LODGen_Terrain_$World.txt" "$Work\out\terrain-lodgen-input.txt" -Force
+    foreach ($w in $Worlds) { Copy-Item "$Tools\xlodgen\xLODGen\Edit Scripts\LODGen_Terrain_$w.txt" "$Work\out\terrain-lodgen-input-$w.txt" -Force }
     Set-ToolKey terrain
     }
     # our own pass over xLODGen's output, rerunnable alone: the counts, the world rule, the mesh pass, the link
@@ -617,9 +626,11 @@ switch ($Step) {
     do { $txt = Tool-Text $p; if ($txt -match 'generated successfully') { break }; Start-Sleep 5 } while (((Get-Date) - $t1).TotalMinutes -lt 10)
     Set-Content "$Work\logs\dyndolod-messages.txt" $txt
     if ($txt -notmatch 'generated successfully') { $p | Stop-Process -Force; throw 'dyndolod: did not complete' }
-    $bto = @(Get-ChildItem "$($Out.dyndolod)\meshes\terrain\$World\objects" -Filter *.bto -EA SilentlyContinue).Count
-    Say "dyndolod: $bto object LOD files of $World under $($Out.dyndolod)"
-    if (-not $bto) { $p | Stop-Process -Force; throw "dyndolod: no object LOD of $World under $($Out.dyndolod) (its preset's OutputPath)" }
+    foreach ($w in $Worlds) {
+      $bto = @(Get-ChildItem "$($Out.dyndolod)\meshes\terrain\$w\objects" -Filter *.bto -EA SilentlyContinue).Count
+      Say "dyndolod: $bto object LOD files of $w under $($Out.dyndolod)"
+      if (-not $bto) { $p | Stop-Process -Force; throw "dyndolod: no object LOD of $w under $($Out.dyndolod) (its preset's OutputPath)" }
+    }
     Set-OutputKey dyndolod   # the output is whole at the finish line: marked before the leaving of the tool, which is ours
     # the finish dialog (a few seconds after the finish line) offers 'Save and Exit' when plugins were made and
     # 'Exit DynDOLOD' when none were; waited for, so the tool is never stopped while it still writes
@@ -656,7 +667,7 @@ switch ($Step) {
     }
     # only this world's LOD: another world's (a tool that also made Tamriel) would override that world in the profile
     $ow = @(foreach ($o in $Out.Values) { foreach ($d in 'meshes\terrain', 'textures\terrain') {
-      Get-ChildItem "$o\$d" -Directory -EA SilentlyContinue | % Name } }) | ? { $_ -ne $World } | Sort -Unique
+      Get-ChildItem "$o\$d" -Directory -EA SilentlyContinue | % Name } }) | ? { $_ -notin $Worlds } | Sort -Unique
     $other = Get-ChildItem $Mod -Recurse -File | ? { $r = $_.FullName.Substring($Mod.Length + 1)
       ($r -match '^(meshes|textures)\\terrain\\([^\\]+)\\' -and $Matches[2] -in $ow) -or ($_.Name -match '^DynDOLOD_(.+?)(_Alpha)?(_[a-z]+)?\.(dds|txt|json)$' -and $Matches[1] -in $ow) }
     if ($other) { Say "collect: $(@($other).Count) files of other worlds dropped"; $other | Remove-Item -Force }

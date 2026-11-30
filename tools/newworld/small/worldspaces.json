@@ -1,9 +1,9 @@
 {
- "about": "The small world's worldspaces (tools/newworld/small, docs/design/worldspaces.md): the block's west part is the mainland, its east columns a test isle, so the worldspaces step and its proof run on the block. The block lies beyond any 64-cell limit of the province, so the mainland's limit is given as a box.",
- "mainland": {"edid": "ArgoniaBlackMarsh", "name": "Black Marsh (Argonia)", "limit_box": [4, -134, 13, -119]},
+ "about": "The small world's worldspaces (tools/newworld/small, docs/design/worldspaces.md): the block's west six columns are the mainland, the rest a test isle holding two places (a map marker and two teleport cells), so the worldspaces step and its proof run on the block. The block lies beyond any 64-cell limit of the province, so the mainland's limit is given as a box.",
+ "mainland": {"edid": "ArgoniaBlackMarsh", "name": "Black Marsh (Argonia)", "limit_box": [4, -134, 9, -119]},
  "clear_cells": 1,
  "scenery_cells": 32,
  "isles": [
-  {"id": "test", "edid": "ArgoniaTestIsle", "name": "Test Isle", "box": [14, -134, 19, -119], "margin_cells": 0}
+  {"id": "test", "edid": "ArgoniaTestIsle", "name": "Test Isle", "box": [10, -134, 19, -119], "margin_cells": 0}
  ]
 }

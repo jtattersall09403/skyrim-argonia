@@ -62,7 +62,7 @@ EDITS = "out/newworld-small/placed_edits.jsonl"
 # the block's own ground patches: absent (no patch) until a test writes rows to it; the block's land, landcover and
 # paint are the block's base, made here from the cut, and the patches are laid over them as over the province's
 GROUND_PATCHES = "out/newworld-small/ground_patches.jsonl"
-READBACK = "plugin,land,textures,water,refs,ecology,mist,navmesh,music,location"
+READBACK = "plugin,land,textures,water,refs,ecology,mist,navmesh,music,location,worldspaces"
 # the read-back's rows that count the whole province, by the start of their requirement, each with why
 READBACK_OFF = (
     ("water kinds against the accepted classification", "the province's accepted classification"),
