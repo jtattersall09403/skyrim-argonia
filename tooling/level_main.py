@@ -178,7 +178,8 @@ def places_of(paths: list[str]) -> list[str]:
 
 
 def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
-    """Tell an agent (agent-wake-pending) and post or update the one owner-inbox issue; once only per state."""
+    """Tell an agent (agent-wake-pending), once only per state. It is the agents' matter to clear: the owner is never
+    posted an issue for it, and the studio's start sheet already marks a place that is behind."""
     STATE.mkdir(parents=True, exist_ok=True)
     mark = STATE / "level-main-issue.json"
     try:
@@ -193,34 +194,11 @@ def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
         w.write(f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} level_main: the studio's tree {tree} is behind "
                 f"origin/main ({', '.join(places) or 'no place'}): unlanded files collide; land or delete them, then "
                 f"tooling/level_main.sh\n")
-    body = ("The studio is not showing the latest version of "
-            + (", ".join(places) if places else "some of the project's files")
-            + ". Finished changes have landed, but the studio's folder holds unfinished files that an agent has not "
-              "landed yet, and they stand in the way of the update. Nothing of yours is affected: your saves and your "
-              "unsaved work are kept. An agent has been told and will land or clear these files; the studio updates by "
-              "itself once they are gone. You do not need to do anything.\n\nThe files in the way:\n"
-            + "\n".join(f"- {ln}" for ln in real_lines[:20]) + "\n")
-    inbox = os.environ.get("LEVEL_MAIN_INBOX") or f"{sys.executable} {HERE / 'owner_inbox.py'}"
-    bf = STATE / "level-main-issue.body"
-    bf.write_text(body)
-    cmd = inbox.split()
-    if held.get("number"):
-        cmd += ["--comment", str(held["number"]), "--body-file", str(bf)]
-        num = held["number"]
-    else:
-        cmd += ["--post", "check", "--title", "The studio is behind: unfinished files in the way", "--body-file", str(bf)]
-        num = None
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode == 0:
-        m = re.search(r"/issues/(\d+)", r.stdout)
-        num = num or (int(m.group(1)) if m else None)
-        mark.write_text(json.dumps({"key": key, "number": num}))
-    else:
-        print(f"level_main: the owner-inbox post failed: {r.stderr.strip()[-300:]}", file=sys.stderr)
+    mark.write_text(json.dumps({"key": key}))
 
 
 def resolved(tree: Path) -> None:
-    """The tree is level: close the issue a failed level posted, if any."""
+    """The tree is level: forget the state told (and close an issue an older version of this tool posted)."""
     mark = STATE / "level-main-issue.json"
     try:
         held = json.loads(mark.read_text())

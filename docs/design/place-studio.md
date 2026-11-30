@@ -1280,8 +1280,8 @@ git). No agent works in it: place agents work in their own worktrees and land wi
 - when a level cannot be done (real work collides with what landed), the start sheet marks each place that is
   behind "(not the latest version yet)" and, when it is opened, says in plain words that finished changes have
   landed, unfinished files are in the way, his saves and unsaved work are safe and an agent has been told; the tool
-  appends a line to `~/.argonia/state/agent-wake-pending` and posts one owner-inbox issue (updated, never repeated,
-  while the same files block; closed once the tree is level).
+  appends a line to `~/.argonia/state/agent-wake-pending` (once while the same files block) and posts the owner
+  nothing: clearing the files is the agents' work.
 - when landed code the service runs changed (any module it loaded from the repository), the service restarts itself
   under systemd once no request is in flight, nothing waits to be committed, nothing was written in the last minute,
   no finalise runs and no draft is being rebuilt; the page re-sends any write that failed, so no stroke is dropped.

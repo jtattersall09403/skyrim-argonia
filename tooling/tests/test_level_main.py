@@ -101,7 +101,7 @@ def test_level_clears_stale_copies_keeps_real_work_and_the_owners_files_and_fast
     assert g(env, main, "status", "--porcelain") == "M d.txt\n?? newworld/places/p1/edits/".strip()
 
 
-def test_real_work_in_the_way_is_named_nothing_is_lost_and_the_owner_is_told_once(scene):
+def test_real_work_in_the_way_is_named_nothing_is_lost_and_an_agent_is_told_once(scene):
     env, main, other, tmp = scene
     commit_in(env, other, {"d.txt": "d2\n"}, "d landed")
     leftovers(main)
@@ -112,15 +112,15 @@ def test_real_work_in_the_way_is_named_nothing_is_lost_and_the_owner_is_told_onc
     assert g(env, main, "rev-parse", "HEAD") == head
     assert (main / "d.txt").read_text() == "d1 with real unlanded edits\n"
     assert (main / "newworld/places/p1/edits/owner.json").exists()
-    calls = [json.loads(x) for x in (tmp / "inbox.py.log").read_text().splitlines()]
-    assert calls[0][0] == "--post" and "behind" in (tmp / "home/.argonia/state/agent-wake-pending").read_text()
-    assert "p1" in (tmp / "home/.argonia/state/level-main-issue.body").read_text()
-    level(env, main, "--auto")   # the same state again: no second post
-    assert len((tmp / "inbox.py.log").read_text().splitlines()) == 1
-    (main / "d.txt").write_text("d2\n")   # the agent lands or clears it: the next level closes the issue
+    pending = tmp / "home/.argonia/state/agent-wake-pending"
+    assert "behind" in pending.read_text() and "p1" in pending.read_text()
+    assert not (tmp / "inbox.py.log").exists()   # the owner is posted nothing: it is the agents' to clear
+    level(env, main, "--auto")   # the same state again: the agent is not told twice
+    assert len(pending.read_text().splitlines()) == 1
+    (main / "d.txt").write_text("d2\n")   # the agent lands or clears it: the next level goes through
     r = level(env, main, "--auto")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert json.loads((tmp / "inbox.py.log").read_text().splitlines()[-1])[:2] == ["--close", "7"]
+    assert not (tmp / "inbox.py.log").exists()
 
 
 def test_report_and_check_change_nothing(scene):
