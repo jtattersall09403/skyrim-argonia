@@ -289,7 +289,14 @@
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "The Brethren at Bramman's Watch keep a boat for its supplies. There is no other way off the isle (Bramman's Watch record, economy)."
+   "why": "The Brethren at Bramman's Watch keep a boat for its supplies, and Olvani's ferry comes in at the watch's jetty. Aphon Isle is its own worldspace, reached only by this ferry (owner, #111). The ferry's crew at the jetty are Olvani's, not the watch's: they are protected and outlive the watch, so a cleared watch never strands the player."
+  },
+  {
+   "place": "outlaw-camp-36-m80",
+   "mode": "boat",
+   "operator": "sea-coaster",
+   "rank": "spoke",
+   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide Camp, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's: they are protected and outlive the camp, so a cleared camp never strands the player."
   },
   {
    "place": "korydon",
@@ -694,6 +701,12 @@
    "b": "aphon-belvedere",
    "mode": "boat",
    "why": "The ferry across the strait to Aphon Isle."
+  },
+  {
+   "a": "arorha",
+   "b": "outlaw-camp-36-m80",
+   "mode": "boat",
+   "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
   }
  ],
  "remote": [
@@ -703,7 +716,7 @@
   },
   {
    "place": "shipwreck-42-m78",
-   "why": "The Resolute Crest lies in deep water off Skeith Isle, beyond any boat route. Reaching it takes a long swim and a dive from Arorha's shore."
+   "why": "The Resolute Crest lies in deep water off Skeith Isle's east shore, beyond any boat route. On the isle, it is a long swim and a dive from Rainbreaker Keep's jetty."
   }
  ]
 }

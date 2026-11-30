@@ -3982,6 +3982,11 @@
      "kind": "cooking-pot",
      "detail": "camp cook fire and drying-rack",
      "count": 1
+    },
+    {
+     "kind": "boat-stop",
+     "detail": "Arorha's boat at the south-west beach below the camp, its crew Arorha's and no part of the camp",
+     "count": 1
     }
    ]
   },
