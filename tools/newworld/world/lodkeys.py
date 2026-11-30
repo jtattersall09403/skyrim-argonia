@@ -172,7 +172,10 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
     parts = parts or esm_parts(plugin / esm)
     m = plugin / "map"
-    lod = hashlib.sha256((m / "LODSettings" / f"{world}.lod").read_bytes()).hexdigest()
+    # one worldspace or several, comma-separated (docs/design/worldspaces.md): each one's .lod, in the order given
+    lod = hashlib.sha256(b"".join((m / "LODSettings" / f"{w}.lod").read_bytes() for w in world.split(","))).hexdigest()
+    if "," not in world:   # one world: the key as it always was
+        lod = hashlib.sha256((m / "LODSettings" / f"{world}.lod").read_bytes()).hexdigest()
     bills = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_TexGen_Billboards_*.txt"))]
     rules = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_*.ini"))]
     dyn = [tools["dyndolod"], tools["dyndolod-resources"]]
@@ -193,7 +196,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--preset", default="Medium")
     ap.add_argument("--lodmodels", default="", help="the derived LOD models' manifest (its key enters dyndolod's)")
     ap.add_argument("--esm", default="ArgoniaNewWorld.esm", help="the world file's name in the plugin folder")
-    ap.add_argument("--world", default="ArgoniaBlackMarsh", help="the worldspace (its .lod's name)")
+    ap.add_argument("--world", default="ArgoniaBlackMarsh", help="the worldspace (its .lod's name), or several comma-separated")
     a = ap.parse_args(argv)
     lm = ""
     if a.lodmodels and Path(a.lodmodels).exists():

@@ -114,3 +114,11 @@ def test_the_travel_menu_pages_each_isle(monkeypatch, tmp_path):
     doc = M.generate(tmp_path, tele)
     assert {"label": "The Isle", "page": "isle-isle"} in doc["pages"]["root"]["buttons"]
     assert [b["cell"] for b in doc["pages"]["isle-isle"]["buttons"] if "cell" in b] == ["ANWKeep"]
+
+
+def test_an_isles_lod_settings_cover_its_worldspace_from_the_level_32_grid():
+    s = plan()["isles"][0]                      # scenery box 6..21 x -8..8 in the mainland's numbering, offset -14
+    x0, y0, stride, lo, hi = W.lod_settings(s)
+    assert (x0, y0) == (-32, -32) and stride == 64 and x0 % 32 == 0
+    sx0, sy0, sx1, sy1 = s["scenery_box"]
+    assert x0 <= sx0 - 14 and x0 + stride > sx1 - 14 and y0 <= sy0 and y0 + stride > sy1

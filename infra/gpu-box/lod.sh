@@ -57,6 +57,13 @@ else
   root=out/newworld; src=$root/plugin; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
 fi
+# the worldspaces the file holds (docs/design/worldspaces.md: the mainland, then each isle, from the plan beside it),
+# made in one run of each tool; WORLD stays the first, which names the small world's file
+WORLDS=$WORLD
+if [ -z "$SMALL" ] && [ -f "$src/worldspaces.json" ]; then
+  WORLDS=$("$PY" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join([p["mainland"]["edid"]] + [s["edid"] for s in p["isles"]]))' "$src/worldspaces.json")
+  PSX="-World $WORLDS"
+fi
 MW=${MWORK//\\//}   # the machine's work folder with forward slashes, for scp
 esm=$plug/$ESM; lod=$plug/map/LODSettings/$WORLD.lod
 out=$root/lod; mkdir -p "$out"
@@ -69,7 +76,7 @@ lm=$root/lodmodels   # the derived far-off models: manifest.json and a Data-shap
 plan_files() { ls "$plug"/map/DynDOLOD_SSE_* 2>/dev/null; }  # nwmap apply's TexGen billboard and DynDOLOD rule files
 KEYS=
 keys() {  # each step's key (lodkeys.py), computed once a call of this script
-  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys --plugin "$plug" --preset "$PRESET" --lodmodels "$lm/manifest.json" --esm "$ESM" --world "$WORLD")
+  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys --plugin "$plug" --preset "$PRESET" --lodmodels "$lm/manifest.json" --esm "$ESM" --world "$WORLDS")
 }
 proof() { keys; "$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["proof"][sys.argv[2]])' "$KEYS" "$1"; }
 # the code keys the small world's selftest recorded on the machine, one "<step>=<key>" a line
@@ -93,8 +100,10 @@ fetch_back() {
   "$run" get "$MW/logs" "$out/" >/dev/null 2>&1 || true
   "$run" get "$MW/metrics" "$out/" >/dev/null 2>&1 || true
   # DynDOLOD's own read-back of what got LOD (lodplan.py coverage): billboards used, the object LOD rows
-  "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Logs/DynDOLOD_SSE_BillboardsUsed_$WORLD.txt" "$out/logs/" >/dev/null 2>&1 || true
-  "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Edit Scripts/Export/LODGen_SSE_Export_$WORLD.txt" "$out/logs/" >/dev/null 2>&1 || true
+  local w; for w in ${WORLDS//,/ }; do
+    "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Logs/DynDOLOD_SSE_BillboardsUsed_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
+    "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Edit Scripts/Export/LODGen_SSE_Export_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
+  done
 }
 put_ps1() {
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra, C:\argonia\tools, C:\argonia\lod, C:\argonia\lod-small, C:\argonia\ours\newworld | Out-Null' >/dev/null
@@ -150,7 +159,9 @@ EOF
 
 do_send() {  # each file only when the machine's copy differs
   local f dst have
-  for f in "$esm:$MESM" "$lod:$MWORK\\$WORLD.lod"; do
+  local w sends=("$esm:$MESM")
+  for w in ${WORLDS//,/ }; do sends+=("$plug/map/LODSettings/$w.lod:$MWORK\\$w.lod"); done
+  for f in "${sends[@]}"; do
     dst=${f#*:}; f=${f%%:*}
     have=$("$run" ps "(Get-FileHash '$dst' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tr 'A-F' 'a-f' | tail -1)
     if [ "$have" = "$(sha256sum "$f" | cut -c1-64)" ]; then echo "send: $(basename "$f") current"
@@ -232,7 +243,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   o=$("$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step preflight $PSX" 2>&1) || true
   # the machine holds exactly what was built here: the ESM, the .lod, each plan file, each tool, the LOD models
   local x h need=()
-  for x in "$esm" "$lod" $(plan_files); do need+=("have $(basename "$x") $(sha256sum "$x" | cut -c1-64)"); done
+  for x in "$esm" $(for w in ${WORLDS//,/ }; do echo "$plug/map/LODSettings/$w.lod"; done) $(plan_files); do need+=("have $(basename "$x") $(sha256sum "$x" | cut -c1-64)"); done
   while read -r x h; do need+=("tool $x $h"); done < <("$PY" -c 'import json,sys; [print(m["id"], m["sha256"]) for m in json.load(open(sys.argv[1]))["mods"]]' "$here/lod-tools.json")
   need+=("have lodmodels $(find "$lm/meshes" -name '*_lod_*.nif' 2>/dev/null | wc -l)")
   x=$(read_machine "$o" "${need[@]}") || bad=1

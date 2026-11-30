@@ -231,6 +231,25 @@ def others_same(before: Path, after: Path) -> list[str]:
     return out
 
 
+def lod_settings(isle: dict) -> tuple[int, int, int, int, int]:
+    """An isle's LODSettings (mapdata.lod_settings' rule on its worldspace's cells, in its own numbering): the south-west
+    corner on the level-32 grid, the stride the smallest power of two covering the scenery box."""
+    from tools.newworld.world import mapdata
+    sx0, sy0, sx1, sy1 = isle["scenery_box"]
+    dx, dy = isle["offset"]
+    x0, y0 = ((sx0 + dx) // 32) * 32, ((sy0 + dy) // 32) * 32
+    span, stride = max(sx1 + dx + 1 - x0, sy1 + dy + 1 - y0), 1
+    while stride < span:
+        stride *= 2
+    return x0, y0, stride, mapdata.LEVELS[0], mapdata.LEVELS[-1]
+
+
+def write_lod(path: Path, isle: dict) -> None:
+    import struct
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(struct.pack("<hhiii", *lod_settings(isle)))
+
+
 NETWORK = REPO / "newworld/sources/travel/network.json"
 MENU = REPO / "newworld/sources/travel/menu.json"
 
@@ -342,6 +361,8 @@ def main(argv=None) -> int:
         tmp = out.with_suffix(".tmp")
         tmp.write_text(json.dumps(plan, indent=1) + "\n")
         tmp.replace(out)
+        for s in plan["isles"]:
+            write_lod(root / "plugin/map/LODSettings" / f"{s['edid']}.lod", s)
     m = plan["mainland"]
     print(f"mainland {m['edid']}: limit {m['limit_box']}, border {len(m['border'])} points, open water left before an isle's land: {m['water_left_cells']} cells")
     for s in plan["isles"]:
