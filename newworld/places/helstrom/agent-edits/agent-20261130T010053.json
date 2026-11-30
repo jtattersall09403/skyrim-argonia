@@ -1,0 +1,258 @@
+{
+ "save_id": "agent-20261130T010053",
+ "place_id": "helstrom",
+ "name": "beds clear of the partitions in Kehluk-Aa's house and the Levy Post: one across a plank wall, one across the doorway wall, a mat off the bedside stool",
+ "at": "2026-11-30T01:00:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "helstrom.LOOK587SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9399.452,
+     -6051.0,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9399.452,
+     -6029.0,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:00:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK533SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7681.833,
+     -4605.33,
+     6745.788
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7659.833,
+     -4611.33,
+     6745.788
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:00:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK535SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7922.516,
+     -4581.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7922.516,
+     -4613.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:00:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK684PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7761.0,
+     -4579.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7823.0,
+     -4579.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T01:00:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK536SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8436.145,
+     -4157.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8508.145,
+     -4157.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T01:00:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK535SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7922.516,
+     -4613.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8007.516,
+     -4623.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-30T01:00:53Z"
+  }
+ ]
+}
