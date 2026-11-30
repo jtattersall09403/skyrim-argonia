@@ -321,9 +321,8 @@ def stand(x: float, y: float, things: list[dict], bases: dict, ground) -> tuple[
         w = t.get("walk") if t.get("walk") is not None else geom.walk(bases.get(t.get("base")) or {})
         if w is not None:   # a walked piece is stood on at its deck, not at the top of its box (its posts, its rail)
             top = t["pos"][2] + float(w) * float(t.get("scale") or 1.0)
-        elif t.get("kind") != "building":
-            continue        # a rack, a stall, a table: stood beside, never on
-
+        else:
+            continue        # not a walked piece (a rack, a stall, a table, a fire pit, a crate): stood beside, never on
         if bottom <= low + 64.0 and low < top <= low + STAND_REACH:
             tops.append((top, t["id"], t))
     if not tops:

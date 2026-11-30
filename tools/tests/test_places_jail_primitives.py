@@ -69,10 +69,18 @@ class Ground:
         return 0.0
 
 
+def test_a_fire_pit_is_stood_beside_never_on():
+    """Karsh-Naal's fire pit (FXfireWithEmbersLogs01): not a walked piece, so one stands on the water or ground by it."""
+    fire = {"key": "S:fire", "edid": "FXfireWithEmbersLogs01", "model": "effects/fxfirewithemberslogs01.nif",
+            "bounds": [[-93, -129, -126], [140, 61, 186]]}
+    things = [{"id": "t.fire", "base": "S:fire", "kind": "static", "pos": [0.0, 0.0, 40.0], "rot": [0, 0, 0]}]
+    assert jail.stand(0.0, 0.0, things, {"S:fire": fire}, Ground()) == (0.0, None)
+
+
 def test_the_owing_works_at_the_landing_and_returns_the_player_to_the_street_beside_it():
     dock = {"key": "S:dock", "edid": "DockStrSol01", "bounds": [[-167, -256, -438], [161, 256, 69]]}
-    things = [{"id": "t.dock", "base": "S:dock", "kind": "building", "pos": [0.0, 0.0, 253.0], "rot": [0, 0, 0]},
-              {"id": "t.walk", "base": "S:dock", "kind": "building", "pos": [0.0, 512.0, 253.0], "rot": [0, 0, 0]}]
+    things = [{"id": "t.dock", "base": "S:dock", "kind": "building", "pos": [0.0, 0.0, 253.0], "rot": [0, 0, 0], "walk": 0.1},
+              {"id": "t.walk", "base": "S:dock", "kind": "building", "pos": [0.0, 512.0, 253.0], "rot": [0, 0, 0], "walk": 0.1}]
     people_ = [{"id": "t.res", "work": {"space": "exterior", "pos": [900.0, 900.0]}, "services": []},
                {"id": "t.boat", "work": {"space": "exterior", "pos": [0.0, 0.0]}, "services": [{"kind": "boat-stop"}]}]
     paths = [{"id": "t.p", "points": [[0.0, 300.0], [0.0, 700.0]]}]
@@ -83,9 +91,9 @@ def test_the_owing_works_at_the_landing_and_returns_the_player_to_the_street_bes
         assert "owing_chest" in str(e)
     spot = {"space": "01ElderHouse", "pos": [10.0, 20.0, 64.0], "rz": 1.5}
     got = jail.plan_owing("t", things, people_, paths, {"S:dock": dock}, Ground(), spot)
-    assert got["work"] == [0.0, 0.0, 322.0] and "landing" in got["work_how"]   # on the dock's deck, not in the water
-    assert got["back"] == [0.0, 428.0, 322.0]               # the nearest street point (64 apart) RETURN_MIN off at least
-    assert math.dist(got["bed"][:2], [0.0, 0.0]) in jail.MARKER_OFF and got["bed"][2] == 322.0
+    assert got["work"] == [0.0, 0.0, 253.1] and "landing" in got["work_how"]   # on the dock's deck (its mesh's), not in the water
+    assert got["back"] == [0.0, 428.0, 253.1]               # the nearest street point (64 apart) RETURN_MIN off at least
+    assert math.dist(got["bed"][:2], [0.0, 0.0]) in jail.MARKER_OFF and got["bed"][2] == 253.1
     assert got["chest"] == {"space": "01ElderHouse", "pos": [10.0, 20.0, 64.0], "rz": 1.5}   # the drafter's spot
     del people_[1]["services"][0]                                               # no landing: the busiest work stop
     assert jail.work_spot(people_ + [{"id": "t.r2", "work": {"pos": [900.0, 900.0]}}])[0] == (900.0, 900.0)

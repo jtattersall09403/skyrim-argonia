@@ -158,7 +158,7 @@ IDSPACE_DRESSING = IDSPACE + "#dressing"
 FORMIDS = "src:newworld/sources/world_formids.json"       # the world file's form ids by name: the writer adds, never changes
 BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/spaces/exterior/refs.jsonl",
                 "src:newworld/places/*/arrival.json",
-                "src:tools/places/__init__.py", "src:tools/places/variant.py")   # which folders are built places
+                "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/variant.py")   # which folders are built places
 DBPY = "src:tools/argonia_world/db.py"
 # the world's origin: every position the map's frame gives, and every seed and identity read in the map's frame
 ORIGIN = ("src:tools/newworld/frame.py", "src:newworld/sources/world_origin.json")
@@ -241,7 +241,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/region_relief.json", "src:newworld/sources/terrain_held.json",
                  "src:newworld/sources/water_overrides.json", "src:newworld/sources/water_owner_bodies.png",
                  "src:tools/newworld/terrain.py", "src:tools/newworld/terrain_*.py", *ORIGIN,
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py",
+                 "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/variant.py",
                  "src:tools/newworld/tiles.py", "src:tools/newworld/water_held.py"),
           writes=("out:newworld/terrain/build.json", "out:newworld/terrain/inputs.json",
                   "out:newworld/terrain/heightmap.npy", "out:newworld/terrain/check.json",
@@ -452,7 +452,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/stock/power.json", "src:newworld/sources/stock/recipe_rules.json",
                  "src:newworld/sources/stock/materials.json", "src:newworld/sources/stock/scale.json",
                  "src:tools/newworld/world/smithing.py", "src:tools/places/stock/split.py",
-                 "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/__init__.py",
+                 "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py",
                  "src:tools/places/extract.py", "src:tools/places/stock/__init__.py"),
           writes=("out:newworld/plugin/smithing/records.json",), gb=1.0, minutes=0.5),
     Stage("esm", "ArgoniaNewWorld.esm written, the map data applied, the isles made worldspaces of their own "
@@ -472,7 +472,7 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/dressing/manifest.json", "out:newworld/plugin/smithing/records.json",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", f"ext:{GAME}/Black Marsh.esm", LAID,
                  "src:tools/newworld/world/world.sh", "src:tools/newworld/ecology/loot_check.py", "src:tools/argonia_world/esm.py", FORMIDS),
-          check_reads=("src:tools/newworld/world/smithing.py", "src:tools/places/__init__.py", "src:tools/places/extract.py",
+          check_reads=("src:tools/newworld/world/smithing.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/extract.py",
                        "src:tools/places/stock/__init__.py", "src:tools/places/stock/records.py", "src:tools/places/stock/split.py"),
           adds=(FORMIDS,),
           writes=("out:newworld/plugin/ArgoniaNewWorld.esm", "out:newworld/plugin/ArgoniaNewWorld.json",
