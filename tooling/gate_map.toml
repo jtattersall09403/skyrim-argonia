@@ -142,9 +142,10 @@ globs = ["README.md", "CLAUDE.md", "LICENSE*", ".gitignore"]
 globs = ["newworld/story/data/db/place*", "newworld/story/data/db/region*", "newworld/story/data/db/source_place*", "newworld/story/data/db/road*",
          "newworld/story/data/db/border_vertex*", "newworld/story/data/db/cell.jsonl", "newworld/story/data/db/culture.jsonl",
          "newworld/story/data/db/symbol.jsonl", "newworld/story/data/db/travel_*", "newworld/sources/travel/network.json",
-         "tools/newworld/map_page.*", "tools/newworld/atlas*"]
+         "tools/newworld/map_page.*", "tools/newworld/atlas*",
+         "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css", "tools/tests/test_atlas_place_map_draws.py"]
 stages = ["atlas"]
-tests = ["tools/tests/test_newworld_atlas_state.py"]
+tests = ["tools/tests/test_newworld_atlas_state.py", "tools/tests/test_atlas_place_map_draws.py"]
 
 # The agent view of the studio (the look tool) and the studio's page it drives.
 [[rule]]
