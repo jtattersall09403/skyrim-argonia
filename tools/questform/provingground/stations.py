@@ -41,10 +41,17 @@ EXPECT = HERE / "expect"
 PLACE = "proving-ground"
 PLUGIN = "ArgoniaProvingGround.esp"
 NW_WORLD = "000800:ArgoniaNewWorld.esm"
-# the proving ground's centre in game cell (1, -115), Valley of Storms, measured by its place draft: flat dry ground
-# at 200 to 224 over x 5200..9200 (posts 1 to 10), no water, trees or rocks on the strip, outside the margin band,
-# 369 m from the nearest place and about 585 m from Stormhold
-CX, CY = 7200.0, -469700.0
+# the proving ground's centre in the map's own numbering (frame.source_cell: game cell (1, -115) at shift zero), Valley
+# of Storms, measured by its place draft: flat dry ground at 200 to 224 over source x 5200..9200 (posts 1 to 10), no
+# water, trees or rocks on the strip, outside the margin band, 369 m from the nearest place and about 585 m from
+# Stormhold; made the world's through the origin at use (centre()), so a move of the origin moves it too
+SOURCE_CENTRE = (7200.0, -469700.0)
+
+
+def centre() -> tuple[float, float]:
+    """The ground's centre in world units: the map's numbering moved by the world's origin (tools/newworld/frame)."""
+    from tools.newworld import frame
+    return SOURCE_CENTRE[0] + frame.SHIFT_UNITS[0], SOURCE_CENTRE[1] + frame.SHIFT_UNITS[1]
 PERSON = "01412F:Skyrim.esm"                   # an Argonian base (Neetrenaza), templated under each keeper's own name
 CREATURE = "0E4011:Skyrim.esm"                 # a mudcrab
 CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the builder gives each its own exact contents
@@ -1136,6 +1143,7 @@ def site_faults(db: Path = tl.REPO / "newworld/story/data/db") -> list[str]:
     if me is None:
         return [f"no place record {PLACE}"]
     out = []
+    CX, CY = centre()
     if (me["world_x"], me["world_y"]) != (CX, CY):
         out.append(f"the ground's centre {CX:.0f},{CY:.0f} is not its place record's "
                    f"{me['world_x']:.0f},{me['world_y']:.0f}")

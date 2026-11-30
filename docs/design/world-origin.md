@@ -103,6 +103,7 @@ Project Tamriel's map; index = a sample or row counted from a stored origin.
 | Agent edits, studio saves, notes | `agent-edits/*.json`, `edits/*.json`, `edits/notes.jsonl` | op, note | every exterior vector of every op, `before` and `after` alike; things' `pos`, the camera's `view.at` |
 | The owner's autosave | `out/places/autosave/<place>.json` | place | as the saves (`--autosave`). His studio tabs are closed first |
 | Walk and travel spots, the small world's block | `tools/newworld/teleports.py` (`WALK`, `SPOTS`), `tools/newworld/small/__init__.py` (`BLOCK`) | cells | written in the map's numbering and made the world's through the origin |
+| The proving ground's centre and its station forms | `tools/questform/provingground/stations.py` (`SOURCE_CENTRE`, `centre()`), its forms `forms/pg*.json` | units | the centre written in the map's numbering and made the world's through the origin; the forms made again by `stations write` |
 | Travel network, quests, talk | `newworld/sources/travel/`, `newworld/story/quests/`, `talk/` | place ids, anchors | nothing: no positions |
 | The world file and its map data | `out/newworld/plugin/ArgoniaNewWorld.esm`, its stamp, checks, `.lod` | records | written again by the `esm` stage from the relabelled outputs |
 | Place builds | `out/places/bundles`, `shards/*/plan.json`, `nav/` | cells, units | made again: the ground bundles extracted from the moved world file, then each place built from its moved files |

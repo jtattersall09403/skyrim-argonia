@@ -54,7 +54,7 @@ def test_a_trigger_box_takes_the_named_ground_not_arithmetic_on_a_post(place):
     assert at["x"] != posts["posts"]["23"]["things"]["x"] + 400
     posts["trigger_ground"]["at"]["x"] += 50           # the box follows posts.json
     (place / "posts.json").write_text(json.dumps(posts))
-    assert zone_at()["x"] == 7250.0
+    assert zone_at()["x"] == posts["trigger_ground"]["at"]["x"]   # posts.json's own number, whatever the origin
 
 
 def test_a_ground_posts_json_lacks_is_a_need_naming_it(place):
