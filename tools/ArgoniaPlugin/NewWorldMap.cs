@@ -331,8 +331,9 @@ static class NewWorldMap
         {
             // every worldspace's own cells (a scenery copy, 0xE00000.., is none), by their number in the mainland's frame
             var byGrid = new Dictionary<(int, int), ICellGetter>(); var cellShift = new Dictionary<(int, int), (int, int)>();
+            bool unsplit = mod.Worldspaces.Count == 1;   // counted once: on the overlay a count walks the whole group
             foreach (var w in mod.Worldspaces.Where(w => off.ContainsKey(w.EditorID ?? "")))
-                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => mod.Worldspaces.Count == 1 || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF))
+                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).Where(c => unsplit || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF))
                 {
                     var (ox, oy) = off[w.EditorID!];
                     byGrid[(c.Grid!.Point.X - ox, c.Grid.Point.Y - oy)] = c; cellShift[(c.Grid.Point.X - ox, c.Grid.Point.Y - oy)] = (ox, oy);
