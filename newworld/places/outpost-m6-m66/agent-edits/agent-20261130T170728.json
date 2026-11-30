@@ -1,0 +1,261 @@
+{
+ "save_id": "agent-20261130T170728",
+ "place_id": "outpost-m6-m66",
+ "name": "the shooting reeds grown to the hide reeds height and stood on the ground; a world stone cairn north of the hide cleared (it read as a marker); a second boulder against the fallen cypress on the crest, in the line from the south-west platform",
+ "at": "2026-11-30T17:07:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK001PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88830.0,
+     139980.0,
+     156.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88830.0,
+     139980.0,
+     172.0
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK005PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88900.0,
+     139880.0,
+     147.5
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88900.0,
+     139880.0,
+     163.5
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK006PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88980.0,
+     139790.0,
+     146.8
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88980.0,
+     139790.0,
+     162.8
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK007PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89050.0,
+     139700.0,
+     144.7
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89050.0,
+     139700.0,
+     160.8
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89140.0,
+     139610.0,
+     144.8
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -89140.0,
+     139610.0,
+     160.8
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88930.0,
+     139710.0,
+     154.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88930.0,
+     139710.0,
+     170.0
+    ],
+    "scale": 3.0,
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "veg.clear",
+   "space": "exterior",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002405",
+     "pos": [
+      -89531.3,
+      141012.5,
+      101.8
+     ],
+     "ref": "ArgoniaNewWorld.esm:5856CB",
+     "by": "agent",
+     "why": "a world stone cairn 13 m north of the reed hide: stacked stones read as a hand-made marker beside a hide meant to be unfound"
+    }
+   ],
+   "call": "fault",
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-11-30T17:07:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK013PLACE",
+    "base": "King of the Murkmire.esp:03A89A",
+    "kind": "rock",
+    "pos": [
+     -83030.0,
+     139640.0,
+     260.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00713
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "a boulder on the crest of the rise against the fallen cypress, where the line from the south-west platform to the reed hide passes over it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-11-30T17:07:28Z"
+  }
+ ]
+}
