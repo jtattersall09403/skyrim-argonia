@@ -88,7 +88,7 @@ game and prose conditions habitually forget it.
 | `expelledFrom` | faction `id` | expulsion state |
 | `dispositionAtLeast` | npc `id`, `int` | per-NPC disposition (76 §125) |
 | `owingAtLeast` | region `id`, `int` | the crime-as-Owing ledger, **per region** (0039) |
-| `owingHere` | none | an open Owing in the region the player stands in (the ledger, 0151; the owing greetings) |
+| `owingHere` | none | an open Owing in the player's own region (the ledger, 0151; the owing greetings) |
 | `worstCrimeIs` | region `id`, `enum{trespass,pickpocket,theft,assault,murder}` | the worst open crime on that region's ledger by the faction crime weights |
 | `notorietyTier` | region `id`, `enum` | notoriety bands |
 | `settlementStandingAtLeast` | settlement `id`, `int` | the customs/favours ladder (0039) |
@@ -153,8 +153,8 @@ Actions are the only way authored content changes the world. Every one is data.
 ### B3. Items, rewards and money
 
 `giveItem(item, count)` · `takeItem(item, count)` · `giveGold(int)` ·
-`takeGold(int)` · `grantAbility(spell, name)` · `removeAbility(spell, name)` *(a spell, power or lasting ability: its form key and the name the player sees; once-per-day powers, incl. Hist
-communion — 0042 §1)* · `grantPerk(perk, name)` · `removePerk(perk, name)` *(a perk of the load order: its form key and the name the player sees)* · `raiseSkill(skill, n)` *(n from 1 to 10)* · `grantMapMarker(marker)` *(a marker of the quest, shown on the map)* · `openRecipe(item, bench, [[item, count], ...])` *(a stage's result: from then the player can make the item at the forge, cookpot, tanning rack or smelter from 1 to 6 things)* · `learnIngredient(item)` *(an ingredient of the load order: every effect known)* · `giveHome(cell)` *(an interior cell of the load order: the room and the unowned things in it become the player's)* · `setPrice(service, int)` ·
+`takeGold(int)` · `grantAbility(spell, name)` · `removeAbility(spell, name)` *(a spell, power or lasting ability: its form key and its name as the player sees it; once-per-day powers, incl. Hist
+communion — 0042 §1)* · `grantPerk(perk, name)` · `removePerk(perk, name)` *(a perk of the load order: its form key and its name on the player's screen)* · `raiseSkill(skill, n)` *(n from 1 to 10)* · `grantMapMarker(marker)` *(a marker of the quest, shown on the map)* · `openRecipe(item, bench, [[item, count], ...])` *(a stage's result: from then the player can make the item at the forge, cookpot, tanning rack or smelter from 1 to 6 things)* · `learnIngredient(item)` *(an ingredient of the load order: every effect known)* · `giveHome(cell)` *(an interior cell of the load order: the room and the unowned things in it become the player's)* · `setPrice(service, int)` ·
 `grantServiceAccess(service)` · `setDoorAccess(door, enum)` · `giveOwnership(ref)` *(an owned container or thing becomes the player's: what it holds is theirs to take, not stolen)*
 
 A favour (decision 0141) needs no verb: `completeQuest(quest)` marks paid

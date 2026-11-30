@@ -194,7 +194,7 @@ Built from: Its main source is Military Camp Hjaalmarch Imperial (Skyrim), which
 
 It promises the player: General goods trader: the cook's stall of dried fish and lamp oil; Free bed: a bench in the hut; Cooking pot: the cook's fire among the tents; Common harvestables: sedge and swamp fungus on the reed beds (x2); Dangerous wildlife: mudcrabs on the river bank and one young crocodile in the reed beds (x3); Lesser treasure: the gang-master's strongbox in the hut. <!-- place_give:outpost-m13-m65/0; place_give:outpost-m13-m65/1; place_give:outpost-m13-m65/2; place_give:outpost-m13-m65/3; place_give:outpost-m13-m65/4; place_give:outpost-m13-m65/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are settled (band 1 of 5, foes about level 1); the calmest way in crosses settled ground; its loot is of the settled band. The camp is safe. Mudcrabs work the river bank and one young crocodile lies in the reed beds. <!-- place_note:outpost-m13-m65/dangers --> <!-- place_law:outpost-m13-m65; place_danger:outpost-m13-m65 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are settled (band 1 of 5, foes about level 1), as its record sets them; the calmest way in crosses settled ground; its loot is of the settled band. The camp is safe. Mudcrabs work the river bank and one young crocodile lies in the reed beds. <!-- place_note:outpost-m13-m65/dangers --> <!-- place_law:outpost-m13-m65; place_danger:outpost-m13-m65 -->
 
 The nearest stop is the coach stop at Slough Point, 470 m away across the marsh on foot. Roads run from it to Loriasel (track, 170 m south-east), Reed-Sill Weir (cart road, 380 m north-east), Vel-Sapha Stand (cart road, 750 m south-west) and Gemin (track, 940 m north). <!-- travel_approach:outpost-m13-m65; road_node:place=outpost-m13-m65 -->
 
@@ -212,7 +212,7 @@ Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian ca
 
 It promises the player: Fish and clams: the weir traps: eels and gar; Cooking pot: by the landing; Dangerous wildlife: mudcrabs on the bank and two young crocodiles below the weir (x4); Lesser treasure: a thief's sack of eels from the robbed traps and coin hidden in the reeds; Rare harvestable: Sithis' beard, a grey moss hanging on the woven weir (x2). <!-- place_give:outpost-m11-m63/0; place_give:outpost-m11-m63/1; place_give:outpost-m11-m63/2; place_give:outpost-m11-m63/3; place_give:outpost-m11-m63/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are settled (band 1 of 5, foes about level 1); the calmest way in crosses settled ground; its loot is of the settled band. Two young crocodiles lie below the weir where the offal goes in, mudcrabs work the bank and the log walk is slick. The camp is safe; the creek downstream toward Mirasel is not. <!-- place_note:outpost-m11-m63/dangers --> <!-- place_law:outpost-m11-m63; place_danger:outpost-m11-m63 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are settled (band 1 of 5, foes about level 1), as its record sets them; the calmest way in crosses settled ground; its loot is of the settled band. Two young crocodiles lie below the weir where the offal goes in, mudcrabs work the bank and the log walk is slick. The camp is safe; the creek downstream toward Mirasel is not. <!-- place_note:outpost-m11-m63/dangers --> <!-- place_law:outpost-m11-m63; place_danger:outpost-m11-m63 -->
 
 The nearest stop is the rootworm stop at Jal-Veesa, 520 m away by road. Roads run from it to Ashgate Landing (cart road, 380 m south-west) and Jal-Veesa (cart road, 520 m east). <!-- travel_approach:outpost-m11-m63; road_node:place=outpost-m11-m63 -->
 
@@ -230,7 +230,7 @@ Built from: Its main source, Huluxinoag (King of the Murkmire), is an Argonian v
 
 It promises the player: Fish and clams: the traps: eels and carp; Cooking pot: by the drying rack; Tanning rack: on the platform; Apothecary: Heem-Jasa, the tree's minder, selling swamp fungus and remedies; Skill trainer: Adept Alchemy trainer, Heem-Jasa; Hostile occupants: three Unbound sap-takers at the reed hide (x3), 130 m west at the reed hide beside a lone dead tree west of the weir; Lesser treasure: jars of sap and the sap-takers' packs at the reed hide. <!-- place_give:outpost-m6-m66/0; place_give:outpost-m6-m66/1; place_give:outpost-m6-m66/2; place_give:outpost-m6-m66/3; place_give:outpost-m6-m66/4; place_give:outpost-m6-m66/5; place_give:outpost-m6-m66/6 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. The wardens are wary of strangers. Strangers wait at a reed hide beside a lone dead tree west of the weir. <!-- place_note:outpost-m6-m66/dangers --> <!-- place_law:outpost-m6-m66; place_danger:outpost-m6-m66 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. The wardens are wary of strangers. Strangers wait at a reed hide beside a lone dead tree west of the weir. <!-- place_note:outpost-m6-m66/dangers --> <!-- place_law:outpost-m6-m66; place_danger:outpost-m6-m66 -->
 
 The nearest stop is the rootworm stop at Jal-Veesa, 610 m away by road. Roads run from it to Jal-Veesa (track, 610 m north), Mirasel (track, 640 m north-west) and Ushaan Camp (track, 920 m south-west). <!-- travel_approach:outpost-m6-m66; road_node:place=outpost-m6-m66 -->
 
@@ -355,7 +355,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Reed-Sill Weir.**
 
 - The weir traps are being robbed at night, and the wardens want the thief found. <!-- place_note:outpost-m11-m63/hooks -->
-- Sithis' beard, a moss tree-minders use, hangs on the woven weir, over the shallows where the crocodile lies. <!-- place_note:outpost-m11-m63/hooks -->
+- Sithis' beard, a moss for the tree-minders' use, hangs on the woven weir, over the shallows where the crocodile lies. <!-- place_note:outpost-m11-m63/hooks -->
 
 **Teel-Fen Weir.**
 

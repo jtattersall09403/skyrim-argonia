@@ -45,7 +45,7 @@ ours. We named ourselves for her trick. We have never sent a coin to any guild i
 
 **What the player is shown.** The Eelskins rob merchants, smugglers and an Archwarden fort, and they pay well. Their
 leader, Swims-Without-Ripples, is planning one great theft: the treasury of the Xeech-Leel themselves, in the
-council house of their seat at Helstrom, the city no invader has ever taken (the place's record). It holds the gold
+council house of their seat at Helstrom, the city never taken by invaders (the place's record). It holds the gold
 that the An-Xileel took from Old Imperial Lilmoth when they looted it (`lilmoth.md:79-80`), which passed to the
 Xeech-Leel when the An-Xileel fell after Umbriel (`argonia-4e201-state.md` §1). Then, with the heist planned, the
 Lampbearers close in on the guild, and two rivals offer the Eelskins a way past them.
@@ -57,7 +57,7 @@ back. She has not told the player that the Lampbearers' case against the guild b
 Fort Gysilla, or that she will trade with either rival to save her heist.
 
 **Why it does not touch the main quest.** The treasury lies in the council house, not in the Toh-Reel-Ka's quiet
-house or any place the main quest uses. A player seen in the theft is wanted only by the council house's wardens, and
+house or any place in the main quest. A player seen in the theft is wanted only by the council house's wardens, and
 the bounty can be paid. The Xeech-Leel blame no one by name.
 
 ## 3. The people who matter

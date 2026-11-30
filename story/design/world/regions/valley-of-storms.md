@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Stormhold (also called Silyanorn)
 
-A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (the office the city invented); the Hist tree in the town square; 90 people live there. It is not built yet. <!-- place:stormhold -->
+A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square; 90 people live there. It is not built yet. <!-- place:stormhold -->
 
 Stormhold is the largest settlement of Shadowfen and a major city of Black Marsh, near the banks of the river that forms the border with Morrowind. It is the city of the Valley of Storms and the likeliest first sight of the province for a newcomer. <!-- place_note:stormhold/overview --> The waterfall, the ravine-severed mounds, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. Only the population has not recovered. The Vicecanons keep the river customs and the frontier screen's offices here. <!-- place_note:stormhold/present --> Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. <!-- place_note:stormhold/people --> Barsaebic Ayleids founded Silyanorn here after 1E 198; the Hist later conquered them, by legend. The Dunmer used the site as the foothold of their slave trade, adding stone roads, light posts and bridges and the city invented the Vicecanon office to try slavers. It was the Pact's capital of Black Marsh in 2E, held a prison under Warden Quintus Varus in the late 3E and was overrun but lightly damaged by Umbriel's undead in 4E 48. <!-- place_note:stormhold/history -->
 
@@ -132,7 +132,7 @@ It is to be built from Stendarr's Outpost in Wyrmstooth.esp (a village: 10 build
 
 A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 8 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
 
-Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for the sap their crews draw. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
+Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for the sap that their crews draw. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
 
 Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
 
@@ -158,7 +158,7 @@ Built from: Its main source, Whistling Mine (Skyrim), is a small mine of one int
 
 It promises the player: Ore or mineral vein: geode veins (amethyst and garnet: the Stormhold Crystal) (x4); Ore or mineral vein: iron ore (x2); Smelter: in the tipping-yard; Dangerous wildlife: giant spiders in the walled-off galleries (x5); Boss fight: a giant spider brood-mother in the deepest gallery; Boss chest: behind the old wall. <!-- place_give:mine-5-m64/0; place_give:mine-5-m64/1; place_give:mine-5-m64/2; place_give:mine-5-m64/3; place_give:mine-5-m64/4; place_give:mine-5-m64/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Rockfall traps in the timber-propped galleries. Giant spiders nest in the old walled-off galleries deeper in. <!-- place_note:mine-5-m64/dangers --> <!-- place_law:mine-5-m64; place_danger:mine-5-m64 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Rockfall traps in the timber-propped galleries. Giant spiders nest in the old walled-off galleries deeper in. <!-- place_note:mine-5-m64/dangers --> <!-- place_law:mine-5-m64; place_danger:mine-5-m64 -->
 
 The nearest stop is the boat stop at Stormhold, 930 m away across the marsh on foot. Roads run from it to Nuxhal (track, 250 m south-east), Tenmal (track, 550 m north-west), Ranvos Landing (track, 670 m south-west) and Reeka-Veesa (track, 970 m south). <!-- travel_approach:mine-5-m64; road_node:place=mine-5-m64 -->
 
@@ -194,7 +194,7 @@ Built from: Its main source, Military Camp Winterhold Sons (Skyrim), is a Nordic
 
 It promises the player: Common harvestables: sedge and swamp fungus on the cut beds (x2); Free bed: a lean-to; Cooking pot: the camp fire; Dangerous wildlife: mudcrabs on the mud bank and one young crocodile in the cut channels (x3); Lesser treasure: the gang-master's strongbox in his lean-to. <!-- place_give:outpost-m3-m60/0; place_give:outpost-m3-m60/1; place_give:outpost-m3-m60/2; place_give:outpost-m3-m60/3; place_give:outpost-m3-m60/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
 
 The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Causeway-Head Post (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
 
@@ -212,7 +212,7 @@ Built from: Its main source, Imperial Camp (Wyrmstooth), gives a small military 
 
 It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: a drowned trader's strongbox under the weir. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
 
 The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
 
@@ -357,7 +357,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Tenmal Pits.**
 
-- A vein that hums; a pit-boss who wants someone to go through the wall the old delvers built across a gallery. <!-- place_note:mine-5-m64/hooks -->
+- A vein that hums; a pit-boss who wants someone to go through the old delvers' wall across a gallery. <!-- place_note:mine-5-m64/hooks -->
 
 **Nenria.**
 

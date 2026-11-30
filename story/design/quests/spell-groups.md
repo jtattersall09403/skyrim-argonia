@@ -1,6 +1,6 @@
 # Spells by use
 
-The spells a faction's quests can teach and ask for, sorted by what they are used for. The groups are the owner's
+The spells open to a faction's quests, to teach or to ask for, sorted by what they are used for. The groups are the owner's
 (2026-11-16). Each group lists Skyrim's own spells first, then the spells that Magic Expanded adds (our mod list,
 row 73, read from its plugin). A faction's plot picks its spells from here.
 
@@ -72,7 +72,7 @@ nothing else of theirs is sold, placed or given. Who sells and teaches each, and
 | Restoration | Resist Elements, Black Hand (Odin); Leech Seed, Necroplague, Horrid Wilting, Decompose, Bone Spirit, Ghostwalk (Apocalypse); Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Spirit of the Oak (Triumvirate) | combat, necromancy (Bone Spirit) |
 
 The seventeen Hist powers of communion are greater powers, one per living tree, learnt by a deed (the same file,
-`communion`). Spellmaking (Fourth Era Spell-Crafting) is a book the Sisei-Xul give after three communions.
+`communion`). Spellmaking (Fourth Era Spell-Crafting) is a book given by the Sisei-Xul after three communions.
 
 ## Gaps
 

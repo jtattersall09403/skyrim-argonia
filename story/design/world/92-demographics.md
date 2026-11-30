@@ -150,7 +150,7 @@ This is a qualitative synthesis. It is not a representative survey. The design a
 
 The register's per-magnitude bands (M3 12–35, M4 40–120, M5 150–400) count
 **total placed objects**: buildings, structures, props and dressing together.
-They are not a building count. The count a blueprint is judged on is the
+They are not a building count. A blueprint is judged on its count, which is the
 Morrowind ratio — Balmora reads as a city on roughly 40 buildings and
 structures, so an M5 is 50–80 of them, with the rest of the register's figure
 made up of the props and dressing that make the place look inhabited
@@ -191,7 +191,7 @@ slot clauses:
    that cast member's id and name, never a second identity.
 2. **Race and sex** are drawn deterministically (seeded by the id) from the
    zone's population priors (§82) restricted by the place's `culture` and
-   any race the slot text names; sex is even unless the slot or the cast
+   any race named in the slot text; sex is even unless the slot or the cast
    says otherwise (decision 0054: sex is an axis).
 3. **Name** by the culture register's form for that race and region
    (quests 35 §54; style guide §1.5): Jel or translated Tamrielic for

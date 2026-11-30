@@ -68,7 +68,7 @@ Built from: Its main source, Murkmire (Black Marsh & Valenwood), is a town of 34
 
 It promises the player: Boat stop: raft-masters at the town docks; General goods trader: a Dunmer chandler selling rope, salvage, rice and lake fish; Fence: a Khajiit fence in the beached ship's hold; Bookseller: the chandler's shelf of salvaged books and sea-charts; Spell vendor: the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; Skill trainer: Illusion, Expert, the hedge-mage; Arcane enchanter: the hedge-mage's enchanting table in the hall; Alchemy lab: an alchemy bench in the hall; Innkeeper or food seller: the beached ship's tavern; Rented room: a berth in the beached ship; Fish and clams: lake fish and eels off the docks; Dangerous wildlife: lake crocodiles; Lesser treasure: the turned-out crew's stash. <!-- place_give:yulca/0; place_give:yulca/1; place_give:yulca/2; place_give:yulca/3; place_give:yulca/4; place_give:yulca/5; place_give:yulca/6; place_give:yulca/7; place_give:yulca/8; place_give:yulca/9; place_give:yulca/10; place_give:yulca/11; place_give:yulca/12 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are safe (band 0 of 5); the calmest way in crosses safe ground; its loot is of the safe band. Inside the town the port's peace holds, and a brawl ends at the dock edge. The lake has crocodiles, and a crew turned out of the port for breaking its peace camps on the far shore. <!-- place_note:yulca/dangers --> <!-- place_law:yulca; place_danger:yulca -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are safe (band 0 of 5), as its record sets them; the calmest way in crosses safe ground; its loot is of the safe band. Inside the town the port's peace holds, and a brawl ends at the dock edge. The lake has crocodiles, and a crew turned out of the port for breaking its peace camps on the far shore. <!-- place_note:yulca/dangers --> <!-- place_law:yulca; place_danger:yulca -->
 
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Truowa (400 m, 15 gold, 1 hour). No road reaches it. <!-- travel_stop:yulca/boat; travel_route:truowa/yulca/boat; road_node:place=yulca -->
 
@@ -104,7 +104,7 @@ Built from: Its main source, Seekhat Yol (King of the Murkmire), is an Argonian 
 
 It promises the player: Boat stop: a pilot's boat at the landing; General goods trader: salvage, rope, sea-salt and pearl-shell goods; Innkeeper or food seller: grilled fish and shellfish at the falls; Rented room: a room on the cliff platforms; Fish and clams: sea-pool fish and clams; Rare harvestable: pearls from the shoals (x2); Cooking pot: the portage-men's pot at the falls; Dangerous wildlife: slaughterfish in the sea-pool (x3); Lesser treasure: a wreck-salvage store on the shoals. <!-- place_give:seafalls/0; place_give:seafalls/1; place_give:seafalls/2; place_give:seafalls/3; place_give:seafalls/4; place_give:seafalls/5; place_give:seafalls/6; place_give:seafalls/7; place_give:seafalls/8 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses settled ground; its loot is of the wild band. Falls from the wet rocks and rope-bridges, slaughterfish in the sea-pool and Skeith pirates who raid the landing. <!-- place_note:seafalls/dangers --> <!-- place_law:seafalls; place_danger:seafalls -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Falls from the wet rocks and rope-bridges, slaughterfish in the sea-pool and Skeith pirates who raid the landing. <!-- place_note:seafalls/dangers --> <!-- place_law:seafalls; place_danger:seafalls -->
 
 It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (690 m, 15 gold, 1 hour) and Thorn (3.2 km, 35 gold, 2 hours). Roads run from it to Tidewatch Homestead (track, 280 m north-west). <!-- travel_stop:seafalls/boat; travel_route:archon/seafalls/boat; travel_route:seafalls/thorn/boat; road_node:place=seafalls -->
 
@@ -122,7 +122,7 @@ Built from: Its main source, Kynesgrove (Skyrim), gives the layout of a coastal 
 
 It promises the player: Innkeeper or food seller: grilled fish, eel and rice at the guesthouse; Rented room: a room in the guesthouse; Fish and clams: estuary fish, eels and clams; Common harvestables: shore reeds and inlet shellfish (x4); Dangerous wildlife: coastal crocodiles and mudcrabs (x3); Lesser treasure: a smugglers' cache on the bluff under the signal light. <!-- place_give:renhu/0; place_give:renhu/1; place_give:renhu/2; place_give:renhu/3; place_give:renhu/4; place_give:renhu/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Coastal crocodiles, mudcrabs on the inlet shore and smugglers camped on the inlet in the dark. <!-- place_note:renhu/dangers --> <!-- place_law:renhu; place_danger:renhu -->
 
 The nearest stop is the boat stop at Seafalls, 510 m away over water. Roads run from it to Redclay Watch (track, 200 m south-west). <!-- travel_approach:renhu; road_node:place=renhu -->
 
@@ -140,7 +140,7 @@ Built from: Its main source, Darkwater Crossing (Skyrim), gives the river-villag
 
 It promises the player: Innkeeper or food seller: eel-paste, rice and dried fish; Fish and clams: lake fish and clams along the landing; Common harvestables: water-lilies and rice on the terraces (x5); Free bed: a bed in the elders' mound; Dangerous wildlife: lake crocodiles and slaughterfish (x3); Lesser treasure: a fisher's lockbox on the point. <!-- place_give:gaweja/0; place_give:gaweja/1; place_give:gaweja/2; place_give:gaweja/3; place_give:gaweja/4; place_give:gaweja/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Lake crocodiles, slaughterfish in the shallows and crews out of Alten Corimont who come ashore drunk. <!-- place_note:gaweja/dangers --> <!-- place_law:gaweja; place_danger:gaweja -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Lake crocodiles, slaughterfish in the shallows and crews out of Alten Corimont who come ashore drunk. <!-- place_note:gaweja/dangers --> <!-- place_law:gaweja; place_danger:gaweja -->
 
 The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh on foot. Roads run from it to Badal (track, 590 m south), Xibcan (track, 1.1 km south-east), Redclay Watch (track, 1.1 km east), Inoja (track, 1.1 km north-east), Tazhul (track, 1.8 km north) and Noota Nara (track, 2.0 km north). <!-- travel_approach:gaweja; road_node:place=gaweja -->
 
@@ -158,7 +158,7 @@ Built from: Its main source, Saxhleel Camp (Journey to Baan Malur), gives a smal
 
 It promises the player: General goods trader: clay pots, tools, reed rope and river food from the diggers' stalls; Oven: a clay bread oven beside the village kiln; Common harvestables: river reeds and marsh herbs along the bend (x4); Free bed: the guest mound, shared with the diggers; Dangerous wildlife: crocodiles at the river mouth (x2); Lesser treasure: a digger's cache under the buried hall's door. <!-- place_give:joxhi/0; place_give:joxhi/1; place_give:joxhi/2; place_give:joxhi/3; place_give:joxhi/4; place_give:joxhi/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Steep pit walls to fall from, crocodiles at the river mouth and Sarpa raiders from the west who come for tools. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Steep pit walls to fall from, crocodiles at the river mouth and Sarpa raiders from the west who come for tools. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
 
 The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Tazhul (track, 660 m south-west), Yuvexa (track, 740 m north), Inoja (track, 900 m south-east), Chalkmoth Pit (track, 1.0 km north-west), Noota Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
 
@@ -176,7 +176,7 @@ Built from: Its main source, Tel Eyrith (Nyhus), is a Dunmer and Nordic fishing 
 
 It promises the player: General goods trader: salted fish, rope, boat-timber and shell goods; Fish and clams: cape fish and shellfish; Common harvestables: kelp and shore shellfish (x4); Free bed: a mat in the boat-wright's loft; Dangerous wildlife: crocodiles at the inlet (x2); Lesser treasure: a smugglers' bundle behind the breakwater. <!-- place_give:khiar/0; place_give:khiar/1; place_give:khiar/2; place_give:khiar/3; place_give:khiar/4; place_give:khiar/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles at the inlet, smugglers camped on the cape and the ghosts of Mazurath on the headland. <!-- place_note:khiar/dangers --> <!-- place_law:khiar; place_danger:khiar -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles at the inlet, smugglers camped on the cape and the ghosts of Mazurath on the headland. <!-- place_note:khiar/dangers --> <!-- place_law:khiar; place_danger:khiar -->
 
 The nearest stop is the boat stop at Seafalls, 570 m away over water. Roads run from it to Mazurath (track, 470 m east) and Saltmeadow Farm (track, 660 m north-east). <!-- travel_approach:khiar; road_node:place=khiar -->
 
@@ -194,7 +194,7 @@ Built from: Its main source, Gloombound Mine (Skyrim), is a mine with one interi
 
 It promises the player: Ore or mineral vein: iron ore seams in the upper galleries (x4); Ore or mineral vein: ochre (clay-type) seams in the adit (x3); Smelter: the Company-era smelter by the headframe; Dangerous wildlife: crocodiles in the flooded drift (x3); Hostile occupants: smuggler guards in the lower galleries (x4); Boss fight: the smuggler captain who holds the lower galleries; Boss chest: boss chest; Lesser treasure: the knights' old strongbox in the lower galleries and an ore-cart cache. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
 
 The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to Brineflat Farm (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
 
@@ -230,7 +230,7 @@ Built from: Its main source, Ashimmidarum (Journey to Baan Malur), gives the spo
 
 It promises the player: Hostile occupants: ancestor ghosts and the smuggling crew, 6; Boss fight: the smuggling crew's captain on the upper tier, beside the captive; Boss chest: boss chest; Common harvestables: sea-bird eggs from the roof. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts, rotten floors over a drop in the upper tier and a sea-cave the smugglers hold, reached by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts, rotten floors over a drop in the upper tier and the smugglers hold a sea-cave, reached by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
 
 The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Saltmeadow Farm (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
 
@@ -266,7 +266,7 @@ Built from: Its main source, near Masvos (Journey to Baan Malur), gives only its
 
 It promises the player: Bookseller: Maran lore books and tracts, a shelf of them; Spell vendor: Illusion tomes to Apprentice, scrolls of calm and fear; Skill trainer: Illusion, Journeyman; Fish and clams: lake fish and eels; Dangerous wildlife: lake crocodiles in the shallows; Lesser treasure: a bandit's cache by the reed screens; Hostile occupants: bandits trying the landings, 3 to 4, 120 m east at the lake landings beyond the reed screens. <!-- place_give:icalca/0; place_give:icalca/1; place_give:icalca/2; place_give:icalca/3; place_give:icalca/4; place_give:icalca/5; place_give:icalca/6 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Illusions that freeze, calm or turn strangers on each other; lake crocodiles in the shallows; and the bandits Icalca keeps out. <!-- place_note:icalca/dangers --> <!-- place_law:icalca; place_danger:icalca -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Illusions that freeze, calm or turn strangers on each other; lake crocodiles in the shallows; and the bandits Icalca keeps out. <!-- place_note:icalca/dangers --> <!-- place_law:icalca; place_danger:icalca -->
 
 The nearest stop is the rootworm stop at Aroxhu, 450 m away across the marsh on foot. Roads run from it to Hokal-Ush (track, 1.3 km west) and Aroxhu (track, 1.3 km east). <!-- travel_approach:icalca; road_node:place=icalca -->
 
@@ -302,7 +302,7 @@ Built from: Its main source, near Dark Brotherhood Sanctuary (Wyrmstooth), gives
 
 It promises the player: Bookseller: a small shelf of Maran books and tomes; Spell vendor: Illusion tomes to Novice, scrolls; Skill book: one Illusion skill book on the shelf; Fish and clams: eels and marsh fish; Common harvestables: marsh reed and bog beacon; Dangerous wildlife: marsh crocodiles and giant snakes; Hostile occupants: illusion-casting guards for any intruder, 2, only if its own people are provoked; Lesser treasure: a locked coffer under the eldest's raft. <!-- place_give:xibcan/0; place_give:xibcan/1; place_give:xibcan/2; place_give:xibcan/3; place_give:xibcan/4; place_give:xibcan/5; place_give:xibcan/6; place_give:xibcan/7 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Illusion-casting guards on the approach, marsh crocodiles and giant snakes. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Illusion-casting guards on the approach, marsh crocodiles and giant snakes. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
 
 The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
 
@@ -320,7 +320,7 @@ Built from: Its main source, The Chaoskampf (Here There Be Monsters - Curse of C
 
 It promises the player: Spell vendor: Illusion tomes to Novice, scrolls; General goods trader: ash-glass shards, lake fish, rope; Fish and clams: river fish; Free bed: a pallet in a stilt-house, offered to a guest; Dangerous wildlife: river crocodiles at the landings; Lesser treasure: a raiders' dropped satchel. <!-- place_give:yina/0; place_give:yina/1; place_give:yina/2; place_give:yina/3; place_give:yina/4; place_give:yina/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Ancestor ghosts in the lower halls, illusions on the approach and river crocodiles. Skeith raiders try the river landings below the hamlet. <!-- place_note:yina/dangers --> <!-- place_law:yina; place_danger:yina -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Ancestor ghosts in the lower halls, illusions on the approach and river crocodiles. Skeith raiders try the river landings below the hamlet. <!-- place_note:yina/dangers --> <!-- place_law:yina; place_danger:yina -->
 
 The nearest stop is the boat stop at Inoja, 540 m away across the marsh on foot. Roads run from it to Inoja (track, 1.0 km north-west), Arorha (track, 1.0 km north-east), Zeeraxun Roost (track, 1.3 km north), Yuva-Goli (track, 1.7 km north-east), Balormaak (track, 2.5 km north) and Ayiin (track, 2.7 km north). <!-- travel_approach:yina; road_node:place=yina -->
 
@@ -338,7 +338,7 @@ Built from: Its main source, Whitewatch Tower (Skyrim), gives the spot of a look
 
 It promises the player: Grindstone: a grindstone beside the spear rack; Free bed: spear-watch mats in the tent; Follower: the watch-leader of Khiar, a spear fighter who knows the road; Hostile occupants: smuggler bands on the road (x4), 120 m north-east at the Renhu-Seafalls road beyond the bar; Lesser treasure: the smugglers' cache by the road. <!-- place_give:outpost-28-m86/0; place_give:outpost-28-m86/1; place_give:outpost-28-m86/2; place_give:outpost-28-m86/3; place_give:outpost-28-m86/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Smuggler bands from the coast and Sarpa raiders from the west. <!-- place_note:outpost-28-m86/dangers --> <!-- place_law:outpost-28-m86; place_danger:outpost-28-m86 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Smuggler bands from the coast and Sarpa raiders from the west. <!-- place_note:outpost-28-m86/dangers --> <!-- place_law:outpost-28-m86; place_danger:outpost-28-m86 -->
 
 The nearest stop is the boat stop at Seafalls, 650 m away by road. Roads run from it to Vicrium (track, 140 m south-east), Renhu (track, 200 m north-east), Xibcan (track, 600 m west), Gaweja (track, 1.1 km west), Inoja (track, 1.9 km north) and Tazhul (track, 2.6 km north-west). <!-- travel_approach:outpost-28-m86; road_node:place=outpost-28-m86 -->
 
@@ -356,7 +356,7 @@ Built from: Its main source, near Loreisian (King of the Murkmire), is a small A
 
 It promises the player: Hunter buyer: hides, skins and raw meat from the lodge; Tanning rack: the lodge rack; Cooking pot: the lodge fire; Rare harvestable: swamp fungal pod and bog beacon off the mud-bank; Free bed: a bedroll in the lodge; Dangerous wildlife: crocodiles and giant snakes on the paths; Hostile occupants: Root-Folk hunters who attack strangers on the trap line, 2, only if its own people are provoked; Lesser treasure: a hunter's stash behind the egg-racks. <!-- place_give:outpost-22-m77/0; place_give:outpost-22-m77/1; place_give:outpost-22-m77/2; place_give:outpost-22-m77/3; place_give:outpost-22-m77/4; place_give:outpost-22-m77/5; place_give:outpost-22-m77/6; place_give:outpost-22-m77/7 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles, giant snakes and the Root-Folk's own traps on every path. <!-- place_note:outpost-22-m77/dangers --> <!-- place_law:outpost-22-m77; place_danger:outpost-22-m77 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles, giant snakes and the Root-Folk's own traps on every path. <!-- place_note:outpost-22-m77/dangers --> <!-- place_law:outpost-22-m77; place_danger:outpost-22-m77 -->
 
 The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot. Roads run from it to Joxhi (track, 660 m north-east), Noota Nara (track, 980 m north-west), Yuvexa (track, 1.2 km north-east), Hirecan (track, 1.3 km west), Inoja (track, 1.4 km east) and Chalkmoth Pit (track, 1.5 km north). <!-- travel_approach:outpost-22-m77; road_node:place=outpost-22-m77 -->
 
@@ -374,7 +374,7 @@ Built from: Its main source, Solitude Lighthouse Exterior (Skyrim), is a lightho
 
 It promises the player: Free bed: the keeper's hut; Common harvestables: shoal shellfish and driftwood on the point (x3); Hostile occupants: Skeith pirates who hold the gallery (x3); Lesser treasure: the keeper's salvage chest. <!-- place_give:seafalls-lighthouse/0; place_give:seafalls-lighthouse/1; place_give:seafalls-lighthouse/2; place_give:seafalls-lighthouse/3 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Falls from the gallery, slippery rocks and Skeith pirates who hold the tower. <!-- place_note:seafalls-lighthouse/dangers --> <!-- place_law:seafalls-lighthouse; place_danger:seafalls-lighthouse -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Falls from the gallery, slippery rocks and Skeith pirates who hold the tower. <!-- place_note:seafalls-lighthouse/dangers --> <!-- place_law:seafalls-lighthouse; place_danger:seafalls-lighthouse -->
 
 The nearest stop is the boat stop at Seafalls, 140 m away across the marsh on foot. No road reaches it. <!-- travel_approach:seafalls-lighthouse; road_node:place=seafalls-lighthouse -->
 
@@ -392,7 +392,7 @@ Built from: Its main source, Farmhouse (Journey to Baan Malur), is a small farm 
 
 It promises the player: Common harvestables: marsh herbs and rice on the meadow (x4); Cooking pot: the farmhouse pot; Free bed: a mat in the reed house; Dangerous wildlife: crocodiles in the paddy (x2); Hostile occupants: smuggler thieves with the stolen guar (x3); Lesser treasure: the thieves' hidden bundle. <!-- place_give:farm-28-m89/0; place_give:farm-28-m89/1; place_give:farm-28-m89/2; place_give:farm-28-m89/3; place_give:farm-28-m89/4; place_give:farm-28-m89/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the paddy, marsh predators for the herd and smuggler thieves. <!-- place_note:farm-28-m89/dangers --> <!-- place_law:farm-28-m89; place_danger:farm-28-m89 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Crocodiles in the paddy, marsh predators for the herd and smuggler thieves. <!-- place_note:farm-28-m89/dangers --> <!-- place_law:farm-28-m89; place_danger:farm-28-m89 -->
 
 The nearest stop is the boat stop at Seafalls, 190 m away across the marsh on foot. Roads run from it to Brineflat Farm (track, 210 m north), Mazurath (track, 510 m south) and Khiar (track, 660 m south-west). <!-- travel_approach:farm-28-m89; road_node:place=farm-28-m89 -->
 
@@ -410,7 +410,7 @@ Built from: Its main source, Hlaalu Farm (Skyrim), gives the small farm layout o
 
 It promises the player: Common harvestables: salt piles from the pans (x6); Cooking pot: the boiling shed's salt pot; Free bed: a mat in the reed house; Dangerous wildlife: mudcrabs on the pans (x2); Hostile occupants: smugglers who return for the cache (x2); Lesser treasure: the smuggler's cache in the pans. <!-- place_give:farm-28-m87/0; place_give:farm-28-m87/1; place_give:farm-28-m87/2; place_give:farm-28-m87/3; place_give:farm-28-m87/4; place_give:farm-28-m87/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs on the pans and smugglers passing on the road. <!-- place_note:farm-28-m87/dangers --> <!-- place_law:farm-28-m87; place_danger:farm-28-m87 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs on the pans and smugglers passing on the road. <!-- place_note:farm-28-m87/dangers --> <!-- place_law:farm-28-m87; place_danger:farm-28-m87 -->
 
 The nearest stop is the boat stop at Seafalls, 430 m away by road. Roads run from it to Vicrium (track, 90 m north-east), Tidewatch Homestead (track, 150 m east) and Saltmeadow Farm (track, 210 m south). <!-- travel_approach:farm-28-m87; road_node:place=farm-28-m87 -->
 
@@ -428,7 +428,7 @@ Built from: Its main source, Crabbers Shanty (Skyrim), is a shore shanty of plan
 
 It promises the player: General goods trader: nets, rope, cord, dried fish and clams; Fish and clams: clams on the shingle, fish from the shallows; Cooking pot: the household hearth pot; Free bed: a pallet by the hearth, offered to a walker; Dangerous wildlife: mudcrabs on the shingle; Hostile occupants: smugglers camped on the shingle, 2 to 3; Lesser treasure: a smugglers' dropped satchel. <!-- place_give:homestead-29-m88/0; place_give:homestead-29-m88/1; place_give:homestead-29-m88/2; place_give:homestead-29-m88/3; place_give:homestead-29-m88/4; place_give:homestead-29-m88/5; place_give:homestead-29-m88/6 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs on the shingle, and smugglers who sometimes land at night and take the nets, rope and dried fish they find. <!-- place_note:homestead-29-m88/dangers --> <!-- place_law:homestead-29-m88; place_danger:homestead-29-m88 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Mudcrabs on the shingle, and smugglers who sometimes land at night and take the nets, rope and dried fish they find. <!-- place_note:homestead-29-m88/dangers --> <!-- place_law:homestead-29-m88; place_danger:homestead-29-m88 -->
 
 The nearest stop is the boat stop at Seafalls, 280 m away by road. Roads run from it to Brineflat Farm (track, 150 m west) and Seafalls (track, 280 m south-east). <!-- travel_approach:homestead-29-m88; road_node:place=homestead-29-m88 -->
 
@@ -454,8 +454,8 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Alten Corimont.**
 
-- A ship-master wants a crewman back from the camp of the crew the port turned out. <!-- place_note:yulca/hooks -->
-- A Dunmer chandler is selling a sea-chart he swears was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true. <!-- place_note:yulca/hooks -->
+- A ship-master wants a crewman back from the camp, where the port turned the crew out. <!-- place_note:yulca/hooks -->
+- A Dunmer chandler is selling a sea-chart. He swears it was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true. <!-- place_note:yulca/hooks -->
 - A small port town of smugglers and freebooters on the bank of a waterway that reaches the sea, as canon has it. <!-- place_note:yulca/overview -->
 
 **Inoja.**
@@ -522,7 +522,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Icalca.**
 
-- A Gaweja fisher has taken a raft-pole the eldest valued, and the eldest wants it back. <!-- place_note:icalca/hooks -->
+- A Gaweja fisher has taken a raft-pole, valued by the eldest, and the eldest wants it back. <!-- place_note:icalca/hooks -->
 - The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies. <!-- place_note:icalca/hooks -->
 
 **Seth-Alaxh Roost.**

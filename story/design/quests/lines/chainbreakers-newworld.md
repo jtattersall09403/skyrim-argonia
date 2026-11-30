@@ -6,7 +6,7 @@ This page is the Chainbreakers' plot, written on 2026-11-16 to the owner's words
 quest needs. Where a quest relies on something major of a place, an item or a creature, the text says in brackets
 which source place gives it and how we know: what that source's buildings, interiors and placed pieces are, or
 that the thing is added from a named mod or from Skyrim. Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)),
-with the additions listed in section 11. The family the Chainbreakers fight has its own page:
+with the additions listed in section 11. The Chainbreakers' enemy family has its own page:
 [House Ulvarys](owing-house.md).
 
 **Words.** *The Owing*: the marsh's sentence, months of owed work in place of a cell. *Nushmeeko*: one month of
@@ -84,7 +84,7 @@ Lamps worked in secret against a law; Mere-Halu wants a ruling that makes the la
 
 **Who carries it now.** Mere-Halu keeps the two lamps in the Well-Room. Her grandmother's grandmother was one of the
 runaways the Twin Lamps led out of Tear, and Mere-Halu was born owing in Thorn's saltrice fields all the same.
-Llaros Seloth, Tirasa's great-nephew, keeps the Thorn safe house his family has run since the Twin Lamps' days,
+Llaros Seloth, Tirasa's great-nephew, keeps the Thorn safe house, run by his family since the Twin Lamps' days,
 and is proud of it (section 4 says what he hides).
 
 **The history and the name, asked.** From joining, the player can ask Llaros Seloth in Thorn about "the
@@ -96,7 +96,7 @@ own in the Well-Room.
   there was nobody left to lead out, so the lamps went into a box. Forty years ago my great-aunt Tirasa saw the
   Owing doing to our own people what Dres had done, and she lit them again, with a sword beside them this time."
 - *The name* (Llaros): "Nobody here wears iron. House Ulvarys binds people with a roll, and a roll is a chain you cannot
-  see, so Tirasa named the band for the chain it breaks. Ask a keeper 'Have you seen the Twin Lamps?' and they will tell
+  see, so Tirasa named the band for breaking the chain. Ask a keeper 'Have you seen the Twin Lamps?' and they will tell
   you, 'They light the way to freedom.'"
 
 ## 3. The thing at stake
@@ -116,7 +116,7 @@ every sale of a person in 4E 201 is a sale of an Owing, and no Telvanni buyer ta
 
 The player sees this before they hear it explained. Workers in the fields are washed out. Their colour has faded
 from years away from their tree (`topics/labour-and-bondage.md:112-116`). An Argonian who dies far from their Hist may
-never reach it (`:118-122`), so the Chainbreakers bury the dead they find as well as freeing the living.
+never reach it (`:118-122`), so the Chainbreakers bury the dead as well as freeing the living.
 
 The player also knows what a roll is from the first hour of the game. They woke in the hold of an Owing barge at
 Ashgate Landing, and their own name was struck from the gang-master's roll ([main-plot](main-plot.md), section 1).
@@ -158,7 +158,7 @@ history most proudly is the one who tells their enemy where its houses stand.
 for an Owing. The owner asked for many of them, each with a story of their own. When a player asks a worker about
 the work, the worker tells that story. Some are working off a fair debt: a thief at Tenmal who stole a boat and has
 two months left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkina woman whose three months became
-nine when her hut was charged for the rice she ate, a Coldbrine digger who was born owing his father's months, a
+nine when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's months, a
 Stormhold delver sold twice in one season. Each of the second kind ends with a rumour. "There are people who take
 rolls and burn them. They call themselves Chainbreakers. They hang two lamps where they live. A herder at Saltmeadow
 Farm says they freed his cousin."
@@ -190,13 +190,13 @@ lamps. The band's nearest house is in Thorn, kept by Llaros Seloth. The journal 
 the boat from Seafalls to Thorn (35 gold). The screen fades to black. When it clears, Jeen-Wei is gone.
 **Who Breaks Chains** completes and the player is a Link, the first rank.
 
-**What shuts the door.** House Ulvarys' factor in Stormhold offers the player 100 gold for any roll they carry. A player
+**What shuts the door.** House Ulvarys' factor in Stormhold offers the player 100 gold for each roll in their pack. A player
 who sells him Jeen-Wei's roll for that gold fails **Who Breaks Chains**, and the Chainbreakers will not have them. No
 other line shuts it. House Ulvarys cannot be joined.
 
 ## 7. The chain of safe houses, and getting about
 
-The Chainbreakers have a safe house in every region that has a town. Each is a bed, a chest the player may use and a
+The Chainbreakers have a safe house in every region that has a town. Each is a bed, a chest for the player's use and a
 keeper who will not take their coin, marked by two lanterns. The player may sleep in the first two from joining, and
 in all of them from the rank of Breaker (quest 9). Each is a small addition to its place: a bed, a chest, a keeper and two lanterns, put in a room that one of the place's source interiors gives, named in the table.
 
@@ -323,7 +323,7 @@ frightens him off the farm. If it fails he and the catchers fight, and he yields
 the roll. By night a quiet player picks the barn's lock while the catchers drink in the farmhouse. Crocodiles lie in
 the irrigation ditch (Black Marsh & Valenwood's crocodile; the record's danger). Saveri fades and is gone, and the family farm their land free. *Skills:* any combat skill, Sneak, Lockpicking, Speech to intimidate. *Reward:* 200
 gold. *Leads on:* Saveri's mother says House Ulvarys pays a ferry-keeper on the road to Helstrom, and runaways who reach
-his landing are never seen again. Mere-Halu says that now House Ulvarys knows the band's name they will answer, and the
+his landing are never seen again. Mere-Halu says that now House Ulvarys knows the band's name and will answer it, and the
 band needs a chain of houses before they do. Her first link is that ferry. She marks Ranvos Landing, 854 m on foot
 from Stormhold's quay.
 
@@ -559,7 +559,7 @@ player chooses, the journal says what each gives and costs.
   reward, the Hasp of the Falls, an amulet (a Skyrim amulet under our name) with a custom enchantment. The wearer
   cannot be held by Paralysis, and their Speech checks to intimidate count as twenty points higher.
 - *It costs:* Llaros Seloth is put under an Owing for the months he set. His house in Thorn closes, and so does his
-  trade. House Ulvarys' coffers at Julo go to the people they held, so the player takes nothing from them. The band's
+  trade. House Ulvarys' coffers at Julo go to the people who were held there, so the player takes nothing from them. The band's
   raids end. There are no more Chainbreaker jobs after this. Mere-Halu becomes an arbitrator's witness, takes the two
   lamps and leaves the Well-Room.
 
@@ -601,7 +601,7 @@ player chooses, the journal says what each gives and costs.
 | Stormhold | the crystal galleries of the tunnels (Nchuand-Zel's interiors), with a side gallery round the main one | 2. The Catchers Below | The player turns the catchers away and Mim-Teeus slips out. | a marker on the galleries |
 | Stormhold | House Ulvarys' factor at a stall in the Ayleid compound | Who Breaks Chains | He offers to buy a roll. | he speaks of rolls |
 | Stormhold | Speaks-at-the-Falls's hall (one of the source city's halls) | 13. The Vicecanon's Price; 15. The Hearing | She sets her price, and holds the hearing. | its door shows her office; a marker |
-| Thorn | Llaros Seloth's house in the Argonian timber quarter (a borrowed Lilmoth interior), with a bed, a chest and two lanterns | Who Breaks Chains; 1. The Salt Shed; 11. The Counting-House | The first safe house the player is sent to. | its door shows his name; a marker |
+| Thorn | Llaros Seloth's house in the Argonian timber quarter (a borrowed Lilmoth interior), with a bed, a chest and two lanterns | Who Breaks Chains; 1. The Salt Shed; 11. The Counting-House | The player's first safe house. | its door shows his name; a marker |
 | Thorn | a saltrice store by the quay as House Ulvarys' counting-house (Lilmoth's Plantation Storehouse interior), its door with an Expert lock, two watchmen, a letter chest in the factor's room | 11. The Counting-House | The player breaks in by night and takes the letters. | the door shows the family's name; a marker on the room |
 | Coldbrine Mine | a bunk shed with a Novice lock (added hut), the overseer's hut and key, the old giant mudcrab's burrow by the walled gallery in the older shaft, with Huzei's father's bones and the boss chest | 1. The Salt Shed | The player frees the diggers and brings out the bones. | the overseer speaks first; markers on the shed and the shaft |
 | Tenmal Pits | a locked timber door in the old wall (added to the record's wall piece), its key in the pit-boss's hut chest (Apprentice lock), three delvers beyond it among the spiders | 3. Behind the Old Wall | The player opens the wall and brings the delvers out. | the pit-boss speaks first; markers on the hut and the galleries |

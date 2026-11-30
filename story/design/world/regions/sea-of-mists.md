@@ -48,7 +48,7 @@ Built from: Its main source, Abandoned Lighthouse (Wyrmstooth), is a lighthouse 
 
 It promises the player: Free bed: a keeper's spare bunk; Cooking pot: the keepers' cooking pot; Fish and clams: fishing off the point; Hostile occupants: wreckers with the stolen lamp on the shore (x3); Lesser treasure: the wreckers' takings among the shore rocks. <!-- place_give:lighthouse-9-m114/0; place_give:lighthouse-9-m114/1; place_give:lighthouse-9-m114/2; place_give:lighthouse-9-m114/3; place_give:lighthouse-9-m114/4 -->
 
-Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Shoals lie off the point. Sea-drakes work the water below the rock. <!-- place_note:lighthouse-9-m114/dangers --> <!-- place_law:lighthouse-9-m114; place_danger:lighthouse-9-m114 -->
+Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. Shoals lie off the point. Sea-drakes work the water below the rock. <!-- place_note:lighthouse-9-m114/dangers --> <!-- place_law:lighthouse-9-m114; place_danger:lighthouse-9-m114 -->
 
 The nearest stop is the boat stop at Lilmoth, 900 m away over water. <!-- travel_approach:lighthouse-9-m114 -->
 

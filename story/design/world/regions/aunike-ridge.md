@@ -50,7 +50,7 @@ Built from: Its main source, near Honrich Lake Cave (UWRL_UnderWaterSkyrimRivers
 
 It promises the player: Hunter buyer: young hunters buy hides and meat; Tanning rack: the hunters' racks; Forge: the chime-menders' forge; Anvil: the chime-menders' forge; Skill trainer: Journeyman Archery (a hunter); Dangerous wildlife: giant spiders on the ridge path (x3); Dangerous wildlife: a giant spider over the Kothringi cache; Boss chest: boss chest. <!-- place_give:tydeos/0; place_give:tydeos/1; place_give:tydeos/2; place_give:tydeos/3; place_give:tydeos/4; place_give:tydeos/5; place_give:tydeos/6; place_give:tydeos/7 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Naga hunters from the north camps, giant snakes, bad footing at night. <!-- place_note:tydeos/dangers --> <!-- place_law:tydeos; place_danger:tydeos -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Naga hunters from the north camps, giant snakes, bad footing at night. <!-- place_note:tydeos/dangers --> <!-- place_law:tydeos; place_danger:tydeos -->
 
 The nearest stop is the boat stop at Korydon, 460 m away across the marsh on foot. Roads run from it to Kharaxos (track, 810 m south-west), Nemeon (track, 890 m north-east), Oeneas (track, 1.0 km west), Orji-Hael (track, 1.1 km south-east), Korydon (track, 1.3 km south-east) and Toklea (track, 1.5 km south). <!-- travel_approach:tydeos; road_node:place=tydeos -->
 
@@ -86,7 +86,7 @@ Built from: Its main source, Velothi Mountain Pass (Nyhus), is a peak of cliffs,
 
 It promises the player: Free bed: the sentry's hut; Dangerous wildlife: a giant snake in the crevice den; Lesser treasure: the lost scout's pack. <!-- place_give:peak-m11-m84/0; place_give:peak-m11-m84/1; place_give:peak-m11-m84/2 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are deadly (band 4 of 5, foes about level 35); the calmest way in crosses deadly ground; its loot is of the deadly band. The summit of Nacydes Watch lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it. <!-- place_note:peak-m11-m84/dangers --> <!-- place_law:peak-m11-m84; place_danger:peak-m11-m84 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. The summit of Nacydes Watch lies open to Paatru and Naga raiders, and giant snakes den in the crevices below it. <!-- place_note:peak-m11-m84/dangers --> <!-- place_law:peak-m11-m84; place_danger:peak-m11-m84 -->
 
 The nearest stop is the boat stop at Gul-Tej, 1.0 km away across the marsh on foot. No road reaches it. <!-- travel_approach:peak-m11-m84; road_node:place=peak-m11-m84 -->
 

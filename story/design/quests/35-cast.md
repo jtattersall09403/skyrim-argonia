@@ -107,7 +107,7 @@ a quirk is a mascot. This plan's default failure is the first.
 ### 2. The one-quirk rule
 
 **One quirk per character, and it must do a job.** A quirk earns its place if it
-(a) is a scene the player can walk into, (b) reuses an existing prop, animation
+(a) is a scene open for the player to walk into, (b) reuses an existing prop, animation
 or system, and (c) tells you something true about the person. Ei-Tuja sculpting
 mud he will then kick apart *is his theology*. A character with three quirks is a
 sketch show.

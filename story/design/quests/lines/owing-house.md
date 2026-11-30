@@ -98,7 +98,7 @@ House Cardruhn ([house-cardruhn](house-cardruhn.md)), the Dunmer necromancers wh
 Thorn, are kin of House Ulvarys by an old marriage. The two houses do not speak. House Ulvarys say they deal in the
 living and want nothing of the dead.
 
-## The places the Chainbreakers strike
+## Where the Chainbreakers strike
 
 | Place | What the family has there | Chainbreakers' quest |
 |---|---|---|

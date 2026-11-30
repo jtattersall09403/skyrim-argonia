@@ -244,7 +244,7 @@ placements:
   anchor:
     place: blackrose-prison
     rule: navmesh
-    need: the gate-captain outside the prison's main gate, a step from the road on which the player arrives
+    need: the gate-captain outside the prison's main gate, a step from the road where the player arrives
   enabled: true
   level: 30
   owner: faction.mn.blackrose-heirs

@@ -65,7 +65,7 @@ Each row in `creatures.json` carries: `statblock` (the contract's
 `Statblock`, class `creature`, band and position on the D-ladder,
 variants, respawn), `hostility`, `fightFleeAlarm` (Morrowind's 0–100
 triple), `reaction` (on notice: fight, flee, alarm, lure or ignore),
-`notice` (sight range and cone, hearing, scent, the senses it uses; the scent it smells is the player's own, lowered by being submerged, a mud wallow, eel slime and a carried pahnjee, `perception/scent.ts`, rows in `detection.json` `tables.scent`),
+`notice` (sight range and cone, hearing, scent, the senses in use; the scent it picks up is the player's own, lowered by being submerged, a mud wallow, eel slime and a carried pahnjee, `perception/scent.ts`, rows in `detection.json` `tables.scent`),
 `den` (type, the reason it is there, the rest activity), `territory`
 (radius, path or swim network, group size, groups per km), `day` (the
 contract's day blocks; `home` is the den, `work:0` the territory),

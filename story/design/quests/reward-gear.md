@@ -1,7 +1,7 @@
 # Reward gear for the factions
 
 This page lists the gear each faction gives its members as they rise. Faction plot writers take their rewards from
-it. Every thing here is given under a name of ours, never the name it has in its mod, and none of it is Nordic.
+it. Every thing here is given under a name of ours, never its name in its mod, and none of it is Nordic.
 The mods marked "new" are asset-only downloads of the player's: we copy their records into our plugin and ship
 none of their files (rows in `mods/dependencies.json`, credits in `mods/sourcing-register.json`). The rest is
 gear we already hold: Animated Armoury's weapons, Sign of Cipactli's Argonian armour, King of the Murkmire's

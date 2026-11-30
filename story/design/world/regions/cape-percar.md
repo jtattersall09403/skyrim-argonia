@@ -140,7 +140,7 @@ Built from: Its main source, near Shrineof Boethiah (Skyrim), gives only its spo
 
 It promises the player: Hostile occupants: Banu-Jaleel watchers, hostile to Imperial-descended visitors (x6), only if its own people are provoked; Boss fight: the watch leader, only if its own people are provoked; Boss chest: the watch leader's chest on the platform; Fish and clams: fishing from the platform; Skill trainer: Expert Archery trainer, the watch leader, once the watchers are friendly. <!-- place_give:outpost-m15-m112/0; place_give:outpost-m15-m112/1; place_give:outpost-m15-m112/2; place_give:outpost-m15-m112/3; place_give:outpost-m15-m112/4 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The watchers are hostile to Imperial-descended visitors and turn them away from the platform. <!-- place_note:outpost-m15-m112/dangers --> <!-- place_law:outpost-m15-m112; place_danger:outpost-m15-m112 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The watchers are hostile to Imperial-descended visitors and turn them away from the platform. <!-- place_note:outpost-m15-m112/dangers --> <!-- place_law:outpost-m15-m112; place_danger:outpost-m15-m112 -->
 
 The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run from it to Mistwatch (track, 340 m south-west), Stonecut Quarry (track, 800 m north), Redbank Quarry (track, 970 m north-west), Chasepoint (track, 1.3 km north-west), Redgum Camp (track, 1.3 km north-west) and Blackdrift (track, 1.4 km north). <!-- travel_approach:outpost-m15-m112; road_node:place=outpost-m15-m112 -->
 
@@ -158,7 +158,7 @@ Built from: Its main source, The Reaver's Respite (Journey to Baan Malur), gives
 
 It promises the player: General goods trader: Naka-Desh river traders who deal with strangers who answer a riddle; Fish and clams: osheeja gar from the weir; Hostile occupants: Naka-Desh river guards, hostile only to those who refuse the riddle (x5), only if its own people are provoked; Boss fight: the station elder, only if its own people are provoked; Boss chest: the station elder's chest; Skill trainer: Journeyman Illusion trainer, the station elder. <!-- place_give:outpost-m22-m98/0; place_give:outpost-m22-m98/1; place_give:outpost-m22-m98/2; place_give:outpost-m22-m98/3; place_give:outpost-m22-m98/4; place_give:outpost-m22-m98/5 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. The Naka-Desh let a stranger pass if he trades them a good riddle. They are hostile to those who will not. <!-- place_note:outpost-m22-m98/dangers --> <!-- place_law:outpost-m22-m98; place_danger:outpost-m22-m98 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses wild ground; its loot is of the wild band. The Naka-Desh let a stranger pass if he trades them a good riddle. They are hostile to those who will not. <!-- place_note:outpost-m22-m98/dangers --> <!-- place_law:outpost-m22-m98; place_danger:outpost-m22-m98 -->
 
 The nearest stop is the boat stop at Jarecai, 500 m away over water. <!-- travel_approach:outpost-m22-m98 -->
 
@@ -194,7 +194,7 @@ Built from: Its main source, The Lady Padomay (King of the Murkmire), gives only
 
 It promises the player: General goods trader: the camp's foreman sells firewood and tools; Cooking pot: the camp cooking pot; Tanning rack: tanning rack by the bunkhouse; Free bed: a bunk in the loggers' bunkhouse; Dangerous wildlife: swamp predators in the forest round the clearing (x3); Lesser treasure: a lost logger's pack in the forest. <!-- place_give:logging-camp-m20-m107/0; place_give:logging-camp-m20-m107/1; place_give:logging-camp-m20-m107/2; place_give:logging-camp-m20-m107/3; place_give:logging-camp-m20-m107/4; place_give:logging-camp-m20-m107/5 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Predators prowl the forest around the clearing. <!-- place_note:logging-camp-m20-m107/dangers --> <!-- place_law:logging-camp-m20-m107; place_danger:logging-camp-m20-m107 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Predators prowl the forest around the clearing. <!-- place_note:logging-camp-m20-m107/dangers --> <!-- place_law:logging-camp-m20-m107; place_danger:logging-camp-m20-m107 -->
 
 The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 220 m north-east), Blackdrift (cart road, 350 m east), Redbank Quarry (cart road, 790 m south-east), Mistwatch (track, 1.1 km south-east), Acra-Tiin (cart road, 1.1 km south) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:logging-camp-m20-m107; road_node:place=logging-camp-m20-m107 -->
 
@@ -212,7 +212,7 @@ Built from: Its main source, Ironrock Mine (ExploreSkyrim-ES), gives only its sp
 
 It promises the player: Cooking pot: the crew's cooking pot; Ore or mineral vein: corundum ore vein in the red face (x2); Hostile occupants: the rival crew's saboteurs by night (x3); Lesser treasure: the saboteurs' stolen tools and coin. <!-- place_give:quarry-m18-m109/0; place_give:quarry-m18-m109/1; place_give:quarry-m18-m109/2; place_give:quarry-m18-m109/3 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The quarry face is steep and loose. Bandits watch the track to the shore for the barge loads. <!-- place_note:quarry-m18-m109/dangers --> <!-- place_law:quarry-m18-m109; place_danger:quarry-m18-m109 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The quarry face is steep and loose. Bandits watch the track to the shore for the barge loads. <!-- place_note:quarry-m18-m109/dangers --> <!-- place_law:quarry-m18-m109; place_danger:quarry-m18-m109 -->
 
 The nearest stop is the boat stop at Acra-Tiin, 610 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 770 m north), Redgum Camp (cart road, 790 m north-west), Mistwatch (track, 800 m south), Blackdrift (cart road, 890 m north), Xal-Tarek (track, 970 m south-east) and Acra-Tiin (cart road, 1.0 km south-west). <!-- travel_approach:quarry-m18-m109; road_node:place=quarry-m18-m109 -->
 
@@ -230,7 +230,7 @@ Built from: Its main source, Frostmoon Crag (Dragonborn), is an open mine area w
 
 It promises the player: General goods trader: the quarry crew sells tools and cut stone; Cooking pot: the crew's cooking pot; Ore or mineral vein: iron ore vein in the face; Hostile occupants: road bandits waiting for the stone carts (x3); Lesser treasure: the bandits' stash by the road. <!-- place_give:quarry-m14-m107/0; place_give:quarry-m14-m107/1; place_give:quarry-m14-m107/2; place_give:quarry-m14-m107/3; place_give:quarry-m14-m107/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The quarry face is steep and loose. Bandits watch the Percar road for the stone carts. <!-- place_note:quarry-m14-m107/dangers --> <!-- place_law:quarry-m14-m107; place_danger:quarry-m14-m107 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The quarry face is steep and loose. Bandits watch the Percar road for the stone carts. <!-- place_note:quarry-m14-m107/dangers --> <!-- place_law:quarry-m14-m107; place_danger:quarry-m14-m107 -->
 
 The nearest stop is the boat stop at Salaxul, 770 m away across the marsh on foot. Roads run from it to Old Goldseam (track, 190 m east), Percar Scar (cart road, 420 m west), Xal-Tarek (track, 800 m south), Mistwatch (track, 960 m south-west), Redbank Quarry (track, 1.6 km south-west) and Chasepoint (track, 1.9 km west). <!-- travel_approach:quarry-m14-m107; road_node:place=quarry-m14-m107 -->
 
@@ -427,7 +427,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Blackdrift.**
 
 - A gallery behind the fallen stone is sealed. <!-- place_note:mine-m17-m106/hooks -->
-- The gold the overseers stored there when the tribes came in 3E 427 may lie inside. <!-- place_note:mine-m17-m106/hooks -->
+- The overseers stored gold there when the tribes came in 3E 427, and it may lie inside. <!-- place_note:mine-m17-m106/hooks -->
 - Blackdrift was dug under the Soulrest concession for timber and ore, and was burned in 3E 427. <!-- place_note:mine-m17-m106/history -->
 - A half-burned plank where the miners scratched Sithis marks hangs near the portal, still in place. <!-- place_note:mine-m17-m106/faith -->
 

@@ -1,12 +1,12 @@
 # Cast roster: the people of the nine lines
 
-> Lookup-only: consult the lines your brief touches. The rules that govern everyone here (depth tiers, the six
+> Lookup-only: consult the lines touched by your brief. The rules that govern everyone here (depth tiers, the six
 > character rules, the naming system, the texture kit, oddities and validation) live in [35-cast.md](35-cast.md) and
 > are read first. Section numbers continue 35-cast's, so references to "cast §55 to §58" resolve here.
 
-Every person a line's plot names in its table of the people who matter: who they are, where they stand and what they
+A line's plot names every person in its table of the people who matter: who they are, where they stand and what they
 want. What each hides, and the quests that use them, are in the plot. A person two lines share is listed once, under
-the line they belong to, with the other lines named. Anyone can die. A person a line cannot go on without gets our
+their own line, with the other lines named. Anyone can die. A person a line cannot go on without gets our
 version of Morrowind's thread of prophecy message. Every name is checked against [the names we never
 reuse](86-never-reuse-names.md) and against every other name here ([the consistency ledger](lines/consistency.md),
 section 4).
@@ -117,7 +117,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 [chainbreakers-newworld](lines/chainbreakers-newworld.md)
 
 House Ulvarys, which cannot be joined, has its page in [owing-house](lines/owing-house.md). Fenas Ulvarys,
-the matriarch's nephew, is its overseer in the Stormhold valley. The people the Chainbreakers free are in
+the matriarch's nephew, is its overseer in the Stormhold valley. The people freed by the Chainbreakers are in
 their plot, section 9.
 
 | Who | Where they stand | What they want |

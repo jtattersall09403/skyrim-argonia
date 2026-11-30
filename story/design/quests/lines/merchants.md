@@ -76,7 +76,7 @@ captain hid it, and this line never goes there.
 
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
-| **Opilia Cassena**, master of the Topal Bay Company, in the Company house in Gideon | the bay's trade for the Company and the pirates gone | she knows what her father did and has burned every copy of his letters she could find |
+| **Opilia Cassena**, master of the Topal Bay Company, in the Company house in Gideon | the bay's trade for the Company and the pirates gone | she knows what her father did and has burned every copy of his letters within her reach |
 | **Nuxal-Tei**, a Lukiul factor of the Company, the player's handler in the Company house | the Company's trade and her own share of it | she was born in Olvani and knows the bay crews by name. She tells nobody so |
 | **Gallus Ostorius**, an Imperial, master of the Company ship *Leyawiin Pride* | his ship and his name kept | he sailed with the Brethren and told the Company where they moored, in return for a ship. He says he was pressed |
 | **Captain Hareel Tullan**, the Archwarden captain of Fort Silvermoth | his toll, and his family's old land under Gideon's south gardens | he takes money from the Company and from the Brethren |
@@ -159,7 +159,7 @@ Company's carts to Soulrest. The journal marks the fort, a short walk east on th
 closed the road to Company carts (checked: the fort's source is Cracked Tusk, an Imperial fort from Skyrim with two keep
 interiors and wooden stockade walls in its yard; the toll chain is a named addition, and the stockade cell is one
 locked door in the yard). The Brethren have paid him, and one of their bosuns, Kesh-Ulee, sits in his stockade with
-the purse he carried. The player meets the choice so:
+the purse in his belt. The player meets the choice so:
 
 1. The journal's marker leads to the toll chain. Hareel stands there and speaks first. The road is closed to the
    Company.

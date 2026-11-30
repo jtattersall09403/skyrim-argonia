@@ -158,7 +158,7 @@ Built from: Its main source, Stonehill Bluff (Skyrim), gives its spot and a bare
 
 It promises the player: Hunter buyer: a Paatru hunter who buys hides and raw meat; Tanning rack: by the smoke-rack; Cooking pot: the hearth pit; Fish and clams: mudfish off the bank; Dangerous wildlife: swamp crocodiles and snakes in the reeds near the camp; Lesser treasure: a hunter's cache of hides and coin on a reed platform. <!-- place_give:tribal-camp-m16-m82/0; place_give:tribal-camp-m16-m82/1; place_give:tribal-camp-m16-m82/2; place_give:tribal-camp-m16-m82/3; place_give:tribal-camp-m16-m82/4; place_give:tribal-camp-m16-m82/5 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Hunters on the bank challenge strangers within bow-range. Swamp crocodiles and snakes use the same reeds. <!-- place_note:tribal-camp-m16-m82/dangers --> <!-- place_law:tribal-camp-m16-m82; place_danger:tribal-camp-m16-m82 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Hunters on the bank challenge strangers within bow-range. Swamp crocodiles and snakes use the same reeds. <!-- place_note:tribal-camp-m16-m82/dangers --> <!-- place_law:tribal-camp-m16-m82; place_danger:tribal-camp-m16-m82 -->
 
 The nearest stop is the boat stop at Gul-Tej, 550 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m16-m82; road_node:place=tribal-camp-m16-m82 -->
 
@@ -176,7 +176,7 @@ Built from: Its main source, Dragon Bridge Overlook (Skyrim), is a hagraven camp
 
 It promises the player: Hunter buyer: a Paatru hide-seller who buys pelts; Tanning rack: in the roofed ruin room; Cooking pot: the camp fire; Free bed: a hide bedroll in the roofed room; Hostile occupants: the Kothringi dead in the ruin's inner rooms; Lesser treasure: burial urns in the inner rooms (x2). <!-- place_give:tribal-camp-m22-m83/0; place_give:tribal-camp-m22-m83/1; place_give:tribal-camp-m22-m83/2; place_give:tribal-camp-m22-m83/3; place_give:tribal-camp-m22-m83/4; place_give:tribal-camp-m22-m83/5 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The ruin is haunted by the Kothringi dead, and the hunters shoot at trespassers. Swamp beasts come to the hide-racks at night. <!-- place_note:tribal-camp-m22-m83/dangers --> <!-- place_law:tribal-camp-m22-m83; place_danger:tribal-camp-m22-m83 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The ruin is haunted by the Kothringi dead, and the hunters shoot at trespassers. Swamp beasts come to the hide-racks at night. <!-- place_note:tribal-camp-m22-m83/dangers --> <!-- place_law:tribal-camp-m22-m83; place_danger:tribal-camp-m22-m83 -->
 
 The nearest stop is the boat stop at Gideon, 650 m away by road. Roads run from it to Mnemosa (track, 120 m south-east), Fort Silvermoth (track, 580 m south), Gideon (track, 650 m west), Hixinoag (track, 680 m north-west), Nine Reeds Waystation (track, 900 m east) and Gul-Tej (track, 1.3 km north-east). <!-- travel_approach:tribal-camp-m22-m83; road_node:place=tribal-camp-m22-m83 -->
 
@@ -194,7 +194,7 @@ Built from: Its main source, Military Camp Reach Sons (Skyrim), gives its spot a
 
 It promises the player: Hunter buyer: a Naka-Desh trader who buys Paatru hides; Fish and clams: gar at the landing; Tanning rack: on the landing; Dangerous wildlife: giant snakes and crocodiles near the landing; Lesser treasure: a hide bundle lost in the reeds. <!-- place_give:outpost-m20-m77/0; place_give:outpost-m20-m77/1; place_give:outpost-m20-m77/2; place_give:outpost-m20-m77/3; place_give:outpost-m20-m77/4 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Giant snakes and crocodiles near the landing. A Paatru hunter who takes offence is dangerous, and so is the open north reach beyond the lamp. <!-- place_note:outpost-m20-m77/dangers --> <!-- place_law:outpost-m20-m77; place_danger:outpost-m20-m77 -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Giant snakes and crocodiles near the landing. A Paatru hunter who takes offence is dangerous, and so is the open north reach beyond the lamp. <!-- place_note:outpost-m20-m77/dangers --> <!-- place_law:outpost-m20-m77; place_danger:outpost-m20-m77 -->
 
 The nearest stop is the boat stop at Gul-Tej, 350 m away across the marsh on foot. Roads run from it to Aithros (track, 540 m west), Hutan-Veel (track, 650 m north), Sarth-Hul Station (track, 680 m south-west), Nine Reeds Waystation (track, 840 m south), Gul-Tej (track, 960 m east) and Nul-Sakeesh Camp (track, 1.3 km south). <!-- travel_approach:outpost-m20-m77; road_node:place=outpost-m20-m77 -->
 
@@ -212,7 +212,7 @@ Built from: Its main source, Military Camp Winterhold Imperial (Skyrim), is a ca
 
 It promises the player: Fish and clams: gar in the channel bend; Hunter buyer: the station trader, who buys hides and fish; Dangerous wildlife: crocodiles and snakes under the landing; Lesser treasure: a boatman's lost purse under the landing. <!-- place_give:outpost-m18-m84/0; place_give:outpost-m18-m84/1; place_give:outpost-m18-m84/2; place_give:outpost-m18-m84/3 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and snakes lurk under the landing. Unfamiliar boats are watched, and a hostile one is turned away by arrow. <!-- place_note:outpost-m18-m84/dangers --> <!-- place_law:outpost-m18-m84; place_danger:outpost-m18-m84 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles and snakes lurk under the landing. Unfamiliar boats are watched, and a hostile one is turned away by arrow. <!-- place_note:outpost-m18-m84/dangers --> <!-- place_law:outpost-m18-m84; place_danger:outpost-m18-m84 -->
 
 The nearest stop is the boat stop at Gideon, 950 m away across the marsh on foot. Roads run from it to Nine Reeds Waystation (track, 320 m north), Xul-Banu Post (track, 600 m south-east), Ukeel Station (track, 1.4 km south-east) and Nacydes (track, 1.8 km east). <!-- travel_approach:outpost-m18-m84; road_node:place=outpost-m18-m84 -->
 
@@ -230,7 +230,7 @@ Built from: Its main source, CWAttacker Camp Whiterun (Skyrim), gives its spot a
 
 It promises the player: Rare harvestable: Hist-sapling resin (sold as a rare alchemy ingredient) at the sapling's foot; Skill trainer: Journeyman Marksman trainer, the station's eldest hunter; Cooking pot: the post's fire; Dangerous wildlife: crocodiles and snakes in the reeds round the post; Lesser treasure: a sap-gatherer's lost pack in the reeds. <!-- place_give:outpost-m23-m80/0; place_give:outpost-m23-m80/1; place_give:outpost-m23-m80/2; place_give:outpost-m23-m80/3; place_give:outpost-m23-m80/4 -->
 
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). The fights its record sets here are dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. The reeds hide crocodiles and snakes, and the keepers shoot at anyone who touches the sapling. Few outsiders can find the post. <!-- place_note:outpost-m23-m80/dangers --> <!-- place_law:outpost-m23-m80; place_danger:outpost-m23-m80 -->
+Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The reeds hide crocodiles and snakes, and the keepers shoot at anyone who touches the sapling. Few outsiders can find the post. <!-- place_note:outpost-m23-m80/dangers --> <!-- place_law:outpost-m23-m80; place_danger:outpost-m23-m80 -->
 
 The nearest stop is the boat stop at Gideon, 540 m away over water. Roads run from it to Nahk-Zeel Station (track, 680 m north-east), Aithros (track, 700 m north) and Hutan-Veel (track, 980 m north). <!-- travel_approach:outpost-m23-m80; road_node:place=outpost-m23-m80 -->
 
@@ -263,7 +263,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Mnemosa.**
 
-- A burial offering a descendant wants returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
+- A descendant who wants a burial offering returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
 
 **Nine Reeds Waystation.**
 
@@ -285,7 +285,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Nul-Sakeesh Camp.**
 
-- A Kothringi relic the hunters found, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
+- A Kothringi relic found by the hunters, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
 - Six Paatru, who tell newcomers the ruin is haunted and say they keep to the camp for that reason. <!-- place_note:tribal-camp-m22-m83/people -->
 
 **Nahk-Zeel Station.**
@@ -294,7 +294,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Sakeepa Station.**
 
-- A trade in gar-leather, a Paatru dispute or a Kothringi ruin the river-folk watch. <!-- place_note:outpost-m18-m84/hooks -->
+- A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch. <!-- place_note:outpost-m18-m84/hooks -->
 - They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people -->
 
 **Sarth-Hul Station.**

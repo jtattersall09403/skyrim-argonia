@@ -76,7 +76,7 @@ Shadowscales' branch), Archon (the Shadowscales) and Blackrose (the Eelskins' ou
 
 The main quest's door never shuts, and no faction's door turns on a step of the main quest.
 
-## 4. The order a player is likely to meet them
+## 4. The order in which a player is likely to meet them
 
 The main quest's first act runs as one road through the settled north, from Ashgate Landing by Reed-Sill Weir to
 Jal-Veesa, Teel-Fen Weir and Karsh-Naal Camp, and then by rootworm to Helstrom. From the first hour the player hears

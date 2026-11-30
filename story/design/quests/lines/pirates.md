@@ -55,7 +55,7 @@ chaos among a crew.
 the Archwardens (section 2). The Company's line ends with Aphon Isle taken. This line ends with Gideon taken.
 
 **What joining gives.** Work from the first day, a share of every prize, the bay crew's fence at Soulrest, scrolls
-at every rank, a bed and a forge at a fort the player takes, and at the end a city.
+at every rank, a bed and a forge at each captured fort, and at the end a city.
 
 **History and name.** After the brawl that lets the player in, Ma'jirra answers the topic *Bramman's Brethren*:
 "Red Bramman was a pirate-king. He ruled a hidden river from Topal Bay up to the Blackrose lakes, until the Emperor's
@@ -117,11 +117,11 @@ the recorded view that a shipless power charters the pirates it cannot beat
 | **Selvo Arenim**, a Dunmer, quartermaster of Bramman's Watch | the Watch's store full | he runs the Brethren's prize store in Kelp-Mouth Cave and sells scrolls to members |
 | **Hasha-Jeen**, master of Marque Landing and Rainbreaker Keep | the Archon coast's grudge paid | he sailed on Dravos Indrelo's deck as a chartered privateer the night the *Stormwidow* died, and came over to the Brethren later. He says he was never there. He sank the *Brindle Gull* |
 | **Rajeel-Kosh**, leader of the smugglers of Hollow Tide Camp on Skeith Isle | his camp left out of the Brethren's war, and his sloop's strongbox back | he sells to anyone, the Archwardens' sergeants among them |
-| **Dravos Indrelo**, a Dunmer, captain of the chartered privateer *Black Kestrel* | the Archwardens' bounty on Brethren hulls | he still keeps the bounty purse they paid him for the *Stormwidow* |
+| **Dravos Indrelo**, a Dunmer, captain of the chartered privateer *Black Kestrel* | the Archwardens' bounty on Brethren hulls | he still keeps the bounty purse paid to him for the *Stormwidow* |
 | **Kesh-Ulee**, a bosun of the bay crew | out of the stockade at Fort Silvermoth before Gideon hangs him | he was caught carrying the Brethren's purse to the fort's captain |
 | **Captain Hareel Tullan**, the Archwarden captain of Fort Silvermoth | his toll and his family's old land under Gideon's south gardens | he takes money from the Brethren and from the Company |
 | **Gallus Ostorius**, an Imperial, master of the Company ship *Leyawiin Pride* | his ship and his name kept | he sailed with the Brethren as a young man. He told the Company where the Brethren moored, and the Company gave him a ship for it |
-| **Opilia Cassena**, master of the Topal Bay Company in Gideon | the bay's trade for the Company, and the pirates gone | she knows what her father did and has burned every copy of his letters she could find |
+| **Opilia Cassena**, master of the Topal Bay Company in Gideon | the bay's trade for the Company, and the pirates gone | she knows what her father did and has found and burned every copy of his letters |
 | **Ixil-Ma**, a diver of Seafalls who dives for pay out of Rainbreaker Keep | 300 gold to take home | he knows the way into the wreck of the *Resolute Crest* by its stern ports |
 
 ## 4. Joining
@@ -447,7 +447,7 @@ other's door.
 
 | Event | The Brethren's side | The Company's side |
 |---|---|---|
-| Gallus Ostorius drinks at Olvani's ale-house | quest 1: the player brawls him | he is the master of the ship the player guards in quest 5 |
+| Gallus Ostorius drinks at Olvani's ale-house | quest 1: the player brawls him | he is the master of the ship guarded by the player in quest 5 |
 | the race for the *Grey Heron*'s salvage | quest 2: the player kills the Company's divers and takes the captain's chest | quest 2: the player kills the Brethren's salvors and raises the iron |
 | Captain Hareel Tullan and Kesh-Ulee at Fort Silvermoth | quest 4: the player pays for Kesh-Ulee or breaks him out | quest 3: the player gets the toll chain lifted, and may have Kesh-Ulee handed to Gideon |
 | the night of the *Leyawiin Pride*, at anchor off Fort Shellmoth | quest 5: the player boards her and takes her strongbox | quest 5: the player is rowed out to her and kills the boarding party. The Brethren's door shuts |
@@ -499,7 +499,7 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Olvani | an ale-house with Ma'jirra at a table, Gallus Ostorius at the next and a second Company sailor at the bar (the source town's inn) | 1. A Drink and a Brawl; 2 | Ma'jirra buys the drink, sets the brawl and gives the dive. | Ma'jirra speaks first; the marker on the ale-house |
 | Soulrest | Ma'jirra's crew and her boatman at the mangrove landing, with her fence (the smugglers' landing is drawn from the wharves of Lilmoth in King of the Murkmire) | 2 to 5 | The player takes jobs from Ma'jirra, sells what they take and is rowed out to the *Pride*. | its name on the map; the marker on the landing |
 | The Grey Heron | a hull with air inside (the source wreck's interior), the captain's locked chest in the stern cabin, two Company divers in the hold | 2. The Grey Heron | The player fights the divers and opens the chest with their key. | the game names the wreck and the chest; the marker on the wreck |
-| Olvani | the jetty the player wades out from (a named addition) | 2. The Grey Heron | The player starts the dive. | its look; the marker on the wreck |
+| Olvani | the player's wading-out jetty (a named addition) | 2. The Grey Heron | The player starts the dive. | its look; the marker on the wreck |
 | Naxan | a Company strongbox on the log landing, three Company sellswords, one carrying the key (the log landing a named addition) | 3. The Naxan Landing | The player takes the pay and Gallus's sailing order. | the game names the strongbox; the marker on the landing |
 | Fort Silvermoth | a stockade in the yard with Kesh-Ulee in it, its key on the sergeant, and Captain Hareel at the toll chain (the toll chain a named addition; the stockade a locked door in the yard) | 4. The Stockade | The player pays for Kesh-Ulee or breaks him out. | Hareel speaks first; the marker on the toll chain |
 | Fort Shellmoth | the *Leyawiin Pride* at anchor off the sea wall, with a small boat at her side, two sailors on watch, the crew in the hold and Gallus in the master's cabin with the strongbox (Skyrim's Red Wave) | 5. Boarding the Leyawiin Pride | The player boards her and takes the strongbox. | the ship's name on her deck door; the marker on the ship |
@@ -525,7 +525,7 @@ stay as they were. Every Company player and trader in the province is gone, so t
 
 `plot_check` runs with `--opens-at D2`. The place database has no place that reads D1 on this coast. Outside the
 friendly towns, every place reads D2 or worse, so the line opens at D2, in a friendly village, and its first fights
-are the easiest the coast has. `plot_check` reads Gideon at D0, because it is a friendly city. The assault in quest 14
+are the easiest on the coast. `plot_check` reads Gideon at D0, because it is a friendly city. The assault in quest 14
 is the line's hardest fight. The guards and sellswords there are placed at the D4 level (35).
 
 ### What it asks of the ceiling

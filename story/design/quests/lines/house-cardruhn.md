@@ -4,7 +4,7 @@ This page is the plot of the Dunmer necromancers of Thorn. It was written on 202
 [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md), under the name the
 Rothalen house, and revised on 2026-11-17 to the name the owner chose (#74) and to his story explorer notes on the
 other lines. Its rival's plot is [the Sisei-Xul](sisei-xul.md). The two pages tell one war from its two sides. Every
-quest is set in a place whose record and source place give what it needs. Each thing a quest asks of a place says in
+quest is set in a place whose record and source place give what it needs. Whatever a quest asks of a place is said in
 brackets which source place gives it and how we know: what that source place's buildings, interiors and placed pieces
 really are, and which pieces are added to it because the source has none. Everything is inside the quest ceiling
 ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the additions listed in section 9.
@@ -114,7 +114,7 @@ Ovezza, the hired Naga at Hiss-Bank Camp and Salt-Tooth Camp, the diggers at Kha
 Kaochalit's outer tomb. Each of them is set friendly to the house's faction, so a member walks among them unharmed.
 
 **The door shut.** Find House Cardruhn fails, with a journal entry, when the player finishes **The Walled Gallery**,
-quest 3 of the Sisei-Xul's line, in which they stake the dead the house raised at Coldbrine. Ervyn will not deal with
+quest 3 of the Sisei-Xul's line, in which they stake the dead raised by the house at Coldbrine. Ervyn will not deal with
 them after that.
 
 ## 5. The acts
@@ -351,7 +351,7 @@ bench is a small interior added from Redoran tomb pieces). Morvayn has raised a 
 under the well, and he waits there (Kaochalit's lower halls are Raven Rock's Temple Ancestral Tomb in Dragonborn, a
 Dunmer tomb of Redoran halls, ash pits and burial urns with the hall under the well at its far end; the priestess is
 the record's boss, a Velothi ghost). He tells the player he chose them as heir the night they brought him
-his log, and that an heir he cannot trust is an heir he will raise instead. The player fights the priestess, then
+his log, and that he will raise an heir he cannot trust rather than leave none. The player fights the priestess, then
 Morvayn, who raises the fallen again and again until he dies (his combat spells, Skyrim's reanimation). With him dead,
 the house is the player's. *Leads on:* the ending (section 7).
 
@@ -451,14 +451,14 @@ plays one line or the other.
   own reanimation, given to him as a caster), so it asks nothing of the quest.
 - **A named ally called by a power** (the Dalvela ending's wraith).
 
-Every other step is inside the ceiling. A taught spell is a stage's result, and the step it serves is passed by a
+Every other step is inside the ceiling. A taught spell is a stage's result, and its own step is passed by a
 named thing taken or a named person dead.
 
 ### What it changes elsewhere
 
 - *Place records:* Coldbrine Mine (Neeja's camp in the brine-pool hollow and the crab's hole), Marshgate Watch and
   Fort Thornmoth (the house's carts), Kornakim (the fire-stone), Joxhi (the house's store), Bala Karag (the lord's ash
-  urn, which stands for the ancestor tablet its record names; the buyer is Ervyn), Ovezza (the house's hall), Virtluush
+  urn, which stands for the ancestor tablet named in its record; the buyer is Ervyn), Ovezza (the house's hall), Virtluush
   (Dalvela's apprentice), Kharraluhl and Kaochalit take the rows above as promises. Thorn's record names the house's
   stall and its ship.
 - *The cast roster* takes the people of section 3, with the family name Cardruhn in place of Rothalen.

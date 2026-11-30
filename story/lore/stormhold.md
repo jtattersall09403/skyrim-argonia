@@ -92,5 +92,5 @@ All **CANON_EXPLICIT** from Lore:Stormhold unless marked.
   in one walk*.
 - The Hist-in-a-pond-in-the-town-square is a gift: a sacred, public, defensible
   centre that makes the city's politics spatial.
-- The mortuary in the Ayleid compound plus the Argonian grave-stake tradition is
+- The mortuary in the Ayleid compound, together with the Argonian grave-stake tradition, is
   a natural, quiet piece of cultural friction to stage.

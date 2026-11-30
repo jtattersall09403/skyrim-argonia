@@ -10,7 +10,7 @@ inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system
 in section 8.
 
 **Words.** *The Lampbearers*: the investigators of Soulrest, who find out who did a crime; one of them is a
-*Lampbearer*. *A case*: one crime the Lampbearers are asked to solve. *The arbiter*: the judge whom both sides of a
+*Lampbearer*. *A case*: the Lampbearers are asked to solve one crime. *The arbiter*: the judge whom both sides of a
 quarrel choose, here the old woman who hears the Lampbearers' cases. *The Owing*: the marsh's sentence, a counted
 number of months or years of owed work in place of a cell. *Ku-vastei*: "those who bring needed change", the
 Argonian name for the Shadowscales when they served as judges and enforcers. *The Shadowscales*: Argonian
@@ -321,7 +321,7 @@ the washes). Travellers on the Soulrest road have been robbed and one killed, an
 outlaws from Mudmoth (checked: Mir-Xal's source is the walled town of Fort Frostmoth from Bloodmoon Dungeons Restored, whose two interiors serve as the toll house and the guards' quarters, and King of the Murkmire's Alten Meerhleel gives the market house and a lodging house that serve as the stage inn). The journal says: "Ask in Mir-Xal. Search the road ditches south of the town." Markers lead to
 the town and the road. A witness at the stage inn describes the robbers. A bloody toll token lies in a ditch by the
 road. As the player takes the token, the toll-man learns that the Lampbearer is close. The journal marks Mudmoth for
-the third clue. When the player reaches it, he is already there with the outlaws he pays, and they attack. Marcella
+the third clue. When the player reaches it, he is already there with his paid outlaws, and they attack. Marcella
 taught Fury before the case. Fury turns the outlaws on each other. The player can also fight through them, or shoot
 down at them from the broken tower (checked: Mudmoth's source is Old Laboratory from King of the Murkmire, an Imperial ruin on the water with one interior that serves as the cellars where the outlaws sleep, and its outside already has a tower piece and ruin walls for the broken stone tower). The toll-man's body carries his share and a key to his Mir-Xal house, where the rest of the travellers'
 things lie. There is no hearing. The culprit is dead or he yields, and the journal says what the Lampbearers then do.
@@ -360,7 +360,7 @@ body in the planter's house. Search the landing and the storehouse. Speak to the
 to the house, the landing and the storehouse.
 
 - *The body*: one cut to the throat, and in the dead man's hand a torn brass chain whose links match the one from
-  Tarak Shan. The medallion it held is gone. The journal: "The chain matches the link from Tarak Shan."
+  Tarak Shan. The medallion is gone from it. The journal: "The chain matches the link from Tarak Shan."
 - *The landing*: blood on the boards by the reed post. Nothing else.
 - *The storehouse*: its lock was picked, and the salvage chest inside stands empty. A thief was here that night.
 - *The people*: the guard at the guardhouse says the master went down to the landing alone at midnight to meet a
@@ -368,7 +368,7 @@ to the house, the landing and the storehouse.
   journal: "The thief came out after the killing, not before." The cook says the cousin went to Lilmoth to dice.
 - *In Lilmoth* the keeper of the stilt-hall tavern says the cousin diced there till dawn. Vetrix's room there has an
   Expert lock. The player picks it, or lifts the key from the keeper (Pickpocket). In it lies the Listener's letter to
-  Vetrix, which names the hatchlings he buys and the Silt-Orrel boats that carry them. A boatman at Lilmoth's harbour,
+  Vetrix, which names the hatchlings bought and the Silt-Orrel boats that carry them. A boatman at Lilmoth's harbour,
   asked, says he rowed Vetrix to the landing that night, and that they found the master already dead and rowed away.
 
 The structure breaks again: Teesh-Vaal will not hear it, and the medallion is gone. Marcella makes the player a

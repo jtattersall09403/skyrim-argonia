@@ -9,7 +9,7 @@ repository on the main branch.
 
 You asked for one answer for each section of your original request, and you were right that this belongs on this issue
 and not on #115. Here they are, in your order and under your headings. Every row you listed is delivered and on the
-main branch. Nothing is in the game yet, because the one world rebuild and the one deploy you asked for come at the
+main branch. Nothing is in the game yet, because the one world rebuild and the one deploy that you asked for come at the
 end. The rebuild is now running, as the last part of this reply explains.
 
 **Sort/finalise the "still owed" things on the plans update**
@@ -69,7 +69,7 @@ end. The rebuild is now running, as the last part of this reply explains.
 
 - Disk: 27 GB free with 18 lanes working (it was 6.7 GB), the mod packs cut to what records use, and automatic tidy
   rules with a test. The disk was not grown.
-- The modding skills were studied twice; the answer you asked for is Part 2 below.
+- The modding skills were studied twice; Part 2 below gives the answer you asked for.
 - Every dependency's AI clause was read from its live page (2026-11-29). One pack, Phitt's Velothi, was refused and
   removed, and no place used it. A test guards it (`tooling/tests/test_ai_clause.py`).
 - Project Tamriel's interior guide was gone through item by item (313 items, with a verdict each, in
@@ -78,7 +78,7 @@ end. The rebuild is now running, as the last part of this reply explains.
 - Beds without fur: 22 beds on six frames, in the studio's catalogue.
 - The plugin tools now read only what they need of the world, so quest and place builds are no longer killed for
   memory (a place check from 9.6 GB to 1.6 GB).
-- The script compile check you allowed is built and working on the build machine. It compiles all 12 of our scripts in
+- You allowed a script compile check, and it is built and working on the build machine. It compiles all 12 of our scripts in
   `papyrus/` in under a second and, on a copy with a misspelt function, fails with the file and line ("ARG_LineEffects.psc
   (17, 14:18): Unresolved function name 'Runn'"). It uses the open-source Caprica compiler, made to build on Linux with a
   small patch of ours (`tooling/caprica-linux.patch`), and the game's own script sources, which were copied once from

@@ -57,7 +57,7 @@ tree-minder, Weeltul, answers *Hist* again and *eggs*, *sap* and *the scar* once
 the moss, and shows the player the cooling egg-pool. Vosh-Leera answers
 *the Toh-Reel-Ka*, *the Xeech-Leel* and *Umbriel*. *Umbriel* and *the mad tree of Lilmoth* are topics that most
 people the player meets answer in a line or two of their own, because everyone in Black Marsh knows how the An-Xileel
-used Lilmoth's tree to call the flying city down. The player also sees and uses the things they are told of: a sick tree, a
+used Lilmoth's tree to call the flying city down. The player also sees and uses the things told of: a sick tree, a
 blessing from a tree and a cup of sap that shows them a real place.
 
 ## 3. The truth under the story
@@ -72,7 +72,7 @@ drainers call themselves the Unbound, and a captive names their leader. Later th
 paste among the Unbound's things. It is a paralysis poison, made to a recipe of their leader's. It numbs the scar
 shut. A tree drained hard and then poisoned may die of it.
 
-**The question the player is left with.** The Unbound want sap, and they take it. Why do they then seal the tree?
+**The question left with the player.** The Unbound want sap, and they take it. Why do they then seal the tree?
 If their leader wanted the trees dead, she could kill them. The player writes this question in their journal and
 carries it to the end. Cuts-the-Old-Knot answers it at the gate.
 
@@ -84,7 +84,7 @@ where it sits, it can pour strength down every root and heal every tree. Lifted 
 tree from every other for good.
 
 **Why she drains sap.** A beast guards the Root. Sap makes a fighter stronger (`topics/hist-and-sap.md:31-32`),
-so she is brewing a draught strong enough to kill the beast. The player works this out from the clues they find, and
+so she is brewing a draught strong enough to kill the beast. The player works this out from the clues found, and
 the Toh-Reel-Ka agree.
 
 **Who rules, and what the Toh-Reel-Ka are.** In 4E 48 the An-Xileel used the mad Hist of Lilmoth to call the flying
@@ -118,7 +118,7 @@ parted. To her that is the price of a free marsh.
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
 | **Vosh-Leera**, root-herald of Jal-Veesa, who brings the player into the Toh-Reel-Ka | the trees healed and her town left alone | she struck the player's name from the roll on the Toh-Reel-Ka's order. She has never asked what they do with what she tells them |
-| **Nesh-Deeka**, the player's handler, in a quiet house in Helstrom | the Eye used in place to heal the trees, as her orders say. No second Umbriel | she knows more than she should about where the Unbound have been, and she will not say how. She likes the power her post gives her |
+| **Nesh-Deeka**, the player's handler, in a quiet house in Helstrom | the Eye used in place to heal the trees, as her orders say. No second Umbriel | she knows more than she should about where the Unbound have been, and she will not say how. Her post gives her power, and she likes it |
 | **Never-Writes-Twice**, the Toh-Reel-Ka's officer, who takes the player on after the handler | that no tree, and no person or group allied with a tree, can ever make another Umbriel | she ran the cellar at Fort Chalkmoth and was Cuts-the-Old-Knot's gaoler for nine years. She tells the player that Cuts-the-Old-Knot was one of their own who went mad on sap and killed her minders. That is a lie. She fears her because she knows what the cellar holds |
 | **Cuts-the-Old-Knot**, leader of the Unbound, unseen until the gate | the Eye lifted and every dreamer free | her poison is killing trees, and her cure will kill many more |
 | **Ennodius Vanin, the Collector**, an Imperial relic-hunter | the Eye, for himself, after twenty years of hunting it | he tells what he learns to whoever pays him, the Unbound among them. He is a rival in the hunt and has no part in the ending |
@@ -395,7 +395,7 @@ locked room serves as the quartermaster's store, and a door out of the prison is
 - *The captain's price.* The wall captain stands at the gate under a marker. He tells the player his terms when they
   ask. A Toh-Wo of the Toh-Reel-Ka may sleep in the barracks, but the keep is closed to strangers until the Sarpa
   raiders on the western approach stop robbing the chalk carts. The player kills the three raiders (King of the
-  Murkmire's Argonian raiders, the records our ecology binds to the Sarpa), and the captain gives them the keep's
+  Murkmire's Argonian raiders, which our ecology records as Sarpa), and the captain gives them the keep's
   key and 100 gold. The keep's door opens only to that key and cannot be picked. The journal also says a quiet
   visitor might find another way in: the trapdoor in the yard behind the barracks, out of the walls' sight, has no
   marker and is not locked, because the gaoler comes and goes by it. A player who goes that way (Sneak) and is seen
@@ -476,8 +476,7 @@ every root, and whoever lifts it parts the trees. The kings trusted neither act 
 journal marks the last stone.
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
-bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, the records our ecology binds to
-the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
+bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, which our ecology records as Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
 kills him for it; raiders who catch the player at his belt all attack. The vault's bronze door takes only its key. The
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls are the Desecrated Ancestral Tomb from Caves of Morrowind, a large Dunmer tomb
@@ -500,8 +499,8 @@ saw nothing. The player fights them, slips past them or holds them off with magi
 Cuts-the-Old-Knot. She got there first, but she has no seal-stones and cannot open it. She speaks first and tells the
 player the truth about the Toh-Reel-Ka (section 7). The player can ask her about the cellar, the seal, what the order
 wants and what each choice means. She tells them plainly what the Eye does used and lifted, and that if they use it
-while she lives, its power runs through the sap she drank. The player then chooses: fight her here, or believe her.
-*Leads on:* the gate, and the three stones the player carries.
+while she lives, its power runs through the sap in her. The player then chooses: fight her here, or believe her.
+*Leads on:* the gate, and the three stones in the player's pack.
 
 **18. The Guardian** (Teku-Sul Spire, the hall beyond the gate). The player sets the three stones in their
 sockets, and the gate opens. Beyond is a great hall where the Root's guardian waits. It is a hydra, old beyond memory. The
@@ -518,7 +517,7 @@ activates the Eye and chooses one of three endings (section 8).
 ## 6. Side quests on the road
 
 Through Act II, people the player meets give side quests off the main road. Each giver says plainly that it is a
-side errand and that the Eye can wait. Each gives a riddle in place of directions. The place it names has no
+side errand and that the Eye can wait. Each gives a riddle in place of directions. The place named has no
 marker until the player finds it. The riddle's own quest starts only when its giver gives it, so the journal says
 that the player guessed right only for a player who was given the riddle; a player who wanders into the place
 first finds only the place. The work there has markers as usual and uses the player's skills like any quest.
@@ -582,7 +581,7 @@ the player carries them to Never-Writes-Twice.
   Fort Chalkmoth as the player's own house, with its trainer, smith, bed and benches. Free training from the
   order's members up to a set level. Stronger blessings from every Hist.
 - *If Never-Writes-Twice is dead:* the player keeps the stronger blessings, but gets no rank and no house.
-- *It costs:* if Cuts-the-Old-Knot is alive, the Eye's power runs through the sap she drank and kills her. Her body
+- *It costs:* if Cuts-the-Old-Knot is alive, she drank sap; the Eye's power runs through it and kills her. Her body
   gives the battlemage's loot. Every Unbound and every friend of the Unbound attacks the player on sight. The
   dreamers stay in the cellar below the player's new house.
 
@@ -687,7 +686,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
-No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop it needs is joined
+No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop needed is joined
 to Helstrom by a chain of routes. A stop at Ysan was measured and left out. Its boat route to Thorn would be 153 m
 long, which the network counts as a walk. The player walks the 540 m from Thorn's quay to Ysan's jetty instead, and
 swims about 240 m from there to the wreck.
@@ -695,7 +694,7 @@ swims about 240 m from there to the wreck.
 ### What each quest needs of its places
 
 What each place must have for its quest, named as a player would call it on sight, with how the player knows it.
-Each row says what part of the place's source it uses. A marker backs up every row. The place studio shows each
+Each row says which part of the place's source is used. A marker backs up every row. The place studio shows each
 place its rows, and the place is built to them.
 
 | Place | The thing | Quest | What happens there | How the player knows it |
@@ -714,7 +713,7 @@ place its rows, and the place is built to them.
 | Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar) | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
 | Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The Handler; 6. The Glass Eye; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
 | Helstrom | a quiet house south of the city tree by the city landing, its door showing "Nesh-Deeka's House" (the source city's one-room Argonian house 8, with its tables, benches, beds, enchanter and locked chest), where the handler, Nesh-Deeka, stands by the table and Never-Writes-Twice at the back | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
-| Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (a knapsack he owns, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
+| Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. The Glass Eye | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the second source's one interior) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
 | Wreck of the Pale Harvest | a ship that can be entered, with air inside, the drowned crew in the hold and the captain's locked strongbox, its key on the captain (the source ship's hold) | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | the game names the wreck and the strongbox; a marker |
@@ -789,7 +788,7 @@ Valerie Marie's reading of the Eye as the old kings' jewel stays (C02).
 
 The page was not read on paper. The owner asked for this rewrite without a review round. Its nineteen quests were
 then written as records and played on paper until every way and ending passed (2026-11-17). On 2026-11-18 this page
-was brought into step with the changes those runs made: who tells the player what, the order of the reports and where
+was brought into step with the changes made in those runs: who tells the player what, the order of the reports and where
 each rank is given. Later that day it was brought up to the owner's notes of 2026-11-18: the opening sends the player to one place at
 a time, the journal only records, sneak ways say what being caught costs, every quest has a way without stealth, and
 the check made of each source place is said in plain words. The changed records were played on paper again.

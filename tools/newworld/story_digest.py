@@ -777,7 +777,7 @@ def place_section(W: World, pid: str) -> list[str]:
     if d["disposition_id"] in ("hostile", "abandoned") or not pop:
         inside = f"What lives inside is {W.band(d['strength_band_id'], True)}"
     elif fights:
-        inside = f"The fights its record sets here are {W.band(d['strength_band_id'], True)}"
+        inside = f"Fights here are {W.band(d['strength_band_id'], True)}, as its record sets them"
     else:
         inside = "Its record sets no fight here"
     L += [f"Law: {W.laws[lw['law_id']]['label'].lower()}{jail}. It meets a visitor as {disp['label'].lower()} ({disp['about'][0].lower() + disp['about'][1:].rstrip('.')}). "

@@ -4,7 +4,7 @@ This page is the plot of the Argonian order of healers, makers and grave-singers
 the owner's notes in [the factions overhaul](../../../../docs/phases/nw-05c-factions-overhaul.md)
 and revised on 2026-11-17 to his story explorer notes on the other lines. Its rival's plot is
 [House Cardruhn](house-cardruhn.md), and the two pages tell one war from its two sides. Every quest is set in a place
-whose record and source place give what it needs. Each thing a quest asks of a place says in brackets which source
+whose record and source place give what it needs. Whatever a quest asks of a place is said in brackets, with the source
 place gives it and how we know. We know it from that source place's real buildings, interiors and placed pieces, and from the pieces added to it because the source has none.
 Everything is inside the quest ceiling ([quest-system](../../../../.claude/skills/quest-system/SKILL.md)), with the
 additions listed in section 9.
@@ -85,7 +85,7 @@ the house. The player learns this in quest 8.
 | Who | What they want | What they hide, or what it costs |
 |---|---|---|
 | **Deegla-Tsei**, tree-minder of Arorha, who brings the player in | her potters healed and her village's dead left in the mud | she takes a stranger into the order on the strength of one potion, because the order is short of hands |
-| **Okan-Zeel**, First Grave-Singer of the order, in the tree-minders' hall at Helstrom | House Cardruhn destroyed and every Argonian dead returned to the mud | she bound Keel-Vaxa to an urn with her own hands and says the urn holds a poisoner, which is the one prisoner the Toh-Reel-Ka would let her have. She hates the house for good reason and has done to one man what it does to many |
+| **Okan-Zeel**, First Grave-Singer of the order, in the tree-minders' hall at Helstrom | House Cardruhn destroyed and every Argonian dead returned to the mud | she bound Keel-Vaxa to an urn with her own hands and says the urn holds a poisoner, and the Toh-Reel-Ka would let her have no other prisoner. She hates the house for good reason and has done to one man what it does to many |
 | **Akeeta-Sul**, the Stone-Sleepers' minder at Tsonac, the order's teacher of Alteration | the old Velothi graves under her hamlets left shut | she has sold Ervyn Cardruhn Velothi grave-goods from under her hamlets for gold, and did not ask what he wanted them for |
 | **Gam-Meesh**, the mason-smith of Tsonac, the order's teacher of Smithing | iron that the dead respect | he lost a brother to Thorn's saltrice fields and wants the house hurt more than he wants it stopped |
 | **Neeja**, an Argonian necromancer of the house | her grandfather's soul freed from the urn | she helps the house rob Argonian graves to get there. She is the order's enemy with the best reason of anyone in the war |
@@ -100,7 +100,7 @@ the grave-singers. "If you can brew, the Sisei-Xul want hands. A kiln fire at Ar
 tree-minder there has more burns than salve." The first such line starts **Find the Sisei-Xul**, and its marker
 sits on Arorha's tree-minder's hut. Arorha has a boat stop on the Archon and Inoja runs.
 
-**Being let in.** Quest 1 is the test the owner set: gather named ingredients, make a healing potion and give it to
+**Being let in.** Quest 1 is the owner's test: gather named ingredients, make a healing potion and give it to
 the tree-minder. When the potters drink it, she offers the player a place. The test is easy by design. The
 ingredients grow on a shore road of mudcrabs and snakes, and any character can make the potion at Alchemy 15.
 
@@ -186,9 +186,9 @@ in the rock of the brine-pool hollow, built from the mine's own cave pieces). In
 of the Murkmire's Argonian skeletons, under our name). A digger has broken in from the far side to raise them. His
 side of this gallery is House Cardruhn's 1, The Demonstration. (The diggers locked in the mine's bunk shed belong to
 House Ulvarys; the Chainbreakers' line frees them.) The journal says the player may fight the dead or turn them, and
-"search the walled gallery". Past the dead lies the satchel of a Dunmer digger the dead killed, with a soul gem and a
+"search the walled gallery". Past the dead lies the satchel of a Dunmer digger who fell to the dead, with a soul gem and a
 silver token of a spider in a circle (a Skyrim amulet mesh under our name; the sign is in its name and the journal).
-*Leads on:* Tzeeh pays the player 100 gold and tells them the spider in a circle is the mark the Cardruhns put on
+*Leads on:* Tzeeh pays the player 100 gold and tells them the spider in a circle is the Cardruhns' mark, put on
 their crates in Thorn's market. Deegla-Tsei makes the player a Leaf-Hand by letter and sends them to Akeeta-Sul at
 Tsonac, a boat ride up the river from Thorn, whose hamlets have graves the Cardruhns would want.
 
@@ -355,7 +355,7 @@ under the well at its far end; the priestess is the record's boss, a Velothi gho
 of his house. The player comes in by the front, past the herbalist and through the dead in the halls, or by the back
 way if Neeja opened it (the tomb has no second way in, so the back way is one locked door added at the well's
 foot into the far end of the interior). The fight is the line's hardest: the priestess, then Morvayn, who raises the
-fallen dead again until the player kills him. When Morvayn falls, the dead he raised fall with him, as Skyrim's raised
+fallen dead again until the player kills him. When Morvayn falls, his raised dead fall with him, as Skyrim's raised
 dead do when their caster dies. *Leads on:* the ending (section 7).
 
 ## 6. Neeja's offer
@@ -387,11 +387,11 @@ What each road leaves:
 Morvayn's death ends the house. The *Saltrice Queen* does not sail. The Vicecanon of Thorn takes the Cardruhns' stall
 and house in Thorn, and Ervyn, if alive, is put to a long Owing in Thorn's saltrice fields. The order stakes the bound
 dead it finds. The threat to the living goes with it. No estate in the north has a source of bound dead left, and the
-order's grave-singers go back to every grave-ground the house opened.
+order's grave-singers go back to every grave that the house opened.
 
 | Outcome | It gives | It costs |
 |---|---|---|
-| **The urn broken** (Neeja's way) | the rank First Singer's Hand. the First Singer's staff from Okan-Zeel, who steps down: a staff with our custom enchantment, Sisei-Xul's Rest, which lays any undead it strikes and heals the bearer by part of the harm done. The tree-minders' hall becomes the player's home, with its enchanter and tables. Neeja's parting gift: Morvayn's own tome of Command Undead (Magic Expanded), taken from the house | Okan-Zeel leaves the hall and is switched off: her teaching of Restoration is gone, and the order's grave-singers' regard for the player falls for breaking a binding. Keel-Vaxa's soul is free, whatever he was |
+| **The urn broken** (Neeja's way) | the rank First Singer's Hand. the First Singer's staff from Okan-Zeel, who steps down: a staff with our custom enchantment, Sisei-Xul's Rest, which lays undead on a hit and heals the bearer by part of the harm done. The tree-minders' hall becomes the player's home, with its enchanter and tables. Neeja's parting gift: Morvayn's own tome of Command Undead (Magic Expanded), taken from the house | Okan-Zeel leaves the hall and is switched off: her teaching of Restoration is gone, and the order's grave-singers' regard for the player falls for breaking a binding. Keel-Vaxa's soul is free, whatever he was |
 | **The urn kept** | the rank First Singer's Hand. Okan-Zeel names the player her heir and gives them the same staff, and the stage raises their Restoration and Alteration by 5 each. Neeja's body gives her robes and tomes | The player fights through Kaochalit's halls from the front, with Neeja beside Morvayn. The urn stays in its niche, and the order keeps what it did to one man |
 
 In both, the player keeps every spell and recipe the order taught. If Okan-Zeel died at Ixu-Maan, the order's second
@@ -464,7 +464,7 @@ player plays one line or the other.
 
 ### What it asks of the ceiling
 
-- **A potion the player made, handed in.** In quests 1 and 2 the hand-in takes a potion or poison the player made
+- **The player's own potion, handed in.** In quests 1 and 2 the hand-in takes a potion or poison the player made
   with a named effect (Restore Health, Damage Health). The simplest build is one generic condition. It is that the player holds a
   made potion carrying that effect.
 - **A fade after which a person is gone.** In quest 2 Nadras drinks and the screen fades. He is switched off and his

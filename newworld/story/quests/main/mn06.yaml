@@ -112,7 +112,7 @@ facts:
   claim: The Eye of Argonia on Ovinius Calo's stall is glass.
   from: t2
 - id: fact.mn06.south-watch
-  claim: Ovinius bought the glass from the smugglers of the South Watch, who kept the old silver in which it was set.
+  claim: Ovinius bought the glass from the smugglers of the South Watch, who kept its old silver setting.
   from: t2
 - id: fact.mn06.collector
   claim: Ennodius Vanin, the Collector, an Imperial relic-hunter, has hunted the Eye for twenty years and got to the chest
@@ -361,7 +361,7 @@ hooks:
   setsFlag: flag.mn06.note-read
 conclusions:
 - id: c1
-  statement: The Eye in Gideon is false; its true trail runs through the old setting to the ship from which it came.
+  statement: The Eye in Gideon is false; its true trail runs through the old setting back to its ship.
   clues:
   - k1
   - k2
@@ -828,7 +828,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel that the old priest-kings cut from Hist amber, the solid sap which the trees no longer make; it lies at the Root, the place under the sea where the
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel of Hist amber. The old priest-kings cut it from solid sap, and the trees make none now; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
     aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the Eye sold

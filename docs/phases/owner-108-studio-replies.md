@@ -46,7 +46,7 @@ Weir, stand on the camp's landing and look south-east across the pool.
 
 ## Helstrom (#90)
 
-- The rope sconce you found hung from nothing, and so did 27 others: every hanging piece in the city was measured
+- You found a rope sconce hung from nothing, and so did 27 others: every hanging piece in the city was measured
   on its mesh for what holds the top of its rope. Those 28 are gone, each with its two candle lanterns and their
   lights; they were a Nordic ruin's ceiling rope, carried from the source, hanging over docks, water and open ground.
   The other 60 hang from a tree's limbs and stay. Two single candle lanterns that hung in the air beside great
@@ -66,7 +66,7 @@ Weir, stand on the camp's landing and look south-east across the pool.
 
 ## Ashgate Landing (#86)
 
-- Your last three notes in the session you saved as "ready-to-finalise" are now on the draft as you left them: the
+- Your last three notes in the session saved by you as "ready-to-finalise" are now on the draft as you left them: the
   lantern's light raised to its lantern, and the small tent with its tree moved where you set it. The gangplank's
   turn was your taste and is left as yours.
 - Your save "ready-to-finalise" is waiting for you to finalise it when you choose.

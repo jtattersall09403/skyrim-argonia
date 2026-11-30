@@ -760,7 +760,7 @@ stages:
     going: 'The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh; they were made
       so that no tree could bring another Umbriel, the flying city. The An-Xileel called it down on Lilmoth with its mad Hist.
       The dreamers are people the order keeps in Fort Chalkmoth''s cellar, fed sap and made to tell what the trees have
-      seen. Cuts-the-Old-Knot told me what the Toh-Reel-Ka are: they see the marsh through sap-fed dreamers in Fort Chalkmoth''s cellar, whose moaning I heard. She seals trees to blind them, not to kill the trees. The healing I was sent to do would
+      seen. Cuts-the-Old-Knot told me what the Toh-Reel-Ka are: they see the marsh through sap-fed dreamers in Fort Chalkmoth''s cellar, and I heard their moaning. She seals trees to blind them, not to kill the trees. The healing I was sent to do would
       let the dreamers see again, and the stones in the order''s hands would keep the Eye theirs. She wants the Eye lifted,
       which ends the dreams and kills many trees. This answers the question in my journal. Used where it sits, the Eye heals
       every tree and lets the dreamers see through them all; lifted, it parts the trees for good, about three in ten die,
@@ -1064,7 +1064,7 @@ topics:
   person: npc.mn.cuts-the-old-knot
   stages:
   - 30
-  intent: 'Cuts. Tells: every tree healed is a tree through which their dreamers can see again; the stones taken home mean nobody
+  intent: 'Cuts. Tells: every healed tree lets their dreamers see through it again; the stones taken home mean nobody
     but them reaches the Eye after; the Xeech-Leel''s rule rests on the dreamers.'
   new: true
 - id: topic.mn17-lift

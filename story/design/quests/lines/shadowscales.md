@@ -198,10 +198,10 @@ Lowmoth.
 **6. The Burnt Fort** (Fort Lowmoth, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
 of Fort Lowmoth robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
 nothing. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
-the road from the burnt shell, where his bandits hang a lamp over the oil they burn for light (Skyrim's hanging oil
+the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
 lamp and oil pool, placed). A shot that brings the lamp down sets the oil alight under him. The journal says: "Kill
 the bandit leader in the burnt shell of Fort Lowmoth." The player gets close enough to shoot unseen past the lookout,
-fights the bandits in the shell, or knifes him at the strongroom's iron door (checked: Fort Lowmoth's source is a ruined fort from Black Marsh North with 551 fort pieces and one interior, a jail block, which serves as the strongroom behind the iron door, and the charred timbers and lookout post are added). His chest holds the names of the men he sold. *Leads on:* Hulee-Tah pays 500
+fights the bandits in the shell, or knifes him at the strongroom's iron door (checked: Fort Lowmoth's source is a ruined fort from Black Marsh North with 551 fort pieces and one interior, a jail block, which serves as the strongroom behind the iron door, and the charred timbers and lookout post are added). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah pays 500
 gold and sends the player into the washes, to Khariton.
 
 **7. The Watch Captain** (Khariton, an abandoned Kothringi town in the washes). The Blackguards have a watch post of tents at Khariton (checked: Khariton's source is a hamlet near Way to Ruins in Black Marsh & Valenwood with Argonian stilt-hall pieces from Keeba Hollow, and the Blackguards' post of tents is an addition made from camp pieces), and their watch captain killed a ku-vastei of Lilmoth last winter.

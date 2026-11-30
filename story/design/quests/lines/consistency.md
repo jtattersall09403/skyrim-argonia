@@ -1,7 +1,7 @@
 # The consistency ledger
 
 The rules that keep the ten pages one province: the main plot, the eight faction lines and House Ulvarys' page. A
-plot that changes a fact below changes this page and every plot the fact touches in the same piece of work. Where a
+plot that changes a fact below changes this page and every plot affected by the fact in the same piece of work. Where a
 plot and this page disagree, the main plot wins over a faction, and between two factions the cheaper side changes.
 [The province plan](province-plan.md) shows where each line works and where each door shuts.
 
@@ -27,7 +27,7 @@ it answers to, never by Fort Chalkmoth or the other forts. The main quest's Reel
 no bounty on the player.
 
 **The cities** govern themselves: Stormhold and Thorn by Vicecanons, Gideon by its civic council, Lilmoth, Archon and
-Soulrest by merchant councils, Helstrom by its assembly. A Vicecanon's ruling binds only the country she judges. A
+Soulrest by merchant councils, Helstrom by its assembly. A Vicecanon's ruling binds only her own jurisdiction. A
 city bounty set in a faction line can always be paid at the city's guard post, so it never bars the main quest.
 
 **The Owing.** The marsh's sentence: a counted number of months of owed work in place of a cell. An arbiter both
@@ -78,7 +78,7 @@ own, switched on when it starts, so either can be played first.
 
 Every faction line can be played at any point of the main quest. No faction quest uses a place, person or thing the
 main quest needs in a way that could break or pre-empt it. It never kills, moves or turns hostile anyone the main
-quest needs, never takes a thing the main quest needs, and never shows a player the main quest's secrets before the
+quest needs, never takes a thing needed by the main quest, and never shows a player the main quest's secrets before the
 main quest does. The one crossing allowed is the Chainbreakers' freed people. Each gives small help in one quest of
 another line (the main quest's 5, 10, 12 and 13 among them) only once that line has sent the player there, and
 nothing needs it ([the Chainbreakers](chainbreakers-newworld.md), section 9).
