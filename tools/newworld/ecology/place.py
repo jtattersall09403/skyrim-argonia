@@ -39,6 +39,7 @@ Every draw is seeded by the cell, so a rerun writes the same bytes. A ref's id i
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import re
@@ -59,6 +60,7 @@ DB = REPO / "newworld/story/data/db"
 SRC = REPO / "newworld/sources/ecology"
 HELD = REPO / "newworld/sources/terrain_held.json"
 PLUGIN = REPO / "out/newworld/plugin"
+MAGIC = REPO / "newworld/sources/magic/magic.json"
 
 ECO_FIRST, ECO_LAST = 0xF00000, 0xFDFFFF   # tools/newworld/idspace.py row `ecology`
 SAMPLE = 128.0
@@ -93,6 +95,18 @@ TREES = ("canopy_tree", "palm")
 TOLERANCE = (0.5, 1.6)   # actors placed / Skyrim's measure for the same cells (band density applied)
 CRITTER_CAP = 8          # critter spawners in one cell
 CRITTER_MIN_EXPECT = 3.0  # a region expected to hold at least this many critters holds one
+
+
+@functools.lru_cache(maxsize=1)
+def hostile_spells() -> dict:
+    """Each hostile people group's spells (magic.json `hostile_spells`, "<region>|<group>" -> plugin:editor id)."""
+    return json.loads(MAGIC.read_text()).get("hostile_spells", {}) if MAGIC.exists() else {}
+
+
+def cast_tag(key: str, cast: dict) -> str:
+    """The suffix a group's actors carry when the group casts: one actor record per group and spell set, so two groups
+    drawing the same face never share spells (`+` and the group's slug)."""
+    return "+" + re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-") if cast.get(key) else ""
 
 
 def log(*a):
@@ -305,7 +319,7 @@ def build(out: Path) -> dict:
     ctally, cexpect, ckind_expect = Counter(), Counter(), Counter()
     groups = {}
     for reg, e in enc["regions"].items():
-        groups[reg] = [b for gr in e.get("groups", []) if gr.get("support") != "none"
+        groups[reg] = [dict(b, key=f"{reg}|{gr['group']}") for gr in e.get("groups", []) if gr.get("support") != "none"
                        for b in [bind.get("npc_groups", {}).get(f"{reg}|{gr['group']}")] if b and b.get("records")]
     arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
     hm = np.load(man["heightmap"], mmap_mode="r")
@@ -316,6 +330,8 @@ def build(out: Path) -> dict:
         old.unlink()
     given: set = set()
     actors: dict = {}
+    cast = hostile_spells()
+    by_tag = {cast_tag(k, cast): v for k, v in cast.items() if v}
     tally = Counter()
     expect = Counter()
     def row_slice(cy: int) -> tuple[dict, int]:
@@ -327,7 +343,8 @@ def build(out: Path) -> dict:
 
     def actor_line(p: dict, band: str, reg: str, cl: str, cx: int, cy: int, ident: str) -> str:
         name = f"{p.pop('rec')}@{band}"
-        src = name.rsplit("@", 1)[0].split("~")[0]
+        src = name.rsplit("@", 1)[0].split("~")[0].split("+")[0]
+        tag = "+" + name.rsplit("@", 1)[0].split("+", 1)[1] if "+" in name.rsplit("@", 1)[0] else ""
         lvl = band_level(band, p["size"], foe)
         if name in actors and actors[name]["level"] != lvl:   # one record serving kinds of two sizes: an actor a size
             name += f"/{p['size']}"
@@ -337,6 +354,8 @@ def build(out: Path) -> dict:
                         "damage_bonus": 0 if p["people"] else toughness.bonus(src, p["size"], band, tough)}
         if gear:
             actors[name]["gear"] = gear
+        if by_tag.get(tag):
+            actors[name]["spells"] = by_tag[tag]
         p.update(actor=name, region=reg, band=band, cell=[cx, cy], cls=cl, id=ident, fid=f"{fid_of(ident, given):06X}")
         tally[(reg, band, p["kind"], p["hostile"], cl)] += 1
         return json.dumps(p, sort_keys=True)
@@ -392,7 +411,7 @@ def build(out: Path) -> dict:
                     look = looks[int(rng.integers(len(looks)))]          # a flat draw: any face of the people
                     gi = int(rng.integers(len(tier))) if tier else -1      # a flat draw from the band's gear tier
                     placed += spot(cv, row, 1, band, True, rng, cx, cy, kind=kind, size="npc",
-                                   rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else ""), people=True,
+                                   rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else "") + cast_tag(gb["key"], hostile_spells()), people=True,
                                    gear=tier[gi] if gi >= 0 else None)
             for p in critters(cv, cl, crow.get(reg, []), crate, bind, np.random.default_rng((0xEC1, *_frame.seed_cell(cx, cy))),
                               g["water"], cexpect, ckind_expect, reg):
@@ -524,7 +543,7 @@ def promise_kind(kind: str, sx: float, sy: float, reach: float, g: dict, cells: 
                 look = looks[int(rng.integers(len(looks)))]
                 gi = int(rng.integers(len(tier))) if tier else -1
                 got += spot(cv, row, 1, band, True, rng, cx, cy, kind=pk, size="npc", allow=near,
-                            rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else ""), people=True, gear=tier[gi] if gi >= 0 else None)
+                            rec=look + (f"~{GEAR_TIER[band]}{gi}" if gi >= 0 else "") + cast_tag(gb["key"], hostile_spells()), people=True, gear=tier[gi] if gi >= 0 else None)
             if got:
                 res += [(dict(p, cell=[cx, cy], cls=cl), None, False) for p in got]
                 break

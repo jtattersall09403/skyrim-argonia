@@ -426,7 +426,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
-                 "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/terrain_held.json",
+                 "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY),
           writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",

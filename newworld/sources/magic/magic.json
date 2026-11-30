@@ -950,5 +950,75 @@
   "traps": "ruins and caves take Skyrim's own disease and poison traps when they are drafted",
   "hostile_casters": "SPID hands each bound people group its spells (cultures' fourth column) by faction from one text file of ours; creatures cast their own",
   "cures": "Cure Disease and Cure Poison sold widely (re-tiered); Resist Poison worth having; Resist Disease only as the planned blessings and one tome (Disease Immunity)"
+ },
+ "hostile_spells_about": "Each hostile people group's spells, keyed as newworld/sources/ecology/bindings.json npc_groups; each 'plugin:editor id' or 'plugin:#form id' (Odin renames vanilla editor ids). Read by the ecology stage (place.py): a casting group's actors are records of their own carrying these. Until the magic patch builds them, Sludge, Sludge Bolt, Mire and Conjure Crocodile stand as Poison Spray and Viperbolt; Stormcell (Master) as Shock.",
+ "hostile_spells": {
+  "murkwood|Veeskhleel (Ghost People)": [
+   "Skyrim.esm:#027EB6",
+   "Skyrim.esm:#04DEE9"
+  ],
+  "murkwood|Hist-root zealots who kill outsiders without leave": [
+   "Apocalypse - Magic of Skyrim.esp:WB_Res_Disease3_Spell_HorridWilting"
+  ],
+  "murkwood|Naga-Kur patrols": [
+   "Magic.esp:aaaPoisonSpell1"
+  ],
+  "blackwood|Sul-Xan raiders": [
+   "Skyrim.esm:#0640B6",
+   "Skyrim.esm:#04DBA4",
+   "Apocalypse - Magic of Skyrim.esp:WB_Res_Disease2_Spell_Necroplague"
+  ],
+  "blackwood|Lut-Eileel warbands": [
+   "Magic.esp:aaaPoisonSpraySpell"
+  ],
+  "barsaebica|Fenlord undead guarding Barsaebic ruins": [
+   "Skyrim.esm:#02B96B",
+   "Skyrim.esm:#02B96C",
+   "Odin - Skyrim Magic Overhaul.esp:ODN_Ill_Antimage4_Spell_WizardRend"
+  ],
+  "valley-of-storms|Stormhold crystal-seekers": [
+   "Skyrim.esm:#02DD29",
+   "Magic.esp:aaaShockTouchSpell1"
+  ],
+  "valley-of-storms|Morrowind border bandits": [
+   "Skyrim.esm:#012FCD"
+  ],
+  "nushara-bayou|smugglers using the back-water routes": [
+   "Skyrim.esm:#08F3EB"
+  ],
+  "nha-enasa|Kothringi ruin undead": [
+   "Magic.esp:aaaSilenceSpell"
+  ],
+  "tulmek-washes|Blackguards' heirs from Blackrose Prison": [
+   "Skyrim.esm:#04DEEB",
+   "Skyrim.esm:#04DEEE"
+  ],
+  "arnesian-jungle|Dunmer slavers working the Morrowind border": [
+   "Skyrim.esm:#012FD0",
+   "Skyrim.esm:#05AD5F",
+   "Skyrim.esm:#0640B6"
+  ],
+  "kotherra-mangroves|Tribeless Naga highwaymen on the Blackwood Road": [
+   "Magic.esp:aaaPoisonSpraySpell",
+   "Magic.esp:aaaPoisonSpell1"
+  ],
+  "lake-ulaish|Tribeless Naga highwaymen": [
+   "Magic.esp:aaaPoisonSpraySpell",
+   "Magic.esp:aaaPoisonSpell1"
+  ],
+  "nha-enasa|Tribeless Naga highwaymen near the river stations": [
+   "Magic.esp:aaaPoisonSpraySpell",
+   "Magic.esp:aaaPoisonSpell1"
+  ],
+  "aunike-ridge|Naga raiders": [
+   "Magic.esp:aaaPoisonSpraySpell"
+  ],
+  "barsaebica|frontier raiders at Slough Point": [
+   "Skyrim.esm:#012FD0"
+  ],
+  "cape-percar|Imperial deserter bands from Soulrest": [
+   "Skyrim.esm:#012FD0",
+   "Skyrim.esm:#02F3B8"
+  ]
  }
 }

@@ -508,6 +508,16 @@ static class NewWorld
                 n.ActorEffect ??= new();
                 n.ActorEffect.Add(new FormLink<ISpellRecordGetter>(sk));
             }
+            // a casting people's spells (magic.json `hostile_spells`, by ecology/place.py): each "plugin:editor id", linked
+            // from an allowed master or copied from any other plugin, as every record the world file names
+            if (a.TryGetProperty("spells", out var sps))
+                foreach (var sp1 in sps.EnumerateArray())
+                {
+                    var q = sp1.GetString()!.Split(':', 2);
+                    var k = q[1].StartsWith('#') ? fc.Get(FormKey.Factory($"{q[1][1..]}:{q[0]}"), q[0]) : fc.Get(q[0], q[1]);
+                    n.ActorEffect ??= new();
+                    if (!n.ActorEffect.Any(x => x.FormKey == k)) n.ActorEffect.Add(new FormLink<ISpellRecordGetter>(k));
+                }
             mod.Npcs.Add(n);
             actor[name] = n.FormKey;
         }
