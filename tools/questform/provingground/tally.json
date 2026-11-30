@@ -212,38 +212,13 @@
     "MN15"
    ]
   },
-  "owed.ally_power": {
+  "ref.allies": {
    "used_by": [],
    "planned_by": [
-    "story/design/quests/lines/*.md: the faction outlines"
+    "the main quest's hostile-held places: MN04's guards stand with Karsh-Naal Camp's people"
    ]
   },
-  "owed.defence_hour": {
-   "used_by": [],
-   "planned_by": [
-    "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "owed.place_change": {
-   "used_by": [],
-   "planned_by": [
-    "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "owed.potion_handin": {
-   "used_by": [],
-   "planned_by": [
-    "story/design/quests/lines/*.md: the faction outlines",
-    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
-   ]
-  },
-  "owed.rest_visitor": {
-   "used_by": [],
-   "planned_by": [
-    "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "owed.theft_start": {
+  "ref.enable_set": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -252,6 +227,12 @@
   "result.add_number": {
    "used_by": [
     "MN01"
+   ]
+  },
+  "result.bring_to_player": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
   "result.change_regard:person@outside": {
@@ -288,6 +269,12 @@
    ]
   },
   "result.fade_gone": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.give_ally": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -400,6 +387,12 @@
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.play_scene": {
+   "used_by": [],
+   "planned_by": [
+    "docs/design/blocks.md: the ending scene with speakers, approved by the owner on 2026-11-13 (#73)"
    ]
   },
   "result.raise_skill": {
@@ -541,6 +534,13 @@
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "result.take_made_potion": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines",
+    "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
   },
   "result.teach_spell:load_order_spell": {
@@ -748,6 +748,18 @@
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
   },
+  "trigger.theft": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.timer": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
   "trigger.use:activator@inside": {
    "used_by": [
     "MN19"
@@ -807,6 +819,12 @@
    "used_by": [
     "MN06",
     "MN11"
+   ]
+  },
+  "trigger.wake": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
   "trigger.yield:person@outside": {
@@ -1094,6 +1112,18 @@
     "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
    ]
   },
+  "trigger.theft > trigger.wake": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.timer > trigger.death:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
   "trigger.use:activator@inside > trigger.death:person@inside": {
    "used_by": [],
    "planned_by": [
@@ -1143,6 +1173,12 @@
    "used_by": [
     "MN06",
     "MN11"
+   ]
+  },
+  "trigger.wake > trigger.line:speaks_first:person@outside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
   "trigger.yield:person@outside > trigger.line:topic:person@outside": {

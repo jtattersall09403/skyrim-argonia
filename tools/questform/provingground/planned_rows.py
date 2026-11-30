@@ -15,6 +15,8 @@ HERE = Path(__file__).resolve().parent
 FACTIONS = "story/design/quests/lines/*.md: the faction outlines"
 MAGIC = "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
 OPENING = "the opening: teach a load-order spell (blocks.md teach_spell; MN01)"
+APPROVED = "docs/design/blocks.md: the ending scene with speakers, approved by the owner on 2026-11-13 (#73)"
+CAMPS = "the main quest's hostile-held places: MN04's guards stand with Karsh-Naal Camp's people"
 STATES = "the place quest states: the Hist's living and dead enable-parent swap (newworld/places/*/states.jsonl)"
 
 SHAPES = {
@@ -31,18 +33,20 @@ SHAPES = {
         "result.mark_on_map:marker@outside", "result.set_bounty", "result.own_room", "result.open_recipe",
         "result.raise_skill", "result.show_message", "result.start_quest", "result.make_enemy", "result.make_peace",
         "gate.stage", "gate.number", "gate.item", "gate.gold", "gate.skill", "gate.alive", "gate.dead",
-        "result.choice", "result.fade", "trigger.yield:person@outside", "owed.ally_power", "result.kill:person@inside",
-        "owed.place_change", "owed.defence_hour", "trigger.cast:person@outside", "owed.potion_handin", "owed.theft_start",
-        "owed.rest_visitor", "result.fade_gone",
+        "result.choice", "result.fade", "trigger.yield:person@outside", "result.give_ally", "result.kill:person@inside",
+        "ref.enable_set", "trigger.timer", "trigger.cast:person@outside",
+        "result.take_made_potion", "trigger.theft", "trigger.wake", "result.bring_to_player", "result.fade_gone",
     ],
     MAGIC: [
         "result.learn_power", "start.found:take", "start.found:death", "trigger.yield:person@outside", "trigger.cast:person@outside",
-        "owed.potion_handin", "result.choice", "result.open_recipe", "result.unlock_door:door@outside",
+        "result.take_made_potion", "result.choice", "result.open_recipe", "result.unlock_door:door@outside",
         "result.switch_on:creature@inside", "result.give_item", "trigger.take:thing@outside",
         "trigger.use:activator@outside", "trigger.death:creature@outside", "trigger.death:creature@inside",
     ],
     OPENING: ["result.teach_spell:load_order_spell"],
     STATES: ["result.switch_off:enable_parent@outside"],
+    APPROVED: ["result.play_scene"],
+    CAMPS: ["ref.allies"],
 }
 
 ADJACENCIES = {
@@ -67,6 +71,9 @@ ADJACENCIES = {
         "result.open_recipe + trigger.take:thing@inside",
         "trigger.line:answer:person@outside > trigger.death:person@outside",
         "start.line > trigger.line:topic:person@outside",
+        "trigger.theft > trigger.wake",
+        "trigger.wake > trigger.line:speaks_first:person@outside",
+        "trigger.timer > trigger.death:person@outside",
     ],
     MAGIC: [
         "result.unlock_door:door@outside + trigger.use:door@outside",

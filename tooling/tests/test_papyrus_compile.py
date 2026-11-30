@@ -20,6 +20,7 @@ def test_a_broken_script_fails_with_its_line(tmp_path):
     src = (REPO / "papyrus" / "ARG_LineEffects.psc").read_text().replace("ARG_Effects.Run(", "ARG_Effects.Runn(", 1)
     (tmp_path / "ARG_LineEffects.psc").write_text(src)
     (tmp_path / "ARG_Effects.psc").write_text((REPO / "papyrus" / "ARG_Effects.psc").read_text())
+    (tmp_path / "ARG_AliasEffects.psc").write_text((REPO / "papyrus" / "ARG_AliasEffects.psc").read_text())   # a timer's Arm
     rc, msg = pc.compile_dirs([tmp_path])
     assert rc == 1
     assert "ARG_LineEffects.psc (17," in msg

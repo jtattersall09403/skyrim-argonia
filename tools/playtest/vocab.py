@@ -253,4 +253,12 @@ RESULTS = {
     # a fight to a yield: the person fights until beaten, then yields (fight <who> win), never dies of it
     "fight_to_yield": lambda g, q, r, _: (g.s.setdefault("yielding", []).append(r["ref"]), [f"{g.name(r['ref'])} draws and comes at you."])[1],
     "learn_power": lambda g, q, r, sp: ["[The air shakes, as at a word wall. Light runs into you.]"] + _r_spell(True)(g, q, r, sp),
+    # a visitor or an ally put beside the player, switched on
+    "bring_to_player": lambda g, q, r, _: g.bring(r["ref"]),
+    # an ending scene with speakers: its lines in turn, then the last line's results
+    "play_scene": lambda g, q, r, _: g.play_scene(q, r),
+    # a potion the player made with the effect, handed in: its stage, or a line that there is none
+    "take_made_potion": lambda g, q, r, sp: g.take_made(q, r, sp),
+    # an ally's two powers taught: cast <call> brings them to follow, cast <dismiss> sends them home
+    "give_ally": lambda g, q, r, _: g.give_ally(q, r),
 }

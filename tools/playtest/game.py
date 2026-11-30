@@ -174,7 +174,8 @@ class Game:
                                               "carried_by": r["placement"].get("carried_by"),
                                               "item": item, "count": r.get("count") or 1, "lock": r.get("lock"), "owner": r.get("owner"),
                                               "contents": r.get("contents") or [], "text": r.get("text"),
-                                              "talker": None, "quest": f["quest"]["id"]})
+                                              "talker": None, "quest": f["quest"]["id"],
+                                              "parent": r.get("parent"), "opposite": bool(r.get("parent_opposite"))})
                 for k in ("lock", "owner", "contents", "text", "container", "carried_by"):      # a ref two
                     e[k] = e[k] or (r.get(k) if k not in ("container", "carried_by")                # forms share
                                     else r["placement"].get(k)) or ([] if k == "contents" else None)
@@ -184,7 +185,7 @@ class Game:
             ents[t["id"]] = {"id": t["id"], "kind": "person", "enabled": True, "hostile": False,
                              "at": {"cell": t["cell"], "interior": t["interior"], "x": t["x"], "y": t["y"], "z": 0.0},
                              "container": None, "carried_by": None, "item": None, "count": 1, "lock": None, "owner": None,
-                             "contents": [], "text": None, "talker": t, "quest": None}
+                             "contents": [], "text": None, "talker": t, "quest": None, "parent": None, "opposite": False}
         return ents
 
     def _check_names(self):
@@ -363,16 +364,22 @@ class Game:
         e = self.ents.get(eid)
         if e is None:
             return None
+        if hasattr(self, "s") and eid in self.s.get("following", []) and self._alive(eid):
+            return self.s["pos"]
         if hasattr(self, "s") and eid in self.s["taken"]:
             return self.s["pos"]
         if e["container"] or e["carried_by"]:
             return self._pos(e["container"] or e["carried_by"])
+        if hasattr(self, "s") and eid in self.s.get("moved", {}):
+            return self.s["moved"][eid]
         return e["at"]
 
     def _on(self, eid) -> bool:
         e = self.ents[eid]
         holder = None if eid in self.s["taken"] else e["container"] or e["carried_by"]
-        return self.s["switched"].get(eid, e["enabled"]) and (holder is None or self._on(holder))
+        # a ref on an enable parent shows while its parent is on (or, opposite, while it is off), as the engine's sets
+        mine = self.s["switched"].get(eid, e["enabled"]) if not e.get("parent") else self._on(e["parent"]) != e["opposite"]
+        return mine and (holder is None or self._on(holder))
 
     def _loose(self, eid) -> bool:
         """On the ground: not in a container, not carried, not taken."""
@@ -635,7 +642,8 @@ class Game:
         verb, arg = words[0].lower(), " ".join(words[1:])
         fn = {"look": self.look, "journal": self.journal, "magic": self.magic, "map": self.map, "go": self.go, "talk": self.talk,
               "say": self.say, "take": self.take, "use": self.use, "fight": self.fight, "pick": self.pick,
-              "pickpocket": self.pickpocket, "wait": self.wait, "choose": self.choose, "cast": self.cast}.get(verb)
+              "pickpocket": self.pickpocket, "wait": self.wait, "choose": self.choose, "cast": self.cast,
+              "sleep": self.sleep, "brew": self.brew}.get(verb)
         if self.s.get("choice") and verb != "choose":
             return "A message box is open. Pick one of its buttons first: choose <label or number>."
         if fn is None:
@@ -645,7 +653,7 @@ class Game:
             if verb != "look":
                 self.s["talking"] = None
                 self.s["question"] = None
-        return fn(arg) if verb not in ("look", "journal", "magic", "map", "wait") else fn()
+        return fn(arg) if verb not in ("look", "journal", "magic", "map", "wait", "sleep") else fn()
 
     def _find(self, text, pool) -> tuple[str | None, str | None]:
         """An entity among `pool` by the name the player typed: exact, then a unique start, then a unique part."""
@@ -1012,10 +1020,78 @@ class Game:
 
     def _crime(self, owner, what, choice) -> list[str]:
         self.s["crimes"].append({"what": what, "owner": owner, "seen": choice == "seen"})
+        stolen = self._fire_player("theft") if what.startswith("take ") else []   # the tracked stat Items Stolen
         if choice == "seen":
             return [f"You are seen. {self._owner_name(owner)} or a guard confronts you: as in Skyrim, you pay a "
-                    "fine or you fight. The game goes no further with it here."]
-        return ["Nobody sees you."]
+                    "fine or you fight. The game goes no further with it here."] + stolen
+        return ["Nobody sees you."] + stolen
+
+    def _fire_player(self, kind) -> list[str]:
+        """A trigger on the player's own alias (a sleep, a theft, a timer's end) moves each quest whose prerequisite
+        stage is done, as ARG_AliasEffects's event does."""
+        out = []
+        for q, f in self.forms.items():
+            for t in f["triggers"]:
+                if t["kind"] == kind and self._trig_open(q, t):
+                    out += self._set_stage(q, t["sets"], None)
+        return out
+
+    def sleep(self) -> str:
+        """Sleep an hour in a bed and wake: a visitor who waits on the player's sleep comes as they wake."""
+        out = ["You sleep, and wake."] + self._tick(1) + self._fire_player("wake") + self._speaks_first()
+        return "\n".join(out)
+
+    def _tick(self, hours) -> list[str]:
+        """Game hours pass: each timer whose clock its prerequisite stage started runs down, and sets its stage at its end."""
+        out, clocks = [], self.s.setdefault("clocks", {})
+        for q, f in self.forms.items():
+            for t in f["triggers"]:
+                if t["kind"] == "timer" and self._trig_open(q, t):
+                    clocks[t["id"]] = clocks.get(t["id"], 0) + hours
+                    if clocks[t["id"]] >= t["hours"]:
+                        out += self._set_stage(q, t["sets"], None)
+        return out
+
+    def brew(self, arg) -> str:
+        """Make a potion at an alchemy lab: brew <effect>; the potion is one the player made (a created form)."""
+        eff = arg.strip()
+        if not eff:
+            return "Say the effect of the potion you make: brew <effect>."
+        made = self.s.setdefault("made", {})
+        made[eff] = made.get(eff, 0) + 1
+        return f"You make a potion of {eff}."
+
+    def take_made(self, q, r, speaker) -> list[str]:
+        """A potion the player made with the effect is handed in (one), and its stage set; a bought one never counts."""
+        made = self.s.setdefault("made", {})
+        eff = next((k for k in made if made[k] and k in (r["effect"], self.world.get("names", {}).get(r["effect"]))), None)
+        if eff is None:
+            return ["You hold no potion you made with that effect."]
+        made[eff] -= 1
+        return [f"You hand over a potion of {eff} that you made."] + self._set_stage(q, r["stage"], speaker)
+
+    def play_scene(self, q, r) -> list[str]:
+        """A scene with speakers: each of its lines in turn, by its speaker; the last line's results end it."""
+        lines = [ln for ln in self.forms[q]["lines"] if ln["kind"] == "scene" and ln.get("scene") == r["scene"]]
+        out = []
+        for ln in lines:
+            if self._alive(ln["speaker"]):
+                out.append(f'{self.name(ln["speaker"])}: "{self._spoken(ln)}"')
+        return out + (self._apply(q, lines[-1]["results"], lines[-1]["speaker"]) if lines else [])
+
+    def bring(self, ref) -> list[str]:
+        self.s.setdefault("moved", {})[ref] = dict(self.s["pos"])
+        self.s["switched"][ref] = True
+        return [f"{self.name(ref)} is beside you."]
+
+    def give_ally(self, q, r) -> list[str]:
+        allies = self.s.setdefault("allies", {})
+        allies[r["call"].lower()] = ("call", r["ref"])
+        allies[r["dismiss"].lower()] = ("dismiss", r["ref"])
+        for p in (r["call"], r["dismiss"]):
+            if p not in self.s["spells"]:
+                self.s["spells"].append(p)
+        return [f"Learned: {r['call']}", f"Learned: {r['dismiss']}"]
 
     def take(self, arg) -> str:
         text, choice = self._choice(arg, CHOICES)
@@ -1137,6 +1213,20 @@ class Game:
     def cast(self, arg) -> str:
         """A spell of a school cast on a person near you: each cast trigger on that person for that school sets its
         number, or its stage once its prerequisite is done (ARG_AliasEffects's magic event)."""
+        power = self.s.get("allies", {}).get(arg.strip().lower())
+        if power:                       # an ally's power: the call brings them and they follow; the sending away
+            what, who = power
+            if what == "call":
+                if not self._alive(who):
+                    return f"[Message box] {self.name(who)} cannot come: {self.name(who)} is dead."
+                self.s.setdefault("following", [])
+                if who not in self.s["following"]:
+                    self.s["following"].append(who)
+                return "\n".join(self.bring(who) + [f"{self.name(who)} follows you."])
+            if who in self.s.get("following", []):
+                self.s["following"].remove(who)
+            self.s.get("moved", {}).pop(who, None)
+            return f"{self.name(who)} goes home."
         school, _, who = arg.partition(" at ")
         school = school.strip().title()
         if school not in ("Alteration", "Conjuration", "Destruction", "Illusion", "Restoration") or not who.strip():
@@ -1244,7 +1334,7 @@ class Game:
         return f"{self.name(e)} carries: {inside}. Take one with: take <thing> unseen, or take <thing> seen."
 
     def wait(self) -> str:
-        return "You wait an hour."
+        return "\n".join(["You wait an hour."] + self._tick(1))
 
     @staticmethod
     def _skill_key(skill) -> str:

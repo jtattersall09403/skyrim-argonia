@@ -8,9 +8,7 @@ adjacency the quests use or plan is covered by a station, and every station cove
 
 A station starts at its keeper's "Begin" line, takes a minute or two, and ends completed; it is walked again
 alone on a new game of its own (the travel power's Proving ground button, then that station: none depends on
-another, and the recorder records only on a new game, where no old script instance can hide a change). A station
-built on a block still owed (blocks.md "Blocks owed") has its steps and expected state now and is built the day
-its block is (`owed`).
+another, and the recorder records only on a new game, where no old script instance can hide a change).
 
 What the place must have standing (its draft, by the place skills; the stations place everything else themselves):
 - a path past posts 1 to 10 outside, about 400 units apart west to east, each post marked (a stake or lantern), and
@@ -58,13 +56,18 @@ CHEST = "06B30E:Skyrim.esm"                    # a chest (NobleChest01); the bui
 TRAPDOOR = "0E9E07:Skyrim.esm"                 # a trapdoor (FarmBTrapdoor01): station 5's own door to unlock
 LEVER = "0F13AC:Skyrim.esm"                    # a lever (defaultPuzzleLever01NoFurn)
 MARKER = "00003B:Skyrim.esm"                   # an XMarker
+BEDROLL = "036ED3:Skyrim.esm"                  # a bed roll (Bedroll01): where the player sleeps outside
+ALCHEMY = "0BAD0C:Skyrim.esm"                  # an alchemy lab (CraftingAlchemyWorkbench)
+RESTORE_HEALTH = "03EB15:Skyrim.esm"           # AlchRestoreHealth: the effect of a made healing potion
 ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": "034CDF:Skyrim.esm",
          "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
-         "stew": "064B3A:Skyrim.esm"}
+         "stew": "064B3A:Skyrim.esm", "flower": "077E1C:Skyrim.esm", "wheat": "04B0BA:Skyrim.esm",
+         "healing": "03EADD:Skyrim.esm"}
 # the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
 # names them from the game; base_faults holds this table to the load order's own names)
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
-              "0E1640:Skyrim.esm": "Ulfr's Book"}
+              "0E1640:Skyrim.esm": "Ulfr's Book", "077E1C:Skyrim.esm": "Blue Mountain Flower", "04B0BA:Skyrim.esm": "Wheat",
+              "03EADD:Skyrim.esm": "Potion of Minor Healing"}
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
@@ -210,24 +213,36 @@ STATIONS = [
      "covers": ["start.found:take", "start.found:death", "start.found:take > trigger.line:topic:person@outside",
                 "start.found:death > trigger.line:topic:person@outside"],
      "parts": 2},
+    {"id": "pg25", "post": 28, "title": "A place that changes after a line ends",
+     "why": "two sets of things on two markers, each switched behind a fade as days pass: the first line swaps the old "
+            "crate for two new ones, the second adds a trader and her crate, as a post grows in steps",
+     "covers": ["ref.enable_set"]},
+    {"id": "pg26", "post": 29, "title": "An ending scene with speakers",
+     "why": "a stage plays a scene: two people speak their lines in turn, each by their own alias, and the last line ends "
+            "the quest",
+     "covers": ["result.play_scene"]},
+    {"id": "pg27", "post": 30, "title": "An ally called by one power and sent home by another",
+     "why": "a stage teaches two powers: the call brings the ally beside you to follow you, the other sends them home",
+     "covers": ["result.give_ally"]},
+    {"id": "pg28", "post": 31, "title": "Your first theft starts a quest; a visitor wakes you",
+     "why": "a quest with no giver starts on the player's first theft; sleeping then brings a visitor beside the player, "
+            "who speaks first",
+     "covers": ["trigger.theft", "trigger.wake", "result.bring_to_player", "trigger.theft > trigger.wake",
+                "trigger.wake > trigger.line:speaks_first:person@outside"]},
+    {"id": "pg29", "post": 32, "title": "A defence with an hour to prepare",
+     "why": "a line's stage shows a message and starts an hour's clock; at its end the raiders are switched on away from "
+            "the player and come; their leader's death ends it",
+     "covers": ["trigger.timer", "trigger.timer > trigger.death:person@outside"]},
+    {"id": "pg30", "post": 33, "title": "A potion you made, handed in",
+     "why": "a potion the player brews at the lab is taken for the stage; a bought potion of the same effect is not",
+     "covers": ["result.take_made_potion"]},
+    {"id": "pg31", "post": 34, "title": "A raider who stands with his camp",
+     "why": "a hostile raider and a camp's keeper share the camp's group: the raider fights the player and never the "
+            "keeper, as a bandit camp's fighters share one faction with everyone in it",
+     "covers": ["ref.allies"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
      "covers": ["must_live.fail", "must_live.until", "gate.dead", "ending.failed"]},
-]
-
-OWED = [
-    # blocks whose quests are not written: the faction plots that plan them are still with the owner, so their shape is
-    # not fixed (block-test.md "Owed")
-    {"id": "ow04", "block": "potion_handin", "title": "A potion you made, handed in",
-     "plan": "the faction outlines and the communion deeds (magic PROPOSAL section 8)", "covers": ["owed.potion_handin"]},
-    {"id": "ow11", "block": "theft_start", "title": "Your first theft starts a quest; a visitor wakes you",
-     "plan": "the thieves' outline (story/design/quests/lines/thieves.md)", "covers": ["owed.theft_start", "owed.rest_visitor"]},
-    {"id": "ow12", "block": "ally_power", "title": "An ally called by one power and sent away by another",
-     "plan": "story/design/quests/lines/chainbreakers-newworld.md", "covers": ["owed.ally_power"]},
-    {"id": "ow13", "block": "defence_hour", "title": "A defence with an hour to prepare", "plan": "story/design/quests/lines/chainbreakers-newworld.md",
-     "covers": ["owed.defence_hour"]},
-    {"id": "ow14", "block": "place_change", "title": "A place that changes after a line ends",
-     "plan": "story/design/quests/lines/merchants.md", "covers": ["owed.place_change"]},
 ]
 
 # shapes a record holds that the form refuses: no station; the record is rewritten (quest-write)
@@ -446,7 +461,7 @@ class Form:
                                    "written": True, "conditions": list(conditions), "results": list(results),
                                    "first_stage": first, "last_stage": last, "answers": list(answers)})
 
-    def trigger(self, kind, ref, frm, to, **extra):
+    def trigger(self, kind, ref, frm, to, **extra):  # ref None: a trigger on the player (fixed up by the station)
         self.form["triggers"].append({"id": f"{kind}.{ref}.{frm}-{to}", "kind": kind, "ref": ref,
                                       "prerequisite": frm, "sets": to, **extra})
 
@@ -1099,6 +1114,184 @@ def _pg24(st):
     return [a, b]
 
 
+def _pg25(st):
+    f = Form(st); k = f.keeper()
+    # each step is made behind a fade to black (time passing at the post), so no thing appears in the player's sight
+    m1 = f.ref(f"marker.{f.sid}.step1", "marker", "existing_base", MARKER, dx=-150, enabled=False)
+    m2 = f.ref(f"marker.{f.sid}.step2", "marker", "existing_base", MARKER, dx=-250, enabled=False)
+    old = f.ref(f"thing.{f.sid}.old-crate", "thing", "existing_base", CHEST, parent=m1, parent_opposite=True)
+    a = f.ref(f"thing.{f.sid}.crate-a", "thing", "existing_base", CHEST, dx=-150, parent=m1)
+    b = f.ref(f"thing.{f.sid}.crate-b", "thing", "existing_base", CHEST, dx=150, parent=m1)
+    t = f.ref(f"person.{f.sid}.trader", "person", "template_person", PERSON, side="beside", name="Trader 28", parent=m2)
+    c = f.ref(f"thing.{f.sid}.crate-c", "thing", "existing_base", CHEST, dx=300, parent=m2)
+    days = lambda m, text: [{"do": "fade", "to": "black"}, {"do": "switch_on", "ref": m},
+                            {"do": "show_message", "text": text}, {"do": "fade", "to": "clear"}]
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 28 says the post by him grows when he gives the word.")
+    f.stage(20, "Days passed at Keeper 28's post: the old crate is gone and two new ones stand there.",
+            days(m1, "Station 28: days pass at the post."))
+    f.stage(30, "More days passed: a trader has set up at Keeper 28's post.",
+            days(m2, "Station 28: more days pass at the post."), ending="completed")
+    f.objective(10, "Ask Keeper 28 to grow the post.", [10], [20], [k])
+    f.objective(20, "Ask Keeper 28 to grow it again.", [20], [30], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.grow", k, "Grow the post.", "Then wait and see. Station 28: the first step.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.line(f"{f.sid}.again", k, "Grow it again.", "Wait again. Station 28: the second step.", 20, 20,
+           [{"do": "set_stage", "stage": 30}])
+    f.step("ask Keeper 28 to begin: one old crate stands by his post", [f"stage {f.edid} >= 10"],
+           [f"enabled {f.a(old)} yes", f"enabled {f.a(a)} no", f"enabled {f.a(t)} no"])
+    f.step("say Grow the post.: black, days pass; the old crate is gone, two new crates stand there", [f"stage {f.edid} >= 20"],
+           [f"enabled {f.a(old)} no", f"enabled {f.a(a)} yes", f"enabled {f.a(b)} yes", f"enabled {f.a(t)} no"])
+    f.step("say Grow it again.: black again; a trader and her crate stand there", [f"stage {f.edid} >= 30"],
+           [f"enabled {f.a(t)} yes", f"enabled {f.a(c)} yes", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg26(st):
+    f = Form(st); k = f.keeper()
+    o = f.ref(f"person.{f.sid}.elder", "person", "template_person", PERSON, side="beside", name="Elder 29")
+    sc = f"{f.sid}.ending"
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 29 and the elder beside him will play out an ending.")
+    f.stage(20, "", [{"do": "play_scene", "scene": sc}], shown=False)
+    f.stage(30, "Keeper 29 and the elder spoke the ending.", ending="completed")
+    f.objective(10, "Ask Keeper 29 for the ending.", [10], [20, 30], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.ask", k, "Show me the ending.", "Listen, then. Station 29.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    for i, (who, text) in enumerate([(o, "The roots are warm again. Station 29: the elder speaks first."),
+                                     (k, "Then the marsh will remember us. The keeper answers."),
+                                     (o, "It will. Station 29: the last line ends the scene.")]):
+        f.line(f"{f.sid}.scene{i + 1}", who, None, text, 20, 20,
+               [{"do": "set_stage", "stage": 30}] if i == 2 else [], kind="scene")
+        f.form["lines"][-1]["scene"] = sc
+    f.step("ask Keeper 29 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("say Show me the ending.: the elder, then the keeper, then the elder speak in turn", [f"stage {f.edid} >= 20"],
+           [f"done {f.edid} 20"])
+    f.step("the last line ends the quest", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg27(st):
+    f = Form(st); k = f.keeper()
+    al = f.ref(f"person.{f.sid}.ally", "person", "template_person", PERSON, side="beside", name="Ally 30")
+    call, home = "Call Ally 30", "Send Ally 30 Home"
+    aq = f"{f.edid}_Ally_{al.replace('.', '_')}"
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 30 offers me his friend as an ally.")
+    f.stage(20, "Keeper 30 gave me two powers: one calls his friend to my side, one sends him home.",
+            [{"do": "give_ally", "ref": al, "call": call, "dismiss": home}], ending="completed")
+    f.objective(10, "Ask Keeper 30 for an ally.", [10], [20], [k])
+    f.begin(k)
+    f.line(f"{f.sid}.ask", k, "Give me an ally.", "He is yours to call. Station 30.", 10, 10, [{"do": "set_stage", "stage": 20}])
+    f.step("ask Keeper 30 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("say Give me an ally.: two powers are yours", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed",
+           f"quest {aq} stopped"])
+    f.step(f"walk off, then cast {call}: the ally is beside you and follows you", [f"quest {aq} running"],
+           [f"alias {aq} ally filled"])
+    f.step(f"cast {home}: the ally stops following and is back by Keeper 30", [f"quest {aq} stopped"],
+           [f"alias {aq} ally empty"])
+    return [f]
+
+
+def _pg28(st):
+    f = Form(st); k = f.keeper()
+    f.ref(f"thing.{f.sid}.salt", "thing", "item", ITEMS["salt"], owner=k)
+    bed = f.ref(f"thing.{f.sid}.bedroll", "thing", "existing_base", BEDROLL, dx=-300)
+    v = f.ref(f"person.{f.sid}.visitor", "person", "template_person", PERSON, side="beside", name="Visitor 31",
+              enabled=False)
+    f.stage(0, "", shown=False)
+    f.stage(10, "I stole for the first time. Someone will come to me when I sleep.")
+    f.stage(20, "", [{"do": "bring_to_player", "ref": v}], shown=False)
+    f.stage(30, "A visitor woke me and spoke to me.", ending="completed")
+    f.objective(10, "Sleep in the bed roll by post 31.", [10], [20, 30], [bed])
+    f.trigger("theft", None, 0, 10)
+    f.trigger("wake", None, 10, 20)
+    for tr in f.form["triggers"]:
+        tr["id"] = f"{tr['kind']}.{f.sid}.{tr['prerequisite']}-{tr['sets']}"
+        tr.pop("ref")
+    words = "You took what was not yours. Station 31: I came as you woke."
+    f.line(f"{f.sid}.first", v, None, words, 20, 20, [{"do": "set_stage", "stage": 30}], kind="speaks_first")
+    f.line(f"{f.sid}.first-topic", v, "Who are you?", words, 20, 20, [{"do": "set_stage", "stage": 30}])
+    f.step("take the salt pile by Keeper 31 (it is his: a theft): a quest starts with no giver", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 10 shown", f"enabled {f.a(v)} no"])
+    f.step("sleep an hour in the bed roll by post 31: as you wake the visitor is beside you", [f"stage {f.edid} >= 20"],
+           [f"enabled {f.a(v)} yes"])
+    f.step("the visitor speaks first", [f"stage {f.edid} >= 30"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg29(st):
+    f = Form(st); k = f.keeper()
+    lead = f.ref(f"person.{f.sid}.raider", "person", "template_person", PERSON, ground="defence_ground", enabled=False,
+                 hostile=True, name="Raider 32", level=6)
+    two = f.ref(f"person.{f.sid}.raider2", "person", "template_person", PERSON, ground="defence_ground", enabled=False,
+                hostile=True, name="Raider 32B", level=4)
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 32 says raiders are coming.")
+    f.stage(20, "Keeper 32 says the raiders come in an hour. I have that long to make ready.",
+            [{"do": "show_message", "text": "Station 32: the raiders come in an hour. Make ready."}])
+    f.stage(30, "The raiders are coming from the north.", [{"do": "switch_on", "ref": lead}, {"do": "switch_on", "ref": two}])
+    f.stage(40, "I killed the raiders' leader.", ending="completed")
+    f.objective(10, "Ask Keeper 32 about the raiders.", [10], [20], [k])
+    f.objective(20, "Make ready: the raiders come in an hour (wait or sleep an hour).", [20], [30], [k])
+    f.objective(30, "Kill the raiders' leader.", [30], [40], [lead])
+    f.begin(k)
+    f.line(f"{f.sid}.ready", k, "Ready the defence.", "Then make ready. Station 32: an hour.", 10, 10,
+           [{"do": "set_stage", "stage": 20}])
+    f.form["triggers"].append({"id": f"timer.{f.sid}.20-30", "kind": "timer", "hours": 1, "prerequisite": 20, "sets": 30})
+    f.trigger("death", lead, 30, 40)
+    f.step("ask Keeper 32 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
+    f.step("say Ready the defence.: a message says they come in an hour", [f"stage {f.edid} >= 20"],
+           [f"objective {f.edid} 20 shown", f"enabled {f.a(lead)} no"])
+    f.step("wait an hour (the wait menu): the raiders come from the north", [f"stage {f.edid} >= 30"],
+           [f"enabled {f.a(lead)} yes", f"enabled {f.a(two)} yes"])
+    f.step("kill the leader", [f"stage {f.edid} >= 40"], [f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg30(st):
+    f = Form(st); k = f.keeper()
+    lab = f.ref(f"thing.{f.sid}.lab", "thing", "existing_base", ALCHEMY)
+    # the makings and a bought potion of the same effect, in a chest by the lab (the keeper's gift)
+    box = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=-200)
+    next(r for r in f.form["refs"] if r["id"] == box)["contents"] = [
+        {"item": ITEMS["flower"], "count": 1}, {"item": ITEMS["wheat"], "count": 1}, {"item": ITEMS["healing"], "count": 1}]
+    f.stage(0, "", shown=False)
+    f.stage(10, "Keeper 33 left a flower, wheat and a bought healing potion in the chest by the lab. He wants a healing "
+                "potion I make myself, not the bought one.")
+    f.stage(20, "I gave Keeper 33 a healing potion I made.", ending="completed")
+    f.objective(10, "Make a healing potion at the alchemy lab and give it to Keeper 33.", [10], [20], [lab, k])
+    f.begin(k)
+    f.line(f"{f.sid}.give", k, "Here is a potion I made.", "Let me see. Station 33.", 10, 10,
+           [{"do": "take_made_potion", "effect": RESTORE_HEALTH, "stage": 20}])
+    f.step("ask Keeper 33 to begin, then take everything from the chest by the lab", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 10 shown"])
+    f.step("first say Here is a potion I made. holding only the bought potion: nothing is taken; then make a potion "
+           "of Restore Health at the lab and say it again", [f"stage {f.edid} >= 20"],
+           [f"items player {ITEMS['healing']} >= 1", f"quest {f.edid} completed"])
+    return [f]
+
+
+def _pg31(st):
+    f = Form(st)
+    camp = f"{f.sid}.camp"
+    f.form["quest"]["start"] = {"by": "game", "stage": 10}
+    k = f.ref(f"person.{f.sid}.keeper", "person", "template_person", PERSON, name="Keeper 34", allies=[camp])
+    rd = f.ref(f"person.{f.sid}.raider", "person", "template_person", PERSON, side="beside", hostile=True,
+               name="Raider 34", level=4, allies=[camp])
+    f.stage(10, "At post 34 a raider stands with a camp's keeper. He will fight me, never the keeper.")
+    f.stage(20, "I killed the raider; the keeper stood unharmed.", ending="completed")
+    f.stage(90, "The raider killed the keeper of his own camp.", ending="failed")
+    f.objective(10, "Kill Raider 34 by post 34.", [10], [20], [rd])
+    f.trigger("death", rd, 10, 20)
+    f.form["must_live"] = [{"ref": k, "fail_stage": 90, "main_message": False, "from": 10}]
+    f.step("walk up to post 34: the raider attacks you and never the keeper beside him", [f"stage {f.edid} >= 10"],
+           [f"objective {f.edid} 10 shown"])
+    f.step("kill the raider: the keeper is still standing", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    return [f]
+
+
 # --- the stations as the place tools see a quest's placements -----------------------------------------------------
 def records() -> list[dict]:
     """Each station's placements in a quest record's shape (`placements` anchored at the proving ground, its
@@ -1125,7 +1318,7 @@ def records() -> list[dict]:
 # --- the table against the tally ---------------------------------------------------------------------------------
 def coverage() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
-    for st in STATIONS + OWED:
+    for st in STATIONS:
         for s in st["covers"]:
             out.setdefault(s, []).append(st["id"])
     return out
@@ -1335,7 +1528,7 @@ def main(argv=None) -> int:
     for b in bad:
         print(b, file=sys.stderr)
     if a.cmd == "write":
-        print(f"stations: {write()} forms from {len(STATIONS)} stations; {len(OWED)} owed")
+        print(f"stations: {write()} forms from {len(STATIONS)} stations")
     return 1 if bad else 0
 
 

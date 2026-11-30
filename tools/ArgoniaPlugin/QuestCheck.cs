@@ -587,8 +587,13 @@ static partial class QuestCheck
         // nothing to check is a pass only when nothing is due: no compiled quest form outside the retired list (the seed's
         // out/questform); then the records the plugin does hold are checked instead (the shutdown list, the magic patch)
         var plan = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "shutdown.json"))).RootElement;
-        fails.AddRange(Shutdown(mods, plan));
-        fails.AddRange(MagicPatch(mods));
+        // the shutdown list and the magic patch are the quest plugin's (Argonia.esp); the proving ground's plugin
+        // (ArgoniaProvingGround.esp, deployed only for a walk) holds neither
+        if (!Path.GetFileName(esp).Equals("ArgoniaProvingGround.esp", StringComparison.OrdinalIgnoreCase))
+        {
+            fails.AddRange(Shutdown(mods, plan));
+            fails.AddRange(MagicPatch(mods));
+        }
         if (forms == 0 && n == 0)
         {
             var due = Due(Environment.GetEnvironmentVariable("QUESTFORM_OUT") ?? Path.Combine("out", "questform"), plan);

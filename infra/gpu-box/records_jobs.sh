@@ -51,7 +51,10 @@ stamp=$(cat "${srcs[@]}" "$here/records_jobs.ps1" | sha256sum | cut -c1-64)
 pex_fresh() { [ "$(cat "$repo/out/gpu/papyrus.stamp" 2>/dev/null)" = "$stamp" ] && ls "$repo"/out/gpu/papyrus/*.pex >/dev/null 2>&1; }
 [ "$stage" = papyrus ] && pex_fresh && { echo "papyrus: unchanged (${stamp:0:12}), compile skipped"; exit 0; }
 
-"$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\papyrus | Out-Null'
+"$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\papyrus,C:\argonia\records\in\skse | Out-Null'
+# SKSE's own script sources (its Papyrus functions: a potion's effects, a reference's inventory), from the staged mod,
+# compiled against before the game's; never committed, sent each compile
+skse_src="$HOME/.argonia/stack/MO2/mods/skse/Scripts/Source"
 "$run" put "$here/records_jobs.ps1" C:/argonia/infra/records_jobs.ps1 >/dev/null
 
 job() {
@@ -62,6 +65,7 @@ papyrus() {
   rm -f "$repo/out/gpu/papyrus.stamp"
   "$run" ps 'Remove-Item C:\argonia\records\in\papyrus\* -Force -EA SilentlyContinue'
   "$run" put "${srcs[@]}" C:/argonia/records/in/papyrus/ >/dev/null  # one scp, not one per file
+  "$run" put "$skse_src"/*.psc C:/argonia/records/in/skse/ >/dev/null
   job papyrus
   "$run" get C:/argonia/records/out/papyrus "$repo/out/gpu/" >/dev/null
   "$run" get C:/argonia/records/out/compile.log "$repo/out/gpu/" >/dev/null

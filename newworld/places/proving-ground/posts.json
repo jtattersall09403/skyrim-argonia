@@ -395,6 +395,188 @@
     "z": 260.5,
     "rz": 0.0
    }
+  },
+  "28": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21968.0,
+    "y": 209136.0,
+    "z": 306.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21818.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21768.0,
+    "y": 209136.0,
+    "z": 326.0,
+    "rz": 0.0
+   }
+  },
+  "29": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -27168.0,
+    "y": 209136.0,
+    "z": 222.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -27018.0,
+    "y": 209426.0,
+    "z": 232.0,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26968.0,
+    "y": 209136.0,
+    "z": 231.3,
+    "rz": 0.0
+   }
+  },
+  "30": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26368.0,
+    "y": 209136.0,
+    "z": 232.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26218.0,
+    "y": 209426.0,
+    "z": 223.8,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -26168.0,
+    "y": 209136.0,
+    "z": 228.1,
+    "rz": 0.0
+   }
+  },
+  "31": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23968.0,
+    "y": 209136.0,
+    "z": 208.2,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23818.0,
+    "y": 209426.0,
+    "z": 208.0,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23768.0,
+    "y": 209136.0,
+    "z": 208.0,
+    "rz": 0.0
+   }
+  },
+  "32": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23168.0,
+    "y": 209136.0,
+    "z": 223.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23018.0,
+    "y": 209426.0,
+    "z": 234.5,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22968.0,
+    "y": 209136.0,
+    "z": 235.5,
+    "rz": 0.0
+   }
+  },
+  "33": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21168.0,
+    "y": 209136.0,
+    "z": 371.6,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21018.0,
+    "y": 209426.0,
+    "z": 399.5,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20968.0,
+    "y": 209136.0,
+    "z": 384.5,
+    "rz": 0.0
+   }
+  },
+  "34": {
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20368.0,
+    "y": 209136.0,
+    "z": 414.0,
+    "rz": 0.0
+   },
+   "things": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20218.0,
+    "y": 209426.0,
+    "z": 441.4,
+    "rz": 0.0
+   },
+   "beside": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20168.0,
+    "y": 209136.0,
+    "z": 423.0,
+    "rz": 0.0
+   }
   }
  },
  "trigger_ground": {
@@ -423,16 +605,16 @@
   "radius": 600,
   "why": "open, flat ground with walking mesh round post 24"
  },
- "room_for": {
-  "post": 28,
+ "defence_ground": {
+  "post": 32,
   "at": {
    "cell": "000800:ArgoniaNewWorld.esm",
    "interior": false,
-   "x": -21968.0,
-   "y": 209136.0,
-   "z": 306.0,
+   "x": -23168.0,
+   "y": 210936.0,
+   "z": 232.5,
    "rz": 0.0
   },
-  "why": "the second row has room for a post 28, 800 east of post 27 on the same walk (ground rising gently, about 5 degrees)"
+  "why": "open ground 1,800 units north of post 32, where the defence's attackers wait out of sight until the hour ends"
  }
 }

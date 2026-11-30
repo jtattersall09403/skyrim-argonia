@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg31",
+  "editor_id": "ARG_PG_PG31",
+  "name": "Proving Ground 34: A raider who stands with his camp",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 10
+  }
+ },
+ "stages": [
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "At post 34 a raider stands with a camp's keeper. He will fight me, never the keeper."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I killed the raider; the keeper stood unharmed."
+  },
+  {
+   "number": 90,
+   "shown": true,
+   "ending": "failed",
+   "results": [],
+   "journal": "The raider killed the keeper of his own camp."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Kill Raider 34 by post 34.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg31.raider"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg31.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20368.0,
+    "y": 209136.0,
+    "z": 414.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 34",
+   "allies": [
+    "pg31.camp"
+   ]
+  },
+  {
+   "id": "person.pg31.raider",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -20168.0,
+    "y": 209136.0,
+    "z": 423.0,
+    "rz": 0.0
+   },
+   "hostile": true,
+   "name": "Raider 34",
+   "level": 4,
+   "allies": [
+    "pg31.camp"
+   ]
+  }
+ ],
+ "lines": [],
+ "triggers": [
+  {
+   "id": "death.person.pg31.raider.10-20",
+   "kind": "death",
+   "ref": "person.pg31.raider",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": [
+  {
+   "ref": "person.pg31.keeper",
+   "fail_stage": 90,
+   "main_message": false,
+   "from": 10
+  }
+ ]
+}

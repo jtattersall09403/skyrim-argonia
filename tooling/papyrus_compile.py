@@ -26,6 +26,8 @@ SRC, BUILD = TOOLS / "src", TOOLS / "build-clang"
 EXE = BUILD / "Caprica" / "Caprica"
 SOURCES = HOME / ".argonia" / "ref" / "vanilla-scripts" / "Source" / "Scripts"
 FLAGS = SOURCES / "TESV_Papyrus_Flags.flg"
+# SKSE's own script sources (the staged mod's), imported before the game's: our scripts call SKSE's Papyrus functions
+SKSE = HOME / ".argonia" / "stack" / "MO2" / "mods" / "skse" / "Scripts" / "Source"
 PIN = "e4dee0860914d75e770d3f9ab374f7aba474b701"
 PATCH = REPO / "tooling" / "caprica-linux.patch"
 CXXFLAGS = "-fms-extensions -fpermissive -w -msse4.2"
@@ -66,7 +68,7 @@ def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
         return 0, "no scripts"
     out = Path(tempfile.mkdtemp(prefix="papyrus-check-"))
     try:
-        imports = ";".join([str(SOURCES), *map(str, dirs)])
+        imports = ";".join([*map(str, dirs), *([str(SKSE)] if SKSE.is_dir() else []), str(SOURCES)])
         r = subprocess.run([str(EXE), "-g", "skyrim", "-f", str(FLAGS), "-i", imports, "-o", str(out), "-q",
                             "--ignorecwd", *map(str, dirs)], capture_output=True, text=True, cwd=out)
         text = (r.stdout + r.stderr).strip()

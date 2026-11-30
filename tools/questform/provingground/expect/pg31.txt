@@ -1,0 +1,7 @@
+station pg31 ARG_PG_PG31 Station 34: A raider who stands with his camp
+step 1 walk up to post 34: the raider attacks you and never the keeper beside him
+when stage ARG_PG_PG31 >= 10
+expect objective ARG_PG_PG31 10 shown
+step 2 kill the raider: the keeper is still standing
+when stage ARG_PG_PG31 >= 20
+expect quest ARG_PG_PG31 completed

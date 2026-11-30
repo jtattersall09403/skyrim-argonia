@@ -45,7 +45,7 @@ that stage, for example an unlock and then the use of that door.
   proposal, the opening's spell taught from the load order, and the Hist's living and dead states. Each row cites
   where it is planned.
 
-Today the tally holds 98 shapes and 55 adjacencies. A record term that the form refuses is not a shape. The record
+Today the tally holds 98 shapes and 58 adjacencies. A record term that the form refuses is not a shape. The record
 is rewritten instead (quest-write).
 
 ## The proving ground
@@ -99,23 +99,18 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 25 | A spell cast in front of a person as a test | a school's spell cast at a person opening a line; one named spell cast at another setting a stage; a take after it |
 | 26 | A power learnt with the word wall's look | the word-giving effect and sound, then the power taught |
 | 27 | A quest found by a take or a death | two quests with no giver, started by a take and by a death at their site |
+| 28 | A place that changes after a line ends | two sets of things on two markers (enable parents), each switched behind a fade as days pass |
+| 29 | An ending scene with speakers | a stage plays a scene: two people's lines in turn, each by their own alias; the last line ends it |
+| 30 | An ally called by one power and sent home by another | two powers taught; the call brings the ally to follow, the other sends them home |
+| 31 | Your first theft starts a quest; a visitor wakes you | a quest started by the tracked stat Items Stolen; sleep brings a visitor beside the player, who speaks first |
+| 32 | A defence with an hour to prepare | a message and an hour's game-time clock; the raiders switched on at its end; their leader's death |
+| 33 | A potion you made, handed in | a created potion with the named effect taken for the stage; a bought one of the same effect is not |
+| 34 | A raider who stands with his camp | a hostile raider and a camp's keeper in one group: he fights the player, never the keeper |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 24 stations and about 50 minutes for the whole walk. Posts 21 to 27 are a second row, 800 units north of
-the first. The order puts the most-used shapes first, so the owner can stop anywhere: whatever he has walked is
+That is 31 stations and about 70 minutes for the whole walk. Posts 21 to 33 are a second row, 960 units south of
+the first (posts 28 to 34 stand between and east of posts 21 to 27). The order puts the most-used shapes first, so the owner can stop anywhere: whatever he has walked is
 recorded as proven. A station is walked again alone on a new game of its own, because none depends on another.
-
-Five blocks stay owed, under `OWED`. No quest record uses them, and the plots that plan them are still with the
-owner, so their shape is not fixed. Each is built, with its station, when its first quest is written:
-- the first theft that starts a quest, and a visitor who wakes you (the thieves' line,
-  `story/design/quests/lines/thieves.md`). A theft is Skyrim's tracked stat "Items Stolen", not a take of the quest's
-  own thing, so it is a block of its own;
-- an ally called by one power and sent away by another, and a defence with an hour to prepare (the Chainbreakers'
-  line, `story/design/quests/lines/chainbreakers-newworld.md`);
-- a place that changes after a line ends (the merchants' line, `story/design/quests/lines/merchants.md`);
-- a potion the player brewed, handed in (the faction lines and the communion deeds, magic proposal section 8).
-  Nothing in Skyrim's own records or scripts tells a brewed potion by its effect: a quest asks for a named potion
-  (`hasItem`), which the form already builds. The block waits for the first quest that needs more than that.
 
 ## Evidence: the recorder
 

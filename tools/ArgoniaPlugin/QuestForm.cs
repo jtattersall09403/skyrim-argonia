@@ -45,7 +45,8 @@ static class QuestForm
             SpeakerHostile = 34, StartQuest = 35, GiveOwnership = 36, TeachSpell = 37, ForgetSpell = 38, MakeEnemy = 39, MakePeace = 40,
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
-            StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59;
+            StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -57,6 +58,7 @@ static class QuestForm
             ["mark_on_map"] = MarkOnMap, ["set_bounty"] = SetBounty, ["own_room"] = OwnRoom, ["raise_skill"] = RaiseSkill,
             ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient, ["kill"] = Kill, ["fade"] = Fade,
             ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["fight_to_yield"] = StartFight,
+            ["bring_to_player"] = BringToPlayer, ["play_scene"] = PlayScene, ["take_made_potion"] = IfMadePotion,
         };
     }
     public sealed record Row(int Op, FormKey What, float Num);
@@ -83,7 +85,13 @@ static class QuestForm
     public static readonly FormKey ZoneBase = FormKey.Factory("033F50:Skyrim.esm");
     public const float ZoneHalf = 600, ZoneHalfHeight = 450;
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
-    public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5;
+    public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5,
+        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8;
+    // the triggers on the player's own alias (a forced reference to the player): the event, by the form's kind
+    public static readonly Dictionary<string, int> PlayerTriggers = new() { ["wake"] = AliasOnWake, ["theft"] = AliasOnTheft, ["timer"] = AliasOnTimer };
+    public const string PowerScript = "ARG_PowerEffects", AllyAlias = "ally";
+    public static readonly FormKey AllyFollow = FormKey.Factory("0E314D:Skyrim.esm");   // CR12AelaFollowPlayer: a quest alias's follow-the-player package
+    public static readonly FormKey PowerEquip = FormKey.Factory("013F45:Skyrim.esm");   // EitherHand, as Skyrim's lesser powers
     public const string WordSoundKey = "10F85E:Skyrim.esm";   // QSTGreybeardRumbleSD: the rumble as the Greybeards give a word
     public static readonly string[] Schools = ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"];
 
@@ -334,6 +342,7 @@ static class QuestForm
         var w = S(res, "do");
         if (w == "learn_power" && stage == 0) throw c.No("vocabulary", "learn_power is a stage's result (the learning moment plays as the stage begins)");
         if (w == "learn_power") return [new Row(Op.PlayShader, WordShader, WordSeconds), new Row(Op.PlaySound, WordSound, 0), new Row(Op.TeachSpell, Spell(c, b, S(res, "spell")), 0)];
+        if (w == "give_ally") return stage > 0 ? GiveAlly(c, b, res) : throw c.No("vocabulary", "give_ally is a stage's result");
         if (!Op.OfResult.TryGetValue(w, out var op)) throw c.No("vocabulary", $"no result {w}");
         return w switch
         {
@@ -363,6 +372,9 @@ static class QuestForm
             "fade" => [new Row(op, FormKey.Null, S(res, "to") switch { "black" => 1, "clear" => 0, var x => throw c.No("vocabulary", $"no fade to {x}") })],
             "character_menu" => [new Row(op, FormKey.Null, 0)],
             "fight_to_yield" => [new Row(op, FightKey(c, b, S(res, "ref")), 0)],
+            "bring_to_player" => [new Row(op, PersonRef(c, b, S(res, "ref"), w), 0)],
+            "play_scene" => [new Row(op, c.Key($"scene:{b.Qid}:{S(res, "scene")}"), 0)],
+            "take_made_potion" => [new Row(op, MagicEffectKey(c, S(res, "effect")), B(res, "poison") ? 1 : 0), new Row(Op.SetStage, FormKey.Null, I(res, "stage"))],
             "choice" => stage > 0 ? Choice(c, b, res, op) : throw c.No("vocabulary", "a choice is a stage's result, shown once the line that leads to it has ended"),
             _ => throw c.No("vocabulary", $"no result {w}"),
         };
@@ -407,6 +419,72 @@ static class QuestForm
         foreach (var st in A(b.F, "stages").Select(x => I(x, "number")).Where(n => n != fightStage))
             Add(b.Own, st, new Row(Op.StopOther, k, 0));
         return q;
+    }
+    // A magic effect of the load order, by its key or by a spell's first effect
+    static FormKey MagicEffectKey(Ctx c, string key)
+    {
+        FormKey k;
+        try { k = FormKey.Factory(key); } catch (Exception) { throw c.No("vocabulary", $"{key} is no form key"); }
+        return c.Mods.SelectMany(m => m.MagicEffects).FirstOrDefault(x => x.FormKey == k)?.FormKey
+            ?? c.Mods.SelectMany(m => m.Spells).FirstOrDefault(x => x.FormKey == k)?.Effects.FirstOrDefault()?.BaseEffect.FormKey
+            ?? throw c.No("vocabulary", $"{key} is no magic effect or spell of the load order");
+    }
+    // A called ally (blocks.md): two powers of ours (a script effect running ARG_PowerEffects's rows on the cast) taught
+    // by the stage. The call brings the person beside the player and starts the ally's own quest, whose one alias follows
+    // the player (a copy of a vanilla alias follow package); the sending away stops that quest and puts the person back
+    // where the plugin places them. A dead ally: the call shows one line and does nothing else. Nobody is made essential.
+    static Row[] GiveAlly(Ctx c, Built b, JsonElement res)
+    {
+        var r = RefOf(c, b, S(res, "ref"), "give_ally");
+        if (!r.Npc || r.Created) throw c.No("ally", $"give_ally names {r.Id}, which is not a placed person");
+        var qk = c.Key($"ally:{b.Qid}:{r.Id}");
+        if (c.Mod.Quests.Any(x => x.FormKey == qk)) throw c.No("ally", $"{r.Id} is given as an ally twice");
+        var q = new Quest(qk, SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Ally_{Slug(r.Id)}", Priority = 60, Flags = 0, Type = Mutagen.Bethesda.Skyrim.Quest.TypeEnum.None };
+        var a = new QuestAlias { ID = 0, Type = QuestAlias.TypeEnum.Reference, Name = AllyAlias, Flags = QuestAlias.Flag.AllowDead | QuestAlias.Flag.AllowDisabled | QuestAlias.Flag.AllowReserved };
+        a.ForcedReference.SetTo(r.Placed);
+        var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == AllyFollow) ?? throw c.No("ally", "vanilla CR12AelaFollowPlayer is not in the load order");
+        var pk = src.Duplicate(c.Key($"allypack:{b.Qid}:{r.Id}"));
+        pk.EditorID = $"{b.Edid}_AllyFollow_{Slug(r.Id)}";
+        pk.OwnerQuest.SetTo(qk);
+        pk.Conditions.Clear();
+        c.Mod.Packages.Add(pk);
+        a.PackageData.Add(pk.ToLink());
+        q.Aliases.Add(a);
+        c.Mod.Quests.Add(q);
+        var name = PersonName0(c, r);
+        var dead = Message(c, b, $"{name} cannot come: {name} is dead.");
+        var call = Power(c, b, r, "call", S(res, "call"), [new Row(Op.IfAlive, r.Placed, 0), new Row(Op.ShowMessage, dead, 0), new Row(Op.IfAlive, r.Placed, 1),
+            new Row(Op.BringToPlayer, r.Placed, 0), new Row(Op.IfAlive, r.Placed, 1), new Row(Op.StartOther, qk, 0)]);
+        var send = Power(c, b, r, "dismiss", S(res, "dismiss"), [new Row(Op.StopOther, qk, 0), new Row(Op.IfAlive, r.Placed, 1), new Row(Op.SendHome, r.Placed, 0)]);
+        return [new Row(Op.TeachSpell, call, 0), new Row(Op.TeachSpell, send, 0)];
+    }
+    static string PersonName0(Ctx c, Ref r) => So(r.Json, "name") ?? r.Id;
+    static FormKey Power(Ctx c, Built b, Ref r, string which, string name, List<Row> rows)
+    {
+        var e = new MagicEffect(c.Key($"allyfx:{b.Qid}:{r.Id}:{which}"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = $"{b.Edid}_Ally{(which == "call" ? "Call" : "Dismiss")}FX_{Slug(r.Id)}",
+            Name = name,
+            Flags = MagicEffect.Flag.NoArea | MagicEffect.Flag.NoDuration | MagicEffect.Flag.NoHitEvent,
+            Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script),
+            CastType = CastType.FireAndForget, TargetType = TargetType.Self,
+            MagicSkill = ActorValue.None, ResistValue = ActorValue.None, SecondActorValue = ActorValue.None,
+        };
+        var s = new ScriptEntry { Name = PowerScript };
+        s.Properties.AddRange(Arrays(rows));
+        s.Properties.Add(QuestKit.Obj("Owner", b.Q.FormKey));
+        e.VirtualMachineAdapter = new VirtualMachineAdapter { Scripts = { s } };
+        c.Mod.MagicEffects.Add(e);
+        var sp = new Spell(c.Key($"allypower:{b.Qid}:{r.Id}:{which}"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = $"{b.Edid}_Ally{(which == "call" ? "Call" : "Dismiss")}_{Slug(r.Id)}",
+            Name = name, Type = SpellType.LesserPower, CastType = CastType.FireAndForget,
+            TargetType = TargetType.Self, ChargeTime = 0,
+            Effects = { new Effect { BaseEffect = e.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 0 } } },
+        };
+        sp.EquipmentType.SetTo(PowerEquip);
+        c.Mod.Spells.Add(sp);
+        return sp.FormKey;
     }
     // A choice on a message box: the Message (one button per choice, each with its own conditions; a hidden button keeps
     // its number), shown by one row that waits for the press, then per button a guard on its number and its stage.
@@ -504,7 +582,9 @@ static class QuestForm
         var tk = Exists<ISpellGetter>(c, id, "spell");
         var name = c.Quests.Values.Select(q => q.F).Prepend(b.F).Select(f => f.TryGetProperty("names", out var m) && m.TryGetProperty(id, out var v) ? v.GetString() : null)
             .FirstOrDefault(x => x != null) ?? throw c.No("spell", $"{id}: a spell taught with no name in the form's names");
-        var src = Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<ISpellGetter>()).First(x => x.FormKey == tk);
+        // our plugin's own power (the magic patch's, built before the quests) or the load order's winning spell
+        var src = c.Mod.EnumerateMajorRecords<ISpellGetter>().FirstOrDefault(x => x.FormKey == tk)
+            ?? Enumerable.Reverse(c.Mods).SelectMany(m => m.EnumerateMajorRecords<ISpellGetter>()).First(x => x.FormKey == tk);
         if (src.Name?.String == name) return tk;   // under its own name: the load order's spell itself, as a tome teaches it
         var k = c.Key("spell:" + id);
         if (c.Mod.Spells.FirstOrDefault(x => x.FormKey == k) is { } had)
@@ -718,6 +798,23 @@ static class QuestForm
         // containers first: a thing in a container names the container's alias
         foreach (var r in b.Refs.Values) Place(c, b, r);
         foreach (var r in b.Refs.Values.Where(r => r.Fresh)) Decorate(c, b, r);
+        // a place that changes (blocks.md): a ref with a `parent` hangs on that marker of the form, as Skyrim's sets of
+        // references do on one enable parent (the Hist's states, Whiterun's siege); `parent_opposite` shows it while the
+        // marker is off. A switch of the marker changes the whole set at once.
+        foreach (var r in b.Refs.Values.Where(r => So(r.Json, "parent") != null))
+        {
+            var pr = RefOf(c, b, S(r.Json, "parent"), $"{r.Id}'s parent");
+            if (pr.Kind != "marker" || !pr.Fresh || So(pr.Json, "parent") != null) throw c.No("parent", $"{r.Id}: its parent {pr.Id} is no marker the form places, or hangs on another");
+            if (!r.Fresh || r.Created || !r.Enabled) throw c.No("parent", $"{r.Id}: only a thing or person the form places, enabled, hangs on a parent (the parent says when it shows)");
+            var ep = new EnableParent { Flags = B(r.Json, "parent_opposite") ? EnableParent.Flag.SetEnableStateToOppositeOfParent : 0 };
+            ep.Reference.SetTo(pr.Placed);
+            switch (Overrides.Placed(c.Mod, r.Placed))
+            {
+                case PlacedObject po: po.EnableParent = ep; break;
+                case PlacedNpc pn: pn.EnableParent = ep; break;
+                default: throw c.No("parent", $"{r.Id} is not a placed reference of ours");
+            }
+        }
         // the things the quest takes back from the player (a take_item naming the ref): quest objects while the quest
         // runs, as Skyrim's handed-in things are, so the player cannot sell or drop what the quest needs
         var handedIn = A(b.F, "stages").SelectMany(s => A(s, "results")).Concat(A(b.F, "lines").SelectMany(l => A(l, "results")))
@@ -1165,9 +1262,33 @@ static class QuestForm
         n.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | (t.Configuration.Flags & NpcConfiguration.Flag.Female);
         if (r.Hostile)
             n.AIData = new AIData { Aggression = Aggression.VeryAggressive, Confidence = Confidence.Brave, Responsibility = Responsibility.NoCrime, Assistance = Assistance.HelpsAllies };
+        var allies = A(r.Json, "allies").Select(x => x.GetString()!).ToList();
+        if (allies.Count > 0)
+        {
+            // a person of ours stands with a group (a fighter of a hostile-held place with its people, as a bandit camp's
+            // fighters share one faction with everyone in it): the template's factions written on the base, then the
+            // group's: a load-order faction by its key (a place's), or a faction of the form by its id
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Factions;
+            foreach (var f in TemplateFactions(c, t)) n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(f.faction), Rank = f.rank });
+            foreach (var a in allies)
+            {
+                var fk = a.Contains(':') ? Exists<IFactionGetter>(c, a, "ally faction") : Faction(c, a);
+                if (!n.Factions.Any(x => x.Faction.FormKey == fk)) n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(fk), Rank = 0 });
+            }
+            Label(c, $"allies={r.Id}|{string.Join(",", allies)}");
+        }
         c.Mod.Npcs.Add(n);
         return k;
     }
+
+    /// The factions a template's people carry: its own, or its template's where it takes them from it.
+    public static List<(FormKey faction, sbyte rank)> TemplateFactions(Func<FormKey, INpcGetter?> npc, INpcGetter t)
+    {
+        for (var i = 0; i < 16 && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Factions) && !t.Template.IsNull && npc(t.Template.FormKey) is { } up; i++) t = up;
+        return [.. t.Factions.Select(f => (f.Faction.FormKey, f.Rank))];
+    }
+    static List<(FormKey faction, sbyte rank)> TemplateFactions(Ctx c, INpcGetter t) =>
+        TemplateFactions(k => c.Npcs.TryGetValue(k, out var w) ? w.rec : c.Mod.Npcs.FirstOrDefault(x => x.FormKey == k), t);
 
     /// A ref of the load order made persistent in our plugin (an alias's forced ref must be), with its starting state.
     static void Persist(Ctx c, FormKey key, bool enabled, bool force = false)
@@ -1283,6 +1404,7 @@ static class QuestForm
             infos[id] = info;
             return info;
         }
+        var scenes = new Dictionary<string, List<(JsonElement l, DialogTopic t)>>();
         // the questions first, so each answer joins its question's branch
         var answerBranch = new Dictionary<string, (DialogBranch br, Quest owner)>();
         foreach (var l in lines)
@@ -1345,9 +1467,30 @@ static class QuestForm
                     ForceGreet(c, b, l, t);
                     break;
                 }
+                case "scene":
+                {
+                    // a line of an ending scene with speakers: a topic of the Scene subtype, one per line, in a Scene below
+                    var sid = So(l, "scene") ?? throw c.No("schema", $"scene line {id} names no scene");
+                    if (owner != b.Q) throw c.No("scene", $"{id} is open after the quest ends");
+                    var key = $"scene:{sid}:{id}";
+                    var t = Topic(key, $"{b.Edid}_SC_{Sha(key)[..8]}", owner, t =>
+                    {
+                        t.Category = DialogTopic.CategoryEnum.Scene; t.Subtype = DialogTopic.SubtypeEnum.Scene; t.SubtypeName = new RecordType("SCEN");
+                        return null;
+                    });
+                    t.Responses.Add(Info("info", l, owner, false));
+                    if (!scenes.TryGetValue(sid, out var sl)) scenes[sid] = sl = [];
+                    sl.Add((l, t));
+                    break;
+                }
                 default: throw c.No("vocabulary", $"line {id}: no kind {kind}");
             }
         }
+        foreach (var (sid, sl) in scenes) Scene(c, b, sid, sl);
+        var played = A(b.F, "stages").SelectMany(st => A(st, "results")).Concat(lines.SelectMany(l => A(l, "results")))
+            .Where(x => S(x, "do") == "play_scene").Select(x => S(x, "scene")).ToHashSet();
+        foreach (var p in played) if (!scenes.ContainsKey(p)) throw c.No("scene", $"play_scene names {p}, which no scene line has");
+        foreach (var p in scenes.Keys) if (!played.Contains(p)) throw c.No("scene", $"scene {p} is never played");
         foreach (var l in lines)
             foreach (var a in A(l, "answers"))
             {
@@ -1356,6 +1499,29 @@ static class QuestForm
                 if (!infos[S(l, "id")].LinkTo.Any(x => x.FormKey == target.FormKey)) infos[S(l, "id")].LinkTo.Add(target.ToLink());
             }
         if (b.Q.Aliases.Count(a => a.PackageData.Count > 0) > 1) throw c.No("speaks-first", "more than one person speaks first");
+    }
+
+    /// An ending scene with speakers (blocks.md): a Scene owned by the quest, its actors the speakers' aliases, one phase
+    /// per line in the form's order, each phase one dialogue action by the line's speaker saying the line's topic. Started
+    /// by a stage's or line's play_scene row (Start(), never Begin on Quest Start); the last line's rows end it.
+    static void Scene(Ctx c, Built b, string sid, List<(JsonElement l, DialogTopic t)> sl)
+    {
+        var sc = new Scene(c.Key($"scene:{b.Qid}:{sid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Scene_{Slug(sid)}", Flags = 0 };
+        sc.Quest.SetTo(b.Q.FormKey);
+        for (var i = 0; i < sl.Count; i++)
+        {
+            var (l, t) = sl[i];
+            var who = b.Refs[S(l, "speaker")];
+            if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatPause | SceneActor.BehaviorFlag.DialoguePause });
+            sc.Phases.Add(new ScenePhase { Name = $"line {i + 1}" });
+            var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = (uint)i, EndPhase = (uint)i };
+            act.Topic.SetTo(t.FormKey);
+            sc.Actions.Add(act);
+            if (i < sl.Count - 1 && A(l, "results").Any()) throw c.No("scene", $"{S(l, "id")}: only a scene's last line has results");
+        }
+        sc.LastActionIndex = (uint)sl.Count;
+        c.Mod.Scenes.Add(sc);
+        Label(c, $"name=scene|{sc.FormKey}|{sid}");
     }
 
     /// The one package a quest has: its speaks-first person walks up and opens the line (a copy of vanilla's
@@ -1496,6 +1662,30 @@ static class QuestForm
                 continue;
             }
             var pre = I(t, "prerequisite"); var sets = I(t, "sets");
+            if (PlayerTriggers.TryGetValue(kind, out var onP))
+            {
+                // the player's sleep, first theft or a timer of game hours: ARG_AliasEffects on an alias of the player of its
+                // own (as the Dark Brotherhood's visit waits on the sleep; the tracked stat Items Stolen; a game-time update),
+                // its rows the stage set from its prerequisite; a timer's clock is started by its prerequisite stage
+                var pa = new QuestAlias { ID = (uint)b.Q.Aliases.Count, Type = QuestAlias.TypeEnum.Reference, Name = $"player:{id}" };
+                pa.ForcedReference.SetTo(Player);
+                b.Q.Aliases.Add(pa);
+                var pe = new ScriptEntry { Name = AliasScript };
+                pe.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets)]));
+                pe.Properties.Add(QuestKit.Int("On", onP));
+                var hours = "";
+                if (kind == "timer")
+                {
+                    var h = (float)t.GetProperty("hours").GetDouble();
+                    if (h <= 0) throw c.No("trigger", $"{id}: a timer of {h} hours");
+                    pe.Properties.Add(new ScriptFloatProperty { Name = "Hours", Data = h });
+                    Add(b.Own, pre, new Row(Op.StartTimer, b.Q.FormKey, pa.ID));
+                    hours = $"hours={h}|";
+                }
+                b.AliasScripts[pa.ID] = [pe];
+                b.Labels.Add($"trigger={id}|{kind}|player|{hours}{pre}|{sets}|");
+                continue;
+            }
             if (kind == "quest_stage")
             {
                 var other = S(t, "quest");

@@ -1,0 +1,17 @@
+station pg25 ARG_PG_PG25 Station 28: A place that changes after a line ends
+step 1 ask Keeper 28 to begin: one old crate stands by his post
+when stage ARG_PG_PG25 >= 10
+expect enabled alias:ARG_PG_PG25:thing.pg25.old-crate yes
+expect enabled alias:ARG_PG_PG25:thing.pg25.crate-a no
+expect enabled alias:ARG_PG_PG25:person.pg25.trader no
+step 2 say Grow the post.: black, days pass; the old crate is gone, two new crates stand there
+when stage ARG_PG_PG25 >= 20
+expect enabled alias:ARG_PG_PG25:thing.pg25.old-crate no
+expect enabled alias:ARG_PG_PG25:thing.pg25.crate-a yes
+expect enabled alias:ARG_PG_PG25:thing.pg25.crate-b yes
+expect enabled alias:ARG_PG_PG25:person.pg25.trader no
+step 3 say Grow it again.: black again; a trader and her crate stand there
+when stage ARG_PG_PG25 >= 30
+expect enabled alias:ARG_PG_PG25:person.pg25.trader yes
+expect enabled alias:ARG_PG_PG25:thing.pg25.crate-c yes
+expect quest ARG_PG_PG25 completed

@@ -41,8 +41,8 @@ a small station for each shape a quest uses, walked by the owner on a new game, 
 only from proven shapes (`python3 -m tools.questform proven`), and a changed builder or script sends its shapes back
 to their station.
 
-**Fifteen added blocks, open to any quest** once each is proven ([blocks](../../../docs/design/blocks.md),
-"Blocks owed"):
+**The added blocks, all built and open to any quest** once each is proven at its station
+([blocks](../../../docs/design/blocks.md), "Blocks approved, all built"):
 
 - a choice on a message box's buttons, each button setting a stage;
 - a named ally called to the player's side by one power and sent away by another;
@@ -58,7 +58,8 @@ to their station.
 - a potion the player made, handed in;
 - a defence with an hour to prepare;
 - a hearing after a fade;
-- a place that changes after a line ends.
+- a place that changes after a line ends;
+- an ending with no speakers, and an ending scene with speakers.
 
 **One added block for one use only**, the main quest's three ending visions and nothing else: one staged ending
 scene (a fade to black, the ending's music and the trees shown changing, then messages).

@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg29",
+  "editor_id": "ARG_PG_PG29",
+  "name": "Proving Ground 32: A defence with an hour to prepare",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 32 says raiders are coming."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "show_message",
+     "text": "Station 32: the raiders come in an hour. Make ready."
+    }
+   ],
+   "journal": "Keeper 32 says the raiders come in an hour. I have that long to make ready."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "switch_on",
+     "ref": "person.pg29.raider"
+    },
+    {
+     "do": "switch_on",
+     "ref": "person.pg29.raider2"
+    }
+   ],
+   "journal": "The raiders are coming from the north."
+  },
+  {
+   "number": 40,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I killed the raiders' leader."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 32 about the raiders.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg29.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Make ready: the raiders come in an hour (wait or sleep an hour).",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg29.keeper"
+   ]
+  },
+  {
+   "number": 30,
+   "text": "Kill the raiders' leader.",
+   "shown_at": [
+    30
+   ],
+   "completed_at": [
+    40
+   ],
+   "targets": [
+    "person.pg29.raider"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg29.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23168.0,
+    "y": 209136.0,
+    "z": 223.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 32"
+  },
+  {
+   "id": "person.pg29.raider",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23168.0,
+    "y": 210936.0,
+    "z": 232.5,
+    "rz": 0.0
+   },
+   "hostile": true,
+   "name": "Raider 32",
+   "level": 6
+  },
+  {
+   "id": "person.pg29.raider2",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23168.0,
+    "y": 210936.0,
+    "z": 232.5,
+    "rz": 0.0
+   },
+   "hostile": true,
+   "name": "Raider 32B",
+   "level": 4
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg29.begin",
+   "speaker": "person.pg29.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 32.",
+   "text": "Station 32: A defence with an hour to prepare.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg29.ready",
+   "speaker": "person.pg29.keeper",
+   "kind": "topic",
+   "prompt": "Ready the defence.",
+   "text": "Then make ready. Station 32: an hour.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "timer.pg29.20-30",
+   "kind": "timer",
+   "hours": 1,
+   "prerequisite": 20,
+   "sets": 30
+  },
+  {
+   "id": "death.person.pg29.raider.30-40",
+   "kind": "death",
+   "ref": "person.pg29.raider",
+   "prerequisite": 30,
+   "sets": 40
+  }
+ ],
+ "must_live": []
+}

@@ -1,0 +1,10 @@
+station pg26 ARG_PG_PG26 Station 29: An ending scene with speakers
+step 1 ask Keeper 29 to begin
+when stage ARG_PG_PG26 >= 10
+expect objective ARG_PG_PG26 10 shown
+step 2 say Show me the ending.: the elder, then the keeper, then the elder speak in turn
+when stage ARG_PG_PG26 >= 20
+expect done ARG_PG_PG26 20
+step 3 the last line ends the quest
+when stage ARG_PG_PG26 >= 30
+expect quest ARG_PG_PG26 completed

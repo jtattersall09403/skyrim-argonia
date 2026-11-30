@@ -1,0 +1,14 @@
+station pg27 ARG_PG_PG27 Station 30: An ally called by one power and sent home by another
+step 1 ask Keeper 30 to begin
+when stage ARG_PG_PG27 >= 10
+expect objective ARG_PG_PG27 10 shown
+step 2 say Give me an ally.: two powers are yours
+when stage ARG_PG_PG27 >= 20
+expect quest ARG_PG_PG27 completed
+expect quest ARG_PG_PG27_Ally_person_pg27_ally stopped
+step 3 walk off, then cast Call Ally 30: the ally is beside you and follows you
+when quest ARG_PG_PG27_Ally_person_pg27_ally running
+expect alias ARG_PG_PG27_Ally_person_pg27_ally ally filled
+step 4 cast Send Ally 30 Home: the ally stops following and is back by Keeper 30
+when quest ARG_PG_PG27_Ally_person_pg27_ally stopped
+expect alias ARG_PG_PG27_Ally_person_pg27_ally ally empty

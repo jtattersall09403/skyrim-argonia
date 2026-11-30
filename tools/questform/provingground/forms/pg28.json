@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "names": {
+  "034CDF:Skyrim.esm": "Salt Pile"
+ },
+ "quest": {
+  "id": "quest.pg.pg28",
+  "editor_id": "ARG_PG_PG28",
+  "name": "Proving Ground 31: Your first theft starts a quest; a visitor wakes you",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I stole for the first time. Someone will come to me when I sleep."
+  },
+  {
+   "number": 20,
+   "shown": false,
+   "ending": "none",
+   "results": [
+    {
+     "do": "bring_to_player",
+     "ref": "person.pg28.visitor"
+    }
+   ],
+   "journal": null
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "A visitor woke me and spoke to me."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Sleep in the bed roll by post 31.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20,
+    30
+   ],
+   "targets": [
+    "thing.pg28.bedroll"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg28.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23968.0,
+    "y": 209136.0,
+    "z": 208.2,
+    "rz": 0.0
+   },
+   "name": "Keeper 31"
+  },
+  {
+   "id": "thing.pg28.salt",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "034CDF:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23818.0,
+    "y": 209426.0,
+    "z": 208.0,
+    "rz": 0.0
+   },
+   "owner": "person.pg28.keeper",
+   "name": "Salt Pile"
+  },
+  {
+   "id": "thing.pg28.bedroll",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "036ED3:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -24118.0,
+    "y": 209426.0,
+    "z": 208.0,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "person.pg28.visitor",
+   "kind": "person",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -23768.0,
+    "y": 209136.0,
+    "z": 208.0,
+    "rz": 0.0
+   },
+   "name": "Visitor 31"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg28.first",
+   "speaker": "person.pg28.visitor",
+   "kind": "speaks_first",
+   "prompt": null,
+   "text": "You took what was not yours. Station 31: I came as you woke.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  },
+  {
+   "id": "pg28.first-topic",
+   "speaker": "person.pg28.visitor",
+   "kind": "topic",
+   "prompt": "Who are you?",
+   "text": "You took what was not yours. Station 31: I came as you woke.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [
+  {
+   "id": "theft.pg28.0-10",
+   "kind": "theft",
+   "prerequisite": 0,
+   "sets": 10
+  },
+  {
+   "id": "wake.pg28.10-20",
+   "kind": "wake",
+   "prerequisite": 10,
+   "sets": 20
+  }
+ ],
+ "must_live": []
+}

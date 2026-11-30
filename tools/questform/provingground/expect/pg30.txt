@@ -1,0 +1,8 @@
+station pg30 ARG_PG_PG30 Station 33: A potion you made, handed in
+step 1 ask Keeper 33 to begin, then take everything from the chest by the lab
+when stage ARG_PG_PG30 >= 10
+expect objective ARG_PG_PG30 10 shown
+step 2 first say Here is a potion I made. holding only the bought potion: nothing is taken; then make a potion of Restore Health at the lab and say it again
+when stage ARG_PG_PG30 >= 20
+expect items player 03EADD:Skyrim.esm >= 1
+expect quest ARG_PG_PG30 completed

@@ -155,6 +155,9 @@
                            "key": {"$ref": "#/$defs/id"}}
           },
           "owner": {"$ref": "#/$defs/id"},
+          "parent": {"$ref": "#/$defs/id"},
+          "allies": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "parent_opposite": {"type": "boolean"},
           "contents": {
             "type": "array",
             "items": {
@@ -195,7 +198,8 @@
         "properties": {
           "id": {"$ref": "#/$defs/id"},
           "speaker": {"$ref": "#/$defs/id"},
-          "kind": {"enum": ["greeting", "topic", "answer", "speaks_first"]},
+          "kind": {"enum": ["greeting", "topic", "answer", "speaks_first", "scene"]},
+          "scene": {"$ref": "#/$defs/id"},
           "prompt": {"type": ["string", "null"]},
           "text": {"$ref": "#/$defs/text"},
           "written": {"type": "boolean"},
@@ -211,6 +215,29 @@
       "type": "array",
       "items": {
         "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "prerequisite", "sets"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"enum": ["theft", "wake"]},
+              "prerequisite": {"$ref": "#/$defs/stage"},
+              "sets": {"$ref": "#/$defs/stage"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "hours", "prerequisite", "sets"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "timer"},
+              "hours": {"type": "number", "minimum": 0.1, "maximum": 720},
+              "prerequisite": {"$ref": "#/$defs/stage"},
+              "sets": {"$ref": "#/$defs/stage"}
+            }
+          },
           {
             "type": "object",
             "additionalProperties": false,
@@ -387,8 +414,30 @@
         {"$ref": "#/$defs/r_menu"},
         {"$ref": "#/$defs/r_choice"},
         {"$ref": "#/$defs/r_fight"},
-        {"$ref": "#/$defs/r_learn"}
+        {"$ref": "#/$defs/r_learn"},
+        {"$ref": "#/$defs/r_bring"},
+        {"$ref": "#/$defs/r_scene"},
+        {"$ref": "#/$defs/r_potion"},
+        {"$ref": "#/$defs/r_ally"}
       ]
+    },
+    "r_bring": {
+      "type": "object", "additionalProperties": false, "required": ["do", "ref"],
+      "properties": {"do": {"const": "bring_to_player"}, "ref": {"$ref": "#/$defs/id"}}
+    },
+    "r_scene": {
+      "type": "object", "additionalProperties": false, "required": ["do", "scene"],
+      "properties": {"do": {"const": "play_scene"}, "scene": {"$ref": "#/$defs/id"}}
+    },
+    "r_potion": {
+      "type": "object", "additionalProperties": false, "required": ["do", "effect", "stage"],
+      "properties": {"do": {"const": "take_made_potion"}, "effect": {"$ref": "#/$defs/id"}, "stage": {"$ref": "#/$defs/stage"},
+                     "poison": {"type": "boolean"}}
+    },
+    "r_ally": {
+      "type": "object", "additionalProperties": false, "required": ["do", "ref", "call", "dismiss"],
+      "properties": {"do": {"const": "give_ally"}, "ref": {"$ref": "#/$defs/id"}, "call": {"$ref": "#/$defs/text"},
+                     "dismiss": {"$ref": "#/$defs/text"}}
     },
     "r_fight": {
       "type": "object", "additionalProperties": false, "required": ["do", "ref"],

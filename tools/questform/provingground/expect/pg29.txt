@@ -1,0 +1,15 @@
+station pg29 ARG_PG_PG29 Station 32: A defence with an hour to prepare
+step 1 ask Keeper 32 to begin
+when stage ARG_PG_PG29 >= 10
+expect objective ARG_PG_PG29 10 shown
+step 2 say Ready the defence.: a message says they come in an hour
+when stage ARG_PG_PG29 >= 20
+expect objective ARG_PG_PG29 20 shown
+expect enabled alias:ARG_PG_PG29:person.pg29.raider no
+step 3 wait an hour (the wait menu): the raiders come from the north
+when stage ARG_PG_PG29 >= 30
+expect enabled alias:ARG_PG_PG29:person.pg29.raider yes
+expect enabled alias:ARG_PG_PG29:person.pg29.raider2 yes
+step 4 kill the leader
+when stage ARG_PG_PG29 >= 40
+expect quest ARG_PG_PG29 completed

@@ -60,10 +60,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   quest's ending is a fade to black, the switches behind it, the vision's messages and the fade back, and is not a
   scene with speakers, because nobody speaks in it. MN14's duel is a real fight that ends when the gate-captain yields,
   not a tavern brawl with fists. The player's name is entered in the character menu opened at that stage, as
-  Skyrim's opening does. Five blocks stay unbuilt until a quest is written that uses them: the first theft and a
-  visitor who wakes you (the thieves' line), a called ally and a defence with an hour to prepare (the Chainbreakers'
-  line), a place that changes (the merchants' line), and a potion the player made. To tell a made potion by its
-  effect needs our own SKSE plugin, which is built with the first quest that needs it.
+  Skyrim's opening does. The last seven blocks (the first theft, a visitor who wakes you, a called ally, a defence with an
+  hour to prepare, a place that changes, a potion the player made and the ending scene with speakers) were built on
+  2026-11-30 at the owner's word (#108, "Leave nothing owed. Deliver."), each with its station (posts 28 to 33). A
+  made potion needs no plugin of ours: measured on SKSE's own Papyrus, a potion the player brews is a created form
+  (form id FF......) whose effects SKSE's Potion functions read, so the generic script finds and takes it.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
@@ -1055,7 +1056,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - 2026-11-16, tests: "Are there any tests that aren't necessary? Either unnecessary for this work specifically (in which case skip them for this work), or unnecessary in general and leftover from some legacy thing, in which case we can delete them?" and "can you make it so future work only runs the tests it needs, automatically, without me having to remember to ask". `make check` now runs only the checks a change reaches (tooling/gate.py, map tooling/gate_map.toml), lane_commit and lane_land use it, and `make check-all` runs everything before a deploy and at a phase's close. No test was found guarding dead code, so none was deleted.
 - 2026-11-16 (in session, on #73): "I'm happy with all 11 ceiling things on that issue". The eleven blocks beyond
   the ceiling that the main plot and the faction plots use are approved, each only for its named use and each
-  proven once before a quest uses it: listed in docs/design/blocks.md ("Blocks owed"), quest-system and owner-bar.
+  proven once before a quest uses it: listed in docs/design/blocks.md ("Blocks approved, all built"), quest-system and owner-bar.
 - 2026-11-16 (in session): "Let the quest authoring thing use all these blocks though if they want to". The eleven
   blocks of #73 are open to any quest, not only the use each was first asked for. Each is still proven once before
   its first use. The six of #71 keep their narrow uses.

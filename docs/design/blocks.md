@@ -3,7 +3,8 @@
 A quest is data in one fixed form ([quest-form](quest-form.md)); the blocks are the words that form may use. Each
 block has one engine shape, made by the one generic builder (`tools/ArgoniaPlugin/QuestForm.cs`) from one of three
 things: our generic scripts (`papyrus/ARG_QuestStages.psc`, `ARG_Effects.psc`, `ARG_LineEffects.psc`,
-`ARG_AliasEffects.psc`), Skyrim's own default scripts, or the one force-greet package. Each block's Skyrim precedent
+`ARG_AliasEffects.psc`, `ARG_PowerEffects.psc`), Skyrim's own default scripts, or a copied vanilla package (the one
+force-greet, an ally's follow). Each block's Skyrim precedent
 is counted in Skyrim.esm where [quest-block-precedent](../research/skyrim/quest-block-precedent.md) or
 [quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) gives it (decision 0034).
 
@@ -25,6 +26,9 @@ is a change to the form, the builder, the reader and the paper game together, wi
 | using or reading a thing (`use`) | `defaultSetStageOnCloseBook` for a book, else `defaultSetStageAliasScript` (activate) on the alias | 119 quests use the alias set-stage family; 6 read-book set-stage |
 | a death (`death`) | `defaultSetStageOnDeathRefAlias` on the person's alias; with `until`, `ARG_AliasEffects` with the window's guards | 20 quests |
 | another quest's stage (`quest_stage`) | two rows on that quest's stage: IfStageDone (prerequisite), SetStageIfRunning | 86 quests read another quest's stage; 1,596 INFOs do |
+| the player's first theft (`theft`) | `ARG_AliasEffects` On 7 on an alias of the player, on the tracked stat "Items Stolen" | the tracked-stats events vanilla's quests register for |
+| the player waking from sleep (`wake`) | `ARG_AliasEffects` On 6 on an alias of the player (RegisterForSleep, OnSleepStop) | the Dark Brotherhood's visit on the player's sleep |
+| game hours passing (`timer`, with `hours`) | `ARG_AliasEffects` On 8 on an alias of the player, its clock started by the prerequisite stage (RegisterForSingleUpdateGameTime) | the sieges' and the civil war's game-time updates |
 | a person speaking first (`speaks_first`) | the quest's one package, a copy of vanilla's `MS05InductionForcegreet` (template ForceGreet), held while the line's window is open, plus the same line under the quest's Hello | 302 packages use the ForceGreet template, 214 of them alias packages in 124 quests |
 
 ## Conditions: what gates a line or a stage
@@ -72,6 +76,10 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | `raise_skill` | Game.IncrementSkillBy | the skill books and trainers; Morrowind's ModSkill |
 | `show_message` | a message box of ours, `Show()` | DA06FailMessage from QF_DA06 |
 | `start_quest` | Start, then SetStage | a chained quest started at its first stage |
+| `bring_to_player` | the person moved a few steps in front of the player and switched on | the Dark Brotherhood's Astrid by the waking player |
+| `play_scene` | Start() on a Scene of the quest whose lines are the form's `scene` lines | the main quest's spoken scenes |
+| `take_made_potion` (a line's or a stage's) | a potion the player made with the effect is taken and the stage set; else nothing | none in Skyrim (quests ask for a named potion): Morrowind's alchemy hand-ins |
+| `give_ally` (a stage's) | two powers of ours taught: the call and the sending away | Skyrim's summoned allies (Arvak, Durnehviir) called by a power |
 | `speaker_hostile` (a line's only) | the speaker attacks the player | common in Morrowind (the smuggler who draws a blade when refused) |
 
 ## World edits: what a quest may place
@@ -83,6 +91,8 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | a thing of ours (`template_item`, `item`) | our item copied from a load-order item whose model reads as the thing; placed on a measured surface, in a container or carried | every vanilla quest item |
 | a container's lock, key, owner, contents | the reference's lock level and key, its owner, its items | 762 locked doors; owned containers throughout |
 | a door locked or unlocked | the door's lock; a door a result unlocks starts locked | as above |
+| a set that changes together (`parent`, `parent_opposite` on a ref) | the ref's enable parent is a marker of the form (opposite: shown while it is off); a switch of the marker changes the set | the Hist's two states, Whiterun's siege, Helgen: sets on one enable parent |
+| a person who stands with a group (`allies` on a new person) | our base writes its template's factions and adds the group's (a place's faction by its key, or a faction of the form); members of one faction never fight each other | Skyrim's bandit camps: every bandit in BanditFaction (very aggressive), their captives held as friends (BanditFaction's reactions to CaptiveFaction and dunPrisonerFaction) |
 | who must live; the message | `ARG_MortalWatch`, one always-running quest with an alias per person, running `ARG_AliasEffects` on the death | Morrowind's death message; DA06's failure box |
 | a person must live until a stage (`must_live` with `to`, a `death` trigger only above it) | the watch's alias script guarded by IfStageAtMost(`to`), so a later death shows nothing and fails nothing; the quest's own `defaultSetStageOnDeathRefAlias` from the later stage moves it on | Morrowind's thread of prophecy, severed only while the person still carries it |
 | nobody unkillable | the seed takes Essential and Protected off every base of a person placed in our plugin (the people of our places, whatever mod they were carried from), and off every alias of ours | the flags live on the base, through Use Base Data templates, and on the alias ([quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) §3) |
@@ -101,24 +111,24 @@ typed: a person on the winning navmesh (`plugin.sh inspect navnear`), a thing on
 | A death before the quest starts | a person the quest needs, or whose death it waits for, is already dead when it starts | the start stage carries FailIfDead for each who-must-live row whose window holds it, and a death trigger open from the start adds its own start check, so the quest moves at once |
 | Arrays past their limit | Papyrus arrays hold 128 entries | `result-limits` refuses a quest whose stage rows or a line's rows pass 128, counted as the builder writes them |
 
-## Blocks approved: built, and still owed
+## Blocks approved, all built
 
 The owner approved these six on 2026-11-13 and opened them to any quest on 2026-11-16 (the "Only for" column is
 where each was first asked for), and ten more below. Each is a change to the form, the builder, the reader and the
 paper game together, with its station at the proving ground, which the owner walks before a quest uses it.
 
-In the form now, each with its station (block-test.md) and its recipe below: the ending with no speakers, the choice,
-the kill, the arrival, the name, the fight to a yield, the fade and the fade after which a person is gone, the hearing
-after a fade (a fade and a line), the spell test, a quest found at its site and the power learnt with the word wall's
-look. Still owed, because no quest record uses them and the plots that plan them are with the owner: the called
-ally, the visitor who wakes the player, the first theft, the potion the player made, the defence with an hour to
-prepare, the place that changes, and the ending scene with speakers. Sick Hist bark is a place block (place-story).
+Every one is in the form, with its station (block-test.md) and its recipe below: the ending with no speakers, the
+ending scene with speakers, the choice, the kill, the arrival, the name, the fight to a yield, the fade and the fade
+after which a person is gone, the hearing after a fade (a fade and a line), the spell test, a quest found at its site,
+the power learnt with the word wall's look, the called ally, the first theft, the visitor who wakes the player, the
+defence with an hour to prepare, the place that changes and the potion the player made. Sick Hist bark is a place
+block (place-story).
 
 | Block | Only for | Likely engine shape |
 |---|---|---|
 | a staged ending scene (this one only for the use named, never elsewhere) | a line's ending vision: a fade to black, the ending's music, named things switched in view, then the vision's messages | ImageSpaceModifier fade, a MusicType, Enable and Disable, the message boxes; vanilla's ending sequences (MQ305) |
 | a choice on a message box | a line's final choice, each button setting a stage and shown while its condition holds | `Message.Show()` returning the button; a message button's own conditions; vanilla's message-box choices |
-| a called ally | an ending's reward: one named person called to the player's side by a power and sent away by another | two spells of ours whose effects move the person to the player and back, with a follower package |
+| a called ally | an ending's reward: one named person called to the player's side by a power and sent away by another | two powers of ours whose effects bring the person to the player and send them home, with the ally's own follow quest |
 | a stage that kills a named person | an ending that costs that person's life | `Kill()` on the alias, with the person's must-live row closed first |
 | an objective with no marker until found | a riddle side quest's place, until the player stands in it | the objective shown without a target; the player's arrival in the place's location (a location-change event) sets the next stage, whose objectives carry markers |
 | sick Hist bark | the look of a sick Hist | our recolour tool's darkened copy of the Hist bark texture, a placed base of ours |
@@ -133,13 +143,13 @@ before its first use. The middle column is where each was first asked for:
 | the player's name set from a conversation | the main quest's opening | the game's own name entry opened by a stage |
 | a fight that ends in a yield | a duel or brawl a quest calls for (Blackrose's gate, the pirates' tavern, the merchants' and the Chainbreakers' fights) | Skyrim's brawl: the person yields when badly hurt, which sets a stage |
 | a visitor who wakes the player from rest | the thieves' recruiter | the sleep event Skyrim's Dark Brotherhood visit uses |
-| the player's first theft starts a quest | the thieves' recruiter | a story-manager event on the first stolen thing |
+| the player's first theft starts a quest | the thieves' recruiter | the tracked stat Items Stolen on an alias of the player |
 | a fade to black after which a person is gone | a person who leaves at the end of a talk (the thieves' visitor, people the Chainbreakers free, the Sisei-Xul's dying man) | an ImageSpaceModifier fade with the person disabled behind it |
 | a spell cast in front of a person as a test | joining the necromancers | a spell-cast event near the named person; a gate on Conjuration 20 stands in until proven |
-| handing in a potion the player made | the Sisei-Xul's healing potion and painless poison | a hand-in gated on a held potion with the named effect |
-| a defence with an hour to prepare | the Chainbreakers' safe house | a message starts a timer; the attackers are enabled when it ends |
+| handing in a potion the player made | the Sisei-Xul's healing potion and painless poison | a created potion with the named effect found in the inventory (SKSE's Papyrus) and taken |
+| a defence with an hour to prepare | the Chainbreakers' safe house | a message starts a game-hours timer; the attackers are enabled when it ends |
 | a hearing after a fade | the Lampbearers' cases and the Chainbreakers' last quest | a fade, the player moved to the hearing room, the magistrate speaking first |
-| a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things enabled and disabled away from the player |
+| a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things on one enable parent each, switched away from the player |
 
 ## How each approved block is built
 
@@ -175,20 +185,21 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
 - **An ending with no speakers is not a Scene** (MN19's `endingScene`; station 22). The fade to black, the switches
   behind it, each message in turn (a message box waits for the player), the fade back in: `fade` black, the results,
   `show_message` rows, `fade` clear. A switch behind the black may stand beside the player.
-- **An ending scene with speakers** (owed until a record needs one). A Scene record owned by the quest: its actors are
-  the quest's aliases by alias number, its phases run in order, its actions name an actor by alias number and a topic
-  of the Scene subtype (SCEN) whose one response carries that speaker's condition. It is started from a stage's rows
-  (`Start()`), never "Begin on Quest Start", which stops a scene from being started again. `ForceStart()` ends any
-  other scene its actors are in; `Start()` waits. The fade is an image space modifier applied and removed around the
-  change (`FadeToBlackImod`), the music a music type added for the scene and removed at its end; the last phase's end
-  sets the stage.
+- **An ending scene with speakers** (`scene` lines, `play_scene`; station 29). The form's lines of kind `scene`, each
+  naming its `scene`, in the order they are spoken. The builder makes one Scene owned by the quest: its actors are the
+  speakers' aliases, one phase per line, each phase one dialogue action by the line's speaker saying a topic of the
+  Scene subtype (SCEN) whose one response carries the speaker's condition and the stage window, as every line does.
+  A `play_scene` row of a stage or line starts it (`Start()`, which waits while its actors are in another scene; never
+  "Begin on Quest Start", which stops a scene from being started again). Only the last line has rows: the generic
+  line script runs them as it ends, so no scene fragment is written. The reader proves every line is said by the alias
+  of the speaker the form names, phase by phase. A fade or music around it is the ending's own rows (`fade`).
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive
   1,200 by 1,200 by 900 units, and vanilla's `defaultSetStageTrigScript` on the box with `myQuest`, `stage` and
   `prereqStageOPT`. The box is the quest's own ref, anchored at the place, so the place's quest spots give it its spot;
   the form check's `zones-scenes` rule allows exactly such a box. An objective with no marker until the place is found
   is then the record's choice: its target is a ref the stage switches on.
-  Measured in Skyrim.esm (`owedstudy`): the boxes on defaultSetStageTRIG carry bounds 606.8 by 613.2 by 452.0 (the half
+  Measured in Skyrim.esm (`precedentstudy`): the boxes on defaultSetStageTRIG carry bounds 606.8 by 613.2 by 452.0 (the half
   sizes of a room-sized box), primitive Unknown 0.15, and on the reference only `myQuest`, `stage` and `prereqStageOPT`
   (no player property: the base's own `defaultsetStageTrigSCRIPT` takes the player only); ours match field for field.
 - **A spell cast before a person as a test** (`spellCastNear`, `cast` trigger; station 25). As MG01 hooks its spell
@@ -201,10 +212,43 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `MG01NiryaAlias` and `MG01FaraldaAlias`), the spells as alias script properties, never on the person's base.
 - **A quest found at its site** (station 27). The quest runs from the game's start at a hidden stage 0; a take of its
   thing or the death of its creature there sets its first shown stage. No giver, no story manager.
-- **The player's first theft starts a quest.** An always-running quest's player alias registers for the tracked stat
-  "Items Stolen" (`RegisterForTrackedStatsEvent`); the first event starts the quest. The story manager is used only
-  where a story event exists: its own node under the event's branch node (never a change to a vanilla node), the
-  quest's event code on the quest, no Run Once on a quest the manager starts more than once.
+- **The player's first theft starts a quest** (`theft` trigger; station 31). The quest runs from the game's start at
+  a hidden stage 0 (as a quest found at its site); a `theft` trigger from 0 is `ARG_AliasEffects` On 7 on an alias of
+  the player that registers for the tracked stat "Items Stolen" (`RegisterForTrackedStatsEvent`); any theft, anywhere,
+  sets the first shown stage, once. No story manager node is needed.
+- **A visitor who wakes the player** (`wake` trigger, `bring_to_player`; station 31). As the Dark Brotherhood's visit:
+  a `wake` trigger is `ARG_AliasEffects` On 6 on an alias of the player (`RegisterForSleep`, `OnSleepStop`), moving the
+  quest when the player wakes in its window. The stage's `bring_to_player` row moves the visitor (placed switched off)
+  a few steps in front of the player, facing them, and switches them on; their `speaks_first` line greets the player.
+- **A defence with an hour to prepare** (`timer` trigger; station 32). The stage that tells the player (a
+  `show_message` row) starts the clock: a `timer` trigger with `hours` is `ARG_AliasEffects` On 8 on an alias of the
+  player, armed by its prerequisite stage's `StartTimer` row (`RegisterForSingleUpdateGameTime`), so waiting or
+  sleeping passes it. Its stage switches on the attackers, placed switched off at fixed levels (`level`) away from the
+  post; a death trigger on their leader ends it. Nothing reads the player's level.
+- **A place that changes after a line ends** (`parent` on refs; station 28). Each set is a marker of the form placed
+  switched off; the things and people of a set name it as their `parent` (with `parent_opposite`, the old things the
+  set replaces). The builder writes each one's enable parent; a `switch_on` of the marker changes the whole set at
+  once, as Skyrim's sets on one enable parent do. A change in view is made behind a fade (`fade` black, the switch, a
+  message of days passing, `fade` clear), or away from the player.
+- **A called ally** (`give_ally`; station 30). A stage's `give_ally` {ref, call, dismiss} teaches two lesser powers of
+  ours, each a script effect running `ARG_PowerEffects` (the rows in its properties). The call brings the person
+  beside the player and starts the ally's own quest (its one alias, the person, carries a copy of Skyrim's alias
+  follow package `CR12AelaFollowPlayer`, so the ally follows while that quest runs); the sending away stops that quest
+  and returns the person to where the plugin places them. The ally is mortal like anyone: a dead ally's call shows
+  "<name> cannot come: <name> is dead." and does nothing else. No alias of it is essential or protected.
+- **A person who stands with a place's people** (`allies`; station 34). A new person's `allies` names factions: the
+  builder clears the base's "use the template's factions", writes the template's factions on it and adds each ally
+  faction at rank 0, so a very aggressive fighter never attacks a member. The record compiler gives every person it
+  places in a hostile-held place (its law row: no law, hostile) its town faction, from the place's draft, captives
+  included, as Skyrim's bandits share BanditFaction and hold their captives as friends. A person the place already
+  holds is in its people's factions and takes no `allies`.
+- **A potion the player made, handed in** (`take_made_potion`; station 33). Skyrim has no precedent (its quests ask
+  for a named potion: `item_count_at_least`); measured on SKSE's own Papyrus, which the plugin already uses, no plugin
+  of ours is needed. A potion the player brews is a created form (its form id's top byte is FF); the `IfMadePotion`
+  row walks the player's inventory (`GetNumItems`, `GetNthForm`), takes the first potion that is a created form, of
+  the kind asked (a potion, or with `poison` a poison) and carrying the named effect (`GetNthEffectMagicEffect`), and
+  only then lets the stage be set. Holding several made ones, one is taken; a bought or found potion of the same
+  effect is never taken, and with none made nothing happens.
 - **A stage that kills a named person.** The person's who-must-live row closes at the stage before (`must_live` with
   `to`), then the stage's row kills the person's alias (`Kill()`), which fires the person's death triggers as any death.
 - **A fade after which a person is gone.** The fade in, the person disabled behind it (a row like `switch_off`), the

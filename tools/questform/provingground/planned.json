@@ -205,7 +205,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.ally_power",
+   "shape": "result.give_ally",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -213,11 +213,11 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.place_change",
+   "shape": "ref.enable_set",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.defence_hour",
+   "shape": "trigger.timer",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -225,15 +225,19 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.potion_handin",
+   "shape": "result.take_made_potion",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.theft_start",
+   "shape": "trigger.theft",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.rest_visitor",
+   "shape": "trigger.wake",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "shape": "result.bring_to_player",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -261,7 +265,7 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.potion_handin",
+   "shape": "result.take_made_potion",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
@@ -307,6 +311,14 @@
   {
    "shape": "result.switch_off:enable_parent@outside",
    "by": "the place quest states: the Hist's living and dead enable-parent swap (newworld/places/*/states.jsonl)"
+  },
+  {
+   "shape": "result.play_scene",
+   "by": "docs/design/blocks.md: the ending scene with speakers, approved by the owner on 2026-11-13 (#73)"
+  },
+  {
+   "shape": "ref.allies",
+   "by": "the main quest's hostile-held places: MN04's guards stand with Karsh-Naal Camp's people"
   }
  ],
  "adjacencies": [
@@ -388,6 +400,18 @@
   },
   {
    "pair": "start.line > trigger.line:topic:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.theft > trigger.wake",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.wake > trigger.line:speaks_first:person@outside",
+   "by": "story/design/quests/lines/*.md: the faction outlines"
+  },
+  {
+   "pair": "trigger.timer > trigger.death:person@outside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {

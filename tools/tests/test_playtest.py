@@ -133,6 +133,9 @@ RESULT_ARGS = {
     "choice": {"text": "Pick.", "buttons": [{"label": "A", "stage": 20, "conditions": []},
                                             {"label": "B", "stage": 30, "conditions": []}]},
     "fight_to_yield": {"ref": CONTACT}, "learn_power": {"spell": SPELL},
+    "bring_to_player": {"ref": CONTACT}, "play_scene": {"scene": "scene.x"},
+    "take_made_potion": {"effect": "03EB15:Skyrim.esm", "stage": 20},
+    "give_ally": {"ref": CONTACT, "call": "Call Her", "dismiss": "Send Her Home"},
 }
 
 

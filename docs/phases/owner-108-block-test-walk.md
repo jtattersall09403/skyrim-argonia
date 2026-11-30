@@ -75,6 +75,31 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
 - **Post 27, A quest found at its site.** With no one asking, take the book by post 27: a quest starts and asks you to
   tell Keeper 27. Do so. Then kill the mudcrab by post 27: a second quest starts, and you tell the second Keeper 27 just
   east of the first.
+- **Post 28, A place that changes.** Ask Keeper 28 to begin. Look at his post first: one crate stands there. Say
+  "Grow the post.": the screen goes black, a message says days pass, and the screen comes back. Now the old crate is
+  gone and two new crates stand by the post. Say "Grow it again.": black again, and when it lifts a trader (Trader 28)
+  and her crate stand there too. Anything that appears or vanishes while you can see it is a FAIL.
+- **Post 29, An ending scene with speakers.** Ask Keeper 29 to begin, then say "Show me the ending.". Elder 29 (beside
+  him) speaks, then Keeper 29 answers, then Elder 29 has the last word, each with their own subtitle, and the station
+  completes. A line said by the wrong person, or out of that order, is a FAIL.
+- **Post 30, A called ally.** Ask Keeper 30 to begin, then say "Give me an ally.". Two powers appear among your
+  powers: "Call Ally 30" and "Send Ally 30 Home". Walk well away, then use "Call Ally 30": Ally 30 appears beside you
+  and follows you as you walk. Use "Send Ally 30 Home": he stops following and is back by Keeper 30.
+- **Post 31, Your first theft starts a quest.** Do this before stealing anything else in the game. Take the salt pile
+  by Keeper 31: it is his, so it is a theft (pay the fine if he sees you). A quest starts with no one asking, and asks
+  you to sleep in the bed roll by the post.
+- **Post 31, A visitor wakes you.** Then sleep an hour in that bed roll. As you wake, a person (Visitor 31) is
+  standing in front of you and speaks first. The station completes when they have spoken.
+- **Post 32, A defence with an hour to prepare.** Ask Keeper 32 to begin, then say "Ready the defence.". A message
+  says the raiders come in an hour. Wait one hour (the wait menu). Two raiders now come from the north (about 25
+  metres up from the post): kill their leader, Raider 32, and the station completes.
+- **Post 33, A potion you made.** Ask Keeper 33 to begin and take everything from the chest by the alchemy lab: a
+  flower, wheat and a bought Potion of Minor Healing. Say "Here is a potion I made.": nothing happens, because the
+  bought potion does not count. Make a healing potion at the lab from the flower and the wheat, then say it again:
+  he takes your potion, the station completes, and you still have the bought one.
+- **Post 34, A raider who stands with his camp.** Walk up to post 34 (the east end of the second row). A raider (Raider
+  34) attacks you; the keeper beside him (Keeper 34) never fights, and the raider never attacks him. Kill the raider:
+  the station completes. If the keeper is killed, the station fails, and that is a FAIL of this block.
 - **Post 10, Who must live (walk this one last, because it kills).** Ask Keeper 10 to begin and speak with his
   witness. Then kill Keeper 10. The station should fail, as it is meant to, with the message you would see if a main
   quest's person died. That ending counts as a PASS.
@@ -83,4 +108,4 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
 the PASS or FAIL lines, because we read them from the logs. If a station failed, we fix that one block, rebuild only
 the plugin and ask you to walk that one station again on a new game.
 
-**Cost:** about 50 minutes of play on the play machine, about $0.50 of machine time.
+**Cost:** about 70 minutes of play on the play machine, about $0.50 of machine time.

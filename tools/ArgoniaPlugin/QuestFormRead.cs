@@ -131,7 +131,6 @@ static class QuestFormRead
         foreach (var p in script.Properties) if (!StageProps.Contains(p.Name)) throw No($"{QuestForm.StagesScript} property {p.Name} is unknown");
         foreach (var f in vm.Fragments)
             if (f.ScriptName != QuestForm.StagesScript || f.FragmentName != $"Fragment_{f.Stage}") throw No($"stage {f.Stage}'s fragment {f.ScriptName}.{f.FragmentName}");
-        if (c.Mod.Scenes.Any(s => s.Quest.FormKey == q.FormKey)) throw No("owns a scene");
         var labels = script.Properties.OfType<IScriptStringListPropertyGetter>().FirstOrDefault(p => p.Name == "Labels")?.Data.ToList() ?? [];
         var names = labels.Where(l => l.StartsWith("name=")).Select(l => l[5..].Split('|', 3)).ToDictionary(p => (p[0], p[1]), p => p[2]);
         var (rows, stageRows, qid) = c.Rows[q.FormKey];
@@ -159,7 +158,8 @@ static class QuestFormRead
         var refTakes = new List<(string an, int pre, int sets)>();
         var zones = new List<(string an, int pre, int sets)>();
         var autolocked = labels.Where(l => l.StartsWith("autolock=")).Select(l => l[9..]).ToHashSet();
-        foreach (var a in aliases)
+        var playerAliases = aliases.Where(a => a.ForcedReference.FormKey == QuestForm.Player).ToList();
+        foreach (var a in aliases.Except(playerAliases))
         {
             if (a.Type != QuestAlias.TypeEnum.Reference) throw No($"alias {a.Name} is not a reference alias");
             var flags = a.Flags ?? 0;
@@ -204,6 +204,16 @@ static class QuestFormRead
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;
+                    // the place's people a fighter stands with: the base's factions past the template's own
+                    if (!b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Factions))
+                    {
+                        var tf = c.Recs.GetValueOrDefault(b.Template.FormKey) is INpcGetter tn
+                            ? QuestForm.TemplateFactions(k2 => c.Recs.GetValueOrDefault(k2) as INpcGetter, tn).Select(x => x.faction).ToHashSet() : [];
+                        var al = b.Factions.Select(x => x.Faction.FormKey).Where(f => !tf.Contains(f)).ToList();
+                        var allyWords = al.Select(f => Name("faction", f)).ToList();
+                        if (al.Count == 0 || !labels.Contains($"allies={a.Name}|{string.Join(",", allyWords)}")) throw No($"{a.Name}: factions of its own that are no group it stands with");
+                        j["allies"] = new JsonArray([.. allyWords.Select(f => (JsonNode)f)]);
+                    }
                 }
                 else
                 {
@@ -273,6 +283,16 @@ static class QuestFormRead
             refs.Add(j);
         }
         string RefName(FormKey k, string what) => refOf.TryGetValue(k, out var n) ? n : throw No($"{what} names {k}, which no alias holds");
+        // a place that changes: a ref of ours hanging on a marker of the form (its enable parent)
+        foreach (var j in refs.Cast<JsonObject>())
+        {
+            var k = aliases.First(a => a.Name == (string)j["id"]!).ForcedReference.FormKey;
+            if (k.ModKey != c.Mod.ModKey) continue;
+            var ep = Placed(c, k) switch { IPlacedNpcGetter n => n.EnableParent, IPlacedObjectGetter o => o.EnableParent, _ => null };
+            if (ep == null || ep.Reference.IsNull) continue;
+            j["parent"] = RefName(ep.Reference.FormKey, $"{j["id"]}'s enable parent");
+            if (ep.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent)) j["parent_opposite"] = true;
+        }
 
         // ---- stages and their rows
         var start = 0; var byGame = q.Flags.HasFlag(Quest.Flag.StartGameEnabled);
@@ -282,6 +302,7 @@ static class QuestFormRead
         var doneAt = objs.ToDictionary(o => (int)o.Index, _ => new List<int>());
         var mustLive = new JsonArray();
         var stages = new JsonArray();
+        var timerStarts = new List<(uint alias, int stage)>();
         foreach (var s in q.Stages.OrderBy(s => s.Index))
         {
             int n = s.Index;
@@ -325,6 +346,13 @@ static class QuestFormRead
                         results.Add(new JsonObject { ["do"] = "learn_power", ["spell"] = Result(c, mine[i + 2], No, Name, QuestName, RefName, $"stage {n}")["spell"]!.DeepClone() });
                         i += 2; break;
                     case QuestForm.Op.StopOther: break;                                     // a fight quest stopped: read with its yield
+                    case QuestForm.Op.StartTimer:                                           // a timer's clock: read with its trigger
+                        if (r.What != q.FormKey || !playerAliases.Any(a => a.ID == (uint)r.Num)) throw No($"stage {n}: a timer started on alias {r.Num}, no timer of this quest");
+                        timerStarts.Add(((uint)r.Num, n)); break;
+                    case QuestForm.Op.IfMadePotion:                                         // take_made_potion: the guard and its stage
+                        results.Add(MadePotion(c, mine, i, No, $"stage {n}")); i++; break;
+                    case QuestForm.Op.TeachSpell when Ally(c, r.What) != null:              // give_ally: the call, then the sending away
+                        results.Add(GiveAlly(c, mine, i, No, RefName, $"stage {n}")); i++; break;
                     case QuestForm.Op.ShowChoice:                                           // a choice: the box, then per button its guard and stage
                         var box = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What) ?? throw No($"stage {n}: choice {r.What} is not ours");
                         var nb = (int)r.Num;
@@ -380,7 +408,7 @@ static class QuestFormRead
         }
         var triggers = new JsonArray();
         var minorDeaths = new Dictionary<string, (int fail, int? from, int? to)>();
-        foreach (var fa in vm.Aliases)
+        foreach (var fa in vm.Aliases.Where(fa => !playerAliases.Any(p => p.ID == (uint)fa.Property.Alias)))   // the player's: read below
         {
             var an = aliasName.TryGetValue((uint)fa.Property.Alias, out var x) ? x : throw No($"alias scripts on alias {fa.Property.Alias}");
             foreach (var s in fa.Scripts)
@@ -460,6 +488,36 @@ static class QuestFormRead
                 triggers.Add(t);
             }
         }
+        foreach (var pa in playerAliases)
+        {
+            // the player's sleep, theft or a timer: ARG_AliasEffects on an alias of the player, its rows the stage from its prerequisite
+            var fa = vm.Aliases.FirstOrDefault(x => x.Property.Alias == pa.ID) ?? throw No($"{pa.Name}: an alias of the player with no trigger");
+            if (fa.Scripts.Count != 1 || fa.Scripts[0].Name != QuestForm.AliasScript) throw No($"{pa.Name}: an alias of the player whose scripts are not one trigger");
+            var ps = fa.Scripts[0];
+            var on = ps.Properties.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name == "On")?.Data ?? 0;
+            var pk = QuestForm.PlayerTriggers.FirstOrDefault(x => x.Value == on).Key ?? throw No($"{pa.Name}: On {on} is no trigger on the player");
+            var pr = Arrays(ps.Properties, e);
+            if (pr.Count != 2 || pr[0].Op != QuestForm.Op.IfStageDone || pr[0].What != q.FormKey || pr[1].Op != QuestForm.Op.SetStageIfRunning || pr[1].What != q.FormKey)
+                throw No($"{pa.Name}: rows that are not this quest's stage from its prerequisite");
+            foreach (var p in ps.Properties) if (p.Name is not ("Op" or "What" or "Num" or "On" or "Hours") || (p.Name == "Hours" && pk != "timer")) throw No($"{pa.Name}: property {p.Name}");
+            int pre = (int)pr[0].Num, sets = (int)pr[1].Num;
+            var tj = new JsonObject { ["kind"] = pk, ["prerequisite"] = pre, ["sets"] = sets };
+            string? hl = null;
+            if (pk == "timer")
+            {
+                var h = ps.Properties.OfType<IScriptFloatPropertyGetter>().FirstOrDefault(p => p.Name == "Hours")?.Data ?? throw No($"{pa.Name}: a timer of no hours");
+                if (timerStarts.Count(x => x.alias == pa.ID) != 1 || timerStarts.First(x => x.alias == pa.ID).stage != pre) throw No($"{pa.Name}: a timer not started by its prerequisite stage alone");
+                tj["hours"] = h == MathF.Round(h) ? (int)h : h;
+                hl = $"hours={h}";
+            }
+            var lab = trigLabels.FirstOrDefault(p => p[1] == pk && p[2] == "player" && (hl == null || p[3] == hl) && p[^3] == pre.ToString() && p[^2] == sets.ToString())
+                ?? throw No($"a {pk} trigger ({pre} to {sets}) has no label");
+            if (pa.Name != $"player:{lab[0]}") throw No($"{pa.Name}: not the alias of trigger {lab[0]}");
+            var tf = new JsonObject { ["id"] = lab[0] };
+            foreach (var kv in tj) tf[kv.Key] = kv.Value?.DeepClone();
+            triggers.Add(tf);
+        }
+        if (timerStarts.Any(x => !playerAliases.Any(a => a.ID == x.alias))) throw No("a timer started with no trigger");
         foreach (var fq in c.Mod.Quests.Where(x => x.EditorID?.StartsWith(q.EditorID + "_Fight_") == true))
         {
             var fa = fq.VirtualMachineAdapter?.Aliases.SingleOrDefault() ?? throw No($"{fq.EditorID}: a fight quest with no yield");
@@ -544,9 +602,23 @@ static class QuestFormRead
                     throw No($"line {id}: its first conditions are not the speaker and the stage window");
                 var speaker = RefName(sp.Target.Link.FormKey, $"line {id}'s speaker");
                 var cj = new JsonArray([.. conds.Skip(3).Select(cd => (JsonNode)Condition(c, cd, No, Name, QuestName, RefName, $"line {id}"))]);
-                var rj = new JsonArray([.. lrows.Select(r => (JsonNode)Result(c, r, No, Name, QuestName, RefName, $"line {id}"))]);
+                var rj = new JsonArray();
+                for (var li = 0; li < lrows.Count; li++)
+                    if (lrows[li].Op == QuestForm.Op.IfMadePotion) { rj.Add(MadePotion(c, lrows, li, No, $"line {id}")); li++; }
+                    else rj.Add(Result(c, lrows[li], No, Name, QuestName, RefName, $"line {id}"));
                 string lkind; string? prompt = null;
-                if (t.Subtype == DialogTopic.SubtypeEnum.Hello) lkind = "greeting";
+                string? sceneId = null;
+                if (t.Subtype == DialogTopic.SubtypeEnum.Scene)
+                {
+                    // a scene's line: the scene whose action says this topic, by the actor the line's speaker is
+                    lkind = "scene";
+                    var sc = c.Mod.Scenes.Where(x => x.Quest.FormKey == q.FormKey).FirstOrDefault(x => x.Actions.Any(ac => ac.Topic.FormKey == t.FormKey)) ?? throw No($"line {id}: a scene topic in no scene of the quest");
+                    var act = sc.Actions.Single(ac => ac.Topic.FormKey == t.FormKey);
+                    var spAlias = aliases.First(a => a.Name == speaker).ID;
+                    if (act.Type != SceneAction.TypeEnum.Dialog || act.ActorID != (int)spAlias || act.Name != id) throw No($"line {id}: its scene action is not a dialogue by its speaker's alias");
+                    sceneId = Name("scene", sc.FormKey);
+                }
+                else if (t.Subtype == DialogTopic.SubtypeEnum.Hello) lkind = "greeting";
                 else if (br != null && ((br.Flags ?? 0) & DialogBranch.Flag.Blocking) != 0) lkind = "speaks_first";
                 else if (br != null && br.StartingTopic.FormKey == t.FormKey && ((br.Flags ?? 0) & DialogBranch.Flag.TopLevel) != 0) { lkind = "topic"; prompt = t.Name?.String; }
                 else if (br != null && br.StartingTopic.FormKey != t.FormKey) { lkind = "answer"; prompt = t.Name?.String; }
@@ -564,10 +636,24 @@ static class QuestFormRead
                     ["first_stage"] = (int)((IConditionFloatGetter)conds[1]).ComparisonValue, ["last_stage"] = (int)((IConditionFloatGetter)conds[2]).ComparisonValue,
                     ["answers"] = new JsonArray(),
                 };
+                if (sceneId != null) j["scene"] = sceneId;
                 lineOfInfo[info.FormKey] = id;
                 answersOf.Add((j, info));
                 lines.Add(j);
             }
+        }
+        foreach (var sc in c.Mod.Scenes.Where(x => x.Quest.FormKey == q.FormKey))
+        {
+            var sid = Name("scene", sc.FormKey);
+            if (sid == sc.FormKey.ToString() || sc.Flags is { } sf && sf != 0) throw No($"scene {sc.EditorID}: no form's scene, or flags {sc.Flags}");
+            var acts = sc.Actions.OrderBy(a => a.StartPhase).ToList();
+            if (sc.Phases.Count != acts.Count || acts.Select((a, i) => a.StartPhase == i && a.EndPhase == i).Any(x => !x)) throw No($"scene {sid}: not one dialogue per phase in order");
+            var mine = lines.Where(l => (string?)l!["scene"] == sid).ToList();
+            if (mine.Count != acts.Count) throw No($"scene {sid}: {acts.Count} actions, {mine.Count} lines");
+            // the form's order is the scene's: each line where its action's phase puts it
+            var first = lines.IndexOf(mine[0]);
+            foreach (var l in mine) lines.Remove(l);
+            foreach (var (a, k) in acts.Select((a, k) => (a, k))) lines.Insert(Math.Min(first + k, lines.Count), mine.Single(l => (string?)l!["id"] == a.Name).DeepClone());
         }
         // a speaks-first line with no rows has no begin fragment: its greeting copy is the greeting of the same line id
         foreach (var g in lines.Where(l => (string?)l!["kind"] == "greeting" && speaksFirst.ContainsKey((string)l!["id"]!)).ToList())
@@ -749,6 +835,43 @@ static class QuestFormRead
         return ((int)rows[^1].Num, from, to);
     }
 
+    // take_made_potion: IfMadePotion on the effect (Num: 1 a poison), then the stage it sets
+    static JsonObject MadePotion(Ctx c, List<Rw> rows, int i, Func<string, Bad> no, string where)
+    {
+        var r = rows[i];
+        if (i + 1 >= rows.Count || rows[i + 1].Op != QuestForm.Op.SetStage) throw no($"{where}: a made-potion guard with no stage");
+        if (c.Recs.GetValueOrDefault(r.What) is not IMagicEffectGetter) throw no($"{where}: {r.What} is no magic effect");
+        var j = new JsonObject { ["do"] = "take_made_potion", ["effect"] = r.What.ToString(), ["stage"] = (int)rows[i + 1].Num };
+        if (r.Num == 1) j["poison"] = true;
+        return j;
+    }
+    // A power of ours that runs ARG_PowerEffects (an ally's call or sending away): its effect's rows and owner, else null
+    static (List<Rw> rows, ISpellGetter sp)? Ally(Ctx c, FormKey k)
+    {
+        var sp = c.Mod.Spells.FirstOrDefault(x => x.FormKey == k);
+        var fx = sp?.Effects.Count == 1 && sp.Effects[0].BaseEffect.FormKey is { } fk ? c.Mod.MagicEffects.FirstOrDefault(x => x.FormKey == fk) : null;
+        var s = fx?.VirtualMachineAdapter?.Scripts.FirstOrDefault(x => x.Name == QuestForm.PowerScript);
+        return s == null ? null : (Arrays(s.Properties, sp!.EditorID ?? ""), sp!);
+    }
+    // give_ally: the call [IfAlive dead, the line, IfAlive, BringToPlayer, IfAlive, StartOther], then the sending away
+    // [StopOther, IfAlive, SendHome], on one person and one ally quest whose one alias follows the player
+    static JsonObject GiveAlly(Ctx c, List<Rw> rows, int i, Func<string, Bad> no, Func<FormKey, string, string> refName, string where)
+    {
+        if (i + 1 >= rows.Count || rows[i + 1].Op != QuestForm.Op.TeachSpell || Ally(c, rows[i].What) is not { } call || Ally(c, rows[i + 1].What) is not { } send)
+            throw no($"{where}: an ally's call with no sending away");
+        var cr = call.rows; var sr = send.rows;
+        var who = cr.Count == 6 ? cr[0].What : FormKey.Null; var aq = cr.Count == 6 ? cr[5].What : FormKey.Null;
+        bool ok = cr.Count == 6 && cr[0].Op == QuestForm.Op.IfAlive && cr[0].Num == 0 && cr[1].Op == QuestForm.Op.ShowMessage
+            && cr[2] == new Rw(QuestForm.Op.IfAlive, who, 1) && cr[3] == new Rw(QuestForm.Op.BringToPlayer, who, 0) && cr[4] == new Rw(QuestForm.Op.IfAlive, who, 1)
+            && cr[5].Op == QuestForm.Op.StartOther && sr.Count == 3 && sr[0] == new Rw(QuestForm.Op.StopOther, aq, 0)
+            && sr[1] == new Rw(QuestForm.Op.IfAlive, who, 1) && sr[2] == new Rw(QuestForm.Op.SendHome, who, 0);
+        var q = c.Mod.Quests.FirstOrDefault(x => x.FormKey == aq);
+        if (!ok || q == null || q.Aliases.Count != 1 || q.Aliases[0].Name != QuestForm.AllyAlias || q.Aliases[0].ForcedReference.FormKey != who
+            || q.Aliases[0].PackageData.Count != 1 || q.Aliases[0].Flags?.HasFlag(QuestAlias.Flag.Essential) == true)
+            throw no($"{where}: an ally's powers that are not the call, the sending away and the ally's follow quest");
+        return new JsonObject { ["do"] = "give_ally", ["ref"] = refName(who, where), ["call"] = call.sp.Name?.String, ["dismiss"] = send.sp.Name?.String };
+    }
+
     static JsonObject Result(Ctx c, Rw r, Func<string, Bad> no, Func<string, FormKey, string> name, Func<FormKey, string> quest, Func<FormKey, string, string> refName, string where)
     {
         if (!ResultOf.TryGetValue(r.Op, out var w)) throw no($"{where}: op {r.Op} is no result");
@@ -788,7 +911,10 @@ static class QuestFormRead
             case "show_message":
                 j["text"] = c.Mod.Messages.FirstOrDefault(m => m.FormKey == r.What)?.Description?.String ?? throw no($"{where}: message {r.What} is not ours"); break;
             case "speaker_hostile" or "character_menu": break;
-            case "kill": j["ref"] = refName(r.What, where); break;
+            case "kill" or "bring_to_player": j["ref"] = refName(r.What, where); break;
+            case "play_scene":
+                j["scene"] = name("scene", r.What) is var sn && sn != r.What.ToString() ? sn : throw no($"{where}: scene {r.What} is no form's scene"); break;
+            case "take_made_potion": throw no($"{where}: a made-potion guard out of its place");
             case "fight_to_yield":
                 var fq = c.Mod.Quests.FirstOrDefault(x => x.FormKey == r.What) ?? throw no($"{where}: fight quest {r.What} is not ours");
                 if (fq.Aliases.Count != 1 || fq.Aliases[0].Name != QuestForm.FightAlias || fq.Aliases[0].Flags?.HasFlag(QuestAlias.Flag.Essential) != true || fq.Priority != 90)

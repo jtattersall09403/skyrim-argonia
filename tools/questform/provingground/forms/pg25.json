@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg25",
+  "editor_id": "ARG_PG_PG25",
+  "name": "Proving Ground 28: A place that changes after a line ends",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 28 says the post by him grows when he gives the word."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "none",
+   "results": [
+    {
+     "do": "fade",
+     "to": "black"
+    },
+    {
+     "do": "switch_on",
+     "ref": "marker.pg25.step1"
+    },
+    {
+     "do": "show_message",
+     "text": "Station 28: days pass at the post."
+    },
+    {
+     "do": "fade",
+     "to": "clear"
+    }
+   ],
+   "journal": "Days passed at Keeper 28's post: the old crate is gone and two new ones stand there."
+  },
+  {
+   "number": 30,
+   "shown": true,
+   "ending": "completed",
+   "results": [
+    {
+     "do": "fade",
+     "to": "black"
+    },
+    {
+     "do": "switch_on",
+     "ref": "marker.pg25.step2"
+    },
+    {
+     "do": "show_message",
+     "text": "Station 28: more days pass at the post."
+    },
+    {
+     "do": "fade",
+     "to": "clear"
+    }
+   ],
+   "journal": "More days passed: a trader has set up at Keeper 28's post."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Ask Keeper 28 to grow the post.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "person.pg25.keeper"
+   ]
+  },
+  {
+   "number": 20,
+   "text": "Ask Keeper 28 to grow it again.",
+   "shown_at": [
+    20
+   ],
+   "completed_at": [
+    30
+   ],
+   "targets": [
+    "person.pg25.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg25.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21968.0,
+    "y": 209136.0,
+    "z": 306.0,
+    "rz": 0.0
+   },
+   "name": "Keeper 28"
+  },
+  {
+   "id": "marker.pg25.step1",
+   "kind": "marker",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21968.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "marker.pg25.step2",
+   "kind": "marker",
+   "enabled": false,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "00003B:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -22068.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "thing.pg25.old-crate",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21818.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   },
+   "contents": [],
+   "parent": "marker.pg25.step1",
+   "parent_opposite": true
+  },
+  {
+   "id": "thing.pg25.crate-a",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21968.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   },
+   "contents": [],
+   "parent": "marker.pg25.step1"
+  },
+  {
+   "id": "thing.pg25.crate-b",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21668.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   },
+   "contents": [],
+   "parent": "marker.pg25.step1"
+  },
+  {
+   "id": "person.pg25.trader",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21768.0,
+    "y": 209136.0,
+    "z": 326.0,
+    "rz": 0.0
+   },
+   "name": "Trader 28",
+   "parent": "marker.pg25.step2"
+  },
+  {
+   "id": "thing.pg25.crate-c",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21518.0,
+    "y": 209426.0,
+    "z": 333.5,
+    "rz": 0.0
+   },
+   "contents": [],
+   "parent": "marker.pg25.step2"
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg25.begin",
+   "speaker": "person.pg25.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 28.",
+   "text": "Station 28: A place that changes after a line ends.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg25.grow",
+   "speaker": "person.pg25.keeper",
+   "kind": "topic",
+   "prompt": "Grow the post.",
+   "text": "Then wait and see. Station 28: the first step.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  },
+  {
+   "id": "pg25.again",
+   "speaker": "person.pg25.keeper",
+   "kind": "topic",
+   "prompt": "Grow it again.",
+   "text": "Wait again. Station 28: the second step.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 30
+    }
+   ],
+   "first_stage": 20,
+   "last_stage": 20,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

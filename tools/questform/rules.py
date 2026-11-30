@@ -108,7 +108,7 @@ def _schema(form) -> list[tuple[str, str]]:
 
 def _stage_sets(results) -> list[int]:
     """The stages a block of results sets: its set_stage rows, and each button of a choice."""
-    return [r["stage"] for r in results if r["do"] == "set_stage"] + \
+    return [r["stage"] for r in results if r["do"] in ("set_stage", "take_made_potion")] + \
         [b["stage"] for r in results if r["do"] == "choice" for b in r["buttons"]]
 
 
@@ -540,6 +540,9 @@ def _builder(fm: Form):
         if r.get("hostile") and (r["kind"] != "person" or "existing" in p):
             out.append(("hostile", f"ref {r['id']}: only a new person is hostile (its base of ours is made "
                         "aggressive)"))
+        if r.get("allies") and (r["kind"] != "person" or "existing" in p):
+            out.append(("hostile", f"ref {r['id']}: only a new person stands with a group (allies): a person the "
+                        "place already holds is in its people's factions"))
         if p.get("container") and not r["enabled"]:
             out.append(("created", f"ref {r['id']}: a thing made in a container is there from the start (enabled)"))
     made = {r["id"] for r in fm.f["refs"] if r["placement"].get("container")}
@@ -557,6 +560,8 @@ def _said(fm: Form):
     whose window covers its own (the engine says the first that holds, so the later never would)."""
     out = []
     for i, ln in enumerate(fm.lines):
+        if ln["kind"] == "scene":      # a scene's lines are said by its actions in turn, never chosen
+            continue
         mine = {_ck(c) for c in ln["conditions"]}
         for e in fm.lines[:i]:
             if e["speaker"] == ln["speaker"] and e["kind"] == ln["kind"] and e["prompt"] == ln["prompt"] and \
@@ -947,7 +952,9 @@ def _switch_cause(fm: Form):
         if not _switch_results(fm.stages[n]["results"]):
             continue
         for kind, c in sorted(set(fm.causes(n)), key=str):
-            if kind not in ("line", "take", "use"):
+            # a timer's end switches the attackers of a defence on wherever the player waits out the hour: the block's
+            # own moment (blocks.md "A defence with an hour to prepare")
+            if kind not in ("line", "take", "use", "timer"):
                 what = {"death": f"the death of {c}", "quest_stage": "another quest's stage",
                         "start": "the quest's start", "stage": "another stage's results"}[kind]
                 out.append(("switch-cause", f"stage {n} switches a reference and can be set by {what}, where the "

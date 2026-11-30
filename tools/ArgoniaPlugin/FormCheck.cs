@@ -10,13 +10,13 @@ using Mutagen.Bethesda.Skyrim;
 // by `questcheck --selftest`; the loader fills the model from the plugin and the load order's winning records.
 //   runonce      Run Once is set (not on the watch)
 //   aliases      every alias is a forced reference or a create-in-container alias; every forced reference is persistent
-//                (record flag 0x400) in its winning record
+//                (record flag 0x400) in its winning record, or the player
 //   scripts      the quest's only script is ARG_QuestStages (the watch: none); alias scripts only ARG_AliasEffects (the watch, and a who-must-live death within a window),
 //                defaultSetStageOnPlayerAcquire, defaultSetStageAliasScript, defaultSetStageOnCloseBook,
 //                defaultSetStageOnDeathRefAlias; every response of the quest's topics carries no script but ARG_LineEffects
 //   package      the quest's aliases carry at most one package in all, and it has the ForceGreet template (03C1C4:Skyrim.esm)
 //   zones-scenes no placed reference of ours carries defaultSetStageTrigScript but the quest's own arrival boxes (OwnZone),
-//                and no scene has the quest as its quest
+//                and no scene has the quest as its quest but its own ending scene with speakers (dialogue actions by its aliases only)
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
@@ -206,7 +206,7 @@ static partial class QuestCheck
                         var ep = w.rec switch { IPlacedObjectGetter o => o.EnableParent, IPlacedNpcGetter n => n.EnableParent, _ => null };
                         fa.On = (w.rec.MajorRecordFlagsRaw & 0x800) == 0 && (ep == null || ep.Reference.IsNull);
                     }
-                    else fa.Persistent = false;
+                    else fa.Persistent = a.ForcedReference.FormKey == QuestForm.Player;   // the player's own alias: always persistent
                 }
                 foreach (var p in a.PackageData)
                     fa.Packs.Add(packs.TryGetValue(p.FormKey, out var pk) && !pk.rec.PackageTemplate.IsNull ? pk.rec.PackageTemplate.FormKey.ToString() : null);
@@ -219,7 +219,10 @@ static partial class QuestCheck
                 foreach (var r in t.Responses)
                     fq.Responses.Add((t.EditorID ?? t.FormKey.ToString(), (r.VirtualMachineAdapter?.Scripts.Select(s => s.Name) ?? []).Concat(
                         r.VirtualMachineAdapter?.ScriptFragments is { } sf ? new[] { sf.OnBegin?.ScriptName, sf.OnEnd?.ScriptName }.Where(n => !string.IsNullOrEmpty(n)).Select(n => n!) : []).Distinct().ToList()));
-            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey);
+            // a scene of the quest's own ending with speakers (QuestForm.Scene) is the form's; any other is not
+            var ids = q.Aliases.Select(a => (int)a.ID).ToHashSet();
+            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey && !(s.Flags is null or 0 && s.VirtualMachineAdapter == null
+                && s.Actions.Count > 0 && s.Actions.All(x => x.Type == SceneAction.TypeEnum.Dialog && x.ActorID is { } id && ids.Contains(id))));
             var forced = q.Aliases.Select(a => a.ForcedReference.FormKey).Where(k => !k.IsNull).ToHashSet();
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())
                 if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)

@@ -236,7 +236,6 @@ placements:
     id: 'new: Naga guard, hide armour, a spear'
   name: Jeeta-Sakka
   level: 5
-  hostile: true
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh

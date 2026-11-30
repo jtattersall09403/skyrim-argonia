@@ -406,6 +406,12 @@ class Compiler:
                 else:
                     self.spell_names[a[0]] = a[1]
                 out.append({"do": "teach_spell" if term == "grantAbility" else "forget_spell", "spell": a[0]})
+            elif term == "learnPower":          # a tree's communion: the word wall's look, then the power (blocks.md)
+                if len(a) < 2 or not a[1]:
+                    self.refuse(term, where, "name the power as the player will see it: [<its form key>, <name>]")
+                else:
+                    self.spell_names[a[0]] = a[1]
+                out.append({"do": "learn_power", "spell": a[0]})
             elif term in ("grantPerk", "removePerk"):
                 if len(a) < 2 or not a[1]:
                     self.refuse(term, where, "name the perk as the player will see it: [<its form key>, <name>]")
@@ -842,6 +848,16 @@ class Compiler:
             o = {"id": ref, "kind": r["kind"], "placement": placement, "enabled": bool(r["enabled"])}
             if r["hostile"]:
                 o["hostile"] = True
+            if r["kind"] == "person" and r["place"] and not r["form_key"] and _hostile_held(r["place"]):
+                # a person placed in a hostile-held place stands with its people, as Skyrim's bandits share one
+                # faction and hold their captives as friends (BanditFaction: CaptiveFaction, dunPrisonerFaction
+                # friends): the place's town faction, from its draft
+                # (a place with no people has no town faction and nobody to spare)
+                if not (NW_PLACES / r["place"] / "formids.json").exists():
+                    self.refuse("placement", where, f"{ref}: {r['place']} is not drafted yet, so its people's "
+                                "faction is not known")
+                elif (fac := _place_faction(r["place"], "town")) is not None:
+                    o["allies"] = [fac]
             if r["kill_choice"]:
                 self.kill_choice.add(ref)
             if r["lock_level"]:
@@ -999,6 +1015,25 @@ class Compiler:
                 if got:
                     return {**dict(got[0]), "interior": bool(got[0]["interior"])}
         return None
+
+
+def _hostile_held(place: str) -> bool:
+    """A place its own people hold against the player (its law row: no law, hostile), as a bandit camp is."""
+    p = db.REPO / "newworld/story/data/db/place_law.jsonl"
+    try:
+        rows = [json.loads(ln) for ln in p.read_text().splitlines() if f'"{place}"' in ln]
+    except OSError:
+        return False
+    return any(r["place_id"] == place and r["law_id"] == "none" and "hostile" in (r.get("why") or "") for r in rows)
+
+
+def _place_faction(place: str, kind: str, places: Path = NW_PLACES) -> str | None:
+    """A drafted place's faction of a kind (`town`: its people) as a form key of the places' plugin, or None."""
+    try:
+        local = json.loads((places / place / "formids.json").read_text()).get(f"fact:{kind}")
+    except (OSError, ValueError):
+        return None
+    return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
 
 
 def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | None:

@@ -1,7 +1,8 @@
 # The game-machine jobs, run by records_jobs.sh from the build VM. Inputs arrive in
 # C:\argonia\records\in, outputs leave from C:\argonia\records\out. Nothing here is committed or shipped.
 #   -Stage papyrus   compile in\papyrus\*.psc with the CK's PapyrusCompiler against the base sources from the CK's
-#                    own Scripts.zip (unpacked once to records\base\Source\Scripts), out\papyrus\*.pex + compile.log
+#                    own Scripts.zip (unpacked once to records\base\Source\Scripts) and SKSE's (in\skse, before
+#                    the game's), out\papyrus\*.pex + compile.log
 #   -Stage bsarch    pack our own files (out\papyrus\*.pex as scripts\) into out\Argonia.bsa with BSArch
 #   -Stage facegen   bake the faces of in\facegen\bake.txt (one form key a line, ArgoniaNWPlaces.esp:XXXXXX) with the
 #                    Creation Kit's FaceGen export, run on the places plugin the NewWorld stack has laid in Data:
@@ -35,7 +36,7 @@ switch ($Stage) {
     }
     $flags = "$base\TESV_Papyrus_Flags.flg"; Need $flags 'the Papyrus flags file'
     $dst = "$Out\papyrus"; Remove-Item $dst -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory $dst | Out-Null
-    & $pc "$In\papyrus" -all -f="$flags" -i="$In\papyrus;$base" -o="$dst" *> "$Out\compile.log"
+    & $pc "$In\papyrus" -all -f="$flags" -i="$In\papyrus;$In\skse;$base" -o="$dst" *> "$Out\compile.log"
     $rc = $LASTEXITCODE
     Get-Content "$Out\compile.log" -Tail 20
     $n = @(Get-ChildItem "$dst\*.pex").Count

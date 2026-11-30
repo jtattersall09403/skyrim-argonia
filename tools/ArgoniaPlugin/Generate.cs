@@ -107,6 +107,8 @@ static class Generate
         // QUESTFORM_REFUSED_OK=1: a form the builder refuses is left out and listed (with every form that then fails for
         // want of it), each found by a trial build on a copy of the plugin; QUESTFORM_REFUSED_OK=<quest,...>: the same, but
         // the seed fails when a quest off that list is refused; unset, the first refusal stops the seed.
+        var ids = FormIds.Load(QuestForm.FormIdsPath);
+        Magic.BuildNew(mod, mods, ids); // the magic patch's own spells, tomes and powers (Magic.cs), before the quests that teach them
         var refused = new List<string>();
         var retired = plan.GetProperty("quests_retired").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
         var forms = all.Where(f => !retired.Contains(QuestForm.QuestIdOf(f.form))).ToList(); // BM&V-era quest records: in the story data, left out of the build
@@ -127,12 +129,10 @@ static class Generate
             }
         if (refusedOk is { Length: > 0 } and not "1" && refused.Except(refusedOk.Split(',')).ToList() is { Count: > 0 } off)
             throw new InvalidOperationException($"questform: refused and not on the list of quests being rewritten ({refusedOk}): {string.Join(", ", off)}");
-        var ids = FormIds.Load(QuestForm.FormIdsPath);
         var built = QuestForm.Build(mod, mods, forms, ids);
         if (refused.Count > 0) Console.WriteLine($"questform: {refused.Count} quests refused, not built ({string.Join(", ", refused)})");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         Talk.Place(mod, Environment.GetEnvironmentVariable("TALK_DIR") ?? Path.Combine("newworld", "story", "talk"), Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places"), ids); // the places' talk, in ARG_Talk
-        Magic.BuildNew(mod, mods, ids); // the magic patch's own spells, tomes and powers (Magic.cs)
         ids.Save();
         Magic.Build(mod, mods); // the magic patch: other mods' spells re-costed and re-tiered (Magic.cs)
         Talk.Voices(mod, mods); // every person we place has a voice, the quests' people too

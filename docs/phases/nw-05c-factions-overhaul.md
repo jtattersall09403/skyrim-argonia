@@ -319,7 +319,7 @@ Owed, in order:
    Owed for the main quest: its records imported once the new world's places are in the story database; the
    Unbound's highest rank named; the side quests of plot §6 written; dialogue (dialogue-write) and the build.
 2. The eleven blocks beyond the ceiling are approved (#73, 2026-11-16) and listed in
-   [blocks](../design/blocks.md), "Blocks owed". Each is built and proven once before a quest uses it.
+   [blocks](../design/blocks.md), "Blocks approved, all built". Each is built, and proven once at its station before a quest uses it.
 3. The travel menu (`newworld/sources/travel/menu.json`, an input of the world file's writer) still labels Bramman's
    Watch, Ashgate Landing and Alten Corimont by their old names. `travel_menu generate` renames them at the next world
    rebuild, which then rewrites the world file.

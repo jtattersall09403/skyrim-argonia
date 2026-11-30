@@ -2,11 +2,11 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
-// owedstudy <Skyrim.esm>: the Skyrim.esm precedents the owed blocks are built to (docs/design/blocks.md, "How each owed
+// precedentstudy <Skyrim.esm>: the Skyrim.esm precedents the approved blocks are built to (docs/design/blocks.md, "How each approved
 // block is built"): a quest's alias scripts with their properties (MG01's spell test, DGIntimidateQuest's brawl), the
 // set-stage trigger boxes (their bases, box sizes and properties), the word walls' activator and its script, and the
 // fade image spaces.
-static class OwedStudy
+static class PrecedentStudy
 {
     static string Props(IScriptEntryGetter s) => string.Join(", ", s.Properties.Select(p => p switch
     {

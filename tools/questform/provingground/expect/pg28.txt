@@ -1,0 +1,11 @@
+station pg28 ARG_PG_PG28 Station 31: Your first theft starts a quest; a visitor wakes you
+step 1 take the salt pile by Keeper 31 (it is his: a theft): a quest starts with no giver
+when stage ARG_PG_PG28 >= 10
+expect objective ARG_PG_PG28 10 shown
+expect enabled alias:ARG_PG_PG28:person.pg28.visitor no
+step 2 sleep an hour in the bed roll by post 31: as you wake the visitor is beside you
+when stage ARG_PG_PG28 >= 20
+expect enabled alias:ARG_PG_PG28:person.pg28.visitor yes
+step 3 the visitor speaks first
+when stage ARG_PG_PG28 >= 30
+expect quest ARG_PG_PG28 completed

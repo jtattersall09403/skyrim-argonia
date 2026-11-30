@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "names": {},
+ "quest": {
+  "id": "quest.pg.pg30",
+  "editor_id": "ARG_PG_PG30",
+  "name": "Proving Ground 33: A potion you made, handed in",
+  "kind": "minor",
+  "start": {
+   "by": "game",
+   "stage": 0
+  }
+ },
+ "stages": [
+  {
+   "number": 0,
+   "shown": false,
+   "ending": "none",
+   "results": [],
+   "journal": null
+  },
+  {
+   "number": 10,
+   "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "Keeper 33 left a flower, wheat and a bought healing potion in the chest by the lab. He wants a healing potion I make myself, not the bought one."
+  },
+  {
+   "number": 20,
+   "shown": true,
+   "ending": "completed",
+   "results": [],
+   "journal": "I gave Keeper 33 a healing potion I made."
+  }
+ ],
+ "objectives": [
+  {
+   "number": 10,
+   "text": "Make a healing potion at the alchemy lab and give it to Keeper 33.",
+   "shown_at": [
+    10
+   ],
+   "completed_at": [
+    20
+   ],
+   "targets": [
+    "thing.pg30.lab",
+    "person.pg30.keeper"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "person.pg30.keeper",
+   "kind": "person",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "template_person",
+     "id": "01412F:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "navmesh"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21168.0,
+    "y": 209136.0,
+    "z": 371.6,
+    "rz": 0.0
+   },
+   "name": "Keeper 33"
+  },
+  {
+   "id": "thing.pg30.lab",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "0BAD0C:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21018.0,
+    "y": 209426.0,
+    "z": 399.5,
+    "rz": 0.0
+   }
+  },
+  {
+   "id": "thing.pg30.chest",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "existing_base",
+     "id": "06B30E:Skyrim.esm"
+    },
+    "anchor": {
+     "place": "proving-ground",
+     "rule": "surface"
+    }
+   },
+   "at": {
+    "cell": "000800:ArgoniaNewWorld.esm",
+    "interior": false,
+    "x": -21218.0,
+    "y": 209426.0,
+    "z": 399.5,
+    "rz": 0.0
+   },
+   "contents": [
+    {
+     "item": "077E1C:Skyrim.esm",
+     "count": 1
+    },
+    {
+     "item": "04B0BA:Skyrim.esm",
+     "count": 1
+    },
+    {
+     "item": "03EADD:Skyrim.esm",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "pg30.begin",
+   "speaker": "person.pg30.keeper",
+   "kind": "topic",
+   "prompt": "Begin station 33.",
+   "text": "Station 33: A potion you made, handed in.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 10
+    }
+   ],
+   "first_stage": 0,
+   "last_stage": 0,
+   "answers": []
+  },
+  {
+   "id": "pg30.give",
+   "speaker": "person.pg30.keeper",
+   "kind": "topic",
+   "prompt": "Here is a potion I made.",
+   "text": "Let me see. Station 33.",
+   "written": true,
+   "conditions": [],
+   "results": [
+    {
+     "do": "take_made_potion",
+     "effect": "03EB15:Skyrim.esm",
+     "stage": 20
+    }
+   ],
+   "first_stage": 10,
+   "last_stage": 10,
+   "answers": []
+  }
+ ],
+ "triggers": [],
+ "must_live": []
+}

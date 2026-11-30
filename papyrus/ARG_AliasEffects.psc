@@ -4,8 +4,11 @@ as vanilla's set-stage scripts hook them: 0 its death (the mortal watch, a who-m
 until); 1 the player takes it (defaultSetStageOnPlayerAcquire's OnContainerChanged); 2 the player activates it
 (defaultSetStageAliasScript's OnActivate); 3 it is read (defaultSetStageOnCloseBook's OnRead); 4 the player casts a
 spell of the School skill (or the one Effect) on it (OnMagicEffectApply, as MG01's spell test hooks the cast on its
-target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs). The rows
-guard themselves, so an event that comes again does nothing again.}
+target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs); on
+the player's own alias: 6 the player wakes from sleep (OnSleepStop, as the Dark Brotherhood's visit waits on the
+player's sleep); 7 the player steals a thing (the tracked stat Items Stolen); 8 Hours of game time pass after the
+StartTimer row arms the clock (RegisterForSingleUpdateGameTime). The rows guard themselves, so an event that comes again
+does nothing again.}
 
 Int[] Property Op Auto
 Form[] Property What Auto
@@ -13,6 +16,40 @@ Float[] Property Num Auto
 Int Property On = 0 Auto
 String Property School = "" Auto
 MagicEffect Property Effect = None Auto
+Float Property Hours = 0.0 Auto
+
+Event OnInit()
+	If On == 6
+		RegisterForSleep()
+	ElseIf On == 7
+		RegisterForTrackedStatsEvent()
+	EndIf
+EndEvent
+
+; the clock of a timer (On 8), started by its stage's StartTimer row
+Function Arm()
+	If On == 8
+		RegisterForSingleUpdateGameTime(Hours)
+	EndIf
+EndFunction
+
+Event OnUpdateGameTime()
+	If On == 8
+		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
+	EndIf
+EndEvent
+
+Event OnSleepStop(Bool abInterrupted)
+	If On == 6
+		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
+	EndIf
+EndEvent
+
+Event OnTrackedStatsEvent(String asStat, Int aiValue)
+	If On == 7 && asStat == "Items Stolen"
+		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
+	EndIf
+EndEvent
 
 Event OnEnterBleedout()
 	If On == 5

@@ -140,7 +140,7 @@ Every quest is one form built by one generic builder into the same shape of reco
 A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
 record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a
 completed ending, and holds the stations to the tally of shapes
-([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed block is built to its recipe in [blocks](blocks.md) ("How each approved block is built"),
+([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each approved block is built to its recipe in [blocks](blocks.md) ("How each approved block is built"),
 taken from how Skyrim's own quests build the same thing.
 
 ## 6. Give everyone something to say

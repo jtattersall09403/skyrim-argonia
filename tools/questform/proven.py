@@ -108,7 +108,17 @@ def form_shapes(form: dict) -> set[str]:
     out: set[str] = set()
     st = form["quest"]["start"]
     out.add({"game": "start.game", "quest_stage": "start.quest_stage", "start_quest": "start.game"}.get(st["by"], "start.game"))
+    for r in form.get("refs") or []:
+        if r.get("parent"):
+            out.add("ref.enable_set")
+        if r.get("allies"):
+            out.add("ref.allies")
     for ln in form.get("lines") or []:
+        for r in ln["results"]:
+            if r.get("do") in ("take_made_potion", "play_scene", "bring_to_player"):
+                out.add(f"result.{r['do']}")
+        if ln["kind"] == "scene":           # a scene's line: its shape is the scene's (result.play_scene)
+            continue
         if ln["first_stage"] == 0 and any(r.get("do") == "set_stage" for r in ln["results"]):
             out.add("start.line")
         kind = {"speaks_first": "speaks_first", "answer": "answer"}.get(ln["kind"], "topic")
@@ -137,6 +147,8 @@ def form_shapes(form: dict) -> set[str]:
             out.add(f"trigger.arrive:marker@{R.where(t['ref'])}")
         elif t["kind"] == "yield":
             out.add(f"trigger.yield:person@{R.where(t['ref'])}")
+        elif t["kind"] in ("theft", "wake", "timer"):
+            out.add(f"trigger.{t['kind']}")
         elif t["kind"] == "cast":
             out.add(f"trigger.cast:person@{R.where(t['ref'])}" if "sets" in t else "gate.cast")
         # a quest found at its site: running from the game's start at a hidden stage 0, a take or a death there moves it

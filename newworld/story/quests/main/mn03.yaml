@@ -710,13 +710,18 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.90
   journalText: "I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying. She will teach me
-    alchemy and sell me swamp fungus and remedies. Next comes Karsh-Naal Camp, the Naga camp in the marsh east of
-    Teel-Fen Weir, where the note sends the jars."
+    alchemy and sell me swamp fungus and remedies. As I left, a light ran from the young tree into me, and I knew a
+    new power, Wall of Trees. Next comes Karsh-Naal Camp, the Naga camp in the marsh east of Teel-Fen Weir, where the
+    note sends the jars."
+  onEnter:
+  - learnPower:
+    - 90001E:Argonia.esp
+    - Wall of Trees
   ending: complete
   endingId: e-truth
   information:
     going: I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying, and will teach me alchemy and
-      sell me swamp fungus and remedies.
+      sell me swamp fungus and remedies. The young tree gave me a power, Wall of Trees.
     next: Go to Karsh-Naal Camp, east of Teel-Fen Weir (MN04 marks it on the map).
     ways: None in this quest.
     carriers:
@@ -726,16 +731,19 @@ stages:
 - id: 91
   place: outpost-m6-m66
   journal: text.journal.mn03.91
-  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. Next comes Karsh-Naal Camp, the Naga camp in
+  journalText: "I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. As I left, a light ran from the young tree into me, and I knew a new power, Wall of Trees. Next comes Karsh-Naal Camp, the Naga camp in
     the marsh east of Teel-Fen Weir, where the note sends the jars."
   onEnter:
   - giveItem:
     - item.potion-cure-poison
     - 3
+  - learnPower:
+    - 90001E:Argonia.esp
+    - Wall of Trees
   ending: complete
   endingId: e-comfort
   information:
-    going: 'I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her.'
+    going: 'I told Heem-Jasa her tree will live. She gave me three potions of Cure Poison, but she will not teach me or sell to me. She deals only with those who are straight with her. The young tree gave me a power, Wall of Trees.'
     next: Go to Karsh-Naal Camp, east of Teel-Fen Weir (MN04 marks it on the map).
     ways: None in this quest.
     carriers:

@@ -18,9 +18,9 @@ end. The rebuild is now running, as the last part of this reply explains.
   `tools/argonia_world/talk_place.py` (tested on Teel-Fen Weir), and the skill is routed from place-system and
   quest-system. No skill was removed.
 - The block test is rebuilt as a proving ground in the new world, with a station for each building block our quests
-  need and the Argonia travel shout to reach it: 14 stations, over every shape the quests use, 15 more blocks owed,
-  and a recorder so that a block you have proven stays proven. Later we built the blocks the main quest and the
-  communion deeds needed (11 more stations). Read how it works in `docs/design/block-test.md`. **Owed by you:** the
+  need and the Argonia travel shout to reach it: 14 stations, over every shape the quests use, and a recorder so that a block you have proven stays proven. Later we built the blocks the main quest and the
+  communion deeds needed (11 more stations). Correction: "15 more blocks owed" was the count before those were built;
+  seven then remained, and on 2026-11-30 they were built too (6 more stations, posts 28 to 33), so none is owed. Read how it works in `docs/design/block-test.md`. **Owed by you:** the
   in-game walk of the stations, listed in `docs/phases/owner-108-block-test-walk.md`, once the game is deployed.
 - Black Marsh & Valenwood's Sunshine card and its world records are out of the build, and a new game starts in the
   new world. The deploy applies the Sunshine change.

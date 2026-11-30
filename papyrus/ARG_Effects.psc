@@ -58,6 +58,15 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 59 StopOther                  What: a quest (a fight quest); stopped, which clears its alias
 ; 57 PlayShader                 What: the effect shader; Num: seconds; played on the player (the Greybeards' word-giving)
 ; 58 PlaySound                  What: the sound descriptor; played at the player (the word wall's sound)
+; 60 BringToPlayer              What: the person; switched on and moved a few steps in front of the player, facing them
+; 61 SendHome                   What: the person; moved back to where the plugin places them
+; 62 StartOther                 What: a quest (an ally's follow quest); started if it is not running
+; 63 StartTimer                 What: this quest; Num: the timer alias's id; its game-hours clock starts (ARG_AliasEffects On 8)
+; 64 IfMadePotion               What: the magic effect; Num: 1 a poison, 0 a potion; guards the next row: it runs only if the
+;                               player holds a potion they made (a created form, id FF......) of that kind with that effect,
+;                               and then one such is taken (the first the inventory lists); a bought potion is never taken
+; 65 PlayScene                  What: the scene; started (it waits for its actors if they are in another scene)
+; 66 IfAlive                    What: the person; Num: 1 alive, 0 dead; guards the next row: it runs only if that holds
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
 
 Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, ObjectReference speaker = None) Global
@@ -234,6 +243,31 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			(w as EffectShader).Play(player, n)
 		ElseIf o == 58
 			(w as Sound).Play(player)
+		ElseIf o == 60
+			a = w as Actor
+			Float ang = player.GetAngleZ()
+			a.MoveTo(player, 120.0 * Math.Sin(ang), 120.0 * Math.Cos(ang), 0.0)
+			a.SetAngle(0.0, 0.0, ang + 180.0)
+			a.Enable()
+		ElseIf o == 61
+			(w as ObjectReference).MoveToMyEditorLocation()
+		ElseIf o == 62
+			x = w as Quest
+			If !x.IsRunning()
+				x.Start()
+			EndIf
+		ElseIf o == 63
+			(q.GetAlias(n) as ARG_AliasEffects).Arm()
+		ElseIf o == 64
+			If !TakeMadePotion(w as MagicEffect, n == 1)
+				i += 1
+			EndIf
+		ElseIf o == 65
+			(w as Scene).Start()
+		ElseIf o == 66
+			If (w as Actor).IsDead() == (n == 1)
+				i += 1
+			EndIf
 		ElseIf o == 34
 			a = speaker as Actor
 			If a && !a.IsDead()
@@ -242,6 +276,29 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 		EndIf
 		i += 1
 	EndWhile
+EndFunction
+
+; One potion the player made (a created form: its id's top byte FF) of the kind asked (a poison or not) carrying the
+; effect, taken from the player; false if they hold none. A bought or found potion of the same effect is never taken.
+; SKSE's own Papyrus (GetNumItems, GetNthForm, the potion's effects), no plugin of ours.
+Bool Function TakeMadePotion(MagicEffect eff, Bool poison) Global
+	Actor player = Game.GetPlayer()
+	Int k = player.GetNumItems()
+	While k > 0
+		k -= 1
+		Potion p = player.GetNthForm(k) as Potion
+		If p && Math.RightShift(p.GetFormID(), 24) == 255 && p.IsPoison() == poison
+			Int e = p.GetNumEffects()
+			While e > 0
+				e -= 1
+				If p.GetNthEffectMagicEffect(e) == eff
+					player.RemoveItem(p, 1)
+					Return True
+				EndIf
+			EndWhile
+		EndIf
+	EndWhile
+	Return False
 EndFunction
 
 ; The skill a RaiseSkill row names, as Skyrim's skill functions call it: the form's skill list, in its order.
