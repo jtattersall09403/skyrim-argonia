@@ -875,6 +875,27 @@
      "jal-veesa.XPDDR8F7G980AESEA45TFEVJXM"
     ],
     "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the ground walkway passes under the raised platform's west edge, its deck some 4.5 m below the platform's (section along y 173034, 2026-11-30)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "jal-veesa.5J4748PJCYFKEG44G6WMPZ3R64"
+    ],
+    "why": "the north pier's end off the Accommodation hut platform stands 7 m over the major road from Stormhold, a deck on the platform's own height with no post down to the road: the road runs on beneath it as under a footbridge (section along y 175545, 2026-11-30)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "jal-veesa.AJ8S26MV0BGAV18C2YPGWR9B2H"
+    ],
+    "why": "the second end of the same raised pier, 7 m over the major road from Stormhold with nothing down to it: the road runs on beneath it (section along y 175545, 2026-11-30)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE"
+    ],
+    "why": "Seekhat Yol's own boardwalk from the landing, lying flat in the mud beside the world road's edge; the least shift that clears the bed (4.6 m west) or a swing about its landing end would cut the landing's way in, and the road itself runs on through the landing since the world's rebuild at the new origin (2026-11-30): its course here is the world's to settle (named to the lead), the boardwalk stays where the landing meets it (view from above)"
    }
   ],
   "sap": {
