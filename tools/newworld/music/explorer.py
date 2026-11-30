@@ -194,7 +194,17 @@ def mix_section(out: Path, regs) -> str:
         by.setdefault(m["region"], []).append((n, m))
     order = {"explore": 0, "combat": 1, "city": 2, "town": 3}
     for r in sorted(by, key=lambda r: region_name(regs, r)):
-        o.append(f'<div class="region"><h3>{E(region_name(regs, r))}</h3><ol class="tracks">')
+        o.append(f'<div class="region"><h3>{E(region_name(regs, r))}</h3>')
+        day = man.get(f"{r}-day") or {}
+        mus = next((l["lufs_in_mix"] for l in day.get("layers", []) if l["layer"] == "music"), None)
+        beds = [l for l in day.get("layers", []) if l["layer"] == "bed" and l["lufs_in_mix"] is not None]
+        if mus is not None and beds:
+            top = max(beds, key=lambda l: l["lufs_in_mix"])
+            if top["lufs_in_mix"] > mus - 5:   # Skyrim's own marsh bed sits about 11 LU under its music
+                o.append(f'<p class="feel">Here the background sound "{E(top["src"].split(":", 1)[1])}" is about as loud as the music '
+                         f'({top["lufs_in_mix"] - mus:+.0f} LU), where Skyrim\'s own marsh background sits about 11 LU under its music. '
+                         'It is the level its mod\'s author gave it; tell us if you want it turned down.</p>')
+        o.append('<ol class="tracks">')
         for n, m in sorted(by[r], key=lambda x: (order[x[1]["kind"]], x[1]["title"] or "", x[1]["rain"], x[1]["period"] != "day")):
             head = (m["title"] + ", " if m["title"] else "") + m["condition"]
             rows = []
