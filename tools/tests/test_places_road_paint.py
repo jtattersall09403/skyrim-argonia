@@ -25,9 +25,11 @@ def test_a_bed_the_place_paints_out_is_no_bed_and_the_rest_of_the_road_stays():
     assert world().painted([]).at(1024, 2048) == 1.0
 
 
-def test_a_bed_the_place_paints_in_is_one():
+def test_what_the_place_paints_in_a_road_texture_is_its_own_square_not_the_worlds_road():
+    """A town square or street the place paints in the road's texture is the place's own ground: its stalls and
+    benches stand on it by design, and the check judges pieces only against the world's road."""
     got = world().painted([mud_over(2560, 2048, texture=ROAD)])
-    assert got.at(2560, 2048) >= ways.ROAD_SHARE and world().at(2560, 2048) == 0
+    assert got.at(2560, 2048) == 0 and world().at(2560, 2048) == 0
 
 
 def test_road_paint_reads_the_places_paint_file(tmp_path):

@@ -133,21 +133,20 @@ class RoadPaint:
     def painted(self, rows: list[dict]) -> "RoadPaint":
         """The road as the place layer's ground shows it: the place's own paint (`paint.jsonl`, laid by the build over
         the world, tools/places/paint.py `plan`) over the world's road at each vertex it reaches: the world's share
-        times (1 - the paint's total), plus what the paint lays of a road texture. A bed the place paints out is no
-        bed; one it paints in is."""
+        times (1 - the paint's total). A bed the place paints out is no bed. What the place itself paints in a road
+        texture is its own square or street, not the world's road: its pieces stand on it by the place's design."""
         from tools.places import paint as pt
         if not rows:
             return self
         road = getattr(self, "road", set())
         share = dict(self.share)
         for (cx, cy), (P, W) in pt.plan(rows).items():
-            laid = sum((w for k, w in W.items() if k in road), np.zeros(P.shape))
             for r in range(pt.VERTS):
                 for c in range(pt.VERTS):
                     if P[r, c] <= 1e-4:
                         continue
                     key = (cx * 32 + c, cy * 32 + r)
-                    v = share.get(key, 0.0) * (1 - P[r, c]) + laid[r, c]
+                    v = share.get(key, 0.0) * (1 - P[r, c])
                     if v > 0.01:
                         share[key] = float(v)
                     else:
