@@ -66,6 +66,8 @@ def build(records: Path = RECORDS, work: Path = WORK, src: Path = None, site: Pa
         a["measures"] = {k: {kk: vv for kk, vv in v.items() if kk != "textures"} for k, v in a["measures"].items() if any(x["id"] == k for x in a["versions"])}
         faults += size_faults(a)
         for v in a["versions"]:
+            if v.get("group") not in ("making", "tried", "comparison"):   # the page lists a version by its group; none, and it is never shown
+                faults.append(f"{a['id']}: version {v['id']} has no group (making, tried or comparison)")
             served[f"models/{a['id']}.{v['id']}.gltf.json"] = None
         for s in a["stages"]:
             for f, _ in s.get("images", []):

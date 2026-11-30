@@ -88,7 +88,8 @@
    "made_by": "Skyrim's own model and textures",
    "price_usd": 0,
    "verdict": "reference",
-   "why": "The line-up neighbour every piece is judged beside."
+   "why": "The line-up neighbour every piece is judged beside.",
+   "group": "comparison"
   },
   {
    "id": "archwardens",
@@ -97,7 +98,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 47",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [86.4, 36.6] on a field of [50.9, 52.5]; the mark covers 36% of its field; the texture 1024 by 2048 (archwardens.png)."
+   "why": "Mark lightness and chroma [86.4, 36.6] on a field of [50.9, 52.5]; the mark covers 36% of its field; the texture 1024 by 2048 (archwardens.png).",
+   "group": "making"
   },
   {
    "id": "topal-bay-company",
@@ -106,7 +108,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [63.6, 33.9] on a field of [83.9, 39.0]; the mark covers 31% of its field; the texture 1024 by 2048 (topal-bay-company.png)."
+   "why": "Mark lightness and chroma [63.6, 33.9] on a field of [83.9, 39.0]; the mark covers 31% of its field; the texture 1024 by 2048 (topal-bay-company.png).",
+   "group": "making"
   },
   {
    "id": "lampbearers",
@@ -115,7 +118,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 05",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [76.6, 78.7] on a field of [33.7, 1.0]; the mark covers 22% of its field; the texture 1024 by 2048 (lampbearers.png)."
+   "why": "Mark lightness and chroma [76.6, 78.7] on a field of [33.7, 1.0]; the mark covers 22% of its field; the texture 1024 by 2048 (lampbearers.png).",
+   "group": "making"
   },
   {
    "id": "brammans-brethren",
@@ -124,7 +128,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 42",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [88.5, 22.1] on a field of [38.6, 15.0]; the mark covers 26% of its field; the texture 1024 by 2048 (brammans-brethren.png)."
+   "why": "Mark lightness and chroma [88.5, 22.1] on a field of [38.6, 15.0]; the mark covers 26% of its field; the texture 1024 by 2048 (brammans-brethren.png).",
+   "group": "making"
   },
   {
    "id": "blackguards-heirs",
@@ -133,7 +138,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [51.1, 12.2] on a field of [83.9, 39.0]; the mark covers 16% of its field; the texture 1024 by 2048 (blackguards-heirs.png)."
+   "why": "Mark lightness and chroma [51.1, 12.2] on a field of [83.9, 39.0]; the mark covers 16% of its field; the texture 1024 by 2048 (blackguards-heirs.png).",
+   "group": "making"
   },
   {
    "id": "sisei-xul",
@@ -142,7 +148,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 45",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [87.7, 26.5] on a field of [51.9, 53.2]; the mark covers 22% of its field; the texture 1024 by 2048 (sisei-xul.png)."
+   "why": "Mark lightness and chroma [87.7, 26.5] on a field of [51.9, 53.2]; the mark covers 22% of its field; the texture 1024 by 2048 (sisei-xul.png).",
+   "group": "making"
   },
   {
    "id": "house-cardruhn",
@@ -151,7 +158,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 43",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [84.7, 24.3] on a field of [43.4, 41.2]; the mark covers 26% of its field; the texture 1024 by 2048 (house-cardruhn.png)."
+   "why": "Mark lightness and chroma [84.7, 24.3] on a field of [43.4, 41.2]; the mark covers 26% of its field; the texture 1024 by 2048 (house-cardruhn.png).",
+   "group": "making"
   },
   {
    "id": "eelskins",
@@ -160,7 +168,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 44",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [93.4, 14.2] on a field of [31.6, 76.0]; the mark covers 13% of its field; the texture 1024 by 2048 (eelskins.png)."
+   "why": "Mark lightness and chroma [93.4, 14.2] on a field of [31.6, 76.0]; the mark covers 13% of its field; the texture 1024 by 2048 (eelskins.png).",
+   "group": "making"
   },
   {
    "id": "chainbreakers",
@@ -169,7 +178,8 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 46",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [94.2, 31.3] on a field of [52.6, 75.0]; the mark covers 8% of its field; the texture 1024 by 2048 (chainbreakers.png)."
+   "why": "Mark lightness and chroma [94.2, 31.3] on a field of [52.6, 75.0]; the mark covers 8% of its field; the texture 1024 by 2048 (chainbreakers.png).",
+   "group": "making"
   }
  ],
  "failed": []
