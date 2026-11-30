@@ -140,12 +140,15 @@ For each sentence, ask what else it is doing; any answer is a finding.
 21. **The who-says clause squeezed into a noun phrase.** "A town built around a
     Hist its people say is asleep", "a wreck the fishers call cursed", "a ruin
     no one remembers building", "the man the camp says drowned". It is awkward
-    to read, packs in too much and is overused. Say who says it in a sentence
-    of its own, and vary the form with the context: "According to the people
-    who live there, the Hist around which the town is built has been asleep for
-    forty years"; "The town is built around a sleeping Hist"; "The fishers call
-    the wreck cursed". Never one replacement used everywhere, which becomes the
-    next overused shape. Lint B25.
+    to read, packs in too much and is overused. Choose the form the sentence
+    needs: lead with who says it ("According to the people who live there, the
+    Hist around which the town is built is asleep"); state it plainly where the
+    attribution adds nothing ("built around a sleeping Hist"); make who says it
+    the verb ("each crew swears by its ship's figurehead"); fold it in with
+    "as" ("bricked into the floor, as the carters swear"); split a name from
+    the fact; a full relative with "that" or "which" only sparingly. Never one
+    replacement used everywhere: a second short sentence beginning "They call
+    it" each time becomes the next overused shape. Lint B25.
 22. **Modern idiom.** "Okay", "issue", "leverage", "infrastructure", "reach
     out", "ordinary until it isn't". The plain word a fourth-era speaker
     could hold.

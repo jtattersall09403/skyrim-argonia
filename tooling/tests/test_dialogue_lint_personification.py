@@ -83,6 +83,10 @@ def test_flags_a_who_says_clause_squeezed_into_a_noun_phrase():
         "He was the man the camp says drowned.",
         "a figurehead its crew swears by",
         "around a Hist they say is asleep",
+        "A wreck the Brethren call cursed lies off the point.",
+        "They avoid the ford the weir-keepers say floods.",
+        "She saw the tree Heem-Jasa believes is dying.",
+        "It keeps a name the Dunmer gave it.",
     ]
     missed = [s for s in flagged if not RX25.search(s)]
     assert not missed, missed
@@ -104,6 +108,10 @@ def test_leaves_plain_relatives_and_ordinary_reported_speech():
         "On this dock they call me the Broker.",
         "A warden heard the strangers called the Unbound.",
         "The word for the tribes they claimed.",
+        "The Argonian Account says the forest is old.",
+        "The merchant Teegya said Mud Tree was a fort.",
+        "the moorings the boats call at",
+        "The Marque Landing captain says his privateers sank her.",
         "The Hist, they say, is asleep.",
     ]
     noisy = [s for s in clean if RX25.search(s)]
