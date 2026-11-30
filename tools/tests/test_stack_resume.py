@@ -174,18 +174,40 @@ def test_send_tar_resends_only_unmarked_parts(tmp_path, monkeypatch):
     assert not (out / "parts" / "m-d1").exists()
 
 
-def test_a_staged_row_shares_identical_files_with_its_asset_folder(tmp_path):
+def test_every_manifest_field_is_documentary_or_laid():
+    rows = stack.chosen(stack.manifest(), True)
+    fields = {k for r in rows for k in r}
+    assert not fields - stack.DOC_FIELDS - stack.LAID_FIELDS  # classify a new field: a documentary one re-lays nothing
+    assert not stack.DOC_FIELDS & stack.LAID_FIELDS
+
+
+def test_a_row_staged_under_an_earlier_documentary_set_stays_staged(tmp_path):
+    import json
+    m = {"id": "r", "archive": "a.7z", "why": "x", "permissions_evidence": {"read": "2026-11-29"}}
+    (tmp_path / "mods" / "r").mkdir(parents=True)
+    (tmp_path / "r.json").write_text(json.dumps({"key": stack.stage_key(m, stack.EARLIER_DOC[0]), "fomod": []}))
+    assert stack.staged_ok(m, stack.stage_key(m), tmp_path, tmp_path / "mods", tmp_path / "tools")
+    assert json.loads((tmp_path / "r.json").read_text())["key"] == stack.stage_key(m)  # the stamp brought forward
+    m["archive"] = "b.7z"
+    assert not stack.staged_ok(m, stack.stage_key(m), tmp_path, tmp_path / "mods", tmp_path / "tools")
+
+
+def test_a_staged_row_retires_its_hand_laid_copy(tmp_path):
     data, assets = tmp_path / "mods" / "r", tmp_path / "assets" / "r"
     for root in (data, assets):
         (root / "meshes").mkdir(parents=True)
         (root / "meshes" / "same.nif").write_bytes(b"abcd")
     (data / "meshes" / "differs.nif").write_bytes(b"new!")
     (assets / "meshes" / "differs.nif").write_bytes(b"old!")
-    (data / "only.esp").write_bytes(b"x")
-    assert stack.share_with_assets(data, assets) == 4
-    assert (data / "meshes" / "same.nif").stat().st_ino == (assets / "meshes" / "same.nif").stat().st_ino
-    assert (data / "meshes" / "differs.nif").read_bytes() == b"new!"
-    assert stack.share_with_assets(data, assets) == 0  # already shared: nothing again
+    (assets / "r.esp").write_bytes(b"x")  # an asset-only row's plugin: the stage removed it, the copy keeps it
+    assert stack.retire_asset_copy(data, assets) == 4
+    left = sorted(str(p.relative_to(assets)) for p in assets.rglob("*") if p.is_file())
+    assert left == ["meshes/differs.nif", "r.esp"]
+    assert (data / "meshes" / "same.nif").read_bytes() == b"abcd"
+    (assets / "meshes" / "differs.nif").unlink()
+    (assets / "r.esp").unlink()
+    stack.retire_asset_copy(data, assets)
+    assert not assets.exists()  # nothing left: the folder goes
 
 
 def test_a_laid_rar_whose_files_went_is_laid_again(tmp_path):

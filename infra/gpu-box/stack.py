@@ -781,16 +781,28 @@ def vanilla_plugins():
     return [n for n in (HERE / "vanilla-data-files.txt").read_text().split() if n.endswith(PLUGIN_EXT)]
 
 
-# manifest fields that describe a row without changing what is laid
+# manifest fields that describe a row without changing what is laid; every other field is in LAID_FIELDS, and a
+# field in neither fails the manifest test (a new documentary field left out re-keyed and re-laid every row,
+# 2026-11-29's permissions_evidence and ai_clause_evidence: the whole stack laid again, its cut undone)
 DOC_FIELDS = {"licence", "permission_summary", "ai_clause", "permission_ask", "permission_evidence", "runtime",
               "conflicts", "linked_or_forked_by", "plugins",
-              "name", "why", "note", "drop_note", "keep_note", "vanilla_note"}
+              "name", "why", "note", "drop_note", "keep_note", "vanilla_note",
+              "permissions_evidence", "ai_clause_evidence", "author", "settings_why", "settings_note", "install_note",
+              "drop_why", "contents", "required"}
+LAID_FIELDS = {"id", "group", "source", "profile", "sha256", "version", "archive", "size_kb", "asset_only", "from",
+               "pick", "pick_to", "masters", "ini", "convert_le", "install", "drop", "drop_nonascii", "check", "files",
+               "fomod", "vanilla_files", "nested", "inner_rars"}
+# earlier documentary sets: a row staged under one of their keys is staged (its laid fields are the same), and its
+# stamp is rewritten under the current key; the second is the first plus the two fields 2026-11-29 added
+_PRE = {"licence", "permission_summary", "ai_clause", "permission_ask", "permission_evidence", "runtime",
+        "conflicts", "linked_or_forked_by", "plugins", "name", "why", "note", "drop_note", "keep_note", "vanilla_note"}
+EARLIER_DOC = (_PRE, _PRE | {"permissions_evidence", "ai_clause_evidence"})
 
 
-def stage_key(m) -> str:
+def stage_key(m, doc=DOC_FIELDS) -> str:
     """A row's stage stamp: its manifest entry (not the permission or note fields): a row is re-staged (unpacked
     again) only when this changes."""
-    laid = {k: v for k, v in m.items() if k not in DOC_FIELDS}  # a permission or note edit does not re-stage
+    laid = {k: v for k, v in m.items() if k not in doc}  # a permission or note edit does not re-stage
     return hashlib.sha256(json.dumps(laid, sort_keys=True).encode()).hexdigest()
 
 
@@ -799,9 +811,15 @@ def staged_ok(m, key, keys, mods, tools) -> bool:
     kf = keys / f"{m['id']}.json"
     laid_ok = (tools / m["id"]).exists() if m.get("install") == "tool" else ((mods / m["id"]).exists() or m.get("install"))
     try:
-        return bool(laid_ok) and json.loads(kf.read_text())["key"] == key
-    except (OSError, ValueError, KeyError):
+        doc = json.loads(kf.read_text())
+    except (OSError, ValueError):
         return False
+    if not laid_ok or "key" not in doc:
+        return False
+    if doc["key"] != key and key == stage_key(m) and any(doc["key"] == stage_key(m, d) for d in EARLIER_DOC):
+        doc["key"] = key  # staged under the old documentary set: the same laid fields, the stamp brought forward
+        kf.write_text(json.dumps(doc))
+    return doc["key"] == key
 
 
 def cmd_plan(a):
@@ -871,6 +889,9 @@ def cmd_stage(a):
             if json.loads(kf.read_text()).get("pruned"):
                 pruned.add(m["id"])
         else:
+            # the old content's file record goes first: while it matches push/sent.json the tidy's cut takes the row
+            # for pushed and would cut the new copy as it is laid (the profile record writes it again from disk)
+            (keys / f"{m['id']}.files.json").unlink(missing_ok=True)
             src = work / m["id"]
             prog = STACK / "progress" / f"{m['id']}.json"
             if m.get("nested"):  # one inner rar at a time, out of the local tar or by range from the cache
@@ -903,9 +924,9 @@ def cmd_stage(a):
             apply_files(m, data)
             apply_vanilla(m, data)
             if not getattr(a, "into", None):
-                freed = share_with_assets(data, ASSETS / m["id"])
+                freed = retire_asset_copy(data, ASSETS / m["id"])
                 if freed:
-                    print(f"  {m['id']}: {freed >> 20} MB shared with its asset folder")
+                    print(f"  {m['id']}: its hand-laid copy retired ({freed >> 20} MB)")
             kf.write_text(json.dumps({"key": key, "fomod": taken}))
             if resume is not None:
                 resume.clear()
@@ -1002,26 +1023,28 @@ def cmd_stage(a):
 ASSETS = pathlib.Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games" / "skyrimse" / "newworld-assets"))
 
 
-def share_with_assets(data, assets):
-    """A staged row's files that its asset folder (newworld-assets/<row>, the place tools' copy) holds byte for byte
-    become hard links to the asset folder's file, so the disk holds one copy (pack_cut already counts a shared file
-    as freeing nothing). The asset file keeps its inode; only the staged name is replaced. Returns bytes freed."""
+def retire_asset_copy(data, assets):
+    """The hand-laid copy of a staged row (newworld-assets/<row>, the stopgap a proper stage replaces) loses every
+    file the staged row holds byte for byte: each reader (the places' resolver, extractor and build, navmesh, the
+    grass census) looks in the staged row first, so what stays there is only what the hand lay alone had (an
+    asset-only row's plugin, which the stage removes). Empty folders go, the row's folder too. Returns bytes freed."""
     import filecmp
     freed = 0
     if not assets.is_dir():
         return 0
-    for f in data.rglob("*"):
-        a = assets / f.relative_to(data)
-        if not (f.is_file() and not f.is_symlink() and a.is_file()):
+    for a in list(assets.rglob("*")):
+        f = data / a.relative_to(assets)
+        if not (a.is_file() and not a.is_symlink() and f.is_file()):
             continue
-        sf, sa = f.stat(), a.stat()
-        if sf.st_ino == sa.st_ino or sf.st_size != sa.st_size or not filecmp.cmp(f, a, shallow=False):
+        sa, sf = a.stat(), f.stat()
+        same = sa.st_ino == sf.st_ino
+        if not same and (sa.st_size != sf.st_size or not filecmp.cmp(f, a, shallow=False)):
             continue
-        tmp = f.with_name(f.name + ".lnk")
-        tmp.unlink(missing_ok=True)
-        os.link(a, tmp)
-        os.replace(tmp, f)
-        freed += sf.st_size if sf.st_nlink == 1 else 0
+        a.unlink()
+        freed += sa.st_size if sa.st_nlink == 1 and not same else 0
+    for d in sorted((x for x in assets.rglob("*") if x.is_dir()), key=lambda x: -len(x.parts)) + [assets]:
+        if not any(d.iterdir()):
+            d.rmdir()
     return freed
 
 
