@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#2b2d31;font:13px sans-serif;color:#eee} .r{display:flex;gap:3px;margin:3px}
+.c{position:relative;width:420px;height:420px} .c span{position:absolute;left:4px;top:3px;background:#000a;padding:1px 5px}
+</style></head><body><div id="g"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+// Each model on its own column, three orthographic views (the broad face, the edge, end-on from the tip), one scale for a view
+// across all models, the model's origin marked by a cross: a grip on the origin shows as the cross inside the grip.
+const Q=new URLSearchParams(location.search), rows=JSON.parse(Q.get('rows')), FR=Q.get('frame')?+Q.get('frame')/100:null, CY=+(Q.get('cy')||0)/100;
+const L=new THREE.GLTFLoader(), load=u=>new Promise((ok,bad)=>L.load(u,g=>ok(g.scene),undefined,bad));
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(420,420); R.outputEncoding=THREE.sRGBEncoding;
+const A=[[1,0,0],[0,1,0],[0,0,1]];
+(async()=>{try{
+ const ms=[]; for(const [n,u] of rows){const m=await load(u); m.updateMatrixWorld(true); const b=new THREE.Box3().setFromObject(m); ms.push({n,m,b,s:b.getSize(new THREE.Vector3()),c:b.getCenter(new THREE.Vector3())});}
+ for(const o of ms){const e=[o.s.x,o.s.y,o.s.z],i=[0,1,2].sort((a,b)=>e[b]-e[a]); o.long=i[0]; o.mid=i[1]; o.short=i[2];}
+ const views=[['broad face',m=>m.short,m=>m.long],['edge',m=>m.mid,m=>m.long],['end-on from the tip',m=>m.long,m=>m.mid]];
+ const ext=Math.max(...ms.map(o=>Math.max(o.s.x,o.s.y,o.s.z))), endx=Math.max(...ms.map(o=>Math.max(o.s.getComponent(o.mid),o.s.getComponent(o.short))));
+ const root=document.getElementById('g');
+ for(let vi=0;vi<views.length;vi++){
+  const row=document.createElement('div'); row.className='r'; root.appendChild(row);
+  for(const o of ms){
+   const along=views[vi][1](o), up=views[vi][2](o); const half=FR?FR/2:(vi==2?endx:ext)*0.55;
+   const sc=new THREE.Scene(); sc.background=new THREE.Color(0x8fa3b5); sc.add(o.m);
+   sc.add(new THREE.HemisphereLight(0xffffff,0x555555,1.1)); const dl=new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(3,4,5); sc.add(dl);
+   const cam=new THREE.OrthographicCamera(-half,half,half,-half,-50,50);
+   const look=new THREE.Vector3(...A[along]), upv=new THREE.Vector3(...A[up]);
+   const c=o.c.clone(); if(FR){c.set(0,0,0); if(vi<2)c.setComponent(up,CY);}
+   cam.position.copy(c).addScaledVector(look,10); cam.up.copy(upv); cam.lookAt(c);
+   // the origin: a cross of two thin bars in the view plane, red, at the model's own (0,0,0)
+   const mk=(a,b)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(a,b,0.004),new THREE.MeshBasicMaterial({color:0xff2020,depthTest:false})); return g;};
+   const cr=new THREE.Group(); const px=half*2/420; const t=px*2, l=0.03;
+   const geo=(x,y,z)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),new THREE.MeshBasicMaterial({color:0xff2020,depthTest:false})); g.renderOrder=9; return g;};
+   [[l,t,t],[t,l,t],[t,t,l]].forEach(s=>cr.add(geo(...s))); sc.add(cr);
+   R.render(sc,cam); const im=new Image(); im.src=R.domElement.toDataURL(); const d=document.createElement('div'); d.className='c'; d.appendChild(im);
+   d.insertAdjacentHTML('beforeend',`<span>${o.n} - ${views[vi][0]} (frame ${(half*200).toFixed(0)} cm)</span>`); row.appendChild(d); sc.remove(o.m);
+  }
+ }
+ document.title='done';}catch(e){document.title='error';console.log(e);}})();
+</script></body></html>

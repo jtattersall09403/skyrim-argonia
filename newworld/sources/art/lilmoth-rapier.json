@@ -1,0 +1,86 @@
+{
+ "id": "lilmoth-rapier",
+ "name": "Lilmoth rapier",
+ "short": "Rapier",
+ "kind": "Weapon, acts as Animated Armoury's rapier (a one-handed sword)",
+ "status": "Example. Made by changing the donor's own model to the measures; a 3D model in the game's units, not yet in Skyrim's model format and not in the game.",
+ "summary": "A corsair rapier for Lilmoth and the Murkmire Coast, made by changing Animated Armoury's own iron rapier: the grip made a straight round 3.0 cm on the model's origin and axis (the donor's was a 1.7 to 2.4 cm taper, thinner than any Skyrim sword's), the pommel in proportion, and the guard bar's ends swept toward the tip. The cup, the knuckle bow, the blade, the origin and the 1.19 m length are the donor's, so the rapier animations hold it as they hold the donor.",
+ "need": {
+  "verdict": "make, by changing the donor",
+  "why": "Lilmoth's signature weapon is a copper-steel corsair rapier (docs/design/items.md, the tribe table). Animated Armoury's rapier has the cup and bow its animations are made for, so the made rapier is that model with its hand-held parts brought to the measures.",
+  "lore": "Corsair rapiers are Lilmoth's and the Murkmire Coast's (docs/design/items.md); the made rapier is the shape. Its copper colour needs a new texture, which is not made here (the donor's own rust-iron texture is on it).",
+  "use": "Carried by Lilmoth and Murkmire Coast fighters. It copies Animated Armoury's rapier record the stand-in names (NewArmoury.esp 019D0C), so it keeps that record's type, keywords, sounds and reach; its model is this one."
+ },
+ "brief": {
+  "text": "Change Animated Armoury's iron rapier, shape only: the grip a straight round bar of 3.0 cm on the model's origin and the Y axis, the pommel knob in proportion, the guard bar's ends swept toward the tip; the cup, bow, blade, origin and length unchanged. No new texture; no art generated."
+ },
+ "fees": {
+  "note": "Nothing was spent: the shape is changed by hand and tools on the donor's own vertices, with the donor's own textures.",
+  "lines": [],
+  "total": 0
+ },
+ "stages": [
+  {
+   "id": "donor",
+   "name": "1. The donor's measurements",
+   "verdict": "pass",
+   "did": "Animated Armoury's iron rapier (Rapier/IronRapier.nif, the model the held-rapier measures in docs/research/new-art/weapon-measures.md are of) was read from the owner's own download and cut by a plane each centimetre along the grip. The donor stays off this page: it is a mod's model.",
+   "measured": {
+    "model": "Animated Armoury Rapier/IronRapier.nif (the mod's own, not shown)",
+    "length_m": "1.19, tail -0.173 and tip +1.018 along Y",
+    "grip": "a straight taper from 1.73 cm round at -11 cm to 2.40 cm at +7 cm, 2.1 cm at the origin, 0.11 cm off the model's axis",
+    "hand": "the origin is 6.0 cm below the guard bar and the cup's rim, in the grip",
+    "vanilla_neighbour": "the iron sword: 1.07 m, grip 2.65 cm round (docs/research/new-art/weapon-measures.md)"
+   },
+   "looked": "Beside the iron sword the rapier's grip is the thinnest thing under the hand; the cup and bow are wide and the blade long and slight.",
+   "decision": "Bring the grip to 3.0 cm round on the origin and the axis, the pommel in proportion; keep the cup, bow, blade and origin.",
+   "images": [],
+   "models": []
+  },
+  {
+   "id": "made",
+   "name": "2. The rapier made",
+   "verdict": "pass",
+   "did": "tools/newart/weapon_make.py moved the donor's real vertices: the grip tube's end rings and its collar were made a round of 3.0 cm about the model's own axis (the tube's rings were 1.7 to 2.4 cm and 0.14 cm off), the pommel knob scaled by 1.25 across, and the guard bar's pieces bent toward the tip by 3 cm at its ends (a parabola in x). No vertex was added or removed.",
+   "measured": {
+    "grip_cm": "2.98 by 2.93 at every centimetre cut from -11 to +7 (a ten-sided tube: 3.0 across its corners), 0.03 to 0.04 cm off the model's axis (donor 1.73 to 2.40, 0.11 to 0.12 off); at the origin 2.98 by 2.93 (donor 2.14 by 2.12)",
+    "length_m": "1.19, tail -0.173, tip +1.018: the donor's",
+    "size_m": "0.232 x 1.19 x 0.142 (donor 0.232 x 1.19 x 0.142)",
+    "hand": "the origin is 6.0 cm below the guard bar, in the grip, as the donor's",
+    "triangles": "921, the same as the donor (the scabbard not counted)"
+   },
+   "looked": "Beside the iron sword, from the broad face, the edge and end-on from the tip, the captures show the rapier: the red cross is inside the grip in each view; the grip is now as thick as the sword's, the guard bar's ends sweep up toward the tip, the cup and bow are the donor's.",
+   "decision": "Kept. The copper colour is still the held iron texture's; a new texture would be asked of the owner first.",
+   "images": [
+    [
+     "lilmoth-rapier.look-vs-sword.png",
+     "The made rapier (left) and the vanilla iron sword (right): broad face, edge, end-on from the tip, whole"
+    ],
+    [
+     "lilmoth-rapier.look-hilt-vs-sword.png",
+     "The same two, the hilt 44 cm across the frame: the red cross is the model's origin, in the grip"
+    ]
+   ],
+   "models": [
+    "made"
+   ],
+   "measured_models": [
+    "made"
+   ]
+  }
+ ],
+ "best": "made",
+ "versions": [
+  {
+   "id": "made",
+   "label": "Made by changing the donor (30 November)",
+   "line": "Animated Armoury's iron rapier with the grip a straight round 3.0 cm on the origin and axis, the pommel in proportion and the guard bar's ends swept toward the tip; cup, bow, blade and length the donor's.",
+   "made_by": "By hand: tools/newart/weapon_make.py (the donor's real vertices moved)",
+   "price_usd": 0,
+   "verdict": "kept",
+   "why": "Grip 3.0 cm round (donor a 1.7 to 2.4 cm taper) on the origin and the model's axis (0.04 cm off, donor 0.11), at the sword's 2.65 to 3.3 cm; length 1.19 m, tip and tail the donor's.",
+   "group": "making"
+  }
+ ],
+ "failed": []
+}

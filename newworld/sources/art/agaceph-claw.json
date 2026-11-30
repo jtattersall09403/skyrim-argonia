@@ -1,0 +1,82 @@
+{
+ "id": "agaceph-claw",
+ "name": "Agaceph claw",
+ "short": "Claw",
+ "kind": "Weapon, acts as Animated Armoury's claws (fist weapon)",
+ "status": "Example. Made by changing the donor's own model to the measures; a 3D model in the game's units, not yet in Skyrim's model format and not in the game.",
+ "summary": "A three-bladed fist claw for the Agaceph, made by changing Animated Armoury's own iron claws: the grip bar rounded to the measure of Skyrim's one-handed grips and set exactly on the model's origin and axis, and the three blades bent into curved talons that keep the donor's reach. Its skeleton, frame, origin and reach are the donor's, so the fist animations and the behaviour graph fit without change.",
+ "need": {
+  "verdict": "make, by changing the donor",
+  "why": "The Agaceph's signature weapon is a bone and chitin claw (docs/design/items.md, the tribe table). Animated Armoury's iron claws are the held claw every fist animation is made for, so the made claw is that model with its grip and blades changed, never a loose mesh.",
+  "lore": "A claw of bone and chitin is the Agaceph's weapon (docs/design/items.md); the made claw is the shape. Its bone and chitin colour needs a new texture, which is not made here (the held iron textures are on it).",
+  "use": "Carried by the Agaceph. It copies Animated Armoury's IronClaws record (NewArmoury.esp 19AAA5), so it keeps that record's type, keywords, sounds and reach; its model is this one."
+ },
+ "brief": {
+  "text": "Change Animated Armoury's iron claws, shape only: the grip bar a round bar of about 3.2 cm on the model's origin and the Y axis, the three blades bent into curved talons and thicker at the root, the reach (the tip's x) and the frame unchanged. No new texture; no art generated."
+ },
+ "fees": {
+  "note": "Nothing was spent: the shape is changed by hand and tools on the donor's own vertices, with the donor's own textures.",
+  "lines": [],
+  "total": 0
+ },
+ "stages": [
+  {
+   "id": "donor",
+   "name": "1. The donor's measurements",
+   "verdict": "pass",
+   "did": "Animated Armoury's iron claws (Fists/IronClaw.nif) were read from the owner's own download and every shape cut by a plane each centimetre along the grip bar. The grip bar is the hand's place; its section and its distance from the model's origin are the numbers to keep or bring to the measures. The donor stays off this page: it is a mod's model.",
+   "measured": {
+    "model": "Animated Armoury Fists/IronClaw.nif (the mod's own, not shown)",
+    "reach": "0.363 m along X, the tail at -0.059 and the tip at +0.304 m",
+    "grip_bar": "an oblong 3.78 by 2.53 cm at the origin, 0.11 cm off the model's axis, 12.5 cm long across the fist",
+    "blades": "three, each 1.6 cm thick, 31 cm long, 3 cm deep at the root, in sockets above a top rail",
+    "vanilla_neighbour": "the iron dagger: grip about 3.0 cm round (docs/research/new-art/weapon-measures.md)"
+   },
+   "looked": "Beside the iron dagger the claw's grip bar is a flat oblong, wider than the dagger's round 3.0 cm one way and narrower the other; the three blades stand out in front of the fist, slightly drooping.",
+   "decision": "Make the bar a round 3.2 cm on the origin and the Y axis; shape the blades; keep the reach and the frame.",
+   "images": [],
+   "models": []
+  },
+  {
+   "id": "made",
+   "name": "2. The claw made",
+   "verdict": "pass",
+   "did": "tools/newart/weapon_make.py moved the donor's real vertices: each ring of the grip bar (and its two end flanges) was made a round of 3.2 cm (flanges 3.8) about the origin's own axis, and each of the three blades was bent from its socket outward into a curved talon (a circular arc of radius 0.47 m, the stretch found by iterating so the tip stays at the donor's x) and thickened at the root by up to 45 percent, tapering to the point. No vertex was added or removed.",
+   "measured": {
+    "grip_bar_cm": "3.20 by 3.20 at every centimetre cut from -3 to +3 along the bar (donor 3.78 by 2.53 at the origin), 0.00 cm off the model's axis (donor 0.11)",
+    "length_m": "0.363, tail -0.059, tip +0.304: the donor's, to the millimetre",
+    "size_m": "0.363 x 0.167 x 0.172 (donor 0.363 x 0.167 x 0.172)",
+    "triangles": "1384, the same as the donor (blood overlays not counted)",
+    "hand": "the origin is on the bar's axis; the bar is round, under the 4 cm of every Skyrim one-handed grip"
+   },
+   "looked": "Beside the iron dagger, from the broad face, the edge and end-on from the tip, the capture shows the claw: the red cross is inside the round bar in each view; the blades are curved talons with the donor's tips in the same place; the frame is unchanged.",
+   "decision": "Kept. The colour (bone and chitin) is still the held iron texture's; a new texture would be asked of the owner first.",
+   "images": [
+    [
+     "agaceph-claw.look-vs-dagger.png",
+     "The made claw (left) and the vanilla iron dagger (right): broad face, edge, end-on from the tip; the red cross is the model's origin"
+    ]
+   ],
+   "models": [
+    "made"
+   ],
+   "measured_models": [
+    "made"
+   ]
+  }
+ ],
+ "best": "made",
+ "versions": [
+  {
+   "id": "made",
+   "label": "Made by changing the donor (30 November)",
+   "line": "Animated Armoury's iron claws with the grip bar a round 3.2 cm on the origin and axis, and the three blades bent into curved talons that keep the donor's reach.",
+   "made_by": "By hand: tools/newart/weapon_make.py (the donor's real vertices moved)",
+   "price_usd": 0,
+   "verdict": "kept",
+   "why": "Grip 3.20 cm round on the origin and the model's axis, against the donor's 3.78 by 2.53 oblong 0.11 cm off; reach, tail and tip equal the donor's.",
+   "group": "making"
+  }
+ ],
+ "failed": []
+}
