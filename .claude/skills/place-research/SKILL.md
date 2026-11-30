@@ -42,8 +42,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    when its style tags suggest it, and the `source` note says so as a plain sentence naming the source and the
    evidence ("Bonestrewn Grove, from King of the Murkmire, has cypress walkways on posts and two hide tents"),
    never a command or an id. A summary, note or give never squeezes who says, calls or believes something into a noun phrase
-   ("built around a Hist its people say is asleep": lint B25): it says "Its people say the Hist is asleep", or
-   "built around a sleeping Hist", or another form, varied from place to place. The `source` note is a first-idea build plan that agrees with the allocated source
+   ("built around a Hist its people say is asleep": lint B25): choose the form the sentence needs and vary it from place to place: lead with who says it ("According to the people who live there, the Hist around which the town is built is asleep"); state it plainly where the attribution adds nothing ("built around a sleeping Hist"); make who says it the verb ("Each crew swears by its ship's figurehead"); fold it in with "as" ("bricked into the floor, as the carters swear"); split a name from the fact ("The Argonians call the caverns Broken Tusk. The cult that built the first shrine there is lost to record"); a full relative with "that" or "which" only sparingly. Never one pattern everywhere: a second short sentence beginning "They call it" each time is the next overused shape. The `source` note is a first-idea build plan that agrees with the allocated source
    (rank 0 of the place card): it names that source and what it gives (layout, which interior serves as what),
    what is dropped, what is replaced with which pieces (a Nordic piece where an easy swap exists), and ends "Still to add: ...". When
    the allocated source gives little, the note says the place is built "from the pool", what the source still

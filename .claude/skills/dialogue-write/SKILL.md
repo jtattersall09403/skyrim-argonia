@@ -165,8 +165,8 @@ taken without their finds. Never paste Morrowind lines into the repo.
    either (B24: "jars by a hide mean someone is keeping sap"): say who saw what and what they made of it, in full
    sentences ("I saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping
    stolen sap in them."), never compressed into one clipped clause. Never squeeze who says, calls or believes
-   something into a noun phrase (B25: "a wreck the fishers call cursed"): give it a sentence of its own ("The
-   fishers call the wreck cursed."), or recast the noun ("a sleeping Hist"), and vary the form from line to line.
+   something into a noun phrase (B25: "a wreck the fishers call cursed"): choose the form the line needs and
+   change it from line to line: lead with who says it ("According to the people who live there, the Hist around which the town is built is asleep"); state it plainly where the attribution adds nothing ("built around a sleeping Hist"); make who says it the verb ("Each crew swears by its ship's figurehead"); fold it in with "as" ("bricked into the floor, as the carters swear"); split a name from the fact ("The Argonians call the caverns Broken Tusk. The cult that built the first shrine there is lost to record"); a full relative with "that" or "which" only sparingly. Never one pattern everywhere: a second short sentence beginning "They call it" each time is the next overused shape.
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`

@@ -16,9 +16,7 @@ One review per change set: one `reader` pass, the truth reader for quest and tal
      knows, decides, says), among them a thing that "means", "shows", "says", "tells", "suggests" or "proves" something
      (B24): the rewrite says who saw what and what they made of it, in full sentences, never compressed;
    - a who-says clause squeezed into a noun phrase (B25: "a town built around a Hist its people say is asleep"): the
-     rewrite varies by context, a sentence of its own ("According to the people who live there, the Hist around which
-     the town is built has been asleep for forty years") or the plain noun ("a sleeping Hist"), never one pattern
-     repeated across the set;
+     rewrite varies by context across the set: lead with who says it ("According to the people who live there, the Hist around which the town is built is asleep"); state it plainly where the attribution adds nothing ("built around a sleeping Hist"); make who says it the verb ("Each crew swears by its ship's figurehead"); fold it in with "as" ("bricked into the floor, as the carters swear"); split a name from the fact ("The Argonians call the caverns Broken Tusk. The cult that built the first shrine there is lost to record"); a full relative with "that" or "which" only sparingly. Never one pattern everywhere: a second short sentence beginning "They call it" each time is the next overused shape;
    - a question or demand put to the player with no reply topic listed beside the line;
    - an offer, hand-over or promise with no `sets` listed beside the line;
    - a fact two speakers of the same place and stage window both state;
