@@ -321,7 +321,7 @@ placements:
     place: helstrom
     rule: navmesh
     need: outdoors at Helstrom's city landing, on the planks by the water a few steps from where the raft-master
-      Poles-Upriver works (her work spot, exterior -23821,-630400), at the end away from the Boatmen's Lodge door, facing
+      Poles-Upriver works, at the end away from the Boatmen's Lodge door, facing
       the river
   note: built as a move of npc.mn.sesk's one reference when the ending switches her off at the camp; listed so the place
     has the spot
