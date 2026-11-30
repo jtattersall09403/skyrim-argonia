@@ -280,7 +280,9 @@ stale beyond this build. The order keeps every long job on a world file that can
    off the network. Commit the place files a stage changed.
 6. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.
 7. **The whole read-back**, once the other machines are level: `python3 -m tools.newworld.verify` (every group,
-   the LOD's, the deploy's and the places' rows included). It must pass in full before the owner is asked to walk.
+   the LOD's, the deploy's and the places' rows included), then `python3 -m tools.newworld.assets_audit` over the
+   world file and the places plugin together (the rebuild's own read-back audits the world file alone, because the
+   places plugin is built after it). Both must pass in full before the owner is asked to walk.
 
 A built place carries a stamp of the world records it stands on, and each LOD step a key read from the world
 file's records. Both are read from the file by record, so each stands while what it reads stands, whatever else

@@ -482,7 +482,7 @@ STAGES: tuple[Stage, ...] = (
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
     Stage("readback", "the read-back of the written file: every requirement with a number",
           checks=((PY, "-m", "tools.newworld.verify", "--skip", f"{DOWNSTREAM_GROUPS},relief"),
-                  (PY, "-m", "tools.newworld.assets_audit", "--json", "out/newworld/verify/assets.json"),
+                  (PY, "-m", "tools.newworld.assets_audit", "--plugin", PLUGIN + "/ArgoniaNewWorld.esm", "--json", "out/newworld/verify/assets.json"),
                   (PY, "-m", "tools.newworld.identity", "check")),
           reads=(ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
                  "out:newworld/plugin/navmesh/check.json#-check_s", "out:newworld/water_check.json",
