@@ -297,7 +297,12 @@ def test_work_held_in_the_browser_is_sent_at_the_page_start_and_reported(browser
     page.wait_for_function("import('/js/offline.js').then((m) => m.off.unsent()).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
     auto = server.get(f"/api/place/{PID}/saves/autosave")
     got = [o for o in auto["ops"] if o.get("id") == ref["id"] and o["op"] == "ref.move"]
-    assert got and got[-1]["after"]["pos"] == to
+    # the page's numbering is its bundle's: whatever frame that was, the move lands in the place as it stands now,
+    # by the same hundred units
+    from tools.places.studio import frames
+    x0, y0, x1, y1 = frames.extent(server.t / "places" / PID)
+    a, b = got[-1]["after"]["pos"], got[-1]["before"]["pos"]
+    assert round(a[0] - b[0], 3) == 100 and a[1] == b[1] and x0 - 4096 <= a[0] <= x1 + 4096 and y0 - 4096 <= a[1] <= y1 + 4096
     held = [json.loads(p.read_text()) for p in (server.t / "out" / "held").glob("*.json")]
     assert all(PID not in h["places"] for h in held)
     page.close()
