@@ -2,8 +2,9 @@
 The pole's axis is fitted to the centres of its bare slices; each 1 cm slice below the head's socket is squeezed by the
 factor that makes the bare pole `pole_cm` across (the grip band and butt cap, wider than the bare pole, get the same
 factor, so they stay in proportion to it); the squeeze fades to nothing over the `fade_m` under the socket so the head
-joins with no step. The pole's axis is also brought onto the model's Y axis (the donor's own), the lean eased out over the
-`lean` metres under the socket. Triangles, texture places and the model's length are kept; the model may be shifted along Y
+joins with no step. Every slice of the hand span (-0.30 to 0.44 m, its grip band included) is brought to the same width, so
+nothing wider than the pole is under the hands. The pole's own centre line (smoothed over 7 cm) is made the model's Y axis, the
+donor's, along its whole length; the head above the socket is carried sideways as one with it. Triangles, texture places and the model's length are kept; the model may be shifted along Y
 (`butt_y`) so the grip sits at the origin as the donor's does.
 usage: slim.py in.glb out.glb socket_y [pole_cm=4.5] [fade_m=0.05] [butt_y]      (prints what it did)
        slim.py slices in.glb [step_m=0.01]                                      (the slice table: y, x and z extents in cm)"""
@@ -19,34 +20,47 @@ def load(path):
 
 
 def slices(V, step=0.01, hi=None):
-    """[(y_mid, extent_x_m, extent_z_m, centre_xz)] per slice of `step` from the vertices, as the weapon measures were made."""
+    """[(y_mid, extent_x_m, extent_z_m, mid-extent centre_xz)] per slice of `step` from the vertices, as the weapon measures were made."""
     lo = V[:, 1].min(); hi = V[:, 1].max() if hi is None else hi; rows = []
     for j in range(int(np.ceil((hi - lo) / step))):
         s = V[(V[:, 1] >= lo + j * step) & (V[:, 1] < lo + (j + 1) * step)]
-        if len(s) >= 3: rows.append((lo + (j + .5) * step, float(np.ptp(s[:, 0])), float(np.ptp(s[:, 2])), s[:, [0, 2]].mean(0)))
+        if len(s) >= 3: rows.append((lo + (j + .5) * step, float(np.ptp(s[:, 0])), float(np.ptp(s[:, 2])), (s[:, [0, 2]].min(0) + s[:, [0, 2]].max(0)) / 2))
     return rows
 
 
-def slim(src, out, socket_y, pole_cm=4.5, fade=0.05, butt_y=None, lean=0.45, bare_max=0.082):
-    parts = load(src); V = np.vstack([g.vertices for _, g in parts]); y0 = float(V[:, 1].min())
-    rows = [r for r in slices(V, 0.01) if r[0] < socket_y - fade]
-    d = np.array([(r[1] + r[2]) / 2 for r in rows]); yc = np.array([r[0] for r in rows]); ctr = np.array([r[3] for r in rows])
-    use = (d < bare_max) & (yc > y0 + 0.05)                                                  # the bare pole's slices, not the cap or a band
-    pd = np.interp(yc, yc[use], d[use]); pd = np.convolve(np.pad(pd, 4, mode='edge'), np.ones(9) / 9, 'valid')   # its diameter along its length, bands filled from neighbours
-    fy = lambda y: np.interp(y, yc, (pole_cm / 100) / pd)                                    # the squeeze factor at height y
-    ax = [np.polyfit(yc[use], ctr[use, k], 2) for k in (0, 1)]                               # the axis: a gentle curve through the bare slices' centres
+def slim(src, out, socket_y, pole_cm=4.5, fade=0.05, butt_y=None, hand=(-0.30, 0.44), passes=2):
+    """Squeeze, straighten and shift as the module's docstring says. `socket_y` is in the source's Y; `hand` is the span (m, in the
+    output's Y, after the shift) whose every slice is brought to `pole_cm`, ornament on it included. The factors are read per 1 cm
+    slice and laid between slices, so each of the `passes` measures what the last one left and corrects it."""
+    parts = load(src); sh = 0.0 if butt_y is None else butt_y - float(np.vstack([g.vertices for _, g in parts])[:, 1].min())
+    for i in range(passes): fac = _pass(parts, socket_y + (sh if i else 0.0), pole_cm, fade, hand, 0.0 if i else sh, i == 0)
     sc = trimesh.Scene()
-    for n, g in parts:
-        P = g.vertices.copy(); y = P[:, 1]; c = np.column_stack([np.polyval(ax[0], y), np.polyval(ax[1], y)])
-        t = np.clip((socket_y - y) / fade, 0, 1); t = t * t * (3 - 2 * t)                    # 1 below the fade, 0 at the socket
-        f = 1 + (fy(y) - 1) * t
-        u = np.clip((socket_y - y) / lean, 0, 1); wc = u * u * (3 - 2 * u)                    # the axis is brought to the model's own Y axis, eased out over `lean` under the socket so the head keeps its place
-        P[:, [0, 2]] = c * (1 - wc)[:, None] + (P[:, [0, 2]] - c) * f[:, None]
-        if butt_y is not None: P[:, 1] += butt_y - y0
-        g.vertices = P; sc.add_geometry(g, node_name=n)
+    for n, g in parts: sc.add_geometry(g, node_name=n)
     sc.export(out)
     V2 = np.vstack([g.vertices for g in sc.geometry.values()])
-    return {"length_m": round(float(np.ptp(V2[:, 1])), 3), "y_range_m": [round(float(V2[:, 1].min()), 3), round(float(V2[:, 1].max()), 3)], "factor_range": [round(float(fy(yc).min()), 3), round(float(fy(yc).max()), 3)]}
+    return {"length_m": round(float(np.ptp(V2[:, 1])), 3), "y_range_m": [round(float(V2[:, 1].min()), 3), round(float(V2[:, 1].max()), 3)], "first_pass_factor_range": [round(float(fac.min()), 3), round(float(fac.max()), 3)]}
+
+
+def _pass(parts, socket_y, pole_cm, fade, hand, shift, first=True, bare_max=0.082):
+    """One squeeze and straightening of `parts` in place, then moved up by `shift` (the first pass only); returns the factors."""
+    V = np.vstack([g.vertices for _, g in parts]); y0 = float(V[:, 1].min())
+    rows = [r for r in slices(V, 0.01) if r[0] < socket_y]
+    yc = np.array([r[0] for r in rows]); d = np.array([(r[1] + r[2]) / 2 for r in rows]); ctr = np.array([r[3] for r in rows])   # per slice: height, diameter, centre of its extents
+    use = (d < bare_max) & (yc > y0 + 0.05)                                                  # the bare pole's slices, not the cap or a band
+    pd = np.interp(yc, yc[use], d[use]); pd = np.convolve(np.pad(pd, 4, mode='edge'), np.ones(9) / 9, 'valid')   # the bare pole's diameter along its length
+    ds = np.array([np.median(d[max(i - 1, 0):i + 2]) for i in range(len(d))])               # each slice's own diameter, steadied by its neighbours
+    w = np.clip(np.minimum(yc + shift - hand[0], hand[1] - yc - shift) / 0.03, 0, 1); w = w * w * (3 - 2 * w)  # 1 on the hand span, easing out over 3 cm at its ends
+    fac = (pole_cm / 100) / (pd * (1 - w) + ds * w)                                           # the squeeze factor per slice
+    if not first: fac = 1 + (fac - 1) * w                                                     # later passes only touch the hand span
+    k = np.column_stack([np.convolve(np.pad(ctr[:, j], 3, mode='edge'), np.ones(7) / 7, 'valid') for j in (0, 1)])   # the pole's own centre line, per slice, bands and cap on it too
+    for n, g in parts:
+        P = g.vertices.copy(); y = P[:, 1]; yy = np.minimum(y, socket_y)                      # the head above the socket moves as one with its last slice
+        c = np.column_stack([np.interp(yy, yc, k[:, 0]), np.interp(yy, yc, k[:, 1])])
+        t = np.clip((socket_y - y) / fade, 0, 1); t = t * t * (3 - 2 * t)                    # 1 below the fade, 0 at the socket
+        f = 1 + (np.interp(y, yc, fac) - 1) * t
+        P[:, [0, 2]] = (P[:, [0, 2]] - c) * f[:, None]                                       # about the pole's centre line, which becomes the Y axis
+        P[:, 1] += shift; g.vertices = P
+    return fac
 
 
 def table(path, step=0.01):

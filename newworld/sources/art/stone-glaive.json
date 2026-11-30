@@ -294,6 +294,37 @@
    ]
   },
   {
+   "id": "whole-again-straight",
+   "name": "8. The pole straight and its band in the hand's range (30 November)",
+   "verdict": "pass",
+   "did": "A second pass of slim.py on the whole glaive's mesh. Every 1 cm slice of the hand span (-0.30 to 0.44 m, the grip band included) was brought to 4.5 cm across, so the band's raised wrapping lies flush with the pole; the bare pole above it kept 4.5 cm; the squeeze still fades out over the last 5 cm under the socket. The pole's own centre line, read per slice, was made the model's Y axis (the donor's) along its whole length, and the head above the socket was carried sideways as one piece with its last slice, so the socket meets the pole without a kink. The factors are laid between slices, so a second pass corrected what the first left.",
+   "measured": {
+    "hand_span_cm": "-0.30 to 0.16 m: 4.30 to 4.79 across on the real triangles (4.46 mean by vertices)",
+    "grip_band_span_cm": "0.18 to 0.44 m: 4.43 to 5.23 on the triangles (25 of 26 cuts within 4.0 to 4.9; the one over is at the band's top edge); 4.50 mean by vertices",
+    "bare_pole_above_cm": "4.5 to 4.7",
+    "butt_cap_cm": "4.9 mean, 6.4 at the rim (outside the hand span)",
+    "axis_vs_donor": "centre line 0.14 cm or less from the Y axis at every 10 cm, butt to socket (donor 0.06 cm, 0.08 degrees)",
+    "length_m": "2.257, butt -0.433, tip 1.824; origin 0.43 m above the butt, as the donor",
+    "triangles": "12000, unchanged; closed, one piece, no open edges"
+   },
+   "looked": "Beside the donor at one scale the pole is straight and plumb and the same width as the iron halberd's haft; the grip is one even round with the band's wrapping reading only as texture, not a thicker sleeve. The head sits on the socket's flare with no step or gap and no visible kink. The end-on view from the butt shows little: the head's width hides the pole behind it, so the width is carried by the numbers.",
+   "decision": "Kept as the best version.",
+   "images": [
+    [
+     "stone-glaive.compare-straight-donor.jpg",
+     "The donor halberd (left, grey) beside the straightened glaive (right) at one scale: side, from the butt end, the socket, the grip from the front and from the side"
+    ]
+   ],
+   "models": [
+    "whole-again-straight",
+    "whole-again-thin",
+    "whole-again"
+   ],
+   "measured_models": [
+    "whole-again-straight"
+   ]
+  },
+  {
    "id": "game",
    "name": "6. Into the game",
    "verdict": "not done",
@@ -413,7 +444,7 @@
    ]
   }
  ],
- "best": "whole-again-thin",
+ "best": "whole-again-straight",
  "size": {
   "rule": "height",
   "head_m": 0.8,
@@ -421,13 +452,23 @@
  },
  "versions": [
   {
+   "id": "whole-again-straight",
+   "label": "Pole thinned to Skyrim's grip, straight (30 November)",
+   "line": "The whole glaive with its pole 4.5 cm across from the butt cap to the socket, the grip band brought down to the pole's width so nothing wider than the haft is under the hands, and the pole's centre line made the donor halberd's axis along its whole length; the head carried sideways with it.",
+   "made_by": "By hand: slim.py (the real vertices squeezed toward, and straightened onto, the pole's own centre line)",
+   "price_usd": 0,
+   "verdict": "kept",
+   "why": "Your look (30 November): the pole was too chunky to be held, and the first thinning still leaned and left a wide band. Measured on the real triangles, cutting the mesh at each centimetre (and by the vertices of each 1 cm slice, as the Skyrim weapons were): the hand span -0.30 to 0.16 m is 4.30 to 4.79 cm across, the grip band's span 0.18 to 0.44 m is 4.43 to 5.23 cm (one cut of 26 over 4.9, at the band's top edge), the bare pole above it 4.5 to 4.7, against the donor halberd's 4.5 and Skyrim's two-handed hafts 4.0 to 4.9. The pole's centre line is 0.14 cm or less from the model's Y axis, the donor's, at every 10 cm from the butt to the socket (donor 0.06 cm, 0.08 degrees). Length 2.257 m, butt -0.433, origin 0.43 m above the butt.",
+   "group": "making"
+  },
+  {
    "id": "whole-again-thin",
    "label": "Pole thinned to Skyrim's grip (30 November)",
    "line": "The whole glaive with its pole slimmed from about 7.5 cm to 4.5 cm across, its grip band and butt cap in proportion, and its axis put on the donor halberd's: the same mesh, texture places, head and length.",
    "made_by": "By hand: slim.py (the real vertices squeezed toward the pole's own axis)",
    "price_usd": 0,
-   "verdict": "kept",
-   "why": "Your look (30 November): the pole was too chunky to be held. Measured by 1 cm slices of the real vertices, as the Skyrim weapons were: bare pole 4.51 cm across (mean of the two axes; 4.3 to 4.8 over three-slice runs) against the donor halberd's 4.5, vanilla grips 2.6 to 3.7, battleaxe 4.9, warhammer 4.0; grip band 5.8 cm, butt cap 4.9 cm; length 2.257 m, butt at -0.433, origin 0.43 m above the butt; pole axis through the origin within 0.1 cm, 0.2 degrees off the donor's Y axis (donor 0.06 cm, 0.08 degrees). The head's socket flares out from the thin pole over its last 5 cm with no step and no gap.",
+   "verdict": "kept for comparison",
+   "why": "The first thinning: the bare pole was right (4.5 cm) but the pole leaned about 1.4 cm off the donor's axis in the hand's span and the grip band stayed 5.8 cm across. Straightened and the band brought in by the next version.",
    "group": "making"
   },
   {
