@@ -1,50 +1,102 @@
 # Argonia.esp: every record, read back from the built plugin
 
-Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp. 266 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
+Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp, ArgoniaNewWorld.esm. 318 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
 
 | Group | Kind | Change | Records (editor id, form id) |
 |---|---|---|---|
 | ours | global | new | ARG_VanillaStoryManager `000800:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureKotuGavaEffect `90002F:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureStormWamasuEffect `900053:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureWamasuEffect `900043:Argonia.esp` |
+| ours | MagicEffect | new | ARG_PowerCallVipersEffect `900057:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureHackwingEffect `90003F:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureBehemothEffect `90004F:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureGiantCentipedeEffect `90003B:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureCrocodileEffect `900037:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureGiantSnakeEffect `900047:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureKagoutiEffect `90004B:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureSwampLeechEffect `90002B:Argonia.esp` |
 | ours | MagicEffect | new | ARG_NoHealthRegenEffect `000C16:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureMudcrabEffect `900027:Argonia.esp` |
+| ours | MagicEffect | new | ARG_SpellConjureBogDogEffect `900033:Argonia.esp` |
 | ours | Spell | new | ARG_PowerDrownedSightStrong `90000D:Argonia.esp` |
+| ours | Spell | new | ARG_PowerCallVipersStrong `900059:Argonia.esp` |
 | ours | Spell | new | ARG_PowerCleanseStrong `900021:Argonia.esp` |
 | ours | Spell | new | ARG_PowerHealingSapStrong `900019:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBlindingLight `900024:Argonia.esp` |
 | ours | Spell | new | ARG_PowerRingOfFireStrong `90000F:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBreathOfSpores `900006:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureGiantCentipede `90003C:Argonia.esp` |
 | ours | Spell | new | ARG_NoHealthRegen `000C17:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStormSkin `900016:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureSwampLeech `90002C:Argonia.esp` |
 | ours | Spell | new | ARG_PowerShelterOfTheMoundStrong `90000B:Argonia.esp` |
 | ours | Spell | new | ARG_PowerWallOfTreesStrong `90001F:Argonia.esp` |
+| ours | Spell | new | ARG_PowerCallVipers `900058:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBreathOfSporesStrong `900007:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBurningStrikesStrong `900015:Argonia.esp` |
 | ours | Spell | new | ARG_PowerDrownedSight `90000C:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureKotuGava `900030:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStoneSkin `90001A:Argonia.esp` |
 | ours | Spell | new | ARG_SpellSludge `900000:Argonia.esp` |
 | ours | Spell | new | ARG_PowerHideInTheReeds `900022:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureStormWamasu `900054:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureBogDog `900034:Argonia.esp` |
 | ours | Spell | new | ARG_PowerWallOfTrees `90001E:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStillTheBeastsStrong `900011:Argonia.esp` |
 | ours | Spell | new | ARG_PowerHealingSap `900018:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureHackwing `900040:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStoneSkinStrong `90001B:Argonia.esp` |
 | ours | Spell | new | ARG_PowerWalkTheWaterStrong `90001D:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureBehemoth `900050:Argonia.esp` |
 | ours | Spell | new | ARG_PowerSwiftSwimmerStrong `900009:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureCrocodile `900038:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBurningStrikes `900014:Argonia.esp` |
 | ours | Spell | new | ARG_PowerWalkTheWater `90001C:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureMudcrab `900028:Argonia.esp` |
 | ours | Spell | new | ARG_SpellSludgeBolt `900002:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStormSkinStrong `900017:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureKagouti `90004C:Argonia.esp` |
 | ours | Spell | new | ARG_PowerRingOfFire `90000E:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureWamasu `900044:Argonia.esp` |
 | ours | Spell | new | ARG_PowerHideInTheReedsStrong `900023:Argonia.esp` |
 | ours | Spell | new | ARG_PowerCleanse `900020:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBindTheDying `900012:Argonia.esp` |
+| ours | Spell | new | ARG_SpellConjureGiantSnake `900048:Argonia.esp` |
 | ours | Spell | new | ARG_PowerShelterOfTheMound `90000A:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBlindingLightStrong `900025:Argonia.esp` |
 | ours | Spell | new | ARG_SpellMire `900004:Argonia.esp` |
 | ours | Spell | new | ARG_PowerStillTheBeasts `900010:Argonia.esp` |
 | ours | Spell | new | ARG_PowerBindTheDyingStrong `900013:Argonia.esp` |
 | ours | Spell | new | ARG_PowerSwiftSwimmer `900008:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureBehemoth `900051:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureCrocodile `900039:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureKotuGava `900031:Argonia.esp` |
 | ours | Book | new | ARG_SpellTomeMire `900005:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureSwampLeech `90002D:Argonia.esp` |
 | ours | Book | new | ARG_SpellTomeSludge `900001:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureHackwing `900041:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureKagouti `90004D:Argonia.esp` |
 | ours | Book | new | ARG_SpellTomeSludgeBolt `900003:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureGiantSnake `900049:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureBogDog `900035:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureWamasu `900045:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureStormWamasu `900055:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureMudcrab `900029:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeConjureGiantCentipede `90003D:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureKagoutiActor `90004A:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureCrocodileActor `900036:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureMudcrabActor `900026:Argonia.esp` |
+| ours | Npc | new | ARG_PowerCallVipersActor `900056:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureGiantSnakeActor `900046:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureSwampLeechActor `90002A:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureWamasuActor `900042:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureStormWamasuActor `900052:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureHackwingActor `90003E:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureBogDogActor `900032:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureKotuGavaActor `90002E:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureGiantCentipedeActor `90003A:Argonia.esp` |
+| ours | Npc | new | ARG_SpellConjureBehemothActor `90004E:Argonia.esp` |
 | ours | quest | new | ARG_Talk `000833:Argonia.esp` |
 | ours | VoiceType | new | ARG_TalkSilentVoice `000834:Argonia.esp` |
 | intro | quest | replaced: one stage 0 with one empty log entry, which its fragment (ARG_QF_MQ101) binds to (no entry, no fragment: New Game stayed on the menu, 2026-11-06); the fragment moves the player to the new world's start marker (ArgoniaNewWorld.esm), runs its character creation and stops MQ101; no aliases, scenes or Helgen stages | MQ101 `03372B:Skyrim.esm` |
@@ -70,6 +122,6 @@ Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.es
 | hearthfire letters | story-manager node | gated off | BYOHHouseChangeLocationNode `00308C`, BYOHAdoptionQuestNode `003F7A`, BYOHHouseNode `010A49` |
 | creation club | story-manager node | gated off | BGSSSE025_WEQuestNode `220E6E` |
 
-Compared with the load order's winners (49 plugins): stage, alias, condition and script counts, flags, parent and sibling links equal but for the change.
+Compared with the load order's winners (50 plugins): stage, alias, condition and script counts, flags, parent and sibling links equal but for the change.
 
 Read-back: every override carries its change (MQ101 one stage with its log entry; no quest named here is Start Game Enabled or keeps text; every node's first condition is the gate).

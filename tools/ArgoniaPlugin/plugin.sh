@@ -50,6 +50,12 @@ loadorder() {  # the staged profile's plugins after the game's, as stack.py lays
     f=""; while read -r m; do [ -f "$mo2/mods/$m/$p" ] && { f="$mo2/mods/$m/$p"; break; }; done < <(tr -d '\r' < "$mo2/profiles/Argonia/modlist.txt" | sed -n 's/^+//p')
     [ -n "$f" ] || { echo "not staged: $p" >&2; exit 1; }; lo+=("$f")
   done < <(tr -d '\r' < "$mo2/profiles/Argonia/plugins.txt" | grep -v -i '^\*\?argonia\.esp$')
+  # the new world's file, an ESM above Argonia.esp in the game: the magic patch's summons copy its creatures
+  # (ARGONIA_WORLD_ESM, else this tree's build, else the main tree's)
+  local w="${ARGONIA_WORLD_ESM:-out/newworld/plugin/ArgoniaNewWorld.esm}"
+  [ -f "$w" ] || w="$HOME/skyrim-argonia/out/newworld/plugin/ArgoniaNewWorld.esm"
+  [ -f "$w" ] && lo+=("$w")
+  return 0
 }
 case "${1:-}" in
   build) build ;;

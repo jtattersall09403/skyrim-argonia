@@ -1,0 +1,152 @@
+FormKey: 900042:Argonia.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: ARG_SpellConjureWamasuActor
+SkyrimMajorRecordFlags:
+- Compressed
+ObjectBounds:
+  First: -20, -74, 0
+  Second: 20, 74, 78
+Configuration:
+  Flags:
+  - Respawn
+  - AutoCalcStats
+  - Summonable
+  StaminaOffset: 30
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 6
+  SpeedMultiplier: 100
+  DispositionBase: 35
+  HealthOffset: 75
+Factions:
+- Faction: 020235:ArgoniaNewWorld.esm
+  Fluff: 0x000000
+- Faction: 000013:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 02E893:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 02049B:ArgoniaNewWorld.esm
+Voice: 01F6A7:Skyrim.esm
+Race: 02049C:ArgoniaNewWorld.esm
+ActorEffect:
+- 0B5569:Skyrim.esm
+WornArmor: 02049D:ArgoniaNewWorld.esm
+AttackRace: 02049C:ArgoniaNewWorld.esm
+Attacks:
+- AttackData:
+    DamageMult: 1.5
+    Chance: 0.75
+    Spell: 02DD29:Skyrim.esm
+    Flags:
+    - PowerAttack
+    - OverrideData
+    StrikeAngle: 35
+    Stagger: 0.25
+    RecoveryTime: 2
+    StaminaMult: 1
+  AttackEvent: attackStart_ForwardPower
+AIData:
+  Aggression: VeryAggressive
+  Confidence: Foolhardy
+  EnergyLevel: 50
+  Responsibility: NoCrime
+  Assistance: HelpsFriendsAndAllies
+  AggroRadiusBehavior: True
+  Warn: 900
+  WarnOrAttack: 800
+  Attack: 700
+Class: 0131E6:Skyrim.esm
+Name:
+  TargetLanguage: English
+  Value: Wamasu
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 23
+  - Key: TwoHanded
+    Value: 15
+  - Key: Archery
+    Value: 23
+  - Key: Block
+    Value: 27
+  - Key: Smithing
+    Value: 15
+  - Key: HeavyArmor
+    Value: 15
+  - Key: LightArmor
+    Value: 15
+  - Key: Pickpocket
+    Value: 15
+  - Key: Lockpicking
+    Value: 15
+  - Key: Sneak
+    Value: 42
+  - Key: Alchemy
+    Value: 15
+  - Key: Speech
+    Value: 15
+  - Key: Alteration
+    Value: 15
+  - Key: Conjuration
+    Value: 15
+  - Key: Destruction
+    Value: 15
+  - Key: Illusion
+    Value: 15
+  - Key: Restoration
+    Value: 15
+  - Key: Enchanting
+    Value: 15
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 137
+  Stamina: 255
+  GearedUpWeapons: 1
+CombatStyle: 0E8C3D:Skyrim.esm
+NAM5: 255
+Height: 1.3
+Weight: 50
+SoundLevel: Normal
+Sound:
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 0A85C7:Skyrim.esm
+DefaultPackageList: 095F47:Skyrim.esm
+TextureLighting: '#00808080'
+MajorFlags:
+- 0x40000

@@ -1,0 +1,142 @@
+FormKey: 90002E:Argonia.esp
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+EditorID: ARG_SpellConjureKotuGavaActor
+SkyrimMajorRecordFlags:
+- Compressed
+ObjectBounds:
+  First: -57, -57, 0
+  Second: 57, 57, 400
+Configuration:
+  Flags:
+  - Respawn
+  - AutoCalcStats
+  - Summonable
+  Level:
+    MutagenObjectType: NpcLevel
+    Level: 1
+  SpeedMultiplier: 200
+  DispositionBase: 35
+Factions:
+- Faction: 02054C:ArgoniaNewWorld.esm
+  Fluff: 0x000000
+- Faction: 000013:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 02E893:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 02E894:Skyrim.esm
+  Fluff: 0x000000
+- Faction: 03E093:Skyrim.esm
+  Fluff: 0x000000
+DeathItem: 02071B:ArgoniaNewWorld.esm
+Voice: 01F152:Skyrim.esm
+Race: 02054D:ArgoniaNewWorld.esm
+ActorEffect:
+- 02071C:ArgoniaNewWorld.esm
+- 02071D:ArgoniaNewWorld.esm
+- 02071E:ArgoniaNewWorld.esm
+- 02071F:ArgoniaNewWorld.esm
+WornArmor: 020553:ArgoniaNewWorld.esm
+AttackRace: 02054D:ArgoniaNewWorld.esm
+AIData:
+  Confidence: Foolhardy
+  EnergyLevel: 100
+  AggroRadiusBehavior: True
+  Warn: 500
+  WarnOrAttack: 500
+  Attack: 1000
+Class: 020294:ArgoniaNewWorld.esm
+Name:
+  TargetLanguage: English
+  Value: Kotu Gava
+PlayerSkills:
+  SkillValues:
+  - Key: OneHanded
+    Value: 24
+  - Key: TwoHanded
+    Value: 15
+  - Key: Archery
+    Value: 25
+  - Key: Block
+    Value: 18
+  - Key: Smithing
+    Value: 15
+  - Key: HeavyArmor
+    Value: 15
+  - Key: LightArmor
+    Value: 15
+  - Key: Pickpocket
+    Value: 15
+  - Key: Lockpicking
+    Value: 15
+  - Key: Sneak
+    Value: 25
+  - Key: Alchemy
+    Value: 15
+  - Key: Speech
+    Value: 15
+  - Key: Alteration
+    Value: 15
+  - Key: Conjuration
+    Value: 15
+  - Key: Destruction
+    Value: 15
+  - Key: Illusion
+    Value: 15
+  - Key: Restoration
+    Value: 15
+  - Key: Enchanting
+    Value: 15
+  SkillOffsets:
+  - Key: OneHanded
+    Value: 0
+  - Key: TwoHanded
+    Value: 0
+  - Key: Archery
+    Value: 0
+  - Key: Block
+    Value: 0
+  - Key: Smithing
+    Value: 0
+  - Key: HeavyArmor
+    Value: 0
+  - Key: LightArmor
+    Value: 0
+  - Key: Pickpocket
+    Value: 0
+  - Key: Lockpicking
+    Value: 0
+  - Key: Sneak
+    Value: 0
+  - Key: Alchemy
+    Value: 0
+  - Key: Speech
+    Value: 0
+  - Key: Alteration
+    Value: 0
+  - Key: Conjuration
+    Value: 0
+  - Key: Destruction
+    Value: 0
+  - Key: Illusion
+    Value: 0
+  - Key: Restoration
+    Value: 0
+  - Key: Enchanting
+    Value: 0
+  Health: 91
+  Magicka: 50
+  Stamina: 114
+  GearedUpWeapons: 1
+CombatStyle: 020555:ArgoniaNewWorld.esm
+NAM5: 255
+Height: 0.35
+Weight: 50
+SoundLevel: Normal
+Sound:
+  MutagenObjectType: NpcInheritSound
+  InheritsSoundsFrom: 020296:ArgoniaNewWorld.esm
+DefaultPackageList: 10D483:Skyrim.esm
+TextureLighting: '#00808080'
+MajorFlags:
+- 0x40000

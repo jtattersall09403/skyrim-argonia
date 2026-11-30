@@ -1,0 +1,42 @@
+FormKey: 90004B:Argonia.esp
+EditorID: ARG_SpellConjureKagoutiEffect
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: Conjure Kagouti
+MenuDisplayObject: 11F238:Odin - Skyrim Magic Overhaul.esp
+Keywords:
+- 1091CF:Skyrim.esm
+Flags:
+- SnapToNavmesh
+- NoMagnitude
+- NoArea
+- FXPersist
+- PowerAffectsDuration
+- NoHitEffect
+BaseCost: 15
+MagicSkill: Conjuration
+CastingLight: 11F7B5:Odin - Skyrim Magic Overhaul.esp
+SpellmakingCastingTime: 0.5
+Archetype:
+  MutagenObjectType: MagicEffectSummonCreatureArchetype
+  Association: 90004A:Argonia.esp
+CastType: FireAndForget
+TargetType: TargetLocation
+CastingArt: 11F239:Odin - Skyrim Magic Overhaul.esp
+HitEffectArt: 11F23A:Odin - Skyrim Magic Overhaul.esp
+ImpactData: 03A1E9:Skyrim.esm
+SkillUsageMultiplier: 0.6
+DualCastScale: 1
+ImageSpaceModifier: 06F79B:Skyrim.esm
+Sounds:
+- Sound: 03F269:Skyrim.esm
+- Type: Charge
+  Sound: 03C8F9:Skyrim.esm
+- Type: Ready
+  Sound: 03C8FA:Skyrim.esm
+- Type: Release
+  Sound: 03F2B1:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Summons a Familiar for <dur> seconds wherever the caster is pointing. Restore Magicka <25>% faster in its presence.

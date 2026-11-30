@@ -155,6 +155,70 @@ static class Magic
                     np++;
                 }
         }
-        Console.WriteLine($"magic: {ns} spells with their tomes, {np} powers (with their stronger copies)");
+        int nc = 0;
+        if (plan.TryGetProperty("summons", out var su))
+        {
+            var npcs = Survey.Winners<INpcGetter>(mods);
+            var (tpl, tfrom) = Find(spells, plan.GetProperty("summon_template").GetString()!);
+            Master(tfrom);
+            var tplEffect = tpl.Effects.First(e => mgef.TryGetValue(e.BaseEffect.FormKey, out var x) && x.rec.Archetype is IMagicEffectSummonCreatureArchetypeGetter);
+            var (tplMgef, mfrom) = mgef[tplEffect.BaseEffect.FormKey];
+            Master(mfrom);
+            var (tomeT, _) = Find(books, plan.GetProperty("tome_template").GetString()!);
+            foreach (var r in su.EnumerateArray())
+            {
+                var edid = r.GetProperty("edid").GetString()!;
+                var power = r.TryGetProperty("power", out var pv) && pv.GetBoolean();
+                var (src, sfrom) = Find(npcs, r.GetProperty("creature").GetString()!);
+                Master(sfrom);
+                // the creature: our copy, summonable, at its own fixed level (decision 0035), never unique or essential
+                var n = (Npc)src.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", "summon-actor:" + edid)));
+                n.EditorID = edid + "Actor";
+                var cfg = n.Configuration;
+                if (cfg.Level is not NpcLevel) cfg.Level = new NpcLevel { Level = 1 };
+                cfg.Flags |= NpcConfiguration.Flag.Summonable;
+                cfg.Flags &= ~(NpcConfiguration.Flag.Unique | NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected);
+                mod.Npcs.Add(n);
+                var m = tplMgef.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", "summon-effect:" + edid)));
+                m.EditorID = edid + "Effect";
+                m.Name = new TranslatedString(Language.English, r.GetProperty("name").GetString()!);
+                var arch = new MagicEffectSummonCreatureArchetype();
+                arch.Association.SetTo(n.FormKey);
+                m.Archetype = arch;
+                mod.MagicEffects.Add(m);
+                var s = tpl.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", (power ? "power:" : "spell:") + edid)));
+                s.EditorID = edid;
+                s.Name = new TranslatedString(Language.English, r.GetProperty("name").GetString()!);
+                s.Effects.Clear();
+                s.Effects.Add(new Effect { BaseEffect = new FormLinkNullable<IMagicEffectGetter>(m.FormKey), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 60 } });
+                if (power)
+                {
+                    s.Type = SpellType.Power; s.BaseCost = 0; s.Flags |= SpellDataFlag.ManualCostCalc; s.HalfCostPerk.Clear();
+                    s.EquipmentType.SetTo(VoiceSlot);
+                }
+                else
+                {
+                    s.BaseCost = r.GetProperty("cost").GetUInt32(); s.Flags |= SpellDataFlag.ManualCostCalc;
+                    s.HalfCostPerk.SetTo(Perk(r.GetProperty("perk").GetString()!));
+                    var t = r.GetProperty("tome");
+                    var b = tomeT.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", "tome:" + edid)));
+                    b.EditorID = edid.Replace("ARG_Spell", "ARG_SpellTome");
+                    b.Name = new TranslatedString(Language.English, t.GetProperty("name").GetString()!);
+                    b.Value = t.GetProperty("value").GetUInt32();
+                    b.Teaches = new BookSpell { Spell = new FormLinkNullable<ISpellGetter>(s.FormKey) };
+                    mod.Books.Add(b);
+                }
+                mod.Spells.Add(s);
+                if (power)   // the "Use" ending's stronger copy: the summon stays the strong factor longer
+                {
+                    var st = s.Duplicate(new FormKey(mod.ModKey, ids.Take("magic", "power:" + edid + "Strong")));
+                    st.EditorID = edid + "Strong";
+                    foreach (var e in st.Effects) e.Data!.Duration = (int)Math.Round(e.Data.Duration * plan.GetProperty("strong").GetDouble());
+                    mod.Spells.Add(st);
+                }
+                nc++;
+            }
+        }
+        Console.WriteLine($"magic: {ns} spells with their tomes, {np} powers (with their stronger copies), {nc} summons");
     }
 }

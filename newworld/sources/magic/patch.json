@@ -317,7 +317,147 @@
    "dur": 10
   }
  ],
- "powers_owed": {
-  "outpost-m16-m68": "Call Vipers: two tree vipers for 60 seconds; a summon, built with the summons (M11), which need the world file as a master"
- }
+ "about_summons": "`summons`: a summon of one of our creatures, made as Skyrim makes Conjure Familiar: a copy in Argonia.esp of the world file's own copy of the creature (ArgoniaNewWorld.esm, named by editor id), marked summonable, at the creature's fixed level (never levelled to the player), a summon effect of 60 seconds copied from `summon_template`'s, the spell copied from it with our cost and half-cost perk, and a tome. `power: true` makes it the communion's greater power instead (no tome, once a day). Skyrim keeps one summon at a time without the Twin Souls perk, so Call Vipers calls one.",
+ "summon_template": "Skyrim.esm:#0640B6",
+ "summons": [
+  {
+   "edid": "ARG_SpellConjureMudcrab",
+   "name": "Conjure Mudcrab",
+   "creature": "Skyrim.esm:#0E4010",
+   "cost": 107,
+   "perk": "ConjurationNovice00",
+   "tome": {
+    "name": "Spell Tome: Conjure Mudcrab",
+    "value": 49
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureSwampLeech",
+   "name": "Conjure Swamp Leech",
+   "creature": "ArgoniaNewWorld.esm:ANW_BW2L_BW21_EncLeechSmall0",
+   "cost": 107,
+   "perk": "ConjurationNovice00",
+   "tome": {
+    "name": "Spell Tome: Conjure Swamp Leech",
+    "value": 49
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureKotuGava",
+   "name": "Conjure Kotu Gava",
+   "creature": "ArgoniaNewWorld.esm:ANW_KotM_KotuGava01",
+   "cost": 150,
+   "perk": "ConjurationApprentice25",
+   "tome": {
+    "name": "Spell Tome: Conjure Kotu Gava",
+    "value": 96
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureBogDog",
+   "name": "Conjure Bog Dog",
+   "creature": "ArgoniaNewWorld.esm:ANW_m_mihailnixhound_NPC",
+   "cost": 150,
+   "perk": "ConjurationApprentice25",
+   "tome": {
+    "name": "Spell Tome: Conjure Bog Dog",
+    "value": 96
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureCrocodile",
+   "name": "Conjure Crocodile",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMCrocodileSalt",
+   "cost": 214,
+   "perk": "ConjurationAdept50",
+   "tome": {
+    "name": "Spell Tome: Conjure Crocodile",
+    "value": 345
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureGiantCentipede",
+   "name": "Conjure Giant Centipede",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMCentipede",
+   "cost": 214,
+   "perk": "ConjurationAdept50",
+   "tome": {
+    "name": "Spell Tome: Conjure Giant Centipede",
+    "value": 345
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureHackwing",
+   "name": "Conjure Hackwing",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMHackwing",
+   "cost": 214,
+   "perk": "ConjurationAdept50",
+   "tome": {
+    "name": "Spell Tome: Conjure Hackwing",
+    "value": 345
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureWamasu",
+   "name": "Conjure Wamasu",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMWamasu",
+   "cost": 322,
+   "perk": "ConjurationExpert75",
+   "tome": {
+    "name": "Spell Tome: Conjure Wamasu",
+    "value": 660
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureGiantSnake",
+   "name": "Conjure Giant Snake",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMSerpent",
+   "cost": 322,
+   "perk": "ConjurationExpert75",
+   "tome": {
+    "name": "Spell Tome: Conjure Giant Snake",
+    "value": 660
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureKagouti",
+   "name": "Conjure Kagouti",
+   "creature": "ArgoniaNewWorld.esm:ANW_m_mihailkagouti",
+   "cost": 322,
+   "perk": "ConjurationExpert75",
+   "tome": {
+    "name": "Spell Tome: Conjure Kagouti",
+    "value": 660
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureBehemoth",
+   "name": "Conjure Behemoth",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMBehemoth",
+   "cost": 358,
+   "perk": "ConjurationMaster100",
+   "tome": {
+    "name": "Spell Tome: Conjure Behemoth",
+    "value": 1200
+   }
+  },
+  {
+   "edid": "ARG_SpellConjureStormWamasu",
+   "name": "Conjure Storm Wamasu",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMWamasuAlpha",
+   "cost": 358,
+   "perk": "ConjurationMaster100",
+   "tome": {
+    "name": "Spell Tome: Conjure Storm Wamasu",
+    "value": 1200
+   }
+  },
+  {
+   "edid": "ARG_PowerCallVipers",
+   "name": "Call Vipers",
+   "creature": "ArgoniaNewWorld.esm:ANW_HTBMCoC_CIPHTBMSnake1",
+   "power": true,
+   "place": "outpost-m16-m68"
+  }
+ ]
 }
