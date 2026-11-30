@@ -238,6 +238,11 @@ def apply(st, log=print) -> None:
         log(f"draft jail {pid}: place.json has no crime faction row")
         return
     mine = {r["id"] for sp in spaces.values() for r in sp["refs"] if str(r.get("why") or "").endswith("(draft jail)")}
+    # and every row the crime row names as made here, whose why a hand may have rewritten (a swapped mat): it is
+    # made again under the same id, never added beside itself
+    made = dict(crime.get("owing") or {})
+    made.update({k: v for k, v in (crime.get("jail") or {}).items() if k in ("marker", "exterior", "stolen", "inventory")})
+    mine |= {v for k, v in made.items() if k != "work_at" and isinstance(v, str)}
     for sp in spaces.values():  # this stage's own rows are made again from the rule
         sp["refs"] = [r for r in sp["refs"] if r["id"] not in mine]
     kind, why = law(pid)
@@ -308,14 +313,16 @@ def stand(x: float, y: float, things: list[dict], bases: dict, ground) -> tuple[
     low = max(g, w) if w is not None else g
     tops = []
     for t in things:
-        # the deck's whole footprint, unshrunk: a point at the joint of two dock sections stands on the planks
-        if t.get("kind") not in WALKABLE or math.dist(t["pos"][:2], (x, y)) > 2048 or not overlap.inside([x, y, 0.0], t, bases, z=False, shrink=1.0):
+        if t.get("kind") not in WALKABLE or math.dist(t["pos"][:2], (x, y)) > 2048 or not overlap.inside([x, y, 0.0], t, bases, z=False):
             continue
         b = overlap.box(t, bases)
         top, bottom = t["pos"][2] + b[1][2], t["pos"][2] + b[0][2]
         w = t.get("walk") if t.get("walk") is not None else geom.walk(bases.get(t.get("base")) or {})
         if w is not None:   # a walked piece is stood on at its deck, not at the top of its box (its posts, its rail)
             top = t["pos"][2] + float(w) * float(t.get("scale") or 1.0)
+        elif t.get("kind") != "building":
+            continue        # a rack, a stall, a table: stood beside, never on
+
         if bottom <= low + 64.0 and low < top <= low + STAND_REACH:
             tops.append((top, t["id"], t))
     if not tops:

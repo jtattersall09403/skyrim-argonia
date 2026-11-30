@@ -101,6 +101,29 @@ def test_a_walkway_is_stood_on_at_its_deck_not_at_the_top_of_its_posts():
     assert piece["id"] == "t.w" and z == -65.0 + 2 * 101.2
 
 
+def test_a_rack_or_a_stall_is_stood_beside_never_on():
+    """A drying rack's box covers the return spot by the fire; the player is put on the ground there, not on its top."""
+    rack = {"key": "S:rack", "edid": "FishRack01", "bounds": [[-90, -40, 0], [90, 40, 194]]}
+    things = [{"id": "t.rack", "base": "S:rack", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0]}]
+    z, piece = jail.stand(10.0, 0.0, things, {"S:rack": rack}, Ground())
+    assert piece is None and z == 0.0
+
+
+def test_the_owing_is_made_again_under_its_ids_even_where_a_hand_rewrote_a_rows_why(monkeypatch):
+    """The Owing's mat, swapped by hand to a cloth mat with its own why, is made again once, never doubled."""
+    from types import SimpleNamespace
+    monkeypatch.setattr(jail, "law", lambda pid: ("native", "Argonian law"))
+    monkeypatch.setattr(jail, "owing", lambda st, crime, log: st.files["spaces"]["exterior"]["refs"].append(
+        {"id": "t.bed", "why": "remade (draft jail)"}) or crime.update(owing={"bed": "t.bed", "work_at": "x"}))
+    crime = {"id": "t.crime", "kind": "crime", "owing": {"bed": "t.bed", "work_at": "the work stop"}}
+    st = SimpleNamespace(place_id="t", place={"factions": [crime]},
+                         files={"people": [{"role": "guard"}], "spaces": {"exterior": {"refs": [
+                             {"id": "t.bed", "why": "a plain cloth sleeping mat"}, {"id": "t.hut", "why": "a hut"}]}}})
+    jail.apply(st, log=lambda *a: None)
+    ids = [r["id"] for r in st.files["spaces"]["exterior"]["refs"]]
+    assert ids.count("t.bed") == 1 and "t.hut" in ids
+
+
 def test_the_faction_names_its_jail_rows_and_a_missing_row_is_a_problem():
     rows = {i: {"id": i, "fk": f"P.esp:{n:06X}"} for n, i in enumerate(("t.ext", "t.in", "t.stol", "t.plcn", "t.bed"), 1)}
     P = {"place": {"factions": [{"id": "t.crime", "kind": "crime", "jail": {
