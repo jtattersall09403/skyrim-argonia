@@ -228,7 +228,7 @@ A plank platform raised on posts in the reed-beds, with a drying rack, an egg-hu
 
 Built from: Its main source, CWAttacker Camp Whiterun (Skyrim), gives its spot and a small camp layout with no interior; its Nordic pieces are replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the cypress platforms on posts, ramps and hide tents, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the drying rack and the young Hist sapling ringed with stones. <!-- place_note:outpost-m23-m80/source -->
 
-It promises the player: Rare harvestable: Hist-sapling resin (sold as a rare alchemy ingredient) at the sapling's foot; Skill trainer: Journeyman Marksman trainer, the station's eldest hunter; Cooking pot: the post's fire; Dangerous wildlife: crocodiles and snakes in the reeds round the post; Lesser treasure: a sap-gatherer's lost pack in the reeds. <!-- place_give:outpost-m23-m80/0; place_give:outpost-m23-m80/1; place_give:outpost-m23-m80/2; place_give:outpost-m23-m80/3; place_give:outpost-m23-m80/4 -->
+It promises the player: Rare harvestable: Hist-sapling resin (sold as a rare alchemy ingredient) at the sapling's foot; Skill trainer: Journeyman Marksman trainer, the station's eldest hunter; Cooking pot: the post's fire; Dangerous wildlife: crocodiles and snakes in the reeds round the post; Lesser treasure: a sap-gatherer's lost pack in the reeds; Hist communion: the Hist's communion: Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the station's keeper for a deed: a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home. <!-- place_give:outpost-m23-m80/0; place_give:outpost-m23-m80/1; place_give:outpost-m23-m80/2; place_give:outpost-m23-m80/3; place_give:outpost-m23-m80/4; place_give:outpost-m23-m80/5 -->
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The reeds hide crocodiles and snakes, and the keepers shoot at anyone who touches the sapling. Few outsiders can find the post. <!-- place_note:outpost-m23-m80/dangers --> <!-- place_law:outpost-m23-m80; place_danger:outpost-m23-m80 -->
 
@@ -263,7 +263,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Mnemosa.**
 
-- A descendant who wants a burial offering returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
+- A burial offering a descendant wants returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
 
 **Nine Reeds Waystation.**
 
@@ -285,7 +285,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Nul-Sakeesh Camp.**
 
-- A Kothringi relic found by the hunters, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
+- A Kothringi relic the hunters found, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
 - Six Paatru, who tell newcomers the ruin is haunted and say they keep to the camp for that reason. <!-- place_note:tribal-camp-m22-m83/people -->
 
 **Nahk-Zeel Station.**
@@ -294,7 +294,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Sakeepa Station.**
 
-- A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch. <!-- place_note:outpost-m18-m84/hooks -->
+- A trade in gar-leather, a Paatru dispute or a Kothringi ruin the river-folk watch. <!-- place_note:outpost-m18-m84/hooks -->
 - They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people -->
 
 **Sarth-Hul Station.**

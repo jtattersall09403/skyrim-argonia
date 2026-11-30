@@ -96,7 +96,7 @@ It is to be built from Apocrypa Miraaks Tower in Dragonborn.esm (a tower: 8 buil
 
 A Kothringi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Naka-Desh visit to hang chimes; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m23-m76 -->
 
-Aithros is a Kothringi town near the Cyrodiil border, one of the homeland's towns, which the Flu left empty. Its four cairns for Z'en, Dibella, Mara and Kynareth follow the Kothringi faith canon gives. <!-- place_note:kothringi-ruin-m23-m76/overview --> Footings, cairns and a few walls above a stream; small Naka-Desh parties come from the border road to hang chimes. <!-- place_note:kothringi-ruin-m23-m76/present --> The ruin has no residents. Naka-Desh come in small parties and Hixinoag villagers cut wood on the slope below without crossing it. <!-- place_note:kothringi-ruin-m23-m76/people --> Aithros was a Kothringi town in the far western hills, emptied by the Knahaten Flu of 2E 560 and never resettled. It lies a day south-west of Hutan-Veel, close to the Cyrodiil border. <!-- place_note:kothringi-ruin-m23-m76/history -->
+Aithros is a Kothringi town near the Cyrodiil border, one of the homeland's towns the Flu left empty. Its four cairns for Z'en, Dibella, Mara and Kynareth follow the Kothringi faith canon gives. <!-- place_note:kothringi-ruin-m23-m76/overview --> Footings, cairns and a few walls above a stream; small Naka-Desh parties come from the border road to hang chimes. <!-- place_note:kothringi-ruin-m23-m76/present --> The ruin has no residents. Naka-Desh come in small parties and Hixinoag villagers cut wood on the slope below without crossing it. <!-- place_note:kothringi-ruin-m23-m76/people --> Aithros was a Kothringi town in the far western hills, emptied by the Knahaten Flu of 2E 560 and never resettled. It lies a day south-west of Hutan-Veel, close to the Cyrodiil border. <!-- place_note:kothringi-ruin-m23-m76/history -->
 
 Stone footings in a loose ring around four coloured cairns, with a tin chime-frame and a pottery heap by the stream. The border road is a day to the north. <!-- place_note:kothringi-ruin-m23-m76/look --> It was a craft town with beadwork and a pottery lane. Treasure-diggers and Cyrodilic relic-buyers from Nahk-Zeel Station now visit it. <!-- place_note:kothringi-ruin-m23-m76/economy --> The Kothringi's four powers are marked by four small cairns at the town's centre, each with a different colour of glass. Naka-Desh chimes hang from one tin frame. <!-- place_note:kothringi-ruin-m23-m76/faith -->
 
@@ -114,7 +114,7 @@ It is to be built from Root Whisper Village in King of the Murkmire.esp (a villa
 
 A Barsaebic Ayleid ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; nobody lives there. It is not built yet. <!-- place:ayleid-ruin-m18-m71 -->
 
-Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. Canon has the Barsaebics holding parts of Blackwood after 1E 198; the name is of Ayleid form. <!-- place_note:ayleid-ruin-m18-m71/overview --> The ruin in the western marsh is half-flooded and avoided by everyone nearby. <!-- place_note:ayleid-ruin-m18-m71/present --> Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and keep clear, and the odd Meliton-bound traveller sleeps in its dry corner. <!-- place_note:ayleid-ruin-m18-m71/people --> Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls abandoned in the western marsh. <!-- place_note:ayleid-ruin-m18-m71/history -->
+Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. Canon has the Barsaebics holding parts of Blackwood after 1E 198; the name is of Ayleid form. <!-- place_note:ayleid-ruin-m18-m71/overview --> The ruin in the western marsh is half-flooded and avoided by everyone nearby. <!-- place_note:ayleid-ruin-m18-m71/present --> Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and keep clear, and the odd Meliton-bound traveller sleeps in its dry corner. <!-- place_note:ayleid-ruin-m18-m71/people --> Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls they left in the western marsh. <!-- place_note:ayleid-ruin-m18-m71/history -->
 
 White arches stand half-covered in vine above black water in the western marsh. <!-- place_note:ayleid-ruin-m18-m71/look --> Once an Ayleid hall, it now stands unused and half-flooded in the reeds. <!-- place_note:ayleid-ruin-m18-m71/economy --> Fragments of an Ayleid shrine lie among the fallen arches and the vines. <!-- place_note:ayleid-ruin-m18-m71/faith -->
 
@@ -184,7 +184,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Umpholo.**
 
-- The villagers found a silver Mara amulet under the chapel floor; a visiting Agaceph who wants it; a Sul-Xan scout in the reeds. <!-- place_note:umpholo/hooks -->
+- A silver Mara amulet the villagers found under the chapel floor; a visiting Agaceph who wants it; a Sul-Xan scout in the reeds. <!-- place_note:umpholo/hooks -->
 
 **Hutan-Aru.**
 
@@ -207,7 +207,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Meliton.**
 
-- A cairn with a humming doll the Naka-Desh will not discuss, and a Hutan-Aru elder who wants a Sul-Xan trench filled. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
+- A cairn with a humming doll the Naka-Desh will not discuss, and a Sul-Xan trench a Hutan-Aru elder wants filled. <!-- place_note:kothringi-ruin-m14-m71/hooks -->
 - Canon makes this Blackwood country the Kothringi homeland, which the Knahaten Flu emptied by 2E 603; the ruin above Hutan-Aru is one of those towns. <!-- place_note:kothringi-ruin-m14-m71/overview -->
 - Treasure-diggers now work it, as do the Sul-Xan raiders who come for the cairns. <!-- place_note:kothringi-ruin-m14-m71/economy -->
 

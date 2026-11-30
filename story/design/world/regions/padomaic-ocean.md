@@ -104,7 +104,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Wreck of the Silt Bride.**
 
 - The captain's log, still in the stern cabin, names the Dunmer families who bought captives from Thorn; some of them still trade there. <!-- place_note:shipwreck-32-m62/hooks -->
-- The Thorn Vicecanon wants it, and so do the families named in it. <!-- place_note:shipwreck-32-m62/hooks -->
+- The Thorn Vicecanon wants it, and so do the families it names. <!-- place_note:shipwreck-32-m62/hooks -->
 - She was a Dres-chartered slaver of the Arnesian trade. <!-- place_note:shipwreck-32-m62/overview -->
 - The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck. <!-- place_note:shipwreck-32-m62/people -->
 - She went down with captives chained in the hold in the late Third Era, before the Red Year ended the Dunmer slavers' trade here. <!-- place_note:shipwreck-32-m62/history -->
