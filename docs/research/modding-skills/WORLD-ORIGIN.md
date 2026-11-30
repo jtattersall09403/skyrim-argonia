@@ -107,3 +107,24 @@ machine), the places rebuilt, and the LOD on the play machine (a few hours). It 
 
 **What I need from you.** A reply on the owner call: run the test first (recommended), go straight to moving the
 origin, or leave the world where it is.
+
+## Other ways to fit the playable area inside the limit (explored 2026-11-30, nothing built)
+
+Measured on the province's own dry land (11,568 cells; the scenery past the border left out) and the 259 places.
+
+- **The province nearly fits one box.** Its land is 127 cells north to south (rows -229 to -103), which fits, and
+  156 east to west (columns -72 to 83), which is 28 too many. With the origin at map cell (10, -166), a shift of
+  (-10, 166), 98% of the land and 250 places are inside. Outside: all of Aphon Isle in the west (109 land cells; Bramman's Watch,
+  Kelp-Mouth Cave, Aphon Signal Tower, the Sallow Anne), the Grey Heron wreck in Topal Bay, and Skeith Isle east of
+  column 73 (111 of its 127 land cells; Marque Landing, the Grey Tooth, Rainbreaker Keep) with the Resolute Crest
+  wreck. No city, town or drafted place. The main quest goes to Skeith Isle in MN11 (the Grey Tooth, the
+  Stormwidow).
+- **No origin holds both isles**: an origin far enough east for Skeith (20 or more) puts Gideon and Soulrest outside.
+- **Moving the isles inward as ground**: Aphon would have to come 18 cells east and Skeith 10 west; each meets other
+  land after 10 and 6 cells. Not possible in a straight line without redrawing coast.
+- **Two worldspaces over the mainland** (origins (-16,-173) and (24,-165)) hold everything, but the seam crosses the
+  mainland and 174 places lie where the two overlap. Not needed for 2% of the land.
+- **An isle as its own small worldspace**, reached by boat with a loading screen: no place moves. Aphon's only way
+  in is already the ferry from Olvani.
+- **As built the world has no border**: nothing stops the player walking into the scenery past the province. A
+  border is one region polygon in Skyrim ("You cannot go that way").
