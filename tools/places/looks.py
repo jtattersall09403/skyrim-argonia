@@ -97,6 +97,119 @@ def resolve_place(cfg: dict, persons: list[dict]) -> dict[str, dict]:
     return out
 
 
+PARTS = ROOT / "newworld" / "sources" / "looks" / "race_parts.json"
+MARKING_MASKS = {"stripes": ("Paint",), "neck": ("Neck",), "brow": ("Forehead",), "warpaint": ("Paint",)}
+MORPH_BAND = (0.2, 0.8)   # morphs drawn from the middle of what the race's own people span, never its extremes
+
+
+def load_parts(path: Path = PARTS) -> dict:
+    return json.loads(path.read_text())
+
+
+def _u(seed: int) -> float:
+    return (seed % 100003) / 100002
+
+
+def _nearest(presets: list[dict], rgb: list[int]) -> dict:
+    live = [p for p in presets if p.get("rgb") and p["value"] > 0]
+    return min(live, key=lambda p: sum((a - b) ** 2 for a, b in zip(p["rgb"], rgb)))
+
+
+def _hair_set(race: str, parts: list[dict], cats: list[str], cat: str) -> list[dict]:
+    """The head parts of one of our head-set names: Argonian crests split in edid order into the race profile's
+    sets; other races' hair by its edid (long, short), bald none."""
+    if race == "ArgonianRace":
+        n = len(cats)
+        i = cats.index(cat) if cat in cats else 0
+        chunk = parts[i * len(parts) // n:(i + 1) * len(parts) // n]
+        return chunk or parts
+    if cat == "bald":
+        return []
+    longs = [p for p in parts if "long" in (p["edid"] or "").lower()]
+    shorts = [p for p in parts if p not in longs]
+    return (longs if cat in ("long", "braids") else shorts) or parts
+
+
+def person_look(cfg: dict, parts: dict, row: dict) -> dict:
+    """A person's own look, from their race, sex, culture or people and their id (deterministic), as the record
+    takes it: head parts, face morphs and parts, tint layers, skin tone and weight. A row's own `look` (a named or
+    quest person's authored choices) wins over each drawn choice it names."""
+    race, sex, pid = row.get("race") or "ArgonianRace", row.get("sex") or "male", row["id"]
+    rp = parts["races"][race]["sexes"][sex]
+    p = profile(cfg, race, row.get("culture_id"), row.get("people"))
+    own = row.get("look") or {}
+    pick = {}
+    for k in ("heads", "hair", "markings", "palette"):
+        if k in own:
+            pick[k] = own[k]
+        elif k in p:
+            pick[k] = _pick(p[k], _seed(pid, k))
+    weight = float(own["weight"]) if "weight" in own else _within(p["weight"], _seed(pid, "weight"))
+    by_type = rp["head_parts"]
+    heads = []
+    for d in rp["defaults"]:
+        if d["type"] in ("Hair", "Eyes"):
+            continue
+        heads.append(d["fk"])
+    eyes = by_type.get("Eyes") or []
+    if eyes:
+        heads.append(eyes[_seed(pid, "eyes") % len(eyes)]["fk"])
+    cat = pick.get("hair") if race != "ArgonianRace" else pick.get("heads")
+    hset = _hair_set(race, by_type.get("Hair") or [], list((p.get("heads") if race == "ArgonianRace" else p.get("hair")) or {}), cat or "")
+    if hset:
+        heads.append(hset[_seed(pid, "crest") % len(hset)]["fk"])
+    lo_b, hi_b = MORPH_BAND
+    morphs = [round(lo + (hi - lo) * (lo_b + (hi_b - lo_b) * _u(_seed(pid, "morph", str(i)))), 3)
+              for i, (lo, hi) in enumerate(rp["morph_ranges"])]
+    face_parts = [rp[k][_seed(pid, k) % len(rp[k])] if rp[k] else 0 for k in ("noses", "eyes", "mouths")]
+    tints = []
+    skin_mask = next(t for t in rp["tints"] if t["type"] == "SkinTone")
+    target = cfg.get("palettes", {}).get(pick.get("palette") or "")
+    live = [q for q in skin_mask["presets"] if q.get("rgb") and q["value"] > 0]
+    sp = _nearest(live, target) if target else live[_seed(pid, "skin") % len(live)]
+    sv = round(min(1.0, sp["value"] * (0.85 + 0.3 * _u(_seed(pid, "skinv")))), 3)
+    tints.append({"index": skin_mask["index"], "preset": sp["index"], "rgb": sp["rgb"], "value": sv})
+    mark = pick.get("markings") or "none"
+    masks = [t for t in rp["tints"] if t["type"] in MARKING_MASKS.get(mark, ())]
+    if masks:
+        m = masks[_seed(pid, "mask") % len(masks)]
+        ml = [q for q in m["presets"] if q.get("rgb") and q["value"] > 0]
+        mp = ml[_seed(pid, "maskc") % len(ml)]
+        tints.append({"index": m["index"], "preset": mp["index"], "rgb": mp["rgb"],
+                      "value": round(0.4 + 0.5 * _u(_seed(pid, "maskv")), 3)})
+    return {"choices": pick, "head_parts": heads, "morphs": morphs, "face_parts": face_parts, "tints": tints,
+            "skin_rgb": sp["rgb"], "weight": weight}
+
+
+def look_key(look: dict) -> str:
+    """Two people with one key wear one face."""
+    return json.dumps([look["head_parts"], [round(m, 2) for m in look["morphs"]], look["face_parts"],
+                       [(t["index"], t["preset"], round(t["value"], 2)) for t in look["tints"]]], sort_keys=True)
+
+
+def look_findings(parts: dict, rows: dict[str, dict], looks: dict[str, dict]) -> list[tuple[str, str, str]]:
+    """(class, person, detail): `same_look` when two people share one look, `outside_race` when a part, preset or
+    morph is not one the race allows (its playable parts, its tint presets, its own people's morph range)."""
+    out, seen = [], {}
+    for pid, lk in sorted(looks.items()):
+        r = rows[pid]
+        rp = parts["races"][r.get("race") or "ArgonianRace"]["sexes"][r.get("sex") or "male"]
+        allowed = {h["fk"] for hs in rp["head_parts"].values() for h in hs} | {d["fk"] for d in rp["defaults"]}
+        bad = [h for h in lk["head_parts"] if h not in allowed]
+        for i, (v, (lo, hi)) in enumerate(zip(lk["morphs"], rp["morph_ranges"])):
+            if not lo - 1e-6 <= v <= hi + 1e-6:
+                bad.append(f"morph {i} {v} outside [{lo}, {hi}]")
+        masks = {t["index"]: {q["index"] for q in t["presets"]} for t in rp["tints"]}
+        bad += [f"tint {t['index']} preset {t['preset']}" for t in lk["tints"] if t["preset"] not in masks.get(t["index"], set())]
+        if bad:
+            out.append(("outside_race", pid, "; ".join(map(str, bad))))
+        k = look_key(lk)
+        if k in seen:
+            out.append(("same_look", pid, f"the look of {seen[k]}"))
+        seen.setdefault(k, pid)
+    return out
+
+
 def persons_of(place_id: str) -> list[dict]:
     return json.loads((PEOPLE / f"{place_id}.json").read_text())["people"]
 

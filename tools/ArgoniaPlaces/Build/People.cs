@@ -280,6 +280,12 @@ static class People
                     o.ActorEffect.RemoveAt(i);
                     o.ActorEffect.InsertRange(i, Fixed(ls).Select(k => (IFormLinkGetter<ISpellRecordGetter>)new FormLink<ISpellRecordGetter>(k)));
                 }
+            // the person's own look (tools/places/looks.py person_look): head parts, face morphs and parts, tint layers,
+            // skin tone and weight, their face then baked by the Creation Kit (tools/places/faces.py); with no look the
+            // person wears the source person's baked face, so nothing here may change what that face is made from
+            if (n.TryGetProperty("look", out var look) && look.ValueKind == JsonValueKind.Object) ApplyLook(o, look);
+            else if (FaceSig(o) != FaceSig(src))
+                throw new InvalidDataException($"{n.GetProperty("id")}: the copy of {C.Key(src.FormKey)} changed its face (race, sex, head parts, weight, morphs or tints), so the source's baked face no longer fits");
             ctx.Localize(o);
             mod.Npcs.Add(o);
         }
@@ -348,6 +354,69 @@ static class People
     /// Why an actor base is levelled through its template chain (decision 0035), or null: a levelled actor list on the
     /// chain, or stats or an inventory taken from a template that scales (the engine reads those from the template the
     /// flags name, whatever our own record says).
+    /// Write a resolved look into the person's record. The person draws their own face from then on (Use Traits off).
+    public static void ApplyLook(Npc o, JsonElement look)
+    {
+        o.HeadParts.Clear();
+        foreach (var h in look.GetProperty("head_parts").EnumerateArray()) o.HeadParts.Add(new FormLink<IHeadPartGetter>(C.Fk(h.GetString()!)));
+        var m = look.GetProperty("morphs").EnumerateArray().Select(v => (float)v.GetDouble()).ToArray();
+        o.FaceMorph = new NpcFaceMorph
+        {
+            NoseLongVsShort = m[0], NoseUpVsDown = m[1], JawUpVsDown = m[2], JawNarrowVsWide = m[3], JawForwardVsBack = m[4], CheeksUpVsDown = m[5],
+            CheeksForwardVsBack = m[6], EyesUpVsDown = m[7], EyesInVsOut = m[8], BrowsUpVsDown = m[9], BrowsInVsOut = m[10], BrowsForwardVsBack = m[11],
+            LipsUpVsDown = m[12], LipsInVsOut = m[13], ChinNarrowVsWide = m[14], ChinUpVsDown = m[15], ChinUnderbiteVsOverbite = m[16], EyesForwardVsBack = m[17],
+        };
+        var fp = look.GetProperty("face_parts").EnumerateArray().Select(v => v.GetUInt32()).ToArray();
+        o.FaceParts = new NpcFaceParts { Nose = fp[0], Eyes = fp[1], Mouth = fp[2] };
+        o.TintLayers.Clear();
+        foreach (var t in look.GetProperty("tints").EnumerateArray())
+        {
+            var rgb = t.GetProperty("rgb").EnumerateArray().Select(v => (byte)v.GetInt32()).ToArray();
+            o.TintLayers.Add(new TintLayer
+            {
+                Index = (ushort)t.GetProperty("index").GetInt32(), Color = System.Drawing.Color.FromArgb(0, rgb[0], rgb[1], rgb[2]),
+                InterpolationValue = (float)t.GetProperty("value").GetDouble(), Preset = (short)t.GetProperty("preset").GetInt32(),
+            });
+        }
+        var skin = look.GetProperty("skin_rgb").EnumerateArray().Select(v => (byte)v.GetInt32()).ToArray();
+        o.TextureLighting = System.Drawing.Color.FromArgb(0, skin[0], skin[1], skin[2]);
+        o.Weight = (float)look.GetProperty("weight").GetDouble();
+        o.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Traits;
+    }
+
+    /// What the baked face pair is made from: race, sex, head parts, weight, morphs, face parts, tint layers, skin tone,
+    /// head texture and template link. A copy whose signature equals its source's may wear the source's baked pair.
+    public static string FaceSig(INpcGetter n)
+    {
+        var parts = new List<string>
+        {
+            C.Key(n.Race.FormKey), n.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female) ? "F" : "M",
+            string.Join(",", n.HeadParts.Select(h => C.Key(h.FormKey))), n.Weight.ToString("R"),
+            n.FaceMorph is { } fm ? string.Join(",", new[] { fm.NoseLongVsShort, fm.NoseUpVsDown, fm.JawUpVsDown, fm.JawNarrowVsWide, fm.JawForwardVsBack, fm.CheeksUpVsDown, fm.CheeksForwardVsBack, fm.EyesUpVsDown, fm.EyesInVsOut, fm.BrowsUpVsDown, fm.BrowsInVsOut, fm.BrowsForwardVsBack, fm.LipsUpVsDown, fm.LipsInVsOut, fm.ChinNarrowVsWide, fm.ChinUpVsDown, fm.ChinUnderbiteVsOverbite, fm.EyesForwardVsBack }.Select(v => v.ToString("R"))) : "",
+            n.FaceParts is { } fp ? $"{fp.Nose},{fp.Eyes},{fp.Mouth}" : "",
+            string.Join(";", n.TintLayers.Select(t => $"{t.Index}:{t.Color}:{t.InterpolationValue}:{t.Preset}")),
+            n.TextureLighting?.ToString() ?? "", C.Key(n.HeadTexture.FormKey), C.Key(n.FarAwayModel.FormKey),
+            C.Key(n.Template.FormKey), ((int)n.Configuration.TemplateFlags & (int)NpcConfiguration.TemplateFlag.Traits).ToString(),
+        };
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join("|", parts))))[..16];
+    }
+
+    /// The record whose baked face files the game draws for this person: the end of the template chain that passes
+    /// Traits (Use Traits), else the person itself; "levelled:<list>" when the chain reaches a levelled list (its member
+    /// is picked at run time), "unresolved:<key>" when a template is missing.
+    public static string FaceFrom(INpcGetter n, ILinkCache cache)
+    {
+        var cur = n;
+        for (var depth = 0; depth < 16; depth++)
+        {
+            if (cur.Template.IsNull || !cur.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Traits)) return C.Key(cur.FormKey);
+            if (cache.TryResolve<ILeveledNpcGetter>(cur.Template.FormKey, out var list)) return $"levelled:{C.Key(list.FormKey)}";
+            if (!cache.TryResolve<INpcGetter>(cur.Template.FormKey, out var t)) return $"unresolved:{C.Key(cur.Template.FormKey)}";
+            cur = t;
+        }
+        return C.Key(cur.FormKey);
+    }
+
     public static string? LevelledByTemplate(INpcGetter n, ILinkCache cache)
     {
         bool stats = true, inv = true;

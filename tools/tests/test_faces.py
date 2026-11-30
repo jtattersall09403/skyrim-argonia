@@ -1,0 +1,102 @@
+"""tools/places/faces.py: each built person's face, the tint path rewrite, the made files and the findings."""
+import struct
+
+from tools.places import faces as F
+
+
+def nif(tint: str) -> bytes:
+    """A minimal 20.2.0.7 NIF: two blocks, the second a texture set holding `tint` as a sized string."""
+    h = b"Gamebryo File Format, Version 20.2.0.7\n" + struct.pack("<IBII", 0x14020007, 1, 12, 2) + struct.pack("<I", 100)
+    h += b"\x01\x00" * 3
+    h += struct.pack("<H", 2) + struct.pack("<I", 6) + b"NiNode" + struct.pack("<I", 20) + b"BSShaderTextureSet\x00\x00"
+    h += struct.pack("<HH", 0, 1)
+    b0 = b"\x00" * 8
+    t = tint.encode()
+    b1 = struct.pack("<I", 2) + struct.pack("<I", 3) + b"abc" + struct.pack("<I", len(t)) + t
+    h += struct.pack("<II", len(b0), len(b1)) + struct.pack("<II", 0, 0) + struct.pack("<I", 0)
+    return h + b0 + b1
+
+
+def test_retint_names_our_tint_and_keeps_blocks_whole():
+    src = nif("data\\Textures\\Actors\\Character\\FaceGenData\\FaceTint\\Skyrim.esm\\00013BBF.dds")
+    out = F.retint(src, "ArgoniaNWPlaces.esp:012FE7")
+    assert F.tint_paths(out) == ["data\\Textures\\Actors\\Character\\FaceGenData\\FaceTint\\ArgoniaNWPlaces.esp\\00012FE7.dds"]
+    sizes_at, first, sizes = F._header(out)
+    assert first + sum(sizes) == len(out)
+
+
+def test_pair_is_named_by_the_defining_plugin_and_id():
+    assert F.pair("Black Marsh.esm:00FF4D") == (
+        "meshes/actors/character/facegendata/facegeom/black marsh.esm/0000ff4d.nif",
+        "textures/actors/character/facegendata/facetint/black marsh.esm/0000ff4d.dds")
+
+
+def _plan(npcs, dump, rows=None, have=()):
+    return F.plan([{"id": "p", "npcs": npcs}], dump, rows or {}, lambda path: path in have)
+
+
+def test_copy_template_twin_missing_and_mismatch():
+    npcs = [{"id": "p.a", "name": "A", "fk": "Ours.esp:000001", "from": "Src.esm:000010"},
+            {"id": "p.b", "name": "B", "fk": "Ours.esp:000002", "from": "Src.esm:000011"},
+            {"id": "p.c", "name": "C", "fk": "Ours.esp:000003", "from": "Src.esm:000010"},
+            {"id": "p.d", "name": "D", "fk": "Ours.esp:000004", "from": "Src.esm:000012"},
+            {"id": "p.e", "name": "E", "fk": "Ours.esp:000005", "from": "Src.esm:000013"}]
+    dump = {"Ours.esp:000001": {"face_from": "Ours.esp:000001", "race_edid": "ArgonianRace", "female": False},
+            "Ours.esp:000002": {"face_from": "Src.esm:000020", "race_edid": "ArgonianRace", "female": True},
+            "Ours.esp:000003": {"face_from": "Ours.esp:000003", "race_edid": "ArgonianRace", "female": False},
+            "Ours.esp:000004": {"face_from": "levelled:Src.esm:000099"},
+            "Ours.esp:000005": {"face_from": "Ours.esp:000005", "race_edid": "NordRace", "female": False}}
+    have = {*F.pair("Src.esm:000010"), *F.pair("Src.esm:000020")}
+    rows = {"p.e": {"race": "ArgonianRace", "sex": "male"}, "p.b": {"race": "ArgonianRace", "sex": "female"}}
+    people, findings = _plan(npcs, dump, rows, have)
+    kinds = {e["id"]: e["kind"] for e in people}
+    assert kinds == {"p.a": "copy", "p.b": "template", "p.c": "copy", "p.e": "copy"}
+    assert people[0]["dst"] == F.pair("Ours.esp:000001")
+    cls = sorted((f[0], f[2].split(" ")[0]) for f in findings)
+    assert ("levelled", "D") in cls and ("no_face", "E") in cls and ("row_mismatch", "E") in cls
+    assert [f for f in findings if f[0] == "twin"][0][2].startswith("A (p.a), C (p.c)")
+    assert not any(f[2].startswith("B") for f in findings)
+
+
+class Res:
+    def __init__(self, files):
+        self.files = files
+
+    def read(self, key):
+        return self.files.get(key)
+
+
+def test_build_makes_keeps_and_removes(tmp_path):
+    src = F.pair("Src.esm:000010")
+    res = Res({F._key(src[0]): nif("data\\Textures\\Actors\\Character\\FaceGenData\\FaceTint\\Src.esm\\00000010.dds"),
+               F._key(src[1]): b"DDS tint"})
+    e = {"place": "p", "id": "p.a", "name": "A", "fk": "Ours.esp:000001", "kind": "copy", "face": "Src.esm:000010",
+         "src": src, "dst": F.pair("Ours.esp:000001")}
+    stray = F.folder(tmp_path) / "meshes/old.nif"
+    stray.parent.mkdir(parents=True)
+    stray.write_bytes(b"x")
+    assert F.build([e], res, tmp_path) == {"made": 1, "kept": 0, "removed": 1, "to_bake": 0, "folder": str(F.folder(tmp_path))}
+    assert F.build([e], res, tmp_path)["kept"] == 1
+    assert F.built_findings([e], res, tmp_path) == []
+    assert (F.folder(tmp_path) / e["dst"][1]).read_bytes() == b"DDS tint"
+    (F.folder(tmp_path) / e["dst"][0]).unlink()
+    assert [f[0] for f in F.built_findings([e], res, tmp_path)] == ["not_built"]
+
+
+def test_a_record_of_ours_with_no_source_face_is_baked_then_taken(tmp_path):
+    fk = "ArgoniaNWPlaces.esp:000010"
+    npcs = [{"id": "p.a", "name": "A", "fk": fk, "from": "Black Marsh.esm:00FF4D"}]
+    dump = {fk: {"face_from": fk, "face_sig": "SIG1"}}
+    people, findings = _plan(npcs, dump)
+    assert findings == [] and people[0]["kind"] == "bake" and people[0]["dst"] == F.pair(fk)
+    assert F.bake_list(people, tmp_path) == {fk: "SIG1"}
+    assert [f[0] for f in F.built_findings(people, Res({}), tmp_path)] == ["not_baked"]
+    ck = tmp_path / "ck"
+    for p in F.pair(fk):
+        (ck / p).parent.mkdir(parents=True, exist_ok=True)
+        (ck / p).write_bytes(b"baked")
+    assert F.take_baked(ck, people, tmp_path) == {"taken": 1, "still_missing": []}
+    assert F.bake_list(people, tmp_path) == {} and F.built_findings(people, Res({}), tmp_path) == []
+    assert F.build(people, Res({}), tmp_path)["removed"] == 0
+    people[0]["sig"] = "SIG2"   # the record's face changed: baked again
+    assert F.bake_list(people, tmp_path) == {fk: "SIG2"}

@@ -95,3 +95,28 @@ def test_facegen_orphan_and_defining_plugin_folder():
     # winner folder is not the defining plugin: the pair is absent and the winner-folder file an orphan
     w = {k.replace("Argonia.esp", "Update.esp"): v for k, v in _files().items()}
     assert _classes([_npc()], w) == ["bake_absent", "orphan", "orphan"]
+
+
+DRAFTED = ["helstrom", "jal-veesa", "outpost-m11-m63", "outpost-m13-m65", "outpost-m6-m66", "tribal-camp-m2-m68"]
+
+
+@pytest.mark.parametrize("pid", DRAFTED)
+def test_every_person_has_an_own_look_inside_the_race(pid):
+    cfg, parts = looks.load(), looks.load_parts()
+    rows = {r["id"]: r for r in looks.persons_of(pid)}
+    lk = {k: looks.person_look(cfg, parts, r) for k, r in rows.items()}
+    assert looks.look_findings(parts, rows, lk) == []
+    assert lk == {k: looks.person_look(cfg, parts, r) for k, r in rows.items()}   # deterministic
+
+
+def test_an_authored_look_wins_and_a_shared_look_is_found():
+    cfg, parts = looks.load(), looks.load_parts()
+    row = {"id": "x.a", "race": "ArgonianRace", "sex": "female", "culture_id": "jade",
+           "look": {"heads": "horned", "markings": "none", "palette": "ink", "weight": 90}}
+    a = looks.person_look(cfg, parts, row)
+    assert a["choices"] == {"heads": "horned", "markings": "none", "palette": "ink"} and a["weight"] == 90.0
+    assert len(a["tints"]) == 1 and a["skin_rgb"] == [15, 4, 64]   # the race's own preset nearest ink
+    rows = {"x.a": row, "x.b": dict(row, id="x.b")}
+    assert [c for c, _, _ in looks.look_findings(parts, rows, {"x.a": a, "x.b": a})] == ["same_look"]
+    bad = dict(a, morphs=[5.0] + a["morphs"][1:])
+    assert [c for c, _, _ in looks.look_findings(parts, {"x.a": row}, {"x.a": bad})] == ["outside_race"]

@@ -38,6 +38,8 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
 """
 from __future__ import annotations
 
+import json
+
 TEMPLATE = {  # routine kind -> the vanilla package copied (Skyrim.esm)
     "sleep": "Skyrim.esm:10F979",   # WhiterunBraithSleep21x12 (Sleep)
     "work": "Skyrim.esm:10FB3D",    # SolitudeTempleMinister0x8 (Sandbox)
@@ -104,6 +106,11 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         return {}
     give_kind = {g["seq"]: g["give_kind_id"] for g in jsonl(DB / "place_give.jsonl") if g["place_id"] == pid}
     by_id = S["by_id"]
+    # each person's own look (tools/places/looks.py), written into their record by People.cs and baked by faces.py
+    from tools.places import looks
+    look_cfg, look_parts = looks.load(), looks.load_parts()
+    src_rows = looks.PEOPLE / f"{pid}.json"
+    look_rows = {r["id"]: r for r in json.loads(src_rows.read_text())["people"]} if src_rows.exists() else {}
     out = {"crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
            "factions": [], "classes": [], "containers": [], "npcs": [], "packages": [], "actors": [], "markers": [],
            "owned_beds": [], "chest_cell": None}
@@ -428,7 +435,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                             "level": int(p.get("level", 10)), "factions": factions, "packages": packs,
                             "class": cls["fk"] if cls else None, "gives": gives, "role": p.get("role"), "id": who,
                             **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else {}),
-                            **({"travel": travel} if travel else {})})
+                            **({"travel": travel} if travel else {}),
+                            **({"look": looks.person_look(look_cfg, look_parts, look_rows[who])} if who in look_rows else {})})
         out["actors"].append({"fk": ids(f"actor:{who}"), "base": npc_fk, "space": space, "pos": pos, "rot": [0.0, 0.0, 0.0],
                               "cell": list(cell_of(*pos[:2])) if space == "exterior" else None, "person": who,
                               **({"linked": ([{"ref": patrol_start, "keyword": ""}] if patrol_start else []) + way_links}

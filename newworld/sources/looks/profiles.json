@@ -42,5 +42,13 @@
     "naga": {"why": "Naga (lore: large, crocodile-snouted, dark): the heaviest build and darkest scales of any Argonian", "palette": {"ink": 3, "mud": 1}, "heads": {"horned": 3, "ridged": 1}, "weight": [80, 100]},
     "paatru": {"why": "Paatru (lore: amphibious, frog-like): no asset for the shape; pale wet greens and frilled heads", "palette": {"lime": 2, "pearl": 1}, "heads": {"frilled": 3}, "weight": [20, 60]},
     "sarpa": {"why": "Sarpa (lore: winged): no wings exist in our assets; not placed as people until an asset exists", "unplaceable": true}
+  },
+  "palettes": {
+    "why": "Each palette's target scale colour (RGB). A person's skin tone is their race's own skin-tone preset nearest the target (race_parts.json), so every colour is one the race allows.",
+    "amber": [200, 160, 60], "bark": [86, 49, 18], "clay": [149, 100, 64], "ink": [15, 4, 64], "jade": [100, 160, 110],
+    "leaf": [74, 137, 69], "lime": [200, 210, 80], "moss": [54, 78, 33], "mud": [47, 32, 19], "olive": [128, 128, 0],
+    "oxblood": [67, 4, 1], "pearl": [226, 226, 226], "plum": [120, 60, 110], "river": [33, 43, 82], "rose": [169, 84, 82],
+    "rust": [140, 60, 30], "sage": [110, 130, 90], "sand": [190, 170, 110], "sedge": [120, 128, 40], "sky": [80, 110, 170],
+    "slate": [70, 70, 80], "steel": [100, 110, 130]
   }
 }

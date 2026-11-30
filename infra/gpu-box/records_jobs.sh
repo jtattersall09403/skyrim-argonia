@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # The record pipeline's game-machine jobs (0.4 §a): Papyrus compile, BSArch packing.
-#   records_jobs.sh papyrus [file.psc|dir ...] | bsarch | all
+#   records_jobs.sh papyrus [file.psc|dir ...] | bsarch | all | facegen [--one | --dry-run]
+#   facegen bakes the faces tools/places/faces.py lists (its bake.json: the people whose look is ours and whose bake
+#   is missing or stale) with the Creation Kit on the places plugin the NewWorld stack has laid, takes them into
+#   ~/.argonia/derived/argonia-faces and stamps each; a rerun bakes only what is still listed. --one bakes the first
+#   listed person only and prints what was made (the proof of the command form); --dry-run lists, sends nothing.
 #   papyrus compiles papyrus/ and papyrus/generated/ (every .psc we have, into one in-folder), or the .psc files and directories (their *.psc) given after it.
 # Run under the GPU lock:  tooling/job_guard.sh run --gpu records -- infra/gpu-box/records_jobs.sh all
 # Outputs come back to out/gpu/ (build outputs, never committed): papyrus/*.pex, compile.log,
@@ -10,7 +14,28 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 run="$here/run.sh"
 stage=${1:-all}
-case "$stage" in papyrus|bsarch|all) ;; *) sed -n '2,4p' "$0"; exit 2 ;; esac
+case "$stage" in papyrus|bsarch|all|facegen) ;; *) sed -n '2,8p' "$0"; exit 2 ;; esac
+if [ "$stage" = facegen ]; then
+  py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+  cd "$repo"
+  "$py" -m tools.places.faces build >/dev/null   # the copies made, bake.json written
+  list="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces/bake.json"
+  mapfile -t fks < <("$py" -c 'import json,sys; [print(k) for k in sorted(json.load(open(sys.argv[1])))]' "$list")
+  [ "${1:-}" = --one ] && fks=("${fks[@]:0:1}")
+  echo "facegen: ${#fks[@]} to bake"
+  [ ${#fks[@]} = 0 ] && exit 0
+  [ "${1:-}" = --dry-run ] && { printf '%s\n' "${fks[@]}"; exit 0; }
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  printf '%s\n' "${fks[@]}" > "$tmp/bake.txt"
+  "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\facegen | Out-Null'
+  "$run" put "$here/records_jobs.ps1" C:/argonia/infra/records_jobs.ps1 >/dev/null
+  "$run" put "$tmp/bake.txt" C:/argonia/records/in/facegen/ >/dev/null
+  rc=0; "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\records_jobs.ps1 -Stage facegen' || rc=$?
+  "$run" get C:/argonia/records/out/facegen "$tmp/" >/dev/null || true
+  "$run" get C:/argonia/records/out/facegen.log "$repo/out/gpu/" >/dev/null || true
+  "$py" -m tools.places.faces take "$tmp/facegen"   # whatever came back is stamped, even from a partial run
+  exit $rc
+fi
 shift || true
 srcs=()
 [ $# -gt 0 ] || { set -- "$repo/papyrus"; [ -d "$repo/papyrus/generated" ] && set -- "$@" "$repo/papyrus/generated"; }

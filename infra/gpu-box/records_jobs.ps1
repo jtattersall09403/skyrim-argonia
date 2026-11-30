@@ -3,7 +3,11 @@
 #   -Stage papyrus   compile in\papyrus\*.psc with the CK's PapyrusCompiler against the base sources from the CK's
 #                    own Scripts.zip (unpacked once to records\base\Source\Scripts), out\papyrus\*.pex + compile.log
 #   -Stage bsarch    pack our own files (out\papyrus\*.pex as scripts\) into out\Argonia.bsa with BSArch
-param([ValidateSet('papyrus', 'bsarch')][string]$Stage = 'papyrus')
+#   -Stage facegen   bake the faces of in\facegen\bake.txt (one form key a line, ArgoniaNWPlaces.esp:XXXXXX) with the
+#                    Creation Kit's FaceGen export, run on the places plugin the NewWorld stack has laid in Data:
+#                    CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp, then each listed person's two files
+#                    copied to out\facegen\ (meshes\... and textures\...) and facegen.log naming what was made and missed
+param([ValidateSet('papyrus', 'bsarch', 'facegen')][string]$Stage = 'papyrus')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -40,6 +44,36 @@ switch ($Stage) {
     # The compiler can exit 0 and write nothing for a script it failed: every source has its own non-empty .pex.
     $missing = @(Get-ChildItem "$In\papyrus\*.psc" | Where-Object { $p = "$dst\$($_.BaseName).pex"; -not (Test-Path $p) -or (Get-Item $p).Length -eq 0 } | ForEach-Object { $_.BaseName })
     if ($missing.Count -gt 0) { "papyrus: no .pex for $($missing -join ', ')"; exit 1 }
+  }
+  'facegen' {
+    $ck = "$Game\CreationKit.exe"; Need $ck 'the Creation Kit (Steam: Skyrim Special Edition: Creation Kit)'
+    $plugin = 'ArgoniaNWPlaces.esp'; Need "$Data\$plugin" "$plugin in Data (lay it first: places_deploy.sh)"
+    $list = @(Get-Content "$In\facegen\bake.txt" | Where-Object { $_.Trim() })
+    $geom = "$Data\meshes\actors\character\facegendata\facegeom\$plugin"
+    $tint = "$Data\textures\actors\character\facegendata\facetint\$plugin"
+    $dst = "$Out\facegen"; Remove-Item $dst -Recurse -Force -EA SilentlyContinue
+    New-Item -ItemType Directory -Force "$dst\meshes\actors\character\facegendata\facegeom\$plugin", "$dst\textures\actors\character\facegendata\facetint\$plugin" | Out-Null
+    Remove-Item $geom, $tint -Recurse -Force -EA SilentlyContinue   # only this run's bake is read back
+    $t0 = Get-Date
+    $p = Start-Process $ck -ArgumentList "-ExportFaceGenData:$plugin" -WorkingDirectory $Game -PassThru
+    if (-not $p.WaitForExit(90 * 60 * 1000)) { $p.Kill(); "facegen: the Creation Kit did not finish in 90 minutes" | Tee-Object "$Out\facegen.log"; exit 1 }
+    $secs = [int]((Get-Date) - $t0).TotalSeconds
+    $made = @(Get-ChildItem "$geom\*.nif" -EA SilentlyContinue).Count
+    $log = @("facegen: CreationKit.exe -ExportFaceGenData:$plugin rc=$($p.ExitCode) in $secs s; $made head meshes under $geom")
+    $missing = @()
+    foreach ($fk in $list) {
+      $name = '00' + $fk.Split(':')[1].ToUpper().PadLeft(6, '0').Substring(0, 6)
+      $n = "$geom\$name.nif"; $d = "$tint\$name.dds"
+      if ((Test-Path $n) -and (Test-Path $d)) {
+        Copy-Item $n "$dst\meshes\actors\character\facegendata\facegeom\$plugin\"
+        Copy-Item $d "$dst\textures\actors\character\facegendata\facetint\$plugin\"
+        $log += "made $fk $name ($((Get-Item $n).Length) + $((Get-Item $d).Length) bytes)"
+      } else { $missing += $fk; $log += "missed $fk $name" }
+    }
+    $log += "facegen: $($list.Count - $missing.Count)/$($list.Count) listed faces made"
+    $log | Set-Content "$Out\facegen.log"; $log | Select-Object -Last 12
+    Remove-Item $geom, $tint -Recurse -Force -EA SilentlyContinue   # the made files live in ours\derived-NewWorld\argonia-faces, laid by stack.ps1
+    if ($missing.Count -gt 0) { exit 1 }
   }
   'bsarch' {
     $ba = 'C:\argonia\tools\BSArch\BSArch.exe'; Need $ba 'BSArch (xEdit tools; setup.ps1 installs it)'
