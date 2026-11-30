@@ -40,6 +40,10 @@ side of its deck").
 - A load door is linked to the walking mesh on its own side: the triangle holding its partner's arrival is the
   mesh's door triangle and the door's own navmesh door link, both written by the build; people path through a door
   only by that link. The `doors` check fails a door without it.
+- Ground on the walking mesh that nothing links to (no edge link, no door) is left as it is: nobody paths there,
+  as nobody does on Skyrim's own unlinked ground. Nothing of the place stands on such ground: the `navmesh` check
+  fails a stop, patrol point, marker, furniture or door arrival on it, and the fix is to move that thing onto the
+  linked mesh or give its ground a way on.
 - Entrances stay open like ways: a building's door and a tent's open end keep the ground before them clear for a
   walking width and a pace out (no other building, tent, stack or bedroll there), facing the walk they serve. The
   tool checks door ways; a tent's mouth is looked at, `look <place> at <tent> --eye` from the side it opens.

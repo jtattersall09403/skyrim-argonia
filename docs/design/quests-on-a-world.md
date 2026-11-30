@@ -128,6 +128,9 @@ Every quest is one form built by one generic builder into the same shape of reco
   builder or a generic script drops the shapes built from it until their station is walked again.
 - **A new block** changes the form, the builder, the reader and the paper game together, gets its station in
   `tools/questform/provingground/stations.py`, and is used by a quest only once the owner has walked that station.
+- **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box
+  (defaultSetStageTRIG with vanilla's set-stage trigger script), a ref anchored at the place, so the place's quest
+  spots give it its spot like any quest thing; the box is made by the form, never by the place.
 - **Quests of the new world are seeded forms-only** over the new world's load order (`seed-forms`, the game's masters,
   `ArgoniaNewWorld.esm` and `ArgoniaNWPlaces.esp`, `tools/questform/provingground/loadorder.py`): the proving
   ground's stations into `ArgoniaProvingGround.esp` (`plugin.sh pg-test`), and the opening act and every quest after
@@ -136,7 +139,7 @@ Every quest is one form built by one generic builder into the same shape of reco
 A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
 record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a
 completed ending, and holds the stations to the tally of shapes
-([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed block is built to its recipe in [blocks](blocks.md) ("How each owed block is built"),
+([quest-build](../../.claude/skills/quest-build/SKILL.md)). Each owed block is built to its recipe in [blocks](blocks.md) ("How each approved block is built"),
 taken from how Skyrim's own quests build the same thing.
 
 ## 6. Give everyone something to say

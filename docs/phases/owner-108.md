@@ -18,6 +18,7 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | A5 | The 56 broken links in story/ fixed and the story explorer republished | retire | done (75dd4f37d: 62 broken links to 0; story explorer republished to the same url) |
 | A6 | The "placed by us or by Black Marsh & Valenwood" killable wording and code sorted | retire | done (1eb5d3784: our places' people are made killable whatever mod they came from; docs and quest skills say so) |
 | B1 | The magic proposal rewritten as one proposal from broad mod research (Nexus API): alchemy mod 19924, spellmaking mod 19697, nature arts mod 37665, Magic Expanded, Mark and Recall at Morrowind's level, Argonian destruction and conjuration, communion designed per tree and tree minder with the word-wall effect, the Argonian magic faction, disease and poison in the ecology checked, Call the Wind out, naming faults fixed | magic | done (one proposal from Nexus research; communion per tree; owner note for #105) |
+| B2 | The quest blocks the main quest and the communion deeds use that were not built yet: built by the one generic builder, read back, each with its station at the proving ground | owed-blocks | done (choice, fade, fade then gone, kill, character menu, ending without speakers, arrival box, spell test, fight to a yield, learn power, found by take or death: 11 station forms at posts 15 to 27 read back to zero; five left owed with their outlines named in block-test.md) |
 | C1 | People's routines and door locking checked against Skyrim | routines | done (study docs/research/skyrim/routines-and-locks.md; rooms owned, private, locked by wealth with keys; evenings at the inn) |
 | C2 | A plan for people's appearances: parameterised, hierarchical by tribe and region, heads matching bodies | looks | done (plan docs/design/appearances.md; profiles and resolver built, tested on the six places) |
 | C3 | Place maps in the studio (interactive, made and updated automatically with drafting) and a minimap in the editor | studio-maps | done (tools/places/placemap.py map stage keyed on the draft bundle, run by its build; web/js/placemap.js Map sheet and minimap; skills place-system, place-check, place-change) |
@@ -54,8 +55,10 @@ Status: `todo`, `in progress`, `done (commit)`, `needs the owner (what)`.
 | F6 | The underwater combat mod (Nexus 137744) added to the stack | stack | done (rows underwater-combat + sinkorswim-1.7.104, fetched, staged dry run green) |
 | F7 | The soundscape's research done properly: how the best sound mods and real wetlands layer sound and how animals really give alarm, compared item by item with what we built, and what is better adopted | sound-research | done (48 rows in docs/research/soundscape/FINDINGS.md; 9 changes and 7 additions built: periods retimed, rain gating, far output model, variance, aerial seet voice, hush, mud flats; 2 Fal sounds; mixes re-rendered) |
 | G1 | Opening: the player starts with a low-level spell for each school chosen with the profession | opening | done (mn01 teaches one novice spell per chosen school from one table; vanilla Flames and Healing off the player) |
+| K1 | A room made entirely new from a kit (not only a carried room grown by kit pieces): built, proven and in the place skills | kit-rooms | done (empty copy + added door through draft, build and checks; kit leaks, kit walk, stair ramps, reach-only mesh; a four-room Ayleid ruin built, walked and looked at, then removed; place-kit-rooms, place-rooms, place-system) |
 | M1 | The plugin tools read only what they need of the world: memory and load time cut, so quest and place builds stop being killed for memory | plugin-memory | done (place check 9.6 GB to 1.6 GB, read-back 12 GB to 2.6 GB, seed of fifteen stations 10 GB and 6 min to 7 GB and 1 min, writer 5.6 to 3.4 GB; outputs byte-identical; heavy needs measured, docs/machine-moves.md) |
 | R1 | The mod research of #108 redone where it was thin: every mod's real permissions read from its page, the Argonian appearance mods searched properly, the magic candidates and rejections re-examined item by item | mod-research | done (permissions: tool-read descriptions on every row, owner reading list for the panels; KotM and BM&V basis corrected and checked; appearances 54 links; magic item by item, CACO out) |
+| W1 | A tool that moves the world's origin by a whole number of cells, proven to change nothing but positions and cell numbers; built and rehearsed, applied only on the owner's word | world-origin | built and rehearsed, not applied (`tools/newworld/origin.py`: every store relabelled and proven, each stage re-recorded only on its proof, the navmesh made again; small world and whole-province copy moved by (-10, 164): world file 0 faults over 647,599 records; design docs/design/world-origin.md; recipe world-build section 12) |
 | Z1 | One world rebuild and one deploy, once everything above is delivered | lead | todo |
 
 **Z1, the commit just before the rebuild (from row A4).** Eight files are build keys, so their dead comment paths
@@ -68,6 +71,35 @@ retired walk-2 `seat.md` research path. Delete those eight lines of `tooling/dea
 and run `python3 tooling/dead_paths.py` (0). Then rebuild. The rebuild and deploy for rows A1 to A6 also include:
 the Argonia plugin built (`plugin.sh build`), `ARG_QF_MQ101.pex` compiled, the .esp, SEQ file and scripts deployed,
 the Sunshine app list (deploy.sh replaces it), and `tools/newworld/start_check.py` after the rebuild.
+
+**Z1, if the owner chooses to move the world's origin (row W1, call #111).** The move is made only on a world
+whose every stage is current, so it always comes after the rebuild, never before it and never on today's province.
+`DX DY` is the owner's choice (even numbers; the recommendation is -10 164). Times measured on this machine in the
+province rehearsal:
+1. The world rebuild at the unmoved origin, as above, until `tools/newworld/rebuild.sh plan` shows every stage
+   current. It remakes the stages whose manifests the W1 rehearsal changed, which is recorded in W1's hand-over.
+2. Close the owner's studio tabs, land every lane, bring the main tree level with `origin/main`, and remove every
+   lane's hard links to `out/` (the move refuses a store another name shares).
+3. `python -m tools.newworld.origin prove DX DY --autosave out/places/autosave --scratch ~/.argonia/scratch/origin-prove`
+   (about 30 minutes, 1.5 GB of real copies). It must end with "every difference is the offset" and "round trip:
+   byte-identical".
+4. `tooling/job_guard.sh run origin-move -- ~/.argonia/bin/heavy python -m tools.newworld.origin move DX DY
+   --autosave out/places/autosave --scratch ~/.argonia/scratch/origin-move --the-owner-said-go`. It relabels about 2,400
+   files in about 5 minutes, proves each in about 10, re-pins the base and re-records the stages, and needs 1.5 GB of
+   disk for the copy of the old stores.
+5. Commit by path: `newworld/sources/world_origin.json`, `newworld/sources/ground_base.json`, the other moved sources,
+   `newworld/places/`, and `newworld/story/data/db/`.
+6. `tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run`. `plan` must show only navmesh, esm,
+   readback and upload stale. The navmesh is remade at the new origin, not moved (32 minutes at 1.6 GB under load,
+   about 17 alone); then the world file's write and map (about 6 minutes at 6 GB) and the read-back (about 2 minutes).
+7. `python -m tools.newworld.origin compare` is not needed on the real world: the move's own proof covers it. For a
+   spot check, `compare_esm` of the old world file (kept in the move's scratch) against the new one takes 1 minute at
+   3.5 GB and must show 0 faults.
+8. The places: `python -m tools.places extract --ground <id>` for every built place, then `build` and `check` (two
+   outposts take about 7 to 9 minutes at 5.9 GB). These checks are the proof that people's stops, door arrivals and
+   patrols stand on the remade navmesh: each place's findings must be today's (the rehearsal's two outposts: the same
+   15/17 green and the same findings, the place's own navmesh a few triangles different). Then the quests' seed, the Atlas, the story explorer, the LOD whole on
+   the play machine, the deploy, and a new game (old saves cannot be loaded).
 
 ## The owner's text
 

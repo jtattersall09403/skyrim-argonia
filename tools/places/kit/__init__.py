@@ -185,7 +185,259 @@ def unjoined(layout: list[dict], tol: float = GRID_TOL) -> list[tuple[int, dict]
     return out
 
 
+LEAK_DIRS = 64        # rays cast from each point (a Fibonacci sphere)
+LEAK_STEP = 128.0     # floor points one per this square
+LEAK_EYE = 96.0       # how far over the floor a point stands
+LEAK_REACH = 8192.0   # a ray that meets nothing this far has left the room
+
+
+def world_tris(v: np.ndarray, t: np.ndarray, pos, rot_z: float, scale: float = 1.0) -> np.ndarray:
+    """A piece's triangles (n, 3, 3) in the room: turned by its reference's z rotation (radians, as a place row holds
+    it; clockwise from above), scaled and moved to its position."""
+    c, s = np.cos(-rot_z), np.sin(-rot_z)
+    R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+    W = (v * scale) @ R.T + np.asarray(pos, float)[:3]
+    return W[t]
+
+
+def floor_points(tris: np.ndarray, step: float = LEAK_STEP, eye: float = LEAK_EYE) -> np.ndarray:
+    """Points a player stands at: on the lowest upward-facing surface of each `step` square, `eye` over it."""
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    n = np.cross(b - a, c - a)
+    ln = np.linalg.norm(n, axis=1)
+    up = (ln > 1e-6) & (n[:, 2] / np.maximum(ln, 1e-9) > 0.85)
+    best: dict = {}
+    for a, b, c in tris[up]:   # each square's middle, where an upward face lies under it
+        lo, hi = np.minimum(np.minimum(a, b), c), np.maximum(np.maximum(a, b), c)
+        for i in range(int(np.floor(lo[0] / step)), int(np.floor(hi[0] / step)) + 1):
+            for j in range(int(np.floor(lo[1] / step)), int(np.floor(hi[1] / step)) + 1):
+                x, y = (i + 0.5) * step, (j + 0.5) * step
+                d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+                if abs(d) < 1e-9:
+                    continue
+                l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d
+                l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d
+                if min(l1, l2, 1 - l1 - l2) < -1e-6:
+                    continue
+                z = l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2]
+                if (i, j) not in best or z < best[(i, j)][2]:
+                    best[(i, j)] = (x, y, z)
+    return np.array([[x, y, z + eye] for x, y, z in best.values()]).reshape(-1, 3)
+
+
+def _dirs(n: int) -> np.ndarray:
+    i = np.arange(n) + 0.5
+    phi = np.arccos(1 - 2 * i / n)
+    th = np.pi * (1 + 5 ** 0.5) * i
+    return np.stack([np.cos(th) * np.sin(phi), np.sin(th) * np.sin(phi), np.cos(phi)], axis=1)
+
+
+def _hits(o: np.ndarray, D: np.ndarray, tris: np.ndarray, reach: float) -> np.ndarray:
+    """For rays from o along each of D: whether any triangle (either face) lies within reach."""
+    return np.isfinite(_dist(o, D, tris, reach))
+
+
+def _dist(o: np.ndarray, D: np.ndarray, tris: np.ndarray, reach: float) -> np.ndarray:
+    """For rays from o along each of D: the distance to the nearest triangle (either face) within reach, else inf."""
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    e1, e2 = b - a, c - a
+    out = np.full(len(D), np.inf)
+    for i, d in enumerate(D):
+        p = np.cross(d, e2)
+        det = np.einsum("ij,ij->i", e1, p)
+        ok = np.abs(det) > 1e-9
+        inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+        s = o - a
+        u = np.einsum("ij,ij->i", s, p) * inv
+        q = np.cross(s, e1)
+        w = (q @ d) * inv
+        tt = np.einsum("ij,ij->i", e2, q) * inv
+        hit = ok & (u >= 0) & (w >= 0) & (u + w <= 1) & (tt > 1e-3) & (tt < reach)
+        if hit.any():
+            out[i] = float(tt[hit].min())
+    return out
+
+
+ROUND = np.array([[np.cos(a), np.sin(a), 0.0] for a in np.arange(8) * np.pi / 4])
+CLEAR = 32.0     # a floor point nearer a wall than this stands in or against it: not where a player's eye is
+
+
+def in_room(o: np.ndarray, tris: np.ndarray) -> bool:
+    """Whether a point stands where a player stands: every way round it a wall, none nearer than CLEAR (a point inside
+    a wall's thickness or on a trim sees out of the room's back faces and is no leak)."""
+    d = _dist(o, ROUND, tris, LEAK_REACH)
+    return bool(np.all(d >= CLEAR))
+
+
+def leaks(tris: np.ndarray, points: np.ndarray | None = None, n: int = LEAK_DIRS,
+          reach: float = LEAK_REACH) -> list[dict]:
+    """Where a room laid from kit pieces is not sealed: rays cast in every direction from points a player stands at
+    (by default on its floors) that meet no geometry, each {at, dirs: the leaking directions}. A room is closed when
+    the list is empty; `unjoined` proves openings meet, this proves the eye sees no void."""
+    pts = [p for p in floor_points(tris) if in_room(p, tris)] if points is None else np.asarray(points, float)
+    D = _dirs(n)
+    out = []
+    for o in pts:
+        miss = ~_hits(o, D, tris, reach)
+        if miss.any():
+            out.append({"at": [round(float(x), 1) for x in o], "dirs": [[round(float(x), 2) for x in d] for d in D[miss]]})
+    return out
+
+
+def room_tris(place_id: str, space: str) -> np.ndarray:
+    """Every structural piece of a room made new or grown (the place's room as its draft bundle composes it: the kept
+    source refs and ours), in the room, from its rendered geometry."""
+    from tools.places import draft_bundle
+    from tools.places.assets.nifglb import dump
+    from tools.places.assets.resolve import default, norm
+    from tools.places.draft import io
+    pdir = io.PLACES / place_id / "spaces" / space
+    info = json.loads((pdir / "space.json").read_text())
+    rows = io.read_jsonl(pdir / "refs.jsonl")
+    if info.get("copy_of"):
+        place = json.loads((io.PLACES / place_id / "place.json").read_text())
+        src = io.BUNDLES / f"src.{place['source_id']}"
+        rows = draft_bundle.copy_space(info, rows, draft_bundle.copy_src(info, src))
+    rows = [r for r in rows if not r.get("removed") and r.get("pos") and r.get("kind") in ("static", "building", "door")]
+    bases = io.catalogue_bases({r["base"] for r in rows})
+    res, got, cache = default(), [], {}
+    for r in rows:
+        m = (bases.get(r["base"]) or {}).get("model")
+        if not m:
+            continue
+        if m not in cache:
+            b = res.read(norm(m, "meshes"))
+            try:
+                cache[m] = geometry(dump(b)) if b else None
+            except ValueError:
+                cache[m] = None
+        if cache[m] is None:
+            continue
+        rot = (r.get("rot") or [0, 0, 0])[2]
+        got.append(world_tris(*cache[m], r["pos"], float(rot), float(r.get("scale") or 1.0)))
+    return np.concatenate(got) if got else np.zeros((0, 3, 3))
+
+
+def room_rows(place_id: str, space: str) -> list[dict]:
+    """A room's refs as the build meshes them (the draft bundle's composition: kept source refs and ours)."""
+    from tools.places import draft_bundle
+    from tools.places.draft import io
+    pdir = io.PLACES / place_id / "spaces" / space
+    info = json.loads((pdir / "space.json").read_text())
+    rows = io.read_jsonl(pdir / "refs.jsonl")
+    if info.get("copy_of"):
+        place = json.loads((io.PLACES / place_id / "place.json").read_text())
+        rows = draft_bundle.copy_space(info, rows, draft_bundle.copy_src(info, io.BUNDLES / f"src.{place['source_id']}"))
+    return [dict(r, fk=r["id"], rot=r.get("rot") or [0.0, 0.0, 0.0], scale=r.get("scale", 1.0)) for r in rows
+            if not r.get("removed") and r.get("pos") and not r.get("disabled")
+            and r.get("kind") not in ("marker", "light", "door", "actor")]
+
+
+def islands(verts: list, tris: list) -> list[dict]:
+    """A walking mesh's islands (triangles sharing an edge), largest first: {tris, lo, hi}."""
+    groups: dict = {}
+    for i, c in enumerate(_components(tris)):
+        groups.setdefault(c, []).append(i)
+    V = np.asarray(verts, float)
+    out = []
+    for ts in groups.values():
+        P = V[np.asarray([tris[i] for i in ts]).ravel()]
+        out.append({"tris": len(ts), "lo": P.min(0).round(1).tolist(), "hi": P.max(0).round(1).tolist()})
+    return sorted(out, key=lambda g: -g["tris"])
+
+
+def room_walk(place_id: str, space: str, points: list) -> dict:
+    """The room's walking mesh as the build makes it (build.recast_refs over its collision, stairs as ramps), before
+    any build: its islands, and the island under each point (an arrival): one island holding every point is a room
+    walkable end to end."""
+    import tempfile
+    from pathlib import Path
+    from tools.places import build
+    from tools.places.draft import io
+    with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
+        V, T = build.recast_refs(room_rows(place_id, space), Path(work), space, ground=True, ramps=True)
+    isl = islands(V, T)
+    Va = np.asarray(V, float)
+    comp = _components(T)
+    where = []
+    for p in points:     # each point's island: the triangle under it in plan, nearest in height (within 96)
+        best = None
+        for i, t in enumerate(T):
+            a, b, c = Va[t[0]], Va[t[1]], Va[t[2]]
+            d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(d) < 1e-9:
+                continue
+            l1 = ((b[1] - c[1]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[1] - c[1])) / d
+            l2 = ((c[1] - a[1]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[1] - c[1])) / d
+            if min(l1, l2, 1 - l1 - l2) < -0.02:
+                continue
+            z = l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2]
+            if abs(z - p[2]) <= 96 and (best is None or abs(z - p[2]) < best[0]):
+                best = (abs(z - p[2]), comp[i])
+        where.append(None if best is None else best[1])
+    sizes: dict = {}
+    for c in comp:
+        sizes[c] = sizes.get(c, 0) + 1
+    return {"triangles": len(T), "islands": isl, "points": [{"at": list(p), "island_tris": sizes.get(w)} for p, w in
+                                                             zip(points, where)],
+            "one": len(set(where)) == 1 and None not in where}
+
+
+def _components(T: list) -> list:
+    par = list(range(len(T)))
+
+    def root(a):
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+    edge: dict = {}
+    for i, t in enumerate(T):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            k = (min(a, b), max(a, b))
+            if k in edge:
+                par[root(i)] = root(edge[k])
+            else:
+                edge[k] = i
+    return [root(i) for i in range(len(T))]
+
+
 def main(argv: list[str] | None = None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["walk"]:
+        ap = argparse.ArgumentParser(prog="tools.places.kit walk")
+        ap.add_argument("_")
+        ap.add_argument("place")
+        ap.add_argument("room")
+        ap.add_argument("points", nargs="*", help="x,y,z: each arrival, and a point in each room of the plan")
+        a = ap.parse_args(argv)
+        got = room_walk(a.place, a.room, [[float(v) for v in p.split(",")] for p in a.points])
+        print(f"{a.room}: {got['triangles']} triangles, {len(got['islands'])} islands: "
+              + ", ".join(f"{g['tris']} ({g['lo'][:2]}..{g['hi'][:2]})" for g in got["islands"][:6]))
+        for p in got["points"]:
+            print(f"  {p['at']}: " + (f"on the island of {p['island_tris']} triangles" if p["island_tris"] else "on no mesh"))
+        print("walkable end to end" if got["one"] else "NOT one island under every point")
+        return 0 if got["one"] else 1
+    return _main(argv)
+
+
+def _main(argv: list[str]) -> int:
+    if argv[:1] == ["leaks"]:
+        ap = argparse.ArgumentParser(prog="tools.places.kit leaks")
+        ap.add_argument("_")
+        ap.add_argument("place")
+        ap.add_argument("room")
+        a = ap.parse_args(argv)
+        found = leaks(room_tris(a.place, a.room))
+        for f in found:
+            print(f"leak at {f['at']}: {len(f['dirs'])} of {LEAK_DIRS} rays meet nothing (e.g. toward {f['dirs'][0]})")
+        print(f"{a.room}: {'sealed' if not found else f'{len(found)} points see the void'}")
+        return 1 if found else 0
+    return _measure_main(argv)
+
+
+def _measure_main(argv: list[str] | None = None) -> int:
     from tools.places.assets.resolve import default, norm
     ap = argparse.ArgumentParser(prog="tools.places.kit", description=__doc__.splitlines()[0])
     ap.add_argument("meshes", nargs="+")

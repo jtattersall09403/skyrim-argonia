@@ -55,6 +55,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
   Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
   like hides.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the quest blocks once owed are built as Skyrim's
+  own quests build them, each with a station at the proving ground. Some points are for you to confirm. The main
+  quest's ending is a fade to black, the switches behind it, the vision's messages and the fade back, and is not a
+  scene with speakers, because nobody speaks in it. MN14's duel is a real fight that ends when the gate-captain yields,
+  not a tavern brawl with fists. The player's name is entered in the character menu opened at that stage, as
+  Skyrim's opening does. Five blocks stay unbuilt until a quest is written that uses them: the first theft and a
+  visitor who wakes you (the thieves' line), a called ally and a defence with an hour to prepare (the Chainbreakers'
+  line), a place that changes (the merchants' line), and a potion the player made. To tell a made potion by its
+  effect needs our own SKSE plugin, which is built with the first quest that needs it.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
   something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
   build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
@@ -180,6 +189,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   setting up for as long as an effect lasts); everything else is records.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: a room made entirely new from a building kit (a ruin, a cave run or a chamber no mod's own cell holds) is now built the same way as a carried room. It takes the lighting, sound and flags of one cell of the same mod (for King of the Murkmire's Ayleid ruins, Loreisian) and none of that cell's contents; the way in is a door of ours set inside it, and every piece, light and thing is laid by hand. Its stairs are walked as ramps, as Bethesda lays its walking mesh over steep stairs; that applies only to rooms made new, because measured on Helstrom's rooms it would have changed the jail's walking mesh. The proof was a four-room sunken Ayleid ruin in a throwaway test place, checked and walked end to end; the test place was then deleted, so it shows nowhere in the studio, the Atlas or the game.
 - 2026-11-29 (#108), decided by the lead, for the owner to confirm: the proving ground (the place where you walk each quest building block's station) stands on dry, flat ground in the Valley of Storms about 590 metres north of Stormhold. It was first put a little further north, but that ground lies in the band outside the province's edge where the world has no walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you there but the stations' own bandit and mudcrab.
 - 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
   Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
@@ -1352,3 +1362,36 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
   is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
   fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
+
+## 2026-11-29: moving the world's origin, if you choose it (decided by the lead, for the owner to confirm (#108, W1))
+
+- The world's origin can be moved only by an even number of cells on each axis. The map counts its own cells two of
+  ours a side, and the scope, the regions and the database count map cells. So the note's 6 east and 143 north is
+  offered as 6 east and 142 north. The tool takes any even offset you choose.
+- Measured on our ground and places, 75% of our land lies within 64 cells after the best move by land area (6, 142).
+  The note's 86% was wrong. Our places sit mostly in the north, and placing by where the places are gives a better
+  offset: 10 cells west and 164 north. Every city, every town and all six drafted places then lie inside, with 18 of
+  the main quest's 19 places; only 9 of our 258 places stay outside (Aphon Isle's three, the Grey Tooth, Rainbreaker
+  Keep, Marque Landing and three wrecks). 68% of our land lies inside, the unpeopled southern halves of four regions
+  outside. That is the recommendation, for you to choose with the in-game test of call #111.
+- The move is a relabel of the world as built, never a regeneration. Every plant, creature and walking mesh keeps its
+  place and its form id under its new number, and the rebuild after the move writes the world file alone. Rebuilding
+  the stages after a move would scatter about a third of the cells' plants differently (computers round positions
+  differently far from zero), and would move plants under the drafted places and your clearances. So the tool
+  relabels what the stages wrote and proves every file is the old one moved before it marks a stage current.
+- Saves made before the move cannot be carried over; a new game is needed, as it is after this rebuild anyway.
+- After a move of the origin, the world's walking mesh (navmesh) is made again at the new origin, and everything else
+  is moved exactly and proven. The navmesh tool computes in a precision that depends on how far from the origin it
+  works, so the remade mesh matches the old one moved in 12,328 of 12,375 cells and differs by a few triangles or
+  links in 47. No player meets the difference; the place builds and checks after the move prove that people's stops,
+  door arrivals and patrols stand on it. Making the navmesh tool exact under a move would cost half a day for an
+  exactness nobody meets, so it is not done. (Decided by the lead, 2026-11-29, for the owner to see; #108, W1.)
+- 2026-11-29, decided by the lead, for the owner to see (#108, D3): a place's walking mesh is judged on what a
+  player meets.
+  - Walkable ground nothing reaches is left as it is, as Skyrim leaves its own 2,293 unlinked pieces. "Walkable" means
+    at least 4,415 square units, the smallest 1% of Skyrim's linked pieces; "nothing reaches" means no link to a
+    neighbouring mesh and no door. Nobody paths there either way, and changing the mesh would only add risk.
+  - Such ground fails the place only when something of the place stands on it: a stop, a patrol point, a marker,
+    furniture or a door's arrival. That is a placement on ground nobody can reach, and the place's agent moves it.
+  - Floors stacked close together inside a mesh are noted, not failed: Skyrim ships them in 3% of its interior meshes,
+    half of those under 8 units apart.

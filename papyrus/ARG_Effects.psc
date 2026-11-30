@@ -2,7 +2,8 @@ Scriptname ARG_Effects Hidden
 {The quest form's results, carried out row by row (docs/design/quest-form.md, "How a form becomes records").
 A row is one entry of three parallel arrays: Op (what to do), What (the form it acts on) and Num (its number).
 Run does the rows from index From up to, not including, To, in order. Every operation is short and safe to repeat:
-a row that has already happened does nothing again. Nothing here waits, polls or keeps a state.
+a row that has already happened does nothing again. Nothing here polls or keeps a state beyond one run; only a
+fade, the character menu and a choice wait (for the screen or the player).
 The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not listed is never written.}
 
 ; ---- the quest's own steps
@@ -46,12 +47,25 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 47 RaiseSkill                 Num: by + 100 * the skill's index in the form's skill list (see SkillName); the skill rises by `by`
 ; 48 OpenRecipe                 What: the recipe (a ConstructibleObject of ours); nothing to do here: its condition (this quest's stage done) opens it
 ; 49 LearnIngredient            What: the ingredient; the player learns every effect of it
+; 50 Kill                       What: the person; killed if alive (their death triggers fire as for any death)
+; 51 Fade                       Num: 1 the screen fades to black and holds (the rows after it run behind the black), 0 it fades back in
+; 52 CharacterMenu              the character menu (looks and name), as a new game's; returns once it closes
+; 53 ShowChoice                 What: the message box with its buttons; waits for the press and keeps the pressed button's number
+; 54 IfChoice                   Num: a button's number; guards the next row: it runs only if that button was pressed
+; 55 StartFight                 What: the fight quest (its alias 0 the person, Essential while it runs); started, and the person
+;                               set fighting the player
+; 56 EndFight                   What: the person; the combat stops (their bleedout was the yield)
+; 59 StopOther                  What: a quest (a fight quest); stopped, which clears its alias
+; 57 PlayShader                 What: the effect shader; Num: seconds; played on the player (the Greybeards' word-giving)
+; 58 PlaySound                  What: the sound descriptor; played at the player (the word wall's sound)
+;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
 
 Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, ObjectReference speaker = None) Global
 	Actor player = Game.GetPlayer()
 	Quest x
 	Actor a
 	Int r
+	Int choice = -1
 	Int i = from
 	While i < to
 		Int o = op[i]
@@ -178,6 +192,48 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			Game.IncrementSkillBy(SkillName(n / 100), n % 100)
 		ElseIf o == 49
 			(w as Ingredient).LearnAllEffects()
+		ElseIf o == 50
+			a = w as Actor
+			If a && !a.IsDead()
+				a.Kill()
+			EndIf
+		ElseIf o == 51
+			If n == 1
+				Game.FadeOutGame(True, True, 0.0, 1.0)
+				Utility.Wait(1.0)
+			Else
+				Game.FadeOutGame(False, True, 0.0, 1.0)
+			EndIf
+		ElseIf o == 52
+			Game.ShowRaceMenu()
+			Utility.Wait(0.1)
+		ElseIf o == 53
+			choice = (w as Message).Show()
+		ElseIf o == 54
+			If choice != n
+				i += 1
+			EndIf
+		ElseIf o == 55
+			x = w as Quest
+			If !x.IsRunning()
+				x.Start()
+			EndIf
+			a = (x.GetAlias(0) as ReferenceAlias).GetActorReference()
+			If a && !a.IsDead()
+				a.StartCombat(player)
+			EndIf
+		ElseIf o == 56
+			a = w as Actor
+			If a
+				a.StopCombat()
+				player.StopCombatAlarm()
+			EndIf
+		ElseIf o == 59
+			(w as Quest).Stop()
+		ElseIf o == 57
+			(w as EffectShader).Play(player, n)
+		ElseIf o == 58
+			(w as Sound).Play(player)
 		ElseIf o == 34
 			a = speaker as Actor
 			If a && !a.IsDead()

@@ -162,13 +162,15 @@ VANILLA = ["Skyrim.esm", "Update.esm"]
 
 def bands_of(cells) -> dict[str, tuple[str, float]]:
     """Each region's latitude band from its province (non-margin) cells: Morrowind cell y to the Skyrim cell row
-    2y + 1, its mean against classes.json's thresholds."""
+    2y + 1 in the map's own frame (the thresholds are the map's latitudes, wherever the world's origin sits), its mean
+    against classes.json's thresholds."""
+    from tools.newworld import frame
     cls, _ = load_sources()
     b = cls["bands"]
     acc: dict[str, list[float]] = {}
     for c in cells:
         if not c.margin:
-            acc.setdefault(c.region_id, []).append(2 * c.y + 1)
+            acc.setdefault(c.region_id, []).append(frame.source_cell(0, 2 * c.y + 1)[1])
     res = {}
     for rid, ys in acc.items():
         cy = sum(ys) / len(ys)

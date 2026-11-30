@@ -151,13 +151,99 @@ def cut_depth(a, b, margin: float = BLEED, min_points: int = 3) -> float:
     return float(depth[deep].max()) if int(deep.sum()) >= min_points else 0.0
 
 
+WALL_CELLS = 8     # two wall faces this many 16-unit cells apart or nearer are one wall's two sides
+
+
+def _wall_cells(s):
+    """A shell's wall cells and the height band each wall holds there (zlo, zhi; nan: no wall): its surface points
+    between a hand over its floor and a hand under its top (a hall's open cells hold only its floor and its vault;
+    an arch overhead holds only its own band), the thickness between a wall's two faces filled in."""
+    import numpy as np
+    from tools.places import shape
+    P = s.P
+    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
+    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
+    ok = (i >= 0) & (i < s.walk_low.shape[0]) & (j >= 0) & (j < s.walk_low.shape[1])
+    i, j, z = i[ok], j[ok], P[ok, 2]
+    fl, top = s.walk_low[i, j], s.top[i, j]
+    mid = np.where(np.isnan(fl), True, z > fl + 40.0) & (z < top - 40.0)
+    lo = np.full(s.walk_low.shape, np.inf)
+    hi = np.full(s.walk_low.shape, -np.inf)
+    np.minimum.at(lo, (i[mid], j[mid]), z[mid])
+    np.maximum.at(hi, (i[mid], j[mid]), z[mid])
+    face = np.isfinite(lo)
+    for axis in (0, 1):    # a wall's two faces hold its thickness between them (a cloud is surface only)
+        F, L, H = (face, lo, hi) if axis == 0 else (face.T, lo.T, hi.T)
+        for k in range(F.shape[1]):
+            idx = np.flatnonzero(F[:, k])
+            for a, b in zip(idx[:-1], idx[1:]):
+                if 1 < b - a <= WALL_CELLS:
+                    L[a + 1:b, k] = np.minimum(L[a + 1:b, k], max(L[a, k], L[b, k]))
+                    H[a + 1:b, k] = np.maximum(H[a + 1:b, k], min(H[a, k], H[b, k]))
+    occ = np.isfinite(lo) & (hi >= lo)
+    return np.where(occ, lo, np.nan), np.where(occ, hi, np.nan)
+
+
+def shell_cut_depth(s, b, margin: float = BLEED) -> float:
+    """How deep b goes into a room's shell (a kit hall, a carried room's walls) by the shell's real surfaces, never
+    its box: b's points under the shell's floor (depth below it) or within its wall cells over the floor (depth: the
+    plan distance to the nearest open cell). 0 when fewer than 3 points do."""
+    import numpy as np
+    from tools.places import shape
+    if shape.boxes_apart(s, b):
+        return 0.0
+    P = b.P
+    if not len(P):
+        return 0.0
+    band = getattr(s, "_wall_band", None)
+    if band is None:
+        band = s._wall_band = _wall_cells(s)
+    zlo, zhi = band
+    occ = ~np.isnan(zlo)
+    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
+    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
+    ok = (i >= 0) & (i < occ.shape[0]) & (j >= 0) & (j < occ.shape[1])
+    P, i, j = P[ok], i[ok], j[ok]
+    if not len(P):
+        return 0.0
+    fl = s.walk_low[i, j]
+    under = np.where(np.isnan(fl), -1.0, fl - P[:, 2])
+    free = np.argwhere(~occ)
+    wall = np.full(len(P), -1.0)
+    inw = occ[i, j] & np.where(np.isnan(fl), True, P[:, 2] > fl + margin)
+    inw &= (P[:, 2] >= np.nan_to_num(zlo[i, j], nan=np.inf) - margin) & (P[:, 2] <= np.nan_to_num(zhi[i, j], nan=-np.inf))
+    if inw.any() and len(free):
+        q = np.stack([i[inw], j[inw]], 1)
+        d = np.sqrt(((q[:, None, :] - free[None, :, :]) ** 2).sum(-1)).min(1) * shape.CELL - shape.CELL / 2
+        wall[inw] = d
+    depth = np.maximum(under, wall)
+    deep = depth > margin
+    return float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0
+
+
 def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     """Hard things another hard thing or a wall cuts into by more than margin, measured both ways (each one's surface
-    inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder."""
+    inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder. A
+    room's shell piece (look.capture.shell: a kit hall, a carried room's walls) is measured by its real floor and
+    walls (shell_cut_depth), never by its columns, and shell pieces are never measured against each other."""
     from tools.places import shape
-    hard = [p for p in pieces if p.get("model") and p.get("kind") in HARD_KINDS and not soft(p)]
-    walls = [p for p in pieces if p.get("model") and p.get("kind") in ("building", "door", "rock") and not soft(p)]
-    out, seen = [], set()
+    from tools.places.look import capture
+    shells = [p for p in pieces if p.get("m") is not None and p.get("lo") is not None and capture.shell(p)
+              and not soft(p)]
+    sid = {p["id"] for p in shells}
+    hard = [p for p in pieces if p.get("model") and p.get("kind") in HARD_KINDS and not soft(p) and p["id"] not in sid]
+    walls = [p for p in pieces if p.get("model") and p.get("kind") in ("building", "door", "rock") and not soft(p)
+             and p["id"] not in sid]
+    out = []
+    for a in hard:
+        pa = shape.posed(a)
+        for b in shells:
+            pb = shape.posed(b)
+            depth = shell_cut_depth(pb, pa, margin)
+            if depth > margin:
+                out.append({"id": a["id"], "edid": a.get("edid"), "into": b["id"], "into_edid": b.get("edid"),
+                            "depth": round(depth, 1)})
+    seen = set()
     for a in hard:
         pa = shape.posed(a)
         for b in hard + walls:

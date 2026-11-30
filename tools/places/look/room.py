@@ -123,6 +123,25 @@ def floor_of(navmesh_jsonl: Path, cut: dict | None = None, near: list | None = N
     return Floor(Va, Ta[keep])
 
 
+def pieces_floor(pieces: list[dict]) -> Floor:
+    """A room made new (an empty copy: none of its source cell's navmesh belongs to it): its floor from the laid
+    pieces' own geometry, each walked 16-unit cell of their highest walked surface (a stair's tread, never the
+    flight under it) as two triangles at its height."""
+    from tools.places import shape
+    V, T = [], []
+    for p in pieces:
+        if p.get("kind") not in ("building", "static") or not p.get("model") or p.get("m") is None:
+            continue
+        s = shape.posed(p)
+        W = s.walk
+        for i, j in zip(*np.nonzero(np.isfinite(W))):
+            x, y, z = (s.i0 + i) * shape.CELL, (s.j0 + j) * shape.CELL, float(W[i, j])
+            b = len(V)
+            V += [[x, y, z], [x + shape.CELL, y, z], [x + shape.CELL, y + shape.CELL, z], [x, y + shape.CELL, z]]
+            T += [[b, b + 1, b + 2], [b, b + 2, b + 3]]
+    return Floor(np.asarray(V, float).reshape(-1, 3), np.asarray(T, int).reshape(-1, 3))
+
+
 def flat_floor(z: float) -> Floor:
     """A room with no walkable mesh to read: no floor heights (nothing is called floating), its floor level z."""
     f = Floor(np.zeros((0, 3)), np.zeros((0, 3), int))

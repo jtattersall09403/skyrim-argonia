@@ -32,6 +32,7 @@ from tools.places import build as B
 from tools.places.people import TRAVEL_STOP
 
 SEAT_TOL = 8.0  # units: one VHGT step
+XMARKER = "Skyrim.esm:00003B"   # the plain marker: an enable parent or a handle, walked to only when a package names it
 STOP_PLAN_TOL, STOP_Z_TOL = 96.0, 128.0  # a routine stop or arrival point is on navmesh within these
 STOP_LEVEL = 48.0   # a stop stands on mesh within this of its own height when any is within reach (a step)
 DECK_TOL = 48.0  # a line's point over a deck stands on a triangle within this of the deck's own surface
@@ -355,13 +356,11 @@ def load_navs(esp: Path, world_rows: dict, plan: dict | None = None, own: dict |
         rec = base64.b64decode(e["navm"])
         fid = struct.unpack_from("<I", rec, 12)[0]
         fk = B.key_of(B.WORLD, fid & 0xFFFFFF)
+        if fk in out:
+            continue
         nv = nvnm.decode(next(p for s, p in esm.subrecords(rec[24:]) if s == b"NVNM"))
         wn = ["Skyrim.esm", B.WORLD]
-        wnav = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
-        if fk in out:
-            out[fk].world_version = wnav   # the world file's record the place overrides: what was there before it
-            continue
-        out[fk] = wnav
+        out[fk] = Nav(fk, "exterior", (x, y), nv, lambda r, wn=wn: B.key_of(wn[r >> 24] if (r >> 24) < 2 else "?", r & 0xFFFFFF))
         out[fk].world = True
     return out if plan is None else this_place(out, plan, set(world_rows))
 
@@ -914,6 +913,27 @@ def check_people(ctx) -> list[str]:
     return bad
 
 
+def held_triangles(ctx, navs: dict) -> dict:
+    """{mesh key: triangles something of the place stands on}: its markers (people's stops and patrol points among
+    them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
+    streets check, which fails a point off the town's main network."""
+    plan = ctx["plan"]
+    # a plain XMarker no package goes to (a quest state's enable parent, a source's own enable or map marker) is a
+    # handle in the record, not a spot anyone walks to
+    went = {p.get(k) for p in (ctx.get("dump") or {}).get("packages", []) for k in ("location", "target")}
+    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")
+           and not (r.get("base") == XMARKER and r.get("fk") not in went)]
+    pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
+    pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
+    idx = nav_index(ctx)
+    out: dict = defaultdict(set)
+    for space, p in pts:
+        hit = idx.at(space, p)
+        if hit and hit[0] in navs:
+            out[hit[0]].add(hit[1])
+    return out
+
+
 def check_navmesh(ctx) -> list[str]:
     navs = ctx["navs"]
     mine_navs = {k: n for k, n in navs.items() if not getattr(n, "world", False)}
@@ -956,8 +976,9 @@ def check_navmesh(ctx) -> list[str]:
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
     # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
     from tools.navmesh import contract
+    held = held_triangles(ctx, mine_navs)
     for fk, n in mine_navs.items():
-        b, notes = contract.split_and_stack(fk, n, getattr(n, "world_version", None))
+        b, notes = contract.split_and_stack(fk, n, held.get(fk))
         bad += b
         NOTES.extend(notes)
     bad += contract.size_limit(mine_navs)

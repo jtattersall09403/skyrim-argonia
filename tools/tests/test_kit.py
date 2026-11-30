@@ -110,3 +110,29 @@ def test_loreisian_entrance_grown_by_the_ayleid_kit():
     assert kit.unjoined(lay[:2]) == [(1, lay[1]["openings"][0])]   # the source's pair meets; the hall's far end open
     assert kit.unjoined(lay) == []
     assert [(i, o["dir"], o["plane"]) for i, o in kit.unjoined(lay[:4])] == [(3, "+X", 1568.0)]
+
+
+def _box(drop: str | None = None, size=512.0, height=320.0):
+    """A closed room as triangles (n, 3, 3): floor, ceiling and four walls; `drop` leaves one wall out (+X)."""
+    s, h = size / 2, height
+    q = {"floor": [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], "ceil": [(-s, -s, h), (s, -s, h), (s, s, h), (-s, s, h)],
+         "+X": [(s, -s, 0), (s, s, 0), (s, s, h), (s, -s, h)], "-X": [(-s, -s, 0), (-s, s, 0), (-s, s, h), (-s, -s, h)],
+         "+Y": [(-s, s, 0), (s, s, 0), (s, s, h), (-s, s, h)], "-Y": [(-s, -s, 0), (s, -s, 0), (s, -s, h), (-s, -s, h)]}
+    tris = []
+    for k, (a, b, c, d) in q.items():
+        if k != drop:
+            tris += [(a, b, c), (a, c, d)]
+    return np.asarray(tris, float)
+
+
+def test_a_closed_room_is_sealed_and_a_missing_wall_leaks():
+    assert kit.leaks(_box(), [[0, 0, 96]]) == []
+    got = kit.leaks(_box("+X"), [[0, 0, 96]])
+    assert len(got) == 1 and all(d[0] > 0 for d in got[0]["dirs"])     # every leak looks out through the +X side
+    assert len(kit.floor_points(_box())) == 16                          # the floor's 128 squares, one point each
+
+
+def test_world_tris_turn_as_a_reference_turns():
+    v = np.array([[0.0, 100.0, 0.0], [1.0, 100.0, 0.0], [0.0, 101.0, 0.0]])
+    w = kit.world_tris(v, np.array([[0, 1, 2]]), [10, 0, 0], np.pi / 2)
+    assert np.allclose(w[0, 0], [110.0, 0.0, 0.0], atol=1e-6)          # at 90 degrees +Y faces +X

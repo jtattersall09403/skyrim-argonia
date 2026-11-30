@@ -193,15 +193,15 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.choice_box",
+   "shape": "result.choice",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.hearing_fade",
+   "shape": "result.fade",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.yield_fight",
+   "shape": "trigger.yield:person@outside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -209,7 +209,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.kill_npc",
+   "shape": "result.kill:person@inside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -221,7 +221,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.spell_test",
+   "shape": "trigger.cast:person@outside",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -237,27 +237,27 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.fade_gone",
+   "shape": "result.fade_gone",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "shape": "owed.learn_power",
+   "shape": "result.learn_power",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.start_found:take",
+   "shape": "start.found:take",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.start_found:death",
+   "shape": "start.found:death",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.yield_fight",
+   "shape": "trigger.yield:person@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.spell_test",
+   "shape": "trigger.cast:person@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
@@ -265,7 +265,7 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "shape": "owed.choice_box",
+   "shape": "result.choice",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
@@ -327,7 +327,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "pair": "trigger.use:door@inside > owed.fade_gone",
+   "pair": "trigger.use:door@inside > result.fade_gone",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -335,7 +335,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "pair": "owed.choice_box > owed.hearing_fade",
+   "pair": "result.choice > result.fade",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -355,7 +355,7 @@
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
-   "pair": "trigger.take:thing@inside > owed.choice_box",
+   "pair": "trigger.take:thing@inside > result.choice",
    "by": "story/design/quests/lines/*.md: the faction outlines"
   },
   {
@@ -399,15 +399,15 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "owed.start_found:take > trigger.line:topic:person@outside",
+   "pair": "start.found:take > trigger.line:topic:person@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "owed.start_found:death > trigger.line:topic:person@outside",
+   "pair": "start.found:death > trigger.line:topic:person@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "trigger.line:topic:person@outside > owed.learn_power",
+   "pair": "trigger.line:topic:person@outside > result.learn_power",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
@@ -415,11 +415,11 @@
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "owed.yield_fight > trigger.line:topic:person@outside",
+   "pair": "trigger.yield:person@outside > trigger.line:topic:person@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   },
   {
-   "pair": "owed.spell_test > trigger.take:thing@outside",
+   "pair": "trigger.cast:person@outside > trigger.take:thing@outside",
    "by": "docs/research/magic/PROPOSAL.md section 8: the communion deeds"
   }
  ]

@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261129T214811",
+ "place_id": "proving-ground",
+ "name": "post 27 of the second row: a banner of its own on a wooden pole",
+ "at": "2026-11-29T21:48:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK049PLACE",
+    "base": "ArgoniaOwn.esp:00C048",
+    "kind": "static",
+    "pos": [
+     10000.0,
+     -470952.0,
+     487.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 246.0
+    },
+    "why": "post 27's marker: a banner of its own, so each station's post is told apart at a glance",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:48:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK050PLACE",
+    "base": "Journey to Baan Malur.esp:0854AB",
+    "kind": "building",
+    "pos": [
+     10000.0,
+     -470978.0,
+     226.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -15.0
+    },
+    "why": "post 27: the plain wooden pole its banner hangs from, its top a hand over the banner's",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T21:48:11Z"
+  }
+ ]
+}

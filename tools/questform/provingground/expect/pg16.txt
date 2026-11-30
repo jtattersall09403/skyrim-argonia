@@ -1,0 +1,8 @@
+station pg16 ARG_PG_PG16 Station 16: A fade to black after which a person is gone
+step 1 ask Hall Keeper 16 to begin
+when stage ARG_PG_PG16 >= 10
+expect enabled alias:ARG_PG_PG16:person.pg16.guest yes
+step 2 leave the hall by its door: the screen goes black and comes back
+when stage ARG_PG_PG16 >= 20
+expect enabled alias:ARG_PG_PG16:person.pg16.guest no
+expect quest ARG_PG_PG16 completed

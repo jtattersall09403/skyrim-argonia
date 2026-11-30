@@ -17,6 +17,7 @@ from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along")
+PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
 HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
 
@@ -401,9 +402,19 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         n = int(o.get("n", 6)) if "n" in o else 6
         tw, thh = w, h
         tiles, caps, rms = [], [], []
-        for i, (p, dv) in enumerate(geom.stations(way, n)):
+        if inside and len(way) >= 2:   # in a room the walk stops a pace short of its end, facing where it arrives
+            (ax_, ay_, *_), (bx_, by_, *rest) = way[-2], way[-1]
+            ln = math.hypot(bx_ - ax_, by_ - ay_)
+            if ln > 2 * PACE:
+                f = (ln - PACE) / ln
+                way = list(way[:-1]) + [[ax_ + (bx_ - ax_) * f, ay_ + (by_ - ay_) * f, *rest]]
+        sts = geom.stations(way, n)
+        if inside:   # in a room the walk stops at its last walkable point: no station off the room's floor
+            sts = [(p, dv) for p, dv in sts if sc.ground.height(p[0], p[1]) is not None] or sts
+            n = len(sts)
+        for i, (p, dv) in enumerate(sts):
             # a person's eye on the walkable ground or a deck at the station, stepped aside out of any piece
-            st = framing.stand(p, [-dv[0], -dv[1]], 60.0, floor_fn(sc, place, inside), framing.blocker(sc.everything(), sc.ground),
+            st = framing.stand(p, [-dv[0], -dv[1]], 60.0, floor_fn(sc, place, inside), framing.blocker(sc.everything(), None if inside else sc.ground),
                                scales=(1.0, 0.0, 2.0, 3.0), turns=(0, 90, -90, 180))
             eye = st["pos"] if st else [p[0], p[1], _floor_at(sc, p[0], p[1]) + geom.EYE]
             c = {"pos": eye, "target": [p[0] + dv[0] * 800, p[1] + dv[1] * 800, eye[2] - geom.EYE * 0.3],
@@ -562,7 +573,7 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
                 on = "the camera stands on or inside its own subject"
     s = capture.score(scored, r["table"], r["id0"], subj, r.get("wide"), sc._names, ins,
                       ground_needed=not inside and not c.get("ortho"), part=bool(c.get("part")), near=near, on_subject=on,
-                      backdrop=room_shells(sc) if inside else None)
+                      backdrop=room_shells(sc) if inside else None, eye_in_room=bool(inside and not c.get("ortho")))
     return s, ids
 
 
@@ -583,10 +594,9 @@ def lens_distance(p: dict, pos) -> float:
 
 
 def room_shells(sc) -> set:
-    """The ids of a room's own shell: buildings and statics wider than capture.ROOM_SHELL (the walls, a cave mound)."""
+    """The ids of a room's own shell (capture.shell: the walls, a cave mound, a kit room's halls and chambers)."""
     if not hasattr(sc, "_shells"):
-        sc._shells = {p["id"] for p in sc.pieces if p.get("model") and p.get("kind") in ("building", "static")
-                      and capture._plan(p) > capture.ROOM_SHELL}
+        sc._shells = {p["id"] for p in sc.pieces if capture.shell(p)}
     return sc._shells
 
 
@@ -1442,8 +1452,11 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
 
 def next_n(sc, sess, suffix: str) -> int:
     """The session's next hand number whose LOOK id is free in the place. The counter restarts with each session
-    while the rows an earlier session committed keep their ids, so a number already taken is skipped."""
+    while the rows an earlier session committed keep their ids, so a number already taken is skipped, in any space
+    of the place (a scene inside a room holds only that room's refs; a form id is the place's, whatever its space)."""
     taken = set(getattr(sc, "refs", None) or {})
+    for sp in ((getattr(sc, "files", None) or {}).get("spaces") or {}).values():
+        taken |= {r.get("id") for r in sp.get("refs") or []}
     while True:
         sess["n"] = sess.get("n", 0) + 1
         stem = f"{sc.place_id}.LOOK{sess['n']:03d}"
