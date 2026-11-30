@@ -46,6 +46,7 @@ def records() -> dict:
         if it is None:
             continue
         items.append({"item": k, "sig": it["sig"], "tier": split.item_tier(it)[0], "edid": it["edid"],
+                      "kind": split.power_kind(it), "unpowered": split.power_of(it) is None,
                       **({"name": gear[k]["name"]} if gear[k].get("name") else {}),
                       **({"disenchant": True} if gear[k].get("disenchant") else {})})
         o = split.ladder_override(it)
@@ -112,8 +113,13 @@ def check(out: Path = OUT, esm: Path | None = None) -> int:
             bad.append(f"override {o['item']}: built power {pw} value {got.get('value')}, the ladder's {o['power']} {o['value']}")
     stats = split.power_table()
     for it in doc["items"]:        # the cross-check: every ladder item now has its tier's power
+        # its kind is read from its source record: the copy's own weapon-type keyword (Animated Armoury's pike) lives in
+        # a plugin this read does not load, and a pike read as its fallback greatsword is held to the wrong base; an
+        # item whose own record has no power (a blowgun whose darts do the harm, a sap) is left as its mod made it
+        if it.get("unpowered"):
+            continue
         got = rec.item(ours.get(it["item"], "")) or {}
-        kind = split.power_kind(got) if got else None
+        kind = it.get("kind") or (split.power_kind(got) if got else None)
         base = ((stats.get(kind) or {}).get("stats") or {}).get(it["tier"]) if kind else None
         pw = got.get("damage") if got.get("sig") == "WEAP" else got.get("rating")
         if base and pw is not None and abs(float(pw) - base["power"]) > 0.5:

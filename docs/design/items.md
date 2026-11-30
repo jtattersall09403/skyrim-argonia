@@ -417,7 +417,10 @@ long as its tier under the keyword-and-value rule it was stocked by fits. A row 
 `smithing check` reads a world file that carries the ladder and proves three things:
 
 - every item is copied;
-- every override's stats are the ladder's, and every item has its tier's power;
+- every override's stats are the ladder's, and every item has its tier's power for its own weapon type, read from its
+  source record (a pike is held to Skyrim's pike of its tier, not to the greatsword its animation type falls back
+  to); an item whose own record has no damage (Ruddy88's blowgun, whose darts do the harm; Maleficus' sap) has no
+  override and is left as its mod made it;
 - every recipe is one COBJ at the right bench, with the right perk and ingredients.
 
 The small test world proves it, and a places build in a scratch `--out` proves the places path.

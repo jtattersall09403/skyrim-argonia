@@ -33,8 +33,14 @@ def fields(r) -> dict:
     return out
 
 
-def check(npcs: dict) -> tuple[list, int]:
-    """npcs: editor id -> subrecord dict. -> (faults, band copies checked)."""
+def _kw(f: dict) -> list[int]:
+    b = b"".join(f.get("KWDA") or [])
+    return list(struct.unpack(f"<{len(b) // 4}I", b))
+
+
+def check(npcs: dict, band_keywords: set[int] = frozenset()) -> tuple[list, int]:
+    """npcs: editor id -> subrecord dict; band_keywords: the keywords a band adds (the alarm calls' predator marks,
+    NewWorldAlarm.Mark). -> (faults, band copies checked)."""
     faults, n = [], 0
     for ed, f in sorted(npcs.items()):
         if not ed.startswith("ANW_Eco_"):
@@ -46,7 +52,10 @@ def check(npcs: dict) -> tuple[list, int]:
             faults.append(f"{ed}: no source copy {base.rsplit('_D', 1)[0]} in the file")
             continue
         kit = "DOFT" in f and f.get("DOFT") != src.get("DOFT")
+        kws = [x for x in _kw(f) if x not in band_keywords] == [x for x in _kw(src) if x not in band_keywords]
         for k in set(f) | set(src):
+            if k in ("KWDA", "KSIZ") and kws:
+                continue
             if k in BAND_FIELDS or (kit and k in KIT_FIELDS) or f.get(k) == src.get(k):
                 continue
             faults.append(f"{ed}: {k} differs from its source")
@@ -73,9 +82,10 @@ def main(argv=None) -> int:
     ap.add_argument("--esm", default=str(ESM))
     a = ap.parse_args(argv)
     from tools.argonia_world.esm import Plugin
-    p = Plugin.read(a.esm, {"NPC_"})
+    p = Plugin.read(a.esm, {"NPC_", "KYWD"})
     npcs = {r.edid: fields(r) for r in p.records("NPC_") if r.edid}
-    faults, n = check(npcs)
+    band = {r.formid for r in p.records("KYWD") if (r.edid or "").startswith("ANW_AlarmPredator")}
+    faults, n = check(npcs, band)
     print(f"loot check: {n} band copies, {len(faults)} faults")
     for x in faults[:30]:
         print("  " + x)

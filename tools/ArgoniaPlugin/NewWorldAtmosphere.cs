@@ -210,6 +210,10 @@ static class NewWorldAtmosphere
                         CompareOperator = CompareOperator.EqualTo, ComparisonValue = 0 });
                     if (d.LoopAndRumble is { } lr && lr.Loop != SoundDescriptor.LoopType.None) lr.Loop = SoundDescriptor.LoopType.EnvelopeSlow;
                 }
+                // Dawnguard's override of Skyrim's day insects silences them under its eclipse (GetIsCurrentWeather
+                // DLC1Eclipse == 0); our climate has no eclipse and Dawnguard is no master of ours: the condition goes
+                d.Conditions.RemoveAll(x => x.Data is IGetIsCurrentWeatherConditionDataGetter g
+                    && g.Weather.Link.FormKey.ModKey.FileName == "Dawnguard.esm");
                 mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;
             }
         // our own pieces (soundscape.py; files under Data\Sound\fx\argonia\amb): a descriptor shaped as Skyrim's marsh day
@@ -235,6 +239,10 @@ static class NewWorldAtmosphere
                 }
                 var hs = e.GetProperty("hours");
                 Hours(d, hs[0].GetSingle(), hs[1].GetSingle());
+                // Dawnguard's override of Skyrim's day insects silences them under its eclipse (GetIsCurrentWeather
+                // DLC1Eclipse == 0); our climate has no eclipse and Dawnguard is no master of ours: the condition goes
+                d.Conditions.RemoveAll(x => x.Data is IGetIsCurrentWeatherConditionDataGetter g
+                    && g.Weather.Link.FormKey.ModKey.FileName == "Dawnguard.esm");
                 mod.SoundDescriptors.Add(d); keys[d.EditorID!] = d.FormKey;
             }
         NewWorldAlarm.Spec = spec.TryGetProperty("alarm", out var al) ? al.Clone() : null;

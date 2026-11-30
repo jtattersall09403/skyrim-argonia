@@ -55,7 +55,7 @@ PATCHES = {"START_PLACE": START_PLACE, "WALK": []}
 PLAY_ESM, PLAY_WORLD = "ArgoniaSmallWorld.esm", "ArgoniaSmallWorld"     # the world's name, letter for letter as long
 REAL_ESM, REAL_WORLD = "ArgoniaNewWorld.esm", "ArgoniaBlackMarsh"
 # the rebuild's stages that run on the block, and the read-back's groups that judge a block's file
-STAGES = ("tools", "land", "landcover", "cells", "place", "edits", "paint", "ground-patch", "mist", "navmesh", "map", "ecology", "dressing", "smithing", "esm", "readback")
+STAGES = ("tools", "land", "landcover", "cells", "place", "edits", "paint", "ground-patch", "mist", "atmosphere", "navmesh", "map", "ecology", "dressing", "smithing", "esm", "readback")
 # the block's own edits of single placed things (the province's name cells the block does not hold): a file beside
 # the block, absent until a test of the edits writes rows to it (`small tool tools.newworld.place edit ... --edits <it>`)
 EDITS = "out/newworld-small/placed_edits.jsonl"
@@ -72,12 +72,12 @@ READBACK_OFF = (
     ("stronger mist", "a share over the province's swamp and marsh"),
     ("NAVM on every non-margin land cell", "the navmesh keeps one cell inside the grid's edge: the province's margin, the block's own land"),
     ("settlement-pair paths", "counts the province's twenty pairs"),
+    ("every city and town plays its own piece", "counts the province's cities and towns: the block holds none"),
 )
 # checks whose rows judge the whole province: named here, each with why, and left out of the block's run
 NOT_ON_A_BLOCK = {
     "landings": "every place of the province has its landing: the block holds one place",
     "relief": "regions read apart across the province; the land reaches past the picture",
-    "atmosphere": "the records' spec is the world's own: the block reads the real build's",
     "height-fog": "it stages the mod stack",
     "upload": "nothing of the block is kept in the bucket",
 }
@@ -149,7 +149,7 @@ def cut(src: Path, dst: Path = ROOT, block=BLOCK) -> dict:
     _atomic(dst / "water_flow_cells.json", json.dumps(flow).encode())
     # in the picture's own pixels, or the world's own tables: whole
     for name in ("cell_region.json", "water_classified.json", "water_classified.png", "terrain/places_terrain.json",
-                 "research/flora_catalogue.json", "research/hollow_extra.json", "plugin/atmosphere.json"):
+                 "research/flora_catalogue.json", "research/hollow_extra.json"):
         (dst / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / name, dst / (name + ".tmp"))
         os.replace(dst / (name + ".tmp"), dst / name)
@@ -219,6 +219,10 @@ def tool(argv: list[str]) -> int:
         for m in keyed.TOOLS[argv[1]][::2]:
             importlib.import_module(m)
     reroot()
+    import inspect
+    if not inspect.signature(mod.main).parameters:    # a tool that reads sys.argv itself (soundscape)
+        sys.argv = [name, *argv[1:]]
+        return int(mod.main() or 0)
     return int(mod.main(argv[1:]) or 0)
 
 
@@ -341,13 +345,12 @@ def stages(src: Path) -> tuple:
                     cmds=((*me, "cut", "--from", str(src)),), checks=((*me, "holds", "--from", str(src)),),
                     reads=("src:tools/newworld/small/*.py", "src:newworld/story/data/db/*.jsonl", f"ext:{src}/terrain/build.json", f"ext:{src}/terrain/heightmap.npy",
                            f"ext:{src}/water_classified.json", f"ext:{src}/water_flow_cells.json", f"ext:{src}/cell_region.json",
-                           f"ext:{src}/scope_cells.json", f"ext:{src}/plugin/atmosphere.json"),
+                           f"ext:{src}/scope_cells.json"),
                     writes=("out:newworld-small/terrain/build.json", "out:newworld-small/cut.json", "out:newworld-small/scope_cells.json",
                             "out:newworld-small/margin_cells.json", "out:newworld-small/water_flow_cells.json",
                             "out:newworld-small/cell_region.json", "out:newworld-small/water_classified.json",
                             "out:newworld-small/water_classified.png", "out:newworld-small/terrain/places_terrain.json",
-                            "out:newworld-small/research/flora_catalogue.json", "out:newworld-small/research/hollow_extra.json",
-                            "out:newworld-small/plugin/atmosphere.json", "db:*"),
+                            "out:newworld-small/research/flora_catalogue.json", "out:newworld-small/research/hollow_extra.json", "db:*"),
                     gb=0.5, minutes=0.1)]
     for s in rb.STAGES:
         if s.name not in STAGES:
