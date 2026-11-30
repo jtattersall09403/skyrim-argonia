@@ -22,28 +22,45 @@ static class Shrine
         var mod = ctx.Mod;
         foreach (var s in rows.EnumerateArray())
         {
-            var mg = s.GetProperty("mgef");
-            var m = (MagicEffect)Cache.Resolve<IMagicEffectGetter>(C.Fk(mg.GetProperty("from").GetString()!)).Duplicate(C.Fk(mg.GetProperty("fk").GetString()!));
-            m.EditorID = mg.GetProperty("edid").GetString();
-            m.Name = T(mg.GetProperty("name").GetString()!);
-            m.Description = T(mg.GetProperty("description").GetString()!);
-            m.Archetype.ActorValue = Enum.Parse<ActorValue>(mg.GetProperty("actor_value").GetString()!);
-            mod.MagicEffects.Add(m);
+            // one magic effect per blessed value the record names (its own fortify effect on that actor value)
+            var made = new List<(MagicEffect m, JsonElement row)>();
+            foreach (var mg in s.GetProperty("mgefs").EnumerateArray())
+            {
+                var m = (MagicEffect)Cache.Resolve<IMagicEffectGetter>(C.Fk(mg.GetProperty("from").GetString()!)).Duplicate(C.Fk(mg.GetProperty("fk").GetString()!));
+                m.EditorID = mg.GetProperty("edid").GetString();
+                m.Name = T(mg.GetProperty("name").GetString()!);
+                m.Description = T(mg.GetProperty("description").GetString()!);
+                m.Archetype.ActorValue = Enum.Parse<ActorValue>(mg.GetProperty("actor_value").GetString()!);
+                mod.MagicEffects.Add(m);
+                made.Add((m, mg));
+            }
 
             var sp = s.GetProperty("spell");
             var spell = (Spell)Cache.Resolve<ISpellGetter>(C.Fk(sp.GetProperty("from").GetString()!)).Duplicate(C.Fk(sp.GetProperty("fk").GetString()!));
             spell.EditorID = sp.GetProperty("edid").GetString();
             spell.Name = T(sp.GetProperty("name").GetString()!);
             var swap = C.Fk(sp.GetProperty("swap_effect").GetString()!);
-            var swapped = 0;
-            foreach (var e in spell.Effects.Where(e => e.BaseEffect.FormKey == swap))
+            var at = spell.Effects.FindIndex(e => e.BaseEffect.FormKey == swap);
+            if (at < 0 || spell.Effects.Count(e => e.BaseEffect.FormKey == swap) != 1)
+                throw new InvalidDataException($"{spell.EditorID}: not one effect of {C.Key(swap)} in the vanilla blessing");
+            var vanilla = spell.Effects[at];
+            spell.Effects.RemoveAt(at);
+            for (var k = 0; k < made.Count; k++)   // in the vanilla effect's place, in the order the record says them
             {
+                var (m, row) = made[k];
+                var e = vanilla.DeepCopy();
                 e.BaseEffect.SetTo(m.FormKey);
-                e.Data!.Magnitude = (float)sp.GetProperty("magnitude").GetDouble();
+                e.Data!.Magnitude = (float)row.GetProperty("magnitude").GetDouble();
                 e.Data.Duration = sp.GetProperty("duration").GetInt32();
-                swapped++;
+                if (row.TryGetProperty("race", out var race) && race.ValueKind == JsonValueKind.String)
+                {   // a blessing for one race alone, or for every race but it ("for an Argonian, ...")
+                    var d = new GetIsRaceConditionData();
+                    d.Race.Link.SetTo(C.Fk(race.GetString()!));
+                    e.Conditions.Add(new ConditionFloat { CompareOperator = CompareOperator.EqualTo,
+                        ComparisonValue = row.GetProperty("race_is").GetBoolean() ? 1 : 0, Data = d });
+                }
+                spell.Effects.Insert(at + k, e);
             }
-            if (swapped != 1) throw new InvalidDataException($"{spell.EditorID}: {swapped} effects of {C.Key(swap)} in the vanilla blessing (want 1)");
             mod.Spells.Add(spell);
 
             var ms = s.GetProperty("message");

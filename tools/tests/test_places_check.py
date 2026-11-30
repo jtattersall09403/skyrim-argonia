@@ -502,6 +502,30 @@ def test_a_broken_shrine_fails_services(what):
         assert any("no shrine ref: the draft must add one" in x for x in got)
 
 
+def test_the_blessing_is_what_the_record_names_and_a_race_clause_splits_it():
+    from tools.places import build as B
+    got = B.blessing_effects("the Hist's sap pool: a blessing of waterbreathing from the tree-minder, and for an "
+                             "Argonian, who already breathes water, a blessing of resist poison")
+    assert [(e["actor_value"], e["race_is"]) for e in got] == [("WaterBreathing", False), ("PoisonResist", True)]
+    assert got[0]["race"] == "Skyrim.esm:013740"
+    assert [e["actor_value"] for e in B.blessing_effects("cures disease and gives Resist Fire for eight hours")] == ["ResistFire"]
+    assert [e["actor_value"] for e in B.blessing_effects("a blessing of the Hist")] == ["ResistDisease"]
+
+
+def test_a_shrine_missing_the_records_blessing_or_its_race_fails_services():
+    c = shrine_ctx()
+    c["gives"][-1]["detail"] = "a blessing of waterbreathing, and for an Argonian, a blessing of resist poison"
+    got = C.run(c)["services"]
+    assert any("Waterbreathing effect" in x for x in got), got
+    eff = c["dump"]["spells"][0]["effects"]
+    eff[0].update(actor_value="WaterBreathing", races=[{"race": "Skyrim.esm:013740", "is": False}])
+    eff.insert(1, {"mgef": k(0x64), "actor_value": "PoisonResist", "magnitude": 10.0, "duration": 28800, "area": 0,
+                   "races": [{"race": "Skyrim.esm:013740", "is": True}]})
+    assert not C.run(c)["services"]
+    eff[1]["races"] = []
+    assert any("Resist Poison is for Skyrim.esm:013740 alone" in x for x in C.run(c)["services"])
+
+
 def boat_ctx(what=None):
     """The good fixture plus a boat stop: a boatman of ours in a boatman faction, the network's one route from the
     place to Truowa (20 gold), and his line to Truowa's arrival point."""

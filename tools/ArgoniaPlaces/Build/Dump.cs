@@ -160,7 +160,9 @@ static class Dump
             {
                 var has = cache.TryResolve<IMagicEffectGetter>(e.BaseEffect.FormKey, out var me);
                 return new Dictionary<string, object?> { ["mgef"] = C.Key(e.BaseEffect.FormKey), ["mgef_edid"] = has ? me!.EditorID : null,
-                    ["actor_value"] = has ? me!.Archetype.ActorValue.ToString() : null, ["magnitude"] = e.Data?.Magnitude, ["duration"] = e.Data?.Duration, ["area"] = e.Data?.Area };
+                    ["actor_value"] = has ? me!.Archetype.ActorValue.ToString() : null, ["magnitude"] = e.Data?.Magnitude, ["duration"] = e.Data?.Duration, ["area"] = e.Data?.Area,
+                    ["races"] = e.Conditions.OfType<IConditionFloatGetter>().Where(c => c.Data is IGetIsRaceConditionDataGetter)
+                        .Select(c => new Dictionary<string, object?> { ["race"] = C.Key(((IGetIsRaceConditionDataGetter)c.Data).Race.Link.FormKey), ["is"] = c.ComparisonValue == 1 }).ToList() };
             }).ToList(),
         }).ToList();
         var messages = mod.Messages.Select(ms => new Dictionary<string, object?> { ["fk"] = C.Key(ms.FormKey), ["edid"] = ms.EditorID, ["text"] = ms.Description.String }).ToList();

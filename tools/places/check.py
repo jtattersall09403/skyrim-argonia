@@ -1249,12 +1249,19 @@ def shrine_problems(ctx: dict, m: dict) -> list[str]:
             if sp is None:
                 bad.append(f"TempleBlessing {props.get('TempleBlessing')} is not a spell of ours")
             else:
-                eff = [e for e in sp["effects"] if e.get("actor_value") == "ResistDisease"]
-                if not eff:
-                    bad.append(f"{sp.get('edid')} has no Resist Disease effect")
-                elif not all(e.get("duration") == SHRINE_SECONDS and (e.get("magnitude") or 0) > 0 for e in eff):
-                    bad.append(f"{sp.get('edid')}: Resist Disease must last {SHRINE_SECONDS} s at a fixed magnitude above 0 "
-                               f"(has {[(e.get('magnitude'), e.get('duration')) for e in eff]})")
+                for want in B.blessing_effects(next((g.get("detail") for g in ctx.get("gives") or []
+                                                   if g.get("give_kind_id") == "shrine-blessing"), None)):
+                    av = want["actor_value"]
+                    eff = [e for e in sp["effects"] if e.get("actor_value") == av]
+                    if not eff:
+                        bad.append(f"{sp.get('edid')} has no {want['name']} effect, which the record's blessing names")
+                    elif not all(e.get("duration") == SHRINE_SECONDS and (e.get("magnitude") or 0) > 0 for e in eff):
+                        bad.append(f"{sp.get('edid')}: {want['name']} must last {SHRINE_SECONDS} s at a fixed magnitude "
+                                   f"above 0 (has {[(e.get('magnitude'), e.get('duration')) for e in eff]})")
+                    elif want.get("race") and not any({"race": want["race"], "is": want["race_is"]} in (e.get("races") or [])
+                                                      for e in eff):
+                        bad.append(f"{sp.get('edid')}: {want['name']} is for "
+                                   f"{'' if want['race_is'] else 'every race but '}{want['race']} alone, and has no such condition")
             msg = msgs.get(props.get("BlessingMessage") or "")
             if msg is None or not (msg.get("text") or "").strip():
                 bad.append(f"BlessingMessage {props.get('BlessingMessage')} is not a message of ours with text")

@@ -85,6 +85,10 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
   Hist the tools add in the town's middle; never a gland, a root or a dead twin. Where the Hist has quest states (a
   sick and a healed tree are two refs), name the one ref standing in every living state, the tap where its minder
   kneels, as `draft.shrine.ref` and run `draft stations`; the place map then shows one shrine. Look at it.
+- The blessing is what the record's shrine-blessing give names (waterbreathing, resist poison, resist fire, fortify
+  health and the rest, each for eight hours at vanilla's magnitude; "for an Argonian, ..." gives what follows to that
+  race alone and what comes before to every other): the build reads the give's words (`build.blessing_effects`),
+  and a give that names none blesses with Resist Disease. Word the give as the blessing it is.
 
 ## Banners and signs
 

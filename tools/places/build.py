@@ -2209,15 +2209,58 @@ SHRINE = {  # the vanilla blessing, measured on Skyrim.esm's TempleBlessingScrip
     "activator": "Hist", "spell": "Blessing of the Hist", "message": "You are blessed by the Hist.",
     "effect_text": "Resist <mag>% of disease for <dur> seconds.",
 }
+# What a record's blessing gives, in the words of its shrine-blessing give: words -> (actor value, name, magnitude,
+# effect text). Vanilla's magnitudes: 25 for Health, Magicka, Stamina; 10 for every other blessed value.
+BLESSING_WORDS = [
+    (r"water ?breathing", ("WaterBreathing", "Waterbreathing", 10, "Can breathe underwater for <dur> seconds.")),
+    (r"resist(?:ance to)? poison", ("PoisonResist", "Resist Poison", 10, "Resist <mag>% of poison for <dur> seconds.")),
+    (r"resist(?:ance to)? disease", ("ResistDisease", "Resist Disease", 10, SHRINE["effect_text"])),
+    (r"resist(?:ance to)? fire", ("ResistFire", "Resist Fire", 10, "Resist <mag>% of fire damage for <dur> seconds.")),
+    (r"fortify health", ("Health", "Fortify Health", 25, "Health is increased by <mag> points for <dur> seconds.")),
+    (r"regenerates? stamina", ("StaminaRate", "Fortify Stamina Regen", 10,
+                               "Stamina regenerates <mag>% faster for <dur> seconds.")),
+    (r"fortify alchemy", ("AlchemyModifier", "Fortify Alchemy", 10, "Potions you make are <mag>% stronger for <dur> seconds.")),
+    (r"fortify heavy armou?r", ("HeavyArmorModifier", "Fortify Heavy Armor", 10,
+                                "Heavy Armor skill is increased by <mag> points for <dur> seconds.")),
+]
+RACE_CLAUSE = re.compile(r"\bfor an? (Argonian)\b", re.I)    # "..., and for an Argonian, ..., a blessing of X"
+RACE_FORM = {"argonian": "Skyrim.esm:013740"}               # ArgonianRace
+
+
+def blessing_effects(detail: str | None) -> list[dict]:
+    """The effects a shrine's blessing gives, read from the record's shrine-blessing words in the order said: each
+    {actor_value, name, magnitude, text, race?, race_is?}. Words after "for an Argonian" give that race alone and the
+    words before it every other race. Nothing named: vanilla's shape on Resist Disease."""
+    detail = detail or ""
+    m = RACE_CLAUSE.search(detail)
+    parts = [(detail[:m.start()], m.group(1).lower(), False), (detail[m.end():], m.group(1).lower(), True)] if m \
+        else [(detail, None, None)]
+    out = []
+    for text, race, race_is in parts:
+        found = sorted((mm.start(), v) for pat, v in BLESSING_WORDS for mm in [re.search(pat, text, re.I)] if mm)
+        for _, (av, name, mag, txt) in found:
+            row = {"actor_value": av, "name": name, "magnitude": mag, "text": txt}
+            if race:
+                row.update(race=RACE_FORM[race], race_is=race_is)
+            out.append(row)
+    if not out:
+        out = [{"actor_value": "ResistDisease", "name": "Resist Disease", "magnitude": SHRINE["magnitude"],
+                "text": SHRINE["effect_text"]}]
+    return out
 
 
 def plan_shrines(P: dict, S: dict, ids: Ids) -> list[dict]:
     """Each shrine of place.json stations (the Hist `found` there: the source's own, one the agent placed by hand, or
     the one the tools `added`) becomes the vanilla temple shrine: the ref keeps its id and form key, its base becomes
-    an activator of ours with the old base's model and TempleBlessingScript, whose blessing is a spell of ours (Resist
-    Disease, fixed magnitude, eight hours), a message of ours and vanilla's remove message."""
+    an activator of ours with the old base's model and TempleBlessingScript, whose blessing is a spell of ours (what
+    the record's shrine-blessing give names, `blessing_effects`, each at a fixed magnitude for eight hours, an effect
+    for one race conditioned on it), a message of ours and vanilla's remove message."""
     from tools.places import people as ppl
     out = []
+    pid_ = P["place"]["place_id"]
+    detail = next((g.get("detail") for g in jsonl(DB / "place_give.jsonl")
+                   if g["place_id"] == pid_ and g["give_kind_id"] == "shrine-blessing"), None)
+    effects = blessing_effects(detail)
     stn = P["place"].get("stations") or {}
     shrine_ids = list(dict.fromkeys(list((stn.get("found") or {}).get("shrine") or [])
                                     + [r.get("id") for r in stn.get("added") or [] if r.get("station") == "shrine"]))
@@ -2236,10 +2279,13 @@ def plan_shrines(P: dict, S: dict, ids: Ids) -> list[dict]:
                               {"name": "TempleBlessing", "type": "object", "value": spel},
                               {"name": "BlessingMessage", "type": "object", "value": mesg},
                               {"name": "AltarRemoveMsg", "type": "object", "value": SHRINE["remove_msg"]}]}]},
-            "mgef": {"fk": mgef, "edid": f"ANP_{pid}_ResistDiseaseFFSelf", "from": SHRINE["mgef_from"], "actor_value": "ResistDisease",
-                     "name": "Resist Disease", "description": SHRINE["effect_text"]},
+            "mgefs": [{"fk": mgef if k == 0 else ids(f"mgef:shrine:{ref['id']}:{e['actor_value']}"),
+                       "edid": f"ANP_{pid}_{e['actor_value']}FFSelf" + (f"_{n}" if k else ""), "from": SHRINE["mgef_from"],
+                       "actor_value": e["actor_value"], "name": e["name"], "description": e["text"],
+                       "magnitude": e["magnitude"], "race": e.get("race"), "race_is": e.get("race_is")}
+                      for k, e in enumerate(effects)],
             "spell": {"fk": spel, "edid": f"ANP_{pid}_Blessing_{n}", "name": SHRINE["spell"], "from": SHRINE["spell_from"],
-                      "swap_effect": SHRINE["swap_effect"], "mgef": mgef, "magnitude": SHRINE["magnitude"], "duration": SHRINE["duration"]},
+                      "swap_effect": SHRINE["swap_effect"], "duration": SHRINE["duration"]},
             "message": {"fk": mesg, "edid": f"ANP_{pid}_BlessingMsg_{n}", "text": SHRINE["message"]},
         })
         ref["base"] = acti  # last: the navmesh and the clearance read the old base's model
