@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { api, API_BASE } from './api.js';
 import { off } from './offline.js';
+import { nextSaveState } from './save_state.js';
 import { frameGate, REBUILDING } from './frame_gate.js';
 import { OfflineUI } from './offline_ui.js';
 import { loadBundle, seatZ } from './bundle.js';
@@ -631,6 +632,7 @@ class Studio {
     if (this.place && this.dirtySave && !this.finalised && this.log) { clearTimeout(this.autoT); try { await this.autosave(); } catch { /* said on the line */ } }
     clearTimeout(this.autoT); clearTimeout(this.reopenTimer);
     this.revs = {}; this.finalised = false; this.dirtySave = false; this.saveError = null;
+    const line = $('#save-state'); if (line) line.dataset.state = '';   // the place left's red line is not the next place's
     this.selection = new Set(); this.srcSel = [];
     if (this.panels) this.panels.droppedFor = null;
   }
@@ -640,7 +642,7 @@ class Studio {
     clearTimeout(this.autoT); this.autoT = setTimeout(() => this.autosave(), 1500);
   }
   saveState(s) {
-    const el = $('#save-state'); el.dataset.state = s;
+    const el = $('#save-state'); s = nextSaveState(el.dataset.state, s); el.dataset.state = s;
     el.textContent = { saved: 'Stored on the build machine', unsaved: 'Unsaved changes', saving: 'Saving…',
       failed: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open. Trying again.`,
       conflict: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open.`, tablet: 'Kept on this tablet' }[s];

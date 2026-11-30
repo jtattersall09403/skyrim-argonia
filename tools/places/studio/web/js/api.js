@@ -2,6 +2,7 @@
 // write is kept on this device and every read comes from what it holds; what needs the build machine says so.
 import { off, Unavailable } from './offline.js';
 import { seatAt } from './seat.js';
+import { readSaveAnswer } from './save_state.js';
 const BASE = (globalThis.STUDIO_API || '') + '/api';
 export const API_BASE = BASE;
 
@@ -55,10 +56,10 @@ const online = {
     const r = await fetch(`${BASE}/place/${id}/saves/${encodeURIComponent(sid)}`, {
       method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 409) return { conflict: true, ...j };
-    if (!r.ok) throw Object.assign(new Error(j.error || `the build machine answered ${r.status}`), { status: r.status });
     // stored only when the server says so: an answer with no revision (a sign-in page, a proxy) is not a store
-    if (typeof j.rev !== 'number') throw Object.assign(new Error('the build machine did not confirm it stored the save'), { status: r.status });
+    const said = readSaveAnswer(r.status, j);
+    if (said.conflict) return { conflict: true, ...j };
+    if (!said.stored) throw Object.assign(new Error(said.error), { status: r.status });
     return j;
   },
   finalise: (id, save_id) => getJSON(`/place/${id}/finalise`, {
