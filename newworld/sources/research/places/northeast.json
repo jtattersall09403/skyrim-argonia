@@ -3847,7 +3847,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the household's lord, a Velothi wraith in the vault that the bronze key opens",
+     "detail": "the household's lord, a Velothi wraith in the vault opened by the bronze key",
      "count": 1,
      "reward": "gold-hoard"
     },
