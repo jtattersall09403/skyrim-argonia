@@ -1,0 +1,28 @@
+# Karsh-Naal Camp (tribal-camp-m2-m68): state
+
+**What it is.** A camp of tribeless Naga in the Valley of Storms, held for the Unbound, who pay the Naga to guard the
+sap their crews draw. Its record's disposition is **hostile** ("a camp whose own people attack"). MN04 (The Sap Camp)
+is set here: Sesk is caged at the west edge, and the key is on Jeeta-Sakka at the longhouse fire. Its source is
+Ree-An-Wo (King of the Murkmire), carried whole; the longhouse and its cellar come from Dushnikh Yal. It has no
+native law.
+
+**Owner.** Notes n1 (the ruin top's hollow corner) and n2 (a hollow-backed cliff rock by the river) were answered on
+2026-11-29. Nothing is held in his browsers and he has no autosave for this place (checked 2026-11-30).
+
+**Decisions (2026-11-30, the change for issue #108):**
+- The guards' question is case (a): a hostile-held camp. MN04's three guards (hostile, enabled from the start) belong
+  among the camp's people. `spacing` reads `place_danger.disposition_id` and does not judge a hostile-held place's
+  quest hostiles or what they guard. `draft.plan.hostiles` says person by person who each of the eight is.
+- On a hut camp's indoors rule, the six residents work at their spots by the fire camp from 8 to 12, then keep to the
+  longhouse (Hesseth in the cellar with the pay). That puts 67% of their day indoors. Sileeth and Vuxalt spend the
+  late evening at the fire camp, the other four at home. No law chest.
+- The promises p13 and p19 now point at today's reworded MN03 and MN04 lines. The stale overlap entry (the sleeping
+  mat on the rug) is deleted.
+
+**For the quest lane (not this place's files):**
+- Jeeta-Sakka is the place's own person, cast as MN04's hostile Jeeta-Sakka.
+- The guards are built VeryAggressive and share no faction with the camp's people.
+
+**Last check.** `spacing`: 0 failing. The promises check passes.
+
+**Next.** Land with `tooling/place_land.sh`, then read the built check.

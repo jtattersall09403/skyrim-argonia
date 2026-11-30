@@ -1,0 +1,420 @@
+{
+ "save_id": "agent-20261130T162125",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: Sileeth and Vuxalt spend the late evening at the fire camp, the other four at home in the longhouse, as a camp's evening goes",
+ "at": "2026-11-30T16:21:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY",
+    "name": "Vuxalt",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1306",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4D",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44331,
+      125642
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4D",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44331,
+        125642
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44331,
+        125642
+       ],
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY",
+    "name": "Vuxalt",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1306",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4D",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44331,
+      125642
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4D",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44331,
+        125642
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Vuxalt spends the late evening by the fire camp",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:21:25Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT",
+    "name": "Sileeth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1305",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4E",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4E",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT",
+    "name": "Sileeth",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D1305",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4E",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4E",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "note": "Sileeth spends the late evening by the fire camp",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:21:25Z"
+  }
+ ]
+}
