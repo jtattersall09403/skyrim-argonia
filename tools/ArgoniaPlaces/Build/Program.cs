@@ -23,6 +23,7 @@ return (args.FirstOrDefault()) switch
     "ownfurn" => Own.Check(args[1], args[2]),
     "write" => Write.Run(args[1], args[2], args[3..]),
     "world" => Read.World(args[1], args[2], args[3]),
+    "linktest" => Write.LinkTest(),
     _ => Usage(),
 };
 

@@ -31,3 +31,15 @@ def test_the_builder_reads_the_mainland_of_a_split_world_by_name(tmp_path):
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert json.loads(out.read_text())["world_edid"] == plan["mainland"]["edid"]
+
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_copy_names_the_worlds_ladder_copy_and_a_link_into_no_master_fails_by_name():
+    """Write.LinkWorldCopies: a copied outfit naming a ladder item the world file carries names the world's copy; a link
+    left into a plugin that is not a master fails the write naming the record, its place and the key."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "linktest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert got["linked"] == "World.esm:000123"
+    assert "ANW_A_Outfit" in got["failed"] and "place fx" in got["failed"] and "Asset.esp:000900" in got["failed"]

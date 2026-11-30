@@ -163,6 +163,8 @@ static class Write
                               + ItemLadder.Write(mod, fc, _ => fc.NextIdTake(), ladder).line);
         Phase("items ladder");
         var ctx = new Ctx { Mod = mod, Fc = fc, World = world };
+        var madeBy = new Dictionary<FormKey, string>();   // each record of ours -> the place whose plan first made it
+        foreach (var r in mod.EnumerateMajorRecords()) madeBy[r.FormKey] = "none (the items ladder)";
         People.Fc = fc;
         ctx.Allowed.UnionWith(Masters.Select(m => ModKey.FromFileName(m)));
         ctx.Allowed.Add(world.ModKey);
@@ -372,6 +374,7 @@ static class Write
                 Own.Build(ctx, own);
             if (plan.TryGetProperty("stock", out var stock) && stock.ValueKind == JsonValueKind.Object)
                 Stock.Build(ctx, stock);
+            foreach (var r in mod.EnumerateMajorRecords()) madeBy.TryAdd(r.FormKey, pid);
             Console.WriteLine($"write: {pid}");
             Phase($"place {pid}");
         }
@@ -398,6 +401,7 @@ static class Write
             mod.NavigationMeshInfoMaps.Add(NavigationMeshInfoMap.CreateFromBinary(Frame(Navi(nvmi), meta)));
         }
         Phase("blocks and NAVI");
+        LinkWorldCopies(mod, fc.Linked, ctx.Allowed, madeBy);
         WriteMod(mod, esp, world);
         Phase("write the plugin");
         // which of our records is a copy of which foreign one: the check reads a copied item as its source record
@@ -571,6 +575,51 @@ static class Write
         rec.Write(BitConverter.GetBytes((ushort)0));
         rec.Write(body);
         return rec.ToArray();
+    }
+
+    /// Every record of the plugin names the world file's copy of a ladder item (`linked`: source -> the world's copy),
+    /// never the source: a record copied from an asset-only plugin (an outfit, a levelled list) may name a ladder item
+    /// of that plugin, which the copy's own remap does not reach. Then no link may lead into a plugin that is not a
+    /// master: one that does fails the write by name (record, place, key), not in the masters' sort.
+    public static void LinkWorldCopies(SkyrimMod mod, IReadOnlyDictionary<FormKey, FormKey> linked, IReadOnlySet<ModKey> allowed,
+                                       IReadOnlyDictionary<FormKey, string> madeBy)
+    {
+        var map = linked.ToDictionary(kv => kv.Key, kv => kv.Value);
+        var bad = new List<string>();
+        foreach (var r in mod.EnumerateMajorRecords())
+        {
+            if (map.Count > 0) r.RemapLinks(map);
+            foreach (var k in r.EnumerateFormLinks().Select(l => l.FormKey).Where(k => !k.IsNull && k.ModKey != mod.ModKey && !allowed.Contains(k.ModKey)).Distinct())
+                bad.Add($"{r.EditorID ?? C.Key(r.FormKey)} ({C.Key(r.FormKey)}, place {(madeBy.TryGetValue(r.FormKey, out var p) ? p : "none (made after the places)")}) links {C.Key(k)}");
+        }
+        if (bad.Count > 0)
+            throw new InvalidDataException($"{bad.Count} link(s) into a plugin that is not a master of {mod.ModKey.FileName}: " + string.Join("; ", bad.Take(20)));
+    }
+
+    /// `linktest`: LinkWorldCopies on a plugin made in memory (no game data): a copied outfit naming a linked ladder
+    /// item names the world's copy; one naming an unlinked item of a plugin that is no master fails by name.
+    public static int LinkTest()
+    {
+        var asset = ModKey.FromFileName("Asset.esp"); var world = ModKey.FromFileName("World.esm");
+        SkyrimMod Mod(out Outfit o)
+        {
+            var m = new SkyrimMod(ModKey.FromFileName("Places.esp"), C.Rel);
+            o = new Outfit(new FormKey(m.ModKey, 0x801), C.Rel) { EditorID = "ANW_A_Outfit" };
+            o.Items = [new FormLink<IOutfitTargetGetter>(new FormKey(asset, 0x900))];
+            m.Outfits.Add(o);
+            return m;
+        }
+        var allowed = new HashSet<ModKey> { world };
+        var a = Mod(out var oa);
+        LinkWorldCopies(a, new Dictionary<FormKey, FormKey> { [new FormKey(asset, 0x900)] = new FormKey(world, 0x123) }, allowed,
+                        new Dictionary<FormKey, string> { [oa.FormKey] = "fx" });
+        var linked = C.Key(oa.Items![0].FormKey);
+        string failed = "";
+        var b = Mod(out var ob);
+        try { LinkWorldCopies(b, new Dictionary<FormKey, FormKey>(), allowed, new Dictionary<FormKey, string> { [ob.FormKey] = "fx" }); }
+        catch (InvalidDataException e) { failed = e.Message; }
+        Console.WriteLine(JsonSerializer.Serialize(new { linked, failed }));
+        return 0;
     }
 
     static void WriteMod(SkyrimMod mod, string esp, ISkyrimModGetter world)
