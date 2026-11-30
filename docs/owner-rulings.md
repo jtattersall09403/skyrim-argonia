@@ -1404,3 +1404,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   anyway, we're using these mods as dependencies for ours, which is standard modding practice."
 - The studio falling behind because of unlanded agent files is the agents' matter: the owner is posted no issue for
   it (owner, #112).
+- The world's origin (owner, #111, 2026-11-30, provisional until he has looked on the Atlas): he leans to the
+  mainland in one worldspace with the two outer isles (Aphon, Skeith) as worldspaces of their own. He chooses the
+  square's position himself with the Atlas's Worldspace limit layer and confirms on the issue; nothing is built
+  before that. A move is always described to him as where the origin goes on the map, never as a shift of the
+  province's numbers.
