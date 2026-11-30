@@ -214,14 +214,15 @@ function initViewer() {
       renderer.setViewport(...vA); renderer.setScissor(...vA); renderer.render(R.A.sc, cam); renderer.setViewport(...vB); renderer.setScissor(...vB); renderer.render(R.B.sc, cam); renderer.setScissorTest(false); }
     else { renderer.setViewport(0, 0, w, h); renderer.render(R.A.sc, cam); } }; tick();
   // two fingers on a trackpad slide the model in the screen plane (never towards or away), a pinch (the wheel with
-  // Ctrl) or a wheel counted in lines zooms; the page never takes the scroll
-  ctl.enableZoom = false;
-  renderer.domElement.addEventListener("wheel", e => { e.preventDefault(); R.lastWheel = e.timeStamp;
+  // Ctrl) or a wheel counted in lines zooms; the page never takes the scroll. The wheel is caught on the viewer before
+  // it reaches the canvas, so the orbit controls never see it; their zoom stays on, because a phone's two-finger pinch
+  // is a touch gesture the controls turn into the zoom (switching their zoom off left a phone's pinch only panning)
+  box.addEventListener("wheel", e => { if (e.target !== renderer.domElement) return; e.preventDefault(); e.stopPropagation(); R.lastWheel = e.timeStamp;
     const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1, dx = e.deltaX * u, dy = e.deltaY * u, off = cam.position.clone().sub(ctl.target);
     if (e.ctrlKey || e.deltaMode !== 0) { off.multiplyScalar(Math.exp(dy * (e.ctrlKey ? 0.01 : 0.0012))); if (off.length() > 0.05) cam.position.copy(ctl.target).add(off); return; }
     const k = 2 * off.length() * Math.tan(cam.fov * Math.PI / 360) / (renderer.domElement.clientHeight || 600);
     const mv = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(dx * k).add(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1).multiplyScalar(-dy * k));
-    cam.position.add(mv); ctl.target.add(mv); }, { passive: false });
+    cam.position.add(mv); ctl.target.add(mv); }, { passive: false, capture: true });
   // the browser may take the graphics context away (its memory short): it is asked for back, and drawing carries on
   renderer.domElement.addEventListener("webglcontextlost", e => e.preventDefault());
   // a pin goes only where a deliberate tap lands: one pointer, still, soon up, no scroll or pinch just before or during
