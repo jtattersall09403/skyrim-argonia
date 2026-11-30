@@ -187,8 +187,8 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      the journal: every fact in it has another carrier at or before that stage. Journal, `claim` and plot prose say
      who saw, heard or read what and what they made of it, in full sentences: a sign, jar, map, stone, vision or
      tree never "means", "shows", "says", "tells" or "suggests" (lint B24), and who says, calls or believes
-     something is never squeezed into a noun phrase (lint B25: "a wreck the fishers call cursed"): say it as a
-     sentence or recast the noun, in a different form from the last time;
+     something is never squeezed into a noun phrase (lint B25: "a wreck the fishers call cursed"): choose the
+     form the sentence needs, different from the last time: lead with who says it ("According to the people who live there, the Hist around which the town is built is asleep"); state it plainly where the attribution adds nothing ("built around a sleeping Hist"); make who says it the verb ("Each crew swears by its ship's figurehead"); fold it in with "as" ("bricked into the floor, as the carters swear"); split a name from the fact ("The Argonians call the caverns Broken Tusk. The cult that built the first shrine there is lost to record"); a full relative with "that" or "which" only sparingly. Never one pattern everywhere: a second short sentence beginning "They call it" each time is the next overused shape;
    - *a marker* on every person, door, container or thing the step needs, and on the place when it is far;
    - *a line on the path* (a speaks-first line, or a topic the step moves through) for every fact the plot needs:
      who sent them and why, what the thing is, what the person wants;
