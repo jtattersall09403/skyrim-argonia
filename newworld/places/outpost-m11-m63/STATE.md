@@ -18,11 +18,16 @@ shows no conflict: 1 row stands where he left it, and it is not a weir row. Stro
 - [x] the law's chest on Zee-nassa's deck beside her tent; `draft jail` fixed (rack, doubled mat) with tests
 - [x] Ula-ja's and Nur-daro's backstories reworded (the wardens keep off the weir while the crocodiles hold it);
   promises p09 to p13; people tables and digest regenerated
-- [ ] Dee-kai onto a male base (ArgonianMaleBoat 045E50); the others' bases match their sex
-- [ ] `draft people` again once the lead's fixed sha is on main (it reset Dee-kai's landing day)
-- [ ] the world's rocks 4CA5E7 (path.01, path.02) and 6B69E0 (the road) cleared; the LOOK020/021 overlap
-- [ ] the three let-go clear rows' spots looked at (they were the trunks' old world spots at the old weir)
-- [ ] captures; build and check; land
+- [x] Dee-kai onto a male base (ArgonianMaleBoat 045E50); the others' bases match their sex
+- [x] `draft people` at b5a198fbd: Heeta-daro and Nur-daro by the cook fire by day; Dee-kai's work stop is the
+  landing deck (radius 384, his own trade); nobody's stop near the weir; spacing 0 failing with 12 stops
+- [x] the world's rocks: NOT cleared. The streets findings are false (the rock reader counted the model's circling
+  birds 30 m out as rock); the lead's tool lane fixes it; rerun streets after its sha. No accepted entries for them.
+- [x] LOOK020/021 overlap accepted (the log walks' end-over-end joint)
+- [x] the three let-go clear rows' spots looked at: the world's willow and a fallen dead tree on the pool's far
+  bank, natural (letgo-spots.png)
+- [x] captures in ~/.argonia/scratch/places/outpost-m11-m63/
+- [ ] once the rock reader fix is on main: rebase, build and check once, handover, land
 
 **Last check verdicts (main, rebuilt at the new origin).** 16 green; streets failing on the two world rocks.
 
