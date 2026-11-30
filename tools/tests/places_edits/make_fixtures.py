@@ -51,7 +51,6 @@ OPS = [
     {"n": 10, "op": "ref.move", "space": "FixHouse01", "id": "fix.10", "before": {"pos": [10, 20, 0]}, "after": {"pos": [40, 20, 0]}},
 ]
 CONFLICTS = {
-    "move_before_mismatch": ([dict(OPS[0], before={"pos": [999, 2000, 50], "rot": [0, 0, 1.57]})], "differs|expected"),
     "add_existing": ([{"n": 1, "op": "ref.add", "space": "exterior", "ref": PLACE["spaces"]["exterior"]["refs"][0]}], "already exists"),
     "remove_missing": ([{"n": 1, "op": "ref.remove", "space": "exterior", "id": "fix.99", "before": NEW}], "is not in"),
     "restore_uncleared": ([{"n": 1, "op": "veg.restore", "space": "exterior", "items": [{"base": B + "0A0009", "pos": [0, 0, 0]}]}], "is not cleared"),
@@ -121,6 +120,8 @@ CASES2["unit_move"].insert(3, {"n": 3, "op": "walk.add", "space": "exterior", "w
 for i, o in enumerate(CASES2["unit_move"]):
     o["n"] = i + 1
 # a thing put into a unit by hand, another taken out of every unit ("" ), and a third given back to the rule (null)
+# his move over a row changed since (it still stands) wins: the row takes his after
+CASES2["move_over_changed_row"] = [dict(OPS[0], before={"pos": [999, 2000, 50], "rot": [0, 0, 1.57]})]
 CASES2["unit_member"] = [
     {"n": 1, "op": "ref.move", "space": "exterior", "id": "fix.02", "before": {"unit": None}, "after": {"unit": "u.house"}},
     {"n": 2, "op": "ref.move", "space": "exterior", "id": "fix.03", "before": {"unit": None}, "after": {"unit": ""}},

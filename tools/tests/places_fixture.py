@@ -155,5 +155,8 @@ def build(root: Path) -> Path:
     p = root / "places" / "fx"
     p.mkdir(parents=True, exist_ok=True)
     (p / "place.json").write_text(json.dumps({"place_id": "fx", "source_id": "t.fx", "similar": [],
-                                              "draft": {"replace": {"T.esm:00000B": "T.esm:000004"}}}))
+                                              "draft": {"replace": {"T.esm:00000B": "T.esm:000004"},
+                                                        # the fixture's law is native: its Owing's chest has a spot
+                                                        "owing_chest": {"space": "exterior",
+                                                                        "pos": [40000.0, 0.0, our_height(40000, 0)]}}}))
     return root

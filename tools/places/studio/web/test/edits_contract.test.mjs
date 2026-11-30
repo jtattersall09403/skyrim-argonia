@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { modelFromFiles, modelToFiles, applyOp, inverse, checkDoors, EditLog, same } from '../js/edits.js';
+import { modelFromFiles, modelToFiles, applyOp, rebaseOp, inverse, checkDoors, EditLog, same } from '../js/edits.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIX = join(here, '../../../../tests/places_edits');
@@ -23,12 +23,13 @@ for (const name of cases) {
       assert.throws(() => { for (const op of c.ops) applyOp(m, op); checkDoors(m, c.ops); }, new RegExp(c.error));
       return;
     }
-    for (const op of c.ops) applyOp(m, op);
-    checkDoors(m, c.ops);
+    // as edits.py apply: each op rebased over the files as they stand (his move over a changed row wins), then applied
+    const ops = c.ops.map((op) => { const r = rebaseOp(m, op); applyOp(m, r); return r; });
+    checkDoors(m, ops);
     const got = modelToFiles(m), want = canon(c.expected);
     assert.ok(same(got, want), `files differ:\n${JSON.stringify(got)}\n${JSON.stringify(want)}`);
     // every op has an inverse: the save then its inverse gives back the files
-    for (const op of [...c.ops].reverse()) applyOp(m, inverse(op));
+    for (const op of [...ops].reverse()) applyOp(m, inverse(op));
     assert.ok(same(modelToFiles(m), canon(place)), 'inverse did not restore the files');
   });
 }
