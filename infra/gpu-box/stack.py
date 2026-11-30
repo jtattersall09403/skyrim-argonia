@@ -871,6 +871,7 @@ def cmd_stage(a):
     for d in (mods, tools, root, keys):
         d.mkdir(parents=True, exist_ok=True)
     names, record, ids, pruned, restaged = [], {}, {m["id"] for m in rows}, set(), {"pandora-output"}
+    hashed = set()
     prev = {}
     for profile in (NEWWORLD, PROFILE):
         if (STACK / installed_name(profile)).exists():
@@ -928,6 +929,10 @@ def cmd_stage(a):
                 if freed:
                     print(f"  {m['id']}: its hand-laid copy retired ({freed >> 20} MB)")
             kf.write_text(json.dumps({"key": key, "fomod": taken}))
+            # the row's file record as soon as it is staged, so a stage stopped later (no room) leaves each staged
+            # row pushable alone (push --only) and, once pushed, cuttable
+            (keys / f"{m['id']}.files.json").write_text(json.dumps(row_files(data), indent=0))
+            hashed.add(m["id"])
             if resume is not None:
                 resume.clear()
             restaged.add(m["id"])
@@ -1002,14 +1007,13 @@ def cmd_stage(a):
         files = {}
         for n in names:  # later mods win
             hf = keys / f"{n}.files.json"  # the row's own file hashes, kept with its key: a skipped row is not re-hashed
-            if n in restaged or not hf.exists():
+            if (n in restaged and n not in hashed) or not hf.exists():
                 # a row restaged now is hashed from disk even if it was pruned before: the pruned record is its old
                 # content (BM&V's trimmed keep list stood in for the whole mod, 2026-11-05)
                 if n in pruned and n not in restaged:  # pushed, verified on the machine and cut to its plugins here
                     own = {k: v[1] for k, v in prev.items() if v[0] == n}
                 else:
-                    own = {str(f.relative_to(mods / n)).replace("/", "\\").lower(): sha256(f)
-                           for f in sorted((mods / n).rglob("*")) if f.is_file()}
+                    own = row_files(mods / n)
                 hf.write_text(json.dumps(own, indent=0))
             files.update((k, [n, h]) for k, h in json.loads(hf.read_text()).items())
         for f in sorted(root.rglob("*")):
@@ -1178,6 +1182,37 @@ def join_parts(n):
     return (rf"$o = [IO.File]::Create('{p}'); Get-ChildItem -LiteralPath C:\argonia\MO2\push -Filter '{n}.tar.*' | "
             rf"? {{ $_.Name -ne '{n}.tar' }} | Sort-Object Name | % {{ $i = [IO.File]::OpenRead($_.FullName); $i.CopyTo($o); $i.Close(); "
             rf"Remove-Item -LiteralPath $_.FullName }}; $o.Close(); ")
+
+
+def row_files(folder):
+    """{data path (lower case, '\\\\'): sha256} of every file a staged row holds: its file record."""
+    return {str(f.relative_to(folder)).replace("/", "\\").lower(): sha256(f)
+            for f in sorted(folder.rglob("*")) if f.is_file()}
+
+
+def files_digest(own):
+    return hashlib.sha256("".join(sorted(f"{k}{h}" for k, h in own.items())).encode()).hexdigest()
+
+
+def cmd_proven_pushed(a):
+    """Rows whose file record is missing (a restage removed it) but whose laid files hash to what push/sent.json
+    says the play machine holds: the record is written again, so the row is pushed by proof and the cut takes it."""
+    out = per_machine(STACK / "push")
+    sent = json.loads((out / "sent.json").read_text()) if (out / "sent.json").exists() else {}
+    keys, mods = STACK / "staged", MO2 / "mods"
+    proven, differ = [], []
+    for n, d in sorted(sent.items()):
+        hf = keys / f"{n}.files.json"
+        if hf.exists() or not (mods / n).is_dir() or not (keys / f"{n}.json").exists():
+            continue
+        own = row_files(mods / n)
+        if files_digest(own) == d:
+            hf.write_text(json.dumps(own, indent=0))
+            proven.append(n)
+        else:
+            differ.append(n)
+    print(f"proven pushed: {len(proven)}: {', '.join(proven)}")
+    print(f"differ from what was pushed (push them): {len(differ)}: {', '.join(differ)}")
 
 
 def row_digest(keys, n):
@@ -1431,14 +1466,15 @@ def main():
             s.add_argument("--reserve-gb", type=int, help="free space every big write must leave, for this run "
                            "(default 10, never under 3): only when no rebuild or lane that writes is running")
     sub.add_parser("push").add_argument("--only", nargs="*", help="send these mods alone (the rest stay as on the machine)")
-    for name in ("menu", "prune", "evict", "animdata"):
+    for name in ("menu", "prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")
     a = p.parse_args()
     if a.machine:
         os.environ["ARGONIA_PLAY"] = a.machine  # run.sh reads it
     {"fetch": cmd_fetch, "stage": cmd_stage, "plan": cmd_plan, "push": cmd_push, "install": cmd_install, "menu": cmd_menu,
-     "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata}[a.cmd](a)
+     "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata,
+     "proven-pushed": cmd_proven_pushed}[a.cmd](a)
 
 
 if __name__ == "__main__":

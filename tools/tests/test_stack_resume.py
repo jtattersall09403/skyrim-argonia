@@ -192,6 +192,25 @@ def test_a_row_staged_under_an_earlier_documentary_set_stays_staged(tmp_path):
     assert not stack.staged_ok(m, stack.stage_key(m), tmp_path, tmp_path / "mods", tmp_path / "tools")
 
 
+def test_a_relaid_row_identical_to_what_was_pushed_is_pushed_by_proof(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(stack, "STACK", tmp_path)
+    monkeypatch.setattr(stack, "MO2", tmp_path / "MO2")
+    monkeypatch.setattr(stack, "per_machine", lambda p: p)
+    for n, body in (("same", b"a"), ("changed", b"b")):
+        (tmp_path / "MO2" / "mods" / n / "meshes").mkdir(parents=True)
+        (tmp_path / "MO2" / "mods" / n / "meshes" / "x.nif").write_bytes(body)
+        (tmp_path / "staged").mkdir(exist_ok=True)
+        (tmp_path / "staged" / f"{n}.json").write_text("{}")
+    pushed = stack.files_digest(stack.row_files(tmp_path / "MO2" / "mods" / "same"))
+    (tmp_path / "push").mkdir()
+    (tmp_path / "push" / "sent.json").write_text(json.dumps({"same": pushed, "changed": pushed}))
+    stack.cmd_proven_pushed(None)
+    assert (tmp_path / "staged" / "same.files.json").exists()
+    assert not (tmp_path / "staged" / "changed.files.json").exists()
+    assert stack.row_digest(tmp_path / "staged", "same") == pushed
+
+
 def test_a_staged_row_retires_its_hand_laid_copy(tmp_path):
     data, assets = tmp_path / "mods" / "r", tmp_path / "assets" / "r"
     for root in (data, assets):
