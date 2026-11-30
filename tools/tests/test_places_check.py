@@ -705,6 +705,14 @@ def test_an_accepted_build_finding_is_reported_apart_and_a_stale_or_bare_entry_f
     assert not CK._names("Room/P.esm:1AB stands inside x", "P.esm:1A")
 
 
+def test_an_accepted_spacing_row_is_left_to_the_spacing_check():
+    """spacing.py reads its own accepted rows ({check: "spacing"}); the build's check neither fails nor counts them."""
+    from tools.places import check as CK
+    why = "the owner's own placement (his note g4): kept where his hand put it"
+    fails, acc = CK.apply_accepted({"overlap": []}, [{"check": "spacing", "ids": ["q/npc.crab"], "why": why}])
+    assert fails == {"overlap": []} and acc == {"overlap": []}
+
+
 def test_an_accepted_door_is_matched_when_its_id_ends_a_clause():
     """The doors check names a door as "door <id>: ..."; the colon ending the clause is not part of the id."""
     from tools.places import check as CK

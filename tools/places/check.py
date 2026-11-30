@@ -58,8 +58,7 @@ TRADE_JOB = {"trader-general": "JobMerchantFaction", "trader-blacksmith": "JobBl
              "trader-bookseller": "JobMiscFaction", "fence": "JobFenceFaction"}
 NOT_A_PLACE_SERVICE = {"combat-foes", "combat-boss", "combat-creature", "treasure", "boss-chest", "gold-hoard", "unique-item",
                        "harvest-common", "harvest-rare", "fishing", "ore-vein", "skill-book", "spell-tome", "word-wall",
-                       "standing-stone", "free-bed", "follower", "player-home", "altar-power",
-                       "communion"}   # a Hist's communion is learnt in its deed's quest (learn_power), not served at the place
+                       "standing-stone", "free-bed", "follower", "player-home", "altar-power"}
 
 
 # ---- geometry -------------------------------------------------------------------------------------------------------
@@ -1806,6 +1805,7 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
 
 
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic")   # the checks a drafter may accept a finding of, after looking
+OWN_READER = ("spacing",)   # accepted rows another tool reads itself (tools/places/spacing.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
 
@@ -1835,6 +1835,8 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
     acc: dict[str, list[str]] = {k: [] for k in res}
     for r in rows:
         chk, ids, why = r.get("check"), [str(i) for i in (r.get("ids") or [])], str(r.get("why") or "").strip()
+        if chk in OWN_READER:
+            continue
         key = chk if chk in res else "draft"
         if chk not in ACCEPTABLE or not ids or len(why.split()) < WHY_WORDS:
             fails.setdefault(key, []).append(
