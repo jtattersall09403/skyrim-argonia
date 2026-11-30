@@ -68,7 +68,7 @@ It promises the player: Dangerous wildlife: slaughterfish in the hold; Lesser tr
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Slaughterfish nest in the hold, and a diver caught among the fallen beams runs out of breath before finding the way back up. <!-- place_note:shipwreck-m30-m91/dangers --> <!-- place_law:shipwreck-m30-m91; place_danger:shipwreck-m30-m91 -->
 
-The nearest stop is the boat stop at Olvani, 560 m away by diving. <!-- travel_approach:shipwreck-m30-m91 -->
+The nearest stop is the boat stop at Olvani, 210 m away by diving. <!-- travel_approach:shipwreck-m30-m91 -->
 
 It is to be built from Wreck of the Winter Sparrow in Wyrmstooth.esp (a shipwreck: 1 building, 0 interiors, 1 resident, 1 hostile, about 0 m across). The source reads: "Wreck of the Winter Sparrow: a shipwreck with ship, ruin pieces. 1 people live there, 1 hostile. By water." Similar sources: Icerunner (shipwreck, 25 buildings, 2 interiors), Wreck of the Serpent's Wake (shipwreck, 2 buildings, 0 interiors) and Winter War (shipwreck, 11 buildings, 0 interiors). <!-- place_source:shipwreck-m30-m91/0; source_place:wyrmstooth.marker.wreck-of-the-winter-sparrow; place_source:shipwreck-m30-m91/1; place_source:shipwreck-m30-m91/2; place_source:shipwreck-m30-m91/3 -->
 

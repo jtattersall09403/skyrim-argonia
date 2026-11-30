@@ -1775,11 +1775,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 32,
+   "wealth_score": 36,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 32 = outlaw-camp 10 + importance 2 10 + population 14 12 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
+   "why": "score 36 = outlaw-camp 10 + importance 2 10 + population 14 12 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2358,13 +2358,13 @@
    "id": "peak-39-m79",
    "name": "The Grey Tooth",
    "disposition_id": "hostile",
-   "reward_band_id": "D3",
-   "danger_tier": "T3",
+   "reward_band_id": "D2",
+   "danger_tier": "T2",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T2",
-   "ceiling_tier": "T3",
-   "why": "abandoned: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "open_tier": "T1",
+   "ceiling_tier": "T2",
+   "why": "abandoned: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
    "owner": null
   },
   {

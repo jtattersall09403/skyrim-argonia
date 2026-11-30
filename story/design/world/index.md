@@ -2,7 +2,7 @@
 
 A digest of the new world's database (Project Tamriel's Black Marsh, built as our own worldspace) for the people who write its story. It is generated, never edited by hand: change the database or the generator and regenerate. The other files in this folder (the numbered lore-system notes) are written by hand and are not part of the digest.
 
-Made 2026-11-30 from database revision `ca67dc910118523e` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
+Made 2026-11-30 from database revision `a50be8351f1315c4` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
 
     python3 -m tools.newworld.story_digest [--out story/design/world]
 
@@ -19,14 +19,14 @@ Made 2026-11-30 from database revision `ca67dc910118523e` (the first 16 hex digi
 | [regions/blackwood.md](regions/blackwood.md) | 217 | Blackwood: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/cape-percar.md](regions/cape-percar.md) | 465 | Cape Percar: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/chixathe-mesa.md](regions/chixathe-mesa.md) | 423 | Chixathe Mesa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/hatandros-bight.md](regions/hatandros-bight.md) | 302 | Hatandros Bight: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/hatandros-bight.md](regions/hatandros-bight.md) | 328 | Hatandros Bight: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/kotherra-mangroves.md](regions/kotherra-mangroves.md) | 262 | Kotherra Mangroves: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/lake-ulaish.md](regions/lake-ulaish.md) | 251 | Lake Ulaish: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/murkwood.md](regions/murkwood.md) | 345 | Murkwood: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/nha-enasa.md](regions/nha-enasa.md) | 303 | Nha Enasa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/nushara-bayou.md](regions/nushara-bayou.md) | 311 | Nushara Bayou: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/okuwun-rahei.md](regions/okuwun-rahei.md) | 575 | Okuwun Rahei: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/padomaic-ocean.md](regions/padomaic-ocean.md) | 137 | Padomaic Ocean: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/padomaic-ocean.md](regions/padomaic-ocean.md) | 111 | Padomaic Ocean: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/sea-of-mists.md](regions/sea-of-mists.md) | 102 | Sea of Mists: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/skeith-isle.md](regions/skeith-isle.md) | 179 | Skeith Isle: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/topal-bay.md](regions/topal-bay.md) | 99 | Topal Bay: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |

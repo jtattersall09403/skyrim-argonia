@@ -1,6 +1,6 @@
 # Hatandros Bight
 
-**Hatandros Bight** lies in the east of the province: coastal plain and bay shore. Hatandros Bight is the open bay and coastal plain south of Thorn, a strip of grassland, mud-flats and low clay rises with Cantemiric Velothi ruins on its headlands. It borders Padomaic Ocean to the south-east, Okuwun Rahei to the south-west, Chixathe Mesa to the west and Arnesian Jungle to the north-west. It holds 10 places; which culture holds it, the data does not say. <!-- region:hatandros-bight; cell:region=hatandros-bight -->
+**Hatandros Bight** lies in the east of the province: coastal plain and bay shore. Hatandros Bight is the open bay and coastal plain south of Thorn, a strip of grassland, mud-flats and low clay rises with Cantemiric Velothi ruins on its headlands. It borders Padomaic Ocean to the south-east, Okuwun Rahei to the south-west, Chixathe Mesa to the west and Arnesian Jungle to the north-west. It holds 11 places; which culture holds it, the data does not say. <!-- region:hatandros-bight; cell:region=hatandros-bight -->
 
 ## Its nature
 
@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (16%), undergrowth (14%), 
 
 A mix of the clay-mound people of Arorha, the Stone-Sleepers of Tsonac at Ysan, a Root-Folk watch at Yuva-Goli, Warden Marches families at the posts and a Sarpa camp inland. <!-- region_note:hatandros-bight/people -->
 
-The places here belong to The Warden Marches (2 places, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 11 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 6 people) and The Root-Folk of Helstrom (1 place, about 5 people); 5 places carry no culture in the data. <!-- place:region=hatandros-bight -->
+The places here belong to The Warden Marches (2 places, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 11 people), The Stone-Sleepers of Tsonac (Tsona-Kaleel) (1 place, about 6 people) and The Root-Folk of Helstrom (1 place, about 5 people); 6 places carry no culture in the data. <!-- place:region=hatandros-bight -->
 
 ## Its history, faith, trade and the present
 
@@ -32,7 +32,7 @@ Salt, stone, timber, clay and pottery, sold up and down the coast to Thorn and A
 
 A thinly peopled coast: Arorha at its south end, small hamlets of Tsonac's stone-folk and Helstrom's Root-Folk, Warden posts toward Thorn and three dead Velothi ruins. The coast road from Thorn to Seafalls and Archon runs through it. <!-- region_note:hatandros-bight/present -->
 
-Law here, place by place: 5 under native law, 4 under no law and 1 under foreign law. <!-- place_law:region=hatandros-bight -->
+Law here, place by place: 5 under native law, 5 under no law and 1 under foreign law. <!-- place_law:region=hatandros-bight -->
 
 ## Its places
 
@@ -52,7 +52,7 @@ It promises the player: Boat stop: a flat-boat at the quay; General goods trader
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). The fights its record sets here are wild (band 2 of 5, foes about level 10); the calmest way in crosses settled ground; its loot is of the wild band. Inside the village it is calm. On the shore road to the north, mudcrab swarms and giant snakes are the daily trouble. Outlaws from Skeith Isle have raided boats at the quay in the dark. <!-- place_note:arorha/dangers --> <!-- place_law:arorha; place_danger:arorha -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours) and Inoja (1.9 km, 25 gold, 2 hours). Roads run from it to Zeeraxun Roost (track, 660 m north-west), Inoja (track, 740 m west), Yina (track, 1.0 km south-west), Yuva-Goli (track, 1.1 km north-east), Balormaak (track, 1.9 km north-west) and Ayiin (track, 2.0 km north-west). <!-- travel_stop:arorha/boat; travel_route:archon/arorha/boat; travel_route:arorha/inoja/boat; road_node:place=arorha -->
+It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (2.3 km, 30 gold, 2 hours), Hollow Tide Camp (490 m, 15 gold, 1 hour) and Inoja (1.9 km, 25 gold, 2 hours). Roads run from it to Zeeraxun Roost (track, 660 m north-west), Inoja (track, 740 m west), Yina (track, 1.0 km south-west), Yuva-Goli (track, 1.1 km north-east), Balormaak (track, 1.9 km north-west) and Ayiin (track, 2.0 km north-west). <!-- travel_stop:arorha/boat; travel_route:archon/arorha/boat; travel_route:arorha/outlaw-camp-36-m80/boat; travel_route:arorha/inoja/boat; road_node:place=arorha -->
 
 It is to be built from Keeba Hollow in King of the Murkmire.esp (a village: 203 buildings, 9 interiors, 16 residents, 0 hostile, about 81 m across). The source reads: "Keeba Hollow: a village built in argonian and nordic style with mine, ship, lighthouse pieces. 16 people live there, 0 hostile. 9 interiors (Teiba's Hut, Eera-Tsei's Hut, Kujupan's Hut). By water." Similar sources: Seekhat Yol (village, 160 buildings, 7 interiors), Root Whisper Village (village, 791 buildings, 8 interiors) and Dres village (village, 14 buildings, 0 interiors). <!-- place_source:arorha/0; source_place:kingofthemurkmire.keebahollowlocation; place_source:arorha/1; place_source:arorha/2; place_source:arorha/3 -->
 
@@ -200,6 +200,24 @@ The nearest stop is the boat stop at Thorn, 380 m away by road. Roads run from i
 
 It is to be built from Broken Tusk Mine in Dragonborn.esm (a mine: 99 buildings, 1 interior, 5 residents, 18 hostile, about 156 m across). The source reads: "DLC2SolstheimWorld 4,18: a mine built in dunmer and nordic style with mine, cave, camp pieces. 5 people live there, 18 hostile. 1 interiors. By water." Similar sources: Gloombound Mine (mine, 60 buildings, 1 interior), Whistling Mine (mine, 81 buildings, 1 interior) and Frostmoon Crag (mine, 0 buildings, 0 interiors). <!-- place_source:mine-28-m65/0; source_place:dragonborn.marker.0143d4; place_source:mine-28-m65/1; place_source:mine-28-m65/2; place_source:mine-28-m65/3 -->
 
+### Wreck of the Brindle Gull
+
+A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by no one; the drowned dead of the sloop; nobody lives there. It is not built yet. <!-- place:shipwreck-35-m71 -->
+
+The Brindle Gull was a fast sloop on the Skeith Isle run to the Arorha shore. She rests upright in shallow green water on the Kornakim shoals. <!-- place_note:shipwreck-35-m71/overview --> The hull rests upright in shallow green water, mast broken at the step, the deckhouse hatch still shut. <!-- place_note:shipwreck-35-m71/present --> The wreck has no living residents. The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. <!-- place_note:shipwreck-35-m71/people --> A fast sloop running untaxed goods from Skeith Isle to the Arorha shore. In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights. <!-- place_note:shipwreck-35-m71/history -->
+
+A small clinker hull with a painted gull on the bow, soft with weed, with spars and lines floating above it. <!-- place_note:shipwreck-35-m71/look --> Her cargo, moon-sugar casks gone to rot and a strongbox of Skeith coin, is the draw. Skeith crews dive for it and keep quiet about it. <!-- place_note:shipwreck-35-m71/economy --> Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. Arorha's fishers leave a knotted cord on the shore for the crew. <!-- place_note:shipwreck-35-m71/faith -->
+
+Built from: Its main source, Wreck? (DepthsOfSkyrim), gives the broken hull and the shoal rock of a bare wreck of static pieces; Ink Lagoon (Journey to Baan Malur), a ruined hull in a lagoon, lends the same. Neither holds a ship with an interior, so the rest is built from the pool: the upright sloop, its mast stump, the shut deckhouse hatch and the strongbox are added from Skyrim's ship pieces, set in shallow water over a jagged shoal. Still to add: the deckhouse as one small interior behind the hatch, the painted gull on the bow and the weed and floating spars. <!-- place_note:shipwreck-35-m71/source -->
+
+It promises the player: Hostile occupants: drowned sloop crew (x3); Dangerous wildlife: slaughterfish over the shoals (x3); Boss fight: the drowned captain; Boss chest: locked strongbox of Skeith coin. <!-- place_give:shipwreck-35-m71/0; place_give:shipwreck-35-m71/1; place_give:shipwreck-35-m71/2; place_give:shipwreck-35-m71/3 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Slaughterfish and the drowned captain who guards the strongbox. The water is shallow, but the shoal bottom is jagged and the hull is crowded with weed. <!-- place_note:shipwreck-35-m71/dangers --> <!-- place_law:shipwreck-35-m71; place_danger:shipwreck-35-m71 -->
+
+The nearest stop is the boat stop at Thorn, 820 m away by diving. <!-- travel_approach:shipwreck-35-m71 -->
+
+It is to be built from Wreck? in DepthsOfSkyrim.esp (a shipwreck: 0 buildings, 0 interiors, 0 residents, 0 hostile, about 0 m across). The source reads: "Wreck?: a shipwreck. 0 people live there, 0 hostile. By water." Similar sources: Ink Lagoon (shipwreck, 7 buildings, 0 interiors), Wreck of the Winter Sparrow (shipwreck, 1 building, 0 interiors) and Icerunner (shipwreck, 25 buildings, 2 interiors). <!-- place_source:shipwreck-35-m71/0; source_place:depthsofskyrim.marker.wreck; place_source:shipwreck-35-m71/1; place_source:shipwreck-35-m71/2; place_source:shipwreck-35-m71/3 -->
+
 ### Wreck of the Pale Harvest
 
 A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by no one; sea creatures and the drowned crew; nobody lives there. It is not built yet. <!-- place:shipwreck-33-m67 -->
@@ -224,7 +242,7 @@ Smuggler landings, mudcrabs, giant snakes and ghosts in the three ruins; the inl
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 24% settled, 65% wild and 11% dangerous. <!-- region:hatandros-bight; cell:region=hatandros-bight -->
 
-Places that fight a visitor: Bala Karag (abandoned, dangerous: ruined; what moved in: Velothi ancestor ghosts and skeletons in the upper halls; hackwing nests on the cliffs and slaughterfish in the flooded hall; ghost of the holding's last lord, who keeps the key to the lowest hall); Kornakim (abandoned, dangerous: ruined; what moved in: Velothi household ghosts at their posts in the inner hall; mudcrabs and hackwings on the beach; the watch-captain's ghost on the tower stair); Virtluush (hostile, deadly: ruined, held by Sarpa lookouts at the ruin's edge); Wreck of the Pale Harvest (abandoned, dangerous: sunken; what moved in: drowned crew in the hold; slaughterfish in the shallows around the hull; the drowned captain beside the strongbox). <!-- place_danger:bala-karag; place_danger:kornakim; place_danger:virtluush; place_danger:shipwreck-33-m67 -->
+Places that fight a visitor: Bala Karag (abandoned, dangerous: ruined; what moved in: Velothi ancestor ghosts and skeletons in the upper halls; hackwing nests on the cliffs and slaughterfish in the flooded hall; ghost of the holding's last lord, who keeps the key to the lowest hall); Kornakim (abandoned, dangerous: ruined; what moved in: Velothi household ghosts at their posts in the inner hall; mudcrabs and hackwings on the beach; the watch-captain's ghost on the tower stair); Virtluush (hostile, deadly: ruined, held by Sarpa lookouts at the ruin's edge); Wreck of the Brindle Gull (abandoned, deadly: sunken; what moved in: drowned sloop crew; slaughterfish over the shoals; the drowned captain); Wreck of the Pale Harvest (abandoned, dangerous: sunken; what moved in: drowned crew in the hold; slaughterfish in the shallows around the hull; the drowned captain beside the strongbox). <!-- place_danger:bala-karag; place_danger:kornakim; place_danger:virtluush; place_danger:shipwreck-35-m71; place_danger:shipwreck-33-m67 -->
 
 ## Hooks the data already holds
 
@@ -293,6 +311,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The old shaft was walled off after a collapse that killed bonded labourers; one of their descendants wants the bodies brought out and staked, and the overseer refuses. <!-- place_note:mine-28-m65/hooks -->
 - Something has broken through the walled-off gallery wall from the other side. <!-- place_note:mine-28-m65/hooks -->
+
+**Wreck of the Brindle Gull.**
+
+- The Hollow Tide crew says the sloop was theirs and the strongbox is owed to them; the Marque Landing captain says his privateers sank her and the strongbox is a prize. <!-- place_note:shipwreck-35-m71/hooks -->
+- Whoever brings it up has both camps asking after it. <!-- place_note:shipwreck-35-m71/hooks -->
+- The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. <!-- place_note:shipwreck-35-m71/people -->
+- In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights. <!-- place_note:shipwreck-35-m71/history -->
+- Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. <!-- place_note:shipwreck-35-m71/faith -->
 
 **Wreck of the Pale Harvest.**
 

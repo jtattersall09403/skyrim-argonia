@@ -1,6 +1,6 @@
 # Padomaic Ocean
 
-**Padomaic Ocean** lies in the east of the province: sea. The Padomaic Ocean is the open sea off Black Marsh's eastern coast, where Skeith Isle's pirates and the coast boats work and the wrecks of three eras lie on the shelf. It borders Skeith Isle to the east, Hatandros Bight to the north-west, Okuwun Rahei to the west, Nushara Bayou to the south-west, Arnesian Jungle to the north-west and Benthic Yobesh to the south. It holds 3 places. <!-- region:padomaic-ocean; cell:region=padomaic-ocean -->
+**Padomaic Ocean** lies in the east of the province: sea. The Padomaic Ocean is the open sea off Black Marsh's eastern coast, where Skeith Isle's pirates and the coast boats work and the wrecks of three eras lie on the shelf. It borders Skeith Isle to the east, Hatandros Bight to the north-west, Okuwun Rahei to the west, Nushara Bayou to the south-west, Arnesian Jungle to the north-west and Benthic Yobesh to the south. It holds 2 places. <!-- region:padomaic-ocean; cell:region=padomaic-ocean -->
 
 ## Its nature
 
@@ -18,7 +18,7 @@ What grows commonest, by share of its plants: kelp (31%), seaweed (24%), seabed 
 
 Sea people: pilots and fishers of Seafalls and Archon, chartered pirate crews from Marque Landing, smuggler boats from Hollow Tide Camp, Dunmer traders from Tear. <!-- region_note:padomaic-ocean/people -->
 
-The places here belong to no named culture; 3 places carry no culture in the data. <!-- place:region=padomaic-ocean -->
+The places here belong to no named culture; 2 places carry no culture in the data. <!-- place:region=padomaic-ocean -->
 
 ## Its history, faith, trade and the present
 
@@ -30,29 +30,11 @@ Fishing, piloting, salvage, piracy and smuggling; the north-east link between Th
 
 Argonia has no navy. Chartered pirates do that work. Boats from Archon, Seafalls and Thorn work the shelf; the Archwardens' writ ends at the quay. The wrecks of a Dunmer slaver, a smuggler's sloop, an Imperial man-of-war and a freighter lie here. <!-- region_note:padomaic-ocean/present -->
 
-Law here, place by place: 3 under no law. <!-- place_law:region=padomaic-ocean -->
+Law here, place by place: 2 under no law. <!-- place_law:region=padomaic-ocean -->
 
 ## Its places
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
-
-### Wreck of the Brindle Gull
-
-A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by no one; the drowned dead of the sloop; nobody lives there. It is not built yet. <!-- place:shipwreck-35-m71 -->
-
-The Brindle Gull was a fast sloop on the Skeith Isle run to the Arorha shore. She rests upright in shallow green water on the Kornakim shoals. <!-- place_note:shipwreck-35-m71/overview --> The hull rests upright in shallow green water, mast broken at the step, the deckhouse hatch still shut. <!-- place_note:shipwreck-35-m71/present --> The wreck has no living residents. The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. <!-- place_note:shipwreck-35-m71/people --> A fast sloop running untaxed goods from Skeith Isle to the Arorha shore. In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights. <!-- place_note:shipwreck-35-m71/history -->
-
-A small clinker hull with a painted gull on the bow, soft with weed, with spars and lines floating above it. <!-- place_note:shipwreck-35-m71/look --> Her cargo, moon-sugar casks gone to rot and a strongbox of Skeith coin, is the draw. Skeith crews dive for it and keep quiet about it. <!-- place_note:shipwreck-35-m71/economy --> Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. Arorha's fishers leave a knotted cord on the shore for the crew. <!-- place_note:shipwreck-35-m71/faith -->
-
-Built from: Its main source, Wreck? (DepthsOfSkyrim), gives the broken hull and the shoal rock of a bare wreck of static pieces; Ink Lagoon (Journey to Baan Malur), a ruined hull in a lagoon, lends the same. Neither holds a ship with an interior, so the rest is built from the pool: the upright sloop, its mast stump, the shut deckhouse hatch and the strongbox are added from Skyrim's ship pieces, set in shallow water over a jagged shoal. Still to add: the deckhouse as one small interior behind the hatch, the painted gull on the bow and the weed and floating spars. <!-- place_note:shipwreck-35-m71/source -->
-
-It promises the player: Hostile occupants: drowned sloop crew (x3); Dangerous wildlife: slaughterfish over the shoals (x3); Boss fight: the drowned captain; Boss chest: locked strongbox of Skeith coin. <!-- place_give:shipwreck-35-m71/0; place_give:shipwreck-35-m71/1; place_give:shipwreck-35-m71/2; place_give:shipwreck-35-m71/3 -->
-
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Slaughterfish and the drowned captain who guards the strongbox. The water is shallow, but the shoal bottom is jagged and the hull is crowded with weed. <!-- place_note:shipwreck-35-m71/dangers --> <!-- place_law:shipwreck-35-m71; place_danger:shipwreck-35-m71 -->
-
-The nearest stop is the boat stop at Arorha, 940 m away by diving. <!-- travel_approach:shipwreck-35-m71 -->
-
-It is to be built from Wreck? in DepthsOfSkyrim.esp (a shipwreck: 0 buildings, 0 interiors, 0 residents, 0 hostile, about 0 m across). The source reads: "Wreck?: a shipwreck. 0 people live there, 0 hostile. By water." Similar sources: Ink Lagoon (shipwreck, 7 buildings, 0 interiors), Wreck of the Winter Sparrow (shipwreck, 1 building, 0 interiors) and Icerunner (shipwreck, 25 buildings, 2 interiors). <!-- place_source:shipwreck-35-m71/0; source_place:depthsofskyrim.marker.wreck; place_source:shipwreck-35-m71/1; place_source:shipwreck-35-m71/2; place_source:shipwreck-35-m71/3 -->
 
 ### Wreck of the Resolute Crest
 
@@ -68,7 +50,7 @@ It promises the player: Hostile occupants: drowned Septim marines on the decks (
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. A long swim down to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck. A diver swims a long way down through dark water. <!-- place_note:shipwreck-42-m78/dangers --> <!-- place_law:shipwreck-42-m78; place_danger:shipwreck-42-m78 -->
 
-The nearest stop is the boat stop at Arorha, 1.3 km away by diving. It is remote on purpose: The Resolute Crest lies in deep water off Skeith Isle, beyond any boat route. Reaching it takes a long swim and a dive from Arorha's shore. <!-- travel_approach:shipwreck-42-m78 -->
+The nearest stop is the boat stop at Hollow Tide Camp, 780 m away by diving. It is remote on purpose: The Resolute Crest lies in deep water off Skeith Isle's east shore, beyond any boat route. On the isle, it is a long swim and a dive from Rainbreaker Keep's jetty. <!-- travel_approach:shipwreck-42-m78 -->
 
 It is to be built from Stone Wind in Dragonborn.esm (a shipwreck: 1750 buildings, 2 interiors, 0 residents, 63 hostile, about 146 m across). The source reads: "Stone Wind: a shipwreck built in nordic and dwemer style with ruin, cave, mine pieces. 0 people live there, 63 hostile. 2 interiors. By water." Similar sources: Ink Lagoon (shipwreck, 7 buildings, 0 interiors), Pilgrims Trench (shipwreck, 5 buildings, 0 interiors) and Wreck? (shipwreck, 0 buildings, 0 interiors). <!-- place_source:shipwreck-42-m78/0; source_place:dragonborn.marker.dlc2stonewindmapmarker; place_source:shipwreck-42-m78/1; place_source:shipwreck-42-m78/2; place_source:shipwreck-42-m78/3 -->
 
@@ -96,7 +78,7 @@ Pirates, dreugh, slaughterfish and drowned dead in the wrecks; deep water beyond
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 100% dangerous. <!-- region:padomaic-ocean; cell:region=padomaic-ocean -->
 
-Places that fight a visitor: Wreck of the Brindle Gull (abandoned, deadly: sunken; what moved in: drowned sloop crew; slaughterfish over the shoals; the drowned captain); Wreck of the Resolute Crest (abandoned, deadly: sunken; what moved in: drowned Septim marines on the decks; slaughterfish in the lower hold; the drowned marine captain on the quarterdeck); Wreck of the Silt Bride (abandoned, deadly: sunken; what moved in: drowned slaver crew and shackled dead in the hold; slaughterfish around the hull; the drowned captain in the stern cabin). <!-- place_danger:shipwreck-35-m71; place_danger:shipwreck-42-m78; place_danger:shipwreck-32-m62 -->
+Places that fight a visitor: Wreck of the Resolute Crest (abandoned, deadly: sunken; what moved in: drowned Septim marines on the decks; slaughterfish in the lower hold; the drowned marine captain on the quarterdeck); Wreck of the Silt Bride (abandoned, deadly: sunken; what moved in: drowned slaver crew and shackled dead in the hold; slaughterfish around the hull; the drowned captain in the stern cabin). <!-- place_danger:shipwreck-42-m78; place_danger:shipwreck-32-m62 -->
 
 ## Hooks the data already holds
 
@@ -109,14 +91,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Uriel Septim V's fleet sailed across it against Akavir in 3E 288. <!-- region_note:padomaic-ocean/history -->
 - Fishing, piloting, salvage, piracy and smuggling; the north-east link between Thorn, Seafalls and Archon is run by sea as well as by road. <!-- region_note:padomaic-ocean/economy -->
 - The Spray-Folk hold that memories the Hist let fall are kept in the sea; sailors leave knotted cords and painted shells on shore for the lost. <!-- region_note:padomaic-ocean/faith -->
-
-**Wreck of the Brindle Gull.**
-
-- The Hollow Tide crew says the sloop was theirs and the strongbox is owed to them; the Marque Landing captain says his privateers sank her and the strongbox is a prize. <!-- place_note:shipwreck-35-m71/hooks -->
-- Whoever brings it up has both camps asking after it. <!-- place_note:shipwreck-35-m71/hooks -->
-- The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. <!-- place_note:shipwreck-35-m71/people -->
-- In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights. <!-- place_note:shipwreck-35-m71/history -->
-- Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. <!-- place_note:shipwreck-35-m71/faith -->
 
 **Wreck of the Resolute Crest.**
 
