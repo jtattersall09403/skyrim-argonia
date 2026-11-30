@@ -1,0 +1,178 @@
+{
+ "save_id": "agent-20261130T175920",
+ "place_id": "helstrom",
+ "name": "Mud Lane's crossing of a mud ridge eased to a walking grade (the rebuild left it too steep to walk down)",
+ "at": "2026-11-30T17:59:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     8,
+     12,
+     -184.0,
+     -188.8
+    ],
+    [
+     8,
+     13,
+     0.4,
+     -23.2
+    ],
+    [
+     8,
+     14,
+     -70.1,
+     -85.5
+    ],
+    [
+     9,
+     12,
+     -166.8,
+     -193.6
+    ],
+    [
+     9,
+     13,
+     -20.4,
+     -88.8
+    ],
+    [
+     9,
+     14,
+     -80.1,
+     -131.9
+    ],
+    [
+     9,
+     15,
+     -136.7,
+     -142.9
+    ],
+    [
+     10,
+     12,
+     -117.4,
+     -138.2
+    ],
+    [
+     10,
+     13,
+     8.0,
+     -49.2
+    ],
+    [
+     10,
+     14,
+     -72.3,
+     -114.7
+    ],
+    [
+     10,
+     15,
+     -125.6,
+     -129.4
+    ],
+    [
+     11,
+     12,
+     -175.0,
+     -175.4
+    ],
+    [
+     11,
+     13,
+     16.8,
+     7.4
+    ],
+    [
+     11,
+     14,
+     -65.5,
+     -70.5
+    ]
+   ],
+   "call": "fault",
+   "note": "Mud Lane crossed a mud ridge too steep to walk down after the rebuild: its crest lowered so the lane runs over it at a walk",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:59:20Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     8,
+     13,
+     -23.2,
+     -26.8
+    ],
+    [
+     8,
+     14,
+     -85.5,
+     -85.9
+    ],
+    [
+     9,
+     12,
+     -193.6,
+     -201.1
+    ],
+    [
+     9,
+     13,
+     -88.8,
+     -123.4
+    ],
+    [
+     9,
+     14,
+     -131.9,
+     -150.1
+    ],
+    [
+     10,
+     12,
+     -138.2,
+     -143.1
+    ],
+    [
+     10,
+     13,
+     -49.2,
+     -76.7
+    ],
+    [
+     10,
+     14,
+     -114.7,
+     -128.3
+    ],
+    [
+     11,
+     13,
+     7.4,
+     7.2
+    ]
+   ],
+   "call": "fault",
+   "note": "Mud Lane's crest eased once more to a walking grade",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T17:59:20Z"
+  }
+ ]
+}
