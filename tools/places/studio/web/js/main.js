@@ -82,6 +82,8 @@ class Studio {
       try { sessionStorage.setItem('studio.shell', '1'); if (await off.updateShell(off.status.versions.web)) { location.reload(); return; } } catch { /* the held app stays */ }
     }
     this.offline.render();
+    // every place's work held in this browser goes to the build machine first, by itself, so the place opens on it
+    if (b.online && !AGENT) await this.offline.autoSend().catch(() => {});
     this.places = await api.places();
     if (!this.places?.length) { this.loading('No place has a draft yet. Run the draft step for a place first.'); return; }
     const sel = $('#place-pick'); sel.innerHTML = '';

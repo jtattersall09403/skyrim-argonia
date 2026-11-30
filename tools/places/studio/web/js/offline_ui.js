@@ -21,7 +21,7 @@ export const STEPS = [
 
 export class OfflineUI {
   constructor(app) {
-    this.app = app; this.back = false; this.unsentN = 0; this.busy = null;
+    this.app = app; this.back = false; this.unsentN = 0; this.busy = null; this.tries = 0; this.sentText = null; this.retryAt = null;
     $('#offline-btn')?.addEventListener('click', () => this.panel());
     off.on(() => this.render());
     navigator.serviceWorker?.addEventListener?.('message', (e) => { if (e.data?.type === 'fell-back' && !off.active) this.lost(); });
@@ -43,9 +43,48 @@ export class OfflineUI {
   async probeOnce() {
     const p = await off.probe();
     this.lastCheck = p.state;
-    if (p.state === 'online') { off.status = p.status; if (off.active) { this.back = true; this.render(); } }
+    if (p.state === 'online') { off.status = { ...(off.status || {}), ...p.status, frame: off.status?.frame || p.status.frame }; if (off.active) this.back = true; this.autoSend(); }
     else if (off.active) { this.back = false; off.why = p.state === 'net' ? 'net' : p.state === 'signed-out' ? 'signed-out' : 'down'; this.render(); }
     return p.state;
+  }
+  // Work held on this tablet goes to the build machine by itself as soon as it answers: every place's, at the page's
+  // start and whenever the connection comes back; a send that stops is tried again after 5 s, 10 s, ... up to 5
+  // minutes. Each item leaves the tablet only when the server has said it is stored (studio/offline.js send).
+  async autoSend() {
+    if (this.sending) return this.sending;
+    this.sending = (async () => {
+      const u = await off.unsent().catch(() => ({ n: 0 }));
+      if (!u.n) { await off.report(); return; }
+      if ((await off.probe()).state !== 'online') { this.retryLater(); return; }
+      this.busy = 'Sending the work held on this tablet to the build machine…'; this.render();
+      const r = await off.sendAll((t) => { this.busy = `${t}…`; this.render(); });
+      this.busy = null;
+      for (const s of r.saved || []) if (s.place_id === this.app.place?.place_id) this.app.revs[s.save_id] = s.rev;
+      if (r.stopped) { if (r.signin) off.why = 'signed-out'; this.retryLater(); this.render(); return; }
+      this.tries = 0; this.back = false;
+      const bits = [r.saves && `${r.saves} save${r.saves === 1 ? '' : 's'}`, r.kept && `${r.kept} kept as new named save${r.kept === 1 ? '' : 's'}`,
+        r.notes && `${r.notes} note${r.notes === 1 ? '' : 's'}`, r.changes && `${r.changes} story change${r.changes === 1 ? '' : 's'}`].filter(Boolean).join(', ');
+      this.sentText = `Done: everything this tablet held has reached the build machine (${bits || 'nothing was waiting'}${r.quarantined ? `; ${r.quarantined} kept aside for an agent to place by hand` : ''}), at ${new Date().toLocaleTimeString()}.`;
+      if (off.active && !r.left) await off.setMode(false);
+      this.render();
+    })().finally(() => { this.sending = null; });
+    return this.sending;
+  }
+  retryLater() {
+    clearTimeout(this.retryTimer);
+    const ms = Math.min(300000, 5000 * 2 ** this.tries++);
+    this.retryAt = Date.now() + ms;
+    this.retryTimer = setTimeout(() => this.autoSend(), ms);
+  }
+  // What this tablet holds that the build machine has not stored, every place, in plain words.
+  async heldText() {
+    const u = await off.unsent().catch(() => ({ n: 0, saves: [], notes: [], changes: [] }));
+    if (!u.n) return '';
+    const by = {};
+    for (const s of u.saves) { const r = (by[s.place_id] ||= { ops: 0, notes: 0, since: null }); r.ops += (s.body.ops || []).length; r.since = [r.since, s.first_at || s.at].filter(Boolean).sort()[0]; }
+    for (const n of [...u.notes, ...u.changes]) { const r = (by[n.place_id] ||= { ops: 0, notes: 0, since: null }); r.notes++; r.since = [r.since, n.at].filter(Boolean).sort()[0]; }
+    const held = await off.heldList().catch(() => []), title = (pid) => held.find((h) => h.place_id === pid)?.title || pid;
+    return Object.entries(by).map(([pid, r]) => `${title(pid)}: ${[r.ops && `${r.ops} change${r.ops === 1 ? '' : 's'}`, r.notes && `${r.notes} note${r.notes === 1 ? '' : 's'}`].filter(Boolean).join(' and ')} since ${new Date(r.since).toLocaleString()}`).join('; ');
   }
   async render() {
     const line = $('#offline-line'); if (!line) return;
@@ -57,7 +96,10 @@ export class OfflineUI {
     else if (off.active && off.why === 'signed-out') { text = 'Offline: working from this tablet. Your sign-in has run out.'; btn = ['Sign in again to send', () => this.signIn()]; }
     else if (off.active && off.why === 'down') { text = 'Offline: working from this tablet; the build machine is not running.'; btn = ['Start the build machine', () => this.wake()]; }
     else if (off.active) text = 'Offline: working from this tablet. Your changes are kept here until you send them.';
-    else if (u.n) { text = `This tablet holds work made offline that is not sent yet (${u.n} item${u.n === 1 ? '' : 's'}).`; btn = ['Send it', () => this.panel(true)]; }
+    const allHeld = await this.heldText();
+    if (allHeld && !off.active) { text = `Not yet on the build machine: ${allHeld}. It is sent by itself as soon as the build machine answers${this.retryAt ? ' (trying again shortly)' : ''}.`; btn = ['Send now', () => { this.tries = 0; this.autoSend(); }]; }
+    else if (allHeld && off.active) text += ` Held on this tablet: ${allHeld}.`;
+    if (!allHeld && !off.active && this.sentText) { text = this.sentText; btn = ['OK', () => { this.sentText = null; this.render(); }]; }
     if (this.busy) text = this.busy;
     line.hidden = !text; line.replaceChildren(el(`<span>${esc(text)}</span>`));
     if (btn && !this.busy) { const b = el(`<button class="quiet">${esc(btn[0])}</button>`); b.onclick = btn[1]; line.append(b); }

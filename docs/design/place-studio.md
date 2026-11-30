@@ -711,8 +711,10 @@ when he reloads the tab, and his save replays over it when he finalises, by one 
 the studio's `rebaseOp`): a move or removal of an answered row whose `before` no longer fits is his edit over the row
 as it stands (his favour), except an op of the note the answer names, which is kept as no change (the answer, made
 over his edit, stands); any op of that note on that row that no longer fits (the answer removed the row, or put it
-where he did) is kept as no change too. A change of his that a later request of his undoes (rigging he removed and then asked to have back) is
-listed on that answer as `undoes: [note]`: his ops of that note on its rows replay as no change. Any other op that no longer fits stops the replay there, as before. A submitted note still
+where he did) is kept as no change too. A move or removal of his on a row an agent changed without answering him
+(a re-laid weir, a re-sited hut) is his edit over the row as it stands too: what his hand placed stays where he put
+it, and the rest of his session replays after it. A change of his that a later request of his undoes (rigging he removed and then asked to have back) is
+listed on that answer as `undoes: [note]`: his ops of that note on its rows replay as no change. Any other op that no longer fits (a row that is gone) stops the replay there. A submitted note still
 open past `notes.ANSWER_HOURS` is named by `notes` and fails `handover`.
 
 `call` defaults to `fault`. Applying a save to the place files is one function (`tools/places/edits.py: apply`,
@@ -1362,7 +1364,8 @@ the top bar, with "Start the build machine" when the machine is down (it asks th
 play switch answers by starting the machine for the owner, then probes until it answers) and "Sign in again to send"
 when the sign-in ran out (the latest work is kept first). `js/api.js` sends every write to the device:
 - a save, named or the autosave, is kept whole in IndexedDB `saves` with `base_rev`, the server's rev it was based
-  on (the answer keeps that rev, so the tab goes on writing at it), and a new `token` for each version;
+  on (the answer keeps that rev, so the tab goes on writing at it), a new `token` for each version, and `first_at`,
+  when the device first held it;
 - a note for the agent is kept in `notes` under a client id (`t-...`), and can be changed or deleted until sent; a
   note kept on the server cannot be changed offline, and says so;
 - the owner's "carry on" past a need's warning is kept in `changes`.
@@ -1375,19 +1378,52 @@ notes to the agent, searching everything, a model never downloaded (drawn as a b
 need the machine: each says so in plain words, and nothing shows as an error. A held place whose connection drops
 while it is open goes offline at the first save that cannot reach the server.
 
-**Sending.** Offline, the probe runs every 30 seconds and when the browser says it is online. When the machine
-answers the line says "The build machine is back", and nothing is sent until the owner chooses "Send my offline
-work" or "Send it, then save and finalise" in the Offline panel.
+**The frame of the owner's work** (`studio/frames.py`). The world's origin can move (`python -m tools.newworld.origin`,
+docs/design/world-origin.md), and work kept in a browser cannot be relabelled where it lies. So every save, op and
+note the page writes carries the frame it was made in: `"frame": {"space": "exterior", "pos": [dx * 4096, dy * 4096],
+"commit"?}`, the origin's shift written as a world position. Online the page stamps the frame `/api/status` gave at
+its start (the frame its data was loaded in); offline, the frame the held copy was downloaded in (`held.frame`). The
+stamp is a position in the exterior, so the origin tool's own mover for studio saves and notes moves it with the
+positions it stamps: a stored file is always self-consistent and the origin tool needs no rule of its own for it.
+The server converts only what arrives from a browser (a save's PUT, a note's POST), never a stored file, and only by
+the origin tool's movers (`origin.edits_of` with the "studio saves" or "studio notes" store), before applying or
+storing it:
+- stamped at another shift: moved by exactly the difference, each op by its own stamp, else the save's; a note's
+  things and camera with it;
+- not stamped (a page or a held copy from before stamps): decided by evidence. Its exterior positions are tested
+  against the place's committed exterior extent (12 cells round it) in the current frame and at each earlier shift
+  the server has seen (`out/places/frames.json`, which starts at the source map's (0, 0) and records each shift it
+  reads). Exactly one fit converts it; none or several keep the body whole in `out/places/quarantine/<place>/`, and
+  the page is told (a 409 with `quarantined`), takes it as kept and says so. Nothing is dropped; an agent places a
+  quarantined batch by hand. An older page reloads itself when the machine answers with another app version (the
+  service worker's rule above), so unstamped work ends with the work held from before.
+
+**Sending.** Work held on the device goes to the build machine by itself, with no button, as soon as the machine
+answers (`OfflineUI.autoSend`, `off.sendAll`): at the page's start, before any place is opened, for every place the
+browser holds work for (his work spread over several places comes in when he opens the studio at all), and whenever
+the probe finds the machine back (every 30 seconds offline, and when the browser says it is online). A send that
+stops (the network, the machine, a sign-in) is tried again after 5 seconds, then 10, 20, ... up to 5 minutes. "Send
+now" in the line under the top bar is only a manual retry; the Offline panel's "Send my offline work" and "Send it,
+then save and finalise" remain for the owner who wants to send and finalise at once.
 - Each save goes through the ordinary PUT at its `base_rev` with its `client_token`, named saves first and the
-  autosave last. A 409 (the server's save moved on meanwhile, or it is final) overwrites nothing: the owner is shown
-  both in plain words (when each was saved, how many changes each holds) and keeps his as a new named save
-  (`<save>-tablet-<when>`, named "... (from the tablet, <when>)"), drops it, or decides later.
+  autosave last. A 409 (the server's save moved on meanwhile, or it is final) overwrites nothing: sent by itself, his
+  is kept beside it as a new named save (`<save>-tablet-<when>`, named "... (from the tablet, <when>)"); sent from
+  the panel, he is shown both in plain words and keeps his as a new named save, drops it, or decides later.
 - Notes are added through the notes POST with their client ids and arrive unsent, for the owner to send to the
   agent; the changes to what a story needs follow.
-- An item leaves the device only when the server has answered that it is stored. A send stopped part way (the
-  network, a sign-in) is sent again from where it stopped, and an item sent twice is stored once (a save's token, a
+- An item leaves the device only when the server has answered that it is stored (or kept in quarantine). A send
+  stopped part way is sent again from where it stopped, and an item sent twice is stored once (a save's token, a
   note's or a change's client id).
 - Then the studio is online again; with "finalise" chosen, the ordinary Save and finalise follows.
+
+**Held work is visible.** While the device holds work the server has not stored, the line under the top bar says so
+in plain words for every place: "Not yet on the build machine: Helstrom: 3 changes since 28/11/2026, 08:50 ... It is
+sent by itself as soon as the build machine answers." When a send completes it says "Done: everything this tablet
+held has reached the build machine (...)" until he closes it. The page also reports what it holds to the server at
+its start and after every send (`POST /api/held {browser, places: {<place>: {saves, ops, notes, changes, since}}}`,
+kept in `out/places/held/<browser>.json`; `studio/held.py`). `python -m tools.places held [<place>]` lists every
+browser's held work and every quarantined batch, and exits 1 when there is any: an agent reads it before calling a
+place's notes done, since work on his tablet is on no disk an agent can read.
 
 **Safe by construction.** The store has a version (IndexedDB's own, `SCHEMA` in `offline.js`), and nothing in it is
 deleted but by a confirmed send or the owner's own drop. A new app or a redrafted place never discards offline work:
@@ -1397,10 +1433,14 @@ as any save made on an older draft does). Only the studio's own endpoints are fe
 nothing is written to the repo.
 
 **Browsers.** Tested on Chromium (`web/test/test_offline.py`: headless, a real studio server on Helstrom, the
-network cut and the server stopped). Android Chrome keeps a persisted site's storage and offers a large share of the
-free disk. iPad Safari (16.4 and later) has service workers, the Cache API and IndexedDB, but may clear a site's
-storage after seven days without a visit unless the studio is added to the home screen: on an iPad the studio is
-added to the home screen, and a held place is updated before going offline.
+network cut and the server stopped; the work sends itself when the server is back, a save moved on meanwhile is kept
+beside it, and work held from an older page is sent at the page's start and reported while held). The frame rule is
+tested in `tools/tests/test_places_studio_frames.py` (a tablet batch in the old numbering lands where the same edit
+applied before the move and then relabelled would; the four unstamped cases). Android Chrome keeps a persisted
+site's storage and offers a large share of the free disk. iPad Safari (16.4 and later) has service workers, the
+Cache API and IndexedDB, but may clear a site's storage after seven days without a visit unless the studio is added
+to the home screen: on an iPad the studio is added to the home screen, and a held place is updated before going
+offline.
 
 ## Place maps
 
@@ -1435,7 +1475,9 @@ The Atlas (tools/newworld/map_page.py) carries the same maps: at each build it d
 afresh from its committed files and copies the map files and `web/js/placemap.js` and `web/css/placemap.css` beside the page (places/<id>.json,
 js/, css/); a place's panel offers Open the place map, loaded only when opened and drawn by the same module's
 `reader()` from the file alone (the file carries the structures' poses, the streets and a small grid of the ground
-for this), with the date it was drawn; each row's Open in the studio opens the studio at that spot (`?place=<id>`
+for this), with the date it was drawn, and a line when the owner has studio work the committed files do not hold
+(a save on the build machine not finalised, work a browser reported holding, a quarantined batch: `studio/held.py`
+`unfinalised`), since the map shows committed files only; each row's Open in the studio opens the studio at that spot (`?place=<id>`
 with `&at=x,y`, `&room=<space>` or `&way=<n>`). The Atlas is behind (`tools/newworld/atlas_state.py`) only when a
 committed input changes: a place's committed folder or the map code at HEAD, never the generated maps under out/ or
 uncommitted edits; at each build the maps are drawn afresh from the committed place files. A published Artifact cannot read the studio's

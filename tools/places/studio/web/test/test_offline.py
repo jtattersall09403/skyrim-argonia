@@ -53,7 +53,7 @@ class Server:
         out, places = self.t / "out", self.t / "places"
         out.mkdir()
         for e in SRC.iterdir():
-            if e.name in ("bundles", "autosave", "nav") or e.name.startswith("studio-"):
+            if e.name in ("bundles", "autosave", "nav", "held", "quarantine", "frames.json") or e.name.startswith("studio-"):
                 continue
             (out / e.name).symlink_to(e)
         (out / "bundles").mkdir()
@@ -217,14 +217,12 @@ def test_offline_round_trip(browser, server):
     page.wait_for_function("""(() => { const ok = [...document.querySelectorAll('#panel-body .free-notes li')].some((li) => li.textContent.includes('the well wants a roof'));
                               if (!ok && studio.panels.name !== 'notes') studio.panels.open('notes'); return ok; })()""", timeout=30000, polling=500)
     assert unsent(page) == 2
-    # back online: nothing is sent until the owner chooses
+    assert "Not yet on the build machine" in page.inner_text("#offline-line") or "Held on this tablet" in page.inner_text("#offline-line")
+    # back online: it sends by itself, no button, and says so
     server.start()
     net(ctx, page, True)
     page.evaluate("studio.offline.probeOnce()")
-    page.wait_for_function("document.getElementById('offline-line').textContent.includes('The build machine is back')", timeout=30000, polling=500)
-    assert unsent(page) == 2
-    tap(page, "#offline-btn")
-    tap(page, "#panel-body .offline-send")
+    page.wait_for_function("document.getElementById('offline-line').textContent.includes('everything this tablet held has reached the build machine')", timeout=60000, polling=500)
     page.wait_for_function(f"import('/js/offline.js').then((m) => m.off.unsent('{PID}')).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
     auto = server.get(f"/api/place/{PID}/saves/autosave")
     assert ["ref.remove", rid] in [[o["op"], o.get("id")] for o in auto["ops"]] and auto.get("client_token")
@@ -251,14 +249,7 @@ def test_a_save_moved_on_meanwhile_is_never_overwritten(browser, server):
     cur = server.get(f"/api/place/{PID}/saves/autosave")
     theirs = server.put(f"/api/place/{PID}/saves/autosave", {"name": "Autosave", "ops": [], "rev": cur["rev"], "base": cur.get("base")})
     net(ctx, page, True)
-    page.evaluate("studio.offline.probeOnce()")
-    page.wait_for_function("document.getElementById('offline-line').textContent.includes('The build machine is back')", timeout=30000, polling=500)
-    tap(page, "#offline-btn")
-    tap(page, "#panel-body .offline-send")
-    page.wait_for_selector("#offline-sheet .sheet", timeout=30000)
-    sheet = page.inner_text("#offline-sheet")
-    assert "changed while you were offline" in sheet and "Nothing has been overwritten" in sheet
-    tap(page, "#offline-sheet .keep")
+    page.evaluate("studio.offline.probeOnce()")   # sent by itself: his is kept beside theirs as a new named save
     page.wait_for_function(f"import('/js/offline.js').then((m) => m.off.unsent('{PID}')).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
     auto = server.get(f"/api/place/{PID}/saves/autosave")
     assert auto["rev"] == theirs["rev"] and auto["ops"] == []   # the server's own, untouched
@@ -266,5 +257,36 @@ def test_a_save_moved_on_meanwhile_is_never_overwritten(browser, server):
     assert len(kept) == 1 and "from the tablet" in kept[0]["name"]
     full = server.get(f"/api/place/{PID}/saves/{kept[0]['save_id']}")
     assert ["ref.remove", mine] in [[o["op"], o.get("id")] for o in full["ops"]]
+    page.close()
+    ctx.close()
+
+
+def test_work_held_in_the_browser_is_sent_at_the_page_start_and_reported(browser, server):
+    """Work a tablet held from before (an older page: no frame stamp) comes in when the studio is opened at all,
+    without the owner finding the place; while held, the server knows what the browser holds."""
+    if not server.p:
+        server.start()
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="allow")
+    page = open_page(ctx, server.url, choose="Continue the unsaved work")
+    ref = page.evaluate("""() => { const r = [...studio.model.spaces.exterior.refs.values()].find((x) => x.kind === 'static');
+                           return { id: r.id, pos: [...r.pos] }; }""")
+    cur = server.get(f"/api/place/{PID}/saves/autosave")
+    to = [ref["pos"][0] + 100, ref["pos"][1], ref["pos"][2]]
+    op = {"n": 1, "at": "2026-11-28T08:50:00Z", "op": "ref.move", "space": "exterior", "call": "fault", "id": ref["id"],
+          "before": {"pos": ref["pos"]}, "after": {"pos": to}}
+    rec = {"place_id": PID, "save_id": "autosave", "body": {"name": "Autosave", "ops": [op], "base": cur.get("base")},
+           "base_rev": cur["rev"], "token": "old-tablet-1", "at": "2026-11-28T08:51:00Z", "local_rev": 1, "final": False}
+    page.evaluate("(r) => import('/js/offline.js').then((m) => m.idb.put('saves', r))", rec)
+    page.evaluate("(b) => import('/js/offline.js').then((m) => m.off.report())", None)
+    held = [json.loads(p.read_text()) for p in (server.t / "out" / "held").glob("*.json")]
+    assert any(h["places"].get(PID, {}).get("ops") == 1 for h in held)
+    page.close()
+    page = open_page(ctx, server.url, choose="Continue the unsaved work")   # the studio opened again: it sends first
+    page.wait_for_function(f"import('/js/offline.js').then((m) => m.off.unsent()).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
+    auto = server.get(f"/api/place/{PID}/saves/autosave")
+    got = [o for o in auto["ops"] if o.get("id") == ref["id"] and o["op"] == "ref.move"]
+    assert got and got[-1]["after"]["pos"] == to
+    held = [json.loads(p.read_text()) for p in (server.t / "out" / "held").glob("*.json")]
+    assert all(PID not in h["places"] for h in held)
     page.close()
     ctx.close()

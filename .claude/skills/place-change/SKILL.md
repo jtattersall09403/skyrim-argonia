@@ -108,6 +108,11 @@ notes agent the moment he sends them, with no Save, and the lessons of his fault
 `python -m tools.places lessons-now <place>`); each edit is taught once, and his later finalise teaches only the
 rest (`docs/design/place-studio.md`, Lessons as you go).
 
+0. Read what his browsers hold and the server does not: `python3 -m tools.places held [<place_id>]` lists the
+   work each browser last reported holding unsent (changes and notes per place, and since when) and every batch kept
+   in quarantine. Work in his browser sends itself when he next opens the studio, but until it does it is on no disk
+   you can read: a place's notes are never called done while `held` names it. A quarantined batch (work whose frame
+   of the world could not be told) is placed by hand from its file under `out/places/quarantine/<place_id>/`.
 1. Read submitted notes with `python3 -m tools.places notes` (the studio's "submit for agent"; notes he has not
    submitted are his still). Answer each at once with a narrow change by the skill that owns it, landed on main at
    once, and close it with `python3 -m tools.places notes done <place_id> <note id> --reply "<what was done>"` in
@@ -119,8 +124,9 @@ rest (`docs/design/place-studio.md`, Lessons as you go).
    his open session: work out the change on a copy of his autosave applied to the place (`edits.apply_save` in a
    scratch checkout, never his file, never committed as his), then land it on main as agent edits; a stroke on a row
    his session touched carries the note it answers (`look commit --answers g8`). When he reloads the tab his session
-   replays over the new draft: an op of an answered note keeps the answer, any other op of his wins
-   (`edits._rebased`, the studio's mirror). A change of his own that a check needs on main (a row he removed or
+   replays over the new draft: an op of an answered note keeps the answer, any other op of his wins, on a row you
+   answered or changed for any other reason (`edits._rebased`, the studio's mirror); only a row you removed stops
+   his replay, so never remove a row his session moved. A change of his own that a check needs on main (a row he removed or
    moved off a way) is delivered the same way: an answer naming his note makes on the draft what his session makes,
    and his op replays as no change. Nothing is left owed until he finalises.
    - Work in your own worktree, never in the main tree the studio serves. His session is the autosave

@@ -77,7 +77,7 @@ export const off = {
   async boot() {
     const held = await this.heldList().catch(() => []);
     const p = await this.probe();
-    if (p.state === 'online') { this.status = p.status; await this.setMode(false); return { held, online: true }; }
+    if (p.state === 'online') { this.status = p.status; await this.setMode(false); this.report(); return { held, online: true }; }
     if (held.length) { this.why = p.state === 'signed-out' ? 'signed-out' : p.state; await this.setMode(true); }
     return { held, online: false };
   },
@@ -142,7 +142,7 @@ export const off = {
       throw new Unavailable(room ? `The browser ran out of room part way, so ${place.title || place.place_id} is not held offline. Free some space and try again.`
         : `${failed.length} of ${of} files could not be fetched (the first: ${failed[0].url}, ${failed[0].why}), so the place is not held offline. Try again.`);
     }
-    const rec = { place_id: place.place_id, title: place.title || place.place_id, cache: cacheName, shell: shellName, web: man.web, stamps: man.stamps,
+    const rec = { place_id: place.place_id, title: place.title || place.place_id, cache: cacheName, shell: shellName, web: man.web, stamps: man.stamps, frame: (await this.probe()).status?.frame || null,
       place, bytes, files: of, at: nowIso(), seconds: Math.round((performance.now() - t0) / 100) / 10, persisted, schema: SCHEMA };
     await idb.put('held', rec);
     for (const h of await this.heldList()) if (h.shell !== shellName) await idb.put('held', { ...h, shell: shellName, web: man.web });
@@ -186,14 +186,61 @@ export const off = {
     for (const r of await navigator.serviceWorker?.getRegistrations?.() || []) await r.unregister();
   },
 
+  // ---------- the frame the work is made in (studio/frames.py) ----------
+  // Online, the frame the server gave at this page's start (the data loaded with it); offline, the frame the held
+  // copy was downloaded in. A held copy from before stamps has none: the work goes unstamped and the server decides
+  // its frame by where its positions lie.
+  async frameFor(pid) {
+    if (!this.active && this.status?.frame) return this.status.frame;
+    const h = await this.heldFor(pid).catch(() => null);
+    return h?.frame || null;
+  },
+  async stamped(pid, body) {
+    if (body.frame) return body;
+    const f = await this.frameFor(pid);
+    return f ? { ...body, frame: f } : body;
+  },
+  // This browser's own id, for the server's record of what each browser holds.
+  browserId() {
+    try { let id = localStorage.getItem('studio.browser'); if (!id) { id = `b-${uid()}`.slice(0, 40); localStorage.setItem('studio.browser', id); } return id; }
+    catch { return 'b-unknown'; }
+  },
+  // Tell the server what this browser holds that it has not stored (python -m tools.places held reads it).
+  async report() {
+    try {
+      const u = await this.unsent(), places = {};
+      const row = (pid) => (places[pid] ||= { saves: 0, ops: 0, notes: 0, changes: 0, since: null });
+      const early = (r, at) => { if (at && (!r.since || at < r.since)) r.since = at; };
+      for (const s of u.saves) { const r = row(s.place_id); r.saves++; r.ops += (s.body.ops || []).length; early(r, s.first_at || s.at); }
+      for (const n of u.notes) { const r = row(n.place_id); r.notes++; early(r, n.at); }
+      for (const c of u.changes) { const r = row(c.place_id); r.changes++; early(r, c.at); }
+      await fetch(`${API}/held`, { method: 'POST', credentials: 'same-origin', redirect: 'manual', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ browser: this.browserId(), places }) });
+    } catch { /* told next time */ }
+  },
+  // Every place's work held here, sent as soon as the machine answers: no button. A save the server moved on
+  // meanwhile is kept beside it as a new named save (nothing overwritten, nothing dropped). Returns what was sent.
+  async sendAll(progress = () => {}) {
+    const u = await this.unsent(), pids = [...new Set([...u.saves, ...u.notes, ...u.changes].map((x) => x.place_id))];
+    const all = { places: [], saves: 0, kept: 0, notes: 0, changes: 0, quarantined: 0, left: 0, stopped: null, signin: false };
+    for (const pid of pids) {
+      const r = await this.send(pid, { decide: async () => 'keep', progress });
+      all.places.push(pid); all.saved = [...(all.saved || []), ...r.saved.map((x) => ({ ...x, place_id: pid }))]; all.saves += r.saved.length; all.kept += r.kept.length; all.notes += r.notes; all.changes += r.changes;
+      all.quarantined += r.quarantined || 0; all.left += r.left;
+      if (r.stopped) { all.stopped = r.stopped; all.signin = !!r.signin; break; }
+    }
+    await this.report();
+    return all;
+  },
+
   // ---------- writes kept on this device ----------
   // A save written offline: kept whole; `base_rev` is the server's rev it was based on (the rev the tab had read),
   // and the answer keeps that rev, so the tab goes on writing at it. Every version has its own token.
   async putSave(pid, sid, body) {
     const was = await idb.get('saves', [pid, sid]);
     if (was?.final) return { conflict: true, error: 'this save is final' };
-    const rec = { place_id: pid, save_id: sid, body: { ...body }, base_rev: was ? was.base_rev : Number(body.rev || 0),
-      token: uid(), at: nowIso(), local_rev: (was?.local_rev || 0) + 1, final: !!body.final };
+    const rec = { place_id: pid, save_id: sid, body: await this.stamped(pid, { ...body }), base_rev: was ? was.base_rev : Number(body.rev || 0),
+      token: uid(), at: nowIso(), first_at: was?.first_at || was?.at || nowIso(), local_rev: (was?.local_rev || 0) + 1, final: !!body.final };
     await idb.put('saves', rec); this.emit('work');
     return { save_id: sid, rev: Number(body.rev || 0), at: rec.at, kept: 'tablet' };
   },
@@ -223,6 +270,7 @@ export const off = {
     }
     const n = { client_id: `t-${uid()}`.slice(0, 64), place_id: pid, text: String(body.text || '').trim(), things: body.things || [], view: body.view || null,
       save: body.save || null, at: nowIso() };
+    const f = await this.frameFor(pid); if (f) n.frame = f;
     if (!n.text) throw new Error('a note needs some words');
     await idb.put('notes', n); this.emit('work');
     return asNote(n);
@@ -255,12 +303,15 @@ export const off = {
       if (!r.ok) throw new Error(j.error || `the server answered ${r.status}`);
       return j;
     };
+    out.quarantined = 0;
     try {
       // the autosave last: a named save of the same work lands first
       for (const s of [...u.saves].sort((a, b) => (a.save_id === 'autosave') - (b.save_id === 'autosave'))) {
         progress(`Sending ${s.save_id === 'autosave' ? 'your latest work' : `"${s.body.name || s.save_id}"`}`);
         const body = { ...s.body, rev: s.base_rev, client_token: s.token };
         const r = await put(s.save_id, body);
+        // kept whole on the build machine, not applied (its frame could not be told): an agent places it by hand
+        if (r.quarantined) { await idb.del('saves', [pid, s.save_id]); out.quarantined++; continue; }
         if (!r.conflict) { await idb.del('saves', [pid, s.save_id]); out.saved.push({ save_id: s.save_id, rev: r.rev }); continue; }
         const choice = decide ? await decide({ save: s, current: r.current || {}, error: r.error }) : 'keep';
         if (choice === 'drop') { await idb.del('saves', [pid, s.save_id]); out.dropped.push(s.save_id); continue; }
@@ -274,8 +325,9 @@ export const off = {
       for (const n of u.notes) {
         progress('Sending your notes');
         const r = await fetch(`${API}/place/${pid}/notes`, { method: 'POST', credentials: 'same-origin', redirect: 'manual', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: n.text, things: n.things, view: n.view, save: n.save || undefined, client_id: n.client_id, written_at: n.at }) });
+          body: JSON.stringify({ text: n.text, things: n.things, view: n.view, save: n.save || undefined, client_id: n.client_id, written_at: n.at, ...(n.frame ? { frame: n.frame } : {}) }) });
         if (r.type === 'opaqueredirect' || r.status === 401 || r.status === 403) throw new SignIn();
+        if (r.status === 409) { await idb.del('notes', n.client_id); out.quarantined++; continue; }
         if (!r.ok) throw new Error(`a note was not kept (${r.status})`);
         await idb.del('notes', n.client_id); out.notes++;
       }

@@ -51,6 +51,7 @@ const online = {
   save: (id, sid) => getJSON(`/place/${id}/saves/${encodeURIComponent(sid)}`),
   // 200 {save_id, rev, at, kept}; 409 {error, current} when another tab moved the save on or it is final.
   async putSave(id, sid, body) {
+    body = await off.stamped(id, body);   // the frame this page's data was loaded in (studio/frames.py)
     const r = await fetch(`${BASE}/place/${id}/saves/${encodeURIComponent(sid)}`, {
       method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
@@ -96,7 +97,7 @@ const online = {
   items: (id, q) => getJSON(`/place/${id}/items?` + new URLSearchParams(q)),
   // add a note ({text, things, view, save}); change ({id, text}) or delete ({id, delete: true}) one not sent yet;
   // close or reopen a sent one ({id, done})
-  note: (id, body) => getJSON(`/place/${id}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  note: async (id, body) => getJSON(`/place/${id}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body.id ? body : await off.stamped(id, body)) }),
   // every unsent note to the agent as one batch, which starts it: {batch, sent, job}
   sendNotes: (id) => getJSON(`/place/${id}/notes/send`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }),
   lessonsNow: (id) => getJSON(`/place/${id}/lessons/now`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }),
