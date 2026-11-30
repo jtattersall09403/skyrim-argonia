@@ -149,3 +149,11 @@ def test_the_split_follows_the_origin_one_worldspace_at_the_maps_own(tmp_path, m
     monkeypatch.setattr(frame, "SHIFT", (0, 0))
     monkeypatch.setattr(W, "CONFIG", cfg)
     assert not W.split_now(cfg) and T.homes({}) == {}
+
+
+def test_a_config_box_is_in_the_maps_numbering_and_takes_the_shift():
+    from tools.newworld import worldspaces as w
+    cfg = {"mainland": {"edid": "M", "limit_box": [4, -134, 9, -119]}, "isles": [{"id": "t", "box": [10, -134, 19, -119]}, {"id": "r", "regions": ["x"]}]}
+    out = w._boxes_in_world(cfg, (-8, 166))
+    assert out["mainland"]["limit_box"] == [-4, 32, 1, 47] and out["isles"][0]["box"] == [2, 32, 11, 47]
+    assert "box" not in out["isles"][1] and cfg["mainland"]["limit_box"] == [4, -134, 9, -119]

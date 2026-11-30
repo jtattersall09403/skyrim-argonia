@@ -387,6 +387,20 @@ def unsplit(cfg: dict) -> dict:
             "limit_box": None, "border": [], "water_left_cells": None}, "isles": [], "places": {}, "faults": []}
 
 
+def _boxes_in_world(cfg: dict, shift: tuple[int, int]) -> dict:
+    """A box a config writes out (the small world's limit and test isle) is in the map's own numbering, as every
+    source is; the plan is made in the world's, so each box takes the origin's shift."""
+    dx, dy = int(shift[0]), int(shift[1])
+    move = lambda b: [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy]
+    out = json.loads(json.dumps(cfg))
+    if "limit_box" in out["mainland"]:
+        out["mainland"]["limit_box"] = move(out["mainland"]["limit_box"])
+    for s in out.get("isles", []):
+        if "box" in s:
+            s["box"] = move(s["box"])
+    return out
+
+
 def build(root: Path = ROOT, config: Path = CONFIG, db: Path = DB, shift: tuple[int, int] | None = None) -> dict:
     """The plan. The split follows the origin: at the map's own origin (and no limit given as a box, as the small
     world gives one) it is the unsplit plan."""
@@ -397,7 +411,7 @@ def build(root: Path = ROOT, config: Path = CONFIG, db: Path = DB, shift: tuple[
     if tuple(shift) == (0, 0) and "limit_box" not in cfg["mainland"]:
         return unsplit(cfg)
     places = [json.loads(ln) for ln in (db / "place.jsonl").read_text().splitlines() if ln.strip()]
-    return make(cfg, land_cells(root), region_cells(root), places) | {"split": True}
+    return make(_boxes_in_world(cfg, shift), land_cells(root), region_cells(root), places) | {"split": True}
 
 
 def main(argv=None) -> int:
