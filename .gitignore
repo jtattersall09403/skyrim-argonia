@@ -38,3 +38,4 @@ tmp/
 !plugin/**/*.esm/
 !plugin/**/*.esp/
 story/playtests/index.json
+.playwright-mcp/
