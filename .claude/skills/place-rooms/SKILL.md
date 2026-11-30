@@ -73,7 +73,9 @@ furniture on the same spots).
 1. **The plan.** Every Argonian home takes its plan from the Argonian room kit
    (`newworld/sources/rooms/argonian-kit.json`): a held interior shell (King of the Murkmire's, Curse of Cipactli's
    and Argonian Lake House's mud huts, pods, round huts, houses and manor, each paired with the exterior it was made
-   for) and one of the shell's layouts, the kit's partitions, floors, stairs and door frames set on its 64-unit grid
+   for), carried as one unit with the floor pieces and fixed stairs its source cell lays in it (its `with`), its
+   floor height and walkable outline measured from the unit's real triangles, never its bounds; and one of the
+   shell's layouts, laid inside that outline at that height, the kit's partitions, floors, stairs and door frames set on its 64-unit grid
    to divide it (open; sleep and hearth; sleep, hearth and store or work). No two buildings of a place take the same
    shell and layout, and one shell serves at most three buildings of a place, as Skyrim's towns reuse a plan; across
    a region a shell and layout is used again only turned or with another use of its rooms (step 2). Choose the shell

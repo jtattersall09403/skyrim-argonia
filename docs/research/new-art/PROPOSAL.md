@@ -213,16 +213,14 @@ furnishing. A non-Argonian building takes a carried room of its own people.
 
 **Measured.** Before the kit, the four drafted places' 41 carried rooms came from 34 source cells, after their agents
 re-housed what one cell had served 17 times; across the province the same pool of about 13 Argonian house cells would
-have served about 500 homes. With the kit, 21 shells give 68 plans (one to four layouts each), before turning and
-the household's own use. By the size of the building they fit (floor area): small, under 100 m2, 5 shells and 16
-plans; medium, 100 to 200 m2, 9 shells and 29 plans; large, 200 m2 and over, 7 shells and 23 plans. Within one place
-(each plan once, a shell at most three times) a place can draw 15 small, 24 medium and 19 large homes before any
-plan repeats: Helstrom's 22 households, and every drafted place, never repeat. Across the province the poor small
-huts are the thin class: if about half of 500 homes are small, each small plan serves about 16 homes against about 7
-for the rest, so the province needs made small shells sooner than any single building's failure would call for
-them (nw-art A22). The first room laid by the kit (Jal-Veesa's Jetty Market, a wall and a doorway
-wall set on the shell's floor to part the shop from its store) stands flush on the floor, meets the ceiling beams and
-leaves a way through.
+have served about 500 homes. The kit's unit is a shell with the floor pieces and fixed stairs its source cell lays in
+it, measured as one thing from its real triangles (its floor height and walkable outline), and each layout is laid
+inside that outline; 21 shells give 54 plans. By floor area: small, under 100 m2, 13 shells and 32 plans; medium,
+100 to 200 m2, 5 shells and 16 plans; large, 200 m2 and over, 3 shells and 6 plans. Within one place (each plan once,
+a shell at most three times) a place can draw 31 small, 14 medium and 5 large homes before any plan repeats. The thin
+classes are the large houses (a rich family's or a hall: 5 per place) and the medium ones; and most small plans are
+open or a screened sleeping end, since few small shells take a partition run. So made shells are owed for the large
+and medium houses first, then partitioned small huts (nw-art A22).
 
 ## 9. Looking hand-made, not "AI"
 
