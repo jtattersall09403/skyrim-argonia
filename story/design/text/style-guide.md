@@ -24,9 +24,9 @@ The linter's hard bans, one example each:
 | Rule | Banned | Instead |
 |---|---|---|
 | `comma-and` | "the tide runs out, and the punts strand" | split the sentence |
-| `final-preposition` | "the berth the ferrymen pole from." | "the berth the ferrymen use." |
+| `final-preposition` | "the berth the ferrymen pole from." | "the berth that the ferrymen use." |
 | `canon-marker` | "the player can hire a guide here" | "a guide can be hired here" |
-| `zero-relative` | "ground the tribes leave alone" | "ground that the tribes avoid" |
+| `zero-relative` | "ground the tribes leave alone" | varied: "the tribes avoid that ground", "sacred ground", "ground that the tribes avoid" (rule 8) |
 | `the-one-thing`, `only-one`, `exactly-n`, `the-very` | "the one door that opens" | state the fact plainly |
 | `register-vocab` | "nestled", "testament to", "intricate" | a concrete noun |
 | `it-is-said`, `not-x-but-y`, `self-gloss`, `ellipsis` | "it is said…" | attribute it, or cut |
@@ -38,7 +38,7 @@ The linter's hard bans, one example each:
 | `nobody-somebody` | "nobody fishes the pool" | "the fishers of Nine Bends do not use the pool" |
 | `rather-than-twice`, `rather-than` (density) | "they pole rather than row" | "they pole their boats" |
 | `call-what` | "they call what they take a levy" | "They take a toll from every cart. They call it a levy." |
-| B25 (who-says in a noun phrase) | "a town built around a Hist its people say is asleep" | "The town is built around a sleeping Hist." or "According to the people who live there, the Hist around which the town is built has been asleep for forty years." (vary the form) |
+| B25 (a noun butting against a noun, any verb) | "a town built around a Hist its people say is asleep" | "The town is built around a sleeping Hist." or "According to the people who live there, the Hist around which the town is built has been asleep for forty years." (vary the form: "Cats climb that tree", "sacred ground", a passive, two sentences) |
 | `squashed-relative` | "a column left unpaid at the recall hold a junction" | "The column was not paid when the Legion withdrew. Their grandsons hold a junction." |
 
 Five rules, each with its reason:
@@ -452,21 +452,44 @@ fact.** The rules that follow from it:
    in the place could have said. No abstract metaphors (a machine "setting the
    year", a count that "is a song").
 
-8. **No zero relative clauses.** A relative clause
-   must carry its pronoun: *that, which, who, whom, where*. "Ground the
-   surrounding tribes leave alone" omits the *that* and reads as speech; write
-   "ground that the surrounding tribes avoid" or, better, turn it round:
-   "ground that is left untouched by the surrounding tribes". The grammar
-   name is the **zero relative** (also "contact clause": the relative
-   pronoun is omitted and the noun touches the clause's subject directly).
-   It is standard in both British and American English, but it is informal
-   register, and in reference text it stacks a second subject against the
-   noun, which is what reads badly. This is not a rule about *ending* on a
-   preposition (rule 6); it is the companion to it — the two together push
-   the sentence toward "the river through which he escaped", away from
-   "the river he escaped through". Applies to every surface. Dialogue may
-   keep a zero relative only where the culture register calls for plain
-   speech and the line is short.
+8. **No noun butts against a noun.** A noun is never followed straight
+   away by a second subject and its verb with the joining word left out:
+   "the cow buffalo avoid", "the tree cats climb", "the temple people pray
+   at", "the river he escaped through", "a name the Dunmer gave it", "a Hist
+   its people say is asleep" (the second noun may be a pronoun, "he", or a
+   possessive, "its people"). Any verb, not only *say*. Grammar books name it
+   the **zero relative** or **contact clause**. It is standard English and
+   informal; in reference text it stacks a second subject against the noun,
+   packs too much into one phrase, and is the shape that trying to be concise
+   produces. Say it another way, and **change the way from one sentence to the
+   next**: adding "that" every time is one way, not the way. The ways, each
+   with an example:
+   - the doer leads: "Cats climb that tree." "People pray at the temple."
+   - the fact stated on the noun: "a sleeping Hist", "sacred ground", "a
+     cursed wreck";
+   - who says or does it leads: "According to the people who live there, the
+     Hist around which the town is built is asleep";
+   - a passive where the doer does not matter: "ground that is left
+     untouched"; "a name given by the Dunmer";
+   - two sentences where there are two facts: "The Dunmer gave it a name. It
+     has kept it.";
+   - who says it as the verb: "Each crew swears by its ship's figurehead";
+   - a full relative with *that*, *which*, *where* or *through which*,
+     sparingly: "ground that the tribes avoid", "the river through which he
+     escaped".
+   A passage that uses one of these shapes for every case has swapped one
+   tic for another. This is not a rule about ending on a preposition (rule 6);
+   the two together push toward "the river through which he escaped" or
+   "he escaped by the river" and away from "the river he escaped through".
+   Applies to every surface. Dialogue keeps one allowance: a speaker whose
+   voice card is blunt or brisk (Nord, Orc, Redguard, Breton, Bosmer, in
+   `voices.md`) may keep one short plain-speech clause of at most six words in a
+   reply ("the name they gave it"), never the who-says kind ("the Hist they say
+   is asleep"); say why in the hand-off. Journals, plot pages and records have
+   no allowance. Lint B25 finds the shape with a pronoun or a determiner phrase
+   as the second subject (it fails) and a name or bare plural (it warns); the
+   reader looks for the rest (a noun with no determiner, a verb the linter does
+   not know).
 9. **Prefer a concrete verb to a soft idiom.** "Leave alone", "put up
    with", "get by", "make do", "keep to themselves" are modern soft
    idioms; a place record says what actually happens: "the tribes do not

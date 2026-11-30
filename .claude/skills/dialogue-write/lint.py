@@ -6,6 +6,7 @@ LINES.txt holds one line of dialogue per row; blank rows and rows starting with 
 Prints one row per hit (line number, ban id, matched text) and every `review` ban id to check by hand.
 A ban with `detect: subject-act` is built from its `subjects` and `acts` lists: a determiner (the, our, a name's...),
 an optional modifier, an inanimate subject, optional auxiliaries, then a person's act in any tense (B01, personification).
+A ban with `detect: butting-nouns` (B25) is found by butting.py: its hard tier fails, its soft tier is a warning.
 A ban with `severity: warn` is printed as a warning and never fails the run. A ban with `max_per_file: N` fails only
 when it hits more than N times in the file (one person's lines: B11's warm address); with `severity: warn` too it
 only warns (B19, "I'm to" in one quest record's journal text).
@@ -19,6 +20,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import butting  # noqa: E402
+
 BANS = pathlib.Path(__file__).with_name("bans.yaml")
 RACES = ["argonian", "breton", "dunmer", "altmer", "imperial", "khajiit", "nord", "orc", "redguard", "bosmer"]
 
@@ -28,6 +32,13 @@ NEG = r"(?:n't| not| never| already| still| always| only| just| even)?\s+"
 ADV = r"(?:(?:never|always|already|still|only|just|even|also|now)\s+)?"
 AUX = rf"(?:(?:will|would|can|could|must|may|might|shall|should|does|did|do|has|had|have){NEG})?{ADV}"
 BE = rf"(?:is|was|are|were){NEG}{ADV}"  # only before an -ing act: "is kept" is a passive, not personification
+
+
+def matches(ban: dict, row: str) -> list[tuple[str, str]]:
+    """Every hit of a ban in one row, as (matched text, tier): a regex ban hits "hard", a butting-nouns ban by tier."""
+    if ban["detect"] == "butting-nouns":
+        return [(text, tier) for _s, _e, text, tier in butting.find(row)]
+    return [(m.group(0), "hard") for m in re.finditer(pattern(ban), row)]
 
 
 def pattern(ban: dict) -> str:
@@ -58,14 +69,14 @@ def main() -> int:
         for b in bans:
             if b["detect"] == "review":
                 continue
-            for m in re.finditer(pattern(b), row):
+            for text, tier in matches(b, row):
                 if b.get("max_per_file") is not None:
-                    counted.setdefault(b["id"], []).append((n, m.group(0)))
-                elif b.get("severity") == "warn":
-                    print(f"{n}: warn {b['id']}: {m.group(0)!r}")
+                    counted.setdefault(b["id"], []).append((n, text))
+                elif b.get("severity") == "warn" or tier == "soft":
+                    print(f"{n}: warn {b['id']}: {text!r}")
                     warns += 1
                 else:
-                    print(f"{n}: {b['id']}: {m.group(0)!r}")
+                    print(f"{n}: {b['id']}: {text!r}")
                     hits += 1
     for b in bans:
         got = counted.get(b["id"], [])

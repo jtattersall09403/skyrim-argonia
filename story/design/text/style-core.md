@@ -28,8 +28,12 @@ apply the same fix across a whole set, and keep a speaker's voice.
 - Single quotes inside a line. Stage and system cues in `[brackets]`.
 - No sentence or clause ends on a preposition ("the river through which he
   escaped"). Phrasal-verb particles (*set off*) are fine.
-- A relative clause keeps its pronoun (*that, which, who, where*): "ground
-  that the tribes avoid", never "ground the tribes leave alone".
+- No noun butts against a noun with the joining word left out ("the cow
+  buffalo avoid", "the tree cats climb", "the river he escaped through",
+  "ground the tribes avoid"). Turn the sentence another way and vary the way:
+  the doer leads ("Cats climb that tree"), the fact on the noun ("sacred
+  ground"), who says it leads, a passive, two sentences, a full relative
+  ("ground that the tribes avoid") sparingly. Rule 8 of the style guide; B25.
 - Capitals for institutions, offices, unique places and coinages (House
   Redoran, the Hist, the An-Xileel); lower case for creatures, goods,
   materials and building types (guar, sap, xanmeer). If a hundred of them
@@ -46,7 +50,7 @@ apply the same fix across a whole set, and keep a speaker's voice.
 tapestry, intricate, delve, realm, pivotal*); `it-is-said`, `not-x-but-y`,
 `self-gloss`, `ellipsis`; `feelings-formula` and `soft-idiom` ("quietly
 resentful", "gets by", "leave alone"); `eat-figurative` ("a road that eats
-iron"); `within-span` ("would move within a season"); `personified-thing`; B24 (a thing that means, shows, says, tells, suggests or proves); B25 (who says, calls or believes something squeezed into a noun phrase);
+iron"); `within-span` ("would move within a season"); `personified-thing`; B24 (a thing that means, shows, says, tells, suggests or proves); B25 (a noun butting against a noun, any verb);
 `nobody-somebody`; `rather-than`; `call-what`; `squashed-relative`;
 `fight-place` (B15: a place as the object of fight, kill, clear or sneak past). Capped: `hold-place` (B14: *hold* or
 *keep* for occupying a place, more than twice in a file fails); `im-to` (B19: "I'm to" in journal text more than once
@@ -137,18 +141,21 @@ For each sentence, ask what else it is doing; any answer is a finding.
     for a betrayal. Write "the company told the privateers where the best ship
     would sail, for gold", "she sold the Collector the key for fifty gold".
     Lint B17 warns on the bare forms.
-21. **The who-says clause squeezed into a noun phrase.** "A town built around a
-    Hist its people say is asleep", "a wreck the fishers call cursed", "a ruin
-    no one remembers building", "the man the camp says drowned". It is awkward
-    to read, packs in too much and is overused. Choose the form the sentence
-    needs: lead with who says it ("According to the people who live there, the
-    Hist around which the town is built is asleep"); state it plainly where the
-    attribution adds nothing ("built around a sleeping Hist"); make who says it
-    the verb ("each crew swears by its ship's figurehead"); fold it in with
-    "as" ("bricked into the floor, as the carters swear"); split a name from
-    the fact; a full relative with "that" or "which" only sparingly. Never one
-    replacement used everywhere: a second short sentence beginning "They call
-    it" each time becomes the next overused shape. Lint B25.
+21. **A noun butting against a noun.** "The cow buffalo avoid", "the tree cats
+    climb", "the temple people pray at", "the river he escaped through", "a
+    town built around a Hist its people say is asleep", "a wreck the fishers
+    call cursed". Any verb, not only *say*; the second noun may be a pronoun or
+    a possessive. It reads as speech, packs in too much and is overused. Vary
+    the way you say it from one sentence to the next: the doer leads ("Cats
+    climb that tree"); the fact on the noun ("a sleeping Hist", "sacred
+    ground"); who says it leads ("According to the people who live there, the
+    Hist around which the town is built is asleep"); a passive where the doer
+    does not matter ("ground that is left untouched"); two sentences for two
+    facts; who says it as the verb ("each crew swears by its ship's
+    figurehead"); a full relative with *that*, *which*, *where* or *through
+    which*, sparingly. "That" every time is one way, not the way. Dialogue: one
+    short plain clause for a blunt or brisk voice (style guide rule 8). Lint
+    B25.
 22. **Modern idiom.** "Okay", "issue", "leverage", "infrastructure", "reach
     out", "ordinary until it isn't". The plain word a fourth-era speaker
     could hold.
