@@ -377,7 +377,7 @@ def main(argv: list[str]) -> int:
     for s in kit["shells"]:
         m = measure(s, cat)
         kept, dropped = relay(s, m)
-        on = m.pop("_on")
+        m.pop("_on")
         for k in ("with", "floor_z", "floor_shape", "floor_area_m2", "floor_cells_m2", "upper_levels", "source_cell", "door"):
             s.pop(k, None)
         for k in ("floor_rect",):
