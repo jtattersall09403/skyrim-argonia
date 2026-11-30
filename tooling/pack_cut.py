@@ -38,6 +38,8 @@ ENGINE = ("terrain\\", "lod\\", "actors\\character\\", "interface\\", "sky\\", "
 ENGINE_MESHES = ("actors\\", "terrain\\", "lod\\", "dyndolod\\", "animobjects\\", "sky\\", "interface\\",
                  "effects\\", "magic\\", "water\\", "cameras\\", "markers\\", "marker", "_1stperson\\")
 MAP = re.compile(r"_(n|msn|s|g|e|m|p|sk|b|bl|em|d|h|rim|spec|glow|env|envmask|mask)$")
+EXT = re.compile(rb"\.(dds|nif)", re.I)
+PRINTABLE = [c in (0x20, 0x21) or 0x23 <= c <= 0x7e or c >= 0x80 for c in range(256)]
 RUN = re.compile(rb"[\x20\x21\x23-\x7e\x80-\xff]{1,255}?\.(dds|nif)(?![\x20\x21\x23-\x7e\x80-\xff])", re.I)  # cp1252 too; a quote ends a JSON path
 
 
@@ -45,6 +47,17 @@ def names(data: bytes, nif: bool = False) -> set[str]:
     """Every .dds and .nif path the bytes name, as a printable run (in a NIF, the run cut to its length-prefixed
     string, so a path is read exactly)."""
     out = set()
+    if nif:
+        # a NIF's strings are length-prefixed and run on with no gap: the byte after a path is the next string's
+        # length, often a printable one ("...04.dds0"), so each path is read by its own length, never by what follows
+        for m in EXT.finditer(data):
+            e = m.end()
+            for st in range(e - 5, max(e - 260, 3), -1):
+                if not PRINTABLE[data[st]]:
+                    break
+                if int.from_bytes(data[st - 4:st], "little") == e - st:
+                    out.add(data[st:e].decode("cp1252", "replace").lower())
+                    break
     for m in RUN.finditer(data):
         s, e = m.start(), m.end()
         if nif:
@@ -222,6 +235,29 @@ def plan(stack: Path = STACK, workers: int = 2) -> list[Path]:
     return out
 
 
+def missing(stack: Path = STACK, workers: int = 2) -> dict[str, list[str]]:
+    """Files of the pushed rows that their staged record lists, that something reaches, and that are not on disk:
+    row -> the record's paths. A cut by an older reading of these rules leaves such files; `--missing` names them so
+    they are laid back from the row's archive (stack.py stage --only ROW --into DIR), never the whole stack."""
+    mods = stack / "MO2" / "mods"
+    roots = [mods, ASSETS, DATA]
+    ours = [MAIN / "out" / "newworld" / "plugin", MAIN / "out" / "places" / "plugin", MAIN / "out" / "places" / "catalogue"]
+    refs, arcs = referenced(roots, mods, workers, ours), archived(roots)
+    bases = {MAP.sub("", r[:-4]) for r in refs if r.endswith(".dds")}
+    out: dict[str, list[str]] = {}
+    for row in sorted(pushed_rows(stack)):
+        mod = mods / row
+        if not mod.is_dir() or row.startswith("argonia-") or any(f.suffix.lower() == ".bsa" for f in mod.iterdir()):
+            continue
+        have = {rel for _, rel in [*textures(mod), *loose(mod, "meshes", ".nif")]}
+        own = json.loads((stack / "staged" / f"{row}.files.json").read_text())
+        gone = [k for k in own if k.lower().endswith((".dds", ".nif")) and norm(k) not in have
+                and used(norm(k), refs, arcs, bases)]
+        if gone:
+            out[row] = sorted(gone)
+    return out
+
+
 def mark_cut(stack: Path = STACK):
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "pack-cut.json").write_text(json.dumps({"key": stack_key(stack), "files": 0}))
@@ -231,7 +267,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--listed", action="store_true", help="delete what the last --dry-run listed, if nothing was staged since")
+    ap.add_argument("--missing", action="store_true", help="list, by row, the reached files a row's record holds that are not on disk")
     a = ap.parse_args(argv)
+    if a.missing:
+        gone = missing()
+        print(json.dumps(gone, indent=1))
+        print(f"{sum(len(v) for v in gone.values())} reached files missing in {len(gone)} rows", file=sys.stderr)
+        return 1 if gone else 0
     if a.listed:
         c = json.loads((STATE / "pack-cut.json").read_text())
         if c.get("key") != stack_key():

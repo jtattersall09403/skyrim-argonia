@@ -490,3 +490,15 @@ def test_pack_cut_leaves_a_row_mid_stage(tmp_path):
     assert pack_cut.pushed_rows(tmp_path) == {"bmv"}
     (tmp_path / "progress" / "bmv.json").write_text("{}")
     assert pack_cut.pushed_rows(tmp_path) == set()
+
+
+def test_a_nif_path_followed_by_a_printable_length_byte_is_read():
+    """A NIF string runs straight into the next string's 4-byte length; 48 is "0", which a printable-run reader takes
+    for part of the path and so misses it (the bloatspore's texture, cut while its model was in use)."""
+    import pack_cut as pc
+    path = b"textures\\here there be monsters - curse of cipactli\\clutter\\bloatspore04.dds"
+    nxt = b"textures\\architecture\\farmhouse\\mushroom04_n.dds"
+    assert len(nxt) == 48
+    data = b"\x00\x00\x00@" + len(path).to_bytes(4, "little") + path + len(nxt).to_bytes(4, "little") + nxt + b"\x00\x00"
+    got = pc.names(data, True)
+    assert path.decode() in got and nxt.decode() in got
