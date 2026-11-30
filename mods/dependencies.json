@@ -3477,7 +3477,21 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Odin - Skyrim Magic Overhaul.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/46000",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/46000",
+    "description_lines": [
+     "Hallowed Strikes:"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "apocalypse",
@@ -3505,7 +3519,19 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Apocalypse - Magic of Skyrim.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/1090",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/1090",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "elemental-destruction-redux",
@@ -3533,7 +3559,21 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Elemental Destruction.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/37211",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/37211",
+    "description_lines": [
+     "I obtained permission to make this revised version of EDM from reaperix."
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "triumvirate",
@@ -3561,7 +3601,19 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Triumvirate - Mage Archetypes.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/39170",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/39170",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "dynamic-persistent-forms",
@@ -3586,7 +3638,19 @@
    "runtime": "SKSE plugin DynamicPersistentForms.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
-   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record"
+   "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/116001",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/116001",
+    "description_lines": "none found",
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "fourth-era-spell-crafting",
@@ -3614,7 +3678,22 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "EM03SpellCrafting.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/157287",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/157287",
+    "description_lines": [
+     "﻿ ﻿- His response is a simple spliced line, no ai was used.",
+     "I know some people still want a SkyUi Mcm for reasons like Mcm Recorder, and I will make an optional file that adds one. Just didn't want to delay uploading when the main mod was already functional."
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "apothecary",
@@ -3642,7 +3721,21 @@
    "check": "plugin file names and the FOMOD pick are read from the archive at the first fetch; sha256 by stack.py fetch --record",
    "plugins": [
     "Apothecary.esp"
-   ]
+   ],
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/52130",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/52130",
+    "description_lines": [
+     "Apothecary removes several potion effects from the game. Sometimes, these potion effects were removed for balance reasons (Fortify Smithing and Fortify Enchanting); sometimes, they were only removed because they were redundant with a new or existing effect (Damage Magicka Regeneration, Fortify Light Armor). Removing these effects allowed us to add our new effects with minimizing changes to existin"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "harvest-overhaul-redone",
@@ -3671,7 +3764,21 @@
    "plugins": [
     "Harvest Overhaul Redone.esp"
    ],
-   "fomod": "Plants and Creatures"
+   "fomod": "Plants and Creatures",
+   "ai_clause_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description and summary of skyrimspecialedition/2398",
+    "quote": "none found"
+   },
+   "permissions_evidence": {
+    "read": "2026-11-30",
+    "method": "Nexus API v1 description of skyrimspecialedition/2398",
+    "description_lines": [
+     "(The only exception being modgames.net. They have my permission!)"
+    ],
+    "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
+   },
+   "ai_clause": "none found (page read 2026-11-30)"
   },
   {
    "id": "freeclimb",
@@ -3867,9 +3974,11 @@
     "quote": "none found"
    },
    "permissions_evidence": {
-    "read": "2026-11-29",
+    "read": "2026-11-30",
     "method": "Nexus API v1 description of skyrimspecialedition/33261",
-    "description_lines": "none found",
+    "description_lines": [
+     "Microsoft Visual C++ Redistributable for Visual Studio 2022 x64"
+    ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
    },
    "sha256": "798f8ca8a7f52343705fec694f56888c45864d4b4e5f52a822a4f8a6d1062333"
