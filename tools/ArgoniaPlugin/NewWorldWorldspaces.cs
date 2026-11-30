@@ -73,7 +73,7 @@ static class NewWorldWorldspaces
         var plan = Load(planPath);
         using var mod = SkyrimMod.CreateFromBinaryOverlay(esm, Rel);
         var have = mod.Worldspaces.Select(w => w.EditorID).ToHashSet();
-        return plan.Isles.All(s => have.Contains(s.Edid)) ? 0 : 1;
+        return plan.Isles.Count > 0 && plan.Isles.All(s => have.Contains(s.Edid)) ? 0 : 1;
     }
 
     static IEnumerable<Cell> Cells(Worldspace ws) => ws.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items);

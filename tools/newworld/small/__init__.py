@@ -281,6 +281,9 @@ def isles(root: Path = ROOT, data: str | None = None) -> int:
     file, plan = plug / REAL_ESM, plug / "worldspaces.json"
     data = data or str(_rb().GAME)
     tool(["tools.newworld.worldspaces", "plan", "--root", str(root), "--config", str(WORLDSPACES), "--db", str(root / "db")])
+    if not json.loads(plan.read_text()).get("split", True):
+        print("isles: one worldspace while the origin is the map's own")
+        return 0
     if _dotnet("newworld", "worldspaces", "applied", str(file), str(plan), quiet=True) == 0:
         print("isles: applied")
         return 0

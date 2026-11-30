@@ -190,6 +190,8 @@ def _water_left(mask: set, other_land: set) -> int | None:
 
 def of_cell(plan: dict, cx: int, cy: int) -> int:
     """The index of the isle owning a cell (the world's numbering), or MAINLAND."""
+    if not plan.get("split", True):
+        return MAINLAND
     lx0, ly0, lx1, ly1 = plan["mainland"]["limit_box"]
     if lx0 <= cx <= lx1 and ly0 <= cy <= ly1:
         return MAINLAND
@@ -283,6 +285,9 @@ def readback_rows(plugin: Path, header: dict, network: Path = NETWORK, menu: Pat
         return [("the world file's worldspaces plan (worldspaces.json)", "none", True, "one worldspace: the step has not run")]
     plan = json.loads(plan_p.read_text())
     worlds = {w["edid"]: w for w in header.get("worlds", [])}
+    if not plan.get("split", True):
+        return [("one worldspace while the origin is the map's own (the split follows the origin's move)", sorted(worlds),
+                 sorted(worlds) == [plan["mainland"]["edid"]], "")]
     want = [plan["mainland"]["edid"]] + [s["edid"] for s in plan["isles"]]
     rows = [("the file holds the plan's worldspaces", sorted(worlds), all(e in worlds for e in want),
              ", ".join(e for e in want if e not in worlds))]
@@ -326,7 +331,7 @@ def homes(root: Path = ROOT, db: Path = DB, config: Path = CONFIG) -> dict[str, 
     plan = load(root)
     if plan:
         return plan["places"]
-    if not (root / "cell_region.json").exists():
+    if not (root / "cell_region.json").exists() or not split_now():
         return {}
     places = [json.loads(ln) for ln in (db / "place.jsonl").read_text().splitlines() if ln.strip()]
     return make(json.loads(config.read_text()), set(), region_cells(root), places)["places"]
@@ -350,7 +355,7 @@ def exterior(x: float, y: float, root: Path = ROOT) -> tuple[str, float, float]:
     world file's plan when it is made, else the plan the sources give (membership needs no land)."""
     if root not in _PLAN:
         plan = load(root)
-        if plan is None and (root / "cell_region.json").exists():
+        if plan is None and (root / "cell_region.json").exists() and split_now():
             plan = make(json.loads(CONFIG.read_text()), set(), region_cells(root), [])
         _PLAN[root] = plan
     plan = _PLAN[root]
@@ -369,10 +374,30 @@ def load(root: Path = ROOT) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def build(root: Path = ROOT, config: Path = CONFIG, db: Path = DB) -> dict:
+def split_now(config: Path = CONFIG) -> bool:
+    """The split follows the origin: none while the origin is the map's own (frame.SHIFT 0, 0)."""
+    from tools.newworld import frame
+    return tuple(frame.SHIFT) != (0, 0) or "limit_box" in json.loads(config.read_text())["mainland"]
+
+
+def unsplit(cfg: dict) -> dict:
+    """The plan while the origin is the map's own (frame.SHIFT 0, 0): the province lies wholly beyond any limit, so the
+    split waits for the origin's move and the world is one worldspace. The step leaves the file as it is."""
+    return {"schema": 1, "split": False, "mainland": {"edid": cfg["mainland"]["edid"], "name": cfg["mainland"].get("name", ""),
+            "limit_box": None, "border": [], "water_left_cells": None}, "isles": [], "places": {}, "faults": []}
+
+
+def build(root: Path = ROOT, config: Path = CONFIG, db: Path = DB, shift: tuple[int, int] | None = None) -> dict:
+    """The plan. The split follows the origin: at the map's own origin (and no limit given as a box, as the small
+    world gives one) it is the unsplit plan."""
     cfg = json.loads(config.read_text())
+    if shift is None:
+        from tools.newworld import frame
+        shift = frame.SHIFT
+    if tuple(shift) == (0, 0) and "limit_box" not in cfg["mainland"]:
+        return unsplit(cfg)
     places = [json.loads(ln) for ln in (db / "place.jsonl").read_text().splitlines() if ln.strip()]
-    return make(cfg, land_cells(root), region_cells(root), places)
+    return make(cfg, land_cells(root), region_cells(root), places) | {"split": True}
 
 
 def main(argv=None) -> int:
@@ -403,6 +428,9 @@ def main(argv=None) -> int:
         for s in plan["isles"]:
             write_lod(root / "plugin/map/LODSettings" / f"{s['edid']}.lod", s)
     m = plan["mainland"]
+    if not plan.get("split", True):
+        print(f"one worldspace, {m['edid']}: the origin is the map's own, and the isles are split after its move")
+        return 0
     print(f"mainland {m['edid']}: limit {m['limit_box']}, border {len(m['border'])} points, open water left before an isle's land: {m['water_left_cells']} cells")
     for s in plan["isles"]:
         n = sum(1 for v in plan["places"].values() if v == s["edid"])

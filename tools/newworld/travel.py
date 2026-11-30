@@ -245,7 +245,7 @@ def homes(places: dict) -> dict[str, str]:
     """Each place's worldspace (tools/newworld/worldspaces.py), from the world's cells by region and the places'
     positions; {} while the world has no cells by region (one worldspace)."""
     from tools.newworld import worldspaces as W
-    if not (W.ROOT / "cell_region.json").exists():
+    if not (W.ROOT / "cell_region.json").exists() or not W.split_now():
         return {}
     rows = [{"id": k, "world_x": p.world_x, "world_y": p.world_y} for k, p in places.items()]
     return W.make(json.loads(W.CONFIG.read_text()), set(), W.region_cells(W.ROOT), rows)["places"]

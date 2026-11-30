@@ -15,6 +15,10 @@ in one frame.
   - `exterior(x, y)` gives the same with the worldspace's form key. The quest compiler's exterior spots use it.
   - `of_cell` and `of_place` give membership.
   - `homes()` gives every place's worldspace. The travel network and the place build use it.
+- **The split follows the origin.** While the origin is the map's own (`frame.SHIFT` 0, 0), the whole province lies
+  beyond any limit. In that state the plan is unsplit (`"split": false`), the world is one worldspace, `world.sh isles`
+  leaves the file as it is, and the read-back's one worldspaces row says so. Every place is the mainland's, both for
+  travel and for the quest compiler. The isles are split on the first build after the origin's move.
 - **Membership is data.** `newworld/sources/worldspaces.json` names each isle by its regions (`aphon-isle`,
   `skeith-isle`) and a sea margin of 3 cells.
   - An isle's box is the box round its regions' cells, widened by the margin.

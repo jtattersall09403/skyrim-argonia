@@ -133,3 +133,19 @@ def test_exterior_names_the_isles_worldspace_and_its_numbers(tmp_path):
     assert W.exterior(1.0, 2.0, tmp_path) == ("000800:ArgoniaNewWorld.esm", 1.0, 2.0)
     W._PLAN.clear()
     assert W.exterior(13.5 * CELL, 7.0, tmp_path / "none") == ("000800:ArgoniaNewWorld.esm", 13.5 * CELL, 7.0)
+
+
+def test_the_split_follows_the_origin_one_worldspace_at_the_maps_own(tmp_path, monkeypatch):
+    cfg = tmp_path / "ws.json"
+    cfg.write_text(json.dumps(CFG))
+    p = W.build(tmp_path, cfg, tmp_path, shift=(0, 0))       # reads no land, cells or places: none are there
+    assert p["split"] is False and p["isles"] == [] and p["faults"] == []
+    assert W.of_cell(p, 13, 1) == W.MAINLAND and W.to_world(p, 13.5 * CELL, 0.0) == ("Main", 13.5 * CELL, 0.0)
+    (tmp_path / "plugin").mkdir()
+    (tmp_path / "plugin/worldspaces.json").write_text(json.dumps(p))
+    rows = W.readback_rows(tmp_path, {"worlds": [{"edid": "Main"}]})
+    assert len(rows) == 1 and rows[0][2]
+    from tools.newworld import frame
+    monkeypatch.setattr(frame, "SHIFT", (0, 0))
+    monkeypatch.setattr(W, "CONFIG", cfg)
+    assert not W.split_now(cfg) and T.homes({}) == {}
