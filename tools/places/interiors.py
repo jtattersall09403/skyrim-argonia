@@ -151,109 +151,53 @@ def cut_depth(a, b, margin: float = BLEED, min_points: int = 3) -> float:
     return float(depth[deep].max()) if int(deep.sum()) >= min_points else 0.0
 
 
-WALL_CELLS = 8     # two wall faces this many 16-unit cells apart or nearer are one wall's two sides
-
-
-def _wall_cells(s):
-    """A shell's wall cells and the height band each wall holds there (zlo, zhi; nan: no wall): the cells its upright
-    faces stand in (a hall's open cells hold only its floor and its vault, a dome's curve over the room is roof, not
-    wall), and the solid between two upright faces turned away from each other (a wall's two sides; two faces turned
-    toward each other bound a passage, which is air)."""
-    import numpy as np
-    from tools.places import shape
-    P, N = s.P, s.N
-    up = np.abs(N[:, 2]) < 0.5
-    P, N = P[up], N[up]
-    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
-    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
-    ok = (i >= 0) & (i < s.walk_low.shape[0]) & (j >= 0) & (j < s.walk_low.shape[1])
-    i, j, z, N = i[ok], j[ok], P[ok, 2], N[ok]
-    shp = s.walk_low.shape
-    lo = np.full(shp, np.inf)
-    hi = np.full(shp, -np.inf)
-    np.minimum.at(lo, (i, j), z)
-    np.maximum.at(hi, (i, j), z)
-    nx, ny = np.zeros(shp), np.zeros(shp)     # each face cell's facing, summed
-    np.add.at(nx, (i, j), N[:, 0])
-    np.add.at(ny, (i, j), N[:, 1])
-    face = np.isfinite(lo)
-    for axis, Nn in ((0, nx), (1, ny)):
-        F, L, H, D = (face, lo, hi, Nn) if axis == 0 else (face.T, lo.T, hi.T, Nn.T)
-        for k in range(F.shape[1]):
-            idx = np.flatnonzero(F[:, k])
-            for a, b in zip(idx[:-1], idx[1:]):
-                if 1 < b - a <= WALL_CELLS and D[a, k] < 0 < D[b, k]:   # the low side faces down the axis, the high up
-                    L[a + 1:b, k] = np.minimum(L[a + 1:b, k], max(L[a, k], L[b, k]))
-                    H[a + 1:b, k] = np.maximum(H[a + 1:b, k], min(H[a, k], H[b, k]))
-    occ = np.isfinite(lo) & (hi >= lo)
-    return np.where(occ, lo, np.nan), np.where(occ, hi, np.nan)
-
-
-def _roofed(s) -> dict:
-    """A shell's level faces per cell: {(i, j): [[z, sign of the face's normal z], ...]} (faces within 60 degrees of
-    level). A point whose nearest such face above faces down stands under the room's ceiling or roof, in its air: a
-    thatch dome curves down to the floor round its whole room, and its curve over a bed is roof, not wall."""
-    import numpy as np
-    from tools.places import shape
-    got = getattr(s, "_roofed", None)
-    if got is not None:
-        return got
-    P, N = s.P, s.N
-    lvl = np.abs(N[:, 2]) > 0.5
-    P, nz = P[lvl], N[lvl, 2]
-    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
-    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
-    out: dict = {}
-    for a, b_, z, n in zip(i.tolist(), j.tolist(), P[:, 2].tolist(), np.sign(nz).tolist()):
-        out.setdefault((a, b_), []).append((z, n))
-    s._roofed = {k: np.asarray(v, float) for k, v in out.items()}
-    return s._roofed
-
-
 def shell_cut_depth(s, b, margin: float = BLEED) -> float:
-    """How deep b goes into a room's shell (a kit hall, a carried room's walls) by the shell's real surfaces, never
-    its box: b's points under the shell's floor (depth below it) or within its wall cells over the floor (depth: the
-    plan distance to the nearest open cell). 0 when fewer than 3 points do."""
+    """How deep a room's shell (a kit hall, a carried hut's walls and roof) cuts into thing b: the shell's real
+    surface inside b's own solid (cut_depth: by b's columns, never its box). A thing standing free on the floor,
+    under a roof or a dome's curve, has no shell face inside it wherever it stands; one pushed into a wall or sunk
+    through a floor has. The shell's own volume is never used: a room's shell holds the room's air. A column of b is
+    solid only between a face of b over the point turned up and one under it turned down (b's own skin round it): the
+    air under a bed's frame, between its legs, is not the bed."""
     import numpy as np
     from tools.places import shape
-    if shape.boxes_apart(s, b):
+    if shape.boxes_apart(s, b) or cut_depth(b, s, margin) <= margin:
         return 0.0
-    P = b.P
-    if not len(P):
+    P = s.P
+    m = ((P[:, 0] > b.lo[0]) & (P[:, 0] < b.hi[0]) & (P[:, 1] > b.lo[1]) & (P[:, 1] < b.hi[1])
+         & (P[:, 2] > b.lo[2] + margin) & (P[:, 2] < b.hi[2] - margin))
+    P = P[m]
+    BP, BN = b.P, b.N
+    lvl = np.abs(BN[:, 2]) > 0.5
+    BP, nz = BP[lvl], BN[lvl, 2]
+    key = lambda x, y: (int(np.floor(x / shape.CELL)), int(np.floor(y / shape.CELL)))   # noqa: E731
+    cols: dict = {}
+    for (x, y, z), n in zip(BP.tolist(), nz.tolist()):
+        cols.setdefault(key(x, y), []).append((z, n))
+    keep = []
+    for p in P:
+        c = cols.get(key(p[0], p[1]))
+        if not c:
+            continue
+        c = np.asarray(c)
+        over, under = c[c[:, 0] > p[2]], c[c[:, 0] < p[2]]
+        if (len(over) and over[np.argmin(over[:, 0]), 1] > 0 and len(under)
+                and under[np.argmax(under[:, 0]), 1] < 0):
+            keep.append(p)
+    if len(keep) < 3:
         return 0.0
-    band = getattr(s, "_wall_band", None)
-    if band is None:
-        band = s._wall_band = _wall_cells(s)
-    zlo, zhi = band
-    occ = ~np.isnan(zlo)
-    i = np.floor(P[:, 0] / shape.CELL).astype(np.int64) - s.i0
-    j = np.floor(P[:, 1] / shape.CELL).astype(np.int64) - s.j0
-    ok = (i >= 0) & (i < occ.shape[0]) & (j >= 0) & (j < occ.shape[1])
-    P, i, j = P[ok], i[ok], j[ok]
-    if not len(P):
-        return 0.0
-    fl = s.walk_low[i, j]
-    # under the floor only where the floor passes through the thing: a walked face over its top is a roof's outside
-    # or a loft (the lowest walked face of a column with no floor is the roof's top), never a floor it sank under
-    under = np.where(np.isnan(fl) | (fl > float(b.hi[2])), -1.0, fl - P[:, 2])
-    free = np.argwhere(~occ)
-    wall = np.full(len(P), -1.0)
-    inw = occ[i, j] & np.where(np.isnan(fl), True, P[:, 2] > fl + margin)
-    inw &= (P[:, 2] >= np.nan_to_num(zlo[i, j], nan=np.inf) - margin) & (P[:, 2] <= np.nan_to_num(zhi[i, j], nan=-np.inf))
-    if inw.any():   # under the room's own ceiling or roof (its nearest level face over the point faces down) is air
-        roof = _roofed(s)
-        for k in np.flatnonzero(inw):
-            zs = roof.get((int(i[k]), int(j[k])))
-            if zs is None:
-                continue
-            over = zs[zs[:, 0] > P[k, 2]]
-            if len(over) and over[np.argmin(over[:, 0]), 1] < 0:
-                inw[k] = False
-    if inw.any() and len(free):
-        q = np.stack([i[inw], j[inw]], 1)
-        d = np.sqrt(((q[:, None, :] - free[None, :, :]) ** 2).sum(-1)).min(1) * shape.CELL - shape.CELL / 2
-        wall[inw] = d
-    depth = np.maximum(under, wall)
+    keep = np.asarray(keep)
+    under, top = b.at_many(keep[:, :2], "under"), b.at_many(keep[:, :2], "top")
+    depth = np.minimum(keep[:, 2] - under, top - keep[:, 2])
+    hull = np.asarray(b.outline(), float)
+    if len(hull) >= 3:
+        e0, e1 = hull, np.roll(hull, -1, 0)
+        d = e1 - e0
+        ln = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)
+        sgn = 1.0 if float(np.sum(e0[:, 0] * e1[:, 1] - e1[:, 0] * e0[:, 1])) > 0 else -1.0
+        plan = (sgn * ((keep[:, None, 0] - e0[None, :, 0]) * d[None, :, 1] * -1
+                       + (keep[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln).min(1) + shape.CELL / 2
+        depth = np.minimum(depth, plan)
+    depth = np.where(np.isnan(depth), -1.0, depth)
     deep = depth > margin
     return float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0
 
