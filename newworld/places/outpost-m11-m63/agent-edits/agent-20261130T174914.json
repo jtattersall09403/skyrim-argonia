@@ -1,0 +1,219 @@
+{
+ "save_id": "agent-20261130T174914",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g1 (his drags of Dee-kai while looking for the crocodile): Dee-kai stays at the landing, where he guts the catch, on a man's base, as his record says",
+ "at": "2026-11-30T17:49:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
+    "name": "Dee-kai",
+    "base_from": "Black Marsh.esm:045E50",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK039PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -114778.0,
+      165796.0,
+      168.0
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 384
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 1024
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
+    "name": "Dee-kai",
+    "base_from": "Black Marsh.esm:045E50",
+    "role": "resident",
+    "home": "exterior",
+    "bed": {
+     "space": "exterior",
+     "ref": "outpost-m11-m63.LOOK039PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -114778.0,
+      165796.0,
+      168.0
+     ],
+     "radius": 384
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m11-m63.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m11-m63.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 384
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "exterior",
+       "ref": "outpost-m11-m63.LOOK039PLACE",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -114778.0,
+        165796.0,
+        168.0
+       ],
+       "radius": 1024
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m11-m63.household.exterior",
+     "relation": "lodger"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:49:14Z",
+   "answers": "g1"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g1",
+   "text": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "at": "2026-11-30T17:49:14Z",
+   "by": "owner"
+  }
+ ]
+}
