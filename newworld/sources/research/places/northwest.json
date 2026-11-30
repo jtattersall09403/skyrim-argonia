@@ -4,7 +4,7 @@
    "id": "stormhold",
    "name": "Stormhold",
    "status": "inhabited",
-   "held_by": "The Vicecanons of Stormhold (the office the city invented); the Hist tree in the town square",
+   "held_by": "The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square",
    "population": 90,
    "footprint_radius_m": 300,
    "siting": "riverbank",
@@ -2970,7 +2970,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A vein that hums; a pit-boss who wants someone to go through the wall the old delvers built across a gallery.",
+     "text": "A vein that hums; a pit-boss who wants someone to go through the old delvers' wall across a gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3524,14 +3524,14 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A Naga camp in the marsh south of Stormhold, where the Unbound keep the sap their crews draw from the Hist and pay a few tribeless Naga to guard it.",
+   "summary": "A Naga camp in the marsh south of Stormhold, where the Unbound keep the sap drawn from the Hist by their crews and pay a few tribeless Naga to guard it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for the sap their crews draw.",
+     "text": "Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for the sap that their crews draw.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6066,7 +6066,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The weir traps are being robbed at night, and the wardens want the thief found. Sithis' beard, a moss tree-minders use, hangs on the woven weir, over the shallows where the crocodile lies.",
+     "text": "The weir traps are being robbed at night, and the wardens want the thief found. Sithis' beard, a moss for the tree-minders' use, hangs on the woven weir, over the shallows where the crocodile lies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7507,7 +7507,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A silver Mara amulet the villagers found under the chapel floor; a visiting Agaceph who wants it; a Sul-Xan scout in the reeds.",
+     "text": "The villagers found a silver Mara amulet under the chapel floor; a visiting Agaceph who wants it; a Sul-Xan scout in the reeds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8451,7 +8451,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A cairn with a humming doll the Naka-Desh will not discuss, and a Sul-Xan trench a Hutan-Aru elder wants filled.",
+     "text": "A cairn with a humming doll the Naka-Desh will not discuss, and a Hutan-Aru elder who wants a Sul-Xan trench filled.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8539,7 +8539,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aithros is a Kothringi town near the Cyrodiil border, one of the homeland's towns the Flu left empty. Its four cairns for Z'en, Dibella, Mara and Kynareth follow the Kothringi faith canon gives.",
+     "text": "Aithros is a Kothringi town near the Cyrodiil border, one of the homeland's towns, which the Flu left empty. Its four cairns for Z'en, Dibella, Mara and Kynareth follow the Kothringi faith canon gives.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8846,7 +8846,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls they left in the western marsh.",
+     "text": "Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls abandoned in the western marsh.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {

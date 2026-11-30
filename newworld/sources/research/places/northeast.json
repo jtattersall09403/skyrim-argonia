@@ -496,7 +496,7 @@
     },
     {
      "aspect": "present",
-     "text": "A dozen at most man it: a watch captain, gate guards who take the toll and a few who keep the store room and the watch boat. The captain still drills them in the Legion's way, a habit the garrison kept from Imperial days.",
+     "text": "A dozen at most man it: a watch captain, gate guards who take the toll and a few who keep the store room and the watch boat. The captain still drills them in the Legion's way. The garrison kept the habit from Imperial days.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -750,7 +750,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A timber camp on the inlet's southern shore, west of Thorn, named by its crews for the raw bank the water has cut beside the landing. It is the nearest timber to Thorn that the field-holders own outright.",
+     "text": "A timber camp on the inlet's southern shore, west of Thorn, named by its crews for the water-cut raw bank beside the landing. It is the nearest timber to Thorn that the field-holders own outright.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3198,7 +3198,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Mephala is the god the Cantemiric Velothi followed by the Chimeri story; some shrine marks may stand.",
+     "text": "By the Chimeri story the Cantemiric Velothi followed Mephala; some shrine marks may stand.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3847,7 +3847,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the household's lord, a Velothi wraith in the vault the bronze key opens",
+     "detail": "the household's lord, a Velothi wraith in the vault that the bronze key opens",
      "count": 1,
      "reward": "gold-hoard"
     },
@@ -5508,7 +5508,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They follow the Hist like other Argonians, but they also keep the books their forebears took from the dead Maran mission at Umpholo and read them aloud at hatchings.",
+     "text": "They follow the Hist like other Argonians, but they also keep their forebears' books, taken from the dead Maran mission at Umpholo and read them aloud at hatchings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5887,7 +5887,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The horn blown at night when every family in Oxayo denies blowing it, and a bundle of Sarpa feathers tied to the quarry gate, a warning the watch-elder knows from her own youth.",
+     "text": "The horn blown at night when every family in Oxayo denies blowing it, and a bundle of Sarpa feathers tied to the quarry gate. The watch-elder knows the warning from her own youth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7580,7 +7580,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A small shrine to the Hist stands at the post's edge; eggs go north to the pool of Hist sap at Jal-Veesa, and the elder knows every egg the post has sent.",
+     "text": "A small shrine to the Hist stands at the post's edge; eggs go north to the pool of Hist sap at Jal-Veesa, and the elder knows every egg sent from the post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

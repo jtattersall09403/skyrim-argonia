@@ -2409,7 +2409,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Jaxuul-Em's mother, she seals each finished jar with wax and reed, a light task she keeps because she will not stop working.",
+     "text": "Jaxuul-Em's mother, she seals each finished jar with wax and reed, a light task, and she keeps at it because she will not stop working.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
@@ -3163,7 +3163,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Xaleet-Ur's partner, she tans the hides he cures and sells the leather in strips to those who make straps and sheaths.",
+     "text": "Xaleet-Ur's partner, she tans his cured hides and sells the leather in strips to those who make straps and sheaths.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",

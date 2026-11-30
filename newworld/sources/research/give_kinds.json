@@ -222,7 +222,7 @@
    "id": "player-home",
    "group": "rest",
    "name": "Player home",
-   "delivers": "A house the player can buy or build: safe storage, bed and crafting stations.",
+   "delivers": "A house for the player to buy or build: safe storage, bed and crafting stations.",
    "evidence": "8 LocTypePlayerHouse locations (the hold-city houses and the HearthFires plots)."
   },
   {

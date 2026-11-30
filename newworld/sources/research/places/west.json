@@ -119,7 +119,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Dibella is worshipped openly in the old Dorcia Martius manor, a devotion the Nibenese took from the Kothringi substrate; Sithis is honoured in private by the Argonians. The Hist garden holds a planted cutting whose ownership is disputed.",
+     "text": "Dibella is worshipped openly in the old Dorcia Martius manor, a devotion inherited from the Kothringi substrate; Sithis is honoured in private by the Argonians. The Hist garden holds a planted cutting whose ownership is disputed.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -2541,7 +2541,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A burial offering a descendant wants returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones.",
+     "text": "A descendant who wants a burial offering returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4793,7 +4793,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Kothringi relic the hunters found, a claim on the ruin or a boat for hire.",
+     "text": "A Kothringi relic found by the hunters, a claim on the ruin or a boat for hire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5326,7 +5326,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A trade in gar-leather, a Paatru dispute or a Kothringi ruin the river-folk watch.",
+     "text": "A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6341,7 +6341,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep a clutch hearth in the egg-hut and carry hatchlings to a Hist when the eggs come. Their dead go back by boat to the tree they came from.",
+     "text": "They keep a clutch hearth in the egg-hut and carry hatchlings to a Hist when the eggs come. Their dead go back by boat to their home tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7897,7 +7897,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fishing, salvaged mine metal, trade with Kharaxos and the toll every Soulrest Argonian pays to come inland to hatch, name or bury.",
+     "text": "Fishing, salvaged mine metal, trade with Kharaxos and the toll on every Soulrest Argonian coming inland to hatch, name or bury.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10275,7 +10275,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Wajeem-Krona (King of the Murkmire), is an Argonian cave of one interior, an open cavern of palms, undergrowth and hanging moss with waist-deep still water and nine placed foes. The interior serves as the cave, its inner water deepened to a pool the player swims, with the store chest set in it. Still to add: a dry rock shelf of cave wall pieces at the mouth for the outer chamber, the kelp hung at the mouth, the crew's bedrolls and packs and the Khajiit shell charm.",
+     "text": "Its main source, Wajeem-Krona (King of the Murkmire), is an Argonian cave of one interior, an open cavern of palms, undergrowth and hanging moss with waist-deep still water and nine placed foes. The interior serves as the cave, its inner water deepened to a pool for the player to swim, with the store chest set in it. Still to add: a dry rock shelf of cave wall pieces at the mouth for the outer chamber, the kelp hung at the mouth, the crew's bedrolls and packs and the Khajiit shell charm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

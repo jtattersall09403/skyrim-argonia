@@ -2991,7 +2991,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The captain's log, still in the stern cabin, names the Dunmer families who bought captives from Thorn; some of them still trade there. The Thorn Vicecanon wants it, and so do the families it names.",
+     "text": "The captain's log, still in the stern cabin, names the Dunmer families who bought captives from Thorn; some of them still trade there. The Thorn Vicecanon wants it, and so do the families named in it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5126,7 +5126,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Icerunner (Skyrim), is a wrecked ship whose two interiors serve as the sand-filled hold and the stern cabin the main quest uses, where the kings' stone lies under the Unbound scouts. Its hull is set listing and half-buried in grey sand on the beach, and its Nordic pieces (carvings, banners) are replaced with Imperial galleon timber and a figurehead of a veiled woman. The Sallow Anne also uses Icerunner, jammed under water in a rock cleft; the Stormwidow lies beached and half-buried on sand. Still to add: the ribs open to the sky, the rotting ropes and sails, the sand drift in the hold, the rotten decks, the sealed strongbox with its lock and the scavengers' camp marks.",
+     "text": "Its main source, Icerunner (Skyrim), is a wrecked ship whose two interiors serve as the sand-filled hold and the stern cabin, which the main quest uses, where the kings' stone lies under the Unbound scouts. Its hull is set listing and half-buried in grey sand on the beach, and its Nordic pieces (carvings, banners) are replaced with Imperial galleon timber and a figurehead of a veiled woman. The Sallow Anne also uses Icerunner, jammed under water in a rock cleft; the Stormwidow lies beached and half-buried on sand. Still to add: the ribs open to the sky, the rotting ropes and sails, the sand drift in the hold, the rotten decks, the sealed strongbox with its lock and the scavengers' camp marks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9131,7 +9131,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Gaweja fisher has taken a raft-pole the eldest valued, and the eldest wants it back. The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies.",
+     "text": "A Gaweja fisher has taken a raft-pole, valued by the eldest, and the eldest wants it back. The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10035,7 +10035,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A ship-master wants a crewman back from the camp of the crew the port turned out. A Dunmer chandler is selling a sea-chart he swears was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true.",
+     "text": "A ship-master wants a crewman back from the camp, where the port turned the crew out. A Dunmer chandler is selling a sea-chart. He swears it was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11594,7 +11594,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts, rotten floors over a drop in the upper tier and a sea-cave the smugglers hold, reached by swimming.",
+     "text": "Ghosts, rotten floors over a drop in the upper tier and the smugglers hold a sea-cave, reached by swimming.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

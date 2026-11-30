@@ -908,7 +908,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Cracked Tusk (Skyrim), is a walled stone fort with two keep interiors and three doors. One keep serves as the raj-kaal's hall and the other as the lower cells the main quest leads into. Its Orc and Nordic pieces (totems, banners, hide awnings) are replaced, and its walls are refaced with grey Lilmothiit rubble from the pool, part-sunk so the bastions stand in marsh water. Fort Silvermoth also uses Cracked Tusk, dry and whole; Blackrose Prison is its flooded, rubble-faced prison. Still to add: a water plane in the lower cells to flood them, the Blackguard banners and fires on the upper wall, the yard forge, the prison gate where the map marker stands, and the warden's office with its vault.",
+     "text": "Its main source, Cracked Tusk (Skyrim), is a walled stone fort with two keep interiors and three doors. One keep serves as the raj-kaal's hall and the other as the main quest's lower cells. Its Orc and Nordic pieces (totems, banners, hide awnings) are replaced, and its walls are refaced with grey Lilmothiit rubble from the pool, part-sunk so the bastions stand in marsh water. Fort Silvermoth also uses Cracked Tusk, dry and whole; Blackrose Prison is its flooded, rubble-faced prison. Still to add: a water plane in the lower cells to flood them, the Blackguard banners and fires on the upper wall, the yard forge, the prison gate where the map marker stands, and the warden's office with its vault.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1604,7 +1604,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Lujei's tree-minder knows every egg the ferry families lay and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right.",
+     "text": "Lujei's tree-minder knows every egg of the ferry families and carries the dead out by boat to the drowned Blackrose tree, a short pole across the lake. The elders pay a share of the crossing tolls to the island core as the price of that burial right.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1901,7 +1901,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Northshore Landing (Dragonborn), is a dock of 24 buildings with no interior, which suits a ferry landing with no room the record needs. Its Nordic pieces are replaced with Argonian stilt and dock pieces from Alten Meerhleel (King of the Murkmire), a four-building Argonian dock. Still to add: the plank landing, the landing hut and thatched shelter on stilts, a raft moored at the post, the lantern pole and the eel-skin knot on the landing post.",
+     "text": "Its main source, Northshore Landing (Dragonborn), is a dock of 24 buildings with no interior, which suits a ferry landing, since the record needs no room there. Its Nordic pieces are replaced with Argonian stilt and dock pieces from Alten Meerhleel (King of the Murkmire), a four-building Argonian dock. Still to add: the plank landing, the landing hut and thatched shelter on stilts, a raft moored at the post, the lantern pole and the eel-skin knot on the landing post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3515,7 +3515,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior, which suits a landing with no room the record needs. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces.",
+     "text": "Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior, which suits a landing with no room called for by the record. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4461,7 +4461,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The minder's platform is rotted, but Lujei's ferry families still drop a token of thread into the water here when they pass at dusk. The tree it served is the Blackrose tree.",
+     "text": "The minder's platform is rotted, but Lujei's ferry families still drop a token of thread into the water here when they pass at dusk. It served the Blackrose tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4511,7 +4511,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A ferryman's lost child's bead string is caught in the dead tree, and a Lujei elder wants the egg-stone from the minder's platform, the stone every Sheh-Ara hatchling was named over, carried to Lujei.",
+     "text": "A ferryman's lost child's bead string is caught in the dead tree, and a Lujei elder wants the egg-stone from the minder's platform, the stone of every Sheh-Ara hatchling's naming, carried to Lujei.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4527,7 +4527,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, a hamlet near Thorn (Black Marsh North), is 13 buildings of camp pieces with no interior, which suits a village with no room the record needs. Keeba Hollow (King of the Murkmire) gives the Argonian stilt halls and posts. Still to add: the leaning halls above the flooded yard, the minder's platform, the rotting ladder, the dead sapling on the mud spit and the sunk chest under the platform.",
+     "text": "Its main source, a hamlet near Thorn (Black Marsh North), is 13 buildings of camp pieces with no interior, which suits a village where the record asks for no room. Keeba Hollow (King of the Murkmire) gives the Argonian stilt halls and posts. Still to add: the leaning halls above the flooded yard, the minder's platform, the rotting ladder, the dead sapling on the mud spit and the sunk chest under the platform.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5091,7 +5091,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A tumbled Imperial waystation on the Soulrest-Blackrose road, named in the Legion's '-moth' fashion like the forts the Archwardens keep elsewhere.",
+     "text": "A tumbled Imperial waystation on the Soulrest-Blackrose road, named in the Legion's '-moth' fashion like the Archwardens' forts elsewhere.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7468,7 +7468,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A gallery behind the fallen stone is sealed. The gold the overseers stored there when the tribes came in 3E 427 may lie inside.",
+     "text": "A gallery behind the fallen stone is sealed. The overseers stored gold there when the tribes came in 3E 427, and it may lie inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
