@@ -9,10 +9,7 @@ where their heights meet. A pair the source had so (the overlap rule's `_source_
 copied cluster or interior kept rigid) is not a finding. `check` adds these to its overlap findings."""
 from __future__ import annotations
 
-import json
-import math
 import sys
-from pathlib import Path
 
 import numpy as np
 

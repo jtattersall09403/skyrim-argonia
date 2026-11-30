@@ -282,7 +282,7 @@ def test_work_held_in_the_browser_is_sent_at_the_page_start_and_reported(browser
     assert any(h["places"].get(PID, {}).get("ops") == 1 for h in held)
     page.close()
     page = open_page(ctx, server.url, choose="Continue the unsaved work")   # the studio opened again: it sends first
-    page.wait_for_function(f"import('/js/offline.js').then((m) => m.off.unsent()).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
+    page.wait_for_function("import('/js/offline.js').then((m) => m.off.unsent()).then((u) => (window.__left = u.n)) && window.__left === 0", timeout=60000, polling=500)
     auto = server.get(f"/api/place/{PID}/saves/autosave")
     got = [o for o in auto["ops"] if o.get("id") == ref["id"] and o["op"] == "ref.move"]
     assert got and got[-1]["after"]["pos"] == to
