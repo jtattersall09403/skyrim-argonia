@@ -289,14 +289,14 @@
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "The Brethren at Bramman's Watch keep a boat for its supplies, and Olvani's ferry comes in at the watch's jetty. Aphon Isle is its own worldspace, reached only by this ferry (owner, #111). The ferry's crew at the jetty are Olvani's, not the watch's: they are protected and outlive the watch, so a cleared watch never strands the player."
+   "why": "The Brethren at Bramman's Watch keep a boat for its supplies, and Olvani's ferry comes in at the watch's jetty. Aphon Isle is its own worldspace, reached only by this ferry (owner, #111). The ferry's crew at the jetty are Olvani's, not the watch's. Nobody is protected: if the crew die, the ferry at the jetty still takes the player across, so a cleared watch never strands the player."
   },
   {
    "place": "outlaw-camp-36-m80",
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide Camp, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's: they are protected and outlive the camp, so a cleared camp never strands the player."
+   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide Camp, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's. Nobody is protected: if the crew die, the boat on the beach still takes the player across, so a cleared camp never strands the player."
   },
   {
    "place": "korydon",
@@ -366,9 +366,9 @@
   {
    "place": "arorha",
    "mode": "boat",
-   "operator": "raft-master",
+   "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Arorha's potters send clay and pots out by boat and bring Thorn's saltrice back (Arorha record, economy)."
+   "why": "Arorha's potters send clay and pots out by boat and bring Thorn's saltrice back (Arorha record, economy). Its boatmen sail the strait to Skeith Isle, about 650 m of open water on the straight line between the quay and the isle's beach, more than a raft-master's 500 m, so they are harbour boatmen with sail (owner, #111)."
   },
   {
    "place": "noota-nara",
