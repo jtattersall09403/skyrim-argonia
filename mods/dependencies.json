@@ -2514,31 +2514,6 @@
    }
   },
   {
-   "id": "jokerine-misc-resources",
-   "group": "art",
-   "source": {
-    "nexus": "skyrimspecialedition",
-    "mod": 801,
-    "file": null
-   },
-   "name": "Jokerine's Misc Resources (the file 'Only Signs v2')",
-   "author": "Jokerine",
-   "version": "read at the first fetch",
-   "why": "plain hanging shop and tavern sign boards that our painted Argonian trade marks go on (new art, docs/phases/nw-art.md A7)",
-   "required": true,
-   "profile": "play",
-   "licence": "free to use (its description: the pieces are 'free to use')",
-   "permission_summary": "A modders' resource; our marks are painted on copies of its boards, credited.",
-   "ai_clause": "none found (page read 2026-11-29, docs/research/new-art/need/nexus-test-b.md)",
-   "permission_ask": false,
-   "permission_evidence": "docs/research/new-art/need/nexus-test-b.md",
-   "runtime": "meshes and textures only",
-   "conflicts": "none: new forms only",
-   "linked_or_forked_by": "our sign records point at its meshes with our textures",
-   "plugins": [],
-   "check": "the file id of 'Only Signs v2', its archive name and sha256 are read on the Nexus files tab at the first `stack.py fetch --record`; it ships no plugin (resources only), else name it here"
-  },
-  {
    "id": "elden-counter",
    "group": "combat",
    "source": {
