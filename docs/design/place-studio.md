@@ -1519,7 +1519,10 @@ MN03"), drawn in the space their spot is in, on at every visit and switched off 
 Quests panel. Every one is drawn whatever the quest state shown: one not in the world in that state (people a stage
 brings, a note taken later) is drawn faint and labelled so, and is picked and moved like the rest. A tap on any part
 of it (its model, its figure or its pin, else within 40 pixels of its foot, middle or top: `quests.pick`,
-`quest_ops.nearestOnScreen`) selects it. Names are never ids: `quest_spots.plain` takes the placement's own name,
+`quest_ops.nearestOnScreen`) selects it, ahead of a place person beside it, opens its card and frames it in the
+view; where the panel leaves the view too narrow to reach it clear of the view's own bars (a tablet), the source
+place is put away to make room and the page says so. A quest person who is the place's own person says, when dragged,
+that the People tool moves them. Names are never ids: `quest_spots.plain` takes the placement's own name,
 else the name the record's `things` or `cast` give its ref, else the ref's last part in words, and `quest_spots.about`
 writes one sentence of what it is for ("Note to the Sap-Takers, MN03 The First Dream: on a crate on the hide's open
 west side ...; used at stage 50: Take the note from the reed hide ..."), which the card, the place map's marker and

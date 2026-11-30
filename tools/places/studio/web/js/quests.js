@@ -138,9 +138,20 @@ export class Quests {
       cancel: () => { t.drag = null; t.refresh(); },
     });
   }
-  select(id) { this.sel = id || null; this.armed = null; this.refresh(); this.a.panels.open('quests'); }
+  select(id) {
+    this.sel = id || null; this.armed = null; this.refresh(); this.a.panels.open('quests');
+    // with the panel open the view may be too narrow to reach the thing under its own bars (a tablet): the source
+    // place is put away to make room, and the thing framed in the clear, so it can be dragged at once
+    const v = this.a.ours?.view;
+    if (id && v?.el && v.el.clientWidth < 640 && document.getElementById('views')?.dataset.src !== 'hidden') {
+      document.getElementById('hide-src')?.click();
+      this.a.toast?.('The source place is put away to make room: Show source brings it back.', 5000);
+    }
+    if (id && v?.el) requestAnimationFrame(() => this.show(id));
+  }
   setSpot(id, pos, heading) {
-    const it = this.item(id); if (!it || it.place_person) return;
+    const it = this.item(id); if (!it) return;
+    if (it.place_person) { this.a.toast?.(`${it.name} is one of the place's own people: move them with the People tool.`, 6000); this.refresh(); return; }
     const before = this.spot(it), h = heading ?? before?.rot?.[2] ?? 0;
     const space = this.a.ours.space;
     const op = moveOp(before, spotRow(it, space, pos, h)); if (op) this.a.push(op, space);
