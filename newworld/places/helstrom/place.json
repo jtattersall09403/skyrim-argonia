@@ -2419,7 +2419,8 @@
   "agent-20261130T015548",
   "agent-20261130T015628",
   "agent-20261130T020509",
-  "agent-20261130T020608"
+  "agent-20261130T020608",
+  "agent-20261130T164924"
  ],
  "wholesale": {
   "offset": 180.0,
@@ -5044,6 +5045,12 @@
    "id": "helstrom.G8TWA2MXHP98FZNBNEAQN2YA8H",
    "after": 44,
    "why": "seated by its stage's rule (the hand's height ratcheted its seat): its place in plan stays"
+  },
+  {
+   "space": "exterior",
+   "id": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
+   "after": 151,
+   "why": "the Owing's mat goes back to the jail stage, which now lays the marsh's cloth mat itself at the work spot"
   }
  ]
 }
