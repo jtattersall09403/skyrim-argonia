@@ -13,6 +13,17 @@ fetches in the bucket's `mods/`). Everything else on it (Steam's install, MO2's 
 plugin) is remade by `create.sh`, `setup.ps1`, `stack.py install` and `deploy.sh`. On 2026-11-05 the play machine
 was terminated with its disk and nothing the new goal needs was lost, for that reason.
 
+## Built tools in ~/.argonia/bin
+
+Each binary there is built from the repo, never ahead of it: `nifdump` (the NIF reader behind the studio's meshes)
+from `tools/places/assets/nifdump/nifdump.cpp` by `tools/places/assets/nifdump/build.sh` (nifly at the commit
+`infra/build-vm/toolchain.lock` pins; `NIFDUMP_OUT=<path>` builds a trial copy elsewhere). A change to the source
+is committed before the shared copy is rebuilt from it; the header it writes only gains fields, so code that reads
+fewer of them keeps working. After a change to how meshes are converted (`nifglb.VERSION`), the converted-mesh cache
+is warmed for the drafted places from the main tree so no studio open pays for it:
+`~/.argonia/bin/heavy ~/.argonia/venv/bin/python -m tools.places assets warm draft.helstrom draft.jal-veesa
+draft.outpost-m11-m63 draft.outpost-m13-m65 draft.outpost-m6-m66 draft.proving-ground draft.tribal-camp-m2-m68`.
+
 ## The build VM's disk
 
 The owner pays for the build VM's disk by its size (120 GB gp3, about $11 a month), so it must never need to grow.
