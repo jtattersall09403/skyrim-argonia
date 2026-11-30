@@ -179,7 +179,8 @@
   },
   "objective.marker:marker": {
    "used_by": [
-    "MN04"
+    "MN04",
+    "MN11"
    ]
   },
   "objective.marker:person": {
