@@ -277,6 +277,13 @@ inns rest on 2 to 30 people each and show a trend, not a rate.
 | King of the Murkmire: Alten Meerhleel (a bunkhouse, no inn) | 1 | 5 | 0 | 52% | 20% | 0 | 0 | 20% | 0 | 0 | 0 |
 | King of the Murkmire: three villages (Keeba Hollow, Root-Whisper, Seekhat Yol) | 3 | 32 | 0 | 49% to 80% | 0 to 5% | 0 | 0 | 10% to 46% | 0 | 0 | 0 |
 
+**Thin rows.** A row resting on fewer than three settlements or twenty adults is not used alone. It keeps its own inn
+share and takes its split of home and outdoors from its nearest kind: villages with an inn (2 settlements, 9 adults)
+keep their 27% at the inn and split the rest as villages with no inn do (two to one, home to outdoors); towns with
+no inn (2 settlements, 11 adults) take the villages-with-no-inn row whole; Orc strongholds (2 settlements, 2 adults)
+take the farms' row. Kinds not measured take their nearest: a city with no inn as a town with none, a farm or a
+stronghold with an inn as a village with one. The drafter's table is `tools/places/draft/people.py` `EVENINGS`.
+
 Share of person-times at the inn, settlement by settlement, among the settlements that have one (the number of
 people in brackets): cities Solitude 13% (61), Riften 15% (52), Markarth 19% (60), Whiterun 29% (42), Windhelm 36%
 (45); towns Dawnstar 22% (26), Morthal 26% (13), Dragon Bridge 29% (7), Falkreath 47% (18), Winterhold 50% (10),

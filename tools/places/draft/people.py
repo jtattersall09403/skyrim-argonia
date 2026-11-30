@@ -454,15 +454,31 @@ MEASURED_KIND = {"city": "city", "town": "town", "farm": "farm", "homestead": "f
 # no row of their own there; they take the villages' (King of the Murkmire's villages, 35%).
 IDLE_INDOORS = {"city": 0.78, "town": 0.62, "stronghold": 0.45, "village": 0.35, "farm": 0.35}
 
-# Section 10, the late evening's person-times: (inn, own home, another's home, outdoors) with an inn and with none.
-# Work, hall, travelling and no package are left out and the four shares taken over their sum. A city with no inn and
-# a farm or stronghold with one are not measured: they take the town's row with no inn and the village's with an inn.
+# Section 10, the late evening's person-times: (inn, own home, another's home, outdoors), each row with the
+# settlements and adults it rests on. Work, hall, travelling and no package are left out and the four shares taken
+# over their sum. A row on fewer than three settlements or twenty adults is not used alone (section 10, "Thin rows"):
+# it keeps its own inn share and takes its home and outdoors split from its nearest kind.
+_VILLAGE_NO_INN = (0, 48, 0, 24)     # villages, mines and mills with no inn: 7 settlements, 21 adults
+_FARM = (0, 65, 0, 35)               # farms and lumber mills: 16 settlements, 26 adults
+
+
+def _pooled(inn: float, split: tuple) -> tuple:
+    """A thin row's own inn share, the rest of the evening split as its nearest kind splits home and outdoors."""
+    rest, total = 100 - inn, sum(split[1:])
+    return (inn, *(round(rest * x / total, 1) for x in split[1:]))
+
+
 EVENINGS = {
-    "city": {True: (21, 53, 1, 9), False: (0, 15, 0, 47)},
-    "town": {True: (39, 33, 3, 13), False: (0, 15, 0, 47)},
-    "village": {True: (27, 4, 0, 60), False: (0, 48, 0, 24)},
-    "farm": {True: (27, 4, 0, 60), False: (0, 65, 0, 35)},
-    "stronghold": {True: (27, 4, 0, 60), False: (0, 90, 0, 10)},
+    "city": {True: (21, 53, 1, 9),                       # 5 cities, 260 adults
+             False: _VILLAGE_NO_INN},                    # not measured: as a town with no inn
+    "town": {True: (39, 33, 3, 13),                      # 8 towns, 102 adults
+             False: _VILLAGE_NO_INN},                    # thin (2 towns, 11 adults): pooled with villages with no inn
+    "village": {True: _pooled(27, _VILLAGE_NO_INN),      # thin (2 villages, 9 adults): its inn share, the villages' split
+                False: _VILLAGE_NO_INN},
+    "farm": {True: _pooled(27, _VILLAGE_NO_INN),         # not measured: as a village with an inn
+             False: _FARM},
+    "stronghold": {True: _pooled(27, _VILLAGE_NO_INN),   # not measured: as a village with an inn
+                   False: _FARM},                        # thin (2 strongholds, 2 adults): pooled with farms
 }
 EVENING_WHERE = ("inn", "home", "other-home", "outdoors")
 

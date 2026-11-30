@@ -71,7 +71,8 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      outdoors by town-life section 10's shares for the kind of place, with an inn and without (`people.EVENINGS`):
      a city with its inn sends about a quarter to it and two thirds home; a town with an inn four in ten to it and a
      third home; a place with no inn sends nobody to an inn and never gains one for this rule, and its people are at
-     home (a town a quarter, a village two thirds, a farm two thirds, a stronghold nine tenths) or outdoors.
+     home (about two thirds) or outdoors. A measured row resting on fewer than three settlements or twenty adults
+     is pooled with its nearest kind (town-life section 10, "Thin rows").
    - Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
      their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
      is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
