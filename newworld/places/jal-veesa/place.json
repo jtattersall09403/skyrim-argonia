@@ -474,7 +474,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "by": "Sells-Dry-Fish, at the fish racks on the road side",
+     "by": "Mizeera, at her fish-smoker's stall by the fish racks on the road side",
      "line": "the fish-smoker's stall"
     },
     {
@@ -484,7 +484,7 @@
     },
     {
      "kind": "trainer",
-     "by": "Keeshu-Ra, a ruin-warden, working in the town",
+     "by": "Keeshu-Ra, a ruin-warden, teaching in her house, her bowstrings in its rafters",
      "line": "the archery trainer"
     },
     {
@@ -499,13 +499,23 @@
     },
     {
      "kind": "tanning-rack",
-     "by": "Seekhat Yol's own tanning rack, by the boat sheds",
+     "by": "Seekhat Yol's own tanning rack, on the deck by Kuxan-Deel's house",
      "line": "the tanning rack"
     },
     {
      "kind": "shrine-blessing",
-     "by": "the Hist itself, the tree-minder's blessing",
+     "by": "the Hist's sap tap in its east root, where Weeltul the tree-minder kneels (draft.shrine.ref): the one thing standing in both the sick and the healed tree's states",
      "line": "the shrine blessing"
+    },
+    {
+     "kind": "trader-spells",
+     "by": "Jeshun-Tal, the weir-warden, selling from his house by day",
+     "line": "the weir-warden's Water and Cure spells"
+    },
+    {
+     "kind": "communion",
+     "by": "Weeltul, the tree-minder, once for the deed of Sithis' beard; the scar comes with the deed's quest",
+     "line": "the Hist's communion"
     }
    ],
    "structures": [
@@ -606,7 +616,13 @@
      "why": "the record's Hist at the heart of the town (the rootworm stop, the blessing, the main story's sick Hist), as the source built it"
     }
    ],
-   "source": "the source: Seekhat Yol: Seekhat Yol (King of the Murkmire): an Argonian village of pale reed-thatched stilt houses on platforms round its Hist, the closest match to the record's look; its seven rooms, topped up with three of Alten Meerhleel's (King of the Murkmire) rooms (market, bunkhouse, dockmaster's house), house the town's nine households and its jetty market. Cormaris (the allocated source) was Imperial and Dunmer and needed every house replaced"
+   "source": "the source: Seekhat Yol: Seekhat Yol (King of the Murkmire): an Argonian village of pale reed-thatched stilt houses on platforms round its Hist, the closest match to the record's look; its seven rooms, topped up with three of Alten Meerhleel's (King of the Murkmire) rooms (market, bunkhouse, dockmaster's house), house the town's nine households and its jetty market. Cormaris (the allocated source) was Imperial and Dunmer and needed every house replaced",
+   "indoors": {
+    "kind": "town",
+    "services": "indoors: the jetty market's trader (Jetty Market), the archery trainer (Keeshu-Ra's House), the weir-warden's spells (Jeshun-Tal's House); outdoors as Skyrim keeps them: the fish-smoker's stall, the rootworm at the Hist, the Hist's blessing and its communion",
+    "day": "the trades that are done sitting (mats, rope, the elders' business, the guest mat's keeping) at home all day; the fishers, the boat-wright, the carrier, the stall and the tree-minder out at their work, home at midday and for the evening meal",
+    "buildings": "every room holds its household by day; the levy's bunkhouse its day watch's leader in the morning and the law's stolen goods chest"
+   }
   },
   "drop": {
    "King of the Murkmire.esp:1B78D5": "the smithy smelter: the record has no smith",
@@ -704,14 +720,6 @@
    {
     "check": "overlap",
     "ids": [
-     "jal-veesa.LOOK039PLACE",
-     "jal-veesa.STATE.SICKHIST"
-    ],
-    "why": "Weeltul's sap spigot is driven into the Hist's east root, and the sick twin has the living tree's roots in the same pose: its shank stands in the wood as it does in the living tree's (accepted with it, eye view from the deck 2026-11-24)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "jal-veesa.0DM6AFASR1VYJAF6383G5ADYFK",
      "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4"
     ],
@@ -759,10 +767,114 @@
    {
     "check": "overlap",
     "ids": [
-     "jal-veesa.LOOK039PLACE",
-     "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4"
+     "jal-veesa.4W48ABY14M9MRPKTFT0DC9P6JE",
+     "jal-veesa.LOOK001PLACE"
     ],
-    "why": "Weeltul's sap spigot is a tap driven into the Hist's east root: its shank stands in the wood by design and its spout and handle stand out over her jar (eye view from the deck, 2026-11-24)"
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.4W48ABY14M9MRPKTFT0DC9P6JE",
+     "jal-veesa.LOOK002PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.4W48ABY14M9MRPKTFT0DC9P6JE",
+     "jal-veesa.LOOK003PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.4W48ABY14M9MRPKTFT0DC9P6JE",
+     "jal-veesa.LOOK004PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK001PLACE",
+     "jal-veesa.LOOK002PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK002PLACE",
+     "jal-veesa.LOOK003PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK002PLACE",
+     "jal-veesa.LOOK004PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK003PLACE",
+     "jal-veesa.LOOK004PLACE"
+    ],
+    "why": "the Accommodation hut platform's west posts stand on a row of rock footings (LOOK001 to LOOK004, placed by hand where the legs ended over the mud), laid into one another as one rock bank under the deck: the posts' feet rest on the rocks and the deck stands clear above them (section along x -84880 and the view from the south, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK001PLACE",
+     "jal-veesa.XPDDR8F7G980AESEA45TFEVJXM"
+    ],
+    "why": "the north-east platform's south-west post stands on the first rock footing of the row under its neighbour's posts, as a post on a rock (section along x -84880, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.5HDFX0QMCAMM4P9AAKZ80QEBP2",
+     "jal-veesa.B21MHYJ479TD79T1KMYBCQEVY9"
+    ],
+    "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the short walkway runs in under the thatch house's north eave and its deck meets the house's floor at one height, a porch into the house (section along x -87300, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.B21MHYJ479TD79T1KMYBCQEVY9",
+     "jal-veesa.HRW59Y3H098TGD5MCZMAYSHH03"
+    ],
+    "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the long walkway is the thatch house's south deck, its floor running under the eave to the door (section along x -87300 and the view from above, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.BQ9Y1J3FTEFP47WNH15WP1ZTMQ",
+     "jal-veesa.XW43DTJ40GJSPNC8VJYEKX8WMF"
+    ],
+    "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: two walkways meeting end on end at one deck height by the hatchery tree (section along y 172350, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.C4P35RH4CX2MR06WJW2Q9EPPTJ",
+     "jal-veesa.HHGDS31WVRMDHX0WW6TWXQ63DW"
+    ],
+    "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the ground walkway ends at the foot of the stair up to the platform (section along y 173034, 2026-11-30)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.C4P35RH4CX2MR06WJW2Q9EPPTJ",
+     "jal-veesa.XPDDR8F7G980AESEA45TFEVJXM"
+    ],
+    "why": "Seekhat Yol's own arrangement, carried whole at the place's one transform and never moved: the ground walkway passes under the raised platform's west edge, its deck some 4.5 m below the platform's (section along y 173034, 2026-11-30)"
    }
   ],
   "sap": {
@@ -953,7 +1065,10 @@
     "id": "jal-veesa.Q41AVRE2HVRDYY5MVRQAQ8YS06",
     "why": "the thatch house its dweller lives in opens to its platform at both ends; closing either cuts the dweller off from the rest of their day (people check), so both stay its doors"
    }
-  ]
+  ],
+  "shrine": {
+   "ref": "jal-veesa.LOOK039PLACE"
+  }
  },
  "fit": {
   "pivot": [

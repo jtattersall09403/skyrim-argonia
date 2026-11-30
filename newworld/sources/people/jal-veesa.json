@@ -162,7 +162,7 @@
     "role": "partner"
    },
    "role": "resident",
-   "trade": "tree-minder; rootworm handler at the Hist pool, who gives the blessing at the pool",
+   "trade": "tree-minder; rootworm handler at the Hist pool, who gives the blessing at the pool; gives the Hist's communion",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -176,6 +176,7 @@
       "place_note:jal-veesa/faith",
       "place_give:jal-veesa/0",
       "place_give:jal-veesa/8",
+      "place_give:jal-veesa/10",
       "story/lore/topics/hist-and-sap.md"
      ]
     }
@@ -257,8 +258,8 @@
     "id": "jal-veesa.household.CormarisMareinFarmhouse",
     "role": "head"
    },
-   "role": "resident",
-   "trade": "weir keeper, collects the fee for each fish trap",
+   "role": "spell-trader",
+   "trade": "weir-warden, collects the fee for each fish trap; sells Water and Cure spells to Apprentice",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -266,12 +267,13 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He minds the fish weirs on the creeks and gathers the fee owed for each trap. From the weirs at night he sometimes sees lights among the ruins of Nenria, and he has told only Mizeera.",
+     "text": "He minds the fish weirs on the creeks and gathers the fee owed for each trap. By day he sells the weir-wardens' Water and Cure spells from his house, as far as Apprentice. From the weirs at night he sometimes sees lights among the ruins of Nenria, and he has told only Mizeera.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/economy",
       "place_note:jal-veesa/hooks",
-      "place_give:jal-veesa/5"
+      "place_give:jal-veesa/5",
+      "place_give:jal-veesa/9"
      ]
     }
    ],

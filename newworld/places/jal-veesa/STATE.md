@@ -2,31 +2,25 @@
 
 A market town of the Sedge-Wardens round a sick Hist on its mound (record: `python3 -m tools.newworld.place_card jal-veesa`).
 Source Seekhat Yol (King of the Murkmire), three Alten Meerhleel houses added at the south edge. Drafted; the owner
-has no open or finalised save here (`replay jal-veesa`: 0 ops, 0 conflicts on 2026-11-24).
+has an open autosave (12 ops: two tree removals, one tree moved and back, the bed roll; replay 0 conflicts). Never
+touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll, answered).
 
 ## Quest states (states.jsonl)
-- hist-sick (default), hist-healed (MN19 Use), hist-dead (MN19 Take/Give), on markers STATE.HEALED and STATE.DEAD.
-- The living tree, its sap pool, eggs and nests ride STATE.DEAD opposite; the dead twin STATE.DEADHIST rides it.
+- hist-sick (default), hist-healed (MN19 Use), hist-dead (MN19 Take/Give), on markers STATE.HEALED/DEAD/SICK.
+- Living tree 7SWK and amber pool are HEALED-only; SICKHIST and SICKPOOL are SICK-only; the sap tap LOOK039PLACE
+  stands in sick and healed (STATE.DEAD opposite).
 
-## Pass 2026-11-24: spigot and clothing (have-get-make section 5)
-- Spigot: `Skyrim.esm:0E1FC1` (USSEP's static "Sap Spigot"), scale 2, LOOK039PLACE, in the end of the Hist's east root
-  where it meets the deck Weeltul kneels on (her PrayCrouched marker XP3JHQY, 1.3 m east), facing her. Living parent.
-- Jar: KotM "Hist Sap" `394B35` (the same model as the doc's `0AED90`, named for the marsh) LOOK040PLACE on the deck
-  under the tap (living parent); a second jar LOOK041PLACE on STATE.HEALED only (the healed scar weeps sap). Both
-  are loose stock rows owned by Weeltul.
-- Not used: `dunSleepingTreeCampSpigot` 0AED89 (a FLOR that harvests "Sleeping Tree Sap", a Skyrim giants' item) and
-  `0AED90` "Sleeping Tree Sap" (the name); the jar is magenta in the viewer (the model's sap colour as the viewer draws it).
-- Clothing: 19 people dressed from the kits' clothing rows (Saxhleel tunics, sashed for priest/elder/trader/host
-  kits; HTBM rough fibre clothes for the sedge and rope weavers; boots for the two ruin-wardens, sandals for the
-  Stormhold carrier). Naga and Kothringi dress left out (Naga are the record's brigands; Kothringi are gone).
-- Enable parents were set in refs.jsonl by field (no hand op writes one), as the states commit did.
-
-- Lights: the smoke fire under the fish racks (LOOK031PLACE) given its light by `draft lights`; the four lane lamp
-  sets keep their copied light (tool fix in draft/lights.py: a free light within BIND lights the added source).
-
-## Last checks (2026-11-24, working tree)
-- seat 0 moved; draft check PASS; build + check 17/17 green, built check current; probe --all 0 faults; stock reach 0.
-- Commit refused only by the gate's storyexplorer stage (page behind): waiting on the lead to publish.
-
-## Next
-- After publish: lane_commit the same paths; then capture the tap in each state (sick, healed, dead) from the deck.
+## Pass 2026-11-30 (issue #108): one shrine, indoors, law chest, overlaps, new gives
+Decisions:
+- Shrine: the 8 "shrines" were glands+roots matched by run.SHRINE_EDID (fixed: living HistTree/Trunk only). The
+  `stations` stage now writes found.shrine (shrine_carrier); `draft.shrine.ref` = LOOK039PLACE, the sap tap where
+  Weeltul kneels: the one ref in both living states; the pool is a water activator the shrine swap would strip.
+- New gives today: 9 trader-spells (the weir-warden) -> Jeshun-Tal (role spell-trader, sells from his house);
+  10 communion -> Weeltul (resident give; the deed quest is nw-07 M30). communion is NOT_A_PLACE_SERVICE.
+- Trader: AltenGeneralStore is named "Jetty Market" (draft.room_names), so record and map agree; check by eye.
+- Indoors plan (town: services 70%, day 60%): trainer Keeshu-Ra in her house, spells in Jeshun-Tal's, elders,
+  plaiters, rope-makers at home; outdoor workers home at midday; Vaxu-Teel leads the watch from the bunkhouse.
+- Law chest: AltenBunkhouse (the levy's post).
+Done: tool fixes committed (c8b33151f): shrine rule, communion, spacing outdoor trades + guard at post.
+Next: overlaps by eye (14 pairs), streets (3 pieces on road bed), person.edit ops, rooms furnished, chest, promises,
+stale accepted overlaps (LOOK039 x2), blessing per record in the build, spacing, build+check, land.
