@@ -182,12 +182,13 @@ function Pick-World($proc) {
 $DynPreset = "$Tools\dyndolod\DynDOLOD\Edit Scripts\DynDOLOD\Presets\DynDOLOD_SSE_Default.ini"
 function Set-DynDOLOD-Worlds {
   if (-not (Test-Path $DynPreset)) { throw "${Step}: no $DynPreset to set the worldspaces in" }
-  $rows = New-Object System.Collections.Generic.List[string]; $sec = ''; $worlds = $false; $at = -1
+  $rows = New-Object System.Collections.Generic.List[string]; $sec = ''; $inList = $false; $at = -1
   $seen = New-Object System.Collections.Generic.List[string]
   foreach ($l in Get-Content $DynPreset) {
-    if ($l -match '^\[(.+)\]$') { $sec = $Matches[1]; $worlds = $false }
-    elseif ($sec -eq 'DynDOLOD' -and $l -match '^NearGrid=') { $worlds = $true; $at = $rows.Count + 1 }
-    elseif ($sec -eq 'DynDOLOD' -and $worlds -and $l -match '^([^=]+)=[01]$') {
+    if ($l -match '^\[(.+)\]$') { $sec = $Matches[1]; $inList = $false }
+    elseif ($sec -eq 'DynDOLOD' -and $l -match '^NearGrid=') { $inList = $true; $at = $rows.Count + 1 }
+    elseif ($sec -eq 'DynDOLOD' -and $inList -and $l -match '^(True|False)=[01]$') { continue }   # a line an earlier fault wrote: no such world
+    elseif ($sec -eq 'DynDOLOD' -and $inList -and $l -match '^([^=]+)=[01]$') {
       if ($Matches[1] -in $Worlds) { $l = "$($Matches[1])=1"; $seen.Add($Matches[1]) } else { $l = "$($Matches[1])=0" } }
     # the preset also saves the output path of the run before, and DynDOLOD exports to it whatever -o: says
     elseif ($sec -eq 'DynDOLOD' -and $l -match '^OutputPath=') { $l = "OutputPath=$($Out.dyndolod)\" }
