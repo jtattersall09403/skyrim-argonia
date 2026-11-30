@@ -427,7 +427,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Blackdrift.**
 
 - A gallery behind the fallen stone is sealed. <!-- place_note:mine-m17-m106/hooks -->
-- The gold the overseers stored there when the tribes came in 3E 427 may lie inside. <!-- place_note:mine-m17-m106/hooks -->
+- The overseers stored gold there when the tribes came in 3E 427, and it may lie inside. <!-- place_note:mine-m17-m106/hooks -->
 - Blackdrift was dug under the Soulrest concession for timber and ore, and was burned in 3E 427. <!-- place_note:mine-m17-m106/history -->
 - A half-burned plank where the miners scratched Sithis marks hangs near the portal, still in place. <!-- place_note:mine-m17-m106/faith -->
 

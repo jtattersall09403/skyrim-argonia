@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Stormhold (also called Silyanorn)
 
-A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (the office the city invented); the Hist tree in the town square; 90 people live there. It is not built yet. <!-- place:stormhold -->
+A metropolis, about 600 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square; 90 people live there. It is not built yet. <!-- place:stormhold -->
 
 Stormhold is the largest settlement of Shadowfen and a major city of Black Marsh, near the banks of the river that forms the border with Morrowind. It is the city of the Valley of Storms and the likeliest first sight of the province for a newcomer. <!-- place_note:stormhold/overview --> The waterfall, the ravine-severed mounds, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. Only the population has not recovered. The Vicecanons keep the river customs and the frontier screen's offices here. <!-- place_note:stormhold/present --> Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. <!-- place_note:stormhold/people --> Barsaebic Ayleids founded Silyanorn here after 1E 198; the Hist later conquered them, by legend. The Dunmer used the site as the foothold of their slave trade, adding stone roads, light posts and bridges and the city invented the Vicecanon office to try slavers. It was the Pact's capital of Black Marsh in 2E, held a prison under Warden Quintus Varus in the late 3E and was overrun but lightly damaged by Umbriel's undead in 4E 48. <!-- place_note:stormhold/history -->
 
@@ -132,7 +132,7 @@ It is to be built from Stendarr's Outpost in Wyrmstooth.esp (a village: 10 build
 
 A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 8 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
 
-Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for the sap their crews draw. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
+Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
 
 Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
 
@@ -357,7 +357,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Tenmal Pits.**
 
-- A vein that hums; a pit-boss who wants someone to go through the wall the old delvers built across a gallery. <!-- place_note:mine-5-m64/hooks -->
+- A vein that hums; a pit-boss who wants someone to go through the old delvers' wall across a gallery. <!-- place_note:mine-5-m64/hooks -->
 
 **Nenria.**
 

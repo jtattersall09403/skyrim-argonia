@@ -230,7 +230,7 @@ Built from: Its main source, Ashimmidarum (Journey to Baan Malur), gives the spo
 
 It promises the player: Hostile occupants: ancestor ghosts and the smuggling crew, 6; Boss fight: the smuggling crew's captain on the upper tier, beside the captive; Boss chest: boss chest; Common harvestables: sea-bird eggs from the roof. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts, rotten floors over a drop in the upper tier and a sea-cave the smugglers hold, reached by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Ghosts, rotten floors over a drop in the upper tier and the smugglers hold a sea-cave, reached by swimming. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
 
 The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Saltmeadow Farm (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
 
@@ -454,8 +454,9 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Alten Corimont.**
 
-- A ship-master wants a crewman back from the camp of the crew the port turned out. <!-- place_note:yulca/hooks -->
-- A Dunmer chandler is selling a sea-chart he swears was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true. <!-- place_note:yulca/hooks -->
+- A ship-master wants a crewman back from the camp, where the port turned the crew out. <!-- place_note:yulca/hooks -->
+- A Dunmer chandler is selling a sea-chart. <!-- place_note:yulca/hooks -->
+- He swears it was drawn aboard the Golden Era, and an old crewman will pay to learn whether it is true. <!-- place_note:yulca/hooks -->
 - A small port town of smugglers and freebooters on the bank of a waterway that reaches the sea, as canon has it. <!-- place_note:yulca/overview -->
 
 **Inoja.**
@@ -522,7 +523,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Icalca.**
 
-- A Gaweja fisher has taken a raft-pole the eldest valued, and the eldest wants it back. <!-- place_note:icalca/hooks -->
+- A Gaweja fisher has taken a raft-pole, valued by the eldest, and the eldest wants it back. <!-- place_note:icalca/hooks -->
 - The eldest also speaks of a ruin in the reeds that no raft has found, and will pay in Illusion tomes to learn where it lies. <!-- place_note:icalca/hooks -->
 
 **Seth-Alaxh Roost.**

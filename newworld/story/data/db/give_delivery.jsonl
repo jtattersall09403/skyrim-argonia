@@ -944,7 +944,7 @@
 {"place_id":"outpost-m13-m65","give_seq":3,"seq":0,"by":"ref","ref_id":"outpost-m13-m65.LOOK026PLACE","status":"delivered","why":"the reed beds on the river bank: three marshmerrow sedge and three swamp fungus along the bank below the camp and by the landing"}
 {"place_id":"outpost-m13-m65","give_seq":4,"seq":0,"by":"record","status":"delivered","why":"combat-creature 'mudcrabs on the river bank and one young crocodile in the reed beds': the quest's own placements at a fixed level (main quest 1: two mudcrabs at level 2, one young crocodile at level 3), each standing at its spot in the studio's Quests layer: quest.main.mn01/npc.mn01.mudcrab-1, quest.main.mn01/npc.mn01.mudcrab-2, quest.main.mn01/npc.mn01.young-crocodile"}
 {"place_id":"outpost-m13-m65","give_seq":5,"seq":0,"by":"container","ref_id":"outpost-m13-m65.LOOK034PLACE","status":"delivered","why":"the gang-master's strongbox stands in his hut beside his hammock, stocked at T2 behind a Novice lock"}
-{"place_id":"outpost-m13-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: spriggans at the place the totem was moved from)"}
+{"place_id":"outpost-m13-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: spriggans at the totem's old place)"}
 {"place_id":"outpost-m13-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a spriggan matron)"}
 {"place_id":"outpost-m13-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
 {"place_id":"outpost-m13-m96","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: gar and mudfish)"}
@@ -1438,7 +1438,7 @@
 {"place_id":"umpholo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: by the chapel steps)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a Sarpa warband sheltering in the outer yard)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the flu-dead of the household, skeletons and ghosts, in the deep halls)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the household's lord, a Velothi wraith in the vault the bronze key opens)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the household's lord, a Velothi wraith in the vault opened by the bronze key)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the vault)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the household's hoard in the vault)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Sarpa's spoils in the outer yard)"}

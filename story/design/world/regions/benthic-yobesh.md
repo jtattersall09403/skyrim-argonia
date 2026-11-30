@@ -56,7 +56,7 @@ It is to be built from Alten Meerhleel in King of the Murkmire.esp (a dock: 4 bu
 
 A landmark, about 400 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Dreugh and the deep; nobody lives there. It is not built yet. <!-- place:echo-deep -->
 
-A deep trench in the sea floor in the middle of Benthic Yobesh; its name is the Bell Station divers'. <!-- place_note:echo-deep/overview --> Divers avoid it; the station-keepers at Bell Station will not send divers past the rim. <!-- place_note:echo-deep/present --> The trench has no inhabitants. Divers speak of voices; Argonian divers say it is the old Hist singing. <!-- place_note:echo-deep/people --> Probably the drowned edge of the land the Hist's domain lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
+A deep trench in the sea floor in the middle of Benthic Yobesh; its name is the Bell Station divers'. <!-- place_note:echo-deep/overview --> Divers avoid it; the station-keepers at Bell Station will not send divers past the rim. <!-- place_note:echo-deep/present --> The trench has no inhabitants. Divers speak of voices; Argonian divers say it is the old Hist singing. <!-- place_note:echo-deep/people --> Probably the drowned edge of the land, once the Hist's domain, lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
 
 A trench in the sea floor, black and dark, with sound returning from below. <!-- place_note:echo-deep/look --> It has no trade; it is the edge of the depth salvage divers can reach and the reason the nearby spires are not yet stripped. <!-- place_note:echo-deep/economy --> Argonians hold the trench to be a place where the drowned dwell, and the old Hist sings them down. <!-- place_note:echo-deep/faith -->
 
@@ -190,7 +190,7 @@ Built from: Its main source, near Alten Meerhleel (King of the Murkmire), is twe
 
 It promises the player: Hostile occupants: Young dreugh in the upper rooms (x3); Boss fight: The brood-mother dreugh; Lesser treasure: Bronze and bone in the leaning galleries (x3); Boss chest: Chest in the nest. <!-- place_give:sunken-ruin-27-m111/0; place_give:sunken-ruin-27-m111/1; place_give:sunken-ruin-27-m111/2; place_give:sunken-ruin-27-m111/3 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The dreugh attacks at once on sight, and a diver deep in the galleries has only the breath he took. Young dreugh swim in its upper rooms. <!-- place_note:sunken-ruin-27-m111/dangers --> <!-- place_law:sunken-ruin-27-m111; place_danger:sunken-ruin-27-m111 -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The dreugh attacks at once on sight, and a diver deep in the galleries has only the breath in his lungs. Young dreugh swim in its upper rooms. <!-- place_note:sunken-ruin-27-m111/dangers --> <!-- place_law:sunken-ruin-27-m111; place_danger:sunken-ruin-27-m111 -->
 
 The nearest stop is the boat stop at Bell Station, 450 m away by diving. <!-- travel_approach:sunken-ruin-27-m111 -->
 
@@ -243,7 +243,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A diver followed the echo down and came up silent. <!-- place_note:echo-deep/hooks -->
 - The echoes rise from the sealed gate under Teku-Sul Spire nearby, and a dreugh lair lies on the rim. <!-- place_note:echo-deep/hooks -->
 - Divers avoid it; the station-keepers at Bell Station will not send divers past the rim. <!-- place_note:echo-deep/present -->
-- Probably the drowned edge of the land the Hist's domain lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
+- Probably the drowned edge of the land, once the Hist's domain, lost to the sea; Argonian legend says Murkmire was swallowed by the Southern Sea. <!-- place_note:echo-deep/history -->
 - Argonians hold the trench to be a place where the drowned dwell, and the old Hist sings them down. <!-- place_note:echo-deep/faith -->
 
 **Haxtil-Meht Spire.**

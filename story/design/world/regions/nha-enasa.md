@@ -263,7 +263,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Mnemosa.**
 
-- A burial offering a descendant wants returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
+- A descendant who wants a burial offering returned, a dig that disturbed the dead or a Naka-Desh riddle carved on the stones. <!-- place_note:kothringi-ruin-m21-m84/hooks -->
 
 **Nine Reeds Waystation.**
 
@@ -285,7 +285,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Nul-Sakeesh Camp.**
 
-- A Kothringi relic the hunters found, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
+- A Kothringi relic found by the hunters, a claim on the ruin or a boat for hire. <!-- place_note:tribal-camp-m22-m83/hooks -->
 - Six Paatru, who tell newcomers the ruin is haunted and say they keep to the camp for that reason. <!-- place_note:tribal-camp-m22-m83/people -->
 
 **Nahk-Zeel Station.**
@@ -294,7 +294,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Sakeepa Station.**
 
-- A trade in gar-leather, a Paatru dispute or a Kothringi ruin the river-folk watch. <!-- place_note:outpost-m18-m84/hooks -->
+- A trade in gar-leather, a Paatru dispute or a Kothringi ruin under the river-folk's watch. <!-- place_note:outpost-m18-m84/hooks -->
 - They talk with Gul-Tej's merchants in riddles and remember every debt without writing one down. <!-- place_note:outpost-m18-m84/people -->
 
 **Sarth-Hul Station.**

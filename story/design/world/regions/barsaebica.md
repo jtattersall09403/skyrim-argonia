@@ -355,7 +355,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Reed-Sill Weir.**
 
 - The weir traps are being robbed at night, and the wardens want the thief found. <!-- place_note:outpost-m11-m63/hooks -->
-- Sithis' beard, a moss tree-minders use, hangs on the woven weir, over the shallows where the crocodile lies. <!-- place_note:outpost-m11-m63/hooks -->
+- Sithis' beard, a moss for the tree-minders' use, hangs on the woven weir, over the shallows where the crocodile lies. <!-- place_note:outpost-m11-m63/hooks -->
 
 **Teel-Fen Weir.**
 

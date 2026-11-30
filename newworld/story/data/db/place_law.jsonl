@@ -208,7 +208,7 @@
 {"place_id":"slough-point","law_id":"native","why":"Argonian law, no cell: A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison keeps the toll"}
 {"place_id":"soulrest","law_id":"foreign","jail_place_id":"soulrest","why":"kept by an office inherited from the Empire ('ex-Imperial'): A merchant council, the ex-Imperial civil office and river interests, in an unresolved contest; the Banujha tribes hold the hatching grounds; its own cell (city)"}
 {"place_id":"southwatch-keep","law_id":"foreign","jail_place_id":"southwatch-keep","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; its own cell (fort)"}
-{"place_id":"stormhold","law_id":"native","why":"Argonian law, no cell: The Vicecanons of Stormhold (the office the city invented); the Hist tree in the town square"}
+{"place_id":"stormhold","law_id":"native","why":"Argonian law, no cell: The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square"}
 {"place_id":"sunken-ruin-23-m112","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"sunken-ruin-24-m109","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"sunken-ruin-27-m111","law_id":"none","why":"no one keeps law: abandoned, sunken"}
