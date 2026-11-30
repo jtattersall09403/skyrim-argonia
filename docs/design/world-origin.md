@@ -1,12 +1,24 @@
 # The world's origin
 
 Skyrim measures every place in a worldspace from its origin, and play goes wrong more than 64 cells from it
-(docs/research/modding-skills/WORLD-ORIGIN.md; owner call #111). Our world keeps the source map's numbering, which
-puts the whole province 79 to 258 cells south of the origin. Moving the origin into the province is a **relabel,
-never a regeneration**. Every stored world position gains (4096 dx, 4096 dy) units and every cell number gains
-(dx, dy). Heights, textures, landcover, plants, creatures, navmesh, form ids and every other record stay what they
-are, and a cell's content keeps its bytes under its new number. The offset is a parameter, whole and even cells on
-each axis. The owner chooses it.
+(docs/research/modding-skills/WORLD-ORIGIN.md; owner call #111). The source map's numbering put the whole province 79
+to 258 cells south of the origin, so the origin was moved into the province. A move is a **relabel, never a
+regeneration**: every stored world position gains (4096 dx, 4096 dy) units and every cell number gains (dx, dy);
+heights, textures, landcover, plants, creatures, form ids and every other record stay what they are, and a cell's
+content keeps its bytes under its new number. The offset is whole and even cells on each axis.
+
+## Where it stands
+
+The origin is at map cell (8, -166): `newworld/sources/world_origin.json` holds `shift_cells: [-8, 166]`, and the
+province now straddles zero. The move of 2026-11-30 rewrote 2,433 files and proved 2,554 against the old ones moved.
+The stages were **not** re-recorded as moved in the real run: the re-record refused on a glob (`needs/**/*` against a
+file straight under the folder; mended in `rebuild.restamp_moved`), and the stages that read the mod stack run again
+at the new origin in any case, with the magic, art and music rows that land the same day. So every stage runs again
+once at the new origin, and the rebuild regenerates the world there. Identities, seeds, form ids, place ids and
+shard order read the map's frame, so that run gives every placed thing the identity and form id it had; from then
+on a stage run again with unchanged rules reproduces the same world at this origin. Checked on the relabelled
+stores: 4,996 of 4,996 sampled flora identities are the ones the placement code computes at the moved positions, and
+every ecology, critter, harvest and dressing id carries its cell in the map's frame.
 
 The two isles beyond the origin's 64 cells, Aphon and Skeith, are worldspaces of their own, made from the moved world
 file by a relabel step of the same kind: [worldspaces](worldspaces.md).
@@ -27,7 +39,7 @@ file by a relabel step of the same kind: [worldspaces](worldspaces.md).
   new row names. The encoded navmesh is decoded and encoded again: each vertex becomes the float32 nearest the moved
   value. Each stage's digest of its own shards is made again exactly as that stage makes it. At a zero shift the
   remake writes nothing.
-- **The rebuild runs nothing again but the navmesh and the world file.** Regenerating is not a relabel. Floating-point arithmetic on
+- **A move re-records the stages it relabelled (the design; see Where it stands for the real run).** Regenerating is not a relabel. Floating-point arithmetic on
   absolute coordinates is not shift-exact, and on the small world a regeneration after a move scattered about 30% of
   cells differently. So each stage whose outputs the move relabelled is re-recorded as current
   (`rebuild.restamp_moved`), but only on the proof made in the same run. Its outputs must be its old outputs moved by
@@ -112,8 +124,7 @@ verts and change only their cell number.
 ## The proofs
 
 - `origin prove DX DY --scratch <dir> [--autosave <folder>]` works on a hard-linked copy of every store. It checks
-  the field rules against the data: while the world lies south of y = -300,000, every number in that band is a
-  world y, so each must be one the move changes, and no file the stores leave may hold one. It checks that the
+  the field rules against the data (the band proof, below). It checks that the
   stages' digests, made again unmoved, are the stages' own. Then it moves the copy and checks every file against the
   old one moved. A text store must match with its moved values blanked, every moved value must be the old one plus
   the offset, and the move back must be byte for byte. An encoded navmesh must be exactly the move made again from
@@ -126,8 +137,23 @@ verts and change only their cell number.
   fields (decoded for NVNM and NAVI).
 - `origin extent DX DY`: land cells, places and regions within 64 cells after the move.
 - Tests: `tools/tests/test_newworld_origin.py` (each store's mover, the encoded navmesh, the map's LOD grid, the
-  digests, the proof on fixtures, the field rules on the committed places) and `test_newworld_ground_base.py` (the
-  moved pin, and the re-record with each of its refusals).
+  digests, the proof on fixtures, the frame at an origin the test sets, never the live one, the band proof's
+  refusal, and that every position the field lists name lies inside the world's extent on the committed data) and
+  `test_newworld_ground_base.py` (the moved pin, and the re-record with each of its refusals).
+
+## A later move
+
+The stores' field lists are the rule of which numbers are positions. The **band proof** was a second, independent
+check that the lists are complete: while the world lay wholly south of y = -300,000, every number in that band was a
+world y, so each had to be one the move changes, and no file the stores leave could hold one. That holds only while
+the origin is the map's own (shift 0, 0), so it served the first move alone. The world now straddles zero, a
+position is no longer told by its size, and the band says nothing.
+
+So `box_check` and `rebuild.restamp_moved` refuse for any origin but (0, 0) (`origin.band_refusal`), saying the
+band proof is void, and no move runs until a new independent proof of the field lists is written and the refusal
+is replaced by it. The check is never skipped. What is still checked at any origin
+(`origin.field_extent_check`): every x and y the field lists name lies inside the world's extent, the map image with
+a cell of margin.
 
 ## Rehearsal and the real run
 

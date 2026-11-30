@@ -56,8 +56,14 @@ def _shift() -> tuple[int, int]:
 SHIFT = _shift()
 SHIFT_UNITS = (SHIFT[0] * SKYRIM_CELL_UNITS, SHIFT[1] * SKYRIM_CELL_UNITS)
 PX_PER_SKYRIM_CELL = PX_PER_CELL // 2
-X0_PX = SOURCE_X0_PX - SHIFT[0] * PX_PER_SKYRIM_CELL   # west edge of cell column x = 0 of the world
-Y0_PX = SOURCE_Y0_PX + SHIFT[1] * PX_PER_SKYRIM_CELL   # where the world's line y = 0 falls
+
+
+def px_origin(shift: tuple[int, int]) -> tuple[int, int]:
+    """(X0_PX, Y0_PX) of a world whose origin is `shift` Skyrim cells from the map's own."""
+    return SOURCE_X0_PX - shift[0] * PX_PER_SKYRIM_CELL, SOURCE_Y0_PX + shift[1] * PX_PER_SKYRIM_CELL
+
+
+X0_PX, Y0_PX = px_origin(SHIFT)   # west edge of cell column x = 0 of the world; where the world's line y = 0 falls
 
 
 def source_cell(cx: int, cy: int) -> tuple[int, int]:

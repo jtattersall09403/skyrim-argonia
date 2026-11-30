@@ -187,16 +187,42 @@ def test_apply_refuses_the_main_tree():
     assert o.main(["apply", "6", "142", "--repo", str(REPO)]) == 2
 
 
-def test_frame_at_no_shift_is_the_map():
-    assert frame.SHIFT == (0, 0) and frame.X0_PX == 1640 and frame.Y0_PX == -1920
+def _at(monkeypatch, dx, dy):
+    """The frame as it reads for an origin at (dx, dy): a test never forms its expectation from the live origin."""
+    monkeypatch.setattr(frame, "SHIFT", (dx, dy))
+    monkeypatch.setattr(frame, "SHIFT_UNITS", (dx * 4096, dy * 4096))
+    x0, y0 = frame.px_origin((dx, dy))
+    monkeypatch.setattr(frame, "X0_PX", x0)
+    monkeypatch.setattr(frame, "Y0_PX", y0)
+
+
+def test_a_move_by_d_changes_positions_by_exactly_d(monkeypatch):
+    _at(monkeypatch, 0, 0)
+    px = (1700.5, 2100.5)
+    a, c0 = frame.px_to_world(*px), frame.px_to_cell(*px)
+    for d in ((6, 142), (-8, 166)):
+        _at(monkeypatch, *d)
+        w = frame.px_to_world(*px)
+        assert w == ap((a[0] + d[0] * 4096, a[1] + d[1] * 4096))
+        assert frame.px_to_cell(*px) == (c0[0] + d[0] // 2, c0[1] + d[1] // 2)   # a map cell is two Skyrim cells
+        assert frame.source_xy(*w) == ap(a)
+
+
+def test_the_live_origin_file_reads_as_its_shift():
+    assert frame.SHIFT == tuple(json.loads(frame.ORIGIN_FILE.read_text())["shift_cells"])
+    assert frame.px_origin(frame.SHIFT) == (frame.X0_PX, frame.Y0_PX)
+
+
+def test_frame_at_no_shift_is_the_map(monkeypatch):
+    _at(monkeypatch, 0, 0)
+    assert frame.X0_PX == 1640 and frame.Y0_PX == -1920
     assert frame.source_cell(-7, -128) == (-7, -128) and frame.source_key(3, -4) == "3,-4"
     names = ["/a/cy-079.jsonl", "/a/cy-080.jsonl", "/a/cy-258.jsonl", "/a/critters/cy-079.jsonl"]
     assert sorted(names, key=frame.source_path_key) == sorted(names)
 
 
 def test_frame_moved(monkeypatch):
-    monkeypatch.setattr(frame, "SHIFT", (6, 142))
-    monkeypatch.setattr(frame, "SHIFT_UNITS", (UX, UY))
+    _at(monkeypatch, 6, 142)
     assert frame.source_cell(-1, 14) == (-7, -128)
     assert frame.seed_cell(-1, 14) == (-7 & 0xFFFF, -128 & 0xFFFF)
     moved_names = ["/a/cy+063.jsonl", "/a/cy+062.jsonl", "/a/cy-116.jsonl", "/a/critters/cy+063.jsonl"]
@@ -207,15 +233,30 @@ def test_frame_moved(monkeypatch):
 
 def test_flora_identity_moves_with_nothing(monkeypatch):
     from tools.newworld.place import place as P
+    _at(monkeypatch, 0, 0)
     before = P.ident("ABC:Skyrim.esm", -42092.8, -617075.8, [-11, -151])
-    monkeypatch.setattr(frame, "SHIFT", (6, 142))
-    monkeypatch.setattr(frame, "SHIFT_UNITS", (UX, UY))
-    assert P.ident("ABC:Skyrim.esm", -42092.8 + UX, -617075.8 + UY, [-5, -9]) == before
+    assert before.startswith("flora/-11,-151/")
+    for d in ((6, 142), (-8, 166)):
+        _at(monkeypatch, *d)
+        assert P.ident("ABC:Skyrim.esm", -42092.8 + d[0] * 4096, -617075.8 + d[1] * 4096,
+                       [-11 + d[0], -151 + d[1]]) == before
 
 
-def test_field_rules_hold_on_the_committed_places(tmp_path):
+def test_the_band_proof_is_refused_once_the_origin_has_moved(tmp_path):
+    rt = {"out": tmp_path / "none", "repo": tmp_path, "autosave": None}
+    (tmp_path / "newworld/sources").mkdir(parents=True)
+    org = tmp_path / "newworld/sources/world_origin.json"
+    org.write_text('{"shift_cells": [0, 0]}')
+    assert o.band_refusal(org) is None
+    org.write_text('{"shift_cells": [-8, 166]}')
+    got = o.box_check(rt)
+    assert len(got) == 1 and "band proof of the field rules is void" in got[0]
+    assert o.band_refusal(org) == got[0]
+
+
+def test_every_position_the_field_lists_name_is_inside_the_world(tmp_path):
     rt = {"out": tmp_path / "none", "repo": REPO, "autosave": None}
-    assert o.box_check(rt) == []
+    assert o.field_extent_check(rt) == []
 
 
 def test_database_rows_move_by_their_kinds():

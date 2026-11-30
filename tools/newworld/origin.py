@@ -800,11 +800,32 @@ def _inband(text: str) -> set[int]:
     return {m.start(2) for m in _NUM.finditer(text) if m.group(2) and BAND[0] <= float(m.group(2)) <= BAND[1]}
 
 
+def band_refusal(origin_file: Path | None = None) -> str | None:
+    """Why the band proof cannot be made, or None. It is a second, independent proof that the stores' field lists
+    name every world position, and holds only while the world lies wholly south of y = -300,000, which is while the
+    origin is the map's own (shift 0, 0). Once the origin has moved the band says nothing; a later move needs a new
+    independent proof, written first (docs/design/world-origin.md), and is refused until then."""
+    from tools.newworld import frame
+    try:
+        shift = json.loads((origin_file or frame.ORIGIN_FILE).read_text())["shift_cells"]
+    except FileNotFoundError:
+        return None
+    if [int(shift[0]), int(shift[1])] == [0, 0]:
+        return None
+    return (f"the origin is at shift {list(shift)}: the world no longer lies wholly south of y = -300,000, so the "
+            "band proof of the field rules is void; write a new independent proof of the field lists "
+            "(docs/design/world-origin.md, 'A later move') before any move")
+
+
 def box_check(rt: dict, made: bool = True) -> list[str]:
     """While the world lies wholly south of y = -300,000 (as the map's frame puts it), any number in that band is a
     world y and nothing else is: every such number a text store holds must be one the move changes as a y, and
     every y it changes must be one; and no file of the sources, the places, the studio or the stages' outputs that
-    no store covers may hold one. The cross-check of the movers' field rules against the data as it stands."""
+    no store covers may hold one. The cross-check of the movers' field rules against the data as it stands. Never
+    skipped: once the band is void (band_refusal) it returns that as its fault."""
+    why = band_refusal(rt["repo"] / "newworld/sources/world_origin.json")
+    if why:
+        return [why]
     zero = Shift(0, 0)
     bad = []
     covered = set()
@@ -841,6 +862,27 @@ def box_check(rt: dict, made: bool = True) -> list[str]:
 MADE_DIRS = ("placed", "refs", "ecology", "dressing", "navmesh", "patch", "smithing", "map")
 # files that hold world positions in words or as a record of the past, which a move leaves as they were written
 UNMOVED = {"timelog.jsonl"}
+
+
+def field_extent_check(rt: dict, made: bool = True) -> list[str]:
+    """What can still be checked at any origin: every position the stores' field lists name (kinds x and y, read as
+    the stores hold them) lies inside the world's present extent, the map's image with a cell of margin."""
+    from tools.newworld import frame
+    x0, y1 = frame.px_to_world(0, 0)
+    x1, y0 = frame.px_to_world(frame.WIDTH_PX, frame.HEIGHT_PX)
+    lim = {"x": (x0 - frame.CELL_UNITS, x1 + frame.CELL_UNITS), "y": (y0 - frame.CELL_UNITS, y1 + frame.CELL_UNITS)}
+    zero = Shift(0, 0)
+    bad = []
+    for u in units(rt, zero, made):
+        st = u.store
+        if st.mover is None or st.raw is not None:
+            continue
+        text = u.path.read_text(encoding="utf-8")
+        e = edits_of(st, text, zero, u.rel.split(":", 1)[1])
+        out = [(s, old, k) for s, _, old, _, k, _ in e.items if k in ("x", "y") and not lim[k][0] <= float(old) <= lim[k][1]]
+        for s, old, k in sorted(out)[:3]:
+            bad.append(f"{u.rel}: {old} at {s} is a {k} outside the world")
+    return bad
 
 
 def compare(before: dict, after: dict, shift: Shift) -> list[str]:
