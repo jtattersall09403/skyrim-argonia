@@ -1,0 +1,116 @@
+"""The worldspaces plan (tools/newworld/worldspaces.py): membership, offsets, borders in open water, to_world, the
+faults, crossings, and the travel network's refusal of a stop in another worldspace."""
+import json
+from types import SimpleNamespace
+
+from tools.newworld import travel as T
+from tools.newworld import travel_menu as M
+from tools.newworld import worldspaces as W
+
+CELL = W.CELL
+
+
+def square(x0, y0, x1, y1):
+    return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+
+
+# a mainland of land cells -10..5 inside a limit of 12; an isle region at x 12..15 just past it, six cells of water between
+LAND = square(-10, -6, 5, 6) | square(12, -2, 15, 2)
+REGIONS = {"isle-r": square(12, -2, 15, 2), "main-r": square(-10, -6, 5, 6)}
+CFG = {"mainland": {"edid": "Main", "limit": 12}, "clear_cells": 2, "scenery_cells": 4,
+       "isles": [{"id": "isle", "edid": "Isle", "name": "The Isle", "regions": ["isle-r"], "margin_cells": 2}]}
+PLACES = [{"id": "town", "world_x": 0.5 * CELL, "world_y": 0.5 * CELL},
+          {"id": "keep", "world_x": 13.5 * CELL, "world_y": 1.5 * CELL}]
+
+
+def inside(poly, x, y):
+    c = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            c = not c
+    return c
+
+
+def plan():
+    return W.make(CFG, LAND, REGIONS, PLACES)
+
+
+def test_membership_offset_and_to_world():
+    p = plan()
+    assert p["faults"] == []
+    s = p["isles"][0]
+    assert s["box"] == [10, -4, 17, 4] and s["offset"] == [-14, 0]
+    assert p["places"] == {"keep": "Isle", "town": "Main"}
+    assert W.of_cell(p, 13, 1) == 0 and W.of_cell(p, 7, 1) == W.MAINLAND   # inside the limit stays the mainland's
+    assert W.of_cell(p, 11, 0) == W.MAINLAND and W.of_cell(p, 12, 0) == 0
+    assert W.to_world(p, 13.5 * CELL, 100.0) == ("Isle", -0.5 * CELL, 100.0)
+    assert W.to_world(p, 1.0, 2.0) == ("Main", 1.0, 2.0)
+    assert W.of_place(p, "keep") == "Isle"
+
+
+def test_borders_stop_in_open_water():
+    p = plan()
+    main = p["mainland"]["border"]
+    # the limit square, notched two cells short of the isle's land at x 12 where the isle lies, whole elsewhere
+    assert inside(main, 9.5 * CELL, 0) and not inside(main, 10.5 * CELL, 0) and inside(main, 11.5 * CELL, 10.5 * CELL)
+    assert p["mainland"]["water_left_cells"] >= CFG["clear_cells"]
+    isle = p["isles"][0]
+    assert isle["water_left_cells"] >= CFG["clear_cells"]
+    xs = [x / CELL - isle["offset"][0] for x, _ in isle["border"]]
+    assert min(xs) == 10 and max(xs) == 18         # the whole box: the mainland's land at x <= 5 is further than two cells
+
+
+def test_a_place_beyond_the_limit_in_no_isle_is_a_fault():
+    p = W.make(CFG, LAND, REGIONS, PLACES + [{"id": "lost", "world_x": -30 * CELL, "world_y": 0}])
+    assert any("lost" in f for f in p["faults"])
+
+
+def test_outline_of_an_l_shape():
+    pts = W.outline({(0, 0), (1, 0), (0, 1)})
+    assert sorted(map(tuple, pts)) == sorted([(0, 0), (2, 0), (2, 1), (1, 1), (1, 2), (0, 2)])
+
+
+def test_crossings_and_menu_rows(tmp_path):
+    p = plan()
+    net = {"routes": [{"a": "town", "b": "keep", "mode": "boat"}, {"a": "town", "b": "town", "mode": "boat"}]}
+    assert W.crossings(p, net) == [{"a": "town", "b": "keep", "mode": "boat", "worlds": ["Main", "Isle"]}]
+    (tmp_path / "map").mkdir()
+    (tmp_path / "worldspaces.json").write_text(json.dumps(p))
+    (tmp_path / "map/teleports.json").write_text(json.dumps({"teleports": [
+        {"coc": "ANWKeep", "cell": [13, 1]}, {"coc": "ANWTown", "cell": [0, 0]}]}))
+    (tmp_path / "net.json").write_text(json.dumps(net))
+    (tmp_path / "menu.json").write_text(json.dumps({"root": "root", "pages": {"root": {"buttons": [{"page": "isle-isle"}]}}}))
+    header = {"worlds": [{"edid": "Main", "borders": [8], "named": ["ANWTown"]}, {"edid": "Isle", "borders": [4], "named": ["ANWKeep"]}]}
+    rows = W.readback_rows(tmp_path, header, tmp_path / "net.json", tmp_path / "menu.json")
+    assert all(ok for _, _, ok, _ in rows), rows
+    header["worlds"][1]["named"] = []
+    assert not all(ok for _, _, ok, _ in W.readback_rows(tmp_path, header, tmp_path / "net.json", tmp_path / "menu.json"))
+
+
+def test_the_travel_network_never_takes_a_stop_in_another_worldspace(monkeypatch):
+    P = lambda x, y, **k: SimpleNamespace(world_x=x * CELL, world_y=y * CELL, siting="dry", on_water=False, name="n", **k)
+    places = {"quay": P(4, 0), "keep": P(13, 1), "cove": P(14, 0)}
+    monkeypatch.setattr(T, "homes", lambda pl: {"quay": "Main", "keep": "Isle", "cove": "Isle"})
+    monkeypatch.setattr(T, "road_graph", lambda w, c: ({}, {}))
+    N = {"stops": [{"place": "quay", "mode": "boat"}, {"place": "cove", "mode": "boat"}], "remote": []}
+    rows = {r["place_id"]: r for r in T.approaches(None, N, places)}
+    assert rows["keep"]["stop_place_id"] == "cove"
+    monkeypatch.setattr(T, "homes", lambda pl: {"quay": "Main", "keep": "Isle", "cove": "Main"})
+    places["cove"] = P(40, 0)       # the isle's only stop gone: the nearer mainland quay is still never its approach
+    N["stops"] = [{"place": "quay", "mode": "boat"}]
+    import pytest
+    with pytest.raises(ValueError):
+        T.approaches(None, N, places)
+
+
+def test_the_travel_menu_pages_each_isle(monkeypatch, tmp_path):
+    monkeypatch.setattr(M, "isles", lambda plugin, place: [({"id": "isle", "name": "The Isle"}, {"keep"})])
+    tele = [{"kind": "place", "id": "keep", "what": "Keep", "coc": "ANWKeep"}, {"kind": "place", "id": "town", "what": "Town", "coc": "ANWTown"}]
+    rows = {"region.jsonl": [{"id": "r", "name": "R"}], "place.jsonl": [{"id": "keep", "region_id": "r"}, {"id": "town", "region_id": "r"}]}
+    for n, rs in rows.items():
+        (tmp_path / n).write_text("\n".join(json.dumps(r) for r in rs))
+    monkeypatch.setattr(M, "DB", tmp_path)
+    doc = M.generate(tmp_path, tele)
+    assert {"label": "The Isle", "page": "isle-isle"} in doc["pages"]["root"]["buttons"]
+    assert [b["cell"] for b in doc["pages"]["isle-isle"]["buttons"] if "cell" in b] == ["ANWKeep"]

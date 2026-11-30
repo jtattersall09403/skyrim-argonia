@@ -253,6 +253,10 @@ def esm(step: str, root: Path = ROOT) -> int:
                                                                 "bytes": file.stat().st_size}, indent=1).encode())
         return rc
     if step == "map":
+        plan = plug / "worldspaces.json"   # a file the worldspaces step has split was mapped and checked before it
+        if plan.exists() and _dotnet("newworld", "worldspaces", "applied", str(file), str(plan), quiet=True) == 0:
+            print("map: applied before the worldspaces step")
+            return 0
         if _dotnet("nwmap", "check", str(file), str(plug / "map"), quiet=True) != 0:
             rc = _dotnet("nwmap", "apply", str(file), str(plug / "map"), data)
             if rc:
@@ -261,7 +265,37 @@ def esm(step: str, root: Path = ROOT) -> int:
         return rc or _apply_again(file, plug, data)
     if step == "check":
         return _dotnet("newworld", "check", str(file), str(man), data, tee=plug / "check.txt")
+    if step == "isles":
+        return isles(root, data)
     raise ValueError(step)
+
+
+WORLDSPACES = REPO / "tools/newworld/small/worldspaces.json"   # the block's mainland and its test isle
+
+
+def isles(root: Path = ROOT, data: str | None = None) -> int:
+    """The worldspaces step on the block, as world.sh isles: the plan from WORLDSPACES, the relabel on the mapped
+    file, its proof against the file before it; the file is put back when the step does not prove."""
+    import shutil
+    plug = root / "plugin"
+    file, plan = plug / REAL_ESM, plug / "worldspaces.json"
+    data = data or str(_rb().GAME)
+    tool(["tools.newworld.worldspaces", "plan", "--root", str(root), "--config", str(WORLDSPACES), "--db", str(root / "db")])
+    if _dotnet("newworld", "worldspaces", "applied", str(file), str(plan), quiet=True) == 0:
+        print("isles: applied")
+        return 0
+    before = plug / ".before-worldspaces" / REAL_ESM
+    before.parent.mkdir(exist_ok=True)
+    shutil.copy(file, before)
+    rc = _dotnet("newworld", "worldspaces", "apply", str(file), str(plan), str(plug / "map"), data, str(plug / "formids.json"))
+    rc = rc or _dotnet("newworld", "worldspaces", "check", str(file), str(plan), str(before), tee=plug / "worldspaces-check.txt")
+    rc = rc or tool(["tools.newworld.worldspaces", "others", str(before), str(file)])
+    if rc:
+        shutil.move(before, file)
+        print("isles: FAIL, the file is put back")
+        return 1
+    shutil.rmtree(before.parent)
+    return 0
 
 
 def _apply_again(file: Path, plug: Path, data: str) -> int:

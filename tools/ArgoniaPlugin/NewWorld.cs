@@ -98,6 +98,7 @@ static class NewWorld
         "write" => Write(a[1], a[2], a[3], a.Length > 4 ? a[4] : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[3]))!, "formids.json")),
         "check" => Check(a[1], a[2], a[3]),
         "navmesh" => NewWorldNavmesh.Run(a[1..]),
+        "worldspaces" => NewWorldWorldspaces.Run(a[1..]),
         "travel" => NewWorldTravel.Try(a[1], a[2], a.Length > 3 ? a[3] : null),
         "pluginpath" => PrintPath(ForeignCopy.PluginPath(a[1], a[2])),
         _ => throw new ArgumentException("newworld write|check"),
@@ -753,8 +754,12 @@ static class NewWorld
         var masters = mod.ModHeader.MasterReferences.Select(m => m.Master.FileName.String).ToList();
         foreach (var need in new[] { "Skyrim.esm", "Update.esm" }) if (!masters.Contains(need)) Fail($"master {need} missing");
         var wss = mod.Worldspaces.ToList();
-        if (wss.Count != 1) Fail($"{wss.Count} worldspaces");
-        var ws = wss[0];
+        // the isles' worldspaces (NewWorldWorldspaces.cs, its plan beside the file) are its own check's: the mainland
+        // keeps a copy of every isle cell's LAND, so the whole grid is still read here
+        var plan = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esmPath))!, "worldspaces.json");
+        int isles = File.Exists(plan) && wss.Count > 1 ? JsonDocument.Parse(File.ReadAllText(plan)).RootElement.GetProperty("isles").GetArrayLength() : 0;
+        if (wss.Count != 1 + isles) Fail($"{wss.Count} worldspaces");
+        var ws = wss.FirstOrDefault(w => w.EditorID == WorldEdid) ?? wss[0];
         if (ws.EditorID != WorldEdid || ws.Name?.String != WorldName) Fail($"WRLD {ws.EditorID} '{ws.Name?.String}'");
         if (ws.LandDefaults?.DefaultWaterHeight != water) Fail($"WRLD default water {ws.LandDefaults?.DefaultWaterHeight}");
         if (ws.Climate.IsNull || ws.Water.IsNull) Fail("WRLD climate or water missing");
@@ -878,7 +883,8 @@ static class NewWorld
             var wn = c.Water.IsNull ? "(world) " + watrName.GetValueOrDefault(ws.Water.FormKey, ws.Water.FormKey.ToString()) : watrName.GetValueOrDefault(c.Water.FormKey, c.Water.FormKey.ToString());
             watrCells[wn] = watrCells.GetValueOrDefault(wn) + 1;
             var reg = c.Regions?.FirstOrDefault();
-            if (reg is not null) regionCells++;
+            // an isle's scenery copy (NewWorldWorldspaces.cs) has no region: the isle's own cell holds it
+            if (reg is not null || c.FormKey.ID is >= NewWorldWorldspaces.IdBase and <= NewWorldWorldspaces.IdEnd) regionCells++;
             foreach (var r in c.Temporary.OfType<IPlacedObjectGetter>())
             {
                 if (r.EditorID == StartMarker) continue;

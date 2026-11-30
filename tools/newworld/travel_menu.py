@@ -102,6 +102,22 @@ def _chunks(prefix: str, title: str, items: list[dict], back: str) -> dict:
     return pages
 
 
+def isles(plugin: Path, place: dict) -> list[tuple[dict, set[str]]]:
+    """Each isle of newworld/sources/worldspaces.json with its places: the world file's plan's when it is made
+    (<plugin>/worldspaces.json), else the places of the isle's regions."""
+    from tools.newworld import worldspaces as W
+    cfg = json.loads(W.CONFIG.read_text())
+    plan = W.load(plugin.parent) if (plugin / "worldspaces.json").exists() else None
+    out = []
+    for s in cfg.get("isles", []):
+        if plan:
+            members = {k for k, v in plan["places"].items() if v == s["edid"]}
+        else:
+            members = {k for k, p in place.items() if p["region_id"] in s.get("regions", [])}
+        out.append((s, members))
+    return out
+
+
 def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
     tele = tele if tele is not None else json.loads((plugin / "map/teleports.json").read_text())["teleports"]
     rows = lambda n: [json.loads(ln) for ln in (DB / n).read_text().splitlines() if ln.strip()]
@@ -123,13 +139,25 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
     pages.update(_chunks("regions", "Places by region", region_items, "root"))
     pages.update(_chunks("walk", "Walk-check waters", walk, "root"))
     pages.update(_chunks("spots", "Walk-check spots", spots, "root"))
+    # each isle, a worldspace of its own (docs/design/worldspaces.md), a page of its places from the first page: a
+    # button moves the player into the isle's worldspace as `coc` does, a loading screen between
+    isle_root = []
+    for isle, members in isles(plugin, place):
+        items = sorted((_item(t["what"], cell=t["coc"]) for t in tele if t["kind"] == "place" and t["id"] in members),
+                       key=lambda b: b["label"])
+        if items:
+            pages.update(_chunks(f"isle-{isle['id']}", isle["name"], items, "root"))
+            isle_root.append({"label": isle["name"], "page": f"isle-{isle['id']}"})
     root = [{"label": "The start", "cell": "ArgoniaNWStart"},
             {"label": "Places", "page": "regions"},
+            *isle_root,
             {"label": "Waters", "page": "walk"},
             {"label": "Walk spots", "page": "spots"},
             {"label": "Proving ground", "cell": PROVING_GROUND}]
     pages["root"] = {"title": "Argonia Travel\nThe start: where a new game of the new world begins\n"
-                              "Places: every place, by region\nWaters: the walk checks' waters\n"
+                              "Places: every place, by region\n"
+                              + "".join(f"{b['label']}: its own worldspace, by boat in the game\n" for b in isle_root)
+                              + "Waters: the walk checks' waters\n"
                               "Walk spots: the walk checks' spots\n"
                               "Proving ground: the quest blocks' stations (docs/design/block-test.md)", "buttons": root}
     return {"root": "root", "pages": dict(sorted(pages.items(), key=lambda kv: (kv[0] != "root", kv[0])))}

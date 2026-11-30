@@ -2,7 +2,7 @@
  "root": "root",
  "pages": {
   "root": {
-   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots\nProving ground: the quest blocks' stations (docs/design/block-test.md)",
+   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nAphon Isle: its own worldspace, by boat in the game\nSkeith Isle: its own worldspace, by boat in the game\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots\nProving ground: the quest blocks' stations (docs/design/block-test.md)",
    "buttons": [
     {
      "label": "The start",
@@ -11,6 +11,14 @@
     {
      "label": "Places",
      "page": "regions"
+    },
+    {
+     "label": "Aphon Isle",
+     "page": "isle-aphon"
+    },
+    {
+     "label": "Skeith Isle",
+     "page": "isle-skeith"
     },
     {
      "label": "Waters",
@@ -23,6 +31,86 @@
     {
      "label": "Proving ground",
      "cell": "ANWProvingGround"
+    }
+   ]
+  },
+  "isle-aphon": {
+   "title": "Aphon Isle (1 of 2)",
+   "buttons": [
+    {
+     "label": "Aphon Belvedere",
+     "cell": "ANWAphonBelvedere"
+    },
+    {
+     "label": "Aphon Signal Tower",
+     "cell": "ANWAphonSignalTower"
+    },
+    {
+     "label": "Kelp-Mouth Cave",
+     "cell": "ANWKelpMouthCave"
+    },
+    {
+     "label": "More...",
+     "page": "isle-aphon-2"
+    },
+    {
+     "label": "Back",
+     "page": "root"
+    }
+   ]
+  },
+  "isle-aphon-2": {
+   "title": "Aphon Isle (2 of 2)",
+   "buttons": [
+    {
+     "label": "The Sallow Anne",
+     "cell": "ANWTheSallowAnne"
+    },
+    {
+     "label": "Back",
+     "page": "isle-aphon"
+    }
+   ]
+  },
+  "isle-skeith": {
+   "title": "Skeith Isle (1 of 2)",
+   "buttons": [
+    {
+     "label": "Hollow Tide Camp",
+     "cell": "ANWHollowTideCamp"
+    },
+    {
+     "label": "Marque Landing",
+     "cell": "ANWMarqueLanding"
+    },
+    {
+     "label": "Rainbreaker Keep",
+     "cell": "ANWRainbreakerKeep"
+    },
+    {
+     "label": "The Grey Tooth",
+     "cell": "ANWTheGreyTooth"
+    },
+    {
+     "label": "More...",
+     "page": "isle-skeith-2"
+    },
+    {
+     "label": "Back",
+     "page": "root"
+    }
+   ]
+  },
+  "isle-skeith-2": {
+   "title": "Skeith Isle (2 of 2)",
+   "buttons": [
+    {
+     "label": "Wreck of the Stormwidow",
+     "cell": "ANWWreckOfTheStormwidow"
+    },
+    {
+     "label": "Back",
+     "page": "isle-skeith"
     }
    ]
   },

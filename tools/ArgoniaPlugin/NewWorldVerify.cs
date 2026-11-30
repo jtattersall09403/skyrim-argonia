@@ -10,6 +10,7 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 static class NewWorldVerify
 {
@@ -175,12 +176,31 @@ static class NewWorldVerify
         }
         rw.WriteLine("cx\tcy\tbase\tsig\tedid\tmodel\tfrom\tx\ty\tz\trx\try\trz\tscale\tground\tgx\tgy\tfid");
         float water = ws.LandDefaults?.DefaultWaterHeight ?? 0;
-        foreach (var b in ws.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items)
+        // A file split into worldspaces (NewWorldWorldspaces.cs; the plan worldspaces.json beside it) is read in the
+        // mainland's frame: each isle's own cells moved back by its offset, every scenery copy left out, a region copy
+        // named as its source. Every row below is then the one world the shards and the database describe.
+        var walk = new List<(ICellGetter c, int dx, int dy)>();
+        var isleOf = new Dictionary<string, (int, int, string)>();
+        var planPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esmPath))!, "worldspaces.json");
+        if (wss.Count > 1 && File.Exists(planPath))
+            foreach (var s in JsonDocument.Parse(File.ReadAllText(planPath)).RootElement.GetProperty("isles").EnumerateArray())
+                isleOf[s.GetProperty("edid").GetString()!] = (s.GetProperty("offset")[0].GetInt32(), s.GetProperty("offset")[1].GetInt32(), "_" + s.GetProperty("id").GetString());
+        foreach (var w in wss)
+        {
+            if (w.FormKey != ws.FormKey && !isleOf.ContainsKey(w.EditorID ?? "")) continue;
+            var (odx, ody, _) = isleOf.GetValueOrDefault(w.EditorID ?? "", (0, 0, ""));
+            foreach (var b in w.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items)
+                if (wss.Count == 1 || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF) walk.Add((c, odx, ody));
+        }
+        var suffixes = isleOf.Values.Select(v => v.Item3).ToList();
+        string Rg(FormKey k) { var e = Ed(k); foreach (var s in suffixes) if (e.EndsWith(s)) return e[..^s.Length]; return e; }
+        foreach (var (c, cdx, cdy) in walk)
         {
             try
             {
                 if (c.Grid is null) continue;
-                var (x, y) = (c.Grid.Point.X, c.Grid.Point.Y);
+                var (x, y) = (c.Grid.Point.X - cdx, c.Grid.Point.Y - cdy);
+                float ux = cdx * CELL, uy = cdy * CELL;
                 if (c.EditorID == "ArgoniaNWStart") startCells++;
                 float[]? dec = null;
                 var l = c.Landscape;
@@ -221,11 +241,11 @@ static class NewWorldVerify
                     if (r is IPlacedNpcGetter pn && pn.Placement is { } pp)
                     {
                         recs.TryGetValue(pn.Base.FormKey, out var nb);
-                        ew.WriteLine($"{x}\t{y}\t{pn.FormKey.ID:X6}\t{pp.Position.X:F2}\t{pp.Position.Y:F2}\t{pp.Position.Z:F2}\t{pp.Rotation.Z:F5}\t{pn.Base.FormKey}\t{nb?.Edid}\t{nb?.Sig}");
+                        ew.WriteLine($"{x}\t{y}\t{pn.FormKey.ID:X6}\t{pp.Position.X - ux:F2}\t{pp.Position.Y - uy:F2}\t{pp.Position.Z:F2}\t{pp.Rotation.Z:F5}\t{pn.Base.FormKey}\t{nb?.Edid}\t{nb?.Sig}");
                         continue;
                     }
                     if (r is not IPlacedObjectGetter po || po.Placement is null) continue;
-                    var pos = po.Placement.Position; var rot = po.Placement.Rotation;
+                    var pos = new P3Float(po.Placement.Position.X - ux, po.Placement.Position.Y - uy, po.Placement.Position.Z); var rot = po.Placement.Rotation;
                     if (po.EditorID == "ArgoniaNWStartMarker") continue;
                     if (po.FormKey.ID is >= 0xF00000 and <= 0xFDFFFF)    // an ecology critter: with the actors, not the placed refs
                     {
@@ -242,12 +262,30 @@ static class NewWorldVerify
                 long tris = 0;
                 foreach (var n in navs) try { tris += n.Data?.Triangles.Count ?? 0; } catch (Exception e) { Err($"navm {x},{y}: {e.Message}"); }
                 var wn = c.Water.IsNull ? "" : Ed(c.Water.FormKey);
-                var reg = c.Regions?.FirstOrDefault(); var rn = reg is null ? "" : Ed(reg.FormKey);
+                var reg = c.Regions?.FirstOrDefault(); var rn = reg is null ? "" : Rg(reg.FormKey);
                 string hs = dec is null ? "\t\t" : $"{dec.Min():F0}\t{dec.Max():F0}\t{dec.Average():F0}";
-                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Ed(x.FormKey)))}");
+                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Rg(x.FormKey)))}");
             }
             catch (Exception e) { Err($"cell {c.FormKey}: {e.GetType().Name} {e.Message}"); }
         }
+        // each worldspace as written (docs/design/worldspaces.md): its border, its own and scenery cells, its named cells
+        var bordersBy = mod.Regions.Where(r => r.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion))
+            .GroupBy(r => r.Worldspace.FormKey).ToDictionary(g => g.Key, g => g.Select(r => r.RegionAreas.Sum(a => a.RegionPointListData.Count)).ToList());
+        header["worlds"] = wss.Select(w =>
+        {
+            var cs = w.SubCells.SelectMany(b => b.Items).SelectMany(sb => sb.Items).ToList();
+            return new
+            {
+                edid = w.EditorID, form_key = w.FormKey.ToString(),
+                borders = bordersBy.GetValueOrDefault(w.FormKey, []),
+                own_cells = cs.Count(c => c.FormKey.ID is < 0xE00000 or > 0xEFFFFF),
+                scenery_cells = cs.Count(c => c.FormKey.ID is >= 0xE00000 and <= 0xEFFFFF),
+                named = cs.Where(c => c.EditorID != null).Select(c => c.EditorID!).OrderBy(e => e, StringComparer.Ordinal).ToList(),
+                map_markers = w.TopCell?.Persistent.OfType<IPlacedObjectGetter>().Count(r => r.MapMarker is not null) ?? 0,
+                map_nw = w.MapData is { } a ? new[] { a.NorthwestCellCoords.X, a.NorthwestCellCoords.Y } : null,
+                map_se = w.MapData is { } z ? new[] { z.SoutheastCellCoords.X, z.SoutheastCellCoords.Y } : null,
+            };
+        }).ToList();
         header["start_cells"] = startCells;
         header["marker"] = marker;
         header["errors"] = errors;

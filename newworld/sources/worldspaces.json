@@ -1,0 +1,10 @@
+{
+ "about": "The new world's worldspaces (docs/design/worldspaces.md): the mainland plays inside `limit` cells of its origin; each isle is its own worldspace, its play box the box round its regions' cells plus `margin_cells` of sea, cut to the cells beyond the mainland's limit. `clear_cells`: the open water a border leaves before the other worldspace's shore. `scenery_cells`: how far beyond a play box the other worldspace's ground is carried as scenery. Read by tools/newworld/worldspaces.py.",
+ "mainland": {"edid": "ArgoniaBlackMarsh", "name": "Black Marsh (Argonia)", "limit": 64},
+ "clear_cells": 3,
+ "scenery_cells": 32,
+ "isles": [
+  {"id": "aphon", "edid": "ArgoniaAphonIsle", "name": "Aphon Isle", "regions": ["aphon-isle"], "margin_cells": 3},
+  {"id": "skeith", "edid": "ArgoniaSkeithIsle", "name": "Skeith Isle", "regions": ["skeith-isle"], "margin_cells": 3}
+ ]
+}

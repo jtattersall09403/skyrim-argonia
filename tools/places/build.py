@@ -2542,6 +2542,15 @@ def main(argv: list[str]) -> int:
     if any(variant.is_variant(p) for p in ids):
         print("a variant draft is never built: `variant use` it first", file=sys.stderr)
         return 2
+    # a place on an isle lies in a worldspace of its own (docs/design/worldspaces.md): the layer plugin writes the
+    # mainland's cells, so an isle place is refused by name until its writes go through worldspaces.to_world
+    # (docs/phases/nw-09-build-quest-places.md)
+    from tools.newworld import worldspaces as WS
+    home, main_ws = WS.homes(), WS.mainland()
+    isle = [f"{p} ({home[p]})" for p in ids if home.get(p, main_ws) != main_ws]
+    if isle:
+        print("a place on an isle cannot be built into the layer plugin yet: " + ", ".join(isle), file=sys.stderr)
+        return 2
     build_tool()
     world_sha = sha256(WORLD_ESM)
     report = {"places": {}, "world_sha256": world_sha}

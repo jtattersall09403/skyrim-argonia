@@ -52,6 +52,9 @@ def test_every_allocators_own_constants_are_its_row_of_the_table():
     assert (w["IdNavmesh"], w["IdNavmeshEnd"]) == I.SPAN["navmesh"] == I.HOLE
     assert (m["IdCoc"], m["IdMarkers"] - 1) == I.SPAN["teleports"] and m["IdMarkers"] == I.SPAN["map-markers"][0]
     assert stitch.NAVM_FIRST == I.SPAN["navmesh"][0]
+    ws = consts(CS / "NewWorldWorldspaces.cs")
+    assert (ws["IdBase"], ws["IdEnd"]) == I.SPAN["worldspaces"] and ws["IdMainBorder"] == ws["IdBase"]
+    assert ws["IdIsleBlock"] + 2 * 0x60000 - 1 == ws["IdEnd"]   # two isles' blocks fill the row
     assert (P.FID_FIRST, P.FID_LAST) == I.PLACED == (I.SPAN["placed"][0], I.SPAN["placed-high"][1]) and P.FID_HOLE == I.HOLE
     assert (E.ADD_FIRST, E.ADD_LAST) == I.SPAN["added"]
     assert (ECO.ECO_FIRST, ECO.ECO_LAST) == I.SPAN["ecology"]

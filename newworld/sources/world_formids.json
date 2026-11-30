@@ -3,7 +3,7 @@
   "base": "0x020000-0x07FFFF",
   "ground": "0x010000-0x01FFFF",
   "region": "0x000880-0x0008FF",
-  "water": "0x800000-0xEFFFFF"
+  "water": "0x800000-0xDFFFFF"
  },
  "ids": {
   "base": {

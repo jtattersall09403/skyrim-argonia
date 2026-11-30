@@ -241,6 +241,16 @@ def measure(w, N: dict, places: dict) -> dict:
     return out
 
 
+def homes(places: dict) -> dict[str, str]:
+    """Each place's worldspace (tools/newworld/worldspaces.py), from the world's cells by region and the places'
+    positions; {} while the world has no cells by region (one worldspace)."""
+    from tools.newworld import worldspaces as W
+    if not (W.ROOT / "cell_region.json").exists():
+        return {}
+    rows = [{"id": k, "world_x": p.world_x, "world_y": p.world_y} for k, p in places.items()]
+    return W.make(json.loads(W.CONFIG.read_text()), set(), W.region_cells(W.ROOT), rows)["places"]
+
+
 def approaches(w, N: dict, places: dict) -> list[dict]:
     """Every place with no stop: the stop it is the shortest way from (of the four nearest), and how: diving for a
     place on the seabed, over the water for one on the water or an island, by road where a road joins them no more
@@ -251,12 +261,15 @@ def approaches(w, N: dict, places: dict) -> list[dict]:
         stops[s["place"]].append(s["mode"])
     remote = {r["place"]: r["why"] for r in N.get("remote", [])}
     adj, node_of = road_graph(w, None)
+    home = homes(places)
     rows = []
     for pid, p in sorted(places.items()):
         if pid in stops:
             continue
         ways = []
-        for s in sorted(stops, key=lambda s: straight_m(p, places[s]))[:4]:
+        # a stop in another worldspace is never a place's approach: the way there is a crossing (docs/design/worldspaces.md)
+        own = [s for s in stops if home.get(s) == home.get(pid)]
+        for s in sorted(own, key=lambda s: straight_m(p, places[s]))[:4]:
             d = straight_m(p, places[s])
             if p.siting == "seabed":
                 way = "dive"

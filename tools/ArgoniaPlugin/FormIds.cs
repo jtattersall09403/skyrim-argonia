@@ -34,7 +34,7 @@ sealed class FormIds
         ("region", 0x000880, 0x0008FF),
         ("ground", 0x010000, 0x01FFFF),   // land textures, their texture sets, grass
         ("base", 0x020000, 0x07FFFF),     // placed bases and what they link to
-        ("water", 0x800000, 0xEFFFFF),    // water types and their graded blends
+        ("water", 0x800000, 0xDFFFFF),    // water types and their graded blends (0xE00000.. the worldspaces step, NewWorldWorldspaces.cs)
     };
     public static readonly (uint First, uint Last) WorldSeeded = (0x000900, 0x00FFFF);
 

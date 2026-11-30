@@ -147,8 +147,9 @@ WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/New
              "src:newworld/sources/travel/menu.json", "src:tools/ArgoniaPlugin/NewWorldMusic.cs",
              "src:newworld/sources/music/records.json", "src:newworld/sources/music/pieces.json",
              "src:newworld/sources/atmosphere/regions.json", "src:tools/ArgoniaPlugin/NewWorldAlarm.cs",
+             "src:tools/ArgoniaPlugin/NewWorldWorldspaces.cs", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json",
              "db:place[id,place_kind_id,region_id,world_x,world_y,footprint_radius_m]",
-             IDSPACE + "#music,soundscape")
+             IDSPACE + "#music,soundscape,worldspaces", "out:newworld/cell_region.json", "out:newworld/terrain/build.json")
 # A stage reads of the table only the rows it allocates from (`#row,row`): a row added for another stage moves none.
 IDSPACE_PLACE = IDSPACE + "#placed,placed-high,navmesh"
 IDSPACE_EDITS = IDSPACE + "#added,placed,placed-high,navmesh"
@@ -187,7 +188,7 @@ DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               "out:newworld/raster/water.png", "out:newworld/raster/foreign.png", "out:newworld/roads.json",
               "out:newworld/borders.json",
               "src:tools/newworld/build_db.py", "src:tools/newworld/danger.py", "src:tools/newworld/place_danger.py",
-              "src:tools/newworld/stockdb.py", "src:tools/newworld/needsdb.py", "src:newworld/sources/needs/**/*", "src:tools/newworld/wealth.py", "src:tools/newworld/travel.py",
+              "src:tools/newworld/stockdb.py", "src:tools/newworld/needsdb.py", "src:newworld/sources/needs/**/*", "src:tools/newworld/wealth.py", "src:tools/newworld/travel.py", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json",
               "src:tools/newworld/place_law.py", "src:tools/newworld/flora.py", "src:tools/newworld/atmosphere.py",
               "src:tools/newworld/terrain_beyond.py", "src:tools/argonia_world/db.py")
 # what the map extraction (the phase before this one) left under out/newworld: read here, built by its own tools
@@ -449,8 +450,10 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/__init__.py",
                  "src:tools/places/extract.py", "src:tools/places/stock/__init__.py"),
           writes=("out:newworld/plugin/smithing/records.json",), gb=1.0, minutes=0.5),
-    Stage("esm", "ArgoniaNewWorld.esm written, the map data applied, and the file's own check",
-          cmds=(("tools/newworld/world/world.sh", "write"), ("tools/newworld/world/world.sh", "map")),
+    Stage("esm", "ArgoniaNewWorld.esm written, the map data applied, the isles made worldspaces of their own "
+                 "(docs/design/worldspaces.md, proved against the file before), and the file's own check",
+          cmds=(("tools/newworld/world/world.sh", "write"), ("tools/newworld/world/world.sh", "map"),
+                ("tools/newworld/world/world.sh", "isles")),
           checks=(("tools/newworld/world/world.sh", "check"),
                   (PY, "-m", "tools.newworld.ecology.loot_check", "--esm", PLUGIN + "/ArgoniaNewWorld.esm"),
                   (PY, "-m", "tools.newworld.world.smithing", "check", "--out", PLUGIN)),
@@ -468,7 +471,8 @@ STAGES: tuple[Stage, ...] = (
                        "src:tools/places/stock/__init__.py", "src:tools/places/stock/records.py", "src:tools/places/stock/split.py"),
           adds=(FORMIDS,),
           writes=("out:newworld/plugin/ArgoniaNewWorld.esm", "out:newworld/plugin/ArgoniaNewWorld.json",
-                  "out:newworld/plugin/check.txt", "out:newworld/plugin/smithing/copies.json"),
+                  "out:newworld/plugin/check.txt", "out:newworld/plugin/smithing/copies.json",
+                  "out:newworld/plugin/worldspaces.json", "out:newworld/plugin/worldspaces-check.txt"),
           agree=(("out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
     Stage("readback", "the read-back of the written file: every requirement with a number",

@@ -10,6 +10,8 @@
 #                     The key ends with NW_STAGE_KEY when the rebuild sets it (the digest of everything its stage
 #                     reads): the file is then written anew unless it was written for that very key
 #   world.sh map      the map data of map/ applied when the ESM lacks it (`nwmap apply`), then read back -> map-check.txt
+#   world.sh isles    the three worldspaces (docs/design/worldspaces.md): `tools.newworld.worldspaces plan`, then
+#                     `newworld worldspaces apply` on the mapped file and its proof -> worldspaces-check.txt
 #   world.sh check    the file read back (`newworld check`: cells, height error, seams, overflow, water, the start
 #                     marker) -> check.txt (the same bytes for the same file: the time it took is left out)
 #   world.sh upload   the ESM, its stamp, check.txt and the land manifest -> s3://argonia-private-050977237313/nw/plugin/<build id>/
@@ -39,7 +41,7 @@ writer() {
 esm_key() {
   key=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$man")
   key="$key:${NW_REF_PRODUCERS:-all}:$(cat "$out/tex/manifest.json" "$out/cells.json" "$out/atmosphere.json" $(find "$out/refs" "$out/ecology" "$out/dressing" -name '*.jsonl' 2>/dev/null | sort) $(ls "$out"/ecology/actors.json "$out"/smithing/records.json "$out"/patch/land/* 2>/dev/null) | sha256sum | cut -c1-16)"
-  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
+  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
   [ -z "${NW_STAGE_KEY:-}" ] || codekey="$codekey:$NW_STAGE_KEY"
 }
 esm_current() { [ -f "$esm" ] && [ -f "$stamp" ] && grep -q "\"key\": \"$key:$codekey\"" "$stamp"; }
@@ -60,8 +62,30 @@ case "$1" in
     fi ;;
   map)
     writer
+    # a file the worldspaces step has split was mapped and checked before it: its markers now stand in three worlds
+    if [ -f "$out/worldspaces.json" ] && plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
+      echo "map: applied before the worldspaces step (map-check.txt is that read-back)"; exit 0; fi
     plugin nwmap check "$esm" "$out/map" >/dev/null || plugin nwmap apply "$esm" "$out/map" "$data"
     plugin nwmap check "$esm" "$out/map" | tee "$out/map-check.txt" ;;
+  isles)
+    # the three worldspaces (docs/design/worldspaces.md): the plan from newworld/sources/worldspaces.json, then the
+    # relabel step on the mapped file, proved against the file before it; a split file is left as it is
+    writer
+    "$py" -m tools.newworld.worldspaces plan
+    if plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
+      echo "isles: applied"
+    else
+      mkdir -p "$out/.before-worldspaces"; cp "$esm" "$out/.before-worldspaces/ArgoniaNewWorld.esm"
+      b="$out/.before-worldspaces/ArgoniaNewWorld.esm"
+      # a step that fails or does not prove puts the file back as it was, so a rerun applies it again
+      if plugin newworld worldspaces apply "$esm" "$out/worldspaces.json" "$out/map" "$data" "$formids" &&
+         plugin newworld worldspaces check "$esm" "$out/worldspaces.json" "$b" > "$out/worldspaces-check.txt" &&
+         "$py" -m tools.newworld.worldspaces others "$b" "$esm" >> "$out/worldspaces-check.txt"; then
+        cat "$out/worldspaces-check.txt"; rm -rf "$out/.before-worldspaces"
+      else
+        cat "$out/worldspaces-check.txt" 2>/dev/null || true; mv "$b" "$esm"; echo "isles: FAIL, the file is put back" >&2; exit 1
+      fi
+    fi ;;
   check)
     plugin newworld check "$esm" "$man" "$data" | sed -E 's/^( *(PASS|FAIL)) in [0-9.]+ s$/\1/' | tee "$out/check.txt" ;;
   upload)
@@ -69,5 +93,5 @@ case "$1" in
     id=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["build_id"])' "$man")
     for f in "$esm" "$stamp" "$out/check.txt" "$man"; do aws s3 cp --only-show-errors "$f" "s3://argonia-private-050977237313/nw/plugin/$id/"; done
     echo "uploaded to s3://argonia-private-050977237313/nw/plugin/$id/" ;;
-  *) echo "usage: world.sh [write|map|check|upload]" >&2; exit 2 ;;
+  *) echo "usage: world.sh [write|map|isles|check|upload]" >&2; exit 2 ;;
 esac
