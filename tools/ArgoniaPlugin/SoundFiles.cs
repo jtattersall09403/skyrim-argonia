@@ -45,6 +45,7 @@ static class SoundFiles
                 {
                     byte[]? bytes = null;
                     var loose = Path.Combine(data, rel.Replace('\\', '/'));
+                    loose = LooseCi(data, rel) ?? loose;   // Windows paths: a loose file's case need not match the record's
                     if (File.Exists(loose)) bytes = File.ReadAllBytes(loose);
                     else if (inArchive.TryGetValue(rel, out var af)) bytes = af.GetBytes();
                     if (bytes is null) continue;
@@ -60,5 +61,19 @@ static class SoundFiles
         File.WriteAllText(Path.Combine(outDir, "index.json"), JsonSerializer.Serialize(index, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine($"soundfiles: {want.Length} descriptors, {wrote} files written -> {outDir}");
         return 0;
+    }
+
+    /// <summary>A loose file under <paramref name="data"/> matched part by part ignoring case, as Windows resolves it; null when none.</summary>
+    static string? LooseCi(string data, string rel)
+    {
+        var cur = data;
+        foreach (var part in rel.Split('\\', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (!Directory.Exists(cur)) return null;
+            var hit = Directory.EnumerateFileSystemEntries(cur).FirstOrDefault(e => string.Equals(Path.GetFileName(e), part, StringComparison.OrdinalIgnoreCase));
+            if (hit is null) return null;
+            cur = hit;
+        }
+        return File.Exists(cur) ? cur : null;
     }
 }

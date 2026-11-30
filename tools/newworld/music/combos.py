@@ -77,7 +77,8 @@ def combos() -> list[dict]:
             add(f"town-{r}-{per}", r, per, False, slot, "town", "The region's towns", f"{per.title()}, fair weather")
     for c in out:
         c["entries"] = M.entries(c["region"], c["period"], c["rain"])
-    return out
+    # render order: the drafted places' regions first, then the cities and towns, then the other regions
+    return sorted(out, key=lambda c: 0 if c["region"] in RARE and c["kind"] in ("explore", "combat") else 1 if c["kind"] in ("city", "town") else 2)
 
 
 def key(c: dict, files: dict) -> str:
@@ -168,13 +169,23 @@ def stems(c: dict, src: dict, k: str) -> dict:
 def level(a) -> float | None:
     """Integrated loudness (LUFS) of a stem as it sits in the mix (ebur128 gates out its silences)."""
     import numpy as np
+    from scipy.signal import lfilter
     if a is None or not np.any(a):
         return None
-    r = subprocess.run([T.FFMPEG, "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af",
-                        "ebur128=peak=true", "-f", "null", "-"], input=a.astype(np.float32).tobytes(), capture_output=True)
-    tail = r.stderr.decode()[r.stderr.decode().rfind("Summary:"):]
-    v = float(tail.split("I:", 1)[1].split()[0].replace("-inf", "-200"))
-    return None if v <= -70 else round(v + HEADROOM_DB, 1)
+    # ITU-R BS.1770-4 at 44.1 kHz: K-weighting (shelf, then high-pass), 400 ms blocks on a 100 ms hop, -70 and -10 gates
+    x = lfilter([1.53090959, -2.65116903, 1.16916686], [1.0, -1.66375011, 0.71265753], a, axis=0)
+    x = lfilter([1.0, -2.0, 1.0], [1.0, -1.98998199, 0.99000384], x, axis=0)
+    p = (x.astype(np.float64) ** 2).sum(axis=1)
+    c = np.concatenate([[0], np.cumsum(p)])
+    blk, hop = int(0.4 * SR), int(0.1 * SR)
+    z = (c[blk::hop][: (len(p) - blk) // hop + 1] - c[0:len(p) - blk + 1:hop][: (len(p) - blk) // hop + 1]) / blk
+    L = -0.691 + 10 * np.log10(np.maximum(z, 1e-20))
+    z = z[L > -70]
+    if not len(z):
+        return None
+    rel = -0.691 + 10 * np.log10(z.mean()) - 10
+    z = z[-0.691 + 10 * np.log10(z) > rel]
+    return round(-0.691 + 10 * np.log10(z.mean()) + HEADROOM_DB, 1)
 
 
 def render(c: dict, src: dict, k: str, dst: Path) -> dict:
