@@ -100,7 +100,7 @@ Every creature named below is placed within about a minute's walk of where you l
 - **Fresh water (line 28).** At "Fresh water" (Banujha Basin), look in and by the water for giant leeches, a
   crocodile, swamp jellies and sabretooth salmon, with frogs and turtles on the bank. Reply ok, or fault with what was
   missing.
-- **Salt water (line 23).** At "Salt water" (the Nha-Enasa coast), look for dreugh (crab-like sea people) and giant spider
+- **Salt water (line 23).** At "Salt water" (Aphon Isle coast, in the isle's own worldspace), look for dreugh (crab-like sea people) and giant spider
   crabs on the shore. Swim out to find sea otters, reef slaughterfish and sea turtles. Reply ok, or fault with what
   was missing.
 - **Canopy (line 28).** At "Canopy" (Under the canopy: Arnesian Jungle): hummingbirds, giant spiders, tree vipers and

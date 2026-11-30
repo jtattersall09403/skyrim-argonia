@@ -76,7 +76,7 @@ SPOTS = [
     {"name": "ANWSpotD1CapePercar", "what": "D1, the lowest danger: Cape Percar open coast", "near": [-43, -197]},
     {"name": "ANWSpotD5Murkwood", "what": "D5, the highest danger: Murkwood cypress swamp", "near": [-6, -141]},
     {"name": "ANWSpotFreshWater", "what": "fresh black water creatures: Banujha Basin", "near": [-26, -175]},
-    {"name": "ANWSpotSaltWater", "what": "salt water creatures: the Nha-Enasa coast", "near": [-48, -189]},
+    {"name": "ANWSpotSaltWater", "what": "salt water creatures: Aphon Isle coast", "near": [-69, -186]},
     {"name": "ANWSpotCanopy", "what": "under the canopy: Arnesian Jungle", "near": [47, -120]},
     {"name": "ANWSpotOpen", "what": "in the open: Arnesian Jungle grassland", "near": [44, -114]},
     {"name": "ANWSpotDusk", "what": "night insects at dusk: Nushara Bayou reeds", "near": [37, -177]},
