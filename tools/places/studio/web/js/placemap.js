@@ -118,19 +118,23 @@ export class PlaceMap {
     this.app = app; this.data = null; this.fp = new Map(); this.asked = new Set(); this.cols = {}; this.p2d = {};
     this.layers = { ...Object.fromEntries(LAYERS.map(([k]) => [k, LAYER_ON[k] ?? true])), ...(JSON.parse(store.get('studio.map.layers.v1') || '{}')) };
     this.sel = null; this.hover = null; this.flash = null; this.tab = 'here';
-    if (!document.querySelector('link[href$="placemap.css"]')) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/placemap.css', import.meta.url).href; document.head.append(l);
+    let sheetLink = document.querySelector('link[href$="placemap.css"]');
+    if (!sheetLink) {
+      sheetLink = document.createElement('link'); sheetLink.rel = 'stylesheet'; sheetLink.href = new URL('../css/placemap.css', import.meta.url).href; document.head.append(sheetLink);
     }
     this.buildSheet();
     if (!host) { this.buildMini(); this.addRail(); }
     const recolour = () => { this.cols = {}; this.groundImg = null; this.redraw(); };
+    if (!sheetLink.sheet) sheetLink.addEventListener('load', recolour, { once: true });   // the colours are the sheet's: draw again when it is in
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', recolour);
     new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     if (!host) addEventListener('focus', () => this.refetch());
   }
   col(name) {
-    if (!(name in this.cols)) this.cols[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
-    return this.cols[name];
+    if (name in this.cols) return this.cols[name];
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    if (!v) return '#888';   // the sheet has not arrived: draw plain and never keep it (its load redraws)
+    return (this.cols[name] = v);
   }
   path2d(name) { return this.p2d[name] || (this.p2d[name] = new Path2D(ICON[name])); }
 
