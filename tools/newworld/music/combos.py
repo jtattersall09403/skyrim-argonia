@@ -41,7 +41,7 @@ from tools.newworld import soundscape as S  # noqa: E402
 from tools.newworld import soundscape_mix as M  # noqa: E402
 from tools.newworld.music import soundtrack as T  # noqa: E402
 
-VERSION = "3"
+VERSION, MIX_VERSION = "4", "1"
 # the page holds at most 256 MiB, most of it the music: 93 mixes of 120 s fit at 64 kbit/s (about 0.94 MB each).
 # AAC-LC in .m4a plays in Safari and Chrome from a plain audio element; measured on three quiet mixes against the
 # 112 kbit/s MP3 it keeps 63-74 % of the energy above 8 kHz where MP3 at 64 kbit/s keeps 40 % (Opus kept more but is
@@ -93,13 +93,19 @@ def combos() -> list[dict]:
     return sorted(out, key=lambda c: 0 if c["region"] in RARE and c["kind"] in ("explore", "combat") else 1 if c["kind"] in ("city", "town") else 2)
 
 
-def key(c: dict, files: dict) -> str:
+def mix_key(c: dict, files: dict) -> str:
+    """What decides the mixed signal itself (its layers, files, levels and draws): the lossless mix is kept under it."""
     P = S.pieces()
-    parts = {"v": VERSION, "s": MIX_SECONDS, "h": [ENCODE, PAGE_GAIN_DB, MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
+    parts = {"v": MIX_VERSION, "s": MIX_SECONDS, "h": [MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
              "files": {e["src"]: files.get(e["src"]) for e in c["entries"]},
              "kept": {e["src"]: [P[e["src"][6:]].get(k) for k in ("kept", "target_lufs", "highpass_hz")]
                       for e in c["entries"] if e["src"].startswith("piece:")}}
     return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def key(c: dict, files: dict) -> str:
+    """The page's file: the mix, the page gain and the encoding (a change of gain or format only re-encodes)."""
+    return hashlib.sha1(json.dumps([VERSION, mix_key(c, files), ENCODE, PAGE_GAIN_DB]).encode()).hexdigest()[:16]
 
 
 def pcm(path: Path):
@@ -197,20 +203,20 @@ def level(a) -> float | None:
         return None
     rel = -0.691 + 10 * np.log10(z.mean()) - 10
     z = z[-0.691 + 10 * np.log10(z) > rel]
-    return round(-0.691 + 10 * np.log10(z.mean()) + PAGE_GAIN_DB, 1)
+    return round(-0.691 + 10 * np.log10(z.mean()), 1)
 
 
-def render(c: dict, src: dict, k: str, dst: Path) -> dict:
+def mixed(c: dict, src: dict, mk: str):
+    """The mix at the game's levels, before the page gain, with its layers' levels: kept once as lossless FLAC (24 bit)
+    and JSON under CACHE/mix/<mix key>, so a change of page gain, bitrate or format re-encodes without mixing again."""
     import numpy as np
-    st = stems(c, src, k)
-    mix = sum(v for v in st.values() if v is not None) * np.float32(10 ** (PAGE_GAIN_DB / 20))
+    flac, js = CACHE / "mix" / f"{mk}.flac", CACHE / "mix" / f"{mk}.json"
+    if flac.exists() and js.exists():
+        return pcm(flac), json.loads(js.read_text())
+    st = stems(c, src, mk)
+    mix = sum(v for v in st.values() if v is not None)
     fade = int(3 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
-    peak = float(np.abs(mix).max())
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *ENCODE,
-                    str(dst)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
-    lufs, tp = T.loudness(dst)
     ent = {e["src"]: e for e in c["entries"]}
     layers = []
     for s, v in st.items():
@@ -218,7 +224,26 @@ def render(c: dict, src: dict, k: str, dst: Path) -> dict:
         layers.append({"src": s, "layer": e.get("layer", "music"), "ours": e.get("ours", False), "chance": e.get("chance"),
                        "loop": bool(src.get(s, {}).get("loop")) if s in src else s.startswith("music:"),
                        "attenuation_db": src.get(s, {}).get("attenuation_db"), "target_lufs": src.get(s, {}).get("target_lufs"),
-                       "lufs_in_mix": level(v), "missing": v is None})
+                       "lufs": level(v), "missing": v is None})
+    flac.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "flac",
+                    "-sample_fmt", "s32", str(flac)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
+    js.write_text(json.dumps(layers))
+    return mix, layers
+
+
+def render(c: dict, src: dict, mk: str, k: str, dst: Path) -> dict:
+    """The page's file: the kept mix at the page gain through the encoder, measured."""
+    import numpy as np
+    mix, layers = mixed(c, src, mk)
+    mix = mix * np.float32(10 ** (PAGE_GAIN_DB / 20))
+    peak = float(np.abs(mix).max())
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *ENCODE,
+                    str(dst)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
+    lufs, tp = T.loudness(dst)
+    layers = [{**{x: v for x, v in l.items() if x != "lufs"},
+               "lufs_in_mix": None if l["lufs"] is None else round(l["lufs"] + PAGE_GAIN_DB, 1)} for l in layers]
     return {"key": k, **{x: c[x] for x in ("region", "period", "rain", "music", "kind", "title", "condition")},
             "lufs": lufs, "true_peak": tp, "peak_sample": round(20 * np.log10(peak or 1e-9), 2), "layers": layers}
 
@@ -237,7 +262,7 @@ def run(out: Path, dry: bool = False) -> list[tuple[str, bool]]:
         res.append((c["name"], cur))
         if dry or cur:
             continue
-        man[c["name"]] = render(c, src, k, f)
+        man[c["name"]] = render(c, src, mix_key(c, files), k, f)
         man_path.write_text(json.dumps(man, indent=1))
         subprocess.run(["aws", "s3", "cp", str(f), f"{BUCKET}/{f.name}", "--region", "eu-west-2", "--only-show-errors"], check=False)
         print(c["name"], man[c["name"]]["lufs"], man[c["name"]]["true_peak"], flush=True)
