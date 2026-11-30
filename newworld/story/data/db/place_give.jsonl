@@ -820,6 +820,7 @@
 {"place_id":"outlaw-camp-36-m80","seq":2,"give_kind_id":"combat-boss","detail":"the camp leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-36-m80","seq":3,"give_kind_id":"boss-chest","detail":"smugglers' cache in the bluff cave","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":4,"give_kind_id":"cooking-pot","detail":"camp cook fire and drying-rack","count":1}
+{"place_id":"outlaw-camp-36-m80","seq":5,"give_kind_id":"boat-stop","detail":"Arorha's boat at the south-west beach below the camp, its crew Arorha's and no part of the camp","count":1}
 {"place_id":"outlaw-camp-38-m77","seq":0,"give_kind_id":"combat-foes","detail":"pirate crews on the hulks and jetty","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish under the jetty","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":2,"give_kind_id":"combat-boss","detail":"Hasha-Jeen, master of the outpost","count":1,"reward_kind_id":"boss-chest"}

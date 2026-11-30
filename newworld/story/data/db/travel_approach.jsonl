@@ -111,8 +111,7 @@
 {"place_id":"nenria","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":475,"way":"marsh","remote":0,"why":"475 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"oeneas","stop_place_id":"kharaxos","travel_mode_id":"boat","foot_m":509,"way":"water","remote":0,"why":"509 m over the water from the boat stop at Kharaxos"}
 {"place_id":"oju","stop_place_id":"archon","travel_mode_id":"boat","foot_m":656,"way":"marsh","remote":0,"why":"656 m across the marsh on foot from the boat stop at Archon"}
-{"place_id":"outlaw-camp-36-m80","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":714,"way":"marsh","remote":0,"why":"714 m across the marsh on foot from the boat stop at Arorha"}
-{"place_id":"outlaw-camp-38-m77","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":842,"way":"water","remote":0,"why":"842 m over the water from the boat stop at Arorha"}
+{"place_id":"outlaw-camp-38-m77","stop_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","foot_m":398,"way":"water","remote":0,"why":"398 m over the water from the boat stop at Hollow Tide Camp"}
 {"place_id":"outpost-1-m67","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":987,"way":"road","remote":0,"why":"987 m by road from the boat stop at Stormhold"}
 {"place_id":"outpost-1-m75","stop_place_id":"helstrom","travel_mode_id":"boat","foot_m":666,"way":"water","remote":0,"why":"666 m over the water from the boat stop at Helstrom"}
 {"place_id":"outpost-1-m81","stop_place_id":"julo","travel_mode_id":"boat","foot_m":477,"way":"water","remote":0,"why":"477 m over the water from the boat stop at Julo"}
@@ -156,14 +155,14 @@
 {"place_id":"outpost-m9-m99","stop_place_id":"kharaxos","travel_mode_id":"boat","foot_m":561,"way":"water","remote":0,"why":"561 m over the water from the boat stop at Kharaxos"}
 {"place_id":"ovezza","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":558,"way":"marsh","remote":0,"why":"558 m across the marsh on foot from the boat stop at Tsonac"}
 {"place_id":"oxayo","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":744,"way":"marsh","remote":0,"why":"744 m across the marsh on foot from the boat stop at Tsonac"}
-{"place_id":"peak-39-m79","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":976,"way":"marsh","remote":0,"why":"976 m across the marsh on foot from the boat stop at Arorha"}
+{"place_id":"peak-39-m79","stop_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","foot_m":343,"way":"marsh","remote":0,"why":"343 m across the marsh on foot from the boat stop at Hollow Tide Camp"}
 {"place_id":"peak-m11-m84","stop_place_id":"gul-tej","travel_mode_id":"boat","foot_m":1036,"way":"marsh","remote":0,"why":"1036 m across the marsh on foot from the boat stop at Gul-Tej"}
 {"place_id":"peak-m4-m90","stop_place_id":"kharaxos","travel_mode_id":"boat","foot_m":648,"way":"marsh","remote":0,"why":"648 m across the marsh on foot from the boat stop at Kharaxos"}
 {"place_id":"percar-scar","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":997,"way":"marsh","remote":0,"why":"997 m across the marsh on foot from the boat stop at Soulrest"}
 {"place_id":"proving-ground","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":586,"way":"marsh","remote":0,"why":"586 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"quarry-m14-m107","stop_place_id":"salaxul","travel_mode_id":"boat","foot_m":772,"way":"marsh","remote":0,"why":"772 m across the marsh on foot from the boat stop at Salaxul"}
 {"place_id":"quarry-m18-m109","stop_place_id":"acra-tiin","travel_mode_id":"boat","foot_m":606,"way":"marsh","remote":0,"why":"606 m across the marsh on foot from the boat stop at Acra-Tiin"}
-{"place_id":"rainbreaker-keep","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":1076,"way":"marsh","remote":0,"why":"1076 m across the marsh on foot from the boat stop at Arorha"}
+{"place_id":"rainbreaker-keep","stop_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","foot_m":556,"way":"marsh","remote":0,"why":"556 m across the marsh on foot from the boat stop at Hollow Tide Camp"}
 {"place_id":"renhu","stop_place_id":"seafalls","travel_mode_id":"boat","foot_m":507,"way":"water","remote":0,"why":"507 m over the water from the boat stop at Seafalls"}
 {"place_id":"sal-axan","stop_place_id":"uluo","travel_mode_id":"boat","foot_m":564,"way":"marsh","remote":0,"why":"564 m across the marsh on foot from the boat stop at Uluo"}
 {"place_id":"seafalls-lighthouse","stop_place_id":"seafalls","travel_mode_id":"boat","foot_m":139,"way":"marsh","remote":0,"why":"139 m across the marsh on foot from the boat stop at Seafalls"}
@@ -172,11 +171,11 @@
 {"place_id":"shipwreck-25-m95","stop_place_id":"archon","travel_mode_id":"boat","foot_m":438,"way":"marsh","remote":0,"why":"438 m across the marsh on foot from the boat stop at Archon"}
 {"place_id":"shipwreck-32-m62","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":300,"way":"dive","remote":0,"why":"300 m down through the water from the boat stop at Thorn"}
 {"place_id":"shipwreck-33-m67","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":652,"way":"dive","remote":0,"why":"652 m down through the water from the boat stop at Thorn"}
-{"place_id":"shipwreck-35-m71","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":938,"way":"dive","remote":0,"why":"938 m down through the water from the boat stop at Arorha"}
-{"place_id":"shipwreck-36-m82","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":817,"way":"marsh","remote":0,"why":"817 m across the marsh on foot from the boat stop at Arorha"}
-{"place_id":"shipwreck-42-m78","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":1347,"way":"dive","remote":1,"why":"The Resolute Crest lies in deep water off Skeith Isle, beyond any boat route. Reaching it takes a long swim and a dive from Arorha's shore."}
+{"place_id":"shipwreck-35-m71","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":818,"way":"dive","remote":0,"why":"818 m down through the water from the boat stop at Thorn"}
+{"place_id":"shipwreck-36-m82","stop_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","foot_m":185,"way":"marsh","remote":0,"why":"185 m across the marsh on foot from the boat stop at Hollow Tide Camp"}
+{"place_id":"shipwreck-42-m78","stop_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","foot_m":780,"way":"dive","remote":1,"why":"The Resolute Crest lies in deep water off Skeith Isle's east shore, beyond any boat route. On the isle, it is a long swim and a dive from Rainbreaker Keep's jetty."}
 {"place_id":"shipwreck-m25-m113","stop_place_id":"acra-tiin","travel_mode_id":"boat","foot_m":329,"way":"dive","remote":0,"why":"329 m down through the water from the boat stop at Acra-Tiin"}
-{"place_id":"shipwreck-m30-m91","stop_place_id":"olvani","travel_mode_id":"boat","foot_m":562,"way":"dive","remote":0,"why":"562 m down through the water from the boat stop at Olvani"}
+{"place_id":"shipwreck-m30-m91","stop_place_id":"olvani","travel_mode_id":"boat","foot_m":208,"way":"dive","remote":0,"why":"208 m down through the water from the boat stop at Olvani"}
 {"place_id":"shipwreck-m36-m95","stop_place_id":"aphon-belvedere","travel_mode_id":"boat","foot_m":400,"way":"dive","remote":0,"why":"400 m down through the water from the boat stop at Bramman's Watch"}
 {"place_id":"siluo","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":786,"way":"marsh","remote":0,"why":"786 m across the marsh on foot from the boat stop at Truowa"}
 {"place_id":"southwatch-keep","stop_place_id":"lilmoth","travel_mode_id":"boat","foot_m":583,"way":"road","remote":0,"why":"583 m by road from the boat stop at Lilmoth"}

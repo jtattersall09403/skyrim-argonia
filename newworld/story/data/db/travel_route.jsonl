@@ -8,6 +8,7 @@
 {"from_place_id":"archon","to_place_id":"uluo","travel_mode_id":"boat","distance_m":2134,"open_sea_m":0,"fare":25,"hours":2,"why":"The back-water freight run to the great port."}
 {"from_place_id":"arorha","to_place_id":"archon","travel_mode_id":"boat","distance_m":2311,"open_sea_m":0,"fare":30,"hours":2,"why":"North along the coast to Arorha's quay."}
 {"from_place_id":"arorha","to_place_id":"inoja","travel_mode_id":"boat","distance_m":1922,"open_sea_m":0,"fare":25,"hours":2,"why":"Down the river and along the shore to Arorha."}
+{"from_place_id":"arorha","to_place_id":"outlaw-camp-36-m80","travel_mode_id":"boat","distance_m":490,"open_sea_m":0,"fare":15,"hours":1,"why":"The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."}
 {"from_place_id":"aroxhu","to_place_id":"helstrom","travel_mode_id":"rootworm","distance_m":2313,"open_sea_m":0,"fare":25,"hours":1,"why":"The interior's roots run east to the great Hist of the Oxhu-Teeleel."}
 {"from_place_id":"bell-station","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":1287,"open_sea_m":0,"fare":20,"hours":2,"why":"Out to the salvage station on its island."}
 {"from_place_id":"blackrose","to_place_id":"kharaxos","travel_mode_id":"boat","distance_m":1165,"open_sea_m":0,"fare":20,"hours":1,"why":"West across the basin to the river market."}
@@ -60,6 +61,7 @@
 {"from_place_id":"noota-nara","to_place_id":"inoja","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota-Nara's landing."}
 {"from_place_id":"nundi","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":659,"open_sea_m":0,"fare":15,"hours":1,"why":"The short crossing of the strait."}
 {"from_place_id":"olvani","to_place_id":"aphon-belvedere","travel_mode_id":"boat","distance_m":955,"open_sea_m":761,"fare":20,"hours":1,"why":"The ferry across the strait to Aphon Isle."}
+{"from_place_id":"outlaw-camp-36-m80","to_place_id":"arorha","travel_mode_id":"boat","distance_m":490,"open_sea_m":0,"fare":15,"hours":1,"why":"The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."}
 {"from_place_id":"salaxul","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":2623,"open_sea_m":0,"fare":30,"hours":2,"why":"West along the south shore to Salaxul's jetty."}
 {"from_place_id":"salaxul","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":2659,"open_sea_m":398,"fare":30,"hours":2,"why":"East along the south shore to Salaxul."}
 {"from_place_id":"seafalls","to_place_id":"archon","travel_mode_id":"boat","distance_m":693,"open_sea_m":0,"fare":15,"hours":1,"why":"North along the shoals to the pilots' landing."}
