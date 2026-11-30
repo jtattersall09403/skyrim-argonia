@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -276,7 +277,10 @@ def test_work_held_in_the_browser_is_sent_at_the_page_start_and_reported(browser
     page = open_page(ctx, server.url, choose="Continue the unsaved work")
     ref = page.evaluate("""() => { const r = [...studio.model.spaces.exterior.refs.values()].find((x) => x.kind === 'static');
                            return { id: r.id, pos: [...r.pos] }; }""")
-    cur = server.get(f"/api/place/{PID}/saves/autosave")
+    try:
+        cur = server.get(f"/api/place/{PID}/saves/autosave")
+    except urllib.error.HTTPError:   # run alone: no autosave yet
+        cur = {"rev": 0}
     to = [ref["pos"][0] + 100, ref["pos"][1], ref["pos"][2]]
     op = {"n": 1, "at": "2026-11-28T08:50:00Z", "op": "ref.move", "space": "exterior", "call": "fault", "id": ref["id"],
           "before": {"pos": ref["pos"]}, "after": {"pos": to}}
