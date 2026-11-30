@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -583,9 +584,93 @@ static partial class QuestCheck
         // a plugin the seed wrote form-built quests into, checked as holding none, is a check that looked at nothing
         var built = mods[^1].Quests.Count(q => q.FormKey.ModKey == mods[^1].ModKey && q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == QuestForm.StagesScript) == true);
         if (forms < built) fails.Add($"FAIL questcheck: {Path.GetFileName(esp)} holds {built} quests run by {QuestForm.StagesScript}, but only {forms} were checked");
-        if (forms == 0 && n == 0) fails.Add($"FAIL questcheck: no quest of {Path.GetFileName(esp)} was checked");
+        // nothing to check is a pass only when nothing is due: no compiled quest form outside the retired list (the seed's
+        // out/questform); then the records the plugin does hold are checked instead (the shutdown list, the magic patch)
+        var plan = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "shutdown.json"))).RootElement;
+        fails.AddRange(Shutdown(mods, plan));
+        fails.AddRange(MagicPatch(mods));
+        if (forms == 0 && n == 0)
+        {
+            var due = Due(Environment.GetEnvironmentVariable("QUESTFORM_OUT") ?? Path.Combine("out", "questform"), plan);
+            if (due.Count > 0) fails.Add($"FAIL questcheck: no quest of {Path.GetFileName(esp)} was checked, but {due.Count} quest forms are due ({string.Join(", ", due)})");
+            else Console.WriteLine($"questcheck: no story quest is due in {Path.GetFileName(esp)} (every compiled quest form is retired; the new world's quests come with the opening act)");
+        }
         Console.WriteLine($"questcheck: {n} quests, {forms} form-built quests, {fails.Count} failed checks");
         return fails.Count == 0 ? 0 : 1;
+    }
+
+    /// Due's rule on a scratch folder: a retired form is not due, any other is, an absent folder holds nothing due.
+    static int DueSelfTest()
+    {
+        var dir = Directory.CreateTempSubdirectory("argonia-due").FullName;
+        var plan = JsonDocument.Parse("""{"quests_retired": ["quest.old"]}""").RootElement;
+        int bad = 0;
+        void T(string what, List<string> got, string[] want)
+        {
+            if (!got.SequenceEqual(want)) { bad++; Console.WriteLine($"misjudged: due {what}: {string.Join(",", got)}"); }
+        }
+        T("of an absent folder", Due(Path.Combine(dir, "none"), plan), []);
+        File.WriteAllText(Path.Combine(dir, "a.json"), """{"quest": {"id": "quest.old"}}""");
+        T("of a retired form", Due(dir, plan), []);
+        File.WriteAllText(Path.Combine(dir, "b.json"), """{"quest": {"id": "quest.new"}}""");
+        T("of a form not retired", Due(dir, plan), ["quest.new"]);
+        Directory.Delete(dir, true);
+        return bad;
+    }
+
+    /// The compiled quest forms (out/questform/*.json) whose quest is not on shutdown.json's quests_retired: what the
+    /// seed should have built.
+    public static List<string> Due(string dir, JsonElement plan)
+    {
+        var retired = plan.GetProperty("quests_retired").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
+        if (!Directory.Exists(dir)) return [];
+        return Directory.EnumerateFiles(dir, "*.json").Select(f => QuestForm.QuestIdOf(JsonDocument.Parse(File.ReadAllText(f)).RootElement))
+            .Where(q => !retired.Contains(q)).OrderBy(q => q).ToList();
+    }
+
+    /// Every quest of shutdown.json's quests_sge_off has its Start Game Enabled flag off in the load order's winner.
+    public static List<string> Shutdown(List<ISkyrimModGetter> mods, JsonElement plan)
+    {
+        var byEdid = Survey.Winners<IQuestGetter>(mods).Values.Where(v => v.rec.EditorID != null).GroupBy(v => v.rec.EditorID!).ToDictionary(g => g.Key, g => g.Last());
+        var bad = new List<string>();
+        int n = 0;
+        foreach (var g in plan.GetProperty("quests_sge_off").EnumerateObject())
+            foreach (var e in g.Value.EnumerateArray())
+            {
+                var id = e.GetString()!; n++;
+                if (!byEdid.TryGetValue(id, out var w)) bad.Add($"FAIL shutdown: no quest {id} in the load order");
+                else if (w.rec.Flags.HasFlag(Quest.Flag.StartGameEnabled)) bad.Add($"FAIL shutdown: {id} still starts with the game (winner {w.from.FileName})");
+            }
+        Console.WriteLine($"questcheck shutdown: {n} quests held off, {bad.Count} not");
+        return bad;
+    }
+
+    /// Every row of the magic patch (Magic.PatchPath) is the load order's winner with the cost, manual flag, perk and
+    /// effect level the file names.
+    public static List<string> MagicPatch(List<ISkyrimModGetter> mods)
+    {
+        var bad = new List<string>();
+        if (!File.Exists(Magic.PatchPath)) return bad;
+        var spells = Survey.Winners<ISpellGetter>(mods).Values.Where(v => v.rec.EditorID != null).GroupBy(v => v.rec.EditorID!).ToDictionary(g => g.Key, g => g.Last());
+        var perks = Survey.Winners<IPerkGetter>(mods);
+        var effects = Survey.Winners<IMagicEffectGetter>(mods);
+        int n = 0;
+        foreach (var r in JsonDocument.Parse(File.ReadAllText(Magic.PatchPath)).RootElement.GetProperty("recost").EnumerateArray())
+        {
+            var id = r.GetProperty("spell").GetString()!; n++;
+            if (!spells.TryGetValue(id, out var w)) { bad.Add($"FAIL magic: no spell {id}"); continue; }
+            var s = w.rec;
+            if (s.BaseCost != r.GetProperty("cost").GetUInt32() || !s.Flags.HasFlag(SpellDataFlag.ManualCostCalc))
+                bad.Add($"FAIL magic: {id} costs {s.BaseCost} (manual {s.Flags.HasFlag(SpellDataFlag.ManualCostCalc)}), the patch says {r.GetProperty("cost")}");
+            var pe = perks.TryGetValue(s.HalfCostPerk.FormKey, out var p) ? p.rec.EditorID : null;
+            if (pe != r.GetProperty("perk").GetString()) bad.Add($"FAIL magic: {id} has half-cost perk {pe}, the patch says {r.GetProperty("perk")}");
+            if (r.TryGetProperty("level", out var lv))
+                foreach (var e in s.Effects)
+                    if (effects.TryGetValue(e.BaseEffect.FormKey, out var em) && em.rec.MinimumSkillLevel != lv.GetUInt32())
+                        bad.Add($"FAIL magic: {id}'s effect {em.rec.EditorID} is at skill {em.rec.MinimumSkillLevel}, the patch says {lv}");
+        }
+        Console.WriteLine($"questcheck magic: {n} patched spells read back, {bad.Count} wrong");
+        return bad;
     }
 
     static Op ToOp(CompareOperator o) => o switch
@@ -883,6 +968,7 @@ static partial class QuestCheck
         T("doors pass", false, Doors, m => { Door(m); m.Scripts["QF"].Fns["Fragment_90"].Body.Add(new Stmt("give", "Key", [])); });
         T("doors fail: locked out", true, Doors, Door);
         bad += FormSelfTest();
+        bad += DueSelfTest();
         Console.WriteLine(bad == 0 ? "questcheck selftest: all rules judge their fixtures" : $"questcheck selftest: {bad} misjudged");
         return bad == 0 ? 0 : 1;
     }
