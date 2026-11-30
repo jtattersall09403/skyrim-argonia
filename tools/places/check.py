@@ -932,16 +932,20 @@ def held_triangles(ctx, navs: dict) -> dict:
     # a plain XMarker no package goes to (a quest state's enable parent, a source's own enable or map marker) is a
     # handle in the record, not a spot anyone walks to
     went = {p.get(k) for p in (ctx.get("dump") or {}).get("packages", []) for k in ("location", "target")}
-    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")
+    def name(r, what):
+        return f"{what} {r.get('id') or r.get('fk')} at {[round(v) for v in r['pos'][:2]]}"
+    pts = [(r["space"], r["pos"], name(r, r.get("base_edid") or r.get("kind"))) for r in plan["refs"]
+           if r.get("kind") in ("marker", "furniture") and r.get("pos")
            and not (r.get("base") == XMARKER and r.get("fk") not in went)]
-    pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
-    pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
+    pts += [(r["space"], r["teleport"]["pos"], f"the arrival of door {r.get('id') or r.get('fk')}") for r in plan["refs"]
+            if r.get("teleport")]
+    pts += [("exterior", m["pos"], name(m, "stop")) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
     idx = nav_index(ctx)
-    out: dict = defaultdict(set)
-    for space, p in pts:
+    out: dict = defaultdict(dict)   # {mesh key: {triangle: what stands on it}}
+    for space, p, what in pts:
         hit = idx.at(space, p)
         if hit and hit[0] in navs:
-            out[hit[0]].add(hit[1])
+            out[hit[0]].setdefault(hit[1], what)
     return out
 
 

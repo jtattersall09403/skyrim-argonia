@@ -202,9 +202,12 @@ def split_and_stack(fk, n, held: set | None = None) -> tuple[list[str], list[str
     held = held or set()
     bad, notes = [], []
     for p, a in unreachable_pieces(n):
-        if held & set(p):
+        on = [t for t in p if t in held]
+        if on:
+            what = sorted({held[t] for t in on}) if isinstance(held, dict) else []
             bad.append(f"{fk}: a placement on unreachable ground: a piece of {len(p)} triangles ({a:.0f} units2) holds "
-                       f"something of the place, and nothing links to it (no edge link, no door)")
+                       f"{'; '.join(what[:4]) if what else 'something of the place'}, and nothing links to it "
+                       f"(no edge link, no door)")
         else:
             notes.append(f"navmesh {fk}: a piece of {len(p)} triangles ({a:.0f} units2) nothing reaches, with nothing on it (left as Skyrim leaves its own)")
     stack = stacked({fk: n})

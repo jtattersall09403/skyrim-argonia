@@ -73,3 +73,5 @@ def test_unreachable_ground_fails_only_where_the_place_stands_something_on_it():
     assert bad == [] and len(notes) == 2 and all("nothing on it" in x for x in notes)
     bad, notes = K.split_and_stack("w", two_pieces("w"), {2})
     assert len(bad) == 1 and "a placement on unreachable ground" in bad[0] and len(notes) == 1
+    bad, _ = K.split_and_stack("w", two_pieces("w"), {2: "stop p.cook at [550, 30]"})
+    assert "stop p.cook at [550, 30]" in bad[0]   # the finding names what stands there, and where
