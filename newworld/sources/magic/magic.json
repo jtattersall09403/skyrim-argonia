@@ -1,0 +1,954 @@
+{
+ "about": "The province's magic as data, read by the place skills (place-plan, place-people, place-routines, place-stock, place-story), the quest skills (communion deeds) and the patch-plugin and SPID lanes. Full reasoning: docs/research/magic/PROPOSAL.md; the work and its timing: docs/phases/nw-magic.md. A spell keeps its mod's name; `mod` is the row id in mods/dependencies.json; tiers are Skyrim's (Novice, Apprentice, Adept, Expert, Master). Masters are never sold. Nothing is levelled to the player.",
+ "mods": [
+  {
+   "id": "magic-expanded",
+   "nexus": 133435,
+   "file": 788301,
+   "set": "minimum",
+   "held": true,
+   "lines": [
+    "poison: Poison Spray, Viperbolt, Potent Viperbolt, Deadly Viperbolt, Toxic Cloud, Poison Cloak, Poisonous Touch",
+    "drain and absorb",
+    "Cure Disease, Cure Poison",
+    "Regeneration, Rapid Regeneration",
+    "Swift Swim, Water Walking, Water Strider, Tinur's Hoptoad, the Slowfall line",
+    "Mark, Recall",
+    "Command Creature, Command Lesser Creature, Command Humanoid",
+    "Silence, Blind, Mass Blind",
+    "Dispel",
+    "runes, Paralysis Rune",
+    "bound weapons and armour",
+    "Stormcell",
+    "Disease Immunity",
+    "Mass Soul Trap"
+   ],
+   "taken": 59
+  },
+  {
+   "id": "odin",
+   "nexus": 46000,
+   "file": 793864,
+   "set": "minimum",
+   "author": "Enai Siaion",
+   "version": "3.2.0",
+   "lines": [
+    "Lightning Grasp, Charged Storm, Thundering Grasp, Lightning Nova, Lightning Fury",
+    "Waterbreathing",
+    "Resist Elements",
+    "Hush, Mute",
+    "Black Hand (Restoration)",
+    "Shocking Strikes",
+    "Wizard Rend (hostile Fenlord undead only)",
+    "its improvements of 116 vanilla spells (owner: yes, #105)"
+   ],
+   "never": [
+    "Spider Touch",
+    "Viperbolt",
+    "Viperblast",
+    "Poison Strikes",
+    "Toxic Cloud",
+    "Poison Nova",
+    "Rilm's Cure",
+    "Selyn's Mist Slippers",
+    "its one-spell Mark and Recall"
+   ],
+   "shutdown_quest": "ODN_PopulateLists_Script",
+   "taken": 11
+  },
+  {
+   "id": "apocalypse",
+   "nexus": 1090,
+   "file": 793875,
+   "set": "minimum",
+   "author": "Enai Siaion",
+   "version": "10.3.0",
+   "lines": [
+    "Wither (Alteration)",
+    "Leech Seed, Necroplague, Horrid Wilting, Decompose (Restoration)",
+    "Undermine",
+    "Bone Spirit",
+    "Ghostwalk",
+    "Locate Object"
+   ],
+   "never": [
+    "Milestones",
+    "its lightning bolts",
+    "Reynos' Fins"
+   ],
+   "shutdown_quest": "WB_PopulateLists_Quest",
+   "taken": 9
+  },
+  {
+   "id": "elemental-destruction-redux",
+   "nexus": 37211,
+   "file": 324214,
+   "set": "minimum",
+   "version": "1.2.0",
+   "lines": [
+    "water: Rapids, Waterball, Water Rune, Geyser, Rain Cloak, Torrent, Wall of Water, Tidal Wave",
+    "stone: Gravel, Rock Blast, Earth Rune, Stalagmite, Rock Cloak, Boulder, Wall of Earth, Earthquake",
+    "Earth, Wind and Water Atronachs (foreign sellers only)"
+   ],
+   "never": [
+    "the wind line",
+    "the three thralls"
+   ],
+   "shutdown_quest": "ZZEDMStartQuest",
+   "taken": 19
+  },
+  {
+   "id": "triumvirate",
+   "nexus": 39170,
+   "file": 237933,
+   "set": "extended",
+   "author": "Enai Siaion",
+   "version": "1.8.0",
+   "lines": [
+    "Call Rattlesnakes, Parasitic Growth, Bramble Growth, Spirit of Thornbriar, Impenetrable Grove, Spirit of the Oak",
+    "Darkness, Reveal Secrets, Step Through Shadows, Possession"
+   ],
+   "never": [
+    "every other archetype spell, Wildshape above all"
+   ],
+   "shutdown_quest": "TVR_PopulateSpellBooks2_Quest",
+   "taken": 10,
+   "without": "Teel-Fen Weir's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
+  },
+  {
+   "id": "fourth-era-spell-crafting",
+   "nexus": 157287,
+   "file": 690661,
+   "set": "extended",
+   "dll": "EM03SpellCrafting.dll",
+   "needs": [
+    "address-library",
+    "engine-fixes",
+    "skse-menu-framework",
+    "dynamic-persistent-forms"
+   ],
+   "lines": [
+    "the book of spellmaking, given only at Helstrom after three communions"
+   ],
+   "patch": "its one dialogue branch (the College's enchanting teacher handing out the book) turned off",
+   "fallback": "our own SKSE plugin only if it fails to load when first played (owner, #105)"
+  },
+  {
+   "id": "dynamic-persistent-forms",
+   "nexus": 116001,
+   "file": 494598,
+   "set": "extended",
+   "dll": "DynamicPersistentForms.dll",
+   "lines": [
+    "library under Fourth Era Spell-Crafting"
+   ]
+  },
+  {
+   "id": "apothecary",
+   "nexus": 52130,
+   "file": 447818,
+   "set": "extended",
+   "version": "1.3.9",
+   "lines": [
+    "ingredient strengths normalised, potions over 10 seconds, generic potions rebalanced"
+   ],
+   "keep_quest": "MAG_GeneralControllerQuest"
+  },
+  {
+   "id": "harvest-overhaul-redone",
+   "nexus": 2398,
+   "file": 230540,
+   "set": "extended",
+   "version": "1.0.2",
+   "fomod": "Plants and Creatures",
+   "lines": [
+    "plant and creature yields"
+   ]
+  }
+ ],
+ "recost": {
+  "rule": "the patch plugin changes the mod's own records; a re-costed spell costs what a vanilla spell of its level and shape costs, measured from Skyrim.esm when the patch is built",
+  "mark_and_recall": {
+   "spells": [
+    "Mark",
+    "Recall"
+   ],
+   "mod": "magic-expanded",
+   "school": "Alteration",
+   "tier": "Apprentice",
+   "cost": 40,
+   "marks": 1,
+   "was": "Expert, Mark 500 and Recall 250",
+   "morrowind": "Mysticism, 18 magicka each, sold by the Mages Guild; a new character has about 40 to 90 magicka",
+   "share": "40 of a new character's 100 magicka, two fifths, as Morrowind's 18 was a fifth to a half",
+   "sold_by": [
+    "stormhold",
+    "thorn",
+    "soulrest"
+   ],
+   "scrolls_by": [
+    "stormhold",
+    "thorn",
+    "soulrest"
+   ]
+  },
+  "recosted": [
+   {
+    "spell": "Command Lesser Creature",
+    "was": 265
+   },
+   {
+    "spell": "Command Creature",
+    "was": 568
+   },
+   {
+    "spell": "Drain Stamina",
+    "was": 290
+   },
+   {
+    "spell": "Invigoration",
+    "was": 145
+   },
+   {
+    "spell": "Swift Swim",
+    "was": 129
+   },
+   {
+    "spell": "Resist Poison",
+    "was": 126
+   },
+   {
+    "spell": "Slowfall",
+    "was": 107
+   },
+   {
+    "spell": "Bound Warhammer",
+    "was": 168
+   },
+   {
+    "spell": "Bound Greatsword",
+    "was": 168
+   }
+  ],
+  "retiered": [
+   {
+    "spell": "Cure Disease",
+    "was": "Expert, 500",
+    "to": "Apprentice"
+   },
+   {
+    "spell": "Cure Poison",
+    "was": "Adept, 250",
+    "to": "Apprentice"
+   }
+  ]
+ },
+ "authored": [
+  {
+   "spell": "Sludge",
+   "school": "Destruction",
+   "tier": "Novice",
+   "cost": "14 a second",
+   "effect": "6 poison a second; slowed by a fifth while held",
+   "delivery": "concentration, aimed",
+   "who": "Naga raiders"
+  },
+  {
+   "spell": "Sludge Bolt",
+   "school": "Destruction",
+   "tier": "Apprentice",
+   "cost": "45",
+   "effect": "25 poison; slowed by a third for 5 seconds",
+   "delivery": "fire and forget, aimed",
+   "who": "Naga-Kur patrols; sold at Aroxhu"
+  },
+  {
+   "spell": "Mire",
+   "school": "Destruction",
+   "tier": "Adept",
+   "cost": "90",
+   "effect": "40 poison in 15 feet; slowed by 40 per cent for 8 seconds",
+   "delivery": "fire and forget, area",
+   "who": "Hist-root zealots; the Unbound"
+  },
+  {
+   "spell": "Conjure Mudcrab",
+   "school": "Conjuration",
+   "tier": "Novice",
+   "cost": "107",
+   "effect": "Skyrim.esm EncMudcrabMedium",
+   "delivery": "target location",
+   "who": "Naka-Desh"
+  },
+  {
+   "spell": "Conjure Swamp Leech",
+   "school": "Conjuration",
+   "tier": "Novice",
+   "cost": "107",
+   "effect": "BirbWalker21_Leeches.esp BW21_EncLeechSmall0",
+   "delivery": "target location",
+   "who": "Naka-Desh gar-fishers"
+  },
+  {
+   "spell": "Conjure Kotu Gava",
+   "school": "Conjuration",
+   "tier": "Apprentice",
+   "cost": "150",
+   "effect": "King of the Murkmire KotuGava01",
+   "delivery": "target location",
+   "who": "Hutan-Tzel hunters"
+  },
+  {
+   "spell": "Conjure Bog Dog",
+   "school": "Conjuration",
+   "tier": "Apprentice",
+   "cost": "150",
+   "effect": "mihailnixcreatures.esp mihailnixhound_NPC",
+   "delivery": "target location",
+   "who": "Hutan-Tzel hunters"
+  },
+  {
+   "spell": "Conjure Crocodile",
+   "school": "Conjuration",
+   "tier": "Adept",
+   "cost": "214",
+   "effect": "Curse of Cipactli CIPHTBMCrocodile",
+   "delivery": "target location",
+   "who": "Naga-Kur; sold at Hirecan and Yulca"
+  },
+  {
+   "spell": "Conjure Giant Centipede",
+   "school": "Conjuration",
+   "tier": "Adept",
+   "cost": "214",
+   "effect": "CIPHTBMCentipede",
+   "delivery": "target location",
+   "who": "sold at Hirecan and Yulca"
+  },
+  {
+   "spell": "Conjure Hackwing",
+   "school": "Conjuration",
+   "tier": "Adept",
+   "cost": "214",
+   "effect": "CIPHTBMHackwing",
+   "delivery": "target location",
+   "who": "sold at Hirecan and Yulca"
+  },
+  {
+   "spell": "Conjure Wamasu",
+   "school": "Conjuration",
+   "tier": "Expert",
+   "cost": "322",
+   "effect": "CIPHTBMWamasu",
+   "delivery": "target location",
+   "who": "Naga-Kur shamans; tome found in the Valley of Storms"
+  },
+  {
+   "spell": "Conjure Giant Snake",
+   "school": "Conjuration",
+   "tier": "Expert",
+   "cost": "322",
+   "effect": "CIPHTBMSerpent",
+   "delivery": "target location",
+   "who": "tome found in Murkwood"
+  },
+  {
+   "spell": "Conjure Kagouti",
+   "school": "Conjuration",
+   "tier": "Expert",
+   "cost": "322",
+   "effect": "mihailkagouti.esp mihailkagouti",
+   "delivery": "target location",
+   "who": "tome found"
+  },
+  {
+   "spell": "Conjure Behemoth",
+   "school": "Conjuration",
+   "tier": "Master",
+   "cost": "358",
+   "effect": "CIPHTBMBehemoth (open marsh only; the spell says so)",
+   "delivery": "target location",
+   "who": "tome at a Naga-Kur dream-wallow in Murkwood"
+  },
+  {
+   "spell": "Conjure Storm Wamasu",
+   "school": "Conjuration",
+   "tier": "Master",
+   "cost": "358",
+   "effect": "CIPHTBMWamasuAlpha",
+   "delivery": "target location",
+   "who": "tome at a storm-wamasu nest in the Valley of Storms"
+  }
+ ],
+ "communion_rules": {
+  "blessing": "the eight-hour effect at a tree's sap pool, given to any visitor not wanted there or at odds with its people",
+  "power": "a once-a-day greater power on the shout button, given once for the tree's deed, below the Eye's Gaze; a stronger copy for the 'Use' ending",
+  "who": "any player of any race; a hand on the scar, not sap drunk",
+  "no_communion": [
+   "umpholo (lukiul river folk: blessing, no speaking tree)",
+   "the Hist-shoot shrines of Sedgeweir, Sedge-Kal, Surkina, Tenmal and Loriasel (cuttings that do not speak)",
+   "seafalls (beyond any Hist's reach)"
+  ],
+  "learning": "the learn_power block: the minder sends the player to the scar (marker); a trigger round the tree plays QSTWordWallWhisper2DLPSD, the scar loops QSTWordWallGlowLPSD; activating the scar (an activator of ours placed by the place's story step) plays the Greybeards' word-giving look, LearnWordImod, UIShoutLearnSingle, then teach_spell",
+  "endings": "Use: every power gives its stronger copy; Take and Give: every communion power is taken (owner, #105)",
+  "spellmaking": "after three communions a Sisei-Xul tree-minder gives the book of spellmaking at Helstrom's Hist (give_item in the Sisei-Xul line); the book is never sold or found"
+ },
+ "communion": [
+  {
+   "place_id": "helstrom",
+   "region_id": "murkwood",
+   "people": "Root-Folk",
+   "minder": "Taleeka-Ma",
+   "kind": "raid",
+   "deed": "Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool",
+   "blocks": "lines, take, use, learn_power",
+   "power": "Breath of Spores",
+   "effect": "every foe within 15 feet held still for 5 seconds",
+   "made_from": "Skyrim's paralysis, the spriggan swarm's look",
+   "things": "Veeskhleel as built; eggs as built"
+  },
+  {
+   "place_id": "outpost-m16-m68",
+   "region_id": "barsaebica",
+   "people": "Root-Folk sap-tappers",
+   "minder": "the stand's tenders",
+   "kind": "hunt",
+   "deed": "a giant snake in the reeds west of the stand takes the egg-tenders' catch; track and kill it",
+   "blocks": "lines, death, learn_power",
+   "power": "Call Vipers",
+   "effect": "two tree vipers fight for you for 60 seconds",
+   "made_from": "a summon of the tree viper record held",
+   "things": "giant snake as built"
+  },
+  {
+   "place_id": "archon",
+   "region_id": "nushara-bayou",
+   "people": "harbour folk",
+   "minder": "the harbour Hist's minder",
+   "kind": "dive",
+   "deed": "the harbour families' votive basket went down with a lighter in the harbour mouth among slaughterfish; dive and bring it up",
+   "blocks": "lines, take, learn_power",
+   "power": "Swift Swimmer",
+   "effect": "swim twice as fast and breathe water for 2 minutes",
+   "made_from": "Magic Expanded's Swift Swim, Odin's Waterbreathing",
+   "things": "slaughterfish as built; basket as planned"
+  },
+  {
+   "place_id": "aroxhu",
+   "region_id": "okuwun-rahei",
+   "people": "Clay-Mound People",
+   "minder": "the clay-pit minder",
+   "kind": "brew",
+   "deed": "the clay-pit eggs sicken; brew a cure at the dye-and-sap table beside the Hist from three named marsh ingredients and hand it in",
+   "blocks": "lines, a potion the player made (owed block), learn_power",
+   "power": "Shelter of the Mound",
+   "effect": "fire, frost, shock and poison do half harm for 60 seconds",
+   "made_from": "Odin's Resist Elements",
+   "things": "table as planned"
+  },
+  {
+   "place_id": "blackrose",
+   "region_id": "tulmek-washes",
+   "people": "Blackrose's Argonians",
+   "minder": "the drowned Hist's minder",
+   "kind": "found and carry",
+   "deed": "picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
+   "blocks": "found at its site, use, learn_power",
+   "power": "Drowned Sight",
+   "effect": "see the living through water, mud and walls for 60 seconds",
+   "made_from": "Skyrim's Detect Life",
+   "things": "egg-stone as planned (abandoned-village-2-m104); crocodiles as built"
+  },
+  {
+   "place_id": "jarecai",
+   "region_id": "banujha-basin",
+   "people": "Mine-Burners",
+   "minder": "the elders",
+   "kind": "trial",
+   "deed": "take a young warrior's trial at the burned mine; fight its champion until he yields",
+   "blocks": "lines, fight to a yield, learn_power",
+   "power": "Ring of Fire",
+   "effect": "a ring of flame round you for 30 seconds burns whoever crosses it",
+   "made_from": "Skyrim's Wall of Flames effect",
+   "things": "champion as built (Mine-Burner tribesmen)"
+  },
+  {
+   "place_id": "korydon",
+   "region_id": "ultherus-swamp",
+   "people": "Chime-Keepers",
+   "minder": "the Hist-shrine's keeper",
+   "kind": "lay the dead",
+   "deed": "taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine",
+   "blocks": "found at its site, death, use, learn_power",
+   "power": "Still the Beasts",
+   "effect": "for 60 seconds beasts within 30 feet will not attack you",
+   "made_from": "Skyrim's Calm on creatures",
+   "things": "dead as built; chime as planned"
+  },
+  {
+   "place_id": "lilmoth",
+   "region_id": "althii-archipelago",
+   "people": "Lilmoth",
+   "minder": "the two minders",
+   "kind": "proof",
+   "deed": "heal the hurt minder before the other by a spell; then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl",
+   "blocks": "lines, spell cast as a test, take, learn_power",
+   "power": "Bind the Dying",
+   "effect": "for 30 seconds a foe up to level 40 dealt a killing blow turns and fights for you, then falls",
+   "made_from": "Triumvirate's Possession (else Magic Expanded's Command Humanoid)",
+   "things": "sea-drakes as built; shrine and bowl as planned"
+  },
+  {
+   "place_id": "noota-nara",
+   "region_id": "chixathe-mesa",
+   "people": "Noota Nara's dragon-killers",
+   "minder": "the spear-smith",
+   "kind": "forge",
+   "deed": "take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
+   "blocks": "take, open_recipe, lines, learn_power",
+   "power": "Burning Strikes",
+   "effect": "for 60 seconds your weapon burns for 15 more fire damage",
+   "made_from": "Odin's Shocking Strikes pattern, with fire",
+   "things": "Sarpa as built; fire salts placed by the deed; forge as planned"
+  },
+  {
+   "place_id": "stormhold",
+   "region_id": "valley-of-storms",
+   "people": "Argonians and Dunmer",
+   "minder": "the sap pool's tree-minder",
+   "kind": "find the thief",
+   "deed": "a clutch was taken from the sap pool; follow the signs to the outlaws' hideout in the Silyanorn tunnels, bring the eggs back, hand the Dunmer boy who sold them to the Vicecanons or let him go",
+   "blocks": "lines, take, a choice on a message box, learn_power",
+   "power": "Storm Skin",
+   "effect": "for 60 seconds lightning strikes whoever is near you for 10 a second",
+   "made_from": "Skyrim's Lightning Cloak effect",
+   "things": "outlaws as built; tunnels as planned; the boy is one new person"
+  },
+  {
+   "place_id": "truowa",
+   "region_id": "lake-ulaish",
+   "people": "lake harbour",
+   "minder": "the tree-minder",
+   "kind": "break out",
+   "deed": "Fort Gysilla's garrison holds the boat carrying Truowa's eggs; talk the commander round, steal the boat-shed key, or fight",
+   "blocks": "lines, take, unlock_door, learn_power",
+   "power": "Healing Sap",
+   "effect": "health returns 10 a second for 30 seconds",
+   "made_from": "Magic Expanded's Regeneration",
+   "things": "garrison as built; shed as planned at fort-gysilla"
+  },
+  {
+   "place_id": "tsonac",
+   "region_id": "arnesian-jungle",
+   "people": "Stone-Sleepers",
+   "minder": "Akeeta-Sul",
+   "kind": "delve and mend",
+   "deed": "a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone",
+   "blocks": "lines, death, use, switch_on, learn_power",
+   "power": "Stone Skin",
+   "effect": "Ebonyflesh's armour for 60 seconds",
+   "made_from": "Skyrim's Ebonyflesh",
+   "things": "restless dead as built; the cut as planned"
+  },
+  {
+   "place_id": "uluo",
+   "region_id": "althii-archipelago",
+   "people": "Three Waters Tribe",
+   "minder": "the tree-minder",
+   "kind": "found and return",
+   "deed": "taking an old raft-master's speaking-cord from a drifting raft starts it; his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool",
+   "blocks": "found at its site, lines, learn_power",
+   "power": "Walk the Water",
+   "effect": "walk on water and move a third faster for 2 minutes",
+   "made_from": "Magic Expanded's Water Walking, Skyrim's speed effect",
+   "things": "smugglers as built; raft and cord as planned"
+  },
+  {
+   "place_id": "outpost-m6-m66",
+   "region_id": "barsaebica",
+   "people": "Sedge-Wardens",
+   "minder": "Heem-Jasa",
+   "kind": "main quest",
+   "deed": "given once the grey paste is cleared from the young tree's scar and its sap runs (main quest 3)",
+   "blocks": "the main quest's stages, learn_power",
+   "power": "Wall of Trees",
+   "effect": "trees rise where you point and block the way for 30 seconds",
+   "made_from": "Triumvirate's Impenetrable Grove (else EDM's Wall of Earth)",
+   "things": "as built in MQ3"
+  },
+  {
+   "place_id": "jal-veesa",
+   "region_id": "valley-of-storms",
+   "people": "Sedge-Wardens",
+   "minder": "Weeltul",
+   "kind": "theft from a beast",
+   "deed": "once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it",
+   "blocks": "lines, take, learn_power",
+   "power": "Cleanse",
+   "effect": "for 60 seconds no poison or disease takes hold, and the magic on you is dispelled",
+   "made_from": "Skyrim's resist poison and disease, Magic Expanded's Dispel",
+   "things": "crocodile as built; moss as planned (outpost-m11-m63)"
+  },
+  {
+   "place_id": "outpost-m23-m80",
+   "region_id": "nha-enasa",
+   "people": "Root-Folk keepers of a Helstrom sapling",
+   "minder": "the station's keeper",
+   "kind": "rescue",
+   "deed": "a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home",
+   "blocks": "lines, give_item, learn_power",
+   "power": "Hide in the Reeds",
+   "effect": "unseen and silent for 30 seconds, broken by any act",
+   "made_from": "Skyrim's Invisibility and Muffle",
+   "things": "beasts as built; the hunter is one new person"
+  },
+  {
+   "place_id": "marzai",
+   "region_id": "lake-ulaish",
+   "people": "three camps' egg-keepers",
+   "minder": "the mound's minder",
+   "kind": "a hunt by the water",
+   "deed": "a lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed",
+   "blocks": "found at its site, lines, learn_power",
+   "power": "Blinding Light",
+   "effect": "foes within 30 feet are blinded for 10 seconds",
+   "made_from": "Magic Expanded's Mass Blind",
+   "things": "wisp as built (Skyrim's), placed by the deed"
+  }
+ ],
+ "cultures": {
+  "forest-green": {
+   "sells": "Helstrom: Taleeka-Ma, Restoration and Alteration (Sisei-Xul ranks)",
+   "teaches": "Restoration (Okan-Zeel); Alchemy (Wujeel)",
+   "people_cast": "healers Fast Healing; grave-singers Turn Undead",
+   "hostiles_cast": "Veeskhleel: Invisibility, Calm; Hist-root zealots: Mire, Horrid Wilting; Naga-Kur: Sludge Bolt, Conjure Crocodile"
+  },
+  "magenta": {
+   "sells": "new: the naheesh's totem-carver, Conjuration to Adept (the marsh creatures) and Fear",
+   "teaches": "Conjuration to Journeyman",
+   "people_cast": "hunters Conjure Bog Dog",
+   "hostiles_cast": "Sul-Xan raiders: Conjure Familiar, Soul Trap, Necroplague; Lut-Eileel: Poison Spray"
+  },
+  "jade": {
+   "sells": "new: Jal-Veesa's weir-warden, Water and Cure spells to Apprentice",
+   "teaches": "Alchemy (Heem-Jasa)",
+   "people_cast": "wardens Water Walking",
+   "hostiles_cast": "Fenlord undead (Ayleid): frost spells, Wizard Rend"
+  },
+  "stone-grey": {
+   "sells": "Stormhold's Dunmer mage: Alteration and Illusion to Adept, plus Destruction and Conjuration to Expert (classic and the lightning line), Mark and Recall",
+   "teaches": "Alteration",
+   "people_cast": "guards Lightning Bolt",
+   "hostiles_cast": "crystal-seekers: Lightning Bolt, Stormcell; border bandits: Flames"
+  },
+  "lime": {
+   "sells": "Hirecan: Illusion to Expert, Hush and Mute; Icalca: Illusion to Apprentice",
+   "teaches": "Illusion to Expert",
+   "people_cast": "Paralyze, Calm, Fear on intruders",
+   "hostiles_cast": "Sarpa raiders: none (beasts)"
+  },
+  "rust": {
+   "sells": "Aroxhu: the Sisei-Xul's poison and rot (see sisei_xul)",
+   "teaches": "Alchemy",
+   "people_cast": "spear-bearers Poison Spray",
+   "hostiles_cast": "Paatru, Sarpa: none"
+  },
+  "pearl": {
+   "sells": "potions; new: Waterbreathing and Swift Swim scrolls",
+   "teaches": "none",
+   "people_cast": "none: beyond any Hist",
+   "hostiles_cast": "smugglers: scrolls only"
+  },
+  "gold": {
+   "sells": "Archon's hedge-mage: Restoration and Alteration to Adept, with the water spells",
+   "teaches": "Restoration",
+   "people_cast": "pilots Water Walking",
+   "hostiles_cast": "dock thieves: Muffle"
+  },
+  "plum": {
+   "sells": "Uluo's tree-minder's herb stall; new: Muffle, Invisibility and Swift Swim to Apprentice",
+   "teaches": "Illusion to Apprentice",
+   "people_cast": "raft-masters Water Walking",
+   "hostiles_cast": "channel smugglers: Muffle, Fury scrolls"
+  },
+  "oxblood": {
+   "sells": "new: Korydon's chime-smiths' elder, Illusion to Adept (Muffle, Calm, Throw Noise, Darkness)",
+   "teaches": "Illusion",
+   "people_cast": "watch Calm on beasts",
+   "hostiles_cast": "Kothringi ruin undead: Silence"
+  },
+  "indigo": {
+   "sells": "new: a river-station elder, Conjure Mudcrab, Conjure Swamp Leech, Water spells to Apprentice",
+   "teaches": "none",
+   "people_cast": "gar-fishers Conjure Swamp Leech",
+   "hostiles_cast": "tribeless Naga highwaymen: Poison Spray, Viperbolt"
+  },
+  "pale-green": {
+   "sells": "Gideon's Dibellan priestess: Restoration and Illusion to Adept; new: the Topal Bay Company's mage, classic Destruction and Conjuration to Adept",
+   "teaches": "Restoration",
+   "people_cast": "Imperial guards Fast Healing",
+   "hostiles_cast": "frontier raiders: Firebolt"
+  },
+  "steel-blue": {
+   "sells": "new: Jarecai's fire-keeper, Fire Rune, Firebolt, Fireball (fire is their rite)",
+   "teaches": "Destruction to Journeyman",
+   "people_cast": "warriors Firebolt",
+   "hostiles_cast": "deserters: Firebolt, Fast Healing"
+  },
+  "umber": {
+   "sells": "Soulrest's Imperial mage: Alteration and Restoration to Adept, plus Destruction and Conjuration to Expert, Mark and Recall",
+   "teaches": "Alteration",
+   "people_cast": "city watch Fast Healing",
+   "hostiles_cast": "pirates: scrolls (the Brethren do not teach)"
+  },
+  "rose": {
+   "sells": "Lilmoth's Breton dock mage: Conjuration and Illusion to Adept; Black-Tongue Brews, poisons and potions",
+   "teaches": "Restoration",
+   "people_cast": "retired Shadowscales Muffle, Invisibility",
+   "hostiles_cast": "Pusbottom thieves: Muffle"
+  },
+  "olive": {
+   "sells": "new: a boardwalk hedge-witch, Illusion and Restoration to Apprentice, Detect Life",
+   "teaches": "none",
+   "people_cast": "ferrymen Waterbreathing",
+   "hostiles_cast": "Blackguards' heirs: Fury, Frenzy"
+  },
+  "sky-blue": {
+   "sells": "Tsonac: Akeeta-Sul's pupil, Alteration to Expert, stone (see sisei_xul)",
+   "teaches": "Alteration",
+   "people_cast": "masons Stoneflesh",
+   "hostiles_cast": "Dunmer slavers: Firebolt, Paralyze, Conjure Familiar"
+  },
+  "crimson-red": {
+   "sells": "fort quartermasters: Healing and Ward scrolls; Thorn's Dunmer enchanter: Illusion and Alteration, plus classic Destruction to Adept and Mark and Recall; Bone Spirit at Thorn for Cardruhn",
+   "teaches": "none",
+   "people_cast": "garrison mages Fast Healing, Lightning Bolt",
+   "hostiles_cast": "the Rose's outlaws: Flames"
+  }
+ },
+ "sellers": [
+  {
+   "place": "helstrom",
+   "who": "Taleeka-Ma (Sisei-Xul hall)",
+   "sheet": "Restoration and Alteration to Adept at joining; to Expert from Grave-Singer: Regeneration, Rapid Regeneration, Ghostwalk",
+   "status": "extended"
+  },
+  {
+   "place": "aroxhu",
+   "who": "the Sisei-Xul's alchemists by the Hist",
+   "sheet": "Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)",
+   "status": "new"
+  },
+  {
+   "place": "tsonac",
+   "who": "Akeeta-Sul's pupil",
+   "sheet": "Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder",
+   "status": "extended"
+  },
+  {
+   "place": "stormhold",
+   "who": "the Dunmer mage",
+   "sheet": "Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls",
+   "status": "extended"
+  },
+  {
+   "place": "soulrest",
+   "who": "the Imperial-descended mage",
+   "sheet": "Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls",
+   "status": "extended"
+  },
+  {
+   "place": "thorn",
+   "who": "the Dunmer enchanter",
+   "sheet": "Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit",
+   "status": "extended"
+  },
+  {
+   "place": "gideon",
+   "who": "the Topal Bay Company's mage",
+   "sheet": "classic Destruction and Conjuration to Adept",
+   "status": "new"
+  },
+  {
+   "place": "yulca",
+   "who": "the hall's hedge-mage",
+   "sheet": "adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing)",
+   "status": "extended"
+  },
+  {
+   "place": "hirecan",
+   "who": "the Agaceph illusionist",
+   "sheet": "adds Hush and Mute; the Adept marsh summons",
+   "status": "extended"
+  },
+  {
+   "place": "archon",
+   "who": "the wandering hedge-mage",
+   "sheet": "adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim)",
+   "status": "extended"
+  },
+  {
+   "place": "jal-veesa",
+   "who": "the weir-warden",
+   "sheet": "Water and Cure spells to Apprentice",
+   "status": "new"
+  },
+  {
+   "place": "uluo",
+   "who": "the tree-minder's herb stall",
+   "sheet": "Muffle, Invisibility and Swift Swim to Apprentice",
+   "status": "new"
+  },
+  {
+   "place": "korydon",
+   "who": "the chime-smiths' elder",
+   "sheet": "Illusion to Adept: Muffle, Calm, Throw Noise, Darkness",
+   "status": "new"
+  },
+  {
+   "place": "jarecai",
+   "who": "the fire-keeper",
+   "sheet": "Fire Rune, Firebolt, Fireball",
+   "status": "new"
+  },
+  {
+   "place": "blackrose",
+   "who": "a boardwalk hedge-witch",
+   "sheet": "Illusion and Restoration to Apprentice, Detect Life",
+   "status": "new"
+  },
+  {
+   "place": "seafalls",
+   "who": "the potion seller",
+   "sheet": "Waterbreathing and Swift Swim scrolls",
+   "status": "new"
+  },
+  {
+   "place": "lilmoth",
+   "who": "Black-Tongue Brews",
+   "sheet": "poisons and potions from the kits (no tomes)",
+   "status": "planned"
+  },
+  {
+   "place": "culture:magenta",
+   "who": "the naheesh's totem-carver (place chosen when a Hutan-Tzel village is drafted)",
+   "sheet": "Conjuration to Adept (the marsh creatures), Fear",
+   "status": "new"
+  },
+  {
+   "place": "culture:indigo",
+   "who": "a river-station elder (place chosen when a Naka-Desh station is drafted)",
+   "sheet": "Conjure Mudcrab, Conjure Swamp Leech, Water spells to Apprentice",
+   "status": "new"
+  },
+  {
+   "place": "kind:fort",
+   "who": "the quartermaster",
+   "sheet": "Healing and Ward scrolls",
+   "status": "new"
+  }
+ ],
+ "trainers": [
+  {
+   "place": "jarecai",
+   "who": "the fire-keeper",
+   "skill": "Destruction, Journeyman",
+   "status": "new"
+  },
+  {
+   "place": "culture:magenta",
+   "who": "the totem-carver",
+   "skill": "Conjuration, Journeyman",
+   "status": "new"
+  },
+  {
+   "place": "korydon",
+   "who": "the chime-smiths' elder",
+   "skill": "Illusion, Journeyman",
+   "status": "new"
+  },
+  {
+   "place": "uluo",
+   "who": "the tree-minder",
+   "skill": "Illusion, Journeyman (to Apprentice spells)",
+   "status": "new"
+  }
+ ],
+ "sisei_xul": {
+  "knows": "marsh medicine, poisons and their cures, grave-singing and the laying of the dead, the Stone-Sleepers' flesh-of-stone, how a tree is heard; its minders give communion",
+  "teaches_by_quest": [
+   "Stoneflesh",
+   "Detect Dead",
+   "Waterbreathing",
+   "Circle of Protection",
+   "Poison Spray",
+   "Paralyze",
+   "Sun Fire"
+  ],
+  "at_rank": [
+   "Cure Disease",
+   "Cure Poison",
+   "Turn Undead's claws"
+  ],
+  "sellers": [
+   "helstrom",
+   "aroxhu",
+   "tsonac"
+  ],
+  "people_cast": "grave-singers Turn Undead and Circle of Protection against bog blights; alchemists throw poison; healers Fast Healing",
+  "guards": "the book of spellmaking, given only to a player who has heard three trees"
+ },
+ "tomes_found": {
+  "velothi-ruin": "the planned Adept tomes",
+  "ayleid-ruin (Barsaebica)": "Bone Spirit, Mass Soul Trap, an Expert lightning tome (Thundering Grasp)",
+  "kothringi-ruin": "Darkness, Reveal Secrets",
+  "naga-camp": "poison tomes (Viperbolt line, Sludge Bolt)",
+  "wreck": "foreign tomes (classic fire, frost, shock, atronachs)",
+  "murkwood dream-wallow (Naga-Kur)": "Conjure Behemoth; Conjure Giant Snake",
+  "valley-of-storms storm-wamasu nest": "Conjure Storm Wamasu; Conjure Wamasu",
+  "levitate": "one placed reward (Magistrate Levitate)",
+  "rule": "Masters are found, never sold; every tome a place holds is a stock row with its reason"
+ },
+ "quest_spells": [
+  {
+   "line": "main-plot",
+   "what": "Toklea elder's tome against the guardian: Lightning Fury if the guardian is weakest to shock, Fire Storm if to fire, chosen at writing from its record"
+  },
+  {
+   "line": "main-plot",
+   "what": "the steward's storm scrolls: Stormcell; the paralysing scrolls: Paralysis Rune"
+  },
+  {
+   "line": "main-plot",
+   "what": "communion at Teel-Fen Weir after MQ3 and at Jal-Veesa after its healing; the endings change every communion power"
+  },
+  {
+   "line": "sisei-xul",
+   "what": "the book of spellmaking after three communions; the rank sellers at Helstrom, Aroxhu and Tsonac"
+  },
+  {
+   "line": "shadowscales",
+   "what": "Darkness and Step Through Shadows as rank rewards beside Muffle, Night-Eye and Invisibility"
+  },
+  {
+   "line": "cardruhn",
+   "what": "Bone Spirit joins its sellers' sheet at Thorn; necromancy unchanged"
+  },
+  {
+   "line": "eelskins",
+   "what": "Telekinesis stays (the pearl box across water)"
+  }
+ ],
+ "alchemy": {
+  "yields": "every vanilla flora record in newworld/sources/ecology/harvestables.json takes Harvest Overhaul Redone's yields with no change of ours",
+  "strengths": "ingredient effects are Apothecary's; tools/newworld/ecology/census.py reads them after the patch",
+  "potions": "restoring potions act over 10 seconds (Apothecary's tables): no setting",
+  "stations": "no portable station; the alchemy tables (Aroxhu's by the Hist, the shops') are the stations",
+  "lost": "CACO's ingredients and critters; the empty critter kinds stay empty"
+ },
+ "ecology": {
+  "traps": "ruins and caves take Skyrim's own disease and poison traps when they are drafted",
+  "hostile_casters": "SPID hands each bound people group its spells (cultures' fourth column) by faction from one text file of ours; creatures cast their own",
+  "cures": "Cure Disease and Cure Poison sold widely (re-tiered); Resist Poison worth having; Resist Disease only as the planned blessings and one tome (Disease Immunity)"
+ }
+}
