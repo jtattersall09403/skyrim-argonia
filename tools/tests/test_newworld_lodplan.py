@@ -38,6 +38,22 @@ def test_rocks_and_logs_follow_skyrims_rules():
     assert lodplan.classify(base("STAT", BIG), 0, "boulder", set())[0] == "none"  # not placed
 
 
+def test_a_trdata_model_gets_no_object_lod_and_no_rule():
+    # DynDOLOD reads TRdata\Mushrooms\x.nif as Meshes\mushrooms\x.nif, finds no file, exports no reference
+    m = "TRdata\\Mushrooms\\tr_flora_acbranch_04.nif"
+    assert lodplan.classify(base("STAT", BIG, model=m), 2, "mushroom", set())[0] == "none"
+    assert lodplan.classify(base("STAT", BIG, model="mushrooms\\x.nif"), 2, "mushroom", set())[0] == "object"
+
+
+def test_cypresses_whose_lod_models_are_another_trees_are_billboards():
+    # journey-to-baan-malur's cypress2/4 LOD models are 0.64 as wide as the wider cypress2/4 that wins (lod_models.json)
+    own = lodplan.own_lod_models()
+    for n in (2, 4):
+        m = f"landscape\\trees\\cypress{n}.nif"
+        assert m not in own
+        assert lodplan.classify(base("STAT", BIG, model=m), 9, "canopy_tree", own)[0] == "tree"
+
+
 def test_a_lod_model_of_the_same_shape_is_found_where_dyndolod_looks():
     have = {"meshes\\lod\\rocks\\bigrock01_lod_0.nif"}
     read = lambda p: b"x" if p.lower() in have or ("meshes\\" + p.lower()) in have else None  # noqa: E731

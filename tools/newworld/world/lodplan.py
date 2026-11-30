@@ -147,6 +147,10 @@ def classify(b: dict, refs: int, cls: str | None, own: set[str]) -> tuple[str, s
         return "none", "a model family Skyrim's own LOD rules give none (RockL/M/S, rock piles)"
     if b["sig"] == "STAT" and cls in ROCK_CLASSES and mag < BOULDER_MAGNITUDE:
         return "none", f"rock under {BOULDER_MAGNITUDE:.0f} units: no LOD, as Skyrim's RockL/M/S"
+    if model.startswith("trdata\\"):
+        # DynDOLOD reads a TRdata\ record path as Meshes\<the rest> (Meshes\mushrooms\x.nif), finds no file and exports
+        # nothing: a rule naming the model would match no reference
+        return "none", "model under TRdata\\, which DynDOLOD cannot find (it drops the folder): no object LOD"
     if b["sig"] == "STAT" and mag >= MIN_MAGNITUDE and (cls in OBJECT_CLASSES or (cls in TREE_CLASSES and o[5] >= MIN_HEIGHT)):
         return "object", "large STAT without LOD models: full model rule at LOD4" + (" and LOD8" if cls in LOD8_CLASSES else "")
     if b["sig"] == "FLOR":
