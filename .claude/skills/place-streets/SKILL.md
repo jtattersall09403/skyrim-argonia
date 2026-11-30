@@ -164,8 +164,13 @@ a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<che
 check <place_id> --reach [person]` says what is cut off from what. Mend the cause: a flight or ramp missing to an
 added thing, an arrival off its deck (put it on the deck), a moved unit whose ends no longer meet, a patrol point
 over pruned ground. A street or patrol point's finding says what it is laid on. "Laid on a bank of N degrees: too
-steep to walk" means re-lay the line onto the walkable mesh it names (so many units, which way), or ease the bank
-with the land brush. "Laid N units above the ground" means the line's height is wrong, or it needs the deck or stair
+steep to walk" means re-lay the line onto the walkable mesh it names (so many units, which way), or, where the way
+must climb that bank to serve its doors, grade its bed: `look <place> land <x,y> <x,y> [...] --grade --width <w>
+--shoulder <s> [--ends <z0>,<z1>] --why "<why>"` lays a road's bed or a causeway along the course you choose by eye,
+level across its width at an even grade end to end, its shoulders blended back to the ground as a cut's bank or a
+fill's batter, so it reads as a road worn down a hill or a causeway built across a hollow. Never dab the round brush
+along a line (each dab is a lump, and the mesh breaks on lumps); look along the graded bed from both ends and from
+the side, and dress a raw cut bank sparingly with rock at its foot, never on the bed. "Laid N units above the ground" means the line's height is wrong, or it needs the deck or stair
 it expects. "On the main walkable mesh, but reached from the point before by a climb or drop" means a step between
 two points is too steep: add a point, or follow the slope. A finding seen to be right is accepted (`place-check`).
 

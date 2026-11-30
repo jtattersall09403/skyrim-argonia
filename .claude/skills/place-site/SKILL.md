@@ -98,6 +98,9 @@ and walkway end against what it meets.
 - **Posts short of our ground**: a mud mound under them with the land brush, `look <place> land <x,y> <radius> <dz>
   --why "<why>"` (eased to nothing at the radius, inside the footprint, within the land bound `fit.patch_max`;
   carried ground is bounded by `draft.ground_cap`). Where a mound would need more, bring the unit down instead.
+- **A road or causeway over ground too steep to walk**: grade its bed along the course you lay by hand, `look <place>
+  land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` (level across, an even
+  grade end to end, shoulders blended back to the ground; `place-streets`), never a row of round brush dabs.
 - **A unit too high or too low**: sink or move it whole (`look sink <unit> [u | --until-feet-buried]`, `look move
   <unit> dx dy dz`); a house's body never moves without its deck. Seat by sinking: nothing is stretched to reach the
   ground.
