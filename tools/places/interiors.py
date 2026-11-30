@@ -561,7 +561,7 @@ def hand_made(sc, also: set | None = None) -> set[str]:
     return ids | ({i for i in (also or set()) if not back(sc.refs.get(i) or {})})
 
 
-SHELL_WORDS = re.compile(r"wall|floor|interior|shell|ceiling|roof|corner|platform|plank|hut|house|room|cave", re.I)
+SHELL_WORDS = re.compile(r"wall|floor|interior|shell|ceiling|roof|corner|platform|plank|hut|house|room|cave|hall|stair|corridor|tunnel", re.I)
 
 
 def shell_plan(pieces: list[dict]):
