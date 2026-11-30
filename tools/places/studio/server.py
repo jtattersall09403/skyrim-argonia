@@ -21,7 +21,7 @@ import warnings
 from aiohttp import web
 
 from tools.places import navexport, needs, notes, quest_spots
-from tools.places.studio import awake, links, map_api, offline, served, walk_api
+from tools.places.studio import awake, frames, held, links, map_api, offline, served, walk_api
 from tools.places.studio.saves import AUTOSAVE, PLACE_ID, SAVE_ID, Conflict, Saves, atomic_write
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -452,6 +452,13 @@ async def save_put(req: web.Request) -> web.Response:
         return jerr(400, "body is not JSON")
     if not isinstance(body, dict):
         return jerr(400, "body must be a save object")
+    cfg0 = req.app["cfg"]
+    try:   # work made in an older frame of the world is moved to the current one first (frames.py)
+        body, said = frames.to_current(body, pid=pid, kind="save", out=cfg0.out, places=cfg0.places,
+                                       sources=cfg0.sources)
+    except frames.Refused as r:
+        return jerr(409, f"this work was kept on the build machine but not applied: {r}. An agent will place it by "
+                         "hand; nothing is lost", quarantined=str(r.path.name), current={"quarantined": True})
     locks = req.app["locks"]
     async with locks.setdefault(pid, asyncio.Lock()):
         if finalising(req.app, pid, sid):
@@ -523,6 +530,12 @@ async def notes_post(req: web.Request) -> web.Response:
             elif nid:
                 note = notes.done(pid, nid, places=cfg.places, undo=not body.get("done", True))
             else:
+                try:
+                    body, _ = frames.to_current(body, pid=pid, kind="note", out=cfg.out, places=cfg.places,
+                                                sources=cfg.sources)
+                except frames.Refused as r:
+                    return jerr(409, f"this note was kept on the build machine but not applied: {r}",
+                                quarantined=str(r.path.name))
                 note = notes.add(pid, body, cfg.places)
     except (ValueError, TypeError) as e:
         return jerr(400, str(e))
@@ -816,7 +829,19 @@ async def status(req: web.Request) -> web.Response:
     return jok(g | {"versions": {"studio": req.app["sha"], "repo_head": git_sha(), "python": platform.python_version(),
                                  "aiohttp": version("aiohttp"), "search_model": MODEL, "search_rows": len(ix.rows),
                                  "web": offline.web_version(req.app["cfg"].web)},
-                    "awake": {"job_alive": awake.job_alive(), "release_after_s": awake.HOLD}})
+                    "awake": {"job_alive": awake.job_alive(), "release_after_s": awake.HOLD},
+                    "frame": frames.stamp(frames.current(req.app["cfg"].sources))})
+
+
+async def held_post(req: web.Request) -> web.Response:
+    """What this browser holds and the server has not stored (studio/held.py)."""
+    body = await json_capped(req, NOTE_BYTES)
+    try:
+        if not isinstance(body, dict):
+            raise ValueError("body must be a report")
+        return jok(held.record(req.app["cfg"].out, body, req.headers.get("User-Agent", "")))
+    except ValueError as e:
+        return jerr(400, str(e))
 
 
 # ---- the front end ----------------------------------------------------------------------------------------------
@@ -917,6 +942,7 @@ def make_app(cfg: Config | None = None) -> web.Application:
     served.setup(app)
     r = app.router
     r.add_get("/api/places", places)
+    r.add_post("/api/held", held_post)
     r.add_get("/api/bundle/{bundle_id}/{path:.+}", bundle_file)
     r.add_get("/api/asset/mesh", asset_mesh)
     r.add_get("/api/asset/tex", asset_tex)

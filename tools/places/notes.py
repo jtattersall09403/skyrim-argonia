@@ -151,6 +151,8 @@ def add(place_id: str, body: dict, places: Path = PLACES) -> dict:
         note["view"] = {"space": str(view.get("space") or "exterior")[:200], "at": _xyz(view["at"])}
     if body.get("save"):
         note["save"] = str(body["save"])[:64]
+    if isinstance(body.get("frame"), dict) and _xyz(list(body["frame"].get("pos") or []) + [0]):
+        note["frame"] = {"space": "exterior", "pos": list(body["frame"]["pos"][:2])}   # studio/frames.py
     cid = body.get("client_id")
     if cid is not None:   # written on a tablet offline: sent again after a lost answer, it is the same note
         if not (isinstance(cid, str) and CLIENT_ID.fullmatch(cid)):
