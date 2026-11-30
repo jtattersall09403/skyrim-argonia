@@ -63,7 +63,9 @@ case "$1" in
   map)
     writer
     # a file the worldspaces step has split was mapped and checked before it: its markers now stand in three worlds
-    if [ -f "$out/worldspaces.json" ] && plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
+    # (a plan left from the build before, made while the origin was the map's own, is unsplit: nothing to test)
+    if [ -f "$out/worldspaces.json" ] && "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json" \
+       && plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
       echo "map: applied before the worldspaces step (map-check.txt is that read-back)"; exit 0; fi
     plugin nwmap check "$esm" "$out/map" >/dev/null || plugin nwmap apply "$esm" "$out/map" "$data"
     plugin nwmap check "$esm" "$out/map" | tee "$out/map-check.txt" ;;
