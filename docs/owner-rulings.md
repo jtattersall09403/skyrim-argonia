@@ -1432,3 +1432,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
   them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24). The writing rules, the
   text, dialogue and quest skills and the prose linter (B24) carry it; the quest records and plot pages were swept.
+
+## 2026-11-30: the magic proposal is accepted (owner, #105)
+
+- The owner accepts the magic proposal (docs/research/magic/PROPOSAL.md) and says yes to every recommendation in
+  its section 16.
+- It is delivered through the world build, never as a thing he has to ask for again: a phase file for magic in the
+  form of the others, linked to the proposal; whatever can be done now is done now; everything later has a pointer
+  in the phase file it belongs to and, where a skill will meet it (place drafting, people, services, stock, quests,
+  dialogue), in that skill. His words: "I basically don't want to have to remember to specifically ask for the plan
+  to be delivered later on, I just want to progress through the world build and for this magic proposal to be
+  delivered integrated throughout."
