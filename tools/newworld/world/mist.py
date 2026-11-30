@@ -6,7 +6,7 @@ Writes `<out>/refs/mist/cy<+NNN>.jsonl` in the placed-refs hook (world/cells.py'
 each row seeded on its own (a rerun rewrites the same refs). Reads the landcover rasters, the cells' water types
 (`<out>/cells.json`, so run after world/cells.py) and each region's class (the database, region_atmosphere).
 
-Measured in Hjaalmarch (docs/research/nw-02-walk5-atmosphere.md section 3.5): over its DefaultMarshWater cells 3.53
+Measured in Hjaalmarch (docs/research/world/nw-02-walk5-atmosphere.md section 3.5): over its DefaultMarshWater cells 3.53
 mist refs a hectare, at most 5 in a cell, 58 % over water; the FXMistLow family, 43 % of them full-opacity
 (`FXMistLow01`, `FXMistLow01Long`), the rest half (`...HalfVis`); within each opacity the long mesh 57 % (full) and 59 %
 (half); the centre 1.3 / 1.8 / 2.7 m (p10/50/90) over the water; scale 1.0 / 1.45 / 1.9. Always on, no script.

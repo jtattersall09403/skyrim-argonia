@@ -1,6 +1,6 @@
 """The new world's atmosphere (walk 5): the region atmosphere classes in the database, the weather, image space,
 volumetric lighting and climate records they make, their read-back and a swatch sheet. The recipe is
-docs/design/atmosphere.md; the research and every measured number docs/research/nw-02-walk5-atmosphere.md.
+docs/design/atmosphere.md; the research and every measured number docs/research/world/nw-02-walk5-atmosphere.md.
 
     python3 -m tools.newworld.atmosphere study  [--out out/atmosphere]          # measure Bethesda's, BM&V's, TS's and the build given by --old
     python3 -m tools.newworld.atmosphere spec   [--plugin out/newworld/plugin]  # <plugin>/atmosphere.json for the writer

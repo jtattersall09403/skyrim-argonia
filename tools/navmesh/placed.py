@@ -11,7 +11,7 @@ can cut the navmesh.
 The new world's scatter (nw-02 step 8: trees, plants, rocks, cliffs, logs, road dressing, mist; every producer's
 shards under `<plugin>/refs/<producer>/cy<+NNN>.jsonl`) only stands in the way: each reference is reduced to the
 voxel columns its solid blocks (solid.py), a cell row at a time and cached by row, and ArgoniaNav lays no mesh there. What Skyrim's own navmesh does round
-such things is measured by vanilla.py (docs/research/nw-02-walk5-navmesh.md): it is cut round whatever rises above
+such things is measured by vanilla.py (docs/research/world/nw-02-walk5-navmesh.md): it is cut round whatever rises above
 stepping height, whatever its width, and left whole over what stays below.
 
 A built place's references (the old intermediate, out/build/argonia.json: `place:` layers and the route

@@ -23,7 +23,7 @@ yaws) to the pose that needs the least burial. The spot is refused
 ground under a trunk's foot ring spreads more than the tree slope window (35 deg) allows across it plus
 SPREAD_SLACK_M (a trunk half over a bank), or when a log's bulk still spans a hollow (p90 over BULK_SPAN_M) in every
 pose of its own tilt or the ground's plane at each of YAWS yaws. RULE comes from Skyrim.esm (`vanilla`, Tamriel's
-natural refs of the same kinds of mesh standing on the land alone): research in docs/phases/new-worldspace-plan/walk2/seat.md.
+natural refs of the same kinds of mesh standing on the land alone).
 
     python -m tools.newworld.place.audit refs [DIR ...] [--json OUT]   every fault class by kind, from written shards
     python -m tools.newworld.place.audit vanilla PICKLE [--json OUT]   Skyrim.esm's measures (PICKLE: bases, refs, land)

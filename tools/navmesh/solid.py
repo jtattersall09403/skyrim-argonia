@@ -5,7 +5,7 @@ start on multiples of the voxel width, so its heightfield columns are these colu
 
 A thing blocks a column when its solid reaches into the band a body fills over the ground at the column's centre:
 above the climb (lower is stepped over) and below the agent's height (higher is walked under). That is the rule
-measured on Skyrim's own navmesh (vanilla.py, docs/research/nw-02-walk5-navmesh.md), and it is all the navmesh needs
+measured on Skyrim's own navmesh (vanilla.py, docs/research/world/nw-02-walk5-navmesh.md), and it is all the navmesh needs
 of a placed thing: the collision is reduced to it here, once, and ArgoniaNav is handed blocked columns, never
 triangles. The flora placer reads the same columns to keep a road's walking width clear (tools/newworld/place).
 

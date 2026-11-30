@@ -12,7 +12,7 @@ record (one record per material: two materials of one source are two records), t
 diffuse as the NewWorld profile resolves it, the road role), `<out>/tex/manifest.json` and per-row stats.
 `--rows lo:hi` paints only those cell rows (a sample; the manifest lists them alone).
 
-The recipe (numbers from research/nw-02-ground-water-rules.md and docs/research/nw-02-walk5-ground.md):
+The recipe (numbers from research/nw-02-ground-water-rules.md and docs/research/world/nw-02-walk5-ground.md):
 1. Ground province: each land region belongs to one of seven ground provinces read from its research (delta marsh,
    dark swamp forest, jungle, river lands, red clay, grassland coast, windswept isles). A habitat paints its 3 to 5
    materials (PALETTE) blended 45% with its province's accent for that kind of ground (PROVINCES accent), so the same

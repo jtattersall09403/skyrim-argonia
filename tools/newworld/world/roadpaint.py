@@ -2,7 +2,7 @@
 (tools/places/build.py plan_paths) and the place studio (tools/places/studio/web/js/path_paint.js) all follow, with no
 smoothing after it: the rule is soft by itself, so all three paint the same numbers.
 
-Measured (docs/research/nw-02-walk5-ground.md, section 2):
+Measured (docs/research/world/nw-02-walk5-ground.md, section 2):
 - Skyrim paints the ground under a road mesh with the region's dirt LTEX. Over six holds' straight road pieces its
   mean weight is 0.91 to 0.99 at 3 m from the spine (the mesh's surface edge is at 3.45 m) and falls to 0.39 to 0.78
   at 8 m; the steepest metre of any hold's mean ramp is 0.17 (Whiterun, 5 to 6 m), 0.31 a vertex. Ours is one straight

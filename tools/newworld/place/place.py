@@ -60,7 +60,7 @@ The recipe (numbers from research/nw-02-flora-rules.md, nw-02-ground-water-rules
    within ROAD_BODY_CLEAR of the walking width, the wider of the class's surface (paint_full_m) and the strip the
    navmesh marks as road (tools.navmesh.inputs.ROAD_HALF_UNITS) either side of the spine. Skyrim's navmesh is cut
    round a plant, a rock or a log whose collision rises to body height whatever its width
-   (docs/research/nw-02-walk5-navmesh.md), so a wide hull at a large scale is kept off the road by that hull. A
+   (docs/research/world/nw-02-walk5-navmesh.md), so a wide hull at a large scale is kept off the road by that hull. A
    natural reference that falls short is refused; road dressing is moved straight out from the road by what it
    falls short (its offset is its collision's near side), and dropped only when four moves do not clear it.
 7. Seating by the mesh (audit.py), last, over every placed thing, its x, y and form id kept: a standing tree's or a
