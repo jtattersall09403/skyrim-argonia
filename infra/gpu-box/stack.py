@@ -901,8 +901,11 @@ def cmd_stage(a):
             else:
                 if not archive_path(m).exists():
                     fetch_one(m, secret("NEXUS_API_KEY"))
+                # room is asked before the old copy goes (it is freed first, so it counts): a refused row keeps its
+                # staged copy, never left with none (htbm-cipactli, 2026-11-30)
+                held = sum(f.stat().st_size for f in data.rglob("*") if f.is_file() and f.stat().st_nlink == 1) if data.is_dir() else 0
+                room(max(0, stage_need(m, archive_path(m).stat().st_size) - held), f"unpack {m['id']}")
                 shutil.rmtree(data, ignore_errors=True)
-                room(stage_need(m, archive_path(m).stat().st_size), f"unpack {m['id']}")  # unpacked plus staged copy
                 resume = None
                 unpack(archive_path(m), src)
                 for inner in sorted(src.glob("*.rar")) if m.get("inner_rars") else ():  # an archive of rars (Harvestables)
