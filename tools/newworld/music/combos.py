@@ -11,11 +11,16 @@ region's soundscape), and for the regions the six drafted places stand in (RARE)
 fight (a battle piece). Not rendered, and said so on the page: the other periods (dawn, morning, evening, dusk; the
 Listen page on the studio has them without music), rain for the other regions, fights elsewhere, the boss pieces.
 
-The model: MIX_SECONDS of stereo at 44.1 kHz. The music piece starts at 0 at -16 LUFS, as the soundtrack pack builds
-every slot. The soundscape is soundscape_mix's: a looping descriptor plays throughout; a one-shot is rolled once a
+The model: MIX_SECONDS of stereo at 44.1 kHz. The music piece starts at 0 at the level the soundtrack pack builds
+every slot to (soundtrack.TARGET_LUFS). The soundscape is soundscape_mix's: a looping descriptor plays throughout; a one-shot is rolled once a
 second against its chance (each layer heard at least once); our sounds are set to their target loudness through their
 high-pass, as the pack builds them; the load order's sounds play at their authors' level less the descriptor's static
-attenuation. One fixed gain (HEADROOM_DB) on every mix keeps peaks under 0 dBFS without changing any balance. No
+attenuation. Then the engine's sound categories (Skyrim.esm SNCT, read by `ArgoniaPlugin soundcal`): every sound's
+volume is the product of its category's static multiplier and its parents', and of the menu slider's default where the
+category is on the menu. Music (AudioCategoryMUS) is 0.7 x 0.5 (slider) x 0.9 (master) = 0.315, -10.0 dB; the region
+sounds (AudioCategoryAMB, AMBr and MuteSubmerged, under SFX) are 0.9 (SFX) x 0.9 (master) = 0.81, -1.8 dB; so music
+sits 8.2 dB lower against the soundscape than its file alone says. One fixed gain (PAGE_GAIN_DB) on every mix brings
+the page to a listening level without changing any balance. No
 reverb, no distance or direction model beyond a one-shot's random pan, no weather sounds of the weather record (thunder),
 no silence between music tracks. Mixes hold Skyrim's and the mods' sounds: they live under out/ and in the private
 bucket (nw/explorer/mix/), never in git.
@@ -36,9 +41,11 @@ from tools.newworld import soundscape as S  # noqa: E402
 from tools.newworld import soundscape_mix as M  # noqa: E402
 from tools.newworld.music import soundtrack as T  # noqa: E402
 
-VERSION = "1"
+VERSION = "2"
 MIX_SECONDS, SR = 120, 44100
-HEADROOM_DB = -4.0
+PAGE_GAIN_DB = 5.0
+MUSIC_CATEGORY_DB = -10.03   # AudioCategoryMUS 0.7 x default slider 0.5 x _AudioCategoryMaster 0.9
+AMBIENT_CATEGORY_DB = -1.83  # AudioCategoryAMB/AMBr 1.0 x AudioCategorySFX 0.9 (slider 1.0) x _AudioCategoryMaster 0.9
 RARE = ["murkwood", "valley-of-storms", "barsaebica"]   # the regions of the six drafted places of Act I
 CACHE = Path.home() / ".argonia/cache/explorer-mix"
 BUCKET = M.BUCKET + "/nw/explorer/mix"
@@ -83,7 +90,7 @@ def combos() -> list[dict]:
 
 def key(c: dict, files: dict) -> str:
     P = S.pieces()
-    parts = {"v": VERSION, "s": MIX_SECONDS, "h": HEADROOM_DB, "c": {k: c[k] for k in ("entries", "music")},
+    parts = {"v": VERSION, "s": MIX_SECONDS, "h": [PAGE_GAIN_DB, MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
              "files": {e["src"]: files.get(e["src"]) for e in c["entries"]},
              "kept": {e["src"]: [P[e["src"][6:]].get(k) for k in ("kept", "target_lufs", "highpass_hz")]
                       for e in c["entries"] if e["src"].startswith("piece:")}}
@@ -114,9 +121,9 @@ def ours(pid: str):
 
 
 def music(slot: str):
-    """A music slot as the pack builds it: -16 LUFS integrated, from the made piece in the bucket."""
+    """A music slot as the pack builds it (TARGET_LUFS integrated), from the made piece in the bucket."""
     import numpy as np
-    npy = CACHE / "music" / f"{slot}.npy"
+    npy = CACHE / "music" / f"{slot}{T.TARGET_LUFS}.npy"
     if npy.exists():
         return np.load(npy)
     npy.parent.mkdir(parents=True, exist_ok=True)
@@ -124,7 +131,7 @@ def music(slot: str):
         src, wav = Path(t) / "m.mp3", Path(t) / "m.wav"
         subprocess.run(["aws", "s3", "cp", f"{M.BUCKET}/nw/music/ours/{slot}.mp3", str(src), "--region", "eu-west-2",
                         "--only-show-errors"], check=True)
-        T.gain_to(src, wav, S.LEVELS["music_lufs"], channels=2)
+        T.gain_to(src, wav, T.TARGET_LUFS, channels=2)
         a = pcm(wav)
     np.save(npy, a)
     return a
@@ -139,7 +146,7 @@ def stems(c: dict, src: dict, k: str) -> dict:
     m = music(c["music"])[:n]
     a = np.zeros((n, 2), np.float32)
     a[:len(m)] = m
-    out["music:" + c["music"]] = a
+    out["music:" + c["music"]] = a * np.float32(10 ** (MUSIC_CATEGORY_DB / 20))
     for e in c["entries"]:
         s = e["src"]
         if s not in src or not src[s]["files"]:
@@ -162,7 +169,7 @@ def stems(c: dict, src: dict, k: str) -> dict:
                 x, at, pan = clip(), int((t + rng.random()) * SR), rng.uniform(-0.6, 0.6)
                 end = min(n, at + len(x))
                 stem[at:end] += x[: end - at] * np.array([min(1, 1 - pan), min(1, 1 + pan)], np.float32)
-        out[s] = stem
+        out[s] = stem * np.float32(10 ** (AMBIENT_CATEGORY_DB / 20))
     return out
 
 
@@ -185,13 +192,13 @@ def level(a) -> float | None:
         return None
     rel = -0.691 + 10 * np.log10(z.mean()) - 10
     z = z[-0.691 + 10 * np.log10(z) > rel]
-    return round(-0.691 + 10 * np.log10(z.mean()) + HEADROOM_DB, 1)
+    return round(-0.691 + 10 * np.log10(z.mean()) + PAGE_GAIN_DB, 1)
 
 
 def render(c: dict, src: dict, k: str, dst: Path) -> dict:
     import numpy as np
     st = stems(c, src, k)
-    mix = sum(v for v in st.values() if v is not None) * np.float32(10 ** (HEADROOM_DB / 20))
+    mix = sum(v for v in st.values() if v is not None) * np.float32(10 ** (PAGE_GAIN_DB / 20))
     fade = int(3 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
     peak = float(np.abs(mix).max())

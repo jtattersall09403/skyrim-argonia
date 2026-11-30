@@ -33,7 +33,7 @@ DEPS = ROOT / "mods/dependencies.json"
 BUCKET = "s3://argonia-private-050977237313"
 OWNER, OURS = f"{BUCKET}/nw/music/owner/", f"{BUCKET}/nw/music/ours/"
 FORMATS = (".wav", ".mp3", ".flac", ".m4a")
-TARGET_LUFS, TRUE_PEAK = -16.0, -1.5  # integrated loudness every slot is set to; stings the same
+TARGET_LUFS, TRUE_PEAK = -23.0, -1.5  # integrated loudness every slot is set to (Skyrim's exploration tracks: -21.7 to -23.6); stings the same
 STING_SECONDS, FADE = 12, 2  # a sting is cut at its `cut_s`, fading out from its `fade_from_s` (else FADE s before)
 TAR = "built-argonia-soundtrack.tar"
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
@@ -150,7 +150,7 @@ def loudness(path):
 
 def audible(lufs, peak, target=TARGET_LUFS):
     """A built slot is at its target loudness (within 3 LU) with a real peak: no silent or near-silent file ships."""
-    return abs(lufs - target) <= 3 and peak > target + 6  # -10 dBFS at -16; sting-death, soft at -16, peaks at -6.3
+    return abs(lufs - target) <= 3 and peak > target + 6  # a real peak at least 6 dB over the target
 
 
 def verify(folder):

@@ -74,9 +74,9 @@ sounds different from the country around it; the soundscape under both stays the
 
 ## Levels, against the music
 
-The music is built to -16 LUFS. Our beds are built to -30 LUFS (14 LU under), near one-shots (the mud flats) to -22
-(6 LU under) at chances 0.005-0.05, far calls to -28 with 6 dB of static attenuation at 0.005-0.01, and alarm calls to
--18 (2 LU under the music) so they are heard over the bed. Our one-shots carry 3-6 dB of volume variance and 4-6 % of
+The music is built to -23 LUFS, Skyrim's exploration level, and the engine plays it about 8 dB lower against the
+region sounds (the sound categories: music.md "Loudness"). Our beds are built to -30 LUFS, near one-shots (the mud flats) to -22 at chances 0.005-0.05, far calls to -28 with 6 dB of static attenuation at 0.005-0.01, and alarm calls to
+-18 so they are heard over the bed. Our one-shots carry 3-6 dB of volume variance and 4-6 % of
 pitch variance. The load order's descriptors keep their authors' levels.
 
 ## Alarm calls

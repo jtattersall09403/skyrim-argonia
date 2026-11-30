@@ -105,7 +105,7 @@ def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
     table = ""
     if rows:
         table = ('<h3 style="margin-top:1rem">How loud each sound is</h3><p class="feel">Loudness is measured in LUFS: the closer '
-                 'to 0, the louder, and every 6 LU less is about half as loud to the ear. Our music is set to -16. A sound made by the '
+                 'to 0, the louder, and every 6 LU less is about half as loud to the ear. Our music is set to -23, the level of Skyrim's own exploring music. A sound made by the '
                  'model comes out at whatever level it likes, so each one is set to its own target in the game build. The last column is '
                  'the share of the sound\'s energy below 150 Hz, the deep rumble a phone speaker cannot play; a sound with most of its '
                  'energy there is cut at 150 Hz first, so the part that is heard is set to the target. The copies you play on this page '
@@ -118,8 +118,8 @@ def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
            '<p class="note">The soundscape is the natural sound of each region, by period of the day, built in layers. A bed is a '
            'sound that loops all the time underneath, such as rain or insects. A far sound is a creature heard now and then from a long '
            'way off. An alarm is the cry of animals that see a predator. Layers marked <span class="tag">ours</span> are new sounds made '
-           'for this game and play here; the rest are the sounds of Skyrim and the mods we use, heard in the game only. In the game our '
-           'beds sit 14 LU under the music, our far sounds 12 LU under it and our alarms 2 LU under it, so the alarm is heard over the bed.</p>',
+           'for this game and play here; the rest are the sounds of Skyrim and the mods we use, heard in the game only. The alarm is '
+           'the loudest of our sounds, so it is heard over the bed.</p>',
            '<p class="feel">The full mixes above put each region\'s layers together with its music. To hear the other periods of '
            'the day (dawn, morning, evening and dusk) without music, open the '
            '<a href="https://studio.jacktat-play.stream/listen/">Listen page</a> on our studio server.</p>', table,
@@ -174,13 +174,13 @@ def mix_section(out: Path, regs) -> str:
          f'{C.MIX_SECONDS // 60} minutes long, long enough to hear the loops come round and the one-off calls come and go.</p>',
          '<p class="feel">How the mix is made. The looping sounds play throughout. Each one-off call is drawn once a second at the '
          'chance its record gives it, at a random place from left to right, and every call is heard at least once. Each sound is set '
-         'to the level the game build gives it, and the music is set to -16 LUFS, the level every piece of our music is built to. '
+         'to the level the game build gives it, and the music is set to -23 LUFS, the level of Skyrim\'s own exploring music. '
+         'Then the game\'s own volume settings are applied as a new game starts them: the game plays music at about a third of '
+         'its volume and the sounds of the land at about four fifths, so the music sits 8 dB lower against the soundscape than '
+         'its file alone would suggest. A player who moves the music or effects slider changes that balance. '
          'Nothing else is modelled: there is no echo or reverb, the listener stands still, and the thunder of a storm is not heard '
          '(it belongs to the weather, not to the soundscape). The game also leaves silent gaps between pieces of music, which these '
          'mixes do not.</p>',
-         '<p class="feel">One thing here is our assumption, not something the game data gives. The balance between the music and '
-         'the soundscape takes the game\'s music and sound-effects volume settings to be equal. A player who turns the music '
-         'down hears more of the soundscape.</p>',
          f'<p class="feel">What is rendered: every region by day (11:00 to 16:00) and by night (21:00 to 05:00) in fair weather '
          f'with its exploring music; every city and every region\'s town music by day and by night over its region\'s '
          f'soundscape; and for {rare}, where the six drafted places stand, rain (storms sound the same here) by day and by night, '

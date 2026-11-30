@@ -73,7 +73,7 @@ model), 2026-11-12:
 Brightness sits at 1100-1600 Hz through the body and falls to 100-400 Hz only in the tail. For comparison, Skyrim's
 exploration tracks measure -23.1 (day 01), -23.6 (day 02) and -21.7 (night 01) LUFS; their loudest 3 s reach -14.6
 to -18.4 against -8.0 to -10.0 for the level-up tracks. So the level-up music is about 9 LU louder than Skyrim's
-normal music, not quieter, and 2-3 LU louder than our -16 LUFS slots.
+normal music, not quieter, and about 9 LU louder than our slots (built to -23 LUFS, Skyrim's exploration level).
 
 In plain words: a soft, slow, sustained and very wide chord wash with no drums, no beat and no tune to follow, sitting
 level for eight seconds, swelling gently to one peak two thirds through (12-13 s), then falling away in under three
@@ -87,8 +87,8 @@ when that cut is within 5 dB mean of Skyrim's envelope, peaks at 10.5-14 s, has 
 centroid of 810-1680 Hz and a percussive share of at most 0.25. Three passed: t8 (kept: shape 2.8 dB, 0.63 onsets/s,
 971 Hz, percussive 0.02, side/mid 0.79), t11 (3.0 dB, 1.32, 937 Hz) and t10 (4.6 dB, 1.11, 899 Hz). Ours are
 darker (about 900-970 Hz against 1250) and have less percussive energy than Skyrim's; every Lyria take was darker.
-The slot is built to -19 LUFS (`target_lufs`): Skyrim's ratio would put it at -7 LUFS, louder still, so the
-owner's ear (the -16 excerpt was too loud) sets it 3 LU under our music; `check` measures it against its own target.
+The slot is built to -26 LUFS (`target_lufs`): Skyrim's ratio would put it at -7 LUFS, louder still, so the
+owner's ear (the excerpt at our music's level was too loud) sets it 3 LU under our music; `check` measures it against its own target.
 
 ### Sources for the feel
 
@@ -159,15 +159,14 @@ To put your own music in a slot:
 3. Run `python3 tools/newworld/music/soundtrack.py build` on the build machine, then `stack.py stage` on the play
    machine.
 
-The tool converts every slot to 44.1 kHz 16-bit stereo WAV at the same loudness (-16 LUFS integrated, peaks under
+The tool converts every slot to 44.1 kHz 16-bit stereo WAV at the same loudness (-23 LUFS integrated, peaks under
 -1.5 dB; a slot's own `target_lufs` sets a deliberately quieter one), cuts stings at their `cut_s` with the fade out from their `fade_from_s` (else the last 2 s), cuts an `excerpt` slot from the file in its `of` slot at its `start_s`-`end_s` with its fades, and uses your file in place of ours. Our piece stays in the bucket (`ours/`)
 as the alternative: delete your file and build again to go back. `soundtrack.py check` lists each slot and whether
-it holds our piece or your file, and measures every slot of the built pack: a slot more than 3 LU off its target (-16 LUFS or its
+it holds our piece or your file, and measures every slot of the built pack: a slot more than 3 LU off its target (-23 LUFS or its
 `target_lufs`) or peaking less than 6 dB over that target fails, and `build` ships nothing while any slot fails. The tools use the system ffmpeg
 (`/usr/bin/ffmpeg`; `FFMPEG` names another). The theme slot holds the owner's Overture now. To hear an alternative of a slot, copy one of its `alternatives` in pieces.json into the slot and build again.
 
-Loudness: -16 LUFS is a common game-music level; Skyrim's exploration tracks measure -21.7 to -23.6 LUFS and its
-level-up tracks -13.0 to -14.3 (above). Format: the engine plays `.wav` music
+Loudness: -23 LUFS, Skyrim's own exploration level (its tracks measure -21.7 to -23.6 LUFS; its level-up tracks -13.0 to -14.3, above). The engine then plays music through its music category, 0.7 x the menu slider's default 0.5 x the master 0.9 (Skyrim.esm SNCT), against 0.9 x 0.9 for the region sounds: music sits about 8 dB lower against the soundscape than the files alone say. At -23 LUFS our music stands against our soundscape as Skyrim's stands against its own. Format: the engine plays `.wav` music
 tracks; WAV is shipped (about 500 MB). A move to `.xwm` would be a conversion step at deploy on the play machine.
 
 ## In game (Bethesda's way, decision 0034)

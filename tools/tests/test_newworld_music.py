@@ -89,9 +89,20 @@ def test_a_cut_excerpt_is_audible_and_silence_is_refused(tmp_path):
     assert not soundtrack.audible(-70.0, -200.0)
 
 
+def test_the_music_is_built_to_skyrims_exploration_loudness():
+    """Skyrim's exploration tracks measure -21.7 to -23.6 LUFS (docs/design/music.md); ours sit in that range, so the
+    music stands against the soundscape as Skyrim's does (decision 0034), and the soundscape's levels say the same."""
+    import sys
+    sys.path.insert(0, str(REPO / "tools/newworld/music"))
+    import soundtrack
+    from tools.newworld import soundscape
+    assert -23.6 <= soundtrack.TARGET_LUFS <= -21.7
+    assert soundscape.LEVELS["music_lufs"] == soundtrack.TARGET_LUFS
+
+
 def test_a_slot_with_its_own_target_is_built_and_checked_at_that_loudness(tmp_path):
     """A deliberately quiet slot (`target_lufs`) is converted to its own level, and check measures it against that
-    level, not the shared -16 LUFS."""
+    level, not the shared target."""
     import shutil
     import subprocess
     import sys
@@ -108,10 +119,10 @@ def test_a_slot_with_its_own_target_is_built_and_checked_at_that_loudness(tmp_pa
     subprocess.run([soundtrack.FFMPEG, "-v", "error", "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=20:amplitude=0.5",
                     str(src)], check=True)
     out = tmp_path / "quiet.wav"
-    soundtrack.convert(src, out, None, None, -24.0)
+    soundtrack.convert(src, out, None, None, soundtrack.TARGET_LUFS - 8)
     lufs, peak = soundtrack.loudness(out)
-    assert abs(lufs - -24.0) < 1
-    assert soundtrack.audible(lufs, peak, -24.0)
+    assert abs(lufs - (soundtrack.TARGET_LUFS - 8)) < 1
+    assert soundtrack.audible(lufs, peak, soundtrack.TARGET_LUFS - 8)
     assert not soundtrack.audible(lufs, peak)
 
 

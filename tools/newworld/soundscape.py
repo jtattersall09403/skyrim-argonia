@@ -35,13 +35,13 @@ ORDER = list(PERIODS)
 LAND_NIGHT = ["dusk", "night"]
 ALL_DAY = ORDER
 
-# levels, relative to the music (every music slot is built to -16 LUFS integrated): what a layer is built or set to
+# levels, relative to the music (every music slot is built to -23 LUFS integrated, Skyrim's exploration level): what a layer is built or set to
 LEVELS = {
-    "music_lufs": -16.0,
-    "bed": "-30 LUFS for our beds (14 LU under the music); the load order's beds as their authors set them",
-    "one_shot": "-22 LUFS for our one-shots (6 LU under the music), at chances 0.005 to 0.05",
+    "music_lufs": -23.0,
+    "bed": "-30 LUFS for our beds (7 LU under the music); the load order's beds as their authors set them",
+    "one_shot": "-22 LUFS for our one-shots (at the music's level), at chances 0.005 to 0.05",
     "far": "-28 LUFS for far creature calls, with 6 dB of static attenuation on the descriptor, chance 0.005 to 0.01",
-    "alarm": "-18 LUFS for alarm calls (2 LU under the music), so an observant player hears them over the bed",
+    "alarm": "-18 LUFS for alarm calls (5 LU over the music), so an observant player hears them over the bed",
 }
 
 DRY = "Pleasant, Cloudy"   # a layer quiet in rain (Skyrim's cicada beds; birds fall silent in heavy rain)
