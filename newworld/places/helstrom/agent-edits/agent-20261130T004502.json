@@ -1,0 +1,162 @@
+{
+ "save_id": "agent-20261130T004502",
+ "place_id": "helstrom",
+ "name": "the carpenter's house: two share a bare double by the south wall, the mat across the inner doorway taken up; the trader's second mat in the front room",
+ "at": "2026-11-30T00:45:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the rustic log frame of the carpenter hut own beds, which fits its corners where the plank frame cut into the table and shelf (owner #108)",
+    "swapped_from": "ArgoniaOwn.esp:000A4B"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A57",
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "two of Zhasa-Lok's household share a bare double by the south wall: the carpenter's house cannot hold six single places with a way between, and the mat laid in the inner doorway is taken up",
+    "swapped_from": "ArgoniaOwn.esp:000A4B"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T00:45:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8367.497,
+     -2959.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T00:45:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK692PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK692PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8342.0,
+     -2568.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T00:45:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7130.0,
+     -5600.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7620.0,
+     -5240.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T00:45:02Z"
+  }
+ ]
+}
