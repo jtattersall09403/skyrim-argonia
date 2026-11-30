@@ -1130,6 +1130,33 @@
     "place_wealth:jal-veesa",
     "place_give:jal-veesa/2"
    ]
+  },
+  {
+   "person": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
+   "give_seq": 9,
+   "gold": 500,
+   "items": [
+    {
+     "item": "Skyrim.esm:09E2AF",
+     "count": 1,
+     "why": "Restoration, Novice: Healing, the first of the weir-warden's Cure spells"
+    },
+    {
+     "item": "Skyrim.esm:0A271D",
+     "count": 1,
+     "why": "Restoration, Apprentice: Fast Healing, the most his sheet sells"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "magicka draughts (T1), as every spell seller keeps a few"
+    }
+   ],
+   "why": "the weir-warden's sheet, Water and Cure spells to Apprentice (place record trader-spells; magic.json sellers: jal-veesa, the weir-warden): the Cure half from Skyrim's Restoration tomes to Apprentice; the Water half (Magic Expanded's water spells, and its Cure Disease and Cure Poison retiered to Apprentice) joins the sheet when the magic patch's tomes are in the catalogue (docs/phases/nw-magic.md); vanilla's spell vendor gold, 500",
+   "cites": [
+    "place_give:jal-veesa/9",
+    "newworld/sources/magic/magic.json"
+   ]
   }
  ],
  "deliveries": [
