@@ -30,7 +30,7 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 |---|---|---|---|---|---|---|
 | M1 | §16 | The four calls recorded in owner-rulings | the owner's reply | now | docs/owner-rulings.md | done (254054aca) |
 | M2 | §3a, §3b, §14 | Rows in `mods/dependencies.json` (group `magic`, after `magic-expanded`) and credits in `mods/sourcing-register.json`: Odin 46000/793864, Apocalypse 1090/793875, Elemental Destruction Magic Redux 37211/324214, Triumvirate 39170/237933, Fourth Era Spell-Crafting 157287/690661, Dynamic Persistent Forms 116001/494598, Apothecary 52130/447818, Harvest Overhaul Redone 2398/230540 (FOMOD: Plants and Creatures) | #111's move landed | stack | branch `magic-stack` | owed |
-| M3 | §3, §4 | The tome-injecting start quests on the vanilla-shutdown list (`mods/allowed-quests.json`): `ODN_PopulateLists_Script`, `WB_PopulateLists_Quest`, `TVR_PopulateSpellBooks2_Quest`, `ZZEDMStartQuest`; their feature quests and Apothecary's `MAG_GeneralControllerQuest` stay allowed | M2 | stack | branch `magic-stack` | owed |
+| M3 | §3, §4 | The tome-injecting start quests turned off in `tools/ArgoniaPlugin/shutdown.json` (`quests_sge_off`, which refuses an id it cannot find or that is not Start Game Enabled): `ODN_PopulateLists_Script`, `WB_PopulateLists_Quest`, `TVR_PopulateSpellBooks2_Quest`, `ZZEDMStartQuest`, each id confirmed from the staged plugin first; their feature quests and Apothecary's `MAG_GeneralControllerQuest` stay on; `mods/allowed-quests.json` regenerated from the staged load order | M5 | patch | magic.json `mods` | owed |
 | M4 | §3, §5 | `stack.py fetch --record` writes each new row's archive and sha256; `tools/stack_check.py` reads `EM03SpellCrafting.dll` and `DynamicPersistentForms.dll` from the fetched archives (passed from the evidence copy) | M2 | stack | world-build skill, Stack changes | owed |
 | M5 | §14 | Stage, push, houseCARL sweep (no missing master, no contested DLL) and the main-menu load with the eight rows | M4 | stack | world-build skill | owed |
 | M6 | §5, §16 call 2 | First play: Fourth Era Spell-Crafting's book opens its menu. If the DLL fails, our own spellmaking plugin is planned in its place (the only fallback) | M5, M27 | the first deploy after *patch* | owner-walk-checks | owed |
@@ -49,7 +49,7 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 | M19 | §15, §8 | Place records: a `communion` give kind, and one communion give at each of the 17 trees naming its power and deed | M18 | stack | branch `magic-stack` | owed |
 | M20 | §12 | Tomes found: Velothi ruins the Adept tomes; Ayleid ruins of Barsaebica Bone Spirit, Mass Soul Trap, Thundering Grasp; Kothringi ruins Darkness, Reveal Secrets; Naga camps poison tomes; wrecks foreign tomes; the two Master summons at the Murkwood dream-wallow and the Valley of Storms nest; Masters never sold | M10, M11; the place drafted | each ruin's, camp's and wreck's draft | place-stock skill; nw-09, nw-11 | owed |
 | M21 | §7 | Disease and poison traps (Skyrim's own records) in ruins and caves | the dungeon drafted | each dungeon's draft | place-stock skill; nw-09, nw-11 | owed |
-| M22 | §4 | Harvestables take Harvest Overhaul Redone's yields; the census (`tools/newworld/ecology/census.py`) reads Apothecary's ingredient effects; the traders' kits show the new numbers | M5 | stack (the rebuild after #111's move) | nw-03b (ecology) | owed |
+| M22 | §4 | Alchemy in the ecology: the harvestables place vanilla FLOR records by reference, so they take Harvest Overhaul Redone's yields and Apothecary's ingredient effects from the load order with no change of ours (the census lists ingredients, not effects; the kits list goods, not numbers). Owed: the four FLOR and INGR records the harvest stage mints itself (`out/newworld/plugin/ecology/harvest/records.json`) take a yield in Harvest Overhaul Redone's pattern | M5 | patch | nw-03b (ecology) | owed |
 | M23 | §4 | Lilmoth's Black-Tongue Brews sells poisons and potions from the kits; Aroxhu's dye-and-sap alchemy table beside the Hist and the shops' tables are the stations (no portable station) | the place drafted | Lilmoth's and Aroxhu's drafts | place-stock, place-dressing; nw-08, nw-09 | owed |
 | M24 | §15 | `story/lore/topics/magic-practice.md`: the two traditions, the five schools, native conjuration as calling the marsh's creatures, communion | none | now | lore | done |
 | M25 | §15, §10 | `story/design/quests/spell-groups.md` gains the new mods' spells (it lists what is in the game), the story explorer regenerated and republished | M2 | stack | branch `magic-stack` | owed |
@@ -73,8 +73,10 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 
 On the build VM, the main tree level with origin, no rebuild running:
 
-1. `tooling/lane_land.sh <worktree>` with the branch `magic-stack` (its commits: the mod rows and credits, the
-   shutdown quests, the research place records' magic gives, spell-groups).
+1. `tooling/lane_land.sh <worktree>` with the branch `magic-stack` (its commits: the eight mod rows with their
+   plugins in load order, credits and AI-clause evidence; the research records' magic gives and the `communion`
+   give kind; spell-groups). Each row's `check` says its plugin file names are read from the archive at the first
+   fetch: correct a name there if the fetch shows another.
 2. `python3 infra/gpu-box/stack.py fetch --record` (writes the eight new rows' archives and sha256; commit them).
 3. `python3 tools/stack_check.py` over the two DLLs; `stack.py stage`; `stack.py push`; houseCARL on the play machine.
 4. `tools/newworld/rebuild.sh plan`, then the rebuild straight after the origin's move: `db` and what reads
