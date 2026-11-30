@@ -1,0 +1,345 @@
+{
+ "save_id": "agent-20261130T180046",
+ "place_id": "jal-veesa",
+ "name": "World road kept clear (place-streets): the raised north pier (its two ends, the plank to the platform, its three woven fences and its marker) moved 1.5 m east together, its posts off the major road from Stormhold, still landing on the platform's deck; the landing boardwalk (walkway05) taken out, since the world road now takes its course to the landing gate and its least move (4.6 m) would have left it against the stockade beside the gate",
+ "at": "2026-11-30T18:00:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.5J4748PJCYFKEG44G6WMPZ3R64",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84538.29,
+     175417.8,
+     1180.23
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84391.29,
+     175388.8,
+     1180.23
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.AJ8S26MV0BGAV18C2YPGWR9B2H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84538.29,
+     175671.8,
+     1180.23
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84391.29,
+     175642.8,
+     1180.23
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.W9NC05HAB60XX929F64D2R78ZX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84537.72,
+     175280.57,
+     1190.16
+    ],
+    "rot": [
+     0,
+     0,
+     1.53589
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84390.72,
+     175251.57,
+     1190.16
+    ],
+    "rot": [
+     0,
+     0,
+     1.53589
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.6NBDH5FY1RX3KGHPTXD2M924Y7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84424.59,
+     175545.16,
+     1196.33
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 0.91,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84277.59,
+     175516.16,
+     1196.33
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 0.91,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.0K7K6BDMMTGB8GDX1VWJ2RWXWX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84655.18,
+     175545.16,
+     1196.33
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 0.91,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84508.18,
+     175516.16,
+     1196.33
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 0.91,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.YJADBSSRQGT6G034HDEJ16DMRJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84540.15,
+     175689.82,
+     1192.47
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84393.15,
+     175660.82,
+     1192.47
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.PTK3YQYYZX6N3DVWWTJ0CM7Z8N",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84544.52,
+     175533.88,
+     1196.93
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84397.52,
+     175504.88,
+     1196.93
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-30T18:00:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE",
+    "base": "King of the Murkmire.esp:1616D0",
+    "kind": "static",
+    "pos": [
+     -85663.45,
+     175173.13,
+     502.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.54159
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:14BB35",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "landing",
+    "walk": 122.0
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-30T18:00:46Z"
+  }
+ ]
+}
