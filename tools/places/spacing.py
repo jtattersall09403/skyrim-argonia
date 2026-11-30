@@ -60,6 +60,7 @@ INDOORS = {  # kind: (services indoors at least, day indoors at least, rooms wit
 OUTDOOR_TRADES = {"trader-blacksmith", "boat-stop", "coach-stop", "rootworm-stop", "trader-hunter",
                   "shrine-blessing", "communion"}   # the forge, the landing, the pool and the Hist stand outdoors
 OUTDOOR_DETAIL = ("stall", "forge", "tanning")     # a service the record sets at a stall (Skyrim's outdoor market)
+STATED = {"store", "shrine", "quest"}   # draft.plan.indoors.buildings `holds` that is a reason to enter an empty room
 
 
 def lab(s: dict) -> str:
@@ -289,7 +290,9 @@ def indoor_findings(files: dict, kind: str) -> list[dict]:
     rooms = [s for s in files.get("spaces") or {} if s != "exterior"]
     svc_in = svc_out = 0
     day = {"in": 0, "out": 0}
-    busy = set()
+    # a room the plan gives a stated reason to enter with nobody in it (a store, a shrine, a quest's room)
+    plan = (((files.get("place") or {}).get("draft") or {}).get("plan") or {}).get("indoors") or {}
+    busy = {b["space"] for b in plan.get("buildings") or [] if b.get("holds") in STATED and b.get("why")}
     for who in people:
         work_space = ((who.get("work") or {}).get("space")) or "exterior"
         for s in who.get("services") or []:

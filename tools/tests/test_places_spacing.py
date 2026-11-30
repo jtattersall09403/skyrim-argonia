@@ -84,3 +84,11 @@ def test_a_stall_and_the_hist_may_stand_outdoors_and_a_guard_at_his_post_fills_a
     assert got[0]["services_out"] == 0 and got[0]["rooms_empty_by_day"] == []
     files["people"][1]["routine"] = files["people"][1]["routine"][1:]
     assert S.indoor_findings(files, "town")[0]["rooms_empty_by_day"] == ["Barracks"]
+
+
+def test_a_room_the_plan_states_a_reason_for_is_not_empty_but_a_household_claim_is_checked():
+    files = {"spaces": {"exterior": {}, "Vault": {}, "Home": {}}, "people": [],
+             "place": {"draft": {"plan": {"indoors": {"buildings": [
+                 {"space": "Vault", "holds": "quest", "why": "the thieves' line's strongroom"},
+                 {"space": "Home", "holds": "household", "why": "a family lives here"}]}}}}}
+    assert S.indoor_findings(files, "city")[0]["rooms_empty_by_day"] == ["Home"]

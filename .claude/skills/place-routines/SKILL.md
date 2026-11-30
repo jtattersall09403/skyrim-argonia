@@ -124,9 +124,10 @@ Buildings are worth entering because people work and live in them. Skyrim's meas
   with `draft.roles` or a studio edit, then run `people` again and read the share.
 - Day hours are spent where Skyrim spends them: work at the station or counter, meals at the home or the inn's
   table, idle hours at home or in company; walking, patrols, the forge and the stall are the outdoor quarter or third.
-- Every enterable building holds a service or someone by day (its household at home, a worker at its counter), or a
-  stated reason in the plan (a store, a shrine, a quest's room). `python -m tools.places spacing <place_id>`
-  (`place-check`) reports the place's shares against these numbers and names each empty building.
+- Every enterable building holds a service or someone by day (its household at home, a worker at its counter, guards
+  at their table in the post), or a stated reason in the plan: a `draft.plan.indoors.buildings` row
+  `{space, holds: store | shrine | quest, why}`. `python -m tools.places spacing <place_id>` (`place-check`) reports
+  the place's shares against these numbers and names each empty building.
 
 ## Spells people cast
 
