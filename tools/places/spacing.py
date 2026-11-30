@@ -51,7 +51,9 @@ DEPTH_KINDS = {"container", "furniture", "activator", "marker"}   # a load door 
 INDOORS = {  # kind: (services indoors at least, day indoors at least, rooms with someone or a service at least)
     "city": (0.70, 0.65, 1.0), "town": (0.70, 0.60, 1.0), "stronghold": (0.25, 0.60, 1.0),
     "tribal-camp": (0.25, 0.60, 1.0)}
-OUTDOOR_TRADES = {"trader-blacksmith", "boat-stop", "coach-stop", "rootworm-stop", "trader-hunter"}
+OUTDOOR_TRADES = {"trader-blacksmith", "boat-stop", "coach-stop", "rootworm-stop", "trader-hunter",
+                  "shrine-blessing", "communion"}   # the forge, the landing, the pool and the Hist stand outdoors
+OUTDOOR_DETAIL = ("stall", "forge", "tanning")     # a service the record sets at a stall (Skyrim's outdoor market)
 
 
 def lab(s: dict) -> str:
@@ -233,9 +235,15 @@ def indoor_findings(files: dict, kind: str) -> list[dict]:
             if work_space != "exterior":
                 svc_in += 1
                 busy.add(work_space)
-            elif s.get("kind") not in OUTDOOR_TRADES:
+            elif s.get("kind") not in OUTDOOR_TRADES and not any(w in (s.get("detail") or "").lower()
+                                                                 for w in OUTDOOR_DETAIL):
                 svc_out += 1
         if (who.get("role") or "") in ("guard", "hostile"):
+            for r in who.get("routine") or []:   # a guard awake in a room by day (the watch at its post) is someone there
+                sp = ((r.get("at") or {}).get("space")) or "exterior"
+                hours = range(int(r.get("start", 0)), int(r.get("start", 0)) + int(r.get("hours", 0)))
+                if sp != "exterior" and r.get("kind") != "sleep" and any(8 <= h % 24 < 20 for h in hours):
+                    busy.add(sp)
             continue
         for r in who.get("routine") or []:
             sp = ((r.get("at") or {}).get("space")) or "exterior"

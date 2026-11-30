@@ -645,7 +645,8 @@ def stations(st: Standing, log=print) -> None:
         found.setdefault(kind, []).append(row["id"])
         log(f"draft stations {st.place_id}: {kind} added in {space} for {owner['id']}")
     dec = st.place.get("draft") or {}
-    if dec.get("shrine"):
+    found["shrine"] = shrine_carrier(st, dec, found.get("shrine") or [], {a["id"] for a in added}, every, log)
+    if (dec.get("shrine") or {}).get("base"):
         st.bases.update(io.catalogue_bases({dec["shrine"]["base"]} - set(st.bases)))
         for a in [a for a in added if a["station"] == "shrine"]:
             row = next((r for r in st.ext if r["id"] == a["id"]), None)
@@ -656,7 +657,34 @@ def stations(st: Standing, log=print) -> None:
                 "found": {**(stn.get("found") or {}), **found}, "added": added,
                 "missing": [s for s in need if not found.get(s)]
                 + [s for s in (stn.get("missing") or []) if s == "shrine"]})
+    if not stn["found"].get("shrine"):
+        stn["found"].pop("shrine", None)
     seat_all(st.ext, st.G)
+
+
+def shrine_carrier(st: Standing, dec: dict, had: list[str], added: set[str], every: set[str], log=print) -> list[str]:
+    """The one thing that carries the place's promised shrine blessing (the build makes it the blessing's activator):
+    the drafter's choice, `draft.shrine.ref` (a Hist's tap where its minder kneels, the one ref standing in each of the
+    tree's living states), else what the place held that is a living Hist or a shrine itself (`run.SHRINE_EDID`; a
+    gland growth, its roots or a dead twin is none) or the young Hist this stage added. Returns the ids, one when
+    chosen."""
+    from tools.places.draft import run as R
+    pick = (dec.get("shrine") or {}).get("ref")
+    if pick:
+        if pick in every:
+            if had != [pick]:
+                log(f"draft stations {st.place_id}: the shrine blessing is carried by {pick} (draft.shrine.ref)"
+                    + (f"; {len(had)} other rows no longer listed as shrines" if had else ""))
+            return [pick]
+        log(f"draft stations {st.place_id}: draft.shrine.ref {pick} is no ref of the place; the shrine is chosen by rule")
+    edid = {r["id"]: str((st.bases.get(r.get("base")) or {}).get("edid", ""))
+            for sp in st.files["spaces"].values() for r in sp["refs"]}
+    keep = [i for i in had if i in added or R.SHRINE_EDID.search(edid.get(i, ""))]
+    gone = [i for i in had if i not in keep]
+    if gone:
+        log(f"draft stations {st.place_id}: {len(gone)} rows no longer listed as shrines (no Hist or shrine itself): "
+            + ", ".join(gone))
+    return keep
 
 
 def jail_stage(st: Standing, log=print) -> None:

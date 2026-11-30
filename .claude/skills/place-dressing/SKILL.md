@@ -81,8 +81,10 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
   with the spell trader, the cooking pot at the inn), from bases carrying the station's keyword in the place's style
   (`draft.style_order` for a place of another people). The place's own outdoor station is worked before one added in
   a room. Look at each (`stations.added`); move one with `draft.add` and `draft.roles`.
-- A promised shrine blessing is carried by the source's Hist or shrine, a Hist placed by hand, else a young Hist the
-  tools add in the town's middle; look at it.
+- A promised shrine blessing is carried by one thing: the source's Hist or shrine, a Hist placed by hand, else a young
+  Hist the tools add in the town's middle; never a gland, a root or a dead twin. Where the Hist has quest states (a
+  sick and a healed tree are two refs), name the one ref standing in every living state, the tap where its minder
+  kneels, as `draft.shrine.ref` and run `draft stations`; the place map then shows one shrine. Look at it.
 
 ## Banners and signs
 

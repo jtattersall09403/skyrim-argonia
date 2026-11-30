@@ -822,7 +822,8 @@ def draft(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, r
 
 
 SHRINE_GIVE = "shrine-blessing"
-SHRINE_EDID = re.compile(r"^hist(tree|gland|trunk)|shrine|altar", re.I)   # a Hist itself, never its roots or pool
+# a living Hist itself (its tree or trunk), never a gland growth, its roots, a dead twin or its pool
+SHRINE_EDID = re.compile(r"^hist(?:tree|trunk)\d+(?:moss)?$|shrine|altar", re.I)
 SHRINE_BASE = "King of the Murkmire.esp:0D72B8"   # HistTree04: a young Hist, some 6 m tall
 
 
@@ -852,8 +853,10 @@ def add_shrine(place_id, gives, our, bases, stations, centre, paths_our, G) -> N
     if not any(g["give_kind_id"] == SHRINE_GIVE for g in gives):
         return
     stations["needed"] = sorted(set(stations["needed"]) | {"shrine"})
-    have = sorted(r["id"] for r in our if r.get("layer") == "place" and r.get("kind") != "door"
+    have = sorted((math.dist(r["pos"][:2], centre[:2]), r["id"]) for r in our
+                  if r.get("layer") == "place" and r.get("kind") != "door"
                   and SHRINE_EDID.search(str((bases.get(r["base"]) or {}).get("edid", ""))))
+    have = [i for _, i in have[:1]]   # one blessing, at the Hist nearest the town's middle
     stations["found"]["shrine"] = have
     if have:
         return

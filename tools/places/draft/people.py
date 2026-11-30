@@ -21,6 +21,8 @@ PERSON_GIVES = {
     # boatman who works the landing, a coach stop's carter waits where the road leaves the town; a rootworm stop's
     # root-tender is a townsman who calls the worm at the Hist beside his own life
     "boat-stop": "boatman", "coach-stop": "carter", "rootworm-stop": "resident", "trainer": "trainer", "follower": "resident",
+    # a Hist's communion is given by its tree's minder for a deed (magic.json `communion`), beside the minder's own life
+    "communion": "resident",
 }
 TRAVEL_MODE = {"boat-stop": "boat", "coach-stop": "coach", "rootworm-stop": "rootworm"}   # give -> travel mode
 STATIONS = {"forge", "anvil", "armour-workbench", "grindstone", "smelter", "tanning-rack", "alchemy-lab",

@@ -58,7 +58,8 @@ TRADE_JOB = {"trader-general": "JobMerchantFaction", "trader-blacksmith": "JobBl
              "trader-bookseller": "JobMiscFaction", "fence": "JobFenceFaction"}
 NOT_A_PLACE_SERVICE = {"combat-foes", "combat-boss", "combat-creature", "treasure", "boss-chest", "gold-hoard", "unique-item",
                        "harvest-common", "harvest-rare", "fishing", "ore-vein", "skill-book", "spell-tome", "word-wall",
-                       "standing-stone", "free-bed", "follower", "player-home", "altar-power"}
+                       "standing-stone", "free-bed", "follower", "player-home", "altar-power",
+                       "communion"}   # a Hist's communion is learnt in its deed's quest (learn_power), not served at the place
 
 
 # ---- geometry -------------------------------------------------------------------------------------------------------

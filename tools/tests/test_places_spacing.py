@@ -59,3 +59,18 @@ def test_indoor_shares_name_the_empty_rooms_and_the_shortfall():
     assert got[0]["services_in"] == 1 and got[0]["rooms_empty_by_day"] == ["Smithy"]
     says = " ".join(f["say"] for f in got[1:])
     assert "below 70%" in says and "Smithy" in says
+
+
+def test_a_stall_and_the_hist_may_stand_outdoors_and_a_guard_at_his_post_fills_a_room():
+    files = {"spaces": {"exterior": {}, "Barracks": {}},
+             "people": [{"id": "p1", "work": {"space": "exterior"},
+                         "services": [{"kind": "trader-innkeeper", "detail": "a fish-smoker's stall by the racks"},
+                                      {"kind": "communion"}, {"kind": "shrine-blessing"}],
+                         "routine": [{"start": 8, "hours": 12, "kind": "work", "at": {"space": "exterior"}}]},
+                        {"id": "g", "role": "guard", "routine": [
+                            {"start": 9, "hours": 3, "kind": "work", "at": {"space": "Barracks"}},
+                            {"start": 22, "hours": 11, "kind": "sleep", "at": {"space": "Barracks"}}]}]}
+    got = S.indoor_findings(files, "town")
+    assert got[0]["services_out"] == 0 and got[0]["rooms_empty_by_day"] == []
+    files["people"][1]["routine"] = files["people"][1]["routine"][1:]
+    assert S.indoor_findings(files, "town")[0]["rooms_empty_by_day"] == ["Barracks"]

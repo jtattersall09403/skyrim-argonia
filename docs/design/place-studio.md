@@ -1839,7 +1839,9 @@ their own cell (interior), as vanilla files them.
    topics, INFOs, conditions and script properties back (`dump`) and fails a stop unless one operator offers every
    route that has an arrival point, at the route's fare, to that arrival point, and unless the place has its own
    arrival point; the compiled `out/gpu/papyrus/TIF_ARG_BoatTravel.pex` is warned about when absent.
-   Shrines (`build.py plan_shrines`, `ArgoniaPlaces/Build/Shrine.cs`): each `shrine` row of `stations.added` is built
+   Shrines (`build.py plan_shrines`, `ArgoniaPlaces/Build/Shrine.cs`): the one thing carrying the blessing
+   (`stations.found.shrine`, which the `stations` stage writes: `draft.shrine.ref` when the drafter chose it, else the
+   place's living Hist or shrine itself, never a gland, root or dead twin; or the young Hist in `stations.added`) is built
    as vanilla's temple shrines are (measured on Skyrim.esm's ten TempleBlessingScript activators): the ref keeps its id
    and form key; its base becomes an activator of ours with the old base's model and `TempleBlessingScript`
    (`TempleBlessing`, `BlessingMessage`, `AltarRemoveMsg` = vanilla's 10E4F9). The blessing is a copy of vanilla's
