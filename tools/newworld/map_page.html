@@ -133,8 +133,8 @@ const placeById = Object.fromEntries(D.places.map(p => [p.id, p]));
 // ---- layers ----
 const LAYERS = [
   ["base", "Terrain"], ["pt", "Original map"], ["regions", "Regions"], ["danger", "Danger"],
-  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"], ["limit", "Worldspace limit"]];
-const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false, limit: false };
+  ["water", "Water"], ["roads", "Roads"], ["borders", "Borders"], ["places", "Places"], ["labels", "Names"], ["travel", "Fast travel"], ["limit", "Worldspace limit"], ["ws", "Worldspaces"]];
+const on = { base: true, pt: false, regions: true, danger: false, water: false, roads: true, borders: true, places: true, labels: true, travel: false, limit: false, ws: false };
 try { Object.assign(on, JSON.parse(localStorage.getItem("bm-layers") || "{}")); } catch (e) {}
 function drawLayerButtons() {
   $("#layers").innerHTML = LAYERS.map(([k, n]) => `<button aria-pressed="${!!on[k]}" data-k="${k}">${n}</button>`).join("");
@@ -248,6 +248,7 @@ function draw() {
   }
   if (on.travel) travelLinks();
   if (on.limit) drawLimit();
+  if (on.ws) drawWorldspaces();
   ctx.restore();
   if (on.places) for (const p of D.places) glyph(p);
   if (on.travel) travelStops();
@@ -548,6 +549,7 @@ function showPlace(id) {
     ["Morrowind cell", `<span class="mono">${p.cell[0]}, ${p.cell[1]}</span>`],
     ["Skyrim cell", `<span class="mono">${p.skyrim_cell[0]}, ${p.skyrim_cell[1]}</span>`],
     ["Game position", `<span class="mono">${p.world[0]}, ${p.world[1]}</span>`],
+    ["Worldspace", WS.places[p.id] ? esc(WS.places[p.id]) + (WS.worlds[0] && WS.places[p.id] !== WS.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
     ["Also called", p.alias.length ? p.alias.map(esc).join(", ") : null],
     ["Canon page", p.lore ? `<a href="https://en.uesp.net/wiki/${encodeURIComponent(p.lore.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(p.lore)}</a>` : null],
   ].filter(f => f[1] != null && f[1] !== "");
@@ -852,6 +854,19 @@ function limitWhere(o) {       // in words: how far the origin moves from where 
   const km = Math.sqrt(bd) / F.cell * 2 * 58.5 / 1000;
   const mv = !dx && !dy ? "where it is now" : [dx ? `${Math.abs(dx)} cells ${dx > 0 ? "east" : "west"}` : "", dy ? `${Math.abs(dy)} cells ${dy > 0 ? "north" : "south"}` : ""].filter(Boolean).join(" and ") + " of where it is now";
   return { mv, near: best ? `${km < 1 ? "beside" : km.toFixed(0) + " km from"} ${best.n}` : "" };
+}
+// ---- the worldspaces (docs/design/worldspaces.md): the mainland and each isle, its border where the player meets
+// "You cannot go that way"; an isle is reached only by its boat, a loading screen between
+const WS = D.worldspaces || { worlds: [], places: {} };
+function drawWorldspaces() {
+  ctx.save();
+  WS.worlds.forEach((w, i) => {
+    if (w.p.length < 6) return;
+    ctx.strokeStyle = i === 0 ? "#ffd34d" : "#6fd3ff"; ctx.lineWidth = 3 / view.s; ctx.setLineDash(i === 0 ? [] : [8 / view.s, 5 / view.s]);
+    ctx.beginPath(); ctx.moveTo(w.p[0], w.p[1]); for (let k = 2; k < w.p.length; k += 2) ctx.lineTo(w.p[k], w.p[k + 1]); ctx.closePath(); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = ctx.strokeStyle; ctx.font = `${14 / view.s}px sans-serif`; ctx.fillText(w.name, w.p[0] + 6 / view.s, w.p[1] - 6 / view.s);
+  });
+  ctx.restore();
 }
 function drawLimit() {
   const o = LIM.o, [x0, y1] = limPx(o[0] - LM.half, o[1] - LM.half), [x1, y0] = limPx(o[0] + LM.half, o[1] + LM.half), [ox, oy] = limPx(o[0], o[1]);

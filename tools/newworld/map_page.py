@@ -127,6 +127,27 @@ def limit_data() -> dict:
     return out
 
 
+def worldspace_data() -> dict:
+    """The worldspaces layer (docs/design/worldspaces.md): each worldspace's name and border, in map pixels at SCALE,
+    and each place's worldspace; the world file's plan when it is made, else the plan as the sources give it."""
+    from tools.newworld import worldspaces as W
+    try:
+        plan = W.load(f.OUT) or W.build(f.OUT)
+    except (FileNotFoundError, KeyError, ValueError):
+        return {"worlds": [], "places": {}}
+    worlds = [{"edid": plan["mainland"]["edid"], "name": plan["mainland"].get("name", "Mainland"), "off": [0, 0],
+               "border": plan["mainland"]["border"]}]
+    worlds += [{"edid": s["edid"], "name": s["name"], "off": s["offset"], "border": s["border"]} for s in plan["isles"]]
+    out = []
+    for w in worlds:
+        dx, dy = w["off"]
+        pts = [f.world_to_px(x - dx * W.CELL, y - dy * W.CELL) for x, y in w["border"]]
+        out.append({"edid": w["edid"], "name": w["name"], "off": w["off"],
+                    "p": [round(v * SCALE, 1) for xy in pts for v in xy]})
+    names = {w["edid"]: w["name"] for w in out}
+    return {"worlds": out, "places": {k: names.get(v, v) for k, v in plan["places"].items()}}
+
+
 def water_layer(region_names: dict) -> list:
     """The classified water bodies (tools/newworld/water_kinds.py) for the water editor, indexed by their number in
     the body raster (published beside the page as water_index.png at full resolution, for tapping)."""
@@ -268,7 +289,7 @@ def data(w: db.World) -> dict:
     bl = [{"k": k[0], "p": [round(v, 1) for xy in simplify(pts, 0.8) for v in xy]} for k, pts in borders.items()]
     frame = {"x0": f.X0_PX * SCALE, "y0": f.Y0_PX * SCALE, "cell": f.PX_PER_CELL * SCALE}
     return {
-        "limit": limit_data(),
+        "limit": limit_data(), "worldspaces": worldspace_data(),
         "places": places, "regions": regs, "cells": cells, "roads": roads, "borders": bl, "frame": frame,
         "cultures": {c.id: {"n": c.name, "hex": c.glyph_hex, "tint": c.tint_hex, "people": c.people,
                             "about": c.about, "why": c.why, "tier": c.statement_tier_id} for c in cultures.values()},
