@@ -1,0 +1,61 @@
+{
+ "save_id": "agent-20261130T190702",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g1: Sithis' beard lies on the log walk's boards, not a hand's breadth above them",
+ "at": "2026-11-30T19:07:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107318.9,
+     165614.3,
+     14.6
+    ],
+    "rot": [
+     0,
+     0,
+     1.0305
+    ],
+    "why": "lying on the log walk at the north bank end of the woven weir, under the moss draped from the walk; reached on foot along the north bank from the camp"
+   },
+   "before": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107318.9,
+     165614.3,
+     25.9
+    ],
+    "rot": [
+     0,
+     0,
+     1.0305
+    ],
+    "why": "lying on the log walk at the north bank end of the woven weir, under the moss draped from the walk; reached on foot along the north bank from the camp"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T19:07:02Z",
+   "answers": "g1"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g1",
+   "text": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "at": "2026-11-30T19:07:02Z",
+   "by": "owner"
+  }
+ ]
+}

@@ -464,7 +464,9 @@
   "agent-20261130T174914",
   "agent-20261130T174935",
   "agent-20261130T184356",
-  "agent-20261130T184844"
+  "agent-20261130T184844",
+  "agent-20261130T190658",
+  "agent-20261130T190702"
  ],
  "agent_answers": [
   {
@@ -764,6 +766,27 @@
    "owner_save": "open session",
    "rows": [
     "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
+   ]
+  },
+  {
+   "save": "agent-20261130T190658",
+   "stroke": 1,
+   "answers": "g3",
+   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.LOOK016PLACE",
+    "outpost-m11-m63.LOOK019PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261130T190702",
+   "stroke": 1,
+   "answers": "g1",
+   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "owner_save": "open session",
+   "rows": [
+    "quest.main.mn02/thing.mn02.sithis-beard"
    ]
   }
  ]
