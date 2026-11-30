@@ -118,6 +118,10 @@ Buildings are worth entering because people work and live in them. Skyrim's meas
 - A trade with a building of its own works in it: a smith beside an empty smithy, an apothecary at a table outside
   her shop are faults. Put the work stop in the room (its counter, its station) and the stall outside only where the
   source had one.
+- The `people` stage prints the place's share indoors at 13:00 beside its kind's measure. Where every trade works
+  outdoors (a fishing village at its weirs) the stage cannot reach the measure; close the gap by hand: each trade
+  that has a room of its own (a net loft, a plaiters' hut, the elder's hall) gets that room as its work stop, set
+  with `draft.roles` or a studio edit, then run `people` again and read the share.
 - Day hours are spent where Skyrim spends them: work at the station or counter, meals at the home or the inn's
   table, idle hours at home or in company; walking, patrols, the forge and the stall are the outdoor quarter or third.
 - Every enterable building holds a service or someone by day (its household at home, a worker at its counter), or a
