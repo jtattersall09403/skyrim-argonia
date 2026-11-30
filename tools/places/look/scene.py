@@ -32,6 +32,21 @@ def data_out() -> Path:
 # Each checkout (the main tree, a lane's worktree) has its own daemon, session and port: `out` is one shared
 # directory across worktrees, and a daemon serves the place files of the tree that started it.
 TREE = "main" if (ROOT / ".git").is_dir() else hashlib.sha1(str(ROOT).encode()).hexdigest()[:8]
+def _shared_out() -> None:
+    """A lane's worktree has no out/: link the main tree's, as the landing does, so nothing makes a real one."""
+    out = ROOT / "out"
+    git = ROOT / ".git"
+    if out.exists() or out.is_symlink() or not git.is_file():
+        return
+    main = Path(git.read_text().split("gitdir:", 1)[1].strip()).parents[2] / "out"   # <main>/.git/worktrees/<name>
+    if main.is_dir():
+        try:
+            out.symlink_to(main)
+        except OSError:
+            pass
+
+
+_shared_out()
 LOOK_OUT = Path(os.environ.get("LOOK_OUT", ROOT / "out" / "places" / "look" / TREE))
 LOOK_PORT = 8791 if TREE == "main" else 8800 + int(TREE, 16) % 180
 
