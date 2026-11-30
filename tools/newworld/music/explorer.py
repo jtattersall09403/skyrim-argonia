@@ -105,7 +105,7 @@ def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
     table = ""
     if rows:
         table = ('<h3 style="margin-top:1rem">How loud each sound is</h3><p class="feel">Loudness is measured in LUFS: the closer '
-                 'to 0, the louder, and every 6 LU less is about half as loud to the ear. Our music is set to -23, the level of Skyrim's own exploring music. A sound made by the '
+                 'to 0, the louder, and every 6 LU less is about half as loud to the ear. Our music is set to -23, the level of Skyrim\'s own exploring music. A sound made by the '
                  'model comes out at whatever level it likes, so each one is set to its own target in the game build. The last column is '
                  'the share of the sound\'s energy below 150 Hz, the deep rumble a phone speaker cannot play; a sound with most of its '
                  'energy there is cut at 150 Hz first, so the part that is heard is set to the target. The copies you play on this page '
