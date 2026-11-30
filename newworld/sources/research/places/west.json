@@ -2965,7 +2965,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a merchant family's hall, once rich in goods carried up from the coast. Today it holds scavenged stone and an iron door to a back room. The Paatru say it is the family's strongroom, and no digger has yet forced it.",
+     "text": "It was a merchant family's hall, once rich in goods carried up from the coast. Today it holds scavenged stone and an iron door that no digger has yet forced; the Paatru say the back room behind it is the family's strongroom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3533,7 +3533,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Legion pay-chest that carters swear is bricked into the granary floor, a carter held for ransom in the tower or the bandit leader who holds the tower top.",
+     "text": "A Legion pay-chest bricked into the granary floor, as the carters swear, a carter held for ransom in the tower or the bandit leader who holds the tower top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
