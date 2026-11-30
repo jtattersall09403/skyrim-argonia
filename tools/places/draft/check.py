@@ -300,22 +300,7 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     st = place.get("stations") or {}
     for s_ in st.get("missing") or []:
         bad.append(f"promised station {s_} is missing")
-    ref_by = {r["id"]: r for r in refs}
-    for a in st.get("added") or []:
-        if a["station"] == "shrine":     # a shrine is used by the passer-by, not worked
-            if a["id"] not in ref_by:
-                bad.append(f"shrine {a['id']} is not placed")
-            continue
-        w = next((p["work"] for p in folk if p["id"] == a["by"]), None)
-        if w is None:
-            bad.append(f"station {a['station']} has nobody to work it")
-        elif a["space"] == "exterior":
-            r = ref_by.get(a["id"])
-            c = w.get("pos") or (ref_by.get(w.get("ref")) or {}).get("pos")
-            if r is None or c is None or math.dist(r["pos"][:2], c[:2]) > w.get("radius", 384) + 256:
-                bad.append(f"station {a['station']} stands away from its worker's work stop")
-        elif w.get("space") != a["space"]:
-            bad.append(f"station {a['station']} is not where its worker works")
+    bad += station_faults(st.get("added") or [], folk, {r["id"]: r for r in refs})
 
     # 11. a replaced door or directional piece lies in the original's plane
     for r in refs:
@@ -424,6 +409,36 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     cleared = {c.get("ref") for c in io.read_jsonl(pdir / "clear.jsonl")}
     placed = [r for r in refs if r.get("kind") in geom.SOLID_KINDS]
     bad += clearmod.stray(world, cleared, placed, bases, paths)
+    return bad
+
+
+def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[str]:
+    """Every added station placed and worked: by its worker's work stop, or a work stop of their day (a smith at the
+    yard forge in the morning and at the shop's forge inside after)."""
+    bad: list[str] = []
+    for a in added:
+        if a["station"] == "shrine":     # a shrine is used by the passer-by, not worked
+            if a["id"] not in ref_by:
+                bad.append(f"shrine {a['id']} is not placed")
+            continue
+        p_ = next((p for p in folk if p["id"] == a["by"]), None)
+        w = (p_ or {}).get("work")
+        if w is None:
+            bad.append(f"station {a['station']} has nobody to work it")
+        elif a["space"] == "exterior":
+            r = ref_by.get(a["id"])
+            stops = [w] + [s_.get("at") or {} for s_ in p_.get("routine") or [] if s_.get("kind") == "work"]
+            near = False
+            for w_ in stops:
+                if w_.get("space", "exterior") != "exterior":
+                    continue
+                c = w_.get("pos") or (ref_by.get(w_.get("ref")) or {}).get("pos")
+                if r is not None and c is not None and math.dist(r["pos"][:2], c[:2]) <= w_.get("radius", 384) + 256:
+                    near = True
+            if not near:
+                bad.append(f"station {a['station']} stands away from its worker's work stop")
+        elif w.get("space") != a["space"]:
+            bad.append(f"station {a['station']} is not where its worker works")
     return bad
 
 

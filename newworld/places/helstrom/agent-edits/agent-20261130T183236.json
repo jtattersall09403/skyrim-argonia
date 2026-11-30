@@ -1,0 +1,455 @@
+{
+ "save_id": "agent-20261130T183236",
+ "place_id": "helstrom",
+ "name": "the smith and the sap-seller work their yard stations in the morning and their rooms after; one vertex of Mud Lane's eased ridge kept above the waterline",
+ "at": "2026-11-30T18:32:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     9,
+     12,
+     -201.1,
+     -188.1
+    ]
+   ],
+   "call": "fault",
+   "note": "one vertex of Mud Lane's eased ridge kept above the waterline",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:32:36Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
+    "name": "Meshu-Ka",
+    "base_from": "Black Marsh.esm:069B09",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "head"
+    },
+    "role": "smith",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK511SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "MarketSmithy",
+     "ref": "King of the Murkmire.esp:0CE7B5",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-blacksmith",
+      "detail": "Root-Folk smith"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.03",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK511SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T",
+       "radius": 384
+      }
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "work",
+      "at": {
+       "space": "MarketSmithy",
+       "ref": "King of the Murkmire.esp:0CE7B5",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
+    "name": "Meshu-Ka",
+    "base_from": "Black Marsh.esm:069B09",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "head"
+    },
+    "role": "smith",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK511SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "MarketSmithy",
+     "ref": "King of the Murkmire.esp:0CE7B5",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 3,
+      "kind": "trader-blacksmith",
+      "detail": "Root-Folk smith"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.03",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK511SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "MarketSmithy",
+       "ref": "King of the Murkmire.esp:0CE7B5",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "why": "Meshu-Ka: the morning at the yard station, the rest of the working day in the room of the trade",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T18:32:36Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 3,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS",
+       "radius": 384
+      }
+     },
+     {
+      "start": 11,
+      "hours": 9,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+    "name": "Wujeel",
+    "base_from": "Black Marsh.esm:045E50",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.4",
+     "relation": "head"
+    },
+    "role": "apothecary",
+    "home": "01ArgonianHouseinside.4",
+    "bed": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "helstrom.LOOK512SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "01ArgonianHouseinside.4",
+     "ref": "King of the Murkmire.esp:4161B7",
+     "radius": 512
+    },
+    "services": [
+     {
+      "seq": 4,
+      "kind": "trader-apothecary",
+      "detail": "sap and herb seller"
+     },
+     {
+      "seq": 18,
+      "kind": "trainer",
+      "detail": "Journeyman Alchemy (the sap-seller)"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.vendor.04",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "helstrom.LOOK512SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 2,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 10,
+      "hours": 10,
+      "kind": "work",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "ref": "King of the Murkmire.esp:4161B7",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.4",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "why": "Wujeel: the morning at the yard station, the rest of the working day in the room of the trade",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-30T18:32:36Z"
+  }
+ ]
+}
