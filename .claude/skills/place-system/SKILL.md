@@ -44,7 +44,7 @@ record or asset content into a place file.
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 6 | The walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
-| 8 | Quest things and persons placed where a player finds and recognises them; the sight test; each quest state built and checkable | `place-story` |
+| 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |

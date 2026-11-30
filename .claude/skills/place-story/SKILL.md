@@ -22,11 +22,29 @@ after the stage names nothing the place holds: give the place the thing the word
 A quest person who lives in the place is cast as the place's person in that role: one person, never two
 (`place-people`).
 
-A creature's spot (a quest's mudcrabs, a beast in the reeds) stands where its record says it lives and off the
-ground the place's people use: never on a landing, jetty, walk, work spot or among the tents, and well clear of
-them (out of sight of the landing, tens of metres off), so it reads as the wild edge of the place and starts no fight
-in its middle. Read the spots against the ways and day spots: `look <place> probe --all` lists a creature spot inside
-a way; look at the rest from the place's middle.
+## Who sees what: hostiles and hidden things
+
+A friendly place stays friendly, and what its people could see they would have dealt with. Two kinds of spot are
+placed against the place's own people, its **friendly stops** (every bed, work spot, day spot and wander centre of
+its people, its quest people who are not hostile, its outdoor doors, its landing and travel arrival, its map marker):
+
+- **A hostile** (a quest's creature or foe, a camp of enemies, a beast the story puts by the place) stands at least
+  **75 m** from every friendly stop of a city or town and **60 m** from those of a village, outpost, camp or farm,
+  and **out of sight** of every stop within 150 m: land, a bank, a building or a rock between. A hostile in water
+  stands in open water at least 30 m off, never at a dock, landing, jetty or work spot. Skyrim's measure is in
+  `docs/research/skyrim/town-life.md`, sections 8 and 9.
+- **A thing the story needs unfound** (a hide, a cache, a body, a note the place's people do not know of) stands as
+  far and as unseen as a hostile, on ground the player can walk to and recognise, and never under it.
+- A hostile group and what it guards move as one: the group's spot is chosen first by the rule above; inside it,
+  sneak-past distances and cover follow `story/design/owner-bar.md` (a sneak way is truly possible: guards few and
+  far enough from the thing, cover between).
+
+Before placing any such spot, reason it out in words and write the reasoning into the plan's `hostiles` row
+(`place-plan`, draft.plan): who lives here, where they stand and work through the day, what they can see from there,
+and what they would do about what they saw (go and look, fight, fetch the warden). A spot that fails that reading
+moves: further along the water, behind a bank, into the reeds beyond the next bend. Then place it, sight-test it from
+the nearest stops (`look <place> at <spot> --stand <stop x,y>`), and run `python -m tools.places spacing <place_id>`
+(`place-check`): it names any hostile or hidden spot nearer than the rule or in sight of a stop, and by how much.
 
 ## A Hist's scar and its deed
 

@@ -120,6 +120,112 @@ flags) and PLVD (the shop area). Seller NPCs hold the Services faction, JobMerch
 - Shrines: ACTI ShrineofAkatosh, ...ofTalos, ...ofKynareth etc. carry TempleBlessingScript (TempleBlessing = SPEL AltarAkatoshSpell / AltarTalosSpell ..., BlessingMessage,
   AltarRemoveMsg). Placed only inside temples: WhiterunTempleofKynareth 1, WhiterunHalloftheDead 2, Solitude 18. None in Riverwood or Ivarstead.
 
+## 7. Indoors and outdoors (measured 2026-11-30)
+
+Read from Skyrim.esm, Update.esm (overrides win) and King of the Murkmire.esp by a streaming scan of CELL, REFR,
+ACHR, NPC_, PACK, FACT, LCTN, FLST and CLAS. A cell belongs to a settlement when its location (`XLCN`) has the
+settlement's location among its parents; an outdoor persistent ref by the cell at its coordinates. A service is
+indoors when its shop area (`PLVD`) is an interior cell, or its chest or shop-area ref stands in one; a trainer
+(class `Trainer*`) and a carriage driver by where they spend the day. A named person is a Unique NPC with a name,
+guards and animals left out; each hour takes the first package in list order whose schedule covers it, placed
+indoors by its cell, its reference's cell, its linked reference's cell, or the person's placement. Day is 8 to 20.
+A building is an interior reached by a load door from outdoors, with the rooms behind it.
+Limits: package conditions are ignored, schedule gaps (2 to 4%) count as no package, sandbox hours "near the editor
+location" follow the placement, and King of the Murkmire's villages carry few Unique people (thin figures).
+
+Services (counts of services, not people):
+
+| Kind of place | Settlements | Trade in / out | Trainers in / out | Carriage out | Indoors |
+|---|---|---|---|---|---|
+| Skyrim cities | 5 | 69 / 22 | 22 / 4 | 5 | 91 of 122 = 75% |
+| Skyrim towns | 11 | 19 / 5 (2 unknown) | 3 / 3 | 0 | 22 of 30 = 73% |
+| Orc strongholds | 4 | 1 / 6 | 2 / 2 | 0 | 3 of 11 = 27% |
+| Inns (Old Hroldan, Nightgate) | 2 | 2 / 0 | 0 | 0 | 100% |
+| Lilmoth (King of the Murkmire's city) | 1 | 9 / 3 | 1 / 0 | 0 | 10 of 13 = 77% |
+| Alten Meerhleel (its town) | 1 | 3 / 0 | 0 / 1 | 0 | 3 of 4 |
+| Its villages | 10 | 3 / 0 | 0 | 0 | 3 of 3 (three services in ten villages) |
+
+The outdoor services are the forge, the stall and the driver: Whiterun's Skyforge and Adrianne's forge, Carlotta's,
+Anoriath's and Fralia's stalls, Bjorlam's carriage; Riverwood's smith works at an outdoor forge while its trader, inn
+and trainer are indoors.
+
+Named people's hours:
+
+| Kind of place | Named | Day indoors | Day outdoors | 24 h indoors | Work hours indoors | Idle hours indoors |
+|---|---|---|---|---|---|---|
+| Skyrim cities | 367 | 73% | 25% | 78% | 72% | 78% |
+| Skyrim towns | 156 | 63% | 33% | 70% | 75% | 62% |
+| Orc strongholds | 38 | 64% | 34% | 75% | 100% | 45% |
+| Inns | 7 | 77% | 8% | 79% | 100% | 87% |
+| Lilmoth | 113 | 75% | 23% | 81% | 96% | 76% |
+| Alten Meerhleel | 6 | 42% | 53% | 60% | n/a | 42% |
+| Its villages | 48 | 40% | 58% | 56% | 82% | 35% |
+
+Eating and sleeping are indoors throughout Skyrim. A named person spends a quarter (cities) to a third (towns) of the
+day outdoors: walking, patrolling, idling, at the forge or the stall.
+
+Buildings with a reason to enter:
+
+| Kind | Buildings | With a service | With a named person (home or work) | With neither |
+|---|---|---|---|---|
+| Skyrim cities | 128 | 66 (52%) | 110 (86%) | 3 (2%) |
+| Skyrim towns | 69 | 27 (39%) | 61 (88%) | 0 |
+| Orc strongholds | 10 | 4 (40%) | 7 (70%) | 0 |
+| Lilmoth | 43 | 14 (33%) | 42 (98%) | 0 |
+| Its villages | 30 | 3 (10%) | 22 (73%) | 1 |
+
+## 8. Hostiles and hidden places round a friendly settlement (measured 2026-11-30)
+
+Read from the same plugins, outdoor refs of Tamriel and of King of the Murkmire's world. A settlement is a location
+whose keywords say city, town, settlement (villages, mines and mills), farm or lumber mill, Orc stronghold, inn or
+military camp; its **edge points** are its outdoor non-hostile actors and its outdoor load doors (the people and the
+ways into its buildings), initially disabled refs left out. A **hostile actor** is an outdoor actor whose base (or
+the levelled list's majority, through templates) is in a hostile faction (bandit, Forsworn, necromancer, vampire,
+warlock, draugr, Falmer, Dwarven automaton, hagraven, predator, bear, sabre cat, skeever, slaughterfish, spider,
+spriggan, troll, wolf, chaurus, ice wraith, wisp, dragon, creature, horker) with aggression of aggressive or more,
+prey and farm animals and placed corpses left out. A **den** is a location keyed bandit camp, animal den, dragon lair,
+draugr crypt, Forsworn camp, hagraven nest, vampire or warlock lair, Falmer hive, spriggan grove, Dwarven ruin or
+hideout, at its map marker. Distances are in plan, from the hostile to the nearest edge point (70 units to the
+metre). **In sight** is terrain only: the eye 110 units over the land at both ends, the land sampled every 96 units
+along the line, blocked where it rises 20 units over the line; for a hostile within 150 m of an edge point, any edge
+point within 150 m of it seeing it counts. Limits: buildings, walls, rocks and trees are not in the line, so in sight
+over-counts (a city's walls hide what this calls seen); patrols and quest-enabled hostiles are counted where placed.
+
+Nearest land hostile to the edge (slaughterfish in water and quest ambushes listed apart):
+
+| Kind | Settlements | Minimum | 10th percentile | Median | Nearest in sight | Within 100 m (in sight) |
+|---|---|---|---|---|---|---|
+| Cities | 5 | 4 m (a quest ambush at Riften) | 4 m | 132 m | 3 of 5 (no walls in the line) | 21 (21) |
+| Towns | 10 | 72 m | 75 m | 128 m | 2 of 10 | 13 (4) |
+| Farms and lumber mills | 13 | 67 m | 87 m | 150 m | 2 of 13 | 3 (0) |
+| Villages, mines and mills | 12 | 8 m (Kolskeggr, held by Forsworn at the start) | 69 m | 149 m | 2 of 12 | 6 (3) |
+| Orc strongholds | 4 | 119 m | 119 m | 173 m | 0 of 4 | 0 |
+| Military camps | 16 | 4 m (a wisp mother) | 67 m | 119 m | 5 of 16 | 14 (8) |
+| King of the Murkmire villages | 3 | 52 m | 52 m | 80 m | 2 of 3 | 3 (3) |
+| Lilmoth | 1 | 101 m (a crocodile in the water) | | | in sight | 0 |
+
+Hostiles in water stand nearer: slaughterfish 32 to 128 m from farms (Salvius 32 m, Dragon Bridge 46 to 53 m), King
+of the Murkmire's crocodiles 52 m from Seekhat Yol and 101 m from Lilmoth, always in open water off the shore people
+use. No hostile stands on a dock, a landing or a work spot of a friendly place.
+
+Nearest den (its map marker) to the edge: towns 68 m minimum, 69 m at the 10th percentile, 159 m median (in sight
+2 of 10); farms 153, 156, 219 m (6 of 13); villages 11 m (Soljund's Sinkhole, the mine is the den), 134, 163 m;
+strongholds 120, 120, 192 m (1 of 4); King of the Murkmire's settlements 314 to 994 m. A den by a
+town is a cave or a crypt whose hostiles are inside: Riverwood to Embershard Mine 205 m, out of sight; Ivarstead to
+Pinepeak Cavern 69 m and Morthal to Movarth's Lair 79 m, both in sight of the land but only their entrances are
+outdoors. What a den hides stands inside it, never by the town.
+
+## 9. How deep and how high a placed thing stands (measured 2026-11-30)
+
+Tamriel's outdoor refs against the land under their origin (the load order's VHGT, bilinear), initially disabled
+left out. Containers: 1,802, 99% within 0.6 m under the land; 6 deeper than 2 m, all but one a merchant's chest the
+player never sees (Rustleif's 8.8 m, Heljarchen's 6.0 m, Filnjar's 4.6 m, Alvor's 2.4 m, Largashbur's 2.3 m), and one
+sack at 54.6 m, the only thing deeper than 10 m. Actors: 4,350, 99% within 0.4 m; 21 deeper than 2 m. Furniture:
+3,115, 2 deeper than 2 m. Doors 496, books 237, armour 257, potions 826: none deeper than 2 m beyond a handful of load
+doors set into hillsides. A thing high over the land stands on a rock, a bridge or a building; the land alone cannot
+tell a floater, so a thing above the ground is judged against the solid pieces under it. Cellars, mines and caves
+are interiors, measured against their own floors.
+
 ## Rules our drafter follows
 
 1. Every named townsperson gets 3-6 PACKs on templates, named `<Who><What><start>x<hours>`, ordered eat, work, social, sleep.
@@ -142,3 +248,17 @@ flags) and PLVD (the shop area). Seller NPCs hold the Services faction, JobMerch
 18. Children play 7 dur12 near a sibling, eat 6, sleep 0 dur8.
 19. Beggars and wanderers use SandboxMultiLocation over 3-4 XMarkers r128-256 and sleep on a bedroll 4 dur5.
 20. Leave no gap that matters at night: not measured how Bethesda fills gaps, so the drafter never relies on one.
+21. Services indoors by kind of place (section 7): a city or town keeps at least 70% of its trade and training in a
+    building whose shop is an interior; a stronghold or hut camp a quarter; a village or a camp with no building has no
+    share. The forge, the tanning rack and the stall may stand outdoors; the innkeeper, apothecary, spell seller,
+    healer and a trainer who needs books or tools are indoors.
+22. A named person's day (8 to 20) is indoors 65 to 75% in a city, 60 to 65% in a town, about 60% in a stronghold or
+    hut camp; eating and sleeping indoors wherever there is a building.
+23. Every building a player can enter holds a service or a named person by day, or a stated reason (a store, a
+    shrine, a quest's room); half a city's buildings and a third of a town's hold a service.
+24. No hostile stands within 75 m of a city's or town's edge, or 60 m of a village's, farm's, camp's or outpost's
+    (its people's stops, beds, doors and arrivals), nor in sight of one within 150 m (section 8); a hostile in water
+    stands in open water at least 30 m off, never at a dock, landing or work spot.
+25. What a story needs left unfound stands as far and as hidden as a hostile, inside its den where it has one.
+26. A placed thing stands at most 2 m under its ground or floor (section 9); a chest the player must never reach (a
+    merchant's, the Owing's stolen goods) 2 to 9 m under, never deeper.

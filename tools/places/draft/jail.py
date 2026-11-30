@@ -54,7 +54,8 @@ from tools.places.draft import geom
 from tools.places.draft import interiors, io, overlap
 
 RETURN_MIN = 384.0      # the return spot stands this far from the work spot at least
-CHEST_DEPTH = 2048.0    # the Owing's stolen goods chest stands this far under the return spot
+CHEST_DEPTH = 320.0     # the Owing's stolen goods chest stands this far under the return spot: Skyrim's unseen
+#                         merchant chests stand 2 to 9 m under the land (docs/research/skyrim/town-life.md, 9)
 STAND_REACH = 640.0     # a piece reaching down to the ground or the water whose top stands within this above it may be stood on
 OWING_WHY = "the {place} crime faction's Owing ({what}): native law's sentence, no cell (draft jail)"
 JAIL_WORD = re.compile(r"jail|prison|gaol", re.I)

@@ -94,6 +94,8 @@ place --within <the one under it>`), never a row at even spacing with one turn, 
 in a way. `python -m tools.places interiors <place> check --session` names every loose thing standing alone
 (nothing within about a metre, fewer than three together) and every ruled row of one base; mend each, then look
 again. When a unit moves, its loose things go with it by the same shift and turn, and are looked at again after.
+A hostile's camp, a hide, or anything the story needs unfound is moved or added by `place-story` (Who sees what):
+far from the place's people and out of their sight.
 
 Every keep, move and addition stands off the world's road and the place's walks (`place-streets`, Walks first):
 what the source pitched on a line our road now takes moves off it as the unit it is; an addition is sited beside a

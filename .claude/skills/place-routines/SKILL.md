@@ -79,6 +79,29 @@ A place's people are as complete as King of the Murkmire's own places, by type o
   the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
   work.
 
+## Indoors by kind of place
+
+Buildings are worth entering because people work and live in them. Skyrim's measure is in
+`docs/research/skyrim/town-life.md`, section 7; the plan's `indoors` row (`place-plan`) records the targets:
+
+| Kind of place | Services indoors | A named person's day (8 to 20) indoors | Buildings |
+|---|---|---|---|
+| City | at least 70% of trade and training, each in its own building with an interior shop | 65 to 75% | half hold a service; every one a service or a person by day |
+| Town | at least 70% | 60 to 65% | a third hold a service; every one a service or a person by day |
+| Stronghold, hut camp | at least a quarter (stalls and the forge outdoors) | about 60% (the longhouse) | each a person by day |
+| Village, outpost, camp with no building | no share | eat and sleep indoors where a building exists | |
+
+- Always outdoors may be the forge, the tanning rack, the stall, the pool and the Hist; always indoors are the
+  innkeeper, the apothecary, the spell seller, the healer and a trainer who needs books or tools.
+- A trade with a building of its own works in it: a smith beside an empty smithy, an apothecary at a table outside
+  her shop are faults. Put the work stop in the room (its counter, its station) and the stall outside only where the
+  source had one.
+- Day hours are spent where Skyrim spends them: work at the station or counter, meals at the home or the inn's
+  table, idle hours at home or in company; walking, patrols, the forge and the stall are the outdoor quarter or third.
+- Every enterable building holds a service or someone by day (its household at home, a worker at its counter), or a
+  stated reason in the plan (a store, a shrine, a quest's room). `python -m tools.places spacing <place_id>`
+  (`place-check`) reports the place's shares against these numbers and names each empty building.
+
 ## Spells people cast
 
 A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,

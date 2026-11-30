@@ -103,7 +103,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
 
 ```
 {source, differs?: [{place, takes, turn_and_approach, landmark, prunes, adds, dressing_and_people}], look: [{line, by}], gives: [{kind, by}],
- structures: [{cluster | structure, what, verdict: kept|dropped, why}]}
+ structures: [{cluster | structure, what, verdict: kept|dropped, why}], indoors: {kind, services, day, buildings},
+ hostiles: [{what, where, reasoning}]}
 ```
 
 - `source`: which source, why, and how this place differs from others on it.
@@ -113,6 +114,13 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
 - `structures`: a row for each major source structure (`python -m tools.places draft structures <place_id>`) and each
   source group with a standing building: `kept` (as built, relabelled or moved: the `why` says which and to what) or
   `dropped` (pruned). What is added is a `draft.add` row or a hand placement; `look` names it.
+- `indoors`: the place's kind and its indoor targets (`place-routines`, Indoors by kind of place): which buildings
+  hold which services, how much of the day its people spend indoors, and what gives each enterable building a reason
+  to go in. Choose the source with these in view: a city whose source has no buildings to hold its trades is the
+  wrong source.
+- `hostiles`: a row for each hostile and each thing the story needs unfound at or by the place, with its spot and
+  the reasoning in words that put it there (`place-story`, Who sees what): who lives here, what they see from where
+  they stand and work, what they would do about it, and why this spot is far enough and unseen.
 
 `python -m tools.places draft plan <place_id>` prints the plan's faults; `draft check` and the consistency checker
 fail on the same ones. The plan is updated whenever the adaptation changes a verdict.
