@@ -40,10 +40,28 @@ def size_faults(a: dict) -> list:
     return out
 
 
-def build() -> dict:
+def asset_records(records: Path = RECORDS) -> list:
+    """The asset records among the folder's json files: a record is one that carries `versions` (the models made);
+    any other json beside them is data the explorer does not show (what is owed at a draft, the weapons' stand-ins).
+    A record without its `id`, `stages` or `best` is refused by name."""
+    out = []
+    for rec in sorted(records.glob("*.json")):
+        a = json.loads(rec.read_text())
+        if not isinstance(a, dict) or "versions" not in a:
+            continue
+        missing = [k for k in ("id", "stages", "best") if k not in a]
+        if missing:
+            raise SystemExit(f"asset explorer not built: {rec.name} has versions but no {', '.join(missing)}")
+        out.append(a)
+    return out
+
+
+def build(records: Path = RECORDS, work: Path = WORK, src: Path = None, site: Path = None) -> dict:
+    global SRC, SITE
+    SRC, SITE = src or SRC, site or SITE
     assets, faults, served = [], [], {}
-    for rec in sorted(RECORDS.glob("*.json")):
-        a = json.loads(rec.read_text()); m = WORK / a["id"] / "measures.json"
+    for a in asset_records(records):
+        m = work / a["id"] / "measures.json"
         a["measures"] = json.loads(m.read_text()) if m.exists() else {}
         a["measures"] = {k: {kk: vv for kk, vv in v.items() if kk != "textures"} for k, v in a["measures"].items() if any(x["id"] == k for x in a["versions"])}
         faults += size_faults(a)
