@@ -120,9 +120,9 @@ def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
            'way off. An alarm is the cry of animals that see a predator. Layers marked <span class="tag">ours</span> are new sounds made '
            'for this game and play here; the rest are the sounds of Skyrim and the mods we use, heard in the game only. In the game our '
            'beds sit 14 LU under the music, our far sounds 12 LU under it and our alarms 2 LU under it, so the alarm is heard over the bed.</p>',
-           '<p class="feel">To hear every region layered as it will sound, period by period, with its music under it, open the '
-           '<a href="https://studio.jacktat-play.stream/listen/">Listen page</a> on our studio server. It lives there because those mixes '
-           'contain Skyrim\'s and the mods\' own sounds, which we never put on an outside page.</p>', table,
+           '<p class="feel">The full mixes above put each region\'s layers together with its music. To hear the other periods of '
+           'the day (dawn, morning, evening and dusk) without music, open the '
+           '<a href="https://studio.jacktat-play.stream/listen/">Listen page</a> on our studio server.</p>', table,
            '<h3 style="margin-top:1rem">Alarm calls</h3><p class="feel">When a predator is close and no fight has started, the '
            'animals near it raise the alarm from its side: marsh birds squawk and lift off, jungle birds mob and scold, shore birds '
            'pipe and fly, a goat snorts in the hills, and at night the frogs break off and splash away. A hunter in the air gets '
@@ -156,6 +156,63 @@ def sound_section(sp, sc, regs, rows=()) -> tuple[str, list[str]]:
     return "".join(out), files
 
 
+LAYER_WORD = {"music": "Music", "bed": "Bed", "rain": "Rain", "insects": "Insects", "frogs": "Frogs", "birds": "Birds",
+              "shore": "Shore", "far": "Far creatures"}
+
+
+def mix_section(out: Path, regs) -> str:
+    """The full mixes (combos.py): each region's soundscape with its music, grouped by region, each with its layers."""
+    from tools.newworld.music import combos as C
+    mp = out / "mix" / "manifest.json"
+    man = json.loads(mp.read_text()) if mp.exists() else {}
+    if not man:
+        return ""
+    rare = ", ".join(region_name(regs, r) for r in C.RARE)
+    o = ['<section><h2>The full mix: soundscape and music together</h2>',
+         f'<p class="note">Each track below is what a player hears standing in the open in a region: the region\'s soundscape and '
+         f'the piece of music the game plays there, mixed from the same records and the same files the game uses. Each is '
+         f'{C.MIX_SECONDS // 60} minutes long, long enough to hear the loops come round and the one-off calls come and go.</p>',
+         '<p class="feel">How the mix is made. The looping sounds play throughout. Each one-off call is drawn once a second at the '
+         'chance its record gives it, at a random place from left to right, and every call is heard at least once. Each sound is set '
+         'to the level the game build gives it, and the music is set to -16 LUFS, the level every piece of our music is built to. '
+         'Nothing else is modelled: there is no echo or reverb, the listener stands still, and the thunder of a storm is not heard '
+         '(it belongs to the weather, not to the soundscape). The game also leaves silent gaps between pieces of music, which these '
+         'mixes do not.</p>',
+         '<p class="feel">One thing here is our assumption, not something the game data gives. The balance between the music and '
+         'the soundscape takes the game\'s music and sound-effects volume settings to be equal. A player who turns the music '
+         'down hears more of the soundscape.</p>',
+         f'<p class="feel">What is rendered: every region by day (11:00 to 16:00) and by night (21:00 to 05:00) in fair weather '
+         f'with its exploring music; every city and every region\'s town music by day and by night over its region\'s '
+         f'soundscape; and for {rare}, where the six drafted places stand, rain (storms sound the same here) by day and by night, '
+         f'and a fight by day with one of the battle pieces. What is not rendered: dawn, morning, evening and dusk, rain in the '
+         f'other regions, fights in the other regions, and the boss fight music. Where a region has several exploring pieces, '
+         f'the game picks one at random; each track names the piece it uses.</p>',
+         '<p class="feel">Under each track is the list of its layers, with how loud each one sits in the mix (in LUFS: the '
+         'closer to 0, the louder). If one layer sounds wrong, tell us its name.</p>']
+    by = {}
+    for n, m in man.items():
+        by.setdefault(m["region"], []).append((n, m))
+    order = {"explore": 0, "combat": 1, "city": 2, "town": 3}
+    for r in sorted(by, key=lambda r: region_name(regs, r)):
+        o.append(f'<div class="region"><h3>{E(region_name(regs, r))}</h3><ol class="tracks">')
+        for n, m in sorted(by[r], key=lambda x: (order[x[1]["kind"]], x[1]["title"] or "", x[1]["rain"], x[1]["period"] != "day")):
+            head = (m["title"] + ", " if m["title"] else "") + m["condition"]
+            rows = []
+            for l in sorted(m["layers"], key=lambda l: (l["layer"] != "music", -(l["lufs_in_mix"] or -99))):
+                name = l["src"].split(":", 1)[1].replace("-", " ")
+                how = ("the music" if l["layer"] == "music" else "loops" if l["loop"] else f'one-off, chance {l["chance"]:g} a second')
+                lvl = "file missing" if l["missing"] else ("not heard" if l["lufs_in_mix"] is None else f'{l["lufs_in_mix"]:.1f}')
+                rows.append(f'<tr><td>{E(LAYER_WORD.get(l["layer"], l["layer"]))}</td><td>{E(name)}'
+                            f'{" <span class=tag>ours</span>" if l["ours"] else ""}</td><td>{E(how)}</td><td>{lvl}</td></tr>')
+            o.append(f'<li class="track"><div class="head"><h3>{E(head)}</h3><span class="meta">{m["lufs"]:.1f} LUFS overall</span></div>'
+                     f'<audio controls preload="none" src="mix/{n}.mp3"></audio>'
+                     f'<details><summary>Layers and their levels</summary><div class="wrap"><table class="layers"><tr><th>Layer</th>'
+                     f'<th>Sound</th><th>How it plays</th><th>Level in the mix (LUFS)</th></tr>{"".join(rows)}</table></div></details></li>')
+        o.append("</ol></div>")
+    o.append("</section>")
+    return "".join(o)
+
+
 def sound_files(sp, out: Path) -> list[dict]:
     """Each of our sounds as the page serves it (set to AUDITION_LUFS, cut at its own high-pass if it has one) and its numbers:
     as made, as the game build sets it, and the share of its energy below 150 Hz in each."""
@@ -181,7 +238,7 @@ def build(out: Path) -> list[str]:
     rows = sound_files(sp, out)
     ms, mfiles = music_section(mp, names, regs)
     ss, sfiles = sound_section(sp, sc, regs, rows)
-    page = base.replace("</style>\n<main>", "</style>\n" + EXTRA_CSS + "\n<main>", 1) + ms + ss + "\n</main>\n<script>\n" \
+    page = base.replace("</style>\n<main>", "</style>\n" + EXTRA_CSS + "\n<main>", 1) + ms + mix_section(out, regs) + ss + "\n</main>\n<script>\n" \
         'document.addEventListener("play",function(ev){document.querySelectorAll("audio").forEach(function(a){if(a!==ev.target)a.pause()})},true);\n' \
         "</script>\n"
     out.mkdir(parents=True, exist_ok=True)
