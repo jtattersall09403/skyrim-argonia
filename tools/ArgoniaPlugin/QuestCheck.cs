@@ -599,6 +599,43 @@ static partial class QuestCheck
         return fails.Count == 0 ? 0 : 1;
     }
 
+    /// A summon's actor: in our plugin, summonable, a fixed level equal to its source's, no player-level multiplier, no
+    /// template, of its source's race.
+    public static List<string> SummonFaults(string id, INpcGetter ours, bool inOurs, INpcGetter? src)
+    {
+        var bad = new List<string>();
+        if (!inOurs) bad.Add($"FAIL magic: {id} is not a record of our plugin");
+        if (src == null) { bad.Add($"FAIL magic: {id}'s source creature is not in the load order"); return bad; }
+        var cfg = ours.Configuration;
+        if (!cfg.Flags.HasFlag(NpcConfiguration.Flag.Summonable)) bad.Add($"FAIL magic: {id} is not summonable");
+        if (cfg.Level is not INpcLevelGetter lv) bad.Add($"FAIL magic: {id} is levelled to the player");
+        else if (src.Configuration.Level is INpcLevelGetter sl && sl.Level != lv.Level) bad.Add($"FAIL magic: {id} is at level {lv.Level}, its source {sl.Level}");
+        if (!ours.Template.IsNull) bad.Add($"FAIL magic: {id} takes a template");
+        if (ours.Race.FormKey != src.Race.FormKey) bad.Add($"FAIL magic: {id} is not of its source's race");
+        return bad;
+    }
+
+    static int SummonSelfTest()
+    {
+        int bad = 0;
+        Npc N(short? level, bool summonable)
+        {
+            var n = new Npc(FormKey.Factory("000801:Test.esp"), SkyrimRelease.SkyrimSE);
+            n.Race.SetTo(FormKey.Factory("013740:Skyrim.esm"));
+            n.Configuration.Level = level is { } l ? new NpcLevel { Level = l } : new PcLevelMult { LevelMult = 1 };
+            if (summonable) n.Configuration.Flags |= NpcConfiguration.Flag.Summonable;
+            return n;
+        }
+        void T(string what, int want, List<string> got) { if (got.Count != want) { bad++; Console.WriteLine($"misjudged: summon {what}: {string.Join("; ", got)}"); } }
+        var src = N(6, false);
+        T("pass", 0, SummonFaults("a", N(6, true), true, src));
+        T("fail: levelled to the player", 1, SummonFaults("a", N(null, true), true, src));
+        T("fail: not summonable", 1, SummonFaults("a", N(6, false), true, src));
+        T("fail: another level", 1, SummonFaults("a", N(9, true), true, src));
+        T("fail: not ours", 1, SummonFaults("a", N(6, true), false, src));
+        return bad;
+    }
+
     /// Due's rule on a scratch folder: a retired form is not due, any other is, an absent folder holds nothing due.
     static int DueSelfTest()
     {
@@ -682,7 +719,24 @@ static partial class QuestCheck
                         if (effects.TryGetValue(e.BaseEffect.FormKey, out var em) && em.rec.MagicSkill.ToString() != sc.GetString())
                             bad.Add($"FAIL magic: {id}'s effect {em.rec.EditorID} trains {em.rec.MagicSkill}, the patch says {sc}");
                 }
-        Console.WriteLine($"questcheck magic: {n} patched spells read back, {bad.Count} wrong");
+        // each summon's creature: our copy, summonable, at the fixed level of the record it copies, never levelled to the
+        // player (decision 0035): no player-level multiplier, no template
+        int na = 0;
+        if (root.TryGetProperty("summons", out var sums))
+        {
+            var npcs = Survey.Winners<INpcGetter>(mods);
+            var byEdid = npcs.Values.Where(v => v.rec.EditorID != null).GroupBy(v => v.rec.EditorID!).ToDictionary(g => g.Key, g => g.Last());
+            foreach (var r in sums.EnumerateArray())
+            {
+                var id = r.GetProperty("edid").GetString()! + "Actor"; na++;
+                var c = r.GetProperty("creature").GetString()!.Split(':', 2);
+                var src = c[1].StartsWith('#') ? (npcs.TryGetValue(FormKey.Factory($"{c[1][1..]}:{c[0]}"), out var s1) ? s1.rec : null)
+                                               : byEdid.TryGetValue(c[1], out var s2) ? s2.rec : null;
+                if (!byEdid.TryGetValue(id, out var ours)) { bad.Add($"FAIL magic: summon actor {id} not built"); continue; }
+                bad.AddRange(SummonFaults(id, ours.rec, ours.from == mods[^1].ModKey, src));
+            }
+        }
+        Console.WriteLine($"questcheck magic: {n} patched spells read back, {na} summon actors, {bad.Count} wrong");
         return bad;
     }
 
@@ -982,6 +1036,7 @@ static partial class QuestCheck
         T("doors fail: locked out", true, Doors, Door);
         bad += FormSelfTest();
         bad += DueSelfTest();
+        bad += SummonSelfTest();
         Console.WriteLine(bad == 0 ? "questcheck selftest: all rules judge their fixtures" : $"questcheck selftest: {bad} misjudged");
         return bad == 0 ? 0 : 1;
     }
