@@ -158,8 +158,13 @@ def measure(st: dict) -> dict:
     }
 
 
+# descriptors whose every file no mod of the load order ships (newworld/sources/assets_missing_allowed.json names the
+# files): in a bed they would be a silent layer, so a bed never takes them
+SILENT = {f"{K}AMBrFrogsForestCypress0{i}LPSD" for i in range(3, 8)}   # sound\\fx\\vossa satl\\*.wav, not in the mod
+
+
 def expand(st: dict) -> dict:
-    """BEDS over a study: each bed's entries as {sound, chance, flags, hours, source}."""
+    """BEDS over a study: each bed's entries as {sound, chance, flags, hours, source}; never a SILENT descriptor."""
     regs = {f"{r['plugin']}:{r['edid']}": r for r in st["regions"]}
     allv = {(a["plugin"], a["edid"]): a for a in st["all"]}
     out = {}
@@ -168,7 +173,7 @@ def expand(st: dict) -> dict:
         for p in parts:
             if "region" in p:
                 r = regs[p["region"]]
-                got = [s for s in r["sounds"] if s["sound"].split(":", 1)[1].startswith(p["prefix"])]
+                got = [s for s in r["sounds"] if s["sound"].split(":", 1)[1].startswith(p["prefix"]) and s["sound"] not in SILENT]
                 if not got:
                     raise SystemExit(f"{bed}: {p['region']} has no sound {p['prefix']}*")
                 for s in got:

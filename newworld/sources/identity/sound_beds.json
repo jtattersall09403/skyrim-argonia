@@ -15,41 +15,6 @@
     "flags": "Pleasant, Cloudy, Rainy, Snowy",
     "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
     "hours": ""
-   },
-   {
-    "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress03LPSD",
-    "chance": 0.005,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
-    "hours": ""
-   },
-   {
-    "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress04LPSD",
-    "chance": 0.005,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
-    "hours": ""
-   },
-   {
-    "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress05LPSD",
-    "chance": 0.005,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
-    "hours": ""
-   },
-   {
-    "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress06LPSD",
-    "chance": 0.005,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
-    "hours": ""
-   },
-   {
-    "sound": "King of the Murkmire.esp:AMBrFrogsForestCypress07LPSD",
-    "chance": 0.005,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "King of the Murkmire.esp:ArgoniaMurkmireSouth",
-    "hours": ""
    }
   ],
   "cicadas": [

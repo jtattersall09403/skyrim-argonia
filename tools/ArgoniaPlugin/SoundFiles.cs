@@ -35,7 +35,7 @@ static class SoundFiles
             var sp = w.Split(':', 2);
             var d = mods.Where(m => m.ModKey.FileName == sp[0]).SelectMany(m => m.SoundDescriptors).FirstOrDefault(x => x.EditorID == sp[1]);
             if (d is null) { index[w] = new { missing = true }; continue; }
-            var files = new List<string>();
+            var files = new List<string>(); var absent = new List<string>();
             foreach (var sf in d.SoundFiles)
             {
                 var rel = "sound\\" + sf.DataRelativePath.Path.Replace('/', '\\').TrimStart('\\');
@@ -48,14 +48,14 @@ static class SoundFiles
                     loose = LooseCi(data, rel) ?? loose;   // Windows paths: a loose file's case need not match the record's
                     if (File.Exists(loose)) bytes = File.ReadAllBytes(loose);
                     else if (inArchive.TryGetValue(rel, out var af)) bytes = af.GetBytes();
-                    if (bytes is null) continue;
+                    if (bytes is null) { absent.Add(rel); continue; }
                     Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                     File.WriteAllBytes(dst, bytes);
                     wrote++;
                 }
                 files.Add(rel.Replace('\\', '/').ToLowerInvariant());
             }
-            index[w] = new { files, loop = d.LoopAndRumble?.Loop.ToString() ?? "None", attenuation_db = d.StaticAttenuation };
+            index[w] = new { files, missing_files = absent, loop = d.LoopAndRumble?.Loop.ToString() ?? "None", attenuation_db = d.StaticAttenuation };
         }
         Directory.CreateDirectory(outDir);
         File.WriteAllText(Path.Combine(outDir, "index.json"), JsonSerializer.Serialize(index, new JsonSerializerOptions { WriteIndented = true }));

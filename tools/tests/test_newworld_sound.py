@@ -60,3 +60,13 @@ def test_spec_sounds_well_formed():
     beds = sound.load_beds()["beds"]
     hourless = {e["sound"] for b in beds.values() for e in b if not e["hours"]}
     assert not hourless & {e["sound"] for lst in ents.values() for e in lst}
+
+
+def test_no_bed_takes_a_descriptor_whose_files_no_mod_ships():
+    """A descriptor whose files are allowed missing (assets_missing_allowed.json, 'sound\\fx\\vossa satl') plays silence:
+    the assets audit lets it pass for the creature, so the beds keep it out themselves."""
+    import json
+    allowed = json.loads((sound.REPO / "newworld/sources/assets_missing_allowed.json").read_text())["allowed"]
+    assert any("vossa satl" in k for k in allowed)   # the files SILENT stands for are still the allowed-missing ones
+    used = {e["sound"] for es in sound.load_beds()["beds"].values() for e in es}
+    assert not used & sound.SILENT, sorted(used & sound.SILENT)
