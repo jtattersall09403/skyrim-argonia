@@ -336,49 +336,14 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   foul of the classic 'AI trying to be too concise' trap. I would phrase this sort of thing more like 'In the vision, I
   saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
   them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24).
-- **No who-says-what clause squeezed inside a noun phrase** (owner, #108, 2026-11-30): never "a town built around a
-  Hist its people say is asleep" (nor "a wreck the fishers call cursed", "a ruin no one remembers building"). It is
-  awkward to read, it squashes in too much, and it is overused. Say it in a variety of ways by context: "According to
-  the people who live there, the Hist around which the town is built has been asleep for [x years]"; or "The town is
-  built around a sleeping Hist"; or "The fishers call the wreck cursed". Like the journal and thing-means rules, this
-  is the fault of trying to be too concise. Lint B25.
-- No personification, no verbless fragments, no dangling modifiers, nothing opaque to the player; British
-  punctuation (OR "Writing"; walk 4).
-- Every story, quest and line passes through our text rules: the owner finds "a lot of annoying AI writing style"
-  in the stories. A sentence that says nothing a reader can picture ("given back their no, the first thing the trees
-  refused was the sick") is cut. Paragraphs are a few sentences each at most (OR 2026-11-13, story explorer notes).
-- The rules on writing live in: this page; [owner-rulings](../../docs/owner-rulings.md) ("Writing" and the dated
-  entries); [style-core](text/style-core.md), the checklist, and the [style guide](text/style-guide.md) behind it,
-  both brought from the first repo; [culture-registers](text/culture-registers.md); dialogue-write's `bans.yaml`
-  and its linter; the story-line skill's bar and `buildable.md`; quest-write's principles; the ceiling in
-  [quest-form](../../docs/design/quest-form.md); and decision 0032 on grounding in the lore.
-- "My friend" at most once or twice a person; friendly address only where standing warrants it (walk 3).
-- Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank.
-
-- Two sentence shapes are banned in all text and dialogue, as "annoying" (owner, 2026-11-29): the vague "what"
-  clause ("They farm what grows" and its variants: name the thing instead), and the colon that hands a sentence
-  to its own result ("activate the door: it opens": two sentences, or "and"). Style guide §1.6; lint B20, B21.
-
-## How the story is made
-
-- The main quest is delivered as the owner has authored it (`story/design/quests/lines/main-plot.md` and the
-  `newworld/story/quests/main/` records, Act I above all): places, records and sources are fitted to it; the story
-  itself takes only minor tweaks, and only when a place or the lore cannot carry it (OR 2026-11-19, #80).
-- The overall story of the main quest and of each major faction is written by Fable, knowing the quest rules and
-  the ceiling so that nothing undeliverable is written (OR 2026-11-12).
-- The story is read on paper by fresh readers, quest by quest, before quests are written. Every round gathers all
-  readers' findings and answers them in one coherent set of changes (OR 2026-11-12).
-- Quests are played on paper, as written and once built, by one fresh player with no persona and no opinion: the
-  owner judges how good a quest is himself. The one test is that the player "always understands what's going on and
-  has the information they need to make their own decisions about what to do next, at every milestone and stage
-  throughout". The writer reasons out, stage by stage, what the player is given and when (markers, explanations in
-  dialogue, topics to ask what Jel terms mean and about a faction's history or a person's backstory, journal entries
-  and objective toasts, the names on doors, items and containers), and rewrites until the player gets it right
-  (OR 2026-11-17).
-- A paper player's finding that a fix clears is folded into the skill that produced the fault (OR 2026-11-12).
-- Review findings are weighed by what the player would notice (OR 2026-11-11). Reviews of look are the owner's
-  (OR, #43).
-
+- **No two nouns butting up against each other in a clause with its joining word left out** (owner, #108,
+  2026-11-30, twice): never "the cow buffalo avoid", "the tree cats climb", "the temple people pray at", and never
+  its longer form "a town built around a Hist its people say is asleep", where "its people" is the second noun
+  butting up against the first. Any verb, not only "say". It is awkward to read, it squashes in too much, and it is
+  overused; it comes from trying to be too concise. Say it another way, and **vary** the way from one sentence to
+  the next: this matters as much as the ban. "According to the people who live there, the Hist around which the
+  town is built has been asleep for [x years]"; "The town is built around a sleeping Hist"; "Cats climb that
+  tree"; "People pray at the temple". Adding "that" every time is one way, not the way.
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

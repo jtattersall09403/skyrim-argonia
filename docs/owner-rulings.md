@@ -1497,3 +1497,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Helstrom's boat that clips another: dropped, or moved to the other side of the pier. Teel-Fen Weir's hide: beside
   the other area of water to the west.
 - Work of his lost with the closed tablet tab is not chased further: he will check the places again.
+- 2026-11-30 (owner, in session, on the squeezed-clause rule): it is not only about "says". The fault is two nouns
+  butting up against each other with the joining word left out, with any verb: "the cow buffalo avoid", "the tree
+  cats climb", "the temple people pray at"; "a Hist its people say is asleep" is an extension of it, "its people"
+  being the second noun. One rule covers both, and it directs the writer to **varied** other constructions, shapes
+  and ways of phrasing: "varied is important".
