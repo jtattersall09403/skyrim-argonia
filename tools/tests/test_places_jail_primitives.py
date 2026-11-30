@@ -99,6 +99,11 @@ def test_the_owing_works_at_the_landing_and_returns_the_player_to_the_street_bes
     assert jail.work_spot(people_ + [{"id": "t.r2", "work": {"pos": [900.0, 900.0]}}])[0] == (900.0, 900.0)
 
 
+def test_the_owings_mat_is_the_marshs_poor_cloth_mat_not_nordic_fur():
+    from tools.places import own_bases
+    assert own_bases.HELD_BEDS[jail.OWING_MAT] == {"wealth": "poor", "size": "single"}
+
+
 def test_a_walkway_is_stood_on_at_its_deck_not_at_the_top_of_its_posts():
     """A mud-hut walkway's box reaches up its posts; one stands on it at its walked deck (the row's `walk`), so the
     Owing's bedroll lies on the planks, not in the air over them."""

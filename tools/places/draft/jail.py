@@ -65,6 +65,7 @@ PRISON_MARKER = "Skyrim.esm:000004"
 STOLEN_CHEST = "Skyrim.esm:0267E7"      # EvidenceChestStolenGoods
 INVENTORY_CHEST = "Skyrim.esm:108D36"   # EvidenceChestPlayerInventory
 BEDROLL = "Skyrim.esm:036ED3"           # Bedroll01 (Falkreath's jail)
+OWING_MAT = "CampNewZainab.esp:000036"  # the Owing's worker's mat: a plain cloth sleeping mat, no Nordic fur (a native law)
 CELL_REACH = 384.0      # a bed this near a door that locks is that door's cell (vanilla: 161 to 280)
 KIT_REACH = 512.0       # the kit pieces that enclose a point
 MARKER_OFF = (128.0, 192.0)   # the jail marker this far from the bed (vanilla: 166 to 174)
@@ -444,7 +445,7 @@ def owing(st, crime: dict, log=print) -> None:
     """The Owing's rows outside and the crime row's `owing`."""
     pid = st.place_id
     ext = st.files["spaces"]["exterior"]["refs"]
-    for b in (STOLEN_CHEST, PRISON_MARKER, BEDROLL):
+    for b in (STOLEN_CHEST, PRISON_MARKER, OWING_MAT):
         st.bases.setdefault(b, {"key": b, "edid": "", "bounds": None})
     got = plan_owing(pid, [r for r in ext if not r.get("removed")], st.files["people"], st.files.get("paths") or [], st.bases, st.G,
                      ((st.files.get("place") or {}).get("draft") or {}).get("owing_chest"))
@@ -461,7 +462,7 @@ def owing(st, crime: dict, log=print) -> None:
             rz=face, door={"to_space": "exterior", "to_ref": work_id, "to_pos": got["work"], "to_rot": [0.0, 0.0, 0.0]}),
         row(work_id, PRISON_MARKER, "marker", got["work"], f"the work spot: {got['work_how']}",
             door={"to_space": "exterior", "to_ref": back_id, "to_pos": got["back"], "to_rot": [0.0, 0.0, face]}),
-        row(bed_id, BEDROLL, "furniture", got["bed"], "the worker's mat: lying down on it serves the sentence"),
+        row(bed_id, OWING_MAT, "furniture", got["bed"], "the worker's mat: lying down on it serves the sentence"),
     ]
     ch = row(chest_id, STOLEN_CHEST, "container", got["chest"]["pos"],
              "the stolen goods chest, locked: where the place keeps what the law takes", rz=got["chest"]["rz"],
