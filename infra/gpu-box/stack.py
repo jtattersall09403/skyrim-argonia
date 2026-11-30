@@ -184,7 +184,7 @@ def cmd_evict(a):
     freed = 0
     for m in manifest()["mods"]:
         p = archive_path(m)
-        if p.exists():
+        if p.exists() and m.get("sha256"):     # a row with no recorded sha256 cannot be verified: its archive stays
             cache(p, m["sha256"])
             freed += p.stat().st_size
             p.unlink()
