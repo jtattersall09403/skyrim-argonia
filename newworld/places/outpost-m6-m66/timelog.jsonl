@@ -173,3 +173,5 @@
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1796059551.16, "end": 1796059558.01, "secs": 6.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "people outpost-m6-m66", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "spacing", "sub": "", "kind": "other", "start": 1796059582.83, "end": 1796059654.7, "secs": 71.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "outpost-m6-m66", "counts": {}}
 {"t": "phase", "at": 1796059663.07, "name": "check", "note": "", "pass": "p1796054333"}
+{"t": "phase", "at": 1796059675.82, "name": "land", "note": "", "pass": "p1796054333"}
+{"t": "pass", "at": 1796059676.02, "edge": "end", "what": "hide moved west out of sight, law chest, rebuild findings, old positions in prose (#108)", "pass": "p1796054333"}
