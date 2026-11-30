@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261130T020608",
+ "place_id": "helstrom",
+ "name": "the carpenter's double eased off the plank wall",
+ "at": "2026-11-30T02:06:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8367.497,
+     -2905.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8367.497,
+     -2885.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T02:06:08Z"
+  }
+ ]
+}
