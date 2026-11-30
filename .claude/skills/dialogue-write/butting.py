@@ -249,6 +249,8 @@ def find(text: str):
             n1l = n1.lower()
             if n1l in TIME_NOUNS or n1l in VERB_ONLY:
                 continue
+            if nj > i + 1 and n1l.endswith("s") and not n1l.endswith("ss") and i == rs:
+                continue
             if nj > i + 1 and n1l.endswith("s") and n1l in NOUN_FORMS and n1l[:-1] not in STRONG_NOUNS and n1l[:-2] not in STRONG_NOUNS:
                 continue
             hit = _second_subject(toks, nj, i, rs, n1)
