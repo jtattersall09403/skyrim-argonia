@@ -614,6 +614,28 @@ def test_an_open_seam_edge_with_ground_across_fails_navmesh():
     assert any("open seam edge" in f for f in C.check_navmesh(seam_pair(0, 820)))
 
 
+def seam_sliver(linked):
+    """Our cell (0,0) holds a sliver on its east line: two of its edges lie over the same 4 units of seam (one's far end
+    0.8 off the line); the world's cell beside it has ground across. `linked` joins the slanting edge."""
+    c = ctx()
+    n = nav(k(0x601), "exterior", (0, 0), 0, 0, 4000, 4000, 800)
+    n.verts = np.vstack([n.verts, np.array([[4096, 1000, 800], [4095.2, 1004, 800], [4096, 1004, 800]], np.float32)])
+    n.tri = np.vstack([n.tri, [[4, 5, 6]]])
+    n.flags = np.append(n.flags, nvnm.FOUND | (1 if linked else 0))
+    n.edge = np.vstack([n.edge, [[0 if linked else -1, -1, -1]]])
+    n.links = [(nvnm.PORTAL, k(0x602, W), 0)] if linked else []
+    w = nav(k(0x602, W), "exterior", (1, 0), 4096, 0, 8192, 4096, 800)
+    w.world = True
+    c["navs"] = {k(0x601): n, k(0x602, W): w}
+    return c
+
+
+def test_a_slivers_twin_edge_over_a_joined_stretch_of_seam_is_not_an_open_seam_edge():
+    seam = lambda c: [f for f in C.check_navmesh(c) if "open seam edge" in f]   # noqa: E731
+    assert len(seam(seam_sliver(False))) == 2        # nothing joins the stretch: both its edges fail
+    assert seam(seam_sliver(True)) == []             # the slanting edge is joined: the twin on the line is the same crossing
+
+
 def test_a_seam_with_a_step_or_only_a_corner_across_is_a_boundary():
     assert not any("open seam edge" in f for f in C.check_navmesh(seam_pair(0, 1200)))  # a step: no walk across
     assert not any("open seam edge" in f for f in C.check_navmesh(seam_pair(4096, 800)))  # touches the line at a corner

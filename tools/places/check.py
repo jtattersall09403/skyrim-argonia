@@ -983,6 +983,7 @@ def check_navmesh(ctx) -> list[str]:
         if n.space != "exterior" or n.cell is None:
             continue
         x0, y0 = n.cell[0] * B.CELL, n.cell[1] * B.CELL
+        joined = _joined_spans(n)
         for i in range(len(n.tri)):
             for k in range(3):
                 if n.flags[i] & (1 << k) or n.edge[i][k] >= 0:
@@ -990,7 +991,7 @@ def check_navmesh(ctx) -> list[str]:
                 a, b = n.verts[n.tri[i][k]], n.verts[n.tri[i][(k + 1) % 3]]
                 on = (abs(a[0] - x0) < 1 and abs(b[0] - x0) < 1) or (abs(a[0] - x0 - B.CELL) < 1 and abs(b[0] - x0 - B.CELL) < 1) or \
                      (abs(a[1] - y0) < 1 and abs(b[1] - y0) < 1) or (abs(a[1] - y0 - B.CELL) < 1 and abs(b[1] - y0 - B.CELL) < 1)
-                if on and _across(idx, n, (a + b) / 2, a, b):
+                if on and not _twin_joined(joined, a, b) and _across(idx, n, (a + b) / 2, a, b):
                     bad.append(f"{n.fk}: open seam edge at {[round(v) for v in (a + b) / 2]} with navmesh across it (unjoined)")
     # the contract: one connected piece per record, linked edges meeting end to end, no walkable triangles stacked too close
     from tools.navmesh import contract
@@ -1057,6 +1058,37 @@ def check_streets(ctx) -> list[str]:
     return ([f"street {s} point {[round(v) for v in q]} is off the built walkable network{why(q)}" for s, q in st]
             + [f"{who}: patrol point {[round(v) for v in q]} is off the built walkable network{why(q)}" for who, q in pa]
             + ways)
+
+
+def _line_span(a, b):
+    """(the axis a cell line fixes, the line's cell index, the span along it rounded) of an edge lying on a cell line
+    (both ends within a unit of it), else None."""
+    for ax in (0, 1):
+        ln = round(float(a[ax]) / B.CELL)
+        if abs(a[ax] - ln * B.CELL) < 1 and abs(b[ax] - ln * B.CELL) < 1:
+            lo, hi = sorted((float(a[1 - ax]), float(b[1 - ax])))
+            return ax, ln, round(lo), round(hi)
+    return None
+
+
+def _joined_spans(n) -> set:
+    """The spans of cell line a mesh's own joined (linked) edges cover."""
+    got = set()
+    for i in range(len(n.tri)):
+        for k in range(3):
+            if n.flags[i] & (1 << k) and 0 <= int(n.edge[i][k]) < len(n.links):
+                s = _line_span(n.verts[n.tri[i][k]], n.verts[n.tri[i][(k + 1) % 3]])
+                if s:
+                    got.add(s)
+    return got
+
+
+def _twin_joined(joined: set, a, b) -> bool:
+    """An open edge on a cell line whose span a joined edge of the same mesh already covers: a sliver triangle one of
+    whose vertices stands under a unit off the line has two edges over one stretch of seam, and the neighbour's edge
+    there takes one link, so the twin stays open though the way across is joined."""
+    s = _line_span(a, b)
+    return s is not None and any((s[0], s[1], s[2] + d, s[3] + e) in joined for d in (-1, 0, 1) for e in (-1, 0, 1))
 
 
 def _across(idx: NavIndex, n, mid, a=None, b=None) -> bool:
