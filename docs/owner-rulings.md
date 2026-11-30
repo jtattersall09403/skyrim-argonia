@@ -1240,7 +1240,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   An inn, a tree-minder's or healer's hall and the guards' quarters are public and never locked. This holds in
   native villages and camps too, as Skyrim locks its Orc longhouses. Measured from Skyrim in
   docs/research/skyrim/routines-and-locks.md.
-- About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun.
+- About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun. (Replaced on
+  2026-11-30 by the ruling "the late evening goes by the kind of place", below.)
 
 ## 2026-11-29: rooms by Project Tamriel's interior guides (decided by the lead, for the owner to confirm (#108))
 
@@ -1509,3 +1510,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   lets him recover the goods, hidden only if nothing in play ever opens it by hand; the studio labels a hidden chest
   as hidden and leaves it off the place map; anything else more than 2 m under its ground is a finding at every
   place.
+
+## 2026-11-30: the late evening goes by the kind of place (owner, #108)
+
+- The owner, on the report's line "evenings are spent at the inn": "what, for everyone?? Always? Surely that can't be
+  right. I mean, what if a place has no inn for example?? Think you've probably read too much into just one Skyrim
+  place or something." He was right: the first rule came from Riverwood and Ivarstead alone.
+- Measured over every Skyrim settlement with a named adult in Skyrim.esm and Update.esm (434 adults in 43
+  settlements) and King of the Murkmire (119 adults in 5), where each adult is at 18:30, 19:30, 20:30, 21:30 and 22:30
+  on an ordinary day (docs/research/skyrim/town-life.md, section 10): at an inn a fifth of a city's adult-evenings
+  (a quarter of its adults at 21:30), two fifths of a town's with an inn (four in ten at 21:30), about a fifth of a
+  village's; where there is no inn, nobody; there about half are at home, a quarter to a half outdoors, the rest at
+  work or travelling; a farm or stronghold two thirds to nine tenths at home.
+- The rule now (skill place-routines, rule 8): a place with an inn sends a quarter of a city's adults, four in ten of
+  a town's and a fifth of a village's to it in the late evening; a place with no inn sends nobody and gains no inn
+  for this; about half its adults are at home and the rest outdoors or at work. The draft's people stage applies the
+  inn share by the place's kind (`evenings_at_inn(folk, kind)`).

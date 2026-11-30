@@ -444,11 +444,19 @@ def routine(role: str, bed: dict, work: dict, eat: dict, wander: dict, shift: st
             {"start": 21, "hours": 3, "kind": "wander", "at": wander}]
 
 
-def evenings_at_inn(folk: list[dict]) -> list[str]:
-    """Half the place's working and resident adults spend the late evening at the inn, as Skyrim's townsfolk do
-    (Riverwood: Alvor 21x2, Lucan 20x4, Hod 19x3 at the Sleeping Giant; Ivarstead: Jofthor 18x4, Temba 20x4 at the
-    Vilemyr): each one's last stop of the day from 20, a wander, moves into the inn's room. Chosen by a stable hash of
-    the person's id; guards, the innkeeper and anyone whose evening is not a wander keep theirs. Returns who moved."""
+# The share of a place's adults who spend the late evening at its inn, by kind of place, as measured in Skyrim.esm and
+# Update.esm (docs/research/skyrim/town-life.md, section 10): a city a quarter, a town four in ten, a smaller place a
+# fifth. A place with no inn room moves nobody.
+INN_SHARE = {"city": 0.25, "town": 0.4}
+INN_SHARE_SMALL = 0.2
+
+
+def evenings_at_inn(folk: list[dict], kind: str | None = None) -> list[str]:
+    """The share of the place's working and resident adults that its kind of place has (`INN_SHARE`) spend the late
+    evening at the inn, as Skyrim's townsfolk do (Riverwood: Alvor 21x2, Lucan 20x4, Hod 19x3 at the Sleeping Giant;
+    Ivarstead: Jofthor 18x4, Temba 20x4 at the Vilemyr): each one's last stop of the day from 20, a wander, moves into
+    the inn's room. Chosen by a stable hash of the person's id; guards, the innkeeper and anyone whose evening is not a
+    wander keep theirs; a place with no inn room moves nobody. Returns who moved."""
     inn = next(((p.get("work") or {}).get("space") for p in folk
                 if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
     if inn is None:
@@ -457,7 +465,7 @@ def evenings_at_inn(folk: list[dict]) -> list[str]:
     for p in folk:
         if p.get("role") in ("guard", "innkeeper") or not p.get("routine"):
             continue
-        if int(hashlib.sha1(p["id"].encode()).hexdigest(), 16) % 2:
+        if int(hashlib.sha1(p["id"].encode()).hexdigest(), 16) % 100 >= INN_SHARE.get(kind or "", INN_SHARE_SMALL) * 100:
             continue
         last = max(p["routine"], key=lambda st: st["start"])
         if last["kind"] == "wander" and last["start"] >= 20:

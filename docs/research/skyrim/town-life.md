@@ -232,6 +232,64 @@ Falkreath, Morthal barracks; Riften, Solitude jails; Dragonsreach's basement; Wi
 the floor, within reach of a player who breaks out. None is hidden. Cellars, mines and caves
 are interiors, measured against their own floors.
 
+## 10. Where people are in the late evening (measured 2026-11-30)
+
+The question: how many of a settlement's people spend the evening at its inn, and where the others are, by kind of
+place, with and without an inn. The earlier rule ("about half the town at the inn") came from two towns, Riverwood
+and Ivarstead, and the measure shows it does not hold for the rest.
+
+**Method.** `ArgoniaPlacesBuild evenings <Data dir> <out.json> <plugins>` (tools/ArgoniaPlaces/Build/Evenings.cs),
+read through Mutagen from Skyrim.esm and Update.esm (overrides win), and for King of the Murkmire's own people from
+that plugin with the game's masters. A settlement is a location whose keywords say city, town, Orc stronghold, farm or
+lumber mill, or settlement (villages, mines and mills), nearest ancestor first, or a roadside inn. The people are the
+named adults placed in it: a Unique NPC with a name, not a child, a guard, a soldier, an animal, a creature or an
+undead, whose placed reference is not initially disabled (Skyrim 434, King of the Murkmire 119). For each person, at
+each of the five half-hours 18:30, 19:30, 20:30, 21:30 and 22:30, the first package of the person's list whose
+schedule covers that time (through an AI-package template where the person has one) is read, and where it stands is
+put in one of: **inn** (an interior whose location is keyed as an inn, or named as one), **own home** (the interior
+the person's Sleep package stands in, or the interior they are placed in; any Sleep package counts as home), **another
+home** (a dwelling that is not theirs), **work** (a shop, forge, mill, mine or other interior with a trade), **hall**
+(temple, palace, barracks, guild, jail or longhouse), **outdoors** (a package standing in an exterior cell, or
+"near the editor location" of a person placed outdoors) and **travelling** (a Travel package). Shares are of
+person-times (people times five), so a person who sits at the inn for two of the five times counts two fifths.
+"Any evening time at the inn" and "at the inn at 21:30" are shares of people.
+
+**Limits.** Package conditions are not evaluated (a package that runs only in a quest stage or on a weather
+condition is counted as if it always ran). Only packages with no day of the week named are read: 74 packages name a
+day, and they are skipped, so the day measured is an ordinary one. Outdoors is not split into a fire, a market or a
+bench, because a package says "near this marker" and not what the marker is. A shopkeeper who sleeps in the shop cell
+is counted at home. A person with no package covering a time is "none" (gaps of 0 to 14 per cent). Bunkhouses and
+lodging houses count as homes, not inns. The count of adults is lower than the 367 and 156 named people of section 7
+because guards, children and creatures are left out here. The shares for farms, villages, strongholds and roadside
+inns rest on 2 to 30 people each and show a trend, not a rate.
+
+| Kind of place | Settlements | Adults | Inn | Own home | Another home | Work | Hall | Outdoors | Travelling | Any time at the inn | At the inn at 21:30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cities (5, all with an inn) | 5 | 260 | 21% | 53% | 1% | 2% | 4% | 9% | 8% | 28% | 25% |
+| Towns with an inn | 8 | 102 | 39% | 33% | 3% | 1% | 5% | 13% | 2% | 52% | 43% |
+| Towns with no inn (Karthwasten, Shor's Stone) | 2 | 11 | 0 | 15% | 0 | 11% | 0 | 47% | 27% | 0 | 0 |
+| Villages, mines and mills with an inn (Kynesgrove, Old Hroldan) | 2 | 9 | 27% | 4% | 0 | 9% | 0 | 60% | 0 | 44% | 22% |
+| Villages, mines and mills with no inn | 7 | 21 | 0 | 48% | 0 | 14% | 0 | 24% | 14% | 0 | 0 |
+| Farms and lumber mills | 16 | 26 | 0 | 65% | 0 | 0 | 0 | 35% | 0 | 0 | 0 |
+| Orc strongholds | 2 | 2 | 0 | 90% | 0 | 0 | 0 | 10% | 0 | 0 | 0 |
+| Roadside inn (Nightgate; the people live there) | 1 | 3 | 100% | 0 | 0 | 0 | 0 | 0 | 0 | 100% | 100% |
+| King of the Murkmire: Lilmoth (its city, with taverns) | 1 | 82 | 23% | 42% | 14% | 8% | 1% | 11% | 0 | not kept | not kept |
+| King of the Murkmire: Alten Meerhleel (a bunkhouse, no inn) | 1 | 5 | 0 | 52% | 20% | 0 | 0 | 20% | 0 | 0 | 0 |
+| King of the Murkmire: three villages (Keeba Hollow, Root-Whisper, Seekhat Yol) | 3 | 32 | 0 | 49% to 80% | 0 to 5% | 0 | 0 | 10% to 46% | 0 | 0 | 0 |
+
+Share of person-times at the inn, settlement by settlement, among the settlements that have one (the number of
+people in brackets): cities Solitude 13% (61), Riften 15% (52), Markarth 19% (60), Whiterun 29% (42), Windhelm 36%
+(45); towns Dawnstar 22% (26), Morthal 26% (13), Dragon Bridge 29% (7), Falkreath 47% (18), Winterhold 50% (10),
+Rorikstead 51% (7), Riverwood 53% (12), Ivarstead 58% (9); villages Kynesgrove 20% (7), Old Hroldan 50% (2).
+
+**What it says.** The two towns the first rule came from are the two highest of the fifteen settlements that have
+an inn (Riverwood 53%, Ivarstead 58%); the bigger the place, the smaller the share (cities a fifth of person-times, a
+quarter of the people at the inn at 21:30; towns two fifths of person-times, four in ten at 21:30). Where a
+place has no inn, nobody is at one, and the evening goes: at home about half (a town or village), outdoors a quarter to
+a half (a bench, a fire, the road, a work yard), travelling or at a workplace the rest; on a farm or in a stronghold
+two thirds to nine tenths are at home and the rest are outdoors. The limits above (conditions not read, days of the week skipped) are why these are shares of an ordinary evening, not
+of any one night.
+
 ## Rules our drafter follows
 
 1. Every named townsperson gets 3-6 PACKs on templates, named `<Who><What><start>x<hours>`, ordered eat, work, social, sleep.
@@ -269,3 +327,6 @@ are interiors, measured against their own floors.
 26. A placed thing stands at most 2 m under its ground or floor (section 9); a chest the player must never reach (a
     merchant's stock) about 1 to 5 m under (60 to 320 units), never deeper than 15 m. A jail's stolen goods and
     belongings chests stand in a room of the jail, where the player can reach them.
+27. The late evening goes by the kind of place (section 10): a place with an inn sends a quarter of a city's adults,
+    four in ten of a town's and a fifth of a village's to it; a place with no inn sends nobody, and about half its
+    adults are at home (two thirds or more on a farm or in a camp), the rest outdoors or at work.

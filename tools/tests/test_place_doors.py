@@ -1,6 +1,6 @@
 """Rooms kept as Skyrim's towns keep theirs (tools/places/stock/doors.py, docs/research/skyrim/routines-and-locks.md):
 homes and shops owned, private and locked with a key for every holder; inns, barracks and healers' halls public and
-open; and half the town's evenings at the inn (tools/places/draft/people.py)."""
+open; and the evenings at the inn the kind of place has (tools/places/draft/people.py)."""
 from types import SimpleNamespace as NS
 
 from tools.places.draft import people as dpeople
@@ -59,13 +59,13 @@ def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock():
     assert inn["owner"] == "Hand.esp:000001" and inn["public"] is True and "lock" not in refs[2]
 
 
-def test_half_the_evenings_at_the_inn():
+def test_evenings_at_the_inn_by_kind_of_place():
     folk = [{"id": "x.inn", "role": "innkeeper", "work": {"space": "Inn"}, "routine": [{"start": 0, "hours": 24, "kind": "work"}]}]
     for i in range(20):
         folk.append({"id": f"x.{i}", "role": "resident",
                      "routine": dpeople.routine("resident", {"space": "H"}, {"space": "exterior"}, {"space": "H"}, {"space": "exterior"})})
-    moved = dpeople.evenings_at_inn(folk)
-    assert 4 <= len(moved) <= 16
+    moved = dpeople.evenings_at_inn(folk, "town")
+    assert 3 <= len(moved) <= 13
     for p in folk[1:]:
         last = max(p["routine"], key=lambda s: s["start"])
         assert (last["at"] == {"space": "Inn", "radius": 1024}) == (p["id"] in moved)

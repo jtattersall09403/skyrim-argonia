@@ -40,7 +40,7 @@ carried keys open a sampled room; the rest open rooms outside the sample.
 **Days** ([town-life](town-life.md), with this run): sleep from 0:00 for 6 to 8 hours (Lucan 0x6, Belethor home,
 Arcadia 24x8); breakfast at 6 to 9 for an hour; trade 7 or 8 to 20 (LucanValeriusTraderServices7x13,
 WhiterunBelethorGeneralGoodsSellPackage 8x12, WhiterunArcadiaStorePackage 8x12); an evening meal 18 to 20; then, for
-about half the townsfolk, the inn (AlvorTavernPackage21x2, LucanRiverwoodEatInn20x4, WhiterunYsoldaBanneredMarePackage20x4,
+some of the townsfolk (a quarter of a city's, four in ten of a town's: town-life.md section 10), the inn (AlvorTavernPackage21x2, LucanRiverwoodEatInn20x4, WhiterunYsoldaBanneredMarePackage20x4,
 WhiterunAhlamDrunkenHuntsmanPackage21x4), the rest at home or a walk (WhiterunBelethorPatrolCityPackage 20x4).
 Innkeepers keep the inn day and night (OrgnarWorkInn0x24). Every homeowner has a no-hours fallback,
 DefaultSandboxHomeowner. Guards keep two 12-hour shifts and sleep in the guard house.
@@ -66,7 +66,7 @@ trespass fine (5, CrimeFactionWhiterun CRVA, town-life section 5).
 | Door ref owner | none | none | same | - |
 | Hand-set locks and owners | - | - | ours: a lock or owner a hand set stands | `lock_doors` skips a door with a lock and a room with an owner |
 | Sleep, meals, trade hours | 0:00 for 6-8 h; meals 6-9 and 18-20; trade 7/8 to 20 | sleep 0-7, meals 7 and 20, trade 8-20 | same | - |
-| Evenings | about half the town at the inn 20-24 | everyone wanders outside 20/21-24 | real difference | `tools/places/draft/people.py` `evenings_at_inn`: half the adults (a stable hash of the id) spend their last wander of the day in the inn's room, called by the draft's people stage |
+| Evenings | by kind of place, measured over every Skyrim settlement (town-life.md section 10): at the inn a quarter of a city's adults, four in ten of a town's, a fifth of a village's; none where there is no inn (then about half at home, the rest outdoors or at work) | everyone wanders outside 20/21-24 | real difference | `tools/places/draft/people.py` `evenings_at_inn(folk, kind)`: the share for the place's kind (a stable hash of the id) spend their last wander of the day in the inn's room, called by the draft's people stage; a place with no inn room moves nobody |
 | Innkeeper | one 24-hour package, no bed | the same | same | - |
 | Guards | two 12-hour shifts, sleep in the guard house | two 12-hour shifts, eat an hour, sleep 11 h in the barracks | same in effect | - |
 | Homeowner fallback | DefaultSandboxHomeowner, no hours | a home sandbox, hour -1 | same | - |
