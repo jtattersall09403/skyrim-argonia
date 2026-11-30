@@ -9,8 +9,9 @@ A free Skyrim SE mod, playable by the owner over the stream and released in time
 dependencies, made of:
 
 1. **Vanilla Skyrim SE** at the pinned runtime (1.7.104, SKSE 2.3.1; [0002](decisions/0002-one-pinned-skyrim-runtime.md)).
-2. **Our own world of Black Marsh** ("the new world" throughout the repo: `newworld/`, `tools/newworld/`): one
-   worldspace of the whole province, generated from Project Tamriel's map of Black Marsh, with its 24 regions and
+2. **Our own world of Black Marsh** ("the new world" throughout the repo: `newworld/`, `tools/newworld/`): the
+   whole province as a mainland worldspace and the two outer isles, Aphon and Skeith, as worldspaces of their own
+   reached by boat ([worldspaces](design/worldspaces.md)), generated from Project Tamriel's map of Black Marsh, with its 24 regions and
    258 places, its ground, water, plants, creatures, weather and distant view. A new game starts in it through a
    start quest of our own, and the vanilla systems that would still fire are shut down
    ([0012](decisions/0012-vanilla-skyrim-is-quarantined.md)).

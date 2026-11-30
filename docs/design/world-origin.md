@@ -8,6 +8,9 @@ never a regeneration**. Every stored world position gains (4096 dx, 4096 dy) uni
 are, and a cell's content keeps its bytes under its new number. The offset is a parameter, whole and even cells on
 each axis. The owner chooses it.
 
+The two isles beyond the origin's 64 cells, Aphon and Skeith, are worldspaces of their own, made from the moved world
+file by a relabel step of the same kind: [worldspaces](worldspaces.md).
+
 ## The shape
 
 - **One constant.** `newworld/sources/world_origin.json` holds `shift_cells`, the origin's offset from the map's own.

@@ -66,3 +66,13 @@ For each stop, `build.py plan_travel` writes one line per route for the stop's o
 destination's arrival point, its map marker in the world ESM. A destination with no arrival point yet is not
 offered: the build lists it as waiting, and the place record still carries the promise. `check.py` tests that each
 route is offered at its fare and lands at its arrival point (docs/design/place-studio.md, Build: travel).
+
+## Crossings between worldspaces
+
+A route whose two ends lie in different worldspaces is a crossing (docs/design/worldspaces.md): Olvani to Bramman's
+Watch for Aphon Isle, and Arorha's quay to the beach below Hollow Tide Camp for Skeith Isle. The player takes it by
+boat, with a loading screen. Fast travel never crosses it, and no place's approach is from a stop in another
+worldspace (`travel.py`). At each end the moored boat is itself usable and offers the same crossing for the same
+fare, always, so that a player is never stranded by a dead or angry crew. It is the operator's move to the far end's
+arrival marker, with followers, carried by an activator on the mooring. The place layer builds it with the crossing
+places (docs/phases/nw-09-build-quest-places.md).

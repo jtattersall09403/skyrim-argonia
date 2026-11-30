@@ -223,8 +223,19 @@ def others_same(before: Path, after: Path) -> list[str]:
     navmesh), byte for byte the same subrecords after it; and after it, no other record but the regions the step adds
     (the isles' region copies in the region block and the borders in the worldspaces' range)."""
     from tools.argonia_world import esm
-    a = {r.formid: r for r in esm.Plugin.read(before).records() if r.sig not in WORLD_SIGS}
-    b = {r.formid: r for r in esm.Plugin.read(after).records() if r.sig not in WORLD_SIGS}
+
+    def top_sigs(path: Path) -> set[str]:   # the file's top groups, read by their headers alone (the world's skipped)
+        import struct
+        out, data = set(), path.read_bytes()
+        off = 24 + struct.unpack_from("<I", data, 4)[0]
+        while off < len(data):
+            size = struct.unpack_from("<I", data, off + 4)[0]
+            out.add(data[off + 8:off + 12].decode("ascii"))
+            off += size
+        return out - WORLD_SIGS
+
+    a = {r.formid: r for r in esm.Plugin.read(before, top_sigs(before)).records()}
+    b = {r.formid: r for r in esm.Plugin.read(after, top_sigs(after)).records()}
     out = [f"{fid:08X} {r.sig} {r.edid}: subrecords differ" for fid, r in a.items() if fid in b and b[fid].subs != r.subs]
     out += [f"{fid:08X} {r.sig} {r.edid}: gone" for fid, r in a.items() if fid not in b]
     out += [f"{fid:08X} {r.sig} {r.edid}: added, and not a region" for fid, r in b.items() if fid not in a and r.sig != "REGN"]

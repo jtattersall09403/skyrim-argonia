@@ -398,3 +398,25 @@ changes with the origin. The offset is the owner's call.
 `rebuild.sh small run` (only `navmesh`, `esm` and `readback` run). Then `python -m tools.newworld.origin compare <the block as
 it was> out/newworld-small DX DY`. Every file and every record of the world file must be the same or differ only by
 the offset.
+
+## 13. The worldspaces
+
+The province is three worldspaces: the mainland, and Aphon Isle and Skeith Isle, each its own
+([the design](../../../docs/design/worldspaces.md)). Every source and every stage keeps one frame, the mainland's
+numbering. The esm stage's last step, `world.sh isles`, makes the isles from the mapped world file by a relabel and
+proves it.
+
+- **Which worldspace holds a thing** is data: `newworld/sources/worldspaces.json` names each isle by its regions.
+  `tools/newworld/worldspaces.py` answers it for every tool (`of_cell`, `of_place`, `homes`), and turns a position
+  into its worldspace's numbers (`to_world`, `exterior`). A tool that writes a position into a record goes through
+  it, and is never given a second copy of the rule.
+- **A change to an isle's extent, margin or scenery reach** is a row of that file. The esm stage goes stale and
+  writes the file again whole: a split file is never split again.
+- **The step's proof** is `out/newworld/plugin/worldspaces-check.txt`. Every moved record is the original moved by
+  exactly the offset, every other record is the same byte for byte, and the province's navmesh has no link across a
+  border. A step that does not prove puts the file back as it was.
+- **A place on an isle** is refused by `tools.places build` by name until the layer plugin writes isle cells
+  through `to_world` (docs/phases/nw-09-build-quest-places.md).
+- **The run after a move of the origin** is the design's runbook, "The run, after the origin's move".
+- **On the small world** the block's east columns are a test isle (`tools/newworld/small/worldspaces.json`), so
+  `rebuild.sh small run` proves the step, its read-back and the map's check on it.

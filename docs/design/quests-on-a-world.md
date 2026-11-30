@@ -102,8 +102,9 @@ as any change to the method; the quest skills carry it step by step, and their m
   every placement at the place with no row, from its words on the place's rows and walking mesh, marked `drafted`
   with its `why` (place-studio.md, "Quest things"); a placement added or changed at a drafted place gets one the
   same way, by that stage alone; the owner's rows are never changed. The quest compiler takes the row as the form's `at` (`tools/questform/compile.py` `spot_at`: its `pos`, its
-  heading `rot[2]` as `rz`, and its `space`: outdoors the new world's worldspace, the builder taking the cell holding
-  the spot; a room's cell from the place's `formids.json`); a placement with no row has no `at`, and the form check
+  heading `rot[2]` as `rz`, and its `space`: outdoors the worldspace the spot lies in and its numbers there
+  (`tools/newworld/worldspaces.py` `exterior`: the mainland, or an isle at its offset; docs/design/worldspaces.md), the
+  builder taking the cell holding the spot; a room's cell from the place's `formids.json`); a placement with no row has no `at`, and the form check
   reports it `not-placed` and the seed refuses it, never building it at 0,0; a row whose placement has left the records shows in the Quests
   layer as no longer asked for (`tools/places/quest_spots.py`, `check`) and is cleared, never kept. A person the place's people are cast as (below) is
   placed as the place's person, not here.
@@ -197,3 +198,12 @@ plays the game.
   `dialogue-writer` starts its own `corpus-find` agents, and an agent started by another agent cannot start agents.
 - **Scratch** lives in a folder of the lane's own and is deleted by that lane.
 - **Costs** are measured per quest and per run and reported with each check-in.
+
+## Quests across a worldspace's edge
+
+Aphon Isle and Skeith Isle are worldspaces of their own (docs/design/worldspaces.md), and fast travel works only inside
+a worldspace. A quest whose target lies across a crossing sends the player by the crossing: its marker points at the
+near end's boat or operator, which is the thing the player uses (the compass follows load doors, and a boat's move to
+a marker is not one), then at the target once the player is across. A quest is never built so that the only way on
+is a fast travel across the water. The boat at each end offers the crossing for its fare whether or not its crew
+lives.

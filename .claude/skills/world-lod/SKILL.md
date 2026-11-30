@@ -46,13 +46,17 @@ and none is enabled.
 
 ## 2. The worldspace rule
 
-LOD is built for our worldspace alone, never for another world in the load order. Each run holds each tool to it
+LOD is built for our worldspaces alone, never for another world in the load order. Ours are the mainland and the
+two isles ([worldspaces](../../../docs/design/worldspaces.md)), read from the plan beside the world file
+(`out/newworld/plugin/worldspaces.json`), and each tool makes all three in one run (`lod.ps1 -World A,B,C`). Each isle
+has its own `.lod`, written by the plan from its scenery box, and each step's key covers every `.lod`. The mainland's
+own LOD grid is the one it always was: the isles add only their scenery boxes. Each run holds each tool to the rule
 and stops at the first breach:
 
 | Tool | Held by | Checked by |
 |---|---|---|
-| xLODGen | Its world list: ours ticked, Tamriel unticked | The step stops the moment a folder of another world appears under its output |
-| DynDOLOD | Its preset file, written before every run with our world at 1 and every other at 0 | The preflight writes it the same way and reads it back; the step stops when a LODGen log of another world is written |
+| xLODGen | Its world list: ours ticked (all three), Tamriel unticked | The step stops the moment a folder of another world appears under its output |
+| DynDOLOD | Its preset file, written before every run with our worlds at 1 and every other at 0 | The preflight writes it the same way and reads it back; the step stops when a LODGen log of another world is written |
 | TexGen | It has no world: it makes textures for the load order. Its preset's output path is written before every run, as DynDOLOD's is | Every planned billboard is found by form id; each tool's step fails when it wrote nowhere under its own folder |
 | collect | Files of any other world in an output folder are dropped before the mod is laid | `mapdata.py check` on the laid folder's listing |
 
