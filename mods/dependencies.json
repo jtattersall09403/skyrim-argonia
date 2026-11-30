@@ -6704,7 +6704,7 @@
    "why": "our own music: one slot per role (theme, 8 exploration, 7 battle, 3 stings) under music/argonia/, read by the new world's music records (docs/design/music.md)",
    "required": true,
    "profile": "newworld",
-   "sha256": "26cb4ab7e508d84a69150bd089acaab6899e277afabaea6ed6d78c5b57c262fe",
+   "sha256": "1e2d060bab2b8b1e1bed22249484f056e8f3aaed10421057b3101d006e028a9d",
    "licence": "our own: generated 2026-11-12 with Google Lyria 3.5 through fal.ai (output owned by the requester, commercial use allowed per fal's terms); the theme slot may hold the owner's own file",
    "permission_summary": "Original pieces from our own text prompts; no third-party audio was given to the model. Built by tools/newworld/music/soundtrack.py build and never committed (decision 0003).",
    "ai_clause": "AI-generated audio: model google/lyria-3.5, prompts in newworld/sources/music/pieces.json, request ids in manifest.json",
