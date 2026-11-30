@@ -1956,7 +1956,7 @@
    ]
   },
   "spots": {
-   "title": "Walk-check spots (1 of 4)\nD1 Cape Percar: D1, the lowest danger: Cape Percar open coast\nD5 Murkwood: D5, the highest danger: Murkwood cypress swamp\nFresh water: Fresh black water creatures: Banujha Basin\nSalt water: Salt water creatures: Aphon Isle coast\nCanopy: Under the canopy: Arnesian Jungle",
+   "title": "Walk-check spots (1 of 4)\nD1 Cape Percar: D1, the lowest danger: Cape Percar open coast\nD5 Murkwood: D5, the highest danger: Murkwood cypress swamp\nFresh water: Fresh black water creatures: Banujha Basin\nSalt water: Salt water creatures: the Nha-Enasa coast\nCanopy: Under the canopy: Arnesian Jungle",
    "buttons": [
     {
      "label": "D1 Cape Percar",
@@ -1976,7 +1976,7 @@
     {
      "label": "Salt water",
      "cell": "ANWSpotSaltWater",
-     "about": "Salt water creatures: Aphon Isle coast"
+     "about": "Salt water creatures: the Nha-Enasa coast"
     },
     {
      "label": "Canopy",

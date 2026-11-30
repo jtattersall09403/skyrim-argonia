@@ -46,7 +46,7 @@ D3 2,108, D4 1,189, D5 558. Nothing is levelled to you: a creature's strength is
   difference is clear, fault if not.
 - Fresh water: go to "Fresh black water creatures: Banujha Basin" and look in the water. Reply ok if creatures swim
   there and none stand in the water that should not, fault otherwise.
-- Salt water: go to "Salt water creatures: Aphon Isle coast" and look in the sea. Reply ok if sea creatures swim there.
+- Salt water: go to "Salt water creatures: the Nha-Enasa coast" and look in the sea. Reply ok if sea creatures swim there.
 - Canopy against open: go to "Under the canopy: Arnesian Jungle", then "In the open: Arnesian Jungle grassland". Reply
   ok if what lives in each feels different.
 - Insects and dusk: go to "Night insects at dusk: Nushara Bayou reeds" and wait until dusk (wait menu). Glowing
@@ -57,7 +57,7 @@ D3 2,108, D4 1,189, D5 558. Nothing is levelled to you: a creature's strength is
 Each was added from a creature mod. Reply ok if you meet it where named and it looks and moves right, fault if it is
 missing, floats, sinks or looks wrong.
 
-- Dreugh (crab-like sea people): on the shore at "Salt water creatures: Aphon Isle coast".
+- Dreugh (crab-like sea people): on the shore at "Salt water creatures: the Nha-Enasa coast".
 - River otters: at "A lake shore: Lake Ulaish", along the water's edge.
 - Lamia (snake-bodied hunters): at "A cool fen: Barsaebica", or "A hostile people band: Chixathe Mesa".
 - Kagouti (big tusked beasts of open ground): at "A hostile people band: Chixathe Mesa" or "A sea shore: Hatandros

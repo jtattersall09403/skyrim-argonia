@@ -56,15 +56,16 @@ SEARCH_CELLS = 3  # rings of neighbour cells searched when the own cell has no l
 
 # The walk's checks that are not a place: a kind of water (cells.json "water") near an anchor cell, landing on the
 # bank of a cell of that kind. The anchors are cells in the map's own numbering (frame.source_cell), made the
-# plugin's grid's below, so moving the world's origin moves them with it.
+# plugin's grid's below, so moving the world's origin moves them with it. Each lies 8 cells or more inside the
+# mainland's wall (the isles are worldspaces of their own: owner, #111).
 WALK = [
     {"name": "ANWWalkSwamp", "check": "G", "what": "black swamp water in the Banujha Basin", "water": "blackwater-swamp", "near": [-25, -195]},
     {"name": "ANWWalkMarsh", "check": "G", "what": "green marsh water in Okuwun-Rahei", "water": "green-marsh", "near": [55, -168]},
     {"name": "ANWWalkRiver", "check": "G", "what": "a river in the Tulmek Washes", "water": "river-", "near": [15, -207]},
-    {"name": "ANWWalkStream", "check": "G", "what": "a stream in the Kotherra mangroves", "water": "stream-", "near": [-55, -163]},
-    {"name": "ANWWalkPond", "check": "G", "what": "a pond in Blackwood", "water": "pond", "near": [-73, -130]},
+    {"name": "ANWWalkStream", "check": "G", "what": "a stream in the Kotherra mangroves", "water": "stream-", "near": [-48, -163]},
+    {"name": "ANWWalkPond", "check": "G", "what": "a pond in Blackwood", "water": "pond", "near": [-48, -131]},
     {"name": "ANWWalkEstuary", "check": "G", "what": "an estuary on the Arnesian coast", "water": "estuary", "near": [56, -115]},
-    {"name": "ANWWalkSea", "check": "G", "what": "the open sea, from its shore", "water": "sea", "near": [77, -150]},
+    {"name": "ANWWalkSea", "check": "G", "what": "the open sea, from its shore", "water": "sea", "near": [63, -151]},
     {"name": "ANWWalkHelstromRiver", "check": "Q", "what": "the river south-west of Helstrom", "water": "river-", "near": [-21, -140]},
 ]
 
@@ -75,7 +76,7 @@ SPOTS = [
     {"name": "ANWSpotD1CapePercar", "what": "D1, the lowest danger: Cape Percar open coast", "near": [-43, -197]},
     {"name": "ANWSpotD5Murkwood", "what": "D5, the highest danger: Murkwood cypress swamp", "near": [-6, -141]},
     {"name": "ANWSpotFreshWater", "what": "fresh black water creatures: Banujha Basin", "near": [-26, -175]},
-    {"name": "ANWSpotSaltWater", "what": "salt water creatures: Aphon Isle coast", "near": [-69, -186]},
+    {"name": "ANWSpotSaltWater", "what": "salt water creatures: the Nha-Enasa coast", "near": [-48, -189]},
     {"name": "ANWSpotCanopy", "what": "under the canopy: Arnesian Jungle", "near": [47, -120]},
     {"name": "ANWSpotOpen", "what": "in the open: Arnesian Jungle grassland", "near": [44, -114]},
     {"name": "ANWSpotDusk", "what": "night insects at dusk: Nushara Bayou reeds", "near": [37, -177]},
