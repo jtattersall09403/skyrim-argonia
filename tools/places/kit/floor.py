@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.places.kit import geometry, turn, world_tris
+from tools.places.kit import geometry, world_tris
 
 ROOT = Path(__file__).resolve().parents[3]
 KIT = ROOT / "newworld/sources/rooms/argonian-kit.json"

@@ -1381,8 +1381,13 @@ while it is open goes offline at the first save that cannot reach the server.
 **The frame of the owner's work** (`studio/frames.py`). The world's origin can move (`python -m tools.newworld.origin`,
 docs/design/world-origin.md), and work kept in a browser cannot be relabelled where it lies. So every save, op and
 note the page writes carries the frame it was made in: `"frame": {"space": "exterior", "pos": [dx * 4096, dy * 4096],
-"commit"?}`, the origin's shift written as a world position. Online the page stamps the frame `/api/status` gave at
-its start (the frame its data was loaded in); offline, the frame the held copy was downloaded in (`held.frame`). The
+"commit"?}`, the origin's shift written as a world position. The page stamps its work with the frame of the bundles
+it loaded: the server answers each draft or ground `bundle.json` with `frame` (the bundle's own stamp, else told by
+the evidence rule below from a ground's anchor and the bundle's exterior refs; null when it cannot be told) and
+`frame_now`, the world's. Online, a place whose bundles are not in the world's frame now does not open for editing:
+the page says "This place is being rebuilt after a change to the world; it will open again shortly" and tries again
+each minute, and the work the browser holds for that place stays there, unsent, until its bundles are current
+(`js/frame_gate.js`, `off.placeReady`). Offline, a held copy opens and its work carries the held copy's frame. The
 stamp is a position in the exterior, so the origin tool's own mover for studio saves and notes moves it with the
 positions it stamps: a stored file is always self-consistent and the origin tool needs no rule of its own for it.
 The server converts only what arrives from a browser (a save's PUT, a note's POST), never a stored file, and only by

@@ -60,10 +60,12 @@ export class OfflineUI {
       const r = await off.sendAll((t) => { this.busy = `${t}…`; this.render(); });
       this.busy = null;
       for (const s of r.saved || []) if (s.place_id === this.app.place?.place_id) this.app.revs[s.save_id] = s.rev;
+      if (r.waiting?.length && !r.stopped) { this.retryLater(); this.busy = null; }
       if (r.stopped) { if (r.signin) off.why = 'signed-out'; this.retryLater(); this.render(); return; }
-      this.tries = 0; this.back = false;
+      if (!r.waiting?.length) this.tries = 0; this.back = false;
       const bits = [r.saves && `${r.saves} save${r.saves === 1 ? '' : 's'}`, r.kept && `${r.kept} kept as new named save${r.kept === 1 ? '' : 's'}`,
         r.notes && `${r.notes} note${r.notes === 1 ? '' : 's'}`, r.changes && `${r.changes} story change${r.changes === 1 ? '' : 's'}`].filter(Boolean).join(', ');
+      if (r.waiting?.length) { this.render(); return; }   // the banner still names what waits; tried again later
       this.sentText = `Done: everything this tablet held has reached the build machine (${bits || 'nothing was waiting'}${r.quarantined ? `; ${r.quarantined} kept aside for an agent to place by hand` : ''}), at ${new Date().toLocaleTimeString()}.`;
       if (off.active && !r.left) await off.setMode(false);
       this.render();

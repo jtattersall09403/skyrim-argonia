@@ -120,6 +120,38 @@ def test_the_origin_tool_moves_a_stored_stamp_with_its_positions():
     assert frames.shift_of(moved["ops"][0].get("frame") or moved["frame"]) == MOVE
 
 
+def _bundle(root: Path, kind: str, shift) -> Path:
+    b = root / "bundles" / f"{kind}.helstrom"
+    (b / "spaces" / "exterior").mkdir(parents=True, exist_ok=True)
+    (b / "bundle.json").write_text(json.dumps({"bundle_id": b.name, "kind": kind,
+                                               "anchor": [-30000 + shift[0] * U, -633000 + shift[1] * U, 0]}))
+    (b / "spaces" / "exterior" / "refs.jsonl").write_text(
+        json.dumps({"id": "helstrom.LOOK002PLACE", "pos": [-29929 + shift[0] * U, -633002 + shift[1] * U, 10]}) + "\n")
+    return b
+
+
+def test_a_bundle_says_the_frame_it_was_built_in(tmp_path):
+    out, sources = tmp_path / "out", world(tmp_path, MOVE)
+    frames.known(out, world(tmp_path / "w0", (0, 0)))
+    places = place_dir(tmp_path, MOVE)
+    assert frames.bundle_shift(_bundle(tmp_path / "stale", "ground", (0, 0)), places / "helstrom", out, sources) == (0, 0)
+    assert frames.bundle_shift(_bundle(tmp_path / "now", "ground", MOVE), places / "helstrom", out, sources) == MOVE
+    # a draft copies its ground's anchor: only its own refs speak for it
+    d = _bundle(tmp_path / "mixed", "draft", MOVE)
+    meta = json.loads((d / "bundle.json").read_text()) | {"anchor": [-30000, -633000, 0]}
+    (d / "bundle.json").write_text(json.dumps(meta))
+    assert frames.bundle_shift(d, places / "helstrom", out, sources) == MOVE
+
+
+def test_work_made_on_a_stale_bundle_is_converted_by_the_bundles_frame(tmp_path):
+    """An old cached page that opened a stale bundle stamps its work with that bundle's frame: it lands in the place."""
+    batch = tablet_batch() | {"frame": frames.stamp((0, 0))}
+    batch["ops"][0]["frame"] = frames.stamp((0, 0))
+    got, _ = frames.to_current(batch, pid="helstrom", kind="save", out=tmp_path / "out",
+                               places=place_dir(tmp_path, MOVE), sources=world(tmp_path, MOVE))
+    assert got["ops"][0]["after"]["pos"][:2] == [-30180.5 - 8 * U, -633400.25 + 166 * U]
+
+
 def test_the_server_converts_a_tablet_batch_and_records_what_a_browser_holds(tmp_path, monkeypatch):
     import asyncio
 
@@ -156,6 +188,12 @@ def test_the_server_converts_a_tablet_batch_and_records_what_a_browser_holds(tmp
                 "outpost-m11-m63": {"saves": 1, "ops": 23, "since": "2026-11-24T10:00:00Z"}}})
             assert r.status == 200
             assert (await (await c.get("/api/status")).json())["frame"]["pos"] == [MOVE[0] * U, MOVE[1] * U]
+            _bundle(out, "ground", (0, 0))   # built before the move: the page is told, and will not edit on it
+            meta = await (await c.get("/api/bundle/ground.helstrom/bundle.json")).json()
+            assert meta["frame"]["pos"] == [0, 0] and meta["frame_now"]["pos"] == [MOVE[0] * U, MOVE[1] * U]
+            _bundle(out, "ground", MOVE)
+            meta = await (await c.get("/api/bundle/ground.helstrom/bundle.json")).json()
+            assert meta["frame"] == meta["frame_now"]
     asyncio.run(go())
     from tools.places.studio import held
     said = held.lines(out, "outpost-m11-m63")

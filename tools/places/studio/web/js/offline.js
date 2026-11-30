@@ -9,6 +9,7 @@
 //   `saves` (each save written offline: the body, the server rev it was based on, a token per version), `notes` (each
 //   note for the agent written offline, by its client id), `changes` (the owner's "carry on" past a need's warning)
 //   and `meta` (the store's own version). Nothing in it is deleted until the server has confirmed it stored it.
+import { frameGate } from './frame_gate.js';
 const DB = 'argonia-studio', SCHEMA = 1, META = 'studio-meta', STATE_KEY = '/__studio/state';
 const API = (globalThis.STUDIO_API || '') + '/api';
 
@@ -190,8 +191,9 @@ export const off = {
   // Online, the frame the server gave at this page's start (the data loaded with it); offline, the frame the held
   // copy was downloaded in. A held copy from before stamps has none: the work goes unstamped and the server decides
   // its frame by where its positions lie.
+  bundleFrame: {},     // place id -> the frame of the bundles the open page loaded (frame_gate.js)
   async frameFor(pid) {
-    if (!this.active && this.status?.frame) return this.status.frame;
+    if (this.bundleFrame[pid] !== undefined) return this.bundleFrame[pid];   // null: not told; the server judges
     const h = await this.heldFor(pid).catch(() => null);
     return h?.frame || null;
   },
@@ -224,6 +226,8 @@ export const off = {
     const u = await this.unsent(), pids = [...new Set([...u.saves, ...u.notes, ...u.changes].map((x) => x.place_id))];
     const all = { places: [], saves: 0, kept: 0, notes: 0, changes: 0, quarantined: 0, left: 0, stopped: null, signin: false };
     for (const pid of pids) {
+      // a place whose bundles are being rebuilt after a change to the world: its work stays here, safe, until then
+      if (!(await this.placeReady(pid))) { all.waiting = [...(all.waiting || []), pid]; continue; }
       const r = await this.send(pid, { decide: async () => 'keep', progress });
       all.places.push(pid); all.saved = [...(all.saved || []), ...r.saved.map((x) => ({ ...x, place_id: pid }))]; all.saves += r.saved.length; all.kept += r.kept.length; all.notes += r.notes; all.changes += r.changes;
       all.quarantined += r.quarantined || 0; all.left += r.left;
@@ -231,6 +235,14 @@ export const off = {
     }
     await this.report();
     return all;
+  },
+
+  // Whether the server's bundles of a place are in the world's frame now (frame_gate.js); true from an older server.
+  async placeReady(pid) {
+    const one = (b) => fetch(`${API}/bundle/${b}.${pid}/bundle.json`, { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [g, d] = await Promise.all([one('ground'), one('draft')]);
+    return frameGate([g, d]).ok;
   },
 
   // ---------- writes kept on this device ----------

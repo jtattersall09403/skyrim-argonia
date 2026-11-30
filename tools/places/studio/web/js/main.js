@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { api, API_BASE } from './api.js';
 import { off } from './offline.js';
+import { frameGate, REBUILDING } from './frame_gate.js';
 import { OfflineUI } from './offline_ui.js';
 import { loadBundle, seatZ } from './bundle.js';
 import { EditLog, modelFromFiles, describe, vegKey, expand } from './edits.js';
@@ -145,6 +146,15 @@ class Studio {
     // the things the quests put here and their spots (the place's quests.jsonl): the quest ops apply to those spots
     const quests = this.quests.load(id).catch(() => null);
     const [ground, draft] = await Promise.all([loadBundle(`ground.${id}`), loadBundle(`draft.${id}`, { extras: true, optional: true, terrain: false })]);
+    // the world's frame the bundles were built in: work is stamped with it; online, a place whose bundles are not
+    // yet in the world's frame now does not open for editing (frame_gate.js)
+    const gate = frameGate([ground?.meta, draft?.meta], { offline: off.active });
+    off.bundleFrame[id] = gate.frame;
+    if (!gate.ok) {
+      this.place = null; this.loading(REBUILDING);
+      clearTimeout(this.reopenTimer); this.reopenTimer = setTimeout(() => this.openPlaceSafe(id), 60000);   // tried again by itself
+      return;
+    }
     this.setStock(await stock); const questData = await quests;
     const moved = draft?.meta?.stamp?.key && this.place.stamps?.draft?.key && draft.meta.stamp.key !== this.place.stamps.draft.key;
     if (moved && checkKey) throw Object.assign(new Error('the draft changed while loading'), { draftMoved: true });

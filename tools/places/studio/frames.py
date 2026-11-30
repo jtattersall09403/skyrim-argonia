@@ -183,3 +183,36 @@ def to_current(body: dict, *, pid: str, kind: str, out: Path, places: Path, sour
     if top != cur:
         said += f"; moved from shift {top} to {cur}"
     return moved, said
+
+
+def bundle_shift(bdir: Path, place_dir: Path, out: Path, sources: Path) -> tuple[int, int] | None:
+    """The frame a draft or ground bundle was built in: its own `frame` stamp, else by the same evidence as unstamped
+    work (a ground bundle's anchor and either bundle's exterior refs, against the place's committed extent at each
+    shift the world has had; a draft copies its ground's anchor, so only its refs speak for it). None when that
+    cannot be told."""
+    try:
+        meta = json.loads((bdir / "bundle.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if "frame" in meta:
+        return shift_of(meta["frame"])
+    pts = []
+    a = meta.get("anchor")
+    if meta.get("kind") == "ground" and isinstance(a, list) and len(a) >= 2:
+        pts.append((float(a[0]), float(a[1])))
+    try:
+        with open(bdir / "spaces" / "exterior" / "refs.jsonl", encoding="utf-8") as f:
+            for i, ln in enumerate(f):
+                if i >= 400:
+                    break
+                p = json.loads(ln).get("pos")
+                if isinstance(p, list) and len(p) >= 2:
+                    pts.append((float(p[0]), float(p[1])))
+    except (OSError, ValueError):
+        pass
+    box = extent(place_dir)
+    if not pts or box is None:
+        return None
+    cur = current(sources)
+    fits = [s for s in known(out, sources) if _inside(pts, box, (cur[0] - s[0], cur[1] - s[1]))]
+    return fits[0] if len(fits) == 1 else None

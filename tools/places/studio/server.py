@@ -206,6 +206,16 @@ async def bundle_file(req: web.Request) -> web.StreamResponse:
         await fresh_draft(req.app, bid[len("draft."):])
     from tools.places import variant
     p = inside(cfg.out / "bundles" / variant.bundle(bid), req.match_info["path"])   # a variant: its place's ground
+    if p and req.match_info["path"] == "bundle.json" and bid.split(".", 1)[0] in ("draft", "ground"):
+        # the frame the bundle was built in, and the world's now: the page stamps its work with the first and opens
+        # the place for editing only when they agree (frames.py)
+        pid = bid.split(".", 1)[1].split("@")[0]
+        meta = json.loads(p.read_text(encoding="utf-8"))
+        bs = await asyncio.get_running_loop().run_in_executor(
+            None, frames.bundle_shift, p.parent, cfg.places / pid, cfg.out, cfg.sources)
+        meta["frame"] = frames.stamp(bs) if bs else None
+        meta["frame_now"] = frames.stamp(frames.current(cfg.sources))
+        return web.json_response(meta, headers={"Cache-Control": "no-store"})
     return await send_file(req, p) if p else jerr(404, "no such bundle file")
 
 
