@@ -434,7 +434,16 @@
   "agent-20261129T194612",
   "agent-20261129T194706",
   "agent-20261129T204719",
-  "agent-20261129T214252"
+  "agent-20261129T214252",
+  "agent-20261130T162434",
+  "agent-20261130T162448",
+  "agent-20261130T162455",
+  "agent-20261130T162504",
+  "agent-20261130T162543",
+  "agent-20261130T162544",
+  "agent-20261130T162547",
+  "agent-20261130T162549",
+  "agent-20261130T162735"
  ],
  "agent_answers": [
   {
@@ -602,6 +611,86 @@
    "owner_save": "open session",
    "rows": [
     "outpost-m11-m63.LOOK040PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261130T162434",
+   "stroke": 1,
+   "answers": "g1",
+   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "owner_save": "open session",
+   "rows": [
+    "quest.main.mn02/npc.mn02.crocodile-1",
+    "quest.main.mn02/thing.mn02.sithis-beard"
+   ]
+  },
+  {
+   "save": "agent-20261130T162448",
+   "stroke": 1,
+   "answers": "g2",
+   "note": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
+   "owner_save": "open session",
+   "rows": [
+    "quest.main.mn02/npc.mn02.crocodile-2"
+   ]
+  },
+  {
+   "save": "agent-20261130T162455",
+   "stroke": 1,
+   "answers": "g3",
+   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
+    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
+    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
+    "outpost-m11-m63.LOOK016PLACE",
+    "outpost-m11-m63.LOOK017PLACE",
+    "outpost-m11-m63.LOOK018PLACE",
+    "outpost-m11-m63.LOOK019PLACE",
+    "outpost-m11-m63.LOOK020PLACE",
+    "outpost-m11-m63.LOOK021PLACE",
+    "outpost-m11-m63.LOOK023PLACE",
+    "outpost-m11-m63.LOOK028PLACE",
+    "outpost-m11-m63.LOOK029PLACE",
+    "outpost-m11-m63.LOOK032PLACE",
+    "outpost-m11-m63.LOOK053PLACE",
+    "outpost-m11-m63.LOOK061PLACE"
+   ]
+  },
+  {
+   "save": "agent-20261130T162543",
+   "stroke": 1,
+   "answers": "g1",
+   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "owner_save": "open session",
+   "rows": [
+    "quest.main.mn02/npc.mn02.crocodile-1",
+    "quest.main.mn02/thing.mn02.sithis-beard"
+   ]
+  },
+  {
+   "save": "agent-20261130T162544",
+   "stroke": 1,
+   "answers": "g2",
+   "note": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
+   "owner_save": "open session",
+   "rows": [
+    "quest.main.mn02/npc.mn02.crocodile-2"
+   ]
+  },
+  {
+   "save": "agent-20261130T162547",
+   "stroke": 1,
+   "answers": "g3",
+   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
+   "owner_save": "open session",
+   "rows": [
+    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
+    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
+    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
+    "outpost-m11-m63.LOOK028PLACE",
+    "outpost-m11-m63.LOOK061PLACE"
    ]
   }
  ]

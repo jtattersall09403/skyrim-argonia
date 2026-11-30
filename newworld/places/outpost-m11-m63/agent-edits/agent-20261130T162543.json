@@ -1,0 +1,104 @@
+{
+ "save_id": "agent-20261130T162543",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g1: the moved rows' reasons say where they now stand, beyond the creek's bend",
+ "at": "2026-11-30T16:25:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-1",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-1",
+    "space": "exterior",
+    "pos": [
+     -107012.8,
+     165687.4,
+     -28.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.1713
+    ],
+    "why": "in the shallows just below (downstream of) the woven weir at its north bank end, a few strides from the moss, beyond the creek's bend, 100 m east of the decks and out of the camp's sight (the owner's notes g1 to g3)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-1",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-1",
+    "space": "exterior",
+    "pos": [
+     -107012.8,
+     165687.4,
+     -28.4
+    ],
+    "rot": [
+     0,
+     0,
+     4.1713
+    ],
+    "why": "in the shallows just below (east of) the woven weir at its south bank end, a few strides from the moss, 45 m from the camp across the pool (the owner's notes g1 to g3)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:43Z",
+   "answers": "g1"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107318.9,
+     165614.3,
+     25.9
+    ],
+    "rot": [
+     0,
+     0,
+     1.0305
+    ],
+    "why": "lying on the log walk at the north bank end of the woven weir, under the moss draped from the walk; reached on foot along the north bank from the camp"
+   },
+   "before": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107318.9,
+     165614.3,
+     25.9
+    ],
+    "rot": [
+     0,
+     0,
+     1.0305
+    ],
+    "why": "lying on the log walk at the bank end of the woven weir, on the pool's south bank, under the moss draped from the walk; reached on foot from the bank"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:43Z",
+   "answers": "g1"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g1",
+   "text": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
+   "at": "2026-11-30T16:25:43Z",
+   "by": "owner"
+  }
+ ]
+}

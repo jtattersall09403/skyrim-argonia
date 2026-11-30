@@ -1,0 +1,258 @@
+{
+ "save_id": "agent-20261130T162504",
+ "place_id": "outpost-m11-m63",
+ "name": "the offal stones, two clumps of reeds and both mudcrabs moved with the weir group to the north bank's water's edge below the weir, beyond the creek's bend (#108 spacing)",
+ "at": "2026-11-30T16:25:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK059PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112188,
+     163096,
+     -12.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -6.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106538.98,
+     166257.91,
+     -11.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.2515
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -6.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK060PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112118,
+     163056,
+     -16.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -6.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106487.57,
+     166317.97,
+     -9.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.1571
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -6.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK062PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112624.1,
+     163286.6,
+     -33.444
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107205.77,
+     165717.27,
+     -8.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9024
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK063PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112664.1,
+     163241.6,
+     -8.587
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107287.22,
+     165697.49,
+     -8.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9024
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-1",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-1",
+    "space": "exterior",
+    "pos": [
+     -106428.5,
+     166423.5,
+     7.3
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "why": "on the south bank below the weir at the water's edge, among the offal stones, away from the camp (need)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-1",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-1",
+    "space": "exterior",
+    "pos": [
+     -112068,
+     163006,
+     8.8
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "why": "on the south bank below the weir at the water's edge, among the offal stones, away from the camp (need)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  },
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -106284.6,
+     166649.9,
+     30.5
+    ],
+    "rot": [
+     0,
+     0,
+     2.0
+    ],
+    "why": "on the south bank a little downstream of the first mudcrab, at the water's edge (need)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -111848,
+     162926,
+     35.4
+    ],
+    "rot": [
+     0,
+     0,
+     2.0
+    ],
+    "why": "on the south bank a little downstream of the first mudcrab, at the water's edge (need)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:04Z"
+  }
+ ]
+}

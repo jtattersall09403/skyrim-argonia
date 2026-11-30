@@ -1,0 +1,52 @@
+{
+ "save_id": "agent-20261130T162735",
+ "place_id": "outpost-m11-m63",
+ "name": "mudcrab-2 down to the water's edge, below the bank's lip, out of sight of the high decks",
+ "at": "2026-11-30T16:27:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -106248.5,
+     166589.9,
+     5.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.0
+    ],
+    "why": "on the north bank a little downstream of the first mudcrab, at the water's edge (need)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.mudcrab-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.mudcrab-2",
+    "space": "exterior",
+    "pos": [
+     -106284.6,
+     166649.9,
+     30.5
+    ],
+    "rot": [
+     0,
+     0,
+     2.0
+    ],
+    "why": "on the north bank a little downstream of the first mudcrab, at the water's edge (need)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:27:35Z"
+  }
+ ]
+}

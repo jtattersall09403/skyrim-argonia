@@ -1,0 +1,98 @@
+{
+ "save_id": "agent-20261130T162547",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g3: the moved rows' reasons say where they now stand, beyond the creek's bend",
+ "at": "2026-11-30T16:25:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
+   "call": "fault",
+   "before": {
+    "why": "the world's lying trunk, moved with the weir to the pool's south bank (the owner's note g3)"
+   },
+   "after": {
+    "why": "the world's lying trunk, moved with the weir beyond the creek's bend, 100 m east of the decks and out of the camp's sight, laid along the north bank below it (the owner's note g3)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:47Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
+   "call": "fault",
+   "before": {
+    "why": "the world's lying trunk, moved with the weir to the pool's south bank (the owner's note g3)"
+   },
+   "after": {
+    "why": "the world's lying trunk, moved with the weir beyond the creek's bend, 100 m east of the decks and out of the camp's sight, laid along the north bank above it (the owner's note g3)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:47Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
+   "call": "fault",
+   "before": {
+    "why": "the world's lying trunk, moved with the weir to the pool's south bank (the owner's note g3)"
+   },
+   "after": {
+    "why": "the world's lying trunk, moved with the weir beyond the creek's bend, 100 m east of the decks and out of the camp's sight, laid along the north bank past the offal stones (the owner's note g3)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:47Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK028PLACE",
+   "call": "fault",
+   "before": {
+    "why": "the thief's sack of eels from the robbed traps and coin hidden in the reeds at the south end of the weir's log walk, the far bank from the camp, where a night thief crosses (record gives: treasure x1; hooks: the traps robbed at night)"
+   },
+   "after": {
+    "why": "the thief's sack of eels from the robbed traps and coin hidden in the reeds at the north end of the weir's log walk, where a night thief working the traps leaves it, out of the camp's sight beyond the bend (record gives: treasure x1; hooks: the traps robbed at night)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:47Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK061PLACE",
+   "call": "fault",
+   "before": {
+    "why": "a clump of marsh reeds (Black Marsh's own) on the south bank at the weir's far end, which hides the thief's sack (record gives: a thief's sack hidden in the reeds)"
+   },
+   "after": {
+    "why": "a clump of marsh reeds (Black Marsh's own) on the north bank at the weir's end, which hides the thief's sack (record gives: a thief's sack hidden in the reeds)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T16:25:47Z",
+   "answers": "g3"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g3",
+   "text": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
+   "at": "2026-11-30T16:25:47Z",
+   "by": "owner"
+  }
+ ]
+}

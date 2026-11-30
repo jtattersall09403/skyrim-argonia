@@ -1,0 +1,61 @@
+{
+ "save_id": "agent-20261130T162448",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g2: crocodile-2 on the mud below the weir facing the offal stones, with the whole weir group beyond the creek's bend 100 m east of the decks, out of the camp's sight (#108)",
+ "at": "2026-11-30T16:24:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-2",
+    "space": "exterior",
+    "pos": [
+     -106747.2,
+     166022.0,
+     -15.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.0297
+    ],
+    "why": "on the mud at the water's edge below the weir on the pool's south bank, facing the offal stones east of it, its back to the weir where the moss hangs, 45 m from the camp (the owner's notes g2, g3)"
+   },
+   "before": {
+    "id": "quest.main.mn02/npc.mn02.crocodile-2",
+    "quest": "quest.main.mn02",
+    "ref": "npc.mn02.crocodile-2",
+    "space": "exterior",
+    "pos": [
+     -112328,
+     163166,
+     -11.2
+    ],
+    "rot": [
+     0,
+     0,
+     1.0
+    ],
+    "why": "on the mud at the water's edge below the weir on the pool's south bank, facing the offal stones east of it, its back to the weir where the moss hangs, 45 m from the camp (the owner's notes g2, g3)"
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:48Z",
+   "answers": "g2"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g2",
+   "text": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
+   "at": "2026-11-30T16:24:48Z",
+   "by": "owner"
+  }
+ ]
+}

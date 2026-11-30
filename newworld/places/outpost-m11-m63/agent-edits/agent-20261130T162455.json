@@ -1,0 +1,648 @@
+{
+ "save_id": "agent-20261130T162455",
+ "place_id": "outpost-m11-m63",
+ "name": "the owner's note g3: the whole weir group (fences, log walks, two clumps of moss, the trap, the fish spawner, the thief's sack and its reeds, the three lying trunks laid along the bank) further along the water, beyond the creek's bend 100 m east of the decks, out of sight of every stop of the camp and of the way in (#108)",
+ "at": "2026-11-30T16:24:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112388,
+     163236,
+     -30.25
+    ],
+    "rot": [
+     0.04738,
+     -0.07092,
+     1.2
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -107013.0,
+     165978.92,
+     41.99
+    ],
+    "rot": [
+     0.04738,
+     -0.07092,
+     1.0297
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -113188,
+     163516,
+     -33.0
+    ],
+    "rot": [
+     0.04741,
+     -0.04736,
+     0.3
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -107727.83,
+     165479.41,
+     42.74
+    ],
+    "rot": [
+     0.04741,
+     -0.04736,
+     1.25
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112918,
+     163296,
+     33.375
+    ],
+    "rot": [
+     0.16348,
+     -0.06964,
+     2.6
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "after": {
+    "pos": [
+     -106706.22,
+     166303.25,
+     45.28
+    ],
+    "rot": [
+     0.16348,
+     -0.06964,
+     0.85
+    ],
+    "seat": {
+     "mode": "ground",
+     "dz": 0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK016PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     164296.0,
+     -108.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106891.41,
+     164902.85,
+     -68.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK017PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     164026.0,
+     -100.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107030.47,
+     165134.28,
+     -92.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     163756.0,
+     -100.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107169.53,
+     165365.72,
+     -95.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK019PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     163486.0,
+     -57.625
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107308.59,
+     165597.15,
+     -28.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK020PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     164206.0,
+     2.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106937.76,
+     164979.99,
+     2.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK021PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112768.0,
+     163606.0,
+     2.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107246.79,
+     165494.29,
+     2.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK023PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112688.1,
+     163971.6,
+     -32.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106990.0,
+     165222.06,
+     -32.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK028PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112639.1,
+     163311.6,
+     -16.131
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107219.47,
+     165691.53,
+     5.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9897
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 2.0
+    }
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK029PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112468.0,
+     163891.0,
+     -51.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106842.85,
+     165404.51,
+     -51.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6005
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK032PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112754.1,
+     163951.6,
+     23.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107056.87,
+     165205.21,
+     23.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6005
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK053PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112686.1,
+     163901.6,
+     -61.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107024.34,
+     165283.1,
+     -61.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0297
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.LOOK061PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -112639.1,
+     163381.6,
+     -54.106
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107228.87,
+     165639.22,
+     -35.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9024
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    }
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-11-30T16:24:55Z",
+   "answers": "g3"
+  }
+ ],
+ "notes": [
+  {
+   "id": "g3",
+   "text": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
+   "at": "2026-11-30T16:24:55Z",
+   "by": "owner"
+  }
+ ]
+}
