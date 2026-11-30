@@ -29,6 +29,14 @@ def test_loaded_archive():
     assert not A.loaded_archive("King of the Murkmire.bsa", act)
 
 
+def test_a_plugin_whose_name_holds_a_dash_loads_its_archives():
+    act = {"odin - skyrim magic overhaul"}
+    assert A.loaded_archive("Odin - Skyrim Magic Overhaul.bsa", act)
+    assert A.loaded_archive("Odin - Skyrim Magic Overhaul - Textures.bsa", act)
+    assert not A.loaded_archive("Odin.bsa", act)
+    assert not A.loaded_archive("Odin - Other Mod.bsa", act)
+
+
 class FakeR:
     def __init__(self, files):
         self.files = files

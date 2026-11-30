@@ -80,8 +80,10 @@ def loaded_archive(name: str, active: set[str]) -> bool:
     if n.startswith(("skyrim - ", "cc")) or n in {"update.bsa", "dawnguard.bsa", "hearthfires.bsa", "dragonborn.bsa",
                                                  "marketplacetextures.bsa", "_resourcepack.bsa"}:
         return True
-    stem = n[:-4].split(" - ")[0]
-    return stem in active
+    stem = n[:-4]
+    # a plugin's own name may hold " - " (Odin - Skyrim Magic Overhaul): the archive is the plugin's name, or it
+    # followed by " - " and a suffix (Odin - Skyrim Magic Overhaul - Textures)
+    return any(stem == p or stem.startswith(p + " - ") for p in active)
 
 
 class Audit:
