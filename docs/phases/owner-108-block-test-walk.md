@@ -1,6 +1,6 @@
 # Owner check: walk the proving ground (issue #108, row A2)
 
-The text below is for the lead to post with `tooling/owner_inbox.py --post` at the deploy.
+The text below is for the lead to post on #108 with `tooling/owner_inbox.py --post check --on 108` at the deploy.
 
 ---
 

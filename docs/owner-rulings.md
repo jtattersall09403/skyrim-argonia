@@ -1549,3 +1549,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   thing. Out of sight is required only where the place's people, seeing the thing, would act on it: a thing the
   story needs unfound, and enemies or people there in secret. Wild creatures need the distance alone. The
   drafter says which applies in the plan's hostiles row, and the spacing check tests sight for those rows only.
+## 2026-11-30: the owner's points are confirmed on his issue, item by item, unasked (owner, in session and #108)
+
+- The owner, in session: "have you actioned/completed the things from the last comment on issue 108? If so there
+  should be comments to confirm on that issue. Make it so I don't have to keep asking for this proper issue behaviour
+  and planners/agents will just do it all correctly and stop doing it wrong." Earlier the same day on #108: work on an
+  issue he opened is answered on that issue, section by section, never on a new issue (after #115); an art lane then
+  posted its check as a new issue (#116) for work he had approved on #94.
+- What was wrong: CLAUDE.md sent every owner check and call through `owner_inbox.py --post`, which always opened a new
+  issue; the skills quest-build, place-plan and world-build and the phase files nw-art, nw-09 and the #108 walk said the
+  same and had the lane post itself; nothing recorded the separate points of an owner comment, so nothing showed which
+  had been confirmed, and the inbox hook nagged only about unread words and missing acknowledgements.
+- The rule now: work from something he wrote on an issue is acknowledged, reported and confirmed on that issue, item
+  by item, in the ledger `docs/owner-items.jsonl` (`--item-add`, `--ack`, `--confirm`, `--status`, `--items`); an item
+  landed on main is confirmed there the same hour, unasked; a new issue only for a topic no open issue covers
+  (`--post` needs `--on N` or `--new-topic`); only the lead posts, a sub-agent returns the text and the issue number;
+  the hook and `agent_stop.sh` refuse to let a done item go unconfirmed.

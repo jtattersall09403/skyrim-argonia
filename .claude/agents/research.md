@@ -26,3 +26,4 @@ field notes and skills first, then owned games, mod source, OpenMW's source and 
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.
+- You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.

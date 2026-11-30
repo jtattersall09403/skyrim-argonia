@@ -25,7 +25,7 @@ The full proposal, rewritten to his rulings: [research/new-art/PROPOSAL.md](../r
 evidence beside it. What is made at a place's draft is data in
 [`newworld/sources/art/at-draft.json`](../../newworld/sources/art/at-draft.json), keyed on each place's record (its id
 or the words of its notes); `place-plan` runs `python3 -m tools.newart.at_draft <place>` at step 3, so the drafter of
-such a place stops there, makes the trial and posts the owner's check without anyone remembering. The made weapons'
+such a place stops there, makes the trial and returns the owner's check to the lead, who posts it on #94, without anyone remembering. The made weapons'
 stand-ins and how to switch back: [`newworld/sources/art/weapon-stand-ins.json`](../../newworld/sources/art/weapon-stand-ins.json).
 How Skyrim holds a weapon, measured: [research/new-art/weapon-measures.md](../research/new-art/weapon-measures.md). The
 Argonian room kit's pieces: [`newworld/sources/rooms/argonian-kit.json`](../../newworld/sources/rooms/argonian-kit.json),
@@ -101,7 +101,7 @@ Work: (1) the nine emblems as flat designs on one reference sheet, painted onto 
 textures (every texture of each model, never one), graded to the game's measured colour band; (2) the eight trade
 marks on the sourced boards the same way; (3) each as an asset record in `newworld/sources/art/` with its versions in
 the explorer's line-up beside the game's own banners and signs; (4) the owner's one sheet: the emblems, the signs and
-the thinned glaive beside its donor, posted by `tooling/owner_inbox.py --post` with the replies he can give per row
+the thinned glaive beside its donor, returned to the lead to post on #94 (`tooling/owner_inbox.py --post check --on 94`) with the replies he can give per row
 ("as made", or what to change); (5) after his answer on the glaive, the claw and the rapier on Animated Armoury's own
 models to the measures, their stand-in rows' `made` filled, shown once in the explorer.
 Acceptance: the checklist of §9 answered yes for each piece by a reader from captures at 2, 8 and 30 m; every texture

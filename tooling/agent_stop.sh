@@ -6,6 +6,10 @@
 # the bucket. It never fails the stop.
 set -euo pipefail
 [ $# -ge 1 ] || { echo "usage: agent_stop.sh <reason>" >&2; exit 2; }
+# The owner's items (docs/owner-items.jsonl): the open ones are printed for the closing message to name; a stop is
+# refused while an item is done without its confirmation on the owner's issue (owner_inbox.py --confirm).
+python3 "$(dirname "$0")/owner_inbox.py" --stop-check \
+  || { echo "agent_stop: refused: confirm each done item on its issue first (owner_inbox.py --confirm)" >&2; exit 1; }
 "$(dirname "$0")/disk.sh" tidy --quiet 2>&1 | tail -20 || true
 mkdir -p "$HOME/.argonia/state"
 python3 -I -c 'import json,sys,datetime

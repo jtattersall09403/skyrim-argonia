@@ -327,7 +327,7 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   get there, what to look for, how to reply. Each check starts with a console teleport from
   `out/newworld/plugin/map/teleports.md` (`coc ANW<Place>` for every place, `coc ANWWalk<Water>` for each kind of
   water, `coc ArgoniaNWStart`); never a cell number.
-- Post it with `tooling/owner_inbox.py --post` only when the whole read-back has passed and the play machine
+- The lead posts it on the owner's issue it belongs on (`tooling/owner_inbox.py --post check --on N`) only when the whole read-back has passed and the play machine
   holds this world file, its LOD, the place layer and the stack.
 
 ## 10. Costs

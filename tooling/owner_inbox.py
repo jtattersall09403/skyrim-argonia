@@ -1,29 +1,49 @@
 #!/usr/bin/env python3
-"""The owner inbox: one GitHub issue per owner check or owner call (chunk 0.0 §a).
+"""The owner inbox: the owner's GitHub issues, and every point he has made on them, answered where he made it.
 
-Agents post through this tool only, and it posts through the `inbox` workflow, so every post comes from
-github-actions[bot] and GitHub notifies the owner (it never notifies anyone of their own actions, and the build VM's
-`gh` is signed in as the owner). Every agent post carries AGENT_MARK; the wake workflow and the readers here skip
-marked text, so only the owner's own words count. Status lives in the repo, not in issues.
+Only the lead posts. A sub-agent never posts to the owner: it returns the text and the issue number it belongs on.
+Every post goes through the `inbox` workflow, so it comes from github-actions[bot] and GitHub notifies the owner (the
+build VM's `gh` is signed in as the owner). Every agent post carries AGENT_MARK; the readers here skip marked text,
+so only the owner's own words count.
 
-Issues the owner opens follow one cycle (CLAUDE.md): acknowledge with how it will be actioned (--ack), then comment
-what was done and close (--done). --pending lists owner issues not yet acknowledged.
+The rules the verbs enforce:
+- Work that comes from something the owner wrote on an issue is acknowledged, reported and confirmed on that same
+  issue, item by item of what he wrote. The items live in one tracked ledger, docs/owner-items.jsonl: the issue, his
+  comment, the item in his own words, its state (open, doing, done), the commit, the confirming comment's url.
+- When the lead acknowledges an owner comment it splits it into items (--item-add); --ack refuses a multi-point comment
+  with no items recorded. A comment is multi-point when two or more of its lines start with a list or heading mark
+  ("-", "*", "•", "#", "1.") or it has three or more paragraphs.
+- When an item lands on main, its confirmation is posted on that issue the same hour (--confirm): what was done,
+  where he can see it, what is still open. While items are long in work, --status posts where each stands.
+- A new issue is opened only for a topic no open issue covers: --post needs --on N (a comment on N) or --new-topic.
+- Commit docs/owner-items.jsonl with the work: the ledger is the record.
 
-  owner_inbox.py --setup                                  labels and part milestones (idempotent)
-  owner_inbox.py --post check|call --title T --body-file F [--part 0]
+  owner_inbox.py --items [N]                              items with their states (all open issues, or issue N)
+  owner_inbox.py --item-add N --comment-id ID --item TEXT [--state open|doing|done] [--commit SHA] [--confirm-url U]
+                                                          (an item from the text of an issue he opened: --comment-id 0)
+  owner_inbox.py --item-state N --item K --state open|doing [--note TEXT]
+  owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
+  owner_inbox.py --confirm N --item K --commit SHA --body-file F    post the confirmation on N; the item is done
+  owner_inbox.py --status N                               post one comment listing every open and doing item of N
+  owner_inbox.py --post check|call --title T --body-file F (--on N | --new-topic WHY) [--part 0]
   owner_inbox.py --comment N --body-file F
-  owner_inbox.py --ack N --body-file F                    "Acknowledged" + how it will be actioned
-  owner_inbox.py --done N --commit SHA [--body-file F]    what was done, then close
+  owner_inbox.py --done N --commit SHA [--body-file F]    what was done, then close (refused while items are open)
   owner_inbox.py --close N --commit SHA                   close an agent check or call once its answer is recorded
   owner_inbox.py --unread [--peek]                        owner comments and issues since the last read
   owner_inbox.py --pending                                owner-opened issues with no acknowledgement yet
   owner_inbox.py --new-since 2026-10-28T18:00:00Z [--quiet]   exit 0 if the owner wrote since then, else 1
-  owner_inbox.py --hook                                   for the PostToolUse hook: at most every 4 minutes, tell the
-                                                          working agent about unread owner items and missing acks
+  owner_inbox.py --stop-check                             for agent_stop.sh: open items; exit 1 if a done item
+                                                          has no confirmation
+  owner_inbox.py --hook                                   for the PostToolUse hook (throttled): unread owner words,
+                                                          missing acks, unconfirmed done items, stale statuses
+  owner_inbox.py --setup                                  labels and part milestones (idempotent)
 """
 import argparse
+import datetime
 import json
+import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -45,6 +65,18 @@ PARTS = {
     "4": "Part 4: Build out sideways",
 }
 READ_MARK = pathlib.Path.home() / ".argonia" / "state" / "inbox-read"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+STATUS_HOURS = 4   # an issue with items in work gets a status comment at least this often
+STATES = ("open", "doing", "done")
+MARK_RE = re.compile(r"^\s*([-*•#]|\d+[.)])\s")
+
+
+def ledger_path():
+    return pathlib.Path(os.environ.get("OWNER_ITEMS") or ROOT / "docs" / "owner-items.jsonl")
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def gh(*args, data=None):
@@ -62,6 +94,122 @@ def api(path, method="GET", fields=None, paginate=False):
         return json.loads(gh(*args) or "null")
     return json.loads(gh(*args, "--input", "-", data=json.dumps(fields)) or "null")
 
+
+def landed(sha):
+    """True when the commit is on origin/main (fetched first)."""
+    subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "main"], capture_output=True)
+    return subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", sha, "origin/main"],
+                          capture_output=True).returncode == 0
+
+
+# ---- the ledger ------------------------------------------------------------------------------------------------
+
+def load():
+    p = ledger_path()
+    if not p.exists():
+        return []
+    return [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
+
+
+def save(rows):
+    p = ledger_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def items_of(rows, issue=None):
+    return [r for r in rows if r.get("kind", "item") == "item" and (issue is None or r["issue"] == issue)]
+
+
+def find_item(rows, issue, k):
+    for r in items_of(rows, issue):
+        if r["k"] == k:
+            return r
+    raise SystemExit(f"no item {k} on #{issue}; see --items {issue}")
+
+
+def touch(rows, issue, what, url=""):
+    rows.append({"kind": what, "issue": issue, "at": now(), "url": url})
+
+
+def last_touch(rows, issue):
+    times = [r["at"] for r in rows if r.get("kind") in ("ack", "status") and r["issue"] == issue]
+    times += [r["confirmed_at"] for r in items_of(rows, issue) if r.get("confirmed_at")]
+    return max(times) if times else ""
+
+
+def show(rows, issue=None):
+    its = items_of(rows, issue)
+    if issue is None:
+        its = [r for r in its if r["state"] != "done" or not r.get("confirm")]
+    if not its:
+        print("no items" + (f" on #{issue}" if issue else " open"))
+    for r in its:
+        tail = f" {r['commit']}" if r.get("commit") else ""
+        tail += " confirmed" if r.get("confirm") else (" NOT CONFIRMED" if r["state"] == "done" else "")
+        print(f"#{r['issue']} item {r['k']} [{r['state']}]{tail}: {r['item']}")
+
+
+def add_item(issue, comment_id, text, state="open", commit="", confirm=""):
+    rows = load()
+    date = (api(f"repos/{REPO}/issues/comments/{comment_id}") or {}).get("created_at", "")[:10] \
+        if comment_id else ""
+    k = max([r["k"] for r in items_of(rows, issue)] or [0]) + 1
+    rows.append({"kind": "item", "issue": issue, "k": k, "comment": comment_id, "date": date, "item": text,
+                 "state": state, "commit": commit, "confirm": confirm})
+    save(rows)
+    print(f"#{issue} item {k} [{state}]: {text}")
+
+
+def multi_point(body):
+    marks = sum(1 for line in body.splitlines() if MARK_RE.match(line))
+    paragraphs = [p for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
+    return marks >= 2 or len(paragraphs) >= 3
+
+
+def split_points(body, width=160):
+    """The owner's own points: his list lines, else his paragraphs; headings dropped; each cut to a short quote."""
+    lines = [ln for ln in body.splitlines() if ln.strip()]
+    marked = [ln for ln in lines if MARK_RE.match(ln) and not ln.lstrip().startswith("#")]
+    parts = marked if len(marked) >= 2 else [p for p in re.split(r"\n\s*\n", body.strip())
+                                              if p.strip() and not p.lstrip().startswith("#")]
+    out = []
+    for p in parts:
+        p = " ".join(MARK_RE.sub("", p, count=1).split())
+        out.append(p if len(p) <= width else p[:width].rsplit(" ", 1)[0] + " ...")
+    return out or [" ".join(body.split())[:width]]
+
+
+def unitemised(issue):
+    """The owner's comments on N since the last acknowledgement, multi-point and with no items in the ledger."""
+    rows = load()
+    have = {r.get("comment") for r in items_of(rows, issue)}
+    owner_since_ack = []
+    for c in api(f"repos/{REPO}/issues/{issue}/comments?per_page=100", paginate=True):
+        body = c.get("body") or ""
+        if ACK_MARK in body:
+            owner_since_ack = []
+        elif c["user"]["login"] == OWNER and AGENT_MARK not in body:
+            owner_since_ack.append(c)
+    return [c["id"] for c in owner_since_ack if multi_point(c.get("body") or "") and c["id"] not in have]
+
+
+def owner_issues():
+    """Open issues the owner opened or has written on: where a new point of work belongs."""
+    out = []
+    for i in api(f"repos/{REPO}/issues?state=open&per_page=100", paginate=True):
+        if "pull_request" in i:
+            continue
+        mine = i["user"]["login"] == OWNER and AGENT_MARK not in (i.get("body") or "")
+        if not mine and i.get("comments"):
+            mine = any(c["user"]["login"] == OWNER and AGENT_MARK not in (c.get("body") or "")
+                       for c in api(f"repos/{REPO}/issues/{i['number']}/comments?per_page=100"))
+        if mine:
+            out.append((i["number"], i["title"]))
+    return out
+
+
+# ---- posting ---------------------------------------------------------------------------------------------------
 
 def setup():
     have = {lab["name"] for lab in api(f"repos/{REPO}/labels?per_page=100")}
@@ -93,7 +241,9 @@ def post(kind, title, body, part):
         for i in api(f"repos/{REPO}/issues?state=all&sort=created&direction=desc&per_page=10"):
             if nonce in (i.get("body") or ""):
                 return i["html_url"]
-    print(dispatch("post", find, title=title, label=f"owner-{kind}", milestone=PARTS[part], body=body))
+    url = dispatch("post", find, title=title, label=f"owner-{kind}", milestone=PARTS[part], body=body)
+    print(url)
+    return url
 
 
 def comment(number, body, op="comment"):
@@ -101,8 +251,35 @@ def comment(number, body, op="comment"):
         for c in api(f"repos/{REPO}/issues/{number}/comments?per_page=100"):
             if nonce in (c.get("body") or ""):
                 return c["html_url"]
-    print(dispatch(op, find, number=number, body=body))
+    url = dispatch(op, find, number=number, body=body)
+    print(url)
+    return url
 
+
+def confirm(issue, k, sha, body):
+    rows = load()
+    r = find_item(rows, issue, k)
+    if not landed(sha):
+        raise SystemExit(f"{sha} is not on origin/main: an item is confirmed once its work has landed")
+    url = comment(issue, f"**Done: {r['item']}** ({sha})\n\n{body}")
+    r.update(state="done", commit=sha, confirm=url, confirmed_at=now())
+    save(rows)
+
+
+def status(issue):
+    rows = load()
+    left = [r for r in items_of(rows, issue) if r["state"] != "done"]
+    if not left:
+        raise SystemExit(f"#{issue} has no open or doing items; confirm what landed with --confirm")
+    word = {"open": "Not started", "doing": "In progress"}
+    lines = [f"- **{r['item']}** {word[r['state']]}." + (f" {r['note']}" if r.get("note") else "") for r in left]
+    url = comment(issue, "Where each point still open stands:\n\n" + "\n".join(lines))
+    rows = load()
+    touch(rows, issue, "status", url)
+    save(rows)
+
+
+# ---- reading ---------------------------------------------------------------------------------------------------
 
 def owner_items(since):
     """The owner's own comments and opened issues (not agent posts), oldest first."""
@@ -112,7 +289,7 @@ def owner_items(since):
             continue
         number = int(c["issue_url"].rsplit("/", 1)[1])
         issue = api(f"repos/{REPO}/issues/{number}")
-        if any(lab["name"] in LABELS for lab in issue["labels"]) or issue["user"]["login"] == OWNER:
+        if any(lab["name"] in LABELS for lab in issue["labels"]) or issue["user"]["login"] in (OWNER, "github-actions[bot]"):
             found.append((c["created_at"], number, issue["title"], c["body"], c["html_url"], "comment"))
     for i in api(f"repos/{REPO}/issues?state=all&since={since}&per_page=100", paginate=True):
         if ("pull_request" not in i and i["user"]["login"] == OWNER and i["created_at"] > since
@@ -133,7 +310,7 @@ def unread(peek):
         READ_MARK.write_text(found[-1][0] + "\n")
     p = pending()
     if p:
-        print("NOT YET ACKNOWLEDGED (run --ack):", ", ".join(f"#{n} {t}" for n, t in p))
+        print("NOT YET ACKNOWLEDGED (split into --item-add rows, then --ack):", ", ".join(f"#{n} {t}" for n, t in p))
 
 
 def pending():
@@ -148,27 +325,53 @@ def pending():
     return out
 
 
+def ledger_faults(rows, at=None):
+    """Done items with no confirming comment, and issues with items in work and no status for STATUS_HOURS."""
+    at = at or now()
+    cut = (datetime.datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=STATUS_HOURS)) \
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = [f"#{r['issue']} item {r['k']} is done ({r.get('commit') or 'no commit'}) but not confirmed on the issue: "
+           f"--confirm {r['issue']} --item {r['k']}" for r in items_of(rows) if r["state"] == "done" and not r.get("confirm")]
+    for issue in sorted({r["issue"] for r in items_of(rows) if r["state"] == "doing"}):
+        if last_touch(rows, issue) < cut:
+            out.append(f"#{issue} has items in work and no status comment for {STATUS_HOURS} hours: --status {issue}")
+    return out
+
+
 def hook():
-    """Claude Code PostToolUse hook: remind the working agent of the owner's new words (throttled, never fails)."""
+    """Claude Code PostToolUse hook: remind the working agent of the owner's words and its owed replies."""
     stamp = READ_MARK.parent / "inbox-hook-checked"
     try:
         if stamp.exists() and time.time() - stamp.stat().st_mtime < 60:
             return
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.touch()
+        faults = ledger_faults(load())
         since = READ_MARK.read_text().strip() if READ_MARK.exists() else "2026-10-01T00:00:00Z"
         items, waiting = owner_items(since), pending()
     except (SystemExit, Exception):
         return
-    if not (items or waiting):
+    if not (items or waiting or faults):
         return
     lines = [f"{kind} on #{n} {title}: {url}" for _, n, title, _, url, kind in items]
     lines += [f"#{n} {title} has no acknowledgement yet" for n, title in waiting]
-    note = ("The owner has written in the inbox. Before continuing, run `python3 tooling/owner_inbox.py --unread`, "
-            "read every item, acknowledge each owner-opened issue now with `--ack N` (a short description of how it "
-            "will be actioned), and later post what was done and close it with `--done N --commit SHA`.\n- "
+    lines += faults
+    note = ("The owner's issues need you. Read new words with `python3 tooling/owner_inbox.py --unread`; split each "
+            "owner comment into items (`--item-add`) and acknowledge it on the same issue (`--ack N`); confirm each "
+            "landed item there (`--confirm N --item K`); post `--status N` where work is long. Only the lead posts.\n- "
             + "\n- ".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
+
+
+def stop_check():
+    rows = load()
+    left = [r for r in items_of(rows) if r["state"] != "done"]
+    for r in left:
+        print(f"still {r['state']}: #{r['issue']} item {r['k']}: {r['item']}")
+    faults = [f for f in ledger_faults(rows) if "not confirmed" in f]
+    for f in faults:
+        print(f"REFUSED: {f}")
+    return 1 if faults else 0
 
 
 def main():
@@ -184,10 +387,23 @@ def main():
     g.add_argument("--pending", action="store_true")
     g.add_argument("--new-since")
     g.add_argument("--hook", action="store_true")
+    g.add_argument("--items", type=int, nargs="?", const=0)
+    g.add_argument("--item-add", type=int)
+    g.add_argument("--item-state", type=int)
+    g.add_argument("--confirm", type=int)
+    g.add_argument("--status", type=int)
+    g.add_argument("--stop-check", action="store_true")
     p.add_argument("--title")
     p.add_argument("--body-file")
     p.add_argument("--part", default="0", choices=PARTS)
     p.add_argument("--commit")
+    p.add_argument("--on", type=int, help="with --post: comment on this open issue instead of opening one")
+    p.add_argument("--new-topic", help="with --post: why no open issue covers this topic")
+    p.add_argument("--item", help="with --item-add: the item in the owner's words; else its number K")
+    p.add_argument("--comment-id", "--from", dest="comment_id", type=int, help="the owner's comment id")
+    p.add_argument("--state", choices=STATES, default=None)
+    p.add_argument("--note", default="")
+    p.add_argument("--confirm-url", default="")
     p.add_argument("--peek", action="store_true", help="with --unread: do not mark as read")
     p.add_argument("--quiet", action="store_true")
     a = p.parse_args()
@@ -196,20 +412,68 @@ def main():
         hook()
     elif a.setup:
         setup()
+    elif a.items is not None:
+        show(load(), a.items or None)
+    elif a.item_add:
+        if a.comment_id is None:
+            p.error("--item-add N needs --comment-id ID (the owner's comment); --item TEXT adds one item, without it "
+                    "the comment is split by its own bullets or paragraphs (edit with --item-state or the ledger)")
+        if not a.item:
+            src = api(f"repos/{REPO}/issues/comments/{a.comment_id}") if a.comment_id else api(f"repos/{REPO}/issues/{a.item_add}")
+            for part in split_points(src.get("body") or ""):
+                add_item(a.item_add, a.comment_id, part, a.state or "open")
+            return
+        add_item(a.item_add, a.comment_id, a.item, a.state or "open", a.commit or "", a.confirm_url)
+    elif a.item_state:
+        if a.state not in ("open", "doing") or not a.item:
+            p.error("--item-state N needs --item K and --state open|doing (done is reached by --confirm)")
+        rows = load()
+        r = find_item(rows, a.item_state, int(a.item))
+        r.update(state=a.state, note=a.note or r.get("note", ""))
+        save(rows)
+        show(rows, a.item_state)
+    elif a.confirm:
+        if not (a.item and a.commit and body):
+            p.error("--confirm N needs --item K, --commit SHA (landed on main) and --body-file F (what was done, "
+                    "where he can see it, what is still open)")
+        confirm(a.confirm, int(a.item), a.commit, body)
+    elif a.status:
+        status(a.status)
+    elif a.stop_check:
+        sys.exit(stop_check())
     elif a.post:
         if not (a.title and body):
             p.error("--post needs --title and --body-file")
-        post(a.post, a.title, body, a.part)
+        if a.on:
+            comment(a.on, f"**{a.title}**\n\n{body}")
+        elif a.new_topic:
+            post(a.post, a.title, body, a.part)
+        else:
+            listed = "\n".join(f"  #{n} {t}" for n, t in owner_issues()) or "  (none)"
+            raise SystemExit("--post refused: say where it belongs. Post on the open issue it comes from with "
+                             "--on N, or, only when no open issue covers the topic, --new-topic \"why\".\n"
+                             f"Open issues the owner has written on:\n{listed}")
     elif a.comment:
         comment(a.comment, body)
     elif a.ack:
         if not body:
-            p.error("--ack needs --body-file: a short description of how it will be actioned")
+            p.error("--ack needs --body-file: how each item will be actioned")
+        bare = unitemised(a.ack)
+        if bare:
+            raise SystemExit(f"--ack refused: the owner's comment(s) {', '.join(map(str, bare))} on #{a.ack} make "
+                             "several points and have no items in the ledger. Record each point first: "
+                             f"--item-add {a.ack} --comment-id ID --item \"his words\"")
         comment(a.ack, f"**Acknowledged.** {body}\n\n{ACK_MARK}")
+        rows = load()
+        touch(rows, a.ack, "ack")
+        save(rows)
     elif a.done or a.close:
         if not a.commit:
             p.error("--done and --close need --commit")
         n = a.done or a.close
+        left = [r for r in items_of(load(), n) if r["state"] != "done" or not r.get("confirm")]
+        if left:
+            raise SystemExit(f"#{n} still has {len(left)} item(s) not done and confirmed; see --items {n}")
         text = f"**Done** in {a.commit}. {body}" if a.done else f"Answer recorded in {a.commit}. Closing."
         comment(n, text, op="close")
     elif a.unread:

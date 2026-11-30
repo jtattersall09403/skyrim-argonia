@@ -96,8 +96,8 @@ Commit `plugin/Argonia`, the records and the runs together, by path.
 
 ## 6. The owner's walk check
 
-Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and post it with `python3
-tooling/owner_inbox.py --post check`. In plain English, assuming no context: whether a new game is needed, where to
+Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
+posts it on the owner's issue it comes from (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no context: whether a new game is needed, where to
 go (the place by the name the game shows), whom to talk to and what to do, what passing looks like (the line, the
 journal entry, the marker on the compass and the map, every quoted word copied from the read-back forms), and how to
 reply. The walk is real quests only, the fewest that prove what was built: compute from the compiled forms which of

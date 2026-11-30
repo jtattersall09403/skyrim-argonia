@@ -11,3 +11,4 @@ a rewrite of a few lines too: spawn the `corpus-find` agents yourself and model 
 only from the brief; ask for any missing fact instead of inventing it. Write the lines to the brief's output path and the full notes to its report path;
 return at most 25 lines: topics written, the Morrowind line ids each topic is modelled on, linter result, fact
 requests. Commit only your paths, by pathspec.
+- You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.

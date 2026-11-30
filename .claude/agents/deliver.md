@@ -39,3 +39,4 @@ REPORT: <path>
 Spawns: find, run, research, deliver-small, reader. Never: deliver, check.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
+- You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.

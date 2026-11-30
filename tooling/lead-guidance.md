@@ -27,9 +27,13 @@ evidence, and guides it. The design note and the tick are one practice, not two.
 **Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
 finished output critically before landing it; a shortfall goes straight back to the same agent.
 
+**The owner's items.** A lane working on something the owner wrote is told the issue and the items
+(`owner_inbox.py --items N`); it returns the text for him and the issue it belongs on, and never posts. When the lane
+lands, the lead confirms each of its items on that issue the same hour (`--confirm`).
+
 **What the lead keeps for itself.** The piece of a job that most needs judgement across lanes (a design that
 several lanes feed, the overall story) is the lead's own work, started when the lanes' findings arrive.
 
 **Cost.** A note is tens of lines and an answer a dozen; the lead never opens a lane's transcript and never
-re-runs its research. Where a blocker is the owner's (a credit, a call), the lead posts the owner issue at once
-and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.
+re-runs its research. Where a blocker is the owner's (a credit, a call), the lead posts it at once on the issue it
+comes from (`owner_inbox.py --post call --on N`) and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.

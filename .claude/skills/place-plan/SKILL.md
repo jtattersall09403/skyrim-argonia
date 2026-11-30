@@ -89,8 +89,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    overgrown ruin pieces, a chamber or a carving the record names). For each row it lists, stop here: make the pieces
    by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the budget of
    `docs/phases/nw-art.md`), lay them in this place's draft beside the held pieces they would replace, capture them at
-   2, 8 and 30 m, and where the row has an `owner_check` post its question with the captures (`tooling/owner_inbox.py
-   --post`) the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
+   2, 8 and 30 m, and where the row has an `owner_check` return its question with the captures to the lead, naming the owner's issue it belongs on
+   (the art approval, `tooling/owner_inbox.py --items`), for the lead to post there the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
    (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is
    owed.
 8. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted

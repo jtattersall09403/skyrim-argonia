@@ -38,3 +38,4 @@ the skill for each step.
 
 Spawns: find, run, research, reader. Never: place-drafter, deliver.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.
+- You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.

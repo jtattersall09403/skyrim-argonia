@@ -12,7 +12,7 @@
 | `worktree.sh` | A clean worktree at origin/main for a parallel agent |
 | `lane_land.sh` | Lands a lane: rebase on main, the gate, push, the main tree fast-forwarded, the worktree and branch removed |
 | `disk.sh`, `tidy.py` | What fills the build VM's disk, and the one tidy of disk, lane worktrees and bucket; runs by itself (docs/machine-moves.md) |
-| `owner_inbox.py` | The only way to post to, ack and close owner issues |
+| `owner_inbox.py` | The lead's only way to post to, ack, confirm and close owner issues, and the ledger of his items (`docs/owner-items.jsonl`) |
 | `session_tokens.py` | Tokens and list-price dollars per model from the transcripts (`--brief`, `--last N`) |
 | `plan_find.py` | What the plan already says about a topic: one search over the rulings, decisions, plan, story database, story lines, lore, design and research, grouped by layer (`--map` lists where each kind of answer lives) |
 | `brief_template.py` | Writes and checks a short brief for a delegated agent (`--write`, `--check`) |

@@ -53,9 +53,15 @@ storyexplorer = "tools.newworld.story_explorer"
 atlas = "tools.newworld.atlas_state"
 consistency = "tools.newworld.consistency"
 
+# The owner's items ledger: read by the inbox tool alone, so an item's change costs one test file.
+[[rule]]
+globs = ["docs/owner-items.jsonl"]
+tests = ["tooling/tests/test_owner_inbox.py"]
+
 # Story design and the docs: the explorer and the story tests read them.
 [[rule]]
 globs = ["story/design/*", "docs/*", "story/lore/*", "newworld/story/*"]
+not = ["docs/owner-items.jsonl"]
 stages = ["storyexplorer"]
 tests = [
   "tools/tests/test_newworld_story_explorer.py",
