@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build nifdump against ousnius/nifly at the commit infra/build-vm/toolchain.lock pins; out: ~/.argonia/bin/nifdump.
+# Build nifdump against ousnius/nifly at the commit infra/build-vm/toolchain.lock pins; out: ~/.argonia/bin/nifdump, or $NIFDUMP_OUT.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 lock="$here/../../../../infra/build-vm/toolchain.lock"
@@ -13,5 +13,5 @@ for f in "$src"/src/*.cpp; do
   o="$obj/$(basename "$f" .cpp).o"
   [ "$o" -nt "$f" ] || g++ -std=c++20 -O2 -w -I"$src/include" -I"$src/external" -c "$f" -o "$o"
 done
-g++ -std=c++20 -O2 -I"$src/include" -I"$src/external" "$here/nifdump.cpp" "$obj"/*.o -o "$HOME/.argonia/bin/nifdump"
-echo "built $HOME/.argonia/bin/nifdump (nifly $want)"
+g++ -std=c++20 -O2 -I"$src/include" -I"$src/external" "$here/nifdump.cpp" "$obj"/*.o -o "${NIFDUMP_OUT:-$HOME/.argonia/bin/nifdump}"
+echo "built ${NIFDUMP_OUT:-$HOME/.argonia/bin/nifdump} (nifly $want)"

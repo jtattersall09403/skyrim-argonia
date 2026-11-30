@@ -34,6 +34,8 @@ def wanted(dirs: list[Path]) -> dict[str, dict]:
             e = out.setdefault(b["model"].lower(), {"bounds": b.get("bounds"), "kinds": set(), "keys": []})
             e["kinds"].add(b.get("kind") or "other")
             e["keys"].append(b["key"])
+            if b.get("alt_tex"):   # its alternate textures make its own variant of the model
+                e.setdefault("alts", []).append(b["key"])
         for t in d.glob("spaces/*/terrain.json"):
             for lt in json.loads(t.read_text(encoding="utf-8")).get("ltex", {}).values():
                 for g in lt.get("grasses") or []:
@@ -45,13 +47,14 @@ def wanted(dirs: list[Path]) -> dict[str, dict]:
 
 
 def _mesh(args):
-    model, bounds, light = args
+    model, bounds, light, alts = args
     os.nice(5)
     import tools.places.assets as A
     t = time.time()
     infos = [A.mesh_info(model, 0, bounds)]
     if light or infos[0]["tris"] > nifglb.LIGHT_TRIS:
         infos.append(A.mesh_info(model, 1, bounds))
+    infos += [A.mesh_info(model, 0, bounds, k) for k in alts]   # after the light level: infos[1] is the light one
     return model, infos, time.time() - t
 
 
@@ -72,7 +75,7 @@ def run(bundles: list[str], jobs: int = 3, size: int = 512) -> dict:
     want = wanted(dirs)
     meshes, placeholders, users = {}, [], {}
     with ProcessPoolExecutor(jobs) as ex:
-        for model, infos, _ in ex.map(_mesh, [(m, e["bounds"], bool(e["kinds"] & LIGHT_KINDS)) for m, e in sorted(want.items())], chunksize=4):
+        for model, infos, _ in ex.map(_mesh, [(m, e["bounds"], bool(e["kinds"] & LIGHT_KINDS), e.get("alts", [])) for m, e in sorted(want.items())], chunksize=4):
             meshes[model] = infos
             if infos[0].get("placeholder"):
                 placeholders.append({"model": model, "why": infos[0]["why"], "bases": want[model]["keys"][:5]})

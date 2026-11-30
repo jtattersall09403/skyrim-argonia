@@ -98,7 +98,7 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
         else:
             try:
                 raw = resolver().read(k) if raw is None else raw
-                data, meta = _glb_as_is(raw) if raw[:4] == b"glTF" else _mesh.build(_mesh.dump(raw, cache.root()), level, swap)
+                data, meta = _glb_as_is(raw) if raw[:4] == b"glTF" else _mesh.build(_mesh.dump(raw, cache.root()), level, swap, held)
             except _mesh.NotNow as e:  # not the mesh's fault: a placeholder for now, under a name no later call reads
                 data, meta = _mesh.placeholder(bounds, str(e))
                 meta["retry"] = True
@@ -110,6 +110,12 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
         cache.write(side, json.dumps(meta).encode())
         cache.write(glb, data)
     return meta | {"glb": str(glb)}
+
+
+def held(path: str) -> bool:
+    """Whether the profile holds a texture (a loose file or an archive entry), without reading it."""
+    r, k = resolver(), norm(path, "textures")
+    return (r.ident(k) if hasattr(r, "ident") else r.read(k)) is not None
 
 
 def _glb_as_is(raw: bytes) -> tuple[bytes, dict]:

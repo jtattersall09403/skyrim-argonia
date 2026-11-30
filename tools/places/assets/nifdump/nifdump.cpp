@@ -60,9 +60,10 @@ static std::string dump(const std::string& in, const std::string& out) {
 		const auto* cl = nif.GetColorsForShape(s);
 		if (cl && cl->size() == v.size()) { std::vector<float> a; for (auto& q : *cl) { a.push_back(q.r); a.push_back(q.g); a.push_back(q.b); a.push_back(q.a); } ocol = put(a.data(), a.size() * 4); }
 		NiShader* sh = nif.GetShader(s);
-		std::string tex[2];
+		std::string tex[2], glow;
 		nif.GetTextureSlot(s, tex[0], 0);
 		nif.GetTextureSlot(s, tex[1], 1);
+		if (sh && sh->HasGlowmap()) nif.GetTextureSlot(s, glow, 2);
 		NiAlphaProperty* al = nif.GetAlphaProperty(s);
 		if (!first) js << ",";
 		first = false;
@@ -78,6 +79,14 @@ static std::string dump(const std::string& in, const std::string& out) {
 			   << ",\"vertex_colors\":" << (sh->HasVertexColors() ? "true" : "false")
 			   << ",\"vertex_alpha\":" << (sh->HasVertexAlpha() ? "true" : "false")
 			   << ",\"flags2\":" << (dynamic_cast<BSShaderProperty*>(sh) ? dynamic_cast<BSShaderProperty*>(sh)->shaderFlags2 : 0)
+			   << ",\"flags1\":" << (dynamic_cast<BSShaderProperty*>(sh) ? dynamic_cast<BSShaderProperty*>(sh)->shaderFlags1 : 0)
+			   << ",\"shader_type\":" << sh->GetShaderType()
+			   << ",\"emissive\":" << (sh->IsEmissive() ? "true" : "false")
+			   << ",\"glow\":\"" << esc(glow) << "\""
+			   << ",\"env\":" << (sh->HasEnvironmentMapping() ? "true" : "false")
+			   << ",\"alpha_value\":" << sh->GetAlpha();
+			Color4 ec = sh->GetEmissiveColor();
+			js << ",\"emissive_color\":[" << ec.r << "," << ec.g << "," << ec.b << "],\"emissive_mult\":" << sh->GetEmissiveMultiple()
 			   << ",\"uv_offset\":[" << uo.u << "," << uo.v << "],\"uv_scale\":[" << us.u << "," << us.v << "]}";
 		}
 		if (al) js << ",\"alpha\":{\"flags\":" << al->flags << ",\"threshold\":" << (int)al->threshold << "}";

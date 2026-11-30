@@ -49,6 +49,7 @@ code changes.
 | How a player meets the place, walking it | `playwalk` (the tour), `playwalk <from> <to>`, `playwalk --rooms`; after every change to a stair, bridge, door or street, `playwalk` across it |
 | Where to look next | `overview` |
 | What is at a pixel | `pick <png> <px> <py>`: what is drawn there, then what lies behind it |
+| A piece drawn black or plain | `look materials [<place>]`: every placed piece's shapes as the scene draws them (glass, effects, glow and alternate textures as the game does); each that would draw black or plain is listed with its cause (model unread, texture not held, no texture, a near-black opaque diffuse, an alternate texture not held, which keeps the model's own) |
 | What the game never draws (markers, collision boxes, triggers) | any view with `--helpers`, each labelled |
 | Why a door or deck is cut off; where the built mesh breaks | `probe --mesh [<a> <b>]`; any view with `--mesh` (doors and street points judged by the build check's own rule) |
 | Anything inside a room | `in <room> <verb> ...` (below) |
@@ -135,6 +136,7 @@ after the pass, on these lines (the tools cannot see them):
 Before a place goes to the owner (the bar in `place-system`):
 
 1. `probe --all` reports nothing open.
+   `look materials <place>` lists nothing, or only what no held texture can mend.
 2. `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
    struck through with its reason; for each room a story needs, its `in <room> overview` and `probe --all`; each
    furnished room passes The hand-over look: a room (above).
