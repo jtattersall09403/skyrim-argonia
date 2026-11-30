@@ -16,9 +16,11 @@ reed hide.
   cannot see the hide now). Promises rekeyed (PASS). Reader pass applied; lint clean (YAML-key colon hits are false).
 - Communion (magic lane, new today): delivery written `open` (MN03 learn_power is magic plan row M30, as planned);
   the services check's communion fix lands from the Jal-Veesa lane.
-- Next: the Owing chest (`draft.owing_chest` beside the wardens' tent on the waterside platform, then `draft jail`);
-  clearance of world plants under the moved hide and of the two chokeberries on path.01; captures from each stop;
-  build and check; land.
+- Done: the Owing's stolen goods chest on the waterside platform's deck by the wardens' tent and their mats
+  (`draft.owing_chest`, `draft jail`); the buried row is gone (spacing 0 failing). Tool fix: the jail stage duplicated a
+  hand-swapped Owing bed (own_rows by minted id, tested).
+- Done: world plants cleared (two chokeberries on path.01; four bushes and ferns through the moved hide).
+- Next: captures from each stop and of the hide close up; build and check; land.
 
 **Decisions.**
 - The "other area of water to the west" is the pool ~180 m west, beyond a rise about 4 m higher than the camp; the
