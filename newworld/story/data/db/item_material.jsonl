@@ -96,7 +96,6 @@
 {"item_id":"Black Marsh North.esp:037DF7","material_id":"scale","why":"Gloves: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"}
 {"item_id":"Black Marsh North.esp:037E08","material_id":"scale","why":"Argonian Metal Armor: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"}
 {"item_id":"Black Marsh North.esp:037E0C","material_id":"scale","why":"Boots: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"}
-{"item_id":"Black Marsh North.esp:03E3E0","material_id":"scale","why":"Argonian Metal Scale Armor: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"}
 {"item_id":"Black Marsh North.esp:03E3E2","material_id":"scale","why":"Argonian Scale Armor: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"}
 {"item_id":"Black Marsh North.esp:03E3F9","material_id":"copper-steel","why":"Argonian Sword: BM&V's Argonian sword: steel"}
 {"item_id":"Black Marsh weapons 2K.esp:000D62","material_id":"flint","why":"Black Marsh stone weapons"}
@@ -556,7 +555,6 @@
 {"item_id":"Obsidian Weapons Update 4.esp:001DA1","material_id":"obsidian","why":"volcanic glass, the clear make (Obsidian Weapons)"}
 {"item_id":"Obsidian Weapons Update 4.esp:001DA2","material_id":"obsidian","why":"volcanic glass, the black make (Obsidian Weapons)"}
 {"item_id":"Obsidian Weapons Update 4.esp:00230B","material_id":"obsidian","why":"volcanic glass, the clear make (Obsidian Weapons)"}
-{"item_id":"Obsidian Weapons Update 4.esp:002310","material_id":"obsidian","why":"volcanic glass, the black make (Obsidian Weapons)"}
 {"item_id":"Obsidian Weapons Update 4.esp:002876","material_id":"obsidian","why":"volcanic glass, the clear make (Obsidian Weapons)"}
 {"item_id":"Obsidian Weapons Update 4.esp:002877","material_id":"obsidian","why":"volcanic glass, the black make (Obsidian Weapons)"}
 {"item_id":"Obsidian Weapons Update 4.esp:003344","material_id":"obsidian","why":"volcanic glass, the clear make (Obsidian Weapons)"}
@@ -639,15 +637,6 @@
 {"item_id":"Prvti_AshenArmory.esp:00089E","material_id":"obsidian","why":"ember-veined volcanic glass"}
 {"item_id":"Prvti_AshenArmory.esp:0008B6","material_id":"obsidian","stock_tier_id":"T3","why":"cooled, cloudy volcanic glass; tier T3: the poorer glass"}
 {"item_id":"Prvti_AshenArmory.esp:0008B9","material_id":"obsidian","why":"ember-veined volcanic glass"}
-{"item_id":"Prvti_MoonstoneArmory.esp:000809","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080A","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080B","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080C","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080D","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080E","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080F","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:000810","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
-{"item_id":"Prvti_MoonstoneArmory.esp:000811","material_id":"moonstone","why":"Hlaalu and Indoril moonstone arms (no katanas)"}
 {"item_id":"Redguard Assasin Armor.esp:000800","material_id":"shadowscale","why":"an assassin's light armour (the Shadowscales, hired blades)"}
 {"item_id":"Redguard Assasin Armor.esp:000801","material_id":"shadowscale","why":"an assassin's light armour (the Shadowscales, hired blades)"}
 {"item_id":"Redguard Assasin Armor.esp:000802","material_id":"shadowscale","why":"an assassin's light armour (the Shadowscales, hired blades)"}
@@ -730,7 +719,6 @@
 {"item_id":"WarSickles of the East.esp:00080E","material_id":"copper-steel","why":"an eel-hook: the Eelskins"}
 {"item_id":"WarSickles of the East.esp:000A60","material_id":"bog-iron","why":"a cane-cutter's hook: the Eelskins"}
 {"item_id":"WarSickles of the East.esp:000B62","material_id":"shadowscale","why":"a hooked sickle: the Shadowscales"}
-{"item_id":"WarSickles of the East.esp:000B6A","material_id":"shadowscale","why":"a blackened sickle: the Shadowscales"}
 {"item_id":"WoodenClub_by_Flarescale.esp:000803","material_id":"wood","why":"a heavy wooden war club"}
 {"item_id":"WoodenClub_by_Flarescale.esp:000804","material_id":"bog-iron","why":"an iron-studded maul"}
 {"item_id":"[Dyuz]HookSword.esp:000D63","material_id":"copper-steel","why":"a hooked sword for catching a blade or a rope: the Eelskins"}

@@ -357,10 +357,6 @@
 {"item_id":"Black Marsh North.esp:037E0C","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0DB5D2","count":1}
 {"item_id":"Black Marsh North.esp:037E0C","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":2}
 {"item_id":"Black Marsh North.esp:037E0C","kind":"temper","seq":0,"ingredient":"King of the Murkmire.esp:000964","count":1}
-{"item_id":"Black Marsh North.esp:03E3E0","kind":"forge","seq":0,"ingredient":"King of the Murkmire.esp:000964","count":4}
-{"item_id":"Black Marsh North.esp:03E3E0","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0DB5D2","count":1}
-{"item_id":"Black Marsh North.esp:03E3E0","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":3}
-{"item_id":"Black Marsh North.esp:03E3E0","kind":"temper","seq":0,"ingredient":"King of the Murkmire.esp:000964","count":1}
 {"item_id":"Black Marsh North.esp:03E3E2","kind":"forge","seq":0,"ingredient":"King of the Murkmire.esp:000964","count":4}
 {"item_id":"Black Marsh North.esp:03E3E2","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0DB5D2","count":1}
 {"item_id":"Black Marsh North.esp:03E3E2","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":3}
@@ -1749,10 +1745,6 @@
 {"item_id":"Obsidian Weapons Update 4.esp:00230B","kind":"forge","seq":1,"ingredient":"Skyrim.esm:06F993","count":1}
 {"item_id":"Obsidian Weapons Update 4.esp:00230B","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":2}
 {"item_id":"Obsidian Weapons Update 4.esp:00230B","kind":"temper","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1}
-{"item_id":"Obsidian Weapons Update 4.esp:002310","kind":"forge","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":2}
-{"item_id":"Obsidian Weapons Update 4.esp:002310","kind":"forge","seq":1,"ingredient":"Skyrim.esm:06F993","count":1}
-{"item_id":"Obsidian Weapons Update 4.esp:002310","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":2}
-{"item_id":"Obsidian Weapons Update 4.esp:002310","kind":"temper","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1}
 {"item_id":"Obsidian Weapons Update 4.esp:002876","kind":"forge","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":4}
 {"item_id":"Obsidian Weapons Update 4.esp:002876","kind":"forge","seq":1,"ingredient":"Skyrim.esm:06F993","count":1}
 {"item_id":"Obsidian Weapons Update 4.esp:002876","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":3}
@@ -2035,33 +2027,6 @@
 {"item_id":"Prvti_AshenArmory.esp:0008B9","kind":"forge","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":2}
 {"item_id":"Prvti_AshenArmory.esp:0008B9","kind":"forge","seq":1,"ingredient":"Skyrim.esm:06F993","count":1}
 {"item_id":"Prvti_AshenArmory.esp:0008B9","kind":"temper","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:000809","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":4}
-{"item_id":"Prvti_MoonstoneArmory.esp:000809","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":3}
-{"item_id":"Prvti_MoonstoneArmory.esp:000809","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080A","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":4}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080A","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":2}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080A","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080B","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":3}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080B","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080B","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080C","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":2}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080C","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":2}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080C","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080D","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":4}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080D","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":3}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080D","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080E","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":2}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080E","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080E","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080F","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":2}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080F","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:00080F","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:000810","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":4}
-{"item_id":"Prvti_MoonstoneArmory.esp:000810","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":3}
-{"item_id":"Prvti_MoonstoneArmory.esp:000810","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
-{"item_id":"Prvti_MoonstoneArmory.esp:000811","kind":"forge","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":4}
-{"item_id":"Prvti_MoonstoneArmory.esp:000811","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":3}
-{"item_id":"Prvti_MoonstoneArmory.esp:000811","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9F","count":1}
 {"item_id":"Redguard Assasin Armor.esp:000800","kind":"forge","seq":0,"ingredient":"Skyrim.esm:0800E4","count":2}
 {"item_id":"Redguard Assasin Armor.esp:000800","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0DB5D2","count":2}
 {"item_id":"Redguard Assasin Armor.esp:000800","kind":"temper","seq":0,"ingredient":"Skyrim.esm:0DB5D2","count":1}
@@ -2318,10 +2283,6 @@
 {"item_id":"WarSickles of the East.esp:000B62","kind":"forge","seq":1,"ingredient":"King of the Murkmire.esp:000964","count":1}
 {"item_id":"WarSickles of the East.esp:000B62","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":2}
 {"item_id":"WarSickles of the East.esp:000B62","kind":"temper","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1}
-{"item_id":"WarSickles of the East.esp:000B6A","kind":"forge","seq":0,"ingredient":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":2}
-{"item_id":"WarSickles of the East.esp:000B6A","kind":"forge","seq":1,"ingredient":"King of the Murkmire.esp:000964","count":1}
-{"item_id":"WarSickles of the East.esp:000B6A","kind":"forge","seq":2,"ingredient":"Skyrim.esm:0800E4","count":2}
-{"item_id":"WarSickles of the East.esp:000B6A","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05AD9D","count":1}
 {"item_id":"WoodenClub_by_Flarescale.esp:000803","kind":"forge","seq":0,"ingredient":"Skyrim.esm:06F993","count":4}
 {"item_id":"WoodenClub_by_Flarescale.esp:000803","kind":"forge","seq":1,"ingredient":"Skyrim.esm:0800E4","count":3}
 {"item_id":"WoodenClub_by_Flarescale.esp:000803","kind":"temper","seq":0,"ingredient":"Skyrim.esm:05ACE5","count":1}

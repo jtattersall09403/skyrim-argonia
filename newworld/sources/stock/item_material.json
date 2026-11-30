@@ -506,11 +506,6 @@
    "why": "Boots: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"
   },
   {
-   "item": "Black Marsh North.esp:03E3E0",
-   "material": "scale",
-   "why": "Argonian Metal Scale Armor: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"
-  },
-  {
    "item": "Black Marsh North.esp:03E3E2",
    "material": "scale",
    "why": "Argonian Scale Armor: BM&V's Argonian scale guard armour (its record carries the Elven keyword)"
@@ -2789,13 +2784,6 @@
    "never": "the Xanmeer make (Here There Be Monsters) is Black Marsh's obsidian for this weapon at this tier; this glass recolour fills only a type or tier the Xanmeer make lacks (owner, #94, 2026-11-24)"
   },
   {
-   "item": "Obsidian Weapons Update 4.esp:002310",
-   "material": "obsidian",
-   "why": "volcanic glass, the black make (Obsidian Weapons)",
-   "name": "Obsidian War Axe",
-   "never": "the Xanmeer make (Here There Be Monsters) is Black Marsh's obsidian for this weapon at this tier; this glass recolour fills only a type or tier the Xanmeer make lacks (owner, #94, 2026-11-24)"
-  },
-  {
    "item": "Obsidian Weapons Update 4.esp:002876",
    "material": "obsidian",
    "why": "volcanic glass, the clear make (Obsidian Weapons)",
@@ -3277,51 +3265,6 @@
    "name": "Ash-glass Bow"
   },
   {
-   "item": "Prvti_MoonstoneArmory.esp:000809",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080A",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080B",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080C",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080D",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080E",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:00080F",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:000810",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
-   "item": "Prvti_MoonstoneArmory.esp:000811",
-   "material": "moonstone",
-   "why": "Hlaalu and Indoril moonstone arms (no katanas)"
-  },
-  {
    "item": "Redguard Assasin Armor.esp:000800",
    "material": "shadowscale",
    "why": "an assassin's light armour (the Shadowscales, hired blades)",
@@ -3750,12 +3693,6 @@
    "material": "shadowscale",
    "why": "a hooked sickle: the Shadowscales",
    "name": "Cradle Sickle"
-  },
-  {
-   "item": "WarSickles of the East.esp:000B6A",
-   "material": "shadowscale",
-   "why": "a blackened sickle: the Shadowscales",
-   "name": "Black Sickle"
   },
   {
    "item": "WoodenClub_by_Flarescale.esp:000803",

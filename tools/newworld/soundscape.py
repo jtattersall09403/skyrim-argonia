@@ -131,8 +131,8 @@ def design_region(region: str, cls: str) -> list[dict]:
         add("far", "piece:hackwing-cry", ["morning", "day"], "the hackwing hunting high up")
     if "megalania" in k:
         add("far", "bed:megalania-far", ["morning", "day", "evening"], "the megalania's call far off")
-    if "alit" in k:
-        add("far", "bed:alit-far", ["morning", "day", "evening"], "alit grunting in the grass")
+    # no far alit: King of the Murkmire's grunt descriptor names five of its six files from Skinwalker21's creature
+    # pack, which no mod we hold ships (docs/research/world/assets-audit-2026-11-30.md)
     if has(k, "kagouti", "spike-ox"):
         add("far", "piece:kagouti-bellow", ["morning", "day"], f"{', '.join(has(k, 'kagouti', 'spike-ox'))} bellowing far off")
     if has(k, "bog-dog", "red-wolf"):

@@ -93,7 +93,7 @@ The table below is the ladder as the data holds it, one line per material:
 | T2 | Netch leather and Ashlander make |  |  | 25 | 2 | situational | SteelSword |
 | T2 | Saxhleel bone-and-leather work | 5 |  | 32 |  | common | SteelSword |
 | T2 | Turtle shell |  | 4 |  | 2 | uncommon | SteelSword |
-| T3 | Argonian scale |  |  | 16 | 2 | uncommon | ElvenSword |
+| T3 | Argonian scale |  |  | 15 | 2 | uncommon | ElvenSword |
 | T3 | Ayleid elven |  |  |  |  | ruin | ElvenSword |
 | T3 | Bone plate | 11 | 4 |  |  | uncommon | ElvenSword |
 | T3 | Bonemold | 24 | 8 | 4 | 5 | situational | ElvenSword |
@@ -101,11 +101,11 @@ The table below is the ladder as the data holds it, one line per material:
 | T3 | Chitin | 10 | 6 | 4 | 2 | uncommon | ElvenSword |
 | T3 | Copper-edged steel | 16 |  |  |  | uncommon | ElvenSword |
 | T3 | Greenwood (Bosmer make) | 3 | 5 | 6 |  | situational | ElvenSword |
-| T4 | Moonstone and Temple glass (Dunmer fine work) | 19 |  | 4 | 2 | situational | GlassSword |
+| T4 | Moonstone and Temple glass (Dunmer fine work) | 10 |  | 4 | 2 | situational | GlassSword |
 | T4 | Pre-Duskfall bronze |  | 3 |  |  | rare | GlassSword |
-| T4 | Shadowscale make | 10 |  | 17 |  | situational | GlassSword |
+| T4 | Shadowscale make | 9 |  | 17 |  | situational | GlassSword |
 | T4 | Skyrim glass |  |  |  |  | ruin | GlassSword |
-| T4 | Volcanic glass | 33 |  | 4 | 1 | rare | GlassSword |
+| T4 | Volcanic glass | 32 |  | 4 | 1 | rare | GlassSword |
 | T5 | Ebony |  |  |  |  | ruin | EbonySword |
 | T5 | Hist amber | 8 |  | 4 | 1 | rare | EbonySword |
 | T5 | Masu plate |  | 5 |  |  | rare | EbonySword |

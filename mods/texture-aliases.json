@@ -1,5 +1,5 @@
 {
- "about": "A file a mod ships at one path, laid again at the path that mod's own mesh names (infra/gpu-box/stack.py lay_aliases, the folder argonia-texture-aliases; nothing here is a game file). Found by tools/newworld/assets_audit.py. gkbjunglebranch10 is shipped by no mod: its own family's gkbjunglebranch3 stands in; ewpshore15 and ewpshore17 are shipped by no mod either: King of the Murkmire's violet grasses show Flower Fields' dog violet. The giant snakes King of the Murkmire copies name Mihail's snake mesh at Mihail's own path; Curse of Cipactli ships it under its Actors folder. Skinwalker21's giant snail names its leech's gradient and cubemap at the snail's path. The bamboo staff's green mesh names its yellow texture at textures\\weapons\\bamboostaff; Curse of Cipactli ships it under its Weapons\\Bamboo folder.",
+ "about": "A file a mod ships at one path, laid again at the path that mod's own mesh names (infra/gpu-box/stack.py lay_aliases, the folder argonia-texture-aliases; nothing here is a game file). Found by tools/newworld/assets_audit.py. gkbjunglebranch10 is shipped by no mod: its own family's gkbjunglebranch3 stands in; ewpshore15 and ewpshore17 are shipped by no mod either: King of the Murkmire's violet grasses show Flower Fields' dog violet. The giant snakes King of the Murkmire copies name Mihail's snake mesh at Mihail's own path; Curse of Cipactli ships it under its Actors folder. Skinwalker21's giant snail names its leech's gradient and cubemap at the snail's path. The bamboo staff's green mesh names its yellow texture at textures\\weapons\\bamboostaff; Curse of Cipactli ships it under its Weapons\\Bamboo folder. Curse of Cipactli's legion shield and helmets name their meshes one folder short of where it ships them (armor\\legion light, armor\\legion heavy). Obsidian Weapons Update's first-person texture sets name textures\\obsidian weapons textures\\obsidian weapons\\, Obsidian Weapons ships textures\\obsidian weapons\\ (its one dagger texture is obsidiandagger2). King of the Murkmire's Shivering house interior names its wall under architecture\\shivering_buildings, BM&V ships it under interior; its An-Wamasu robe names a textures\\commoncothes underwear no mod ships, and its second war club's first-person model a _resourcepack cypress bark the game's resource pack lacks: BM&V's draugr underwear and cypress bark stand in (docs/research/world/assets-audit-2026-11-30.md).",
  "aliases": {
   "textures\\plants\\groundplants1\\fern2.dds": [
    "bmv",
@@ -96,6 +96,70 @@
   "textures\\weapons\\bamboostaff\\bamboostaffyellow.dds": [
    "htbm-cipactli",
    "textures\\here there be monsters - curse of cipactli\\weapons\\bamboo\\bamboostaffyellow.dds"
+  ],
+  "meshes\\here there be monsters - curse of cipactli\\armor\\f\\greekhoplonwhiteblue_female.nif": [
+   "htbm-cipactli",
+   "meshes\\here there be monsters - curse of cipactli\\armor\\legion light\\f\\greekhoplonwhiteblue_female.nif"
+  ],
+  "meshes\\here there be monsters - curse of cipactli\\armor\\m\\greekhoplonwhiteblue.nif": [
+   "htbm-cipactli",
+   "meshes\\here there be monsters - curse of cipactli\\armor\\legion light\\m\\greekhoplonwhiteblue.nif"
+  ],
+  "meshes\\here there be monsters - curse of cipactli\\armor\\m\\corinthianhelmetwhitebluecrested_khajit.nif": [
+   "htbm-cipactli",
+   "meshes\\here there be monsters - curse of cipactli\\armor\\legion light\\m\\corinthianhelmetwhitebluecrested_khajit.nif"
+  ],
+  "meshes\\here there be monsters - curse of cipactli\\armor\\m\\jatticgalea_1.nif": [
+   "htbm-cipactli",
+   "meshes\\here there be monsters - curse of cipactli\\armor\\legion heavy\\m\\jatticgalea_1.nif"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidianbattleaxe.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidianbattleaxe.dds"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidianbow.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidianbow.dds"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidiangreatsword.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidiangreatsword.dds"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidiansword2.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidiansword2.dds"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidianwarhammer.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidianwarhammer.dds"
+  ],
+  "textures\\obsidian weapons textures\\obsidian weapons\\obsidiandagger.dds": [
+   "obsidian-weapons",
+   "textures\\obsidian weapons\\obsidiandagger2.dds"
+  ],
+  "textures\\architecture\\shivering_buildings\\texture\\interior\\indoorstonewall.dds": [
+   "bmv",
+   "textures\\interior\\indoorstonewall.dds"
+  ],
+  "textures\\architecture\\shivering_buildings\\texture\\interior\\indoorstonewall_n.dds": [
+   "bmv",
+   "textures\\interior\\indoorstonewall_n.dds"
+  ],
+  "textures\\commoncothes\\femaleunderwear.dds": [
+   "bmv",
+   "textures\\actors\\draugr\\femaleunderwear.dds"
+  ],
+  "textures\\commoncothes\\femaleunderwear_n.dds": [
+   "bmv",
+   "textures\\actors\\draugr\\femaleunderwear_n.dds"
+  ],
+  "textures\\_resourcepack\\landscape\\trees\\cypressbark01.dds": [
+   "bmv",
+   "textures\\landscape\\trees\\cypressbark1.dds"
+  ],
+  "textures\\_resourcepack\\landscape\\trees\\cypressbark01_n.dds": [
+   "bmv",
+   "textures\\landscape\\trees\\cypressbark1_n.dds"
   ]
  }
 }

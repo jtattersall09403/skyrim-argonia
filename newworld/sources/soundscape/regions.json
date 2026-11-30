@@ -534,16 +534,6 @@
      ],
      "why": "a flock lifting from the trees now and then",
      "weather": "Pleasant, Cloudy"
-    },
-    {
-     "layer": "far",
-     "source": "bed:alit-far",
-     "periods": [
-      "morning",
-      "day",
-      "evening"
-     ],
-     "why": "alit grunting in the grass"
     }
    ]
   },
@@ -1581,16 +1571,6 @@
     },
     {
      "layer": "far",
-     "source": "bed:alit-far",
-     "periods": [
-      "morning",
-      "day",
-      "evening"
-     ],
-     "why": "alit grunting in the grass"
-    },
-    {
-     "layer": "far",
      "source": "piece:bog-dog-howl",
      "periods": [
       "dusk",
@@ -1713,16 +1693,6 @@
       "day"
      ],
      "why": "the hackwing hunting high up"
-    },
-    {
-     "layer": "far",
-     "source": "bed:alit-far",
-     "periods": [
-      "morning",
-      "day",
-      "evening"
-     ],
-     "why": "alit grunting in the grass"
     },
     {
      "layer": "far",
@@ -1941,16 +1911,6 @@
       "day"
      ],
      "why": "the hackwing hunting high up"
-    },
-    {
-     "layer": "far",
-     "source": "bed:alit-far",
-     "periods": [
-      "morning",
-      "day",
-      "evening"
-     ],
-     "why": "alit grunting in the grass"
     },
     {
      "layer": "far",
@@ -3311,16 +3271,6 @@
       "day"
      ],
      "why": "the hackwing hunting high up"
-    },
-    {
-     "layer": "far",
-     "source": "bed:alit-far",
-     "periods": [
-      "morning",
-      "day",
-      "evening"
-     ],
-     "why": "alit grunting in the grass"
     },
     {
      "layer": "far",

@@ -912,15 +912,6 @@
     "hours": ""
    }
   ],
-  "alit-far": [
-   {
-    "sound": "King of the Murkmire.esp:Skinwalker21AlitGrunt",
-    "chance": 0.01,
-    "flags": "Pleasant, Cloudy, Rainy, Snowy",
-    "source": "the alit's own grunt (King of the Murkmire), a rare far one-shot",
-    "hours": ""
-   }
-  ],
   "bird-flush": [
    {
     "sound": "Skyrim.esm:AMBBirdTreeFlyAwaySD",
