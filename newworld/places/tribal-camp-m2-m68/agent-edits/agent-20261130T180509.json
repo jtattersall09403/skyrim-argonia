@@ -1,0 +1,233 @@
+{
+ "save_id": "agent-20261130T180509",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: Jeeta-Sakka stands beside the longhouse fire, not on the fire pit's centre, his back to the longhouse steps",
+ "at": "2026-11-30T18:05:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.7PPTW3WSTPDPAZ05VNAD6T0165",
+    "name": "Jeeta-Sakka",
+    "base_from": "King of the Murkmire.esp:1D12D7",
+    "role": "guard",
+    "shift": "day",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E49",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -43570,
+      127760
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -42868,
+       127736
+      ],
+      [
+       -43468,
+       127486
+      ],
+      [
+       -43955,
+       127766
+      ],
+      [
+       -44068,
+       126736
+      ],
+      [
+       -44018,
+       126286
+      ],
+      [
+       -44068,
+       126736
+      ],
+      [
+       -43955,
+       127766
+      ],
+      [
+       -43468,
+       127486
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 12,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -43570,
+        127760
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E49",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "levy"
+    }
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.7PPTW3WSTPDPAZ05VNAD6T0165",
+    "name": "Jeeta-Sakka",
+    "base_from": "King of the Murkmire.esp:1D12D7",
+    "role": "guard",
+    "shift": "day",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E49",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -43668,
+      127686
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -42868,
+       127736
+      ],
+      [
+       -43468,
+       127486
+      ],
+      [
+       -43955,
+       127766
+      ],
+      [
+       -44068,
+       126736
+      ],
+      [
+       -44018,
+       126286
+      ],
+      [
+       -44068,
+       126736
+      ],
+      [
+       -43955,
+       127766
+      ],
+      [
+       -43468,
+       127486
+      ]
+     ],
+     "loop": true
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 12,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -43668,
+        127686
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E49",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "levy"
+    }
+   },
+   "call": "fault",
+   "note": "Jeeta-Sakka stands beside the longhouse fire, not in it, his back to the longhouse steps",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T18:05:09Z"
+  }
+ ]
+}
