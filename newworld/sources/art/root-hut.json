@@ -364,7 +364,7 @@
   },
   {
    "id": "shell-gentle-upscaled",
-   "label": "Gentler cut, texture upscaled 4x",
+   "label": "Gentler cut, texture upscaled 2x",
    "line": "The gentler cut with its texture enlarged four times by Real-ESRGAN (1,940 to 7,760 pixels wide): about 450 pixels per metre against 238; the game's weathered wood starts near 420.",
    "made_by": "Real-ESRGAN x4 on Fal, then by hand",
    "price_usd": 0.01,
