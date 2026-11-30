@@ -258,7 +258,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "Imperial-descended mage selling Alteration and Restoration tomes to Adept",
+     "detail": "Imperial-descended mage selling Alteration and Restoration tomes to Adept; magic sheet: Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls",
      "count": 1
     },
     {
@@ -669,6 +669,16 @@
     {
      "kind": "fishing",
      "detail": "fishing from the stilt districts",
+     "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "a boardwalk hedge-witch: Illusion and Restoration to Apprentice, Detect Life",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Drowned Sight (see the living through water, mud and walls for 60 seconds), given once by the drowned Hist's minder for a deed: picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
      "count": 1
     }
    ]

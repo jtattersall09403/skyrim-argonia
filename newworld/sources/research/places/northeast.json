@@ -365,7 +365,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls",
+     "detail": "a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit",
      "count": 1
     },
     {
@@ -2759,7 +2759,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept",
+     "detail": "the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder",
      "count": 1
     },
     {
@@ -2790,6 +2790,11 @@
     {
      "kind": "shrine-blessing",
      "detail": "the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed: a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone",
      "count": 1
     }
    ]
@@ -5336,6 +5341,11 @@
      "kind": "shrine-blessing",
      "detail": "the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours",
      "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
+     "count": 1
     }
    ]
   },
@@ -5615,7 +5625,7 @@
    "gives": [
     {
      "kind": "trader-spells",
-     "detail": "an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls",
+     "detail": "an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons",
      "count": 1
     },
     {

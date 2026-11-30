@@ -261,7 +261,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems",
+     "detail": "a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems; magic sheet: Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls",
      "count": 1
     },
     {
@@ -332,6 +332,11 @@
     {
      "kind": "shrine-blessing",
      "detail": "the Hist in the square's sap pool: a blessing of resist poison, given by its tree-minder",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Storm Skin (for 60 seconds lightning strikes whoever is near you for 10 a second), given once by the sap pool's tree-minder for a deed: a clutch was taken from the sap pool; follow the signs to the outlaws' hideout in the Silyanorn tunnels, bring the eggs back, hand the Dunmer boy who sold them to the Vicecanons or let him go",
      "count": 1
     }
    ]
@@ -609,6 +614,16 @@
     {
      "kind": "shrine-blessing",
      "detail": "the Hist's sap pool: a blessing of waterbreathing from the tree-minder, and for an Argonian, who already breathes water, a blessing of resist poison",
+     "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the weir-warden: Water and Cure spells to Apprentice",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Cleanse (for 60 seconds no poison or disease takes hold, and the magic on you is dispelled), given once by Weeltul for a deed: once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it",
      "count": 1
     }
    ]
@@ -6560,6 +6575,11 @@
      "kind": "harvest-rare",
      "detail": "Hist sap at the tapping cuts",
      "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Call Vipers (two tree vipers fight for you for 60 seconds), given once by the stand's tenders for a deed: a giant snake in the reeds west of the stand takes the egg-tenders' catch; track and kill it",
+     "count": 1
     }
    ]
   },
@@ -6778,6 +6798,11 @@
      "detail": "jars of sap and the sap-takers' packs at the reed hide",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by Heem-Jasa for a deed: given once the grey paste is cleared from the young tree's scar and its sap runs (main quest 3)",
+     "count": 1
     }
    ]
   },

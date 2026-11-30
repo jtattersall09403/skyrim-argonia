@@ -336,6 +336,13 @@
    "name": "Dangerous wildlife",
    "delivers": "Predators or monsters roaming the site (name them). Must name its reward (their pelts and parts count only as harvest-common).",
    "evidence": "Animal dens (20 LocTypeAnimalDen) carry 5 boss chests; the rest reward with hides and parts."
+  },
+  {
+   "id": "communion",
+   "group": "blessing",
+   "name": "Hist communion",
+   "delivers": "A living Hist that speaks gives one lasting greater power, once, at its scar, for a deed done for its people (detail: the power and the deed; newworld/sources/magic/magic.json, communion).",
+   "evidence": "Skyrim's word walls (60 placed) and the Greybeards' word-giving: a power learnt once at a place; ours by the learn_power block."
   }
  ]
 }

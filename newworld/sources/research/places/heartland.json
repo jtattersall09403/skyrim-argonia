@@ -258,7 +258,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "tree-minder's healer: Restoration and Alteration tomes to Adept",
+     "detail": "tree-minder's healer: Restoration and Alteration tomes to Adept; magic sheet: Restoration and Alteration to Adept at joining; to Expert from Grave-Singer: Regeneration, Rapid Regeneration, Ghostwalk",
      "count": 1
     },
     {
@@ -329,6 +329,11 @@
     {
      "kind": "shrine-blessing",
      "detail": "the Helstrom Hist: a blessing of the Hist (Resist Disease for eight hours)",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool",
      "count": 1
     }
    ],
@@ -634,6 +639,21 @@
     {
      "kind": "shrine-blessing",
      "detail": "the village tree beside the chime-hung shrine: a blessing of the Hist (Resist Disease for eight hours)",
+     "count": 1
+    },
+    {
+     "kind": "trader-spells",
+     "detail": "the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Illusion, Journeyman trainer, the chime-smiths' elder",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Still the Beasts (for 60 seconds beasts within 30 feet will not attack you), given once by the Hist-shrine's keeper for a deed: taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine",
      "count": 1
     }
    ]
@@ -946,6 +966,11 @@
      "kind": "shrine-blessing",
      "detail": "the tree-minder's Hist: a blessing of the Hist (Fortify Health for eight hours)",
      "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed: Fort Gysilla's garrison holds the boat carrying Truowa's eggs; talk the commander round, steal the boat-shed key, or fight",
+     "count": 1
     }
    ]
   },
@@ -1196,6 +1221,11 @@
     {
      "kind": "treasure",
      "detail": "a sunk Tumnatu canoe's goods",
+     "count": 1
+    },
+    {
+     "kind": "communion",
+     "detail": "the Hist's communion: Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed: a lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed",
      "count": 1
     }
    ]
