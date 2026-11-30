@@ -476,10 +476,12 @@ def _in_corridor(near, C) -> np.ndarray:
 
 def cloud(p: dict):
     """A piece's surface cloud in the world, as shape.Posed(p).P makes it, without measuring its grids (most pieces
-    are only tested point by point); None when its model cannot be read."""
+    are only tested point by point); None when its model cannot be read. A tree is its wood alone (its opaque shapes:
+    trunk, roots, a log, a stump): a fern or an undergrowth of leaf cards has none and stands in no way."""
     try:
         M = np.asarray(p["m"], float)
-        mod = shape.model(p.get("model"), p.get("lo"), p.get("hi"))
+        tree = kind_of(p) == "tree" or p.get("kind") == "tree"
+        mod = shape.model(p.get("model") + (shape.WOOD if tree else ""), p.get("lo"), p.get("hi"))
         return mod.P.astype(float) @ M[:3, :3].T + M[:3, 3] if len(mod.cols) else np.zeros((0, 3))
     except Exception:  # a model with no shape is reported by the probe's own rules, not here
         return None

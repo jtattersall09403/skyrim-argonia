@@ -246,8 +246,8 @@ def model(name: str | None, lo=None, hi=None) -> Model:
     if k in _MODEL:
         return _MODEL[k]
     m = None
-    if k in _REG:
-        P, N, s = cloud(_REG[k])
+    if mk in _REG:                    # a registered mesh is all solid: its wood is the whole of it
+        P, N, s = cloud(_REG[mk])
         m = Model(P, N, s, True)
     elif k and not REAL:
         why = "real models off (a test)"
