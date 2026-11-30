@@ -23,3 +23,14 @@ def test_next_n_counts_on_from_the_session():
 def test_next_n_skips_ids_taken_in_another_space():
     sc = SimpleNamespace(place_id="p", refs={}, files={"spaces": {"exterior": {"refs": [{"id": "p.LOOK001PLACE"}]}}})
     assert next_n(sc, {}, "PLACE") == 2      # a room's scene still never reuses the exterior's LOOK001PLACE
+
+
+def test_next_n_reads_every_space_of_the_place_files_when_the_scene_holds_one_room(tmp_path, monkeypatch):
+    import tools.places.look.verbs as V
+    root = tmp_path / "a" / "b" / "c"
+    (tmp_path / "newworld" / "places" / "p" / "spaces" / "exterior").mkdir(parents=True)
+    (tmp_path / "newworld" / "places" / "p" / "spaces" / "exterior" / "refs.jsonl").write_text('{"id":"p.LOOK001PLACE"}\n')
+    root.mkdir(parents=True)
+    monkeypatch.setattr(V, "__file__", str(root / "verbs.py"))
+    sc = SimpleNamespace(place_id="p", refs={}, files={"spaces": {"Hut": {"refs": []}}})
+    assert next_n(sc, {}, "PLACE") == 2

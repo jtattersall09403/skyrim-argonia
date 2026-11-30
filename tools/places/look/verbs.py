@@ -1460,6 +1460,10 @@ def next_n(sc, sess, suffix: str) -> int:
     taken = set(getattr(sc, "refs", None) or {})
     for sp in ((getattr(sc, "files", None) or {}).get("spaces") or {}).values():
         taken |= {r.get("id") for r in sp.get("refs") or []}
+    # a scene inside a room may hold only that room's files: every space's refs as the place files have them
+    pdir = Path(__file__).resolve().parents[3] / "newworld" / "places" / str(getattr(sc, "place_id", ""))
+    for f in pdir.glob("spaces/*/refs.jsonl"):
+        taken |= set(re.findall(r'"id":\s*"([^"]+)"', f.read_text(encoding="utf-8")))
     while True:
         sess["n"] = sess.get("n", 0) + 1
         stem = f"{sc.place_id}.LOOK{sess['n']:03d}"
