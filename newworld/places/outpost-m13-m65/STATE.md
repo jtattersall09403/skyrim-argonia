@@ -26,7 +26,9 @@ mudcrabs off the dock to the pool's far bank (g4). Save and finalise are his alo
 
 ## Last verdicts
 - spacing: 0 failing (two mudcrab rows accepted as the owner's). promises --check PASS. draft plan PASS.
-- full build and check: run by the landing (tooling/place_land.sh).
+- build and check 2026-11-30: 17/17 green (before: streets, overlap, promises red). replay: 0 conflicts.
+- draft people (684927e45): 0 rows changed, 5 hand rows kept (n4 answers). Lead may ask a narrow rerun.
+- captures: ~/.argonia/scratch/places/outpost-m13-m65/ (dock from arrival, crabs, croc from each stop, barge).
 
 ## Decisions
 - Worktree `out` must be a link to the main tree's out (a real one gave a wrong rock cloud and no bundles).
