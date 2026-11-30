@@ -208,7 +208,7 @@ def faults(plugin: Path | None = None, producers: list[Path] | None = None, skip
     if "atmosphere" not in skip and atm.exists():
         ids = _ids_in(json.loads(atm.read_text()))
         counts["atmosphere records"] = len(ids)
-        take(ids, "atmosphere records", ("atmosphere",))
+        take(ids, "atmosphere records", ("atmosphere", "soundscape"))   # the spec carries the soundscape's pieces
     reg = Path(registry or REPO / "newworld/sources/world_formids.json")
     if "registry" not in skip and reg.exists():
         doc = json.loads(reg.read_text())
