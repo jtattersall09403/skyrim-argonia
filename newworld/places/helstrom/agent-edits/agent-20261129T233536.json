@@ -1,0 +1,290 @@
+{
+ "save_id": "agent-20261129T233536",
+ "place_id": "helstrom",
+ "name": "the safe house's buried shelves made low Murkmire dressers against the mound wall, as the source set its dressers",
+ "at": "2026-11-29T23:35:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK609SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAC5",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14827.992
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14771.33
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK609SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14771.33
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5998.746,
+     19199.658,
+     14771.33
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK610SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAC5",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14823.181
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14766.519
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK611SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAC5",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14812.245
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14755.583
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK612SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:08EAC5",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14816.83
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Ruusa-Wan's safe house is a band's hideout, not a family home: its own goods, so it is no copy of Nesh-Deeka's house on the same plan (owner #108)",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14760.168
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK610SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14766.519
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -5667.0625,
+     18719.305,
+     14766.519
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK611SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14755.583
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6603.6523,
+     18779.145,
+     14755.583
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T23:35:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK612SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14760.168
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259EC",
+    "pos": [
+     -6234.3926,
+     18559.719,
+     14760.168
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a low Murkmire dresser where the source set its dresser against the mound wall: the tall rustic shelf stood buried in the mud",
+    "swapped_from": "Skyrim.esm:024CA5"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T23:35:36Z"
+  }
+ ]
+}

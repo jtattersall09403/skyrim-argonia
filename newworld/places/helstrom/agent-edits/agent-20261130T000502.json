@@ -1,0 +1,454 @@
+{
+ "save_id": "agent-20261130T000502",
+ "place_id": "helstrom",
+ "name": "beds laid by eye in four rooms: side by side and clear of the walls; the over-long bench out of Nesh-Deeka's house",
+ "at": "2026-11-30T00:05:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK575SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8406.682,
+     -2817.403,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8406.682,
+     -2777.403,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8444.497,
+     -2906.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8444.497,
+     -2946.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK511SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8123.285,
+     -3396.752,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8123.285,
+     -3411.752,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK533SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7668.8335,
+     -4605.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7682.833,
+     -4593.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.8",
+   "id": "helstrom.LOOK430SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK430SWAP",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -5820.4023,
+     19096.562,
+     14771.804
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire rustic bench for the Nordic common bench (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02E6CF",
+    "swapped_src": "Black Marsh.esm:1E43BB"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8444.497,
+     -2946.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8494.497,
+     -2921.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8494.497,
+     -2921.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-30T00:05:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8407.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8367.497,
+     -2949.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-30T00:05:02Z"
+  }
+ ]
+}

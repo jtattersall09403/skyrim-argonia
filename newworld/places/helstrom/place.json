@@ -1735,6 +1735,26 @@
     "id": "helstrom.LOOK118SWAP",
     "fault": "floats",
     "why": "the torchbug string hangs from the mud rock over the Tree-Minders' Hall's mouth, its rope tied to the rock's lip as the source ties it; seen from the south-east (at, 2026-11-29) the rope rises to the rock and the jars hang over the hall's path"
+   },
+   {
+    "id": "Black Marsh.esm:1E42BC",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E4329",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E43A3",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E443E",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
    }
   ],
   "squares": [
@@ -2309,7 +2329,12 @@
   "agent-20261129T215341",
   "agent-20261129T223050",
   "agent-20261129T230756",
-  "agent-20261129T232351"
+  "agent-20261129T232351",
+  "agent-20261129T232431",
+  "agent-20261129T233536",
+  "agent-20261129T235617",
+  "agent-20261129T235705",
+  "agent-20261130T000502"
  ],
  "wholesale": {
   "offset": 180.0,
