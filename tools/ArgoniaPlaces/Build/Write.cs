@@ -357,12 +357,7 @@ static class Write
                 // written once; two places that changed it differently cannot both be written
                 var raw = n.GetProperty("record").GetString()!;
                 var navKey = C.Key(NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta)).FormKey);
-                if (navOf.TryGetValue(navKey, out var was))
-                {
-                    if (was.raw == raw) { Console.WriteLine($"write: navmesh {navKey}: {pid} carries it as {was.pid} does; written once"); continue; }
-                    throw new InvalidDataException($"navmesh {navKey}: {was.pid} and {pid} both change it, differently: one place's ground must stop short of the other's");
-                }
-                navOf[navKey] = (pid, raw);
+                if (!ClaimNav(navOf, navKey, pid, raw)) continue;
                 var rec = NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta));
                 rec.IsCompressed = true;
                 var space = n.GetProperty("space").GetString()!;
@@ -605,6 +600,32 @@ static class Write
         }
         if (bad.Count > 0)
             throw new InvalidDataException($"{bad.Count} link(s) into a plugin that is not a master of {mod.ModKey.FileName}: " + string.Join("; ", bad.Take(20)));
+    }
+
+    /// A world navmesh a place's plan carries: true to write it; false when another place already carries the same bytes
+    /// (logged, written once); throws naming both places when the bytes differ.
+    public static bool ClaimNav(Dictionary<string, (string pid, string raw)> navOf, string navKey, string pid, string raw)
+    {
+        if (navOf.TryGetValue(navKey, out var was))
+        {
+            if (was.raw == raw) { Console.WriteLine($"write: navmesh {navKey}: {pid} carries it as {was.pid} does; written once"); return false; }
+            throw new InvalidDataException($"navmesh {navKey}: {was.pid} and {pid} both change it, differently: one place's ground must stop short of the other's");
+        }
+        navOf[navKey] = (pid, raw);
+        return true;
+    }
+
+    /// `navtest`: ClaimNav on keys and bytes made up in memory.
+    public static int NavTest()
+    {
+        var d = new Dictionary<string, (string pid, string raw)>();
+        var first = ClaimNav(d, "W.esm:000A", "jal-veesa", "AAAA");
+        var same = ClaimNav(d, "W.esm:000A", "reed-sill", "AAAA");
+        var other = ClaimNav(d, "W.esm:000B", "reed-sill", "BBBB");
+        string failed = "";
+        try { ClaimNav(d, "W.esm:000A", "reed-sill", "CCCC"); } catch (InvalidDataException e) { failed = e.Message; }
+        Console.WriteLine(JsonSerializer.Serialize(new { first, same, other, failed }));
+        return 0;
     }
 
     /// `linktest`: LinkWorldCopies on a plugin made in memory (no game data): a copied outfit naming a linked ladder

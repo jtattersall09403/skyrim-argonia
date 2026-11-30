@@ -43,3 +43,16 @@ def test_a_copy_names_the_worlds_ladder_copy_and_a_link_into_no_master_fails_by_
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got["linked"] == "World.esm:000123"
     assert "ANW_A_Outfit" in got["failed"] and "place fx" in got["failed"] and "Asset.esp:000900" in got["failed"]
+
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_world_navmesh_two_places_carry_alike_is_written_once_and_unlike_fails_naming_both():
+    """Write.ClaimNav: the same bytes under one navmesh key are one record (the second place logs it and writes
+    nothing); different bytes fail the write naming both places and the key."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "navtest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "reed-sill carries it as jal-veesa does; written once" in r.stdout
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert got["first"] is True and got["same"] is False and got["other"] is True
+    assert "jal-veesa" in got["failed"] and "reed-sill" in got["failed"] and "W.esm:000A" in got["failed"]

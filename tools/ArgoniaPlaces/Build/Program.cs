@@ -28,6 +28,7 @@ return (args.FirstOrDefault()) switch
     "write" => Write.Run(args[1], args[2], args[3..]),
     "world" => Read.World(args[1], args[2], args[3]),
     "linktest" => Write.LinkTest(),
+    "navtest" => Write.NavTest(),
     _ => Usage(),
 };
 
