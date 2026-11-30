@@ -701,7 +701,7 @@ def test_the_cache_holds_only_while_the_file_is_untouched_and_a_run_never_trusts
 def touch(t: Tree, spec: str, n: int) -> None:
     """Change the thing a read names (make it, the first time)."""
     kind, _, rest = spec.partition(":")
-    if kind == "laid":
+    if kind in ("laid", "laidmodels"):   # x is a model: both reads see it
         laid(t, x=f"h{n}")
     elif kind == "db":
         table, cols = R.table_of(rest), rest.partition("[")[2]
@@ -1212,3 +1212,19 @@ def test_a_stage_keys_on_the_idspace_rows_it_allocates_from(tmp_path):
     (d / "idspace.py").write_text(src.replace("0x700000, 0x73FFFF", "0x700000, 0x73FFFE", 1))
     changed = place()
     assert changed[1] != before[1] and changed[0] == before[0]
+
+
+def test_the_laid_models_leave_out_textures_and_sounds(tmp_path):
+    """The navmesh reads shapes alone: a texture a row gains changes the whole stack's digest, never the models'."""
+    t = Tree(repo=tmp_path, stages=(), stack=tmp_path / "stack")
+
+    def rec(files):
+        (t.stack / "MO2/profiles/NewWorld").mkdir(parents=True, exist_ok=True)
+        (t.stack / "installed-NewWorld.json").write_text(json.dumps({"rows": {"a": {}}, "plugins": ["A.esp"], "files": files}))
+        (t.stack / "MO2/profiles/NewWorld/modlist.txt").write_text("+a\n")
+        return t.digest("laid:NewWorld"), t.digest("laidmodels:NewWorld")
+
+    whole, models = rec({"meshes\\x.nif": ["a", "h1"], "textures\\x.dds": ["a", "t1"]})
+    whole2, models2 = rec({"meshes\\x.nif": ["a", "h1"], "textures\\x.dds": ["a", "t2"], "sound\\y.wav": ["a", "s"]})
+    assert whole2 != whole and models2 == models
+    assert rec({"meshes\\x.nif": ["a", "h2"], "textures\\x.dds": ["a", "t1"]})[1] != models

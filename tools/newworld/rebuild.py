@@ -95,7 +95,7 @@ class Stage:
     under it; a field of a `src:` file is named the same way, a dotted name reaches into it (`stations.found`, and
     through a list each item's: `cells.x`), and of a .jsonl file the fields are each row's), `db:<table>[cols]` (a table of the world database; `-col` leaves a column out), `ext:<path>` (a file
     outside the repo, by size and time), `laid:<profile>` (the mod stack as laid for that profile: its record but
-    for OWN_ROWS, and its load order). `check_reads`: the same, for what the checks read and the commands do not.
+    for OWN_ROWS, and its load order), `laidmodels:<profile>` (the same stack's plugins and model files alone). `check_reads`: the same, for what the checks read and the commands do not.
     `writes`: `out:<path>`, `db:<table>` or `db:*`, `src:<path>` (a tracked file the stage rewrites).
     `after`: stages it waits for without reading them (a long stage waits for the cheap checks).
     `proof`: the tool's own command that exits 0 when the key it stored beside its output is the key it computes
@@ -163,6 +163,11 @@ DBPY = "src:tools/argonia_world/db.py"
 # the world's origin: every position the map's frame gives, and every seed and identity read in the map's frame
 ORIGIN = ("src:tools/newworld/frame.py", "src:newworld/sources/world_origin.json")
 LAID = "laid:NewWorld"
+# what a stage that reads shapes alone reads of the laid stack (the navmesh): models with their collision, plugins and
+# archives; never a texture, a sound or a script. The placement reads textures too (texsets.py repairs a base's
+# texture paths by what the stack holds), so it reads the whole
+LAID_MODELS = "laidmodels:NewWorld"
+MODEL_EXT = (".nif", ".hkx", ".tri", ".bsa", ".esp", ".esm", ".esl")
 ESM = "out:newworld/plugin/ArgoniaNewWorld.esm"
 MAPS = ("src:newworld/sources/maps/PT3-map-Black_Marsh.png", "src:newworld/sources/maps/PT3-map-Black_Marsh_Regions.png")
 # What the world reads of a built place's files, by the fields its loaders read, so a place build that changes none
@@ -393,7 +398,7 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.world.navobjects", "--plugin", PLUGIN),),
           proof=(PY, "-m", "tools.navmesh", "current", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),
           reads=(LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
-                 "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID,
+                 "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID_MODELS,
                  PLACE_MAP, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
                  "src:tools/newworld/world/units.py"),
           check_reads=("src:tools/newworld/world/navobjects.py",),
@@ -655,12 +660,14 @@ class Tree:
             return hashlib.sha256(json.dumps(got, sort_keys=True).encode()).hexdigest()[:20]
         return self._remembered(p, f"{p}#{','.join(names)}", rows)
 
-    def _laid_digest(self, profile: str) -> str:
-        """The stack as laid for a profile: its record's rows, plugins and files but for OWN_ROWS, and its load order."""
+    def _laid_digest(self, profile: str, models: bool = False) -> str:
+        """The stack as laid for a profile: its record's rows, plugins and files but for OWN_ROWS, and its load order.
+        `models`: its plugins and the files a stage that reads shapes can read (MODEL_EXT) alone, so a texture, a
+        sound or a script a row gains leaves the navmesh current."""
         rec, ml = self.stack / f"installed-{profile}.json", self.stack / "MO2/profiles" / profile / "modlist.txt"
         if not rec.exists():
             return "absent"
-        sha = self._file_sha(rec)
+        sha = self._file_sha(rec) + (":models" if models else "")
         if sha not in self._laid:
             try:
                 doc = json.loads(rec.read_text())
@@ -668,6 +675,9 @@ class Tree:
                 return "unreadable"
             doc["rows"] = {k: v for k, v in (doc.get("rows") or {}).items() if k not in OWN_ROWS}
             doc["files"] = {k: v for k, v in (doc.get("files") or {}).items() if v[0] not in OWN_ROWS}
+            if models:
+                doc = {"plugins": doc.get("plugins"),
+                       "files": {k: v[1] for k, v in doc["files"].items() if k.lower().endswith(MODEL_EXT)}}
             self._laid[sha] = hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()[:20]
         return f"{self._laid[sha]}:{self._file_sha(ml) if ml.exists() else 'absent'}"
 
@@ -693,8 +703,8 @@ class Tree:
         if kind == "ext":
             p = Path(rest).expanduser()
             return f"{p.stat().st_size}:{p.stat().st_mtime_ns}" if p.exists() else "absent"
-        if kind == "laid":
-            return self._laid_digest(rest)
+        if kind in ("laid", "laidmodels"):
+            return self._laid_digest(rest, kind == "laidmodels")
         if kind == "db":
             m = re.fullmatch(r"([a-z_]+)(?:\{([a-z_]+)=([^}]*)\})?(?:\[(.*)\])?", rest)
             p = self.db / f"{m.group(1)}.jsonl"
@@ -806,7 +816,7 @@ class Tree:
         kind, _, rest = spec.partition(":")
         if kind == "db":
             return None if rest == "*" else self.db / f"{table_of(rest)}.jsonl"
-        if kind in ("ext", "laid"):
+        if kind in ("ext", "laid", "laidmodels"):
             return None
         return (self.repo if kind == "src" else self.out) / rest.split("#")[0]
 
@@ -1056,7 +1066,7 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     # inputs
     miss = [p for p in EXTERNAL if not (tree.out / p).exists()]
     out.append(("the map extraction's outputs are present", not miss, "missing out/" + ", out/".join(miss) if miss else ""))
-    miss = sorted({r.split(":", 1)[1] for s in stale for r in s.reads + s.check_reads if r.startswith(("src:", "ext:", "laid:"))
+    miss = sorted({r.split(":", 1)[1] for s in stale for r in s.reads + s.check_reads if r.startswith(("src:", "ext:", "laid:", "laidmodels:"))
                    and not any(c in r for c in "*?[") and tree.digest(r) == "absent"
                    and r not in {w for o in tree.stages for w in o.writes}})
     out.append(("every source, tool and game file a stale stage reads is present", not miss, "missing " + ", ".join(miss[:6]) if miss else ""))
