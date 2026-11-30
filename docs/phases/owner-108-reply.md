@@ -94,7 +94,8 @@ end. The rebuild is now running, as the last part of this reply explains.
 - Since issue #115 was written, you approved it on #94 with changes: faction emblems, shop signs, the Eye of Argonia,
   the tribes' signature weapons and the Argonian room kit. Bells are not made, and the Root-Folk houses are rewritten
   to what we have. It is to be delivered through the world build as a phase of its own, with pointers in the other
-  phases, as magic is. Its phase file is not yet written; it is owed.
+  phases, as magic is. Its phase file is written (`docs/phases/nw-art.md`), and the asset explorer is republished with
+  the pinch zoom mended, the Root house drawn properly and the straightened glaive.
 - **Owed by you:** your judgement of the whole glaive in the explorer, and later of the root-overgrown Xanmeer pieces,
   asked when the first place that needs them is drafted.
 
