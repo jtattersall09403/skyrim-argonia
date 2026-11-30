@@ -75,7 +75,15 @@ A place's people are as complete as King of the Murkmire's own places, by type o
   water's edge or on a deck over it, a coach's at the gate on the major road, a rootworm's where the story places
   its stop. The thing the handler works at carries `stop` (the give kind); the `people` stage sets the work and
   hours there. Destinations and fares are the travel network's (`docs/design/travel-network.md`).
-- Traders work where the source's own trader of that trade worked.
+- Traders work where the source's own trader of that trade worked. A spell seller works indoors in a hall open to
+  the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
+  work.
+
+## Spells people cast
+
+A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
+grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
+their own sheet. Hostile people get theirs by the SPID file, not here.
 
 ## Actor bases
 

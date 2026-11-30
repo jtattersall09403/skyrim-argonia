@@ -42,7 +42,12 @@ Before any source is looked at, list everything the place is promised to be: `ne
 3. Every `[state]` sentence is a quest state the place must show: name it now as a row of `states.jsonl`
    (`place-story`, Quest states) so the source is chosen with it in view (a living and a dead Hist on the source's own
    enable parent is worth more than a bare tree).
-4. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
+4. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
+   or `trainers` row naming the place (or its culture, `culture:<id>`, or its kind, `kind:<id>`), a `communion` row
+   naming it (its tree's scar, the deed's things and the minder are promises: `state` and `quest` rows), and its
+   culture's `people_cast`. Each is a promise row, so the source is chosen with the seller's hall, the scar's tree and
+   the deed's site in view. A place named in `communion_rules.no_communion` has a blessing and no scar.
+5. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
    build's `promises` check fail on the same, so the list is met as the draft goes, not at hand-over. When a record,
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.

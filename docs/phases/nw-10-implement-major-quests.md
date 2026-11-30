@@ -12,3 +12,7 @@ Implement the rest of the quests for the main quest and the faction quests, in t
   vision
   ([main-plot](../../story/design/quests/lines/main-plot.md), section 8).
 - **The final guardian's music**: one boss track from a composer whose licence allows it, set on the hydra's fight.
+
+## Magic in this phase (added by the lead)
+
+- The endings change communion powers (Use: stronger copies; Take and Give: taken) (M31); the final fight's helps get their spells (M32); the Sisei-Xul's spellmaking gift and rank sellers, the Shadowscales' and Cardruhn's spells, where not built in nw-08 (M33, M34). The rows are in [nw-magic](nw-magic.md).

@@ -72,6 +72,11 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
 
 - **A service person**: the trade is the promise they deliver, in the words of its `place_give` detail, with every
   further promise they keep (a trainer who is also the apothecary: "sap and herb seller; teaches alchemy").
+- **A seller or teacher of magic**: the trade names the schools and highest tier of their sheet, from the `place_give`
+  detail and the place's row in `newworld/sources/magic/magic.json` (`sellers`, `trainers`; a `culture:<id>` row
+  goes to the fitting person of the first place of that culture drafted). A tree's minder named in its `communion`
+  row is that person ("tree-minder; gives the Hist's communion"). The backstory may name what of magic the culture's
+  `people_cast` says its people use in that trade (a healer's Fast Healing, a guard's Lightning Bolt).
 - **A guard**: the place's guard body and the watch, from `shift`: "the city levy, night watch". The leader's
   trade says they lead. The guard body is the place's own name for its watch, read from the record's `held_by` and
   `people` note ("a tribal levy keeps the guard" is `levy`). Write it once as the source's `guard_body`, one of the

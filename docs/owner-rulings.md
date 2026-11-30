@@ -1443,3 +1443,4 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   dialogue), in that skill. His words: "I basically don't want to have to remember to specifically ask for the plan
   to be delivered later on, I just want to progress through the world build and for this magic proposal to be
   delivered integrated throughout."
+- 2026-11-30, decided by the lead, for the owner to see (#105): the proposal leaves the tier of the re-tiered cures open; Magic Expanded's Cure Disease (Expert, 500) and Cure Poison (Adept, 250) become Apprentice spells, cheap and sold widely, since nothing here heals by itself ([nw-magic](phases/nw-magic.md) M9).

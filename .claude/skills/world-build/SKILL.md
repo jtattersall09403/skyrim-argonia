@@ -126,6 +126,11 @@ A change of ground is a patch, never a change to a base stage's rule or source:
 - **A road the database gains** after the base is not in the base's landcover or paint: the plan lists it as an
   owed patch. Its ground is the nearest place's path (its place build) or a row of the patches file.
 
+The province's magic table (`newworld/sources/magic/magic.json`) is read by no stage: the place skills read it,
+and what it gives a place reaches the world as that place's research-record gives (`db` stale). A magic mod is a
+stack change like any other (a row, its shutdown quests in `mods/allowed-quests.json`, the stack's checks); its
+spells reach the game by the magic patch in `plugin/`, never by the world file.
+
 A change to a place's record (its position, footprint, whether it stands on water, its terrain needs) never
 reshapes the base: the place's ground is met by its own patch.
 

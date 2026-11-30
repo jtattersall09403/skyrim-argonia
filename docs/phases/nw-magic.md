@@ -49,7 +49,7 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 | M19 | §15, §8 | Place records: a `communion` give kind, and one communion give at each of the 17 trees naming its power and deed | M18 | stack | branch `magic-stack` | owed |
 | M20 | §12 | Tomes found: Velothi ruins the Adept tomes; Ayleid ruins of Barsaebica Bone Spirit, Mass Soul Trap, Thundering Grasp; Kothringi ruins Darkness, Reveal Secrets; Naga camps poison tomes; wrecks foreign tomes; the two Master summons at the Murkwood dream-wallow and the Valley of Storms nest; Masters never sold | M10, M11; the place drafted | each ruin's, camp's and wreck's draft | place-stock skill; nw-09, nw-11 | owed |
 | M21 | §7 | Disease and poison traps (Skyrim's own records) in ruins and caves | the dungeon drafted | each dungeon's draft | place-stock skill; nw-09, nw-11 | owed |
-| M22 | §4 | Harvestables take Harvest Overhaul Redone's yields; the census (`tools/newworld/ecology/census.py`) reads Apothecary's ingredient effects; the traders' kits show the new numbers | M5 | the next world rebuild the owner asks for (the `ecology` stage) | nw-03b (ecology) | owed |
+| M22 | §4 | Harvestables take Harvest Overhaul Redone's yields; the census (`tools/newworld/ecology/census.py`) reads Apothecary's ingredient effects; the traders' kits show the new numbers | M5 | stack (the rebuild after #111's move) | nw-03b (ecology) | owed |
 | M23 | §4 | Lilmoth's Black-Tongue Brews sells poisons and potions from the kits; Aroxhu's dye-and-sap alchemy table beside the Hist and the shops' tables are the stations (no portable station) | the place drafted | Lilmoth's and Aroxhu's drafts | place-stock, place-dressing; nw-08, nw-09 | owed |
 | M24 | §15 | `story/lore/topics/magic-practice.md`: the two traditions, the five schools, native conjuration as calling the marsh's creatures, communion | none | now | lore | done |
 | M25 | §15, §10 | `story/design/quests/spell-groups.md` gains the new mods' spells (it lists what is in the game), the story explorer regenerated and republished | M2 | stack | branch `magic-stack` | owed |
@@ -66,8 +66,7 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 | M36 | §11 | Names and wording: the 32 authored names as written; mod spells keep their names; text-review on every player-visible string | M7 to M13 | patch | text-review skill | owed |
 | M37 | §14 | The patch plugin built with the quest build at the lead's end-of-batch build; no world rebuild | M7 to M13 | patch | quest-build skill | owed |
 | M38 | §6, §8, §10, §5 | The owner's walk checks: Mark and Recall bought at Stormhold, cast for 40, one mark; a summon of a marsh creature; a communion learnt at a scar; the book of spellmaking | the deploy after *patch* and a drafted deed | that deploy | docs/owner-walk-checks.md | owed |
-| M39 | §3, §3a | The permissions panels of the eight new mods: owner to read (rows carry it, as every row does) | M2 | stack | docs/research/licences-reading-list.md | owed |
-| M40 | all | The skills that meet magic name its data: place-plan, place-people, place-routines, place-stock, place-story, place-research, talk-write, quest-write, quest-system, world-build | none | now | the skills | done |
+| M40 | all | The skills that meet magic name its data: place-plan, place-people, place-routines, place-stock, place-story, place-research, talk-write, quest-write, world-build | none | now | the skills | done |
 | M41 | all | A row pointing here in each phase file whose work includes magic: nw-03b, nw-06, nw-07, nw-08, nw-09, nw-10, nw-11, nw-12 | none | now | those files | done |
 
 ## The lead's command list for the stack series (after #111's move)
@@ -78,7 +77,7 @@ On the build VM, the main tree level with origin, no rebuild running:
    shutdown quests, the research place records' magic gives, spell-groups).
 2. `python3 infra/gpu-box/stack.py fetch --record` (writes the eight new rows' archives and sha256; commit them).
 3. `python3 tools/stack_check.py` over the two DLLs; `stack.py stage`; `stack.py push`; houseCARL on the play machine.
-4. `tools/newworld/rebuild.sh plan`: expect `db` and what reads `place_give` stale (no ground stage); run it with the
-   next rebuild the owner asks for, not before.
+4. `tools/newworld/rebuild.sh plan`, then the rebuild straight after the origin's move: `db` and what reads
+   `place_give` run, and `ecology` for M22 (no ground stage).
 5. `python3 -m tools.newworld.story_explorer` and republish to its url (spell-groups changed).
 6. Brief the patch lane (M7 to M13, M15, M36, M37) from this file.

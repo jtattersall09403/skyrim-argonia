@@ -214,6 +214,14 @@ drafting pass (`place-story`), the placed people at a fixed level, the container
 build the spot, or edit the record. Editing the record is the owner's call. When the owner rules it, change the
 record, mark the delivery row `dropped` and name the edit in its `why` (the record's own narrow change is in the skill `place-research`).
 
+**Magic in stock.** A spell seller's list is the sheet of their row in `newworld/sources/magic/magic.json`
+(`sellers`): the tomes named, to the tier named, from the mods named there and never a spell of a mod's `never`
+list; scrolls, soul gems and staves at the place's tier. Masters are never on a list. Mark and Recall and their
+scrolls only where `recost.mark_and_recall.sold_by` names the place. Tomes found follow `tomes_found` by the place's
+kind and culture (a ruin's, a camp's, a wreck's), each a container or loose row with its reason. A ruin or cave takes
+Skyrim's own disease and poison traps at its tier (`ecology.traps`). Apothecaries and Black-Tongue Brews sell
+potions and poisons from their kits; a deed's things (`communion.things`) are place-story's spots, not stock.
+
 A service promise (a trade, a trainer, a travel stop) is delivered by the person whose `people.jsonl` service names
 its seq; the place files give it (the skill `place-routines`). When the place's people hold the right person but the
 place files do not yet give them the service (a rootworm handler at the root landing for a `rootworm-stop`), run `python3 -m tools.places draft people <place>`, which gives a resident's promise to its keeper (the skill `place-people`, section 2). A promised station the files lack is `draft stations <place>`. Only when neither stage can give it, write the

@@ -18,3 +18,7 @@ Include some between-place NPC encounters relevant to these places (research Mor
   has its usable boat linked to the far end's arrival marker".
 - **The quest compiler** already names an isle's worldspace for an exterior spot (`worldspaces.exterior`). The
   quest-marker rule across a crossing is in docs/design/quests-on-a-world.md.
+
+## Magic in this phase (added by the lead)
+
+- Each place's magic as in nw-06 (M14, M16, M17, M35); the tomes found in its ruins, camps and wrecks, and Skyrim's disease and poison traps in its dungeons (M20, M21); the scars and deeds at its trees (M28, M29). The rows are in [nw-magic](nw-magic.md).

@@ -21,7 +21,7 @@ dependencies, made of:
    in the place studio. We make no art except music.
 4. **Soulslike combat** from the Nexus collection
    [xyf1u3 "Soulsborne Combat"](https://www.nexusmods.com/games/skyrimspecialedition/collections/xyf1u3), plus
-   **FreeClimb**, and magic on Skyrim's five schools (what magic we add is the owner's open call, #105).
+   **FreeClimb**, and magic on Skyrim's five schools (what magic we add: [nw-magic](phases/nw-magic.md), #105).
 5. **Our story**: the main quest and the faction lines ([story/](../story/README.md)), written for this world
    inside the Morrowind-level ceiling and built as data in the one quest form.
 
@@ -89,9 +89,9 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-10](phases/nw-10-implement-major-quests.md) | the rest of the main and faction quests |
 | [nw-11](phases/nw-11-build-everywhere-else.md) | everywhere else |
 | [nw-12](phases/nw-12-implement-remaining-quests.md) | the remaining quests |
+| [nw-magic](phases/nw-magic.md) | magic, delivered through the phases above as each meets it (#105) |
 
-Beside the phases run two proposals awaiting the owner: magic ([research/magic/PROPOSAL.md](research/magic/PROPOSAL.md))
-and new art ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)).
+Beside the phases runs one proposal awaiting the owner: new art ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)).
 
 ## 5. Risks, named
 

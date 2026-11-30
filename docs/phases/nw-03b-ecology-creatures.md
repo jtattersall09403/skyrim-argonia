@@ -102,3 +102,7 @@ Later, with a LOD build: one landmark silhouette per region, and how open or clo
   ids unchanged). Rebuilt and deployed once: read-back 119 of 119 green on `ArgoniaNewWorld.esm` sha
   f675ad741d0d0d37, the world uploaded; shader cache key unchanged.
 - Owed: the owner's walk: [nw-03b-walk](nw-03b-walk.md).
+
+## Magic in this phase (added by the lead)
+
+- Hostile casters: the SPID file giving each bound people group its spells (M15); Harvest Overhaul Redone's yields and Apothecary's ingredient effects read by the census at the next ecology stage (M22). The rows are in [nw-magic](nw-magic.md).

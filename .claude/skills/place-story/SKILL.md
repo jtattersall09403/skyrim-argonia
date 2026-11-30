@@ -28,6 +28,14 @@ them (out of sight of the landing, tens of metres off), so it reads as the wild 
 in its middle. Read the spots against the ways and day spots: `look <place> probe --all` lists a creature spot inside
 a way; look at the rest from the place's middle.
 
+## A Hist's scar and its deed
+
+A tree with a `communion` row in `newworld/sources/magic/magic.json` gets, beside its sap pool, the scar the power is
+learnt at: the scar activator of ours on the trunk at hand height, facing the way the player comes, a trigger round
+the tree for the whisper, and the glow at the scar (`communion_rules.learning`). Its deed's things and site (the
+row's `deed` and `things`: an egg-stone, a basket, a raft, a camp) get spots as every quest thing does, where the
+deed says, off the place's own ground. A place in `communion_rules.no_communion` gets no scar.
+
 ## A thing a story needs, placed by hand
 
 A `draft.add` row: `space` (a room) or none (outside), `need` (the need's seq), `name` where the player must read

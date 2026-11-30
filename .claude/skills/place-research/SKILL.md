@@ -93,7 +93,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `newworld/sources/travel/network.json`; a stop only where the ground carries the mode (navigable water, a major
    road, a Hist) and the place's trade or lore runs it. No place promises map fast travel. A place that is no stop
    promises no travel; the network says how one reaches it, or why it is remote.
-11. Tier and source every note honestly: canon only where a source states it.
+11. Magic is given as the province's magic table says (`newworld/sources/magic/magic.json`): a `trader-spells` or
+   `trainer` give for each seller and trainer its `sellers` and `trainers` rows name for the place, whose detail
+   names the schools and the highest tier; a `communion` give at a tree its `communion` rows name; nothing of magic
+   the table does not hold. A new seller or tree is a row of that table first.
+12. Tier and source every note honestly: canon only where a source states it.
 
 ## Finish
 

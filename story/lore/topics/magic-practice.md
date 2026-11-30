@@ -90,3 +90,20 @@ earns by acting and loses by dying (module 76 §120.3), grounded in lore and
 - Necromancy has a local, canonical hook (grave-stakes, bog blights) that is a
   crime against the tribe rather than against a state — feeds the Owing
   assessment model (module 76 §124) and the quest plan's crime handling.
+
+## 5. Two traditions in every school, and communion
+
+- **Project ruling (owner, #105, 2026-11-30;
+  [the proposal](../../../docs/research/magic/PROPOSAL.md)):** every school holds a native tradition and a foreign one
+  side by side. Argonians sell and teach lightning (as the wamasu has it), poison, rot, water, stone, healing, cures,
+  hush and stillness; Dunmer, Imperial and Breton mages sell the classic fire, frost, shock and the atronachs.
+- **Native conjuration calls what the marsh holds** (CANON_DERIVED from [hist-and-sap](hist-and-sap.md): a Hist
+  summons miregaunts and marsh giants to guard and avenge, and made the behemoth through its sap). An Argonian
+  conjurer calls a crocodile, a kotu gava or a wamasu; opening Oblivion for an atronach or a Dremora is the
+  foreigners' art.
+- **The Sisei-Xul** are the one native order: tree-minders who teach their pupils marsh medicine, poisons and cures,
+  grave-singing, the Stone-Sleepers' flesh-of-stone, and how a tree is heard.
+- **Communion** (AGENT_INVENTED, owner-approved): a living Hist that speaks gives a lasting power, once, to one who has
+  done a deed for its people, by a hand on its scar; any race may hear it, since it is touch, not sap drunk. A
+  cutting or a shoot does not speak; Seafalls lies beyond any Hist. The blessing at a sap pool is the eight-hour gift
+  any welcome visitor may take. The data: `newworld/sources/magic/magic.json`.

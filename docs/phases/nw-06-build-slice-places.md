@@ -5,3 +5,7 @@ Include some between-place NPC encounters relevant to these places (research Mor
 
 Add to the place build/editor tooling
 * want to see other similar places too (select from a drop-down or whatever) in addition to the primary allocated "source" place to be able to choose some of their assets and add in.
+
+## Magic in this phase (added by the lead)
+
+- Each slice place's sellers, trainers, tomes in stock and casters among its people, from its record's gives and `newworld/sources/magic/magic.json` (M14, M16, M35); Helstrom's scar and its communion deed (Veeskhleel's raid) written (M28, M29). The rows are in [nw-magic](nw-magic.md).

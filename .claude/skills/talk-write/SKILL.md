@@ -38,7 +38,11 @@ person who is also in a quest's cast says nothing in their own talk that the que
    as a rumour by at most two people, each from where they stand, in their own words. A rumour line is gated to the
    stages in which the quest can start, so it is the quest's: the brief names the tellers and the writer's rumour
    lines go to the quest record as its rumour topic (quest-write), never into the place's talk store.
-7. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
+7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
+   (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it
+   as folk practice, never as a college: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
+   "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.
+8. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all).
 
 ## The loop

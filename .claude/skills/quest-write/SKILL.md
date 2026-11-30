@@ -30,6 +30,11 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   FROM quest WHERE settlement = '<place id>'"`) starts from it: `python3 -m tools.argonia_world.quest_record export
   <quest id> -o <quest>.yaml`, its entry in `story/design/quests/50-side-quests.md`, its row in
   Keep its premise, cast and beats.
+- **A communion deed** starts from its tree's row in `newworld/sources/magic/magic.json` (`communion`): the minder
+  gives it, the deed and its things are given, the blocks are named, and it ends with `learn_power` at the scar
+  teaching the row's power (the spell record of the magic patch). A deed marked "found at its site" starts on the
+  take or the kill there and its journal points to the tree. Write it as a minor quest at the tree's place when that
+  place is drafted; Aroxhu's waits for the potion hand-in block to be proven.
 - **A new premise** with no row: export a small worked quest of the same group (`quest.local.lq25`) as the shape to
   fill, and give it a new id and code. The code is two capitals and two digits: take the prefix the place's quests
   already use (`db query "SELECT code FROM quest WHERE settlement = '<place id>' ORDER BY code"`; the longest run
