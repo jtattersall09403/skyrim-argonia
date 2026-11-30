@@ -73,7 +73,7 @@ quest spots stand in it), Ruusa-Wan's safe house keeps it too with a hideout's g
 | House | Household | Home (King of the Murkmire) | Why |
 |---|---|---|---|
 | Poles-Upriver's | raft-master, W3 | Seekhat Yol fisher's hut | nets, oars and a smoking rack: a boat household |
-| Weighs-Every-Coin's | market trader, W4 | Alten Meerhleel general store | counter and shelves with the sleeping room behind |
+| Weighs-Every-Coin's | market trader, W4 | Alten Meerhleel general store | counter and shelves with the sleeping room behind; the back room sleeps four (a double and two mats) with a way from the door, and the trader and her mate sleep in a double in the front room by the shop, as a shopkeeper sleeps in the shop |
 | Meshu-Ka's | the smith, W4 | Seekhat Yol smithy hut | hearth and tool racks |
 | Wujeel's | sap and herb seller, W4 | Lilmoth healer's hut | jars and a mixing bench, the record's pick |
 | Taleeka-Ma's | tree-minder, W3 | Keeba Hollow tree-minder's house | roots and sap pots |
