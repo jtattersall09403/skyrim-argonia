@@ -20,7 +20,7 @@ game's band for that cloth or board), and the mark's share of the field. Nothing
 import hashlib, json, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
@@ -54,10 +54,14 @@ def _lc(rgb: np.ndarray) -> tuple:
     return round(float(np.median(l)), 1), round(float(np.median(c)), 1)
 
 
-def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, breakup: float = 0, depth: float = 0.55):
+def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, breakup: float = 0, depth: float = 0.55, mute: float = 0, thicken: int = 0):
     """The mark laid on the texture in the box (fractions of the texture: x0, y0, x1, y1), fitted inside it."""
     alpha = tex.getchannel("A") if "A" in tex.getbands() else None    # a ragged cloth's cut edge, kept as it is
     t = np.asarray(tex.convert("RGB"), float); H, W = t.shape[:2]
+    if mute:                                                     # a dyed cloth brighter than the game's cloths: its chroma brought down
+        g = t.mean(-1, keepdims=True); t = g + (t - g) * (1 - mute)
+    if thicken:                                                  # thin strokes that blur away at 8 m: the mark grown by that many pixels
+        m = m.filter(ImageFilter.MaxFilter(2 * thicken + 1))
     x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)
     s = min(x1 - x0, y1 - y0); ox, oy = x0 + (x1 - x0 - s) // 2, y0 + (y1 - y0 - s) // 2
     a = np.zeros((H, W)); a[oy:oy + s, ox:ox + s] = np.asarray(m.resize((s, s), Image.LANCZOS), float) / 255
@@ -76,8 +80,8 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
         a = np.where(cut, a, a * 0.15)
         new = np.clip(t * (1 - depth) + col * depth * weave[..., None] ** 0.5, 0, 255)   # depth: how far the scrape lifts toward the bare fibre
     elif how == "paint":
-        a *= np.clip(1.4 - 0.9 * _noise((H, W), seed, 18, stretch=(1, 9)), 0, 1)   # worn through in streaks along the grain
-        new = np.clip(col * weave[..., None] ** 0.7, 0, 255)
+        a *= np.clip(1.75 - 0.9 * _noise((H, W), seed, 18, stretch=(1, 9)), 0, 1)  # solid, worn through in a few streaks along the grain
+        new = np.clip(col * weave[..., None] ** 0.4, 0, 255)
     else:
         raise SystemExit(f"unknown way {how}")
     out = t * (1 - a[..., None]) + new * a[..., None]
@@ -96,7 +100,7 @@ def paint(spec: dict, outdir: Path) -> dict:
         tex = decode(Path(p["texture"]).read_bytes()); tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
         if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
             tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
-        im, num = lay(tex, mask(Path(p["stencil"]), size=2048), p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55))
+        im, num = lay(tex, mask(Path(p["stencil"]), size=2048), p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0))
         im.save(outdir / f"{p['id']}.png")
         up = outdir / f"{p['id']}.up.png"          # the upscaler's copy, once made and checked (upscale step), drawn in its place
         use = up if p.get("upscaled") and up.exists() else outdir / f"{p['id']}.png"

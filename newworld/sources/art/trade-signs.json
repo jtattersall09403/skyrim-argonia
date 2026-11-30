@@ -21,8 +21,8 @@
     0.64
    ],
    [
-    "Real-ESRGAN over the eight boards",
-    0.01
+    "Real-ESRGAN over the eight boards, twice (the marks repainted stronger after the reader)",
+    0.02
    ]
   ]
  },
@@ -43,7 +43,8 @@
     "healer": "fal-ai/nano-banana-2 01a22d36-0a70-77c2-acfa-e2dfca8e66d9",
     "boatman": "fal-ai/nano-banana-2 01a22d36-0ae6-7273-af3f-c6660b739550",
     "factor (dropped)": "fal-ai/nano-banana-2 01a22d36-0b85-7351-83ae-b7d2262177b9",
-    "upscale": "fal-ai/esrgan 01a22d52-0b23-78b1-be0f-e5b517c5938d"
+    "upscale (first paint, superseded)": "fal-ai/esrgan 01a22d52-0b23-78b1-be0f-e5b517c5938d",
+    "upscale": "fal-ai/esrgan 01a22d80-9ebc-7881-987d-f98305619d40"
    }
   },
   {
@@ -88,7 +89,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [47.8, 7.3] on a field of [68.3, 20.0]; the mark covers 31% of its field; the texture 1024 by 1024 (sign-smith.up.png)."
+   "why": "Mark lightness and chroma [33.5, 5.1] on a field of [68.3, 20.0]; the mark covers 33% of its field; the texture 1024 by 1024 (sign-smith.up.png)."
   },
   {
    "id": "sign-alchemist",
@@ -97,7 +98,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [54.6, 27.2] on a field of [68.3, 20.0]; the mark covers 25% of its field; the texture 1024 by 1024 (sign-alchemist.up.png)."
+   "why": "Mark lightness and chroma [54.6, 45.3] on a field of [68.3, 20.0]; the mark covers 27% of its field; the texture 1024 by 1024 (sign-alchemist.up.png)."
   },
   {
    "id": "sign-inn",
@@ -106,7 +107,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [54.4, 56.4] on a field of [68.3, 20.0]; the mark covers 33% of its field; the texture 1024 by 1024 (sign-inn.up.png)."
+   "why": "Mark lightness and chroma [50.1, 102.3] on a field of [68.3, 20.0]; the mark covers 35% of its field; the texture 1024 by 1024 (sign-inn.up.png)."
   },
   {
    "id": "sign-trader",
@@ -115,7 +116,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [57.6, 59.2] on a field of [68.3, 20.0]; the mark covers 28% of its field; the texture 1024 by 1024 (sign-trader.up.png)."
+   "why": "Mark lightness and chroma [68.1, 128.6] on a field of [68.3, 20.0]; the mark covers 30% of its field; the texture 1024 by 1024 (sign-trader.up.png)."
   },
   {
    "id": "sign-sap",
@@ -124,7 +125,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [61.6, 80.9] on a field of [68.3, 20.0]; the mark covers 25% of its field; the texture 1024 by 1024 (sign-sap.up.png)."
+   "why": "Mark lightness and chroma [70.1, 152.6] on a field of [68.3, 20.0]; the mark covers 28% of its field; the texture 1024 by 1024 (sign-sap.up.png)."
   },
   {
    "id": "sign-healer",
@@ -133,7 +134,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [57.7, 27.5] on a field of [68.3, 20.0]; the mark covers 38% of its field; the texture 1024 by 1024 (sign-healer.up.png)."
+   "why": "Mark lightness and chroma [60.7, 70.9] on a field of [68.3, 20.0]; the mark covers 39% of its field; the texture 1024 by 1024 (sign-healer.up.png)."
   },
   {
    "id": "sign-boatman",
@@ -142,7 +143,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [54.9, 28.6] on a field of [68.3, 20.0]; the mark covers 16% of its field; the texture 1024 by 1024 (sign-boatman.up.png)."
+   "why": "Mark lightness and chroma [46.8, 75.9] on a field of [68.3, 20.0]; the mark covers 19% of its field; the texture 1024 by 1024 (sign-boatman.up.png)."
   },
   {
    "id": "sign-factor",
@@ -151,7 +152,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [56.0, 56.1] on a field of [68.3, 20.0]; the mark covers 39% of its field; the texture 1024 by 1024 (sign-factor.up.png)."
+   "why": "Mark lightness and chroma [55.5, 63.8] on a field of [68.3, 20.0]; the mark covers 44% of its field; the texture 1024 by 1024 (sign-factor.up.png)."
   }
  ],
  "failed": []
