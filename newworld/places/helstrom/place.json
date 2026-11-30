@@ -1462,15 +1462,15 @@
     },
     {
      "kind": "trader-general",
-     "by": "Weighs-Every-Coin, market trader, at the stalls of the outdoor market square"
+     "by": "Weighs-Every-Coin, market trader, behind the Market Cave's counter, where the source's merchant stood"
     },
     {
      "kind": "trader-blacksmith",
-     "by": "Meshu-Ka, the Root-Folk smith, at the market smithy's yard"
+     "by": "Meshu-Ka, the Root-Folk smith, at the forge and anvil inside the Market Smithy"
     },
     {
      "kind": "trader-apothecary",
-     "by": "Wujeel, the sap and herb seller, at the sap-seller's stall and its alchemy lab"
+     "by": "Wujeel, the sap and herb seller, at the mixing bench of her healer's hut (Wujeel's House)"
     },
     {
      "kind": "trader-spells",
@@ -1528,11 +1528,15 @@
     {
      "kind": "trainer",
      "line": "Journeyman Alchemy (the sap-seller)",
-     "by": "Wujeel, at the sap-seller's stall"
+     "by": "Wujeel, at the mixing bench of her healer's hut"
     },
     {
      "kind": "shrine-blessing",
      "by": "the city tree (King of the Murkmire's HistTree03 at 2.3, draft.shrine) carries the blessing"
+    },
+    {
+     "kind": "communion",
+     "by": "Taleeka-Ma, the city tree's minder, gives the Hist's communion for the egg-pool deed; its scar on the trunk is the magic phase's M28"
     }
    ],
    "structures": [
