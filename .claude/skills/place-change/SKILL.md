@@ -95,7 +95,10 @@ The province's ground is a fixed base that no world rebuild regenerates (skill `
 place's ground as it stands; every change to a place's ground is the place's own patch (`land.jsonl`,
 `paint.jsonl`, its carried ground), made here and laid by its build. Bring a place level only when
 `python3 -m tools.places worldparts <place_id>` names world records that moved under it (a world patch in its
-cells, plants placed again, a navmesh rule), in the order of skill `world-build`. After edits of single placed
+cells, plants placed again, a navmesh rule), in the order of skill `world-build`. When the plants were placed again, the
+`clearance` stage remakes its own rows and lets go every other clear row (an agent's or another step's, never the
+owner's) whose plant the world no longer places within 64 units, naming each; the place's own carried copy of a
+moved plant stays where the hand put it. After edits of single placed
 things, `tools/newworld/rebuild.sh plan` names each place they reach.
 
 ## The owner's notes and edits

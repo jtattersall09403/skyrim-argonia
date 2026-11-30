@@ -371,6 +371,16 @@ def seating_stage(st: Standing, log=print) -> None:
     seating.carry(st.ext, was)      # a row a hand placed is put back after the stage (hands.py `keep_placed`)
 
 
+CLEAR_TOL = 64.0    # units: a clear row clears the world's ref of its base nearest it within this (build.CLEAR_TOL)
+
+
+def standing(row: dict, by_base: dict[str, list]) -> bool:
+    """Whether the world still places the plant a clear row names: a ref of its base within CLEAR_TOL of it
+    (`by_base`: the world's refs' positions by base)."""
+    x, y = row["pos"][0], row["pos"][1]
+    return any(math.hypot(p[0] - x, p[1] - y) <= CLEAR_TOL for p in by_base.get(row["base"], ()))
+
+
 def clearance(st: Standing, log=print) -> None:
     from tools.places.draft import clear as clearmod
     from tools.places.draft.cluster import VEG
@@ -404,6 +414,17 @@ def clearance(st: Standing, log=print) -> None:
     # a plant any other row already clears (the owner's, an agent's hand edit, another step's draft row such as the
     # ways check's off the world's road) is kept and not cleared a second time
     held = [r for r in st.files["clear"] if r.get("by") != "draft" or r.get("why") not in clearmod.STAGE_WHYS]
+    # a row that clears a plant the world no longer places (plants placed again) clears nothing and is let go; the
+    # owner's rows stay his
+    by_base: dict[str, list] = {}
+    for w in world:
+        if "pos" in w:
+            by_base.setdefault(w.get("base"), []).append(w["pos"])
+    gone = [r for r in held if r.get("by") != "owner" and not standing(r, by_base)]
+    for r in gone:
+        log(f"draft clearance {st.place_id}: let go: the world no longer places {r['base']} at "
+            f"{r['pos'][0]:.0f},{r['pos'][1]:.0f} ({r.get('by')}: {r.get('why') or 'a hand edit'})")
+    held = [r for r in held if r not in gone]
     refs = {r.get("ref") for r in held if r.get("ref")}
 
     def cleared(r: dict) -> bool:
