@@ -257,6 +257,43 @@
    "prompt": "Game asset reference photo of the WHOLE weapon: a tribal swamp glaive (polearm) about 2.3 m long, with exactly this head (...). The weapon lies exactly on the diagonal of a square frame, blade tip at the top right corner and butt cap at the bottom left corner (...). Flat even diffuse lighting, no shadows, plain mid-grey background."
   },
   {
+   "id": "whole-again-thin",
+   "name": "7. The pole thinned to a hand's size (your note of 30 November)",
+   "verdict": "pass",
+   "did": "The pole of the whole glaive measured 7.2 to 7.5 cm across; Skyrim's grips are 2.6 to 3.7 cm and its two-handed hafts 4.0 to 4.9 (the battleaxe 4.9, the warhammer 4.0, the donor halberd 4.5). slim.py fitted the pole's axis from its real vertices, squeezed every slice below the socket toward it by the factor that makes the bare pole 4.5 cm (the grip band and butt cap taking the same factor, so they stay in proportion), faded that squeeze to nothing over the last 5 cm under the socket, and brought the axis onto the model's Y axis, eased out over 45 cm so the head keeps its place. Triangles and texture places are untouched; the model was shifted so the butt sits at -0.433 and the origin 0.43 m above it, as the donor's.",
+   "measured": {
+    "bare_pole_cm": "4.51 (hand span -0.30 to 0.16 m) and 4.50 (0.46 to 0.88 m); single slices 3.8 to 4.8 as the mesh has few vertices per slice, three-slice runs 4.3 to 4.8",
+    "grip_band_cm": "5.8 mean, 6.5 at most (0.18 to 0.44 m)",
+    "butt_cap_cm": "4.9 mean, 6.2 at the rim",
+    "axis_vs_donor": "centre line 0.09 cm from the origin and 0.17 degrees from vertical in the hand's span; donor 0.06 cm and 0.08 degrees",
+    "length_m": "2.257 (donor 2.257), butt -0.433 and tip 1.824, origin 0.43 m above the butt",
+    "triangles": "12000, unchanged; closed, one piece, no open edges"
+   },
+   "looked": "Beside the donor at one scale the pole now reads as a haft a hand closes round, the same width as the iron halberd's. The head still sits on it with no gap: the socket's bindings and the carved wooden wedge under them flare from the thin pole over a few centimetres, the original knot in the wood is kept, and the whole is one surface. The pole leans a little over its upper half (about 2 cm over 45 cm) to meet the head, visible from the side. The grip band is a little wide at 5.8 cm.",
+   "decision": "Kept as the best version.",
+   "images": [
+    [
+     "stone-glaive.compare-thin-old-new.jpg",
+     "Before (left) and after (right), same angle: the whole, the socket from the front and the side, the grip"
+    ],
+    [
+     "stone-glaive.compare-thin-donor.jpg",
+     "The donor halberd (left, grey) beside the thinned glaive (right) at one scale: side, from the butt end, the socket, the grip"
+    ],
+    [
+     "stone-glaive.look-whole-again-thin.jpg",
+     "The thinned glaive: whole, the head and the butt close"
+    ]
+   ],
+   "models": [
+    "whole-again-thin",
+    "whole-again"
+   ],
+   "measured_models": [
+    "whole-again-thin"
+   ]
+  },
+  {
    "id": "game",
    "name": "6. Into the game",
    "verdict": "not done",
@@ -376,13 +413,23 @@
    ]
   }
  ],
- "best": "whole-again",
+ "best": "whole-again-thin",
  "size": {
   "rule": "height",
   "head_m": 0.8,
   "weapon_m": 2.257
  },
  "versions": [
+  {
+   "id": "whole-again-thin",
+   "label": "Pole thinned to Skyrim's grip (30 November)",
+   "line": "The whole glaive with its pole slimmed from about 7.5 cm to 4.5 cm across, its grip band and butt cap in proportion, and its axis put on the donor halberd's: the same mesh, texture places, head and length.",
+   "made_by": "By hand: slim.py (the real vertices squeezed toward the pole's own axis)",
+   "price_usd": 0,
+   "verdict": "kept",
+   "why": "Your look (30 November): the pole was too chunky to be held. Measured by 1 cm slices of the real vertices, as the Skyrim weapons were: bare pole 4.51 cm across (mean of the two axes; 4.3 to 4.8 over three-slice runs) against the donor halberd's 4.5, vanilla grips 2.6 to 3.7, battleaxe 4.9, warhammer 4.0; grip band 5.8 cm, butt cap 4.9 cm; length 2.257 m, butt at -0.433, origin 0.43 m above the butt; pole axis through the origin within 0.1 cm, 0.2 degrees off the donor's Y axis (donor 0.06 cm, 0.08 degrees). The head's socket flares out from the thin pole over its last 5 cm with no step and no gap.",
+   "group": "making"
+  },
   {
    "id": "whole-again",
    "label": "Whole weapon (29 November)",
