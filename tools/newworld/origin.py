@@ -1024,7 +1024,9 @@ def _copy(rt: dict, scratch: Path, made: bool = True) -> dict:
     copies of anything a tool can write)."""
     copy = {k: (scratch / k if base is not None else None) for k, base in rt.items()}
     for p in _written(rt, made):
-        root = next(k for k, base in rt.items() if base is not None and p.is_relative_to(base))
+        # the nearest root: the database lies inside the repo and is a root of its own
+        root = max((k for k, base in rt.items() if base is not None and p.is_relative_to(base)),
+                   key=lambda k: len(rt[k].parts))
         q = copy[root] / p.relative_to(rt[root])
         q.parent.mkdir(parents=True, exist_ok=True)
         if not q.exists():

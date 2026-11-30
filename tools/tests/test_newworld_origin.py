@@ -360,3 +360,16 @@ def test_a_store_moved_wrongly_is_caught(tmp_path):
     p.write_text(p.read_text().replace('"z": 3.0', '"z": 4.0', 1))
     bad, _ = o.verify_move(was, rt, S)
     assert any("cy-147.jsonl" in b and "other than a position" in b for b in bad)
+
+
+def test_prove_with_the_database_inside_the_repo(tmp_path, capsys):
+    """The real layout: the database is a folder of the repo and a root of its own; a copy files it under its own."""
+    import shutil
+    rt = _small_build(tmp_path)
+    inside = rt["repo"] / "newworld/story/data/db"
+    if rt["db"] != inside:
+        inside.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(rt["db"]), str(inside))
+        rt["db"] = inside
+    assert o.prove(rt, S, tmp_path / "scratch") == 0
+    assert "round trip: byte-identical" in capsys.readouterr().out
