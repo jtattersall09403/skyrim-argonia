@@ -14,7 +14,9 @@ _TRIS: dict[str, np.ndarray | None] = {}
 
 def model_tris(model: str | None) -> np.ndarray | None:
     """The model's triangles in its own frame (n, 3, 3), read from the studio's converted model; None for a model the
-    converter could not read (its stand-in box)."""
+    converter could not read (its stand-in box). A shape that moves on its own (node extras `moves`: a rock's circling
+    birds, drawn at their rest pose tens of metres out) is not where the model stands and is left out, unless nothing
+    else is drawn."""
     if not model:
         return None
     k = str(model).lower()
@@ -27,9 +29,8 @@ def model_tris(model: str | None) -> np.ndarray | None:
             if info.get("tris") and not info.get("placeholder"):
                 j, b = glb.read(open(info["glb"], "rb").read())
                 parts = []
-                for n in j.get("nodes", []):
-                    if "mesh" not in n:
-                        continue
+                nodes = [n for n in j.get("nodes", []) if "mesh" in n]
+                for n in [n for n in nodes if not (n.get("extras") or {}).get("moves")] or nodes:
                     m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
                     for p in j["meshes"][n["mesh"]]["primitives"]:
                         P = glb.accessor(j, b, p["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]

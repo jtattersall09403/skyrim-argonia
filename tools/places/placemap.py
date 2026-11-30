@@ -160,7 +160,7 @@ def footprint(model: str) -> dict | None:
     name = str(model or "").lower()
     if not name:
         return None
-    key = shape._index().get(name)
+    key = shape._index_key(name)
     cache = MAPS / "footprints" / f"v{FP_VERSION}"
     if key:
         f = cache / f"{key}.json"
@@ -171,7 +171,7 @@ def footprint(model: str) -> dict | None:
     m = shape.model(name)
     if not m.mesh or not len(m.cols):
         return None
-    key = shape._index().get(name) or hashlib.sha256(name.encode()).hexdigest()
+    key = shape._index_key(name) or hashlib.sha256(name.encode()).hexdigest()
     C = np.asarray(m.cols, float)
     cell = shape.COL
     I = np.floor(C[:, 0] / cell).astype(int)

@@ -285,7 +285,7 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None)
         m = s["m"]  # row-major 3x4 -> glTF column-major 4x4
         matrix = [m[0], m[4], m[8], 0, m[1], m[5], m[9], 0, m[2], m[6], m[10], 0, m[3], m[7], m[11], 1]
         g.node(s["name"] or "shape", None if matrix == [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] else matrix, [prim],
-               {"block": s["block"], "tris": s["tris"]})
+               {"block": s["block"], "tris": s["tris"]} | ({"moves": True} if s.get("moves") else {}))
     tris = sum(s["tris"] for s in shapes)
     meta = {"level": level, "tris": tris, "tris_full": full, "shapes": len(shapes), "textures": sorted(textures),
             "bounds": bounds(shapes), "materials": materials}
@@ -295,8 +295,10 @@ def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None)
 
 
 def bounds(shapes: list[dict]) -> list[list[float]]:
+    """The bounds of what stands: a shape that moves on its own (`moves`: a rock's circling birds) is left out, unless
+    nothing else is drawn."""
     pts = []
-    for s in shapes:
+    for s in [s for s in shapes if not s.get("moves")] or shapes:
         m = np.array(s["m"], np.float64).reshape(3, 4)
         pts.append(s["P"] @ m[:, :3].T + m[:, 3])
     p = np.concatenate(pts)

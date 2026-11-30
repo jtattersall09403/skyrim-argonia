@@ -193,13 +193,33 @@ def _save_index() -> None:
     os.replace(tmp, f)
 
 
+def _made_from(model: str) -> list | None:
+    """What a model's converted key is made from, read without the model's bytes: the source file as the profile
+    resolves it now (loose file, size and time, or its archive entry) and the converter's version."""
+    try:
+        from tools.places.assets import nifglb, resolver
+        from tools.places.assets.resolve import norm
+        ident = resolver().ident(norm(model, "meshes"))
+    except Exception:  # noqa: BLE001
+        return None
+    return None if ident is None else [list(ident), nifglb.VERSION]
+
+
+def _index_key(model: str) -> str | None:
+    """The indexed key, served only while the source and converter it was made from are unchanged."""
+    e = _index().get(model)
+    if not isinstance(e, dict) or not e.get("from") or e["from"] != _made_from(model):
+        return None
+    return e.get("key")
+
+
 def _glb_key(model: str) -> tuple[str | None, str | None]:
-    k = _index().get(model)
+    k = _index_key(model)
     if k and (cache_dir() / f"{k}.npz").exists():
         return k, None
     got = _glb_key_fresh(model)
     if got[0]:
-        _index()[model] = got[0]
+        _index()[model] = {"key": got[0], "from": _made_from(model)}
         _save_index()
     return got
 

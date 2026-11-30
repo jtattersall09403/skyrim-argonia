@@ -38,9 +38,21 @@ static std::string dump(const std::string& in, const std::string& out) {
 		// the shape's transform to the root: its own, then every parent node's
 		MatTransform x = s->GetTransformToParent();
 		bool hidden = s->flags & 1;
+		// moves: the shape hangs under a node a transform controller carries along a path (a rock's circling birds)
+		// with no collision on the way up to that node, so it is not where it stands and nothing can bump into it; a
+		// gear turning or a door swinging in place is not one
+		auto moved = [&](NiAVObject* o) {
+			auto* c = dynamic_cast<NiSingleInterpController*>(nif.GetHeader().GetBlock<NiTimeController>(o->controllerRef));
+			if (!c || std::string(c->GetBlockName()).find("TransformController") == std::string::npos) return false;
+			auto* i = nif.GetHeader().GetBlock<NiObject>(c->interpolatorRef.index);
+			return i && std::string(i->GetBlockName()) == "NiPathInterpolator";
+		};
+		bool coll = !s->collisionRef.IsEmpty(), moves = !coll && moved(s);
 		for (NiNode* p = nif.GetParentNode(s); p; p = nif.GetParentNode(p)) {
 			x = p->GetTransformToParent().ComposeTransforms(x);
 			if (p->flags & 1) hidden = true;
+			if (!p->collisionRef.IsEmpty()) coll = true;
+			if (!coll && moved(p)) moves = true;
 		}
 		float m[12];
 		for (int c = 0; c < 3; c++) {
@@ -69,7 +81,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 		first = false;
 		js << "{\"name\":\"" << esc(s->name.get()) << "\",\"block\":\"" << s->GetBlockName() << "\",\"verts\":" << v.size()
 		   << ",\"tris\":" << t.size() << ",\"hidden\":" << (hidden ? "true" : "false")
-		   << ",\"skinned\":" << (s->IsSkinned() ? "true" : "false") << ",\"m\":[";
+		   << ",\"skinned\":" << (s->IsSkinned() ? "true" : "false") << ",\"moves\":" << (moves ? "true" : "false") << ",\"m\":[";
 		for (int i = 0; i < 12; i++) js << (i ? "," : "") << m[i];
 		js << "],\"pos\":" << opos << ",\"idx\":" << oidx << ",\"nrm\":" << onrm << ",\"uv\":" << ouv << ",\"col\":" << ocol
 		   << ",\"tex\":[\"" << esc(tex[0]) << "\",\"" << esc(tex[1]) << "\"]";
