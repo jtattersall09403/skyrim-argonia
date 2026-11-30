@@ -1963,3 +1963,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1796055646.79, "end": 1796055909.97, "secs": 263.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "helstrom at -62250,47450 --top --no-plants", "counts": {}}
 {"t": "phase", "at": 1796056493.87, "name": "routines: the law's chest and services indoors", "note": "", "pass": "p1796054333"}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796056495.39, "end": 1796056568.26, "secs": 72.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "jail helstrom", "counts": {}}
+{"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1796055939.31, "end": 1796056697.71, "secs": 758.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "helstrom at LOOK002PLACE --from sw --eye", "counts": {}}
