@@ -223,7 +223,11 @@ player never sees (Rustleif's 8.8 m, Heljarchen's 6.0 m, Filnjar's 4.6 m, Alvor'
 sack at 54.6 m, the only thing deeper than 10 m. Actors: 4,350, 99% within 0.4 m; 21 deeper than 2 m. Furniture:
 3,115, 2 deeper than 2 m. Doors 496, books 237, armour 257, potions 826: none deeper than 2 m beyond a handful of load
 doors set into hillsides. A thing high over the land stands on a rock, a bridge or a building; the land alone cannot
-tell a floater, so a thing above the ground is judged against the solid pieces under it. Cellars, mines and caves
+tell a floater, so a thing above the ground is judged against the solid pieces under it.
+Merchant chests (editor id `Merchant*`), units under: outdoors 11, at 60, 73, 77, 80, 130, 138, 164, 171, 320, 423
+and 616 under the land (median 138); indoors 80, against the median height of their room's furniture (a rough
+floor), 85 at the 10th percentile, 160 median, deepest 1,027 (15 m). Skyrim's jail evidence and belongings chests
+stand in rooms of the jail, not under ground. Cellars, mines and caves
 are interiors, measured against their own floors.
 
 ## Rules our drafter follows
@@ -261,4 +265,4 @@ are interiors, measured against their own floors.
     stands in open water at least 30 m off, never at a dock, landing or work spot.
 25. What a story needs left unfound stands as far and as hidden as a hostile, inside its den where it has one.
 26. A placed thing stands at most 2 m under its ground or floor (section 9); a chest the player must never reach (a
-    merchant's, the Owing's stolen goods) 2 to 9 m under, never deeper.
+    merchant's, the Owing's stolen goods) about 2 to 5 m under (60 to 320 units), never deeper than 15 m.

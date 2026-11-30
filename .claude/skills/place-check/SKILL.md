@@ -37,7 +37,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    `stock`, `promises`).
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or
    a hidden thing nearer a friendly stop than the rule, or in sight of one), `depth` (a thing, stop or marker more
-   than 2 m under its ground or floor, an unreachable chest more than 9 m, or a thing over 2 m above the ground with
+   than 2 m under its ground or floor, an unreachable chest more than 15 m, or a thing over 2 m above the ground with
    nothing solid under it) fail; `indoors` reports the shares against the kind of place. Mend by `place-story` (Who
    sees what) and `place-routines` (Indoors by kind of place).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:

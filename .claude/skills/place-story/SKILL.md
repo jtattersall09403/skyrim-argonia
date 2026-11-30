@@ -32,16 +32,22 @@ its people, its quest people who are not hostile, its outdoor doors, its landing
   **75 m** from every friendly stop of a city or town and **60 m** from those of a village, outpost, camp or farm,
   and **out of sight** of every stop within 150 m: land, a bank, a building or a rock between. A hostile in water
   stands in open water at least 30 m off, never at a dock, landing, jetty or work spot. Skyrim's measure is in
-  `docs/research/skyrim/town-life.md`, sections 8 and 9.
+  `docs/research/skyrim/town-life.md`, sections 8 and 9. The distance is the floor; being unseen is the point: a spot
+  60 m off in plain view of a stop has not met the rule.
 - **A thing the story needs unfound** (a hide, a cache, a body, a note the place's people do not know of) stands as
   far and as unseen as a hostile, on ground the player can walk to and recognise, and never under it.
+- What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is
+  off until that stage: its placement has `enabled: false` and the stage's result switches it on. Only such a
+  placement may stand among the place's people; everything there from the start obeys the rule.
 - A hostile group and what it guards move as one: the group's spot is chosen first by the rule above; inside it,
   sneak-past distances and cover follow `story/design/owner-bar.md` (a sneak way is truly possible: guards few and
   far enough from the thing, cover between).
 
 Before placing any such spot, reason it out in words and write the reasoning into the plan's `hostiles` row
 (`place-plan`, draft.plan): who lives here, where they stand and work through the day, what they can see from there,
-and what they would do about what they saw (go and look, fight, fetch the warden). A spot that fails that reading
+and what they would do about what they saw: a person who could see a hide or a stranger's camp would go and check
+it out, find what it holds and fight whoever is there. The test is what each person can see from where they stand
+and work, said person by person, not only the number. A spot that fails that reading
 moves: further along the water, behind a bank, into the reeds beyond the next bend. Then place it, sight-test it from
 the nearest stops (`look <place> at <spot> --stand <stop x,y>`), and run `python -m tools.places spacing <place_id>`
 (`place-check`): it names any hostile or hidden spot nearer than the rule or in sight of a stop, and by how much.
