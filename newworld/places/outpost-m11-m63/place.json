@@ -251,7 +251,17 @@
     ],
     "why": "the log walk laid along the top of the woven weir's fences, which carry it: the weir is the fences with the walk on them (section 070159754-0001)"
    }
-  ]
+  ],
+  "owing_chest": {
+   "space": "exterior",
+   "pos": [
+    -114650.0,
+    166305.0,
+    195.0
+   ],
+   "rz": 5.85,
+   "why": "on Zee-nassa's deck beside her tent: she leads the wardens and keeps the law of the camp; a camp of tents has no room, so the chest stands by the keeper's tent as the law skill allows"
+  }
  },
  "fit": {
   "pivot": [
@@ -291,7 +301,7 @@
     "return": "outpost-m11-m63.AW2NMB2EAE0FK55MB7PXGARXQZ",
     "bed": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
     "stolen": "outpost-m11-m63.0VYNGFTVFKDYP5KXRFQTWNVXGB",
-    "work_at": "the work stop 2 of the place's people share"
+    "work_at": "the work stop 3 of the place's people share"
    },
    "law": "native",
    "law_why": "Argonian law, no cell: Veesa-Teeleel weir-wardens"
