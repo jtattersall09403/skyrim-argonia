@@ -1,0 +1,79 @@
+{
+ "save_id": "agent-20261130T012751",
+ "place_id": "helstrom",
+ "name": "the East Causeway built up across its hollow",
+ "at": "2026-11-30T01:27:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -12,
+    -148
+   ],
+   "verts": [
+    [
+     8,
+     6,
+     166.1,
+     181.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the East Causeway built up across the hollow it crosses, as a causeway is",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:27:51Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -12,
+    -148
+   ],
+   "verts": [
+    [
+     8,
+     6,
+     181.7,
+     191.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the East Causeway built up across the hollow it crosses, as a causeway is",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:27:51Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -12,
+    -148
+   ],
+   "verts": [
+    [
+     6,
+     4,
+     197.9,
+     199.0
+    ],
+    [
+     7,
+     4,
+     152.2,
+     156.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the East Causeway built up across the hollow it crosses, as a causeway is",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:27:51Z"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261130T012542",
+ "place_id": "helstrom",
+ "name": "mud rock dressing the West Road's cut",
+ "at": "2026-11-30T01:25:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK696PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -56017.0,
+     -600112.0,
+     379.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "mud rock dressing the side of the West Road's cut down the hill, where the bank would otherwise stand raw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:25:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK697PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -55870.0,
+     -600304.0,
+     317.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "mud rock dressing the side of the West Road's cut down the hill, where the bank would otherwise stand raw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:25:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK698PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -55735.0,
+     -600505.0,
+     239.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "mud rock dressing the side of the West Road's cut down the hill, where the bank would otherwise stand raw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:25:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK699PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -56215.0,
+     -600407.0,
+     108.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "mud rock dressing the side of the West Road's cut down the hill, where the bank would otherwise stand raw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T01:25:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK700PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -56068.0,
+     -600599.0,
+     63.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "mud rock dressing the side of the West Road's cut down the hill, where the bank would otherwise stand raw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T01:25:42Z"
+  }
+ ]
+}

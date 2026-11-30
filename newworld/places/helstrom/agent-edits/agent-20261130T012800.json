@@ -1,0 +1,31 @@
+{
+ "save_id": "agent-20261130T012800",
+ "place_id": "helstrom",
+ "name": "the East Causeway's last low spot filled",
+ "at": "2026-11-30T01:28:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -12,
+    -148
+   ],
+   "verts": [
+    [
+     8,
+     5,
+     91.5,
+     137.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the East Causeway's last low spot filled",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:28:00Z"
+  }
+ ]
+}
