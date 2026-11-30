@@ -44,7 +44,7 @@
    "signs": [
     {
      "sign": "look",
-     "detail": "a scale-hide lean-to on the west bank, beside a tall lone dead swamp tree, with a crate, two clay jars and a knapsack beside it"
+     "detail": "a scale-hide lean-to at the edge of a pool over the rise west of the weir, beside a tall lone dead swamp tree, with a crate, two clay jars and a knapsack beside it"
     },
     {
      "sign": "label",
@@ -52,7 +52,7 @@
     }
    ],
    "met": true,
-   "why": "Met for the place. The hide stands on the west bank some 2,500 units west-south-west of the woven weir (six Saxhleel fences across the creek below the camp, a log boom above them), beside a lone dead swamp tree, with a crate for the note, jars beside the quest's own jar of sap and the sap-takers' pack. The three Unbound, the note and the jar are the quest's, at their spots by hand.",
+   "why": "Met for the place. The hide stands at the edge of a pool some 180 m west of the camp, over the rise that hides it from every tent and work spot (the owner, #108), beside a lone dead swamp tree, with a crate for the note, jars beside the quest's own jar of sap and the sap-takers' pack. The three Unbound, the note and the jar are the quest's, at their spots by hand.",
    "tier": "AGENT_INVENTED",
    "sight": {
     "result": "not recognised",

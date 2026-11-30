@@ -1,0 +1,1024 @@
+{
+ "save_id": "agent-20261130T161658",
+ "place_id": "outpost-m6-m66",
+ "name": "the reed hide and its whole group (hide, screens, reeds, crate, jars, pack, dead tree, the three sap-takers, the note, the jar and the shooting reeds) moved as one piece 198 m west to the pool over the rise, each piece kept at its height over the ground: out of sight of every tent and work spot of the camp (the owner, #108 and note n3)",
+ "at": "2026-11-30T16:16:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK001PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74998.0,
+     137516.0,
+     -41.88
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -88830.0,
+     139980.0,
+     156.0
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK005PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75068.0,
+     137416.0,
+     -43.75
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -88900.0,
+     139880.0,
+     147.5
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK006PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75148.0,
+     137326.0,
+     -34.12
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -88980.0,
+     139790.0,
+     146.8
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK007PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75218.0,
+     137236.0,
+     -33.88
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -89050.0,
+     139700.0,
+     144.7
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75308.0,
+     137146.0,
+     -26.62
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -89140.0,
+     139610.0,
+     144.8
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75098.0,
+     137246.0,
+     -46.88
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the creek's west edge east of the reed hide: cover a player can shoot the sap-takers from (the owner's note n3)"
+   },
+   "after": {
+    "pos": [
+     -88930.0,
+     139710.0,
+     154.0
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "reeds on the slope east of the sap-takers, on the side a player comes from over the rise: cover to shoot them from (the owner's note n3)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF12HIDE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75768.0,
+     137636.0,
+     152.0
+    ],
+    "why": "the reed hide where strangers keep jars of sap (record hooks; main quest 3): a scale-hide lean-to of King of the Murkmire's kind, opening east toward the weir"
+   },
+   "after": {
+    "pos": [
+     -89600.0,
+     140100.0,
+     148.0
+    ],
+    "why": "the reed hide where strangers keep jars of sap (record hooks; main quest 3): a scale-hide lean-to of King of the Murkmire's kind by the pool over the rise west of the weir, out of the camp's sight (the owner, #108)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF13CRATE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75888.0,
+     137546.0,
+     150.2
+    ]
+   },
+   "after": {
+    "pos": [
+     -89720.0,
+     140010.0,
+     143.2
+    ]
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF14URN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75958.0,
+     137516.0,
+     133.8
+    ]
+   },
+   "after": {
+    "pos": [
+     -89790.0,
+     139980.0,
+     138.1
+    ]
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF15URN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75918.0,
+     137706.0,
+     148.4
+    ]
+   },
+   "after": {
+    "pos": [
+     -89750.0,
+     140170.0,
+     120.0
+    ]
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF16PACK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75708.0,
+     137496.0,
+     117.2
+    ]
+   },
+   "after": {
+    "pos": [
+     -89540.0,
+     139960.0,
+     131.7
+    ]
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF51DEADTREE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76028.0,
+     137796.0,
+     88.5
+    ],
+    "why": "the lone dead tree the reed hide stands by, west of the weir (record hooks; main quest 3's vision): King of the Murkmire's dead swamp tree, bare-limbed, of the place's own set"
+   },
+   "after": {
+    "pos": [
+     -89860.0,
+     140260.0,
+     60.0
+    ],
+    "why": "the lone dead tree the reed hide stands by, at the pool's edge over the rise west of the weir (record hooks; main quest 3's vision): King of the Murkmire's dead swamp tree, bare-limbed, of the place's own set"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF52SCREEN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75878.0,
+     137811.0,
+     144.4
+    ]
+   },
+   "after": {
+    "pos": [
+     -89710.0,
+     140275.0,
+     101.1
+    ]
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF53SCREEN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75658.0,
+     137811.0,
+     123.2
+    ]
+   },
+   "after": {
+    "pos": [
+     -89490.0,
+     140275.0,
+     120.8
+    ]
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF54SCREEN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75878.0,
+     137461.0,
+     112.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -89710.0,
+     139925.0,
+     126.2
+    ]
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF55SCREEN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75658.0,
+     137461.0,
+     105.2
+    ]
+   },
+   "after": {
+    "pos": [
+     -89490.0,
+     139925.0,
+     128.8
+    ]
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF56REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76012.3,
+     137724.9,
+     140.8
+    ]
+   },
+   "after": {
+    "pos": [
+     -89844.3,
+     140188.9,
+     116.0
+    ]
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF57REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75981.6,
+     137846.7,
+     148.0
+    ]
+   },
+   "after": {
+    "pos": [
+     -89813.6,
+     140310.7,
+     109.3
+    ]
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF58REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75888.6,
+     137953.9,
+     140.9
+    ]
+   },
+   "after": {
+    "pos": [
+     -89720.6,
+     140417.9,
+     108.4
+    ]
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF59REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75750.6,
+     137895.4,
+     139.3
+    ]
+   },
+   "after": {
+    "pos": [
+     -89582.6,
+     140359.4,
+     117.1
+    ]
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF60REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75625.0,
+     137899.7,
+     125.3
+    ]
+   },
+   "after": {
+    "pos": [
+     -89457.0,
+     140363.7,
+     124.9
+    ]
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF61REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75496.2,
+     137840.3,
+     112.0
+    ]
+   },
+   "after": {
+    "pos": [
+     -89328.2,
+     140304.3,
+     133.9
+    ]
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF62REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75514.0,
+     137691.4,
+     98.9
+    ]
+   },
+   "after": {
+    "pos": [
+     -89346.0,
+     140155.4,
+     132.2
+    ]
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF63REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75474.9,
+     137572.1,
+     89.8
+    ]
+   },
+   "after": {
+    "pos": [
+     -89306.9,
+     140036.1,
+     142.1
+    ]
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF64REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75496.2,
+     137431.7,
+     80.0
+    ]
+   },
+   "after": {
+    "pos": [
+     -89328.2,
+     139895.7,
+     141.0
+    ]
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF65REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75644.1,
+     137407.4,
+     99.2
+    ]
+   },
+   "after": {
+    "pos": [
+     -89476.1,
+     139871.4,
+     133.8
+    ]
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF66REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75747.9,
+     137336.7,
+     96.9
+    ]
+   },
+   "after": {
+    "pos": [
+     -89579.9,
+     139800.7,
+     136.9
+    ]
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF67REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75888.6,
+     137318.1,
+     103.8
+    ]
+   },
+   "after": {
+    "pos": [
+     -89720.6,
+     139782.1,
+     132.5
+    ]
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF68REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75953.1,
+     137333.4,
+     117.9
+    ]
+   },
+   "after": {
+    "pos": [
+     -89785.1,
+     139797.4,
+     150.8
+    ]
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF69REED",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76049.9,
+     137533.4,
+     126.7
+    ]
+   },
+   "after": {
+    "pos": [
+     -89881.9,
+     139997.4,
+     127.8
+    ]
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF70STICKS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75918.0,
+     137756.0,
+     152.0
+    ]
+   },
+   "after": {
+    "pos": [
+     -89750.0,
+     140220.0,
+     115.2
+    ]
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF71STICKS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75618.0,
+     137526.0,
+     111.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -89450.0,
+     139990.0,
+     137.3
+    ]
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -89600.0,
+     139280.0,
+     175.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.71
+    ],
+    "why": "by hand: sitting on the rising ground south of the reed hide by the pool, his back to the hide, the hide and its reeds between him and the note's crate (11 m), the shooting reeds 8 m to his east"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -75768,
+     136816,
+     35.5
+    ],
+    "rot": [
+     0,
+     0,
+     4.71
+    ],
+    "why": "by hand: sitting on the open ground south of the reed hide, facing west, the hide and its reeds between him and the note's crate (11 m), the creek's reeds 10 m to his east"
+   },
+   "call": "fault",
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-2",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-2",
+    "space": "exterior",
+    "pos": [
+     -89610.0,
+     139100.0,
+     175.4
+    ],
+    "rot": [
+     0,
+     0,
+     2.36
+    ],
+    "why": "by hand: standing south of the hide, watching the slope to the south-east, his back to the hide and the note"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-2",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-2",
+    "space": "exterior",
+    "pos": [
+     -75778,
+     136636,
+     15.9
+    ],
+    "rot": [
+     0,
+     0,
+     2.36
+    ],
+    "why": "by hand: standing south of the hide, watching the creek's ford to the south-east, his back to the hide and the note"
+   },
+   "call": "fault",
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -89760.0,
+     139160.0,
+     164.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "why": "by hand: asleep on the ground south of the hide beside the other two, 12 m from the note's crate"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -75928,
+     136696,
+     52.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "why": "by hand: asleep on the ground south of the hide beside the other two, 12 m from the note's crate"
+   },
+   "call": "fault",
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/thing.mn.sap-jar",
+    "quest": "quest.main.mn03",
+    "ref": "thing.mn.sap-jar",
+    "space": "exterior",
+    "pos": [
+     -89765.0,
+     140055.0,
+     120.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "drafted": true,
+    "why": "by hand: beside the note's crate, one of the clay jars stacked at the hide's open west side, towards the pool"
+   },
+   "before": {
+    "id": "quest.main.mn03/thing.mn.sap-jar",
+    "quest": "quest.main.mn03",
+    "ref": "thing.mn.sap-jar",
+    "space": "exterior",
+    "pos": [
+     -75933.0,
+     137591.0,
+     134.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "drafted": true,
+    "why": "by hand: beside the note's crate, one of the clay jars stacked at the hide's open west side"
+   },
+   "call": "fault",
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/thing.mn.unbound-note",
+    "quest": "quest.main.mn03",
+    "ref": "thing.mn.unbound-note",
+    "space": "exterior",
+    "pos": [
+     -89720.0,
+     140010.0,
+     164.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.3
+    ],
+    "drafted": true,
+    "why": "by hand: on the crate on the hide's west side towards the pool, beside the stacked jars, behind the lean-to from the sap-takers"
+   },
+   "before": {
+    "id": "quest.main.mn03/thing.mn.unbound-note",
+    "quest": "quest.main.mn03",
+    "ref": "thing.mn.unbound-note",
+    "space": "exterior",
+    "pos": [
+     -75888.0,
+     137546.0,
+     171.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.3
+    ],
+    "drafted": true,
+    "why": "by hand: on the crate on the hide's west side, beside the stacked jars, behind the lean-to from the sap-takers"
+   },
+   "call": "fault",
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-11-30T16:16:58Z"
+  }
+ ]
+}

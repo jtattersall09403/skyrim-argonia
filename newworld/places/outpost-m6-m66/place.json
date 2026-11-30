@@ -31,8 +31,8 @@
      "by": "cypress cut logs added end to end across the creek just above the weir"
     },
     {
-     "line": "a reed hide by a lone dead tree on the bank to the west",
-     "by": "an added scale-hide lean-to screened with woven reed fences and banked with reeds, beside King of the Murkmire's bare dead swamp tree on the west bank, with a crate, jars and the sap-takers' pack"
+     "line": "a reed hide by a lone dead tree at the edge of a pool, over the rise to the west",
+     "by": "an added scale-hide lean-to screened with woven reed fences and banked with reeds, beside King of the Murkmire's bare dead swamp tree at the east end of the pool some 180 m west of the camp, over the rise, with a crate, jars and the sap-takers' pack"
     },
     {
      "line": "the landing (source note)",
@@ -71,6 +71,10 @@
     {
      "kind": "treasure",
      "by": "jars of sap and the sap-takers' packs at the reed hide (place-stock)"
+    },
+    {
+     "kind": "communion",
+     "by": "the young Hist's scar, low on the east face of its trunk over the sap pool (main quest 3's sealed scar, facing the walkway where Heem-Jasa works): once the grey paste is cleared and the sap runs, Heem-Jasa gives the Wall of Trees once"
     }
    ],
    "structures": [
@@ -103,6 +107,13 @@
      "what": "stairs, clay mud and gas traps across the source's channel",
      "verdict": "kept",
      "why": "kept: the stairs and clay; the gas traps and stage triggers pruned (the record's dangers name none)"
+    }
+   ],
+   "hostiles": [
+    {
+     "what": "the three Unbound sap-takers of main quest 3 (hostile), with the reed hide they guard: the hide, its screens and reeds, the crate with the note and the jar, the pack and the lone dead tree, moved as one group",
+     "where": "the east end of the pool west of the camp, over the rise: the hide about 180 m west of Heem-Jasa's work spot at the Hist, the sap-takers 10 to 13 m south of the note's crate, the shooting reeds 7 to 10 m east of them",
+     "reasoning": "Who lives here and what each sees. Heem-Jasa works all day on the walkway at the young Hist on the camp's west side and wanders east to the creek in the evening: from the Hist she looks west over open low ground that climbs to a rise some 4 m higher than the camp, 80 to 120 m off, and sees nothing beyond its crest. Tsa-tah keeps the traps and wanders the north platform by day; Paa-shei works the tanning rack on the waterside platform; Vasha-Ree watches the north platform; Hulzeeth watches the weir and the traps by night, facing the creek: all of them stand east of the Hist, further from the rise, with the Hist, its walkways and the tents between them and it. The old spot on the creek's west bank was 34 to 43 m from Paa-shei's bed and Hulzeeth's weir in plain view: any of them would have walked over, found the jars and the note and fought three armed strangers, so the camp could not be friendly and the quest could not be true. At the pool the hide and its three keepers stand some 180 m from the nearest stop, below the far side of the rise; the ground itself is the screen from every bed, work spot and wander stop (the spacing check finds none in sight and none within 60 m). The wardens know of strangers over the rise only from what passes up the creek, which keeps Heem-Jasa's word (strangers come and go there; the wardens keep away) true without their ever seeing the jars. The player comes from the camp westward over the rise and down to the pool: the shooting reeds stand on that side, east of the sap-takers, who sit and stand south of the hide with their backs to it, so the note on the crate on the hide's west side, towards the pool, can be reached unseen. No hostile of the world's ecology stands within 170 m of the walk from the camp to the pool."
     }
    ]
   },
@@ -163,12 +174,12 @@
    {
     "id": "outpost-m6-m66.TF89SPIGOT",
     "fault": "floats",
-    "why": "the sap spigot is driven into the young Hist's trunk on its east face (section along y -538600: its tapered end inside the bark at z 140); the probe lets no tree hold a thing, so a tap in a trunk reads as floating"
+    "why": "the sap spigot is driven into the young Hist's trunk on its east face (a section west to east through the spigot: its tapered end inside the bark at z 140); the probe lets no tree hold a thing, so a tap in a trunk reads as floating"
    },
    {
     "id": "outpost-m6-m66.TF91SAPPOT",
     "fault": "floats",
-    "why": "the sap pot stands on the Hist's root flare in the crook under the spigot (sections along y -538600 and x -44622: its base on the root's top at z 88 to 91); the probe lets no tree hold a thing up from below, so a pot on a root reads as floating"
+    "why": "the sap pot stands on the Hist's root flare in the crook under the spigot (sections west to east and south to north through the pot: its base on the root's top at z 88 to 91); the probe lets no tree hold a thing up from below, so a pot on a root reads as floating"
    }
   ]
  },
@@ -279,7 +290,8 @@
   "agent-20261129T132921",
   "agent-20261129T164634",
   "agent-20261129T195601",
-  "agent-20261129T200343"
+  "agent-20261129T200343",
+  "agent-20261130T161658"
  ],
  "sap": {
   "added": [
