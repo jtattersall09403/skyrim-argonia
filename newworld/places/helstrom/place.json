@@ -1759,6 +1759,54 @@
      "helstrom.LOOK536SWAP"
     ],
     "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.55TV488YJC40P2F44BD1638KVC",
+     "helstrom.HMDCEVXBR9YRVSTX660BRMZ2BR"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.HMDCEVXBR9YRVSTX660BRMZ2BR",
+     "helstrom.55TV488YJC40P2F44BD1638KVC"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.EJGWK7X57T7GH6EHKBGGH39RT5",
+     "helstrom.VR035H80KMN9PWAQ2EPPR70WM2"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.VR035H80KMN9PWAQ2EPPR70WM2",
+     "helstrom.EJGWK7X57T7GH6EHKBGGH39RT5"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.G18WNFTP2A8JYK1HQZ0AMMA0E6",
+     "helstrom.HMDCEVXBR9YRVSTX660BRMZ2BR"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.HMDCEVXBR9YRVSTX660BRMZ2BR",
+     "helstrom.G18WNFTP2A8JYK1HQZ0AMMA0E6"
+    ],
+    "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
    }
   ],
   "accepted_faults": [
