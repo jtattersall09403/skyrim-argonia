@@ -1596,7 +1596,64 @@
      "verdict": "kept",
      "why": "the landing's boats drawn up on the bank by the city tree, where the raft-masters work"
     }
-   ]
+   ],
+   "indoors": {
+    "kind": "city",
+    "services": "the general trader at the Market Cave's counter, the smith at the Market Smithy's forge, the sap-seller at her mixing bench in her hut, the tree-minder in the Tree-Minders' Hall, the lodge keeper in the Boatmen's Lodge; the raft-master at the landing and the rootworm's handler at the Hist stay outdoors",
+    "day": "residents' days follow the routines stage (place-routines); the levy eats at the Levy's Post table",
+    "buildings": [
+     {
+      "space": "01cellDUPLICATE002",
+      "holds": "service",
+      "why": "Weighs-Every-Coin's general trade at the counter"
+     },
+     {
+      "space": "MarketSmithy",
+      "holds": "service",
+      "why": "Meshu-Ka the smith at the forge, anvil and workbenches"
+     },
+     {
+      "space": "01ArgonianHouseinside.4",
+      "holds": "service",
+      "why": "Wujeel's sap and herbs, and alchemy taught, at her bench"
+     },
+     {
+      "space": "01BlackRoseJail",
+      "holds": "service",
+      "why": "Taleeka-Ma, tree-minder: tomes and Restoration taught"
+     },
+     {
+      "space": "01Ship",
+      "holds": "service",
+      "why": "Sleeps-Last's lodge: food, drink and a bed to rent"
+     },
+     {
+      "space": "LevyPost",
+      "holds": "workers",
+      "why": "the levy's beds and table; the stolen goods chest of the Owing"
+     },
+     {
+      "space": "XeechLeelWardensQuarters",
+      "holds": "workers",
+      "why": "the council's wardens sleep and eat here"
+     },
+     {
+      "space": "XeechLeelCouncilHouse",
+      "holds": "household",
+      "why": "the council's house, its cook Gathe-Ru by day"
+     },
+     {
+      "space": "XeechLeelStrongroom",
+      "holds": "quest",
+      "why": "the council's strongroom behind its iron door, which the thieves' line robs (thieves.md:210-236)"
+     },
+     {
+      "space": "HelstromXanmeer",
+      "holds": "shrine",
+      "why": "the ancients' stepped temple, the city's one stone building, where the council sits in the open and the Root Talk meets"
+     }
+    ]
+   }
   },
   "accepted_checks": [
    {
@@ -1778,7 +1835,17 @@
     "r": 800,
     "why": "the junction where the world road from the north meets the Xanmeer Road under the old Xanmeer: the arrival from Gaxu-Reet and the north"
    }
-  ]
+  ],
+  "owing_chest": {
+   "space": "LevyPost",
+   "pos": [
+    9735.0,
+    -5560.0,
+    5840.0
+   ],
+   "rz": 1.5708,
+   "why": "the levy keeps what the Owing takes from a thief in its post, on the ground floor against the east wall by its food cupboard, as Skyrim keeps its stolen goods chest in each hold's jail room"
+  }
  },
  "fit": {
   "pivot": [
@@ -1940,7 +2007,7 @@
    "owing": {
     "work": "helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3",
     "return": "helstrom.BYXZHPG5183FNGNKDYG6AVWK2K",
-    "bed": "helstrom.LOOK224SWAP",
+    "bed": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
     "stolen": "helstrom.NASFDWHF8PNP1N4HJPGXM2Z0C6",
     "work_at": "the landing, where the boatman works: loading and hauling"
    }
