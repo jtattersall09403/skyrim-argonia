@@ -188,7 +188,9 @@ things:
   text: Ask what moans in the cellar of Fort Chalkmoth.
 placements:
 - {ref: marker.mn11.helstrom, kind: marker, placeName: Helstrom, anchor: {place: helstrom, rule: surface, need: the city}}
-- {ref: marker.mn11.arorha, kind: marker, placeName: Arorha, anchor: {place: arorha, rule: surface, need: the quay}}
+- {ref: marker.mn11.arorha, kind: marker, name: "Arorha's Quay", placeName: Arorha, anchor: {place: arorha, rule: surface, need: the quay}}
+- {ref: marker.mn11.skeith-landing, kind: marker, name: Skeith Isle Landing, placeName: Hollow Tide Camp, anchor: {place: outlaw-camp-36-m80, rule: surface,
+    need: Arorha's boat on the south-west beach}}
 - {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, anchor: {place: helstrom,
     rule: navmesh, need: 'the back of Nesh-Deeka''s House (one-room interior), standing apart from Nesh-Deeka'}, enabled: true}
 - {ref: door.mn.nesh-deeka-house, kind: door, placeName: Nesh-Deeka's House, anchor: {place: helstrom, rule: surface,
@@ -256,7 +258,7 @@ shapeData:
   route: Helstrom by boat to Archon and on to Arorha; the boat from Arorha to Skeith Isle's south-west beach; on foot to
     the Grey Tooth (about 300 m), then to the Stormwidow on the same beach (about 180 m from the landing), and back by the
     boat to Arorha and the boats to Helstrom
-  hazards: the Collector's three hired men at the goat-path and in the cave; three Unbound scouts and the hold's mudcrabs
+  hazards: the smugglers' lookouts of Hollow Tide Camp above the landing beach, who attack strangers; the Collector's three hired men at the goat-path and in the cave; three Unbound scouts and the hold's mudcrabs
     at the wreck
   goal: the kings' marker stone
   prize: the marker stone, held in an unlocked ballast crate in the Stormwidow's hold; nobody carries a key
@@ -267,7 +269,7 @@ stages:
 - id: 10
   place: peak-39-m79
   journal: text.journal.mn11.10
-  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what they found in the Grey Tooth Cave. If they see me, they will fight."
+  journalText: "Never-Writes-Twice read the parchment map from Vicrium and named the tooth-shaped crag. It is the Grey Tooth, the seamark of Skeith Isle. The hired men of the Collector, Ennodius Vanin, an Imperial relic-hunter who hunts the Eye too, are camped at the foot of its goat-path and dig in a small cave on its north face. She wants to know what they found in the Grey Tooth Cave. If they see me, they will fight. She told me to take the boats down to Archon and along the coast to Arorha, whose boatmen cross to the isle's south-west beach. A smugglers' camp stands above that beach, and its lookouts attack strangers."
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -281,11 +283,12 @@ stages:
   - enableRef: thing.mn.paralysis-poison
   - enableRef: npc.mn.tah-leesh
   - grantMapMarker: marker.mn11.grey-tooth
+  - grantMapMarker: marker.mn11.arorha
   objectives:
   - id: rubbing
     text: text.objective.mn11.rubbing
-    objectiveText: Find the Collector's rubbing in the Grey Tooth Cave.
-    target: door.mn11.tooth-cave, thing.mn.collector-rubbing
+    objectiveText: Take the boat from Arorha's quay to Skeith Isle and find the Collector's rubbing in the Grey Tooth Cave.
+    target: marker.mn11.arorha, door.mn11.tooth-cave, thing.mn.collector-rubbing
     completeWhen:
       questStage: [quest.main.mn11, ≥, 20]
   successors:
@@ -295,9 +298,9 @@ stages:
   - to: 95
     when:
       not: {npcAlive: npc.mn.never-writes-twice}
-  directions: Take the boats from Helstrom by Truowa and Uluo down to Archon and on round the coast to Arorha. From Arorha's quay the Grey
-    Tooth is the grey-green spire standing over Skeith Isle; take the boat across to the isle's south-west beach and walk
-    to its south face, where a goat-path climbs from a campfire.
+  directions: Take the boats from Helstrom by Truowa and Uluo down to Archon and on round the coast to Arorha. At Arorha's quay take the boat across to
+    Skeith Isle's south-west beach, below the smugglers' camp of Hollow Tide; the Grey Tooth is the grey-green spire
+    standing over the isle; walk to its south face, where a goat-path climbs from a campfire.
     The cave is on the north face, round the foot of the crag.
   actions:
   - {skill: One-Handed, use: fight-guards, target: the Collector's hired men, note: three sell-swords of fixed level; Two-Handed,
@@ -408,13 +411,13 @@ stages:
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: "The wounded scout is dead. She carried a scrap of bark scratched with one line: \"Ask what moans in the
-    cellar of Fort Chalkmoth.\" Never-Writes-Twice will want the marker stone, in Nesh-Deeka's House in Helstrom."
+  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice will want the marker stone, in
+    Nesh-Deeka's House in Helstrom. Arorha's boat waits on the beach where I landed."
   objectives:
   - id: report35
     text: text.objective.mn11.report35
     objectiveText: Bring the marker stone to Never-Writes-Twice in Nesh-Deeka's House, Helstrom.
-    target: npc.mn.never-writes-twice
+    target: marker.mn11.skeith-landing, npc.mn.never-writes-twice
     completeWhen:
       questStage: [quest.main.mn11, ≥, 90]
   successors:
@@ -436,19 +439,20 @@ stages:
     next: Bring the stone to Never-Writes-Twice at the back of Nesh-Deeka's House in Helstrom.
     ways: 'One way, the report. I may ask her about Fort Chalkmoth there.'
     carriers:
-    - {know: the scrap's words, by: [journal, 'read:thing.mn11.scout-scrap']}
+    - {know: the scrap's words, by: ['read:thing.mn11.scout-scrap']}
     - {know: bring the stone to Never-Writes-Twice, by: [journal, objective, 'marker:npc.mn.never-writes-twice', 'name:door.mn.nesh-deeka-house']}
 - id: 40
   place: helstrom
   journal: text.journal.mn11.40
   journalText: "The wounded scout, Tah-Leesh, told me that her leader, Cuts-the-Old-Knot, says whoever serves the
     Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant.
-    Never-Writes-Twice will want the marker stone, in Nesh-Deeka's House in Helstrom."
+    Never-Writes-Twice will want the marker stone, in Nesh-Deeka's House in Helstrom. Arorha's boat waits on the beach
+    where I landed."
   objectives:
   - id: report40
     text: text.objective.mn11.report40
     objectiveText: Bring the marker stone to Never-Writes-Twice in Nesh-Deeka's House, Helstrom.
-    target: npc.mn.never-writes-twice
+    target: marker.mn11.skeith-landing, npc.mn.never-writes-twice
     completeWhen:
       questStage: [quest.main.mn11, ≥, 90]
   successors:
