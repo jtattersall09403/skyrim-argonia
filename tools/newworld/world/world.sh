@@ -73,7 +73,7 @@ case "$1" in
     writer
     "$py" -m tools.newworld.worldspaces plan
     if ! "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json"; then
-      echo "isles: one worldspace while the origin is the map's own; the file is left as it is"
+      echo "isles: one worldspace while the origin is the map's own; the file is left as it is" | tee "$out/worldspaces-check.txt"
     elif plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
       echo "isles: applied"
     else
