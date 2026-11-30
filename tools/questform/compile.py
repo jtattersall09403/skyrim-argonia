@@ -1010,8 +1010,12 @@ def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | 
     if row is None or len(row.get("pos") or []) != 3:
         return None
     space = row.get("space") or "exterior"
+    x, y, z = (float(v) for v in row["pos"])
     if space == "exterior":
-        cell, interior = NW_WORLD, False
+        # an exterior spot on an isle is in the isle's worldspace, at its numbers (docs/design/worldspaces.md)
+        from tools.newworld import worldspaces
+        cell, x, y = worldspaces.exterior(x, y)
+        interior = False
     else:
         try:
             from tools.places import formids
@@ -1021,7 +1025,6 @@ def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | 
         if local is None:
             return None
         cell, interior = f"{local:06X}:{NW_PLACES_PLUGIN}", True
-    x, y, z = (float(v) for v in row["pos"])
     rot = row.get("rot") or [0, 0, 0]
     return {"cell": cell, "interior": interior, "x": x, "y": y, "z": z, "rz": float(rot[2] if len(rot) > 2 else 0)}
 

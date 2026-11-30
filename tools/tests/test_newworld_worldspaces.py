@@ -122,3 +122,14 @@ def test_an_isles_lod_settings_cover_its_worldspace_from_the_level_32_grid():
     assert (x0, y0) == (-32, -32) and stride == 64 and x0 % 32 == 0
     sx0, sy0, sx1, sy1 = s["scenery_box"]
     assert x0 <= sx0 - 14 and x0 + stride > sx1 - 14 and y0 <= sy0 and y0 + stride > sy1
+
+
+def test_exterior_names_the_isles_worldspace_and_its_numbers(tmp_path):
+    p = plan()
+    (tmp_path / "plugin").mkdir()
+    (tmp_path / "plugin/worldspaces.json").write_text(json.dumps(p))
+    W._PLAN.clear()
+    assert W.exterior(13.5 * CELL, 7.0, tmp_path) == ("E00010:ArgoniaNewWorld.esm", -0.5 * CELL, 7.0)
+    assert W.exterior(1.0, 2.0, tmp_path) == ("000800:ArgoniaNewWorld.esm", 1.0, 2.0)
+    W._PLAN.clear()
+    assert W.exterior(13.5 * CELL, 7.0, tmp_path / "none") == ("000800:ArgoniaNewWorld.esm", 13.5 * CELL, 7.0)

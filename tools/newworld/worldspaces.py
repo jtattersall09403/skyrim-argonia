@@ -321,6 +321,34 @@ def homes(root: Path = ROOT, db: Path = DB, config: Path = CONFIG) -> dict[str, 
     return make(json.loads(config.read_text()), set(), region_cells(root), places)["places"]
 
 
+ESM = "ArgoniaNewWorld.esm"
+ID_ISLE_WORLD = 0xE00010   # NewWorldWorldspaces.cs IdIsleWorld: isle i's WRLD 0xE00010 + 4i
+_PLAN: dict = {}
+
+
+def form_key(plan: dict, edid: str) -> str:
+    """The WRLD form key of a worldspace of the plan, as the quest forms and the place layer name it."""
+    if edid == plan["mainland"]["edid"]:
+        return f"000800:{ESM}"
+    s = next(s for s in plan["isles"] if s["edid"] == edid)
+    return f"{ID_ISLE_WORLD + 4 * s['index']:06X}:{ESM}"
+
+
+def exterior(x: float, y: float, root: Path = ROOT) -> tuple[str, float, float]:
+    """An exterior position in the mainland's numbering -> (its worldspace's form key, x, y in that worldspace): the
+    world file's plan when it is made, else the plan the sources give (membership needs no land)."""
+    if root not in _PLAN:
+        plan = load(root)
+        if plan is None and (root / "cell_region.json").exists():
+            plan = make(json.loads(CONFIG.read_text()), set(), region_cells(root), [])
+        _PLAN[root] = plan
+    plan = _PLAN[root]
+    if plan is None:
+        return f"000800:{ESM}", x, y
+    edid, wx, wy = to_world(plan, x, y)
+    return form_key(plan, edid), wx, wy
+
+
 def mainland(config: Path = CONFIG) -> str:
     return json.loads(config.read_text())["mainland"]["edid"]
 
