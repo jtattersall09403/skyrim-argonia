@@ -69,3 +69,35 @@ def lines(out: Path, pid: str | None = None) -> list[str]:
             said.append(f"{p}: browser {r['browser']} ({r.get('agent', '')[:40]}) holds {what} not yet on the server, "
                         f"since {c.get('since', '?')}; last reported {r['at']}")
     return said
+
+
+def _when(at: str) -> str:
+    return at[:16].replace("T", " ") + " UTC"
+
+
+def unfinalised(pid: str, places: Path, out: Path) -> str | None:
+    """A plain line for a page drawn from the committed files (the Atlas place map): the owner's studio work on the
+    place that the committed files do not hold, as sent to the server (an autosave or a named save not finalised),
+    held in a browser and not sent, or kept aside in quarantine. None when there is none."""
+    saves = []
+    for p in [out / "autosave" / f"{pid}.json", *sorted((places / pid / "edits").glob("*.json"))]:
+        try:
+            s = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if s.get("final") or not s.get("ops") or not isinstance(s.get("at"), str):
+            continue
+        saves.append(s)   # not finalised: its edits are in no committed file, however old
+    bits = []
+    if saves:
+        newest = max(saves, key=lambda s: s["at"])
+        bits.append(f"studio work on the build machine that is not finalised "
+                    f"({len(saves)} save{'s' if len(saves) != 1 else ''}, the latest {_when(newest['at'])})")
+    for h in held_for(out, pid):
+        bits.append(f"{h.get('ops', 0)} change{'s' if h.get('ops') != 1 else ''} and {h.get('notes', 0)} "
+                    f"note{'s' if h.get('notes') != 1 else ''} held in a browser and not yet sent (since "
+                    f"{_when(h.get('since') or h['at'])})")
+    q = list((out / "quarantine" / pid).glob("*.json"))
+    if q:
+        bits.append(f"{len(q)} batch{'es' if len(q) != 1 else ''} kept aside for an agent to place by hand")
+    return ("The owner has " + "; ".join(bits) + ": the map does not show it yet.") if bits else None

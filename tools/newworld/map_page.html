@@ -515,7 +515,7 @@ function home() {
 function placeMapHtml(id) {
   const m = (D.placeMaps || {})[id];
   if (!m) return `<p class="pm-none">No place map yet: this place has not been drafted.</p>`;
-  return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.</span></p>`;
+  return `<p class="pm-line"><button class="pm-open" data-placemap="${esc(id)}">Open the place map</button><span>Drawn ${esc(m.built)} from the place as committed then. The studio shows the place as it stands now, with any unsaved work.</span></p>${m.studio ? `<p class="pm-line pm-studio">${esc(m.studio)}</p>` : ""}`;
 }
 function openPlaceMap(id) {
   const m = (D.placeMaps || {})[id]; if (!m) return;

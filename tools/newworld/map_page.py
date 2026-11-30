@@ -399,6 +399,10 @@ def place_maps() -> dict:
         m = json.loads(Path(got["path"]).read_text())
         shutil.copy(got["path"], OUT / "places" / f"{pid}.json")
         out[pid] = {"file": f"places/{pid}.json", "built": m["built"][:16].replace("T", " ") + " UTC", "key": m["key"]}
+        from tools.places.studio import held   # the owner's work the committed files do not hold yet
+        said = held.unfinalised(pid, places, placemap.tree_root(""))
+        if said:
+            out[pid]["studio"] = said
     return out
 
 
