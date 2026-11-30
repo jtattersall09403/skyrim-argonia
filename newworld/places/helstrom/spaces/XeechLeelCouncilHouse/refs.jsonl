@@ -1,3 +1,4 @@
+{"id":"King of the Murkmire.esp:864AB2","src":"King of the Murkmire.esp:864AB2","removed":true}
 {"id":"helstrom.58S6J39B4X9RDMXPB8RAV1NXFB","src":"King of the Murkmire.esp:864C3D","removed":true}
 {"id":"helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ","base":"Skyrim.esm:0163F0","kind":"door","pos":[8300.0,-5790.0,5648.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":["persistent"],"src":null,"seat":{"mode":"free"},"why":"the strongroom's iron door (Skyrim's Imperial iron door, ImpJailDoor02) in the hall's back wall, locked at Master (thieves.md:350), into a copy of Journey to Baan Malur's cellar of Imperial stone","need":6,"tier":"AGENT_INVENTED","lock":{"level":"Master","key":null,"flags":"0"},"door":{"to_space":"XeechLeelStrongroom","to_ref":"helstrom.M28QYA9QZWBSHXBT3YG1K6RHVW","to_pos":[701.2035,-460.03473,-34.01405],"to_rot":[0,0,-3.1415927],"flags":"0","arrival":[8300.0,-5870.0,5648.0]}}
 {"id":"helstrom.BRD7G3R5W2P4JRGGHK3RH7WWHN","src":"King of the Murkmire.esp:864C11","removed":true}
@@ -8,6 +9,7 @@
 {"id":"helstrom.F0ZB1WNYPP96V97J65BSVK1Q4S","src":"King of the Murkmire.esp:864C3C","removed":true}
 {"id":"helstrom.JCFCK3XK9X6AMCRKCHNH12GT8R","src":"King of the Murkmire.esp:864C39","removed":true}
 {"id":"helstrom.KSFW3HPFCTDB89FJ662RT6SK4S","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[8252.379,-6803.203,5683.7764],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:864AD2","door":{"to_space":"exterior","to_ref":"helstrom.PJAB81V6GANARBBQNZ6H23Y39G","to_pos":[-30872.8,-625638.6,152.0],"to_rot":[0.0,0.0,4.7124],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.LOOK595SWAP","base":"ArgoniaOwn.esp:000A49","kind":"furniture","pos":[7632,-6272,5939.578],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:864B63","rank":null},"seat":{"mode":"free"},"why":"the council keeper's bed in the alcove behind the divider: the plank bed in burgundy fits the alcove the source's noble bed filled, between the wall and the foot chest; the long stone Xanmeer bed ran into both","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:06B3D3","swapped_src":"King of the Murkmire.esp:864AB2"}
 {"id":"helstrom.RDRR6HY42SSP76A6FWZVP3BKY1","src":"King of the Murkmire.esp:864C3E","removed":true}
 {"id":"helstrom.TTA2Q6J4GT0P17DDWTASN0JHVN","src":"King of the Murkmire.esp:864C35","removed":true}
 {"id":"helstrom.VTM0G8BS48K1DXVNVSJYBX26PR","src":"King of the Murkmire.esp:864C3B","removed":true}

@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261129T233235",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the source's swamp cypress west of the north watch tower taken away: in Ree-An-Wo it stood at the tower's own level and rose far above it, but on our lower creek ground it sank 1,050 units, so its crown wrapped the tower's deck and a watcher on it saw only leaves",
+ "at": "2026-11-29T23:32:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.3VAKY5E49GB5HY41FR1DMN5399",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.3VAKY5E49GB5HY41FR1DMN5399",
+    "base": "King of the Murkmire.esp:0F0AB9",
+    "kind": "tree",
+    "pos": [
+     -11420.65,
+     -550767.8,
+     -306.24
+    ],
+    "rot": [
+     0,
+     0,
+     2.2708
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85A2AF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s06"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:32:35Z"
+  }
+ ]
+}

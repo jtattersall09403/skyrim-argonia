@@ -1,0 +1,210 @@
+{
+ "save_id": "agent-20261129T212950",
+ "place_id": "helstrom",
+ "name": "Weighs-Every-Coin's household of six sleeps in two plank doubles and two mats behind the counter, not five mats packed by one bed",
+ "at": "2026-11-29T21:29:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK509SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK509SWAP",
+    "base": "ArgoniaOwn.esp:000A49",
+    "kind": "furniture",
+    "pos": [
+     6940.6294,
+     -5262.9478,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Weighs-Every-Coin (W4), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD",
+    "swapped_src": "King of the Murkmire.esp:0F2657"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T21:29:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK694SWAP",
+    "base": "ArgoniaOwn.esp:000A4D",
+    "kind": "furniture",
+    "pos": [
+     6940.6294,
+     -5262.9478,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "ArgoniaOwn.esp:000A49",
+    "swapped_src": "King of the Murkmire.esp:0F2657",
+    "why": "the trader and her mate share the shop's one good bed: the plank double in burgundy",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T21:29:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK657PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK657PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6782.0,
+     -5504.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T21:29:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK695SWAP",
+    "base": "ArgoniaOwn.esp:000A4C",
+    "kind": "furniture",
+    "pos": [
+     6782.0,
+     -5504.0,
+     5837.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two of the household in a plank double behind the counter instead of mats packed on the floor",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036",
+    "swapped_src": "helstrom.LOOK657PLACE"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-11-29T21:29:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK658PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK658PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7102.0,
+     -5504.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-11-29T21:29:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK660PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK660PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6942.0,
+     -5600.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-11-29T21:29:50Z"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "save_id": "agent-20261129T183120",
+ "place_id": "helstrom",
+ "name": "owner #108: the East Causeway's rope bridge across the channel's arm; a lamp post, a bench and a stall moved clear of the walks",
+ "at": "2026-11-29T18:31:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7XEBGFAMGPQGV1E1EGS47J7MWJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -41401.44,
+     -622096.47,
+     115.1
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -41434.44,
+     -622151.47,
+     115.1
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RR5683BGDHP7KQEYM3EJYCJTQW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -41406.64,
+     -622191.62,
+     320.86
+    ],
+    "rot": [
+     3.15662,
+     0.1408,
+     0.10666
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -41439.64,
+     -622246.62,
+     320.86
+    ],
+    "rot": [
+     3.15662,
+     0.1408,
+     0.10666
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XQ8K4H3VVFKQ0H3RK8G7J13XWB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -41392.69,
+     -622176.66,
+     389.44
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -41425.69,
+     -622231.66,
+     389.44
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK035PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -34700.0,
+     -628450.0,
+     160.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -34700.0,
+     -628150.0,
+     160.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK073PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -49650.0,
+     -609100.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -49450.0,
+     -608450.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK073PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -49450.0,
+     -608450.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -49450.0,
+     -608450.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28318
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T18:31:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK096PLACE",
+    "base": "King of the Murkmire.esp:10A58B",
+    "kind": "building",
+    "pos": [
+     -44000.0,
+     -606000.0,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.22,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's rope bridge across the channel's arm: King of the Murkmire's cypress stockade bridge, the Root-Folk's own, landing on both banks (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T18:31:20Z"
+  }
+ ]
+}

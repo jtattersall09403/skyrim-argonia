@@ -1,12 +1,31 @@
-{"id":"helstrom.0G1KR8EA5Y5F0V8ZPNRQGHQV24","edid":null,"base":"Black Marsh.esm:1DE5DF","kind":"door","pos":[-5205.2715,19687.234,14774.801],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"Black Marsh.esm:1E4419","door":{"to_space":"exterior","to_ref":"helstrom.KRFMGHRBE44WZEW2AACHM18WXD","to_pos":[-42338.2,-611174.6,212.57],"to_rot":[0.0,0.0,5.436],"flags":"0"},"seat":{"mode":"free"}}
-{"id":"helstrom.1HSZVWKD50VEDYS7HRJH4N8810","src":"Black Marsh.esm:1E4450","removed":true}
-{"id":"helstrom.1RSXKG4N2TP5F852Z25WFNZ8YB","src":"Black Marsh.esm:1E4345","removed":true}
-{"id":"helstrom.5QH74F46RBXX8D6WZ6K31E91PX","src":"Black Marsh.esm:1E43AE","removed":true}
-{"id":"helstrom.82AZ0M4CDFJD4EJCY3HCFY6JZ0","src":"Black Marsh.esm:1E436D","removed":true}
-{"id":"helstrom.84VJ9NRBD5SCPVXAD7QFC3H34A","src":"Black Marsh.esm:1E43B0","removed":true}
-{"id":"helstrom.9VEKBCDS9QE5X8AK1PJM8VPV9H","src":"Black Marsh.esm:1E4383","removed":true}
-{"id":"helstrom.BXRPPZSBVETZN1XVJPARPCK3G2","src":"Black Marsh.esm:1E436F","removed":true}
-{"id":"helstrom.DBAKBMSBBGEKYEAWQJ5ACK0YE8","src":"Black Marsh.esm:1E43DE","removed":true}
-{"id":"helstrom.DTQYJ5V2NJT9KYFTNSPFNR4G2Y","src":"Black Marsh.esm:1E4363","removed":true}
-{"id":"helstrom.P9JGAWZ3DRCYXXDKJ6T52CZRGG","src":"Black Marsh.esm:1E4496","removed":true}
-{"id":"helstrom.Z53PQCJWK3V35B2T1WR8VK2FP5","src":"Black Marsh.esm:1E4369","removed":true}
+{"id":"King of the Murkmire.esp:1C6F1E","src":"King of the Murkmire.esp:1C6F1E","removed":true}
+{"id":"King of the Murkmire.esp:89888E","src":"King of the Murkmire.esp:89888E","removed":true}
+{"id":"King of the Murkmire.esp:89888F","src":"King of the Murkmire.esp:89888F","removed":true}
+{"id":"King of the Murkmire.esp:898890","src":"King of the Murkmire.esp:898890","removed":true}
+{"id":"King of the Murkmire.esp:898891","src":"King of the Murkmire.esp:898891","removed":true}
+{"id":"King of the Murkmire.esp:898892","src":"King of the Murkmire.esp:898892","removed":true}
+{"id":"King of the Murkmire.esp:898893","src":"King of the Murkmire.esp:898893","removed":true}
+{"id":"King of the Murkmire.esp:898894","src":"King of the Murkmire.esp:898894","removed":true}
+{"id":"King of the Murkmire.esp:898895","src":"King of the Murkmire.esp:898895","removed":true}
+{"id":"King of the Murkmire.esp:898897","src":"King of the Murkmire.esp:898897","removed":true}
+{"id":"King of the Murkmire.esp:898918","src":"King of the Murkmire.esp:898918","removed":true}
+{"id":"King of the Murkmire.esp:89891B","src":"King of the Murkmire.esp:89891B","removed":true}
+{"id":"King of the Murkmire.esp:89891D","src":"King of the Murkmire.esp:89891D","removed":true}
+{"id":"King of the Murkmire.esp:89891F","src":"King of the Murkmire.esp:89891F","removed":true}
+{"id":"King of the Murkmire.esp:898921","src":"King of the Murkmire.esp:898921","removed":true}
+{"id":"King of the Murkmire.esp:898923","src":"King of the Murkmire.esp:898923","removed":true}
+{"id":"King of the Murkmire.esp:898925","src":"King of the Murkmire.esp:898925","removed":true}
+{"id":"King of the Murkmire.esp:AC6DD2","src":"King of the Murkmire.esp:AC6DD2","removed":true}
+{"id":"King of the Murkmire.esp:AC6DD7","src":"King of the Murkmire.esp:AC6DD7","removed":true}
+{"id":"King of the Murkmire.esp:AC6DE0","src":"King of the Murkmire.esp:AC6DE0","removed":true}
+{"id":"King of the Murkmire.esp:AC6DFE","src":"King of the Murkmire.esp:AC6DFE","removed":true}
+{"id":"King of the Murkmire.esp:AC6E25","src":"King of the Murkmire.esp:AC6E25","removed":true}
+{"id":"King of the Murkmire.esp:AC6E31","src":"King of the Murkmire.esp:AC6E31","removed":true}
+{"id":"helstrom.EE3DR6QF6A7KX9QR0DVN91K5J2","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[6867.0947,-5216.8057,5656.6475],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:AC6DDC","door":{"to_space":"exterior","to_ref":"helstrom.KRFMGHRBE44WZEW2AACHM18WXD","to_pos":[-42338.2,-611174.6,212.57],"to_rot":[0.0,0.0,5.436],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.ETV402HVYZSCJEYTX0G5RT9G8M","src":"King of the Murkmire.esp:AC6DFC","removed":true}
+{"id":"helstrom.LOOK636SWAP","base":"ArgoniaOwn.esp:000A52","kind":"furniture","pos":[7498.774,-5432.096,5916.978],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:864C87","rank":null},"seat":{"mode":"free"},"why":"the bed of Aleesh-Ta (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC","swapped_src":"King of the Murkmire.esp:AC6DD2"}
+{"id":"helstrom.LOOK637SWAP","base":"ArgoniaOwn.esp:000A52","kind":"furniture","pos":[7612.7305,-5466.747,5649.081],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:7630CE","rank":null},"seat":{"mode":"free"},"why":"the bed of Jaxuul-Em (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DD","swapped_src":"King of the Murkmire.esp:AC6DD7"}
+{"id":"helstrom.LOOK638SWAP","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[7072.6743,-5454.7173,6261.066],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:AC6DC5","rank":null},"seat":{"mode":"free"},"why":"the bed of Soorka (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259E0","swapped_src":"King of the Murkmire.esp:AC6DE0"}
+{"id":"helstrom.LOOK639SWAP","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[7612.7305,-5214.765,5649.081],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:7630CE","rank":null},"seat":{"mode":"free"},"why":"the bed of Veexa-Oon (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC","swapped_src":"King of the Murkmire.esp:AC6DFE"}
+{"id":"helstrom.LOOK640SWAP","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[7411.22,-5214.765,5649.081],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:7630CE","rank":null},"seat":{"mode":"free"},"why":"the bed of Yeelu (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DD","swapped_src":"King of the Murkmire.esp:AC6E25"}
+{"id":"helstrom.LOOK641SWAP","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[7076.259,-5262.064,5918.045],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:864C87","rank":null},"seat":{"mode":"free"},"why":"the bed of Tsoonu-Ba (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC","swapped_src":"King of the Murkmire.esp:AC6E31"}

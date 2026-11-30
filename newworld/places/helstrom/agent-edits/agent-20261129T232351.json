@@ -1,0 +1,625 @@
+{
+ "save_id": "agent-20261129T232351",
+ "place_id": "helstrom",
+ "name": "beds swapped in bigger than the source's moved clear of the shelves, chests, partitions and walls they cut into, by the interiors check's own rule",
+ "at": "2026-11-29T23:23:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK510SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8048.422,
+     -3165.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8105.422,
+     -3222.925,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK511SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8049.2847,
+     -3427.7517,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8123.285,
+     -3396.752,
+     6798.648
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK527SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7735.824,
+     -3842.1926,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     3.9831915
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7690.824,
+     -3797.193,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     3.9831915
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK534SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8502.0205,
+     -4353.0986,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8570.021,
+     -4285.099,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK535SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7981.5156,
+     -4605.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7922.516,
+     -4581.33,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK536SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8504.145,
+     -4083.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8473.145,
+     -4157.137,
+     6745.435
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK538SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7261.804,
+     -3641.852,
+     5811.504
+    ],
+    "rot": [
+     0,
+     0,
+     2.7831995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7277.804,
+     -3641.852,
+     5811.504
+    ],
+    "rot": [
+     0,
+     0,
+     2.7831995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK575SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8310.682,
+     -2817.403,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8406.682,
+     -2817.403,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK577SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8332.497,
+     -2906.7603,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8444.497,
+     -2906.76,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.16",
+   "id": "helstrom.LOOK646SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4856.878,
+     -6536.387,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4824.878,
+     -6536.387,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK515SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9640.0,
+     -6075.0,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9608.0,
+     -6075.0,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK519SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9630.047,
+     -5489.274,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9646.047,
+     -5489.274,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "helstrom.LOOK583SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2812.343,
+     3590.156,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2806.343,
+     3605.156,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK462SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     310.97983,
+     944.4615,
+     -1027.291
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     255.98,
+     1077.461,
+     -1027.291
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-11-29T23:23:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.LOOK591SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7076.259,
+     -5262.064,
+     5917.692
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7140.259,
+     -5262.064,
+     5917.692
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-11-29T23:23:51Z"
+  }
+ ]
+}

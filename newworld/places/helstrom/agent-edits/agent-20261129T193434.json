@@ -1,0 +1,1058 @@
+{
+ "save_id": "agent-20261129T193434",
+ "place_id": "helstrom",
+ "name": "owner #108 swap pass: fur and vanilla beds in the boatmen's lodge, the levy post, the wardens' quarters and the council house to the graded fur-free beds",
+ "at": "2026-11-29T19:34:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA825",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:0AA825",
+    "edid": null,
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     2729.1282,
+     4970.8037,
+     7026.792
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:0AA825",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK581SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     2729.1282,
+     4970.8037,
+     7026.792
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the inn room bed of the boatmen lodge: the plain plank bed of the middle band for the carved upper bed (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B430"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D498",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:23D498",
+    "edid": null,
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     5842.2256,
+     6943.3633,
+     7825.364
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:23D498",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK582SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     5842.2256,
+     6943.3633,
+     7825.364
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the inn room bed of the boatmen lodge: the plain plank bed of the middle band for the carved upper bed (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B430"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA861",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:0AA861",
+    "edid": null,
+    "base": "Skyrim.esm:03B420",
+    "kind": "furniture",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "Black Marsh.esm:0AA861",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK583SWAP",
+    "base": "ArgoniaOwn.esp:000A4A",
+    "kind": "furniture",
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Sleeps-Last and the lodge beds: the plank bed in blue for the vanilla common bed, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B420"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D65A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:23D65A",
+    "edid": null,
+    "base": "Skyrim.esm:03B420",
+    "kind": "furniture",
+    "pos": [
+     5910.4404,
+     5556.7153,
+     7819.8306
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "Black Marsh.esm:23D65A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK584SWAP",
+    "base": "ArgoniaOwn.esp:000A4A",
+    "kind": "furniture",
+    "pos": [
+     5910.4404,
+     5556.7153,
+     7819.831
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Sleeps-Last and the lodge beds: the plank bed in blue for the vanilla common bed, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:03B420"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "King of the Murkmire.esp:85F7B2",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:85F7B2",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     9692.525,
+     -6032,
+     6064
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85F7B2",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK585SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     9692.525,
+     -6032,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the levy sleeps on the bare plank bed of the poor band: no fur in the guard post (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "King of the Murkmire.esp:85F7B6",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:85F7B6",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     9399.451,
+     -5779.579,
+     6064
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85F7B6",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK586SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     9399.451,
+     -5779.579,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the levy sleeps on the bare plank bed of the poor band: no fur in the guard post (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 12,
+   "stroke": 3,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "King of the Murkmire.esp:85F7B3",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:85F7B3",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     9399.452,
+     -6032,
+     6064
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85F7B3",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 4,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK587SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     9399.452,
+     -6032,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the levy post beds on the plain plank frame: no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 14,
+   "stroke": 4,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "King of the Murkmire.esp:85F7B5",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:85F7B5",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     9692.525,
+     -5683.476,
+     6064
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:85F7B5",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 4,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK588SWAP",
+    "base": "ArgoniaOwn.esp:000A48",
+    "kind": "furniture",
+    "pos": [
+     9692.525,
+     -5683.476,
+     6064.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the levy post beds on the plain plank frame: no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 16,
+   "stroke": 4,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDE2",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDE2",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259E0",
+    "kind": "furniture",
+    "pos": [
+     7072.6743,
+     -5454.7173,
+     6260.7134
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDE2",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 5,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK589SWAP",
+    "base": "ArgoniaOwn.esp:000A4F",
+    "kind": "furniture",
+    "pos": [
+     7072.6743,
+     -5454.7173,
+     6260.713
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens double on the bare plank double: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259E0"
+   },
+   "n": 18,
+   "stroke": 5,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDE5",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDE5",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDE5",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK590SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 20,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDE8",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDE8",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5917.6924
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDE8",
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK591SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5917.692
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 22,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDEB",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDEB",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DC",
+    "kind": "furniture",
+    "pos": [
+     7498.774,
+     -5432.096,
+     5916.6255
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDEB",
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK592SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7498.774,
+     -5432.096,
+     5916.626
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:864C87",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC"
+   },
+   "n": 24,
+   "stroke": 6,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDE6",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDE6",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5466.747,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDE6",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 25,
+   "stroke": 7,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK593SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7612.7305,
+     -5466.747,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 26,
+   "stroke": 7,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DDE7",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:89DDE7",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     7411.22,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:89DDE7",
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 27,
+   "stroke": 7,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK594SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     7411.22,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:7630CE",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 28,
+   "stroke": 7,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864AB2",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864AB2",
+    "edid": null,
+    "base": "Skyrim.esm:06B3D3",
+    "kind": "furniture",
+    "pos": [
+     7632,
+     -6272,
+     5939.578
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864AB2",
+    "owner": {
+     "owner": "King of the Murkmire.esp:864B63",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 8,
+   "at": "2026-11-29T19:34:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK595SWAP",
+    "base": "ArgoniaOwn.esp:000A44",
+    "kind": "furniture",
+    "pos": [
+     7632,
+     -6272,
+     5941.303
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:864B63",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council house of the Xeech-Leel keeps the Xanmeer stone double in burgundy, the rich band that trades with the Empire (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:06B3D3"
+   },
+   "n": 30,
+   "stroke": 8,
+   "at": "2026-11-29T19:34:34Z"
+  }
+ ]
+}

@@ -32,6 +32,7 @@ from tools.places import build as B
 from tools.places.people import TRAVEL_STOP
 
 SEAT_TOL = 8.0  # units: one VHGT step
+XMARKER = "Skyrim.esm:00003B"   # the plain marker: an enable parent or a handle, walked to only when a package names it
 STOP_PLAN_TOL, STOP_Z_TOL = 96.0, 128.0  # a routine stop or arrival point is on navmesh within these
 STOP_LEVEL = 48.0   # a stop stands on mesh within this of its own height when any is within reach (a step)
 DECK_TOL = 48.0  # a line's point over a deck stands on a triangle within this of the deck's own surface
@@ -624,6 +625,15 @@ def check_seat(ctx) -> list[str]:
     return bad
 
 
+FLAT_HIGH = 12.0   # units: a thing no taller than this lies on the floor (a rug, an ash scatter), never stands in one
+
+
+def flat(t: dict) -> bool:
+    """Whether a thing lies flat on the floor: its record box no taller than FLAT_HIGH at its scale."""
+    b = t.get("bounds")
+    return bool(b) and (b[5] - b[2]) * float(t.get("scale") or 1.0) <= FLAT_HIGH
+
+
 def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
                   states: list[dict] | None = None) -> list[tuple[dict, dict]]:
     """Every (a, b) of solids in one space where a's origin stands inside b's box and the source did not have them so.
@@ -642,6 +652,8 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
                 grid[(b["space"], i, j)].append(b)
     out = []
     for a in solid:
+        if flat(a):
+            continue  # a rug or scatter lying on the floor stands inside nothing: a bed or table is set on it
         for b in grid.get((a["space"], math.floor(a["pos"][0] / 1024), math.floor(a["pos"][1] / 1024)), ()):
             if a is b or a.get("id") == b.get("id"):
                 continue
@@ -917,7 +929,11 @@ def held_triangles(ctx, navs: dict) -> dict:
     them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
     streets check, which fails a point off the town's main network."""
     plan = ctx["plan"]
-    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")]
+    # a plain XMarker no package goes to (a quest state's enable parent, a source's own enable or map marker) is a
+    # handle in the record, not a spot anyone walks to
+    went = {p.get(k) for p in (ctx.get("dump") or {}).get("packages", []) for k in ("location", "target")}
+    pts = [(r["space"], r["pos"]) for r in plan["refs"] if r.get("kind") in ("marker", "furniture") and r.get("pos")
+           and not (r.get("base") == XMARKER and r.get("fk") not in went)]
     pts += [(r["space"], r["teleport"]["pos"]) for r in plan["refs"] if r.get("teleport")]
     pts += [("exterior", m["pos"]) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
     idx = nav_index(ctx)
@@ -1021,6 +1037,10 @@ def check_streets(ctx) -> list[str]:
         ways = [W_.line(b) for b in fail] + bad
         ctx["streets"]["blocked"] = len(fail)
         ctx["streets"]["owed"] = len(owed)
+        from tools.places import townplan   # no house on the road; a city's ways in met and every porch on a walk
+        plan = townplan.faults(ctx["place_id"])
+        ways += plan
+        ctx["streets"]["town_plan"] = len(plan)
     return ([f"street {s} point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for s, q in st]
             + [f"{who}: patrol point {[round(v) for v in q]} is off the built walkable network{W.why(q)}" for who, q in pa]
             + ways)

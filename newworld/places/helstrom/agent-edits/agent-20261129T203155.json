@@ -1,0 +1,2513 @@
+{
+ "save_id": "agent-20261129T203155",
+ "place_id": "helstrom",
+ "name": "owner #108: sleeping mats laid outside the walls taken up and laid again on each room's own floor",
+ "at": "2026-11-29T20:31:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK548PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK548PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8976.0,
+     -3312.0,
+     6783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK549PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK549PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9216.0,
+     -3312.0,
+     6783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK550PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK550PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9456.0,
+     -3312.0,
+     6783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK578PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK578PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7981.0,
+     -3199.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK653PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8304.0,
+     -3235.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK654PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8624.0,
+     -3203.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK655PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8464.0,
+     -3267.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK551PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK551PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6941.0,
+     -5088.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK552PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK552PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6941.0,
+     -4913.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK553PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK553PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6941.0,
+     -4738.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK554PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK554PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6701.0,
+     -5263.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK555PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK555PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6461.0,
+     -5263.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK656PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7070.0,
+     -5344.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK657PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6782.0,
+     -5504.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK658PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7102.0,
+     -5504.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK659PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7230.0,
+     -5312.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK660PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6942.0,
+     -5600.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK281PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK281PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7873.0,
+     -3166.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK282PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK282PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7698.0,
+     -3166.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK283PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK283PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7523.0,
+     -3166.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK284PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK284PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7874.0,
+     -3428.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK661PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8142.0,
+     -3009.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK662PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8302.0,
+     -3009.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK663PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8430.0,
+     -3201.0,
+     6798.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK664PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8494.0,
+     -3393.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK285PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK285PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4223.0,
+     -7939.0,
+     6082.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK286PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK286PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4223.0,
+     -8114.0,
+     6082.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK287PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK287PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4223.0,
+     -8289.0,
+     6082.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK310PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK310PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     3983.0,
+     -7764.0,
+     6085.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK311PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK311PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     3743.0,
+     -7764.0,
+     6085.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK665PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4377.0,
+     -7643.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK666PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4313.0,
+     -7483.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK667PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4473.0,
+     -7515.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK668PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4601.0,
+     -7643.0,
+     6084.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK669PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4409.0,
+     -7355.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK288PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK288PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6910.0,
+     -3779.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK289PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK289PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6770.0,
+     -3674.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK290PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK290PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6629.0,
+     -3570.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK312PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK312PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6491.0,
+     -3463.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK313PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK313PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6766.0,
+     -3971.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK670PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7248.0,
+     -3813.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK671PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7152.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK672PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7376.0,
+     -3909.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK673PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7408.0,
+     -4069.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK674PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7504.0,
+     -3813.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK675PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7417.0,
+     -4404.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK291PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK291PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9670.0,
+     -5317.0,
+     6096.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.7",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK676PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9076.0,
+     -5681.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK292PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK292PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7059.0,
+     -4032.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.49582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK293PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK293PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6919.0,
+     -4137.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.49582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK294PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK294PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6779.0,
+     -4242.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.49582
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK677PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7739.0,
+     -4020.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK678PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7195.0,
+     -4148.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 53,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK679PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7323.0,
+     -4244.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 54,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK295PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK295PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7657.0,
+     -6739.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 55,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK296PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK296PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7657.0,
+     -6914.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 56,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK297PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK297PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7657.0,
+     -7089.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 57,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK680PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7788.0,
+     -6404.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 58,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK681PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7980.0,
+     -6564.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 59,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK682PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8108.0,
+     -6660.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 60,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK298PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK298PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8194.0,
+     -4605.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 61,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK299PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK299PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7494.0,
+     -4605.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 62,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.13",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK683PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8379.0,
+     -4260.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 63,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.13",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK684PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7835.0,
+     -4548.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 64,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK300PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK300PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7053.0,
+     -3748.0,
+     5812.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 65,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK301PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK301PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6889.0,
+     -3810.0,
+     5812.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 66,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK302PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK302PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     6725.0,
+     -3871.0,
+     5812.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 67,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK314PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK314PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7847.0,
+     -4329.0,
+     6065.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 68,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK685PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7569.0,
+     -4232.0,
+     5818.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 69,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK686PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7633.0,
+     -3976.0,
+     6063.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 70,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK687PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7345.0,
+     -3848.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 71,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK688PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7473.0,
+     -3752.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 72,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK565PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK565PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8167.0,
+     -3057.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 73,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK566PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK566PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8167.0,
+     -3297.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 74,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK567PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK567PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8167.0,
+     -3537.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat beside the household's others: six sleep in this house, three or more to a room on mats as the Root-Folk do (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 75,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK689PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8470.0,
+     -2782.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 76,
+   "at": "2026-11-29T20:31:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK690PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7524.0,
+     -5349.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 77,
+   "at": "2026-11-29T20:31:55Z"
+  }
+ ]
+}

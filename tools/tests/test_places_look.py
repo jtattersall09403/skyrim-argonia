@@ -133,17 +133,40 @@ def test_a_roof_far_above_holds_nothing_and_trees_hold_only_hangers():
     assert ids == {"deck", "plank"}
 
 
-def test_a_hanging_thing_hangs_only_from_a_mesh_at_its_top_never_from_a_crowns_box():
-    """A rope sconce whose top ends in the air inside a tree's crown (the crown's box round it, no limb at it) hangs
-    from nothing, and its lantern hanging from it floats with it; one whose top meets a limb is held."""
+def _read_mesh(monkeypatch, edid, lo, hi):
+    """Register a model as read (a mesh, not a box stand-in) whose surface is the box [lo, hi]."""
+    from tools.places import shape
+    P, N, s = shape.cloud(shape.box_tris(lo, hi), 32.0)
+    monkeypatch.setitem(shape._MODEL, f"m/{edid}.nif".lower(), shape.Model(P, N, s, True))
+
+
+def test_a_hanging_thing_hangs_only_from_a_mesh_at_its_top_never_from_a_crowns_box(monkeypatch):
+    """A rope sconce whose top ends in the air inside a tree's read crown (no limb within reach of it) hangs from
+    nothing, and its lantern hanging from it floats with it; one whose top meets a limb, or hangs a rope's length
+    under one, is held; a tree whose mesh cannot be read holds what hangs inside its box."""
     g = Flat(0)
-    crown = piece("crown", [0, 0, 0], [-400, -400, 0], [400, 400, 2000], kind="tree")      # its surface 400 away across
+    _read_mesh(monkeypatch, "Crown", [-400, -400, 0], [400, 400, 2000])
+    crown = piece("crown", [0, 0, 0], [-400, -400, 0], [400, 400, 2000], kind="tree", edid="Crown")  # surface 400 across
     rope = piece("rope", [0, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
     lamp = piece("lamp", [0, 0, 690], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="CandleLanternwithCandle01")
     assert {x["id"] for x in geom.faults([crown, rope, lamp], g) if x["fault"] == "floats"} == {"rope", "lamp"}
-    limb = piece("limb", [3000, 0, 0], [-200, -20, 0], [200, 20, 1240], kind="tree")      # a limb's top 40 over the rope's
+    _read_mesh(monkeypatch, "Limb", [-200, -20, 0], [200, 20, 1240])
+    limb = piece("limb", [3000, 0, 0], [-200, -20, 0], [200, 20, 1240], kind="tree", edid="Limb")  # top 40 over the rope's
     held = piece("held", [3000, 0, 1200], [-5, -5, -500], [5, 5, 0], kind="clutter", edid="RuinsSconceRopeShort")
-    assert not [x for x in geom.faults([limb, held], g) if x["fault"] == "floats" and x["id"] == "held"]
+    under = piece("under", [3000, 0, 1040], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="LanternHang")  # 200 under
+    floats = {x["id"] for x in geom.faults([limb, held, under], g) if x["fault"] == "floats"}
+    assert "held" not in floats and "under" not in floats
+    unread = piece("unread", [6000, 0, 0], [-400, -400, 0], [400, 400, 2000], kind="tree", edid="UnreadCrown")
+    inside = piece("inside", [6000, 0, 1200], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="LanternHang")
+    assert not [x for x in geom.faults([unread, inside], g) if x["fault"] == "floats"]
+
+
+def test_a_lantern_hung_in_open_air_floats():
+    """A lantern with nothing over its top (no limb, beam or tree box round it) floats, beside a tree or not."""
+    g = Flat(0)
+    lamp = piece("lamp", [0, 0, 400], [-10, -10, -40], [10, 10, 0], kind="clutter", edid="LanternHang")
+    tree = piece("tree", [500, 0, 0], [-100, -100, 0], [100, 100, 900], kind="tree", edid="SideTree")   # 400 across
+    assert {x["id"] for x in geom.faults([lamp, tree], g) if x["fault"] == "floats"} == {"lamp"}
 
 
 def test_span_ends_doors_and_unresolved():

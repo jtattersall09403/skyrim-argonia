@@ -31,3 +31,19 @@ def test_a_cell_of_carried_ground_is_bounded_by_the_ground_cap_as_the_draft_chec
     ops = land_ops(files, None, ["256,256", "300", "-40"], {"why": "a cut where a walk climbs a ledge"})
     v = {(r, c): (b, a) for op in ops if op["cell"] == [0, 0] for r, c, b, a in op["verts"]}
     assert v[(2, 2)] == (-200.0, -240.0) and CAP >= 240
+
+
+def test_land_level_makes_the_core_flat_and_eases_back_at_the_radius():
+    """`land --level z`: every vertex inside the core comes to z whatever it stood at; the rim keeps its height."""
+    from tools.places.seat import Ground
+    slope = [float(2 * c) for r in range(33) for c in range(33)]   # rising 2 a vertex eastward
+    g = Ground({(0, 0): slope}, {})
+    ops = land_ops({"place": PLACE, "land": []}, g, ["2048,2048", "800"], {"why": "a square", "level": "32"})
+    after = {}
+    for op in ops:
+        for r, c, b, a in op["verts"]:
+            after[(op["cell"][0] * 32 + c, op["cell"][1] * 32 + r)] = a
+    core = [(gx, gy) for gx, gy in after if ((gx * 128 - 2048) ** 2 + (gy * 128 - 2048) ** 2) ** 0.5 <= 800 * 0.6]
+    assert core and all(g.vertex(gx, gy) + after[(gx, gy)] == pytest.approx(32.0, abs=0.1) for gx, gy in core)
+    rim = [dz for (gx, gy), dz in after.items() if ((gx * 128 - 2048) ** 2 + (gy * 128 - 2048) ** 2) ** 0.5 > 760]
+    assert all(abs(dz) < 3 for dz in rim)

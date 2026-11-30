@@ -41,7 +41,7 @@ record or asset content into a place file.
 | 2 | Read the record as the brief; make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 4 | Adapt to the record: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
-| 5 | Rooms: carried, added from one other source, inner doors, names; a copied room grown from a kit; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
+| 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 6 | The walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them; the sight test; each quest state built and checkable | `place-story` |
@@ -68,7 +68,7 @@ Which skill for a common job:
 | A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
-| A ruin, hall or chamber no source cell holds as it is | `place-kit-rooms` |
+| A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |

@@ -1,0 +1,45 @@
+{
+ "save_id": "agent-20261129T232431",
+ "place_id": "helstrom",
+ "name": "the council keeper's bed a stone single",
+ "at": "2026-11-29T23:24:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.LOOK595SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A44",
+    "pos": [
+     7632,
+     -6272,
+     5941.303
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council house of the Xeech-Leel keeps the Xanmeer stone double in burgundy, the rich band that trades with the Empire (owner #108 swap pass)",
+    "swapped_from": "Skyrim.esm:06B3D3"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A40",
+    "pos": [
+     7632,
+     -6272,
+     5941.303
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council's keeper sleeps alone: the Xanmeer stone single, which fits between the divider and the chest where the double cut into both",
+    "swapped_from": "Skyrim.esm:06B3D3"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:24:31Z"
+  }
+ ]
+}

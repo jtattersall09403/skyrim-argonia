@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261129T203209",
+ "place_id": "helstrom",
+ "name": "owner #108: the last mats in Poles-Upriver's and Zhasa-Lok's houses",
+ "at": "2026-11-29T20:32:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK691PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8240.0,
+     -3363.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:32:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK692PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8342.0,
+     -2718.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T20:32:09Z"
+  }
+ ]
+}

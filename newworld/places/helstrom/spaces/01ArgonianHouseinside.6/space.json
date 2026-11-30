@@ -1,8 +1,12 @@
 {
  "space_id": "01ArgonianHouseinside.6",
- "copy_of": "bmv.helstrom/01ArgonianHouseinside",
+ "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenBunkhouse",
  "name": "Cheeval-Xu's House",
  "door_from": "helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1",
  "parent": "exterior",
- "room": "Black Marsh.esm:1E43B4"
+ "room": null,
+ "rehoused": {
+  "from": "kingofthemurkmire.seekhatyollocation/SeekhatTreeminderHut",
+  "why": "Cheeval-Xu's household of six by the city tree: the tree-minder's hut held one bed and no floor for five more; Alten Meerhleel's long house of sleeping places round a hearth holds them"
+ }
 }

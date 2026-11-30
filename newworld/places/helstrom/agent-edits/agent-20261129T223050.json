@@ -1,0 +1,1274 @@
+{
+ "save_id": "agent-20261129T223050",
+ "place_id": "helstrom",
+ "name": "beds and mats off the partitions, poles, fences, tables and rugs' middles they covered; the Hist Square bench off the alchemy bench",
+ "at": "2026-11-29T22:30:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK524SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9896.179,
+     -6237.5513,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9885.179,
+     -6248.551,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK524SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9885.179,
+     -6248.551,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9885.179,
+     -6248.551,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK653PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8304.0,
+     -3235.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8352.0,
+     -3235.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK655PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8464.0,
+     -3267.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8476.0,
+     -3237.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK526SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7193.3105,
+     -3733.6753,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     2.6831908
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7225.31,
+     -3733.675,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     2.6831908
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.LOOK641SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5918.045
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7076.259,
+     -5262.064,
+     5918.045
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK683PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8379.0,
+     -4260.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8320.0,
+     -4236.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK684PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7835.0,
+     -4548.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7761.0,
+     -4579.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK538SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7216.804,
+     -3686.8518,
+     5811.504
+    ],
+    "rot": [
+     0,
+     0,
+     2.7831995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7261.804,
+     -3641.852,
+     5811.504
+    ],
+    "rot": [
+     0,
+     0,
+     2.7831995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK685PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7569.0,
+     -4232.0,
+     5818.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7603.0,
+     -4198.0,
+     5818.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK686PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7633.0,
+     -3976.0,
+     6063.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7681.0,
+     -3976.0,
+     6063.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK575SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8166.6816,
+     -2817.4028,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8310.682,
+     -2817.403,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK689PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8470.0,
+     -2782.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8485.0,
+     -2776.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK693PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8086.0,
+     -2718.0,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8120.0,
+     -2684.0,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.16",
+   "id": "helstrom.LOOK646SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4822.878,
+     -6502.3867,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4856.878,
+     -6536.387,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.16",
+   "id": "helstrom.LOOK647SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4731.618,
+     -6963.208,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4795.618,
+     -6963.208,
+     5840.353
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK690PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7524.0,
+     -5349.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7524.0,
+     -5429.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK656PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7070.0,
+     -5344.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7058.0,
+     -5314.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7230.0,
+     -5312.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7186.0,
+     -5294.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK664PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8494.0,
+     -3393.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8509.0,
+     -3387.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK668PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4601.0,
+     -7643.0,
+     6084.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4624.0,
+     -7620.0,
+     6084.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK670PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7248.0,
+     -3813.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7242.0,
+     -3798.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK671PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7152.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7184.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK515SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9664,
+     -6016,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9640.0,
+     -6075.0,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK519SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9704.047,
+     -5520.274,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9630.047,
+     -5489.274,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK676PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9076.0,
+     -5681.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9092.0,
+     -5681.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "helstrom.LOOK581SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2729.1282,
+     4970.8037,
+     7026.792
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2705.128,
+     4911.804,
+     7026.792
+    ],
+    "rot": [
+     0,
+     0,
+     3.183187
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "helstrom.LOOK583SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     2797.343,
+     3584.1558,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     2812.343,
+     3590.156,
+     7021.259
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.LOOK591SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7060.259,
+     -5262.0635,
+     5917.692
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7076.259,
+     -5262.064,
+     5917.692
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-11-29T22:30:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK034PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -36900.0,
+     -628250.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -36900.0,
+     -628410.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-11-29T22:30:50Z"
+  }
+ ]
+}

@@ -40,7 +40,7 @@ import json
 import math
 from pathlib import Path
 
-from tools.places import edits
+from tools.places import edits, formids
 from tools.places.draft import geom, interiors, io, lights, seating
 from tools.places.seat import Ground, seat_all
 
@@ -386,6 +386,7 @@ def clearance(st: Standing, log=print) -> None:
     rows = clearmod.apply(world, measure, buildings, st.bases, paths, doors, feet)
     got = {r.get("ref") for r in rows}
     rows += clearmod.along(world, measure, [p for p in paths if "re-laid" in str(p.get("laid"))], got)
+    rows += clearmod.squares(world, (st.place.get("draft") or {}).get("squares") or [], {r.get("ref") for r in rows})
     from tools.places.draft import bodies
     solid = bodies.load(st.bases)
     if solid is None:
@@ -678,7 +679,7 @@ RUN = {"fit": fit, "ground": ground_stage, "pieces": pieces, "seating": seating_
 def snapshot(pdir: Path) -> dict[str, str]:
     return {str(p.relative_to(pdir)): p.read_text(encoding="utf-8") for p in sorted(pdir.rglob("*"))
             if p.is_file() and p.suffix in (".json", ".jsonl") and "edits" not in p.relative_to(pdir).parts
-            and p.name != BUILT}
+            and not formids.is_part(p.name)}
 
 
 def restore(pdir: Path, snap: dict[str, str]) -> None:

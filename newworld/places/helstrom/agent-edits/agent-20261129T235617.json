@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261129T235617",
+ "place_id": "helstrom",
+ "name": "the council keeper's bed a plank bed that fits the alcove; the trader's back room: table eased east, the doubles and a mat clear of the partition and the table",
+ "at": "2026-11-29T23:56:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.LOOK595SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A40",
+    "pos": [
+     7632,
+     -6272,
+     5941.303
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council's keeper sleeps alone: the Xanmeer stone single, which fits between the divider and the chest where the double cut into both",
+    "swapped_from": "Skyrim.esm:06B3D3"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A49",
+    "pos": [
+     7632,
+     -6272,
+     5939.578
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council keeper's bed in the alcove behind the divider: the plank bed in burgundy fits the alcove the source's noble bed filled, between the wall and the foot chest; the long stone Xanmeer bed ran into both",
+    "swapped_from": "Skyrim.esm:06B3D3"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:56:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK694SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6940.6294,
+     -5262.9478,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6962.629,
+     -5262.948,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T23:56:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK656PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7058.0,
+     -5314.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7140.0,
+     -5440.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T23:56:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2659",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6908.579,
+     -5498.777,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6938.579,
+     -5498.777,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-29T23:56:17Z"
+  }
+ ]
+}

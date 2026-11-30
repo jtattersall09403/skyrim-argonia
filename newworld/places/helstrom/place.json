@@ -474,7 +474,8 @@
     "dz": -8.0,
     "tier": "AGENT_INVENTED",
     "why": "a stall of the outdoor market square round the market trader's spot (the record's market is outdoors): Black Marsh & Valenwood's own market stand, as the source's market cave holds them, sunk 8 units into the ground",
-    "key": "25"
+    "key": "25",
+    "dropped": true
    },
    {
     "base": "Black Marsh.esm:084B56",
@@ -487,7 +488,8 @@
     "dz": -8.0,
     "tier": "AGENT_INVENTED",
     "why": "the sap-seller's stall beside its alchemy lab (the record's gives: alchemy lab at the sap-seller's stall): Black Marsh & Valenwood's own market stand, sunk 8 units into the ground",
-    "key": "26"
+    "key": "26",
+    "dropped": true
    },
    {
     "base": "Black Marsh.esm:1DE5DF",
@@ -501,15 +503,15 @@
     "dz": -165.7,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
       -41538.5,
       -615608.0
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Gaxeel-Oru's household works with its hands: Keeba Hollow's crafter's house, a work bench and baskets about the hearth"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -528,15 +530,15 @@
     "dz": -180.0,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
       -42092.8,
       -617075.8
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Beelum-Sah's household: a Murkmire house of two rooms, a kitchen by the door and sleeping places behind"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -555,15 +557,15 @@
     "dz": -264.6,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothMerchantManor02Barracks",
      "space": "01ArgonianHouseinside.12",
      "arrival": [
       -42338.2,
       -611174.6
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
+      "why": "Jaxuul-Em's household of six in the east district's great dome: the elder's hut held one bed; a Murkmire house of six sleeping places under one roof holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -582,15 +584,15 @@
     "dz": -277.1,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
      "space": "01ArgonianHouseinside.13",
      "arrival": [
       -47064.3,
       -609975.2
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "bmv.helstrom/01ArgonianHouseinside",
+      "why": "Kehluk-Aa's household on the east terraces: Seekhat Yol's guest hut, sleeping places around a central hearth, reed and mud as the dome outside"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -609,15 +611,15 @@
     "dz": -156.7,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
       -50564.3,
       -606616.0
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
+      "why": "Hameel-Jo's household fishes the channel: Keeba Hollow's fisher's house, nets and traps by a low hearth, under a reed roof as the dome outside"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -636,15 +638,15 @@
     "dz": -125.8,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
      "space": "01ArgonianHouseinside.15",
      "arrival": [
       -52520.7,
       -607339.3
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
+      "why": "Zhasa-Lok's household works wood by the West Road: Seekhat Yol's carpenter's hut, a work bench, timber and tools under the roof, fits a working house"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -663,15 +665,15 @@
     "dz": -184.5,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
      "space": "01ArgonianHouseinside.16",
      "arrival": [
       -53782.5,
       -606582.9
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseSnailMinder",
+      "why": "Xaleet-Ur's household of six: the snail-minder's house held three sleeping places; a Murkmire timber house of seven, beside the work it lives by, holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -690,15 +692,15 @@
     "dz": -193.8,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "bmv.helstrom/01ArgonianHouseinside",
-     "door": "Black Marsh.esm:1E4419",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
      "space": "01ArgonianHouseinside.17",
      "arrival": [
       -53121.7,
       -603190.8
      ],
-     "strip": {
-      "CandlelightScroll": "the source house's loose stock: a new home's things are place-stock's, not the source's"
+     "rehoused": {
+      "from": "kingofthemurkmire.lilmothlocation/LilmothYusikAndYeisWorkshop",
+      "why": "Dasheel-Ko's household of six on the West Road: the workshop held two sleeping places; a Murkmire house of five beds and a floor for a mat holds them"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -1684,6 +1686,38 @@
      "helstrom.LOOK001PLACE"
     ],
     "why": "Wujeel's sap spigot is driven into the city Hist's south root leg, its back end in the wood as a tap is (seen from the market at eye level, 2026-11-24)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "01Ship/Black Marsh.esm:23D540",
+     "helstrom.LOOK582SWAP"
+    ],
+    "why": "the boatmen's lodge ship's bunk stands where the source set its bunk against the hull's inner wall; swapped like for like for a plank bed, the wall piece's origin falls in the bed's box but nothing shows"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "01Ship/Black Marsh.esm:23D57A",
+     "helstrom.LOOK584SWAP"
+    ],
+    "why": "the boatmen's lodge ship's second bunk stands where the source set it against the hull's inner wall; swapped like for like for a plank bed, the wall piece's origin falls in the bed's box but nothing shows"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ChainbreakersSafeHouse/Black Marsh.esm:1E4369",
+     "helstrom.LOOK625SWAP"
+    ],
+    "why": "the safe house's table stands on the leaf litter the source strewed under its own table; the rustic table swapped in for it covers the litter as the old one did"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOK219SWAP",
+     "helstrom.939TGA7D434N73PAHA7G9TX4Y5"
+    ],
+    "why": "the bench stands on the shore under the dockside bridge where the source set its bench; swapped like for like for a rustic bench, it sits below the deck, which passes well over a seated head"
    }
   ],
   "accepted_faults": [
@@ -1691,6 +1725,74 @@
     "id": "helstrom.HD819ZSCJS8P22TGW3NYCEE2VV",
     "fault": "floats",
     "why": "the mud rock over the Tree-Minders' Hall's mouth, tilted as the source tilts it: one edge of its base stands 0.9 m off the ground while the rock reads as resting from all four sides; sunk to the ground it swallows the hall's door (orbit, 2026-11-24)"
+   },
+   {
+    "id": "helstrom.ANAZK6692T4C604N1J4E0TVKEF",
+    "fault": "floats",
+    "why": "the torchbug string hangs from the mud rock over the Tree-Minders' Hall's mouth, its rope tied to the rock's lip as the source ties it; seen from the south-east (at, 2026-11-29) the rope rises to the rock and the jars hang over the hall's path"
+   },
+   {
+    "id": "helstrom.LOOK118SWAP",
+    "fault": "floats",
+    "why": "the torchbug string hangs from the mud rock over the Tree-Minders' Hall's mouth, its rope tied to the rock's lip as the source ties it; seen from the south-east (at, 2026-11-29) the rope rises to the rock and the jars hang over the hall's path"
+   },
+   {
+    "id": "Black Marsh.esm:1E42BC",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E4329",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E43A3",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   },
+   {
+    "id": "Black Marsh.esm:1E443E",
+    "fault": "floats",
+    "why": "the source's ivy draped down the safe house's mud dome from its crown; seen from the east (at, 2026-11-29) it lies on the dome's face, high over the floor, as the source hangs it"
+   }
+  ],
+  "squares": [
+   {
+    "name": "The Hist Square",
+    "at": [
+     -36000,
+     -628300
+    ],
+    "r": 1300,
+    "why": "the city tree's plaza, the centre the record implies: the Hist with its sap pool on its north-east, the market's four stalls on its south side, the smithy, the council house and the wardens to its east, the landing to its south-east; surfaced in the road material, with lamp posts at its corners and benches facing the Hist; the Hist Road, Root Lane and the Landing Walk end in it"
+   },
+   {
+    "name": "The Market Cave Square",
+    "at": [
+     -49600,
+     -608750
+    ],
+    "r": 600,
+    "why": "the level ground on Market Street before the Market Cave's mouth, under the terrace bank: surfaced with a sharp edge, two of the cave market's stalls at its east and south edges fronting its middle, a bench at its west edge, lamp posts at two corners; Market Street comes in from the north and leaves to the south, the East Causeway a short walk north"
+   },
+   {
+    "name": "The Landing",
+    "at": [
+     -31300,
+     -631200
+    ],
+    "r": 700,
+    "why": "the pier head where the raft-masters tie up and the boatmen's lodge lies moored: the arrival by water"
+   },
+   {
+    "name": "The Xanmeer Gate",
+    "at": [
+     -53300,
+     -592900
+    ],
+    "r": 800,
+    "why": "the junction where the world road from the north meets the Xanmeer Road under the old Xanmeer: the arrival from Gaxu-Reet and the north"
    }
   ]
  },
@@ -1854,7 +1956,7 @@
    "owing": {
     "work": "helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3",
     "return": "helstrom.BYXZHPG5183FNGNKDYG6AVWK2K",
-    "bed": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
+    "bed": "helstrom.LOOK224SWAP",
     "stolen": "helstrom.NASFDWHF8PNP1N4HJPGXM2Z0C6",
     "work_at": "the landing, where the boatman works: loading and hauling"
    }
@@ -2046,7 +2148,7 @@
   ],
   "rent_bed": {
    "space": "01Ship",
-   "ref": "Black Marsh.esm:23D65A"
+   "ref": "helstrom.LOOK584SWAP"
   }
  },
  "ground": {
@@ -2197,7 +2299,43 @@
   "agent-20261124T215623",
   "agent-20261124T221348",
   "agent-20261129T135626",
-  "agent-20261129T143225"
+  "agent-20261129T143225",
+  "agent-20261129T173501",
+  "agent-20261129T180837",
+  "agent-20261129T181704",
+  "agent-20261129T181912",
+  "agent-20261129T182407",
+  "agent-20261129T183120",
+  "agent-20261129T185438",
+  "agent-20261129T190113",
+  "agent-20261129T190425",
+  "agent-20261129T190812",
+  "agent-20261129T191359",
+  "agent-20261129T192726",
+  "agent-20261129T193118",
+  "agent-20261129T193211",
+  "agent-20261129T193317",
+  "agent-20261129T193434",
+  "agent-20261129T193716",
+  "agent-20261129T194643",
+  "agent-20261129T200039",
+  "agent-20261129T202737",
+  "agent-20261129T203155",
+  "agent-20261129T203209",
+  "agent-20261129T203218",
+  "agent-20261129T210153",
+  "agent-20261129T212950",
+  "agent-20261129T215108",
+  "agent-20261129T215341",
+  "agent-20261129T223050",
+  "agent-20261129T230756",
+  "agent-20261129T232351",
+  "agent-20261129T232431",
+  "agent-20261129T233536",
+  "agent-20261129T235617",
+  "agent-20261129T235705",
+  "agent-20261130T000502",
+  "agent-20261130T001803"
  ],
  "wholesale": {
   "offset": 180.0,

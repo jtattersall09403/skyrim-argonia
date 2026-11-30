@@ -1,6 +1,6 @@
 ---
 name: place-rooms
-description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
+description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, a room made new from a kit when no held cell serves, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
 ---
 
 # Rooms
@@ -32,10 +32,19 @@ Where the door opens onto a porch, set the door `on` its building and the arriva
 `python3 -m tools.places draft add <place_id>`: it copies the room, pairs the doors and removes every further way
 out. A room's own inner door (a cellar off a hall) is kept by copying the cell whole.
 
-## A room grown from a kit
+## A room made new, or grown from a kit
 
-A ruin, a hall or a chamber that no source cell holds as it is: a copied cell of the same kit grown by its pieces
-(`place-kit-rooms`), then paired and named here like any other.
+Carry a room wherever a held cell serves the record as it is, or with a strip, a cut or its furnishing redone. Make
+one new only when none does: a ruin, a cave run or a chamber the story needs whose plan no held cell has.
+
+- **Made new**: the door row's `room` with `cut` `{"empty": true}` copies only the source cell's header (lighting
+  template, sound, flags), none of its refs; `door` names the key of an added door row standing in the room
+  (`space`, `pos`, `rot_z`, `base`, `arrival` [x, y, z] on its floor), and `draft add` pairs it with the outer door
+  both ways. Every piece is laid by hand from the kit (`place-kit-rooms`).
+- **Grown**: a cut copy keeping the source's entrance, extended by the kit's pieces (`place-kit-rooms`).
+
+Either is then lit, named, furnished and looked at here like any other room; the build meshes its navmesh from the
+pieces laid.
 
 ## A room inside another, a back door
 
@@ -64,7 +73,13 @@ furniture on the same spots).
 1. **The plan.** Where more than three buildings of a place share one source interior, give the others a different
    carried room from what we hold (`place-plan`'s candidates and `look --source <source> at` to see them): one that
    fits the building outside, its footprint and door side judged from the real meshes of both (`look at <building>`,
-   `section`, `in <room> overview`), and copied by `draft add` with its door pair (above). Choose before furnishing.
+   `section`, `in <room> overview`), and copied by `draft add` with its door pair (above). Choose before furnishing,
+   one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
+   in the place's notes; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
+   choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
+   an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan. Choose a
+   home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
+   only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
@@ -119,8 +134,8 @@ A room is a cell, and its cell carries settings the player feels at once:
 ## Look inside
 
 Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, `probe
---all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`,
-`playwalk --rooms`.
+--all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`
+(its `outside` lists a thing laid past the room's own walls and floors, in the void), `playwalk --rooms`.
 
 ## Room names
 

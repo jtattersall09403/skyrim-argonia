@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261129T200039",
+ "place_id": "helstrom",
+ "name": "owner #108: the last cave rocks on the world road's bed taken away",
+ "at": "2026-11-29T20:00:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.C7KG8921FZ42XSCKK3MWBQDKXE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.C7KG8921FZ42XSCKK3MWBQDKXE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -54670.45,
+     -611405.38,
+     -208.66
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 10,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D912B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T20:00:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.CKJE5F1JXMWFDGBKFF9ERB8QJP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.CKJE5F1JXMWFDGBKFF9ERB8QJP",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -57640.21,
+     -599306.17,
+     -842.58
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 10,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9134",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T20:00:39Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SEH7E2Y092TR5K283QP5KEMWX2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SEH7E2Y092TR5K283QP5KEMWX2",
+    "base": "Skyrim.esm:0224EE",
+    "kind": "rock",
+    "pos": [
+     -49370.29,
+     -613849.56,
+     -1003.0
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 10,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3D5A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T20:00:39Z"
+  }
+ ]
+}

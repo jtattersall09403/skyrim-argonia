@@ -86,6 +86,8 @@ def kept(copy_of: str | None, room: str | None, cut: dict | None = None) -> froz
     if not copy_of or (not room and not cut):
         return None
     keep = rooms_of(copy_of).get(room, frozenset()) if room else None
+    if cut and cut.get("empty"):
+        return frozenset()      # a room made new keeps nothing of its source cell but its header
     if cut:
         inside = _cut_ids(copy_of, tuple(cut["box"]))
         keep = inside if keep is None else keep & inside

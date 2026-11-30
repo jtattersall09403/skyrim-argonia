@@ -10,6 +10,8 @@ rock piece many metres wide.
 """
 from __future__ import annotations
 
+import math
+
 from tools.places.draft import geom
 from tools.places.draft.cluster import rect_dist
 from tools.places.draft.paths import PathIndex, dist_to_paths
@@ -104,7 +106,7 @@ def stray(world: list[dict], cleared: set, placed: list[dict], bases: dict, path
 
 # the reasons `apply`, `along` and `across` give: the clearance stage's own rows. A draft row with any other reason (a
 # plant cleared off the world's road by the ways check) is another step's and the stage keeps it
-STAGE_WHYS = ("inside a placed footprint", "doorway", "street", "building", "its body lies across a street",
+STAGE_WHYS = ("inside a placed footprint", "doorway", "street", "square", "building", "its body lies across a street",
               "its body stands in a doorway")
 
 
@@ -169,6 +171,19 @@ def along(world: list[dict], clearance: dict, paths: list[dict], cleared: set) -
         p = (r["pos"][0], r["pos"][1])
         if idx.within(p, max(clearance[_cls(r["kind"])]["street"], 0.0)):
             rows.append({"base": r["base"], "pos": [round(v, 1) for v in r["pos"]], "by": "draft", "why": "street",
+                         "ref": r.get("id")})
+    return rows
+
+
+def squares(world: list[dict], open_spaces: list[dict], cleared: set) -> list[dict]:
+    """The rows for world plants rooted inside an open space of the place (`draft.squares`: a square, a market, a
+    landing a crowd stands on, each {at, r}): the space is kept open like a street."""
+    rows = []
+    for r in world:
+        if r.get("kind") not in CLEARED_KINDS or r.get("id") in cleared:
+            continue
+        if any(math.dist(r["pos"][:2], q["at"][:2]) <= float(q.get("r") or 0) for q in open_spaces if q.get("at")):
+            rows.append({"base": r["base"], "pos": [round(v, 1) for v in r["pos"]], "by": "draft", "why": "square",
                          "ref": r.get("id")})
     return rows
 

@@ -238,7 +238,8 @@ class Ids:
         if self.first + BLOCK_SIZE > 0xFFFFFF:
             raise SystemExit("form id blocks exhausted")
         self.path = places / place_id / "formids.json"
-        self.ids: dict[str, int] = json.loads(self.path.read_text()) if self.path.exists() else {}
+        from tools.places import formids
+        self.ids: dict[str, int] = formids.read(places / place_id)
         self.used: set[str] = set()
 
     def __call__(self, key: str) -> str:
@@ -261,7 +262,8 @@ class Ids:
         return self.ids[key]
 
     def save(self) -> None:
-        atomic_json(self.path, self.ids)
+        from tools.places import formids   # in parts past formids.PART_BYTES: formids.json, formids.1.json, ...
+        formids.write(self.path.parent, self.ids)
 
 
 # ---- inputs ---------------------------------------------------------------------------------------------------------
@@ -294,6 +296,11 @@ def place_key(pdir: Path, world_key: str) -> str:
 # the place's files no build step reads: the time log, the promise list and the quest states (the checks read those
 # two: checked_files), the owner's saves and notes (edits/), prose; and its form ids, which the build writes
 NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "states.jsonl", "formids.json"}
+
+
+def formids_part(name: str) -> bool:
+    from tools.places import formids
+    return formids.is_part(name)
 CHECKED_TOO = ("promises.jsonl", "states.jsonl")
 
 
@@ -302,7 +309,7 @@ def built_files(pdir: Path) -> dict[str, str]:
     out = {}
     for p in sorted(pdir.rglob("*")):
         rel = p.relative_to(pdir)
-        if p.is_file() and p.name not in NOT_BUILT and "edits" not in rel.parts and p.suffix != ".md":
+        if p.is_file() and p.name not in NOT_BUILT and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
             out[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
@@ -844,9 +851,12 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
 
 def in_cut(cut: dict | None, pos) -> bool:
     """Whether a source position lies inside a copy's cut ({"box": [x1, y1, x2, y2]} in the source cell's units; no
-    cut: everywhere): a room copied as only one part of its source cell."""
+    cut: everywhere; {"empty": true}: nowhere): a room copied as only one part of its source cell, or a room made new
+    (the source cell's header, its lighting, sound and flags, and none of its refs)."""
     if not cut:
         return True
+    if cut.get("empty"):
+        return False
     x1, y1, x2, y2 = cut["box"]
     return min(x1, x2) <= pos[0] <= max(x1, x2) and min(y1, y2) <= pos[1] <= max(y1, y2)
 
@@ -1022,6 +1032,8 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path) -> dict:
                           "light": sp.get("light"), "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
                           "src_navmesh": list(dict.fromkeys(n["fk"] for n in src.get("navmesh", []))),
                           "src_plugins": src_plugins, "fk_of_src": fk_of_src})
+        if isinstance(sp.get("cut"), dict) and sp["cut"].get("empty"):
+            interiors[-1]["made_new"] = True   # a room made new from a kit: its stairs are walked as ramps
     # links our place files write by our ids (exterior rows, added rows) become form keys; one to nothing is a problem
     import re
     is_key = re.compile(r".+:[0-9A-Fa-f]{6}$").match
@@ -1384,20 +1396,25 @@ def interior_navmesh(I: dict, S: dict, ids: Ids) -> list[dict]:
     return out
 
 
-def recast_refs(rows: list[dict], work: Path, tag: str, ground: bool) -> tuple[list, list]:
+def recast_refs(rows: list[dict], work: Path, tag: str, ground: bool, ramps: bool = False) -> tuple[list, list]:
     """Collision of `rows` (refs of one interior) meshed by the same Recast run as the world's (ArgoniaNav, the same
     params): moved into synthetic cells, meshed, moved back and welded. `ground`: a plane just under the lowest
-    collision (the floor a room's walls stand on), cut away outside the collision's bounds. -> (verts, tris)."""
+    collision (the floor a room's walls stand on), cut away outside the collision's bounds. `ramps`: each stair
+    walked as a ramp over its treads (stair_ramps). -> (verts, tris)."""
     from tools.navmesh import params
     from tools.navmesh.__main__ import NAV_BIN, build_tool as nav_tool
-    coll = []
-    for r in rows:
+
+    def coll_of(r):
         f, local = split_key(r["base"])
-        coll.append({"base": f"{local:06X}:{f}", "pos": r["pos"], "rot": r.get("rot") or [0.0, 0.0, 0.0],
-                     "scale": r.get("scale", 1.0), "formKey": r["fk"], "box": collision_box(r)})
-    tris, _ = place_collide(coll)
+        return {"base": f"{local:06X}:{f}", "pos": r["pos"], "rot": r.get("rot") or [0.0, 0.0, 0.0],
+                "scale": r.get("scale", 1.0), "formKey": r["fk"], "box": collision_box(r)}
+    tris, _ = place_collide([coll_of(r) for r in rows])
     if not len(tris):
         return [], []
+    if ramps:
+        extra = stair_ramps(rows, lambda r: place_collide([coll_of(r)])[0])
+        if len(extra):
+            tris = np.concatenate([np.asarray(tris, float).reshape(-1, 3, 3), extra]).astype(np.asarray(tris).dtype)
     # the room's mesh is a function of its collision, the Recast parameters and the mesher: kept by them
     nav_tool()
     kept = tool_cache("interior_navmesh", [hashlib.sha256(np.ascontiguousarray(tris, np.float64).tobytes()).hexdigest(),
@@ -1477,11 +1494,125 @@ def mesh_navm(I: dict, ids: Ids, verts: list, tris: list) -> dict:
 
 
 def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path) -> list[dict]:
-    """An interior's navmesh when its source has none: its own collision meshed (recast_refs, with a ground plane)."""
+    """An interior's navmesh when its source has none: its own collision meshed (recast_refs, with a ground plane),
+    and in a room made new from a kit each stair walked as a ramp (stair_ramps; a carried room keeps its mesher as
+    it was: ramps over its stairs left islands in Helstrom's jail)."""
     rows = [r for r in S["refs"] if r["space"] == I["space"] and not r.get("disabled")
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
-    verts, tris = recast_refs(rows, work, I["space"], ground=True)
+    verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
+    if I.get("made_new") and tris:
+        verts, tris = reached_only(verts, tris, [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {})
+                                                 .get("to_space") == I["space"] and d["door"].get("to_pos")])
     return [mesh_navm(I, ids, verts, tris)] if tris else []
+
+
+def reached_only(verts: list, tris: list, arrivals: list) -> tuple[list, list]:
+    """A generated room mesh less its islands no way in reaches (the ground plane's remnants under a room made new,
+    walked by nobody, where a walk to a thing standing over one would end): the islands under the arrivals (in plan,
+    within 96 in height), else the largest."""
+    from tools.places.kit import _components
+    comp = _components(tris)
+    V = np.asarray(verts, float)
+    keep = set()
+    for p in arrivals:
+        best = None
+        for i, t in enumerate(tris):
+            a, b, c = V[t[0]], V[t[1]], V[t[2]]
+            d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(d) < 1e-9:
+                continue
+            l1 = ((b[1] - c[1]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[1] - c[1])) / d
+            l2 = ((c[1] - a[1]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[1] - c[1])) / d
+            if min(l1, l2, 1 - l1 - l2) < -0.02:
+                continue
+            dz = abs(l1 * a[2] + l2 * b[2] + (1 - l1 - l2) * c[2] - p[2])
+            if dz <= 96 and (best is None or dz < best[0]):
+                best = (dz, comp[i])
+        if best:
+            keep.add(best[1])
+    if not keep:
+        sizes: dict = {}
+        for c in comp:
+            sizes[c] = sizes.get(c, 0) + 1
+        keep = {max(sizes, key=sizes.get)}
+    kept = [t for t, c in zip(tris, comp) if c in keep]
+    used = sorted({i for t in kept for i in t})
+    remap = {o: n for n, o in enumerate(used)}
+    return [list(verts[i]) for i in used], [[remap[i] for i in t] for t in kept]
+
+
+STAIR = re.compile(r"stair", re.I)
+RAMP_STEP = 32.0      # the stair's treads read every this along its run
+RAMP_INSET = 32.0     # the ramp stands this far in from the stair's side walls
+RAMP_LIFT = 24.0      # the most a ramp is lifted over the line of its end treads to clear the nosings (under a climb)
+
+
+def stair_ramps(rows: list[dict], coll_of) -> np.ndarray:
+    """A stair walked as Bethesda's hand-laid navmesh walks it: a ramp from its lowest tread to its highest over the
+    stair's run, as wide as its treads less RAMP_INSET a side. Its risers stand higher than the agent's climb (the
+    Ayleid stairs' rise 40 to 56 a tread), so Recast alone leaves each flight an island. rows: the room's refs; a
+    stair is a static or building whose base's editor id names a stair; coll_of(row) -> its collision triangles
+    (n, 3, 3) in the room. -> the ramps' triangles (n, 3, 3), wound to face up."""
+    from tools.places.draft import io
+    edid = {k: (v.get("edid") or "") for k, v in io.catalogue_bases({r["base"] for r in rows}).items()}
+    out = []
+    for r in rows:
+        name = r.get("base_edid") or edid.get(r["base"], "")
+        if r.get("kind") not in ("static", "building") or not STAIR.search(name):
+            continue
+        t = np.asarray(coll_of(r), float).reshape(-1, 3, 3)
+        if not len(t):
+            continue
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        up = n[:, 2] / np.maximum(np.linalg.norm(n, axis=1), 1e-9) > 0.6
+        C = t[up].mean(1)
+        if len(C) < 4:
+            continue
+        rz = float((r.get("rot") or [0, 0, 0])[2])
+        ax, ay = np.cos(-rz), np.sin(-rz)          # the piece's own +X in the room (clockwise turns, Rz(-rz))
+        u = (C[:, 0] - r["pos"][0]) * ax + (C[:, 1] - r["pos"][1]) * ay           # along the run
+        w = -(C[:, 0] - r["pos"][0]) * ay + (C[:, 1] - r["pos"][1]) * ax          # across it
+        mid = np.abs(w) <= max(np.percentile(np.abs(w), 50), 48.0)   # the treads' middle half
+        bins = {}
+        for uu, zz in zip(u[mid], C[mid, 2]):
+            k = int(np.floor(uu / RAMP_STEP))
+            bins[k] = max(bins.get(k, -1e9), zz)
+        if len(bins) < 3:
+            continue
+        ks = sorted(bins)
+        lo_k, hi_k = min(ks, key=lambda k: bins[k]), max(ks, key=lambda k: bins[k])
+        if bins[hi_k] - bins[lo_k] < 48.0 or lo_k == hi_k:
+            continue    # no rise: a landing, not a stair
+        u0, u1 = (lo_k + 0.5) * RAMP_STEP, (hi_k + 0.5) * RAMP_STEP
+        half = max(float(np.percentile(np.abs(w), 95)) - RAMP_INSET, 32.0)
+        z0, z1 = bins[lo_k], bins[hi_k]
+
+        def at(uu, ww, z):
+            return [r["pos"][0] + uu * ax - ww * ay, r["pos"][1] + uu * ay + ww * ax, z]
+        # a strip from the lowest tread to the highest, its ends on the end treads, bowed up (a half sine, at most
+        # RAMP_LIFT) just enough to lie over every nosing between (a nosing over the ramp would cut it)
+        step = 1 if hi_k > lo_k else -1
+        ks_run = list(range(lo_k, hi_k + step, step))
+        bow = 0.0
+        for i, k in enumerate(ks_run[1:-1], 1):
+            s = math.sin(math.pi * i / (len(ks_run) - 1))
+            line = z0 + (z1 - z0) * ((k + 0.5) * RAMP_STEP - u0) / (u1 - u0)
+            if k in bins and s > 0.2:
+                bow = max(bow, (bins[k] - line) / s)
+        bow = min(max(bow, 0.0), RAMP_LIFT)
+        prof = []
+        for i, k in enumerate(ks_run):
+            uu = (k + 0.5) * RAMP_STEP
+            line = z0 + (z1 - z0) * (uu - u0) / (u1 - u0)
+            prof.append((uu, line + bow * math.sin(math.pi * i / (len(ks_run) - 1))))
+        for (ua, za), (ub, zb) in zip(prof[:-1], prof[1:]):
+            a, b, c, d = at(ua, -half, za), at(ua, half, za), at(ub, half, zb), at(ub, -half, zb)
+            for tri in ((a, b, c), (a, c, d)):
+                tri = np.asarray(tri, float)
+                if np.cross(tri[1] - tri[0], tri[2] - tri[0])[2] < 0:
+                    tri = tri[::-1]
+                out.append(tri)
+    return np.asarray(out, float).reshape(-1, 3, 3)
 
 
 def components(tris: list) -> np.ndarray:

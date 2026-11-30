@@ -745,3 +745,19 @@ def test_two_quest_states_no_state_shows_together_may_stand_in_each_other():
     rows = [dict(r, kind="static", space="exterior", pos=[0.0, 0.0, 5.0], rot=[0, 0, 0], scale=1.0, bounds=box)
             for r in (foul, amber)]
     assert CK.overlap_pairs(rows, states=sts) == [] and CK.overlap_pairs(rows)
+
+
+def test_a_plain_marker_no_package_goes_to_holds_no_ground():
+    """A quest state's enable parent (a plain XMarker) on ground nothing reaches is a handle, not a placement; a
+    marker a package goes to, or an idle marker, still holds its ground."""
+    ground = nav(k(0x600, W), "exterior", (0, 0), 1000, 1000, 2000, 2000, 100)
+    ctx = {"navs": {ground.fk: ground}, "dump": {"packages": [{"location": k(0x11)}]},
+           "plan": {"refs": [
+               {"fk": k(0x10), "base": C.XMARKER, "kind": "marker", "space": "exterior", "pos": [1500.0, 1500.0, 100.0]}]}}
+    assert C.held_triangles(ctx, ctx["navs"]) == {}
+    ctx["plan"]["refs"].append({"fk": k(0x11), "base": C.XMARKER, "kind": "marker", "space": "exterior",
+                                "pos": [1200.0, 1200.0, 100.0]})
+    assert C.held_triangles(ctx, ctx["navs"])
+    ctx["plan"]["refs"] = [{"fk": k(0x12), "base": "Skyrim.esm:052FF5", "kind": "marker", "space": "exterior",
+                            "pos": [1500.0, 1500.0, 100.0]}]
+    assert C.held_triangles(ctx, ctx["navs"])

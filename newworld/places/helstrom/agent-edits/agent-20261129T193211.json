@@ -1,0 +1,221 @@
+{
+ "save_id": "agent-20261129T193211",
+ "place_id": "helstrom",
+ "name": "owner #108: the carpenter's hut beds on the rustic frame of its own beds",
+ "at": "2026-11-29T19:32:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK539SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK539SWAP",
+    "base": "ArgoniaOwn.esp:000A4A",
+    "kind": "furniture",
+    "pos": [
+     8166.6816,
+     -2817.4028,
+     6798.864
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Oomee-Tal (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:06E9C2"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T19:32:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK575SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     8166.6816,
+     -2817.4028,
+     6799.217
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "ArgoniaOwn.esp:000A4A",
+    "why": "the rustic log frame of the carpenter hut own beds, which fits its corners where the plank frame cut into the table and shelf (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-29T19:32:11Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK540SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK540SWAP",
+    "base": "ArgoniaOwn.esp:000A4A",
+    "kind": "furniture",
+    "pos": [
+     8593.695,
+     -2878.4768,
+     6798.551
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:1CC15A",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Zhasa-Lok (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-11-29T19:32:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK576SWAP",
+    "base": "ArgoniaOwn.esp:000A52",
+    "kind": "furniture",
+    "pos": [
+     8593.695,
+     -2878.4768,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:1CC15A",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "ArgoniaOwn.esp:000A4A",
+    "why": "the rustic log frame of the carpenter hut own beds, which fits its corners where the plank frame cut into the table and shelf (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-11-29T19:32:11Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK541SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK541SWAP",
+    "base": "ArgoniaOwn.esp:000A4B",
+    "kind": "furniture",
+    "pos": [
+     8332.497,
+     -2906.7603,
+     6798.551
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:1CC150",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Leeshaa (W2), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-11-29T19:32:11Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK577SWAP",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8332.497,
+     -2906.7603,
+     6798.904
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "owner": {
+     "owner": "King of the Murkmire.esp:1CC150",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "swapped_from": "ArgoniaOwn.esp:000A4B",
+    "why": "the rustic log frame of the carpenter hut own beds, which fits its corners where the plank frame cut into the table and shelf (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-11-29T19:32:11Z"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "save_id": "agent-20261129T235705",
+ "place_id": "helstrom",
+ "name": "the safe house: the low dresser eased off the screen; the over-long bench taken out",
+ "at": "2026-11-29T23:57:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK483SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -5820.4023,
+     19096.562,
+     14771.804
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000015
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -5802.402,
+     19078.562,
+     14771.804
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000015
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-29T23:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK609SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -5998.746,
+     19199.658,
+     14771.33
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000019
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -6022.746,
+     19199.658,
+     14771.33
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000019
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-29T23:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK483SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK483SWAP",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -5802.402,
+     19078.562,
+     14771.804
+    ],
+    "rot": [
+     0,
+     0,
+     0.6000015
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "King of the Murkmire rustic bench for the Nordic common bench (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02E6CF",
+    "swapped_src": "Black Marsh.esm:1E43BB"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-29T23:57:05Z"
+  }
+ ]
+}

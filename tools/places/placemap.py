@@ -604,8 +604,8 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     refs += [{"id": r["id"], "kind": r["kind"], "base": r.get("base"), "pos": [r1(r["pos"][0]), r1(r["pos"][1])], "rot": [0, 0, 0],
               "scale": r.get("scale") or 1} for r in ext if r["id"] not in have and (r.get("kind") in ("door", "tree") or r["id"] in keep)]
     model_of = {r["base"]: (bases.get(r["base"]) or {}).get("model", "").lower() for r, _, _ in posed}
-    paths = [{"id": q["id"], "kind": q.get("kind"), "width": q.get("width") or 160,
-              "points": [[r1(v[0]), r1(v[1])] for v in q.get("points") or []]} for q in streets]
+    paths = [{"id": q["id"], "kind": q.get("kind"), "width": q.get("width") or 160, "name": q.get("name"),
+              "style": q.get("style"), "points": [[r1(v[0]), r1(v[1])] for v in q.get("points") or []]} for q in streets]
     ys = [v for r, g, a in posed for v in (g.box[1], g.box[3])] or [centre[1]]
     return {"key": k, "version": VERSION, "place_id": pid, "title": rec.get("name") or pid,
             "kind": rec.get("place_kind_id"), "centre": [r1(centre[0]), r1(centre[1])], "extent": r1(extent),
@@ -614,7 +614,53 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
             "models": models, "structures": st, "doors": doors, "rooms": {s: {"name": room_names[s], "doors": c} for s, c in chain.items()},
             "people": pout, "services": services, "notable": notable, "quests": quests,
             "roads": roads, "ways_in": ways, "refs": refs, "base_models": model_of, "paths": paths,
+            "porches": porches(posed, doors, model_of),
+            "squares": [{"name": q.get("name"), "at": q.get("at"), "r": q.get("r"), "why": q.get("why")}
+                        for q in ((place.get("draft") or {}).get("squares") or [])],
             "ground": ground_grid(gdir, centre, extent)}
+
+
+PORCH_SPREAD = 30.0   # degrees: a model's doored copies (two at least) must agree this well on which side their doors open
+
+
+def porches(posed, doors: list[dict], model_of: dict) -> list[dict]:
+    """Every house's way in, doored or not: a building model whose doored copies in the place agree on the side their
+    door's arrival lies (in the model's own frame) has that side as its front, and every copy of it, a door on it or
+    not, has a porch there: {ref, model, at (the front's point where the arrival lies), dir (outward), door (the door's
+    id, or None for a porch the source left with no door)}. A doorless porch is what a player still reads as a way in."""
+    by = {r["id"]: r for r, _, _ in posed}
+
+    def local(r, x, y):
+        rz = float((r.get("rot") or [0, 0, 0])[2])
+        c, s, sc = math.cos(rz), math.sin(rz), float(r.get("scale") or 1)
+        dx, dy = x - r["pos"][0], y - r["pos"][1]
+        return (dx * c - dy * s) / sc, (dx * s + dy * c) / sc
+    seen: dict[str, list] = {}
+    door_of: dict[str, str] = {}
+    for d in doors:
+        r = by.get(d.get("structure") or "")
+        if r is None or not d.get("arrival"):
+            continue
+        door_of[r["id"]] = d["id"]
+        seen.setdefault(model_of.get(r["base"]) or "", []).append(local(r, d["arrival"][0], d["arrival"][1]))
+    fronts = {}
+    for m, uv in seen.items():
+        angs = [math.atan2(v, u) for u, v in uv]
+        mid = math.atan2(sum(math.sin(a) for a in angs), sum(math.cos(a) for a in angs))
+        if m and len(uv) >= 2 and all(abs(math.degrees((a - mid + math.pi) % (2 * math.pi) - math.pi)) <= PORCH_SPREAD for a in angs):
+            dist = sorted(math.hypot(u, v) for u, v in uv)[len(uv) // 2]
+            fronts[m] = (math.cos(mid) * dist, math.sin(mid) * dist)
+    arrival = {d["structure"]: d["arrival"] for d in doors if d.get("arrival") and d.get("structure")}
+    out = []
+    for r, _, _ in posed:
+        f = fronts.get(model_of.get(r["base"]) or "")
+        if r["kind"] != "building" or (f is None and r["id"] not in arrival):
+            continue
+        at = arrival[r["id"]][:2] if r["id"] in arrival else \
+            to_world([f], r["pos"], float((r.get("rot") or [0, 0, 0])[2]), float(r.get("scale") or 1))[0]
+        out.append({"ref": r["id"], "model": model_of.get(r["base"]), "at": [r1(at[0]), r1(at[1])],
+                    "dir": unit([at[0] - r["pos"][0], at[1] - r["pos"][1]]), "door": door_of.get(r["id"])})
+    return out
 
 
 def ground_grid(gdir: Path, centre, extent, n: int = 128) -> dict | None:
@@ -718,6 +764,25 @@ def roads_near(centre, extent, posed, place_rows, rid):
                                  "from": [place_rows.get(frm, {}).get("name") or frm] if frm else [],
                                  "label": f"The {rd.get('road_class_id') or 'world'} road" + (f" from {place_rows.get(frm, {}).get('name') or frm}" if frm else "")})
                     break
+    # the place's own road node (where the world's roads say they reach it), when no structure stands near it: the
+    # roads ending there come into the place at the node, one way in for all of them, looking toward the place
+    here = next((n for n in nodes.values() if n.get("kind") == "place" and n.get("place_id") == rid), None)
+    if here is not None:
+        hp = (here["world_x"], here["world_y"])
+        hub = [r for r in roads_db.values() if here["id"] in (r["from_node_id"], r["to_node_id"])]
+        if hub and not near_struct(hp) and math.hypot(hp[0] - centre[0], hp[1] - centre[1]) < R:
+            names = []
+            for r in hub:
+                far = r["to_node_id"] if r["from_node_id"] == here["id"] else r["from_node_id"]
+                frm = named_from(far, {here["id"]})
+                nm = (place_rows.get(frm, {}).get("name") or frm) if frm else None
+                if nm and nm not in names:
+                    names.append(nm)
+            ways.append({"id": f"road-hub:{here['id']}", "kind": "road", "class": hub[0].get("road_class_id"),
+                         "at": [r1(hp[0]), r1(hp[1])], "look": unit([centre[0] - hp[0], centre[1] - hp[1]]),
+                         "road": ",".join(sorted(r["id"] for r in hub)), "from": names,
+                         "label": "The road hub where the roads" + (" from " + ", ".join(names) if names else "")
+                                  + " meet"})
     merged = []
     for w in ways:
         if any(math.hypot(w["at"][0] - m["at"][0], w["at"][1] - m["at"][1]) < WAY_GAP for m in merged):
