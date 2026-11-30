@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261130T170315",
+ "place_id": "outpost-m6-m66",
+ "name": "a fallen cypress, a mossy boulder and its stump on the crest of the rise west of the camp: the reed hide unseen from the raised south-west platform's beds (the owner, #108)",
+ "at": "2026-11-30T17:03:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK010PLACE",
+    "base": "King of the Murkmire.esp:03A58B",
+    "kind": "tree",
+    "pos": [
+     -83010.0,
+     139420.0,
+     225.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13963
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -50.0
+    },
+    "why": "a fallen cypress lying along the crest of the rise west of the camp: with the rock and the stump beside it, it breaks the line from the raised south-west platform's beds to the reed hide by the pool (the owner, #108: the hide unseen from the place)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:03:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK011PLACE",
+    "base": "King of the Murkmire.esp:83AE5B",
+    "kind": "rock",
+    "pos": [
+     -82940.0,
+     139010.0,
+     264.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -15.0
+    },
+    "why": "a mossy boulder on the crest of the rise at the fallen cypress's south end, part of the cover between the south-west platform and the reed hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T17:03:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK012PLACE",
+    "base": "King of the Murkmire.esp:44E913",
+    "kind": "tree",
+    "pos": [
+     -83090.0,
+     139860.0,
+     255.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    },
+    "why": "the cut stump the fallen cypress broke from, at its north end on the crest of the rise",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T17:03:15Z"
+  }
+ ]
+}

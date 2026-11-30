@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261130T170328",
+ "place_id": "outpost-m6-m66",
+ "name": "two sap-takers turned to face south, their backs to the hide and the note (the owner's sneak way, note n3)",
+ "at": "2026-11-30T17:03:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -89600.0,
+     139280.0,
+     175.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.1416
+    ],
+    "why": "by hand: sitting on the rising ground south of the reed hide by the pool, facing south, his back to the hide, the hide and its reeds between him and the note's crate (11 m), the shooting reeds 8 m to his east"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-1",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-1",
+    "space": "exterior",
+    "pos": [
+     -89600.0,
+     139280.0,
+     175.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.71
+    ],
+    "why": "by hand: sitting on the rising ground south of the reed hide by the pool, his back to the hide, the hide and its reeds between him and the note's crate (11 m), the shooting reeds 8 m to his east"
+   },
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:03:28Z"
+  },
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "quest": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -89760.0,
+     139160.0,
+     164.5
+    ],
+    "rot": [
+     0,
+     0,
+     3.1416
+    ],
+    "why": "by hand: asleep on the ground south of the hide beside the other two, 12 m from the note's crate, facing south with his back to the hide"
+   },
+   "before": {
+    "id": "quest.main.mn03/npc.mn03.sap-taker-3",
+    "quest": "quest.main.mn03",
+    "ref": "npc.mn03.sap-taker-3",
+    "space": "exterior",
+    "pos": [
+     -89760.0,
+     139160.0,
+     164.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "why": "by hand: asleep on the ground south of the hide beside the other two, 12 m from the note's crate"
+   },
+   "call": "fault",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T17:03:28Z"
+  }
+ ]
+}
