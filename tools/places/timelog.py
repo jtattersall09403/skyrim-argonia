@@ -212,13 +212,6 @@ def report(rows: list[dict], gap: float = 60.0) -> dict:
     passes = [r for r in rows if r.get("t") == "pass"]
     t0 = min(_t(r) for r in rows)
     t1 = max(r.get("end", r.get("at", 0.0)) for r in rows)
-    ph: dict[str, float] = {}
-    for i, m in enumerate(marks):
-        b = marks[i + 1]["at"] if i + 1 < len(marks) else t1
-        ph[m["name"]] = ph.get(m["name"], 0.0) + max(0.0, b - m["at"])
-    before = (marks[0]["at"] - t0) if marks else (t1 - t0)
-    if before > 0.5:
-        ph["(before the first phase marker)"] = before
     pas, openp = [], None
     for p in passes:
         if p["edge"] == "start":
@@ -228,6 +221,16 @@ def report(rows: list[dict], gap: float = 60.0) -> dict:
             openp = None
     if openp:
         pas.append((openp["what"], openp["at"], t1))
+    ph: dict[str, float] = {}
+    for i, m in enumerate(marks):
+        b = marks[i + 1]["at"] if i + 1 < len(marks) else t1
+        ends = [e for _, a, e in pas if a <= m["at"] < e]
+        if ends:   # a phase ends with its pass: the time between passes is no phase's
+            b = min(b, max(ends))
+        ph[m["name"]] = ph.get(m["name"], 0.0) + max(0.0, b - m["at"])
+    before = (marks[0]["at"] - t0) if marks else (t1 - t0)
+    if before > 0.5:
+        ph["(before the first phase marker)"] = before
 
     def inpass(x):
         return any(a <= x <= b for _, a, b in pas)

@@ -193,3 +193,14 @@ def test_handover_warns_of_an_open_pass_but_does_not_fail(pdir):
     timelog.main(["fen", "phase", "check"])
     ok, line = handover.timelog_marked(d)
     assert ok and "still open" in line and "pass end" in line
+
+
+def test_a_phase_ends_with_its_pass():
+    rows = [{"t": "pass", "at": 0.0, "edge": "start", "what": "a", "id": "p0"},
+            {"t": "phase", "at": 10.0, "name": "waiting on lead", "pass": "p0"},
+            {"t": "pass", "at": 20.0, "edge": "end", "what": "a", "pass": "p0"},
+            {"t": "pass", "at": 1000.0, "edge": "start", "what": "b", "id": "p1000"},
+            {"t": "phase", "at": 1010.0, "name": "check", "pass": "p1000"},
+            {"t": "pass", "at": 1030.0, "edge": "end", "what": "b", "pass": "p1000"}]
+    rep = timelog.report(rows)
+    assert rep["phases"]["waiting on lead"] == 10.0 and rep["phases"]["check"] == 20.0
