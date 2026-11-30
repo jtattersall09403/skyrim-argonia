@@ -5,10 +5,9 @@ game: nothing is centred or turned. Measured from the real triangles, cut by a p
 usage: weapon.py scene NIF out.glb [px]            the donor's visible lit shapes (no scabbard, no blood) as a GLB
        weapon.py slices GLB AXIS                   the slice table (AXIS 0, 1 or 2): cm along, the two extents, the centre
        weapon.py view OUT.png TITLE=GLB [...] [--frame=CM --cy=CM]   broad face, edge and end-on views of every model, one scale; --frame zooms on the origin (CM across, centred CM along the long axis)"""
-import io, json, os, sys, threading, http.server, functools, socketserver, shutil
+import json, os, sys, threading, http.server, functools, socketserver, shutil
 from pathlib import Path
 import numpy as np, trimesh
-from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.newart.held import reader
 from tools.places.assets.nifglb import dump
