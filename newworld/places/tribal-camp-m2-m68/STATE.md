@@ -13,7 +13,7 @@ native law.
 - The guards' question is case (a): a hostile-held camp. MN04's three guards (hostile, enabled from the start) belong
   among the camp's people. `spacing` reads `place_danger.disposition_id` and does not judge a hostile-held place's
   quest hostiles or what they guard. `draft.plan.hostiles` says person by person who each of the eight is.
-- On a hut camp's indoors rule, the six residents work at their spots by the fire camp from 8 to 12, then keep to the
+- On a hut camp's indoors rule, four residents work at their spots by the fire camp 8 to 12 and Druuz and Nakhoo 12 to 16; otherwise they keep to the
   longhouse (Hesseth in the cellar with the pay). That puts 67% of their day indoors. Sileeth and Vuxalt spend the
   late evening at the fire camp, the other four at home. No law chest.
 - The promises p13 and p19 now point at today's reworded MN03 and MN04 lines. The stale overlap entry (the sleeping
@@ -26,7 +26,7 @@ native law.
 **Last check (2026-11-30).**
 - Build and check: 17 of 17 green, with 5 accepted overlaps. The built check is current.
 - `spacing`: 0 failing.
-- `draft people`: changes nothing, because the residents' routines are marked `routine_hand`.
+- `draft people` (fixed stage): 6 kept as hand-set; indoors at 13:00 67% (measure 64%), at 21:00 67% (measure 65%).
 - `handover`: clean.
 
 **Next.** Nothing is owed by the place. The quest lane owns the guards' faction and Jeeta-Sakka's casting.

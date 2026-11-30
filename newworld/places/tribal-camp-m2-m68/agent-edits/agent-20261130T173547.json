@@ -1,0 +1,434 @@
+{
+ "save_id": "agent-20261130T173547",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: Druuz and Nakhoo work the afternoon at the fire camp, so the camp is never empty by day",
+ "at": "2026-11-30T17:35:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.5M6BY4FP7QPYAMZNP3M5SWF84N",
+    "name": "Druuz",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:74476C",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 16,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.5M6BY4FP7QPYAMZNP3M5SWF84N",
+    "name": "Druuz",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:74476C",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E4B",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44088,
+      125787
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E4B",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44088,
+        125787
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "note": "Druuz works the afternoon at the fire camp, so the camp is never empty by day",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:35:47Z"
+  },
+  {
+   "op": "person.edit",
+   "space": "exterior",
+   "person": {
+    "id": "tribal-camp-m2-m68.MRBME68XR0QSKQ2K3MXFT36RFQ",
+    "name": "Nakhoo",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12F5",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E51",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E51",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 12,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44191,
+        125804
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 16,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "before": {
+    "id": "tribal-camp-m2-m68.MRBME68XR0QSKQ2K3MXFT36RFQ",
+    "name": "Nakhoo",
+    "household": {
+     "id": "tribal-camp-m2-m68.household.DushnikhYalLonghouse",
+     "relation": "kin"
+    },
+    "base_from": "King of the Murkmire.esp:1D12F5",
+    "role": "resident",
+    "home": "DushnikhYalLonghouse",
+    "bed": {
+     "space": "DushnikhYalLonghouse",
+     "ref": "Skyrim.esm:097E51",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -44191,
+      125804
+     ],
+     "radius": 512
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "tribal-camp-m2-m68.crime",
+      "rank": 0
+     },
+     {
+      "faction": "tribal-camp-m2-m68.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "ref": "Skyrim.esm:097E51",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 4,
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -44191,
+        125804
+       ],
+       "radius": 512
+      }
+     },
+     {
+      "start": 12,
+      "hours": 6,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 2,
+      "kind": "eat",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "DushnikhYalLonghouse",
+       "radius": 1024
+      }
+     }
+    ],
+    "routine_hand": true
+   },
+   "call": "fault",
+   "note": "Nakhoo works the afternoon at the fire camp, so the camp is never empty by day",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-11-30T17:35:47Z"
+  }
+ ]
+}
