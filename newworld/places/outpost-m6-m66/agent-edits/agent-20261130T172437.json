@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261130T172437",
+ "place_id": "outpost-m6-m66",
+ "name": "two mud-and-stone piles dressing the steep step of the world ground at the pool's tip by the reed hide",
+ "at": "2026-11-30T17:24:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK014PLACE",
+    "base": "King of the Murkmire.esp:065B5C",
+    "kind": "rock",
+    "pos": [
+     -90270.0,
+     140450.0,
+     29.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48353
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -40.0
+    },
+    "why": "mud and stones dressing the steep step of the world ground where the pool east of the reed hide meets its bank (place-site: steep banks dressed with rock; the land brush cannot reach outside the footprint)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T17:24:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK020PLACE",
+    "base": "King of the Murkmire.esp:065BD4",
+    "kind": "rock",
+    "pos": [
+     -90280.0,
+     140640.0,
+     26.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -35.0
+    },
+    "why": "mud and stones dressing the steep step of the world ground at the pool by the reed hide, north of the first pile",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T17:24:37Z"
+  }
+ ]
+}
