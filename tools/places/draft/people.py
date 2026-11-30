@@ -222,6 +222,13 @@ def give_to_residents(folk: list[dict], gives: list[dict], identities: dict[str,
     tree's ref: the worms run in its roots), where there is one. Returns the people given a promise."""
     out = []
     for g in sorted(gives, key=lambda r: r["seq"]):
+        named = minder(g.get("place_id")) if g["give_kind_id"] == "communion" else None
+        if named:      # a communion an earlier draft gave by the trade match is taken back from the wrong holder
+            name_of = {p["id"]: (identities.get(p["id"]) or {}).get("name") or p.get("name") for p in folk}
+            if any(name_of[p["id"]] == named for p in folk):
+                for p in folk:
+                    if name_of[p["id"]] != named and any(s.get("seq") == g["seq"] for s in p.get("services") or []):
+                        p["services"] = [s for s in p["services"] if s.get("seq") != g["seq"]]
         if PERSON_GIVES.get(g["give_kind_id"]) != "resident" or any(
                 s.get("seq") == g["seq"] for p in folk for s in p.get("services") or []):
             continue

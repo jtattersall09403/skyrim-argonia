@@ -32,6 +32,17 @@ def test_the_communion_goes_to_the_named_minder(place_id, name):
     assert (who.get(p["id"]) or {}).get("name", p.get("name")) == name
 
 
+def test_a_communion_held_by_the_wrong_person_moves_to_the_named_minder():
+    folk, gives, who = _real("helstrom")
+    if not gives or not who:
+        pytest.skip("helstrom has no communion give or no people source")
+    wrong = next(p for p in folk if p.get("role") == "resident")
+    wrong["services"].append({"seq": gives[0]["seq"], "kind": "communion", "detail": gives[0].get("detail")})
+    people.give_to_residents(folk, gives, who)
+    holders = [p for p in folk if any(s.get("kind") == "communion" for s in p["services"])]
+    assert len(holders) == 1 and (who.get(holders[0]["id"]) or {}).get("name", holders[0].get("name")) == "Taleeka-Ma"
+
+
 def test_a_minder_not_of_the_place_falls_back_to_the_trade_match(capsys, tmp_path):
     folk = [{"id": "x.p0", "role": "resident", "name": "Hatheel", "services": []}]
     gives = [{"place_id": "nowhere", "seq": 1, "give_kind_id": "communion", "detail": "the Hist's communion", "count": 1}]
