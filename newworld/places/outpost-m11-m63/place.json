@@ -96,7 +96,25 @@
      "verdict": "kept",
      "why": "kept as built: the camp's high deck, now with a warden's tent; the ramp that climbed from it to the towers pruned"
     }
-   ]
+   ],
+   "hostiles": [
+    {
+     "what": "the weir with MN02's two young crocodiles, two mudcrabs, the offal stones and Sithis' beard",
+     "where": "across the creek beyond its bend, some 100 m east of the decks: the weir across the water at (-107100, 165250), Sithis' beard on the log walk's north bank end, crocodile-1 in the shallows a few strides downstream of it, crocodile-2 on the mud further down facing the offal stones, the stones and both mudcrabs at the north bank's water's edge beyond them (98 to 121 m from the nearest stop)",
+     "reasoning": "Who lives here and what they see: five weir-wardens on the pool's north bank. Zee-nassa (day watch, she leads) walks the camp's loop from the way in down the decks' west side to the bank mats from 9 to 21 and sleeps on the fifth deck; Ula-ja (night watch) walks the same loop from 21 to 9 and sleeps on the high deck; Heeta-daro and Nur-daro sleep on the bank mats west of the decks and spend the day round them and the cook fire; Dee-kai sleeps on the fourth deck by the landing and guts the catch on the landing deck, the stop nearest the water. From every one of these stops they see the camp's pool, its banks and the creek running east out of it for some 40 m: a crocodile there would be seen at once, and they would go down with spears and kill it, as Ula-ja's watch is set to do. Some 60 m east of the decks the creek bends north-east and runs down into a cut between banks a metre or more high, and from no stop of the camp, and not from the way in, can anyone see the water or the north bank beyond that bend. So the weir stands there, with everything that belongs to it (the owner's notes g2 and g3: the whole lot further along the water, so the crocodiles never meet the wardens or the player arriving at the camp). The wardens keep the weir but keep off it while the young crocodiles hold the water under it: they empty the traps on the landing, and no stop of theirs is set at the weir. The player comes from the camp along the north bank and reaches the weir's north end first: the moss lies there on the log walk, crocodile-1 a few strides downstream and crocodile-2 facing away from the weir towards the stones, so the moss can be reached by sneaking, by shooting from the log walk or by fighting."
+    },
+    {
+     "what": "the thief's sack of eels and coin (a treasure give the wardens have not found)",
+     "where": "in the reeds at the weir's north end, beside the log walk (about 104 m from the nearest stop)",
+     "reasoning": "The wardens find their traps robbed at dawn but cannot see the weir's reeds from the camp beyond the bend; the sack lies where a thief working the traps by night would leave it, out of their sight."
+    }
+   ],
+   "indoors": {
+    "kind": "outpost",
+    "services": "none: the wardens sell nothing; the record's gives (fishing, the cooking pot, the weir moss) are outdoor things",
+    "day": "no share owed: an outpost with no building (place-routines, Indoors by kind of place); the wardens sleep in their tents on the decks",
+    "buildings": "none: tents on decks, no enterable building"
+   }
   },
   "accepted": [
    {
