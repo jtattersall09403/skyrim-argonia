@@ -2149,5 +2149,14 @@
   "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): Sink Or Swim's movement-speed fix for Underwater Combat (#108)",
   "linked_or_forked_by": "none: depended on as the player’s own download",
   "notes": "author meh321. Credited for its engine bug fixes; we ship nothing of it."
+ },
+ {
+  "name": "Jokerine's Misc Resources (Nexus 801)",
+  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/801",
+  "version": "Only Signs v2 (mods/dependencies.json row jokerine-misc-resources)",
+  "licence": "free to use (its description)",
+  "used_by": "the trade signs of every trader in the new world: our painted marks on its boards (nw-art A7)",
+  "linked_or_forked_by": "our sign records reuse its boards with our textures",
+  "notes": "author Jokerine. Credited for the sign boards."
  }
 ]
