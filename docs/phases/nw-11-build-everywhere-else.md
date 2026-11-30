@@ -8,4 +8,4 @@ Build all of the remaining places in their entirety, including NPCs (and routine
 
 ## New art in this phase (added by the lead)
 
-- **Tailfall Mound** (lilmothiit-ruin-23-m103): its carved doorposts (a ring of tails) and the lintel with the kit-fable are made when it is drafted, by `place-plan` step 3 (A11). Every other place as nw-08: emblems, signs, weapons, the room kit, and any Xanmeer trial still open (A6, A7, A12, A13, A15). The rows are in [nw-art](nw-art.md).
+- **Tailfall Mound** (lilmothiit-ruin-23-m103): its carved doorposts (a ring of tails) and the lintel with the kit-fable are made when it is drafted, by `place-plan` step 3 (A11). Every other place as nw-08: emblems, signs, weapons, the room kit, and any Xanmeer trial still open (A6, A7, A12, A13, A15). The rows are in [nw-art](nw-art.md). Before its first village, the made small hut shells and the collision tool they need (A22).
