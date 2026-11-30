@@ -84,7 +84,16 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers, doors and the Talos shrine swapped for held native
    pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
    Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
-7. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
+7. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
+   new art this place is the moment for (`newworld/sources/art/at-draft.json`, keyed on the record: a Xanmeer's
+   overgrown ruin pieces, a chamber or a carving the record names). For each row it lists, stop here: make the pieces
+   by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the budget of
+   `docs/phases/nw-art.md`), lay them in this place's draft beside the held pieces they would replace, capture them at
+   2, 8 and 30 m, and where the row has an `owner_check` post its question with the captures (`tooling/owner_inbox.py
+   --post`) the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
+   (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is
+   owed.
+8. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
    fresh from the new source: `source_id` set to the mark's, the mark removed, then this skill and `place-site` from
    the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.
 

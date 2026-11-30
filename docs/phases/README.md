@@ -9,7 +9,7 @@
 > [nw-05c](nw-05c-factions-overhaul.md), [nw-06](nw-06-build-slice-places.md), [nw-07](nw-07-build-opening-act.md),
 > [nw-08](nw-08-build-slice-2-places.md), [nw-09](nw-09-build-quest-places.md),
 > [nw-10](nw-10-implement-major-quests.md), [nw-11](nw-11-build-everywhere-else.md),
-> [nw-12](nw-12-implement-remaining-quests.md), and beside them all [nw-magic](nw-magic.md). Working papers: [research/](research/).
+> [nw-12](nw-12-implement-remaining-quests.md), and beside them all [nw-magic](nw-magic.md) and [nw-art](nw-art.md). Working papers: [research/](research/).
 
 Goal: Create a new worldspace in parallel with our main work in this repo (which focuses on building out quests, factions, NPCs and dialogue in the BM&V worldspace).
 
