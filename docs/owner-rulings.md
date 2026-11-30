@@ -1538,3 +1538,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   every change that follows from a ruling without handing it back to him: the least change that meets the rule,
   reported in plain words (what moved, from where to where, why). "What he placed is never moved" still holds
   for taste and look; it gives way only to a rule he made afterwards (skills place-system and place-story).
+
+## 2026-11-30: out of sight only where the logic needs it; the distance is for everything
+
+- His words (in session): "I don't think mudcrabs *necessarily* need to be \"out of sight\" do they? ... mudcrabs
+  and secret/hidden Unbound agents aren't really the same ... It's not a blanket out of sight rule on everything,
+  it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though".
+- What was wrong: the rule written that morning made every hostile both distant and unseen.
+- The rule now (skill place-story, "Who sees what"): the minimum distance holds for every hostile and hidden
+  thing. Out of sight is required only where the place's people, seeing the thing, would act on it: a thing the
+  story needs unfound, and enemies or people there in secret. Wild creatures need the distance alone. The
+  drafter says which applies in the plan's hostiles row, and the spacing check tests sight for those rows only.

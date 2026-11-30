@@ -30,36 +30,47 @@ A quest person who lives in the place is cast as the place's person in that role
 
 ## Who sees what: hostiles and hidden things
 
-The rule holds for everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
-inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
+A friendly place stays friendly, and what its people could see and would act on, they would have dealt with. Two
+rules follow, one for everything and one only where the story's own logic calls for it. Both are judged against the
+place's **friendly stops**: every bed, work spot, day spot and wander centre of its people, its quest people who are
+not hostile, its outdoor doors, its landing and travel arrival, its map marker.
 
-A friendly place stays friendly, and what its people could see they would have dealt with. Two kinds of spot are
-placed against the place's own people, its **friendly stops** (every bed, work spot, day spot and wander centre of
-its people, its quest people who are not hostile, its outdoor doors, its landing and travel arrival, its map marker):
+**Distance, for every hostile and every hidden thing.** A hostile (a quest's creature or foe, a camp of enemies, a
+beast the story or the world puts by the place) stands at least **75 m** from every friendly stop of a city or town
+and **60 m** from those of a village, outpost, camp or farm. A hostile in water stands in open water at least 30 m
+off, never at a dock, landing, jetty or work spot. The distance keeps the fight away from the place's people and
+from the player as he arrives. Skyrim's measure is in `docs/research/skyrim/town-life.md`, sections 8 and 9.
 
-- **A hostile** (a quest's creature or foe, a camp of enemies, a beast the story puts by the place) stands at least
-  **75 m** from every friendly stop of a city or town and **60 m** from those of a village, outpost, camp or farm,
-  and **out of sight** of every stop within 150 m: land, a bank, a building or a rock between. A hostile in water
-  stands in open water at least 30 m off, never at a dock, landing, jetty or work spot. Skyrim's measure is in
-  `docs/research/skyrim/town-life.md`, sections 8 and 9. The distance is the floor; being unseen is the point: a spot
-  60 m off in plain view of a stop has not met the rule.
-- **A thing the story needs unfound** (a hide, a cache, a body, a note the place's people do not know of) stands as
-  far and as unseen as a hostile, on ground the player can walk to and recognise, and never under it.
+**Out of sight, only where seeing it would change what the place's people do.** Ask of each thing: if the people
+here could see this from where they sleep and work, what would they do? Where the answer is "go and look, find what
+it holds, fight or report whoever is there", it must be unseen from every stop: land, a bank, a building, a rock or
+a fallen trunk between, at any distance it could be made out. That is so for:
+
+- a thing the story needs unfound: a hide, a cache, a body, a note the place's people do not know of;
+- people who are the place's enemies or who are there in secret: a band's camp, sap-takers at a tree, a watcher.
+
+Where the answer is "nothing: it is part of the marsh", sight does not matter and only the distance applies.
+Mudcrabs on a far bank, crocodiles along a creek, a beast's lair across the water: the people know they are there
+and keep off, as they would in life. Say which answer applies in the plan's `hostiles` row; a thing that must be
+unseen carries `unseen: true` there with its reason, and the spacing check tests sight for those rows alone.
+
+- The rule holds for everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
+  inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
+- A thing the story needs unfound stands on ground the player can walk to and recognise, and never under it.
 - What a quest stage brings to the place (an attack, a hostile who walks in, a thing found inside the place) is
   off until that stage: its placement has `enabled: false` and the stage's result switches it on. Only such a
   placement may stand among the place's people; everything there from the start obeys the rule.
-- A hostile group and what it guards move as one: the group's spot is chosen first by the rule above; inside it,
+- A hostile group and what it guards move as one: the group's spot is chosen first by the rules above; inside it,
   sneak-past distances and cover follow `story/design/owner-bar.md` (a sneak way is truly possible: guards few and
   far enough from the thing, cover between).
 
 Before placing any such spot, reason it out in words and write the reasoning into the plan's `hostiles` row
 (`place-plan`, draft.plan): who lives here, where they stand and work through the day, what they can see from there,
-and what they would do about what they saw: a person who could see a hide or a stranger's camp would go and check
-it out, find what it holds and fight whoever is there. The test is what each person can see from where they stand
-and work, said person by person, not only the number. A spot that fails that reading
-moves: further along the water, behind a bank, into the reeds beyond the next bend. Then place it, sight-test it from
+and what they would do about what they saw, person by person. A spot that fails that reading moves: further along
+the water, behind a bank, into the reeds beyond the next bend. Then place it, sight-test what must be unseen from
 the nearest stops (`look <place> at <spot> --stand <stop x,y>`), and run `python -m tools.places spacing <place_id>`
-(`place-check`): it names any hostile or hidden spot nearer than the rule or in sight of a stop, and by how much.
+(`place-check`): it names any hostile or hidden spot nearer than the distance, and any unseen row in sight of a
+stop, and by how much.
 
 ## A Hist's scar and its deed
 
