@@ -38,6 +38,31 @@ static class C
         return m;
     }
 
+    /// The worldspace the place layer stands in, by editor id: the mainland of the worldspaces plan beside the world
+    /// file (worldspaces.json, tools/newworld/worldspaces.py), the one the layer plugin writes (an isle place is
+    /// refused by name at `tools.places build`); a world file with no plan is read only if it holds one worldspace.
+    /// Never the first or only one of a split file.
+    public static string WorldEdid(string worldEsmPath)
+    {
+        var plan = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(PluginPath(worldEsmPath)))!, "worldspaces.json");
+        if (!File.Exists(plan)) return "";
+        using var d = JsonDocument.Parse(File.ReadAllText(plan));
+        return d.RootElement.GetProperty("mainland").GetProperty("edid").GetString() ?? "";
+    }
+
+    public static TWs World<TWs>(IEnumerable<TWs> worldspaces, string edid, string file) where TWs : IWorldspaceGetter
+    {
+        var all = worldspaces.ToList();
+        if (edid == "")
+            return all.Count == 1 ? all[0] : throw new InvalidDataException(
+                $"{file} holds {all.Count} worldspaces and no worldspaces.json beside the world file names the place's one");
+        return all.FirstOrDefault(w => w.EditorID == edid) ?? throw new InvalidDataException(
+            $"{file} holds no worldspace {edid} (it holds {string.Join(", ", all.Select(w => w.EditorID))})");
+    }
+
+    public static IWorldspaceGetter World(ISkyrimModGetter m, string worldEsmPath) =>
+        World(m.Worldspaces, WorldEdid(worldEsmPath), m.ModKey.FileName);
+
     public static ILinkCache Cache(IEnumerable<string> files) => files.Select(Open).ToImmutableLinkCache();
 
     public static string Key(FormKey k) => k.IsNull ? "" : $"{k.ModKey.FileName}:{k.ID:X6}";

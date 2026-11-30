@@ -134,7 +134,8 @@ static class Write
         var lap = 0.0;
         void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"write: phase {what} {t - lap:F1} s"); lap = t; }
         var world = C.Open(worldEsm);
-        var ws = world.Worldspaces.Single();
+        var ws = C.World(world, worldEsm);
+        People.WorldEdid = ws.EditorID ?? "";
         Phase("open the world file");
         var mod = new SkyrimMod(ModKey.FromFileName(Path.GetFileName(esp)), C.Rel);
         mod.ModHeader.Author = "Argonia";

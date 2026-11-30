@@ -207,3 +207,25 @@ def test_status_shape(gc):
     (root / "play-esm.sha256").write_text(sha)
     s = ground_check.status()
     assert s["match"] and s["ground_sha"] == sha == s["deployed_sha"] and s["place_id"] == "t"
+
+
+def test_a_split_world_file_is_read_in_the_mainland_alone_by_name(world):
+    """A split world file holds the isles' worldspaces too, numbered over the mainland's grid: a place's stamp reads
+    the mainland's cell at its grid and the mainland's record, never an isle's (docs/design/worldspaces.md)."""
+    f, _ = world
+    plain = W.stamp(f, [OWN], MARKER)["parts"]
+    isle_cell = cell(0x720, OWN, b"\x07" * 40, refr(0x920, 0x801, 1.0))      # the isle's copy at the same grid
+    isle = rec(b"WRLD", 0x610, sub(b"EDID", b"ArgoniaTestIsle\0") + sub(b"DNAM", struct.pack("<ff", 0, 0)))
+    isle_grp = grup(struct.pack("<I", 0x610), 1, grup(struct.pack("<i", 0), 4, grup(struct.pack("<i", 0), 5, isle_cell)))
+    data = esm()
+    # the WRLD top group closes the file: append the isle inside it and grow the group's size
+    top = data.find(b"GRUP", 0)
+    while data[top + 8:top + 12] != b"WRLD":
+        top = data.find(b"GRUP", top + 4)
+    extra = isle + isle_grp
+    size = struct.unpack_from("<I", data, top + 4)[0] + len(extra)
+    split = data[:top + 4] + struct.pack("<I", size) + data[top + 8:] + extra
+    for order in (split, data[:top + 4] + struct.pack("<I", size) + data[top + 8:top + 24] + extra + data[top + 24:]):
+        f.write_bytes(order)
+        p = W.read(f, [OWN])
+        assert p["cells"] == plain["cells"] and p["world"] == plain["world"] and p["bases"] == plain["bases"], order is split

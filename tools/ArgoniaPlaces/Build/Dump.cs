@@ -152,7 +152,7 @@ static class Dump
                 };
             }).ToList(),
         }).ToList();
-        var worldMarkers = Read.MapMarkers(world.Worldspaces.Single()).ToDictionary(kv => kv.Value, kv => kv.Key); // form key -> editor id
+        var worldMarkers = Read.MapMarkers(C.World(world, worldEsm)).ToDictionary(kv => kv.Value, kv => kv.Key); // form key -> editor id
         var spells = mod.Spells.Select(sp => new Dictionary<string, object?>
         {
             ["fk"] = C.Key(sp.FormKey), ["edid"] = sp.EditorID, ["name"] = sp.Name?.String, ["type"] = sp.Type.ToString(), ["cast"] = sp.CastType.ToString(), ["target"] = sp.TargetType.ToString(),

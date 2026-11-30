@@ -69,6 +69,16 @@ def _sha(*parts: bytes) -> str:
     return h.hexdigest()[:16]
 
 
+def mainland_edid(esm: Path) -> str:
+    """The editor id of the worldspace places stand in: the mainland of the worldspaces plan beside the world file
+    (tools/newworld/worldspaces.py), else the world's one name."""
+    plan = Path(esm).parent / "worldspaces.json"
+    try:
+        return json.loads(plan.read_text())["mainland"]["edid"]
+    except (OSError, ValueError, KeyError):
+        return "ArgoniaBlackMarsh"
+
+
 def read(esm: Path, cells) -> dict:
     """The parts of one world file for the cells asked ((x, y) grids): see the module's text."""
     want = {(int(x), int(y)) for x, y in cells}
@@ -77,6 +87,8 @@ def read(esm: Path, cells) -> dict:
     ltex, named, sets = hashlib.sha256(), set(), {}
     used: set[int] = set()
     pers = hashlib.sha256()
+    world_edid = mainland_edid(esm)   # the place's worldspace, by name: a split file holds the isles' too
+    main_fid = [None]
 
     def persistent(buf: bytes) -> None:
         for rh, raw in _records(buf):
@@ -118,6 +130,10 @@ def read(esm: Path, cells) -> dict:
                             named.update(struct.unpack("<I", d)[0] for s, d in _subs(b) if s == b"TNAM" and len(d) == 4)
                         elif rh[:4] == b"TXST":
                             sets[fid] = rh[:4] + rh[12:16] + _body(rh, raw)
+                elif kind == 1 and struct.unpack("<I", label)[0] != main_fid[0]:
+                    alone(cur)          # another worldspace's children (an isle's, numbered over the mainland's grid)
+                    cur = None
+                    f.seek(n - 24, 1)
                 elif kind in (1, 4):    # a world's children open on its persistent cell; its blocks hold the rest
                     alone(cur)
                     cur, top = None, kind == 1
@@ -153,6 +169,10 @@ def read(esm: Path, cells) -> dict:
                 out["header"] = _sha(*(s + d for s, d in _subs(_body(h, raw)) if s in HEADER_SUBS))
                 masters = sum(1 for s, _ in _subs(_body(h, raw)) if s == b"MAST")
             elif sig == b"WRLD":
+                edid = next((d for s_, d in _subs(_body(h, raw)) if s_ == b"EDID"), b"").rstrip(b"\0").decode("latin-1")
+                if edid != world_edid:
+                    continue
+                main_fid[0] = struct.unpack_from("<I", h, 12)[0]
                 out["world"] = _sha(h[:4] + h[8:16], *(s + struct.pack("<I", len(d)) + d for s, d in _subs(_body(h, raw)) if s != b"MNAM"))
             elif sig == b"CELL":
                 b = _body(h, raw)
@@ -197,7 +217,7 @@ def stamp(esm: Path, cells, markers=()) -> dict:
     markers = sorted(set(markers))
     st = esm.stat()
     req = hashlib.sha256(json.dumps([cells, markers]).encode()).hexdigest()[:16]
-    slot = f"{esm.resolve()}|{req}"
+    slot = f"{esm.resolve()}|{req}|{mainland_edid(esm)}"   # the read is of one worldspace, by name
     sig = [st.st_size, st.st_mtime_ns]
     cache = _load_cache()
     hit = cache.get("reads", {}).get(slot)

@@ -155,7 +155,7 @@ static class People
             refs[C.Key(o.FormKey)] = o;
             var space = m.GetProperty("space").GetString()!;
             if (space == "__chests__") chests!.Persistent.Add(o);
-            else if (space == "exterior") ((Worldspace)mod.Worldspaces.First()).TopCell!.Persistent.Add(o);
+            else if (space == "exterior") C.World(mod.Worldspaces, WorldEdid, mod.ModKey.FileName).TopCell!.Persistent.Add(o);
             else interiors[space].Persistent.Add(o);
         }
         foreach (var f in people.GetProperty("factions").EnumerateArray())
@@ -292,7 +292,7 @@ static class People
             if (a.TryGetProperty("linked", out var aln))
                 foreach (var l in aln.EnumerateArray()) o.LinkedReferences.Add(Link(l));
             var space = a.GetProperty("space").GetString()!;
-            if (space == "exterior") ((Worldspace)mod.Worldspaces.First()).TopCell!.Persistent.Add(o);
+            if (space == "exterior") C.World(mod.Worldspaces, WorldEdid, mod.ModKey.FileName).TopCell!.Persistent.Add(o);
             else interiors[space].Persistent.Add(o);
         }
     }
@@ -413,6 +413,8 @@ static class People
     /// The plugins the write copies from (Write.Ctx.Fc), set by the write: a base copied from a plugin that is no master
     /// names that plugin's levelled lists, which the masters' cache does not hold.
     public static ForeignCopy? Fc;
+    /// The worldspace the layer writes (Write.Run sets it from the world file's plan): exterior people go in its persistent cell.
+    public static string WorldEdid = "";
     static readonly Dictionary<FormKey, ILeveledItemGetter?> foreignLvli = new();
 
     /// A levelled item list by key: a master's, one we copied in, or a list of a plugin we copy from.

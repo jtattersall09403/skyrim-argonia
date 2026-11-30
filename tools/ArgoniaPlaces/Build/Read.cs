@@ -140,7 +140,7 @@ static class Read
         var m = C.Open(esm);
         using var req = JsonDocument.Parse(File.ReadAllText(reqPath));
         var want = req.RootElement.GetProperty("cells").EnumerateArray().Select(e => (e[0].GetInt32(), e[1].GetInt32())).ToHashSet();
-        var ws = m.Worldspaces.Single();
+        var ws = C.World(m, esm);
         var cells = new List<object>();
         foreach (var c in C.Cells(ws))
         {
