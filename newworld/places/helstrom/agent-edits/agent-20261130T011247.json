@@ -1,0 +1,307 @@
+{
+ "save_id": "agent-20261130T011247",
+ "place_id": "helstrom",
+ "name": "the city's map marker set on the Hist Square's ground, not on the Hist's roots where a traveller arriving could not walk off; beds, mats and a chair eased off what they stood on",
+ "at": "2026-11-30T01:12:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK526SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7259.31,
+     -3801.675,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     2.6831908
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7194.31,
+     -3733.675,
+     5818.175
+    ],
+    "rot": [
+     0,
+     0,
+     2.6831908
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7620.0,
+     -5240.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7620.0,
+     -5300.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK684PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7823.0,
+     -4579.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7823.0,
+     -4624.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK661PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8715.0,
+     -3270.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8715.0,
+     -3270.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK661PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8715.0,
+     -3270.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8765.0,
+     -3220.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1CC128",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8269.009,
+     -3256.847,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     2.2000022
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8289.009,
+     -3256.847,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     2.2000022
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-11-30T01:12:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -35839.07,
+     -628560.79,
+     442.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -36000.07,
+     -628249.79,
+     177.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-11-30T01:12:47Z"
+  }
+ ]
+}

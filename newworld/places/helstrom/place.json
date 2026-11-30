@@ -1682,14 +1682,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.LOOK020PLACE",
-     "helstrom.LOOK001PLACE"
-    ],
-    "why": "Wujeel's sap spigot is driven into the city Hist's south root leg, its back end in the wood as a tap is (seen from the market at eye level, 2026-11-24)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "01Ship/Black Marsh.esm:23D540",
      "helstrom.LOOK582SWAP"
     ],
@@ -1698,26 +1690,18 @@
    {
     "check": "overlap",
     "ids": [
-     "01Ship/Black Marsh.esm:23D57A",
-     "helstrom.LOOK584SWAP"
-    ],
-    "why": "the boatmen's lodge ship's second bunk stands where the source set it against the hull's inner wall; swapped like for like for a plank bed, the wall piece's origin falls in the bed's box but nothing shows"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "ChainbreakersSafeHouse/Black Marsh.esm:1E4369",
-     "helstrom.LOOK625SWAP"
-    ],
-    "why": "the safe house's table stands on the leaf litter the source strewed under its own table; the rustic table swapped in for it covers the litter as the old one did"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.LOOK219SWAP",
      "helstrom.939TGA7D434N73PAHA7G9TX4Y5"
     ],
     "why": "the bench stands on the shore under the dockside bridge where the source set its bench; swapped like for like for a rustic bench, it sits below the deck, which passes well over a seated head"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "01ArgonianHouseinside.13/King of the Murkmire.esp:1C1D6C",
+     "helstrom.LOOK536SWAP"
+    ],
+    "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
    }
   ],
   "accepted_faults": [
@@ -2346,7 +2330,9 @@
   "agent-20261130T010053",
   "agent-20261130T010233",
   "agent-20261130T010427",
-  "agent-20261130T010454"
+  "agent-20261130T010454",
+  "agent-20261130T011247",
+  "agent-20261130T011718"
  ],
  "wholesale": {
   "offset": 180.0,

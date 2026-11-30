@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261130T011718",
+ "place_id": "helstrom",
+ "name": "a bench off the raised island beside structure s74 onto open ground",
+ "at": "2026-11-30T01:17:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK211SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -51912.14,
+     -605429.76,
+     192.203
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -52192.14,
+     -605429.76,
+     192.203
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T01:17:18Z"
+  }
+ ]
+}
