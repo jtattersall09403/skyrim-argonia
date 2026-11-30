@@ -1,0 +1,27 @@
+FormKey: 900020:Argonia.esp
+EditorID: ARG_PowerCleanse
+Name:
+  TargetLanguage: English
+  Value: Cleanse
+MenuDisplayObject: 10A046:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Power
+ChargeTime: 0.5
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000853:Magic.esp
+  Data:
+    Magnitude: 100
+    Duration: 60
+- BaseEffect: 00098F:Magic.esp
+  Data:
+    Magnitude: 100
+- BaseEffect: 0009EA:Magic.esp
+  Data:
+    Magnitude: 100
+    Duration: 60

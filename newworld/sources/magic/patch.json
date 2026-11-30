@@ -1,13 +1,323 @@
 {
  "about": "What the magic patch (tools/ArgoniaPlugin/Magic.cs, run by plugin.sh seed) writes into Argonia.esp. `recost`: a spell of another mod overridden in place, by editor id, to a cost (manual) and a half-cost perk, its effects to a minimum skill level; the cost is the highest a vanilla spell of the same school, level and delivery costs in the load order (measured by plugin.sh magicstudy '^SpellTome'). Spells of the proposal's list already within that range are left as they are (Swift Swim 129, Resist Poison 126 and Slowfall 107 against Alteration Apprentice self 194; Bound Warhammer and Greatsword 168 against Bound Battleaxe 168). docs/phases/nw-magic.md M7 to M9.",
  "recost": [
-  {"spell": "aaaMarkSpell", "cost": 40, "perk": "AlterationApprentice25", "level": 25, "why": "Mark at Morrowind's level: Apprentice, 40 of a new character's 100 magicka (M8)"},
-  {"spell": "aaaMarkRecallSpell", "cost": 40, "perk": "AlterationApprentice25", "level": 25, "why": "Recall, as Mark (M8)"},
-  {"spell": "aaaCureDiseaseSpell", "cost": 88, "perk": "RestorationApprentice25", "level": 25, "why": "re-tiered to Apprentice, sold widely: Restoration Apprentice fire-and-forget self, 88 (M9)"},
-  {"spell": "aaaCurePoisonSpell", "cost": 88, "perk": "RestorationApprentice25", "level": 25, "why": "as Cure Disease (M9)"},
-  {"spell": "aaaCommandCreatureSpell1", "cost": 53, "perk": "IllusionNovice00", "why": "Command Lesser Creature, Novice: Illusion Novice fire-and-forget aimed, 53 (M7)"},
-  {"spell": "aaaCommandCreatureSpell2", "cost": 99, "perk": "IllusionApprentice25", "why": "Command Creature, Apprentice: Illusion Apprentice fire-and-forget aimed, 99 (M7)"},
-  {"spell": "aaaDrainStaminaSpell", "cost": 51, "perk": "DestructionApprentice25", "why": "Drain Stamina, Apprentice: Destruction Apprentice fire-and-forget aimed, 51 (M7)"},
-  {"spell": "aaaRegenerateStaminaSpell1", "cost": 103, "perk": "RestorationNovice00", "why": "Invigoration, Novice: the highest Novice fire-and-forget self, 103 (M7)"}
- ]
+  {
+   "spell": "aaaMarkSpell",
+   "cost": 40,
+   "perk": "AlterationApprentice25",
+   "level": 25,
+   "why": "Mark at Morrowind's level: Apprentice, 40 of a new character's 100 magicka (M8)"
+  },
+  {
+   "spell": "aaaMarkRecallSpell",
+   "cost": 40,
+   "perk": "AlterationApprentice25",
+   "level": 25,
+   "why": "Recall, as Mark (M8)"
+  },
+  {
+   "spell": "aaaCureDiseaseSpell",
+   "cost": 88,
+   "perk": "RestorationApprentice25",
+   "level": 25,
+   "why": "re-tiered to Apprentice, sold widely: Restoration Apprentice fire-and-forget self, 88 (M9)"
+  },
+  {
+   "spell": "aaaCurePoisonSpell",
+   "cost": 88,
+   "perk": "RestorationApprentice25",
+   "level": 25,
+   "why": "as Cure Disease (M9)"
+  },
+  {
+   "spell": "aaaCommandCreatureSpell1",
+   "cost": 53,
+   "perk": "IllusionNovice00",
+   "why": "Command Lesser Creature, Novice: Illusion Novice fire-and-forget aimed, 53 (M7)"
+  },
+  {
+   "spell": "aaaCommandCreatureSpell2",
+   "cost": 99,
+   "perk": "IllusionApprentice25",
+   "why": "Command Creature, Apprentice: Illusion Apprentice fire-and-forget aimed, 99 (M7)"
+  },
+  {
+   "spell": "aaaDrainStaminaSpell",
+   "cost": 51,
+   "perk": "DestructionApprentice25",
+   "why": "Drain Stamina, Apprentice: Destruction Apprentice fire-and-forget aimed, 51 (M7)"
+  },
+  {
+   "spell": "aaaRegenerateStaminaSpell1",
+   "cost": 103,
+   "perk": "RestorationNovice00",
+   "why": "Invigoration, Novice: the highest Novice fire-and-forget self, 103 (M7)"
+  }
+ ],
+ "about_new": "`spells`: spells of ours, each from a template spell (its delivery, look and sound) with the effects named ('plugin:editor id' or 'plugin:#form id' of a magic effect), a manual cost and a half-cost perk, and a tome copied from `tome_template`. `powers`: the communion powers, each a greater power (once a day, no cost) whose effects are copied from the source spells named (or named magic effects), their duration, magnitude and area set where the row says, and a stronger copy for the 'Use' ending at `strong` times duration and magnitude. Form ids from plugin/questform-formids.json, kind `magic`. docs/phases/nw-magic.md M10 to M12; magic.json `authored` and `communion`.",
+ "tome_template": "Skyrim.esm:#0A26FD",
+ "spells": [
+  {
+   "edid": "ARG_SpellSludge",
+   "name": "Sludge",
+   "template": "Magic.esp:aaaPoisonSpraySpell",
+   "cost": 14,
+   "perk": "DestructionNovice00",
+   "effects": [
+    {
+     "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
+     "mag": 6,
+     "dur": 1
+    },
+    {
+     "mgef": "Magic.esp:aaaSlowMovementFFAimed",
+     "mag": 20,
+     "dur": 1
+    }
+   ],
+   "tome": {
+    "name": "Spell Tome: Sludge",
+    "value": 50
+   }
+  },
+  {
+   "edid": "ARG_SpellSludgeBolt",
+   "name": "Sludge Bolt",
+   "template": "Magic.esp:aaaPoisonSpell1",
+   "cost": 45,
+   "perk": "DestructionApprentice25",
+   "effects": [
+    {
+     "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
+     "mag": 25,
+     "dur": 0
+    },
+    {
+     "mgef": "Magic.esp:aaaSlowMovementFFAimed",
+     "mag": 33,
+     "dur": 5
+    }
+   ],
+   "tome": {
+    "name": "Spell Tome: Sludge Bolt",
+    "value": 96
+   }
+  },
+  {
+   "edid": "ARG_SpellMire",
+   "name": "Mire",
+   "template": "Magic.esp:aaaPoisonSpell1",
+   "cost": 90,
+   "perk": "DestructionAdept50",
+   "effects": [
+    {
+     "mgef": "Magic.esp:aaaPoisonDamageFFAimed01",
+     "mag": 40,
+     "dur": 0,
+     "area": 15
+    },
+    {
+     "mgef": "Magic.esp:aaaSlowMovementFFAimedArea",
+     "mag": 40,
+     "dur": 8,
+     "area": 15
+    }
+   ],
+   "tome": {
+    "name": "Spell Tome: Mire",
+    "value": 345
+   }
+  }
+ ],
+ "strong": 1.5,
+ "powers": [
+  {
+   "edid": "ARG_PowerBreathOfSpores",
+   "name": "Breath of Spores",
+   "place": "helstrom",
+   "sources": [
+    "Skyrim.esm:#0B62E6"
+   ],
+   "area": 15,
+   "dur": 5
+  },
+  {
+   "edid": "ARG_PowerSwiftSwimmer",
+   "name": "Swift Swimmer",
+   "place": "archon",
+   "sources": [
+    "Magic.esp:aaaSwiftSwimSpell",
+    "Skyrim.esm:#05D175"
+   ],
+   "dur": 120
+  },
+  {
+   "edid": "ARG_PowerShelterOfTheMound",
+   "name": "Shelter of the Mound",
+   "place": "aroxhu",
+   "sources": [
+    "Odin - Skyrim Magic Overhaul.esp:ODN_Alt_Breach3_Spell_ResistElements"
+   ],
+   "dur": 60
+  },
+  {
+   "edid": "ARG_PowerDrownedSight",
+   "name": "Drowned Sight",
+   "place": "blackrose",
+   "sources": [],
+   "effects": [
+    {
+     "mgef": "Skyrim.esm:#1019D8",
+     "area": 200,
+     "dur": 60
+    },
+    {
+     "mgef": "Skyrim.esm:#1019D9",
+     "area": 100,
+     "dur": 60
+    },
+    {
+     "mgef": "Skyrim.esm:#1019DA",
+     "area": 200,
+     "dur": 60
+    },
+    {
+     "mgef": "Skyrim.esm:#1019DB",
+     "area": 100,
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "edid": "ARG_PowerRingOfFire",
+   "name": "Ring of Fire",
+   "place": "jarecai",
+   "sources": [
+    "Skyrim.esm:#03AE9F"
+   ],
+   "dur": 30
+  },
+  {
+   "edid": "ARG_PowerStillTheBeasts",
+   "name": "Still the Beasts",
+   "place": "korydon",
+   "sources": [
+    "Odin - Skyrim Magic Overhaul.esp:ODN_Ill_Calm5_Spell_Harmony"
+   ],
+   "area": 30,
+   "dur": 60
+  },
+  {
+   "edid": "ARG_PowerBindTheDying",
+   "name": "Bind the Dying",
+   "place": "lilmoth",
+   "sources": [
+    "Triumvirate - Mage Archetypes.esp:TVR_Shadow_I075_Spell_Possession"
+   ],
+   "dur": 30
+  },
+  {
+   "edid": "ARG_PowerBurningStrikes",
+   "name": "Burning Strikes",
+   "place": "noota-nara",
+   "sources": [
+    "Odin - Skyrim Magic Overhaul.esp:ODN_Des_Fire3_Spell_BlazingStrikes"
+   ],
+   "dur": 60
+  },
+  {
+   "edid": "ARG_PowerStormSkin",
+   "name": "Storm Skin",
+   "place": "stormhold",
+   "sources": [
+    "Skyrim.esm:#03AEA3"
+   ],
+   "dur": 60,
+   "mag": 10
+  },
+  {
+   "edid": "ARG_PowerHealingSap",
+   "name": "Healing Sap",
+   "place": "truowa",
+   "sources": [
+    "Magic.esp:aaaRegenerateHealthSpell1"
+   ],
+   "dur": 30
+  },
+  {
+   "edid": "ARG_PowerStoneSkin",
+   "name": "Stone Skin",
+   "place": "tsonac",
+   "sources": [
+    "Skyrim.esm:#05AD5E"
+   ],
+   "dur": 60
+  },
+  {
+   "edid": "ARG_PowerWalkTheWater",
+   "name": "Walk the Water",
+   "place": "uluo",
+   "sources": [
+    "Magic.esp:aaaWaterWalkingSelfSpell"
+   ],
+   "dur": 120,
+   "effects": [
+    {
+     "mgef": "Dragonborn.esm:#0200C9",
+     "mag": 33,
+     "dur": 120
+    }
+   ]
+  },
+  {
+   "edid": "ARG_PowerWallOfTrees",
+   "name": "Wall of Trees",
+   "place": "outpost-m6-m66",
+   "sources": [
+    "Triumvirate - Mage Archetypes.esp:TVR_Druid_A075_Spell_ImpenetrableGrove"
+   ],
+   "dur": 30
+  },
+  {
+   "edid": "ARG_PowerCleanse",
+   "name": "Cleanse",
+   "place": "jal-veesa",
+   "sources": [
+    "Magic.esp:aaaResistPoisonSpell1",
+    "Magic.esp:aaaDispelSelfSpell"
+   ],
+   "dur": 60,
+   "mag": 100,
+   "effects": [
+    {
+     "mgef": "Magic.esp:aaaResistDiseaseFFSelf",
+     "mag": 100,
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "edid": "ARG_PowerHideInTheReeds",
+   "name": "Hide in the Reeds",
+   "place": "outpost-m23-m80",
+   "sources": [
+    "Skyrim.esm:#027EB6",
+    "Skyrim.esm:#08F3EB"
+   ],
+   "dur": 30
+  },
+  {
+   "edid": "ARG_PowerBlindingLight",
+   "name": "Blinding Light",
+   "place": "marzai",
+   "sources": [
+    "Magic.esp:aaaBlindSpell2"
+   ],
+   "area": 30,
+   "dur": 10
+  }
+ ],
+ "powers_owed": {
+  "outpost-m16-m68": "Call Vipers: two tree vipers for 60 seconds; a summon, built with the summons (M11), which need the world file as a master"
+ }
 }

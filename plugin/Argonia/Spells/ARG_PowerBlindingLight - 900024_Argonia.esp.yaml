@@ -1,0 +1,22 @@
+FormKey: 900024:Argonia.esp
+EditorID: ARG_PowerBlindingLight
+Name:
+  TargetLanguage: English
+  Value: Blinding Light
+MenuDisplayObject: 0A59AE:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Power
+ChargeTime: 0.5
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 000A57:Magic.esp
+  Data:
+    Magnitude: 100
+    Area: 30
+    Duration: 10

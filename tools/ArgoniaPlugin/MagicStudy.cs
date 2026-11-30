@@ -24,6 +24,9 @@ static class MagicStudy
                 Console.WriteLine($"  eff\t{e.BaseEffect.FormKey}\t{m?.EditorID}\t{m?.MagicSkill}\tlvl={m?.MinimumSkillLevel}\tbase={m?.BaseCost}\tmag={e.Data?.Magnitude}\tarea={e.Data?.Area}\tdur={e.Data?.Duration}\t{m?.Archetype?.Type}");
             }
         }
+        foreach (var (fk, (m, from)) in mgef)
+            if (m.EditorID != null && rx.IsMatch(m.EditorID))
+                Console.WriteLine($"MGEF\t{fk}\t{m.EditorID}\twin={from.FileName}\t{m.MagicSkill}\tlvl={m.MinimumSkillLevel}\tbase={m.BaseCost}\t{m.Archetype.Type}\tav={m.Archetype.ActorValue}\tassoc={m.Archetype.AssociationKey}\t{m.CastType}/{m.TargetType}");
         foreach (var (fk, (q, from)) in Survey.Winners<IQuestGetter>(mods))
             if (q.EditorID != null && rx.IsMatch(q.EditorID)) Console.WriteLine($"QUST\t{fk}\t{q.EditorID}\twin={from.FileName}\tflags={q.Flags}");
         var spells = Survey.Winners<ISpellGetter>(mods);

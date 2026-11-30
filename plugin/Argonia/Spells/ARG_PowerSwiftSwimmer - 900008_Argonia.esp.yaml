@@ -1,0 +1,22 @@
+FormKey: 900008:Argonia.esp
+EditorID: ARG_PowerSwiftSwimmer
+Name:
+  TargetLanguage: English
+  Value: Swift Swimmer
+MenuDisplayObject: 109AC2:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Power
+ChargeTime: 0.5
+CastType: FireAndForget
+Effects:
+- BaseEffect: 00095A:Magic.esp
+  Data:
+    Duration: 120
+- BaseEffect: 01EA73:Skyrim.esm
+  Data:
+    Duration: 120

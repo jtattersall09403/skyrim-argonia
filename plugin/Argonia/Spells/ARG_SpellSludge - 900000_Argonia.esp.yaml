@@ -1,0 +1,25 @@
+FormKey: 900000:Argonia.esp
+EditorID: ARG_SpellSludge
+Name:
+  TargetLanguage: English
+  Value: Sludge
+MenuDisplayObject: 10A046:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 14
+Flags:
+- ManualCostCalc
+CastType: Concentration
+TargetType: Aimed
+HalfCostPerk: 0F2CA8:Skyrim.esm
+Effects:
+- BaseEffect: 00091E:Magic.esp
+  Data:
+    Magnitude: 6
+    Duration: 1
+- BaseEffect: 0009F8:Magic.esp
+  Data:
+    Magnitude: 20
+    Duration: 1

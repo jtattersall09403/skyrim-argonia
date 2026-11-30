@@ -1,12 +1,50 @@
 # Argonia.esp: every record, read back from the built plugin
 
-Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp. 228 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
+Written by `make plugin-check` (tools/ArgoniaPlugin `list`) from `out/Argonia.esp`; masters: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE025-AdvDSGS.esm, unofficial skyrim special edition patch.esp, Black Marsh.esm, Valenwood.esp, RimExecutionHitSA.esp, Magic.esp, Odin - Skyrim Magic Overhaul.esp, Apocalypse - Magic of Skyrim.esp, Elemental Destruction Magic Redux.esp, Triumvirate - Mage Archetypes.esp. 266 records. Quest overrides keep the winning record (aliases, stages, scripts) with Start Game Enabled off and their player-visible text removed; story-manager overrides gain a first condition `GetGlobalValue ARG_VanillaStoryManager == 1` (the global is 0), so nothing under the node starts. The why is in `tools/ArgoniaPlugin/shutdown.json` and `mods/allowed-quests.json`.
 
 | Group | Kind | Change | Records (editor id, form id) |
 |---|---|---|---|
 | ours | global | new | ARG_VanillaStoryManager `000800:Argonia.esp` |
 | ours | MagicEffect | new | ARG_NoHealthRegenEffect `000C16:Argonia.esp` |
+| ours | Spell | new | ARG_PowerDrownedSightStrong `90000D:Argonia.esp` |
+| ours | Spell | new | ARG_PowerCleanseStrong `900021:Argonia.esp` |
+| ours | Spell | new | ARG_PowerHealingSapStrong `900019:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBlindingLight `900024:Argonia.esp` |
+| ours | Spell | new | ARG_PowerRingOfFireStrong `90000F:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBreathOfSpores `900006:Argonia.esp` |
 | ours | Spell | new | ARG_NoHealthRegen `000C17:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStormSkin `900016:Argonia.esp` |
+| ours | Spell | new | ARG_PowerShelterOfTheMoundStrong `90000B:Argonia.esp` |
+| ours | Spell | new | ARG_PowerWallOfTreesStrong `90001F:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBreathOfSporesStrong `900007:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBurningStrikesStrong `900015:Argonia.esp` |
+| ours | Spell | new | ARG_PowerDrownedSight `90000C:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStoneSkin `90001A:Argonia.esp` |
+| ours | Spell | new | ARG_SpellSludge `900000:Argonia.esp` |
+| ours | Spell | new | ARG_PowerHideInTheReeds `900022:Argonia.esp` |
+| ours | Spell | new | ARG_PowerWallOfTrees `90001E:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStillTheBeastsStrong `900011:Argonia.esp` |
+| ours | Spell | new | ARG_PowerHealingSap `900018:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStoneSkinStrong `90001B:Argonia.esp` |
+| ours | Spell | new | ARG_PowerWalkTheWaterStrong `90001D:Argonia.esp` |
+| ours | Spell | new | ARG_PowerSwiftSwimmerStrong `900009:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBurningStrikes `900014:Argonia.esp` |
+| ours | Spell | new | ARG_PowerWalkTheWater `90001C:Argonia.esp` |
+| ours | Spell | new | ARG_SpellSludgeBolt `900002:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStormSkinStrong `900017:Argonia.esp` |
+| ours | Spell | new | ARG_PowerRingOfFire `90000E:Argonia.esp` |
+| ours | Spell | new | ARG_PowerHideInTheReedsStrong `900023:Argonia.esp` |
+| ours | Spell | new | ARG_PowerCleanse `900020:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBindTheDying `900012:Argonia.esp` |
+| ours | Spell | new | ARG_PowerShelterOfTheMound `90000A:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBlindingLightStrong `900025:Argonia.esp` |
+| ours | Spell | new | ARG_SpellMire `900004:Argonia.esp` |
+| ours | Spell | new | ARG_PowerStillTheBeasts `900010:Argonia.esp` |
+| ours | Spell | new | ARG_PowerBindTheDyingStrong `900013:Argonia.esp` |
+| ours | Spell | new | ARG_PowerSwiftSwimmer `900008:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeMire `900005:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeSludge `900001:Argonia.esp` |
+| ours | Book | new | ARG_SpellTomeSludgeBolt `900003:Argonia.esp` |
 | ours | quest | new | ARG_Talk `000833:Argonia.esp` |
 | ours | VoiceType | new | ARG_TalkSilentVoice `000834:Argonia.esp` |
 | intro | quest | replaced: one stage 0 with one empty log entry, which its fragment (ARG_QF_MQ101) binds to (no entry, no fragment: New Game stayed on the menu, 2026-11-06); the fragment moves the player to the new world's start marker (ArgoniaNewWorld.esm), runs its character creation and stops MQ101; no aliases, scenes or Helgen stages | MQ101 `03372B:Skyrim.esm` |

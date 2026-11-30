@@ -1,0 +1,26 @@
+FormKey: 900004:Argonia.esp
+EditorID: ARG_SpellMire
+Name:
+  TargetLanguage: English
+  Value: Mire
+MenuDisplayObject: 10A046:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+BaseCost: 90
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+HalfCostPerk: 0C44C0:Skyrim.esm
+Effects:
+- BaseEffect: 00091E:Magic.esp
+  Data:
+    Magnitude: 40
+    Area: 15
+- BaseEffect: 0009F9:Magic.esp
+  Data:
+    Magnitude: 40
+    Area: 15
+    Duration: 8

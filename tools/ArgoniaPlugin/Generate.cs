@@ -132,6 +132,7 @@ static class Generate
         if (refused.Count > 0) Console.WriteLine($"questform: {refused.Count} quests refused, not built ({string.Join(", ", refused)})");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         Talk.Place(mod, Environment.GetEnvironmentVariable("TALK_DIR") ?? Path.Combine("newworld", "story", "talk"), Environment.GetEnvironmentVariable("TALK_PLACES") ?? Path.Combine("newworld", "places"), ids); // the places' talk, in ARG_Talk
+        Magic.BuildNew(mod, mods, ids); // the magic patch's own spells, tomes and powers (Magic.cs)
         ids.Save();
         Magic.Build(mod, mods); // the magic patch: other mods' spells re-costed and re-tiered (Magic.cs)
         Talk.Voices(mod, mods); // every person we place has a voice, the quests' people too

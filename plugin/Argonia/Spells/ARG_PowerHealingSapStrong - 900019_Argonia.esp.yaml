@@ -1,0 +1,20 @@
+FormKey: 900019:Argonia.esp
+EditorID: ARG_PowerHealingSapStrong
+Name:
+  TargetLanguage: English
+  Value: Healing Sap
+MenuDisplayObject: 0A0E7D:Skyrim.esm
+EquipmentType: 025BEE:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+Type: Power
+ChargeTime: 0.5
+CastType: FireAndForget
+Effects:
+- BaseEffect: 00081B:Magic.esp
+  Data:
+    Magnitude: 37.5
+    Duration: 45
