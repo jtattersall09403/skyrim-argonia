@@ -217,3 +217,8 @@ stages = []
 [[rule]]
 globs = [".claude/skills/place-*"]
 only = true
+
+# Tests that read every source file as text (not by import): any Python change under tools/ or tooling/ reaches them.
+[[rule]]
+globs = ["tools/*.py", "tooling/*.py"]
+tests = ["tools/tests/test_places_variant.py"]

@@ -25,7 +25,8 @@ DARK = 0.03   # mean brightness (0..1) of a diffuse under which an opaque surfac
 
 
 def places() -> list[str]:
-    return sorted(p.name for p in PLACES.iterdir() if p.is_dir() and "@" not in p.name and (p / "place.json").exists())
+    from tools.places import variant
+    return variant.game_places(PLACES)
 
 
 def pieces(place: str) -> list[dict]:
