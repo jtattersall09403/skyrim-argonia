@@ -47,6 +47,19 @@ consistent() {
   (cd "$wt" && bash -c "${PLACE_LAND_CONSISTENCY:-$PY -m tools.newworld.consistency --summary}")
 }
 
+# one landing at a time: each builds and checks stale places in the shared out/, and two at once clash there
+lock="$HOME/.argonia/state/place-land.lock"
+mkdir -p "$(dirname "$lock")"
+until mkdir "$lock" 2>/dev/null; do
+  holder=$(cat "$lock/pid" 2>/dev/null || true)
+  if [ -n "$holder" ] && ! kill -0 "$holder" 2>/dev/null; then rm -rf "$lock"; continue; fi
+  echo "waiting: another place landing (pid ${holder:-?}) holds the shared build"
+  if [ -n "$holder" ]; then tail --pid="$holder" -f /dev/null 2>/dev/null || true   # returns when the holder ends
+  else timeout 2 tail -f /dev/null || true; fi                                      # the holder has not written its pid yet
+done
+echo $$ > "$lock/pid"
+trap 'rm -rf "$lock"' EXIT
+
 for round in 1 2 3; do
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: $wt has uncommitted or untracked files; commit the place work by path first"; }
