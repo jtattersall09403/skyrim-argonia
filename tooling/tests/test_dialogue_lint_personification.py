@@ -68,3 +68,41 @@ def test_b24_leaves_a_person_who_saw_and_judged():
     ]
     noisy = [s for s in clean if RX24.search(s)]
     assert not noisy, noisy
+
+
+B25 = next(b for b in yaml.safe_load((SKILL / "bans.yaml").read_text()) if b["id"] == "B25-squeezed-who-says")
+RX25 = re.compile(lint.pattern(B25))
+
+
+def test_flags_a_who_says_clause_squeezed_into_a_noun_phrase():
+    flagged = [
+        "a town built around a Hist its people say is asleep",
+        "Tsonac is a terraced city built around a Hist its people say is asleep.",
+        "A wreck the fishers call cursed lies off the point.",
+        "They found a ruin no one remembers building.",
+        "He was the man the camp says drowned.",
+        "a door the elders swear leads nowhere",
+    ]
+    missed = [s for s in flagged if not RX25.search(s)]
+    assert not missed, missed
+
+
+def test_leaves_plain_relatives_and_ordinary_reported_speech():
+    clean = [
+        "Its people say the Hist is asleep.",
+        "The town is built around a sleeping Hist.",
+        "According to the people who live there, the Hist around which the town is built has been asleep for forty years.",
+        "The Hist that its people say is asleep lies under the square.",
+        "A man who the camp says drowned came back.",
+        "The fishers call the wreck cursed.",
+        "Nobody remembers who built the ruin.",
+        "Tell the elder the guards say it is cursed.",
+        "The way the guards say it makes me wary.",
+        "the answer the player would say",
+    ]
+    noisy = [s for s in clean if RX25.search(s)]
+    assert not noisy, noisy
+
+
+def test_ban_examples_agree_with_the_pattern():
+    assert all(RX25.search(s) for s in B25["bad"]) and not any(RX25.search(s) for s in B25["good"])

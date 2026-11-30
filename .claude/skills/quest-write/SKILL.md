@@ -186,7 +186,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      the quest list: an imperative naming the place or person as the game shows them). Nothing is learnt first from
      the journal: every fact in it has another carrier at or before that stage. Journal, `claim` and plot prose say
      who saw, heard or read what and what they made of it, in full sentences: a sign, jar, map, stone, vision or
-     tree never "means", "shows", "says", "tells" or "suggests" (lint B24);
+     tree never "means", "shows", "says", "tells" or "suggests" (lint B24), and who says, calls or believes
+     something is never squeezed into a noun phrase (lint B25: "a wreck the fishers call cursed"): say it as a
+     sentence or recast the noun, in a different form from the last time;
    - *a marker* on every person, door, container or thing the step needs, and on the place when it is far;
    - *a line on the path* (a speaks-first line, or a topic the step moves through) for every fact the plot needs:
      who sent them and why, what the thing is, what the person wants;

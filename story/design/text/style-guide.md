@@ -38,6 +38,7 @@ The linter's hard bans, one example each:
 | `nobody-somebody` | "nobody fishes the pool" | "the fishers of Nine Bends do not use the pool" |
 | `rather-than-twice`, `rather-than` (density) | "they pole rather than row" | "they pole their boats" |
 | `call-what` | "they call what they take a levy" | "They take a toll from every cart. They call it a levy." |
+| B25 (who-says in a noun phrase) | "a town built around a Hist its people say is asleep" | "The town is built around a sleeping Hist." or "According to the people who live there, the Hist around which the town is built has been asleep for forty years." (vary the form) |
 | `squashed-relative` | "a column left unpaid at the recall hold a junction" | "The column was not paid when the Legion withdrew. Their grandsons hold a junction." |
 
 Five rules, each with its reason:

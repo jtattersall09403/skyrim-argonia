@@ -61,7 +61,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening
    (`tools/argonia_world/echoes.py` `shared_clauses`, `same_opening`); reword the later person's line.
-6. **Reader.** One `reader` pass over all the place's lines (style guide, bans, personification B01 by name, and
+6. **Reader.** One `reader` pass over all the place's lines (style guide, bans, personification B01 and B24 and the squeezed who-says clause B25 by name, and
    neighbours who sound alike); fix.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).

@@ -41,7 +41,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    inside the tier's range and, for a village or larger, in order with its peers (FORMAT.md, Population). A source holds a structure when its placed pieces or interiors show it, not
    when its style tags suggest it, and the `source` note says so as a plain sentence naming the source and the
    evidence ("Bonestrewn Grove, from King of the Murkmire, has cypress walkways on posts and two hide tents"),
-   never a command or an id. The `source` note is a first-idea build plan that agrees with the allocated source
+   never a command or an id. A summary, note or give never squeezes who says, calls or believes something into a noun phrase
+   ("built around a Hist its people say is asleep": lint B25): it says "Its people say the Hist is asleep", or
+   "built around a sleeping Hist", or another form, varied from place to place. The `source` note is a first-idea build plan that agrees with the allocated source
    (rank 0 of the place card): it names that source and what it gives (layout, which interior serves as what),
    what is dropped, what is replaced with which pieces (a Nordic piece where an easy swap exists), and ends "Still to add: ...". When
    the allocated source gives little, the note says the place is built "from the pool", what the source still

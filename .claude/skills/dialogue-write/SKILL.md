@@ -164,7 +164,9 @@ taken without their finds. Never paste Morrowind lines into the repo.
    name who does it, or state the plain fact. A thing never means, shows, says, tells, suggests or proves something
    either (B24: "jars by a hide mean someone is keeping sap"): say who saw what and what they made of it, in full
    sentences ("I saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping
-   stolen sap in them."), never compressed into one clipped clause.
+   stolen sap in them."), never compressed into one clipped clause. Never squeeze who says, calls or believes
+   something into a noun phrase (B25: "a wreck the fishers call cursed"): give it a sentence of its own ("The
+   fishers call the wreck cursed."), or recast the noun ("a sleeping Hist"), and vary the form from line to line.
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`
