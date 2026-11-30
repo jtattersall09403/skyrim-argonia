@@ -1068,6 +1068,15 @@
   ],
   "shrine": {
    "ref": "jal-veesa.LOOK039PLACE"
+  },
+  "owing_chest": {
+   "space": "AltenBunkhouse",
+   "pos": [
+    7800.0,
+    -3478.0,
+    5840.0
+   ],
+   "rz": 3.14159
   }
  },
  "fit": {
@@ -1767,7 +1776,7 @@
     "return": "jal-veesa.G00TQY0X2QE752859XQ7QWRGMT",
     "bed": "jal-veesa.F4P5E0382SKCVR4YKKBP7NRRTJ",
     "stolen": "jal-veesa.0H4GEY01V530ENNKV0VRZTJWYX",
-    "work_at": "the work stop 14 of the place's people share"
+    "work_at": "the work stop 1 of the place's people share"
    },
    "law": "native",
    "law_why": "Argonian law, no cell: The Veesa-Teeleel elders; their own, not the Vicecanons"
@@ -2206,6 +2215,14 @@
    "rows": [
     "King of the Murkmire.esp:198CEB"
    ]
+  }
+ ],
+ "released": [
+  {
+   "space": "exterior",
+   "id": "jal-veesa.0H4GEY01V530ENNKV0VRZTJWYX",
+   "after": 41,
+   "why": "the stolen goods chest goes to the drafter's spot in the levy's bunkhouse (draft.owing_chest): the 2026-11-21 hand row buried it 29 m under the ground"
   }
  ]
 }

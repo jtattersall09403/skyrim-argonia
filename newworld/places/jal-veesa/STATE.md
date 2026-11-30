@@ -21,6 +21,10 @@ Decisions:
 - Indoors plan (town: services 70%, day 60%): trainer Keeshu-Ra in her house, spells in Jeshun-Tal's, elders,
   plaiters, rope-makers at home; outdoor workers home at midday; Vaxu-Teel leads the watch from the bunkhouse.
 - Law chest: AltenBunkhouse (the levy's post).
-Done: tool fixes committed (c8b33151f): shrine rule, communion, spacing outdoor trades + guard at post.
-Next: overlaps by eye (14 pairs), streets (3 pieces on road bed), person.edit ops, rooms furnished, chest, promises,
-stale accepted overlaps (LOOK039 x2), blessing per record in the build, spacing, build+check, land.
+Done: tool fixes (shrine rule, communion, spacing; blessing read from the record's words, Shrine.cs compiled);
+`draft stations` -> found.shrine [LOOK039PLACE]; promises p33/p34 and p31 re-pointed (promises --check clean);
+14 overlaps judged by sections and accepted (rock footings LOOK001-004 under 4W48's posts; the rest Seekhat Yol's
+own joins, unmoved); 2 stale acceptances removed; routines by hand (agent-20261130T165739, routine_hand):
+spacing = services in 3/3, day in 61%, 0/10 rooms empty; `draft people` gave Weeltul communion.
+Next: chest in AltenBunkhouse + draft jail; road pieces (walkway05 0M114 on the south branch; docksends 5J47/AJ8S
+on the high north pier over the main road); furnish Jeshun-Tal's spell counter, Keeshu-Ra's training room; build+check.
