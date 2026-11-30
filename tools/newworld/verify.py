@@ -113,6 +113,89 @@ def jload(p: Path):
 
 # ---- the ESM facts
 
+def marker_row(H: dict, plan: dict, markers: list[dict], main: str | None) -> tuple:
+    """Each worldspace's persistent cell holds the map markers of the places it owns (worldspaces.of_place; a place the
+    plan does not know is the mainland's), and the markers number MARKERS in all."""
+    from tools.newworld import worldspaces as W
+    want = Counter(W.of_place(plan, m["place"]) or main for m in markers) if plan else Counter({main: len(markers)})
+    got = {x["edid"]: x.get("map_markers", 0) for x in H.get("worlds") or []} or {main: (H.get("world") or {}).get("map_markers", 0)}
+    bad = {e: f"{got.get(e, 0)}/{want.get(e, 0)}" for e in set(want) | set(got) if got.get(e, 0) != want.get(e, 0)}
+    return (f"map markers in each worldspace's persistent cell, by the places it owns ({MARKERS} in all)",
+            "; ".join(f"{e} {got.get(e, 0)}/{want.get(e, 0)}" for e in sorted(set(want) | set(got))),
+            not bad and sum(got.values()) == MARKERS == len(markers), f"wrong: {bad}" if bad else "")
+
+
+def cover_rows(H: dict, cells: dict) -> list[tuple]:
+    """Every cell row reads cells.tsv, which holds each worldspace's own (played) cells and no scenery copy: this proves
+    it holds all of them, per worldspace; and that each worldspace's scenery copies are looked at, never played."""
+    worlds = H.get("worlds") or []
+    if len(worlds) < 2:
+        return []
+    got = Counter(c.get("worldspace") for c in cells.values())
+    bad = {w["edid"]: f"{got.get(w['edid'], 0)}/{w.get('own_cells', 0)}" for w in worlds
+           if got.get(w["edid"], 0) != w.get("own_cells", 0)}
+    rows = [("the cell rows judge every worldspace's own cells, no scenery copy among them",
+             "; ".join(f"{w['edid']} {got.get(w['edid'], 0)}/{w.get('own_cells', 0)}" for w in worlds),
+             not bad and sum(got.values()) == len(cells), f"wrong: {bad}" if bad else "")]
+    dirty = {w["edid"]: {k: v for k, v in (w.get("scenery_dirty") or {}).items() if v} for w in worlds}
+    dirty = {e: d for e, d in dirty.items() if d}
+    known = all("scenery_dirty" in w for w in worlds)
+    rows.append(("nothing playable beyond a border: no scenery copy holds a walking mesh, an actor, a door, a map marker or a persistent ref",
+                 "; ".join(f"{w['edid']} {w.get('scenery_cells', 0)} scenery" for w in worlds), known and not dirty,
+                 f"dirty: {dirty}" if dirty else "" if known else "the dump predates scenery_dirty"))
+    return rows
+
+
+def region_rows(H: dict, intent: dict | None, plan: dict, main: str | None) -> list[tuple]:
+    """The world's REGNs judged by what each worldspace is by design: the mainland holds one REGN per research region
+    (ANW_Region_<id>); an isle holds a copy (ANW_Region_<id>_<isle>, its worldspace) of each research region its cells
+    use, carrying the original's weathers, music, map name and sounds; a city's or town's music region carries sound
+    data alone; and each worldspace has exactly one border region, flagged as a border, with no weathers."""
+    out = []
+    regions = H.get("regions") or []
+    by = {r["edid"]: r for r in regions}
+    rid = lambda k: "ANW_Region_" + k.replace("-", "_")
+    want = {rid(k) for k in (intent or {}).get("regions", {})}
+    isles = plan.get("isles", []) if plan.get("split", True) else []
+    copies = {}   # copy edid -> (original edid, isle edid)
+    for s in isles:
+        x0, y0, x1, y1 = s["box"]
+        used = {c["region"] for k, c in (intent or {}).get("cells", {}).items() if c.get("region")
+                and x0 <= int(k.split(",")[0]) <= x1 and y0 <= int(k.split(",")[1]) <= y1}
+        for u in used:
+            copies[rid(u) + "_" + s["id"]] = (rid(u), s["edid"])
+    regs = [r for r in regions if r["edid"].startswith("ANW_Region_")]
+    have = {r["edid"] for r in regs}
+    miss, extra = sorted((want | set(copies)) - have), sorted(have - want - set(copies))
+    dup = sorted(e for e, n in Counter(r["edid"] for r in regs).items() if n > 1)
+    out.append(("REGN per research region: the mainland's one each, an isle's copy of each its cells use",
+                f"{len(have & want)}/{len(want)} research, {len(have & set(copies))}/{len(copies)} isle copies",
+                bool(want) and not miss and not extra and not dup,
+                f"missing {miss[:3]}, unplanned {extra[:3]}, twice {dup[:3]}" if miss or extra or dup else
+                "" if want else "no REGN in the ESM yet (world/cells.py regions not written)"))
+    noweather = [r["edid"] for r in regs if not r["weathers"]]
+    out.append(("every research region's REGN has a weather list", len(noweather), bool(regs) and not noweather, f"e.g. {noweather[:3]}"))
+    keys = ("weathers", "music", "map_name", "sound_priority", "sounds")
+    differ = [c for c, (o, ws) in copies.items() if c in by and o in by and
+              ([by[c].get(k) for k in keys] != [by[o].get(k) for k in keys] or by[c].get("worldspace") != ws)]
+    out.append(("each isle's copy of a region carries its original's weathers, music, map name and sounds, in the isle's worldspace",
+                f"{len(copies) - len(differ)}/{len(copies)}", not differ, f"differ: {differ[:3]}" if differ else ""))
+    mus = [r for r in regions if r["edid"].startswith("ANW_RegionMus_")]
+    withw = [r["edid"] for r in mus if r["weathers"]]
+    borders = [r for r in regions if r.get("border") or r["edid"].endswith("BorderRegion")]
+    other = [r["edid"] for r in regions if r not in regs and r not in mus and r not in borders]
+    out.append(("every city's or town's music region has no weather list (the research region's weather holds), and no REGN is of another kind",
+                f"{len(mus)} music, {len(withw)} with weathers, {len(other)} other", not withw and not other,
+                f"e.g. {(withw + other)[:3]}" if withw or other else ""))
+    worlds = [main] + [s["edid"] for s in isles]
+    per = Counter(r.get("worldspace") for r in borders)
+    badb = [r["edid"] for r in borders if not r.get("border") or r.get("weathers") or r.get("worldspace") not in worlds]
+    out.append(("each worldspace has exactly one border region, flagged as a border, with no weathers",
+                f"{len(borders)} for {len(worlds)} worldspaces", not badb and all(per[e] == 1 for e in worlds) and len(borders) == len(worlds),
+                f"wrong {badb[:3]}; per worldspace {dict(per)}" if badb or any(per[e] != 1 for e in worlds) else ""))
+    return out
+
+
 def dump(plugin: Path, out: Path) -> None:
     env = dict(os.environ, DOTNET_ROOT=str(Path.home() / ".dotnet"), DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     env["PATH"] = f"{Path.home() / '.dotnet'}:{env['PATH']}"
@@ -379,19 +462,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         rep.row("atmosphere", "the world's climate has weathers", f"{w.get('climate')}: {len(cw)}", bool(cw))
         # a research region is ANW_Region_*; a city's or town's music region (ANW_RegionMus_*) carries sound data
         # alone, as Skyrim.esm's town audio regions do (AudioExtTundraCity ...: docs/design/atmosphere.md)
-        regs = [r for r in H["regions"] if r["edid"].startswith("ANW_Region_")]
-        mus = [r for r in H["regions"] if r["edid"].startswith("ANW_RegionMus_")]
-        want = len(intent["regions"]) if intent else None
-        rep.row("atmosphere", "REGN per research region", f"{len(regs)}/{want}", bool(regs) and len(regs) == want,
-                "" if regs else "no REGN in the ESM yet (world/cells.py regions not written)")
-        noweather = [r["edid"] for r in regs if not r["weathers"]]
-        if regs:
-            rep.row("atmosphere", "every research region's REGN has a weather list", len(noweather), not noweather, f"e.g. {noweather[:3]}")
-        other = [r["edid"] for r in H["regions"] if r not in regs and r not in mus]
-        withw = [r["edid"] for r in mus if r["weathers"]]
-        rep.row("atmosphere", "every other REGN is a city's or town's music region with no weather list (the research region's weather holds)",
-                f"{len(mus)} music, {len(withw)} with weathers, {len(other)} other", not withw and not other,
-                f"e.g. {(withw + other)[:3]}" if withw or other else "")
+        plan = jload(plugin / "worldspaces.json") if (plugin / "worldspaces.json").exists() else {}
+        for req, v, ok, det in region_rows(H, intent, plan, w.get("edid")):
+            rep.row("atmosphere", req, v, ok, det)
         nreg = [k for k, c in cells.items() if not c["region"]]
         rep.row("atmosphere", "every cell links a region", f"{len(cells) - len(nreg)}/{len(cells)}", not nreg)
         from tools.newworld import atmosphere  # our weathers read back: fields, region lists, climate, distinct, warm
@@ -418,6 +491,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
     def _worldspaces():
         from tools.newworld import worldspaces as W
         for req, v, ok, det in W.readback_rows(plugin, H):
+            rep.row("worldspaces", req, v, ok, det)
+        for req, v, ok, det in cover_rows(H, cells):
             rep.row("worldspaces", req, v, ok, det)
 
     @section(rep, "height fog", want)
@@ -498,8 +573,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         ok = se[0] > nw[0] and nw[1] > se[1]  # usable size stays 0,0 as on Tamriel; the NW/SE pan box carries the map
         rep.row("map", "world map pan box (WRLD MNAM NW/SE cells)", f"NW{nw} SE{se}", ok,
                 "" if ok else "MNAM empty: world.sh's map stage (nwmap apply) has not run on this ESM")
-        mk = w.get("map_markers", 0)
-        rep.row("map", f"map markers in the persistent cell ({MARKERS})", mk, mk == MARKERS)
+        plan = jload(plugin / "worldspaces.json") if (plugin / "worldspaces.json").exists() else {}
+        mks = jload(plugin / "map/markers.json")["markers"] if (plugin / "map/markers.json").exists() else []
+        rep.row("map", *marker_row(H, plan, mks, w.get("edid")))
         # walk 5: the map truncated (the box a quarter in), and teleports that landed in the sea
         for mod, args, req in (("tools.newworld.world.mapdata", ["checkmap"], "pan box covers the whole province"),
                                ("tools.newworld.teleports", ["check"], "every teleport lands on land above water in its own cell")):

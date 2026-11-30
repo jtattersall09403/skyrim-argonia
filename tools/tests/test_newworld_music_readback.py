@@ -40,6 +40,17 @@ def test_a_cell_whose_type_has_no_track_that_plays_is_silent():
     assert row[1] == "1/2" and not row[2]
 
 
+def test_an_isle_cell_is_judged_in_its_own_worldspace():
+    """A track held to the mainland by GetInWorldspace does not play in an isle's cell (cells.tsv `worldspace`)."""
+    H = header([])
+    H["world"]["edid"] = "Main"
+    H["worlds"] = [{"edid": "Main", "form_key": W}, {"edid": "Isle", "form_key": "000900:ArgoniaNewWorld.esm"}]
+    H["music_types"]["ANW_MUSExplore_a"]["tracks"] = [track("ANW_MUS_x", "Data\\Music\\argonia\\x.wav", cond(1, **ON_PLAYER))]
+    cells = {(0, 0): {"region": "ANW_Region_a", "worldspace": "Main"}, (9, 9): {"region": "ANW_Region_a", "worldspace": "Isle"}}
+    row = M.music_rows(H, cells, has)[0]
+    assert row[1] == "1/2 (Isle 1, Main 1)" and not row[2] and row[3] == "silent e.g. [(9, 9)]"
+
+
 def test_combat_tracks_conditioned_on_the_subject_never_play():
     """The first build's GetInWorldspace ran on the subject; Skyrim's tracks run actor conditions on PlayerRef."""
     cells = {(0, 0): {"region": "ANW_Region_a"}}

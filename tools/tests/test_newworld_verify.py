@@ -98,3 +98,63 @@ def test_dressing_rows(tmp_path):
 def test_flower_grass_thick():
     from tools.newworld import verify as v
     assert v.flower_grass_thick({"ANW_FF_ESpTulipRed": 100, "ANW_FF_ESuPoppy02Red": 40, "ANW_KotM_ALPAGrassFern01": 90}) == ["ANW_FF_ESpTulipRed"]
+
+
+# ---- the split world: markers, regions and cells judged per worldspace
+
+def _plan():
+    return {"split": True, "places": {"a": "Main", "b": "Isle"},
+            "isles": [{"id": "isle", "edid": "Isle", "box": [10, 10, 12, 12]}]}
+
+
+def _reg(edid, ws=None, weathers=("W",), border=False):
+    return {"edid": edid, "weathers": list(weathers), "map_name": "N", "music": "M", "sound_priority": 50, "sounds": 3,
+            "worldspace": ws, "border": border}
+
+
+def test_marker_row_counts_each_worldspace_by_its_places(monkeypatch):
+    monkeypatch.setattr(v, "MARKERS", 2)
+    mks = [{"place": "a"}, {"place": "b"}]
+    H = {"worlds": [{"edid": "Main", "map_markers": 1}, {"edid": "Isle", "map_markers": 1}]}
+    assert v.marker_row(H, _plan(), mks, "Main")[2]
+    H["worlds"][1]["map_markers"] = 0   # the isle's marker lost
+    assert not v.marker_row(H, _plan(), mks, "Main")[2]
+    H["worlds"] = [{"edid": "Main", "map_markers": 2}, {"edid": "Isle", "map_markers": 0}]   # in the wrong world
+    assert not v.marker_row(H, _plan(), mks, "Main")[2]
+
+
+def _regions():
+    return [_reg("ANW_Region_sea", "Main"), _reg("ANW_Region_rock", "Main"), _reg("ANW_Region_rock_isle", "Isle"),
+            _reg("ANW_RegionMus_town", "Main", weathers=()),
+            _reg("MainBorderRegion", "Main", (), True), _reg("IsleBorderRegion", "Isle", (), True)]
+
+
+def _intent():
+    return {"regions": {"sea": {}, "rock": {}}, "cells": {"0,0": {"region": "sea"}, "11,11": {"region": "rock"}}}
+
+
+def test_region_rows_pass_the_split_by_design():
+    rows = v.region_rows({"regions": _regions()}, _intent(), _plan(), "Main")
+    assert all(r[2] for r in rows), rows
+
+
+def test_region_rows_catch_a_copy_that_differs_a_missing_copy_and_a_bad_border():
+    rs = _regions(); rs[2]["music"] = "Other"
+    assert not all(r[2] for r in v.region_rows({"regions": rs}, _intent(), _plan(), "Main"))
+    rs = [r for r in _regions() if r["edid"] != "ANW_Region_rock_isle"]
+    assert not v.region_rows({"regions": rs}, _intent(), _plan(), "Main")[0][2]
+    rs = _regions(); rs[5]["weathers"] = ["W"]
+    assert not v.region_rows({"regions": rs}, _intent(), _plan(), "Main")[-1][2]
+    rs = _regions()[:-1]   # the isle has no border
+    assert not v.region_rows({"regions": rs}, _intent(), _plan(), "Main")[-1][2]
+
+
+def test_cover_rows_count_every_worldspace_and_scenery_clean():
+    clean = {"navm": 0, "actors": 0, "doors": 0, "markers": 0, "persistent": 0}
+    H = {"worlds": [{"edid": "Main", "own_cells": 2, "scenery_cells": 1, "scenery_dirty": clean},
+                    {"edid": "Isle", "own_cells": 1, "scenery_cells": 4, "scenery_dirty": dict(clean)}]}
+    cells = {(0, 0): {"worldspace": "Main"}, (1, 0): {"worldspace": "Main"}, (11, 11): {"worldspace": "Isle"}}
+    assert all(r[2] for r in v.cover_rows(H, cells))
+    assert not v.cover_rows(H, {k: c for k, c in cells.items() if k != (11, 11)})[0][2]   # isle cells skipped
+    H["worlds"][1]["scenery_dirty"]["navm"] = 1
+    assert not v.cover_rows(H, cells)[1][2]

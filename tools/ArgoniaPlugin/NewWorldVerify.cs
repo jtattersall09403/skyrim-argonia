@@ -101,6 +101,9 @@ static class NewWorldVerify
                 music = r.Sounds is { } rs && !rs.Music.IsNull ? Ed(rs.Music.FormKey) : null,
                 sound_priority = r.Sounds is { } rp ? (int?)rp.Priority : null,
                 sounds = r.Sounds?.Sounds?.Count ?? 0,
+                // an isle's copy of a region and each worldspace's border region name their worldspace (verify.py atmosphere)
+                worldspace = r.Worldspace.IsNull ? null : Ed(r.Worldspace.FormKey),
+                border = r.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion),
             }).ToList(),
             // every music type of the load (later wins) with its tracks as the game reads them: the file and each
             // condition's function, run-on and reference (verify.py: a cell's music plays; combat plays in the world)
@@ -158,7 +161,7 @@ static class NewWorldVerify
             && ws.TopCell?.Persistent.Any(r => r.FormKey == smk.FormKey) == true;
         var smkCell = smk?.Placement is { } sp ? ((int)Math.Floor(sp.Position.X / CELL), (int)Math.Floor(sp.Position.Y / CELL)) : (int.MinValue, int.MinValue);
         using var cw = new StreamWriter(Path.Combine(outDir, "cells.tsv"));
-        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation\tregions");
+        cw.WriteLine("x\ty\tedid\tland\twater\twater_h\tregion\trefs\tnavm\tnavm_tris\tland_quads\tgrass_quads\th_min\th_max\th_mean\tlocation\tregions\tworldspace");
         using var gz = new GZipStream(File.Create(Path.Combine(outDir, "refs.tsv.gz")), CompressionLevel.Fastest);
         using var rw = new StreamWriter(gz);
         // placed actors (ecology): one row each, and every NPC_ record of our file with the level it carries
@@ -179,7 +182,7 @@ static class NewWorldVerify
         // A file split into worldspaces (NewWorldWorldspaces.cs; the plan worldspaces.json beside it) is read in the
         // mainland's frame: each isle's own cells moved back by its offset, every scenery copy left out, a region copy
         // named as its source. Every row below is then the one world the shards and the database describe.
-        var walk = new List<(ICellGetter c, int dx, int dy)>();
+        var walk = new List<(ICellGetter c, int dx, int dy, string ws)>();
         var isleOf = new Dictionary<string, (int, int, string)>();
         var planPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esmPath))!, "worldspaces.json");
         if (wss.Count > 1 && File.Exists(planPath))
@@ -190,11 +193,11 @@ static class NewWorldVerify
             if (w.FormKey != ws.FormKey && !isleOf.ContainsKey(w.EditorID ?? "")) continue;
             var (odx, ody, _) = isleOf.GetValueOrDefault(w.EditorID ?? "", (0, 0, ""));
             foreach (var b in w.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items)
-                if (wss.Count == 1 || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF) walk.Add((c, odx, ody));
+                if (wss.Count == 1 || c.FormKey.ID is < 0xE00000 or > 0xEFFFFF) walk.Add((c, odx, ody, w.EditorID ?? ""));
         }
         var suffixes = isleOf.Values.Select(v => v.Item3).ToList();
         string Rg(FormKey k) { var e = Ed(k); foreach (var s in suffixes) if (e.EndsWith(s)) return e[..^s.Length]; return e; }
-        foreach (var (c, cdx, cdy) in walk)
+        foreach (var (c, cdx, cdy, cws) in walk)
         {
             try
             {
@@ -264,7 +267,7 @@ static class NewWorldVerify
                 var wn = c.Water.IsNull ? "" : Ed(c.Water.FormKey);
                 var reg = c.Regions?.FirstOrDefault(); var rn = reg is null ? "" : Rg(reg.FormKey);
                 string hs = dec is null ? "\t\t" : $"{dec.Min():F0}\t{dec.Max():F0}\t{dec.Average():F0}";
-                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Rg(x.FormKey)))}");
+                cw.WriteLine($"{x}\t{y}\t{c.EditorID}\t{(dec is null ? 0 : 1)}\t{wn}\t{(c.Flags.HasFlag(Cell.Flag.HasWater) ? c.WaterHeight : null)}\t{rn}\t{nref}\t{navs.Count}\t{tris}\t{landQ}\t{grassQ}\t{hs}\t{(c.Location.IsNull ? "" : Ed(c.Location.FormKey))}\t{string.Join(";", (c.Regions ?? []).Select(x => Rg(x.FormKey)))}\t{cws}");
             }
             catch (Exception e) { Err($"cell {c.FormKey}: {e.GetType().Name} {e.Message}"); }
         }
@@ -280,6 +283,16 @@ static class NewWorldVerify
                 borders = bordersBy.GetValueOrDefault(w.FormKey, []),
                 own_cells = cs.Count(c => c.FormKey.ID is < 0xE00000 or > 0xEFFFFF),
                 scenery_cells = cs.Count(c => c.FormKey.ID is >= 0xE00000 and <= 0xEFFFFF),
+                // a scenery copy (form ids 0xE00000-0xEFFFFF) is looked at, never played: no walking mesh, actor, door or marker
+                scenery_dirty = cs.Where(c => c.FormKey.ID is >= 0xE00000 and <= 0xEFFFFF).Select(c => new
+                {
+                    navm = c.NavigationMeshes.Count,
+                    actors = c.Temporary.Concat(c.Persistent).Count(r => r is IPlacedNpcGetter || r is IPlacedObjectGetter { FormKey.ID: >= 0xF00000 and <= 0xFDFFFF }),
+                    doors = c.Temporary.Concat(c.Persistent).OfType<IPlacedObjectGetter>().Count(r => r.TeleportDestination is not null),
+                    markers = c.Temporary.Concat(c.Persistent).OfType<IPlacedObjectGetter>().Count(r => r.MapMarker is not null),
+                    persistent = c.Persistent.Count,
+                }).Aggregate(new Dictionary<string, int> { ["navm"] = 0, ["actors"] = 0, ["doors"] = 0, ["markers"] = 0, ["persistent"] = 0 },
+                    (a, d) => { a["navm"] += d.navm; a["actors"] += d.actors; a["doors"] += d.doors; a["markers"] += d.markers; a["persistent"] += d.persistent; return a; }),
                 named = cs.Where(c => c.EditorID != null).Select(c => c.EditorID!).OrderBy(e => e, StringComparer.Ordinal).ToList(),
                 map_markers = w.TopCell?.Persistent.OfType<IPlacedObjectGetter>().Count(r => r.MapMarker is not null) ?? 0,
                 map_nw = w.MapData is { } a ? new[] { a.NorthwestCellCoords.X, a.NorthwestCellCoords.Y } : null,

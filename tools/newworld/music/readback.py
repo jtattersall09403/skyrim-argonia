@@ -77,15 +77,23 @@ def music_rows(H: dict, cells: dict, has) -> list[tuple]:
     types = H.get("music_types") or {}
     w = H.get("world") or {}
     world = w.get("form_key") or ""
-    playable = {t: sum(plays_in(tr, world, has) for tr in v["tracks"]) for t, v in types.items()}
-    silent, by = [], {}
+    # a cell is judged in its own worldspace (cells.tsv `worldspace`): a track held to one world by GetInWorldspace
+    # does not play on an isle
+    fk = {x["edid"]: x.get("form_key") or "" for x in H.get("worlds") or []}
+    playable = {}
+    silent, by, per = [], {}, {}
     for k, c in cells.items():
+        ws = c.get("worldspace") or w.get("edid") or ""
+        here = fk.get(ws, world)
+        per[ws] = per.get(ws, 0) + 1
         t = cell_music(H, c) or w.get("music")
         by[t] = by.get(t, 0) + 1
-        if not t or not playable.get(t):
+        if (t, here) not in playable:
+            playable[(t, here)] = sum(plays_in(tr, here, has) for tr in ((types.get(t) or {}).get("tracks") or []))
+        if not t or not playable[(t, here)]:
             silent.append(k)
-    rows = [("every exterior cell resolves to a music type with a track that plays (file laid, conditions can hold)",
-             f"{len(cells) - len(silent)}/{len(cells)}", bool(cells) and not silent,
+    rows = [("every exterior cell resolves to a music type with a track that plays in its own worldspace (file laid, conditions can hold)",
+             f"{len(cells) - len(silent)}/{len(cells)}" + (f" ({', '.join(f'{e} {n}' for e, n in sorted(per.items()))})" if len(per) > 1 else ""), bool(cells) and not silent,
              f"silent e.g. {sorted(silent)[:4]}" if silent else ", ".join(f"{t} {n}" for t, n in sorted(by.items(), key=str)))]
     for t in DEFAULT_TYPES:
         tracks = (types.get(t) or {}).get("tracks") or []
