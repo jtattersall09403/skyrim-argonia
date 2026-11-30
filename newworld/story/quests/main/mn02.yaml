@@ -788,7 +788,7 @@ topics:
     the road, pick the moss that hangs on it, and bring it here. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-vosh-moss
-  label: I brought the Sithis' beard you wanted.
+  label: I brought the Sithis' beard, as you asked.
   person: npc.mn.vosh-leera
   stages: [20]
   essential: true
@@ -922,7 +922,7 @@ topics:
     time the player has spoken to her (they took the moss straight to Weeltul), she greets them first: she is
     Vosh-Leera, root-herald of Jal-Veesa, who had their name struck, and she is glad they helped the tree-minder before
     anything else. The player has seen the tree. Trees are falling sick, one at a time, along the river, and nobody
-    knows why. The people she answers to want it found. They are the Toh-Reel-Ka, the Secret Warriors: the elite order
+    knows why. She answers to people who want it found. They are the Toh-Reel-Ka, the Secret Warriors: the elite order
     of the Xeech-Leel, the People of the New Beginning, who have ruled the province since the An-Xileel fell. In 4E 48
     the An-Xileel, who ruled then, used the mad Hist of Lilmoth to call down the flying city Umbriel, and its dead
     killed Lilmoth's people. The Xeech-Leel made the Toh-Reel-Ka so that no tree, and nobody allied with a tree, can
@@ -964,7 +964,7 @@ topics:
   stages:
   - 40
   essential: true
-  intent: 'Vosh-Leera. Tells: she is glad; she pays the player fifty gold for the moss they brought, and has a second
+  intent: 'Vosh-Leera. Tells: she is glad; she pays the player fifty gold for bringing the moss, and has a second
     task for them now, if they ask for it. Does: sets stage 90, whose ending gives the gold. Checks: nothing.'
   new: true
 - id: topic.mn-toh-reel-ka

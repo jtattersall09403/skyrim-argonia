@@ -130,7 +130,7 @@ facts:
   claim: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice kept the key.
   from: t1
 - id: fact.mn17.why-seal
-  claim: She seals the trees she drains so that the order draws no sap from them for its dreamers and its dreamers cannot
+  claim: She seals each tree after draining it, so that the order draws no sap from them for its dreamers and its dreamers cannot
     see her through them. Some have died of it.
   from: t2
 - id: fact.mn17.healing-for-dreamers
@@ -228,7 +228,7 @@ placements:
   anchor:
     place: sunken-ruin-23-m112
     rule: navmesh
-    need: before the Kings' Gate in the Halls, a step from the door the player comes through from the gallery
+    need: before the Kings' Gate in the Halls, a step from the gallery door
   enabled: false
   level: 40
   killChoice: true
@@ -330,7 +330,7 @@ clues:
   - c1
   note: the order said the Unbound were not here, and they are
 shapeData:
-  reckoning: the question in the journal since MN09 (why seal a tree you drain?) answered by the woman who seals them; every
+  reckoning: the question in the journal since MN09 (why seal a tree that is already drained?) answered by the woman who seals them; every
     earlier clue named back
   confrontation: Cuts-the-Old-Knot before the gate; fight or believe
 stages:
@@ -719,10 +719,10 @@ stages:
 - id: 30
   place: sunken-ruin-23-m112
   journal: text.journal.mn17.30
-  journalText: "Cuts-the-Old-Knot waited before the Kings' Gate without stones, and told me what the order I serve is.
+  journalText: "Cuts-the-Old-Knot waited before the Kings' Gate without stones, and told me what my order is.
     The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh, made so that no tree
     could bring another Umbriel. They keep dreamers in the cellar of Fort Chalkmoth. They are people fed sap and made to tell the visions the trees send them, so the order sees the whole marsh. She was a dreamer for nine years, and
-    Never-Writes-Twice kept the key. She seals the trees she drains so the dreamers cannot see through them. Used where
+    Never-Writes-Twice kept the key. She drains a tree and seals it so the dreamers cannot see through it. Used where
     it sits, the Eye heals every tree, and the dreamers see through them all again; lifted, it parts the trees, about
     three in ten die, and the dreams end. If I fight her, I take her tomes, staff and draughts, face the guardian
     alone, and cannot give her the Eye. If I believe her, she fights the guardian beside me and giving her the Eye
@@ -758,10 +758,9 @@ stages:
   - fact.mn17.unseen-here
   information:
     going: 'The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh; they were made
-      so that no tree could bring another Umbriel, the flying city the An-Xileel called down on Lilmoth with its mad Hist.
+      so that no tree could bring another Umbriel, the flying city. The An-Xileel called it down on Lilmoth with its mad Hist.
       The dreamers are people the order keeps in Fort Chalkmoth''s cellar, fed sap and made to tell what the trees have
-      seen. Cuts-the-Old-Knot told me what the Toh-Reel-Ka are: they see the marsh through sap-fed dreamers in Fort Chalkmoth''s
-      cellar, the moaning I heard. She seals trees to blind them, not to kill the trees. The healing I was sent to do would
+      seen. Cuts-the-Old-Knot told me what the Toh-Reel-Ka are: they see the marsh through sap-fed dreamers in Fort Chalkmoth''s cellar, whose moaning I heard. She seals trees to blind them, not to kill the trees. The healing I was sent to do would
       let the dreamers see again, and the stones in the order''s hands would keep the Eye theirs. She wants the Eye lifted,
       which ends the dreams and kills many trees. This answers the question in my journal. Used where it sits, the Eye heals
       every tree and lets the dreamers see through them all; lifted, it parts the trees for good, about three in ten die,
@@ -966,8 +965,7 @@ topics:
     dive to Teku-Sul, set the stones in the Kings'' Gate, use the Eye where it sits so that strength runs down every root
     and every tree is healed; do not lift it, for lifted it parts the trees. Then take the stones back from the gate and
     bring them to her, so the chamber is sealed for good and nobody reaches the Eye again. Then find Cuts-the-Old-Knot and
-    kill her, and rid the marsh of the Unbound. She asks which weapon of the order the player will carry: the pike or the
-    claws (topic.mn17-pike and topic.mn17-claws).'
+    kill her, and rid the marsh of the Unbound. She asks the player to choose between the order''s two weapons, the pike or the claws (topic.mn17-pike and topic.mn17-claws).'
   uses:
   - fact.mn17.ahead
   - fact.mn17.order
@@ -1025,7 +1023,7 @@ topics:
     in the cellar of Fort Chalkmoth, feed them sap and make them tell their dreams; a dreamer sees what any tree has seen,
     anywhere, and through them the order sees the whole marsh. The moans were dreamers. She was one for nine years; Never-Writes-Twice
     kept the key, and her story that Cuts went mad on sap and killed her minders is a lie. The answer to the player''s question:
-    she seals each tree she drains so the order draws no sap from it for its dreamers and its dreamers cannot see her through
+    she seals each tree once she has drained it, so the order draws no sap from it for its dreamers and its dreamers cannot see her through
     it; under the sea there are no trees, so nobody saw her here. She never meant a tree to die of her seal, and some have.
     She grants the order its reason: no second Umbriel, the flying city that the An-Xileel called down on Lilmoth with Lilmoth''s
     mad Hist in 4E 48, whose dead killed the city''s people. But the Xeech-Leel, the party that has ruled Black Marsh since
@@ -1053,7 +1051,7 @@ topics:
     still serve the others.'
   new: true
 - id: topic.mn17-why-seal
-  label: Why seal a tree you have drained?
+  label: Why seal a tree once it is drained?
   person: npc.mn.cuts-the-old-knot
   stages:
   - 30
@@ -1066,7 +1064,7 @@ topics:
   person: npc.mn.cuts-the-old-knot
   stages:
   - 30
-  intent: 'Cuts. Tells: every tree healed is a tree their dreamers can see through again; the stones taken home mean nobody
+  intent: 'Cuts. Tells: every tree healed is a tree through which their dreamers can see again; the stones taken home mean nobody
     but them reaches the Eye after; the Xeech-Leel''s rule rests on the dreamers.'
   new: true
 - id: topic.mn17-lift
@@ -1084,7 +1082,7 @@ topics:
   person: npc.mn.cuts-the-old-knot
   stages:
   - 30
-  intent: 'Cuts. Tells: then she drinks the draught she brewed for the guardian and the player will have to kill her; they
+  intent: 'Cuts. Tells: then she drinks the draught brewed for the guardian and the player will have to kill her; they
     may take what she carries, her tomes and her staff and the rest of the draught, and face the guardian alone; and the
     Eye will be theirs to use or lift, never hers.'
   new: true
@@ -1095,7 +1093,7 @@ topics:
   - 30
   intent: 'Cuts. Tells: she goes through the gate with them when it opens and fights the guardian at their side; she asks
     for no promise now; at the Eye the choice is theirs, to use it as the order wants, lift it themselves, or let her lift
-    it. If they use it while she lives, the sap she has drunk will carry its power through her, and she knows it.'
+    it. If they use it while she lives, the sap inside her will carry its power through her, and she knows it.'
   new: true
 - id: topic.mn17-fight
   label: The order sent me to kill you. I will.
@@ -1148,8 +1146,7 @@ topics:
     the thiefs stone in Blackrose Prison, the stone in the flooded vaults of Gemin and the stone in the deepest hall of
     Vorannuhl. A beast guards the Root; Cuts-the-Old-Knot brews a draught from drained sap strong enough to kill it, so
     she can reach the Eye. The orders aim: take the stones first, open the gate, use the Eye in place to heal the trees,
-    bring the stones back to her so the chamber is sealed for good, and end the Unbound. She looks at the stones the player
-    carries and names the places of those still missing.'
+    bring the stones back to her so the chamber is sealed for good, and end the Unbound. She looks at the stones that the player carries and names the places of those still missing.'
   new: false
 review:
   reviewer: writer's lore checks; quest-reviewer round to follow

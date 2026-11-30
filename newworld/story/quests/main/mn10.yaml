@@ -565,7 +565,7 @@ stages:
   place: helstrom
   journal: text.journal.mn10.30
   journalText: "Nesh-Deeka already knew the Unbound had not reached Vicrium, and did not say how. She named me Toh-Wo,
-    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the order I serve. She gave me 200 gold and offered me the order's gift: a rapier or a
+    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the order that I serve. She gave me 200 gold and offered me the order's gift: a rapier or a
     quarterstaff."
   onEnter:
   - giveGold: 200
@@ -929,8 +929,7 @@ topics:
   - 20
   - 30
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel the old priest-kings
-    cut from Hist amber, the solid sap the trees no longer make; it lies at the Root, the place under the sea where the
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the old priest-kings'' jewel of Hist amber, solid sap that no tree makes now; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
     aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the knight-captain''s
@@ -945,8 +944,7 @@ topics:
   - 41
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel the old
-    priest-kings cut from Hist amber, the solid sap the trees no longer make; it lies at the Root, the place under the sea
+  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, a jewel cut by the old priest-kings from Hist amber, which is solid sap that no tree makes now; it lies at the Root, the place under the sea
     where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree.
     The Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
     the order''s aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far:

@@ -153,7 +153,7 @@ placements:
   anchor: {place: sunken-ruin-23-m112, rule: surface, need: the end of the gallery in the Halls}}
 - {ref: npc.mn.priest-ghost, kind: person, name: Ghost of Sul-Xeeth, base: {kind: template_person, id: 'a ghost of Skyrim''s
       (ghost shader) under our name'}, enabled: true, anchor: {place: sunken-ruin-23-m112, rule: navmesh, need: 'before
-      the gate, a step from the door the player comes through from the east halls'}}
+      the gate, a step from the east halls'' door'}}
 - {ref: marker.mn13.blackrose-prison, kind: marker, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
 - {ref: marker.mn13.gemin, kind: marker, placeName: Gemin, anchor: {place: gemin, rule: surface, need: the ruin's entrance}}
 - {ref: marker.mn13.vorannuhl, kind: marker, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer
@@ -355,7 +355,7 @@ stages:
   place: helstrom
   journal: text.journal.mn13.30
   journalText: "Before the great gate in Teku-Sul stands the ghost of a priest of the old kings, Sul-Xeeth. The gate
-    has three empty sockets, one for each seal-stone the last king's priests cut, and only all three open it. One lies
+    has three empty sockets, one for each seal-stone cut by the last king's priests, and only all three open it. One lies
     in the warden's vault at Blackrose Prison, one in the flooded vaults of Gemin, one in the deepest hall of
     Vorannuhl. Never-Writes-Twice should hear this, in Nesh-Deeka's House in Helstrom."
   objectives:
@@ -583,7 +583,7 @@ topics:
   person: npc.mn.never-writes-twice
   stages: [10, 20, 30, 90]
   essential: false
-  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the tower the marker stone is set at is a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
+  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the marker stone is set at a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
   uses: []
   new: false
 review:

@@ -104,7 +104,7 @@ truth:
 playerStart: [The player is a Toh-Wo of the Toh-Reel-Ka and reports to Never-Writes-Twice at the back of Nesh-Deeka's
     House in Helstrom., 'On the parchment map from Vicrium the player can see seven towers in the sea and a crag shaped like a tooth on
     an island; Never-Writes-Twice named the crag as the Grey Tooth on Skeith Isle and marked it.', 'The Unbound, led by
-    Cuts-the-Old-Knot, drain Hist sap for a draught to kill whatever guards the Root, and seal the trees they drain with
+    Cuts-the-Old-Knot, drain Hist sap for a draught to kill whatever guards the Root, and seal each tree after draining it with
     a grey paste, a paralysis poison; the player''s journal asks why they seal trees they drain.', 'Ennodius Vanin, the
     Collector, an Imperial relic-hunter, hunts the Eye too.', 'Never-Writes-Twice says Cuts-the-Old-Knot was one of the
     order''s own who went mad on sap and killed her minders.', Nesh-Deeka turns aside every question of how she knows
@@ -525,8 +525,7 @@ endings:
   seen: the main quest's message that the thread of the hunt is broken; the world goes on
 terms:
 - {term: the Grey Tooth, meets: '10, journal', told: 'journal 10: the tooth-shaped crag, the seamark of Skeith Isle', ask: topic.mn11-errand}
-- {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the island the crag stands on, reached
-    by the boat from Arorha', ask: topic.mn11-errand}
+- {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the crag''s island, reached by the boat from Arorha', ask: topic.mn11-errand}
 - {term: the Stormwidow, meets: '20, read:thing.mn.collector-rubbing', told: 'the rubbing and journal 20: a ship beached
     on Skeith Isle''s south-west shore', ask: topic.mn11-scout-who}
 - {term: the kings' marker stone, meets: '30, take', told: 'its name and journal 30: carved with seven towers in water,

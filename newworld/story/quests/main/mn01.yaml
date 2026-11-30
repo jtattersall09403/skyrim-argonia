@@ -422,7 +422,7 @@ shapeData:
   bond: the Owing, months of work owed in place of a cell (labour-and-bondage)
   holder: Dralin Uveran, the gang-master, who keeps the roll
   release: an order from a root-herald that he cannot refuse
-  cost: Dralin loses a cutter he paid for and is sour about it; the player owes a stranger for their freedom
+  cost: Dralin pays for a cutter and then loses it, and is sour about it; the player owes a stranger for their freedom
 stages:
 - id: 10
   place: outpost-m13-m65
@@ -537,8 +537,7 @@ stages:
       marsh''s sentence: months of owed work in place of a cell. The door stays locked until the gang-master takes the new
       gang''s names.'
     next: Tell Okeeh what my trade was.
-    ways: 'Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names the five skills it raises by
-      five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first
+    ways: 'Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names its five skills, raised by five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first
       spell.'
     carriers:
     - know: where I am and what the Owing is
@@ -5259,8 +5258,7 @@ topics:
   stages:
   - 20
   essential: true
-  intent: 'Okeeh. Tells: what the player did before is what they will be good at here; she lists the answers she has heard
-    and what each is good for: a warrior (One-Handed, Two-Handed, Block, Heavy Armor, Smithing), a hunter (Archery, Sneak,
+  intent: 'Okeeh. Tells: what the player did before is what they will be good at here; she lists the answers heard before and what each is good for: a warrior (One-Handed, Two-Handed, Block, Heavy Armor, Smithing), a hunter (Archery, Sneak,
     Light Armor, Alchemy, One-Handed), a thief (Sneak, Lockpicking, Pickpocket, Speech, Light Armor), a battlemage (Destruction,
     Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
     nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". The five

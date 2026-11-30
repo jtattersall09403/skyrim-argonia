@@ -379,7 +379,7 @@ clues:
   - c1
 shapeData:
   prize: Keel-Raa's jar of stolen sap
-  kept: in his pack, a knapsack he owns on the crates behind him, in the Boatmen's Lodge
+  kept: in his pack, his own knapsack on the crates behind him, in the Boatmen's Lodge
   key: none; the pack is not locked, and taking from it is theft unless he has sold it
   waysIn: Sneak (take it from the pack unseen); 100 gold (he gives the player the pack); a fight with three people of a
     band whose wrongs are no crime
@@ -854,7 +854,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Nesh-Deeka. Tells, in a line or two: the flying city the An-Xileel called down through Lilmoth''s mad tree; the
+  intent: 'Nesh-Deeka. Tells, in a line or two: the flying city called down through Lilmoth''s mad tree by the An-Xileel; the
     order exists so that it never happens again. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn05-keel-who
@@ -991,7 +991,7 @@ review:
     ids:
     - stages.26
     finding: Buying gave a second copy of the jar while Keel-Raa's stayed in his pack.
-    answer: 'changed: the one jar lies in Keel-Raa''s Pack, a knapsack he owns on the crates behind him; buying gives the
+    answer: 'changed: the one jar lies in Keel-Raa''s Pack, a knapsack that belongs to him, on the crates behind him; buying gives the
       player the pack (giveOwnership, the ceiling''s "give the player a container''s contents"), so the player takes
       that jar and no copy is made. The suggestion of a build step taking the jar from his inventory was not followed:
       the vocabulary has no result that takes a thing from a person, and a build step of one quest''s own is outside the

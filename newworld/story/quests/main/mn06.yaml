@@ -112,7 +112,7 @@ facts:
   claim: The Eye of Argonia on Ovinius Calo's stall is glass.
   from: t2
 - id: fact.mn06.south-watch
-  claim: Ovinius bought the glass from the smugglers of the South Watch, who kept the old silver setting it came in.
+  claim: Ovinius bought the glass from the smugglers of the South Watch, who kept the old silver in which it was set.
   from: t2
 - id: fact.mn06.collector
   claim: Ennodius Vanin, the Collector, an Imperial relic-hunter, has hunted the Eye for twenty years and got to the chest
@@ -183,7 +183,7 @@ things:
   name: Note from the South Watch
   source: 'new: Skyrim''s note'
   where: carried by Ovinius
-  text: Calo. The Eye of Argonia, as promised, green as a tree's heart. The old silver it sat in stays with us for the melt.
+  text: Calo. The Eye of Argonia, as promised, green as a tree's heart. The old silver setting stays with us for the melt.
     Bring the rest of the coin to the pier under the South Watch. - S.
 - id: thing.mn06.chest
   kind: container
@@ -361,7 +361,7 @@ hooks:
   setsFlag: flag.mn06.note-read
 conclusions:
 - id: c1
-  statement: The Eye in Gideon is false; its true trail runs through the old setting to the ship it came off.
+  statement: The Eye in Gideon is false; its true trail runs through the old setting to the ship from which it came.
   clues:
   - k1
   - k2
@@ -499,7 +499,7 @@ stages:
 - id: 20
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.20
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him keep the old silver setting it came in, at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. The smugglers will all attack if they see me, and their boss carries the chest's key. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
+  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him keep its old silver setting, at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. The smugglers will all attack if they see me, and their boss carries the chest's key. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
   directions: From Gideon's quay, follow the mangrove edge south-east to the leaning stone tower with the rotted pier; the
     inner room's door opens off the pier.
   objectives:
@@ -735,7 +735,7 @@ topics:
     - Speech
     - 25
   intent: 'Ovinius. Tells: it is glass, a garnet of the cheap kind; he bought it from the smugglers of Gideon South Watch,
-    the leaning Imperial tower south-east of the quay; they kept the old silver setting it came in, to melt. Two Unbound
+    the leaning Imperial tower south-east of the quay; they kept the glass''s silver setting, to melt. Two Unbound
     came asking after it a month ago and went away when they saw it was glass. A man called the Collector asked too. Does:
     sets stage 20.'
   fallback: He is an honest dealer and the price is the price; for twenty gold he might remember more.
@@ -796,7 +796,7 @@ topics:
     denies the Xeech-Leel''s claim; it trades with Leyawiin. Does: nothing.'
   new: true
 - id: topic.mn06-report
-  label: Here is the setting the glass Eye came in.
+  label: Here is the setting for the glass Eye.
   person: npc.mn.nesh-deeka
   stages:
   - 30
@@ -828,8 +828,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel the old priest-kings
-    cut from Hist amber, the solid sap the trees no longer make; it lies at the Root, the place under the sea where the
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel that the old priest-kings cut from Hist amber, the solid sap which the trees no longer make; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
     aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the Eye sold

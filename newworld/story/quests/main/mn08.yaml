@@ -559,7 +559,7 @@ endings:
 terms:
 - term: Zul-Etha
   meets: 20 line
-  told: 'Hums-the-Long-Note: a carting village the washes drowned, south-east of Mir-Xal'
+  told: 'Hums-the-Long-Note: a carting village lost to the washes, south-east of Mir-Xal'
   ask: topic.mn08-keystone
 - term: Eurydike and the knights of Gideon
   meets: 40 line
@@ -587,7 +587,7 @@ topics:
   - 10
   essential: true
   intent: 'Hums-the-Long-Note. Tells: she does, but a song is paid for. Her family''s carved grave-stake lies in a chest
-    in the drowned street of Zul-Etha, a carting village the washes drowned, reached from Mir-Xal''s quay by walking south-east;
+    in the drowned street of Zul-Etha, a carting village that the washes drowned, reached from Mir-Xal''s quay by walking south-east;
     crocodiles and an old bull lie on its three roof peaks. Kill them from a roof or with arrows, calm them with Illusion,
     or swim under them unseen. Raise the stake and she will tell. Does: sets stage 20.'
   new: true
@@ -612,8 +612,7 @@ topics:
   - 40
   - 90
   essential: false
-  intent: 'Hums-the-Long-Note. Tells: Kothringi who served in Gideon''s garrison in the Second Era and guarded the road the
-    priest-kings used to the Root; the flu killed them with all their people, and their dead are said to walk their hall
+  intent: 'Hums-the-Long-Note. Tells: Kothringi who served in Gideon''s garrison in the Second Era and guarded the priest-kings'' road to the Root; the flu killed them with all their people, and their dead are said to walk their hall
     still. Does: nothing.'
   new: true
 - id: topic.mn08-report
@@ -647,8 +646,7 @@ topics:
   - 90
   - 96
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel the old priest-kings
-    cut from Hist amber, the solid sap the trees no longer make; it lies at the Root, the place under the sea where the
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the old priest-kings'' jewel, cut from Hist amber, which is solid sap and is no longer made by the trees; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
     aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the setting

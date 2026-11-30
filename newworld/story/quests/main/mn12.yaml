@@ -584,7 +584,7 @@ topics:
   stages: [10, 15, 20, 25, 30, 90]
   essential: false
   intent: 'Sakeeus-Wan. Tells: raiders of the western mesa, Argonians who live by robbing the road; three of them sit
-    on the western approach by a cart they robbed, out past the wall. Checks: nothing. Does: nothing.'
+    on the western approach by a robbed cart, out past the wall. Checks: nothing. Does: nothing.'
   uses: [fact.mn12.price]
   new: true
 - id: topic.mn12-captain-paid

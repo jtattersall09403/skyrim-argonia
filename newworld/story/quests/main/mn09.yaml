@@ -48,7 +48,7 @@ recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 9 and §3. Kept: the knights'' restless dead in the barracks wing, the Unbound
   party that cannot open the tomb, the three ways (fight, slip past, turn the dead with Restoration), the tomb door (Driftshade''s
   second interior) locked with the keystone as its key, the bronze disc with a mine''s mark, the Unbound''s bottles that
-  the game names as paralysis poison, and the journal''s open question: why seal a tree you drain? Nobody answers it. Filled:
+  the game names as paralysis poison, and the journal''s open question: why seal a tree after draining it? Nobody answers it. Filled:
   the bottles lie in the Unbound''s packs, which the objective sends the player to first (the packs stand on the way to
   the tomb), and a disc taken first moves the quest on as the packs'' step opens; the spared Unbound''s side quest belongs
   to its own record (plot §6) and is not built here.'
@@ -90,11 +90,11 @@ truth:
     seals the trees.
 facts:
 - id: fact.mn09.poison
-  claim: The grey paste the Unbound put in a tree's scar, "the seal", is a paralysis poison.
+  claim: The Unbound put a grey paste, "the seal", in a tree's scar; it is a paralysis poison.
   from: t2
 - id: fact.mn09.question
   claim: The Unbound drain a tree's sap and then numb its scar shut with a poison. If they wanted the trees dead they could
-    kill them. Why seal a tree they drain?
+    kill them. Why do they seal the tree once they have drained it?
   from: t2
 - id: fact.mn09.disc
   claim: The knight-captain's bronze disc is stamped with a mine's mark.
@@ -381,7 +381,7 @@ stages:
   place: kothringi-ruin-m25-m80
   journal: text.journal.mn09.20
   journalText: "In the Unbound's packs were bottles of a grey paste that numbs a tree's scar shut. It is a paralysis poison, and the Unbound call it \"the seal\". They drain a tree and then poison it. If they wanted the trees dead they could
-    kill them, so why seal a tree they drain? Now the tomb. The keystone should open its door."
+    kill them, so why do they drain a tree and then seal it? Now the tomb. The keystone should open its door."
   onEnter:
   - setFlag:
     - flag.main.seal-question
@@ -480,8 +480,7 @@ stages:
   place: helstrom
   journal: text.journal.mn09.90
   journalText: "Nesh-Deeka knew the mark. It is Vicrium, an old mine in the clay country behind Seafalls, in the east. She
-    already knew the Unbound had been at Eurydike, and did not say how. She does not know why the Unbound seal the
-    trees they drain, and says it does not matter. She paid me 100 gold. The question stays with me."
+    already knew the Unbound had been at Eurydike, and did not say how. She does not know why the Unbound drain trees and then seal them, and says it does not matter. She paid me 100 gold. The question stays with me."
   onEnter:
   - giveGold: 100
   learns:
@@ -549,8 +548,7 @@ topics:
   intent: "Nesh-Deeka. Tells: the pick and tower is Vicrium's mark, an old ochre and alum mine in the clay country
     behind Seafalls, in Okuwun Rahei in the east; the knights kept a strongbox there. She says she knew the Unbound had
     got into Eurydike. She says it as a thing she simply knows, and does not say how; only if the player asks how she
-    knows does she answer \"We listen\" and change the subject. and turns back to the mine. She does not know why the
-    Unbound seal the trees they drain, a poison pressed into a tree they want sap from; madness or spite, she supposes,
+    knows does she answer \"We listen\" and change the subject. and turns back to the mine. She does not know why the Unbound drain trees and then seal them, a poison pressed into a tree that is wanted only for its sap; madness or spite, she supposes,
     and it does not matter beside the Eye. She pays 100 gold. Does: sets stage 90."
   new: true
 - id: topic.mn-how-she-knows
@@ -562,7 +560,7 @@ topics:
     and asks about the player's road. Does: nothing."
   new: true
 - id: topic.mn09-why-seal
-  label: The seal is a poison. Why would the Unbound seal a tree they drain?
+  label: The seal is a poison. Why would the Unbound drain a tree and then seal it?
   person: npc.mn.nesh-deeka
   stages:
   - 90
@@ -588,8 +586,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel the old priest-kings
-    cut from Hist amber, the solid sap the trees no longer make; it lies at the Root, the place under the sea where the
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel of Hist amber, cut by the old priest-kings; amber is solid sap, and the trees no longer make it; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
     aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the keystone

@@ -244,7 +244,7 @@ placements:
   anchor:
     place: blackrose-prison
     rule: navmesh
-    need: the gate-captain outside the prison's main gate, a step from the road the player comes by
+    need: the gate-captain outside the prison's main gate, a step from the road on which the player arrives
   enabled: true
   level: 30
   owner: faction.mn.blackrose-heirs
@@ -561,7 +561,7 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's lock is an Expert one. The garrison watches the vault and kills any thief it sees. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
+  journalText: "Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest; his ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:
@@ -946,8 +946,7 @@ topics:
   intent: 'Okaz-Teel, in his hall (talks only to a guest; at 25 a player who speaks to him is seen). Tells: he is the raj-kaal
     of the Rose, the war-chief of its people; a Naga is an Argonian of the deep swamp, and he says it with pride. The warden''s
     vault in his wall holds a thief''s old stone; the Imperial has offered for it and been told to wait; the key is on his
-    belt and goes to whoever pays 1,000 gold first. He watches his own belt, and his people watch the vault, and a thief
-    they see is a thief they kill.'
+    belt and goes to whoever pays 1,000 gold first. He watches his own belt, and his people watch the vault, and a thief spotted is a thief killed.'
   uses:
   - fact.mn14.stone-in-vault
   - fact.mn14.key-on-chief
@@ -1039,8 +1038,7 @@ topics:
     the thiefs stone in Blackrose Prison, the stone in the flooded vaults of Gemin and the stone in the deepest hall of
     Vorannuhl. A beast guards the Root; Cuts-the-Old-Knot brews a draught from drained sap strong enough to kill it, so
     she can reach the Eye. The orders aim: take the stones first, open the gate, use the Eye in place to heal the trees,
-    bring the stones back to her so the chamber is sealed for good, and end the Unbound. She looks at the stones the player
-    carries and names the places of those still missing.'
+    bring the stones back to her so the chamber is sealed for good, and end the Unbound. She looks over the stones in the player''s pack and names the places of those still missing.'
   new: false
 review:
   reviewer: writer's lore checks; quest-reviewer round to follow

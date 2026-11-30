@@ -579,7 +579,7 @@ stages:
 - id: 50
   place: outpost-m6-m66
   journal: text.journal.mn03.50
-  journalText: "Heem-Jasa showed me her young tree's scar. It closed three nights ago over a grey paste that none of her people put there. Someone drained the tree and sealed it. Strangers who call themselves the Unbound keep jars at the reed hide by the lone dead tree west of the weir, the hide from my vision. I need to take their jars and any orders they keep with them. The hide has no door or lock, but they will fight me if they see me."
+  journalText: "Heem-Jasa showed me her young tree's scar. It closed three nights ago over a grey paste that none of her people put there. Someone drained the tree and sealed it. Strangers who call themselves the Unbound keep jars at the reed hide by the lone dead tree west of the weir, the hide from my vision. I need to take their jars and any orders kept with them. The hide has no door or lock, but they will fight me if they see me."
   objectives:
   - id: hide
     text: text.objective.mn03.hide
@@ -744,8 +744,7 @@ stages:
 - id: 92
   place: outpost-m6-m66
   journal: text.journal.mn03.92
-  journalText: "Heem-Jasa is dead, and her young tree has no minder now. The note I took from the hide sends the jars
-    to Karsh-Naal Camp, and that is where I go next."
+  journalText: "Heem-Jasa is dead, and her young tree has no minder now. I took a note from the hide. It names Karsh-Naal Camp as where the jars go, and that is where I go next."
   ending: complete
   endingId: e-no-minder
   information:
@@ -1012,7 +1011,7 @@ topics:
   - 90
   - 91
   essential: false
-  intent: 'Heem-Jasa. Tells, in a line: the flying city the An-Xileel called down on Lilmoth through its mad tree; she hopes
+  intent: 'Heem-Jasa. Tells, in a line: the An-Xileel called a flying city down on Lilmoth through its mad tree; she hopes
     no one is doing anything like it to hers. Checks: nothing. Does: nothing.'
   new: true
 review:
