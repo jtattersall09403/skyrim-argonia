@@ -9,6 +9,18 @@ import pytest
 from tools.newworld import rebuild as R
 from tools.newworld.place import edits as E
 from tools.newworld.place import place as P
+from tools.newworld import frame
+
+
+@pytest.fixture(autouse=True)
+def _origin_at_zero(monkeypatch):
+    """These cases are written at the source map's own origin: a test never reads the live origin (the identity is
+    the map frame's cell, flora/<source cx>,<source cy>/..., the same at any origin)."""
+    monkeypatch.setattr(frame, "SHIFT", (0, 0))
+    monkeypatch.setattr(frame, "SHIFT_UNITS", (0, 0))
+    x0, y0 = frame.px_origin((0, 0))
+    monkeypatch.setattr(frame, "X0_PX", x0)
+    monkeypatch.setattr(frame, "Y0_PX", y0)
 
 OAK, ROCK, PALM = "000A01:Trees.esp", "000B02:Rocks.esp", "000C03:Trees.esp"
 BASES = {OAK: ("TreeOak", "canopy_tree"), ROCK: ("RockBig", "boulder"), PALM: ("TreePalm", "palm")}
@@ -316,3 +328,13 @@ def test_a_drop_row_takes_away_every_thing_of_its_base_and_nothing_else(world):
     for (base, x, y), r in world["by"].items():
         assert (r["id"] in got) == (base != PALM)
     assert sum(json.loads((world["refs"] / "counts.json").read_text()).values()) == len(THINGS) - 2
+
+
+def test_an_identity_is_the_same_after_the_origin_moves(monkeypatch):
+    """A placed thing's identity (and so every edit's anchor) is in the map's frame: the move renames nothing."""
+    before = P.ident("00ABCD:Skyrim.esm", 1000.5, 2000.25, (0, 0))
+    dx, dy = -8, 166
+    monkeypatch.setattr(frame, "SHIFT", (dx, dy))
+    monkeypatch.setattr(frame, "SHIFT_UNITS", (dx * 4096, dy * 4096))
+    after = P.ident("00ABCD:Skyrim.esm", 1000.5 + dx * 4096, 2000.25 + dy * 4096, (dx, dy))
+    assert after == before
