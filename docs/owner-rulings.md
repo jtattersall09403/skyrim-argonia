@@ -1395,3 +1395,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
     furniture or a door's arrival. That is a placement on ground nobody can reach, and the place's agent moves it.
   - Floors stacked close together inside a mesh are noted, not failed: Skyrim ships them in 3% of its interior meshes,
     half of those under 8 units apart.
+
+## 2026-11-30: mod permissions are parked (owner, #110)
+
+- Mod permissions are parked until there is something releasable. If and when there is, we audit what we actually
+  intend to use and check or get every permission thoroughly then. Until then no agent reads permission pages,
+  raises permission points with the owner or holds work on them. The owner's words: "We aren't building an add-on
+  anyway, we're using these mods as dependencies for ours, which is standard modding practice."
+- The studio falling behind because of unlanded agent files is the agents' matter: the owner is posted no issue for
+  it (owner, #112).
