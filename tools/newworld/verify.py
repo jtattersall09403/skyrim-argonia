@@ -338,6 +338,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         # only a missing diffuse shows purple: it fails unless the placer's alternate-texture repair covers the shape
         # (bases.json alt_textures, written onto our copy as MODS + TXST); other missing slots are a warning count
         from tools.newworld.place import place as P, texsets
+        from tools.newworld import texkey
+        texkey.use()   # a folder ending in "textures" (gv_textures) is not the textures folder
         src = plugin / "refs/flora/bases.json"   # the world being read (the small world's own), as place_rows
         src = src if src.exists() else P.REFS / "bases.json"
         fixed = {(MESHES.sub("", b["model"]).lower().replace("/", "\\"), a["shape"]) for b in (jload(src)["bases"] if src.exists() else [])

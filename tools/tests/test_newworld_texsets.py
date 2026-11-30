@@ -30,9 +30,11 @@ def test_tex_key_reads_from_last_textures():
     assert texsets.tex_key("plants\\a.dds") == "textures\\plants\\a.dds"
 
 
+
 def test_tex_key_folder_ending_in_textures():
     # Mud Mother Grove's totem names its author's path into GV_Textures: the folder is gv_textures, not textures
+    from tools.newworld import texkey
     p = "D:\\Skyrim Special Edition\\Data\\Textures\\GV_Textures\\ArgonianResources\\Fence01.dds"
-    assert texsets.tex_key(p) == "textures\\gv_textures\\argonianresources\\fence01.dds"
-    assert texsets.tex_key("textures\\gv_textures\\a.dds") == "textures\\gv_textures\\a.dds"
-    assert texsets.tex_key("gv_textures\\a.dds") == "textures\\gv_textures\\a.dds"
+    assert texkey.tex_key(p) == "textures\\gv_textures\\argonianresources\\fence01.dds"
+    assert texkey.tex_key("gv_textures\\a.dds") == "textures\\gv_textures\\a.dds"
+    assert texkey.tex_key("C:\\Work\\Textures\\Plants\\A.dds") == texsets.tex_key("C:\\Work\\Textures\\Plants\\A.dds")

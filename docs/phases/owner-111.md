@@ -75,3 +75,5 @@ origin.
 | 23 | Saves made before the split | the owner's test saves | A reference that moves worldspace is lost from an old save | nothing to do: test saves are remade by every world build |
 | 24 | The Atlas and the story explorer | tools/newworld/atlas_state.py, story_explorer.py | The place records and the story changed | the lead's, after landing and the rebuild's db stage: republish both |
 | 25 | Region and province pages: the wrecks' dive lengths, the Skeith approaches | story/design/world/regions/*.md, province.md (generated) | They are made from the database | remade by the db stage; nothing written by hand |
+
+Owed at the next rebuild that makes `place` stale anyway: `tools/newworld/place/texsets.py` takes `tex_key` from `tools/newworld/texkey.py` (a path is read from the last folder named textures, not from one ending in the word, such as gv_textures); until then only the read-back uses that reading.

@@ -40,10 +40,9 @@ def _norm(p: str) -> str:
 
 
 def tex_key(p: str) -> str:
-    """The data-relative path the engine reads (from the last folder named textures on; a folder such as
-    gv_textures only ends in the word)."""
+    """The data-relative path the engine reads (from the last textures\\ on)."""
     p = _norm(p)
-    i = ("\\" + p).rfind("\\textures\\")
+    i = p.rfind("textures\\")
     return p[i:] if i >= 0 else "textures\\" + p.lstrip("\\")
 
 

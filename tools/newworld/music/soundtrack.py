@@ -119,6 +119,24 @@ def convert(src, dst, sting, ex=None, target=TARGET_LUFS):
                     "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(dst)], check=True)
 
 
+def gain_to(src, dst, target, channels=1):
+    """A one-shot set to its target loudness by one measured gain, its peaks held under TRUE_PEAK by a limiter.
+    loudnorm's single pass is a dynamic normaliser that needs seconds of signal to settle: on a call of a few seconds
+    in silence it lands 4 to 7 LU short."""
+    pcm = ["-ar", "44100", "-ac", str(channels), "-c:a", "pcm_s16le"]
+    with tempfile.TemporaryDirectory() as t:
+        flat = Path(t) / "flat.wav"
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(src), *pcm, str(flat)], check=True)
+        gain, limit = target - loudness(flat)[0], round(10 ** (TRUE_PEAK / 20), 4)
+        for _ in range(5):   # a peaky call loses loudness to the limiter: the shortfall is added and measured again
+            subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(flat), "-af",
+                            f"volume={round(gain, 2)}dB,alimiter=limit={limit}:level=false", *pcm, str(dst)], check=True)
+            short = target - loudness(dst)[0]
+            if abs(short) <= 0.5:
+                break
+            gain += short
+
+
 def loudness(path):
     """(integrated LUFS, true peak dBFS) of one audio file, by ffmpeg's ebur128."""
     r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null",
@@ -180,8 +198,7 @@ def build():
             raw = t / "in.mp3"
             if s3("cp", SOUND_OURS + f"{p['id']}.mp3", str(raw)).returncode:
                 sys.exit(f"cannot fetch sound piece {p['id']}")
-            subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(raw), "-af", f"loudnorm=I={p['target_lufs']}:TP={TRUE_PEAK}:LRA=11",
-                            "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(amb / f"{p['id']}.wav")], check=True)
+            gain_to(raw, amb / f"{p['id']}.wav", p["target_lufs"])
             raw.unlink()
             lufs, peak = loudness(amb / f"{p['id']}.wav")
             ok = audible(lufs, peak, p["target_lufs"])
