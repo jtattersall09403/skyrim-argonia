@@ -119,14 +119,16 @@ def convert(src, dst, sting, ex=None, target=TARGET_LUFS):
                     "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(dst)], check=True)
 
 
-def gain_to(src, dst, target, channels=1):
+def gain_to(src, dst, target, channels=1, highpass=None):
     """A one-shot set to its target loudness by one measured gain, its peaks held under TRUE_PEAK by a limiter.
     loudnorm's single pass is a dynamic normaliser that needs seconds of signal to settle: on a call of a few seconds
-    in silence it lands 4 to 7 LU short."""
+    in silence it lands 4 to 7 LU short. `highpass` (Hz) cuts what a phone speaker cannot play before the loudness is
+    measured, so a bellow that is mostly sub-bass is set by the part that is heard, not by the rumble."""
     pcm = ["-ar", "44100", "-ac", str(channels), "-c:a", "pcm_s16le"]
+    cut = ["-af", f"highpass=f={highpass}:p=2"] if highpass else []
     with tempfile.TemporaryDirectory() as t:
         flat = Path(t) / "flat.wav"
-        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(src), *pcm, str(flat)], check=True)
+        subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(src), *cut, *pcm, str(flat)], check=True)
         gain, limit = target - loudness(flat)[0], round(10 ** (TRUE_PEAK / 20), 4)
         for _ in range(5):   # a peaky call loses loudness to the limiter: the shortfall is added and measured again
             subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(flat), "-af",
@@ -198,7 +200,7 @@ def build():
             raw = t / "in.mp3"
             if s3("cp", SOUND_OURS + f"{p['id']}.mp3", str(raw)).returncode:
                 sys.exit(f"cannot fetch sound piece {p['id']}")
-            gain_to(raw, amb / f"{p['id']}.wav", p["target_lufs"])
+            gain_to(raw, amb / f"{p['id']}.wav", p["target_lufs"], highpass=p.get("highpass_hz"))
             raw.unlink()
             lufs, peak = loudness(amb / f"{p['id']}.wav")
             ok = audible(lufs, peak, p["target_lufs"])

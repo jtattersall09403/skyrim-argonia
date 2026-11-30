@@ -20,3 +20,22 @@ def test_one_shot_in_silence_reaches_target(tmp_path, target):
     S.gain_to(src, out, target)
     lufs, peak = S.loudness(out)
     assert abs(lufs - target) <= 1 and peak <= S.TRUE_PEAK + 0.5   # a pure tone has no crest: the peak floor is judged on the real calls
+
+
+def test_highpass_sets_loudness_by_what_a_phone_plays(tmp_path):
+    """A bellow of deep rumble under a thin upper part: with a high-pass the part above it is what reaches the target."""
+    src = tmp_path / "bellow.wav"
+    subprocess.run([S.FFMPEG, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=60:duration=3", "-f", "lavfi", "-i",
+                    "sine=frequency=400:duration=3", "-filter_complex", "[0]volume=0dB[a];[1]volume=-20dB[b];[a][b]amix=inputs=2:normalize=0",
+                    str(src)], check=True)
+    plain, cut = tmp_path / "plain.wav", tmp_path / "cut.wav"
+    S.gain_to(src, plain, -28.0)
+    S.gain_to(src, cut, -28.0, highpass=150)
+    high = lambda f: S.loudness(_filtered(f, tmp_path))[0]
+    assert high(cut) > high(plain) + 8   # what is above 150 Hz is far louder when it is the part the target is set by
+
+
+def _filtered(f, d):
+    out = d / (f.stem + "-hp.wav")
+    subprocess.run([S.FFMPEG, "-v", "error", "-y", "-i", str(f), "-af", "highpass=f=150:p=2", str(out)], check=True)
+    return out
