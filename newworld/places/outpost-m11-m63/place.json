@@ -356,14 +356,20 @@
   "missing": []
  },
  "lights": {
-  "added": []
+  "added": [
+   {
+    "id": "outpost-m11-m63.MRG830QZ3SP5H3X6CDB6GGM90P",
+    "base": "Skyrim.esm:03F29D",
+    "on": "outpost-m11-m63.LOOK012PLACE"
+   }
+  ]
  },
  "hang": {
   "added": []
  },
  "ground": {
   "bundle": "ground.outpost-m11-m63",
-  "sha": "ec831166056f4a64e466801842e3d2c263b0c9286395e9b65b8c95557d74975d",
+  "sha": "c6176a351209da818c9012730ffb33b24a4bcaabb0ae554a57e119e941a9943b",
   "stamp": "622b5cd9568310bd"
  },
  "source": {
