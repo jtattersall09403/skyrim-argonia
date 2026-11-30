@@ -41,7 +41,7 @@
 {"place_id":"archon","seq":1,"give_kind_id":"trader-general","detail":"Ship chandler: rope, lamp oil, sacks, fishing gear and mixed goods; 750 gold, restocked every 48 hours","count":1}
 {"place_id":"archon","seq":2,"give_kind_id":"trader-blacksmith","detail":"Wharf smith in the old Company yard: iron and steel arms and armour, hooks, ingots, ore and hides","count":1}
 {"place_id":"archon","seq":3,"give_kind_id":"trader-apothecary","detail":"Apothecary of bayou herbs: Restoration potions, antivenoms, poisons from the Argonian catch, raw food and ingredients","count":1}
-{"place_id":"archon","seq":4,"give_kind_id":"trader-spells","detail":"Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves","count":1}
+{"place_id":"archon","seq":4,"give_kind_id":"trader-spells","detail":"Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves; magic sheet: adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim)","count":1}
 {"place_id":"archon","seq":5,"give_kind_id":"trader-innkeeper","detail":"The balcony tavern over the bay: fish stew, rice, ale and Dunmer greef; buys food","count":1}
 {"place_id":"archon","seq":6,"give_kind_id":"inn-room","detail":"Rooms above the balcony tavern, 10 gold a day","count":1}
 {"place_id":"archon","seq":7,"give_kind_id":"trader-fletcher","detail":"Fletcher on the beach road: bows, iron and bone arrows","count":1}
@@ -63,6 +63,7 @@
 {"place_id":"archon","seq":23,"give_kind_id":"shrine-blessing","detail":"The harbour families' landward Hist tree: the Hist's blessing: cures disease and gives waterbreathing for 8 hours","count":1}
 {"place_id":"archon","seq":24,"give_kind_id":"fishing","detail":"Fish and clams from the beaches and the estuary mouth","count":1}
 {"place_id":"archon","seq":25,"give_kind_id":"player-home","detail":"A stilt house behind the wharves for sale to a trusted buyer","count":1}
+{"place_id":"archon","seq":26,"give_kind_id":"communion","detail":"the Hist's communion: Swift Swimmer (swim twice as fast and breathe water for 2 minutes), given once by the harbour Hist's minder for a deed: the harbour families' votive basket went down with a lighter in the harbour mouth among slaughterfish; dive and bring it up","count":1}
 {"place_id":"armanias","seq":0,"give_kind_id":"trader-general","detail":"the potter's stall: clay pots, food and tools","count":1}
 {"place_id":"armanias","seq":1,"give_kind_id":"ore-vein","detail":"red clay pits by the kilns","count":3}
 {"place_id":"armanias","seq":2,"give_kind_id":"harvest-common","detail":"saltrice from the paddies","count":1}
@@ -84,6 +85,8 @@
 {"place_id":"aroxhu","seq":7,"give_kind_id":"shrine-blessing","detail":"the Aroxhu Hist's sap shrine: cures disease and gives Fortify Alchemy for eight hours","count":1}
 {"place_id":"aroxhu","seq":8,"give_kind_id":"free-bed","detail":"guest mats on the moot-ground terrace","count":2}
 {"place_id":"aroxhu","seq":9,"give_kind_id":"fishing","detail":"the marsh pools below the mounds","count":1}
+{"place_id":"aroxhu","seq":10,"give_kind_id":"trader-spells","detail":"the Sisei-Xul's alchemists by the Hist: Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)","count":1}
+{"place_id":"aroxhu","seq":11,"give_kind_id":"communion","detail":"the Hist's communion: Shelter of the Mound (fire, frost, shock and poison do half harm for 60 seconds), given once by the clay-pit minder for a deed: the clay-pit eggs sicken; brew a cure at the dye-and-sap table beside the Hist from three named marsh ingredients and hand it in","count":1}
 {"place_id":"ayiin","seq":0,"give_kind_id":"trader-general","detail":"the elder's house sells food and quarry tools","count":1}
 {"place_id":"ayiin","seq":1,"give_kind_id":"fishing","detail":"from the stone jetty","count":1}
 {"place_id":"ayiin","seq":2,"give_kind_id":"free-bed","detail":"a bed in the elder's house","count":1}
@@ -115,8 +118,8 @@
 {"place_id":"bala-karag","seq":3,"give_kind_id":"boss-chest","detail":"lowest-hall boss chest","count":1}
 {"place_id":"balormaak","seq":0,"give_kind_id":"combat-creature","detail":"skeletons of the flu-dead in the cellars","count":5,"reward_kind_id":"boss-chest"}
 {"place_id":"balormaak","seq":1,"give_kind_id":"combat-creature","detail":"skeevers in the silted cellars","count":4,"reward_kind_id":"treasure"}
-{"place_id":"balormaak","seq":2,"give_kind_id":"combat-boss","detail":"a skeletal Velothi captain in the bell-tower crypt","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"balormaak","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the bell-tower crypt","count":1}
+{"place_id":"balormaak","seq":2,"give_kind_id":"combat-boss","detail":"a skeletal Velothi captain in the tower crypt","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"balormaak","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the tower crypt","count":1}
 {"place_id":"balormaak","seq":4,"give_kind_id":"treasure","detail":"old Velothi ironwork and clay goods in the cellars","count":1}
 {"place_id":"bell-station","seq":0,"give_kind_id":"boat-stop","detail":"the station's boat to Lilmoth","count":1}
 {"place_id":"bell-station","seq":1,"give_kind_id":"trader-jeweller","detail":"the steward buys and sells salvaged jewellery, brass and vakka stones, and sells potions of waterbreathing","count":1}
@@ -145,6 +148,8 @@
 {"place_id":"blackrose","seq":15,"give_kind_id":"trainer","detail":"Journeyman One-handed trainer, an island-core guard","count":1}
 {"place_id":"blackrose","seq":16,"give_kind_id":"shrine-blessing","detail":"the drowned Blackrose Hist, reached by diving: a blessing of the Hist (Waterbreathing for eight hours)","count":1}
 {"place_id":"blackrose","seq":17,"give_kind_id":"fishing","detail":"fishing from the stilt districts","count":1}
+{"place_id":"blackrose","seq":18,"give_kind_id":"trader-spells","detail":"a boardwalk hedge-witch: Illusion and Restoration to Apprentice, Detect Life","count":1}
+{"place_id":"blackrose","seq":19,"give_kind_id":"communion","detail":"the Hist's communion: Drowned Sight (see the living through water, mud and walls for 60 seconds), given once by the drowned Hist's minder for a deed: picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots","count":1}
 {"place_id":"blackrose-prison","seq":0,"give_kind_id":"combat-foes","detail":"Blackguard heirs on the walls, outlaw archers and swordsmen","count":10,"reward_kind_id":"boss-chest"}
 {"place_id":"blackrose-prison","seq":1,"give_kind_id":"combat-foes","detail":"risen inmates in the drowned lower cells","count":8,"reward_kind_id":"gold-hoard"}
 {"place_id":"blackrose-prison","seq":2,"give_kind_id":"combat-boss","detail":"the Naga raj-kaal in his hall","count":1,"reward_kind_id":"boss-chest"}
@@ -326,6 +331,7 @@
 {"place_id":"gideon","seq":15,"give_kind_id":"fence","detail":"a Ruction Ring fixer who buys stolen goods","count":1}
 {"place_id":"gideon","seq":16,"give_kind_id":"cooking-pot","detail":"the inn's hearth","count":1}
 {"place_id":"gideon","seq":17,"give_kind_id":"coach-stop","detail":"carters at the east gate, with lizard-drawn carts on the old roads","count":1}
+{"place_id":"gideon","seq":18,"give_kind_id":"trader-spells","detail":"the Topal Bay Company's mage: classic Destruction and Conjuration to Adept","count":1}
 {"place_id":"giovesse","seq":0,"give_kind_id":"boss-chest","detail":"the gaoler's chest in Tavia's old cell","count":1}
 {"place_id":"giovesse","seq":1,"give_kind_id":"free-bed","detail":"a squatter's bedroll in the one plank hut","count":1}
 {"place_id":"giovesse","seq":2,"give_kind_id":"harvest-common","detail":"yams from the hut beds; swamp fungus on the castle walls","count":1}
@@ -352,7 +358,7 @@
 {"place_id":"helstrom","seq":2,"give_kind_id":"trader-general","detail":"market trader","count":1}
 {"place_id":"helstrom","seq":3,"give_kind_id":"trader-blacksmith","detail":"Root-Folk smith","count":1}
 {"place_id":"helstrom","seq":4,"give_kind_id":"trader-apothecary","detail":"sap and herb seller","count":1}
-{"place_id":"helstrom","seq":5,"give_kind_id":"trader-spells","detail":"tree-minder's healer: Restoration and Alteration tomes to Adept","count":1}
+{"place_id":"helstrom","seq":5,"give_kind_id":"trader-spells","detail":"tree-minder's healer: Restoration and Alteration tomes to Adept; magic sheet: Restoration and Alteration to Adept at joining; to Expert from Grave-Singer: Regeneration, Rapid Regeneration, Ghostwalk","count":1}
 {"place_id":"helstrom","seq":6,"give_kind_id":"trader-innkeeper","detail":"the boatmen's lodge","count":1}
 {"place_id":"helstrom","seq":7,"give_kind_id":"inn-room","detail":"the boatmen's lodge","count":1}
 {"place_id":"helstrom","seq":8,"give_kind_id":"forge","detail":"the market smithy","count":1}
@@ -367,7 +373,8 @@
 {"place_id":"helstrom","seq":17,"give_kind_id":"trainer","detail":"Expert Restoration (a tree-minder)","count":1}
 {"place_id":"helstrom","seq":18,"give_kind_id":"trainer","detail":"Journeyman Alchemy (the sap-seller)","count":1}
 {"place_id":"helstrom","seq":19,"give_kind_id":"shrine-blessing","detail":"the Helstrom Hist: a blessing of the Hist (Resist Disease for eight hours)","count":1}
-{"place_id":"hirecan","seq":0,"give_kind_id":"trader-spells","detail":"an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls","count":1}
+{"place_id":"helstrom","seq":20,"give_kind_id":"communion","detail":"the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool","count":1}
+{"place_id":"hirecan","seq":0,"give_kind_id":"trader-spells","detail":"an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons","count":1}
 {"place_id":"hirecan","seq":1,"give_kind_id":"trainer","detail":"Illusion, Expert, the same illusionist","count":1}
 {"place_id":"hirecan","seq":2,"give_kind_id":"trader-bookseller","detail":"the keeper of the mission books, who also sells spell tomes","count":1}
 {"place_id":"hirecan","seq":3,"give_kind_id":"skill-book","detail":"a Restoration skill book among the mission books","count":1}
@@ -465,6 +472,8 @@
 {"place_id":"jal-veesa","seq":6,"give_kind_id":"cooking-pot","detail":"at the fish racks","count":1}
 {"place_id":"jal-veesa","seq":7,"give_kind_id":"tanning-rack","detail":"on the deck by Kuxan-Deel's house, south of the Hist","count":1}
 {"place_id":"jal-veesa","seq":8,"give_kind_id":"shrine-blessing","detail":"the Hist's sap pool: a blessing of waterbreathing from the tree-minder, and for an Argonian, who already breathes water, a blessing of resist poison","count":1}
+{"place_id":"jal-veesa","seq":9,"give_kind_id":"trader-spells","detail":"the weir-warden: Water and Cure spells to Apprentice","count":1}
+{"place_id":"jal-veesa","seq":10,"give_kind_id":"communion","detail":"the Hist's communion: Cleanse (for 60 seconds no poison or disease takes hold, and the magic on you is dispelled), given once by Weeltul for a deed: once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it","count":1}
 {"place_id":"jarecai","seq":0,"give_kind_id":"boat-stop","detail":"a raft-master at the river landing","count":1}
 {"place_id":"jarecai","seq":1,"give_kind_id":"trader-blacksmith","detail":"a Mine-Burner smith selling salvaged mine iron, steel and hide armour","count":1}
 {"place_id":"jarecai","seq":2,"give_kind_id":"forge","detail":"the smith's forge and anvil","count":1}
@@ -474,6 +483,9 @@
 {"place_id":"jarecai","seq":6,"give_kind_id":"trainer","detail":"Journeyman Marksman trainer, a watch-leader","count":1}
 {"place_id":"jarecai","seq":7,"give_kind_id":"shrine-blessing","detail":"the Hist at Jarecai: drinking its sap cures disease and gives Waterbreathing for eight hours","count":1}
 {"place_id":"jarecai","seq":8,"give_kind_id":"cooking-pot","detail":"the council hall hearth","count":1}
+{"place_id":"jarecai","seq":9,"give_kind_id":"trader-spells","detail":"the fire-keeper: Fire Rune, Firebolt, Fireball","count":1}
+{"place_id":"jarecai","seq":10,"give_kind_id":"trainer","detail":"Destruction, Journeyman trainer, the fire-keeper","count":1}
+{"place_id":"jarecai","seq":11,"give_kind_id":"communion","detail":"the Hist's communion: Ring of Fire (a ring of flame round you for 30 seconds burns whoever crosses it), given once by the elders for a deed: take a young warrior's trial at the burned mine; fight its champion until he yields","count":1}
 {"place_id":"joxhi","seq":0,"give_kind_id":"trader-general","detail":"clay pots, tools, reed rope and river food from the diggers' stalls","count":1}
 {"place_id":"joxhi","seq":1,"give_kind_id":"oven","detail":"a clay bread oven beside the village kiln","count":1}
 {"place_id":"joxhi","seq":2,"give_kind_id":"harvest-common","detail":"river reeds and marsh herbs along the bend","count":4}
@@ -543,6 +555,9 @@
 {"place_id":"korydon","seq":13,"give_kind_id":"cooking-pot","detail":"the guest-house","count":1}
 {"place_id":"korydon","seq":14,"give_kind_id":"trainer","detail":"Journeyman Smithing (a chime-smith)","count":1}
 {"place_id":"korydon","seq":15,"give_kind_id":"shrine-blessing","detail":"the village tree beside the chime-hung shrine: a blessing of the Hist (Resist Disease for eight hours)","count":1}
+{"place_id":"korydon","seq":16,"give_kind_id":"trader-spells","detail":"the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness","count":1}
+{"place_id":"korydon","seq":17,"give_kind_id":"trainer","detail":"Illusion, Journeyman trainer, the chime-smiths' elder","count":1}
+{"place_id":"korydon","seq":18,"give_kind_id":"communion","detail":"the Hist's communion: Still the Beasts (for 60 seconds beasts within 30 feet will not attack you), given once by the Hist-shrine's keeper for a deed: taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine","count":1}
 {"place_id":"kothringi-ruin-m12-m93","seq":0,"give_kind_id":"combat-foes","detail":"Kothringi dead who walk the colonnade at night","count":1,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m12-m93","seq":1,"give_kind_id":"combat-boss","detail":"the hall's chime-master, a ghost under the great column","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m12-m93","seq":2,"give_kind_id":"boss-chest","detail":"the chime-master's chest in the crypt below the stage","count":1}
@@ -591,7 +606,7 @@
 {"place_id":"lilmoth","seq":1,"give_kind_id":"trader-general","detail":"Dock trader on the stilt walks: mixed goods, rope, lamp oil, sacks; 750 gold, restocked every 48 hours","count":1}
 {"place_id":"lilmoth","seq":2,"give_kind_id":"trader-blacksmith","detail":"Stilt-yard smith: iron and steel arms and armour, ingots, hides and tools","count":1}
 {"place_id":"lilmoth","seq":3,"give_kind_id":"trader-apothecary","detail":"Herb-wife of the swamp: Restoration and cure potions, antidotes, poisons, bayou ingredients and raw food","count":1}
-{"place_id":"lilmoth","seq":4,"give_kind_id":"trader-spells","detail":"Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems","count":1}
+{"place_id":"lilmoth","seq":4,"give_kind_id":"trader-spells","detail":"Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems; magic sheet: poisons and potions from the kits (no tomes)","count":1}
 {"place_id":"lilmoth","seq":5,"give_kind_id":"trader-innkeeper","detail":"Stilt-hall tavern: fish, rice, ale and swamp spirits; buys food","count":1}
 {"place_id":"lilmoth","seq":6,"give_kind_id":"inn-room","detail":"Rooms in the stilt-hall tavern, 10 gold a day","count":1}
 {"place_id":"lilmoth","seq":7,"give_kind_id":"trader-clothier","detail":"Clothier on the main walkway: light robes, hide wraps and jewellery","count":1}
@@ -610,6 +625,7 @@
 {"place_id":"lilmoth","seq":20,"give_kind_id":"player-home","detail":"A stilt house on the upper walkways for sale to a trusted buyer","count":1}
 {"place_id":"lilmoth","seq":21,"give_kind_id":"combat-creature","detail":"Slaughterfish in the canals and the drowned quarter","count":3,"reward_kind_id":"treasure"}
 {"place_id":"lilmoth","seq":22,"give_kind_id":"treasure","detail":"Salvage from the drowned Imperial villas","count":3}
+{"place_id":"lilmoth","seq":23,"give_kind_id":"communion","detail":"the Hist's communion: Bind the Dying (for 30 seconds a foe up to level 40 dealt a killing blow turns and fights for you, then falls), given once by the two minders for a deed: heal the hurt minder before the other by a spell; then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"give_kind_id":"combat-creature","detail":"giant snakes in the burrow roofs","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":1,"give_kind_id":"combat-foes","detail":"plague-dead shades at the third dome","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-boss","detail":"the eldest shade in the third dome","count":1,"reward_kind_id":"boss-chest"}
@@ -702,6 +718,7 @@
 {"place_id":"marzai","seq":3,"give_kind_id":"free-bed","detail":"the ferryman's hut","count":1}
 {"place_id":"marzai","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the shallows below the kilns","count":3,"reward_kind_id":"treasure"}
 {"place_id":"marzai","seq":5,"give_kind_id":"treasure","detail":"a sunk Tumnatu canoe's goods","count":1}
+{"place_id":"marzai","seq":6,"give_kind_id":"communion","detail":"the Hist's communion: Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed: a lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed","count":1}
 {"place_id":"mine-16-m69","seq":0,"give_kind_id":"ore-vein","detail":"quarried stone deposit at the cutting face (Hearthfire's building stone)","count":2}
 {"place_id":"mine-16-m69","seq":1,"give_kind_id":"ore-vein","detail":"iron ore veins in the gallery walls","count":3}
 {"place_id":"mine-16-m69","seq":2,"give_kind_id":"smelter","detail":"at the gallery mouth","count":1}
@@ -794,6 +811,7 @@
 {"place_id":"noota-nara","seq":7,"give_kind_id":"fishing","detail":"from the lake below the walls","count":1}
 {"place_id":"noota-nara","seq":8,"give_kind_id":"cooking-pot","detail":"the potters' fire","count":1}
 {"place_id":"noota-nara","seq":9,"give_kind_id":"shrine-blessing","detail":"the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours","count":1}
+{"place_id":"noota-nara","seq":10,"give_kind_id":"communion","detail":"the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge","count":1}
 {"place_id":"nundi","seq":0,"give_kind_id":"boat-stop","detail":"the strait ferry","count":1}
 {"place_id":"nundi","seq":1,"give_kind_id":"trader-general","detail":"rice, fish and tools; small stock","count":1}
 {"place_id":"nundi","seq":2,"give_kind_id":"harvest-common","detail":"saltrice from the paddies","count":3}
@@ -952,6 +970,7 @@
 {"place_id":"outpost-m16-m68","seq":2,"give_kind_id":"trainer","detail":"Adept Alchemy trainer, the stand's sap-gatherer","count":1}
 {"place_id":"outpost-m16-m68","seq":3,"give_kind_id":"alchemy-lab","detail":"a sap bench under a hide tent","count":1}
 {"place_id":"outpost-m16-m68","seq":4,"give_kind_id":"harvest-rare","detail":"Hist sap at the tapping cuts","count":1}
+{"place_id":"outpost-m16-m68","seq":5,"give_kind_id":"communion","detail":"the Hist's communion: Call Vipers (two tree vipers fight for you for 60 seconds), given once by the stand's tenders for a deed: a giant snake in the reeds west of the stand takes the egg-tenders' catch; track and kill it","count":1}
 {"place_id":"outpost-m16-m87","seq":0,"give_kind_id":"trainer","detail":"Journeyman Light Armor trainer, the watch-leader","count":1}
 {"place_id":"outpost-m16-m87","seq":1,"give_kind_id":"fishing","detail":"gar at the border water","count":1}
 {"place_id":"outpost-m16-m87","seq":2,"give_kind_id":"combat-creature","detail":"crocodiles and marsh snakes at the border water","count":1,"reward_kind_id":"treasure"}
@@ -994,6 +1013,7 @@
 {"place_id":"outpost-m23-m80","seq":2,"give_kind_id":"cooking-pot","detail":"the post's fire","count":1}
 {"place_id":"outpost-m23-m80","seq":3,"give_kind_id":"combat-creature","detail":"crocodiles and snakes in the reeds round the post","count":1,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m23-m80","seq":4,"give_kind_id":"treasure","detail":"a sap-gatherer's lost pack in the reeds","count":1}
+{"place_id":"outpost-m23-m80","seq":5,"give_kind_id":"communion","detail":"the Hist's communion: Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the station's keeper for a deed: a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home","count":1}
 {"place_id":"outpost-m25-m90","seq":0,"give_kind_id":"fishing","detail":"gar in the mangrove channels","count":1}
 {"place_id":"outpost-m25-m90","seq":1,"give_kind_id":"harvest-common","detail":"mangrove bark and mudcrab chitin","count":1}
 {"place_id":"outpost-m25-m90","seq":2,"give_kind_id":"trader-general","detail":"a rope-maker selling rope, fish and bark","count":1}
@@ -1017,6 +1037,7 @@
 {"place_id":"outpost-m6-m66","seq":4,"give_kind_id":"trainer","detail":"Adept Alchemy trainer, Heem-Jasa","count":1}
 {"place_id":"outpost-m6-m66","seq":5,"give_kind_id":"combat-foes","detail":"three Unbound sap-takers at the reed hide","count":3,"reward_kind_id":"treasure","setting":"nearby","spot":"the reed hide beside a lone dead tree west of the weir","bearing_deg":270.0,"distance_m":130.0}
 {"place_id":"outpost-m6-m66","seq":6,"give_kind_id":"treasure","detail":"jars of sap and the sap-takers' packs at the reed hide","count":1,"setting":"nearby"}
+{"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"communion","detail":"the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by Heem-Jasa for a deed: given once the grey paste is cleared from the young tree's scar and its sap runs (main quest 3)","count":1}
 {"place_id":"outpost-m7-m77","seq":0,"give_kind_id":"trader-hunter","detail":"the Hutan-Tzel buy hides","count":1}
 {"place_id":"outpost-m7-m77","seq":1,"give_kind_id":"tanning-rack","detail":"the canoe shed","count":1}
 {"place_id":"outpost-m7-m77","seq":2,"give_kind_id":"trainer","detail":"Journeyman Sneak (a Hutan-Tzel go-between)","count":1}
@@ -1087,6 +1108,7 @@
 {"place_id":"seafalls","seq":6,"give_kind_id":"cooking-pot","detail":"the portage-men's pot at the falls","count":1}
 {"place_id":"seafalls","seq":7,"give_kind_id":"combat-creature","detail":"slaughterfish in the sea-pool","count":3,"reward_kind_id":"treasure"}
 {"place_id":"seafalls","seq":8,"give_kind_id":"treasure","detail":"a wreck-salvage store on the shoals","count":1}
+{"place_id":"seafalls","seq":9,"give_kind_id":"trader-spells","detail":"the potion seller: Waterbreathing and Swift Swim scrolls","count":1}
 {"place_id":"seafalls-lighthouse","seq":0,"give_kind_id":"free-bed","detail":"the keeper's hut","count":1}
 {"place_id":"seafalls-lighthouse","seq":1,"give_kind_id":"harvest-common","detail":"shoal shellfish and driftwood on the point","count":3}
 {"place_id":"seafalls-lighthouse","seq":2,"give_kind_id":"combat-foes","detail":"Skeith pirates who hold the gallery","count":3,"reward_kind_id":"treasure"}
@@ -1152,7 +1174,7 @@
 {"place_id":"soulrest","seq":2,"give_kind_id":"trader-general","detail":"harbour general goods trader dealing in salvage and Khajiit sea goods","count":1}
 {"place_id":"soulrest","seq":3,"give_kind_id":"trader-blacksmith","detail":"Imperial-quarter smith selling steel and Imperial arms","count":1}
 {"place_id":"soulrest","seq":4,"give_kind_id":"trader-apothecary","detail":"apothecary selling burn-scar sulphur and mangrove ingredients","count":1}
-{"place_id":"soulrest","seq":5,"give_kind_id":"trader-spells","detail":"Imperial-descended mage selling Alteration and Restoration tomes to Adept","count":1}
+{"place_id":"soulrest","seq":5,"give_kind_id":"trader-spells","detail":"Imperial-descended mage selling Alteration and Restoration tomes to Adept; magic sheet: Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls","count":1}
 {"place_id":"soulrest","seq":6,"give_kind_id":"trader-innkeeper","detail":"harbour inn with rooms","count":1}
 {"place_id":"soulrest","seq":7,"give_kind_id":"inn-room","detail":"room at the harbour inn","count":1}
 {"place_id":"soulrest","seq":8,"give_kind_id":"trader-clothier","detail":"Bosmer silk and Valenwood cloth seller on the wharf","count":1}
@@ -1181,7 +1203,7 @@
 {"place_id":"stormhold","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer merchant in the old Ayleid compound, mixed goods from both sides of the border","count":1}
 {"place_id":"stormhold","seq":2,"give_kind_id":"trader-blacksmith","detail":"the screen's armourer, selling chitin, iron and steel and Stormhold Crystal-studded tools","count":1}
 {"place_id":"stormhold","seq":3,"give_kind_id":"trader-apothecary","detail":"an Argonian herbalist on the west quarter's mounds","count":1}
-{"place_id":"stormhold","seq":4,"give_kind_id":"trader-spells","detail":"a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems","count":1}
+{"place_id":"stormhold","seq":4,"give_kind_id":"trader-spells","detail":"a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems; magic sheet: Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls","count":1}
 {"place_id":"stormhold","seq":5,"give_kind_id":"trader-jeweller","detail":"a crystal-cutter selling cut Stormhold Crystals (Skyrim's amethyst and garnet) and silver rings","count":1}
 {"place_id":"stormhold","seq":6,"give_kind_id":"trader-innkeeper","detail":"a tavern on the bridge mounds","count":1}
 {"place_id":"stormhold","seq":7,"give_kind_id":"inn-room","detail":"a room above the bridge tavern","count":1}
@@ -1196,6 +1218,7 @@
 {"place_id":"stormhold","seq":16,"give_kind_id":"trainer","detail":"Expert Alteration trainer, the Dunmer Vicecanon's mage","count":1}
 {"place_id":"stormhold","seq":17,"give_kind_id":"trainer","detail":"Adept Light Armor trainer, a sergeant of the frontier screen","count":1}
 {"place_id":"stormhold","seq":18,"give_kind_id":"shrine-blessing","detail":"the Hist in the square's sap pool: a blessing of resist poison, given by its tree-minder","count":1}
+{"place_id":"stormhold","seq":19,"give_kind_id":"communion","detail":"the Hist's communion: Storm Skin (for 60 seconds lightning strikes whoever is near you for 10 a second), given once by the sap pool's tree-minder for a deed: a clutch was taken from the sap pool; follow the signs to the outlaws' hideout in the Silyanorn tunnels, bring the eggs back, hand the Dunmer boy who sold them to the Vicecanons or let him go","count":1}
 {"place_id":"sunken-ruin-23-m112","seq":0,"give_kind_id":"combat-creature","detail":"Slaughterfish at the lower windows","count":3,"reward_kind_id":"treasure"}
 {"place_id":"sunken-ruin-23-m112","seq":1,"give_kind_id":"combat-boss","detail":"Giant mudcrab in the gallery","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"sunken-ruin-23-m112","seq":2,"give_kind_id":"treasure","detail":"Bronze, vakka stone and bone left in the lower galleries","count":3}
@@ -1261,7 +1284,7 @@
 {"place_id":"thorn","seq":8,"give_kind_id":"tanning-rack","detail":"at the hide-sellers' quay","count":1}
 {"place_id":"thorn","seq":9,"give_kind_id":"trader-apothecary","detail":"an apothecary selling saltrice, Hist-sap resin and swamp ingredients","count":1}
 {"place_id":"thorn","seq":10,"give_kind_id":"alchemy-lab","detail":"in the apothecary's shop","count":1}
-{"place_id":"thorn","seq":11,"give_kind_id":"trader-spells","detail":"a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls","count":1}
+{"place_id":"thorn","seq":11,"give_kind_id":"trader-spells","detail":"a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit","count":1}
 {"place_id":"thorn","seq":12,"give_kind_id":"arcane-enchanter","detail":"in the Conclave of the One","count":1}
 {"place_id":"thorn","seq":13,"give_kind_id":"trader-innkeeper","detail":"the dockside tavern, food and drink","count":1}
 {"place_id":"thorn","seq":14,"give_kind_id":"inn-room","detail":"a rented room at the dockside tavern","count":1}
@@ -1359,6 +1382,7 @@
 {"place_id":"truowa","seq":15,"give_kind_id":"trainer","detail":"Journeyman Light Armor (the harbour watch captain)","count":1}
 {"place_id":"truowa","seq":16,"give_kind_id":"fishing","detail":"the quay","count":1}
 {"place_id":"truowa","seq":17,"give_kind_id":"shrine-blessing","detail":"the tree-minder's Hist: a blessing of the Hist (Fortify Health for eight hours)","count":1}
+{"place_id":"truowa","seq":18,"give_kind_id":"communion","detail":"the Hist's communion: Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed: Fort Gysilla's garrison holds the boat carrying Truowa's eggs; talk the commander round, steal the boat-shed key, or fight","count":1}
 {"place_id":"tselan","seq":0,"give_kind_id":"trader-general","detail":"the elder's family sells food, rope and quarry tools","count":1}
 {"place_id":"tselan","seq":1,"give_kind_id":"ore-vein","detail":"quarried stone deposit at the hillside quarry (Hearthfire's building stone)","count":2}
 {"place_id":"tselan","seq":2,"give_kind_id":"fishing","detail":"from the stone quay","count":1}
@@ -1375,13 +1399,14 @@
 {"place_id":"tsonac","seq":7,"give_kind_id":"tanning-rack","detail":"by the hunters' terrace","count":1}
 {"place_id":"tsonac","seq":8,"give_kind_id":"trader-apothecary","detail":"a sap-seller with jungle ingredients","count":1}
 {"place_id":"tsonac","seq":9,"give_kind_id":"alchemy-lab","detail":"in the sap-seller's house","count":1}
-{"place_id":"tsonac","seq":10,"give_kind_id":"trader-spells","detail":"the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept","count":1}
+{"place_id":"tsonac","seq":10,"give_kind_id":"trader-spells","detail":"the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder","count":1}
 {"place_id":"tsonac","seq":11,"give_kind_id":"trainer","detail":"Alteration, Expert, the tree-minder","count":1}
 {"place_id":"tsonac","seq":12,"give_kind_id":"trainer","detail":"Smithing, Journeyman, the mason-smith","count":1}
 {"place_id":"tsonac","seq":13,"give_kind_id":"trader-innkeeper","detail":"the quay lodging house","count":1}
 {"place_id":"tsonac","seq":14,"give_kind_id":"inn-room","detail":"a room at the quay lodging house","count":1}
 {"place_id":"tsonac","seq":15,"give_kind_id":"cooking-pot","detail":"the lodging house hearth","count":1}
 {"place_id":"tsonac","seq":16,"give_kind_id":"shrine-blessing","detail":"the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours","count":1}
+{"place_id":"tsonac","seq":17,"give_kind_id":"communion","detail":"the Hist's communion: Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed: a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone","count":1}
 {"place_id":"tydeos","seq":0,"give_kind_id":"trader-hunter","detail":"young hunters buy hides and meat","count":1}
 {"place_id":"tydeos","seq":1,"give_kind_id":"tanning-rack","detail":"the hunters' racks","count":1}
 {"place_id":"tydeos","seq":2,"give_kind_id":"forge","detail":"the chime-menders' forge","count":1}
@@ -1404,6 +1429,9 @@
 {"place_id":"uluo","seq":11,"give_kind_id":"fishing","detail":"Net-fish and shellfish in the channels","count":1}
 {"place_id":"uluo","seq":12,"give_kind_id":"combat-creature","detail":"Slaughterfish in the channels round the town","count":2,"reward_kind_id":"treasure"}
 {"place_id":"uluo","seq":13,"give_kind_id":"treasure","detail":"A smuggler's stashed cargo in the reed edge","count":2}
+{"place_id":"uluo","seq":14,"give_kind_id":"trader-spells","detail":"the tree-minder's herb stall: Muffle, Invisibility and Swift Swim to Apprentice","count":1}
+{"place_id":"uluo","seq":15,"give_kind_id":"trainer","detail":"Illusion, Journeyman (to Apprentice spells) trainer, the tree-minder","count":1}
+{"place_id":"uluo","seq":16,"give_kind_id":"communion","detail":"the Hist's communion: Walk the Water (walk on water and move a third faster for 2 minutes), given once by the tree-minder for a deed: taking an old raft-master's speaking-cord from a drifting raft starts it; his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool","count":1}
 {"place_id":"umpholo","seq":0,"give_kind_id":"trader-general","detail":"a potter's stall: clay pots, fish and reed goods","count":1}
 {"place_id":"umpholo","seq":1,"give_kind_id":"fishing","detail":"the river below the chapel","count":1}
 {"place_id":"umpholo","seq":2,"give_kind_id":"shrine-blessing","detail":"the river folk's Hist-shoot shrine beside the chapel: a blessing of waterbreathing, given by the river folk","count":1}
@@ -1474,7 +1502,7 @@
 {"place_id":"yulca","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer chandler selling rope, salvage, rice and lake fish","count":1}
 {"place_id":"yulca","seq":2,"give_kind_id":"fence","detail":"a Khajiit fence in the beached ship's hold","count":1}
 {"place_id":"yulca","seq":3,"give_kind_id":"trader-bookseller","detail":"the chandler's shelf of salvaged books and sea-charts","count":1}
-{"place_id":"yulca","seq":4,"give_kind_id":"trader-spells","detail":"the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems","count":1}
+{"place_id":"yulca","seq":4,"give_kind_id":"trader-spells","detail":"the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing)","count":1}
 {"place_id":"yulca","seq":5,"give_kind_id":"trainer","detail":"Illusion, Expert, the hedge-mage","count":1}
 {"place_id":"yulca","seq":6,"give_kind_id":"arcane-enchanter","detail":"the hedge-mage's enchanting table in the hall","count":1}
 {"place_id":"yulca","seq":7,"give_kind_id":"alchemy-lab","detail":"an alchemy bench in the hall","count":1}

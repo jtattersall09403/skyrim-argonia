@@ -41,7 +41,7 @@
 {"place_id":"archon","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: Ship chandler: rope, lamp oil, sacks, fishing gear and mixed goods; 750 gold, restocked every 48 hours)"}
 {"place_id":"archon","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: Wharf smith in the old Company yard: iron and steel arms and armour, hooks, ingots, ore and hides)"}
 {"place_id":"archon","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: Apothecary of bayou herbs: Restoration potions, antivenoms, poisons from the Argonian catch, raw food and ingredients)"}
-{"place_id":"archon","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves)"}
+{"place_id":"archon","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves; magic sheet: adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim))"}
 {"place_id":"archon","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: The balcony tavern over the bay: fish stew, rice, ale and Dunmer greef; buys food)"}
 {"place_id":"archon","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: Rooms above the balcony tavern, 10 gold a day)"}
 {"place_id":"archon","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-fletcher: Fletcher on the beach road: bows, iron and bone arrows)"}
@@ -63,6 +63,7 @@
 {"place_id":"archon","give_seq":23,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: The harbour families' landward Hist tree: the Hist's blessing: cures disease and gives waterbreathing for 8 hours)"}
 {"place_id":"archon","give_seq":24,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: Fish and clams from the beaches and the estuary mouth)"}
 {"place_id":"archon","give_seq":25,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (player-home: A stilt house behind the wharves for sale to a trusted buyer)"}
+{"place_id":"archon","give_seq":26,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Swift Swimmer (swim twice as fast and breathe water for 2 minutes), given once by the harbour Hist's minder for a deed: the harbour families' votive basket went down with a lighter in the harbour mouth among slaughterfish; dive and bring it up)"}
 {"place_id":"armanias","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the potter's stall: clay pots, food and tools)"}
 {"place_id":"armanias","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: red clay pits by the kilns)"}
 {"place_id":"armanias","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice from the paddies)"}
@@ -84,6 +85,8 @@
 {"place_id":"aroxhu","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the Aroxhu Hist's sap shrine: cures disease and gives Fortify Alchemy for eight hours)"}
 {"place_id":"aroxhu","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: guest mats on the moot-ground terrace)"}
 {"place_id":"aroxhu","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the marsh pools below the mounds)"}
+{"place_id":"aroxhu","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Sisei-Xul's alchemists by the Hist: Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration))"}
+{"place_id":"aroxhu","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Shelter of the Mound (fire, frost, shock and poison do half harm for 60 seconds), given once by the clay-pit minder for a deed: the clay-pit eggs sicken; brew a cure at the dye-and-sap table beside the Hist from three named marsh ingredients and hand it in)"}
 {"place_id":"ayiin","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the elder's house sells food and quarry tools)"}
 {"place_id":"ayiin","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: from the stone jetty)"}
 {"place_id":"ayiin","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bed in the elder's house)"}
@@ -115,8 +118,8 @@
 {"place_id":"bala-karag","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: lowest-hall boss chest)"}
 {"place_id":"balormaak","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeletons of the flu-dead in the cellars)"}
 {"place_id":"balormaak","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeevers in the silted cellars)"}
-{"place_id":"balormaak","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a skeletal Velothi captain in the bell-tower crypt)"}
-{"place_id":"balormaak","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the bell-tower crypt)"}
+{"place_id":"balormaak","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a skeletal Velothi captain in the tower crypt)"}
+{"place_id":"balormaak","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the tower crypt)"}
 {"place_id":"balormaak","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: old Velothi ironwork and clay goods in the cellars)"}
 {"place_id":"bell-station","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the station's boat to Lilmoth)"}
 {"place_id":"bell-station","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: the steward buys and sells salvaged jewellery, brass and vakka stones, and sells potions of waterbreathing)"}
@@ -145,6 +148,8 @@
 {"place_id":"blackrose","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman One-handed trainer, an island-core guard)"}
 {"place_id":"blackrose","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the drowned Blackrose Hist, reached by diving: a blessing of the Hist (Waterbreathing for eight hours))"}
 {"place_id":"blackrose","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the stilt districts)"}
+{"place_id":"blackrose","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a boardwalk hedge-witch: Illusion and Restoration to Apprentice, Detect Life)"}
+{"place_id":"blackrose","give_seq":19,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Drowned Sight (see the living through water, mud and walls for 60 seconds), given once by the drowned Hist's minder for a deed: picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots)"}
 {"place_id":"blackrose-prison","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Blackguard heirs on the walls, outlaw archers and swordsmen)"}
 {"place_id":"blackrose-prison","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: risen inmates in the drowned lower cells)"}
 {"place_id":"blackrose-prison","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Naga raj-kaal in his hall)"}
@@ -326,6 +331,7 @@
 {"place_id":"gideon","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Ruction Ring fixer who buys stolen goods)"}
 {"place_id":"gideon","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the inn's hearth)"}
 {"place_id":"gideon","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (coach-stop: carters at the east gate, with lizard-drawn carts on the old roads)"}
+{"place_id":"gideon","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Topal Bay Company's mage: classic Destruction and Conjuration to Adept)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the gaoler's chest in Tavia's old cell)"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a squatter's bedroll in the one plank hut)"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: yams from the hut beds; swamp fungus on the castle walls)"}
@@ -367,7 +373,8 @@
 {"place_id":"helstrom","give_seq":17,"seq":0,"by":"person","person_id":"helstrom.V7CK5843EKQS34ZEHS9HJ39CHN","status":"delivered","why":"Taleeka-Ma (spell-trader) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":18,"seq":0,"by":"person","person_id":"helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY","status":"delivered","why":"Wujeel (apothecary) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":19,"seq":0,"by":"ref","ref_id":"helstrom.LOOK001PLACE","status":"delivered","why":"the place's shrine (place.json stations)"}
-{"place_id":"hirecan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls)"}
+{"place_id":"helstrom","give_seq":20,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool)"}
+{"place_id":"hirecan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons)"}
 {"place_id":"hirecan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Expert, the same illusionist)"}
 {"place_id":"hirecan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: the keeper of the mission books, who also sells spell tomes)"}
 {"place_id":"hirecan","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Restoration skill book among the mission books)"}
@@ -465,6 +472,8 @@
 {"place_id":"jal-veesa","give_seq":6,"seq":0,"by":"ref","ref_id":"jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"jal-veesa","give_seq":7,"seq":0,"by":"ref","ref_id":"jal-veesa.X8WXQR5N4SBAW6GK2G2FN9YV45","status":"delivered","why":"the place's tanning-rack (place.json stations)"}
 {"place_id":"jal-veesa","give_seq":8,"seq":0,"by":"ref","ref_id":"jal-veesa.7XQNVHSJ301DJJC517GEST7RHD","status":"delivered","why":"the place's shrine (place.json stations)"}
+{"place_id":"jal-veesa","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the weir-warden: Water and Cure spells to Apprentice)"}
+{"place_id":"jal-veesa","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Cleanse (for 60 seconds no poison or disease takes hold, and the magic on you is dispelled), given once by Weeltul for a deed: once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it)"}
 {"place_id":"jarecai","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a raft-master at the river landing)"}
 {"place_id":"jarecai","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: a Mine-Burner smith selling salvaged mine iron, steel and hide armour)"}
 {"place_id":"jarecai","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the smith's forge and anvil)"}
@@ -474,6 +483,9 @@
 {"place_id":"jarecai","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Marksman trainer, a watch-leader)"}
 {"place_id":"jarecai","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the Hist at Jarecai: drinking its sap cures disease and gives Waterbreathing for eight hours)"}
 {"place_id":"jarecai","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the council hall hearth)"}
+{"place_id":"jarecai","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the fire-keeper: Fire Rune, Firebolt, Fireball)"}
+{"place_id":"jarecai","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Destruction, Journeyman trainer, the fire-keeper)"}
+{"place_id":"jarecai","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Ring of Fire (a ring of flame round you for 30 seconds burns whoever crosses it), given once by the elders for a deed: take a young warrior's trial at the burned mine; fight its champion until he yields)"}
 {"place_id":"joxhi","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: clay pots, tools, reed rope and river food from the diggers' stalls)"}
 {"place_id":"joxhi","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (oven: a clay bread oven beside the village kiln)"}
 {"place_id":"joxhi","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: river reeds and marsh herbs along the bend)"}
@@ -543,6 +555,9 @@
 {"place_id":"korydon","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the guest-house)"}
 {"place_id":"korydon","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Smithing (a chime-smith))"}
 {"place_id":"korydon","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the village tree beside the chime-hung shrine: a blessing of the Hist (Resist Disease for eight hours))"}
+{"place_id":"korydon","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness)"}
+{"place_id":"korydon","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Journeyman trainer, the chime-smiths' elder)"}
+{"place_id":"korydon","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Still the Beasts (for 60 seconds beasts within 30 feet will not attack you), given once by the Hist-shrine's keeper for a deed: taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine)"}
 {"place_id":"kothringi-ruin-m12-m93","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Kothringi dead who walk the colonnade at night)"}
 {"place_id":"kothringi-ruin-m12-m93","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the hall's chime-master, a ghost under the great column)"}
 {"place_id":"kothringi-ruin-m12-m93","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the chime-master's chest in the crypt below the stage)"}
@@ -591,7 +606,7 @@
 {"place_id":"lilmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: Dock trader on the stilt walks: mixed goods, rope, lamp oil, sacks; 750 gold, restocked every 48 hours)"}
 {"place_id":"lilmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: Stilt-yard smith: iron and steel arms and armour, ingots, hides and tools)"}
 {"place_id":"lilmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: Herb-wife of the swamp: Restoration and cure potions, antidotes, poisons, bayou ingredients and raw food)"}
-{"place_id":"lilmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems)"}
+{"place_id":"lilmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems; magic sheet: poisons and potions from the kits (no tomes))"}
 {"place_id":"lilmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: Stilt-hall tavern: fish, rice, ale and swamp spirits; buys food)"}
 {"place_id":"lilmoth","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: Rooms in the stilt-hall tavern, 10 gold a day)"}
 {"place_id":"lilmoth","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-clothier: Clothier on the main walkway: light robes, hide wraps and jewellery)"}
@@ -610,6 +625,7 @@
 {"place_id":"lilmoth","give_seq":20,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (player-home: A stilt house on the upper walkways for sale to a trusted buyer)"}
 {"place_id":"lilmoth","give_seq":21,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish in the canals and the drowned quarter)"}
 {"place_id":"lilmoth","give_seq":22,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Salvage from the drowned Imperial villas)"}
+{"place_id":"lilmoth","give_seq":23,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Bind the Dying (for 30 seconds a foe up to level 40 dealt a killing blow turns and fights for you, then falls), given once by the two minders for a deed: heal the hurt minder before the other by a spell; then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant snakes in the burrow roofs)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: plague-dead shades at the third dome)"}
 {"place_id":"lilmothiit-ruin-1-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the eldest shade in the third dome)"}
@@ -702,6 +718,7 @@
 {"place_id":"marzai","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the ferryman's hut)"}
 {"place_id":"marzai","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the shallows below the kilns)"}
 {"place_id":"marzai","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a sunk Tumnatu canoe's goods)"}
+{"place_id":"marzai","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed: a lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed)"}
 {"place_id":"mine-16-m69","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: quarried stone deposit at the cutting face (Hearthfire's building stone))"}
 {"place_id":"mine-16-m69","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron ore veins in the gallery walls)"}
 {"place_id":"mine-16-m69","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: at the gallery mouth)"}
@@ -794,6 +811,7 @@
 {"place_id":"noota-nara","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: from the lake below the walls)"}
 {"place_id":"noota-nara","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the potters' fire)"}
 {"place_id":"noota-nara","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours)"}
+{"place_id":"noota-nara","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge)"}
 {"place_id":"nundi","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the strait ferry)"}
 {"place_id":"nundi","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: rice, fish and tools; small stock)"}
 {"place_id":"nundi","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice from the paddies)"}
@@ -952,6 +970,7 @@
 {"place_id":"outpost-m16-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Adept Alchemy trainer, the stand's sap-gatherer)"}
 {"place_id":"outpost-m16-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: a sap bench under a hide tent)"}
 {"place_id":"outpost-m16-m68","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: Hist sap at the tapping cuts)"}
+{"place_id":"outpost-m16-m68","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Call Vipers (two tree vipers fight for you for 60 seconds), given once by the stand's tenders for a deed: a giant snake in the reeds west of the stand takes the egg-tenders' catch; track and kill it)"}
 {"place_id":"outpost-m16-m87","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Light Armor trainer, the watch-leader)"}
 {"place_id":"outpost-m16-m87","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: gar at the border water)"}
 {"place_id":"outpost-m16-m87","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles and marsh snakes at the border water)"}
@@ -994,6 +1013,7 @@
 {"place_id":"outpost-m23-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the post's fire)"}
 {"place_id":"outpost-m23-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles and snakes in the reeds round the post)"}
 {"place_id":"outpost-m23-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a sap-gatherer's lost pack in the reeds)"}
+{"place_id":"outpost-m23-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the station's keeper for a deed: a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home)"}
 {"place_id":"outpost-m25-m90","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: gar in the mangrove channels)"}
 {"place_id":"outpost-m25-m90","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: mangrove bark and mudcrab chitin)"}
 {"place_id":"outpost-m25-m90","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a rope-maker selling rope, fish and bark)"}
@@ -1017,6 +1037,7 @@
 {"place_id":"outpost-m6-m66","give_seq":4,"seq":0,"by":"person","person_id":"outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","status":"delivered","why":"Heem-Jasa (apothecary) gives it (people.jsonl services)"}
 {"place_id":"outpost-m6-m66","give_seq":5,"seq":0,"by":"record","status":"delivered","why":"combat-foes 'three Unbound sap-takers at the reed hide': the quest's own placements at a fixed level (main quest 3: three hostile sap-takers at the hide), each standing at its spot in the studio's Quests layer: quest.main.mn03/npc.mn03.sap-taker-1, quest.main.mn03/npc.mn03.sap-taker-2, quest.main.mn03/npc.mn03.sap-taker-3"}
 {"place_id":"outpost-m6-m66","give_seq":6,"seq":0,"by":"container","ref_id":"outpost-m6-m66.TF16PACK","status":"delivered","why":"the sap-takers' pack stands at the reed hide (draft.add, need 1), stocked at T2"}
+{"place_id":"outpost-m6-m66","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by Heem-Jasa for a deed: given once the grey paste is cleared from the young tree's scar and its sap runs (main quest 3))"}
 {"place_id":"outpost-m7-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: the Hutan-Tzel buy hides)"}
 {"place_id":"outpost-m7-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the canoe shed)"}
 {"place_id":"outpost-m7-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Sneak (a Hutan-Tzel go-between))"}
@@ -1087,6 +1108,7 @@
 {"place_id":"seafalls","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the portage-men's pot at the falls)"}
 {"place_id":"seafalls","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the sea-pool)"}
 {"place_id":"seafalls","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a wreck-salvage store on the shoals)"}
+{"place_id":"seafalls","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the potion seller: Waterbreathing and Swift Swim scrolls)"}
 {"place_id":"seafalls-lighthouse","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the keeper's hut)"}
 {"place_id":"seafalls-lighthouse","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: shoal shellfish and driftwood on the point)"}
 {"place_id":"seafalls-lighthouse","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Skeith pirates who hold the gallery)"}
@@ -1152,7 +1174,7 @@
 {"place_id":"soulrest","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: harbour general goods trader dealing in salvage and Khajiit sea goods)"}
 {"place_id":"soulrest","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: Imperial-quarter smith selling steel and Imperial arms)"}
 {"place_id":"soulrest","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: apothecary selling burn-scar sulphur and mangrove ingredients)"}
-{"place_id":"soulrest","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Imperial-descended mage selling Alteration and Restoration tomes to Adept)"}
+{"place_id":"soulrest","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Imperial-descended mage selling Alteration and Restoration tomes to Adept; magic sheet: Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls)"}
 {"place_id":"soulrest","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: harbour inn with rooms)"}
 {"place_id":"soulrest","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: room at the harbour inn)"}
 {"place_id":"soulrest","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-clothier: Bosmer silk and Valenwood cloth seller on the wharf)"}
@@ -1181,7 +1203,7 @@
 {"place_id":"stormhold","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Dunmer merchant in the old Ayleid compound, mixed goods from both sides of the border)"}
 {"place_id":"stormhold","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the screen's armourer, selling chitin, iron and steel and Stormhold Crystal-studded tools)"}
 {"place_id":"stormhold","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: an Argonian herbalist on the west quarter's mounds)"}
-{"place_id":"stormhold","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems)"}
+{"place_id":"stormhold","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems; magic sheet: Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls)"}
 {"place_id":"stormhold","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: a crystal-cutter selling cut Stormhold Crystals (Skyrim's amethyst and garnet) and silver rings)"}
 {"place_id":"stormhold","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: a tavern on the bridge mounds)"}
 {"place_id":"stormhold","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room above the bridge tavern)"}
@@ -1196,6 +1218,7 @@
 {"place_id":"stormhold","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Alteration trainer, the Dunmer Vicecanon's mage)"}
 {"place_id":"stormhold","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Adept Light Armor trainer, a sergeant of the frontier screen)"}
 {"place_id":"stormhold","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the Hist in the square's sap pool: a blessing of resist poison, given by its tree-minder)"}
+{"place_id":"stormhold","give_seq":19,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Storm Skin (for 60 seconds lightning strikes whoever is near you for 10 a second), given once by the sap pool's tree-minder for a deed: a clutch was taken from the sap pool; follow the signs to the outlaws' hideout in the Silyanorn tunnels, bring the eggs back, hand the Dunmer boy who sold them to the Vicecanons or let him go)"}
 {"place_id":"sunken-ruin-23-m112","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish at the lower windows)"}
 {"place_id":"sunken-ruin-23-m112","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Giant mudcrab in the gallery)"}
 {"place_id":"sunken-ruin-23-m112","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Bronze, vakka stone and bone left in the lower galleries)"}
@@ -1261,7 +1284,7 @@
 {"place_id":"thorn","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: at the hide-sellers' quay)"}
 {"place_id":"thorn","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: an apothecary selling saltrice, Hist-sap resin and swamp ingredients)"}
 {"place_id":"thorn","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the apothecary's shop)"}
-{"place_id":"thorn","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls)"}
+{"place_id":"thorn","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit)"}
 {"place_id":"thorn","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (arcane-enchanter: in the Conclave of the One)"}
 {"place_id":"thorn","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the dockside tavern, food and drink)"}
 {"place_id":"thorn","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a rented room at the dockside tavern)"}
@@ -1359,6 +1382,7 @@
 {"place_id":"truowa","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Light Armor (the harbour watch captain))"}
 {"place_id":"truowa","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the quay)"}
 {"place_id":"truowa","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the tree-minder's Hist: a blessing of the Hist (Fortify Health for eight hours))"}
+{"place_id":"truowa","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed: Fort Gysilla's garrison holds the boat carrying Truowa's eggs; talk the commander round, steal the boat-shed key, or fight)"}
 {"place_id":"tselan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the elder's family sells food, rope and quarry tools)"}
 {"place_id":"tselan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: quarried stone deposit at the hillside quarry (Hearthfire's building stone))"}
 {"place_id":"tselan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: from the stone quay)"}
@@ -1375,13 +1399,14 @@
 {"place_id":"tsonac","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the hunters' terrace)"}
 {"place_id":"tsonac","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: a sap-seller with jungle ingredients)"}
 {"place_id":"tsonac","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the sap-seller's house)"}
-{"place_id":"tsonac","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept)"}
+{"place_id":"tsonac","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder)"}
 {"place_id":"tsonac","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Alteration, Expert, the tree-minder)"}
 {"place_id":"tsonac","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Smithing, Journeyman, the mason-smith)"}
 {"place_id":"tsonac","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the quay lodging house)"}
 {"place_id":"tsonac","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room at the quay lodging house)"}
 {"place_id":"tsonac","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the lodging house hearth)"}
 {"place_id":"tsonac","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours)"}
+{"place_id":"tsonac","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed: a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: young hunters buy hides and meat)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the chime-menders' forge)"}
@@ -1404,6 +1429,9 @@
 {"place_id":"uluo","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: Net-fish and shellfish in the channels)"}
 {"place_id":"uluo","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish in the channels round the town)"}
 {"place_id":"uluo","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: A smuggler's stashed cargo in the reed edge)"}
+{"place_id":"uluo","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the tree-minder's herb stall: Muffle, Invisibility and Swift Swim to Apprentice)"}
+{"place_id":"uluo","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Journeyman (to Apprentice spells) trainer, the tree-minder)"}
+{"place_id":"uluo","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Walk the Water (walk on water and move a third faster for 2 minutes), given once by the tree-minder for a deed: taking an old raft-master's speaking-cord from a drifting raft starts it; his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool)"}
 {"place_id":"umpholo","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a potter's stall: clay pots, fish and reed goods)"}
 {"place_id":"umpholo","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the river below the chapel)"}
 {"place_id":"umpholo","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the river folk's Hist-shoot shrine beside the chapel: a blessing of waterbreathing, given by the river folk)"}
@@ -1474,7 +1502,7 @@
 {"place_id":"yulca","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Dunmer chandler selling rope, salvage, rice and lake fish)"}
 {"place_id":"yulca","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Khajiit fence in the beached ship's hold)"}
 {"place_id":"yulca","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: the chandler's shelf of salvaged books and sea-charts)"}
-{"place_id":"yulca","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems)"}
+{"place_id":"yulca","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing))"}
 {"place_id":"yulca","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Expert, the hedge-mage)"}
 {"place_id":"yulca","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (arcane-enchanter: the hedge-mage's enchanting table in the hall)"}
 {"place_id":"yulca","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: an alchemy bench in the hall)"}
