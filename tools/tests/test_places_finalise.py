@@ -31,6 +31,20 @@ if "FAIL" in skill.read_text():
 print(json.dumps({"is_error": False, "subtype": "success", "total_cost_usd": 0.0, "num_turns": 1}))
 '''
 
+FAKE_BRIEFS = r'''
+import json, sys
+from pathlib import Path
+src, out = Path(sys.argv[1]), Path(sys.argv[2])
+for p in json.loads(src.read_text())["people"] if src.exists() else []:
+    (out / (p["id"].split(".")[-1] + ".md")).write_text(p["id"])
+'''
+FAKE_WRITER = r'''
+import json, sys
+from pathlib import Path
+Path(sys.argv[2]).write_text("talk.self\tI keep the nets.\n")
+print(json.dumps({"is_error": False, "total_cost_usd": 0.5}))
+'''
+
 
 @pytest.fixture
 def repo(tmp_path):
@@ -42,6 +56,11 @@ def repo(tmp_path):
     (place / "edits").mkdir()
     (place / "edits/s1.json").write_text(json.dumps({"save_id": "s1", "place_id": "fixture", "name": "first",
                                                      "at": "x", "final": False, "base": {}, "ops": ops}))
+    people = r / "newworld/sources/people/fixture.json"
+    people.parent.mkdir(parents=True)
+    people.write_text(json.dumps({"people": [{"id": "fixture.person.a"}, {"id": "fixture.person.b"}]}))
+    (tmp_path / "briefs.py").write_text(FAKE_BRIEFS)
+    (tmp_path / "writer.py").write_text(FAKE_WRITER)
     skill = r / "skill/SKILL.md"
     skill.parent.mkdir()
     skill.write_text("# Place build\n\nFit each building by its centre point.\n")
@@ -54,7 +73,10 @@ def repo(tmp_path):
 
 
 def run_chain(repo, agent, crash=None, extra=()):
-    env = dict(os.environ, FINALISE_AGENT_CMD=agent, FINALISE_PLAIN_COMMIT="1", PYTHONPATH=str(ROOT))
+    here = Path(agent.split()[-1]).parent
+    env = dict(os.environ, FINALISE_AGENT_CMD=agent, FINALISE_PLAIN_COMMIT="1", PYTHONPATH=str(ROOT),
+               FINALISE_TALK_BRIEFS_CMD=f"{sys.executable} {here / 'briefs.py'}",
+               FINALISE_TALK_CMD=f"{sys.executable} {here / 'writer.py'}")
     env.pop("FINALISE_CRASH_IN", None)
     if crash:
         env["FINALISE_CRASH_IN"] = crash
@@ -74,6 +96,9 @@ def check_done(repo):
     assert "whole footprint" in (repo / "skill/SKILL.md").read_text()
     log = subprocess.run(["git", "-C", str(repo), "log", "--format=%s"], capture_output=True, text=True).stdout
     assert log.count("place skills: lessons") == 1 and log.count("edits recorded") == 1
+    talkers = json.loads((repo / "newworld/sources/people/fixture.json").read_text())["people"]
+    assert sorted(p.name for p in (repo / "newworld/story/talk/fixture").glob("*.tsv")) == \
+        sorted(f"{p['id']}.tsv" for p in talkers)                       # each person's lines, once
     assert not subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "newworld", "skill"],
                               capture_output=True, text=True).stdout
     return st
@@ -168,7 +193,7 @@ def test_content_edits_reach_the_sources_and_the_tables(repo, tmp_path, crash):
     r, agent = repo
     base = json.loads((FIX / "stock/base.json").read_text())
     src = r / "newworld/sources"
-    (src / "people").mkdir(parents=True)
+    (src / "people").mkdir(parents=True, exist_ok=True)
     (src / "stock/places").mkdir(parents=True)
     (src / "people/fixture.json").write_text(json.dumps(base["identities"], indent=1) + "\n")
     (src / "stock/places/fixture.json").write_text(edits.dump_stock(base["stock"]))

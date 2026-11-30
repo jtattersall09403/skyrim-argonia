@@ -5,6 +5,13 @@ description: General dialogue for everyone in one drafted place of the new world
 
 # Talk for one place
 
+**When.** A place's general lines are written when the owner finalises it: the finalise chain's `talk` step
+(`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
+still without a lines file (loop step 4), at most eight at once; a writer that fails leaves its person without
+lines and the others keep theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
+echoes and reader passes (steps 5 and 6) follow by hand over the written lines. Quest lines are the quest's
+(`quest-write`, "The briefs").
+
 `P` is a drafted place of the new world (`outpost-m6-m66`, Teel-Fen Weir). Its inputs are records alone: the
 people source `newworld/sources/people/P.json` (place-people), the placement `newworld/places/P/people.jsonl`,
 the exterior refs `newworld/places/P/spaces/exterior/refs.jsonl`, the quest spots `newworld/places/P/quests.jsonl`,

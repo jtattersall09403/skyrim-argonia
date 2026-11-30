@@ -51,9 +51,9 @@ record or asset content into a place file.
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
-| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines | `talk-write` |
+| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written by the finalise chain's `talk` step when the owner finalises, never before | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
-| 15 | The owner finalises a save: record, build, lessons, report | `place-lessons` (the finalise chain) |
+| 15 | The owner finalises a save: record, build, lessons, talk (step 13a for each person still without lines), report | `place-lessons` (the finalise chain) |
 
 Steps 3 to 13 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
 fails what is still unsaid or unbuilt, so nothing promised is first found missing at the end.
@@ -139,6 +139,8 @@ with builds and checks run beside his editing:
 9. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
    session: `handover` fails while one stays open past its answer time. Nothing waits for his Save or finalise,
    which are his alone.
+10. The place's people are not given lines at hand-over: their general lines are written by the finalise chain's
+   `talk` step once the owner finalises (`talk-write`), and quest lines when each quest is built.
 
 ## Planner sessions: how the lead runs place work
 

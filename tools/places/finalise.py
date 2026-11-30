@@ -1,14 +1,15 @@
 """python -m tools.places finalise <place_id> <save_id>: the owner's save into the place, the build, the lessons,
 the report (docs/design/place-studio.md, Finalise).
 
-Four steps: record, build, learn, report. Each writes `<step>.done` under out/places/runs/<run_id>/ when it ends; a
+Five steps: record, build, learn, talk, report. Each writes `<step>.done` under out/places/runs/<run_id>/ when it ends; a
 rerun skips every step with a stamp, so a run killed anywhere resumes at the first step without one. state.json is
 what the studio reads (`read_run`); run.log is the log. `start` launches the chain under tooling/job_guard.sh.
 
 A conflict in the save stops the chain at record (nothing is applied; the save is untouched). A failed build or
 check does not: the edits stay recorded and the report says what failed and what it means. A lessons agent that
 fails or runs over budget leaves the skill as it was; the chain completes and the report says how to rerun it
-(`--relearn`).
+(`--relearn`). The talk step writes general lines for each of the place's people still without them (talk-write);
+a person whose writer fails stays without lines, the others keep theirs, and `--retalk` writes the rest.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ import shlex
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Callable
@@ -27,7 +29,7 @@ from typing import Callable
 from tools.places import change_notes, edits
 
 CODE_REPO = Path(__file__).resolve().parents[2]
-STEPS = ("record", "build", "learn", "report")
+STEPS = ("record", "build", "learn", "talk", "report")
 BUILD_VERBS = ("seat", "build", "check", "navexport")
 BUDGET_USD = 30.0   # the owner was told 1 to 2% of the weekly allowance per finalise (1% is about $19)
 MAX_TURNS = 60
@@ -466,7 +468,122 @@ def commit_skill(run: Run, msg: str, paths: list[Path]) -> str | None:
     return file_git(run.skill, "rev-parse", "HEAD").strip()
 
 
-# ---------- 4. report ----------
+# ---------- 4. talk ----------
+
+TALK_BUDGET_USD = 4.0   # one person's lines (dialogue-write with its corpus-find agents)
+TALK_TURNS = 80
+TALK_AT_ONCE = 8        # writers at once (talk-write allows up to 20; the build VM runs other lanes)
+PRIVATE = Path("/home/ubuntu/argonia-private")
+
+
+def talkers(run: Run) -> list[str]:
+    """The ids of the place's living people (its people source), each a talker of talk-write."""
+    src = run.repo / "newworld/sources/people" / f"{run.place_id}.json"
+    if not src.exists():
+        return []
+    return [p["id"] for p in json.loads(src.read_text()).get("people", []) if p.get("status", "alive") == "alive"]
+
+
+def make_briefs(run: Run, out: Path) -> None:
+    """One brief per talker, by talk-write's loop step 3."""
+    override = os.environ.get("FINALISE_TALK_BRIEFS_CMD")
+    cmd = (shlex.split(override) + [str(run.repo / "newworld/sources/people" / f"{run.place_id}.json"), str(out)]
+           if override else
+           [PY, "-m", "tools.argonia_world.talk_place", "briefs", "--place", run.place_id, "--out", str(out)])
+    subprocess.run(cmd, cwd=CODE_REPO, check=True, capture_output=True, text=True)
+
+
+def writer_prompt(brief: Path, out: Path) -> str:
+    return f"""Write this person's general dialogue by the skill dialogue-write, as the skill talk-write's loop step 4
+starts it. The brief: {brief}. Write the lines to {out} (TSV, `<topic>\\t<text>` per line, the topics the brief
+names) and your notes beside it as {out.with_suffix('.notes.md')}. The finalise chain commits the lines: commit
+nothing yourself."""
+
+
+def writer_cmd(brief: Path, out: Path) -> list[str]:
+    override = os.environ.get("FINALISE_TALK_CMD")
+    if override:
+        return shlex.split(override) + [str(brief), str(out)]
+    dirs = sorted({str(brief.parent), str(out.parent), str(CODE_REPO), str(PRIVATE)})
+    return ["claude", "-p", writer_prompt(brief, out), "--agent", "dialogue-writer", "--output-format", "json",
+            "--max-budget-usd", f"{TALK_BUDGET_USD:.2f}", "--max-turns", str(TALK_TURNS),
+            "--permission-mode", "acceptEdits", "--allowedTools", "Read,Grep,Glob,Bash,Write,Edit,Agent",
+            "--no-session-persistence", *[a for d in dirs for a in ("--add-dir", d)]]
+
+
+def write_one(run: Run, pid: str, brief: Path, final: Path) -> dict:
+    """One person's lines: the writer writes into the run folder, and only a finished, non-empty file is moved to
+    the place's talk store, so a writer killed or failed leaves the person still without lines."""
+    work = run.dir / "talk/lines" / final.name
+    work.parent.mkdir(parents=True, exist_ok=True)
+    work.unlink(missing_ok=True)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE_")}
+    env.setdefault("ARGONIA_PRIVATE", str(PRIVATE))
+    try:
+        r = subprocess.run(writer_cmd(brief, work), cwd=CODE_REPO, capture_output=True, text=True, env=env,
+                           timeout=3600)
+        rc, out, err = r.returncode, r.stdout, r.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        rc, out, err = -1, "", str(e)
+    try:
+        meta = json.loads(out) if out.strip().startswith("{") else {}
+    except json.JSONDecodeError:
+        meta = {}
+    cost = meta.get("total_cost_usd") or 0.0
+    ok = rc == 0 and not meta.get("is_error") and work.exists() and any(
+        "\t" in x for x in work.read_text().splitlines())
+    if ok:
+        final.parent.mkdir(parents=True, exist_ok=True)
+        work.replace(final)
+    return {"person": pid, "ok": ok, "cost_usd": cost, "why": "" if ok else (err.strip()[-200:] or "no lines written")}
+
+
+def step_talk(run: Run) -> dict:
+    """General dialogue for the place's people once it is finalised (talk-write): a brief each, then one
+    dialogue-writer per person still without a lines file. Resumed from the people still without lines; one
+    person's failure loses nobody else's; the cost is logged and kept."""
+    from concurrent.futures import ThreadPoolExecutor
+    from tools.argonia_world.talk_place import _slug
+    ids = talkers(run)
+    if not ids:
+        return {"status": "did not run", "why": "the place has no people source yet (place-people)"}
+    store = run.repo / "newworld/story/talk" / run.place_id
+    final = {pid: store / f"{pid}.tsv" for pid in ids}
+    todo = [pid for pid in ids if not final[pid].exists()]
+    # lines a writer finished as a run was stopped, before their commit
+    have = [final[p] for p in ids if final[p].exists()]
+    if have:
+        run.commit(f"talk: {run.place_id} general lines (talk-write)", have)
+    if not todo:
+        return {"status": "ok", "written": 0, "had": len(ids), "cost_usd": 0.0}
+    briefs = run.dir / "talk/briefs"
+    briefs.mkdir(parents=True, exist_ok=True)
+    try:
+        make_briefs(run, briefs)
+    except subprocess.CalledProcessError as e:
+        tail = (e.stderr or e.stdout or "").strip().splitlines()
+        return {"status": "did not run", "why": "the briefs could not be made: " + (tail[-1][:300] if tail else str(e))}
+    run.log(f"talk: {len(todo)} of {len(ids)} people without lines; writers started, {TALK_AT_ONCE} at once")
+    lock = threading.Lock()
+
+    def one(pid):
+        res = write_one(run, pid, briefs / f"{_slug(pid)}.md", final[pid])
+        run.log(f"talk: {pid} {'written' if res['ok'] else 'failed: ' + res['why']} (${res['cost_usd']:.2f})")
+        if res["ok"]:
+            with lock:
+                run.commit(f"talk: {run.place_id} {pid}'s general lines (talk-write)", [final[pid]])
+                crash_point("talk")
+        return res
+    with ThreadPoolExecutor(TALK_AT_ONCE) as ex:
+        results = list(ex.map(one, todo))
+    cost = round(sum(r["cost_usd"] for r in results), 2)
+    failed = [r["person"] for r in results if not r["ok"]]
+    run.log(f"talk: {len(todo) - len(failed)} written, {len(failed)} failed, cost ${cost:.2f}")
+    return {"status": "ok" if not failed else "partial", "written": len(todo) - len(failed), "failed": failed,
+            "had": len(ids) - len(todo), "cost_usd": cost}
+
+
+# ---------- 5. report ----------
 
 VERB_WORDS = {"seat": "Seating everything on the ground", "build": "Building the place into the game file",
               "check": "Checking the built place"}
@@ -545,6 +662,19 @@ def step_report(run: Run) -> dict:
         L += [f"The learning step did not run: {lrn.get('why', 'it did not finish')}. Your edits are saved and the "
               "builder's instructions are unchanged. To run it again, ask an agent to run "
               f"`python -m tools.places finalise {run.place_id} {run.save_id} --relearn`.", ""]
+    tlk = run.done("talk") or {}
+    L += ["## What the place's people say", ""]
+    if tlk.get("status") in ("ok", "partial"):
+        L.append(f"{tlk.get('written', 0)} people were given their everyday lines (greetings, who they are, the place, "
+                 f"their work, directions); {tlk.get('had', 0)} had them already. This cost about "
+                 f"${tlk.get('cost_usd', 0):.2f}. Quest lines are added when each quest is built.")
+        if tlk.get("failed"):
+            L.append(f"The writing failed for {len(tlk['failed'])} of them ({', '.join(tlk['failed'])}); the others "
+                     "keep theirs. To write the rest, ask an agent to run "
+                     f"`python -m tools.places finalise {run.place_id} {run.save_id} --retalk`.")
+    else:
+        L.append(f"No lines were written: {tlk.get('why', 'the step did not run')}.")
+    L.append("")
     prefs = [p for p in edits.load_place(run.place)["place"].get("preferences", []) if p.get("save") == run.save_id]
     L += ["## Your preferences for this place", ""]
     if prefs:
@@ -576,7 +706,8 @@ def describe(p: dict) -> str:
 # ---------- the chain ----------
 
 STEP_WORDS = {"record": "writing your changes into the place files", "build": "building and checking the place",
-              "learn": "improving the place-building recipe", "report": "writing the report"}
+              "learn": "improving the place-building recipe", "talk": "writing what the place's people say",
+              "report": "writing the report"}
 
 
 def finalise(run: Run, skip_build=False, budget=BUDGET_USD, turns=MAX_TURNS) -> int:
@@ -596,6 +727,10 @@ def finalise(run: Run, skip_build=False, budget=BUDGET_USD, turns=MAX_TURNS) -> 
                 res = {"status": "did not run", "why": "a variant draft teaches the recipes only once it is used"}
             elif step == "learn":
                 res = step_learn(run, budget, turns)
+            elif step == "talk" and variant.is_variant(run.place_id):
+                res = {"status": "did not run", "why": "a variant draft is never put into the world"}
+            elif step == "talk":
+                res = step_talk(run)
             else:
                 res = step_report(run)
         except edits.EditError as e:
@@ -653,6 +788,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--repo", default=str(CODE_REPO), help="the repository holding newworld/places and out/places")
     ap.add_argument("--skill", help="the place skills' map to rewrite (default: the repo's)")
     ap.add_argument("--relearn", action="store_true", help="run the lessons step and the report again")
+    ap.add_argument("--retalk", action="store_true", help="write the lines of the people still without them, then report")
     ap.add_argument("--skip-build", action="store_true", help="do not seat, build or check (a test run)")
     ap.add_argument("--budget", type=float, default=BUDGET_USD)
     ap.add_argument("--plan", action="store_true", help="print the build step's commands in order and run nothing")
@@ -670,4 +806,7 @@ def main(argv: list[str]) -> int:
         for s in ("learn", "report"):
             (run.dir / f"{s}.done").unlink(missing_ok=True)
         (run.dir / "learn.started").unlink(missing_ok=True)
+    if a.retalk:
+        for s in ("talk", "report"):
+            (run.dir / f"{s}.done").unlink(missing_ok=True)
     return finalise(run, a.skip_build, a.budget, a.max_turns)
