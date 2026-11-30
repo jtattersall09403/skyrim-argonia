@@ -1352,6 +1352,8 @@ def lay_aliases(mods, out) -> bool:
     want = {}
     for dst, (mod, src) in table.items():
         f = ci_file(mods / mod, src)
+        if f is None:  # the source cut from its staged row after the alias was laid: the laid alias stands
+            f = ci_file(out, dst)
         if f is None:
             raise SystemExit(f"texture alias {dst}: {mod} holds no {src}")
         want[dst.replace("\\", "/").lower()] = f

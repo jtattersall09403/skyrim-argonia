@@ -94,10 +94,19 @@ def meshes(mod: Path) -> dict[str, Path]:
     return {rel: f for f, rel in loose(mod, "meshes", ".nif")}
 
 
+def alias_sources(table: Path = REPO / "mods" / "texture-aliases.json") -> set[str]:
+    """The textures stack.py copies to the path a mesh names (mods/texture-aliases.json): the stage reads them."""
+    try:
+        return {norm(src) for _, src in json.loads(table.read_text())["aliases"].values()}
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
 def referenced(roots, mods: Path, workers: int = 2, plugin_roots=()) -> set[str]:
     """What the records reach: every model a plugin (any staged mod's, the game's, ours) or a config names, every
     model in a folder the engine reads by name, the models those models name, and every texture any of them names."""
     refs = _scan(files([*roots, *plugin_roots], PLUGINS + TEXT), workers)
+    refs |= alias_sources()
     every = {}
     for r in roots:
         for mod in sorted(Path(r).iterdir()) if Path(r).is_dir() else ():

@@ -470,6 +470,14 @@ def test_pack_cut_keeps_what_anything_names(tmp_path):
     assert pack_cut.plan(tmp_path / "nostack") == []  # nothing pushed: nothing cut, no scan
 
 
+def test_pack_cut_keeps_texture_alias_sources(tmp_path):
+    import json
+    import pack_cut
+    t = tmp_path / "a.json"
+    t.write_text(json.dumps({"aliases": {"textures\\plants\\a.dds": ["bmv", "textures\\landscape\\plants\\a.dds"]}}))
+    assert pack_cut.alias_sources(t) == {"landscape\\plants\\a.dds"}
+
+
 def test_pack_cut_leaves_a_row_mid_stage(tmp_path):
     """A row being laid again (stage progress on disk) is never cut, though its old staged record was pushed."""
     import hashlib
