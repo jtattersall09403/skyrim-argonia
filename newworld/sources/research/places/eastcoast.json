@@ -4163,7 +4163,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A rough sea-faith. Each ship has a carved figurehead its crew swears by, and the dead are put out on a raft.",
+     "text": "A rough sea-faith. Each crew swears by the carved figurehead of its ship, and the dead are put out on a raft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10262,7 +10262,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The eggs are warmed to a rhythm that they say the Hist sets from afar; they hold no tree here.",
+     "text": "They hold no tree here, and warm the eggs to a rhythm that, they say, the Hist sets from afar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

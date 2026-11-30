@@ -763,11 +763,11 @@
       "place": "tsonac",
       "minutes": 3,
       "axes": "City music for a serene terraced city of stone and timber in the jungle uplands, built around a sacred tree that sleeps, about 3 minutes, 72 BPM, E dorian, calm even pulse. [0:00-0:40] Thumb-piano and plucked strings climb in slow stepped phrases, like terraces rising. [0:40-2:20] A hushed humming choir holds long chords like a held breath, breathy cane flute sings the four-note call gently as a lullaby, soft stone-like wooden taps. [2:20-3:00] The steps descend and fade on the drone. Mood: peaceful, patient, dreaming. Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse.",
-      "brief": "A terraced stone city built round a Hist its people say is asleep: serene, patient and orderly. Slow stepped phrases climbing like terraces on thumb piano and plucked strings, a hushed choir like a held breath, the call heard as a lullaby.",
+      "brief": "A terraced stone city built round a sleeping Hist: serene, patient and orderly. Slow stepped phrases climbing like terraces on thumb piano and plucked strings, a hushed choir like a held breath, the call heard as a lullaby.",
       "hierarchy": {
         "game": "the shared palette and the four-note call (style)",
         "region": "Regional colour of the rainforest: breathy cane-flute melody over light plucked strings, soft seed rattles, dorian mode, a walking pulse",
-        "own": "A terraced stone city built round a Hist its people say is asleep"
+        "own": "A terraced stone city built round a sleeping Hist"
       },
       "kept": "t2",
       "measured": {

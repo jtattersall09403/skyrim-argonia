@@ -116,7 +116,7 @@
    "id": "sky-blue",
    "name": "The Stone-Sleepers of Tsonac (Tsona-Kaleel)",
    "people": "Argonians of the Arnesian jungle uplands north and west of Thorn",
-   "about": "A jungle people of the uplands between Thorn and Middle Argonia who, unusually for Argonians, still build in stone, over old Velothi and Ayleid foundations in the Arnesian country. Tsonac, their city, is terraced stone and timber around a Hist they say is asleep, and they live by its dreams, as read by a tree-minder. They hunt and quarry, sell stone and timber to Thorn, and fear and despise the old slavers of the forts. They treat the Archwardens as one more power to be outlasted.",
+   "about": "A jungle people of the uplands between Thorn and Middle Argonia who, unusually for Argonians, still build in stone, over old Velothi and Ayleid foundations in the Arnesian country. Tsonac, their city, is terraced stone and timber around a sleeping Hist, and they live by its dreams, as read by a tree-minder. They hunt and quarry, sell stone and timber to Thorn, and fear and despise the old slavers of the forts. They treat the Archwardens as one more power to be outlasted.",
    "why": "Tsonac and four hamlets lie in Chixathe Mesa, the Arnesian jungle and Hatandros Bight, north-west of Thorn. Lore:Arnesia names this country as settled by Barsaebic Ayleids and Cantemiric Velothi. Canon's Xit-Xaht were a rare Argonian tribe that never stopped building in stone, under a Hist (Tsono-Xuhil) their neighbours put to sleep (tribes.md); the name Tsonac echoes it. The stone-building, sleeping-Hist reading and the people's name are AGENT_INVENTED; no UESP page exists for Tsonac or the hamlets.",
    "statement_tier_id": "AGENT_INVENTED"
   },
