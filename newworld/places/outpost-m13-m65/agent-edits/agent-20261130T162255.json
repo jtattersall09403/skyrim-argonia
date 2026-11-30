@@ -1,0 +1,158 @@
+{
+ "save_id": "agent-20261130T162255",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate Landing (owner #108): the young crocodile moved from the open pool in sight of the camp to the river bank south-west behind the camp's hill, 97 m from the nearest bed and seen from no stop; the two sunk route markers raised onto the ground; the world rock reaching the camp path at the jetty foot cleared",
+ "at": "2026-11-30T16:22:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "quest": {
+    "id": "quest.main.mn01/npc.mn01.young-crocodile",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.young-crocodile",
+    "space": "exterior",
+    "pos": [
+     -139300.0,
+     146150.0,
+     3.13
+    ],
+    "rot": [
+     0,
+     0,
+     3.6
+    ]
+   },
+   "before": {
+    "id": "quest.main.mn01/npc.mn01.young-crocodile",
+    "quest": "quest.main.mn01",
+    "ref": "npc.mn01.young-crocodile",
+    "space": "exterior",
+    "pos": [
+     -140408.3,
+     152918.58,
+     -69.18
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-11-30T16:22:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.DQ0WNDPZZPJ6ZJ44ZCK58NB3MV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -130496.85,
+     151370.48,
+     260.0
+    ],
+    "rot": [
+     0,
+     0,
+     10.45452
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -130496.85,
+     151370.48,
+     422.7
+    ],
+    "rot": [
+     0,
+     0,
+     10.45452
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-11-30T16:22:55Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.M8WBJ3ZFKYZZJ1Z8GFH85A7HC6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -130767.19,
+     150834.76,
+     260.0
+    ],
+    "rot": [
+     0,
+     0,
+     8.17134
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -130767.19,
+     150834.76,
+     455.9
+    ],
+    "rot": [
+     0,
+     0,
+     8.17134
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-11-30T16:22:55Z"
+  },
+  {
+   "op": "veg.clear",
+   "call": "fault",
+   "note": "the world's great rock (ANW_KotM_ArgoniaRockL01) moved with the rebuild at the new origin and its mesh now reaches the camp path at the jetty's land end, where the player comes ashore from the barge: cleared as a world rock in a way is (place-streets)",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002400",
+     "pos": [
+      -133508.3,
+      154456.1,
+      -77.5
+     ],
+     "ref": "ArgoniaNewWorld.esm:6C9F4A",
+     "why": "world rock in the camp path at the jetty's land end (streets check, after the rebuild at the new origin)",
+     "by": "agent"
+    }
+   ],
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-11-30T16:22:55Z"
+  }
+ ]
+}

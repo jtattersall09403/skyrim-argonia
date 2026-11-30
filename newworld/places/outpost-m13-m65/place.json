@@ -479,7 +479,8 @@
   "agent-20261129T182138",
   "agent-20261129T192608",
   "agent-20261129T214047",
-  "agent-20261129T215924"
+  "agent-20261129T215924",
+  "agent-20261130T162255"
  ],
  "draft": {
   "add": [
@@ -648,7 +649,30 @@
      "verdict": "kept",
      "why": "as built: the cutters' tents, their ground levelled into our slope"
     }
-   ]
+   ],
+   "hostiles": [
+    {
+     "what": "Mudcrab (MN01, npc.mn01.mudcrab-1)",
+     "where": "on the north bank of the pool across from the camp, at (-131364, 155227), at the water's edge: where the owner put it himself (his note g4, 'Creatures cluttering the landing'; autosave ops 55 to 59)",
+     "reasoning": "Who sees it: Kee-tul, Lee-nassa and Xil-neeus sleep in the tents on the camp's north edge, 37 to 38 m off, with only the pool's open water and the bank between; the map marker is 42 m off. From their tents they would see a mudcrab on the far bank and leave it be: it is across the water, a crab that keeps to the reeds, and no reed-cutter crosses the pool for it. It stands short of the 60 m rule and in their sight; it stays because it is the owner's own placement (his note g4, autosave ops 55 to 59), accepted in draft.accepted_checks with that reason, for him to move further if he wishes (lead's ruling, 2026-11-30)."
+    },
+    {
+     "what": "Mudcrab (MN01, npc.mn01.mudcrab-2)",
+     "where": "on the north bank of the pool, upstream (west) of the first, at (-133346, 154836): where the owner put it himself (his note g4; autosave ops 55 to 59)",
+     "reasoning": "Who sees it: Okee-teel sleeps in the north tent 26 m off, Xil-neeus 28 m off (his bed and his wander stop), Lee-nassa 30 m off and the map marker 30 m off, with only the pool's water and the bank between. They would see it on the far bank and leave it, as above. Short of the rule and in sight; kept as the owner's own placement (his note g4, autosave ops 55 to 59), accepted with that reason (lead's ruling, 2026-11-30)."
+    },
+    {
+     "what": "Young crocodile (MN01, npc.mn01.young-crocodile)",
+     "where": "on the river bank south-west of the camp at (-139300, 146150), in the shallows under a willow where the river runs on past the camp's hill, 97 m from the nearest bed (Xil-lei's in the long tent)",
+     "reasoning": "Who sees it: nobody. The cutters sleep in the tents and eat at the cook's fire on the level floor cut into the bank; Mee-shei works at the jetty's land end, Xil-neeus by the landing, Dralin at the jetty foot and in the hut, Hara-Jeel and Okeeh on and in the barge. Every one of them looks out over the pool to the north and west, where the crocodile stood before (106 m off in plain sight of the map marker and the camp's open pool; a cutter would have gone after it with a gaff). Here the camp's own hill stands between it and every stop, so from no bed, work spot, door, the map marker or the landing where the player comes off the barge can it be seen; nobody's way leads there (the camp's path and the way east run the other side). It lies in the reeds on the river bank the record names, a walk round the hill for a player who wants it."
+    }
+   ],
+   "indoors": {
+    "kind": "outpost",
+    "services": "the one service, Okeeh the cook's trade, is indoors at the barge hold's mess table (1 of 1)",
+    "day": "an outpost has no share to meet: its people eat and sleep indoors where a building of their household exists. Dralin Uveran, the gang-master, sleeps and eats in his stone hut; Okeeh and Hara-Jeel sleep and eat in the barge's hold; the reed-cutters' household is the camp of hide tents, which has no building, so they sleep in the tents and eat at the cook's fire (9% of the people's day hours indoors)",
+    "buildings": "two enterable: the Gang-Master's Hut (Dralin by night and at meals, his strongbox) and the barge's hold (Okeeh's trade all day, Hara-Jeel, the new gang in the opening quest); no law chest, as the place has no native law"
+   }
   },
   "accepted_checks": [
    {
@@ -766,14 +790,6 @@
    {
     "check": "overlap",
     "ids": [
-     "outpost-m13-m65.BOARDINGPLANK",
-     "outpost-m13-m65.LOOK007PLACE"
-    ],
-    "why": "the boarding plank runs over the barge's rail down into its waist, inside the masts' and rigging's bounds as a gangplank does; the owner is positioning the ship with its rigging, restored at his request 2026-11-23"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "outpost-m13-m65.LOOK021PLACE",
      "outpost-m13-m65.LOOK024PLACE"
     ],
@@ -786,6 +802,20 @@
      "outpost-m13-m65.LOOK025PLACE"
     ],
     "why": "the reed bundles lean into one another in the stack the owner laid at the landing, as bundled reed is stacked; seen at eye level from the east, every bundle stands on the ground"
+   },
+   {
+    "check": "spacing",
+    "ids": [
+     "quest.main.mn01/npc.mn01.mudcrab-1"
+    ],
+    "why": "the owner's own placement (his note g4, autosave ops 55 to 59): he moved the mudcrabs off the dock to the pool's far bank himself; kept where his hand put them (lead's ruling, 2026-11-30)"
+   },
+   {
+    "check": "spacing",
+    "ids": [
+     "quest.main.mn01/npc.mn01.mudcrab-2"
+    ],
+    "why": "the owner's own placement (his note g4, autosave ops 55 to 59): he moved the mudcrabs off the dock to the pool's far bank himself; kept where his hand put them (lead's ruling, 2026-11-30)"
    }
   ],
   "accepted": [
