@@ -69,6 +69,20 @@ def test_sources():
     assert json.loads(moved("ground patches", patch)) == {"id": "patch.0001", "cell": [9, -8], "verts": [[1, 2, 3.5]]}
 
 
+def test_a_research_records_at_moves_in_any_research_file():
+    st = next(s for s in o.STORES if s.name == "placed places")
+    assert st.glob == "newworld/sources/research/places/*.json"
+    rec = {"records": [{"id": "shipwreck-m30-m91", "name": "The Grey Heron",
+                        "at": {"px": 592.0, "py": 1610.0, "cell_x": -27, "cell_y": -89,
+                               "world_x": -214630.4, "world_y": -722944.0, "why": "moved"}},
+                       {"id": "olvani", "name": "Olvani"}]}
+    out = json.loads(moved("placed places", json.dumps(rec, indent=1), rel="west.json"))
+    at = out["records"][0]["at"]
+    assert (at["world_x"], at["world_y"]) == (ap(-214630.4 + UX), ap(-722944.0 + UY))
+    assert (at["px"], at["py"]) == (592.0, 1610.0)
+    assert out["records"][1] == {"id": "olvani", "name": "Olvani"}
+
+
 def test_place_rows_exterior_moves_rooms_stay():
     ext = {"id": "a", "pos": [-100.0, -600000.0, 5.0], "rot": [0, 0, 1.0],
            "door": {"to_space": "Hut", "to_pos": [10.0, 20.0, 0.0], "arrival": [-90.0, -600010.0]},

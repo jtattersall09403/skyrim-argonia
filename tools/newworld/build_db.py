@@ -162,6 +162,53 @@ def load_json_dir(pattern: str) -> list[dict]:
     return out
 
 
+def place_rows(syms: list[dict], places_r: dict[str, dict], key: dict) -> list[dict]:
+    """The places' rows before their columns: each map mark with its id, then each research record's `at` (a place
+    the map does not mark, or one moved off its mark, which keeps the mark's id and stands at its `at` alone)."""
+    rows, seen = [], Counter()
+    settled = []
+    for s in syms:
+        if s.get("glyph") == "settlement" and s.get("shape") != "dot":
+            c = culture_of(s, [])
+            settled.append((np.array([s["px"], s["py"]]), c))
+    for s in syms:
+        label = s.get("label")
+        if s.get("glyph") == "settlement":
+            sym, tier = settlement_symbol(s)
+            kind = next((k for pat, k in LABEL_KIND if label and re.search(pat, label.lower())), TIER_KIND[tier])
+            if kind == "outpost" and tier == "outpost" and label and not label.startswith("["):
+                kind = "hamlet"
+            culture = culture_of(s, settled)
+        else:
+            sym = icon_symbol(s)
+            kind = next(k["place_kind_id"] for k in key["symbol"] if k["id"] == sym)
+            if sym == "icon.camp" and label and any(w_ in label.lower() for w_ in ("pirate", "smuggler")):
+                kind = "outlaw-camp"
+            if sym == "icon.landmark" and label == "[Peak]":
+                kind = "peak"
+            culture = None
+        cx, cy = f.px_to_cell(s["px"], s["py"])
+        named = label and not label.startswith("[")
+        base = slug(label) if named else "{}-{}-{}".format(kind, *f.source_map_cell(cx, cy)).replace("--", "-m")  # the map's own cell
+        seen[base] += 1
+        pid = base if seen[base] == 1 else f"{base}-{seen[base]}"
+        if places_r.get(pid, {}).get("at"):
+            continue    # moved off its mark: its record's `at` places it, under the same id (below)
+        wx, wy = f.px_to_world(s["px"], s["py"])
+        rows.append({"id": pid, "s": s, "sym": sym, "kind": kind, "culture": culture, "cell": (cx, cy),
+                     "label": label, "named": named, "world": (wx, wy)})
+    # places of ours the map does not mark (research/places/added.json) and places moved off their mark (any research
+    # record with an `at`), each at its own `at`, after the map's
+    for r in places_r.values():
+        at = r.get("at")
+        if at:
+            rows.append({"id": r["id"], "s": {"px": at["px"], "py": at["py"], "sure": True}, "sym": at["symbol_id"],
+                         "kind": at["place_kind_id"], "culture": at.get("culture_id"),
+                         "cell": (at["cell_x"], at["cell_y"]), "label": None, "named": True,
+                         "world": (at["world_x"], at["world_y"])})
+    return rows
+
+
 def build() -> db.World:
     key = json.loads((SRC / "key.json").read_text())
     syms = json.loads((f.OUT / "symbols.json").read_text())
@@ -265,47 +312,7 @@ def build() -> db.World:
         w.insert("cell", x=x, y=y, region_id=rid, land_share=round(land, 3), margin=int((x, y) in margin))
 
     # places
-    rows, seen = [], Counter()
-    settled = []
-    for s in syms:
-        if s.get("glyph") == "settlement" and s.get("shape") != "dot":
-            c = culture_of(s, [])
-            settled.append((np.array([s["px"], s["py"]]), c))
-    for s in syms:
-        label = s.get("label")
-        if s.get("glyph") == "settlement":
-            sym, tier = settlement_symbol(s)
-            kind = next((k for pat, k in LABEL_KIND if label and re.search(pat, label.lower())), TIER_KIND[tier])
-            if kind == "outpost" and tier == "outpost" and label and not label.startswith("["):
-                kind = "hamlet"
-            culture = culture_of(s, settled)
-        else:
-            sym = icon_symbol(s)
-            kind = next(k["place_kind_id"] for k in key["symbol"] if k["id"] == sym)
-            if sym == "icon.camp" and label and any(w_ in label.lower() for w_ in ("pirate", "smuggler")):
-                kind = "outlaw-camp"
-            if sym == "icon.landmark" and label == "[Peak]":
-                kind = "peak"
-            culture = None
-        cx, cy = f.px_to_cell(s["px"], s["py"])
-        named = label and not label.startswith("[")
-        base = slug(label) if named else "{}-{}-{}".format(kind, *f.source_map_cell(cx, cy)).replace("--", "-m")  # the map's own cell
-        seen[base] += 1
-        pid = base if seen[base] == 1 else f"{base}-{seen[base]}"
-        if places_r.get(pid, {}).get("at"):
-            continue    # moved off its mark: its record's `at` places it, under the same id (below)
-        wx, wy = f.px_to_world(s["px"], s["py"])
-        rows.append({"id": pid, "s": s, "sym": sym, "kind": kind, "culture": culture, "cell": (cx, cy),
-                     "label": label, "named": named, "world": (wx, wy)})
-    # places of ours the map does not mark (research/places/added.json) and places moved off their mark (any research
-    # record with an `at`), each at its own `at`, after the map's
-    for r in places_r.values():
-        at = r.get("at")
-        if at:
-            rows.append({"id": r["id"], "s": {"px": at["px"], "py": at["py"], "sure": True}, "sym": at["symbol_id"],
-                         "kind": at["place_kind_id"], "culture": at.get("culture_id"),
-                         "cell": (at["cell_x"], at["cell_y"]), "label": None, "named": True,
-                         "world": (at["world_x"], at["world_y"])})
+    rows = place_rows(syms, places_r, key)
     place_cols = ("status", "held_by", "population", "footprint_radius_m", "siting", "danger_band_id", "importance",
                   "summary", "lore_page", "statement_tier_id")
     for p in rows:  # population is the record's researched estimate; a source's people never replace it (0040)
