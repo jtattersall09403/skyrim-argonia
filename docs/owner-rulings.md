@@ -1444,3 +1444,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   to be delivered later on, I just want to progress through the world build and for this magic proposal to be
   delivered integrated throughout."
 - 2026-11-30, decided by the lead, for the owner to see (#105): the proposal leaves the tier of the re-tiered cures open; Magic Expanded's Cure Disease (Expert, 500) and Cure Poison (Adept, 250) become Apprentice spells, cheap and sold widely, since nothing here heals by itself ([nw-magic](phases/nw-magic.md) M9).
+
+## 2026-11-30: the new-art proposal is approved, with changes (owner, #94)
+
+- Approved: faction emblems; shop and trade signs; the Eye of Argonia; the tribes' signature weapons (claw, rapier,
+  halberd), with a record of each stand-in kept so we can switch back, and each measured against Skyrim's weapon
+  models so that it fits the hand and is held correctly (the glaive's pole read too thick to hold); the Argonian room
+  kit, to be used from now ("Sharing 13 interiors amongst 500 buildings is not going to feel very interesting for
+  the player"), merged with Project Tamriel's interior guides into how place drafting does interiors.
+- Approved for the point we need them, with the owner reminded by the work itself and never by his memory: the
+  tailfall carvings (written into the "build everywhere else" phase); the root-overgrown Xanmeer pieces and the
+  Root's chamber (tried when the first place that needs them is drafted, his judgement asked then).
+- Not made: bells (the place hooks that needed them are re-authored to hooks that depend on nothing we lack; those
+  hooks were rough ideas from the map maker, never properly authored); a whip (Animated Armoury's whips are used).
+- The Root-Folk's houses are rewritten to fit what we have.
+- A texture job on a model covers every texture the model uses: "each model is very much not just one texture".
+- The proposal is rewritten once more to this, and delivered through the world build by a phase file of its own with
+  pointers in the other phases and the skills, as magic is (#105).
