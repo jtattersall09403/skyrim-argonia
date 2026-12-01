@@ -104,3 +104,19 @@ def test_flat_on_rod_rod_let_into_the_post_cloth_on_its_front_ties_over_it():
         assert t[0, 2] > rod[4, 2] and t[1, 2] < 300 - 9 * 0.4           # over the rod's top, down past its underside
         assert t[0, 0] > p[:, 0].max()                                   # in front of the cloth
         assert abs(t[0, 1]) < 45 * 0.4                                   # at the cloth's top corners
+
+
+def test_flat_on_rod_on_a_pole_narrower_than_the_cloth():
+    # a pole 30 units wide facing +x: the rod is let into it; the cloth, wider than the pole, hangs from the rod
+    a = math.radians(27)
+    tip = [-183 * math.sin(a), 0, -183 * math.cos(a)]
+    tris = np.array([[[0, -45, 0], [0, 45, 0], [tip[0], 45, tip[2]]], [[0, -45, 0], [tip[0], 45, tip[2]], [tip[0], -45, tip[2]]]])
+    q = [[10, -15, -500], [10, 15, -500], [10, 15, 500], [10, -15, 500]]
+    pole = np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]], float)
+    rows = {r["id"].split("SIGNT")[-1]: r for r in sh.flat_on_rod("p", "T", "b", tris, 27, [10, 0, 300], 90, pole,
+                                                                  BOUNDS, "w", 0.5)}
+    rod = world_points(rows["ROD"], [[-11, 0, 0], [11, 0, 0]])
+    p = world_points(rows["BANNER"], tris.reshape(-1, 3))
+    assert np.ptp(p[:, 1]) > 30                                          # the cloth is wider than the pole
+    assert math.isclose(p[:, 0].min(), rod[:, 0].max() + sh.GAP, abs_tol=0.01)   # its back on the rod's front
+    assert math.isclose(p[:, 2].max(), 300, abs_tol=0.01)

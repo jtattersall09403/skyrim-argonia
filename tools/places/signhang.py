@@ -173,11 +173,13 @@ def end_face(bounds: dict, facing: float) -> np.ndarray:
 
 
 def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, facing: float, wall_tris: np.ndarray,
-         why: str, scale: float = 1.0, clear: float = -math.inf) -> dict:
+         why: str, scale: float = 1.0, clear: float = -math.inf, need: float = 0.8) -> dict:
     """A banner hung flat on a wall, its back on the wall's real face: Incaendo's banner model (every faction banner on
     it) hangs from its origin with its cloth along model Y and down -Z, its face toward -X, leaning `lean` degrees at
     rest; turned upright, model -X -> out, Y -> side, Z -> up, its top at at.z. The wall's depth is read by rays
-    inward over the banner's whole back (its upright triangles' outermost points), the banner set GAP off the face."""
+    inward over the banner's whole back (its upright triangles' outermost points), the banner set GAP off the face.
+    `need`: the share of the back that must meet the wall; a cloth carried by a rod (`flat_on_rod`) needs none, as on a
+    pole narrower than the cloth it is the rod that holds it, and only what stands behind it is cleared."""
     out, side, up = frame(facing)
     Ry = _upright(tris, lean)
     P = tris.reshape(-1, 3) @ Ry.T * scale
@@ -192,14 +194,14 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
         t = _ray_mesh(at + w + out * 200.0, -out, wall_tris)
         if t is not None:
             deps.append(200.0 - t)
-    if len(deps) < len(pts) * 0.8:
+    if len(deps) < len(pts) * need:
         raise ValueError(f"only {len(deps)} of {len(pts)} points of the banner's back meet the wall: move --at")
-    d = max(max(deps) + GAP, clear)                           # clear of the wall's outermost point behind it (and of a rod)
+    d = max(max(deps, default=-math.inf) + GAP, clear)                           # clear of the wall's outermost point behind it (and of a rod)
     R = W @ Ry
     origin = at + out * (d + back)                           # model origin so that back -> d out, top -> at.z
     origin[2] = at[2] - top
     return {"row": _row(f"{place}.SIGN{tag}BANNER", banner, HUNG, origin, R, scale, why),
-            "wall_spread": round(max(deps) - min(deps), 1)}
+            "wall_spread": round(max(deps) - min(deps), 1) if deps else 0.0}
 
 
 GAP = 0.5
@@ -256,7 +258,7 @@ def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float
     Rr = np.column_stack([-out, side, up])                   # model X -> -out, Y (its length) -> side, Z -> up
     rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - ROD_SCALE * Rr @ ((blo + bhi) / 2), Rr, ROD_SCALE, why)
     front = max(deps) - SET_IN + 2 * rod_half_out
-    got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale, clear=front + GAP)
+    got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale, clear=front + GAP, need=0.0)
     P = tris.reshape(-1, 3) @ _upright(tris, lean).T * scale
     width = np.ptp(P[:, 1])
     rlo, rhi = (np.asarray(v, float) for v in bounds[ROPE])

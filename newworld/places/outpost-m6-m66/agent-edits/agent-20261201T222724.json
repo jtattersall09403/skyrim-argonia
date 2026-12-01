@@ -1,0 +1,330 @@
+{
+ "save_id": "agent-20261201T222724",
+ "place_id": "outpost-m6-m66",
+ "name": "signs: Heem-Jasa's sap and alchemist disc on the road's sign pole; the wardens' clawed hide banner on a rod on their platform pole (#108 item 37)",
+ "at": "2026-12-01T22:27:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -77086.06,
+     141460.3,
+     281.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -77053.43,
+     141425.35,
+     239.75
+    ],
+    "rot": [
+     1.5708,
+     1.02974,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -77132.23,
+     141472.71,
+     239.75
+    ],
+    "rot": [
+     4.71239,
+     5.25344,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -77084.9,
+     141462.23,
+     277.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -77100.76,
+     141435.83,
+     277.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNSAPCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -77072.57,
+     141484.34,
+     264.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.11185
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Heem-Jasa, the tree's minder, sells swamp fungus and remedies and teaches alchemy beside the young Hist: the sap seller's and alchemist's mark on the woven disc, at the roadside where the road from Ushaan Camp comes in, its faces along the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNWARDENSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75014.0,
+     141760.0,
+     235.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa's elders' hut, on the wardens' pole at their waterside platform: this creek and its weir are kept by Jal-Veesa's wardens; it faces the plank from the camp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNWARDENSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -75020.76,
+     141760.0,
+     234.49
+    ],
+    "rot": [
+     0.0,
+     0.47124,
+     0.0
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa's elders' hut, on the wardens' pole at their waterside platform: this creek and its weir are kept by Jal-Veesa's wardens; it faces the plank from the camp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNWARDENSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75020.63,
+     141741.09,
+     240.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa's elders' hut, on the wardens' pole at their waterside platform: this creek and its weir are kept by Jal-Veesa's wardens; it faces the plank from the camp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-01T22:27:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.SIGNWARDENSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75020.63,
+     141778.91,
+     240.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa's elders' hut, on the wardens' pole at their waterside platform: this creek and its weir are kept by Jal-Veesa's wardens; it faces the plank from the camp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-01T22:27:24Z"
+  }
+ ]
+}
