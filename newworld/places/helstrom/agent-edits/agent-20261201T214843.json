@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261201T214843",
+ "place_id": "helstrom",
+ "name": "signs: the Landing's lamp post set clear of the pier's edge",
+ "at": "2026-12-01T21:48:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK036PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -64350.0,
+     48480.0,
+     134.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -64338.0,
+     48502.0,
+     134.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51487
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:48:43Z"
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261201T215359",
+ "place_id": "helstrom",
+ "name": "signs: the lodge's disc on the Landing's lamp post at the pier head",
+ "at": "2026-12-01T21:53:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -64360.92,
+     48460.86,
+     374.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "static",
+    "pos": [
+     -64327.39,
+     48426.78,
+     332.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "static",
+    "pos": [
+     -64407.4,
+     48472.05,
+     332.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -64359.81,
+     48462.82,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -64374.98,
+     48436.02,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "static",
+    "pos": [
+     -64348.07,
+     48485.25,
+     357.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T21:53:59Z"
+  }
+ ]
+}
