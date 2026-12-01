@@ -1625,3 +1625,22 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   generated with Fal from a reference style image of the held piece it joins (the woven disc's painted spiral for the
   Argonian marks), never from a bare description and never drawn by a stroke script. The entry above this one is
   withdrawn.
+
+## 2026-12-01: signs and banners, the owner's choices (in session)
+
+- **Sourcing includes replacers.** "'Replacers of the Nordic boards' may be used too! Visually inspect and check." A
+  sign replacer's art is a candidate like any other; it is looked at, never ruled out by its kind.
+- **The Argonian disc marks are made by approach A** (Fal, the held disc as the image it edits), then finished by
+  hand: "fade it slightly more, make the line less even/slightly sketchier, and add visual variation/wear along it so
+  it's not all just exactly the same colour for all bits of the line. Use this approach for all other A-type signs
+  too." More reference examples may be given to Fal; the lead judges whether that helps.
+- **Trade banners (B2) are kept as a second kind**, "for situations where it is appropriate ... make place drafters
+  decide case by case", and tried on the same model in Argonian materials ("crocodile skin, snakeskin, some sort of
+  dried marsh plant weave, leather, or similar"); the lead picks the best one or more and how many kinds we keep.
+- **The hung sign's cross beam must meet the stilt** it hangs from.
+- **The nine faction banners are accepted**: "finalise and use them, get them in the asset index, make it so place
+  drafters will be aware of them (for swaps and as pieces etc)".
+- **The held inn board** (tankard, loaf and wheat) "is fine for imperial and timber inns if culturally appropriate
+  for the place, let place drafters decide case by case".
+- **The Company factor's sign** goes on the blank Imperial and timber board sign model, not a plank.
+- **The Morrowind-style Dunmer shop banners** are accepted "for where they are appropriate".
