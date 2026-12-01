@@ -1245,9 +1245,10 @@ def row_digest(keys, n):
 def cmd_push(a):
     """Tar each changed mod folder, copy it over and unpack it into C:\\argonia\\MO2\\mods\\<id>."""
     # the staged stack's static start check (tools/stack_check.py --gate): every SKSE DLL judged for the pinned
-    # runtime, every master present and earlier, the Address Library file and SKSE's runtime DLL laid (#117)
+    # runtime, every master present and earlier, the Address Library file and SKSE's runtime DLL laid (#117); our own
+    # plugins, laid from C:\argonia\ours, are proven by the start proof (stack.py menu)
     gate = subprocess.run([sys.executable, "-I", str(HERE.parent.parent / "tools" / "stack_check.py"), "--gate",
-                           "--profile", NEWWORLD, "--stack", str(MO2)], capture_output=True, text=True)
+                           "--profile", NEWWORLD, "--stack", str(MO2), "--argonia", ""], capture_output=True, text=True)
     print(gate.stdout.strip())
     if gate.returncode:
         raise SystemExit("push refused: the staged stack cannot start on the pinned runtime (above)")
