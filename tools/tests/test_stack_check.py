@@ -118,3 +118,101 @@ def test_commonlib_built_before_the_runtime_family(tmp_path):
     p.write_bytes(with_stamp(make_dll(["SKSEPlugin_Version"], listed), before))
     info, _ = sc.analyse_dll(p)
     assert sc.judge(info, data=p.read_bytes())[0] == "loads"
+
+
+# ---- scripts the laid plugins attach (#117) ----
+
+def _w(s):
+    return struct.pack("<H", len(s)) + s.encode()
+
+
+def _script(name, props=()):
+    b = _w(name) + b"\0" + struct.pack("<H", len(props))
+    for pname, ptype, val in props:
+        b += _w(pname) + bytes([ptype, 1]) + val
+    return b
+
+
+def _vmad(scripts, tail=b""):
+    return struct.pack("<hhH", 5, 2, len(scripts)) + b"".join(scripts) + tail
+
+
+def _sub(sig, data):
+    return sig + struct.pack("<H", len(data)) + data
+
+
+def _record(sig, fid, subs):
+    body = b"".join(_sub(s, d) for s, d in subs)
+    return sig + struct.pack("<IIIIHH", len(body), 0, fid, 0, 44, 0) + body
+
+
+def _plugin(path, records, masters=("Skyrim.esm",)):
+    tes4 = _record(b"TES4", 0, [(b"HEDR", struct.pack("<fII", 1.7, len(records), 0x800))] +
+                   [x for m in masters for x in ((b"MAST", m.encode() + b"\0"), (b"DATA", b"\0" * 8))])
+    groups = b""
+    for sig in sorted({r[0] for r in records}):
+        recs = b"".join(_record(s, f, subs) for s, f, subs in records if s == sig)
+        groups += b"GRUP" + struct.pack("<I4sIHHI", 24 + len(recs), sig, 0, 0, 0, 0) + recs
+    path.write_bytes(tes4 + groups)
+
+
+def _pex(name, parent):
+    strings = [name, parent, ""]
+    b = bytes.fromhex("FA57C0DE") + bytes([3, 2]) + struct.pack(">HQ", 1, 0)
+    for s in ("src.psc", "user", "machine"):
+        b += struct.pack(">H", len(s)) + s.encode()
+    b += struct.pack(">H", len(strings)) + b"".join(struct.pack(">H", len(s)) + s.encode() for s in strings)
+    b += b"\0" + struct.pack(">H", 0)  # no debug info, no user flags
+    b += struct.pack(">HHI", 1, 0, 0) + struct.pack(">H", 1)  # one object: name index 0, size, parent index 1
+    return b
+
+
+def test_vmad_reads_quest_fragments_and_alias_scripts():
+    props = [("Count", 3, struct.pack("<i", 2)), ("Names", 12, struct.pack("<I", 1) + _w("x")),
+             ("Target", 1, b"\0" * 8)]
+    frag = b"\x02" + struct.pack("<H", 1) + _w("QF_Test_01000D62") + \
+        struct.pack("<HHi", 10, 0, 0) + b"\x01" + _w("QF_Test_01000D62") + _w("Fragment_0")
+    alias = struct.pack("<H", 1) + b"\0" * 8 + struct.pack("<hhH", 5, 2, 1) + _script("TestAliasScript")
+    names = sc.vmad_scripts(b"QUST", _vmad([_script("TestQuestScript", props)], frag + alias))
+    assert names == ["TestQuestScript", "QF_Test_01000D62", "TestAliasScript"]
+    info = b"\x02\x01" + _w("TIF__01000ABC") + b"\x01" + _w("TIF__01000ABC") + _w("Fragment_0")
+    assert sc.vmad_scripts(b"INFO", _vmad([], info)) == ["TIF__01000ABC"]
+
+
+def test_pex_parent():
+    assert sc.pex_parent(_pex("HorMCM", "SKI_ConfigBase")) == "ski_configbase"
+    assert sc.pex_parent(_pex("Base", "")) == ""
+
+
+def _stack(tmp_path, laid):
+    mods = tmp_path / "mods"
+    (mods / "m" / "Scripts").mkdir(parents=True)
+    _plugin(mods / "m" / "M.esp", [(b"QUST", 0x02000D62, [(b"EDID", b"MQ\0"),
+                                                           (b"VMAD", _vmad([_script("MQScript"), _script("MQOther")]))]),
+                                   (b"MGEF", 0x01012345, [(b"VMAD", _vmad([_script("FishScript")]))])],
+            masters=("Skyrim.esm", "ccBGSSSE001-Fish.esm"))
+    for name, parent in laid.items():
+        (mods / "m" / "Scripts" / f"{name}.pex").write_bytes(_pex(name, parent))
+    return mods
+
+
+def test_script_check_finds_a_missing_script_and_a_missing_parent(tmp_path):
+    mods = _stack(tmp_path, {"MQScript": "SKI_ConfigBase"})
+    out = sc.script_check(mods, ["m"], ["M.esp"], allow={})
+    got = {(s, why.split(" (")[0]) for _, s, why in out}
+    # FishScript is on a form of a Creation Club master, whose archive the build machine lacks: trusted
+    assert got == {("mqother", "not laid"), ("mqscript", "its parent script ski_configbase is not laid")}
+
+
+def test_script_check_passes_a_laid_chain_and_the_allow_list(tmp_path):
+    mods = _stack(tmp_path, {"MQScript": "Quest", "Quest": "Form", "Form": ""})
+    assert sc.script_check(mods, ["m"], ["M.esp"], allow={("m.esp", "mqother"): "why"}) == []
+
+
+def test_papyrus_faults_drop_the_allow_list_and_repeats():
+    lines = ['error: Unable to bind script horScriptQuestMCM_lyu to HOR (0507F744) because their base types do not match',
+             'warning: Cannot open store for class "UDPlayerAlias", missing file?',
+             'warning: Cannot open store for class "UDPlayerAlias", missing file?',
+             'warning: Cannot open store for class "qf_caravans_0003acdb", missing file?']
+    out = sc.papyrus_faults(lines)
+    assert len(out) == 2 and "horScriptQuestMCM_lyu" in out[0] and "UDPlayerAlias" in out[1]

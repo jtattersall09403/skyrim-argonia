@@ -1435,7 +1435,7 @@
    "version": "1.1",
    "archive": "(DMC) The Ultimate Dodge Mod Reanimated-33049-1-1-1585073759.7z",
    "size_kb": 17,
-   "why": "dodge with i-frames (collection xyf1u3)",
+   "why": "the eight roll clips TK Dodge RE plays (collection xyf1u3); its plugin is not laid: it is The Ultimate Dodge Mod's own plugin, whose UD* scripts and behaviour are in a separate download that is not on Nexus, so its quests could only fail to bind",
    "required": true,
    "profile": "play",
    "sha256": "0f8deaa3947b65836ff0708f28ac91e07328f1e79cdf18c7d2b1f87ab10258b6",
@@ -1447,9 +1447,11 @@
    "runtime": "not checked on 1.7.104.0",
    "conflicts": "not checked",
    "linked_or_forked_by": "none: depended on as the player's own download",
-   "plugins": [
-    "Ultimate Dodge Mod.esp"
+   "plugins": [],
+   "pick": [
+    "Data/meshes"
    ],
+   "pick_note": "the roll clips alone (Data/meshes); Ultimate Dodge Mod.esp is left out: its 21 UD* scripts are not in this archive",
    "ai_clause_evidence": {
     "read": "2026-11-29",
     "method": "Nexus API v1 description and summary of skyrimspecialedition/33049",
@@ -3783,13 +3785,13 @@
    },
    "ai_clause": "none found (page read 2026-11-30)",
    "pick": [
-    "00 Required Files/Interface/*",
-    "00 Required Files/Meshes/*",
-    "00 Required Files/Scripts/*",
-    "00 Required Files/Textures/*",
+    "00 Required Files/Interface",
+    "00 Required Files/Meshes",
+    "00 Required Files/Scripts",
+    "00 Required Files/Textures",
     "01 Main Modules/02 Plants and Creatures/*"
    ],
-   "pick_note": "the FOMOD's Plants and Creatures module, without the flora respawn fix, patches or optionals"
+   "pick_note": "the FOMOD's required folders (Interface, Meshes, Scripts, Textures, each laid as itself) and its Plants and Creatures module, without the flora respawn fix, patches or optionals"
   },
   {
    "id": "freeclimb",

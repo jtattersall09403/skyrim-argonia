@@ -2,6 +2,7 @@
 plugin master order, and cross-mod file overrides.  Run: python3 -I tools/stack_check.py > report.md
 """
 import argparse
+import re
 import pathlib
 import struct
 import sys
@@ -215,7 +216,244 @@ def file_conflicts(mods, order):
     return pairs
 
 
-def report(stack, argonia, runtime=RUNTIME, profile_name="Argonia", faults=None):
+# ---- scripts: every script a laid plugin's records attach is laid as a compiled script (#117) ----
+# Ultimate Dodge Mod.esp was laid without its UD* scripts and Harvest Overhaul Redone's scripts were laid outside
+# Scripts\, so their quests failed to bind at start ("Cannot open store", "base types do not match"). A missing
+# script is a fault unless SCRIPT_ALLOW names the (plugin, script) pair with its reason.
+VANILLA_BSAS = ("Skyrim - Misc.bsa", "Update.bsa", "Dawnguard.bsa", "HearthFires.bsa", "Dragonborn.bsa")
+SCRIPT_ALLOW = {
+    # (plugin lower case, script lower case): reason
+    **{("bosmerarmormaty743.esm", f"tif__0200baa{c}"): "the archive ships no scripts: six end fragments of the "
+       "pack's own follower lines (hire and dismiss); the lines still play, but the follower does not join, and no "
+       "story of ours uses that follower"
+       for c in "9abcde"},
+    ("unofficial skyrim special edition patch.esp", "qf_caravans_0003acdb"): "Update.esm's own fragment for the "
+       "Skyrim.esm caravans quest, in Update.bsa, which the build machine does not hold",
+    ("unofficial skyrim special edition patch.esp", "ccbgssse001_speedenchscript"): "the fishing Creation Club "
+       "master's script on a Skyrim.esm effect, in that master's own archive, which the build machine does not hold",
+}
+
+
+def _wstr(b, o):
+    n, = struct.unpack_from("<H", b, o)
+    return b[o + 2:o + 2 + n].decode("cp1252", "replace"), o + 2 + n
+
+
+def _vmad_scripts(b, o, n, ver, fmt, out):
+    """Read n script entries at o (names into out); returns the offset after them."""
+    for _ in range(n):
+        name, o = _wstr(b, o)
+        out.append(name)
+        if ver >= 4:
+            o += 1
+        props, = struct.unpack_from("<H", b, o)
+        o += 2
+        for _ in range(props):
+            _, o = _wstr(b, o)
+            t = b[o]
+            o += 2 if ver >= 4 else 1
+            if t == 1:
+                o += 8
+            elif t == 2:
+                _, o = _wstr(b, o)
+            elif t in (3, 4):
+                o += 4
+            elif t == 5:
+                o += 1
+            elif t in (11, 13, 14, 15):
+                k, = struct.unpack_from("<I", b, o)
+                o += 4 + k * {11: 8, 13: 4, 14: 4, 15: 1}[t]
+            elif t == 12:
+                k, = struct.unpack_from("<I", b, o)
+                o += 4
+                for _ in range(k):
+                    _, o = _wstr(b, o)
+            elif t != 0:
+                raise ValueError(f"property type {t}")
+    return o
+
+
+def vmad_scripts(sig, b):
+    """Script names a VMAD attaches: the record's scripts, its fragment script file and, for a quest, its aliases'
+    scripts (UESP Skyrim Mod:Mod File Format/VMAD Field)."""
+    out = []
+    ver, fmt, n = struct.unpack_from("<hhH", b, 0)
+    o = _vmad_scripts(b, 6, n, ver, fmt, out)
+    if o >= len(b):
+        return out
+    if sig in (b"INFO", b"PACK", b"SCEN"):
+        name, _ = _wstr(b, o + 2)
+        out.append(name)
+    elif sig == b"PERK":
+        name, _ = _wstr(b, o + 1)
+        out.append(name)
+    elif sig == b"QUST":
+        nfrag, = struct.unpack_from("<H", b, o + 1)
+        name, o = _wstr(b, o + 3)
+        out.append(name)
+        for _ in range(nfrag):
+            o += 9
+            _, o = _wstr(b, o)
+            _, o = _wstr(b, o)
+        nal, = struct.unpack_from("<H", b, o)
+        o += 2
+        for _ in range(nal):
+            o += 8
+            aver, afmt, an = struct.unpack_from("<hhH", b, o)
+            o = _vmad_scripts(b, o + 6, an, aver, afmt, out)
+    return [x for x in out if x]
+
+
+def plugin_scripts(path):
+    """{script lower case: (signature, FormID, own)} of the first record that attaches it; `own` is True when any record
+    attaching it is not an override of a form of a base master whose archive the build machine lacks (every base
+    master but Skyrim.esm, whose scripts Skyrim - Misc.bsa holds). Unreadable VMADs are skipped."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from navmesh import esm
+    found = {}
+    mast = [m.lower() for m in tes4_masters(path)]
+    for rec in esm.records(pathlib.Path(path), None):
+        idx = rec.fid >> 24
+        own = idx >= len(mast) or mast[idx] not in BASE_MASTERS or mast[idx] == "skyrim.esm"
+        for sig, payload in esm.subrecords(rec.data):
+            if sig == b"VMAD":
+                try:
+                    names = vmad_scripts(rec.sig, payload)
+                except (struct.error, ValueError, IndexError):
+                    names = []
+                for nm in names:
+                    sig0, fid0, own0 = found.get(nm.lower(), (rec.sig.decode(), rec.fid, False))
+                    found[nm.lower()] = (sig0, fid0, own0 or own)
+                break
+    return found
+
+
+def pex_parent(data):
+    """The parent script of a compiled Skyrim script (.pex, big-endian), lower case, or '' for none."""
+    if data[:4] != bytes.fromhex("FA57C0DE"):
+        raise ValueError("not a pex")
+    o = 16
+    for _ in range(3):
+        n, = struct.unpack_from(">H", data, o)
+        o += 2 + n
+    count, = struct.unpack_from(">H", data, o)
+    o += 2
+    strings = []
+    for _ in range(count):
+        n, = struct.unpack_from(">H", data, o)
+        strings.append(data[o + 2:o + 2 + n].decode("cp1252", "replace"))
+        o += 2 + n
+    if data[o]:
+        o += 9
+        nf, = struct.unpack_from(">H", data, o)
+        o += 2
+        for _ in range(nf):
+            o += 7
+            ni, = struct.unpack_from(">H", data, o)
+            o += 2 + 2 * ni
+    else:
+        o += 1
+    nflags, = struct.unpack_from(">H", data, o)
+    o += 2 + 3 * nflags
+    nobj, = struct.unpack_from(">H", data, o)
+    if not nobj:
+        return ""
+    parent, = struct.unpack_from(">H", data, o + 2 + 2 + 4)
+    return strings[parent].lower() if parent < len(strings) else ""
+
+
+def laid_scripts(mods, order, plugins, game_data=None):
+    """{script lower case: reader() -> bytes} for every compiled script laid: loose in a mod's Scripts folder (first
+    row wins), inside a BSA a mod lays whose name starts with an active plugin's, and inside the vanilla BSAs."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from navmesh import bsa
+    have = {}
+    stems = {pathlib.Path(p).stem.lower() for p in plugins}
+    archives = []
+    for m in order:
+        root = mods / m
+        if not root.is_dir():
+            continue
+        for d in root.iterdir():
+            if d.is_dir() and d.name.lower() == "scripts":
+                for f in d.iterdir():
+                    if f.suffix.lower() == ".pex":
+                        have.setdefault(f.stem.lower(), f.read_bytes)
+            elif d.suffix.lower() == ".bsa" and any(d.stem.lower() == s or d.stem.lower().startswith(s + " - ")
+                                                    for s in stems):
+                archives.append(d)
+    if game_data:
+        archives += [pathlib.Path(game_data) / n for n in VANILLA_BSAS if (pathlib.Path(game_data) / n).is_file()]
+    for arc in archives:
+        try:
+            a = bsa.Archive(bsa.local(arc))
+        except (ValueError, struct.error):
+            continue
+        for key in a.files:
+            if key.startswith("scripts/") and key.endswith(".pex") and key.count("/") == 1:
+                have.setdefault(key[8:-4], lambda a=a, key=key: a.get(key))
+    return have
+
+
+def script_check(mods, order, plugins, game_data=None, allow=None):
+    """[(plugin, script, why)] for each script a laid plugin attaches that is not laid, or whose parent is not. A script
+    attached only to overrides of forms of Update.esm, the DLCs or the Creation Club masters is theirs and is trusted
+    when missing: the build machine has Skyrim - Misc.bsa, not Update.bsa or the Creation Club archives."""
+    allow = SCRIPT_ALLOW if allow is None else allow
+    have = laid_scripts(mods, order, plugins, game_data)
+    out, parents = [], {}
+
+    def parent_missing(name):
+        chain, cur = [], name
+        while cur in have and cur not in chain:
+            chain.append(cur)
+            if cur not in parents:
+                try:
+                    parents[cur] = pex_parent(have[cur]())
+                except (ValueError, struct.error, IndexError, KeyError):
+                    parents[cur] = ""
+            cur = parents[cur]
+            if not cur:
+                return None
+        return cur if cur not in have else None
+
+    for p in plugins:
+        path = find_plugin(mods, order, p)
+        if path is None:
+            continue
+        for name, (sig, fid, own) in sorted(plugin_scripts(path).items()):
+            if (p.lower(), name) in allow or (not own and name not in have):
+                continue
+            if name not in have:
+                out.append((p, name, f"not laid (attached by {sig} {fid:08X})"))
+            else:
+                miss = parent_missing(name)
+                if miss and (p.lower(), miss) not in allow:
+                    out.append((p, name, f"its parent script {miss} is not laid"))
+    return out
+
+
+PAPYRUS_NAME = re.compile(r'class "?([\w:]+)"?|bind script ([\w:]+)|script ([\w:]+) (?:to|cannot)|([\w:]+) cannot be bound',
+                          re.I)
+
+
+def papyrus_faults(lines, allow=None):
+    """The Papyrus log's lines of a missing or unbound script (stack.ps1 menu prints them) whose script is not in the
+    allow-list; one line per script, the first line that names it."""
+    allow = SCRIPT_ALLOW if allow is None else allow
+    ok = {s for _, s in allow}
+    out, seen = [], set()
+    for line in lines:
+        m = PAPYRUS_NAME.search(line)
+        name = next((g for g in m.groups() if g), "").lower() if m else ""
+        if name in ok or (name and name in seen):
+            continue
+        seen.add(name)
+        out.append(line.strip())
+    return out
+
+
+def report(stack, argonia, runtime=RUNTIME, profile_name="Argonia", faults=None, game_data=None):
     """The report as markdown; `faults` (a list) collects one line per refused DLL and per plugin master problem."""
     faults = [] if faults is None else faults
     mods, profile = stack / "mods", stack / "profiles" / profile_name
@@ -265,7 +503,14 @@ def report(stack, argonia, runtime=RUNTIME, profile_name="Argonia", faults=None)
         L.append(f"- {'ok' if ok else 'FAULT'}: {line}")
         if not ok:
             faults.append(line)
-    L += ["", "## 4. Files laid by two mods (winner over loser = higher priority over lower)", ""]
+    L += ["", "## 4. Scripts the laid plugins attach", ""]
+    gd = game_data if game_data is not None else pathlib.Path.home() / "games/skyrimse/Data"
+    miss = script_check(mods, order, read_plugins(profile), gd if pathlib.Path(gd).is_dir() else None)
+    L.append(f"{len(miss)} scripts attached but not laid (allow-listed: {len(SCRIPT_ALLOW)}).")
+    for p, name, why in miss:
+        L.append(f"- {p}: {name}: {why}")
+        faults.append(f"script {name} of {p}: {why}")
+    L += ["", "## 5. Files laid by two mods (winner over loser = higher priority over lower)", ""]
     pairs = file_conflicts(mods, order)
     L += ["| winner | loser | files |", "|---|---|---|"]
     for (w, l), paths in sorted(pairs.items()):
@@ -283,10 +528,12 @@ def main(argv=None):
     ap.add_argument("--stack", default=str(pathlib.Path.home() / ".argonia/stack/MO2"))
     ap.add_argument("--argonia", default=str(pathlib.Path(__file__).resolve().parent.parent / "out/Argonia.esp"))
     ap.add_argument("--profile", default="Argonia", help="the MO2 profile to read (Argonia or NewWorld)")
+    ap.add_argument("--game-data", default=str(pathlib.Path.home() / "games/skyrimse/Data"),
+                    help="the game's Data folder, whose vanilla archives hold the base game's scripts")
     ap.add_argument("--gate", action="store_true", help="print only the faults; exit 1 if there is any")
     a = ap.parse_args(argv)
     faults = []
-    text = report(pathlib.Path(a.stack), a.argonia, profile_name=a.profile, faults=faults)
+    text = report(pathlib.Path(a.stack), a.argonia, profile_name=a.profile, faults=faults, game_data=a.game_data)
     if not a.gate:
         sys.stdout.write(text)
         return 0

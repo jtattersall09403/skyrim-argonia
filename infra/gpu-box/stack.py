@@ -1351,6 +1351,16 @@ def cmd_menu(a):
     print(f"{len(loaded)} DLLs loaded, {len(failed)} not")
     if failed:
         raise SystemExit("DLLs failed:\n" + "\n".join(failed))
+    if getattr(a, "coc", None):
+        # every script of a laid mod binds: the Papyrus log's missing and unbound scripts, bar stack_check's allow-list
+        sys.path.insert(0, str(HERE.parent.parent / "tools"))
+        import stack_check
+        if "PAPYRUS LOG: none" in out or "PAPYRUS LOG: " not in out:
+            raise SystemExit("START FAILED: no Papyrus log was written (Skyrim.ini [Papyrus] bEnableLogging=1)")
+        bad = stack_check.papyrus_faults([l[len("PAPYRUS: "):] for l in out.splitlines() if l.startswith("PAPYRUS: ")])
+        print(f"Papyrus: {len(bad)} scripts missing or unbound beyond the allow-list")
+        if bad:
+            raise SystemExit("START FAILED: scripts missing or unbound:\n" + "\n".join(bad))
 
 
 def cmd_install(a):

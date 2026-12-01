@@ -441,6 +441,15 @@ public static class Kb {
         $still = "$Root\logs\start-proof-$Coc.png"; $bmp.Save($still); "still $still"
         $new2 = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "IN-WORLD OK: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s" }
+        # The Papyrus log of this start (Set-GameWindow sets Skyrim.ini [Papyrus] bEnableLogging=1 at every card):
+        # each line of a script that is missing or does not bind; stack.py menu fails on any beyond stack_check's
+        # allow-list.
+        $plog = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"
+        if ((Test-Path $plog) -and (Get-Item $plog).LastWriteTime -ge $t0) {
+          "PAPYRUS LOG: $(@(Get-Content $plog).Count) lines"
+          Select-String -LiteralPath $plog -Pattern 'cannot be bound|base types do not match|missing script|Cannot open store for class|Unable to bind script' |
+            % { "PAPYRUS: $($_.Line.Trim())" }
+        } else { 'PAPYRUS LOG: none written by this start' }
       }
     }
     if (-not $env:ARGONIA_KEEP) { Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue }
