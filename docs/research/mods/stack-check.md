@@ -14,8 +14,36 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    enters Helstrom from the main menu as a fresh character (`coc`, typed into the console) and passes only when the
    game still runs there 90 s later, with no popup or crash, keeping a still at C:\argonia\logs\start-proof-<cell>.png. Both
    `deploy.sh` and `places_deploy.sh` end with it.
-3. A row whose DLL cannot run on the pin is set to `profile: held` with `held_why` in `mods/dependencies.json`, and
+   After the 90 s it reads this start's Papyrus log (`Logs\Script\Papyrus.0.log`; `stack.ps1` sets Skyrim.ini
+   `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script ("Cannot open
+   store for class", "Unable to bind script", "base types do not match", "cannot be bound", "missing script") whose
+   script is not in the allow-list below. It also fails when no Papyrus log was written.
+3. The script check, part of the gate in 1. For every plugin in the profile's `plugins.txt`, every script its
+   records attach (the VMAD of each record: its scripts, a quest's, topic's, package's, perk's or scene's fragment
+   script, and a quest's alias scripts) must be laid as a compiled script: loose in a mod's `Scripts` folder, inside
+   a BSA named after an active plugin, or in the game's `Skyrim - Misc.bsa`. Each laid script's parent, and that
+   parent's parent, read from the `.pex` header, must be laid too. A script attached only to forms of Update.esm,
+   the DLCs or the Creation Club masters is theirs, and it is trusted, because the build machine holds `Skyrim -
+   Misc.bsa` but not their archives. A missing script is a fault unless `SCRIPT_ALLOW` in `tools/stack_check.py`
+   names the plugin and script with its reason. The allow-list holds eight entries today:
+   - BosmerArmorMATY743.esm (laid by the BM&V row), six `TIF__0200BAA9` to `TIF__0200BAAE`: the archive ships no
+     scripts. These are the end fragments of the pack's follower lines (hire and dismiss). The lines still play,
+     but the follower does not join, and no story of ours uses that follower.
+   - USSEP, `QF_Caravans_0003ACDB` (Update.esm's fragment, in Update.bsa) and `ccBGSSSE001_SpeedEnchScript` (the
+     fishing master's script on a Skyrim.esm effect, in that master's archive): both are the base game's, and the
+     build machine does not hold their archives.
+4. A row whose DLL cannot run on the pin is set to `profile: held` with `held_why` in `mods/dependencies.json`, and
    it is not laid.
+
+The script check's first run (2026-12-01) found two laid mods whose scripts did not bind:
+- Ultimate Dodge Mod.esp (row `tudmr`): its 21 `UD*` scripts are in none of TUDMR's files. TUDMR is only roll
+  clips for The Ultimate Dodge Mod, whose plugin scripts and behaviour are a download that is not on Nexus. The
+  row laid the plugin from its first stage (2026-11-05), so its quests never bound. The dodge itself is TK Dodge RE
+  (since 2026-11-06), which plays these clips and does not need the plugin. The row now lays `Data/meshes` alone.
+- HarvestOverhaul_Redone.esp: the row picked `00 Required Files/Scripts/*`, and a pick ending in `/*` lays the
+  folder's contents at the top of Data, so the five scripts landed beside the plugin, outside `Scripts`. The same
+  happened to its Interface, Meshes and Textures files. This dated from the row's first stage (commit 14856e7f1,
+  2026-11-30). The row now picks the four folders whole.
 
 ## 1. SKSE DLLs for runtime 1.7.104 (SKSE 2.3.1 loader rules)
 
