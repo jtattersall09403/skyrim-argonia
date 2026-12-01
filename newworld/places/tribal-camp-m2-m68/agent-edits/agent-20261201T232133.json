@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261201T232133",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the Naga's bone chime hung at the longhouse door under its arch, on one tie (signs and banners pass, #108 item 37)",
+ "at": "2026-12-01T23:21:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.SIGNDOORCHIMECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -42255.0,
+     127733.25,
+     823.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Naga's bone chime hung at the longhouse door from where its tusk arch meets: this tribeless band has no tribe's colours and flies no banner, and its mark is bone (the trophy pole by the fire, the totems, the shrine); the chime says the Orc-built longhouse, where the pay and the stolen goods lie, is theirs, and a walker coming up the old steps meets it at the threshold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T23:21:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.SIGNDOORCHIMETIE",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -42255.0,
+     127736.0,
+     872.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Naga's bone chime hung at the longhouse door from where its tusk arch meets: this tribeless band has no tribe's colours and flies no banner, and its mark is bone (the trophy pole by the fire, the totems, the shrine); the chime says the Orc-built longhouse, where the pay and the stolen goods lie, is theirs, and a walker coming up the old steps meets it at the threshold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T23:21:33Z"
+  }
+ ]
+}
