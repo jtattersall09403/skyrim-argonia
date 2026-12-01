@@ -44,8 +44,9 @@ mudcrabs off the dock to the pool's far bank (g4). Save and finalise are his alo
 - Not needed: a faction banner (no faction holds the camp: an Owing gang under a gang-master; none of the nine fits),
   the hut (a home and strongbox, not a trade), the barge (no company owns it in the story), the tents (a work gang of
   many tribes), a Chainbreakers mark (they are not at Ashgate; a mark would add a tie).
-- Pre-existing on main, not this lane's: draft check fast phase names tree WK1K.. (moved -82 with a building) and
-  light 7QB2.. (1.8 units off its lantern).
+- Closed: tree WK1K.. is the owner's (g16: he took it into the small tent's unit and moved it; delivered by
+  agent-20261129T131943), so it stays; the units check now leaves a stroke answering his note alone. Light 7QB2..
+  (g15) re-seated on its lantern by the seat stage (1.75 units). Draft check PASS, 17/17, seat 0, replay 0 conflicts.
 
 ## Decisions
 - Worktree `out` must be a link to the main tree's out (a real one gave a wrong rock cloud and no bundles).
