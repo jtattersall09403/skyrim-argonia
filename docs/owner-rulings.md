@@ -1661,3 +1661,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   crocodile and snakeskin trade banners are kept, with a pale emblem painted over the pattern; the Brethren's second
   weapon is a plain-shafted boat hook; the Lampbearers' lantern has no rays; the Company's board keeps its dark ship,
   centred.
+
+## 2026-12-01: how many signs and banners: the drafter's judgement, no default either way (in session)
+
+- His words: "we don't want to go crazy with signs and banners and have too many! So place drafters should make that
+  judgment call for their place as well, about what an appropriate number is; they are the designer they can make the
+  call. It can measure a Skyrim comparator for reference but shouldn't have to stick to its exact numbers." And, when
+  the lead wrote that as "restraint is the default": "I don't think the default should be restraint *or* excess, the
+  default should be think about the place at every scale and holistically and use your judgment to decide what it
+  needs".
+- The rule: the skills set no default number and lean neither way. The drafter thinks about the place as a whole and
+  at every scale and decides what it needs. A Skyrim comparator may be measured as a reference, never a quota, and no
+  check counts signs.
