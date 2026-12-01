@@ -1583,3 +1583,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   thing; reuse a held or sourced piece before making one; a made piece is worked in a loop beside its nearest Skyrim
   or mod comparator in the same light and looked at on every round, and is shown to him only when it stands beside
   the comparator; one flat colour is never a finish. A page shown to him is opened in a real browser first.
+
+## 2026-12-01: the Chainbreakers' emblem hangs down the banner (in session)
+
+- His words, on the reworked banners: "Chainbreakers emblem should be vertical on the banner. These look like they are
+  improving btw".
+- The rule now: the Chainbreakers' three links run down the cloth's length, the broken link in the middle
+  (`newworld/sources/art/faction-emblems.json`).
