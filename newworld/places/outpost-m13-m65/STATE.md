@@ -31,5 +31,18 @@ mudcrabs off the dock to the pool's far bank (g4). Save and finalise are his alo
 - draft people (fixed stage): 0 rows changed; all 15 routines held as agent answers to his notes (g13, n4).
 - captures: ~/.argonia/scratch/places/outpost-m13-m65/ (dock from arrival, crabs, croc from each stop, barge).
 
+## Signs and banners (2026-12-01, #108 item 37)
+- Okeeh's mark: the general trader's woven disc (SIGNTRADER*: beam, two discs, ties, chime) hangs from a mooring
+  piling of Baan Malur's docks (LOOK001PLACE, top 3.3 m) at the jetty's land end, south of the lane; beam top 2.9 m
+  over the bank, facing north, so the faces look along the lane: seen head on coming down from the
+  camp and from the jetty. The jetty's own posts stand under a metre.
+- Removed: the barge hold's seven blue and yellow hall banners and their ten Skuldafn iron anchors (a Nordic hall's
+  dressing in an Owing work barge's hold, the game's first room).
+- Not needed: a faction banner (no faction holds the camp: an Owing gang under a gang-master; none of the nine fits),
+  the hut (a home and strongbox, not a trade), the barge (no company owns it in the story), the tents (a work gang of
+  many tribes), a Chainbreakers mark (they are not at Ashgate; a mark would add a tie).
+- Pre-existing on main, not this lane's: draft check fast phase names tree WK1K.. (moved -82 with a building) and
+  light 7QB2.. (1.8 units off its lantern).
+
 ## Decisions
 - Worktree `out` must be a link to the main tree's out (a real one gave a wrong rock cloud and no bundles).
