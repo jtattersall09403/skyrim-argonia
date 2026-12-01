@@ -1,0 +1,746 @@
+{
+ "save_id": "agent-20261201T230941",
+ "place_id": "outpost-m13-m65",
+ "name": "signs and banners (#108 item 37): Okeeh's general trader's mark on the woven disc at the jetty's land end; the barge hold's Nordic hall banners and their iron anchors removed",
+ "at": "2026-12-01T23:09:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -134140.0,
+     152361.27,
+     334.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -134185.97,
+     152374.42,
+     292.75
+    ],
+    "rot": [
+     4.71239,
+     4.71239,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -134094.03,
+     152374.42,
+     292.75
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -134140.0,
+     152359.02,
+     330.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -134140.0,
+     152389.82,
+     330.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.SIGNTRADERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -134139.17,
+     152333.72,
+     317.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB15",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB15",
+    "edid": null,
+    "base": "Skyrim.esm:0D201D",
+    "kind": "clutter",
+    "pos": [
+     3142.694,
+     3372.4282,
+     7478.607
+    ],
+    "rot": [
+     0,
+     0,
+     0.050000694
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB15",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB21",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB21",
+    "edid": null,
+    "base": "Skyrim.esm:0D2019",
+    "kind": "clutter",
+    "pos": [
+     2801.2388,
+     5239.689,
+     7219.9307
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB21",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB77",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB77",
+    "edid": null,
+    "base": "Skyrim.esm:0D201D",
+    "kind": "clutter",
+    "pos": [
+     3033.3523,
+     3245.084,
+     7478.607
+    ],
+    "rot": [
+     0,
+     0,
+     1.6000007
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB77",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 4,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC35",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC35",
+    "edid": null,
+    "base": "Skyrim.esm:0D201D",
+    "kind": "clutter",
+    "pos": [
+     2737.3281,
+     5528.8633,
+     7296.2964
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 0.56,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC35",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECBD",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BECBD",
+    "edid": null,
+    "base": "Skyrim.esm:0D2019",
+    "kind": "clutter",
+    "pos": [
+     2821.111,
+     5201.428,
+     7219.9307
+    ],
+    "rot": [
+     0,
+     0,
+     3.2000012
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BECBD",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECE0",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BECE0",
+    "edid": null,
+    "base": "Skyrim.esm:0D2019",
+    "kind": "clutter",
+    "pos": [
+     3118.9106,
+     5540.4614,
+     7276.3887
+    ],
+    "rot": [
+     0,
+     0,
+     4.6831875
+    ],
+    "scale": 0.7,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BECE0",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECEB",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BECEB",
+    "edid": null,
+    "base": "Skyrim.esm:0D201D",
+    "kind": "clutter",
+    "pos": [
+     2830.3286,
+     5289.955,
+     7221.9966
+    ],
+    "rot": [
+     0,
+     0,
+     3.200002
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BECEB",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB3C",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB3C",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2632.8242,
+     4461.037,
+     7188.7227
+    ],
+    "rot": [
+     0,
+     0,
+     4.783188
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB3C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 9,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB5E",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB5E",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2821.8125,
+     5201.7466,
+     7218.349
+    ],
+    "rot": [
+     0,
+     0,
+     3.1500006
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB5E",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 10,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEB70",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEB70",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2671.8076,
+     3806.1665,
+     7223.404
+    ],
+    "rot": [
+     -0.016019298,
+     -0.0023620971,
+     6.231996
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEB70",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 11,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEBCE",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEBCE",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2832.317,
+     5288.35,
+     7221.047
+    ],
+    "rot": [
+     0,
+     0,
+     3.2000012
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEBCE",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 12,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEBDF",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEBDF",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2799.7495,
+     5244.1675,
+     7219.6123
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEBDF",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 13,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC27",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC27",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2735.5247,
+     5528.6494,
+     7294.6353
+    ],
+    "rot": [
+     0,
+     0,
+     4.783187
+    ],
+    "scale": 0.48,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC27",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 14,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC41",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC41",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     3112.6567,
+     5538.1636,
+     7274.285
+    ],
+    "rot": [
+     0,
+     0,
+     4.6831875
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC41",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 15,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC58",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC58",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     3139.8547,
+     3373.937,
+     7472.728
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC58",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 16,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC5F",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC5F",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     2797.3213,
+     5152.5425,
+     7221.136
+    ],
+    "rot": [
+     0,
+     0,
+     0.049999982
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC5F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 22,
+   "stroke": 17,
+   "at": "2026-12-01T23:09:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECB8",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BECB8",
+    "edid": null,
+    "base": "Skyrim.esm:01ED86",
+    "kind": "clutter",
+    "pos": [
+     3034.4617,
+     3246.8723,
+     7472.728
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 0.53,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BECB8",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 18,
+   "at": "2026-12-01T23:09:41Z"
+  }
+ ]
+}
