@@ -116,10 +116,10 @@ hamlets and outposts get none: only the towns and cities do (a call for the owne
 | Style (places with a signed trade) | Smith | Alchemist | Inn | General trader | Spell seller | Clothier, bookseller, fletcher | The Company's factor |
 |---|---|---|---|---|---|---|---|
 | Argonian stilt, thatch and mud: towns and cities (Lilmoth, Korydon, Inoja, Jal-Veesa, Toklea) | 1, **to be made** | 2, **to be made** | 5, **to be made** | 5, **to be made** | 3, **to be made** | clothier 1, **to be made** | none |
-| BM&V towns and cities (Helstrom, Blackrose, Thorn, Kharaxos, Alten Corimont) | 4, **to be made** (as above) | 3, **to be made** (as above) | 4, **to be made** (as above) | 5, **to be made** (as above) | 4, **to be made** (as above) | bookseller 1, **to be made** | none |
-| Nordic and Imperial timber towns, villages and farms | 8, **held** | 9, **held** | 26, **to be made** (picture only) | 26, **held** | 9, **held** (sourced resource already in our stack) | clothier 4 **held**; bookseller 2 **held** | none |
-| Imperial stone stations and outposts (Bell Station, Uzu-Tegh, Teth-Kasa Station) | forts: none | none | 2, **to be made** (picture only) | 3, **held** | none | none | none |
-| Dunmer (Archon, and Dunmer villages) | Archon 1, **to be made** (banner picture) | Archon 1, **held** | Archon 1, **to be made** (banner picture); village inns none | Archon 1, **held**; villages none | Archon 1, **to be made** (banner picture) | Archon: clothier, bookseller, fletcher, **to be made** (banner picture) | Archon 1, **to be made** (picture on a held board) |
+| BM&V towns and cities (Helstrom, Blackrose, Thorn, Kharaxos, Alten Corimont) | 4, **to be made** (as above) | 3, **to be made** (as above) | 4, **to be made** (as above) | 5, **to be made** (as above) | 4, **to be made** (as above) | bookseller 1, **held** (Dawn of Skyrim's SignBookstore) | none |
+| Nordic and Imperial timber towns, villages and farms | 8, **held** | 9, **held** | 26, **held** (Jokerine's inn board, by the place's culture) | 26, **held** | 9, **held** (sourced resource already in our stack) | clothier 4 **held**; bookseller 2 **held** | none |
+| Imperial stone stations and outposts (Bell Station, Uzu-Tegh, Teth-Kasa Station) | forts: none | none | 2, **held** (as the timber inns) | 3, **held** | none | none | none |
+| Dunmer (Archon, and Dunmer villages) | Archon 1, **held** (Morrowind banner) | Archon 1, **held** | Archon 1, **held** (Morrowind banner); village inns none | Archon 1, **held**; villages none | Archon 1, **nearest held, seen hung first** | Archon: clothier and bookseller **held**; fletcher **nearest held, seen hung first** | none (the factor is at Gideon) |
 | Camps, tents, ships, forts | none | none | none | none | none | none | none |
 
 What each verdict is, cell by cell:
@@ -130,9 +130,10 @@ What each verdict is, cell by cell:
   right object for an Argonian door, and Bethesda's Raven Rock banners are the same idea in Dunmer cloth. No sign is
   held in an Argonian style: King of the Murkmire hangs vanilla's Riverwood blacksmith sign (`SignMurkmireBlacksmith01`),
   Cipactli's road signs are Xanmeer stone way-markers, and the BM&V sign post is Phitt's Aldredanyia (Bosmer) post.
-  Nexus was searched (below) and holds no Argonian, tribal or woven shop sign. So the six trade pictures (smith,
-  alchemist, inn, general trader, spell seller, clothier or bookseller) are painted onto the woven disc's colour
-  texture; no new model is made. Helstrom, of the grown-root kit, hangs the same disc with the chimes the lore puts at
+  Two searches (below) found no Argonian, tribal or woven shop sign, held or on Nexus. So the six trade marks are made,
+  in two accepted kinds that the drafter chooses between case by case: a mark on the woven disc's colour texture, made
+  by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials.
+  No new model is made. Helstrom, of the grown-root kit, hangs the same disc with the chimes the lore puts at
   every threshold (Mud Mother Grove's `ArgonianBoneChime01` and `02`, held). Comparator: the Raven Rock banner for the
   idea, the Whiterun alchemist's sign for the paint.
 - **Nordic and Imperial timber: held, used as they are.** These places are carried from Nordic and Imperial timber
@@ -140,43 +141,44 @@ What each verdict is, cell by cell:
   horseshoe sign. Alchemist: the Whiterun or Riften alchemist (mortar and fumes, no Nordic motif). General trader:
   Whiterun or Windhelm general goods (the scales). Clothier: Solitude's Radiant Raiment (thread and needle). Spell
   seller: Jokerine's `SignMagic1` (in `jokerine-misc-resources`, already a row in our stack). Bookseller: Dawn of
-  Skyrim's `SignBookstore` (in `dawn-of-skyrim`, already a row). Only the **inn** needs a picture: every vanilla inn
-  sign carries the name and picture of one particular Skyrim inn, so our inns get our own inn picture painted on
-  Jokerine's blank inn board (`SignInnBlank`, held), which is the vanilla inn board with its panel left blank.
+  Skyrim's `SignBookstore` (in `dawn-of-skyrim`, already a row). Only the **inn** has no vanilla board of its own: every vanilla inn
+  sign carries the name and picture of one particular Skyrim inn. Jokerine's held inn board (a tankard, a loaf and wheat,
+  no name) is held for any inn where the drafter judges it fits the place's culture.
 - **Imperial stone stations: held for the general trader** (Solitude's `SignSBitsandPieces` on its iron bracket);
-  **the inn picture to be made** on Solitude's Winking Skeever board, the same picture as the timber inns.
-- **Dunmer: held for the alchemist and the general trader** (Raven Rock's two trade banners and their post, used as they
-  are); the smith, inn, spell seller, clothier, bookseller and fletcher of Archon **to be made** as banner pictures on
-  the same held banner and post, in the Raven Rock manner. Dunmer villages, like Skyrim's small places, hang none.
-- **The Company's factor** at Archon: **to be made** as the Topal Bay Company's ship design painted on the East Empire
-  Company's held sign (`seastempiresign.nif`, the 274 cm painted plank sign in Solitude's docks), whose painted ship on
-  weathered planks is the nearest thing in the game. The design the owner liked is kept; its colour and flatness are
-  mended to match the East Empire Company's paint.
+  **the inn held**: Jokerine's inn board, as for the timber inns.
+- **Dunmer: held.** Journey to Baan Malur's own Morrowind shop banners, which the mod already places as records of its
+  own (section 7): smith, inn, clothier, bookseller, alchemist and general trader. The spell seller and the fletcher
+  take the nearest banner, which the owner sees hung before it is settled. Dunmer villages, like Skyrim's small places, hang none.
+- **The Company's factor** at the Company house in Gideon: **to be made** as the Topal Bay Company's ship on a blank
+  Imperial and timber board sign (Jokerine's blank board or the vanilla board shape), as the owner ruled; another lane
+  makes the picture.
 
-**Counts.** Cells with a place and a sign: 30. Held, used as they are: 9. Sourced from a mod not yet held: 0 (Nexus
-offers nothing that fits a cell better than what we hold; the replacers below are all Nordic). To be made: 21 cells,
-which come down to **15 pictures painted on held models, and no new model**: seven trade pictures on the woven disc
-(smith, alchemist, inn, general trader, spell seller, clothier, bookseller), shared by the Argonian and the BM&V towns;
-one inn picture, used on two held boards; six Dunmer banner pictures (smith, inn, spell seller, clothier, bookseller,
-fletcher); and the factor's board. In the timber row the counts include villages and farms; a farm hangs a sign only
-where its record makes it an inn for travellers.
+**Counts.** Corrected after the second search; section 7 gives them cell by cell.
 
-### Nexus, searched 2026-12-01
+### Sourcing, searched twice (2026-12-01)
 
-Searched with `tooling/nexus_search.py` in both Nexus games, by mod name and description: "shop signs", "signs
-resource", "tavern sign", "merchant sign", "signboard", "hanging sign", "store signs", "shop banners", "dunmer signs",
-"morrowind signs", "Argonian sign", "trade banners", "guild banners", "sign pack". What came back that holds signs:
+The first search looked only for whole sign packs on Nexus and missed the art in mods we already hold. The second search
+ran 83 Nexus queries in both games and four web searches, read about 30 mods' records, and walked the file names of all
+220 laid mod folders we hold, opening the textures that matched. It found Journey to Baan Malur's ten Morrowind shop
+banners (with their records, section 7), Jokerine's ready inn board, and cloth and woven patterns that may serve as the
+ground for the Argonian marks (Incaendo's woven banners 32 to 43, Dawn of Skyrim's trade banners, Mud Mother Grove's
+three painted discs). It found no Argonian, Black Marsh or tribal shop marker anywhere, and nothing for the Company's
+factor.
 
-| Mod | What it holds | Fits a cell? | Permission as its page states it |
-|---|---|---|---|
-| [Skyking Signs](https://www.nexusmods.com/skyrimspecialedition/mods/112902) (Skyking2020) | New meshes and textures for the vanilla shop signs | No: Nordic, replaces vanilla | Not read (mod permissions are parked on #110) |
-| [Skyrim 3D Signs](https://www.nexusmods.com/skyrimspecialedition/mods/21338) (mathy79) | 3D replacers of the vanilla inn and shop signs | No: Nordic | Not read |
-| [Signs of Skyrim SE](https://www.nexusmods.com/skyrimspecialedition/mods/22292) (Autan Waspeez) | Replacements for the shop and inn signs | No: Nordic | Not read |
-| [Lordbound - Highreach Shop Signs](https://www.nexusmods.com/skyrimspecialedition/mods/162343) (Kelretu) | Unique signs for one mod's town | No: Nordic, tied to its town | Not read |
-| [Signs - A Resource Pack](https://www.nexusmods.com/skyrimspecialedition/mods/124315) | Ten signs for modders | No: Nordic boards | Not read |
-| [Willybach's Generic Signs Resource](https://www.nexusmods.com/skyrim/mods/98360), [Liam's Blank Signs](https://www.nexusmods.com/skyrim/mods/93613), [Hanas Blank Roadsigns](https://www.nexusmods.com/skyrim/mods/33392) | Blank and generic boards from Jokerine's template, for the 2011 game | No: the same board we hold | Not read |
+Not held, worth a look. No pictures were seen, and mod permissions are parked on issue #110, so these are recorded, not
+ruled on:
 
-Nothing Argonian, tribal, woven or Dunmer came back. The held pieces above are therefore the reuse.
+| Mod | What it holds | Permission as its page states it |
+|---|---|---|
+| [Dunmer Banners](https://www.nexusmods.com/skyrimspecialedition/mods/79633) (PaleNoise) | banners for each Dunmer house and tribe, with source files | "This is not a mod, they're resources to use in your mod projects" |
+| [Incaendo's Banner Resource 2](https://www.nexusmods.com/skyrimspecialedition/mods/94919) (Incaendo) | 163 banners, thin static ones | not stated in the description |
+| [Assorted Resources for Skyrim SE](https://www.nexusmods.com/skyrimspecialedition/mods/4491) (Tamira) | wall hangings, wind chimes, a bison skull with a shield, rugs | "You may use these resources in your mods as long as you give credit and you do not charge money for it... Do not upload to other sites." |
+| [Phitt's Sheogorad Resource, Part Two](https://www.nexusmods.com/skyrim/mods/60125) (Phitt and Tamira) | awnings, a fishing net with herrings, tapestries | "use the files for your own mods as long as you give credit... Do not upload to other sites." |
+| [Tapestries](https://www.nexusmods.com/skyrim/mods/94826) (RoboBirdie) | about 170 tapestries, Morrowind and Ashlander ones among them | "Feel free to use what you want just remember to give credit." |
+| [Khajiit Has Wares](https://www.nexusmods.com/skyrimspecialedition/mods/73500) (SassiestAssassin) | rugs, cloth and tents round Khajiit caravans | "If you want to use a resource from this mod please seek out the original mod author's permissions" |
+
+Replacers of the Nordic boards (Skyking, Signs of Skyrim, Skyrim 3D Signs, Willybach and the like) are candidates like
+any other sign art, and they are being inspected by eye in a separate lane.
 
 ## 5. The calls for the owner
 
@@ -209,45 +211,68 @@ painted mark as the style reference.
 
 One line per style and trade that has a place, with the places by name:
 
-- **Argonian towns, smith** (Lilmoth): make: smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **Argonian towns, alchemist** (Korydon, Lilmoth): make: alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **Argonian towns, inn** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make: inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **Argonian towns, general** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make: general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **Argonian towns, spells** (Jal-Veesa, Korydon, Lilmoth): make: spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **Argonian towns, clothier** (Lilmoth): make: clothier mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **BM&V towns, smith** (Blackrose, Helstrom, Kharaxos, Thorn): make: smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **BM&V towns, alchemist** (Blackrose, Helstrom, Thorn): make: alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **BM&V towns, inn** (Alten Corimont, Blackrose, Helstrom, Thorn): make: inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **BM&V towns, general** (Alten Corimont, Blackrose, Helstrom, Kharaxos, Thorn): make: general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
-- **BM&V towns, spells** (Alten Corimont, Blackrose, Helstrom, Thorn): make: spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, smith** (Lilmoth): make, in either of two accepted kinds the drafter chooses case by case: the smith mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **Argonian towns, alchemist** (Korydon, Lilmoth): make, in either of two accepted kinds the drafter chooses case by case: the alchemist mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **Argonian towns, inn** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make, in either of two accepted kinds the drafter chooses case by case: the inn mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **Argonian towns, general** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make, in either of two accepted kinds the drafter chooses case by case: the general mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **Argonian towns, spells** (Jal-Veesa, Korydon, Lilmoth): make, in either of two accepted kinds the drafter chooses case by case: the spells mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **Argonian towns, clothier** (Lilmoth): make, in either of two accepted kinds the drafter chooses case by case: the clothier mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **BM&V towns, smith** (Blackrose, Helstrom, Kharaxos, Thorn): make, in either of two accepted kinds the drafter chooses case by case: the smith mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **BM&V towns, alchemist** (Blackrose, Helstrom, Thorn): make, in either of two accepted kinds the drafter chooses case by case: the alchemist mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **BM&V towns, inn** (Alten Corimont, Blackrose, Helstrom, Thorn): make, in either of two accepted kinds the drafter chooses case by case: the inn mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **BM&V towns, general** (Alten Corimont, Blackrose, Helstrom, Kharaxos, Thorn): make, in either of two accepted kinds the drafter chooses case by case: the general mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
+- **BM&V towns, spells** (Alten Corimont, Blackrose, Helstrom, Thorn): make, in either of two accepted kinds the drafter chooses case by case: the spells mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner of the faction-banner kind in Argonian materials (both made by the Argonian marks lane).
 - **BM&V towns, books** (Alten Corimont): held: dawn-of-skyrim SignBookstore (the bookshop board we hold; Jel has no written tradition, so the one bookseller of these towns is a foreign trade).
 - **Nordic and Imperial timber places, smith** (Gideon, Gul-Tej, Jarecai, Mir-Xal, Soulrest, Stormhold, Truowa, Tsonac): held: Skyrim.esm SignWRBlacksmith01 / DLC2SignRRBlacksmith01.
 - **Nordic and Imperial timber places, alchemist** (Gideon, Gul-Tej, Myroleon, Slough Point, Soulrest, Stormhold, Truowa, Tsonac, Uluo): held: Skyrim.esm SignWRAlchemyShop01 / SignRTAlchemyShop01.
-- **Nordic and Imperial timber places, inn** (Amalaja, Gaweja, Gideon, Gul-Tej, Hixinoag, Ixa-Ruu Farm, Mereweather Estate, Mir-Xal, Olvani, Reedfall Farm, Renhu, Sal-Axan, Slough Point, Soulrest, Stormhold, Surkina, Tal-Neesh Farm, Tapauo, Tenmal, Truowa, Tsonac, Uluo, Urvyn Farm, Wattle-Pool Farm, Xi-Inou, Yalugo): make: a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference.
+- **Nordic and Imperial timber places, inn** (Amalaja, Gaweja, Gideon, Gul-Tej, Hixinoag, Ixa-Ruu Farm, Mereweather Estate, Mir-Xal, Olvani, Reedfall Farm, Renhu, Sal-Axan, Slough Point, Soulrest, Stormhold, Surkina, Tal-Neesh Farm, Tapauo, Tenmal, Truowa, Tsonac, Uluo, Urvyn Farm, Wattle-Pool Farm, Xi-Inou, Yalugo): held: Jokerine's inn board (`jokerine-misc-resources`, Pt 17 `Generic Signs/SignInn.nif`: a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
 - **Nordic and Imperial timber places, general** (Aroxhu, Badal, Gideon, Gul-Tej, Jarecai, Ka-Asei, Karketa, Khiar, Marzai, Mir-Xal, Naxan, Nemeon, Oxayo, Sal-Axan, Shalaia, Slough Point, Soulrest, Stonecut Quarry, Stormhold, Tapauo, Tidewatch Homestead, Truowa, Tsonac, Uluo, Xi-Inou, Yuva-Goli): held: Skyrim.esm SignWRGeneralGoods / SignWHGeneralGoods.
 - **Nordic and Imperial timber places, spells** (Aroxhu, Gideon, Hirecan, Jarecai, Soulrest, Stormhold, Tsonac, Uluo, Xibcan): held: jokerine-misc-resources SignMagic1.
 - **Nordic and Imperial timber places, clothier** (Aroxhu, Badal, Soulrest, Truowa): held: Skyrim.esm SignSRadiantRaiments.
 - **Nordic and Imperial timber places, books** (Hirecan, Xibcan): held: dawn-of-skyrim SignBookstore.
-- **Imperial stations, inn** (Bell Station, Uzu-Tegh): make: a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference.
+- **Imperial stations, inn** (Bell Station, Uzu-Tegh): held: Jokerine's inn board (`jokerine-misc-resources`, Pt 17 `Generic Signs/SignInn.nif`: a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
 - **Imperial stations, general** (Teth-Kasa Station): held: Skyrim.esm SignSbitsandPieces.
-- **Dunmer city, alchemist** (Archon): held: Dragonborn.esm DLC2BannerAlchemy01 on DLC2RRBannerPost01.
-- **Dunmer city, general** (Archon): held: Dragonborn.esm DLC2BannerGeneralGoods01 on DLC2RRBannerPost01.
-- **Dunmer city, smith** (Archon): make: smith mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, inn** (Archon): make: inn mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, spells** (Archon): make: spells mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, clothier** (Archon): make: clothier mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, books** (Archon): make: books mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, fletcher** (Archon): make: fletcher mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), at the Company house on Blackwood Way; that sign as the style reference.
+- **Dunmer city, alchemist** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_alchemy_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindAlchemyBanner` (Journey to Baan Malur.esp:0529C8).
+- **Dunmer city, general** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_goods_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindGoodsBanner` (:00AC74).
+- **Dunmer city, smith** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9).
+- **Dunmer city, inn** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_tavern_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindCornerclubBanner` (:226D3C).
+- **Dunmer city, spells** (Archon): nearest held, which the owner sees hung before it is settled: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_telvani_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindTelvanniBanner` (:10C88C). No spell seller's banner exists, and the Telvanni banner is the nearest.
+- **Dunmer city, clothier** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_clothing_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindClothierBanner` (:0529BD).
+- **Dunmer city, books** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_book_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindBooksBanner` (:014EDC).
+- **Dunmer city, fletcher** (Archon): nearest held, which the owner sees hung before it is settled: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9). No fletcher's banner exists, and the weapons and armour banner is the nearest.
+- **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship on a blank Imperial and timber board sign (Jokerine's blank board or the vanilla board shape), at the Company house on Blackwood Way; the picture is made by another lane.
 
-That comes to 30 cells: 10 held, none sourced, and 20 to make. The 20 cells to make come down to **14 distinct things**:
+That comes to 30 cells: 16 held, 2 nearest held that the owner sees hung before they are settled (Archon's spell
+seller and fletcher), none sourced from a mod we do not hold, and 12 to make. The 12 cells to make come down to
+**7 distinct things**:
 
-1. Six marks on the held woven disc, one each for the alchemist and sap seller, the smith, the lodge, the general
-   trader, the spell seller and the clothier.
-2. Six marks dyed on Raven Rock's held trade banner, one each for the smith, the inn (a cornerclub cup and a saltrice
-   stalk), the spell seller, the clothier, the bookseller and the fletcher.
-3. One inn board: a fish over a cup on Jokerine's held blank board.
-4. One factor's plank: the Topal Bay Company's ship on the East Empire Company's held plank sign.
+1. Six trade marks for the Argonian and BM&V towns (the alchemist and sap seller, the smith, the lodge, the general
+   trader, the spell seller and the clothier). Each comes in two accepted kinds, and the drafter chooses between them
+   case by case: a mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner
+   of the faction-banner kind in Argonian materials. Another lane makes both and holds their detail.
+2. One factor's sign: the Topal Bay Company's ship on a blank Imperial and timber board sign. Another lane makes the
+   picture.
+
+If the owner refuses the nearest banners once he sees them hung, two more are made: a spell seller's and a fletcher's
+mark dyed into a Morrowind shop banner.
+
+**How a drafter places them.** At Archon, the mod's own banner records by form id (below). At an Imperial or timber
+inn, Jokerine's inn board where the drafter judges it fits the place's culture, and no board or another held one where
+it does not; the inn board is the drafter's choice for each place, not a rule for every inn.
+
+**Archon's banners are held records, not new art.** Journey to Baan Malur already holds every one of these banners as a
+movable static of its own: the vanilla Whiterun hall banner with an alternate texture pointing at one of the mod's
+texture sets (`MorrowindSmithBanner` and the rest), each with Dragonborn's banner normal map. The mod hangs them in its
+own towns (11 cornerclub, 9 pawn, 7 goods, 7 welcome, 4 clothier, and 3 each of the alchemy, book and smith banners).
+So a drafter places the mod's own record by its form id, as any held static, and no record of ours is needed. The cloth
+is 1.27 m wide and 2.21 m long, the same as Raven Rock's (1.32 by 2.21), and the picture sits on it whole and the right
+way up (`out/newart/trade-signs/held/archon-sheet.png`). The model leans 37 degrees in its rest pose, so the placed
+reference is turned to hang it straight against the wall.
+
+**The owner accepted these banners where they are appropriate**, so Archon's eight shop cells hang in one hand,
+Morrowind's own marker language on pale hide, in place of Raven Rock's two dark brown banners (both are shown on the
+sheet). Archon's fence hangs nothing (a fence is hidden), so the pawn banner is not
+used.
 
 **Checked against the records (2026-12-01).** The Topal Bay Company is Imperial. Its house is in Gideon, on Blackwood
 Way (`story/design/quests/lines/merchants.md`), so the factor's sign is in the timber row at Gideon and no longer in the

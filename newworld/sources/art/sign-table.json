@@ -1,6 +1,6 @@
 {
   "id": "sign-table",
-  "about": "Our building styles against the trades that need a sign, each cell held, sourced or to be made. Research and reasons: docs/research/new-art/signs-how-skyrim-does-it.md. Counted 2026-12-01 from place, place_give and place_source.",
+  "about": "Our building styles against the trades that need a sign, each cell held, sourced or to be made. Research and reasons: docs/research/new-art/signs-how-skyrim-does-it.md. Counted and corrected by the second search, 2026-12-01 from place, place_give and place_source.",
   "no_sign_trades": [
     "boatman",
     "carter",
@@ -18,11 +18,11 @@
   "styles": {
     "argonian-town": {
       "name": "Argonian stilt, thatch and mud towns and cities (King of the Murkmire, Cipactli, HtBM)",
-      "carrier": "Mud Mother Grove GV_Meshes/ArgonianNest/WallHanging01.nif (woven disc, held)"
+      "carrier": "two accepted kinds, the drafter choosing case by case: the woven disc (Mud Mother Grove WallHanging01) or a trade banner of the faction-banner kind"
     },
     "bmv-town": {
       "name": "BM&V towns and cities (Helstrom, Blackrose, Thorn, Kharaxos, Alten Corimont)",
-      "carrier": "the same woven disc; Helstrom adds ArgonianBoneChime01/02 (held)"
+      "carrier": "two accepted kinds, the drafter choosing case by case: the woven disc (Mud Mother Grove WallHanging01) or a trade banner of the faction-banner kind"
     },
     "timber": {
       "name": "Nordic and Imperial timber (vanilla through Tropical Skyrim, Wyrmstooth, Nyhus, Trading Posts)",
@@ -34,7 +34,7 @@
     },
     "dunmer-city": {
       "name": "Dunmer (Archon)",
-      "carrier": "Dragonborn civil-war banner model on DLC2RRBannerPost01"
+      "carrier": "Journey to Baan Malur's Morrowind shop banners, accepted by the owner where they are appropriate: each the mod's own movable static on the vanilla Whiterun hall banner with its own texture set (no record of ours)"
     }
   },
   "cells": [
@@ -45,8 +45,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignWRBlacksmith01 for paint; DLC2BannerAlchemy01 for the idea"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "argonian-town",
@@ -56,8 +55,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignWRAlchemyShop01"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "argonian-town",
@@ -70,8 +68,7 @@
         "Toklea"
       ],
       "verdict": "make",
-      "piece": "inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignWRBanneredMare01"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "argonian-town",
@@ -84,8 +81,7 @@
         "Toklea"
       ],
       "verdict": "make",
-      "piece": "general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignWHGeneralGoods"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "argonian-town",
@@ -96,8 +92,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignWRAlchemyShop01"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "argonian-town",
@@ -106,8 +101,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "clothier mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
-      "comparator": "SignSRadiantRaiments"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -119,7 +113,7 @@
         "Thorn"
       ],
       "verdict": "make",
-      "piece": "smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -130,7 +124,7 @@
         "Thorn"
       ],
       "verdict": "make",
-      "piece": "alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -142,7 +136,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -155,7 +149,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -167,7 +161,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
+      "piece": "make, in either of two accepted kinds the drafter chooses case by case: the trade mark on the held woven disc (Mud Mother Grove WallHanging01), made by Fal from the held disc and finished by hand; or a trade banner of the faction-banner kind in Argonian materials. Both are made by the Argonian marks lane, which holds their detail"
     },
     {
       "style": "bmv-town",
@@ -197,9 +191,9 @@
       "style": "timber",
       "trade": "inn",
       "count": 26,
-      "verdict": "make",
-      "piece": "a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference",
-      "comparator": "SignWRBanneredMare01"
+      "verdict": "held",
+      "piece": "held: Jokerine's inn board (jokerine-misc-resources, Pt 17 Generic Signs/SignInn.nif: a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
+      "comparator": "signriverwoodsleepinggiantinn01.nif (out/newart/trade-signs/held/inn-sheet.png)"
     },
     {
       "style": "timber",
@@ -236,9 +230,9 @@
         "Bell Station",
         "Uzu-Tegh"
       ],
-      "verdict": "make",
-      "piece": "a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference",
-      "comparator": "SignWRBanneredMare01"
+      "verdict": "held",
+      "piece": "held: Jokerine's inn board (jokerine-misc-resources, Pt 17 Generic Signs/SignInn.nif: a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
+      "comparator": "signriverwoodsleepinggiantinn01.nif (out/newart/trade-signs/held/inn-sheet.png)"
     },
     {
       "style": "imperial-station",
@@ -258,7 +252,8 @@
         "Archon"
       ],
       "verdict": "held",
-      "piece": "Dragonborn.esm DLC2BannerAlchemy01 on DLC2RRBannerPost01"
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_alchemy_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindAlchemyBanner (Journey to Baan Malur.esp:0529C8), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -267,7 +262,8 @@
         "Archon"
       ],
       "verdict": "held",
-      "piece": "Dragonborn.esm DLC2BannerGeneralGoods01 on DLC2RRBannerPost01"
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_goods_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindGoodsBanner (Journey to Baan Malur.esp:00AC74), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -275,9 +271,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "smith mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_w_a_shop_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindSmithBanner (Journey to Baan Malur.esp:0529C9), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -285,9 +281,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "inn mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_tavern_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindCornerclubBanner (Journey to Baan Malur.esp:226D3C), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -295,9 +291,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "spells mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "nearest-held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_de_banner_telvani_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindTelvanniBanner (Journey to Baan Malur.esp:10C88C), hung flat on the hall wall beside the door; nearest held, which the owner sees hung before it is settled (no spell seller's banner exists; the Telvanni banner is the nearest)",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -305,9 +301,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "clothier mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_clothing_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindClothierBanner (Journey to Baan Malur.esp:0529BD), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -315,9 +311,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "books mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_de_banner_book_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindBooksBanner (Journey to Baan Malur.esp:014EDC), hung flat on the hall wall beside the door",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "dunmer-city",
@@ -325,9 +321,9 @@
       "places": [
         "Archon"
       ],
-      "verdict": "make",
-      "piece": "fletcher mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "verdict": "nearest-held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_w_a_shop_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindSmithBanner (Journey to Baan Malur.esp:0529C9), hung flat on the hall wall beside the door; nearest held, which the owner sees hung before it is settled (no fletcher's banner exists; the weapons and armour banner is the nearest)",
+      "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
       "style": "timber",
@@ -336,16 +332,18 @@
         "Gideon"
       ],
       "verdict": "make",
-      "piece": "the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), at the Company house on Blackwood Way; that sign as the style reference",
+      "piece": "the Topal Bay Company's ship on a blank Imperial and timber board sign (Jokerine's blank board, SignInnBlank, or the vanilla board shape), at the Company house on Blackwood Way; the picture is made by another lane",
       "rests_on": "story/design/quests/lines/merchants.md: the Company house in Gideon"
     }
   ],
   "counts": {
     "cells": 30,
-    "held": 10,
+    "held": 16,
+    "nearest_held_to_see_hung": 2,
     "sourced": 0,
-    "make": 20,
-    "distinct_to_make": 14,
+    "make": 12,
+    "distinct_to_make": 7,
+    "distinct_to_make_if_nearest_refused": 9,
     "new_models": 0
   }
 }
