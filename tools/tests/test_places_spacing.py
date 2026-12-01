@@ -92,3 +92,9 @@ def test_a_room_the_plan_states_a_reason_for_is_not_empty_but_a_household_claim_
                  {"space": "Vault", "holds": "quest", "why": "the thieves' line's strongroom"},
                  {"space": "Home", "holds": "household", "why": "a family lives here"}]}}}}}
     assert S.indoor_findings(files, "city")[0]["rooms_empty_by_day"] == ["Home"]
+
+
+def test_a_plan_whose_buildings_are_prose_states_no_room():
+    files = {"spaces": {"exterior": {}, "Home": {}}, "people": [],
+             "place": {"draft": {"plan": {"indoors": {"buildings": "every room holds its household by day"}}}}}
+    assert S.indoor_findings(files, "town")[0]["rooms_empty_by_day"] == ["Home"]

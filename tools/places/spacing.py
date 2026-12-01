@@ -292,7 +292,9 @@ def indoor_findings(files: dict, kind: str) -> list[dict]:
     day = {"in": 0, "out": 0}
     # a room the plan gives a stated reason to enter with nobody in it (a store, a shrine, a quest's room)
     plan = (((files.get("place") or {}).get("draft") or {}).get("plan") or {}).get("indoors") or {}
-    busy = {b["space"] for b in plan.get("buildings") or [] if b.get("holds") in STATED and b.get("why")}
+    rows = plan.get("buildings")
+    rows = rows if isinstance(rows, list) else []   # a plan of the older form says its buildings in prose: no room stated
+    busy = {b["space"] for b in rows if isinstance(b, dict) and b.get("holds") in STATED and b.get("why")}
     for who in people:
         work_space = ((who.get("work") or {}).get("space")) or "exterior"
         for s in who.get("services") or []:
