@@ -97,7 +97,7 @@
    "chance": 0.006,
    "target_lufs": -28,
    "highpass_hz": 150,
-   "attenuation_db": 9.0,
+   "attenuation_db": 10.0,
    "prompt": "A large grazing beast giving a gruff grunting bellow far away across dry grassland, distant, natural field recording, no music",
    "kept": "t1",
    "measured": {
@@ -152,7 +152,7 @@
    "loop": false,
    "chance": 0.008,
    "target_lufs": -28,
-   "attenuation_db": 10.5,
+   "attenuation_db": 11.5,
    "prompt": "A great whale's low moaning song heard faintly from far out at sea above the waves, slow and haunting, natural recording, no music",
    "kept": "t1",
    "measured": {
@@ -180,7 +180,7 @@
    "loop": false,
    "chance": 0.005,
    "target_lufs": -28,
-   "attenuation_db": 10.0,
+   "attenuation_db": 11.0,
    "prompt": "Something very large surfacing far out at sea at night, a heavy splash and a deep breathy exhale, distant, natural recording, no music",
    "kept": "t1",
    "measured": {
