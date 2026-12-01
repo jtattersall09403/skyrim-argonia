@@ -12,6 +12,7 @@ fractions; the picture is fitted inside it), "fill" (share of the box the pictur
 the box is a disc, wear and stain follow its rim), "lift" (true: dark marks of the held texture inside the box are
 lifted out first), "sat_max" (default 0.45), "contrast" (picture's brightness kept, 0..1, default 0.85),
 "tone" (the paint's mean brightness against the ground's, default 0.85), "sink" (how far the grain or weave shows through the paint, 0..1, default 0.5), "wear" (0..1, default 0.35),
+"brush" (true: the picture's icon-art outline and highlights redone by hand, brush()),
 "stain" (0..1, darkening of the ground towards the rim, default 0.25), "scale" (the model scaled for the render, as a
 placed reference would be), "seed"}. Nothing it writes is committed."""
 import hashlib, json, sys
@@ -46,28 +47,55 @@ def smooth(a, size, pct=50):
         else np.asarray(Image.fromarray(m.astype(np.float32)).resize(a.shape[1::-1], Image.BILINEAR))
 
 
+def brush(rgb, a, seed):
+    """A generated picture's icon-art finish taken out before painting: the even outline given a brush's uneven weight
+    (thicker and thinner along its length, by a fixed noise) and the light highlight bars inside a shape flattened into
+    the shape's own tone, so the picture reads as a sign-painter's, not a drawing program's."""
+    from scipy.ndimage import binary_erosion, median_filter as mf
+    lum = rgb @ [0.299, 0.587, 0.114]; H, W = lum.shape; n = noise((H, W), seed + "brush", max(8, W // 12))
+    ink = (lum < 70) & (a > 0.5); r = max(1, W // 220)
+    heavy = binary_dilation(ink, iterations=r) & (n > 0.62)                 # the brush pressed: the line thicker
+    thin = (n < 0.3) & ~binary_erosion(ink, iterations=r)                     # the brush lifted: the line's edge gone
+    out = (ink & ~thin) | heavy
+    dark = np.median(rgb[ink], 0) if ink.any() else np.array([50, 35, 25.0])
+    base = np.stack([mf(rgb[..., c], size=max(5, W // 40)) for c in range(3)], -1)    # each shape's own tone round a point
+    hi = (lum - base @ [0.299, 0.587, 0.114] > 22) & ~ink & (a > 0.5)
+    rgb = rgb.copy(); rgb[hi] = base[hi]
+    rgb[ink & ~out] = base[ink & ~out]; rgb[out] = dark
+    return rgb, np.maximum(a, out.astype(float))
+
+
 def sat_of(rgb):
     mx, mn = rgb.max(-1), rgb.min(-1); return np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
 
 
-def lift(t, box, rnd: bool):
+def lift(t, box, rnd: bool, twin: int = None):
     """The held texture's own painted mark lifted out of the field in box (pixels x0, y0, x1, y1), filled from the
     piece's own ground: on a disc the same ring turned about its centre (the weave runs round it, so a turned copy
-    matches, the first unmarked source winning); on a cloth the pale dyed emblem found by colour and filled with
-    the cloth's own folds from round it and its weave from above it."""
+    matches, the first unmarked source winning); on a cloth the pale dyed emblem found by colour and filled from the
+    cloth's twin half (twin: its offset in pixels, where one texture holds two banners on one fold base), then from
+    the same column higher or lower."""
     H, W = t.shape[:2]; x0, y0, x1, y1 = box; lum = t @ [0.299, 0.587, 0.114]
     yy, xx = np.mgrid[0:H, 0:W]; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
     rr = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) if rnd else np.maximum(abs(xx - cx) / rx, abs(yy - cy) / ry)
     inside = rr < 1
     bg = smooth(lum, max(31, W // 10))
     if not rnd:                                             # a cloth: its dyed emblem is paler and greyer than the cloth round it
+        # the whole area rebuilt from the unmarked band of the same cloth above it: the folds hang straight down, so the
+        # band is repeated downward (mirrored at each repeat, so no seam), keeping each column's folds and the weave
         sb = sat_of(smooth(t, max(31, W // 10)))
-        mark = inside & (lum - bg > 3) & (sat_of(t) < sb * 0.8)
-        mark = binary_dilation(mark, iterations=max(3, W // 250))
-        clean = smooth(t, max(31, W // 12), 30)           # the folds, from the darker (undyed) cloth round it
-        weave = t - gaussian_filter(t, (2, 2, 0)); sy = np.clip(yy - int(1.2 * (y1 - y0)), 0, H - 1)
-        fill = np.clip(clean + weave[sy, xx], 0, 255)       # the weave's fine grain from the cloth above it
-        m = gaussian_filter(mark.astype(float), 1.5)[..., None]
+        pale = (lum - bg > 3) & (sat_of(t) < sb * 0.85)
+        mark = binary_dilation(inside & pale, iterations=max(4, W // 150))
+        fill = t.copy(); todo = mark.copy()
+        if twin is not None:                                # the same cloth's other half (two banners share one texture, one fold base)
+            sx = np.clip(xx + twin, 0, W - 1)
+            ok = todo & ~binary_dilation(pale, iterations=max(4, W // 150))[yy, sx]
+            fill[ok] = t[yy[ok], sx[ok]]; todo &= ~ok
+        for d in (-0.5, 0.5, -0.8, 0.8):                    # what is left: the same column higher or lower on the cloth
+            if not todo.any(): break
+            sy = np.clip(yy + int(d * (y1 - y0)), 0, H - 1); ok = todo & ~mark[sy, xx]
+            fill[ok] = t[sy[ok], xx[ok]]; todo &= ~ok
+        m = gaussian_filter(mark.astype(float), 3)[..., None]
         return t * (1 - m) + fill * m
     mark = inside & (rr < 0.82) & ((bg - lum > 12) | (sat_of(t) - sat_of(smooth(t, max(31, W // 10))) > 0.18))
     mark = binary_dilation(mark, iterations=max(4, W // 150))
@@ -122,6 +150,7 @@ def paint(spec: dict, outdir: Path) -> dict:
         s = st * np.clip((rr - 0.45) / 0.55, 0, 1) ** 1.5 * (0.6 + 0.8 * noise((H, W), seed + "s", 24))
         t = t * (1 - np.where(inside, s, 0)[..., None])
     rgb, a = cut(Image.open(spec["picture"]))
+    if spec.get("brush"): rgb, a = brush(rgb, a, seed)
     fill_ = spec.get("fill", 0.8); bw, bh = (x1 - x0) * fill_, (y1 - y0) * fill_
     f = min(bw / rgb.shape[1], bh / rgb.shape[0]); pw, ph = max(1, int(rgb.shape[1] * f)), max(1, int(rgb.shape[0] * f))
     rgb = np.asarray(Image.fromarray(rgb.astype(np.uint8)).resize((pw, ph), Image.LANCZOS), float)

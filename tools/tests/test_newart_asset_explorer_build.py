@@ -10,7 +10,7 @@ from tools.newart import asset_explorer as ae
 
 def test_every_committed_art_file_is_an_asset_or_passed_over():
     ids = [a["id"] for a in ae.asset_records()]
-    assert "root-hut" in ids and "stone-glaive" in ids
+    assert "faction-emblems" in ids and "stone-glaive" in ids
 
 
 def test_the_page_builds_from_the_committed_records_into_a_tmp_folder(tmp_path):

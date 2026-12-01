@@ -28,57 +28,6 @@
  },
  "stages": [
   {
-   "id": "stencils",
-   "name": "1. Stencils",
-   "verdict": "pass",
-   "did": "One flat black-on-white design per faction from a written brief grounded in its story page, by Fal (nano-banana-2). Two came back wrong and were made again: the Eelskins' as a photograph of a carving on wood, the Lampbearers' as a modern storm lantern.",
-   "looked": "Each reads as its subject at thumbnail size; no letters; the scratched marks read as knife strokes.",
-   "decision": "Nine stencils kept.",
-   "requests": {
-    "archwardens": "fal-ai/nano-banana-2 01a22d34-9b3c-7e82-9974-9a65d8acc878",
-    "topal-bay-company": "fal-ai/nano-banana-2 01a22d34-9b81-7b91-a5fb-749e624b40e8",
-    "lampbearers (refused: a modern storm lantern)": "fal-ai/nano-banana-2 01a22d34-9b3c-7d13-a4c8-1fa637d420c0",
-    "lampbearers": "fal-ai/nano-banana-2 01a22d35-e6c9-7e40-b8bf-e77abe808bf3",
-    "brammans-brethren": "fal-ai/nano-banana-2 01a22d34-9b92-7820-aad7-b99691337e3e",
-    "blackguards-heirs": "fal-ai/nano-banana-2 01a22d34-9b8f-7c60-ac8d-c42c2ab34d56",
-    "sisei-xul": "fal-ai/nano-banana-2 01a22d34-9b6a-7e51-b27e-ea24a5c35bab",
-    "house-cardruhn": "fal-ai/nano-banana-2 01a22d34-9b96-7061-acc8-6f5af0bf8770",
-    "eelskins (refused: a photograph of wood)": "fal-ai/nano-banana-2 01a22d34-9bc4-7721-90ac-dc20b9ec4941",
-    "eelskins": "fal-ai/nano-banana-2 01a22d35-e6ce-7fe2-a1b9-5c3ff9f66106",
-    "chainbreakers": "fal-ai/nano-banana-2 01a22d35-e6f0-7182-be25-d6a695fb474a",
-    "upscale tried, banners": "fal-ai/esrgan 01a22d52-0b23-7702-a479-8fd212fcca7a, 01a22d52-0b26-7dd1-aa72-10ef7e679e67"
-   },
-   "prompt": "See each request's prompt in fal's history; the shared tail: 'Flat solid black ink silhouette on a plain white background, centered, bold simple shapes readable at a small size, slightly irregular hand-cut stencil edges, no text, no letters, no border, no shading, no gradient, no texture.'"
-  },
-  {
-   "id": "painted",
-   "name": "2. Painted onto the held banners",
-   "verdict": "for your look",
-   "did": "Each stencil laid into the colour texture of one of Incaendo's banners (held): dyed (the dye times the cloth's own weave and folds, worn thinner in patches) or, for the two secret marks, scraped pale and broken where the blade skipped. The banner's cut edge (its alpha) and the game's shared cloth normal map are kept as they are.",
-   "measured": "Per piece in its version line: the mark's median lightness and chroma against its cloth's.",
-   "looked": "Captured beside the game's own red banner, flat-lit and from a standing eye at 2, 8 and 30 m and from three-quarter. Every mark reads at 8 m; at 30 m the banner reads as a coloured cloth, as the game's own does.",
-   "images": [
-    [
-     "faction-emblems.cap-em1.png",
-     "Five banners beside the game's red banner: flat-lit, 2 m, 8 m, 30 m, three-quarter"
-    ],
-    [
-     "faction-emblems.cap-em2.png",
-     "The other four, the two scratched marks last"
-    ],
-    [
-     "faction-emblems.cap-em3.png",
-     "The two on bare linen beside the game's printed Solitude banner: the dye skips the raised threads, as print does"
-    ]
-   ]
-  },
-  {
-   "id": "sharpness",
-   "name": "3. Sharpness",
-   "verdict": "pass",
-   "did": "Real-ESRGAN (x2, on Fal) was tried over all nine colour textures; shrunk back, its copies matched the originals by only 0.81 to 0.94 (the check asks 0.9): it smooths away the cloth's fine weave. So the cloth is enlarged here (Lanczos, 1,024 by 2,048) and the mark painted at that size from the 2,048-pixel stencil, which keeps the weave and makes the mark's edge sharp. The normal map is the game's own file, used as it is (nothing of it is shipped)."
-  },
-  {
    "id": "rework",
    "name": "Reworked as Skyrim dyes a banner",
    "verdict": "for your look",
@@ -100,6 +49,22 @@
     [
      "faction-emblems.r4.png",
      "All nine, final"
+    ]
+   ]
+  },
+  {
+   "id": "fit",
+   "name": "Fitted to the cloth",
+   "verdict": "for your look",
+   "did": "Each emblem placed on the cloth the model really shows (its UV triangles, less what the alpha test cuts away), centred on the cloth's centre line, at most 65% of its narrowest clear width (Skyrim's Imperial banner measures 59%) and its top 15% of the way down, so the field frames it on both sides. The rule is FIT in tools/newart/emblem.py.",
+   "images": [
+    [
+     "faction-emblems.fit.png",
+     "All nine face-on, flat light"
+    ],
+    [
+     "faction-emblems.chain.png",
+     "The Chainbreakers' chain hanging down"
     ]
    ]
   }
@@ -143,7 +108,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 05",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [76.6, 78.7] on a field of [33.7, 1.0]; the mark covers 22% of its field; the texture 1024 by 2048 (lampbearers.png).",
+   "why": "Moved onto the plain linen cloth (Incaendo 26), its lamp dyed darker than the cloth: their black cloth (05) is mostly holes, and the emblem fell across them.",
    "group": "making"
   },
   {
@@ -203,7 +168,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 46",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [94.2, 31.3] on a field of [52.6, 75.0]; the mark covers 8% of its field; the texture 1024 by 2048 (chainbreakers.png).",
+   "why": "His ruling (#94, 2026-12-01): the emblem hangs down the banner, top link to bottom link with the broken one in the middle, sized to the cloth.",
    "group": "making"
   }
  ],
