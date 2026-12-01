@@ -192,6 +192,8 @@ static class NewWorldAtmosphere
                 var sp = e.GetProperty("copy").GetString()!.Split(':');
                 var d = (SoundDescriptor)fc.Find(sp[0], sp[1]).Duplicate(K(e.GetProperty("formid").GetUInt32()));
                 d.EditorID = e.GetProperty("edid").GetString();
+                // a copy we set quieter than its author did (soundscape levels.json): static attenuation added, as Bethesda sets a level
+                if (e.TryGetProperty("attenuation_add_db", out var ad)) d.StaticAttenuation += (float)ad.GetDouble();
                 // a copy's window: `hours` [a, b) in place of its own (the soundscape's periods, wrapping midnight when a > b);
                 // `hours` null keeps the descriptor's own; no `hours` at all is the old day/night gate
                 if (e.TryGetProperty("hours", out var hs) && hs.ValueKind == JsonValueKind.Null) { }

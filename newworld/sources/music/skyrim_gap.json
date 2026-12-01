@@ -1,0 +1,231 @@
+{
+ "about": "The gap between the music and the background sound, Skyrim's and ours (docs/design/music.md \"Music over the soundscape\").",
+ "kinds": {
+  "marsh": {
+   "region": "WeatherTundraMarsh",
+   "music_type": "MUSExploreTundra",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9,
+    "MUSExploreMorning01": -22.0,
+    "MUSExploreMorning02": -21.5
+   },
+   "music_heard": -31.7,
+   "bed_heard": -43.3,
+   "bed_gap": 11.6,
+   "call_heard": -37.5,
+   "call_gap": 5.8,
+   "calls": {
+    "Skyrim.esm:AMBrWindMarshGustA": -46.3,
+    "Skyrim.esm:AMBrWindMarshGustB": -46.8,
+    "Skyrim.esm:AMBrInsectsMarshCicadaSwellSD": -51.2,
+    "Skyrim.esm:AMBrInsectsMarshC01": -51.0,
+    "Skyrim.esm:AMBrBirdsMarsh2DayA01SD": -39.3,
+    "Skyrim.esm:AMBrBirdsMarsh2DayB01SD": -44.1,
+    "Skyrim.esm:AMBrBirdsMarsh2DayC01SD": -37.5
+   }
+  },
+  "forest": {
+   "region": "WeatherPineForest",
+   "music_type": "MUSExploreForestPine",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9,
+    "MUSExploreMorning01": -22.0,
+    "MUSExploreMorning02": -21.5
+   },
+   "music_heard": -31.7,
+   "bed_heard": -50.3,
+   "bed_gap": 18.6,
+   "call_heard": -38.4,
+   "call_gap": 6.7,
+   "calls": {
+    "Skyrim.esm:AMBrBirdsForestPine2DayA01SD": -41.4,
+    "Skyrim.esm:AMBrBirdsForestPine2DayB01SD": -45.3,
+    "Skyrim.esm:AMBrBirdsForestPine2DayC01SD": -47.0,
+    "Skyrim.esm:AMBrBirdsForestPine2DayD01SD": -45.5,
+    "Skyrim.esm:AMBrBirdsForestPine2DayI01SD": -49.4,
+    "Skyrim.esm:AMBrBirdsForestPine2DayJ01SD": -38.9,
+    "Skyrim.esm:AMBrBirdsForestPine2DayK01SD": -47.2,
+    "Skyrim.esm:AMBrBirdsForestPine2DayL01SD": -41.6,
+    "Skyrim.esm:AMBrBirdsForestPine2DayQ01SD": -40.8,
+    "Skyrim.esm:AMBrBirdsForestPine2DayR01SD": -43.8,
+    "Skyrim.esm:AMBrWindForestPineGustA01": -42.0,
+    "Skyrim.esm:AMBrWindForestPineGustB01": -38.4,
+    "Skyrim.esm:AMBrBirdsForestPine2DayKWC": -40.6,
+    "Skyrim.esm:AMBrBirdsForestPine2DayKWD": -44.0
+   }
+  },
+  "fall-forest": {
+   "region": "WeatherFallForest",
+   "music_type": "MUSExploreForestPine",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9,
+    "MUSExploreMorning01": -22.0,
+    "MUSExploreMorning02": -21.5
+   },
+   "music_heard": -31.7,
+   "bed_heard": -51.9,
+   "bed_gap": 20.2,
+   "call_heard": -39.7,
+   "call_gap": 8.0,
+   "calls": {
+    "Skyrim.esm:AMBrBirdsForestFall2DayA01SD": -53.4,
+    "Skyrim.esm:AMBrBirdsForestFall2DayB01SD": -48.7,
+    "Skyrim.esm:AMBrBirdsForestFall2DayC01SD": -43.4,
+    "Skyrim.esm:AMBrBirdsForestFall2DayF01SD": -47.3,
+    "Skyrim.esm:AMBrBirdsForestFall2DayG01SD": -39.9,
+    "Skyrim.esm:AMBrBirdsForestFall2DayH01SD": -44.5,
+    "Skyrim.esm:AMBrBirdsForestFall2DayI01SD": -47.4,
+    "Skyrim.esm:AMBrBirdsForestFall2DayJ01SD": -53.3,
+    "Skyrim.esm:AMBrBirdsForestFall2DayK01SD": -47.4,
+    "Skyrim.esm:AMBrBirdsForestFall2DayL01SD": -48.9,
+    "Skyrim.esm:AMBrBirdsForestFall2DayT01SD": -50.6,
+    "Skyrim.esm:AMBrBirdsForestFall2DayU01SD": -49.1,
+    "Skyrim.esm:AMBrBirdsForestFall2DayV01SD": -53.1,
+    "Skyrim.esm:AMBrBirdsForestFall2DayW01SD": -55.6,
+    "Skyrim.esm:AMBrBirdsForestFall2DayX01SD": -52.8,
+    "Skyrim.esm:AMBrBirdsForestFall2DayZF01SD": -40.9,
+    "Skyrim.esm:AMBrBirdsForestFall2DayZJ01SD": -55.4,
+    "Skyrim.esm:AMBrBirdsForestFall2DayZK01SD": -45.3,
+    "Skyrim.esm:AMBrBirdsForestFall2DayZL01SD": -57.8,
+    "Skyrim.esm:AMBrWindForestFallGustA01": -45.3,
+    "Skyrim.esm:AMBrWindForestFallGustB01": -39.7
+   }
+  },
+  "tundra": {
+   "region": "WeatherTundra",
+   "music_type": "MUSExploreTundra",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9,
+    "MUSExploreMorning01": -22.0,
+    "MUSExploreMorning02": -21.5
+   },
+   "music_heard": -31.7,
+   "bed_heard": -46.0,
+   "bed_gap": 14.3,
+   "call_heard": -31.4,
+   "call_gap": -0.3,
+   "calls": {
+    "Skyrim.esm:AMBrInsectsTundraDayA01SD": -47.9,
+    "Skyrim.esm:AMBrInsectsTundraDayB01SD": -47.3,
+    "Skyrim.esm:AMBrInsectsTundraDayC01SD": -31.4,
+    "Skyrim.esm:AMBrWindTundraGustA01SD": -34.2,
+    "Skyrim.esm:AMBrWindTundraGustB01SD": -39.9
+   }
+  },
+  "coast": {
+   "region": "WeatherCoast",
+   "music_type": "MUSExploreMountain",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9
+   },
+   "music_heard": -31.7,
+   "bed_heard": -44.6,
+   "bed_gap": 12.9,
+   "call_heard": -41.5,
+   "call_gap": 9.8,
+   "calls": {
+    "Skyrim.esm:AMBrWindCoastGustA": -41.5,
+    "Skyrim.esm:AMBrWindCoastGustB": -41.5
+   },
+   "bed_on_the_beach": -34.3,
+   "bed_gap_on_the_beach": 2.6
+  },
+  "mountain": {
+   "region": "WeatherMountains",
+   "music_type": "MUSExploreMountain",
+   "music_file_lufs": -21.7,
+   "tracks": {
+    "MUSExploreDay01": -23.1,
+    "MUSExploreDay02": -23.6,
+    "MUSExploreDay03": -20.1,
+    "MUSExploreDay05": -21.6,
+    "MUSExploreDay07": -21.7,
+    "MUSExploreDay08": -20.0,
+    "MUSExploreDay09": -22.1,
+    "MUSExploreDusk01": -23.3,
+    "MUSExploreDusk02": -21.8,
+    "MUSExploreDusk03": -20.9
+   },
+   "music_heard": -31.7,
+   "bed_heard": -45.6,
+   "bed_gap": 13.9,
+   "call_heard": -34.3,
+   "call_gap": 2.6,
+   "calls": {
+    "Skyrim.esm:AMBrWindMountainGustA": -34.7,
+    "Skyrim.esm:AMBrWindMountainGustB": -34.3
+   }
+  },
+  "town": {
+   "region": "AudioExtTundraCity",
+   "music_type": "MUSTownTest",
+   "music_file_lufs": -24.5,
+   "tracks": {
+    "MUSTownDay01": -24.8,
+    "MUSTownDay02": -25.4,
+    "MUSTownDay03": -25.1,
+    "MUSTownDay04": -22.8,
+    "MUSTownDay05": -24.7
+   },
+   "music_heard": -34.5,
+   "bed_heard": -46.0,
+   "bed_gap": 11.5,
+   "call_heard": -34.3,
+   "call_gap": -0.2,
+   "calls": {
+    "Skyrim.esm:AMBrWindTundraGustA01SD": -34.3,
+    "Skyrim.esm:AMBrWindTundraGustB01SD": -40.6
+   }
+  }
+ }
+}

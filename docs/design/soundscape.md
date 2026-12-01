@@ -74,10 +74,46 @@ sounds different from the country around it; the soundscape under both stays the
 
 ## Levels, against the music
 
-The music is built to -23 LUFS, Skyrim's exploration level, and the engine plays it about 8 dB lower against the
-region sounds (the sound categories: music.md "Loudness"). Our beds are built to -30 LUFS, near one-shots (the mud flats) to -22 at chances 0.005-0.05, far calls to -28 with 6 dB of static attenuation at 0.005-0.01, and alarm calls to
--18 so they are heard over the bed. Our one-shots carry 3-6 dB of volume variance and 4-6 % of
-pitch variance. The load order's descriptors keep their authors' levels.
+Every background sits under its music by Skyrim's own gap for its kind of land, measured by
+`python3 -m tools.newworld.music.gap skyrim` (newworld/sources/music/skyrim_gap.json) on Skyrim's regions in fair
+weather at 13:00, with each region's exploring music and the engine's sound categories (music -10.0 dB, region sound
+-1.8 dB; music.md "Loudness"):
+
+| Kind (Skyrim's region) | Music heard | Bed (loops together) | Bed gap | Loudest call's gap |
+|---|---|---|---|---|
+| marsh (WeatherTundraMarsh) | -31.7 | -43.3 | 11.6 | 5.8 |
+| pine forest (WeatherPineForest) | -31.7 | -50.3 | 18.6 | 6.7 |
+| autumn forest (WeatherFallForest) | -31.7 | -51.9 | 20.2 | 8.0 |
+| tundra (WeatherTundra) | -31.7 | -46.0 | 14.3 | -0.3 |
+| coast (WeatherCoast, inland of the waves) | -31.7 | -44.6 | 12.9 | 9.8 |
+| coast, on the beach beside a wave marker | -31.7 | -34.3 | 2.6 | |
+| mountain (WeatherMountains) | -31.7 | -45.6 | 13.9 | 2.6 |
+| town (AudioExtTundraCity, town music) | -34.5 | -46.0 | 11.5 | -0.2 |
+
+Our classes take a kind: blackwater swamp, green marsh, river corridor and rainforest the marsh (a jungle is the
+nearest wet and living land Skyrim has), the coasts and islands the coast, the highland the mountain; a city's or a
+town's mix the town. The rule, a check of the music tools (`python3 -m tools.newworld.music.gap check`): every mix's
+bed gap is at least Skyrim's for its kind less 2 LU, and its loudest call's gap at least Skyrim's less 2 LU (a fight's
+calls are left to the fight). The levels are set at the cause, as Bethesda sets them: a load order's descriptor we play
+quieter is our copy of it with static attenuation added (`newworld/sources/soundscape/levels.json`), and our pieces
+carry their own static attenuation (pieces.json `attenuation_db`). `python3 -m tools.newworld.music.gap solve` finds
+the least change that brings every mix inside the rule: while a mix fails, its loudest failing layer is set 0.5 dB
+quieter everywhere it plays, Skyrim's own wind bed of the kind last.
+
+Our beds are built to -30 LUFS, near one-shots to -22 and far calls to -28, alarm calls to -18 so they are heard over
+the bed; their static attenuation then sets where they sit. Our one-shots carry 3-6 dB of volume variance and 4-6 % of
+pitch variance.
+
+## Shore waves
+
+Skyrim plays the sea's waves from sound markers on the shore, never from a region (`ArgoniaPlugin wavestudy`): 74
+`AMBWaterCoastWavesLP` markers along Tamriel's sea coasts, on the water's surface at the waterline, a median 6,065
+units (87 m) apart, on SOMStereoRad04000 (full to 150 units, silent at 4,000 units, 57 m); and 33
+`AMBWaterCoastWavesDistantLP` markers a median 12,537 units apart, on SOMMono10000LinearCoastWaves (quiet at the
+marker, loudest half way out, silent at 12,383 units, 177 m): the far sea heard from up the beach. Ours are placed the
+same way by `tools/newworld/world/shore_sound.py` (run by the rebuild's `mist` stage): on every waterline sample
+beside sea water (ocean, shallow coast, bay) of the fixed base, one marker of each kind to a square of its spacing.
+The coast and island regions and the open sea carry the coast's wind as their bed, as Skyrim's WeatherCoast does.
 
 ## Alarm calls
 

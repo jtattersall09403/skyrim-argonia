@@ -44,7 +44,7 @@ RANGES = (
     ("navmesh", 0x600000, 0x609677, "the navmesh of grid cell k: 0x600000 + k (navmesh/stitch.py)", SCOPE[0] * SCOPE[1]),
     ("placed-high", 0x609678, 0x6FFFFF, "the same allocator as `placed`, past the navmesh's range", 0),
     ("added", 0x700000, 0x73FFFF, "a thing an edit added: given once by its row, counted (edits.py)", 0),
-    ("counted", 0x740000, 0x7FFFFF, "a producer's reference without an id of its own (the mist), counted in shard order (NewWorld.cs)", 21604),
+    ("counted", 0x740000, 0x7FFFFF, "a producer's reference without an id of its own (the mist, the shore's wave markers), counted in shard order (NewWorld.cs)", 21604),
     ("water", 0x800000, 0xDFFFFF, "registry block: water types and their graded blends, registered since", 0),
     ("worldspaces", 0xE00000, 0xEFFFFF, "the worldspaces step (NewWorldWorldspaces.cs): the mainland border 0xE00000; isle i its WRLD 0xE00010 + 4i, persistent cell +1, border +2; isle i block 0xE40000 + 0x60000 i: scenery cells +2k, their LAND +2k+1, scenery references from +0x30000", 0),
     ("ecology", 0xF00000, 0xFDFFFF, "an ecology actor: a slot by its identity's digest (ecology/place.py fid_of)", 0),

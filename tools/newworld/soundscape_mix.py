@@ -66,8 +66,10 @@ def overlaps(own: tuple[float, float], period: str) -> bool:
     return any(in_span(h % 24, a, b) for h in hours)
 
 
-def entries(region: str, period: str, rain: bool = False) -> list[dict]:
-    """The sounds that can play in the region at that period: (source, chance, loop, kind) as the spec gives them."""
+def entries(region: str, period: str, rain: bool = False, at: float | None = None) -> list[dict]:
+    """The sounds that can play in the region at that period: (source, chance, loop, kind) as the spec gives them. With
+    `at` (an hour), a descriptor with its own hours plays only if they hold that hour: one moment, as a player hears it
+    (Skyrim's night crickets are seven half-hour loops, one at a time)."""
     doc = json.loads(S.REGIONS_FILE.read_text())
     beds = json.loads(S.BEDS_FILE.read_text())["beds"]
     P = S.pieces()
@@ -87,7 +89,7 @@ def entries(region: str, period: str, rain: bool = False) -> list[dict]:
             if ("Rainy" if rain else "Pleasant") not in flags:
                 continue
             own = hours_of(e["hours"])
-            if own and not lay.get("retime") and not overlaps(own, period):
+            if own and not lay.get("retime") and not (in_span(at % 24, *own) if at is not None else overlaps(own, period)):
                 continue
             if e["sound"] in seen:
                 continue
@@ -112,6 +114,7 @@ def key(m: dict, files: dict) -> str:
     P = S.pieces()
     parts = {"v": VERSION, "s": SECONDS, "entries": m["entries"], "alarm": m["alarm"],
              "files": {e["src"]: files.get(e["src"]) for e in m["entries"]},
+             "levels": {e["src"]: S.levels()[e["src"]] for e in m["entries"] if e["src"] in S.levels()},
              "kept": {e["src"]: P[e["src"][6:]].get("kept") for e in m["entries"] if e["src"].startswith("piece:")}}
     if m["alarm"]:
         parts["kept"]["alarm"] = P[f"alarm-{m['alarm']}"].get("kept")
@@ -177,7 +180,7 @@ def render(m: dict, src: dict, k: str, dst: Path) -> None:
         f = rng.choice(info["files"])[0]
         path = Path(f) if s.startswith("piece:") else CACHE / "src" / f
         a = decode(path, info.get("target_lufs"))
-        return a * (10 ** (-float(info["attenuation_db"]) / 20))
+        return a * (10 ** (-(float(info["attenuation_db"]) + S.levels().get(s, 0)) / 20))
 
     def lay(a, at: int, pan: float):
         end = min(n, at + len(a))

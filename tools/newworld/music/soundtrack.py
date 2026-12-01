@@ -33,7 +33,9 @@ DEPS = ROOT / "mods/dependencies.json"
 BUCKET = "s3://argonia-private-050977237313"
 OWNER, OURS = f"{BUCKET}/nw/music/owner/", f"{BUCKET}/nw/music/ours/"
 FORMATS = (".wav", ".mp3", ".flac", ".m4a")
-TARGET_LUFS, TRUE_PEAK = -23.0, -1.5  # integrated loudness every slot is set to (Skyrim's exploration tracks: -21.7 to -23.6); stings the same
+# integrated loudness every slot is set to: Skyrim's exploring day tracks together (their power mean, -20.0 to -23.6 each;
+# newworld/sources/music/skyrim_gap.json, music/gap.py); stings the same
+TARGET_LUFS, TRUE_PEAK = -21.7, -1.5
 STING_SECONDS, FADE = 12, 2  # a sting is cut at its `cut_s`, fading out from its `fade_from_s` (else FADE s before)
 TAR = "built-argonia-soundtrack.tar"
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")

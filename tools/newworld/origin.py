@@ -549,6 +549,7 @@ STORES = (
     Store("edited counts", O, "plugin/refs/flora/counts.json", m_cell_counts, made=True, how='"cx,cy" keys'),
     Store("edits applied", O, "plugin/refs/flora/edits.json", m_refs, made=True, how="each edit's positions and cells"),
     Store("mist", O, "plugin/refs/mist/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y; renamed"),
+    Store("shore sound", O, "plugin/refs/shore/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y; renamed"),
     Store("creatures", O, "plugin/ecology/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("critters", O, "plugin/ecology/critters/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),
     Store("harvest", O, "plugin/ecology/harvest/cy*.jsonl", m_refs, jsonl=True, rows=True, made=True, how="x, y, cell"),

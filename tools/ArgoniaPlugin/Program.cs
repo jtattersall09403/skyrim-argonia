@@ -31,6 +31,7 @@ switch (args.FirstOrDefault())
     case "alarmstudy":return AlarmStudy.Run(args[1..]);
     case "soundfiles": return SoundFiles.Run(args[1..]);
     case "soundcal": return SoundCal.Run(args[1..]);
+    case "wavestudy": return WaveStudy.Run(args[1..]);
     case "nwmap": return NewWorldMap.Run(args[1..]);
     case "placecheck": return PlaceCheck.Run(args[1], args[2..]);
     case "questcheck": return args.Length > 1 && args[1] == "--selftest" ? QuestCheck.SelfTest() : QuestCheck.Run(args[1], args[2], args[3..]);

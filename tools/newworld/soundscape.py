@@ -22,6 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "newworld/sources/soundscape"
 REGIONS_FILE = SRC / "regions.json"
 PIECES_FILE = SRC / "pieces.json"
+LEVELS_FILE = SRC / "levels.json"   # the load order's descriptors we set quieter, in dB of static attenuation added
 ECO = REPO / "newworld/sources/ecology/regions"
 ATMOS = REPO / "newworld/sources/atmosphere/regions.json"
 BEDS_FILE = REPO / "newworld/sources/identity/sound_beds.json"
@@ -67,11 +68,12 @@ def design_region(region: str, cls: str) -> list[dict]:
 
     sea = region in SEA
     # bed
+    # the waves on a shore are never a region's sound: Skyrim plays them by markers on the waterline, heard within 57 m
+    # (world/shore_sound.py); the region carries the wind of its coast, as Skyrim's WeatherCoast does
     if sea:
-        add("bed", "bed:sea-swell", ALL_DAY, "open sea: the swell and the far waves")
+        add("bed", "bed:coast-wind", ALL_DAY, "open sea: the coast's wind (the waves are the shore's markers)")
     elif cls in COAST or cls == "island":
-        add("bed", "bed:coast-wind", ALL_DAY, f"a {cls} region: the coast's wind bed and gusts")
-        add("bed", "bed:sea-swell", ALL_DAY, "the waves on its shores")
+        add("bed", "bed:coast-wind", ALL_DAY, f"{'an' if cls == 'island' else 'a'} {cls} region: the coast's wind bed and gusts (the waves are the shore's markers)")
     elif cls == "highland":
         add("bed", "bed:upland-wind", ALL_DAY, "dry mesa and ridge: the upland wind")
     elif cls == "rainforest":
@@ -198,6 +200,11 @@ def windows(periods: list[str]) -> list[tuple[int, int]]:
     return [(PERIODS[ORDER[r[0]]][0], PERIODS[ORDER[r[-1]]][1]) for r in runs]
 
 
+def levels() -> dict:
+    """plugin:edid -> dB of static attenuation our copy adds to the load order's (music/gap.py's rule sets them)."""
+    return {k: v["add_db"] for k, v in json.loads(LEVELS_FILE.read_text())["sounds"].items()} if LEVELS_FILE.exists() else {}
+
+
 def pieces() -> dict:
     return {p["id"]: p for p in json.loads(PIECES_FILE.read_text())["pieces"]}
 
@@ -243,7 +250,8 @@ def bed_copies(lay: dict, e: dict) -> list[tuple[str | None, tuple[int, int] | N
     if e["hours"] and not lay.get("retime"):
         if not any(own_overlaps(e["hours"], p) for p in lay["periods"]):
             return []    # its own hours never meet the layer's periods: it would never play here
-        return [(f"{e['sound']}|own{hush}", None)] if hush else [(None, None)]
+        # a descriptor we set quieter (LEVELS_FILE) is our copy, so its level is ours to set
+        return [(f"{e['sound']}|own{hush}", None)] if hush or e["sound"] in levels() else [(None, None)]
     return [(f"{e['sound']}|h{s[0]}-{s[1]}{hush}", s) for s in windows(lay["periods"])]
 
 
@@ -289,7 +297,8 @@ def spec(doc: dict | None = None) -> tuple[dict, list, list, list]:
                     if key not in ids:
                         raise SystemExit(f"no id for {key}: run `soundscape.py ids`")
                     copies[key] = {"formid": ids[key], "edid": copy_edid(e["sound"], span, lay.get("hush", False)), "copy": e["sound"],
-                                   "hours": list(span) if span else None, "hush": bool(lay.get("hush"))}
+                                   "hours": list(span) if span else None, "hush": bool(lay.get("hush")),
+                                   **({"attenuation_add_db": levels()[e["sound"]]} if e["sound"] in levels() else {})}
                     put("ANW:" + copies[key]["edid"], flags, chance)
         out[rid] = ents
     return out, sorted(copies.values(), key=lambda c: c["formid"]), sorted(ours.values(), key=lambda c: c["formid"]), sorted(pending)

@@ -368,12 +368,13 @@ STAGES: tuple[Stage, ...] = (
           writes=(PATCH_LAND,),
           agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.1),
-    Stage("mist", "the low mist over marsh, swamp and pond",
-          cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),),
+    Stage("mist", "the low mist over marsh, swamp and pond, and the sea's wave markers on its waterline",
+          cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),
+                (PY, "-m", "tools.newworld.world.shore_sound", "--out", PLUGIN)),
           reads=(*ORIGIN, LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
                  "src:newworld/sources/atmosphere/classes.json", "src:tools/newworld/world/mist.py",
-                 "src:tools/newworld/atmosphere.py", DBPY),
-          writes=("out:newworld/plugin/refs/mist/manifest.json",),
+                 "src:tools/newworld/atmosphere.py", "src:tools/newworld/world/shore_sound.py", DBPY),
+          writes=("out:newworld/plugin/refs/mist/manifest.json", "out:newworld/plugin/refs/shore/manifest.json"),
           agree=(("out:newworld/plugin/refs/mist/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
           gb=0.3, minutes=0.2),
     Stage("atmosphere", "the weather, image space, lighting and climate records' spec",
@@ -464,7 +465,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.world.smithing", "check", "--out", PLUGIN)),
           reads=(LAND, "out:newworld/plugin/patch/land", "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json", CELLS,
                  "out:newworld/plugin/atmosphere.json", FLORA, "out:newworld/plugin/refs/flora/bases.json",
-                 "out:newworld/plugin/refs/mist", "out:newworld/plugin/navmesh/build.json#sha256",
+                 "out:newworld/plugin/refs/mist", "out:newworld/plugin/refs/shore", "out:newworld/plugin/navmesh/build.json#sha256",
                  "out:newworld/plugin/map/map.json", "out:newworld/plugin/map/markers.json",
                  "out:newworld/plugin/map/teleports.json", "out:newworld/plugin/map/lodplan.json", *WRITER_CS,
                  "out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",
@@ -1003,7 +1004,7 @@ def print_plan(rows: list[dict], file=None, tree: Tree | None = None) -> None:
 
 
 # what the form id check reads, and the stage that writes it: a stale stage's output is not judged, it is made again
-ID_PARTS = {"grid": "land", "refs/flora": "edits", "refs/mist": "mist", "navmesh": "navmesh", "map": "map", "atmosphere": "atmosphere"}
+ID_PARTS = {"grid": "land", "refs/flora": "edits", "refs/mist": "mist", "refs/shore": "mist", "navmesh": "navmesh", "map": "map", "atmosphere": "atmosphere"}
 
 # ---- preflight ----------------------------------------------------------------------------------------------------
 

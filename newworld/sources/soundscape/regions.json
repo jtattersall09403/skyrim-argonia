@@ -27,11 +27,11 @@
   ]
  },
  "levels": {
-  "music_lufs": -16.0,
-  "bed": "-30 LUFS for our beds (14 LU under the music); the load order's beds as their authors set them",
-  "one_shot": "-22 LUFS for our one-shots (6 LU under the music), at chances 0.005 to 0.05",
+  "music_lufs": -23.0,
+  "bed": "-30 LUFS for our beds (7 LU under the music); the load order's beds as their authors set them",
+  "one_shot": "-22 LUFS for our one-shots (at the music's level), at chances 0.005 to 0.05",
   "far": "-28 LUFS for far creature calls, with 6 dB of static attenuation on the descriptor, chance 0.005 to 0.01",
-  "alarm": "-18 LUFS for alarm calls (2 LU under the music), so an observant player hears them over the bed"
+  "alarm": "-18 LUFS for alarm calls (5 LU over the music), so an observant player hears them over the bed"
  },
  "regions": {
   "althii-archipelago": {
@@ -48,20 +48,7 @@
       "dusk",
       "night"
      ],
-     "why": "a island region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "an island region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -256,20 +243,7 @@
       "dusk",
       "night"
      ],
-     "why": "a island region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "an island region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -1111,7 +1085,7 @@
    "layers": [
     {
      "layer": "bed",
-     "source": "bed:sea-swell",
+     "source": "bed:coast-wind",
      "periods": [
       "dawn",
       "morning",
@@ -1120,7 +1094,7 @@
       "dusk",
       "night"
      ],
-     "why": "open sea: the swell and the far waves"
+     "why": "open sea: the coast's wind (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -1387,20 +1361,7 @@
       "dusk",
       "night"
      ],
-     "why": "a coast-south region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "a coast-south region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -1728,20 +1689,7 @@
       "dusk",
       "night"
      ],
-     "why": "a coast-east region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "a coast-east region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -1937,20 +1885,7 @@
       "dusk",
       "night"
      ],
-     "why": "a coast-west region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "a coast-west region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -3288,7 +3223,7 @@
    "layers": [
     {
      "layer": "bed",
-     "source": "bed:sea-swell",
+     "source": "bed:coast-wind",
      "periods": [
       "dawn",
       "morning",
@@ -3297,7 +3232,7 @@
       "dusk",
       "night"
      ],
-     "why": "open sea: the swell and the far waves"
+     "why": "open sea: the coast's wind (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -3352,7 +3287,7 @@
    "layers": [
     {
      "layer": "bed",
-     "source": "bed:sea-swell",
+     "source": "bed:coast-wind",
      "periods": [
       "dawn",
       "morning",
@@ -3361,7 +3296,7 @@
       "dusk",
       "night"
      ],
-     "why": "open sea: the swell and the far waves"
+     "why": "open sea: the coast's wind (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -3412,20 +3347,7 @@
       "dusk",
       "night"
      ],
-     "why": "a island region: the coast's wind bed and gusts"
-    },
-    {
-     "layer": "bed",
-     "source": "bed:sea-swell",
-     "periods": [
-      "dawn",
-      "morning",
-      "day",
-      "evening",
-      "dusk",
-      "night"
-     ],
-     "why": "the waves on its shores"
+     "why": "an island region: the coast's wind bed and gusts (the waves are the shore's markers)"
     },
     {
      "layer": "rain",
@@ -3509,7 +3431,7 @@
    "layers": [
     {
      "layer": "bed",
-     "source": "bed:sea-swell",
+     "source": "bed:coast-wind",
      "periods": [
       "dawn",
       "morning",
@@ -3518,7 +3440,7 @@
       "dusk",
       "night"
      ],
-     "why": "open sea: the swell and the far waves"
+     "why": "open sea: the coast's wind (the waves are the shore's markers)"
     },
     {
      "layer": "rain",

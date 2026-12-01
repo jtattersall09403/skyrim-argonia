@@ -12,8 +12,8 @@
    "loop": false,
    "chance": 0.008,
    "target_lufs": -28,
-"highpass_hz": 150,
-   "attenuation_db": 6,
+   "highpass_hz": 150,
+   "attenuation_db": 6.0,
    "prompt": "A crocodile bellowing far away across still swamp water at dawn, a deep rumbling growl with a low vibration, distant and soft, natural field recording, no music, no other animals",
    "kept": "t1",
    "measured": {
@@ -41,7 +41,7 @@
    "loop": false,
    "chance": 0.006,
    "target_lufs": -28,
-   "attenuation_db": 6,
+   "attenuation_db": 6.0,
    "prompt": "A huge reptile's long low rumbling call far off across a marsh at night, with a faint dry crackle like static in the air, distant, natural ambience, no music",
    "kept": "t1",
    "measured": {
@@ -68,7 +68,7 @@
    "loop": false,
    "chance": 0.008,
    "target_lufs": -28,
-   "attenuation_db": 6,
+   "attenuation_db": 10.5,
    "prompt": "A large bird of prey screeching high overhead and far away above a tropical swamp, two harsh cries, distant, natural field recording, no music",
    "kept": "t1",
    "measured": {
@@ -96,8 +96,8 @@
    "loop": false,
    "chance": 0.006,
    "target_lufs": -28,
-"highpass_hz": 150,
-   "attenuation_db": 6,
+   "highpass_hz": 150,
+   "attenuation_db": 9.0,
    "prompt": "A large grazing beast giving a gruff grunting bellow far away across dry grassland, distant, natural field recording, no music",
    "kept": "t1",
    "measured": {
@@ -125,7 +125,7 @@
    "loop": false,
    "chance": 0.006,
    "target_lufs": -28,
-   "attenuation_db": 6,
+   "attenuation_db": 9.0,
    "prompt": "A wild dog howling once far away in a swamp at night, answered faintly by another, distant, natural field recording, no music",
    "kept": "t1",
    "measured": {
@@ -152,7 +152,7 @@
    "loop": false,
    "chance": 0.008,
    "target_lufs": -28,
-   "attenuation_db": 6,
+   "attenuation_db": 10.5,
    "prompt": "A great whale's low moaning song heard faintly from far out at sea above the waves, slow and haunting, natural recording, no music",
    "kept": "t1",
    "measured": {
@@ -180,7 +180,7 @@
    "loop": false,
    "chance": 0.005,
    "target_lufs": -28,
-   "attenuation_db": 6,
+   "attenuation_db": 10.0,
    "prompt": "Something very large surfacing far out at sea at night, a heavy splash and a deep breathy exhale, distant, natural recording, no music",
    "kept": "t1",
    "measured": {
@@ -322,7 +322,7 @@
    "loop": false,
    "chance": 0.03,
    "target_lufs": -22,
-   "attenuation_db": 0,
+   "attenuation_db": 17.5,
    "freq_variance_pct": 6,
    "db_variance": 6,
    "prompt": "Tropical mangrove mud flats at low tide in the day: the dense crackling and popping of snapping shrimp in the wet mud, small fish and mudskippers flipping and plopping, gentle water trickling between mangrove roots, natural field recording, no music, no birds",

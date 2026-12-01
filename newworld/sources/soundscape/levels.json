@@ -1,0 +1,38 @@
+{
+ "about": "The load order's sound descriptors we play quieter than their authors set them: our copy of each adds `add_db` of static attenuation (soundscape.py, NewWorldAtmosphere.cs). Set by `python3 -m tools.newworld.music.gap solve` from the explorer's measured mixes; docs/design/music.md \"Music over the soundscape\".",
+ "sounds": {
+  "King of the Murkmire.esp:BW21_NPCMegalaniaAggro": {
+   "add_db": 23.0
+  },
+  "Skyrim.esm:AMBBirdTreeFlyAwaySD": {
+   "add_db": 12.0
+  },
+  "Skyrim.esm:AMBWaterDripsSplashLPSD": {
+   "add_db": 6.5
+  },
+  "Skyrim.esm:AMBrBirdsMarsh2DayA01SD": {
+   "add_db": 1.0
+  },
+  "Skyrim.esm:AMBrFrogsForestPineNightLPSD": {
+   "add_db": 15.0
+  },
+  "Skyrim.esm:AMBrInsectsTundraDayC01SD": {
+   "add_db": 9.0
+  },
+  "Skyrim.esm:AMBrWindBedMarshLP": {
+   "add_db": 0.5
+  },
+  "Skyrim.esm:AMBrWindCoastGustB": {
+   "add_db": 0.5
+  },
+  "Skyrim.esm:AMBrWindMountainGustA": {
+   "add_db": 0.5
+  },
+  "Tropical Skyrim -- Birds.esp:01BOSAudioSeagull": {
+   "add_db": 9.5
+  },
+  "Tropical Skyrim.esp:AMBrJungleAmbience": {
+   "add_db": 11.0
+  }
+ }
+}

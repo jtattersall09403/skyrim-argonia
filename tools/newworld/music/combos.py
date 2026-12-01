@@ -20,10 +20,11 @@ volume is the product of its category's static multiplier and its parents', and 
 category is on the menu. Music (AudioCategoryMUS) is 0.7 x 0.5 (slider) x 0.9 (master) = 0.315, -10.0 dB; the region
 sounds (AudioCategoryAMB, AMBr and MuteSubmerged, under SFX) are 0.9 (SFX) x 0.9 (master) = 0.81, -1.8 dB; so music
 sits 8.2 dB lower against the soundscape than its file alone says. One fixed gain (PAGE_GAIN_DB) on every mix brings
-the page to a listening level without changing any balance. No
+the page to a listening level without changing any balance. Each mix is kept as two stems, the soundscape
+(`mix/<name>.bed.mp4`) and the music (`mix/music/<slot>.mp4`, shared by every mix that plays the piece), so the page can
+set the music's level against the soundscape (music/explorer.py). No
 reverb, no distance or direction model beyond a one-shot's random pan, no weather sounds of the weather record (thunder),
-no silence between music tracks. Mixes hold Skyrim's and the mods' sounds: they live under out/ and in the private
-bucket (nw/explorer/mix/), never in git.
+no silence between music tracks. The soundscape stems hold Skyrim's and the mods' sounds: they live under out/, never in git.
 """
 from __future__ import annotations
 
@@ -41,8 +42,9 @@ from tools.newworld import soundscape as S  # noqa: E402
 from tools.newworld import soundscape_mix as M  # noqa: E402
 from tools.newworld.music import soundtrack as T  # noqa: E402
 
-VERSION, MIX_VERSION = "4", "1"
-# the page holds at most 256 MiB, most of it the music: 93 mixes of 120 s fit at 64 kbit/s (about 0.94 MB each).
+VERSION, MIX_VERSION = "5", "2"
+# the page holds at most 256 MiB: each mix is two stems the page mixes itself (its music level is the listener's slider),
+# the soundscape (one a mix) and the music (one a piece, shared); 120 s at 64 kbit/s is about 0.94 MB a stem.
 # AAC-LC (an .mp4 file: the page host serves .mp4, not .m4a) plays in Safari and Chrome from a plain audio element; measured on three quiet mixes against the
 # 112 kbit/s MP3 it keeps 63-74 % of the energy above 8 kHz where MP3 at 64 kbit/s keeps 40 % (Opus kept more but is
 # not sure to play in Safari on an iPad)
@@ -51,9 +53,9 @@ MIX_SECONDS, SR = 120, 44100
 PAGE_GAIN_DB = 1.5   # the loudest one-shot (the mud-flat crackle) peaks at 0.3 dBTP at +5: kept under -3
 MUSIC_CATEGORY_DB = -10.03   # AudioCategoryMUS 0.7 x default slider 0.5 x _AudioCategoryMaster 0.9
 AMBIENT_CATEGORY_DB = -1.83  # AudioCategoryAMB/AMBr 1.0 x AudioCategorySFX 0.9 (slider 1.0) x _AudioCategoryMaster 0.9
+AT = {"day": 13.0, "night": 1.0}   # the moment each mix is heard at: a descriptor with its own hours plays if they hold it
 RARE = ["murkwood", "valley-of-storms", "barsaebica"]   # the regions of the six drafted places of Act I
 CACHE = Path.home() / ".argonia/cache/explorer-mix"
-BUCKET = M.BUCKET + "/nw/explorer/mix"
 
 
 def regs():
@@ -88,7 +90,7 @@ def combos() -> list[dict]:
         for per in ("day", "night"):
             add(f"town-{r}-{per}", r, per, False, slot, "town", "The region's towns", f"{per.title()}, fair weather")
     for c in out:
-        c["entries"] = M.entries(c["region"], c["period"], c["rain"])
+        c["entries"] = M.entries(c["region"], c["period"], c["rain"], at=AT[c["period"]])
     # render order: the drafted places' regions first, then the cities and towns, then the other regions
     return sorted(out, key=lambda c: 0 if c["region"] in RARE and c["kind"] in ("explore", "combat") else 1 if c["kind"] in ("city", "town") else 2)
 
@@ -98,7 +100,8 @@ def mix_key(c: dict, files: dict) -> str:
     P = S.pieces()
     parts = {"v": MIX_VERSION, "s": MIX_SECONDS, "h": [MUSIC_CATEGORY_DB, AMBIENT_CATEGORY_DB, T.TARGET_LUFS], "c": {k: c[k] for k in ("entries", "music")},
              "files": {e["src"]: files.get(e["src"]) for e in c["entries"]},
-             "kept": {e["src"]: [P[e["src"][6:]].get(k) for k in ("kept", "target_lufs", "highpass_hz")]
+             "levels": {e["src"]: S.levels()[e["src"]] for e in c["entries"] if e["src"] in S.levels()},
+             "kept": {e["src"]: [P[e["src"][6:]].get(k) for k in ("kept", "target_lufs", "highpass_hz", "attenuation_db")]
                       for e in c["entries"] if e["src"].startswith("piece:")}}
     return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -148,16 +151,18 @@ def music(slot: str):
     return a
 
 
-def stems(c: dict, src: dict, k: str) -> dict:
+def stems(c: dict, src: dict, k: str, with_music: bool = True, our_levels: bool = True) -> dict:
     """Each layer's stem (one per entry, plus the music) at its game level, before the headroom gain."""
     import numpy as np
     rng = random.Random(k)
     n = MIX_SECONDS * SR
     out = {}
-    m = music(c["music"])[:n]
-    a = np.zeros((n, 2), np.float32)
-    a[:len(m)] = m
-    out["music:" + c["music"]] = a * np.float32(10 ** (MUSIC_CATEGORY_DB / 20))
+    LV = S.levels() if our_levels else {}   # our copies' added attenuation; Skyrim's own side (music/gap.py) plays its records as they are
+    if with_music:
+        m = music(c["music"])[:n]
+        a = np.zeros((n, 2), np.float32)
+        a[:len(m)] = m
+        out["music:" + c["music"]] = a * np.float32(10 ** (MUSIC_CATEGORY_DB / 20))
     for e in c["entries"]:
         s = e["src"]
         if s not in src or not src[s]["files"]:
@@ -166,10 +171,10 @@ def stems(c: dict, src: dict, k: str) -> dict:
         stem = np.zeros((n, 2), np.float32)
 
         def clip():
-            if s.startswith("piece:"):
-                return ours(s[6:])
+            if s.startswith("piece:"):   # our piece at its target, less its descriptor's static attenuation, as the game plays it
+                return ours(s[6:]) * (10 ** (-float(S.pieces()[s[6:]].get("attenuation_db") or 0) / 20))
             f = rng.choice(src[s]["files"])[0]
-            return M.decode(M.CACHE / "src" / f) * (10 ** (-float(src[s]["attenuation_db"]) / 20))
+            return M.decode(M.CACHE / "src" / f) * (10 ** (-(float(src[s]["attenuation_db"]) + LV.get(s, 0)) / 20))
         if src[s]["loop"] or e["chance"] >= 1:
             x = clip()
             if len(x):
@@ -206,17 +211,27 @@ def level(a) -> float | None:
     return round(-0.691 + 10 * np.log10(z.mean()), 1)
 
 
-def mixed(c: dict, src: dict, mk: str):
-    """The mix at the game's levels, before the page gain, with its layers' levels: kept once as lossless FLAC (24 bit)
-    and JSON under CACHE/mix/<mix key>, so a change of page gain, bitrate or format re-encodes without mixing again."""
+FADE_S = 3
+
+
+def faded(a):
     import numpy as np
-    flac, js = CACHE / "mix" / f"{mk}.flac", CACHE / "mix" / f"{mk}.json"
+    fade = int(FADE_S * SR)
+    a = a.copy()
+    a[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
+    return a
+
+
+def mixed(c: dict, src: dict, mk: str):
+    """The soundscape stem (every layer but the music, summed) at the game's levels, before the page gain, with every
+    layer's level (the music's too): kept once as lossless FLAC (24 bit) and JSON under CACHE/mix/<mix key>, so a change
+    of page gain, bitrate or format re-encodes without mixing again."""
+    import numpy as np
+    flac, js = CACHE / "mix" / f"{mk}.bed.flac", CACHE / "mix" / f"{mk}.json"
     if flac.exists() and js.exists():
         return pcm(flac), json.loads(js.read_text())
     st = stems(c, src, mk)
-    mix = sum(v for v in st.values() if v is not None)
-    fade = int(3 * SR)
-    mix[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)[:, None]
+    bed = faded(sum(v for s, v in st.items() if v is not None and not s.startswith("music:")))
     ent = {e["src"]: e for e in c["entries"]}
     layers = []
     for s, v in st.items():
@@ -227,25 +242,54 @@ def mixed(c: dict, src: dict, mk: str):
                        "lufs": level(v), "missing": v is None})
     flac.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "flac",
-                    "-sample_fmt", "s32", str(flac)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
+                    "-sample_fmt", "s32", str(flac)], input=np.clip(bed, -1, 1).astype(np.float32).tobytes(), check=True)
     js.write_text(json.dumps(layers))
-    return mix, layers
+    return bed, layers
+
+
+def encode(a, dst: Path) -> float:
+    """A stem at the page gain through the encoder; its peak sample in dBFS."""
+    import numpy as np
+    a = a * np.float32(10 ** (PAGE_GAIN_DB / 20))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *ENCODE,
+                    str(dst)], input=np.clip(a, -1, 1).astype(np.float32).tobytes(), check=True)
+    return round(20 * float(np.log10(float(np.abs(a).max()) or 1e-9)), 2)
+
+
+def music_stem(slot: str, out: Path) -> Path:
+    """One music piece's stem, shared by every mix that plays it: the piece as the pack builds it at the music
+    category's level, MIX_SECONDS long with the same fade, keyed by what decides it."""
+    import numpy as np
+    k = hashlib.sha1(json.dumps([VERSION, slot, T.TARGET_LUFS, MUSIC_CATEGORY_DB, MIX_SECONDS, ENCODE, PAGE_GAIN_DB]).encode()).hexdigest()[:12]
+    dst = out / "mix" / "music" / f"{slot}{EXT}"
+    stamp = dst.with_suffix(".key")
+    if dst.exists() and stamp.exists() and stamp.read_text() == k:
+        return dst
+    n = MIX_SECONDS * SR
+    m = music(slot)[:n]
+    a = np.zeros((n, 2), np.float32)
+    a[:len(m)] = m
+    encode(faded(a * np.float32(10 ** (MUSIC_CATEGORY_DB / 20))), dst)
+    stamp.write_text(k)
+    return dst
 
 
 def render(c: dict, src: dict, mk: str, k: str, dst: Path) -> dict:
-    """The page's file: the kept mix at the page gain through the encoder, measured."""
-    import numpy as np
-    mix, layers = mixed(c, src, mk)
-    mix = mix * np.float32(10 ** (PAGE_GAIN_DB / 20))
-    peak = float(np.abs(mix).max())
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([T.FFMPEG, "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *ENCODE,
-                    str(dst)], input=np.clip(mix, -1, 1).astype(np.float32).tobytes(), check=True)
-    lufs, tp = T.loudness(dst)
+    """The page's soundscape stem: the kept stem at the page gain through the encoder, measured; the music is its own stem."""
+    import math
+    bed, layers = mixed(c, src, mk)
+    peak = encode(bed, dst)
     layers = [{**{x: v for x, v in l.items() if x != "lufs"},
                "lufs_in_mix": None if l["lufs"] is None else round(l["lufs"] + PAGE_GAIN_DB, 1)} for l in layers]
+    lv = {**{e["src"]: S.levels()[e["src"]] for e in c["entries"] if e["src"] in S.levels()},
+          **{e["src"]: float(S.pieces()[e["src"][6:]].get("attenuation_db") or 0) for e in c["entries"] if e["src"].startswith("piece:")}}
+    loops = [l["lufs_in_mix"] for l in layers if l["layer"] != "music" and l["loop"] and l["lufs_in_mix"] is not None]
     return {"key": k, **{x: c[x] for x in ("region", "period", "rain", "music", "kind", "title", "condition")},
-            "lufs": lufs, "true_peak": tp, "peak_sample": round(20 * np.log10(peak or 1e-9), 2), "layers": layers}
+            "music_target": T.TARGET_LUFS, "levels": lv, "bed_file": dst.name, "music_file": f"music/{c['music']}{EXT}",
+            "music_lufs_in_mix": next(l["lufs_in_mix"] for l in layers if l["layer"] == "music"),
+            "bed_lufs_in_mix": round(10 * math.log10(sum(10 ** (v / 10) for v in loops)), 1) if loops else None,
+            "peak_sample": peak, "layers": layers}
 
 
 def run(out: Path, dry: bool = False) -> list[tuple[str, bool]]:
@@ -257,15 +301,15 @@ def run(out: Path, dry: bool = False) -> list[tuple[str, bool]]:
     res = []
     for c in cs:
         k = key(c, files)
-        f = out / "mix" / f"{c['name']}{EXT}"
-        cur = man.get(c["name"], {}).get("key") == k and f.exists()
+        f = out / "mix" / f"{c['name']}.bed{EXT}"
+        cur = man.get(c["name"], {}).get("key") == k and f.exists() and (out / "mix" / "music" / f"{c['music']}{EXT}").exists()
         res.append((c["name"], cur))
         if dry or cur:
             continue
+        music_stem(c["music"], out)
         man[c["name"]] = render(c, src, mix_key(c, files), k, f)
         man_path.write_text(json.dumps(man, indent=1))
-        subprocess.run(["aws", "s3", "cp", str(f), f"{BUCKET}/{f.name}", "--region", "eu-west-2", "--only-show-errors"], check=False)
-        print(c["name"], man[c["name"]]["lufs"], man[c["name"]]["true_peak"], flush=True)
+        print(c["name"], man[c["name"]]["music_lufs_in_mix"], man[c["name"]]["bed_lufs_in_mix"], flush=True)
     if not dry:
         for name in set(man) - {c["name"] for c in cs}:
             man.pop(name)
