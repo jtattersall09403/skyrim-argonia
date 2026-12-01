@@ -176,6 +176,22 @@ def test_a_tree_moved_in_the_stroke_of_a_building_is_refused(tmp_path: Path):
     assert U.edit_faults(files, BASES, tmp_path) == []
 
 
+def test_a_tree_the_owner_moved_with_a_building_is_his(tmp_path: Path):
+    """A save that carries out the owner's own strokes (each op answers his note) moved the tree where he put it."""
+    rows = draft({})
+    files = {"place": {"place_id": "t", "source_id": "t"}, "spaces": {"exterior": {"refs": rows}}}
+    ed = tmp_path / "t" / "agent-edits"
+    ed.mkdir(parents=True)
+    mv = lambda i, dz, a: {"op": "ref.move", "space": "exterior", "id": i, "stroke": 1, "answers": a,  # noqa: E731
+                           "before": {"pos": [0, 0, 0]}, "after": {"pos": [0, 0, dz]}}
+    (ed / "a.json").write_text(json.dumps({"notes": [{"id": "g16", "by": "owner"}],
+                                           "ops": [mv("d.huta", -300, "g16"), mv("d.tree", -300, "g16")]}))
+    assert U.edit_faults(files, BASES, tmp_path) == []
+    # an agent's own stroke answering a note that is not the owner's still counts
+    (ed / "a.json").write_text(json.dumps({"notes": [], "ops": [mv("d.huta", -300, "lead"), mv("d.tree", -300, "lead")]}))
+    assert len(U.edit_faults(files, BASES, tmp_path)) == 1
+
+
 def test_a_placed_piece_keeps_its_height_through_any_later_seating():
     from tools.places.seat import pin, seat_all
     G = flat(100.0)

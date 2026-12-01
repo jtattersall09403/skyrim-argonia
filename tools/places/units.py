@@ -1311,8 +1311,14 @@ def moved_by_buildings(files: dict, bases: dict, places: Path | None = None) -> 
     rows = {r["id"]: r for r in files["spaces"]["exterior"]["refs"]}
     owed: dict[str, float] = {}
     for f in sorted(pdir.glob("*.json")) if pdir.is_dir() else []:
+        save = json.loads(f.read_text())
+        # a move that answers one of the owner's notes carries out his own placement (a tree he took into a tent's
+        # unit and moved with it): his hand, never an agent's building dragging a tree
+        his = {n.get("id") for n in save.get("notes") or [] if n.get("by") == "owner"}
         strokes: dict = {}
-        for op in json.loads(f.read_text()).get("ops") or []:
+        for op in save.get("ops") or []:
+            if op.get("answers") in his:
+                continue
             if op.get("op") == "ref.move" and op.get("space", "exterior") == "exterior":
                 strokes.setdefault(op.get("stroke"), []).append(op)
         for group in strokes.values():
