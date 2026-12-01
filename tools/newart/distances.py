@@ -8,12 +8,14 @@ from playwright.sync_api import sync_playwright
 
 def face_on(glb: str) -> str:
     """A copy turned so the piece faces the camera, from its real vertices: its thinnest axis along Z (toward the
-    viewer), of the other two the one nearer the vertical along Y, standing on the ground, centred."""
+    viewer), of the other two the one nearer the vertical along Y, standing on the ground, centred. A path ending in
+    ':flip' is turned the other way round (a two-faced piece, a disc or a drum, whose faces' normals cancel out)."""
     import numpy as np, trimesh
+    flip = glb.endswith(":flip"); glb = glb[:-5] if flip else glb
     sc = trimesh.load(glb); v = sc.to_geometry().vertices; w, V = np.linalg.eigh(np.cov((v - v.mean(0)).T))
     thin, a, b = V[:, 0], V[:, 1], V[:, 2]
     main = max(sc.dump(), key=lambda g: len(g.faces))                   # the face that carries the picture: the busiest shape
-    if (main.area_faces[:, None] * main.face_normals).sum(0) @ thin < 0: thin = -thin
+    if ((main.area_faces[:, None] * main.face_normals).sum(0) @ thin < 0) != flip: thin = -thin
     up = a if abs(a[1]) > abs(b[1]) else b; up = up if up[1] > 0 else -up; side = np.cross(up, thin)
     R = np.eye(4); R[:3, :3] = np.array([side, up, thin])
     sc.apply_transform(R); bb = sc.bounds; sc.apply_translation([-(bb[0][0] + bb[1][0]) / 2, -bb[0][1], -(bb[0][2] + bb[1][2]) / 2])
