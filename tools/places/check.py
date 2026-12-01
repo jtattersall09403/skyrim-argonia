@@ -427,7 +427,7 @@ def load(place_id: str, out: Path, shared: dict | None = None) -> dict:
         n.space = edid.get(n.space, n.space) if n.space != "exterior" else n.space
     from tools.places.stock import verify as stock_verify
     return {"place_id": place_id, "plan": plan, "dump": dump, "facts": facts, "navs": navs, "gives": gives_of(place_id),
-            "place_dir": B.PLACES / place_id, "stock": stock_verify.load(place_id, plan, dump, esp)}
+            "place_dir": B.PLACES / place_id, "stock": stock_verify.load(place_id, plan, dump, esp), "esp": esp}
 
 
 def gives_of(place_id: str) -> list[dict]:
@@ -585,6 +585,36 @@ def check_plugin(ctx) -> list[str]:
                    f"older than its shards' plans; write it again with this tree's tool (`python -m tools.places build`)")
     if B.WORLD not in d["masters"]:
         bad.append(f"not mastered on {B.WORLD}: masters {d['masters']}")
+    if ctx.get("esp"):
+        bad += own_texture_paths(ctx["plan"].get("own") or [], ctx["esp"])
+    return bad
+
+
+def texture_rel(p: str) -> str:
+    """A texture set's path as the game stores it: under textures\\, the leading `textures\\` dropped (only that one)."""
+    q = p.replace("/", "\\")
+    return q[len("textures\\"):] if q.lower().startswith("textures\\") else q
+
+
+def own_texture_paths(own: list[dict], esp) -> list[str]:
+    """Each texture set of ours the plan asked for, read back from the built plugin: its diffuse (TX00) and normal (TX01)
+    are the plan's paths under textures\\, so a writer that mangles a path (a `textures\\` inside a folder's name) is
+    caught at the build, never in the game."""
+    want = {r["edid"]: r for r in own if r.get("kind") == "txst"}
+    if not want:
+        return []
+    from tools.argonia_world.esm import Plugin
+    got = {r.edid: r for r in Plugin.read(esp, {"TXST"}).records("TXST") if r.edid in want}
+    bad = []
+    for edid, r in sorted(want.items()):
+        rec = got.get(edid)
+        if rec is None:
+            bad.append(f"texture set {edid}: not in the plugin")
+            continue
+        for sig, field in (("TX00", "diffuse"), ("TX01", "normal")):
+            exp = texture_rel(r[field]) if r.get(field) else None
+            if (rec.zstr(sig) or None) != exp:
+                bad.append(f"texture set {edid}: {sig} is {rec.zstr(sig)!r}, the plan asked {exp!r}")
     return bad
 
 
