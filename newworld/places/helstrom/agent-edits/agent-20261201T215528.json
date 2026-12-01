@@ -1,0 +1,1570 @@
+{
+ "save_id": "agent-20261201T215528",
+ "place_id": "helstrom",
+ "name": "signs: the hung discs, ties and chimes re-filed as clutter by signhang (the beams stay statics), so the overlap check reads a sign as hung, not as standing inside its house",
+ "at": "2026-12-01T21:55:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVEBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVEBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82625.0,
+     70798.04,
+     394.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVEDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVEDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "static",
+    "pos": [
+     -82670.97,
+     70811.19,
+     352.75
+    ],
+    "rot": [
+     4.71239,
+     4.71239,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVEDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVEDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "static",
+    "pos": [
+     -82579.03,
+     70811.19,
+     352.75
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVETIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -82625.0,
+     70795.79,
+     390.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVETIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -82625.0,
+     70826.59,
+     390.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNMARKETCAVECHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNMARKETCAVECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "static",
+    "pos": [
+     -82624.18,
+     70770.49,
+     377.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVEBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82625.0,
+     70798.04,
+     394.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVEDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -82670.97,
+     70811.19,
+     352.75
+    ],
+    "rot": [
+     4.71239,
+     4.71239,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVEDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -82579.03,
+     70811.19,
+     352.75
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82625.0,
+     70795.79,
+     390.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82625.0,
+     70826.59,
+     390.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNMARKETCAVECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -82624.18,
+     70770.49,
+     377.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's mark at the Market Cave's mouth, where the source hung its (wrong-trade, foreign) alchemist board: Weighs-Every-Coin trades inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65499.66,
+     56928.33,
+     289.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYDISCA",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "static",
+    "pos": [
+     -65490.24,
+     56975.2,
+     247.75
+    ],
+    "rot": [
+     4.71239,
+     6.2029,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 9,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYDISCB",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "static",
+    "pos": [
+     -65482.87,
+     56883.56,
+     247.75
+    ],
+    "rot": [
+     1.5708,
+     0.08029,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 10,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -65501.91,
+     56928.15,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 11,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -65471.21,
+     56930.62,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 12,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYCHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "static",
+    "pos": [
+     -65527.05,
+     56925.29,
+     272.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2029
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 13,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65499.66,
+     56928.33,
+     289.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYDISCA",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "clutter",
+    "pos": [
+     -65490.24,
+     56975.2,
+     247.75
+    ],
+    "rot": [
+     4.71239,
+     6.2029,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYDISCB",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "clutter",
+    "pos": [
+     -65482.87,
+     56883.56,
+     247.75
+    ],
+    "rot": [
+     1.5708,
+     0.08029,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65501.91,
+     56928.15,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65471.21,
+     56930.62,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSMITHYCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -65527.05,
+     56925.29,
+     272.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2029
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 14,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83125.94,
+     76705.56,
+     330.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 15,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "static",
+    "pos": [
+     -83088.4,
+     76675.96,
+     288.75
+    ],
+    "rot": [
+     1.5708,
+     1.18159,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 16,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "static",
+    "pos": [
+     -83173.46,
+     76710.84,
+     288.75
+    ],
+    "rot": [
+     4.71239,
+     5.1016,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 17,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83125.09,
+     76707.65,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 18,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83136.78,
+     76679.15,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 19,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERCHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "static",
+    "pos": [
+     -83116.25,
+     76731.37,
+     313.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.96
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 20,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83125.94,
+     76705.56,
+     330.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83088.4,
+     76675.96,
+     288.75
+    ],
+    "rot": [
+     1.5708,
+     1.18159,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83173.46,
+     76710.84,
+     288.75
+    ],
+    "rot": [
+     4.71239,
+     5.1016,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83125.09,
+     76707.65,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83136.78,
+     76679.15,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -83116.25,
+     76731.37,
+     313.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.96
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 21,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGEBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGEBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -64360.92,
+     48460.86,
+     374.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 22,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGEDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGEDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "static",
+    "pos": [
+     -64327.39,
+     48426.78,
+     332.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 23,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGEDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGEDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "static",
+    "pos": [
+     -64407.4,
+     48472.05,
+     332.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 24,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGETIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -64359.81,
+     48462.82,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 25,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGETIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -64374.98,
+     48436.02,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 26,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLODGECHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLODGECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "static",
+    "pos": [
+     -64348.07,
+     48485.25,
+     357.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 27,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -64360.92,
+     48460.86,
+     374.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -64327.39,
+     48426.78,
+     332.75
+    ],
+    "rot": [
+     1.5708,
+     1.05592,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGEDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -64407.4,
+     48472.05,
+     332.75
+    ],
+    "rot": [
+     4.71239,
+     5.22726,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -64359.81,
+     48462.82,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -64374.98,
+     48436.02,
+     370.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65646
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLODGECHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -64348.07,
+     48485.25,
+     357.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08567
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the lodge's mark at the head of the pier, over its edge, facing walkers on the pier: the Boatmen's Lodge is the hold of the ship moored at its end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 28,
+   "at": "2026-12-01T21:55:28Z"
+  }
+ ]
+}
