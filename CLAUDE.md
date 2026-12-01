@@ -12,6 +12,7 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
 
 ## Session start
 
+- Read the handover (`~/.argonia/state/handover.md`): open lanes with their worktree, branch and brief, jobs, and the last lead's notes; restart each unfinished lane from it (owner, #117, 2026-12-01).
 - Read [PLAN](docs/PLAN.md), [PROGRESS](docs/PROGRESS.md) and the current phase's file in `docs/phases/`; that file is the work and is edited as it goes.
 - Read the owner inbox (`tooling/owner_inbox.py --unread`) and his items (`--items`); an owner reply is split into items and acknowledged on its issue before anything else.
 - Read [skill-fixes](docs/skill-fixes.md): lessons owed to the skills once the owner verifies a fix.

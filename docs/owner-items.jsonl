@@ -110,3 +110,4 @@
 {"kind": "item", "issue": 94, "k": 22, "comment": 7324920292, "date": "2026-12-01", "item": "Archon's fletcher uses the smith's weapons banner: yes", "state": "done", "commit": "2267306cf", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7325207484", "confirmed_at": "2026-12-01T20:44:57Z"}
 {"kind": "ack", "issue": 94, "at": "2026-12-01T20:40:16Z", "url": ""}
 {"kind": "ack", "issue": 108, "at": "2026-12-01T20:40:29Z", "url": ""}
+{"kind": "item", "issue": 117, "k": 6, "comment": 7325204092, "date": "2026-12-01", "item": "Add the handover line to CLAUDE.md's session start (the studio is closed)", "state": "done", "commit": "", "confirm": ""}
