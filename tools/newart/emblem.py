@@ -5,6 +5,9 @@ usage:
     python3 tools/newart/emblem.py mask  STENCIL.png OUT.png               # the stencil cut to a soft two-tone mask
     python3 tools/newart/emblem.py paint SPEC.json OUTDIR                   # every piece of the spec painted, its model built
 
+A piece may carry `recolour` ({texture, model, texture_key} of another held cloth): its cloth is first recoloured to
+that cloth's colour and lightness range, keeping its own weave, wear and fraying (a tattered banner in pale linen).
+
 A stencil is a generated picture of the mark, black on a light ground. `mask` takes the ground's level from the
 picture's border, so a paper-coloured or slightly shaded ground still cuts clean, crops to the mark and pads it square.
 
@@ -151,6 +154,21 @@ def fit_box(c: np.ndarray, stencil: Image.Image) -> list:
     return [(cx - side / 2) / W, (cy - side / 2) / H, (cx + side / 2) / W, (cy + side / 2) / H]
 
 
+def recolour(tex: Image.Image, cmask: np.ndarray, ref: Image.Image, rmask: np.ndarray) -> Image.Image:
+    """A cloth's colour moved onto another's: the cloth's own light and dark (weave, wear, stains, the darker fraying at
+    its holes) kept in order, its lightness mapped through the reference cloth's lightness distribution (a histogram
+    match over the cloth each shows), its hue and saturation those of the reference's average. The cut edge (alpha) is kept."""
+    t = np.asarray(tex.convert("RGB"), float); r = np.asarray(ref.convert("RGB"), float)
+    lt, lr = t.mean(-1), r.mean(-1); src = np.sort(lt[cmask]); dst = np.sort(lr[rmask])
+    q = np.interp(lt, src, np.linspace(0, 1, len(src)))                       # each pixel's rank among the cloth's own
+    new_l = np.interp(q, np.linspace(0, 1, len(dst)), dst)
+    chroma = r[rmask].mean(0) / r[rmask].mean()                               # the reference's hue, as a ratio over its grey
+    out = np.clip(new_l[..., None] * chroma, 0, 255)
+    im = Image.fromarray(out.round().astype(np.uint8))
+    if "A" in tex.getbands(): im.putalpha(tex.getchannel("A"))
+    return im
+
+
 def paint(spec: dict, outdir: Path) -> dict:
     from tools.places.assets.dds import decode
     from tools.newart.held import held
@@ -160,6 +178,11 @@ def paint(spec: dict, outdir: Path) -> dict:
         tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
         if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
             tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
+        if p.get("recolour"):       # the cloth takes another held cloth's colour and tone range: {"texture", "model", "texture_key"} of that cloth
+            rc = p["recolour"]; rs = Path(rc["texture"]); rt = decode(rs.read_bytes()) if rs.suffix.lower() == ".dds" else Image.open(rs)
+            rt = rt if isinstance(rt, Image.Image) else Image.fromarray(rt)
+            if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
+            tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
         mk = mask(Path(p["stencil"]), size=2048)
         if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
             p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)

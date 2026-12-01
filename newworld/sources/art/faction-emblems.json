@@ -104,11 +104,11 @@
   {
    "id": "lampbearers",
    "label": "The Lampbearers",
-   "line": "Soulrest's investigators: a hanging iron lantern with its flame and four short rays, amber on black.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 05",
+   "line": "Soulrest's investigators: a hanging iron lantern with its flame and four short rays, amber on pale linen.",
+   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's tattered banner 47, its cloth recoloured to the pale undyed linen of banner 26",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Moved onto the plain linen cloth (Incaendo 26), its lamp dyed darker than the cloth: their black cloth (05) is mostly holes, and the emblem fell across them.",
+   "why": "Hangs on the same tattered cloth as the other eight (Incaendo 47: its alpha cut, ragged hem and weave kept), recoloured to the pale undyed linen of the plain banner (26) by emblem.py's recolour (lightness matched to the linen's range, so the cloth's wear and darker fraying show), its lamp dyed darker than the cloth. The plain linen banner's straight sides and rounded hem were refused as untattered; their own black cloth (05) is mostly holes.",
    "group": "making"
   },
   {
