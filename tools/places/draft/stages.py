@@ -512,7 +512,10 @@ def venue(st: Standing) -> dict | None:
     door = next((r["pos"] for r in refs if (r.get("door") or {}).get("to_space") == "exterior" and r.get("pos")), None)
     bases = dict(st.bases)
     bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))
-    return {"space": inn, **people.venue_holds(refs, bases, door)}
+    holds = people.venue_holds(refs, bases, door)
+    if not holds["seats"] + holds["idles"]:
+        return None      # nothing read as a seat or a spot (pieces with no known base): not measured, so no cap
+    return {"space": inn, **holds}
 
 
 def people_stage(st: Standing, log=print) -> None:
@@ -563,7 +566,7 @@ def people_stage(st: Standing, log=print) -> None:
         f"wander to set; outdoors at {len(spots)} public spots; indoors at 13:00 {got['shares']['13']:.0%} "
         f"(measure {got['shares']['measure13']:.0%}), at 21:00 {got['shares']['21']:.0%} "
         f"(measure {got['shares']['measure21']:.0%})")
-    if got.get("venue"):
+    if got.get("venue") and hold:
         v = got["venue"]
         log(f"draft people {st.place_id}: the evening's guests at {v['space']}: {v['guests']} (the kind's share "
             f"{v['wanted']}, the venue takes {v['cap']}: {hold['seats']} seats and {hold['idles']} standing spots, "
