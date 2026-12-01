@@ -1,10 +1,6 @@
-The build VM has been started (by the owner from the AWS console, or by the wake workflow). The previous session did
-not stop itself cleanly, so its work may be part-way: it may have been stopped as idle (the idle timer, or the
-CloudWatch CPU backstop while it waited on a long AWS step), stopped by hand, or Claude Code may have died. The VM is
-on demand, so it was not a spot reclaim. Nothing is assumed lost: pick the work up from where the tree and the jobs
-show it got to, following CLAUDE.md.
+The build VM has been started and the last session did not stop itself cleanly, so work may be part-way (an idle stop, a stop by hand, or Claude Code dying). This may be a fresh session: nothing of the last conversation is here, and everything needed is in the files. Following CLAUDE.md:
 
-1. `cat ~/.argonia/state/agent-wake-pending` (a background job that ended while no session was alive leaves its line there); act on it, then delete the file.
-2. Read docs/PLAN.md and docs/PROGRESS.md, `git log -10` and `git status`, `tooling/job_guard.sh status`, and run `python3 tooling/owner_inbox.py --unread` for owner comments since the last stop.
-3. Continue the current phase from the last commit, the uncommitted files in the tree and the jobs. Long jobs resume under `tooling/job_guard.sh`.
-4. Stop only when the work is complete or a blocker needs the owner; then post to the owner (`tooling/owner_inbox.py --post`) and run `tooling/agent_stop.sh "<why>"`.
+1. Read `~/.argonia/state/handover.md` (open lanes with worktree, branch and brief; jobs; the last lead's notes), then `cat ~/.argonia/state/agent-wake-pending`, act on it and delete the file.
+2. Do CLAUDE.md's session start: PLAN, PROGRESS, the current phase file, the owner inbox (`tooling/owner_inbox.py --unread` and `--items`), the studio notes, skill-fixes; then `git log -10`, `git status` and `tooling/job_guard.sh status`.
+3. Continue the current phase from the last commit, the tree and the jobs. A lane the handover lists as handed back is landed; one not handed back gets a new agent of its type on its worktree with its whole brief (the file the handover names), told to continue from its branch. Long jobs resume under `tooling/job_guard.sh`.
+4. Keep the handover current: `tooling/handover.py note "<line>"` for what is promised to the owner and what comes next. Stop only when the work is complete or a blocker needs the owner; then post to the owner and run `tooling/agent_stop.sh "<why>"`.

@@ -136,6 +136,34 @@ main tree and from every lane worktree. `mods/` (the mod cache) and every other 
 | The tidy ran only when someone asked, and archived to the bucket, which the owner's rule "delete, never archive" had since ruled out; so it was not run. | It deletes, and runs from the four triggers above. |
 | A session that died left its worktree locked. | A lock counts only while the process it names is alive. |
 
+## Waking the build machine: a fresh session reads the handover
+
+The build machine starts at boot, from the owner's GitHub words (the wake workflow), from the studio's address, or
+from the console. `infra/build-vm/resume.sh` (run by `argonia-resume.service` at boot and by the watchdog when Claude
+died without a reboot) picks a mode from the clean-stop marker and the inbox: `resume` (work was part-way), `wake`
+(the owner wrote, or a job ended, after a clean stop) or `idle` (nothing to do; Claude waits at its prompt, reading
+nothing). A studio start never resumes. While Claude is alive, `owner-wake.sh` types the wake prompt into the live
+session instead (`tmux argonia:0`), and a chain's end reaches it through `state/agent-wake-pending`.
+
+A resume or a wake then starts a **fresh** session with its prompt (`infra/build-vm/prompts/resume.md` or `wake.md`):
+read `~/.argonia/state/handover.md`, the wake-pending file and CLAUDE.md's session start. It continues the last
+conversation (`claude --continue`) only while the prompt cache is still warm: the lead's transcript written within
+`WAKE_RESUME_WARM_MIN` minutes (default 50; the cache here lives an hour; set it in the environment or in
+`state/wake-resume-warm-min`). Continuing a cold conversation reads its whole context back at cache-write price: the
+lead's resumes cost 340,000 to 800,000 tokens each, a fresh start about 30,000 before it reads the session-start
+files. Parallel lane sessions are reopened only with a continued resume. The rule is `tooling/handover.py decide`;
+`resume.sh --dry` prints the mode, the session kind and the command without starting anything.
+
+A fresh session knows nothing of the last conversation, so what matters is in files: `tooling/handover.py write`
+puts the last lead's open lanes (each agent whose worktree still exists: worktree, branch, brief's first line and the
+whole brief under `state/handover-briefs/`, last commit, uncommitted files, whether it handed back), the jobs, the stop's
+reason and the lead's notes (`handover.py note "<line>"`: promises to the owner, what is next) into
+`state/handover.md`. It is written at a clean stop (`tooling/agent_stop.sh`), every 10 minutes while Claude runs (the
+watchdog) and at every boot before Claude starts. A fresh session cannot message an old session's agents: a lane not
+handed back gets a new agent of its type on its worktree with its whole brief, told to continue from its branch; one
+handed back is landed. Permissions are the same either way: both run
+`claude --permission-mode auto --model claude-fable-5-2 --effort medium` with the project's `.claude/settings.json`.
+
 ## Interrupts: the job queue survives a reboot
 
 The build VM is a spot instance (reclaimed twelve times on 2026-11-02) and comes back within minutes. Every

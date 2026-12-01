@@ -10,8 +10,9 @@ and method.
    checkpointed as they pass, keyed by the step's inputs (never by the repository commit), and a rerun skips every
    step already done for the same inputs. The LOD build (`infra/gpu-box/lod.sh`) keeps a marker per step on the
    play machine, and a tool still running when the driver comes back is attached and waited for, never restarted.
-   Jobs run under `tooling/job_guard.sh` and relaunch at boot from their spool (`tooling/job_resume.sh`); lanes
-   resume from their transcripts, their worktrees keep uncommitted files, and they commit each proven step.
+   Jobs run under `tooling/job_guard.sh` and relaunch at boot from their spool (`tooling/job_resume.sh`); a woken
+   lead starts fresh and restarts open lanes from the handover (`tooling/handover.py`: worktree, branch, brief), their
+   worktrees keep uncommitted files, and they commit each proven step.
 2. **Every agent plans its own work this way**: it expects frequent interruptions, and any tool or method it finds
    that is not interrupt-proof it makes so before using it again. No agent asks whether to pay for a machine to
    avoid interruptions; the rule is to lose nothing.

@@ -8,7 +8,8 @@
 | `shell_guard.py` | Claude Code Bash hook: no sleep or polling, no destructive git, no pkill, no reading secrets |
 | `lane_commit.sh` | Commits exact paths and lands them on main; never stashes or checks out |
 | `job_guard.sh`, `job_resume.sh` | Long jobs in the background that survive a spot reclaim and resume at boot (decision 0037); the play-machine lock |
-| `agent_stop.sh` | Stops idle machines when the agent is done |
+| `agent_stop.sh` | Records a clean stop and writes the handover; the machine then idle-stops |
+| `handover.py` | The lead's handover for the fresh session a wake starts (open lanes, jobs, notes) and the wake rule: fresh, or continue while the prompt cache is warm |
 | `worktree.sh` | A clean worktree at origin/main for a parallel agent |
 | `lane_land.sh` | Lands a lane: rebase on main, the gate, push, the main tree fast-forwarded, the worktree and branch removed |
 | `disk.sh`, `tidy.py` | What fills the build VM's disk, and the one tidy of disk, lane worktrees and bucket; runs by itself (docs/machine-moves.md) |

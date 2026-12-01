@@ -8,6 +8,11 @@
 #   marker + a new owner comment woken by a reply: read the owner's comments and act on them
 #   marker, nothing new          the owner started the machine: Claude waits at its prompt, nothing resumes
 #
+# A resume or a wake starts a fresh session with its prompt, which reads the handover (tooling/handover.py) and the
+# session start of CLAUDE.md; it continues the last conversation only while its prompt cache is warm (the lead's
+# transcript written within WAKE_RESUME_WARM_MIN minutes, default 50, set in the environment or in
+# state/wake-resume-warm-min).
+#
 # A studio start never resumes: the play switch tags the instance argonia-studio-start=<time> just before it starts
 # it for the owner opening the studio's address, and a boot within 10 minutes of that tag is a studio start. Work a
 # resume was owed is kept in state/resume-owed and resumed at the next start that is not the studio's. An owner
@@ -15,7 +20,7 @@
 #
 # An agent that stops on purpose writes the marker with tooling/agent_stop.sh; idle-stop.sh writes it when the
 # machine goes idle; the UserPromptSubmit hook in .claude/settings.json clears it when any work starts.
-#   resume.sh --dry   print the mode it would choose, start nothing
+#   resume.sh --dry   print the mode, the session kind and the command it would run, start nothing
 #   STUDIO_TAG=<utc>  the tag's value instead of asking AWS (tests)
 set -euo pipefail
 DRY=0; [ "${1:-}" = "--dry" ] && DRY=1
@@ -100,17 +105,29 @@ elif [ "$mode" = idle ] && [ -f "$STATE/resume-owed" ]; then
 fi
 [ $DRY = 1 ] || [ "$mode" = idle ] || rm -f "$STATE/resume-owed"
 
+# Fresh or continued (owner, #117): continuing an old conversation reads its whole context back, at uncached price once
+# the prompt cache has lapsed (a resume of the lead cost 340k to 800k tokens of cache write). So a resume or a wake
+# starts a fresh session that reads the handover (tooling/handover.py, written here first), unless the lead's
+# transcript was written within WAKE_RESUME_WARM_MIN minutes (default 50; the cache lives an hour): then --continue.
+H="$(dirname "$0")/../../tooling/handover.py"
+[ $DRY = 1 ] || python3 -I "$H" write >/dev/null 2>&1 || true
+read -r session why < <(python3 -I "$H" decide --mode "$mode" 2>/dev/null || printf 'fresh\thandover.py failed\n')
 case "$mode" in
-  resume) cmd="$CLAUDE --continue \"\$(cat infra/build-vm/prompts/resume.md)\" || $CLAUDE \"\$(cat infra/build-vm/prompts/resume.md)\"" ;;
-  wake)   cmd="$CLAUDE --continue \"\$(cat infra/build-vm/prompts/wake.md)\" || $CLAUDE \"\$(cat infra/build-vm/prompts/wake.md)\"" ;;
-  idle)   cmd="$CLAUDE" ;;
+  resume) prompt=infra/build-vm/prompts/resume.md ;;
+  wake)   prompt=infra/build-vm/prompts/wake.md ;;
+  idle)   prompt="" ;;
 esac
-# Lanes come back only on a resume: an owner reply (wake) is one reader's work, and reopening every recent session
-# for it woke two agents on one reply (#76, 2026-11-17).
-lanes=off; [ "$mode" = resume ] && lanes=on
-if [ $DRY = 1 ]; then echo "start: $start"; echo "mode: $mode"; echo "lanes: $lanes"; exit 0; fi
-printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$mode" "$start" >> "$STATE/boots.log"
-logger -t argonia-resume "boot mode: $mode ($start start)"
+case "$session" in
+  continue) cmd="$CLAUDE --continue \"\$(cat $prompt)\" || $CLAUDE \"\$(cat $prompt)\"" ;;
+  fresh)    cmd="$CLAUDE \"\$(cat $prompt)\"" ;;
+  *)        cmd="$CLAUDE" ;;
+esac
+# Lanes come back only on a continued resume: an owner reply (wake) is one reader's work (#76, 2026-11-17), and a
+# fresh lead restarts open lanes from the handover, never by reading their old conversations back.
+lanes=off; [ "$mode" = resume ] && [ "$session" = continue ] && lanes=on
+if [ $DRY = 1 ]; then echo "start: $start"; echo "mode: $mode"; echo "session: $session ($why)"; echo "lanes: $lanes"; echo "command: $cmd"; exit 0; fi
+printf '%s %s %s %s\n' "$(date -u +%FT%TZ)" "$mode" "$start" "$session" >> "$STATE/boots.log"
+logger -t argonia-resume "boot mode: $mode ($start start), $session session: $why"
 # The tmux server is started in a scope of its own: started inside this unit it dies with it, at once when a timer's
 # oneshot (the watchdog, the owner wake) ends, and at boot whenever a later line of this script fails.
 scope=(); [ -n "${INVOCATION_ID:-}" ] && scope=(systemd-run --user --scope --quiet --collect)

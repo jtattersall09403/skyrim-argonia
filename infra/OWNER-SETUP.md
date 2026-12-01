@@ -10,7 +10,7 @@ Never paste a secret into chat, an issue, a commit or this file. Secrets go only
 - [x] `NEXUS_API_KEY` in `secrets.env` (Nexus profile, Site preferences, API keys; Premium).
 
 ## Starting the build VM
-EC2 (London) -> Instances -> `argonia-build` -> Instance state -> Start; wait for 2/2 checks. After an interruption: `tmux new -s argonia -c ~/skyrim-argonia`, then `claude --continue`.
+EC2 (London) -> Instances -> `argonia-build` -> Instance state -> Start; wait for 2/2 checks. The machine opens Claude itself (`infra/build-vm/resume.sh`); by hand after an interruption: `tmux new -s argonia -c ~/skyrim-argonia`, then `claude` and ask it to read `~/.argonia/state/handover.md` and do the session start.
 
 ## To do when recreating the play machine
 - [ ] GPU spot quota "All G and VT Spot Instance Requests" in **eu-west-3 (Paris)**: at least 4 vCPUs (one g6.xlarge).

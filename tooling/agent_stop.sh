@@ -15,4 +15,6 @@ mkdir -p "$HOME/.argonia/state"
 python3 -I -c 'import json,sys,datetime
 print(json.dumps({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "reason": sys.argv[1]}))' "$1" \
   > "$HOME/.argonia/state/clean-stop"
+# The handover (tooling/handover.py): open lanes, jobs and the lead's notes, for the fresh session the next wake starts.
+python3 "$(dirname "$0")/handover.py" write >/dev/null 2>&1 || echo "agent_stop: handover not written" >&2
 echo "clean stop recorded: $1"
