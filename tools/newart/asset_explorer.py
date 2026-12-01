@@ -52,6 +52,9 @@ def asset_records(records: Path = RECORDS) -> list:
         missing = [k for k in ("id", "stages", "best") if k not in a]
         if missing:
             raise SystemExit(f"asset explorer not built: {rec.name} has versions but no {', '.join(missing)}")
+        fees = a.get("fees")
+        if fees and "total" not in fees:      # the page prints the total; a record that lists its lines need not add them up
+            fees["total"] = round(sum(v for _, v in fees.get("lines", [])), 2)
         out.append(a)
     return out
 
