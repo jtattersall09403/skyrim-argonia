@@ -165,6 +165,11 @@ JUDGED = {
     "proving-ground": ("kingofthemurkmire.keebahollowlocation",
                        "Teiba's Hut alone, one plain domed Argonian hut whose one room holds every hall station, carried "
                        "onto the dry clearing; the rest of Keeba Hollow is left behind"),
+    "outlaw-camp-36-m80": ("campnewzainab.cluster.new-zainab.30.-1",
+                           "New Zainab's beach camp of twenty-five buildings by water, its yurts replaced by open "
+                           "lean-tos from Bonestrewn Grove: the one candidate with an interior for the leader's hut "
+                           "(Bonestrewn Grove has none, Wyrmstooth three people, the Stormcloak camp is Nordic) and "
+                           "with twelve people for the lookouts and boat crew (MN11's landing, the Hollow Tide Run)"),
 }
 for _pid, (_sid, _why) in JUDGED.items():
     FIXED[_pid] = (_sid, re.compile("^" + re.escape(_sid) + "$"))
