@@ -1,6 +1,8 @@
 {
  "version": 1,
- "names": {},
+ "names": {
+  "034D22:Skyrim.esm": "Garlic"
+ },
  "quest": {
   "id": "quest.pg.pg10",
   "editor_id": "ARG_PG_PG10",
@@ -236,7 +238,8 @@
      "id": "034D22:Skyrim.esm"
     },
     "container": "thing.pg10.box"
-   }
+   },
+   "name": "Garlic"
   },
   {
    "id": "thing.pg10.shrine",

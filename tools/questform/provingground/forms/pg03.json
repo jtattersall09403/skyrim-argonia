@@ -1,7 +1,8 @@
 {
  "version": 1,
  "names": {
-  "034CDF:Skyrim.esm": "Salt Pile"
+  "034CDF:Skyrim.esm": "Salt Pile",
+  "034D22:Skyrim.esm": "Garlic"
  },
  "quest": {
   "id": "quest.pg.pg03",
@@ -197,7 +198,8 @@
      "id": "034D22:Skyrim.esm"
     },
     "container": "thing.pg03.chest"
-   }
+   },
+   "name": "Garlic"
   }
  ],
  "lines": [
