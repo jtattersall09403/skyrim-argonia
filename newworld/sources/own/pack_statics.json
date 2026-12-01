@@ -16581,5 +16581,23 @@
     75.19
    ]
   ]
+ },
+ "ArgoniaOwn.esp:00C3DD": {
+  "edid": "ArgoniaPackSigninn",
+  "model": "JokerinesResources/SignInn/SignInn.nif",
+  "pack": "jokerine-misc-resources",
+  "bounds": [
+   [
+    -10.6,
+    -98.35,
+    -262.0
+   ],
+   [
+    9.31,
+    33.25,
+    18.0
+   ]
+  ],
+  "name": "Inn sign"
  }
 }

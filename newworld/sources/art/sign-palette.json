@@ -9,7 +9,8 @@
   "dunmer-shop-banner": "a Morrowind-style Dunmer shop banner, cloth on a hall wall, its trade shown by a picture",
   "dunmer-cloth-banner": "a Dunmer cloth banner of Raven Rock, its trade shown by a picture",
   "board-sign": "a painted board on a bracket or post in the Imperial and Nordic timber manner, its trade shown by a picture",
-  "woven-banner": "a cloth banner woven in a pattern, unmarked: colours for a hall or a household, or the ground of a mark"
+  "woven-banner": "a cloth banner woven in a pattern, unmarked: colours for a hall or a household, or the ground of a mark",
+  "picture-banner": "a cloth banner of Skyrim's hall-banner shape with a picture on its dark field: a guild's or trade's figure, drawn in pale line"
  },
  "pieces": [
   {
@@ -224,38 +225,38 @@
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F6",
-   "kind": "woven-banner",
+   "kind": "picture-banner",
    "trade": "",
-   "shows": "a cloth banner of Dawn of Skyrim's",
-   "words": "cloth banner hall"
+   "shows": "a hooded apprentice with a staff, in pale line on a blue-grey field",
+   "words": "picture cloth banner hall apprentice mage student guild hooded figure staff"
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F9",
-   "kind": "woven-banner",
+   "kind": "picture-banner",
    "trade": "",
-   "shows": "a cloth banner of Dawn of Skyrim's",
-   "words": "cloth banner hall"
+   "shows": "a robed mage with a staff, in pale line on a blue-grey field",
+   "words": "picture cloth banner hall mage wizard robed figure staff college guild"
   },
   {
    "key": "Dawn of Skyrim.esp:03E2FD",
-   "kind": "woven-banner",
+   "kind": "picture-banner",
    "trade": "",
-   "shows": "a cloth banner of Dawn of Skyrim's",
-   "words": "cloth banner hall"
+   "shows": "an alchemist's flask, in pale line on a green field",
+   "words": "picture cloth banner hall alchemist alchemy flask potion shop"
   },
   {
    "key": "Dawn of Skyrim.esp:049E71",
-   "kind": "woven-banner",
+   "kind": "picture-banner",
    "trade": "",
-   "shows": "a cloth banner of Dawn of Skyrim's",
-   "words": "cloth banner hall"
+   "shows": "a horned-helm warrior with a spear and shield, in pale line on a red field",
+   "words": "picture cloth banner hall warrior fighter horned helm spear shield guild"
   },
   {
    "key": "Dawn of Skyrim.esp:0588AA",
-   "kind": "woven-banner",
+   "kind": "picture-banner",
    "trade": "",
-   "shows": "a cloth banner of Dawn of Skyrim's",
-   "words": "cloth banner hall"
+   "shows": "a staring eye, a ritual or mystic mark, in pale line on a blue-grey field",
+   "words": "picture cloth banner hall ritual eye mystic mark cult"
   },
   {
    "key": "ArgonianLakeHouse.esl:000010",
@@ -655,6 +656,13 @@
    "trade": "factor",
    "shows": "the Topal Bay Company's dark ship on a blank board",
    "words": "topal bay company ship factor board sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C3DD",
+   "kind": "board-sign",
+   "trade": "inn",
+   "shows": "a tankard, a loaf and wheat painted on a hanging board",
+   "words": "inn tavern sign board imperial nordic timber"
   }
  ]
 }

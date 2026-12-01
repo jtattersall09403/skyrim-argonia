@@ -10023,6 +10023,11 @@
    "licence": "free to use (its description: the pieces are 'free to use')",
    "permission_summary": "A modders' resource; our marks are painted on copies of its boards, credited.",
    "ai_clause": "none found (page read 2026-11-29, docs/research/new-art/need/nexus-test-b.md)",
+   "ai_clause_evidence": {
+    "read": "2026-11-29",
+    "method": "the mod's Nexus page read (skyrimspecialedition/801), recorded in docs/research/new-art/need/nexus-test-b.md",
+    "quote": "none found"
+   },
    "permission_ask": false,
    "permission_evidence": "docs/research/new-art/need/nexus-test-b.md",
    "runtime": "meshes and textures only",
@@ -10031,6 +10036,18 @@
    "plugins": [],
    "check": "the mod's only file on the Nexus files tab is the All-In-One bundle (file 794, read 2026-11-30), which holds the sign boards; its archive name and sha256 recorded by stack.py fetch --record; it ships no plugin we load",
    "asset_only": true,
+   "pick": [
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources - Only Signs v2/*",
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn.nif",
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn.dds",
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn_n.dds"
+   ],
+   "pick_to": {
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn.nif": "meshes/JokerinesResources/SignInn/SignInn.nif",
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn.dds": "textures/signinn.dds",
+    "Jokerine's Misc Resources AIO/Jokerines Misc Resources Pt 17/Generic Signs/SignInn_n.dds": "textures/signinn_n.dds"
+   },
+   "pick_note": "the bundle is nineteen sub-packs; only the sign boards are laid: the Only Signs v2 pack as it stands (blank boards, under meshes and textures) and Pt 17's inn board, its nif at meshes/JokerinesResources/SignInn/ and its two textures at textures/ where the nif's bare names signinn.dds and signinn_n.dds look",
    "archive": "Jokerine's Misc Resources - All-In-One Super Bundle-801-.rar",
    "size_kb": 22596,
    "sha256": "388aa8a938610e4afe8d90d6e4e47699cdd681a1e21ec1de3a967fc428a4a2f1"
