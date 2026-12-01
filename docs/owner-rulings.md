@@ -1566,3 +1566,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   landed on main is confirmed there the same hour, unasked; a new issue only for a topic no open issue covers
   (`--post` needs `--on N` or `--new-topic`); only the lead posts, a sub-agent returns the text and the issue number;
   the hook and `agent_stop.sh` refuse to let a done item go unconfirmed.
+
+## 2026-12-01: painted art is judged beside Skyrim's own, by eye, on every round (#94)
+
+- His words: the first signs "look bad ... too high contrast and flat looking ... like kids designs in paint. Having
+  them each in one different flat colour looks incredibly dumb ... Skyrim doesn't use just one flat colour per design
+  for these"; "Have an agent do edit work ... in a loop with its Skyrim equivalent side by side and with visual
+  inspection in each iteration"; the board "looks basically Nordic"; "wouldn't we want different underlying sign board
+  models for different architectures"; "Do we really need to generate new signs for all of these anyway rather than use
+  ones available from vanilla/tropical Skyrim/mods"; a table of our real architectural styles against the trades,
+  each cell settled as held, sourced from a mod, or to be made, then made one at a time against its closest
+  comparator. Of the banners: "the same thing about single flat colours will look bad"; "how does Skyrim do it?".
+- What was wrong: the pieces were passed on whether a mark could be read at a distance, never on whether they stood
+  beside Skyrim's own without looking worse.
+- The rule now: before anything is painted, say what the piece is for and measure how Skyrim paints the same kind of
+  thing; reuse a held or sourced piece before making one; a made piece is worked in a loop beside its nearest Skyrim
+  or mod comparator in the same light and looked at on every round, and is shown to him only when it stands beside
+  the comparator; one flat colour is never a finish. A page shown to him is opened in a real browser first.
