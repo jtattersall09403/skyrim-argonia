@@ -24,7 +24,12 @@ static class Own
             var kind = r.GetProperty("kind").GetString();
             if (kind == "txst")   // a texture set: a diffuse and, when given, a normal map (the Hist's states: our derived looks over the source's normals)
             {
-                static string Rel(string p) => p.Replace('/', '\\').Replace("textures\\", "");
+                // Only a leading "textures\" is dropped: a folder such as "gv_textures\" inside the path keeps its name.
+                static string Rel(string p)
+                {
+                    var q = p.Replace('/', '\\');
+                    return q.StartsWith("textures\\", StringComparison.OrdinalIgnoreCase) ? q["textures\\".Length..] : q;
+                }
                 var ts = new TextureSet(fk, C.Rel)
                 {
                     EditorID = r.GetProperty("edid").GetString(),
