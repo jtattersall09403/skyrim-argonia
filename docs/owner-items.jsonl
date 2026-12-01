@@ -101,3 +101,12 @@
 {"kind": "item", "issue": 111, "k": 11, "comment": 7324909188, "date": "2026-12-01", "item": "Are the invisible walls of the isle worldspaces out at sea?", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 108, "at": "2026-12-01T20:35:02Z", "url": ""}
 {"kind": "ack", "issue": 111, "at": "2026-12-01T20:35:11Z", "url": ""}
+{"kind": "item", "issue": 117, "k": 4, "comment": 7324966337, "date": "2026-12-01", "item": "No orphaned Claude Code sessions or tmux windows building up: they are closed and cleaned up cleanly", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 117, "k": 5, "comment": 7324966337, "date": "2026-12-01", "item": "A newly started session is set up so that I can reach it from the Claude app and the browser by remote control", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 108, "k": 39, "comment": 7324997958, "date": "2026-12-01", "item": "Not only the waves: every sound the soundtrack explorer marks as louder against the music than Skyrim's own is brought to Skyrim's level", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 117, "at": "2026-12-01T20:38:04Z", "url": ""}
+{"kind": "ack", "issue": 108, "at": "2026-12-01T20:38:13Z", "url": ""}
+{"kind": "item", "issue": 94, "k": 21, "comment": 7324920292, "date": "2026-12-01", "item": "Archon's spell seller uses the Telvanni banner: yes", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 94, "k": 22, "comment": 7324920292, "date": "2026-12-01", "item": "Archon's fletcher uses the smith's weapons banner: yes", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 94, "at": "2026-12-01T20:40:16Z", "url": ""}
+{"kind": "ack", "issue": 108, "at": "2026-12-01T20:40:29Z", "url": ""}
