@@ -1673,3 +1673,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - The rule: the skills set no default number and lean neither way. The drafter thinks about the place as a whole and
   at every scale and decides what it needs. A Skyrim comparator may be measured as a reference, never a quota, and no
   check counts signs.
+
+## 2026-12-01: the nine faction banners approved (in session)
+
+- His words, on the set with the Brethren's boat hook and the Lampbearers' lantern without rays, on tattered linen:
+  "I approve that final set of faction banners!" The nine are final; a change to one is made only on his word.
