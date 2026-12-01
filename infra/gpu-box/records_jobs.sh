@@ -30,10 +30,23 @@ if [ "$stage" = facegen ]; then
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\facegen | Out-Null'
   "$run" put "$here/records_jobs.ps1" C:/argonia/infra/records_jobs.ps1 >/dev/null
   "$run" put "$tmp/bake.txt" C:/argonia/records/in/facegen/ >/dev/null
-  rc=0; "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\records_jobs.ps1 -Stage facegen' || rc=$?
+  # the kit bakes from a faces-only copy of the plugin (Faces.cs: why), sent beside the list
+  "$py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", *sys.argv[1:])' \
+    "$repo/out/places/plugin/ArgoniaNWPlaces.esp" "$tmp/ArgoniaNWPlaces.esp"
+  "$run" put "$tmp/ArgoniaNWPlaces.esp" C:/argonia/records/in/facegen/ >/dev/null
+  # the kit needs the desktop session; the job's exit code comes back in facegen.rc
+  "$run" ps 'Remove-Item C:\argonia\records\out\facegen.rc -EA SilentlyContinue' >/dev/null
+  DESKTOP_JOB=facegen DESKTOP_WAIT=6000 "$run" desktop 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\records_jobs.ps1 -Stage facegen; Set-Content C:\argonia\records\out\facegen.rc $LASTEXITCODE' || true
+  rc=$("$run" ps 'Get-Content C:\argonia\records\out\facegen.rc -EA SilentlyContinue' | tr -dc 0-9); rc=${rc:-1}
   "$run" get C:/argonia/records/out/facegen "$tmp/" >/dev/null || true
   "$run" get C:/argonia/records/out/facegen.log "$repo/out/gpu/" >/dev/null || true
   "$py" -m tools.places.faces take "$tmp/facegen"   # whatever came back is stamped, even from a partial run
+  # the baked faces kept in the private bucket too, keyed by the plugin they were baked from (never the repo, 0003)
+  if [ "$rc" = 0 ]; then
+    key=$(sha256sum "$repo/out/places/plugin/ArgoniaNWPlaces.esp" | cut -c1-16)
+    tar -C "$(dirname "$list")" -cf "$tmp/faces.tar" argonia-faces
+    aws s3 cp --only-show-errors "$tmp/faces.tar" "s3://argonia-private-050977237313/nw/faces/$key.tar" && echo "facegen: faces -> s3 nw/faces/$key.tar"
+  fi
   exit $rc
 fi
 shift || true

@@ -234,6 +234,9 @@ static class People
             if (S(n, "voice") is { } vk) o.Voice.SetTo(C.Fk(vk));
             else if (S(n, "voice_list") is { } vl) o.Voice.SetTo(RentVoice(src, C.Fk(vl)));
             o.Configuration.Flags |= NpcConfiguration.Flag.Unique;
+            // a person, never a character-creation preset: the Creation Kit bakes no face for a preset (the source's
+            // presets, copied as people, came out with none)
+            o.Configuration.Flags &= ~NpcConfiguration.Flag.IsCharGenFacePreset;
             o.Configuration.Level = new NpcLevel { Level = (short)n.GetProperty("level").GetInt32() };
             o.Packages.Clear();
             foreach (var pk in n.GetProperty("packages").EnumerateArray()) o.Packages.Add(new FormLink<IPackageGetter>(C.Fk(pk.GetString()!)));

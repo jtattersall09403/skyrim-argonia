@@ -1,5 +1,7 @@
 """tools/places/faces.py: each built person's face, the tint path rewrite, the made files and the findings."""
+import re
 import struct
+from pathlib import Path
 
 from tools.places import faces as F
 
@@ -100,3 +102,15 @@ def test_a_record_of_ours_with_no_source_face_is_baked_then_taken(tmp_path):
     assert F.build(people, Res({}), tmp_path)["removed"] == 0
     people[0]["sig"] = "SIG2"   # the record's face changed: baked again
     assert F.bake_list(people, tmp_path) == {fk: "SIG2"}
+
+
+def test_records_jobs_facegen_dry_run_lists_keys():
+    """records_jobs.sh facegen --dry-run names each person to bake by form key and sends nothing."""
+    import subprocess
+    repo = Path(__file__).resolve().parents[2]
+    r = subprocess.run([str(repo / "infra/gpu-box/records_jobs.sh"), "facegen", "--dry-run"], capture_output=True, text=True, cwd=repo)
+    assert r.returncode == 0, r.stderr
+    lines = r.stdout.splitlines()
+    assert lines[0].startswith("facegen: ")
+    n = int(lines[0].split()[1])
+    assert len(lines) - 1 == (n if n else 0) and all(re.fullmatch(r"ArgoniaNWPlaces\.esp:[0-9A-F]{6}", k) for k in lines[1:])

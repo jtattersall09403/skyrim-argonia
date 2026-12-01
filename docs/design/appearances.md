@@ -217,10 +217,17 @@ Every step runs by itself from the place build to the places deploy; nobody bake
    from the player's copy of the mod (loose or in its archive), with the tint path inside the head mesh made ours. It
    writes `~/.argonia/derived/argonia-faces/` and its `bake.json`, the people still to bake.
 4. **The bake.** `infra/gpu-box/records_jobs.sh facegen` sends the bake list to the play machine and runs the Creation
-   Kit's FaceGen export headless (`CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp`) on the places plugin the
-   NewWorld stack has laid, then brings each listed person's pair back into `argonia-faces`, stamped with the record's
-   face signature. A rerun bakes only who is missing or whose record changed since. `--one` bakes the first listed
-   person and prints what was made: the proof of the command on a new machine, run before the full list.
+   Kit's FaceGen export (`CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp`, started in the desktop session
+   with that exact command line) on a faces-only copy of the places plugin (`ArgoniaPlacesBuild faces`: the same name
+   and form ids, the people's face fields and the head parts, texture sets, colours, race and classes they use, with
+   Skyrim.esm alone as master). The full plugin needs ArgoniaNewWorld.esm, whose references overflow the kit's handle
+   table and stall it while loading. The laid plugin is set aside for the run and put back after. The kit bakes every
+   person of the plugin, in about 15 minutes for 169, but never a person flagged as a character-creation preset, so our
+   people never carry that flag. The kit's .tga tints become .dds files laid out like Skyrim's own: 512 by 512,
+   uncompressed 32-bit RGBA, no mipmaps. Each listed person's pair comes back into `argonia-faces`, stamped with the
+   record's face signature, and the folder is archived to the private bucket under the plugin's hash. A rerun bakes
+   only who is missing or whose record changed since. `--one` limits what comes back to the first listed person; the
+   kit still bakes the whole plugin.
 5. **The check and the lay.** `infra/gpu-box/places_deploy.sh` runs `faces build` and `faces check` before sending
    anything and refuses the deploy on any finding, by place and name: `no_face` (a pair to copy or a template's pair
    is not in the player's files), `not_baked` (a bake is missing or stale), `not_built` (a copy is missing or stale),
