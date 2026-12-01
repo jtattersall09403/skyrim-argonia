@@ -258,7 +258,7 @@ def paint(spec: dict, outdir: Path) -> dict:
         im.save(outdir / f"{p['id']}.png")
         up = outdir / f"{p['id']}.up.png"          # the upscaler's copy, once made and checked (upscale step), drawn in its place
         use = up if p.get("upscaled") and up.exists() else outdir / f"{p['id']}.png"
-        g = held(p["model"], str(outdir / f"{p['id']}.glb"), 2048, override={p["texture_key"]: use})
+        g = held(p["model"], str(outdir / f"{p['id']}.glb"), 2048, override={p["texture_key"]: use, **p.get("overrides", {})})   # overrides: other textures of the model drawn from files (a retextured cloth's normal map)
         res[p["id"]] = {**num, **g, "texture_px": list(Image.open(use).size), "held_texture": p["texture_key"], "texture": use.name}
     (outdir / "measures.json").write_text(json.dumps(res, indent=1))
     return res

@@ -97,16 +97,16 @@ def finish(spec: dict, outdir: Path) -> dict:
     prof = prof / max(prof.max(), 1e-6); prof[0] = 0
 
     # Fal's mark: its line (darkness against its own local ground) and its accent (pixels redder than the weave)
-    Lc = lum(cand); dc = np.clip(1 - Lc / (local_ground(Lc) + 1), 0, 1) * field
+    Lc = lum(cand); dc = np.clip(1 - Lc / (local_ground(Lc, 121) + 1), 0, 1) * field
     gr = cand[..., 1] / (cand[..., 0] + 1); red = 1 - gr / np.median(gr[field > 0.5])
     acc = ss(red, 0.12, 0.22) * (cand[..., 0] > 80) * field
     lab, n = label(acc > 0.3); keep = np.zeros_like(acc, bool)
     for i in range(1, n + 1):
         if (lab == i).sum() > 300: keep |= lab == i
     acc = acc * gaussian_filter(keep.astype(float), 1.2)
-    ink = (gaussian_filter(ss(dc, 0.16, 0.34), 1.0) > 0.5) & ~(gaussian_filter(acc, 1) > 0.3)
-    lab, n = label(ink); sizes = np.bincount(lab.ravel()); ink &= ~((sizes < 150)[lab] & (lab > 0))   # Fal's stray specks dropped
-    ink = gaussian_filter(ink.astype(float), 2.5) > 0.5                                # its edge's weave hairs smoothed off
+    ink = (gaussian_filter(ss(dc, 0.13, 0.32), 1.0) > 0.45) & ~(gaussian_filter(acc, 1) > 0.3)
+    lab, n = label(ink); sizes = np.bincount(lab.ravel()); ink &= ~((sizes < 400)[lab] & (lab > 0))   # Fal's stray specks dropped
+    ink = gaussian_filter(ink.astype(float), 1.6) > 0.42                               # its edge's weave hairs smoothed off
 
     # the path: the mark warped by a low displacement, so the line wanders and its corners go lumpy
     wob = p["wobble"]; dy = (noise(ink.shape, seed + "py", 90) - 0.5) * 2 * wob; dx = (noise(ink.shape, seed + "px", 90) - 0.5) * 2 * wob

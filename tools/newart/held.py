@@ -39,7 +39,7 @@ def held(key: str, out: str, px: int = 1024, override: dict = None) -> dict:
         uv = np.asarray(s["UV"], float) * np.asarray(s["shader"].get("uv_scale", [1, 1])) + np.asarray(s["shader"].get("uv_offset", [0, 0]))
         tex = [t.lower().replace("\\", "/") for t in s.get("tex") or []]
         img = Image.open(ov[tex[0]]) if tex and tex[0] in ov else decode(read(tex[0])) if tex and tex[0] and read(tex[0]) else None
-        nrm = decode(read(tex[1])) if len(tex) > 1 and tex[1] and read(tex[1]) else None
+        nrm = Image.open(ov[tex[1]]) if len(tex) > 1 and tex[1] in ov else decode(read(tex[1])) if len(tex) > 1 and tex[1] and read(tex[1]) else None
         at = s.get("alpha") or {}; cut = img is not None and "A" in img.getbands() and bool(at.get("flags", 0) & 0x200)   # the shape's alpha test (a ragged cloth's cut edge)
         cutoff = at.get("threshold", 128) / 255
         if img is not None: img = img.convert("RGBA" if cut else "RGB"); img.thumbnail((px, px))
