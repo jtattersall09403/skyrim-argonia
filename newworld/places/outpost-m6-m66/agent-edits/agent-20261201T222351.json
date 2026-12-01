@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261201T222351",
+ "place_id": "outpost-m6-m66",
+ "name": "signs: the road's sign pole raised 25 so the disc's foot clears a head",
+ "at": "2026-12-01T22:23:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.LOOK020PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77060.0,
+     141500.0,
+     8.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77060.0,
+     141500.0,
+     33.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": -35.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:23:51Z"
+  }
+ ]
+}
