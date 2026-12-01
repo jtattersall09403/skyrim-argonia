@@ -119,7 +119,7 @@ hamlets and outposts get none: only the towns and cities do (a call for the owne
 | BM&V towns and cities (Helstrom, Blackrose, Thorn, Kharaxos, Alten Corimont) | 4, **to be made** (as above) | 3, **to be made** (as above) | 4, **to be made** (as above) | 5, **to be made** (as above) | 4, **to be made** (as above) | bookseller 1, **held** (Dawn of Skyrim's SignBookstore) | none |
 | Nordic and Imperial timber towns, villages and farms | 8, **held** | 9, **held** | 26, **held** (Jokerine's inn board, by the place's culture) | 26, **held** | 9, **held** (sourced resource already in our stack) | clothier 4 **held**; bookseller 2 **held** | none |
 | Imperial stone stations and outposts (Bell Station, Uzu-Tegh, Teth-Kasa Station) | forts: none | none | 2, **held** (as the timber inns) | 3, **held** | none | none | none |
-| Dunmer (Archon, and Dunmer villages) | Archon 1, **held** (Morrowind banner) | Archon 1, **held** | Archon 1, **held** (Morrowind banner); village inns none | Archon 1, **held**; villages none | Archon 1, **nearest held, seen hung first** | Archon: clothier and bookseller **held**; fletcher **nearest held, seen hung first** | none (the factor is at Gideon) |
+| Dunmer (Archon, and Dunmer villages) | Archon 1, **held** (Morrowind banner) | Archon 1, **held** | Archon 1, **held** (Morrowind banner); village inns none | Archon 1, **held**; villages none | Archon 1, **held** (Morrowind banner) | Archon: clothier and bookseller **held**; fletcher **held** (Morrowind banner) | none (the factor is at Gideon) |
 | Camps, tents, ships, forts | none | none | none | none | none | none | none |
 
 What each verdict is, cell by cell:
@@ -147,8 +147,7 @@ What each verdict is, cell by cell:
 - **Imperial stone stations: held for the general trader** (Solitude's `SignSBitsandPieces` on its iron bracket);
   **the inn held**: Jokerine's inn board, as for the timber inns.
 - **Dunmer: held.** Journey to Baan Malur's own Morrowind shop banners, which the mod already places as records of its
-  own (section 7): smith, inn, clothier, bookseller, alchemist and general trader. The spell seller and the fletcher
-  take the nearest banner, which the owner sees hung before it is settled. Dunmer villages, like Skyrim's small places, hang none.
+  own (section 7): smith, inn, clothier, bookseller, alchemist and general trader. The spell seller takes the Telvanni banner and the fletcher the smith's weapons and armour banner, as the owner ruled (#94, 2026-12-01). Dunmer villages, like Skyrim's small places, hang none.
 - **The Company's factor** at the Company house in Gideon: **to be made** as the Topal Bay Company's ship on a blank
   Imperial and timber board sign (Jokerine's blank board or the vanilla board shape), as the owner ruled; another lane
   makes the picture.
@@ -252,14 +251,13 @@ One line per style and trade that has a place, with the places by name:
 - **Dunmer city, general** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_goods_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindGoodsBanner` (:00AC74).
 - **Dunmer city, smith** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9).
 - **Dunmer city, inn** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_tavern_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindCornerclubBanner` (:226D3C).
-- **Dunmer city, spells** (Archon): nearest held, which the owner sees hung before it is settled: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_telvani_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindTelvanniBanner` (:10C88C). No spell seller's banner exists, and the Telvanni banner is the nearest.
+- **Dunmer city, spells** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_telvani_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindTelvanniBanner` (:10C88C). No spell seller's banner exists; the owner ruled the Telvanni banner (a wizards' house) the spell seller's (#94, 2026-12-01).
 - **Dunmer city, clothier** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_clothing_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindClothierBanner` (:0529BD).
 - **Dunmer city, books** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_book_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindBooksBanner` (:014EDC).
-- **Dunmer city, fletcher** (Archon): nearest held, which the owner sees hung before it is settled: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9). No fletcher's banner exists, and the weapons and armour banner is the nearest.
+- **Dunmer city, fletcher** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9). No fletcher's banner exists; the owner ruled the weapons and armour banner the fletcher's (#94, 2026-12-01).
 - **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship on a blank Imperial and timber board sign on Jokerine's blank board (`SignInnBlank.nif`), centred on its panel, at the Company house on Blackwood Way: made (`newworld/sources/art/trade-marks.json`).
 
-That comes to 30 cells: 16 held, 2 nearest held that the owner sees hung before they are settled (Archon's spell
-seller and fletcher), none sourced from a mod we do not hold, and 12 to make. The 12 cells to make come down to
+That comes to 30 cells: 18 held (Archon's spell seller and fletcher among them, by the owner's ruling), none sourced from a mod we do not hold, and 12 to make. The 12 cells to make come down to
 **7 distinct things**:
 
 1. Six trade marks for the Argonian and BM&V towns (the alchemist and sap seller, the smith, the lodge, the general
@@ -269,9 +267,6 @@ seller and fletcher), none sourced from a mod we do not hold, and 12 to make. Th
    mark, its subject, its carrier and the instruction that made it.
 2. One factor's sign: the Topal Bay Company's ship on Jokerine's blank board, painted as the game paints a board
    (made; `trade-marks.json`).
-
-If the owner refuses the nearest banners once he sees them hung, two more are made: a spell seller's and a fletcher's
-mark dyed into a Morrowind shop banner.
 
 **How a drafter places them.** At Archon, the mod's own banner records by form id (below). At an Imperial or timber
 inn, Jokerine's inn board where the drafter judges it fits the place's culture, and no board or another held one where

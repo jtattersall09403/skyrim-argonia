@@ -1685,3 +1685,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   dated 2026-12-01: a contrast takes "but" (and "yet" where the thing is still to come); "nobody" and "anybody" are
   not used of development work, since one human and many agents work here: say "by you or by any agents"; work not
   done or left open is explained, and in general nothing is left open: it is done.
+
+## 2026-12-01: Archon's spell seller and fletcher banners (#94)
+
+- His words: "Archon spell seller using telvanni banner: yes. Archon fletcher using smith weapons banner: yes." Both
+  cells of the sign table are held: the spell seller hangs the Telvanni banner and the fletcher the smith's weapons
+  and armour banner. The table is 30 cells: 18 held, 12 to make, all 12 made.

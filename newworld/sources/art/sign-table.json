@@ -291,8 +291,8 @@
       "places": [
         "Archon"
       ],
-      "verdict": "nearest-held",
-      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_de_banner_telvani_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindTelvanniBanner (Journey to Baan Malur.esp:10C88C), hung flat on the hall wall beside the door; nearest held, which the owner sees hung before it is settled (no spell seller's banner exists; the Telvanni banner is the nearest)",
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_de_banner_telvani_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindTelvanniBanner (Journey to Baan Malur.esp:10C88C), hung flat on the hall wall beside the door; the owner ruled it the spell seller's banner (#94, 2026-12-01)",
       "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
@@ -321,8 +321,8 @@
       "places": [
         "Archon"
       ],
-      "verdict": "nearest-held",
-      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_w_a_shop_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindSmithBanner (Journey to Baan Malur.esp:0529C9), hung flat on the hall wall beside the door; nearest held, which the owner sees hung before it is settled (no fletcher's banner exists; the weapons and armour banner is the nearest)",
+      "verdict": "held",
+      "piece": "held: Journey to Baan Malur's Morrowind shop banner tx_bannerd_w_a_shop_01 on the vanilla Whiterun hall banner (architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif) with the mod's own texture set, placed as the mod's own movable static MorrowindSmithBanner (Journey to Baan Malur.esp:0529C9), hung flat on the hall wall beside the door; the owner ruled it the fletcher's banner (#94, 2026-12-01)",
       "comparator": "DLC2BannerAlchemy01 and DLC2BannerGeneralGoods01 on DLC2RRBannerPost01 (out/newart/trade-signs/held/archon-sheet.png)"
     },
     {
@@ -338,12 +338,10 @@
   ],
   "counts": {
     "cells": 30,
-    "held": 16,
-    "nearest_held_to_see_hung": 2,
+    "held": 18,
     "sourced": 0,
     "make": 12,
     "distinct_to_make": 7,
-    "distinct_to_make_if_nearest_refused": 9,
     "new_models": 0
   }
 }
