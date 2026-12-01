@@ -68,11 +68,13 @@ ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": 
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
               "0E1640:Skyrim.esm": "Ulfr's Book", "077E1C:Skyrim.esm": "Blue Mountain Flower", "04B0BA:Skyrim.esm": "Wheat",
               "03EADD:Skyrim.esm": "Potion of Minor Healing", "000804:Magic.esp": "Spell Tome: Mark",
-              "000803:Magic.esp": "Spell Tome: Recall"}
+              "000803:Magic.esp": "Spell Tome: Recall", "900029:Argonia.esp": "Spell Tome: Conjure Mudcrab"}
 # Magic Expanded's tomes of Mark and Recall and the spells they teach (station 35): the magic plan's two spells, whose
 # sellers (Stormhold, Thorn, Soulrest) are not built yet; the patch plugin re-costs the spells to 40 magicka
 TOME_MARK, TOME_RECALL = "000804:Magic.esp", "000803:Magic.esp"
 SPELL_MARK, SPELL_RECALL = "000A8C:Magic.esp", "000A8E:Magic.esp"
+# and our own summon of a marsh creature, a tome of the magic patch in Argonia.esp (Conjure Mudcrab, Novice, 107)
+TOME_SUMMON, SPELL_SUMMON = "900029:Argonia.esp", "900028:Argonia.esp"
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
@@ -245,9 +247,9 @@ STATIONS = [
      "why": "a hostile raider and a camp's keeper share the camp's group: the raider fights the player and never the "
             "keeper, as a bandit camp's fighters share one faction with everyone in it",
      "covers": ["ref.allies"]},
-    {"id": "pg32", "post": 35, "title": "The Mark and Recall tomes, to test the two spells",
-     "why": "the two spell tomes of the magic plan's checks lie in a chest outside until their sellers are built: taken "
-            "one after the other, then read, so the player knows Mark and Recall and can test them between places",
+    {"id": "pg32", "post": 35, "title": "The tomes of Mark, Recall and a summon, to test the spells",
+     "why": "the spell tomes of the magic plan's checks (Mark, Recall, and one summon of ours) lie in a chest outside until "
+            "their sellers are built: taken one after the other, then read, so the player can test the spells",
      "covers": ["trigger.take:container@outside", "objective.marker:container",
                 "trigger.line:topic:person@outside > trigger.take:container@outside",
                 "trigger.take:container@outside > trigger.take:container@outside",
@@ -1310,26 +1312,34 @@ def _pg32(st):
     c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST)
     m = f.ref(f"thing.{f.sid}.mark", "thing", "item", TOME_MARK, container=c)
     r = f.ref(f"thing.{f.sid}.recall", "thing", "item", TOME_RECALL, container=c)
+    u = f.ref(f"thing.{f.sid}.summon", "thing", "item", TOME_SUMMON, container=c)
     # tomes are named as the game names them, in the chest as well (as the read-back holds them)
-    f.form["names"].update({TOME_MARK: ITEM_NAMES[TOME_MARK], TOME_RECALL: ITEM_NAMES[TOME_RECALL]})
-    for rid, key in ((m, TOME_MARK), (r, TOME_RECALL)):
+    f.form["names"].update({t: ITEM_NAMES[t] for t in (TOME_MARK, TOME_RECALL, TOME_SUMMON)})
+    for rid, key in ((m, TOME_MARK), (r, TOME_RECALL), (u, TOME_SUMMON)):
         next(x for x in f.form["refs"] if x["id"] == rid)["name"] = ITEM_NAMES[key]
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 35 says the tomes of Mark and Recall are in the chest by his post.", [_held(TOME_MARK, 20)])
-    f.stage(20, "I have the tome of Mark. The tome of Recall is in the same chest.", [_held(TOME_RECALL, 30)])
-    f.stage(30, "I have both tomes. Reading them teaches me the two spells; Keeper 35 will want to hear I have them.")
-    f.stage(40, "I told Keeper 35 I have the two tomes.", ending="completed")
+    f.stage(10, "Keeper 35 says three spell tomes are in the chest by his post: Mark, Recall and Conjure Mudcrab.",
+            [_held(TOME_MARK, 20)])
+    f.stage(20, "I have the tome of Mark. The tomes of Recall and Conjure Mudcrab are in the same chest.",
+            [_held(TOME_RECALL, 30)])
+    f.stage(30, "I have the tomes of Mark and Recall. The tome of Conjure Mudcrab is still in the chest.",
+            [_held(TOME_SUMMON, 40)])
+    f.stage(40, "I have all three tomes. Reading them teaches me the spells; Keeper 35 will want to hear I have them.")
+    f.stage(50, "I told Keeper 35 I have the three tomes.", ending="completed")
     f.objective(10, "Take the tome of Mark from the chest by Keeper 35's post.", [10], [20], [m])
     f.objective(20, "Take the tome of Recall from the same chest.", [20], [30], [r])
-    f.objective(30, "Tell Keeper 35 you have both.", [30], [40], [k])
-    f.begin(k); f.trigger("take", m, 10, 20); f.trigger("take", r, 20, 30)
-    f.line(f"{f.sid}.tell", k, "I have both tomes.", "Then read them. Station 35 is done.", 30, 30,
-           [{"do": "set_stage", "stage": 40}])
+    f.objective(30, "Take the tome of Conjure Mudcrab from the same chest.", [30], [40], [u])
+    f.objective(40, "Tell Keeper 35 you have all three.", [40], [50], [k])
+    f.begin(k); f.trigger("take", m, 10, 20); f.trigger("take", r, 20, 30); f.trigger("take", u, 30, 40)
+    f.line(f"{f.sid}.tell", k, "I have all three tomes.", "Then read them. Station 35 is done.", 40, 40,
+           [{"do": "set_stage", "stage": 50}])
     f.step("ask Keeper 35 to begin", [f"stage {f.edid} >= 10"], [f"alias {f.edid} {c} filled"])
     f.step("take the tome of Mark from the chest", [f"stage {f.edid} >= 20"], [f"items player {TOME_MARK} >= 1"])
     f.step("take the tome of Recall", [f"stage {f.edid} >= 30"], [f"items player {TOME_RECALL} >= 1"])
-    f.step("read both tomes (Magic menu, Alteration), then tell Keeper 35", [f"stage {f.edid} >= 40"],
-           [f"spell {SPELL_MARK} known", f"spell {SPELL_RECALL} known", f"quest {f.edid} completed"])
+    f.step("take the tome of Conjure Mudcrab", [f"stage {f.edid} >= 40"], [f"items player {TOME_SUMMON} >= 1"])
+    f.step("read all three tomes (Magic menu), then tell Keeper 35", [f"stage {f.edid} >= 50"],
+           [f"spell {SPELL_MARK} known", f"spell {SPELL_RECALL} known", f"spell {SPELL_SUMMON} known",
+            f"quest {f.edid} completed"])
     return [f]
 
 

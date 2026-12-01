@@ -582,16 +582,16 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -24768.0,
-    "y": 209136.0,
+    "x": -24400.0,
+    "y": 208600.0,
     "z": 216.0,
     "rz": 0.0
    },
    "things": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -24618.0,
-    "y": 209426.0,
+    "x": -24250.0,
+    "y": 208890.0,
     "z": 216.0,
     "rz": 0.0
    }

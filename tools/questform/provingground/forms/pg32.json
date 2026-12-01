@@ -2,12 +2,13 @@
  "version": 1,
  "names": {
   "000804:Magic.esp": "Spell Tome: Mark",
-  "000803:Magic.esp": "Spell Tome: Recall"
+  "000803:Magic.esp": "Spell Tome: Recall",
+  "900029:Argonia.esp": "Spell Tome: Conjure Mudcrab"
  },
  "quest": {
   "id": "quest.pg.pg32",
   "editor_id": "ARG_PG_PG32",
-  "name": "Proving Ground 35: The Mark and Recall tomes, to test the two spells",
+  "name": "Proving Ground 35: The tomes of Mark, Recall and a summon, to test the spells",
   "kind": "minor",
   "start": {
    "by": "game",
@@ -33,7 +34,7 @@
      "if_held": "000804:Magic.esp"
     }
    ],
-   "journal": "Keeper 35 says the tomes of Mark and Recall are in the chest by his post."
+   "journal": "Keeper 35 says three spell tomes are in the chest by his post: Mark, Recall and Conjure Mudcrab."
   },
   {
    "number": 20,
@@ -46,21 +47,34 @@
      "if_held": "000803:Magic.esp"
     }
    ],
-   "journal": "I have the tome of Mark. The tome of Recall is in the same chest."
+   "journal": "I have the tome of Mark. The tomes of Recall and Conjure Mudcrab are in the same chest."
   },
   {
    "number": 30,
    "shown": true,
    "ending": "none",
-   "results": [],
-   "journal": "I have both tomes. Reading them teaches me the two spells; Keeper 35 will want to hear I have them."
+   "results": [
+    {
+     "do": "set_stage",
+     "stage": 40,
+     "if_held": "900029:Argonia.esp"
+    }
+   ],
+   "journal": "I have the tomes of Mark and Recall. The tome of Conjure Mudcrab is still in the chest."
   },
   {
    "number": 40,
    "shown": true,
+   "ending": "none",
+   "results": [],
+   "journal": "I have all three tomes. Reading them teaches me the spells; Keeper 35 will want to hear I have them."
+  },
+  {
+   "number": 50,
+   "shown": true,
    "ending": "completed",
    "results": [],
-   "journal": "I told Keeper 35 I have the two tomes."
+   "journal": "I told Keeper 35 I have the three tomes."
   }
  ],
  "objectives": [
@@ -92,12 +106,25 @@
   },
   {
    "number": 30,
-   "text": "Tell Keeper 35 you have both.",
+   "text": "Take the tome of Conjure Mudcrab from the same chest.",
    "shown_at": [
     30
    ],
    "completed_at": [
     40
+   ],
+   "targets": [
+    "thing.pg32.summon"
+   ]
+  },
+  {
+   "number": 40,
+   "text": "Tell Keeper 35 you have all three.",
+   "shown_at": [
+    40
+   ],
+   "completed_at": [
+    50
    ],
    "targets": [
     "person.pg32.keeper"
@@ -122,8 +149,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -24768.0,
-    "y": 209136.0,
+    "x": -24400.0,
+    "y": 208600.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -146,8 +173,8 @@
    "at": {
     "cell": "000800:ArgoniaNewWorld.esm",
     "interior": false,
-    "x": -24618.0,
-    "y": 209426.0,
+    "x": -24250.0,
+    "y": 208890.0,
     "z": 216.0,
     "rz": 0.0
    },
@@ -178,6 +205,19 @@
     "container": "thing.pg32.chest"
    },
    "name": "Spell Tome: Recall"
+  },
+  {
+   "id": "thing.pg32.summon",
+   "kind": "thing",
+   "enabled": true,
+   "placement": {
+    "base": {
+     "kind": "item",
+     "id": "900029:Argonia.esp"
+    },
+    "container": "thing.pg32.chest"
+   },
+   "name": "Spell Tome: Conjure Mudcrab"
   }
  ],
  "lines": [
@@ -186,7 +226,7 @@
    "speaker": "person.pg32.keeper",
    "kind": "topic",
    "prompt": "Begin station 35.",
-   "text": "Station 35: The Mark and Recall tomes, to test the two spells.",
+   "text": "Station 35: The tomes of Mark, Recall and a summon, to test the spells.",
    "written": true,
    "conditions": [],
    "results": [
@@ -203,18 +243,18 @@
    "id": "pg32.tell",
    "speaker": "person.pg32.keeper",
    "kind": "topic",
-   "prompt": "I have both tomes.",
+   "prompt": "I have all three tomes.",
    "text": "Then read them. Station 35 is done.",
    "written": true,
    "conditions": [],
    "results": [
     {
      "do": "set_stage",
-     "stage": 40
+     "stage": 50
     }
    ],
-   "first_stage": 30,
-   "last_stage": 30,
+   "first_stage": 40,
+   "last_stage": 40,
    "answers": []
   }
  ],
@@ -232,6 +272,13 @@
    "ref": "thing.pg32.recall",
    "prerequisite": 20,
    "sets": 30
+  },
+  {
+   "id": "take.thing.pg32.summon.30-40",
+   "kind": "take",
+   "ref": "thing.pg32.summon",
+   "prerequisite": 30,
+   "sets": 40
   }
  ],
  "must_live": []
