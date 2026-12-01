@@ -344,7 +344,18 @@
   ]
  },
  "lights": {
-  "added": []
+  "added": [
+   {
+    "id": "outpost-m6-m66.6E6B5HEG5GH43WHYA3E6ATPA9N",
+    "base": "Skyrim.esm:03F29D",
+    "on": "outpost-m6-m66.TF28STAND"
+   },
+   {
+    "id": "outpost-m6-m66.0VFFCGGVY0ZKTHYVG7DSHEVEJT",
+    "base": "Skyrim.esm:0AF8BA",
+    "on": "outpost-m6-m66.hang.TF70YOUNGHIST.0"
+   }
+  ]
  },
  "stations": {
   "needed": [
