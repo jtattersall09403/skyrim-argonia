@@ -265,9 +265,10 @@ seller and fletcher), none sourced from a mod we do not hold, and 12 to make. Th
 1. Six trade marks for the Argonian and BM&V towns (the alchemist and sap seller, the smith, the lodge, the general
    trader, the spell seller and the clothier). Each comes in two accepted kinds, and the drafter chooses between them
    case by case: a mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner
-   of the faction-banner kind in Argonian materials. Another lane makes both and holds their detail.
-2. One factor's sign: the Topal Bay Company's ship on a blank Imperial and timber board sign. Another lane makes the
-   picture.
+   of the faction-banner kind in leather or a woven reed mat. Made: `newworld/sources/art/trade-marks.json` names each
+   mark, its subject, its carrier and the instruction that made it.
+2. One factor's sign: the Topal Bay Company's ship on Jokerine's blank board, painted as the game paints a board
+   (made; `trade-marks.json`).
 
 If the owner refuses the nearest banners once he sees them hung, two more are made: a spell seller's and a fletcher's
 mark dyed into a Morrowind shop banner.

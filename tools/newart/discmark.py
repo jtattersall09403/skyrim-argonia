@@ -24,8 +24,7 @@ import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import (gaussian_filter, median_filter, distance_transform_edt, maximum_filter, binary_opening, label,
-                           affine_transform, map_coordinates)
+from scipy.ndimage import (gaussian_filter, median_filter, distance_transform_edt, maximum_filter, binary_opening, label, map_coordinates)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 FINISH = {"fade": 0.95, "wobble": 3.0, "width": 0.5, "pool": 0.5, "dry": 0.5, "wear": 0.12, "tone": 0.4, "accent": 0.55}
