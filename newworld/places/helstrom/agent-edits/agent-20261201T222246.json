@@ -1,0 +1,1568 @@
+{
+ "save_id": "agent-20261201T222246",
+ "place_id": "helstrom",
+ "name": "clear: 38 cleared world plants (among them the great dead Hist gland on the Market Smithy's door walk) re-keyed to where the world now places them: the build cleared them by position, the studio's exact key missed them and drew them standing",
+ "at": "2026-12-01T22:22:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023A2",
+     "pos": [
+      -78191.1,
+      61322.8,
+      165.8
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:4980BE"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023A2",
+     "pos": [
+      -78191.1,
+      61322.8,
+      166.3
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4980BE",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023A8",
+     "pos": [
+      -78276.1,
+      61267.7,
+      158.8
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:288E54"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023A8",
+     "pos": [
+      -78276.1,
+      61267.7,
+      159.3
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:288E54",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AC",
+     "pos": [
+      -72099.3,
+      54212.9,
+      497.8
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:4863B4"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AC",
+     "pos": [
+      -72099.3,
+      54212.9,
+      497.4
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4863B4",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AE",
+     "pos": [
+      -76819.6,
+      54780.5,
+      134.4
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:4158BC"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AE",
+     "pos": [
+      -76819.6,
+      54780.5,
+      134.7
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4158BC",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AE",
+     "pos": [
+      -64331.7,
+      47865.9,
+      111.3
+     ],
+     "why": "doorway",
+     "ref": "ArgoniaNewWorld.esm:36AA09"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023AE",
+     "pos": [
+      -64331.7,
+      47865.9,
+      111.7
+     ],
+     "why": "doorway (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:36AA09",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023C7",
+     "pos": [
+      -84517.8,
+      83988.9,
+      122.2
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:624EE5"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023C7",
+     "pos": [
+      -84517.8,
+      83988.9,
+      122.7
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:624EE5",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023CC",
+     "pos": [
+      -71916.8,
+      52992.8,
+      205.2
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:455417"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023CC",
+     "pos": [
+      -71916.8,
+      52992.8,
+      204.3
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:455417",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023CD",
+     "pos": [
+      -89930.4,
+      74314.7,
+      261.9
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:6A8970"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023CD",
+     "pos": [
+      -89930.4,
+      74314.7,
+      261.1
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:6A8970",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -88013.6,
+      64109.2,
+      45.8
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:5ECDF3"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -88013.6,
+      64109.2,
+      46.2
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:5ECDF3",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -77242.2,
+      55383.9,
+      86.7
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:581845"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -77242.2,
+      55383.9,
+      86.9
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:581845",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -72342.9,
+      53007.5,
+      192.4
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:3788F0"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0023F8",
+     "pos": [
+      -72342.9,
+      53007.5,
+      193
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:3788F0",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -90023.3,
+      74511,
+      256.1
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:4428B3"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -90023.3,
+      74511,
+      256.3
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4428B3",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -77176,
+      55187.9,
+      97.7
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:21C75B"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -77176,
+      55187.9,
+      98.3
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:21C75B",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -71867,
+      52771.6,
+      200.4
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:3EB6C5"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00240C",
+     "pos": [
+      -71867,
+      52771.6,
+      201.3
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:3EB6C5",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002450",
+     "pos": [
+      -83667.2,
+      77061.1,
+      119.5
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:57C80F"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002450",
+     "pos": [
+      -83667.2,
+      77061.1,
+      119.7
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:57C80F",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -84865.3,
+      68258.5,
+      194
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:592662"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -84865.3,
+      68258.5,
+      194.2
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:592662",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -82716.2,
+      76484.7,
+      105.5
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:5F32D4"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -82716.2,
+      76484.7,
+      104.6
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:5F32D4",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -77015.7,
+      58759.3,
+      169.4
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:2F62AC"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -77015.7,
+      58759.3,
+      169
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:2F62AC",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -76835.8,
+      58876,
+      169.9
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:5102BE"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002496",
+     "pos": [
+      -76835.8,
+      58876,
+      170.7
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:5102BE",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B0",
+     "pos": [
+      -88167.1,
+      64213.2,
+      68.1
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:645064"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B0",
+     "pos": [
+      -88167.1,
+      64213.2,
+      67.3
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:645064",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B2",
+     "pos": [
+      -84564.9,
+      68292.3,
+      189.6
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:273C7E"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B2",
+     "pos": [
+      -84564.9,
+      68292.3,
+      189
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:273C7E",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B6",
+     "pos": [
+      -82813.8,
+      76532.1,
+      106.9
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:2F3F08"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B6",
+     "pos": [
+      -82813.8,
+      76532.1,
+      106.7
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:2F3F08",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B9",
+     "pos": [
+      -73507.2,
+      52434.6,
+      177.5
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:668BAD"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024B9",
+     "pos": [
+      -73507.2,
+      52434.6,
+      177.8
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:668BAD",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024CF",
+     "pos": [
+      -81745.9,
+      76111.4,
+      62.4
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:472554"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024CF",
+     "pos": [
+      -81745.9,
+      76111.4,
+      63.3
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:472554",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024DF",
+     "pos": [
+      -83965.5,
+      77607.2,
+      194.3
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:3C656D"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:0024DF",
+     "pos": [
+      -83965.5,
+      77607.2,
+      195.1
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:3C656D",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002500",
+     "pos": [
+      -85054.9,
+      70494,
+      204.6
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:6FCF36"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002500",
+     "pos": [
+      -85054.9,
+      70494,
+      205.6
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:6FCF36",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002510",
+     "pos": [
+      -70275.2,
+      55388,
+      163
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:26DF80"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002510",
+     "pos": [
+      -70275.2,
+      55388,
+      163.4
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:26DF80",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002514",
+     "pos": [
+      -81388.3,
+      75214.7,
+      143.3
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:4EA549"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002514",
+     "pos": [
+      -81388.3,
+      75214.7,
+      143.2
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4EA549",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002514",
+     "pos": [
+      -72808.9,
+      58614.1,
+      179.4
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:325FC4"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:002514",
+     "pos": [
+      -72808.9,
+      58614.1,
+      180.3
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:325FC4",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -77774,
+      62239.5,
+      200.7
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:28C7C2"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -77774,
+      62239.5,
+      200.2
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:28C7C2",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -75435.6,
+      62021.8,
+      184.4
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:202EFE"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -75435.6,
+      62021.8,
+      184.8
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:202EFE",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -65703.5,
+      57111.9,
+      120
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:3D0DE6"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251A",
+     "pos": [
+      -65703.5,
+      57111.9,
+      120.6
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:3D0DE6",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251B",
+     "pos": [
+      -74782.6,
+      58640,
+      168.8
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:2BA1B8"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251B",
+     "pos": [
+      -74782.6,
+      58640,
+      168.9
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:2BA1B8",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251B",
+     "pos": [
+      -65699.6,
+      56324.7,
+      129.4
+     ],
+     "why": "inside a placed footprint",
+     "ref": "ArgoniaNewWorld.esm:4F5A47"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "ArgoniaNewWorld.esm:00251B",
+     "pos": [
+      -65699.6,
+      56324.7,
+      128.8
+     ],
+     "why": "inside a placed footprint (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:4F5A47",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "Black Marsh.esm:04901E",
+     "pos": [
+      -72259,
+      52716,
+      212.7
+     ],
+     "why": "street",
+     "ref": "ArgoniaNewWorld.esm:5C441F"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "Black Marsh.esm:04901E",
+     "pos": [
+      -72259,
+      52716,
+      212
+     ],
+     "why": "street (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:5C441F",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "Black Marsh.esm:11FE7B",
+     "pos": [
+      -85297.5,
+      59621.9,
+      136.4
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:204744"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "Black Marsh.esm:11FE7B",
+     "pos": [
+      -85297.5,
+      59621.9,
+      135.7
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:204744",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "Black Marsh.esm:11FE7B",
+     "pos": [
+      -72687.2,
+      57961,
+      160.5
+     ],
+     "why": "building",
+     "ref": "ArgoniaNewWorld.esm:2162FF"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "Black Marsh.esm:11FE7B",
+     "pos": [
+      -72687.2,
+      57961,
+      160.1
+     ],
+     "why": "building (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:2162FF",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.restore",
+   "items": [
+    {
+     "base": "Black Marsh.esm:1B32DC",
+     "pos": [
+      -70647,
+      50216.5,
+      333.4
+     ],
+     "why": "doorway",
+     "ref": "ArgoniaNewWorld.esm:3B0F4F"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  },
+  {
+   "op": "veg.clear",
+   "items": [
+    {
+     "base": "Black Marsh.esm:1B32DC",
+     "pos": [
+      -70647,
+      50216.5,
+      334
+     ],
+     "why": "doorway (the world's plant where it now stands)",
+     "ref": "ArgoniaNewWorld.esm:3B0F4F",
+     "by": "agent"
+    }
+   ],
+   "call": "fault",
+   "space": "exterior",
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:46Z"
+  }
+ ]
+}
