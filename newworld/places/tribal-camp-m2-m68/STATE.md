@@ -29,4 +29,14 @@ native law.
 - `draft people` (fixed stage): 6 kept as hand-set; indoors at 13:00 67% (measure 64%), at 21:00 67% (measure 65%).
 - `handover`: clean.
 
+**Signs and banners (2026-12-01, #108 item 37).** The carried sources hang none (Ree-An-Wo 0, Dushnikh Yal 0,
+measured by `signs-count`). Decided: one piece, a Naga bone chime (Mud Mother Grove's, scale 0.5) hung on one tie
+under the longhouse door's timber arch (`SIGNDOORCHIMECHIME`, `SIGNDOORCHIMETIE`), bones at the threshold of the
+Orc-built house that holds the pay. Not hung, and why: the band is tribeless (no tribe's colours; the clawed hide
+banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk names them only once freed); nothing
+is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
+settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
+Captures: `out/places/signs/tribal-camp-m2-m68/`. Tool fixed: world-file copies of foreign bases resolve in the
+draft bundle and draft check (the two Cipactli totems were stand-ins).
+
 **Next.** Nothing is owed by the place. The quest lane owns the guards' faction and Jeeta-Sakka's casting.
