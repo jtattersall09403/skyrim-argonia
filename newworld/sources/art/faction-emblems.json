@@ -104,11 +104,11 @@
   {
    "id": "lampbearers",
    "label": "The Lampbearers",
-   "line": "Soulrest's investigators: a hanging iron lantern with its flame and four short rays, amber on pale linen.",
+   "line": "Soulrest's investigators: a hanging iron lantern with its flame, a dark dye on pale linen.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's tattered banner 47, its cloth recoloured to the pale undyed linen of banner 26",
    "price_usd": 0.08,
    "verdict": "kept",
-   "why": "Hangs on the same tattered cloth as the other eight (Incaendo 47: its alpha cut, ragged hem and weave kept), recoloured to the pale undyed linen of the plain banner (26) by emblem.py's recolour (lightness matched to the linen's range, so the cloth's wear and darker fraying show), its lamp dyed darker than the cloth. The plain linen banner's straight sides and rounded hem were refused as untattered; their own black cloth (05) is mostly holes. Worn by hand after his look (2026-12-01): the outline pushed off the straight and the strokes swelling and thinning, the dye solid in places and thin in large soft blotches, the edges broken along the weave, the rays partly gone and small breaks where a line crosses a thick thread (the `wear` of emblem.py).",
+   "why": "Hangs on the same tattered cloth as the other eight (Incaendo 47: its alpha cut, ragged hem and weave kept), recoloured to the pale undyed linen of the plain banner (26) by emblem.py's recolour (lightness matched to the linen's range, so the cloth's wear and darker fraying show), its lamp dyed darker than the cloth. The plain linen banner's straight sides and rounded hem were refused as untattered; their own black cloth (05) is mostly holes. Its rays taken off by hand and worn by hand after his looks (2026-12-01): the outline pushed off the straight and the strokes swelling and thinning, the dye solid in places and thin in large soft blotches, the edges broken along the weave, small breaks where a line crosses a thick thread (the `wear` of emblem.py).",
    "group": "making"
   },
   {
@@ -118,7 +118,7 @@
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 42",
    "price_usd": 0.08,
    "verdict": "kept",
-   "why": "Mark lightness and chroma [88.5, 22.1] on a field of [38.6, 15.0]; the mark covers 26% of its field; the texture 1024 by 2048 (brammans-brethren.png).",
+   "why": "Mark lightness and chroma [88.5, 22.1] on a field of [38.6, 15.0]; the mark covers 26% of its field; the texture 1024 by 2048 (brammans-brethren.png). Its boathook's sword guard, grip and pommel taken off by hand after his look (2026-12-01), the plain shaft carried on to a boathook's length.",
    "group": "making"
   },
   {

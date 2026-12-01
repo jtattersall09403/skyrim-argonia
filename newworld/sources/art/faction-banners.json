@@ -72,7 +72,7 @@
   {
    "id": "lampbearers",
    "edid": "ArgoniaBannerLampbearers",
-   "stencil": "lampbearers.png",
+   "stencil": "lampbearers.v2.png",
    "model": "meshes/incaendo/banners/incaendo_banner47.nif",
    "texture": "textures/incaendo/banners/incaendo_banner47.dds",
    "texture_key": "textures/incaendo/banners/incaendo_banner47.dds",
@@ -102,7 +102,7 @@
    "shown": "open",
    "line": "story/design/quests/lines/lamps.md",
    "where": "the Lamp-Hall at Soulrest (soulrest) and any room the line names as theirs",
-   "look": "a hanging lantern with its rays, a dark worn dye on pale undyed linen",
+   "look": "a hanging lantern with its flame, a dark worn dye on pale undyed linen",
    "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
    "wear": {
     "warp": 4,
@@ -122,7 +122,7 @@
   {
    "id": "brammans-brethren",
    "edid": "ArgoniaBannerBrammansBrethren",
-   "stencil": "brammans-brethren.png",
+   "stencil": "brammans-brethren.v2.png",
    "model": "meshes/incaendo/banners/incaendo_banner42.nif",
    "texture": "textures/incaendo/banners/incaendo_banner42.dds",
    "texture_key": "textures/incaendo/banners/incaendo_banner42.dds",
