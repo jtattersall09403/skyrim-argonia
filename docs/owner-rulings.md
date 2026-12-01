@@ -1590,3 +1590,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   improving btw".
 - The rule now: the Chainbreakers' three links run down the cloth's length, the broken link in the middle
   (`newworld/sources/art/faction-emblems.json`).
+
+## 2026-12-01: a made design starts from whose hand and whose world, thought through by the lead (in session)
+
+- His words, on the first trade pictures: "They look like something from flaticon for going in a PowerPoint
+  presentation. And the bread and mead inn sign - does that even make sense semantically/logically for an Argonian
+  location? Please just... Really think through all of this design work much better yourself please".
+- What was wrong: the pictures were asked for as a European shop-sign list and drawn by a picture generator in a
+  modern icon's style; the lead agreed a bar on wear and tone without asking whose hand and whose things they were.
+- The rule now: before any design is made the lead writes its brief himself: what the thing means to the people who
+  make it, from the lore; how those people paint or carve, from the pieces we hold; each item's content checked for
+  sense in the marsh. The trade marks' brief is `docs/research/new-art/sign-design-brief.md`: glyphs in the held
+  disc's own hand, drawn as strokes, not generated pictures.
