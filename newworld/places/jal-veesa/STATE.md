@@ -31,6 +31,8 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - Not hung: the fish-smoker's stall (no fitting mark), bunkhouse, dockmaster, trainer, the Toh-Reel-Ka (secret).
   Kept from the source: five bunting lines, the carpenter's Saxhleel tapestry, the store's plain blue cloth.
 - Eaves are 2.5 to 2.8 m over the decks: no beam-hung blade sign fits; flat hangings by decision.
+- Built plugin read back: the disc and the reed mat carry their own texture sets on the right shapes (drum, Banner1_Banner).
+  Last: build + check jv-signs-build4 17/17 green, built check current; spacing 0 failing; replay 0 conflicts; probe 0.
 
 ## Last checks
 - draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
