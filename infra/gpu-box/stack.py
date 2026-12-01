@@ -30,6 +30,7 @@ import pathlib
 import re
 import shutil
 import struct
+import time
 import subprocess
 import tarfile
 import tempfile
@@ -933,6 +934,7 @@ def cmd_stage(a):
                 freed = retire_asset_copy(data, ASSETS / m["id"])
                 if freed:
                     print(f"  {m['id']}: its hand-laid copy retired ({freed >> 20} MB)")
+            restamp(data)
             kf.write_text(json.dumps({"key": key, "fomod": taken}))
             # the row's file record as soon as it is staged, so a stage stopped later (no room) leaves each staged
             # row pushable alone (push --only) and, once pushed, cuttable
@@ -1189,6 +1191,16 @@ def join_parts(n):
             rf"Remove-Item -LiteralPath $_.FullName }}; $o.Close(); ")
 
 
+def restamp(folder, now=None):
+    """Every file of a freshly staged row gets the stage's time: stack.ps1 on leaves a Data file alone when its length
+    and write time match the mod's, and an archive that stores fixed times (our music pack's are 1970) would otherwise
+    keep a changed file of the same length out of Data."""
+    t = time.time() if now is None else now
+    for f in folder.rglob("*"):
+        if f.is_file():
+            os.utime(f, (t, t))
+
+
 def row_files(folder):
     """{data path (lower case, '\\\\'): sha256} of every file a staged row holds: its file record."""
     return {str(f.relative_to(folder)).replace("/", "\\").lower(): sha256(f)
@@ -1421,7 +1433,7 @@ def cmd_verify(a):
         if not p.exists():
             if cached_sha(p.name) != m.get("sha256"):
                 bad.append(f"{m['id']}: archive neither here nor in the cache with the manifest's sha256")
-        elif m.get("sha256") != sha256(p):
+        elif m.get("sha256") and m["sha256"] != sha256(p):  # a row with no recorded sha256 (by design) has nothing to compare
             bad.append(f"{m['id']}: archive sha256 differs from the manifest")
     print(f"archives: {len(doc['mods']) - len(bad)} of {len(doc['mods'])} match")
     run("put", str(HERE / "stack.ps1"), "C:/argonia/infra/stack.ps1")
