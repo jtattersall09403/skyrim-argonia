@@ -1,0 +1,298 @@
+{
+ "save_id": "agent-20261201T213046",
+ "place_id": "jal-veesa",
+ "name": "signs and banners: the jetty market's reed-mat trade banner on the post by its door, the spell seller's disc beside Jeshun-Tal's door, the elders' clawed hide banner beside the elders' hut door (#108 item 37)",
+ "at": "2026-12-01T21:30:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84353.48,
+     169044.92,
+     528.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rod of the jetty market's sign, fixed across the lane-facing front of the store's post beside the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "static",
+    "pos": [
+     -84359.06,
+     169042.38,
+     530.59
+    ],
+    "rot": [
+     0.19019,
+     -0.43765,
+     2.7152
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the jetty market's sign: a woven reed-mat trade banner with the general trader's mark on the post beside the store's door, facing the lane from the fish racks; reed mats are what the market sells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -84352.45,
+     169028.08,
+     535.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32842
+    ],
+    "scale": 0.22,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -84364.44,
+     169057.75,
+     535.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32842
+    ],
+    "scale": 0.22,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSPELLSDISC",
+    "base": "ArgoniaOwn.esp:00D214",
+    "kind": "static",
+    "pos": [
+     -85270.32,
+     173625.0,
+     1146.01
+    ],
+    "rot": [
+     -1.5708,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Jeshun-Tal the weir-warden sells Water and Cure spells from his house: the spell seller's woven disc, flat on his wall beside the door, facing the walkway that comes straight to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83730.0,
+     173393.97,
+     1276.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rod the elders' hide banner is tied over, laid along the elders' hut wall west of the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "static",
+    "pos": [
+     -83730.32,
+     173400.76,
+     1278.5
+    ],
+    "rot": [
+     -0.47473,
+     0.0,
+     -1.5708
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel elders' own hanging, the clawed hide banner, beside the door of the elders' hut (Vosh-Leera's): the house the town is ruled from, facing the bridge that comes to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 3,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83750.3,
+     173399.2,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.22,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 3,
+   "at": "2026-12-01T21:30:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83710.3,
+     173399.2,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.22,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-12-01T21:30:46Z"
+  }
+ ]
+}
