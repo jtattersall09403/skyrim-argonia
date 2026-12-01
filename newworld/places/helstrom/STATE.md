@@ -23,12 +23,20 @@
 - Tools (with tests): worktree out/ link; spacing (guards at table, plan-stated rooms); jail (cloth mat, dock
   joint); communion to the named minder; draft check counts any work stop of a worker's day.
 
-## Last checks (2026-11-30 19:10)
-- draft check fast phase PASS. Build check red only by f7d97e4f7's road reading (the painted squares read as the
-  world's road: 13 streets findings, with the lead) and the world navmesh seam 605C4C at (-81920, 75036).
+- Signs and banners (#108 item 37, 2026-12-01), each hung by `signhang` (rows helstrom.SIGN<tag>*):
+  MARKETCAVE trader disc on the cave's bark arch (the source's wrong-trade alchemist board removed); SMITHY smith
+  disc, north of the smithy door (a world dead Hist gland stands on the door's south walk); SAPSELLER at Wujeel's
+  porch; LODGE disc on a city lamp post (LOOK036PLACE, added) at the pier head; HALLL/HALLR Sisei-Xul banners on rods
+  at the tree-minders' hall mouth; SAFEHOUSE the Chainbreakers' scratched banner inside their safe house.
+  Not hung, by choice: Archwardens (not theirs), levy, council house, homes, Nesh-Deeka's (Toh-Reel-Ka), a spells
+  disc, market bunting (no posts that take it); the ship hold's plain cloth banners kept.
+
+## Last checks (2026-12-01 22:30)
+- draft check fast PASS; seat 1 moved (the new lamp post) then 0; build and check 17/17 green, built check current.
+- Built plugin read back: each sign/banner STAT carries its own TXST on the right shape.
 
 ## Next
-- After the road-paint fix: one build and check, then land.
+- Land (tooling/place_land.sh).
 
 ## Decisions
 - Weighs-Every-Coin trades in the Market Cave (its source merchant's counter), not his far house.
