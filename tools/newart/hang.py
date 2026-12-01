@@ -3,7 +3,12 @@ Murkmire's stockadewoodbeamshort01 at 0.6 scale, 1.2 m), two painted discs (Mud 
 back being bare, hung edge-on to the wall under its outer end, tied by two short lengths of the game's hanging rope, and Mud Mother Grove's bone chimes under its inner end, as the lore puts chimes at
 every threshold. One GLB in the hanging's own frame: wall at z = 0, beam out along +z, the disc's face across x, ground
 at y = 0 for a beam at `height`. Its numbers are what place-dressing places (docs/research/new-art/signs-how-skyrim-does-it.md).
-usage: hang.py DISC.glb OUT.glb [disc_m=0.8] [height=2.9]   (DISC.glb: the painted disc from picture.py, scale 1)"""
+The beam's inner end is let into the post or wall it hangs from, never stood off it: `seat` measures the post's real
+surface where the beam's end face (the beam's own vertices, not its box) meets it, by rays along the beam's line, and
+gives the hanging's origin so every point of that end face reaches the surface and goes SET_IN beyond it.
+usage: hang.py DISC.glb OUT.glb [disc_m=0.8] [height=2.9]   (DISC.glb: the painted disc from picture.py, scale 1)
+       hang.py seat POST.glb X Z [facing_deg=0] [height=2.9]  (the origin and turn for a post at about X, Z, the beam
+                                                              out along facing_deg, turned from +z about y)"""
 import json, sys
 from pathlib import Path
 import numpy as np, trimesh
@@ -13,6 +18,7 @@ from tools.newart.held import held
 MODS = Path.home() / ".argonia/stack/MO2/mods"
 BEAM = MODS / "king-of-the-murkmire/meshes/argonia/stockades/stockadewoodbeamshort01.nif"
 ROPE = "meshes/dungeons/mines/scaffolding/minescaffoldfreerope01.nif"   # vanilla hanging rope, 0.89 m, cut to two short ties
+SET_IN = 0.03                                                               # the beam end let into the post beyond its deepest surface point, m
 TIE = 0.12                                                                  # the ties' drop from beam to disc, m
 CHIME = MODS / "mud-mother-grove/Meshes/GV_Meshes/ArgonianNest/ArgonianBoneChime01.nif"
 
@@ -50,6 +56,33 @@ def hang(disc_glb: str, out: str, disc_m: float = 0.8, height: float = 2.9) -> d
     return {"disc_scale": round(disc_m / 0.474, 2), "beam_scale": 0.6, "chime_scale": 0.15, "tie_drop_m": TIE, "beam_height_m": height, "bounds": parts}
 
 
+def end_face(height: float = 2.9) -> np.ndarray:
+    """The beam's inner end face as it stands in the hanging's frame: its own vertices within 4 cm of the end."""
+    tmp = Path.home() / ".argonia/scratch/hang-beam.glb"; tmp.parent.mkdir(parents=True, exist_ok=True)
+    if not tmp.exists(): held(str(BEAM), str(tmp), 256)
+    beam = trimesh.load(tmp, force="mesh"); beam.apply_scale(0.6); bb = beam.bounds
+    beam.apply_translation([-(bb[0][0] + bb[1][0]) / 2, height - bb[0][1], -bb[0][2]])
+    v = beam.vertices; return v[v[:, 2] < 0.04]
+
+
+def seat(post_glb: str, x: float, z: float, facing: float = 0.0, height: float = 2.9) -> dict:
+    """Where to put the hanging (its frame from hang()) so its beam is let into the post at about (x, z): rays from
+    outside along the beam's line through each point of the beam's end face onto the post's triangles; the origin goes
+    to the deepest hit less SET_IN, so the whole end is buried in the post and none of it stands clear."""
+    post = trimesh.load(post_glb, force="mesh"); f = end_face(height)
+    a = np.radians(facing); out = np.array([np.sin(a), 0, np.cos(a)]); side = np.array([np.cos(a), 0, -np.sin(a)])
+    origins = np.array([[x, 0, z]]) + f[:, :1] * side + f[:, 1:2] * np.array([0, 1, 0]) + 3.0 * out
+    locs, idx, _ = post.ray.intersects_location(origins, np.repeat(-out[None], len(origins), 0), multiple_hits=False)
+    if len(set(idx)) < len(origins): raise SystemExit(f"{len(origins) - len(set(idx))} of the beam end's points miss the post: move x, z")
+    depth = (locs - np.array([x, 0, z])) @ out                      # each hit's distance out from (x, z) along the beam
+    o = np.array([x, 0, z]) + (depth.min() - SET_IN) * out
+    return {"pos": [round(float(o[0]), 3), 0.0, round(float(o[2]), 3)], "rot": [0, round(facing, 1), 0],
+            "surface_m": [round(float(depth.min()), 3), round(float(depth.max()), 3)], "set_in_m": SET_IN,
+            "end_points": len(f)}
+
+
 if __name__ == "__main__":
     a = sys.argv
+    if a[1] == "seat":
+        print(json.dumps(seat(a[2], float(a[3]), float(a[4]), float(a[5]) if len(a) > 5 else 0.0, float(a[6]) if len(a) > 6 else 2.9))); sys.exit()
     print(json.dumps(hang(a[1], a[2], float(a[3]) if len(a) > 3 else 0.8, float(a[4]) if len(a) > 4 else 2.9)))
