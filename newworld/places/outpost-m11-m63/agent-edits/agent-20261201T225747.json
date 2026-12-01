@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261201T225747",
+ "place_id": "outpost-m11-m63",
+ "name": "signs: the Veesa-Teeleel's clawed hide banner on a rod on the high deck's north post, facing the road in from the north (#108 item 37)",
+ "at": "2026-12-01T22:57:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWARDENSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -115068.44,
+     166654.12,
+     325.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa and Teel-Fen Weir, on the north post of the high deck that a walker meets first on the road in from the north: this camp and its weir are kept by Jal-Veesa's wardens",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:57:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWARDENSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -115070.19,
+     166660.64,
+     324.49
+    ],
+    "rot": [
+     0.45736,
+     0.11777,
+     1.33644
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa and Teel-Fen Weir, on the north post of the high deck that a walker meets first on the road in from the north: this camp and its weir are kept by Jal-Veesa's wardens",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T22:57:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWARDENSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -115088.42,
+     166655.63,
+     330.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa and Teel-Fen Weir, on the north post of the high deck that a walker meets first on the road in from the north: this camp and its weir are kept by Jal-Veesa's wardens",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T22:57:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m11-m63.SIGNWARDENSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -115051.9,
+     166665.41,
+     330.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel's own hanging, the clawed hide banner as at Jal-Veesa and Teel-Fen Weir, on the north post of the high deck that a walker meets first on the road in from the north: this camp and its weir are kept by Jal-Veesa's wardens",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T22:57:47Z"
+  }
+ ]
+}
