@@ -443,7 +443,16 @@ public static class Kb {
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "IN-WORLD OK: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s" }
         # The Papyrus log of this start (Set-GameWindow sets Skyrim.ini [Papyrus] bEnableLogging=1 at every card):
         # each line of a script that is missing or does not bind; stack.py menu fails on any beyond stack_check's
-        # allow-list.
+        # allow-list. The game writes the log out only when it quits, so it is quit by the console's `qqq` first
+        # (the console is still open after the coc; a second try opens it), never killed.
+        if (-not $env:ARGONIA_KEEP -and (Get-Process SkyrimSE -EA SilentlyContinue)) {
+          foreach ($q in @("qqq`n", "~qqq`n")) {
+            [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
+            foreach ($ch in $q.ToCharArray()) { $c = [string]$ch; [Kb]::Key($sc[$c.ToLower()], $false) }
+            for ($i = 0; $i -lt 30 -and (Get-Process SkyrimSE -EA SilentlyContinue); $i++) { Start-Sleep 1 }
+            if (-not (Get-Process SkyrimSE -EA SilentlyContinue)) { 'game quit by qqq'; break }
+          }
+        }
         $plog = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"
         if ((Test-Path $plog) -and (Get-Item $plog).LastWriteTime -ge $t0) {
           "PAPYRUS LOG: $(@(Get-Content $plog).Count) lines"

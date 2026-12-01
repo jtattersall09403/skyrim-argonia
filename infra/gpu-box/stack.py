@@ -1355,6 +1355,8 @@ def cmd_menu(a):
         # every script of a laid mod binds: the Papyrus log's missing and unbound scripts, bar stack_check's allow-list
         sys.path.insert(0, str(HERE.parent.parent / "tools"))
         import stack_check
+        if not os.environ.get("ARGONIA_KEEP") and "game quit by qqq" not in out:
+            raise SystemExit("START FAILED: the game did not quit by the console, so its Papyrus log was not written")
         if "PAPYRUS LOG: none" in out or "PAPYRUS LOG: " not in out:
             raise SystemExit("START FAILED: no Papyrus log was written (Skyrim.ini [Papyrus] bEnableLogging=1)")
         bad = stack_check.papyrus_faults([l[len("PAPYRUS: "):] for l in out.splitlines() if l.startswith("PAPYRUS: ")])

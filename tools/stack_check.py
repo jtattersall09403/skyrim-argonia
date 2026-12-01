@@ -223,12 +223,14 @@ def file_conflicts(mods, order):
 VANILLA_BSAS = ("Skyrim - Misc.bsa", "Update.bsa", "Dawnguard.bsa", "HearthFires.bsa", "Dragonborn.bsa")
 SCRIPT_ALLOW = {
     # (plugin lower case, script lower case): reason
-    **{("bosmerarmormaty743.esm", f"tif__0200baa{c}"): "the archive ships no scripts: six end fragments of the "
-       "pack's own follower lines (hire and dismiss); the lines still play, but the follower does not join, and no "
-       "story of ours uses that follower"
+    **{("bosmerarmormaty743.esm", f"tif__0200baa{c}"): "laid nowhere, on the play machine too (read 2026-12-01): "
+       "six end fragments of the pack's follower lines (hire and dismiss) that its author never shipped; the lines "
+       "play, but the follower does not join or leave; an open fault, held for a decision (a fix of ours or the "
+       "row's), not accepted"
        for c in "9abcde"},
-    ("unofficial skyrim special edition patch.esp", "qf_caravans_0003acdb"): "Update.esm's own fragment for the "
-       "Skyrim.esm caravans quest, in Update.bsa, which the build machine does not hold",
+    ("unofficial skyrim special edition patch.esp", "qf_caravans_0003acdb"): "laid nowhere in the owner's own "
+       "install (every archive of the play machine read, 2026-12-01): Bethesda's caravans quest names a fragment "
+       "file the game never shipped, and USSEP carries the record as it is",
     ("unofficial skyrim special edition patch.esp", "ccbgssse001_speedenchscript"): "the fishing Creation Club "
        "master's script on a Skyrim.esm effect, in that master's own archive, which the build machine does not hold",
 }
@@ -437,14 +439,25 @@ PAPYRUS_NAME = re.compile(r'class "?([\w:]+)"?|bind script ([\w:]+)|script ([\w:
                           re.I)
 
 
+PAPYRUS_PROPERTY = re.compile(r"Property \w+ on script ([\w:]+)", re.I)
+# Scripts whose property-binding lines the start proof accepts, each with its reason (first read 2026-12-01).
+PAPYRUS_ALLOW = {
+    **{s: "a vanilla Helgen opening scene of MQ101; a coc start never runs MQ101, so its aliases are empty at load"
+       for s in ("sf_mq101keepintrosceneanew_00020167","sf_mq101scene4_000cd68e",
+                 "helgenhallcollapsescript", "sf_mq101keepintrosceneb_0004e1e2")},
+    "odn_populatelist_script": "Odin's own property for its Dawnguard spell list points at a form of another type in "
+                               "Odin's plugin; that one list stays empty, so Odin adds no Dawnguard spells to it",
+}
+
+
 def papyrus_faults(lines, allow=None):
     """The Papyrus log's lines of a missing or unbound script (stack.ps1 menu prints them) whose script is not in the
     allow-list; one line per script, the first line that names it."""
     allow = SCRIPT_ALLOW if allow is None else allow
-    ok = {s for _, s in allow}
+    ok = {s for _, s in allow} | set(PAPYRUS_ALLOW)
     out, seen = [], set()
     for line in lines:
-        m = PAPYRUS_NAME.search(line)
+        m = PAPYRUS_PROPERTY.search(line) or PAPYRUS_NAME.search(line)
         name = next((g for g in m.groups() if g), "").lower() if m else ""
         if name in ok or (name and name in seen):
             continue

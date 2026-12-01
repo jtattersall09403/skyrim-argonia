@@ -14,24 +14,33 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    enters Helstrom from the main menu as a fresh character (`coc`, typed into the console) and passes only when the
    game still runs there 90 s later, with no popup or crash, keeping a still at C:\argonia\logs\start-proof-<cell>.png. Both
    `deploy.sh` and `places_deploy.sh` end with it.
-   After the 90 s it reads this start's Papyrus log (`Logs\Script\Papyrus.0.log`; `stack.ps1` sets Skyrim.ini
-   `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script ("Cannot open
-   store for class", "Unable to bind script", "base types do not match", "cannot be bound", "missing script") whose
-   script is not in the allow-list below. It also fails when no Papyrus log was written.
+   After the 90 s it quits the game by the console's `qqq`, because the game writes its Papyrus log out only when
+   it quits (a killed game left a log of 4 lines). It then reads that log (`Logs\Script\Papyrus.0.log`; `stack.ps1`
+   sets Skyrim.ini `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script
+   ("Cannot open store for class", "Unable to bind script", "base types do not match", "cannot be bound", "missing
+   script") whose script is in neither allow-list. It also fails when the game did not quit by the console or no log
+   was written. `PAPYRUS_ALLOW` in `tools/stack_check.py` accepts five property lines of the first read, each with
+   its reason: four vanilla MQ101 scenes, whose aliases are empty because a coc start never runs the Helgen
+   opening, and Odin's `ODN_PopulateList_Script`, whose Dawnguard spell list property points at a form of another
+   type in Odin's own plugin.
 3. The script check, part of the gate in 1. For every plugin in the profile's `plugins.txt`, every script its
    records attach (the VMAD of each record: its scripts, a quest's, topic's, package's, perk's or scene's fragment
    script, and a quest's alias scripts) must be laid as a compiled script: loose in a mod's `Scripts` folder, inside
    a BSA named after an active plugin, or in the game's `Skyrim - Misc.bsa`. Each laid script's parent, and that
    parent's parent, read from the `.pex` header, must be laid too. A script attached only to forms of Update.esm,
    the DLCs or the Creation Club masters is theirs, and it is trusted, because the build machine holds `Skyrim -
-   Misc.bsa` but not their archives. A missing script is a fault unless `SCRIPT_ALLOW` in `tools/stack_check.py`
-   names the plugin and script with its reason. The allow-list holds eight entries today:
-   - BosmerArmorMATY743.esm (laid by the BM&V row), six `TIF__0200BAA9` to `TIF__0200BAAE`: the archive ships no
-     scripts. These are the end fragments of the pack's follower lines (hire and dismiss). The lines still play,
-     but the follower does not join, and no story of ours uses that follower.
-   - USSEP, `QF_Caravans_0003ACDB` (Update.esm's fragment, in Update.bsa) and `ccBGSSSE001_SpeedEnchScript` (the
-     fishing master's script on a Skyrim.esm effect, in that master's archive): both are the base game's, and the
-     build machine does not hold their archives.
+   Misc.bsa` but not their archives. The trust was proven on 2026-12-01: every such script of USSEP's (29, of the
+   fishing, survival and ccBGSSSE025 masters) was found in the play machine's own archives. A missing script is a
+   fault unless `SCRIPT_ALLOW` in `tools/stack_check.py` names the plugin and script with its reason. The
+   allow-list holds eight entries today:
+   - USSEP, `ccBGSSSE001_SpeedEnchScript`: the fishing master's script on a Skyrim.esm effect. It is in
+     `ccBGSSSE001-Fish.bsa` on the play machine, and the build machine does not hold that archive.
+   - USSEP, `QF_Caravans_0003ACDB`: no archive of the owner's install holds it. Bethesda's caravans quest names a
+     fragment file that the game never shipped, and USSEP carries the record unchanged.
+   - BosmerArmorMATY743.esm (laid by the BM&V row), six `TIF__0200BAA9` to `TIF__0200BAAE`: these are laid
+     nowhere, on the play machine too. They are the end fragments of the pack's follower lines (hire and dismiss),
+     and the author never shipped them. The lines play, but the follower does not join or leave. This is an open
+     fault, held for a decision on a fix of ours or a change to the row, and it is not accepted.
 4. A row whose DLL cannot run on the pin is set to `profile: held` with `held_why` in `mods/dependencies.json`, and
    it is not laid.
 
