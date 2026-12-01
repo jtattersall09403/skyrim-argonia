@@ -88,7 +88,10 @@ def test_flat_on_rod_rod_let_into_the_post_cloth_on_its_front_ties_over_it():
     rows = {r["id"].split("SIGNT")[-1]: r for r in sh.flat_on_rod("p", "T", "b", tris, 27, [10, 0, 300], 90, wall(10.0),
                                                                   BOUNDS, "w", 0.4)}
     assert set(rows) == {"ROD", "BANNER", "TIEA", "TIEB"}
-    rod = world_points(rows["ROD"], [[-11, 0, 0], [11, 0, 0], [0, -71, 0], [0, 71, 0], [0, 0, 9]])
+    assert rows["ROD"]["kind"] == "static" and {rows[k]["kind"] for k in ("BANNER", "TIEA", "TIEB")} == {sh.HUNG}
+    from tools.places.check import SOLID
+    assert sh.HUNG not in SOLID                                          # a hanging on a wall stands inside nothing
+    rod =world_points(rows["ROD"], [[-11, 0, 0], [11, 0, 0], [0, -71, 0], [0, 71, 0], [0, 0, 9]])
     assert math.isclose(rod[:2, 0].min(), 10 - sh.SET_IN, abs_tol=0.01)   # its back let into the wall
     assert np.ptp(rod[2:4, 0]) < 0.01 and np.ptp(rod[2:4, 1]) > 50       # along the wall
     assert math.isclose(rod[:4, 2].mean(), 300, abs_tol=0.01)

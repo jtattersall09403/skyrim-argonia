@@ -30,6 +30,8 @@ import numpy as np
 from tools.places import xform
 
 UNITS_PER_M = 70.0
+HUNG = "clutter"   # what hangs (a disc, a cloth, its ties, a chime) is filed as the source's own hangings are (bunting,
+                   # banners): never a solid a thing stands in; the beam and the rod that carry it stay statics
 BEAM = "King of the Murkmire.esp:05557C"          # CypressStockadeWoodbeam04: argonia/stockades/stockadewoodbeamshort01.nif
 ROPE = "Skyrim.esm:05AD42"                        # MineScaffoldFreeRope01: hangs from its origin, 62 units down
 CHIME = "ArgonianLakeHouse.esl:00002D"            # 00GV_ArgonianBoneChimes01
@@ -116,17 +118,17 @@ def hanging(place: str, tag: str, sign: str, at, facing: float, depth: float, bo
     for k, (zx, zz) in enumerate(((out, side), (-out, -side))):
         R = np.column_stack([zx, up, zz])
         local = np.array([(dlo[0] + dhi[0]) / 2, (dlo[1] + dhi[1]) / 2, dlo[2]])
-        rows.append(_row(f"{place}.SIGN{tag}DISC{'AB'[k]}", sign, "static", centre - DISC_SCALE * R @ local, R, DISC_SCALE, why))
+        rows.append(_row(f"{place}.SIGN{tag}DISC{'AB'[k]}", sign, HUNG, centre - DISC_SCALE * R @ local, R, DISC_SCALE, why))
     for k, a in enumerate((-TIE_APART, TIE_APART)):
         top = centre + out * a
         top[2] = bbot + 1.0                            # the tie's knot a unit up inside the beam
-        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, "static", top, Rb, ROPE_SCALE, why))
+        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, HUNG, top, Rb, ROPE_SCALE, why))
     clo, chi = (np.asarray(v, float) for v in bounds[CHIME])        # long along model X
     Rc = np.column_stack([out, -side, up])                          # model X -> out (a proper turn: Y = up x out = -side)
     cmid = inner + out * (CHIME_OUT + (chi[0] - clo[0]) * CHIME_SCALE / 2)
     cmid[2] = bbot - chi[2] * CHIME_SCALE
     cpos = cmid - CHIME_SCALE * Rc @ np.array([(clo[0] + chi[0]) / 2, (clo[1] + chi[1]) / 2, 0.0])
-    rows.append(_row(f"{place}.SIGN{tag}CHIME", CHIME, "static", cpos, Rc, CHIME_SCALE, why))
+    rows.append(_row(f"{place}.SIGN{tag}CHIME", CHIME, HUNG, cpos, Rc, CHIME_SCALE, why))
     return rows
 
 
@@ -152,13 +154,13 @@ def trade_banner(place: str, tag: str, banner: str, tris: np.ndarray, lean: floa
     rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - rod_scale * Rb @ ((blo + bhi) / 2), Rb, rod_scale, why)
     c = W @ np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, hi[2]])
     pos = np.array([mid[0], mid[1], rod_c[2]]) - c        # the banner's top edge wrapped on the rod's middle
-    rows = [beam, rod, _row(f"{place}.SIGN{tag}BANNER", banner, "static", pos, W @ Ry, scale, why)]
+    rows = [beam, rod, _row(f"{place}.SIGN{tag}BANNER", banner, HUNG, pos, W @ Ry, scale, why)]
     rlo, rhi = (np.asarray(v, float) for v in bounds[ROPE])
     tie_scale = round((TIE + rod_d / 2 + 2.0) / (rhi[2] - rlo[2]), 3)   # from inside the beam to the rod's middle
     for k, a in enumerate((-1, 1)):
         p = mid + out * a * (width / 2 - TIE_IN)
         p[2] = bbot + 1.0
-        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, "static", p, Rb, tie_scale, why))
+        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, HUNG, p, Rb, tie_scale, why))
     return rows
 
 
@@ -196,7 +198,7 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
     R = W @ Ry
     origin = at + out * (d + back)                           # model origin so that back -> d out, top -> at.z
     origin[2] = at[2] - top
-    return {"row": _row(f"{place}.SIGN{tag}BANNER", banner, "static", origin, R, scale, why),
+    return {"row": _row(f"{place}.SIGN{tag}BANNER", banner, HUNG, origin, R, scale, why),
             "wall_spread": round(max(deps) - min(deps), 1)}
 
 
@@ -231,7 +233,7 @@ def wall_disc(place: str, tag: str, sign: str, at, facing: float, wall_tris: np.
         raise ValueError(f"only {len(deps)} of 17 points of the disc's back meet the wall: move --at")
     d = max(deps) + GAP
     origin = at + out * d - scale * R @ np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
-    return {"row": _row(f"{place}.SIGN{tag}DISC", sign, "static", origin, R, scale, why), "wall_spread": round(max(deps) - min(deps), 1)}
+    return {"row": _row(f"{place}.SIGN{tag}DISC", sign, HUNG, origin, R, scale, why), "wall_spread": round(max(deps) - min(deps), 1)}
 
 
 def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, facing: float,
@@ -265,7 +267,7 @@ def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float
     for k, a in enumerate((-1, 1)):
         p = at + side * a * (width / 2 - TIE_IN) + out * cloth_front
         p[2] = at[2] + rod_d / 2 + 2.0
-        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, "static", p, Rr, tie_scale, why))
+        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, HUNG, p, Rr, tie_scale, why))
     return rows
 
 
