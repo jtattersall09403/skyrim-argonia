@@ -62,6 +62,6 @@ step "shader cache" bash -c '"$0" ensure && "$0" save || echo "shader cache: fai
 # The start proof: the game started by the owner's card command reaches the main menu with no DLL refused, no popup and
 # no crash (stack.py menu); a failed start fails the deploy before its key is written (#117: a spellmaking DLL that
 # could not run on our runtime reached the owner, because no deploy started the game).
-step "start proof" python3 "$here/stack.py" menu --world NewWorld
+step "start proof" python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom
 "$run" ps "Set-Content -NoNewline C:\\argonia\\state\\deployed.key '$key'" >/dev/null
 echo "DEPLOY OK in $(( SECONDS - t0 )) s"

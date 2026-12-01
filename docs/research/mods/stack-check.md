@@ -2,6 +2,21 @@
 
 Made by `python3 -I tools/stack_check.py` on the build VM, 2026-11-05, over ~/.argonia/stack/MO2 (53 mods, 19 plugins) and out/Argonia.esp. Rules: SKSE 2.3.1 PluginManager, runtime 1.7.104 packed 0x01070680; the loader reads SKSEPlugin_Version (flags: signatures, address library, struct layout) and refuses Query-only DLLs on AE. The struct-layout bit positions are from SKSE's PluginAPI.h as remembered, so a verdict is a read of the file, not a game run. Modlist is MO2 order (first row wins).
 
+**What proves a stack now.** Version flags alone do not prove a DLL. On 2026-12-01 (#117) two DLLs that this table's
+rules passed stopped the owner's game. `EM03SpellCrafting.dll` was built in 2025 with a CommonLibSSE-NG that decides
+SE or AE by the minor version alone, so on 1.7.104 it looked for `version-1-7-104-0.bin` and raised a fatal popup.
+SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
+1. `tools/stack_check.py --gate --profile NewWorld`. `stack.py push` runs it first and refuses on any fault. It also
+   refuses an Address Library DLL built (PE time stamp) before its runtime family existed (1.7: 2026-08-20) unless
+   the DLL lists the runtime, and it checks that the Address Library file and SKSE's runtime DLL are laid.
+2. `stack.py menu --world NewWorld --coc ANWHelstrom`, the start proof. It starts the owner's own card command and passes only when
+   SKSE reports the data loaded, with no DLL refused, no window other than the game's and no new crash log; it then
+   enters Helstrom from the main menu as a fresh character (`coc`, typed into the console) and passes only when the
+   game still runs there 90 s later, with no popup or crash, keeping a still at C:\argonia\logs\start-proof-<cell>.png. Both
+   `deploy.sh` and `places_deploy.sh` end with it.
+3. A row whose DLL cannot run on the pin is set to `profile: held` with `held_why` in `mods/dependencies.json`, and
+   it is not laid.
+
 ## 1. SKSE DLLs for runtime 1.7.104 (SKSE 2.3.1 loader rules)
 
 | DLL | mod (wins) | plugin name / version | verdict | reason |

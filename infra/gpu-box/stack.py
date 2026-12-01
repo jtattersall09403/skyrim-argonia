@@ -1334,6 +1334,7 @@ def cmd_menu(a):
     os.environ.setdefault("DESKTOP_WAIT", "600")
     keep = "$env:ARGONIA_KEEP = '1'; " if os.environ.get("ARGONIA_KEEP") else ""  # leave the game running after
     world = f" -World {a.world}" if getattr(a, "world", None) else ""
+    world += f" -Coc {a.coc}" if getattr(a, "coc", None) else ""
     out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
     popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
@@ -1341,6 +1342,8 @@ def cmd_menu(a):
         raise SystemExit("START FAILED: a window other than the game's is open:\n" + "\n".join(popups))
     if "MAIN-MENU OK" not in out:
         raise SystemExit("START FAILED: main menu not reached")
+    if getattr(a, "coc", None) and "IN-WORLD OK" not in out:
+        raise SystemExit(f"START FAILED: the game did not stand in {a.coc} with no popup or crash")
     loaded = [l for l in out.splitlines() if "loaded correctly" in l]
     # SKSE logs one "plugin <name>.dll (...)" line per DLL it finds; msdia140.dll (Crash Logger's helper) is no plugin
     failed = [l for l in out.splitlines() if re.match(r"plugin \S.*\.dll \(", l, re.I) and "loaded correctly" not in l
@@ -1501,6 +1504,8 @@ def main():
     sub.add_parser("push").add_argument("--only", nargs="*", help="send these mods alone (the rest stay as on the machine)")
     sub.add_parser("menu").add_argument("--world", choices=("Argonia", "NewWorld"),
                                         help="the card to start (default: the profile laid last)")
+    sub.choices["menu"].add_argument("--coc", help="then enter this cell from the main menu (a fresh character) and "
+                                     "pass only if the game stands there with no popup or crash")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")

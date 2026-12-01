@@ -14,7 +14,7 @@
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -403,7 +403,46 @@ public static class Wins {
         Select -First 5 | % { "PLUGIN LOG $n`: $($_.Line.Trim())" } }
     $new = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue | Sort LastWriteTime)
     if ($new.Count -gt $crashes) { "CRASH: $($new[-1].Name)"; Get-Content $new[-1].FullName -TotalCount 40 }
-    elseif ($ok -and $alive -and -not $popup) { 'MAIN-MENU OK' }
+    elseif ($ok -and $alive -and -not $popup) {
+      'MAIN-MENU OK'
+      # -Coc <cell>: the game is entered from the main menu by the console (`coc`, typed as scan codes, which the
+      # game's DirectInput reads), as a fresh character; passes when the game still runs 90 s later with no popup
+      if ($Coc) {
+        $cmd = "coc $Coc"
+  Add-Type @"
+using System; using System.Runtime.InteropServices;
+public static class Kb {
+  [StructLayout(LayoutKind.Sequential)] struct KI { public ushort vk, sc; public uint fl, t; public IntPtr x; }
+  [StructLayout(LayoutKind.Explicit, Size=40)] struct IN { [FieldOffset(0)] public uint type; [FieldOffset(8)] public KI ki; }
+  [DllImport("user32.dll")] static extern uint SendInput(uint n, IN[] i, int s);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  public static void Key(ushort sc, bool shift) {
+    var l = new System.Collections.Generic.List<IN>();
+    if (shift) l.Add(Mk(0x2A, 8));
+    l.Add(Mk(sc, 8)); l.Add(Mk(sc, 8|2));
+    if (shift) l.Add(Mk(0x2A, 8|2));
+    SendInput((uint)l.Count, l.ToArray(), Marshal.SizeOf(typeof(IN))); System.Threading.Thread.Sleep(40); }
+  static IN Mk(ushort sc, uint fl) { var i = new IN(); i.type = 1; i.ki.sc = sc; i.ki.fl = fl; return i; } }
+"@
+  $sc = @{ ' '=0x39; '~'=0x29; "`n"=0x1C }
+  $row = 'qwertyuiop'; for ($k=0;$k -lt 10;$k++) { $sc[[string]$row[$k]] = 0x10+$k }
+  $row = 'asdfghjkl'; for ($k=0;$k -lt 9;$k++) { $sc[[string]$row[$k]] = 0x1E+$k }
+  $row = 'zxcvbnm'; for ($k=0;$k -lt 7;$k++) { $sc[[string]$row[$k]] = 0x2C+$k }
+  $row = '1234567890'; for ($k=0;$k -lt 10;$k++) { $sc[[string]$row[$k]] = 0x02+$k }
+  $g = Get-Process SkyrimSE | Select -First 1; [void][Kb]::SetForegroundWindow($g.MainWindowHandle); Start-Sleep 3
+  foreach ($ch in ("~" + $cmd + "`n").ToCharArray()) { $c = [string]$ch; $up = $c -cmatch '[A-Z]'; [Kb]::Key($sc[$c.ToLower()], $up) }
+        $w0 = Get-Date
+        for ($i = 0; $i -lt 45 -and (Get-Process SkyrimSE -EA SilentlyContinue); $i++) { Start-Sleep 2 }
+        $pop2 = @([Wins]::Of(@(Get-Process SkyrimSE -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' })
+        foreach ($w in $pop2) { "POPUP: $w" }
+        Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+        $bd = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
+        [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
+        $still = "$Root\logs\start-proof-$Coc.png"; $bmp.Save($still); "still $still"
+        $new2 = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
+        if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "IN-WORLD OK: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s" }
+      }
+    }
     if (-not $env:ARGONIA_KEEP) { Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue }
   }
   'verify' {

@@ -131,7 +131,8 @@
     "the book of spellmaking, given only at Helstrom after three communions"
    ],
    "patch": "its one dialogue branch (the College's enchanting teacher handing out the book) turned off",
-   "fallback": "our own SKSE plugin only if it fails to load when first played (owner, #105)"
+   "fallback": "our own SKSE plugin only if it fails to load when first played (owner, #105)",
+   "held": "its DLL cannot run on 1.7.104 (#117): the row is held in mods/dependencies.json until a 1.7 build exists; the fallback applies"
   },
   {
    "id": "dynamic-persistent-forms",
@@ -141,7 +142,8 @@
    "dll": "DynamicPersistentForms.dll",
    "lines": [
     "library under Fourth Era Spell-Crafting"
-   ]
+   ],
+   "held": "SKSE 2.3.1 refuses its 2.21 DLL on 1.7.104 (#117): held with Fourth Era Spell-Crafting"
   },
   {
    "id": "apothecary",
