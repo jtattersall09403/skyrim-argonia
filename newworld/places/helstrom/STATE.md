@@ -11,8 +11,9 @@
 - Services in their rooms: Meshu-Ka at the Market Smithy's forge, Wujeel at her healer's hut bench, Weighs-Every-Coin
   behind the Market Cave counter; each a morning (8-11) at the yard station, then the room (routine_hand).
   The levy eat at the Levy's Post table; the raft-master and the Owing's spots on the pier's planks.
-- People's days by the measure (people stage): 13:00 home 67, out 26, work rooms 3 (of 96); 21:00 home 55, lodge 29,
-  out 10, visiting 2. spacing: services 8/8 indoors, day 77%, 0 of 27 rooms empty by day.
+- People's days by the measure (people stage): 13:00 home 67, out 26, work rooms 3 (of 96); 21:00 (2026-12-01) home 57,
+  Boatmen's Lodge 9 (its keeper, 3 kept by hand or a save, 5 guests, on 13 seats and 3 standing spots), out 21,
+  visiting 13, on watch 10. spacing: services 8/8 indoors, day 77%, 0 of 27 rooms empty by day.
 - The communion given by Taleeka-Ma (the minder). The Owing's stolen goods chest in the Levy's Post's north-east
   corner (its crates gave way), locked; the old buried row gone.
 - Promises PASS (today's rewritten sentences; MN04's position dropped from prose; the explorer republished).

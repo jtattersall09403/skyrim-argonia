@@ -232,70 +232,67 @@ Falkreath, Morthal barracks; Riften, Solitude jails; Dragonsreach's basement; Wi
 the floor, within reach of a player who breaks out. None is hidden. Cellars, mines and caves
 are interiors, measured against their own floors.
 
-## 10. Where people are in the late evening (measured 2026-11-30)
+## 10. Where people are in the late evening (measured 2026-12-01)
 
-The question: how many of a settlement's people spend the evening at its inn, and where the others are, by kind of
-place, with and without an inn. The earlier rule ("about half the town at the inn") came from two towns, Riverwood
-and Ivarstead, and the measure shows it does not hold for the rest.
+The question: how many of a settlement's people spend the evening at its inn, how full that leaves the inn, and where
+the others are, by kind and size of place.
 
-**Method.** `ArgoniaPlacesBuild evenings <Data dir> <out.json> <plugins>` (tools/ArgoniaPlaces/Build/Evenings.cs),
-read through Mutagen from Skyrim.esm and Update.esm (overrides win), and for King of the Murkmire's own people from
-that plugin with the game's masters. A settlement is a location whose keywords say city, town, Orc stronghold, farm or
-lumber mill, or settlement (villages, mines and mills), nearest ancestor first, or a roadside inn. The people are the
-named adults placed in it: a Unique NPC with a name, not a child, a guard, a soldier, an animal, a creature or an
-undead, whose placed reference is not initially disabled (Skyrim 434, King of the Murkmire 119). For each person, at
-each of the five half-hours 18:30, 19:30, 20:30, 21:30 and 22:30, the first package of the person's list whose
-schedule covers that time (through an AI-package template where the person has one) is read, and where it stands is
-put in one of: **inn** (an interior whose location is keyed as an inn, or named as one), **own home** (the interior
-the person's Sleep package stands in, or the interior they are placed in; any Sleep package counts as home), **another
-home** (a dwelling that is not theirs), **work** (a shop, forge, mill, mine or other interior with a trade), **hall**
-(temple, palace, barracks, guild, jail or longhouse), **outdoors** (a package standing in an exterior cell, or
-"near the editor location" of a person placed outdoors) and **travelling** (a Travel package). Shares are of
-person-times (people times five), so a person who sits at the inn for two of the five times counts two fifths.
-"Any evening time at the inn" and "at the inn at 21:30" are shares of people.
+**Method.** `ArgoniaPlacesBuild evenings <Data dir> <out.json> Skyrim.esm Update.esm Dawnguard.esm HearthFires.esm
+Dragonborn.esm` (tools/ArgoniaPlaces/Build/Evenings.cs), read through Mutagen. A settlement is a location keyed city,
+town, Orc stronghold, farm or lumber mill, or settlement, nearest ancestor first. Its people are the named adults
+placed in it: a Unique NPC with a name, not a child, a guard, a soldier, an animal, a creature or an undead, its
+placed reference not initially disabled (517 in all). A cell's references are read from every plugin's version of
+it, the latest version of each winning (an override such as Update.esm carries only the references it changes). For
+each person, at 18:30, 19:30, 20:30, 21:30, 22:30 and 23:30, the first package of their list whose schedule covers
+the time is read, and the cell it stands in kept. An inn's **own people** (who sleep in it or are placed in it: its
+keeper, staff, bard, lodgers, hirelings, the Thieves Guild in the Ragged Flagon) are counted apart from its
+**residents** (everyone else). An inn's room is counted from its own pieces: seats (one per chair or stool, two per
+bench), idle markers (a standing spot each), beds, and the floor its walking mesh covers.
 
-**Limits.** Package conditions are not evaluated (a package that runs only in a quest stage or on a weather
-condition is counted as if it always ran). Only packages with no day of the week named are read: 74 packages name a
-day, and they are skipped, so the day measured is an ordinary one. Outdoors is not split into a fire, a market or a
-bench, because a package says "near this marker" and not what the marker is. A shopkeeper who sleeps in the shop cell
-is counted at home. A person with no package covering a time is "none" (gaps of 0 to 14 per cent). Bunkhouses and
-lodging houses count as homes, not inns. The count of adults is lower than the 367 and 156 named people of section 7
-because guards, children and creatures are left out here. The shares for farms, villages, strongholds and roadside
-inns rest on 2 to 30 people each and show a trend, not a rate.
+**Limits.** Package conditions are not evaluated (5 of the 59 inn visits at 21:30 run on a condition); the 92
+packages that name a day of the week are skipped, so this is an ordinary evening.
 
-| Kind of place | Settlements | Adults | Inn | Own home | Another home | Work | Hall | Outdoors | Travelling | Any time at the inn | At the inn at 21:30 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cities (5, all with an inn) | 5 | 260 | 21% | 53% | 1% | 2% | 4% | 9% | 8% | 28% | 25% |
-| Towns with an inn | 8 | 102 | 39% | 33% | 3% | 1% | 5% | 13% | 2% | 52% | 43% |
-| Towns with no inn (Karthwasten, Shor's Stone) | 2 | 11 | 0 | 15% | 0 | 11% | 0 | 47% | 27% | 0 | 0 |
-| Villages, mines and mills with an inn (Kynesgrove, Old Hroldan) | 2 | 9 | 27% | 4% | 0 | 9% | 0 | 60% | 0 | 44% | 22% |
-| Villages, mines and mills with no inn | 7 | 21 | 0 | 48% | 0 | 14% | 0 | 24% | 14% | 0 | 0 |
-| Farms and lumber mills | 16 | 26 | 0 | 65% | 0 | 0 | 0 | 35% | 0 | 0 | 0 |
-| Orc strongholds | 2 | 2 | 0 | 90% | 0 | 0 | 0 | 10% | 0 | 0 | 0 |
-| Roadside inn (Nightgate; the people live there) | 1 | 3 | 100% | 0 | 0 | 0 | 0 | 0 | 0 | 100% | 100% |
-| King of the Murkmire: Lilmoth (its city, with taverns) | 1 | 82 | 23% | 42% | 14% | 8% | 1% | 11% | 0 | not kept | not kept |
-| King of the Murkmire: Alten Meerhleel (a bunkhouse, no inn) | 1 | 5 | 0 | 52% | 20% | 0 | 0 | 20% | 0 | 0 | 0 |
-| King of the Murkmire: three villages (Keeba Hollow, Root-Whisper, Seekhat Yol) | 3 | 32 | 0 | 49% to 80% | 0 to 5% | 0 | 0 | 10% to 46% | 0 | 0 | 0 |
+| Settlement | Residents | Inn's own people | Residents at the inn 18:30 / 19:30 / 20:30 / 21:30 / 22:30 / 23:30 | Share at 21:30 | Inn: seats, standing spots, floor |
+|---|---|---|---|---|---|
+| Whiterun | 47 | 9 | 3 / 6 / 8 / 8 / 9 / 9 (7 Bannered Mare, 1 Drunken Huntsman) | 17% | Bannered Mare 28 seats, 12 spots, 325 m² |
+| Solitude | 56 | 6 | 2 / 2 / 6 / 6 / 5 / 5 | 11% | Winking Skeever 34, 5, 466 m² |
+| Riften | 58 | 14 | 1 / 3 / 8 / 8 / 7 / 7 | 14% | Bee and Barb 26, 4, 380 m² |
+| Windhelm | 40 | 11 | 8 / 8 / 10 / 9 / 7 / 7 (5 Candlehearth, 4 Cornerclub) | 23% | Candlehearth 16, 5, 371 m²; Cornerclub 14, 5, 288 m² |
+| Markarth | 53 | 7 | 2 / 5 / 7 / 7 / 5 / 2 | 13% | Silver-Blood 22, 17, 462 m² |
+| Raven Rock | 17 | 4 | 5 / 5 / 9 / 7 / 5 / 5 | 41% | Retching Netch 32, 0, 662 m² |
+| Dawnstar | 22 | 4 | 0 / 0 / 3 / 3 / 3 / 3 | 14% | Windpeak 17, 5, 248 m² |
+| Falkreath | 15 | 3 | 4 / 5 / 4 / 4 / 4 / 3 | 27% | Dead Man's Drink 21, 4, 244 m² |
+| Riverwood | 9 | 3 | 2 / 3 / 4 / 5 / 3 / 2 | 56% | Sleeping Giant 29, 6, 299 m² |
+| Rorikstead | 5 | 2 | 1 / 2 / 3 / 2 / 1 / 0 | 40% | Frostfruit 18, 3, 245 m² |
 
-**Thin rows.** A row resting on fewer than three settlements or twenty adults is not used alone. It keeps its own inn
-share and takes its split of home and outdoors from its nearest kind: villages with an inn (2 settlements, 9 adults)
-keep their 27% at the inn and split the rest as villages with no inn do (two to one, home to outdoors); towns with
-no inn (2 settlements, 11 adults) take the villages-with-no-inn row whole; Orc strongholds (2 settlements, 2 adults)
-take the farms' row. Kinds not measured take their nearest: a city with no inn as a town with none, a farm or a
-stronghold with an inn as a village with one. The drafter's table is `tools/places/draft/people.py` `EVENINGS`.
+**What it says.**
 
-Share of person-times at the inn, settlement by settlement, among the settlements that have one (the number of
-people in brackets): cities Solitude 13% (61), Riften 15% (52), Markarth 19% (60), Whiterun 29% (42), Windhelm 36%
-(45); towns Dawnstar 22% (26), Morthal 26% (13), Dragon Bridge 29% (7), Falkreath 47% (18), Winterhold 50% (10),
-Rorikstead 51% (7), Riverwood 53% (12), Ivarstead 58% (9); villages Kynesgrove 20% (7), Old Hroldan 50% (2).
+- An inn takes 2 to 9 residents at its busiest hour, whatever the size of the place: the five cities 6 to 9 each
+  (38 of 254 residents at 21:30, **15%**), the three towns 3 to 7 (14 of 54, **26%**), the two villages 2 to 5 (7
+  of 14, **50%**). The share falls with size because the inn does not grow with the town.
+- No inn is ever full. With its own people, the busiest is the Bannered Mare at 11 people on 28 seats and 12
+  standing spots; the Retching Netch 11 on 32 seats; the rest 4 to 13 on 21 to 39. Every inn at its busiest holds
+  under half of its seats and standing spots.
+- The visit is two to four hours, most arriving 19:30 to 20:30 and leaving 22:30 to 23:30.
+- The others: Lilmoth (King of the Murkmire's Argonian city, 82 adults) spends the evening 42% at home, 14% at
+  another household's home, 11% outdoors, 23% at its taverns. Skyrim's towns with an inn 33% home, 3% visiting, 13%
+  outdoors. A place with no inn: villages, mines and mills about two thirds at home and a third outdoors (7
+  settlements, 21 adults), farms and lumber mills 65% and 35% (16 settlements, 26 adults).
 
-**What it says.** The two towns the first rule came from are the two highest of the fifteen settlements that have
-an inn (Riverwood 53%, Ivarstead 58%); the bigger the place, the smaller the share (cities a fifth of person-times, a
-quarter of the people at the inn at 21:30; towns two fifths of person-times, four in ten at 21:30). Where a
-place has no inn, nobody is at one, and the evening goes: at home about half (a town or village), outdoors a quarter to
-a half (a bench, a fire, the road, a work yard), travelling or at a workplace the rest; on a farm or in a stronghold
-two thirds to nine tenths are at home and the rest are outdoors. The limits above (conditions not read, days of the week skipped) are why these are shares of an ordinary evening, not
-of any one night.
+**The earlier measure (2026-11-30) and why it said "a third".** It gave cities 21% and towns 39% of person-times at
+the inn, and the drafter sent that share of a place's adults to its one inn. Three faults: it counted each inn's own
+people (keepers, bards, lodgers, hirelings, the Thieves Guild living in the Ragged Flagon) as evening guests; it read
+each cell from its latest plugin only, so cells Update.esm or a DLC overrides lost their master's references (Solitude
+and Dawnstar read with nobody going to the inn); and nothing capped the guests at what the inn holds, so a share
+measured on a village of nine was applied to a city of a hundred. Helstrom (a city of 110) sent 30 people to a lodge
+with 13 seats.
+
+**The drafter's rule** (`tools/places/draft/people.py`: `INN_GUESTS`, `venue_holds`, `venue_cap`, `EVENING_REST`,
+`EVENING_NO_VENUE`): a venue's guests are the kind's share of the adults (city 15%, town 26%, village and the rest
+50%), never more than half of what the venue holds (its seats and standing spots, counted from its own pieces round
+its way in) less its own people; the rest go home, to another household or outdoors by the kind's split (a city by
+Lilmoth's); a place with no venue sends nobody to one. `draft check` and the `people` stage fail a venue that has more
+people at any hour than it has seats and standing spots.
 
 ## Rules our drafter follows
 

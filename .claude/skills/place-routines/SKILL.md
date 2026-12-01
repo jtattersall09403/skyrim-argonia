@@ -70,12 +70,17 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      a village or farm 40%): the work rooms count first and the tradeless make up the rest. The stage prints the
      place's share indoors at 13:00 and 21:00 beside the measure.
      Nobody's day is spent at the inn.
-   - The late evening (the last wander, from 20) goes to the inn, the person's own home, another household's home or
-     outdoors by town-life section 10's shares for the kind of place, with an inn and without (`people.EVENINGS`):
-     a city with its inn sends about a quarter to it and two thirds home; a town with an inn four in ten to it and a
-     third home; a place with no inn sends nobody to an inn and never gains one for this rule, and its people are at
-     home (about two thirds) or outdoors. A measured row resting on fewer than three settlements or twenty adults
-     is pooled with its nearest kind (town-life section 10, "Thin rows").
+   - The late evening (the last wander, from 20) goes first to the inn or lodge for its guests, as Skyrim's inns
+     take theirs (town-life section 10): the kind's share of the adults (`people.INN_GUESTS`: a city 15%, a town
+     26%, a village or anything smaller 50%), never more than the venue takes: half of its seats and standing spots
+     (idle markers), counted from its own pieces round its way in (`stages.venue`), less its own people. A Skyrim
+     inn takes 2 to 9 residents at its busiest hour and is never half full. Guests are chosen by hash, people with a
+     trade twice as likely. Everyone else is at their own home, another household's home or outdoors by the kind's
+     split (`people.EVENING_REST`; a city by Lilmoth's, where visiting is common). A place with no inn sends nobody
+     to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
+     (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
+     and `draft check` fail a venue with more people at any hour than its seats and standing spots. A busier venue
+     is made by giving it more seats (`place-dressing`), never by raising the share.
    - Home is the person's own room, or for a tent's or camp's sleeper their own bed. Outdoors is a spot of the place
      itself: the person's own outdoor work stop when it stands in the place's footprint (`radius_m` round the middle
      of its pieces), else one of its public outdoor spots (its stations standing outdoors and its map marker),
