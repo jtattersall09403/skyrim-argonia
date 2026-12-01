@@ -129,7 +129,6 @@ def grade(rgb, sat_max, contrast, base_lum, tone=0.85):
 
 def paint(spec: dict, outdir: Path) -> dict:
     from tools.places.assets.dds import decode
-    from tools.newart.held import held
     outdir.mkdir(parents=True, exist_ok=True); seed = spec.get("seed", spec["id"])
     src = Path(spec["texture"]); tex = decode(src.read_bytes()) if src.suffix.lower() == ".dds" else Image.open(src)
     alpha_ch = tex.getchannel("A") if "A" in tex.getbands() else None
@@ -172,8 +171,9 @@ def paint(spec: dict, outdir: Path) -> dict:
     im = Image.fromarray(out.round().clip(0, 255).astype(np.uint8))
     if alpha_ch: im.putalpha(alpha_ch)
     im.save(outdir / f"{spec['id']}.png")
-    g = held(spec["model"], str(outdir / f"{spec['id']}.glb"), 2048, override={spec["texture_key"]: outdir / f"{spec['id']}.png"})
-    if spec.get("scale", 1) != 1:
+    from tools.newart.held import held
+    g = held(spec["model"], str(outdir / f"{spec['id']}.glb"), 2048, override={spec["texture_key"]: outdir / f"{spec['id']}.png"}) if spec.get("model") else {}
+    if spec.get("model") and spec.get("scale", 1) != 1:
         import trimesh
         sc = trimesh.load(outdir / f"{spec['id']}.glb"); sc.apply_scale(spec["scale"]); sc.export(outdir / f"{spec['id']}.glb")
     # the measures of section 6, on the painted pixels

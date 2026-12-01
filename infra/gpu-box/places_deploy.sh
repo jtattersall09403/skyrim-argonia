@@ -85,6 +85,13 @@ bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 "$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-banners -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-banners | Out-Null' >/dev/null
 "$run" put "$bn_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-banners/ >/dev/null
+# the made trade signs (tools/newart/signs.py: the woven discs, trade banners and the Company's board, painted here into
+# the player's own held pieces, decision 0014), laid the same way from ours\derived-NewWorld\argonia-signs
+sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
+"$hs_py" -m tools.newart.signs build
+"$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
+"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-signs -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-signs | Out-Null' >/dev/null
+"$run" put "$sg_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-signs/ >/dev/null
 send_faces() {
   "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done

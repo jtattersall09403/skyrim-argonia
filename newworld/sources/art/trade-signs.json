@@ -1,0 +1,193 @@
+{
+ "id": "trade-signs",
+ "name": "Trade signs",
+ "short": "Signs",
+ "order": 4,
+ "kind": "Painted texture on a held model (disc, banner, board)",
+ "status": "Made for his look (#94). In the game each is a static of ours over the held model with our painted texture, made on the machine by tools/newart/signs.py; listed in the piece index (sign-palette).",
+ "summary": "The six Argonian trade marks on Mud Mother Grove's woven disc, the trade banner in four Argonian materials, and the Topal Bay Company's sign, beside Whiterun's alchemist's sign.",
+ "need": {
+  "verdict": "make",
+  "why": "The sign table's cells with no held sign (docs/research/new-art/signs-how-skyrim-does-it.md, section 7).",
+  "lore": "docs/research/new-art/sign-design-brief.md",
+  "use": "Hung by place-dressing at shop doors."
+ },
+ "brief": {
+  "text": "Marks in the held disc's own hand; trade banners in held materials; the Company's ship on a blank board."
+ },
+ "fees": {
+  "note": "Fal image edits",
+  "lines": [
+   [
+    "Fal Nano Banana edits and stencils, about 12 batches",
+    7.0
+   ]
+  ]
+ },
+ "stages": [
+  {
+   "id": "discs",
+   "name": "1. The six woven discs",
+   "verdict": "for your look",
+   "did": "Fal repainted the held disc with each mark; the mark lifted onto the held texture and finished in the spiral's paint.",
+   "images": [
+    [
+     "trade-signs.discs.jpg",
+     "The six beside the held spiral, and hung at 2 m"
+    ]
+   ]
+  },
+  {
+   "id": "banners",
+   "name": "2. The trade banners",
+   "verdict": "for your look",
+   "did": "Four held materials laid at their real scale on Incaendo's banner; each trade's emblem as a plain worn silhouette.",
+   "images": [
+    [
+     "trade-signs.banners.jpg",
+     "The four materials, hung"
+    ],
+    [
+     "trade-signs.banner-emblems.jpg",
+     "All 24 banner textures"
+    ]
+   ]
+  },
+  {
+   "id": "board",
+   "name": "3. The Company's board",
+   "verdict": "for your look",
+   "did": "The ship on the blank board, centred on the panel from the model's geometry.",
+   "images": [
+    [
+     "trade-signs.board.jpg",
+     "Beside the Whiterun sign at 2 m and 8 m"
+    ]
+   ]
+  }
+ ],
+ "best": "sap-disc",
+ "versions": [
+  {
+   "id": "game-neighbour",
+   "label": "The game's own, for comparison",
+   "line": "Whiterun's alchemist's sign (clutter/signage/whiterun/signwralchemyshop01).",
+   "made_by": "Skyrim's own model and textures",
+   "price_usd": 0,
+   "verdict": "reference",
+   "why": "The neighbour every sign is judged beside.",
+   "group": "comparison"
+  },
+  {
+   "id": "sap-disc",
+   "label": "Woven disc: Sap seller and alchemist",
+   "line": "a single drop of sap falling into an open clay bowl; the drop dabbed with amber ochre",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 4 of the first sheet (the owner's pick). Editor id ArgoniaSignDiscSap.",
+   "group": "making"
+  },
+  {
+   "id": "smith-disc",
+   "label": "Woven disc: Smith",
+   "line": "a knapped jadeflint blade, its edges scalloped by flake scars, an antler punch across it, the blade dabbed bog-jasper blue-green (lore: jadeflint and obverdian, material-culture.md)",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 1 of 4, second batch (the leaf over flames was refused by the owner). Editor id ArgoniaSignDiscSmith.",
+   "group": "making"
+  },
+  {
+   "id": "lodge-disc",
+   "label": "Woven disc: Lodge (inn)",
+   "line": "a stilt hut from the side: a low sagging thatch roof with a ragged eave on splayed legs, a large fish beneath",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 1 of 4, second batch (the first read as a house icon). Editor id ArgoniaSignDiscLodge.",
+   "group": "making"
+  },
+  {
+   "id": "trader-disc",
+   "label": "Woven disc: General trader",
+   "line": "a lidded woven basket seen from the side, its weave crossing it",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 3 of 4. Editor id ArgoniaSignDiscTrader.",
+   "group": "making"
+  },
+  {
+   "id": "spells-disc",
+   "label": "Woven disc: Spell seller",
+   "line": "an open hand, fingers up, with the disc's spiral in its palm; the spiral dabbed with red clay",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 2 of 4. Editor id ArgoniaSignDiscSpells.",
+   "group": "making"
+  },
+  {
+   "id": "clothier-disc",
+   "label": "Woven disc: Clothier",
+   "line": "a bone needle with one thread through its eye, trailing in a loose curve (the brief's alternative, which drew better)",
+   "made_by": "Fal Nano Banana 2.1 Edit on the held disc, finished by tools/newart/discmark.py; built by tools/newart/signs.py",
+   "price_usd": 0.6,
+   "verdict": "for your look",
+   "why": "candidate 2 of 4. Editor id ArgoniaSignDiscClothier.",
+   "group": "making"
+  },
+  {
+   "id": "leather-banner",
+   "label": "Trade banner: Ashlander Camp's tent leather",
+   "line": "burnt dark, cracked along the creases; serves hunters', tanners' and herders' villages and inland market towns. Shown with the sap seller's emblem; all six trades are made.",
+   "made_by": "tools/newart/material.py and emblem.py, built by tools/newart/signs.py",
+   "price_usd": 0,
+   "verdict": "for your look",
+   "why": "Held material at its real scale; the emblem a plain worn silhouette.",
+   "group": "making"
+  },
+  {
+   "id": "reedmat-banner",
+   "label": "Trade banner: BM&V's woven wicker mat",
+   "line": "dyed dark, reed by reed; serves river, lake and coast towns where reed is cut and woven, and fishing villages. Shown with the sap seller's emblem; all six trades are made.",
+   "made_by": "tools/newart/material.py and emblem.py, built by tools/newart/signs.py",
+   "price_usd": 0,
+   "verdict": "for your look",
+   "why": "Held material at its real scale; the emblem a plain worn silhouette.",
+   "group": "making"
+  },
+  {
+   "id": "crochide-banner",
+   "label": "Trade banner: Cipactli's crocodile back",
+   "line": "pale bone paint over the scutes; serves hunters' places in crocodile country: Shadowfen's ravines and river crossings (ecology-encounters-loot.md). Shown with the sap seller's emblem; all six trades are made.",
+   "made_by": "tools/newart/material.py and emblem.py, built by tools/newart/signs.py",
+   "price_usd": 0,
+   "verdict": "for your look",
+   "why": "Held material at its real scale; the emblem a plain worn silhouette.",
+   "group": "making"
+  },
+  {
+   "id": "snakeskin-banner",
+   "label": "Trade banner: Mud Mother Grove's snakeskin",
+   "line": "pale bone paint over the scales; serves Shadowfen and Middle Argonia, where the lore puts giant snakes and their hide in use (ecology-encounters-loot.md). Shown with the sap seller's emblem; all six trades are made.",
+   "made_by": "tools/newart/material.py and emblem.py, built by tools/newart/signs.py",
+   "price_usd": 0,
+   "verdict": "for your look",
+   "why": "Held material at its real scale; the emblem a plain worn silhouette.",
+   "group": "making"
+  },
+  {
+   "id": "company-board",
+   "label": "The Topal Bay Company's board",
+   "line": "The Company's ship on Jokerine's blank board, centred on its panel.",
+   "made_by": "tools/newart/picture.py, built by tools/newart/signs.py",
+   "price_usd": 0,
+   "verdict": "for your look",
+   "why": "Editor id ArgoniaSignTopalBayCompany.",
+   "group": "making"
+  }
+ ],
+ "failed": []
+}

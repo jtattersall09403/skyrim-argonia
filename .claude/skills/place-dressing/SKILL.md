@@ -143,8 +143,10 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 **Practical facts.**
 - Incaendo's banner model, and every faction banner on it, leans 27 degrees at rest: turn it upright when hung or
   swapped in. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
-- The disc hangs from a short beam let into its post or wall: the beam is seated by the seat step
-  (`python3 -m tools.places seat <place>`) so it meets the post, the disc hung below it on two ties.
+- A woven disc or a trade banner hangs from a short beam let into its post or wall: `python3 tools/newart/hang.py seat
+  POST.glb X Z [facing]` measures the post's real surface where the beam's end meets it and gives the beam's position,
+  3 cm into the post; the disc hangs 12 cm below the beam's outer end on two ties, a trade banner on a rod and two ties
+  under it (`hang.py banner`). The pieces and offsets are in `newworld/sources/art/trade-marks.json` (`build`, `hang`).
 - A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
   street at eye level.
 

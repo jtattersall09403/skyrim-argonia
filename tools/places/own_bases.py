@@ -333,6 +333,39 @@ if BANNER_FILE.exists():
                               "replaces": _p["replaces"], "look": _p["look"], "line": _p["line"]}
 
 
+# The made trade signs (docs/phases/nw-art.md A7; records newworld/sources/art/trade-marks.json, `build`): the six marks
+# on Mud Mother Grove's woven disc, the trade banners (Incaendo's banner 42 in four materials, each with the six trades'
+# emblems) and the Topal Bay Company's board, each a static of ours over the held model with its one painted shape
+# swapped to a texture set of our texture (tools/newart/signs.py, made on the machine). Each row carries what the piece
+# index tells a drafter: the trade, the material, whose hand it reads as, where it serves and how it hangs.
+SIGN_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "trade-marks.json"
+SIGNS: dict[str, dict] = {}
+if SIGN_FILE.exists():
+    _sb = json.loads(SIGN_FILE.read_text()).get("build")
+    if _sb:
+        _d, _b = _sb["disc"], _sb["banner"]
+        for _p in _sb["discs"]:
+            TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Face", "diffuse": f"textures/argonia/signs/{_p['id']}.dds", "normal": _d["normal"]}
+            SIGNS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _d["model"], "bounds": _d["bounds"],
+                                "swaps": [[*_d["shape"], _p["txst"]]],
+                                "about": f"Argonian trade sign, woven disc sign: {_p['name'].split(': ', 1)[1]}; a painted woven reed disc in the Argonian hand, "
+                                         f"for Argonian and BM&V towns; hangs as {_d['hang']}"}
+        _bpack = {t["model"].lower(): t for t in PACK_STATICS.values()}
+        for _m, _mat in _b["materials"].items():
+            _nrm = f"textures/argonia/signs/ban-{_m}-n.dds"
+            for _t in _b["trades"]:
+                _key = f"{PLUGIN}:{_mat['key0'] + _t['n']:06X}"; _tx = f"{PLUGIN}:{_mat['txst0'] + _t['n']:06X}"
+                _edid = _t["edid"].format(Material=_mat["Name"]); _name = _t["name"].format(material=_mat["label"])
+                TEXTURE_SETS[_tx] = {"edid": _edid + "Cloth", "diffuse": f"textures/argonia/signs/ban-{_m}-{_t['trade']}.dds", "normal": _nrm}
+                SIGNS[_key] = {"edid": _edid, "name": _name, "model": _bpack[_b["model"].lower()]["model"], "bounds": _bpack[_b["model"].lower()]["bounds"],
+                               "swaps": [[*_b["shape"], _tx]],
+                               "about": f"Argonian trade banner, {_mat['label']}: {_name.split(': ', 1)[1]}; a {_mat['label']} hanging with the trade's mark, "
+                                        f"a second kind of Argonian shop sign beside the woven disc; serves {_mat['serves']}; hangs as {_b['hang']}"}
+        _bd = _sb["board"]
+        TEXTURE_SETS[_bd["txst"]] = {"edid": _bd["edid"] + "Face", "diffuse": f"textures/argonia/signs/{_bd['id']}.dds", "normal": _bd["normal"]}
+        SIGNS[_bd["key"]] = {"edid": _bd["edid"], "name": _bd["name"], "model": _bd["model"], "bounds": _bd["bounds"], "swaps": [[*_bd["shape"], _bd["txst"]]],
+                             "about": f"Company sign, the Topal Bay Company factor's shop sign: the Company's ship on a hanging timber board (Imperial and Nordic timber style); hangs at {_bd['where']}, with its own post and beam"}
+
 def _swap_rows(st: dict) -> list[dict]:
     """A static's own swaps as catalogue alt_tex rows."""
     return [{"shape": sh, "index": ix, "txst": t, "edid": TEXTURE_SETS[t]["edid"],
@@ -383,7 +416,9 @@ def own_rows() -> list[dict]:
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t),
          "about": f"faction banner of {t['faction']}, a faction of ours ({t['look']}); {t['shown']}; hangs at {t['where']}; replaces {t['replaces']}"}
-        for k, t in BANNERS.items()]
+        for k, t in BANNERS.items()] + [
+        {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
+         "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t), "about": t["about"]} for k, t in SIGNS.items()]
 
 
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
@@ -442,8 +477,8 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         t = PACK_STATICS[k]
         fk[k] = ids(f"stat:own:{k}")
         out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"]})
-    for k in [u for u in used if u in BANNERS]:
-        t = BANNERS[k]
+    for k in [u for u in used if u in BANNERS or u in SIGNS]:
+        t = BANNERS.get(k) or SIGNS[k]
         for tk in [s for _, _, s in t["swaps"]]:
             if tk not in fk:
                 fk[tk] = ids(f"txst:own:{tk}")

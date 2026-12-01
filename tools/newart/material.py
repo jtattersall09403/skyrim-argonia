@@ -13,7 +13,7 @@ usage: material.py SPEC.json OUTDIR   writes OUTDIR/<id>.png and OUTDIR/<id>_n.p
 A spec (or a list): {"id", "model" (the held cloth model), "texture_key" (its colour texture's data path), "texture"
 (that texture's file), "material", "material_n" (the material's colour and normal files), "mode" ("tile"|"hide"),
 "tile_m" (tile mode: one repeat's size in metres as placed), "scale" (the scale the model is placed at, default 1), "crop" (hide mode), "shade" (0..1: the cloth's own shading kept,
-default 0.5), "mirror" (true: repeat mirrored, for a material whose edges do not quite meet), "tone" (a multiplier on the material's colour, default [1, 1, 1])}. Nothing it writes is committed."""
+default 0.5), "mirror" (true: repeat mirrored, for a material whose edges do not quite meet), "age" (an old skin: see age()), "tone" (a multiplier on the material's colour, default [1, 1, 1])}. Nothing it writes is committed."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -34,7 +34,9 @@ def texels_per_m(model: str, texture_key: str, W: int, H: int) -> float:
     """The cloth's texture pixels per metre, from its own triangles: sqrt(UV area in px / surface area in m)."""
     from tools.newart.held import reader
     from tools.places.assets.nifglb import dump
+    from tools.places.assets.resolve import norm
     key, read = reader(model); a_uv = a_m = 0.0
+    key = key if Path(model).is_file() else norm(key, "meshes")
     for s in dump(read(key))["shapes"]:
         if s.get("UV") is None or s.get("I") is None or s.get("P") is None: continue
         if not any(texture_key.lower().endswith(t.lower().replace("\\", "/").removeprefix("textures/")) for t in (s.get("tex") or [])[:1] if t): continue
@@ -65,6 +67,8 @@ def make(spec: dict, outdir: Path) -> dict:
         col, nrm = lay(mat).astype(float), lay(matn)
         ppm = texels_per_m(spec["model"], spec["texture_key"], W, H)
         meas = {"texels_per_m": round(ppm, 1), "pelt_m": [round((bx[2] - bx[0]) / ppm, 2), round((bx[3] - bx[1]) / ppm, 2)]}
+    if spec.get("age"):
+        col = age(col, c, spec["age"], spec["id"])
     # the cloth's own shading (folds painted into it), relative to its mean, kept at `shade`
     L = np.asarray(base.convert("L"), float); m = L[c].mean() if c.any() else L.mean()
     sh = gaussian_filter(L, 3) / max(m, 1); sh = 1 + spec.get("shade", 0.5) * (np.clip(sh, 0.4, 1.8) - 1)
@@ -74,6 +78,45 @@ def make(spec: dict, outdir: Path) -> dict:
     outdir.mkdir(parents=True, exist_ok=True)
     out.save(outdir / f"{spec['id']}.png"); Image.fromarray(np.asarray(nrm)).save(outdir / f"{spec['id']}_n.png")
     return meas
+
+
+def _n(shape, seed, scale):
+    from tools.newart.emblem import _noise
+    return _noise(shape, seed, scale)
+
+
+def age(col, cloth_mask, a: dict, seed: str):
+    """An old skin, not a new print (each of `a` 0 to 1): `warp` px of slow displacement so the pattern is not perfectly
+    regular; `fade` sun-faded paler, greyer patches; `grime` dirt sunk into the dark gaps between scales; `scuff` some
+    scales rubbed pale; `crease` a few long creases across it; `hem` darker handling stains toward the edges and the
+    foot; `underside` the pale dried underside showing along the ragged edges and round the holes."""
+    from scipy.ndimage import map_coordinates, distance_transform_edt
+    k = a.get("strength", 1.0); a = {n: (v * k if n not in ("warp", "strength") else v) for n, v in a.items()}   # `strength` scales every effect
+    H, W = col.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    if a.get("warp"):
+        dy = (_n((H, W), seed + "ay", 120) - 0.5) * 2 * a["warp"]; dx = (_n((H, W), seed + "ax", 120) - 0.5) * 2 * a["warp"]
+        col = np.stack([map_coordinates(col[..., c], [yy + dy, xx + dx], order=1, mode="reflect") for c in range(3)], -1)
+    L = col.mean(-1)
+    if a.get("grime"):
+        gap = np.clip((gaussian_filter(L, 4) - L) / 40, 0, 1)
+        col = col * (1 - a["grime"] * 0.5 * gap)[..., None] + np.array([40, 34, 24.0]) * (a["grime"] * 0.5 * gap)[..., None]
+    if a.get("fade"):
+        f = a["fade"] * np.clip((_n((H, W), seed + "fade", 140) - 0.35) * 2, 0, 1)
+        g = col.mean(-1, keepdims=True) * np.array([1.16, 1.08, 0.92]); col = col + (g - col) * f[..., None]   # sun-bleached toward a warm grey
+    if a.get("scuff"):
+        sc = np.clip((_n((H, W), seed + "scuff", 9) - 0.72) * 6, 0, 1) * a["scuff"]
+        col = col + (np.array([196, 184, 160.0]) - col) * (0.55 * sc)[..., None]
+    if a.get("crease"):
+        cr = np.abs(_n((H, W), seed + "crease", 60) - 0.5); line = np.clip(1 - cr / 0.03, 0, 1) * a["crease"]
+        col = col * (1 - 0.35 * line)[..., None]
+    d = distance_transform_edt(cloth_mask) if cloth_mask.any() else np.full((H, W), 99.0)
+    if a.get("hem"):
+        e = np.clip(1 - d / 60, 0, 1) + np.clip((yy / H - 0.7) / 0.3, 0, 1) * 0.6
+        col = col * (1 - a["hem"] * 0.45 * np.clip(e, 0, 1) * (0.6 + 0.4 * _n((H, W), seed + "hem", 30)))[..., None]
+    if a.get("underside"):
+        u = np.clip(1 - d / 3, 0, 1) * a["underside"] * (0.4 + 0.6 * _n((H, W), seed + "und", 20))
+        col = col + (np.array([170, 156, 128.0]) - col) * u[..., None]
+    return col
 
 
 if __name__ == "__main__":

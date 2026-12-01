@@ -61,7 +61,7 @@
  ],
  "trade_banner": {
   "model": "Incaendo's banner 42 (the B2 trade banner), hung straight like the faction banners, scale 0.55",
-  "made_by": "tools/newart/material.py (the material at its real size on the banner as placed, scale 0.51); the emblem by tools/newart/emblem.py as a plain silhouette (flat), worn with the Lampbearers' wear values: dyed into leather (cracked along its creases) and reed (taken reed by reed, broken at the stitches), a pale opaque paint over crocodile and snakeskin (flaked off the scale ridges). Hung by tools/newart/hang.py banner: a rod under the beam's end on two rope ties, the beam seated into the post",
+  "made_by": "tools/newart/material.py (the material at its real size on the banner as placed, scale 0.51); the emblem by tools/newart/emblem.py from each trade's designed silhouette, worn with the Lampbearers' wear values: dyed into leather (cracked along its creases) and reed (taken reed by reed, broken at the stitches), a pale opaque paint over crocodile and snakeskin (flaked off the scale ridges). Hung by tools/newart/hang.py banner: a rod under the beam's end on two rope ties, the beam seated into the post",
   "kept": [
    {
     "id": "ban-leather",
@@ -83,7 +83,7 @@
    },
    {
     "id": "ban-snakeskin",
-    "material": "Mud Mother Grove's snakeskin, 1.2 m repeat (scales about 3 cm, a giant snake's)",
+    "material": "a python skin of ours (Fal nano-banana-2, tileable; the held Mud Mother Grove Snakeskin01.dds carried a stock-image watermark and is not used), 0.6 m repeat, aged: faded, grimed, scuffed, creased, the hem stained",
     "emblem": "pale bone paint over the scales",
     "serves": "Shadowfen and Middle Argonia, where the lore puts giant snakes and their hide in use (ecology-encounters-loot.md)"
    }
@@ -93,7 +93,8 @@
     "id": "ban-fibre",
     "why": "Mud Mother Grove's dyed fibre weave reads as a Khajiit rug"
    }
-  ]
+  ],
+  "emblems": "each trade's own flat silhouette (Fal nano-banana-2, black on white, cleaned of specks and pin-holes: tools/newart/signs.py emblem_stencil), sized by emblem.py's FIT rule"
  },
  "factor_board": {
   "id": "board-factor",
@@ -101,5 +102,431 @@
   "picture": "the Topal Bay Company's ship stencil (out/newart/faction-emblems/stencils/topal-bay-company.png) in the Company's dull blue on a limewashed roundel with an ochre and brown ring",
   "made_by": "tools/newart/picture.py (sat_max 0.6, tone 0.95, sink 0.6, wear 0.6, stain 0.3); its box centred on the board's visible panel, measured from the model's front panel face (UV centre 0.4254, 0.5019); the ring's margins to the panel edge: left 0.027, right 0.028, top 0.145, bottom 0.142 of the texture",
   "place": "the Company house on Blackwood Way, Gideon"
+ },
+ "build": {
+  "_about": "What tools/newart/signs.py builds and tools/places/own_bases.py places (SIGNS): textures painted on the machine from the held pieces (decision 0014), our own pictures fetched from `pictures`. Keys ArgoniaOwn.esp:00D200 to 00D2FF.",
+  "pictures": "s3://argonia-private-050977237313/nw/art/trade-signs/",
+  "disc": {
+   "model": "GV_Meshes/ArgonianNest/WallHanging01.nif",
+   "model_file": "meshes/gv_meshes/argoniannest/wallhanging01.nif",
+   "texture": "textures/gv_textures/argonianresources/wallhanging01.dds",
+   "normal": "textures/gv_textures/argonianresources/wallhanging01_n.dds",
+   "hangings": [
+    "textures/gv_textures/argonianresources/wallhanging01.dds",
+    "textures/gv_textures/argonianresources/wallhanging02.dds",
+    "textures/gv_textures/argonianresources/wallhanging03.dds"
+   ],
+   "shape": [
+    "drum",
+    0
+   ],
+   "box": [
+    0.4,
+    0.04,
+    0.99,
+    0.61
+   ],
+   "field": [
+    0.5,
+    0.5,
+    0.415
+   ],
+   "hang": "hang.py: King of the Murkmire's stockadewoodbeamshort01 at scale 0.6, its inner end let 3 cm into the post (hang.py seat POST X Z facing gives the position from the post's real surface), top at 2.9 to 3.06 m; two discs back to back at scale 1.69, 12 cm under the beam's outer end on two ties of minescaffoldfreerope01; ArgonianBoneChime01 at 0.15 by the post",
+   "bounds": [
+    [
+     -16.6,
+     -16.6,
+     27.2
+    ],
+    [
+     16.6,
+     16.6,
+     31.5
+    ]
+   ]
+  },
+  "discs": [
+   {
+    "id": "disc-sap",
+    "trade": "sap",
+    "edid": "ArgoniaSignDiscSap",
+    "name": "Woven disc sign: sap seller and alchemist",
+    "key": "ArgoniaOwn.esp:00D210",
+    "txst": "ArgoniaOwn.esp:00D200",
+    "candidate": "sap.v1.png",
+    "finish": {}
+   },
+   {
+    "id": "disc-smith",
+    "trade": "smith",
+    "edid": "ArgoniaSignDiscSmith",
+    "name": "Woven disc sign: smith (stone-smith)",
+    "key": "ArgoniaOwn.esp:00D211",
+    "txst": "ArgoniaOwn.esp:00D201",
+    "candidate": "smith.v1.png",
+    "finish": {
+     "accent_hue": "cool",
+     "accent": 0.7
+    }
+   },
+   {
+    "id": "disc-lodge",
+    "trade": "lodge",
+    "edid": "ArgoniaSignDiscLodge",
+    "name": "Woven disc sign: lodge (inn)",
+    "key": "ArgoniaOwn.esp:00D212",
+    "txst": "ArgoniaOwn.esp:00D202",
+    "candidate": "lodge.v1.png",
+    "finish": {}
+   },
+   {
+    "id": "disc-trader",
+    "trade": "trader",
+    "edid": "ArgoniaSignDiscTrader",
+    "name": "Woven disc sign: general trader",
+    "key": "ArgoniaOwn.esp:00D213",
+    "txst": "ArgoniaOwn.esp:00D203",
+    "candidate": "trader.v1.png",
+    "finish": {}
+   },
+   {
+    "id": "disc-spells",
+    "trade": "spells",
+    "edid": "ArgoniaSignDiscSpells",
+    "name": "Woven disc sign: spell seller",
+    "key": "ArgoniaOwn.esp:00D214",
+    "txst": "ArgoniaOwn.esp:00D204",
+    "candidate": "spells.v1.png",
+    "finish": {
+     "accent": 0.9
+    }
+   },
+   {
+    "id": "disc-clothier",
+    "trade": "clothier",
+    "edid": "ArgoniaSignDiscClothier",
+    "name": "Woven disc sign: clothier",
+    "key": "ArgoniaOwn.esp:00D215",
+    "txst": "ArgoniaOwn.esp:00D205",
+    "candidate": "clothier.v1.png",
+    "finish": {
+     "thicken": 3.0
+    }
+   }
+  ],
+  "banner": {
+   "model": "Incaendo/Banners/Incaendo_Banner42.nif",
+   "model_file": "meshes/incaendo/banners/incaendo_banner42.nif",
+   "texture": "textures/incaendo/banners/incaendo_banner42.dds",
+   "normal": "textures/incaendo/banners/incaendo_banner42_n.dds",
+   "shape": [
+    "Banner1_Banner",
+    0
+   ],
+   "scale": 0.51,
+   "hang": "hang.py banner: the same beam seated into the post (hang.py seat), a thin rod of the beam's log across the banner's top 14 cm under the beam's outer end on two rope ties, the banner at scale 0.51 hung straight (the model's rest pose leans 27 degrees), its face across the street",
+   "trades": [
+    {
+     "trade": "sap",
+     "n": 0,
+     "edid": "ArgoniaTradeBanner{Material}Sap",
+     "name": "Trade banner, {material}: sap seller and alchemist",
+     "stencil": "stencil-sap.v1.png",
+     "fill": true
+    },
+    {
+     "trade": "smith",
+     "n": 1,
+     "edid": "ArgoniaTradeBanner{Material}Smith",
+     "name": "Trade banner, {material}: smith (stone-smith)",
+     "stencil": "stencil-smith.v1.png"
+    },
+    {
+     "trade": "lodge",
+     "n": 2,
+     "edid": "ArgoniaTradeBanner{Material}Lodge",
+     "name": "Trade banner, {material}: lodge (inn)",
+     "stencil": "stencil-lodge.v1.png"
+    },
+    {
+     "trade": "trader",
+     "n": 3,
+     "edid": "ArgoniaTradeBanner{Material}Trader",
+     "name": "Trade banner, {material}: general trader",
+     "stencil": "stencil-trader.v1.png"
+    },
+    {
+     "trade": "spells",
+     "n": 4,
+     "edid": "ArgoniaTradeBanner{Material}Spells",
+     "name": "Trade banner, {material}: spell seller",
+     "stencil": "stencil-spells.v1.png"
+    },
+    {
+     "trade": "clothier",
+     "n": 5,
+     "edid": "ArgoniaTradeBanner{Material}Clothier",
+     "name": "Trade banner, {material}: clothier",
+     "stencil": "stencil-clothier.v1.png"
+    }
+   ],
+   "materials": {
+    "leather": {
+     "Name": "Leather",
+     "label": "leather",
+     "key0": 53824,
+     "txst0": 53792,
+     "material": "textures/vvardenfell/architecture/ashlanderhuts/leather.dds",
+     "material_n": "textures/vvardenfell/architecture/ashlanderhuts/leather_n.dds",
+     "mode": "tile",
+     "tile_m": 0.5,
+     "shade": 0.5,
+     "tone": [
+      1.15,
+      1.0,
+      0.85
+     ],
+     "emblem": {
+      "how": "dye",
+      "colour": [
+       22,
+       10,
+       4
+      ],
+      "ratio": 0.22,
+      "tint": 0.25,
+      "breakup": 0.4,
+      "fade": 0.2,
+      "wear": {
+       "warp": 4,
+       "warp_px": 70,
+       "swell": 3,
+       "swell_px": 50,
+       "edge": 1.0,
+       "fine": 0.4,
+       "fine_px": 14,
+       "patches": 0.45,
+       "patch_px": 110,
+       "lost": 0.0,
+       "breaks": 0.5,
+       "bleed": 0.35,
+       "creases": 0.5
+      }
+     },
+     "serves": "hunters', tanners' and herders' villages and inland market towns"
+    },
+    "reedmat": {
+     "Name": "ReedMat",
+     "label": "woven reed mat",
+     "key0": 53832,
+     "txst0": 53800,
+     "material": "textures/architecture/wicker01.dds",
+     "material_n": "textures/architecture/wicker01_n.dds",
+     "mode": "tile",
+     "tile_m": 1.2,
+     "shade": 0.45,
+     "emblem": {
+      "how": "dye",
+      "colour": [
+       20,
+       11,
+       5
+      ],
+      "ratio": 0.16,
+      "tint": 0.1,
+      "breakup": 0.4,
+      "fade": 0.2,
+      "wear": {
+       "warp": 4,
+       "warp_px": 70,
+       "swell": 3,
+       "swell_px": 50,
+       "edge": 0.8,
+       "fine": 0.4,
+       "fine_px": 14,
+       "patches": 0.4,
+       "patch_px": 110,
+       "lost": 0.0,
+       "breaks": 0.5,
+       "bleed": 0.25,
+       "rows": 0.4,
+       "row_px": 3,
+       "stitch": 0.6
+      }
+     },
+     "serves": "river, lake and coast towns where reed is cut and woven, and fishing villages"
+    },
+    "crochide": {
+     "Name": "CrocodileHide",
+     "label": "crocodile hide",
+     "key0": 53840,
+     "txst0": 53808,
+     "material": "textures/here there be monsters - curse of cipactli/actors/crocodile.dds",
+     "material_n": "textures/here there be monsters - curse of cipactli/actors/crocodile_n.dds",
+     "mode": "hide",
+     "crop": [
+      1440,
+      160,
+      1800,
+      760
+     ],
+     "shade": 0.4,
+     "tone": [
+      1.75,
+      1.65,
+      1.45
+     ],
+     "emblem": {
+      "how": "opaque",
+      "colour": [
+       232,
+       222,
+       198
+      ],
+      "ratio": 0,
+      "tint": 0.12,
+      "breakup": 0.0,
+      "fade": 0.2,
+      "wear": {
+       "warp": 4,
+       "warp_px": 70,
+       "swell": 3,
+       "swell_px": 50,
+       "edge": 1.0,
+       "fine": 0.4,
+       "fine_px": 14,
+       "patches": 0.4,
+       "patch_px": 110,
+       "lost": 0.0,
+       "breaks": 0.75,
+       "bleed": 0.0,
+       "creases": 0.45
+      }
+     },
+     "serves": "hunters' places in crocodile country: Shadowfen's ravines and river crossings (story/lore/topics/ecology-encounters-loot.md)",
+     "age": {
+      "fade": 0.3,
+      "grime": 0.4,
+      "scuff": 0.3,
+      "hem": 0.5,
+      "underside": 0.6
+     }
+    },
+    "snakeskin": {
+     "Name": "Snakeskin",
+     "label": "snakeskin",
+     "key0": 53848,
+     "txst0": 53816,
+     "material": "ours:python-skin.v1.png",
+     "material_n": "normal-of:ours:python-skin.v1.png",
+     "mode": "tile",
+     "tile_m": 0.6,
+     "shade": 0.5,
+     "emblem": {
+      "how": "opaque",
+      "colour": [
+       236,
+       226,
+       204
+      ],
+      "ratio": 0,
+      "tint": 0.12,
+      "breakup": 0.0,
+      "fade": 0.2,
+      "wear": {
+       "warp": 4,
+       "warp_px": 70,
+       "swell": 3,
+       "swell_px": 50,
+       "edge": 1.0,
+       "fine": 0.4,
+       "fine_px": 14,
+       "patches": 0.4,
+       "patch_px": 110,
+       "lost": 0.0,
+       "breaks": 0.75,
+       "bleed": 0.0,
+       "creases": 0.45
+      }
+     },
+     "serves": "Shadowfen and Middle Argonia, where the lore puts giant snakes and their hide in use (ecology-encounters-loot.md)",
+     "age": {
+      "warp": 8,
+      "fade": 1.0,
+      "grime": 1.0,
+      "scuff": 1.0,
+      "crease": 1.0,
+      "hem": 1.0,
+      "underside": 0.7,
+      "strength": 1.6
+     }
+    }
+   }
+  },
+  "board": {
+   "id": "board-topal-bay-company",
+   "edid": "ArgoniaSignTopalBayCompany",
+   "name": "Topal Bay Company sign",
+   "key": "ArgoniaOwn.esp:00D261",
+   "txst": "ArgoniaOwn.esp:00D260",
+   "model": "JokerinesResources/BlankInnSign/SignInnBlank.nif",
+   "model_file": "meshes/jokerinesresources/blankinnsign/signinnblank.nif",
+   "texture": "textures/jokerinesresources/signinnblank.dds",
+   "normal": "textures/jokerinesresources/signinnblank_n.dds",
+   "shape": [
+    "SignBanneredMare:8",
+    1
+   ],
+   "stencil": "topal-bay-company.png",
+   "stencils": "s3://argonia-private-050977237313/nw/art/emblem-stencils/",
+   "ring": [
+    70,
+    48,
+    30
+   ],
+   "ring_inner": [
+    168,
+    128,
+    62
+   ],
+   "field": [
+    214,
+    200,
+    168
+   ],
+   "ship": [
+    58,
+    74,
+    98
+   ],
+   "paint": {
+    "box": [
+     0.1254,
+     0.1019,
+     0.7254,
+     0.9019
+    ],
+    "fill": 0.86,
+    "contrast": 1.0,
+    "tone": 0.95,
+    "sat_max": 0.6,
+    "sink": 0.6,
+    "wear": 0.6,
+    "stain": 0.3
+   },
+   "where": "the Company house on Blackwood Way, Gideon",
+   "bounds": [
+    [
+     -8.9,
+     -98.3,
+     -91.8
+    ],
+    [
+     8.5,
+     0.0,
+     8.4
+    ]
+   ]
+  }
  }
 }

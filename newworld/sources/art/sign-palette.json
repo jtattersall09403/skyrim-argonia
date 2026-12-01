@@ -438,6 +438,223 @@
    "trade": "",
    "shows": "a woven-pattern banner (Incaendo 43)",
    "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D210",
+   "kind": "argonian-disc",
+   "trade": "alchemist",
+   "shows": "the sap seller's and alchemist's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc alchemist apothecary sap potions shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D211",
+   "kind": "argonian-disc",
+   "trade": "smith",
+   "shows": "the smith's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc smith blacksmith forge knapped blade shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D212",
+   "kind": "argonian-disc",
+   "trade": "inn",
+   "shows": "the lodge's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc inn tavern lodge shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D213",
+   "kind": "argonian-disc",
+   "trade": "general",
+   "shows": "the general trader's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc general goods trader market shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D214",
+   "kind": "argonian-disc",
+   "trade": "spells",
+   "shows": "the spell seller's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc spell seller magic shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D215",
+   "kind": "argonian-disc",
+   "trade": "clothier",
+   "shows": "the clothier's mark painted on the woven disc, hung from a beam let into a post",
+   "words": "argonian woven disc clothier tailor clothes shop sign marker door"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D240",
+   "kind": "trade-banner",
+   "trade": "alchemist",
+   "shows": "a leather trade banner carrying the sap seller's and alchemist's emblem",
+   "words": "argonian leather trade banner alchemist apothecary sap potions shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D241",
+   "kind": "trade-banner",
+   "trade": "smith",
+   "shows": "a leather trade banner carrying the smith's emblem",
+   "words": "argonian leather trade banner smith blacksmith forge knapped blade shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D242",
+   "kind": "trade-banner",
+   "trade": "inn",
+   "shows": "a leather trade banner carrying the lodge's emblem",
+   "words": "argonian leather trade banner inn tavern lodge shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D243",
+   "kind": "trade-banner",
+   "trade": "general",
+   "shows": "a leather trade banner carrying the general trader's emblem",
+   "words": "argonian leather trade banner general goods trader market shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D244",
+   "kind": "trade-banner",
+   "trade": "spells",
+   "shows": "a leather trade banner carrying the spell seller's emblem",
+   "words": "argonian leather trade banner spell seller magic shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D245",
+   "kind": "trade-banner",
+   "trade": "clothier",
+   "shows": "a leather trade banner carrying the clothier's emblem",
+   "words": "argonian leather trade banner clothier tailor clothes shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D248",
+   "kind": "trade-banner",
+   "trade": "alchemist",
+   "shows": "a woven reed mat trade banner carrying the sap seller's and alchemist's emblem",
+   "words": "argonian woven reed mat trade banner alchemist apothecary sap potions shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D249",
+   "kind": "trade-banner",
+   "trade": "smith",
+   "shows": "a woven reed mat trade banner carrying the smith's emblem",
+   "words": "argonian woven reed mat trade banner smith blacksmith forge knapped blade shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D24A",
+   "kind": "trade-banner",
+   "trade": "inn",
+   "shows": "a woven reed mat trade banner carrying the lodge's emblem",
+   "words": "argonian woven reed mat trade banner inn tavern lodge shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D24B",
+   "kind": "trade-banner",
+   "trade": "general",
+   "shows": "a woven reed mat trade banner carrying the general trader's emblem",
+   "words": "argonian woven reed mat trade banner general goods trader market shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D24C",
+   "kind": "trade-banner",
+   "trade": "spells",
+   "shows": "a woven reed mat trade banner carrying the spell seller's emblem",
+   "words": "argonian woven reed mat trade banner spell seller magic shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D24D",
+   "kind": "trade-banner",
+   "trade": "clothier",
+   "shows": "a woven reed mat trade banner carrying the clothier's emblem",
+   "words": "argonian woven reed mat trade banner clothier tailor clothes shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D250",
+   "kind": "trade-banner",
+   "trade": "alchemist",
+   "shows": "a crocodile hide trade banner carrying the sap seller's and alchemist's emblem",
+   "words": "argonian crocodile hide trade banner alchemist apothecary sap potions shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D251",
+   "kind": "trade-banner",
+   "trade": "smith",
+   "shows": "a crocodile hide trade banner carrying the smith's emblem",
+   "words": "argonian crocodile hide trade banner smith blacksmith forge knapped blade shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D252",
+   "kind": "trade-banner",
+   "trade": "inn",
+   "shows": "a crocodile hide trade banner carrying the lodge's emblem",
+   "words": "argonian crocodile hide trade banner inn tavern lodge shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D253",
+   "kind": "trade-banner",
+   "trade": "general",
+   "shows": "a crocodile hide trade banner carrying the general trader's emblem",
+   "words": "argonian crocodile hide trade banner general goods trader market shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D254",
+   "kind": "trade-banner",
+   "trade": "spells",
+   "shows": "a crocodile hide trade banner carrying the spell seller's emblem",
+   "words": "argonian crocodile hide trade banner spell seller magic shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D255",
+   "kind": "trade-banner",
+   "trade": "clothier",
+   "shows": "a crocodile hide trade banner carrying the clothier's emblem",
+   "words": "argonian crocodile hide trade banner clothier tailor clothes shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D258",
+   "kind": "trade-banner",
+   "trade": "alchemist",
+   "shows": "a snakeskin trade banner carrying the sap seller's and alchemist's emblem",
+   "words": "argonian snakeskin trade banner alchemist apothecary sap potions shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D259",
+   "kind": "trade-banner",
+   "trade": "smith",
+   "shows": "a snakeskin trade banner carrying the smith's emblem",
+   "words": "argonian snakeskin trade banner smith blacksmith forge knapped blade shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D25A",
+   "kind": "trade-banner",
+   "trade": "inn",
+   "shows": "a snakeskin trade banner carrying the lodge's emblem",
+   "words": "argonian snakeskin trade banner inn tavern lodge shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D25B",
+   "kind": "trade-banner",
+   "trade": "general",
+   "shows": "a snakeskin trade banner carrying the general trader's emblem",
+   "words": "argonian snakeskin trade banner general goods trader market shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D25C",
+   "kind": "trade-banner",
+   "trade": "spells",
+   "shows": "a snakeskin trade banner carrying the spell seller's emblem",
+   "words": "argonian snakeskin trade banner spell seller magic shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D25D",
+   "kind": "trade-banner",
+   "trade": "clothier",
+   "shows": "a snakeskin trade banner carrying the clothier's emblem",
+   "words": "argonian snakeskin trade banner clothier tailor clothes shop sign"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00D261",
+   "kind": "board-sign",
+   "trade": "factor",
+   "shows": "the Topal Bay Company's dark ship on a blank board",
+   "words": "topal bay company ship factor board sign"
   }
  ]
 }

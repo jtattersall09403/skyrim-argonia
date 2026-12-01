@@ -105,9 +105,17 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
             a = worn(a, lum, seed, wear)
         new = np.clip(col * weave[..., None] ** 0.9, 0, 255)
     elif how == "opaque":                                        # paint laid over a patterned hide or skin, covering it: a little of the ground's relief left
-        if wear:
-            a = worn(a, lum, seed, wear)
-        new = np.clip(col * (0.8 + 0.2 * weave[..., None]), 0, 255)
+        from scipy.ndimage import gaussian_filter
+        body = gaussian_filter((a > 0.5).astype(float), 0.8)            # the paint covers: no see-through wash
+        if wear:                                                     # worn as paint wears: whole chips gone, the ground clean in them
+            w = worn(a, lum, seed, wear)
+            chips = (w > wear.get("chip", 0.25) * max(w.max(), 1e-6)) | (_noise((H, W), seed + "keep", 25) > 0.6)
+            body = body * gaussian_filter(chips.astype(float), 0.7)
+        a = body
+        relief = gaussian_filter(lum, 6) / max(np.median(lum), 1)       # only the skin's broad light and shadow, never its pattern
+        brushv = 0.94 + 0.12 * _noise((H, W), seed + "brush", 20, stretch=(1, 4))
+        dirt = 1 - 0.18 * _noise((H, W), seed + "dirt", 12) ** 3
+        new = np.clip(col * (relief ** 0.35 * brushv * dirt)[..., None], 0, 255)
     elif how == "scratch":
         cut = _noise((H, W), seed, 6) > 0.32                     # where the blade skipped
         a = np.where(cut, a, a * 0.15)
@@ -262,7 +270,9 @@ def painted(p: dict) -> tuple:
     mk = mask(Path(p["stencil"]), size=2048)
     if p.get("flat"):            # a brand or a reed dye carries a plain silhouette: the stencil's inner lines and highlights filled
         from scipy.ndimage import binary_fill_holes, binary_closing
-        b = binary_fill_holes(binary_closing(np.asarray(mk) > 127, iterations=p.get("flat_px", 20))); mk = Image.fromarray((b * 255).astype(np.uint8))
+        m0 = np.asarray(mk) > 127; r = p.get("flat_px", 20)
+        b = binary_fill_holes(binary_closing(np.pad(m0, r), iterations=r))[r:-r, r:-r]   # one flat shape per part: lines closed, insides filled
+        mk = Image.fromarray((b * 255).astype(np.uint8))
     if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
         p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
     return lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
