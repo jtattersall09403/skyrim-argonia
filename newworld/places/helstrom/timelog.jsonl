@@ -2078,3 +2078,6 @@
 {"t": "cmd", "place": "helstrom", "verb": "spacing", "sub": "", "kind": "other", "start": 1796067162.65, "end": 1796067175.94, "secs": 13.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "helstrom", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "handover", "sub": "", "kind": "checking", "start": 1796067176.79, "end": 1796067177.39, "secs": 0.6, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796054333", "args": "helstrom", "counts": {}}
 {"t": "pass", "at": 1796067184.55, "edge": "end", "what": "issue 108: boat berth, overlaps, indoor services, law chest, rebuild leftovers, promises, spacing", "pass": "p1796054333"}
+{"t": "pass", "at": 1796157596.03, "edge": "start", "what": "signs and banners for helstrom (#108 item 37)", "id": "p1796157596", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-acfc65b110282e453", "branch": "worktree-agent-acfc65b110282e453"}
+{"t": "phase", "at": 1796157648.55, "name": "dressing: signs survey", "note": "", "pass": "p1796157596"}
+{"t": "cmd", "place": "helstrom", "verb": "placemap", "sub": "", "kind": "other", "start": 1796157710.47, "end": 1796157721.44, "secs": 11.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796157596", "args": "helstrom", "counts": {}}
