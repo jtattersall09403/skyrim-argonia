@@ -1678,3 +1678,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 - His words, on the set with the Brethren's boat hook and the Lampbearers' lantern without rays, on tattered linen:
   "I approve that final set of faction banners!" The nine are final; a change to one is made only on his word.
+
+## 2026-12-01: writing: "but", no "nobody", nothing left open without its reason (#108)
+
+- His words are quoted in full in [owner-bar](../story/design/owner-bar.md), "People and talk", the three rules
+  dated 2026-12-01: a contrast takes "but" (and "yet" where the thing is still to come); "nobody" and "anybody" are
+  not used of development work, since one human and many agents work here: say "by you or by any agents"; work not
+  done or left open is explained, and in general nothing is left open: it is done.

@@ -344,6 +344,19 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   the next: this matters as much as the ban. "According to the people who live there, the Hist around which the
   town is built has been asleep for [x years]"; "The town is built around a sleeping Hist"; "Cats climb that
   tree"; "People pray at the temple". Adding "that" every time is one way, not the way.
+- **"But" for a contrast** (owner, #108, 2026-12-01): where the second part of a sentence is in contrast to the
+  first, the joining word is "but", never "and", and a "yet" on the end helps where the thing is still to come. His
+  example: "They are generated from each person's id within Skyrim's own range for Argonians, and nobody has judged
+  how they look" should read "... but their look has not been judged by you or by any agents yet". "You have clearly
+  been trained never to say 'but'. Override this, it's annoying, and it actually gets in the way of me understanding
+  what you're saying."
+- **No "nobody" or "anybody" about development work** (owner, #108, 2026-12-01): "there is only one human working
+  on this project (me) and a bunch of agents (you and subagents) who are not people so the terms like nobody and
+  anybody do not apply to them." Say who: "it has not been checked by you or by any agents".
+- **Nothing is left open without its reason** (owner, #108, 2026-12-01): "if you're ever saying that work hasn't
+  been done or that you're leaving something 'still open' you must explain why; in general I do not want you to
+  leave anything 'open' because it just means I have to come back and tell you to do it anyway!" Do the thing; where
+  it truly cannot be done now, say exactly what stops it.
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.
