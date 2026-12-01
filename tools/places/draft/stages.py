@@ -487,6 +487,34 @@ def days_guard(st: Standing, set_: dict, inside) -> None:
         raise StageError(f"draft people {st.place_id}: " + "; ".join(bad[:8]))
 
 
+def room_refs(st: Standing, sid: str) -> list[dict]:
+    """A copied room's pieces as they stand: the source cell's, with the place's own rows over them (a row of ours
+    names the source piece it replaces by `src`; `removed` takes it out), and the pieces the place added."""
+    sp = st.files["spaces"].get(sid) or {}
+    src = io.copied_space((sp.get("space") or {}).get("copy_of") or "", st.src, st.bundles)
+    own = {r.get("src") or r["id"]: r for r in sp.get("refs") or []}
+    out = []
+    for r in (src.refs if src else []):
+        o = own.pop(r["id"], None)
+        out.append({**r, **(o or {})})
+    out += list(own.values())
+    return [r for r in out if not r.get("removed")]
+
+
+def venue(st: Standing) -> dict | None:
+    """What the place's inn or lodge holds (`people.venue_holds`), counted round its way in; None with no venue."""
+    from tools.places.draft import people
+    inn = next(((p.get("work") or {}).get("space") for p in st.files["people"]
+                if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
+    if inn is None:
+        return None
+    refs = room_refs(st, inn)
+    door = next((r["pos"] for r in refs if (r.get("door") or {}).get("to_space") == "exterior" and r.get("pos")), None)
+    bases = dict(st.bases)
+    bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))
+    return {"space": inn, **people.venue_holds(refs, bases, door)}
+
+
 def people_stage(st: Standing, log=print) -> None:
     from tools.places import identities
     from tools.places.draft import people
@@ -528,13 +556,22 @@ def people_stage(st: Standing, log=print) -> None:
         log(f"draft people {st.place_id}: the work hours at the work stop for {', '.join(moved)}")
     spots, inside = people.public_spots(st.place, st.ext)
     kind = place_record(st.place_id)[0].get("place_kind_id")
-    got = people.days(st.files["people"], kind, spots=spots, inside=inside)
+    hold = venue(st)
+    got = people.days(st.files["people"], kind, spots=spots, inside=inside, holds=hold)
     log(f"draft people {st.place_id}: the day and the late evening by the kind of place ({kind}): "
         f"{len(got['set'])} set, {len(got['hand'])} kept as hand-set (routine_hand), {len(got['left'])} with no "
         f"wander to set; outdoors at {len(spots)} public spots; indoors at 13:00 {got['shares']['13']:.0%} "
         f"(measure {got['shares']['measure13']:.0%}), at 21:00 {got['shares']['21']:.0%} "
         f"(measure {got['shares']['measure21']:.0%})")
+    if got.get("venue"):
+        v = got["venue"]
+        log(f"draft people {st.place_id}: the evening's guests at {v['space']}: {v['guests']} (the kind's share "
+            f"{v['wanted']}, the venue takes {v['cap']}: {hold['seats']} seats and {hold['idles']} standing spots, "
+            f"half of them, less its {v['staff']} own people)")
     days_guard(st, got["set"], inside)
+    bad = people.venue_faults(st.files["people"], (hold or {}).get("space"), hold)
+    if bad:
+        raise SystemExit("draft people " + st.place_id + ": " + "; ".join(bad))
     people.apply_identities(st.files["people"], who)
 
 

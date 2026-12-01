@@ -119,6 +119,10 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
         if r["status"] == "dropped" and not r.get("why"):
             bad.append(f"ledger {r['src']}: dropped without a reason")
 
+    # no venue sent more people at one hour than its seats and standing spots hold
+    from tools.places.draft import people as dpeople, stages as dstages
+    bad += dpeople.venue_faults(folk, *(lambda v: ((v or {}).get("space"), v))(dstages.venue(dstages.Standing(place_id, places, bundles))))
+
     # 2. seated as the rule says
     want = [dict(r, pos=list(r["pos"])) for r in refs]
     seat_all(want, G)

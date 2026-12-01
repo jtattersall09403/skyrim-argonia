@@ -485,33 +485,72 @@ MEASURED_KIND = {"city": "city", "town": "town", "farm": "farm", "homestead": "f
 # no row of their own there; they take the villages' (King of the Murkmire's villages, 40%, 10 settlements, 48 people).
 DAY_INDOORS = {"city": 0.73, "town": 0.63, "stronghold": 0.64, "village": 0.40, "farm": 0.40}
 
-# Section 10, the late evening's person-times: (inn, own home, another's home, outdoors), each row with the
-# settlements and adults it rests on. Work, hall, travelling and no package are left out and the four shares taken
-# over their sum. A row on fewer than three settlements or twenty adults is not used alone (section 10, "Thin rows"):
-# it keeps its own inn share and takes its home and outdoors split from its nearest kind.
-_VILLAGE_NO_INN = (0, 48, 0, 24)     # villages, mines and mills with no inn: 7 settlements, 21 adults
-_FARM = (0, 65, 0, 35)               # farms and lumber mills: 16 settlements, 26 adults
-
-
-def _pooled(inn: float, split: tuple) -> tuple:
-    """A thin row's own inn share, the rest of the evening split as its nearest kind splits home and outdoors."""
-    rest, total = 100 - inn, sum(split[1:])
-    return (inn, *(round(rest * x / total, 1) for x in split[1:]))
-
-
-EVENINGS = {
-    "city": {True: (21, 53, 1, 9),                       # 5 cities, 260 adults
-             False: _VILLAGE_NO_INN},                    # not measured: as a town with no inn
-    "town": {True: (39, 33, 3, 13),                      # 8 towns, 102 adults
-             False: _VILLAGE_NO_INN},                    # thin (2 towns, 11 adults): pooled with villages with no inn
-    "village": {True: _pooled(27, _VILLAGE_NO_INN),      # thin (2 villages, 9 adults): its inn share, the villages' split
-                False: _VILLAGE_NO_INN},
-    "farm": {True: _pooled(27, _VILLAGE_NO_INN),         # not measured: as a village with an inn
-             False: _FARM},
-    "stronghold": {True: _pooled(27, _VILLAGE_NO_INN),   # not measured: as a village with an inn
-                   False: _FARM},                        # thin (2 strongholds, 2 adults): pooled with farms
-}
+# Section 10, the late evening. Guests: the share of a place's adults (the inn's own people left out) a venue takes at
+# its busiest hour, measured over the residents of Skyrim's and Dragonborn's ten settlements (town-life.md section
+# 10): the bigger the place, the smaller the share, because a venue holds what its seats hold and no more.
+INN_GUESTS = {"city": 0.15,        # Whiterun, Solitude, Riften, Windhelm, Markarth: 38 of 254 residents at 21:30
+              "town": 0.26,        # Dawnstar, Falkreath, Raven Rock: 14 of 54
+              "village": 0.5,      # Riverwood, Rorikstead: 7 of 14 (thin: two villages)
+              "farm": 0.5, "stronghold": 0.5}    # not measured with a venue: as a village with one
+# The rest of the evening, for everyone not at a venue: (own home, another household's home, outdoors). An Argonian
+# city takes Lilmoth's (King of the Murkmire, 82 adults: visiting is common there); the others Skyrim's rows.
+EVENING_REST = {"city": (42, 14, 11), "town": (33, 3, 13), "village": (48, 0, 24), "farm": (65, 0, 35),
+                "stronghold": (65, 0, 35)}
+# A place with no venue: Skyrim's villages, mines and mills with none (7 settlements, 21 adults; towns with none are
+# too thin to stand alone and take this row), and its farms and lumber mills (16 settlements, 26 adults).
+EVENING_NO_VENUE = {"city": (48, 0, 24), "town": (48, 0, 24), "village": (48, 0, 24), "farm": (65, 0, 35),
+                    "stronghold": (65, 0, 35)}
 EVENING_WHERE = ("inn", "home", "other-home", "outdoors")
+# A venue's guests fill at most half of what it holds (its seats and idle markers), its own people included: Skyrim's
+# busiest inn at its busiest hour (the Bannered Mare, 7 guests and 4 of its own on 28 seats and 12 markers) is under
+# a third full, and no inn of the ten is over half (town-life.md section 10, "Seats").
+VENUE_FILL = 0.5
+SEAT_RE = re.compile(r"chair|bench|stool|throne|seat|sit|lean", re.I)
+BENCH_RE = re.compile(r"bench", re.I)
+
+
+def venue_holds(refs: list[dict], bases: dict, door: list[float] | None = None, reach: float = 2400.0) -> dict:
+    """What a venue's room holds, counted from its own pieces: seats (one per chair, stool or sitting marker, two per
+    bench) and idle markers (a standing spot each), as the engine puts one person on each. Only the pieces within
+    `reach` units across and 600 up or down of its way in (`door`) count, so a copied cell holding several rooms (a
+    ship's cell with other ships) counts the room its door opens on."""
+    seats = idles = 0
+    for r in refs:
+        if r.get("removed") or r.get("disabled"):
+            continue
+        q = r.get("pos")
+        if door and q and (math.dist(q[:2], door[:2]) > reach or abs(q[2] - door[2]) > 600):
+            continue
+        b = bases.get(r.get("base")) or {}
+        t, e = str(b.get("type") or b.get("kind") or ""), str(b.get("edid") or "")
+        if t in ("IdleMarker", "idle"):
+            idles += 1
+        elif t.lower() in ("furniture", "furn") and SEAT_RE.search(e) and "bed" not in e.lower():
+            seats += 2 if BENCH_RE.search(e) else 1
+    return {"seats": seats, "idles": idles}
+
+
+def venue_cap(holds: dict | None, staff: int) -> int | None:
+    """How many guests a venue takes: half of what it holds, less its own people; None when not measured."""
+    if holds is None:
+        return None
+    return max(0, int((holds["seats"] + holds["idles"]) * VENUE_FILL) - staff)
+
+
+def venue_faults(folk: list[dict], venue: str | None, holds: dict | None) -> list[str]:
+    """A venue sent more people at one hour than it holds (one person to a seat or a standing spot): a fault."""
+    if not venue or holds is None:
+        return []
+    room = holds["seats"] + holds["idles"]
+    bad = []
+    for h in range(24):
+        n = sum(1 for p in folk for s in [stop_at(p, h)] if s and s.get("kind") != "sleep"
+                and ((s.get("at") or {}).get("space")) == venue)
+        if n > room:
+            bad.append(f"venue {venue}: {n} people there at {h}:00, it holds {room} "
+                       f"({holds['seats']} seats, {holds['idles']} standing spots)")
+            break
+    return bad
 
 
 def _draw(salt: str, pid: str) -> float:
@@ -533,12 +572,15 @@ def has_trade(p: dict) -> bool:
 
 
 def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None, spots: list[dict] | None = None,
-         inside=None) -> dict:
+         inside=None, holds: dict | None = None) -> dict:
     """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-routines rule 8).
     A person with a trade keeps their day at their work stop. A grown-up with no trade spends the day (their wander
     from 8) in their own home's room by the measured share of idle hours indoors, else outdoors. The last wander of
-    the day (from 20) goes to the inn, the person's own home (a tent's people to their own bed), another household's
-    home or outdoors by the measured shares with and without an inn; a place with no inn sends nobody to one.
+    the day (from 20) goes first to the inn or lodge for its guests: the kind's share of the adults (`INN_GUESTS`),
+    never more than the venue takes (`venue_cap` of `holds`, its seats and standing spots counted from its pieces),
+    chosen by hash weighted towards people with a trade; a place with no inn sends nobody to one. Everyone else
+    goes to their own home (a tent's people to their own bed), another household's home or outdoors by the kind's
+    `EVENING_REST`.
     Outdoors is the person's own outdoor work stop when it stands in the place (`inside(spot)`), else one of the
     place's public outdoor `spots` (its fire, pot, shrine, landing), chosen by the person's hash so people spread
     over them; with none given, the stop stays as it is. Each choice is a stable hash of the person's id, one salt per
@@ -552,8 +594,8 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     elif has_inn is None:
         has_inn = True
     row = measured_kind(kind)
-    shares = EVENINGS[row][bool(has_inn)]
-    total = float(sum(shares))
+    rest = (EVENING_REST if has_inn else EVENING_NO_VENUE)[row]
+    total = float(sum(rest))
     spots = [s for s in (spots or []) if inside is None or inside(s)]
 
     def room_of(p):
@@ -589,6 +631,25 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     # exactly that many, the first by each person's hash: a small place lands on the measure as a big one does
     indoors_ids = {p["id"] for p in sorted(free, key=lambda p: _draw("day-indoors", p["id"]))[:max(0, round(want))]}
     out: dict = {"set": {}, "hand": [], "left": []}
+    # the venue's guests: the kind's share of the adults, no more than the venue takes, chosen by a hash weighted
+    # towards people with a trade (Skyrim's evening drinkers are its smiths, millers and hunters after work)
+    def evening_free(p):
+        last = max(p["routine"], key=lambda s: s["start"])
+        return not p.get("routine_hand") and last.get("kind") == "wander" and last["start"] >= 20
+    guests: set = set()
+    if has_inn:
+        staff = sum(1 for p in folk if p.get("role") != "guard"
+                    and (p.get("home") == inn or (p.get("work") or {}).get("space") == inn))
+        want_g = round(INN_GUESTS[row] * len([p for p in adults if p.get("home") != inn]))
+        cap = venue_cap(holds, staff)
+        k = want_g if cap is None else min(want_g, cap)
+        k -= sum(1 for p in adults if p.get("routine_hand")      # a guest set by hand takes a seat of the count
+                 and (max(p["routine"], key=lambda s: s["start"]).get("at") or {}).get("space") == inn)
+        free_e = [p for p in adults if evening_free(p) and p.get("home") != inn]
+        free_e.sort(key=lambda p: -(_draw("inn", p["id"]) ** (1.0 / (2.0 if has_trade(p) else 1.0))))
+        guests = {p["id"] for p in free_e[:max(0, k)]}
+        out["venue"] = {"space": inn, "guests": len(guests), "wanted": want_g, "cap": cap, "staff": staff,
+                        "holds": holds}
     for p in adults:
         if p.get("routine_hand"):
             out["hand"].append(p["id"])
@@ -604,11 +665,14 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
         last = max(p["routine"], key=lambda s: s["start"])
         if last.get("kind") == "wander" and last["start"] >= 20:
             x, acc, evening = _draw("evening", p["id"]) * total, 0.0, "outdoors"
-            for where, sh in zip(EVENING_WHERE, shares):
-                acc += sh
-                if x < acc:
-                    evening = where
-                    break
+            if p["id"] in guests:
+                evening = "inn"
+            else:
+                for where, sh in zip(EVENING_WHERE[1:], rest):
+                    acc += sh
+                    if x < acc:
+                        evening = where
+                        break
             others = [h for h in homes if h != room]
             if evening == "other-home" and not others:
                 evening = "home"
@@ -629,7 +693,8 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     n = len(adults) or 1
     out["shares"] = {"13": round(sum(indoor_at(p, 13) for p in adults) / n, 2), "measure13": DAY_INDOORS[row],
                      "21": round(sum(indoor_at(p, 21) for p in adults) / n, 2),
-                     "measure21": round(sum(shares[:3]) / total, 2)}
+                     "measure21": round((len(guests) + (len(adults) - len(guests)) * sum(rest[:2]) / total)
+                                        / n, 2)}
     return out
 
 

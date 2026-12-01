@@ -80,16 +80,19 @@ def _evening(p):
 
 
 def test_evenings_by_kind_of_place_follow_the_measure():
-    """Shares of 200 adults within 7 points of town-life.md section 10's row (taken over inn, home, another's home,
-    outdoors) for every kind, with an inn and without; nobody at an inn where there is none."""
+    """With a venue of no measured size, the kind's share of 200 adults are its guests; the rest split within 7 points
+    of the kind's EVENING_REST; nobody at an inn where there is none."""
     for kind in ("city", "town", "village", "farm", "tribal-camp"):
+        row = dpeople.measured_kind(kind)
         for inn in (True, False):
             folk = _folk(200, inn)
             got = dpeople.days(folk, kind)["set"]
-            want = dpeople.EVENINGS[dpeople.measured_kind(kind)][inn]
-            for where, sh in zip(dpeople.EVENING_WHERE, want):
-                share = sum(1 for d, e in got.values() if e == where) / 200
-                assert abs(share - sh / sum(want)) <= 0.07, (kind, inn, where, share)
+            guests = sum(1 for d, e in got.values() if e == "inn")
+            assert guests == (round(dpeople.INN_GUESTS[row] * 200) if inn else 0), (kind, inn, guests)
+            rest = (dpeople.EVENING_REST if inn else dpeople.EVENING_NO_VENUE)[row]
+            for where, sh in zip(dpeople.EVENING_WHERE[1:], rest):
+                share = sum(1 for d, e in got.values() if e == where) / (200 - guests)
+                assert abs(share - sh / sum(rest)) <= 0.07, (kind, inn, where, share)
             if not inn:
                 assert all(_evening(p).get("space") != "Inn" for p in folk)
             for p in folk[inn:]:
@@ -105,13 +108,43 @@ def test_evenings_by_kind_of_place_follow_the_measure():
                     assert at == TOWN
 
 
+def test_a_venue_takes_no_more_than_half_of_what_it_holds():
+    """Helstrom's shape: a city of 100 adults whose lodge holds 13 seats and 3 standing spots takes 7 guests (half of
+    16, less the keeper), not the city's 15; a big hall takes the whole share; the check passes both."""
+    folk = _folk(100, True)
+    got = dpeople.days(folk, "city", holds={"seats": 13, "idles": 3})
+    assert got["venue"]["guests"] == 7 and got["venue"]["wanted"] == 15
+    assert sum(1 for d, e in got["set"].values() if e == "inn") == 7
+    assert dpeople.venue_faults(folk, "Inn", {"seats": 13, "idles": 3}) == []
+    big = _folk(100, True)
+    assert dpeople.days(big, "city", holds={"seats": 60, "idles": 10})["venue"]["guests"] == 15
+
+
+def test_the_venue_check_fails_an_overfull_room():
+    folk = _folk(100, True)
+    for p in folk[1:40]:
+        p["routine"][-1]["at"] = {"space": "Inn", "radius": 1024}
+    bad = dpeople.venue_faults(folk, "Inn", {"seats": 13, "idles": 3})
+    assert bad and "holds 16" in bad[0]
+
+
+def test_venue_holds_counts_seats_and_spots_round_its_door():
+    bases = {"c": {"type": "Furniture", "edid": "CommonChair01L"}, "b": {"type": "FURN", "edid": "ALPARusticBench02"},
+             "bed": {"type": "FURN", "edid": "ArgoniaBedBench"}, "i": {"type": "IdleMarker", "edid": "PatrolIdleMarker"}}
+    refs = [{"base": "c", "pos": [0, 0, 0]}, {"base": "b", "pos": [100, 0, 0]}, {"base": "bed", "pos": [0, 50, 0]},
+            {"base": "i", "pos": [0, 90, 0]}, {"base": "c", "pos": [5000, 0, 0]}, {"base": "c", "pos": [0, 0, 0], "removed": True}]
+    assert dpeople.venue_holds(refs, bases, [0, 0, 0]) == {"seats": 3, "idles": 1}
+
+
 def test_day_and_evening_are_stable_and_skip_hand_set_and_trades():
     a, b = _folk(200, True, trade=20), _folk(200, True, trade=20)
     b[5]["routine_hand"] = True
     b[5]["routine"][-1]["at"] = {"space": "H9", "radius": 5}
     ga, gb = dpeople.days(a, "town")["set"], dpeople.days(b, "town")
     assert gb["hand"] == [b[5]["id"]] and b[5]["routine"][-1]["at"]["radius"] == 5
-    assert {k: v for k, v in ga.items() if k != b[5]["id"]} == gb["set"]
+    differ = {k for k, v in gb["set"].items() if ga[k] != v}
+    # the venue keeps its count of guests: a hand-set guest's seat goes to the next person, and only that changes
+    assert len(differ) <= 1 and all(gb["set"][k][1] == "inn" for k in differ)
     assert ga == dpeople.days(a, "town")["set"]              # the same result twice
     sh = dpeople.days(a, "town")["shares"]            # the whole place's day lands on the measure, work rooms and all
     assert abs(sh["13"] - dpeople.DAY_INDOORS["town"]) <= 0.05 and sh["measure13"] == dpeople.DAY_INDOORS["town"]
