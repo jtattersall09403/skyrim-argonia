@@ -5,6 +5,9 @@ usage:
     python3 tools/newart/emblem.py mask  STENCIL.png OUT.png               # the stencil cut to a soft two-tone mask
     python3 tools/newart/emblem.py paint SPEC.json OUTDIR                   # every piece of the spec painted, its model built
 
+A piece may carry `wear` (see `worn`): a dye aged by hand, its outline off the straight, blotched and broken along the
+weave, for a mark that would otherwise read as printed.
+
 A piece may carry `recolour` ({texture, model, texture_key} of another held cloth): its cloth is first recoloured to
 that cloth's colour and lightness range, keeping its own weave, wear and fraying (a tattered banner in pale linen).
 
@@ -20,7 +23,7 @@ post) are the held ones, untouched; the painted colour texture is the only new o
 OUTDIR/<id>.png (the painted texture, the held texture's size), OUTDIR/<id>.glb (the held model in metres with it) and
 its numbers in OUTDIR/measures.json: the lightness and chroma of the painted area against the held texture's (the
 game's band for that cloth or board), and the mark's share of the field. Nothing it writes is committed."""
-import hashlib, json, sys
+import hashlib, io, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -62,7 +65,7 @@ def _sat(rgb):
 
 
 def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, breakup: float = 0, depth: float = 0.55, mute: float = 0, thicken: int = 0,
-        field_sat: float = 0, ratio: float = 0, tint: float = 0, fade: float = 0, lift_mark=False):
+        field_sat: float = 0, ratio: float = 0, tint: float = 0, fade: float = 0, lift_mark=False, wear: dict = None):
     """The mark laid on the texture in the box (fractions of the texture: x0, y0, x1, y1), fitted inside it.
     Skyrim's dye (docs/research/new-art/signs-how-skyrim-does-it.md, section 3): field_sat brings the cloth's median
     saturation down to that value; ratio sets the dyed mark's brightness to that many times the field's (Skyrim: 2 to
@@ -98,6 +101,8 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
             from scipy.ndimage import gaussian_filter
             hi = lum - gaussian_filter(lum, 2)
             a *= np.clip(1 - breakup * hi / max(np.percentile(np.abs(hi), 95), 1), 0, 1)
+        if wear:
+            a = worn(a, lum, seed, wear)
         new = np.clip(col * weave[..., None] ** 0.9, 0, 255)
     elif how == "scratch":
         cut = _noise((H, W), seed, 6) > 0.32                     # where the blade skipped
@@ -120,6 +125,47 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
                                                             "mark_share": round(float((a[y0:y1, x0:x1] > 0.5).mean()), 3)}
 
 
+def worn(a: np.ndarray, lum: np.ndarray, seed: str, w: dict) -> np.ndarray:
+    """A dyed mark aged by hand so it reads as old dye in cloth, not a print (a dark dye on pale cloth shows every clean
+    edge). `w` (each optional, 0 to 1): `edge` breaks the outline along the weave's threads; `fine` drops the thin
+    strokes (rays, bars) out in places, `fine_px` the stroke width counted thin; `patches` thins the dye in soft blotches
+    (`patch_px` their size) and `lost` nearly loses the worst of them; `bleed` lets the dye creep into the cloth round
+    the heavy parts; `faint` takes the whole mark down."""
+    from scipy.ndimage import gaussian_filter, grey_dilation, grey_erosion, grey_opening, map_coordinates
+    H, W = a.shape
+    if w.get("warp"):           # a hand's line: the outline pushed a few pixels by a slow field, so no bar is ruler-straight
+        s = w.get("warp_px", 90); yy, xx = np.mgrid[0:H, 0:W].astype(float)
+        dy = (_noise((H, W), seed + "wy", s) - 0.5) * 2 * w["warp"]; dx = (_noise((H, W), seed + "wx", s) - 0.5) * 2 * w["warp"]
+        a = map_coordinates(a, [yy + dy, xx + dx], order=1)
+    if w.get("swell"):          # strokes wider and narrower along their length
+        n = _noise((H, W), seed + "swell", w.get("swell_px", 60)); r = int(w["swell"])
+        a = np.where(n > 0.6, grey_dilation(a, size=(r, r)), np.where(n < 0.4, grey_erosion(a, size=(r, r)), a))
+    out = a.copy()
+    if w.get("fine"):
+        r = int(w.get("fine_px", 14)); thin = np.clip(a - grey_opening(a, size=(r, r)), 0, 1)
+        gone = np.clip((_noise((H, W), seed + "fine", 10) - (1 - w["fine"])) * 6, 0, 1)
+        out = out - thin * (0.25 + 0.75 * gone)
+    if w.get("edge"):
+        thread = lum - gaussian_filter(lum, 1.5); thread /= max(np.percentile(np.abs(thread), 95), 1)
+        soft = gaussian_filter((a > 0.25 * a.max()).astype(float), 2.0)   # the outline, softened by two threads' width
+        rag = 0.5 + w["edge"] * (0.25 * thread + 0.3 * (_noise((H, W), seed + "edge", 3) - 0.5))
+        out = out * np.clip((soft - rag) * 4 + 0.5, 0, 1)
+    if w.get("patches"):        # large soft blotches both ways: some clearly thinner, a few where the dye sits nearly full
+        n = _noise((H, W), seed + "patch", w.get("patch_px", 70))
+        out = out * np.clip(1 + w["patches"] * (0.45 - n) * 2.2, 0.15, 1.12)
+        if w.get("lost"):
+            out = out * (1 - 0.85 * np.clip((n - (1 - w["lost"])) / max(w["lost"], 1e-3) * 1.5, 0, 1))
+    if w.get("breaks"):         # small gaps where a line crosses a thick thread
+        thread = gaussian_filter(lum, 1) - gaussian_filter(lum, 6); thread /= max(np.percentile(thread, 99), 1)
+        gap = (thread > 1 - w["breaks"]) & (_noise((H, W), seed + "brk", 8) > 0.55)
+        out = out * (1 - 0.8 * gaussian_filter(gap.astype(float), 1.5).clip(0, 1) * 2).clip(0.2, 1)
+    if w.get("bleed"):
+        heavy = gaussian_filter((a > 0.5).astype(float), 6)
+        halo = gaussian_filter(np.clip(out, 0, 1), 9) * (heavy > 0.5)
+        out = np.maximum(out, w["bleed"] * halo * (0.6 + 0.4 * _noise((H, W), seed + "bleed", 20)))
+    return np.clip(out * (1 - w.get("faint", 0)), 0, 1)
+
+
 FIT = {"width": 0.65, "height": 0.40, "top": 0.15}   # Skyrim's Imperial banner: emblem 59% of the cloth's width, centred, from 15% down
 
 
@@ -127,9 +173,14 @@ def cloth(model: str, tex: Image.Image, texture_key: str = None) -> np.ndarray:
     """The cloth a banner model really shows on its texture: its triangles drawn in UV space, less what its alpha test
     cuts away (the ragged foot, the torn edges and the holes)."""
     from PIL import ImageDraw
-    from tools.newart.held import reader
     from tools.places.assets.nifglb import dump
-    key, read = reader(model); W, H = tex.size; m = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(m)
+    if Path(model).is_file():
+        from tools.newart.held import reader
+        key, read = reader(model)
+    else:
+        from tools.places.assets.resolve import default, norm
+        key, read = norm(model, "meshes"), default().read
+    W, H = tex.size; m = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(m)
     for s in dump(read(key))["shapes"]:
         if s.get("UV") is None or s.get("I") is None: continue
         if texture_key and not any(texture_key.lower().endswith(t.lower().replace("\\", "/").removeprefix("textures/")) for t in (s.get("tex") or [])[:1] if t): continue
@@ -169,25 +220,41 @@ def recolour(tex: Image.Image, cmask: np.ndarray, ref: Image.Image, rmask: np.nd
     return im
 
 
-def paint(spec: dict, outdir: Path) -> dict:
+def held_texture(path: str) -> Image.Image:
+    """A texture by file path, or by data path from the load order (the owner's archives and the enabled mods)."""
     from tools.places.assets.dds import decode
+    src = Path(path)
+    if src.is_file():
+        raw = src.read_bytes()
+    else:
+        from tools.places.assets.resolve import default, norm
+        raw = default().read(norm(path, "textures"))
+        if raw is None: raise SystemExit(f"no texture {path} in the load order")
+    if src.suffix.lower() != ".dds": return Image.open(io.BytesIO(raw))
+    tex = decode(raw); return tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
+
+
+def painted(p: dict) -> tuple:
+    """One piece painted: (the texture, its numbers). `p["stencil"]` is a file path; `p["box"]` is set when fitted."""
+    tex = held_texture(p["texture"])
+    if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
+        tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
+    if p.get("recolour"):       # the cloth takes another held cloth's colour and tone range: {"texture", "model", "texture_key"} of that cloth
+        rc = p["recolour"]; rt = held_texture(rc["texture"])
+        if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
+        tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
+    mk = mask(Path(p["stencil"]), size=2048)
+    if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
+        p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
+    return lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
+               p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False), p.get("wear"))
+
+
+def paint(spec: dict, outdir: Path) -> dict:
     from tools.newart.held import held
     outdir.mkdir(parents=True, exist_ok=True); res = {}
     for p in spec["pieces"]:
-        src = Path(p["texture"]); tex = decode(src.read_bytes()) if src.suffix.lower() == ".dds" else Image.open(src)
-        tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
-        if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
-            tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
-        if p.get("recolour"):       # the cloth takes another held cloth's colour and tone range: {"texture", "model", "texture_key"} of that cloth
-            rc = p["recolour"]; rs = Path(rc["texture"]); rt = decode(rs.read_bytes()) if rs.suffix.lower() == ".dds" else Image.open(rs)
-            rt = rt if isinstance(rt, Image.Image) else Image.fromarray(rt)
-            if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
-            tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
-        mk = mask(Path(p["stencil"]), size=2048)
-        if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
-            p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
-        im, num = lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
-                       p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False))
+        im, num = painted(p)
         im.save(outdir / f"{p['id']}.png")
         up = outdir / f"{p['id']}.up.png"          # the upscaler's copy, once made and checked (upscale step), drawn in its place
         use = up if p.get("upscaled") and up.exists() else outdir / f"{p['id']}.png"

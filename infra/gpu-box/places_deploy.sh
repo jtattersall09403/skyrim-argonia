@@ -78,6 +78,13 @@ run="$here/run.sh"
 "$hs_py" -m tools.places.hist_states build
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-hist-states -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-hist-states | Out-Null' >/dev/null
 "$run" put "$hs_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-hist-states/ >/dev/null
+# the factions' banners (tools/newart/banners.py: painted here into the player's own Incaendo cloths, decision 0014),
+# laid by stack.ps1 over every mod from ours\derived-NewWorld\argonia-banners
+bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
+"$hs_py" -m tools.newart.banners build
+"$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
+"$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-banners -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-banners | Out-Null' >/dev/null
+"$run" put "$bn_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-banners/ >/dev/null
 send_faces() {
   "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done

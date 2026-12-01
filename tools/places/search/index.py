@@ -7,8 +7,8 @@
 cosine similarity plus lexical boosts: an editor id or name equal to the query (spaces and case ignored) always
 ranks first, a prefix next, then a share of the query's words found in the base's words; to that it adds the look score, the
 CLIP similarity of the query to the model's thumbnail (look.py), on the query's own scale and weighted by LOOK_WEIGHT,
-and says per hit which half matched: name (exact or prefix), text, look or both. Bases sharing one model
-are one hit (the best), the others listed in `same_model`."""
+and says per hit which half matched: name (exact or prefix), text, look or both. Bases sharing one model (and one
+skin: a base of ours that reskins a model, such as a faction's banner, is its own look) are one hit (the best), the others listed in `same_model`."""
 from __future__ import annotations
 
 import hashlib
@@ -184,6 +184,11 @@ class Index:
         e = self.clip.text([t.format(q) for t in LOOK_TEMPLATES]).mean(0)
         return e / np.linalg.norm(e)
 
+    @staticmethod
+    def look_group(r: dict) -> str:
+        """Bases drawn alike are one hit: the same model with the same skin."""
+        return ((r.get("model") or "").lower() or r["key"]) + ("#" + r["skin"] if r.get("skin") else "")
+
     def update(self, catalogue: Path) -> dict:
         """Bring the index level with the catalogue, embedding only new or changed keys; atomic on disk."""
         old = {r["key"]: (r, self.vec[i]) for i, r in enumerate(self.rows)}
@@ -192,6 +197,9 @@ class Index:
             text = base_text(b)
             h = hashlib.sha1(text.encode()).hexdigest()[:16]
             row = {k: b.get(k) for k in ROW_FIELDS} | {"kind": base_kind(b), "nordic": bool(b.get("nordic")), "h": h}
+            skin = sorted({(a.get("textures") or {}).get("diffuse") or "" for a in b.get("alt_tex") or []} - {""})
+            if skin and b.get("plugin") == "ArgoniaOwn.esp":   # a base of ours that reskins a model (a faction's banner) is its own look
+                row["skin"] = "|".join(skin)
             prev = old.get(b["key"])
             if prev and prev[0].get("h") == h:
                 vecs.append(prev[1])
@@ -276,7 +284,7 @@ class Index:
         cand = cand[np.argsort(-score[cand])]
         top, seen = [], {}
         for i in cand:
-            m = (rows[i].get("model") or "").lower() or rows[i]["key"]
+            m = self.look_group(rows[i])
             if m in seen:
                 seen[m].append(rows[i]["key"])
                 continue
@@ -294,7 +302,7 @@ class Index:
             h = {k2: v for k2, v in rows[i].items() if k2 != "h"} | {
                 "score": round(float(score[i]), 4), "text_score": round(float(text[i]), 4),
                 "look_score": round(float(lookv[i]), 4), "look_z": round(float(lookz[i]), 3), "matched": matched,
-                "same_model": seen[(rows[i].get("model") or "").lower() or rows[i]["key"]]}
+                "same_model": seen[self.look_group(rows[i])]}
             if rows[i].get("model"):
                 k = look.model_key(rows[i]["model"])
                 p = look.thumb_path(k)

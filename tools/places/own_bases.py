@@ -314,6 +314,25 @@ PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
 
 
+# The factions' banners (docs/phases/nw-art.md A6; records newworld/sources/art/faction-banners.json): a static of ours
+# over Incaendo's held banner model (a model-only pack, so a "modelstatic"), its one cloth shape's alternate texture
+# swapped to a texture set of our painted cloth (tools/newart/banners.py, made on the machine) and the held cloth's own
+# normal map. Each row carries what the piece index tells a drafter: whose it is, where it hangs and what it replaces.
+BANNER_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "faction-banners.json"
+BANNERS: dict[str, dict] = {}
+if BANNER_FILE.exists():
+    _bspec = json.loads(BANNER_FILE.read_text())
+    _bpack = {t["model"].lower(): t for t in PACK_STATICS.values()}
+    for _p in _bspec["pieces"]:
+        _model = _p["model"].removeprefix("meshes/")
+        TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Cloth", "diffuse": f"textures/argonia/banners/{_p['id']}.dds",
+                                    "normal": _bspec["normal"]}
+        BANNERS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _bpack[_model]["model"],
+                              "bounds": _bpack[_model]["bounds"], "swaps": [[*_bspec["shape"], _p["txst"]]],
+                              "faction": _p["faction"], "shown": _p["shown"], "where": _p["where"],
+                              "replaces": _p["replaces"], "look": _p["look"], "line": _p["line"]}
+
+
 def _swap_rows(st: dict) -> list[dict]:
     """A static's own swaps as catalogue alt_tex rows."""
     return [{"shape": sh, "index": ix, "txst": t, "edid": TEXTURE_SETS[t]["edid"],
@@ -360,7 +379,11 @@ def own_rows() -> list[dict]:
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t)} for k, t in STATICS.items() if t.get("own")] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t.get("name"),
-         "plugin": PLUGIN, "keywords": []} for k, t in PACK_STATICS.items()]
+         "plugin": PLUGIN, "keywords": []} for k, t in PACK_STATICS.items()] + [
+        {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
+         "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t),
+         "about": f"faction banner of {t['faction']}, a faction of ours ({t['look']}); {t['shown']}; hangs at {t['where']}; replaces {t['replaces']}"}
+        for k, t in BANNERS.items()]
 
 
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
@@ -419,6 +442,17 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         t = PACK_STATICS[k]
         fk[k] = ids(f"stat:own:{k}")
         out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"]})
+    for k in [u for u in used if u in BANNERS]:
+        t = BANNERS[k]
+        for tk in [s for _, _, s in t["swaps"]]:
+            if tk not in fk:
+                fk[tk] = ids(f"txst:own:{tk}")
+                ts = TEXTURE_SETS[tk]
+                out.append({"kind": "txst", "fk": fk[tk], "edid": f"{ts['edid']}_{tag}", "diffuse": ts["diffuse"],
+                            "normal": ts["normal"]})
+        fk[k] = ids(f"stat:own:{k}")
+        out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"],
+                    "swaps": [[sh, ix, fk[s]] for sh, ix, s in t["swaps"]]})
     for r in refs:
         if r.get("base") in fk:
             r["base"] = fk[r["base"]]

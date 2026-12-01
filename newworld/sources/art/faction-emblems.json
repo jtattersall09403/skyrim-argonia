@@ -4,7 +4,7 @@
  "short": "Emblems",
  "order": 3,
  "kind": "Painted banner texture on a held model",
- "status": "Made for your look on the sheet. Not yet in the game: once you approve, each becomes a banner record of ours pointing at Incaendo's model with our texture, hung by place-dressing wherever a place names the faction.",
+ "status": "Approved and final (#94, 2026-12-01). In the game: each is a banner of ours (ArgoniaBanner<Faction>) over Incaendo's model with our painted cloth, made on the machine by tools/newart/banners.py from newworld/sources/art/faction-banners.json and hung by place-dressing where a faction of ours holds the ground.",
  "summary": "The seven factions' emblems and the two secret orders' scratched marks, each painted onto one of Incaendo's held banners, every one shown beside the game's own banner.",
  "need": {
   "verdict": "make (approved, #94)",
@@ -87,7 +87,7 @@
    "line": "The wardens of forts, roads and tolls kept by the ruling Xeech-Leel: a stone arch with a toll chain across it and a marsh leaf above, bone-white on green cloth.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 47",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [86.4, 36.6] on a field of [50.9, 52.5]; the mark covers 36% of its field; the texture 1024 by 2048 (archwardens.png).",
    "group": "making"
   },
@@ -97,7 +97,7 @@
    "line": "The Gideon trading house of Imperial descent: a cog ship on three waves in a ring, blue dye on bare linen.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [63.6, 33.9] on a field of [83.9, 39.0]; the mark covers 31% of its field; the texture 1024 by 2048 (topal-bay-company.png).",
    "group": "making"
   },
@@ -107,8 +107,8 @@
    "line": "Soulrest's investigators: a hanging iron lantern with its flame and four short rays, amber on pale linen.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's tattered banner 47, its cloth recoloured to the pale undyed linen of banner 26",
    "price_usd": 0.08,
-   "verdict": "for your look",
-   "why": "Hangs on the same tattered cloth as the other eight (Incaendo 47: its alpha cut, ragged hem and weave kept), recoloured to the pale undyed linen of the plain banner (26) by emblem.py's recolour (lightness matched to the linen's range, so the cloth's wear and darker fraying show), its lamp dyed darker than the cloth. The plain linen banner's straight sides and rounded hem were refused as untattered; their own black cloth (05) is mostly holes.",
+   "verdict": "kept",
+   "why": "Hangs on the same tattered cloth as the other eight (Incaendo 47: its alpha cut, ragged hem and weave kept), recoloured to the pale undyed linen of the plain banner (26) by emblem.py's recolour (lightness matched to the linen's range, so the cloth's wear and darker fraying show), its lamp dyed darker than the cloth. The plain linen banner's straight sides and rounded hem were refused as untattered; their own black cloth (05) is mostly holes. Worn by hand after his look (2026-12-01): the outline pushed off the straight and the strokes swelling and thinning, the dye solid in places and thin in large soft blotches, the edges broken along the weave, the rays partly gone and small breaks where a line crosses a thick thread (the `wear` of emblem.py).",
    "group": "making"
   },
   {
@@ -117,7 +117,7 @@
    "line": "The pirates of Aphon Isle: a long-snouted reptile skull over a crossed boathook and cutlass, bone-white on dark brown.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 42",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [88.5, 22.1] on a field of [38.6, 15.0]; the mark covers 26% of its field; the texture 1024 by 2048 (brammans-brethren.png).",
    "group": "making"
   },
@@ -127,7 +127,7 @@
    "line": "The descendants of Blackrose Prison's inmates: a black rose whose stem is a chain ending in a broken shackle, on bare linen.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 26",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [51.1, 12.2] on a field of [83.9, 39.0]; the mark covers 16% of its field; the texture 1024 by 2048 (blackguards-heirs.png).",
    "group": "making"
   },
@@ -137,7 +137,7 @@
    "line": "The order of marsh medicine and the rites of the dead: a leaf cupping a drop over a burial urn, cream on teal.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 45",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [87.7, 26.5] on a field of [51.9, 53.2]; the mark covers 22% of its field; the texture 1024 by 2048 (sisei-xul.png).",
    "group": "making"
   },
@@ -147,7 +147,7 @@
    "line": "The Dunmer traders of Thorn: an open hand holding a ring inside a spiked Dunmer shield, ash-white on purple.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (dye) onto Incaendo's banner 43",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [84.7, 24.3] on a field of [43.4, 41.2]; the mark covers 26% of its field; the texture 1024 by 2048 (house-cardruhn.png).",
    "group": "making"
   },
@@ -157,7 +157,7 @@
    "line": "The thieves of the south: an eel biting its tail, scraped pale into dark blue cloth with knife strokes, broken where the blade skipped.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 44",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "Mark lightness and chroma [93.4, 14.2] on a field of [31.6, 76.0]; the mark covers 13% of its field; the texture 1024 by 2048 (eelskins.png).",
    "group": "making"
   },
@@ -167,7 +167,7 @@
    "line": "The band that frees people held under long debt: three chain links, the middle one broken, scraped pale into ochre cloth.",
    "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (scratch) onto Incaendo's banner 46",
    "price_usd": 0.08,
-   "verdict": "for your look",
+   "verdict": "kept",
    "why": "His ruling (#94, 2026-12-01): the emblem hangs down the banner, top link to bottom link with the broken one in the middle, sized to the cloth.",
    "group": "making"
   }

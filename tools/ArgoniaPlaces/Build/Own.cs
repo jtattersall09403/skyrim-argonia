@@ -59,12 +59,14 @@ static class Own
             if (kind == "modelstatic")   // a plain static of a model-only resource pack's mesh (no record to copy)
             {
                 var b = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
-                ctx.Mod.Statics.Add(new Static(fk, C.Rel)
+                var ms = new Static(fk, C.Rel)
                 {
                     EditorID = r.GetProperty("edid").GetString(),
                     Model = new Model { File = r.GetProperty("model").GetString()!.Replace('/', '\\').Replace("meshes\\", "") },
                     ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) },
-                });
+                };
+                if (r.TryGetProperty("swaps", out var msw)) ms.Model = Swap(ms.Model, msw);   // a faction's banner: the cloth shape's texture ours
+                ctx.Mod.Statics.Add(ms);
                 continue;
             }
             if (kind == "furniture")   // a copy of a mod's furniture, every field kept (the hammock bed, a cloth bed: its pelt parts' alternate textures our cloth)

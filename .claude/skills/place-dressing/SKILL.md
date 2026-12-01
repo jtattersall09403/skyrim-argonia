@@ -92,11 +92,20 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 
 ## Banners and signs
 
-- A faction the record names at the place (who holds it, who meets there) shows its emblem on a held banner, flag or
-  tapestry, hung where Skyrim hangs a hold's banners: over the gate, in the hall behind the seat, on the keep's wall.
-  The emblem pieces are the made ones of the faction (`newworld/sources/art/`, the asset explorer's emblems); a
-  faction with none made yet hangs nothing rather than another's. A secret order (the Toh-Reel-Ka, the
-  Shadowscales) shows none.
+- A faction that holds the place or keeps a house in it (the record's holder, its line's halls, camps, forts and
+  ships) hangs its own banner, a base of ours: `ArgoniaBannerArchwardens`, `…TopalBayCompany`, `…Lampbearers`,
+  `…BrammansBrethren`, `…BlackguardsHeirs`, `…SiseiXul`, `…HouseCardruhn`, `…Eelskins`, `…Chainbreakers`
+  (`python -m tools.places search query "faction banner"` lists them, each with whose it is, where it hangs and
+  what it replaces; records in `newworld/sources/art/faction-banners.json`). It hangs where Skyrim hangs a hold's
+  banners: over the gate, in the hall behind the seat, on the keep's wall, one or a matched pair, never a row down a
+  street. A place no faction holds hangs none. The Eelskins and the Chainbreakers are secret: their scratched banner
+  hangs only inside their hidden room, never on a street, a door or a public room. Other secret orders (the
+  Toh-Reel-Ka, the Shadowscales) show nothing.
+- A carried source's banner of another power (Imperial, Legion, Stormcloak, Thalmor, a hold's, an unmarked cloth
+  standing for a house) where one of ours now holds the ground is swapped for that faction's banner in place
+  (`look <place> swap <piece> ArgoniaOwn.esp:<key>`), keeping its spot; where no faction of ours holds it, it is
+  deleted or swapped for a plain held cloth. Every banner of ours hangs straight down: its model's rest pose leans
+  27 degrees, so it is turned upright when hung or swapped in. The trade signs below are a separate set.
 - Every trader the record gives hangs the sign of its trade at its door, on the board and bracket over the door or
   on a post beside it, the made trade marks on the sourced boards; never another culture's sign (Whiterun's, Riverwood's).
 - Each is hung by Hang on a wall (Lights, above) and looked at from the street at eye level.

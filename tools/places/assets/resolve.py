@@ -25,6 +25,7 @@ ASSET_MODS = Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games" / "skyrimse
 PROFILE = "NewWorld"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", HOME / ".argonia" / "derived"))
 MADE_ON_ASK = "textures\\argonia\\hist\\"
+BANNERS_ON_ASK = "textures\\argonia\\banners\\"
 
 
 def norm(path: str, root: str) -> str:
@@ -102,6 +103,10 @@ class Resolver:
             from tools.places import hist_states
             if hist_states.ensure():
                 self._dirs.clear()   # the folder listings read before the outputs were made
+        if key.startswith(BANNERS_ON_ASK):
+            from tools.newart import banners
+            if banners.ensure():
+                self._dirs.clear()
         for d in sorted(self.derived.iterdir()) if self.derived.is_dir() else []:
             f = self._find(d, key) if d.is_dir() else None
             if f:

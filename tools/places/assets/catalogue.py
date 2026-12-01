@@ -117,6 +117,8 @@ def descriptor(b: dict, source_name: str) -> str:
              "model " + " ".join(words(model.replace("/", " "))), f"from {source_name}", size_words(b.get("bounds"))]
     if b.get("water"):      # a placed water: a pool of its water's kind (Hist sap, a puddle)
         parts.append("placed water, a pool of " + " ".join(w for w in words(b["water"].get("edid")) if w != "default"))
+    if b.get("about"):      # a piece of ours that says whose it is and where it goes (a faction's banner)
+        parts.append(b["about"])
     if b.get("nordic"):
         parts.append("Nordic (Skyrim) style")
     return ". ".join(p for p in parts if p)
@@ -204,6 +206,23 @@ def build_tool() -> None:
                PATH=f"{DOTNET}:{os.environ['PATH']}")
     subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(BIN), str(Path(__file__).parent / "Catalogue"), "-v", "q", "-nologo"],
                    check=True, env=env, capture_output=True)
+
+
+def own(out: Path | None = None) -> dict:
+    """Our own bases' rows written afresh into the built catalogue, every other row kept as it is: what a change to
+    tools/places/own_bases.py (or a record it reads, such as the factions' banners) needs, without reading the load
+    order again. Then `python -m tools.places search build` embeds the changed rows."""
+    from tools.places.own_bases import own_rows, PLUGIN
+    out = out or cache.root().parent / "catalogue"; f = out / "bases.jsonl"; tmp = out / "bases.jsonl.tmp"; n = 0
+    with f.open(encoding="utf-8") as fin, tmp.open("w", encoding="utf-8") as fo:
+        for line in fin:
+            if json.loads(line).get("plugin") != PLUGIN:
+                fo.write(line)
+        for b in own_rows():
+            b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
+            fo.write(json.dumps(b, ensure_ascii=False) + "\n"); n += 1
+    os.replace(tmp, f)
+    return {"own_rows": n}
 
 
 def run(out: Path | None = None) -> dict:

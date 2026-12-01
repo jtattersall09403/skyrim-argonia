@@ -21,7 +21,8 @@ def main(argv: list[str]) -> int:
     w.add_argument("--jobs", type=int, default=3)
     w.add_argument("--size", type=int, default=512)
     sub.add_parser("land")
-    sub.add_parser("catalogue")
+    c = sub.add_parser("catalogue")
+    c.add_argument("--own", action="store_true", help="only our own bases' rows, written afresh into the built catalogue")
     r = sub.add_parser("render")
     r.add_argument("model")
     r.add_argument("png")
@@ -44,7 +45,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(land.run()["summary"], indent=1))
     elif a.verb == "catalogue":
         from tools.places.assets import catalogue
-        print(json.dumps(catalogue.run(), indent=1))
+        print(json.dumps(catalogue.own() if a.own else catalogue.run(), indent=1))
     elif a.verb == "render":
         from tools.places.assets import render
         open(a.png, "wb").write(render.to_png(A.mesh(a.model, a.level).read_bytes()))
