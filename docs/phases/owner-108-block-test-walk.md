@@ -100,9 +100,9 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
 - **Post 34, A raider who stands with his camp.** Walk up to post 34 (the east end of the second row). A raider (Raider
   34) attacks you; the keeper beside him (Keeper 34) never fights, and the raider never attacks him. Kill the raider:
   the station completes. If the keeper is killed, the station fails, and that is a FAIL of this block.
-- **Post 35, the spell tomes (south of post 25).** On the second row, walk to post 25. Its banner pole stands just south
-  of its keeper. From that pole go a few paces straight south, off the path, onto the open ground: Keeper 35 stands
-  there, with a chest beside him on the path side. Ask him to begin. Take the tomes of Mark, Recall and Conjure Mudcrab
+- **Post 35, the spell tomes (south of post 25).** On the second row, walk to post 25: its keeper stands by his wooden
+  pole and banner on the row's south edge. A few paces further south, on open ground, Keeper 35 stands by a pole and
+  banner of his own, with a chest at his side. Ask him to begin. Take the tomes of Mark, Recall and Conjure Mudcrab
   from the chest (it also holds three Potions of Extra Magicka), read all three (the Magic menu lists Mark and Recall
   under Alteration at 40 magicka each, and Conjure Mudcrab under Conjuration), and tell Keeper 35. Then test the
   spells. Mark and Recall: stand by Keeper 35 and cast Mark; go to another built place (`coc ANWHelstrom`, or an isle
