@@ -31,6 +31,10 @@
   Not hung, by choice: Archwardens (not theirs), levy, council house, homes, Nesh-Deeka's (Toh-Reel-Ka), a spells
   disc, market bunting (no posts that take it); the ship hold's plain cloth banners kept.
 
+- clear.jsonl: 38 cleared world plants re-keyed to where the world now places them (the build cleared them by
+  position; the studio's exact key drew them standing, the dead Hist gland on the smithy's door walk among them).
+  Captures of the signs: out/places/signs/helstrom/.
+
 ## Last checks (2026-12-01 22:30)
 - draft check fast PASS; seat 1 moved (the new lamp post) then 0; build and check 17/17 green, built check current.
 - Built plugin read back: each sign/banner STAT carries its own TXST on the right shape.
