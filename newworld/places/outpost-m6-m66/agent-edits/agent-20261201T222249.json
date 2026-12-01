@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261201T222249",
+ "place_id": "outpost-m6-m66",
+ "name": "signs: two poles of the walkways' kit, one at the road's arrival for Heem-Jasa's mark, one at the wardens' platform for their hide banner",
+ "at": "2026-12-01T22:22:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK020PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -77060.0,
+     141500.0,
+     8.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the sign post of Heem-Jasa's mark: a pole of the walkways' own kit at their scale, set into the ground at the roadside where the road from Ushaan Camp comes in beside the young Hist, off the road, so the woven disc hung from it is the first thing a walker meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:22:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m6-m66.LOOK021PLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -74995.0,
+     141760.0,
+     -9.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the wardens' pole at the west edge of their waterside platform, beside the plank from the camp: it carries the clawed hide banner that says whose post this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-01T22:22:49Z"
+  }
+ ]
+}
