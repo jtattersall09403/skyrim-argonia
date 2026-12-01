@@ -21,10 +21,10 @@ if [ "$stage" = facegen ]; then
   "$py" -m tools.places.faces build >/dev/null   # the copies made, bake.json written
   list="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces/bake.json"
   mapfile -t fks < <("$py" -c 'import json,sys; [print(k) for k in sorted(json.load(open(sys.argv[1])))]' "$list")
-  [ "${1:-}" = --one ] && fks=("${fks[@]:0:1}")
+  [ "${2:-}" = --one ] && fks=("${fks[@]:0:1}")
   echo "facegen: ${#fks[@]} to bake"
   [ ${#fks[@]} = 0 ] && exit 0
-  [ "${1:-}" = --dry-run ] && { printf '%s\n' "${fks[@]}"; exit 0; }
+  [ "${2:-}" = --dry-run ] && { printf '%s\n' "${fks[@]}"; exit 0; }
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   printf '%s\n' "${fks[@]}" > "$tmp/bake.txt"
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\facegen | Out-Null'
