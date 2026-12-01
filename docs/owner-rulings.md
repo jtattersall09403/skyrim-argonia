@@ -1615,3 +1615,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   two held mod signs). Every other cell hangs nothing: a shop there is known by its goods, its keeper and its door's
   name, as in Skyrim's strongholds and camps. A native Argonian marker returns only as a held or sourced piece made by
   an artist. The faction banners continue (he called them improving), fitted to the cloth.
+
+## 2026-12-01: trade signs are made after all, by Fal with the held piece as the style reference (in session)
+
+- His words, overruling the lead's decision to make none: "No don't do that. Make the table that I asked you to make,
+  going through it cell by cell to get us to a list of what we actually need to make vs use held vs source. For those
+  we need to make, generate them with fal but use the held spiral design as the reference style image".
+- The rule now: the table's cells decide held, sourced or made, cell by cell, as a list he can read; a made mark is
+  generated with Fal from a reference style image of the held piece it joins (the woven disc's painted spiral for the
+  Argonian marks), never from a bare description and never drawn by a stroke script. The entry above this one is
+  withdrawn.
