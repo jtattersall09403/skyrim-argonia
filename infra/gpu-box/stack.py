@@ -32,6 +32,7 @@ import shutil
 import struct
 import time
 import subprocess
+import sys
 import tarfile
 import tempfile
 import urllib.error
@@ -789,7 +790,7 @@ DOC_FIELDS = {"licence", "permission_summary", "ai_clause", "permission_ask", "p
               "conflicts", "linked_or_forked_by", "plugins",
               "name", "why", "note", "drop_note", "keep_note", "vanilla_note",
               "permissions_evidence", "ai_clause_evidence", "author", "settings_why", "settings_note", "install_note",
-              "drop_why", "contents", "required", "pick_note"}
+              "drop_why", "contents", "required", "pick_note", "held_why"}
 LAID_FIELDS = {"id", "group", "source", "profile", "sha256", "version", "archive", "size_kb", "asset_only", "from",
                "pick", "pick_to", "masters", "ini", "convert_le", "install", "drop", "drop_nonascii", "check", "files",
                "fomod", "vanilla_files", "nested", "inner_rars"}
@@ -1243,6 +1244,13 @@ def row_digest(keys, n):
 
 def cmd_push(a):
     """Tar each changed mod folder, copy it over and unpack it into C:\\argonia\\MO2\\mods\\<id>."""
+    # the staged stack's static start check (tools/stack_check.py --gate): every SKSE DLL judged for the pinned
+    # runtime, every master present and earlier, the Address Library file and SKSE's runtime DLL laid (#117)
+    gate = subprocess.run([sys.executable, "-I", str(HERE.parent.parent / "tools" / "stack_check.py"), "--gate",
+                           "--profile", NEWWORLD, "--stack", str(MO2)], capture_output=True, text=True)
+    print(gate.stdout.strip())
+    if gate.returncode:
+        raise SystemExit("push refused: the staged stack cannot start on the pinned runtime (above)")
     out = per_machine(STACK / "push")
     out.mkdir(exist_ok=True)
     sent = json.loads((out / "sent.json").read_text()) if (out / "sent.json").exists() else {}
@@ -1320,13 +1328,18 @@ def read_profile_mods(profile):
 
 
 def cmd_menu(a):
-    """Launch through SKSE in the desktop session; main menu = SKSE's data-loaded message."""
+    """The start proof: the owner's card command in the desktop session (stack.ps1 menu); it passes on SKSE's
+    data-loaded message with the game running, no DLL refused, no popup window and no new crash log."""
     os.environ.setdefault("DESKTOP_WAIT", "600")
     keep = "$env:ARGONIA_KEEP = '1'; " if os.environ.get("ARGONIA_KEEP") else ""  # leave the game running after
-    out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu", capture=True)
+    world = f" -World {a.world}" if getattr(a, "world", None) else ""
+    out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
+    popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
+    if popups:
+        raise SystemExit("START FAILED: a window other than the game's is open:\n" + "\n".join(popups))
     if "MAIN-MENU OK" not in out:
-        raise SystemExit("main menu not reached")
+        raise SystemExit("START FAILED: main menu not reached")
     loaded = [l for l in out.splitlines() if "loaded correctly" in l]
     # SKSE logs one "plugin <name>.dll (...)" line per DLL it finds; msdia140.dll (Crash Logger's helper) is no plugin
     failed = [l for l in out.splitlines() if re.match(r"plugin \S.*\.dll \(", l, re.I) and "loaded correctly" not in l
@@ -1485,7 +1498,9 @@ def main():
             s.add_argument("--reserve-gb", type=int, help="free space every big write must leave, for this run "
                            "(default 10, never under 3): only when no rebuild or lane that writes is running")
     sub.add_parser("push").add_argument("--only", nargs="*", help="send these mods alone (the rest stay as on the machine)")
-    for name in ("menu", "prune", "evict", "animdata", "proven-pushed"):
+    sub.add_parser("menu").add_argument("--world", choices=("Argonia", "NewWorld"),
+                                        help="the card to start (default: the profile laid last)")
+    for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")
     a = p.parse_args()

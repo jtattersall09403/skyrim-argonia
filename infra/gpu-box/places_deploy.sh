@@ -110,4 +110,6 @@ if [ "$todo" != 0 ]; then
   stack_on
 fi
 "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
+# the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
+python3 "$here/stack.py" menu --world NewWorld || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
 echo "PLACES DEPLOY OK"

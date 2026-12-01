@@ -3630,12 +3630,12 @@
    "size_kb": 1000,
    "why": "the library Fourth Era Spell-Crafting needs",
    "required": true,
-   "profile": "play",
+   "profile": "held",
    "sha256": "8e9173392491db99a0b6b8377a82d53f97cc4e2cbfafbdae23ddc7277fdd80f1",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
-   "runtime": "SKSE plugin DynamicPersistentForms.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29)",
+   "runtime": "SKSE plugin DynamicPersistentForms.dll 2.21 (built 2024-04-25): SKSE 2.3.1 on 1.7.104 refuses it at load ('must be recompiled for new address library', skse64.log on the play machine, 2026-12-01); no later file on Nexus (files read 2026-12-01: the newest is 2.21)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
    "ai_clause_evidence": {
@@ -3652,7 +3652,8 @@
    "ai_clause": "none found (page read 2026-11-30)",
    "plugins": [
     "Dynamic Persistent Forms.esp"
-   ]
+   ],
+   "held_why": "held with Fourth Era Spell-Crafting, the only row that needs it (#117)"
   },
   {
    "id": "fourth-era-spell-crafting",
@@ -3669,12 +3670,12 @@
    "size_kb": 1000,
    "why": "spellmaking, its book given only at Helstrom after three communions (owner, #105; docs/phases/nw-magic.md)",
    "required": true,
-   "profile": "play",
+   "profile": "held",
    "sha256": "67c32a03f2d55bf20d1ebfcb8d7055e63e98383cf2ab7a596e22fe7006df690b",
    "licence": "none stated",
    "permission_summary": "No terms stated on the page; a player-downloaded dependency needs no grant.",
    "permission_ask": false,
-   "runtime": "SKSE plugin EM03SpellCrafting.dll: passes tools/stack_check.py for 1.7.104 (read from the file, 2026-11-29); needs Address Library, Engine Fixes, SKSE Menu Framework, Dynamic Persistent Forms",
+   "runtime": "SKSE plugin EM03SpellCrafting.dll (built 2025-11-24, before runtime 1.7 existed) cannot run on 1.7.104: its CommonLibSSE-NG (header-only REL/Relocation.h, v3.6 era) takes any 1.7.x game for the 1.5 family and opens Data/SKSE/Plugins/version-1-7-104-0.bin, which no Address Library has; the game stops at load with the popup 'REL/Relocation.h(1104): failed to open address library file' (play machine, 2026-12-01, #117). No later file on Nexus (files read 2026-12-01: the newest is 1.1.0 of 2025-12-14, an ESP variant)",
    "conflicts": "houseCARL sweep owed at the first stage",
    "linked_or_forked_by": "none: depended on as the player’s own download",
    "plugins": [
@@ -3697,7 +3698,8 @@
    "ai_clause": "none found (page read 2026-11-30)",
    "pick": [
     "Fourth Era Spell-Crafting/*"
-   ]
+   ],
+   "held_why": "held until a build for 1.7.104 exists or another spellmaking mod is chosen (#117); the Helstrom spellmaking book has nothing to open meanwhile"
   },
   {
    "id": "apothecary",

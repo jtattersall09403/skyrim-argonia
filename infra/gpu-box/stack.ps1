@@ -5,7 +5,7 @@
 #   stack.ps1 on                   off, then every mod in the profile's modlist hard-linked into Data, lowest priority
 #                                  first (a later mod's file replaces an earlier one), the controlmap, Plugins.txt
 #   stack.ps1 pandora              on, Pandora run on that Data into the pandora-output mod, then on again (desktop session)
-#   stack.ps1 menu                 launch through SKSE, wait for the main menu, keep a still, print SKSE's plugin lines
+#   stack.ps1 menu                 the start proof: the card command, then the main menu, SKSE refusals, popups, plugin logs
 #   stack.ps1 verify [-Full]       every laid file's hash against installed.json (cached by size and mtime; -Full rehashes)
 #   stack.ps1 play-vanilla | play-modded [-Wait]   switch, then launch (the owner's stream cards)
 #   stack.ps1 play-newworld [-Wait]  the same for the NewWorld profile (its own card, "Argonia: New World")
@@ -344,38 +344,67 @@ switch ($Cmd) {
     "pandora: $n behaviour files from $($codes.Count) mods ($($codes -join ', '))"
   }
   'menu' {
+    # The start proof (deploy.sh and places_deploy.sh end with it, through stack.py menu): the game is started by the
+    # owner's own card command (play-newworld for NewWorld, play-modded for Argonia), and the start passes only when
+    # SKSE reports the data loaded (the main menu) with the game still running, no SKSE DLL refused, no window other
+    # than the game's own open (a plugin's fatal popup, SKSE's Address Library prompt) and no new crash log.
     if (Get-Process SkyrimSE -EA SilentlyContinue) { Stop-Process -Name SkyrimSE -Force; Start-Sleep 3 }
-    if (-not (Test-Path "$State\mode-on")) { & $PSCommandPath on -World $World | Out-Null }
-    # -Shaders on|off (round 5's sky A/B, 2026-11-03): only Community Shaders' DLL is laid or set aside, as the
-    # play-modded cards do (its settings files stay).
-    $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"
-    if ($Shaders -eq 'on' -and -not (Test-Path $cs)) {
-      $src = Get-ChildItem "$Mo2\mods\*\SKSE\Plugins\CommunityShaders.dll" -EA SilentlyContinue | Select -First 1
-      if ($src) { Copy-Item -LiteralPath $src.FullName $cs -Force; 'community shaders: on (DLL laid again)' } else { 'community shaders: on asked, DLL not in any mod' } }
-    elseif ($Shaders -eq 'off' -and (Test-Path $cs)) { Remove-Item -LiteralPath $cs -Force; 'community shaders: off (DLL set aside)' }
-    elseif ($Shaders) { "community shaders: $Shaders (already so)" }
     $skse = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE"
     Remove-Item "$skse\skse64.log" -EA SilentlyContinue
     $crashes = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
-    Set-GameWindow
-    # Steam restarts and self-updates after every boot; a launch inside that window dies silently with no SKSE log
-    # (2026-11-02, three launches 2 min after boot). Wait for the client proper (steamwebhelper) before launching.
-    Wait-Steam
+    Add-Type @'
+using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
+public static class Wins {
+  delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc f, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr p, EnumProc f, IntPtr l);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+  static string Text(IntPtr h) { var s = new StringBuilder(1024); GetWindowText(h, s, 1024); return s.ToString(); }
+  static string Cls(IntPtr h) { var s = new StringBuilder(256); GetClassName(h, s, 256); return s.ToString(); }
+  // every visible top-level window of these processes: "title | its text controls"
+  public static List<string> Of(int[] pids) {
+    var r = new List<string>(); var want = new HashSet<uint>(); foreach (var p in pids) want.Add((uint)p);
+    EnumWindows((h, l) => { uint pid; GetWindowThreadProcessId(h, out pid);
+      if (want.Contains(pid) && IsWindowVisible(h)) { var t = new List<string>();
+        EnumChildWindows(h, (c, l2) => { if (Cls(c) == "Static") { var x = Text(c); if (x.Length > 0) t.Add(x); } return true; }, IntPtr.Zero);
+        r.Add(Text(h) + " | " + string.Join(" ", t)); }
+      return true; }, IntPtr.Zero);
+    return r; } }
+'@
+    $card = if ($World -eq 'NewWorld') { 'play-newworld' } else { 'play-modded' }
     $t0 = Get-Date
-    Start-Process "$Game\skse64_loader.exe" -WorkingDirectory $Game
-    $ok = $false
-    for ($i = 0; $i -lt 300; $i++) {
+    $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
+    & $PSCommandPath $card -World $World @sh | Out-Null
+    $ok = $false; $popup = @()
+    for ($i = 0; $i -lt 420; $i++) {
       Start-Sleep 1
+      $pids = @(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)
+      if ($pids) { $popup = @([Wins]::Of($pids) | ? { $_ -notmatch '^Skyrim Special Edition \|' }) }
+      if ($popup) { Start-Sleep 2; $popup = @([Wins]::Of(@(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' }); if ($popup) { break } }
       if ((Test-Path "$skse\skse64.log") -and (Select-String -Path "$skse\skse64.log" -Pattern 'dispatch message \(8\)' -Quiet)) { $ok = $true; break }
-      if ($i -gt 30 -and -not (Get-Process SkyrimSE -EA SilentlyContinue)) { break }
+      if ($i -gt 60 -and -not (Get-Process SkyrimSE -EA SilentlyContinue)) { break }
     }
+    if ($ok) { Start-Sleep 5 }   # a popup raised just after the data-loaded message (a plugin's kDataLoaded handler)
+    $more = @([Wins]::Of(@(Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' })
+    if ($more) { $popup = $more }
     $alive = [bool](Get-Process SkyrimSE -EA SilentlyContinue)
-    "data loaded after $([int]((Get-Date) - $t0).TotalSeconds) s; running: $alive"
-    Get-Content "$skse\skse64.log" -EA SilentlyContinue | ? { $_ -match '^plugin ' }
+    "card $card; data loaded after $([int]((Get-Date) - $t0).TotalSeconds) s: $ok; running: $alive"
+    $log = @(Get-Content "$skse\skse64.log" -EA SilentlyContinue)
+    $log | ? { $_ -match '^plugin ' }
+    $last = @($log | ? { $_ -match '^loading plugin ' } | Select -Last 1)
+    if (-not $ok -and $last) { "LAST LOADED: $($last[0])" }
+    foreach ($w in $popup) { "POPUP: $w" }
+    # each plugin's own log written by this start: its fatal and error lines
+    Get-ChildItem $skse -Filter *.log -EA SilentlyContinue | ? { $_.LastWriteTime -ge $t0 -and $_.Name -notmatch '^(skse64|skse64_loader|crash-.*)\.log$' } | % {
+      $n = $_.Name; Select-String -LiteralPath $_.FullName -Pattern '\[(critical|error|E|C)\]|fatal|failed to' -EA SilentlyContinue |
+        Select -First 5 | % { "PLUGIN LOG $n`: $($_.Line.Trim())" } }
     $new = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue | Sort LastWriteTime)
     if ($new.Count -gt $crashes) { "CRASH: $($new[-1].Name)"; Get-Content $new[-1].FullName -TotalCount 40 }
-    elseif ($ok -and $alive) { 'MAIN-MENU OK' }
-    if (-not $env:ARGONIA_KEEP) { Stop-Process -Name SkyrimSE -Force -EA SilentlyContinue }
+    elseif ($ok -and $alive -and -not $popup) { 'MAIN-MENU OK' }
+    if (-not $env:ARGONIA_KEEP) { Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue }
   }
   'verify' {
     # Fast and visible (2026-10-29: the serial pass printed nothing for 17 min over 69k files). A file whose size

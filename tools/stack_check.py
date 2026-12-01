@@ -14,6 +14,13 @@ RUNTIME = (1, 7, 104)
 F_SIG, F_ADDRLIB, F_STRUCT = 1, 2, 4   # versionIndependence bits
 FX_NOSTRUCT = 1                        # versionIndependenceEx bit
 VERSION_DATA_SIZE = 848
+# The first 1.7 runtime (1.7.99) and its Address Library appeared on 2026-08-20. A DLL built before that which reads
+# the Address Library through CommonLibSSE cannot know the 1.7 family: CommonLibSSE-NG of that era decides SE/AE by
+# the minor version alone (6 = AE, anything else = SE), so on 1.7.104 it opens version-1-7-104-0.bin, which no
+# Address Library has, and stops the game at load with "failed to open address library file" (EM03SpellCrafting.dll,
+# 2026-12-01, #117). Such a DLL loads only if it lists the runtime in compatibleVersions.
+RUNTIME_FAMILY_FROM = {(1, 7): 1787184000}   # 2026-08-20 00:00 UTC
+ADDRLIB_MARK = b"versionlib-{}.bin"
 
 
 def pack_runtime(major, minor, build):
@@ -79,10 +86,23 @@ def parse_version_data(data, o):
                 compatible=compat, seRequired=req)
 
 
-def judge(info, runtime=RUNTIME):
-    """(verdict, reason) under SKSE 2.3.1 loader rules for a post-1.6.629 runtime."""
+def pe_timestamp(data):
+    pe = struct.unpack_from("<I", data, 0x3C)[0]
+    return struct.unpack_from("<I", data, pe + 8)[0]
+
+
+def judge(info, runtime=RUNTIME, data=None):
+    """(verdict, reason) under SKSE 2.3.1 loader rules for a post-1.6.629 runtime; with the DLL's bytes, also whether
+    its CommonLibSSE was built before the runtime's family existed (it then reads the wrong Address Library file)."""
     rv = pack_runtime(*runtime)
     rs = ".".join(map(str, runtime))
+    if info and not info.get("legacy") and data is not None and rv not in info.get("compatible", []):
+        since = RUNTIME_FAMILY_FROM.get(tuple(runtime[:2]))
+        if since and ADDRLIB_MARK in data and pe_timestamp(data) < since:
+            import datetime
+            built = datetime.datetime.fromtimestamp(pe_timestamp(data), datetime.timezone.utc).date()
+            return "refused", (f"built {built}, before the {runtime[0]}.{runtime[1]} runtimes existed: its CommonLibSSE "
+                               f"reads the Address Library of the wrong family and stops the game at load")
     if info is None:
         return "unknown", "not an SKSE plugin (no SKSEPlugin_Version or _Query export)"
     if info.get("legacy"):
@@ -195,8 +215,10 @@ def file_conflicts(mods, order):
     return pairs
 
 
-def report(stack, argonia, runtime=RUNTIME):
-    mods, profile = stack / "mods", stack / "profiles" / "Argonia"
+def report(stack, argonia, runtime=RUNTIME, profile_name="Argonia", faults=None):
+    """The report as markdown; `faults` (a list) collects one line per refused DLL and per plugin master problem."""
+    faults = [] if faults is None else faults
+    mods, profile = stack / "mods", stack / "profiles" / profile_name
     order = read_modlist(profile)
     L = [f"## 1. SKSE DLLs for runtime {'.'.join(map(str, runtime))} (SKSE 2.3.1 loader rules)", ""]
     by_name = defaultdict(list)
@@ -208,7 +230,7 @@ def report(stack, argonia, runtime=RUNTIME):
     for name, lst in sorted(by_name.items()):
         win_mod, win = lst[0]
         info, err = analyse_dll(win)
-        v, why = judge(info, runtime) if not err else ("unknown", err)
+        v, why = judge(info, runtime, win.read_bytes()) if not err else ("unknown", err)
         if v == "refused":
             refused.append(name)
         nm = (info or {}).get("name") or "-"
@@ -218,18 +240,32 @@ def report(stack, argonia, runtime=RUNTIME):
             losers = []
             for m2, d2 in lst[1:]:
                 i2, e2 = analyse_dll(d2)
-                v2 = judge(i2, runtime)[0] if not e2 else "unknown"
+                v2 = judge(i2, runtime, d2.read_bytes())[0] if not e2 else "unknown"
                 losers.append(f"{m2} ({v2})")
             extra = f" Shadows: {', '.join(losers)}."
         L.append(f"| {win.name} | {win_mod} | {nm} {pv} | {v} | {why}.{extra} |")
+    faults += [f"SKSE DLL refused on {'.'.join(map(str, runtime))}: {n}" for n in refused]
     L += ["", f"Refused: {', '.join(refused) or 'none'}.", "",
           "## 2. Masters (load order = plugins.txt, then Argonia.esp)", ""]
     rows = master_check(mods, order, read_plugins(profile), [argonia] if argonia and pathlib.Path(argonia).exists() else [])
     bad = [(n, i) for n, _, i in rows if i]
     L.append(f"{len(rows)} plugins checked; {len(bad)} with a problem.")
+    faults += [f"plugin {n}: {'; '.join(i)}" for n, i in bad]
     for n, i in bad:
         L.append(f"- {n}: {'; '.join(i)}")
-    L += ["", "## 3. Files laid by two mods (winner over loser = higher priority over lower)", ""]
+    L += ["", "## 3. Runtime files", ""]
+    rs = "-".join(map(str, runtime))
+    lib = [m for m in order if (mods / m / "SKSE" / "Plugins" / f"versionlib-{rs}-0.bin").is_file()]
+    loader = stack / "root" / f"skse64_{'_'.join(map(str, runtime))}.dll"
+    plist = [p.lower() for p in read_plugins(profile)]
+    twice = sorted({p for p in plist if plist.count(p) > 1})
+    for ok, line in ((bool(lib), f"Address Library versionlib-{rs}-0.bin laid by {', '.join(lib) or 'no mod'}"),
+                     (loader.is_file(), f"SKSE runtime {loader.name} {'in' if loader.is_file() else 'missing from'} root"),
+                     (not twice, f"plugins listed twice: {', '.join(twice) or 'none'}")):
+        L.append(f"- {'ok' if ok else 'FAULT'}: {line}")
+        if not ok:
+            faults.append(line)
+    L += ["", "## 4. Files laid by two mods (winner over loser = higher priority over lower)", ""]
     pairs = file_conflicts(mods, order)
     L += ["| winner | loser | files |", "|---|---|---|"]
     for (w, l), paths in sorted(pairs.items()):
@@ -246,9 +282,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--stack", default=str(pathlib.Path.home() / ".argonia/stack/MO2"))
     ap.add_argument("--argonia", default=str(pathlib.Path(__file__).resolve().parent.parent / "out/Argonia.esp"))
+    ap.add_argument("--profile", default="Argonia", help="the MO2 profile to read (Argonia or NewWorld)")
+    ap.add_argument("--gate", action="store_true", help="print only the faults; exit 1 if there is any")
     a = ap.parse_args(argv)
-    sys.stdout.write(report(pathlib.Path(a.stack), a.argonia))
+    faults = []
+    text = report(pathlib.Path(a.stack), a.argonia, profile_name=a.profile, faults=faults)
+    if not a.gate:
+        sys.stdout.write(text)
+        return 0
+    for f in faults:
+        print(f"STACK FAULT: {f}")
+    print(f"stack_check {a.profile}: {len(faults)} faults")
+    return 1 if faults else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

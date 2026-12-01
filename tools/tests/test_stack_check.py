@@ -96,3 +96,25 @@ def test_masters_and_conflicts(tmp_path):
     (mods / "b" / "D").mkdir()
     (mods / "b" / "D" / "X.hkx").write_text("2")
     assert sc.file_conflicts(mods, ["a", "b"]) == {("a", "b"): ["D/X.hkx"]}
+
+
+def with_stamp(dll, stamp, mark=True):
+    b = bytearray(dll)
+    struct.pack_into("<I", b, 0x40 + 8, stamp)
+    return bytes(b) + (sc.ADDRLIB_MARK if mark else b"")
+
+
+def test_commonlib_built_before_the_runtime_family(tmp_path):
+    """EM03SpellCrafting.dll (#117): an Address Library DLL built before 1.7 existed is refused on 1.7.104, unless it
+    lists the runtime; a DLL built after, or one that does not read the Address Library, is judged as before."""
+    vd = vdata(sc.F_SIG, ex=sc.FX_NOSTRUCT)
+    p = tmp_path / "x.dll"
+    before, after = sc.RUNTIME_FAMILY_FROM[(1, 7)] - 86400, sc.RUNTIME_FAMILY_FROM[(1, 7)] + 86400
+    for stamp, mark, want in ((before, True, "refused"), (after, True, "loads"), (before, False, "loads")):
+        p.write_bytes(with_stamp(make_dll(["SKSEPlugin_Version"], vd), stamp, mark))
+        info, _ = sc.analyse_dll(p)
+        assert sc.judge(info, data=p.read_bytes())[0] == want, (stamp, mark)
+    listed = vdata(sc.F_SIG, ex=sc.FX_NOSTRUCT, compat=[sc.pack_runtime(1, 7, 104)])
+    p.write_bytes(with_stamp(make_dll(["SKSEPlugin_Version"], listed), before))
+    info, _ = sc.analyse_dll(p)
+    assert sc.judge(info, data=p.read_bytes())[0] == "loads"
