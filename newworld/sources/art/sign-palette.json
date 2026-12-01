@@ -1,0 +1,443 @@
+{
+ "id": "sign-palette",
+ "about": "Every sign and banner a place drafter may hang to say whose a place, a locale or a thing is, or what is plied there: the held pieces by key, and the kinds that are made (their rows are added here by the lane that makes them). Read by the piece index (tools/places/search/signs.py): each piece's `shows` and `says` join its descriptor and `words` its search words, so plain words find it; `python -m tools.places search palette` lists the whole palette by kind. The faction banners are listed from newworld/sources/art/faction-banners.json and need no row here. Where, when, how many and which is the drafter's judgement (place-dressing, Banners and signs).",
+ "kinds": {
+  "faction-banner": "a faction's own banner: cloth dyed with its emblem, saying this ground, hall, ship or camp is the faction's",
+  "argonian-disc": "an Argonian woven disc on a stick frame, painted: a native mark at a door, a stall or a threshold",
+  "trade-banner": "a hanging banner in an Argonian material (leather, reed mat, crocodile hide, snakeskin) carrying a trade's emblem",
+  "argonian-hanging": "an Argonian hanging of hide, weave, feathers or painted cloth: a native place's or household's colours, not a trade",
+  "dunmer-shop-banner": "a Morrowind-style Dunmer shop banner, cloth on a hall wall, its trade shown by a picture",
+  "dunmer-cloth-banner": "a Dunmer cloth banner of Raven Rock, its trade shown by a picture",
+  "board-sign": "a painted board on a bracket or post in the Imperial and Nordic timber manner, its trade shown by a picture",
+  "woven-banner": "a cloth banner woven in a pattern, unmarked: colours for a hall or a household, or the ground of a mark"
+ },
+ "pieces": [
+  {
+   "key": "Journey to Baan Malur.esp:0529C9",
+   "kind": "dunmer-shop-banner",
+   "trade": "smith",
+   "shows": "a smith's hammer and anvil on Dunmer cloth",
+   "words": "smith blacksmith forge shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:226D3C",
+   "kind": "dunmer-shop-banner",
+   "trade": "inn",
+   "shows": "a cornerclub's (a Dunmer inn's) mark on Dunmer cloth",
+   "words": "inn tavern cornerclub shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:0529BD",
+   "kind": "dunmer-shop-banner",
+   "trade": "clothier",
+   "shows": "a clothier's mark on Dunmer cloth",
+   "words": "clothier tailor clothes shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:014EDC",
+   "kind": "dunmer-shop-banner",
+   "trade": "bookseller",
+   "shows": "a bookseller's mark on Dunmer cloth",
+   "words": "bookseller books shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:0529C8",
+   "kind": "dunmer-shop-banner",
+   "trade": "alchemist",
+   "shows": "an alchemist's mark on Dunmer cloth",
+   "words": "alchemist apothecary potions shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:00AC74",
+   "kind": "dunmer-shop-banner",
+   "trade": "general trader",
+   "shows": "a general trader's mark on Dunmer cloth",
+   "words": "general goods trader market shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:00AC7A",
+   "kind": "dunmer-shop-banner",
+   "trade": "pawnbroker",
+   "shows": "a pawnbroker's mark on Dunmer cloth",
+   "words": "pawn pawnbroker shop sign"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:01A043",
+   "kind": "dunmer-shop-banner",
+   "trade": "welcome",
+   "shows": "a welcome to travellers on Dunmer cloth",
+   "words": "welcome town entrance"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:04D623",
+   "kind": "dunmer-shop-banner",
+   "trade": "danger",
+   "shows": "a warning of danger on Dunmer cloth",
+   "words": "danger warning"
+  },
+  {
+   "key": "Journey to Baan Malur.esp:10C88C",
+   "kind": "dunmer-shop-banner",
+   "trade": "spell seller",
+   "shows": "House Telvanni's mark on Dunmer cloth: a wizards' house, the nearest held mark for a spell seller",
+   "words": "telvanni house magic spell seller mage"
+  },
+  {
+   "key": "Dragonborn.esm:038456",
+   "kind": "dunmer-cloth-banner",
+   "trade": "alchemist",
+   "shows": "Raven Rock's alchemist banner",
+   "words": "alchemist apothecary potions shop sign raven rock"
+  },
+  {
+   "key": "Dragonborn.esm:038455",
+   "kind": "dunmer-cloth-banner",
+   "trade": "general trader",
+   "shows": "Raven Rock's general goods banner",
+   "words": "general goods trader market shop sign raven rock"
+  },
+  {
+   "key": "Skyrim.esm:09624C",
+   "kind": "board-sign",
+   "trade": "smith",
+   "shows": "an iron horseshoe on a board (Whiterun's blacksmith)",
+   "words": "smith blacksmith forge shop sign"
+  },
+  {
+   "key": "Skyrim.esm:0EA623",
+   "kind": "board-sign",
+   "trade": "smith",
+   "shows": "a blacksmith's board (Riften's)",
+   "words": "smith blacksmith forge shop sign"
+  },
+  {
+   "key": "Skyrim.esm:09625B",
+   "kind": "board-sign",
+   "trade": "alchemist",
+   "shows": "a mortar with fumes on a board (Whiterun's alchemist)",
+   "words": "alchemist apothecary potions shop sign"
+  },
+  {
+   "key": "Skyrim.esm:0EA620",
+   "kind": "board-sign",
+   "trade": "alchemist",
+   "shows": "an alchemist's board (Riften's)",
+   "words": "alchemist apothecary potions shop sign"
+  },
+  {
+   "key": "Skyrim.esm:107050",
+   "kind": "board-sign",
+   "trade": "alchemist",
+   "shows": "the game's plain alchemist board",
+   "words": "alchemist apothecary potions shop sign"
+  },
+  {
+   "key": "Skyrim.esm:09624D",
+   "kind": "board-sign",
+   "trade": "general trader",
+   "shows": "scales on a board (Whiterun's general goods)",
+   "words": "general goods trader market shop sign"
+  },
+  {
+   "key": "Skyrim.esm:0EA695",
+   "kind": "board-sign",
+   "trade": "general trader",
+   "shows": "a general goods board (Windhelm's)",
+   "words": "general goods trader market shop sign"
+  },
+  {
+   "key": "Skyrim.esm:10704F",
+   "kind": "board-sign",
+   "trade": "general trader",
+   "shows": "the game's plain general goods board",
+   "words": "general goods trader market shop sign"
+  },
+  {
+   "key": "Skyrim.esm:0F0A1C",
+   "kind": "board-sign",
+   "trade": "general trader",
+   "shows": "Solitude's general goods board on an iron bracket",
+   "words": "general goods trader market shop sign imperial"
+  },
+  {
+   "key": "Skyrim.esm:0F0A1A",
+   "kind": "board-sign",
+   "trade": "clothier",
+   "shows": "thread and needle on a board (Solitude's clothier)",
+   "words": "clothier tailor clothes shop sign imperial"
+  },
+  {
+   "key": "Skyrim.esm:0F0A22",
+   "kind": "board-sign",
+   "trade": "fletcher",
+   "shows": "a fletcher's board (Solitude's)",
+   "words": "fletcher bows arrows shop sign imperial"
+  },
+  {
+   "key": "Skyrim.esm:0EA629",
+   "kind": "board-sign",
+   "trade": "pawnbroker",
+   "shows": "a pawnbroker's board (Riften's)",
+   "words": "pawn pawnbroker shop sign"
+  },
+  {
+   "key": "Valenwood.esp:0B60D8",
+   "kind": "board-sign",
+   "trade": "spell seller",
+   "shows": "a magic mark on Jokerine's blank board",
+   "words": "magic spell seller mage shop sign"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:0F222E",
+   "kind": "board-sign",
+   "trade": "bookseller",
+   "shows": "an open book on a board, Dawn of Skyrim's bookshop sign",
+   "words": "bookseller books bookshop shop sign"
+  },
+  {
+   "key": "Dwarfsphere.esp:52F57B",
+   "kind": "board-sign",
+   "trade": "alchemist",
+   "shows": "a black stencilled cauldron on grey plank, unlettered (Project AHO)",
+   "words": "alchemist apothecary potions cauldron shop sign"
+  },
+  {
+   "key": "Dwarfsphere.esp:52F57C",
+   "kind": "board-sign",
+   "trade": "smith",
+   "shows": "a black stencilled anvil with hammer and tongs on grey plank, unlettered (Project AHO)",
+   "words": "smith blacksmith forge anvil shop sign"
+  },
+  {
+   "key": "Dwarfsphere.esp:52F57D",
+   "kind": "board-sign",
+   "trade": "fletcher or hunter",
+   "shows": "a black stencilled stag over crossed arrows on grey plank, unlettered (Project AHO)",
+   "words": "fletcher hunter bows arrows shop sign"
+  },
+  {
+   "key": "Dwarfsphere.esp:52F57E",
+   "kind": "board-sign",
+   "trade": "bookseller or scribe",
+   "shows": "a black stencilled quill and ink on grey plank, unlettered (Project AHO)",
+   "words": "bookseller scribe books quill shop sign"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:03E2F6",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a cloth banner of Dawn of Skyrim's",
+   "words": "cloth banner hall"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:03E2F9",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a cloth banner of Dawn of Skyrim's",
+   "words": "cloth banner hall"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:03E2FD",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a cloth banner of Dawn of Skyrim's",
+   "words": "cloth banner hall"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:049E71",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a cloth banner of Dawn of Skyrim's",
+   "words": "cloth banner hall"
+  },
+  {
+   "key": "Dawn of Skyrim.esp:0588AA",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a cloth banner of Dawn of Skyrim's",
+   "words": "cloth banner hall"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:000010",
+   "kind": "argonian-disc",
+   "trade": "",
+   "shows": "a round woven disc on a stick frame, a spiral and a red mark painted on the weave (Mud Mother Grove)",
+   "words": "argonian woven disc wall hanging sign marker door"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:000011",
+   "kind": "argonian-disc",
+   "trade": "",
+   "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
+   "words": "argonian woven disc wall hanging sign marker door"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:000019",
+   "kind": "argonian-disc",
+   "trade": "",
+   "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
+   "words": "argonian woven disc wall hanging sign marker door"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:00003F",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "an Argonian hide banner with a claw (Mud Mother Grove)",
+   "words": "argonian claw banner hide tribal"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:000013",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a carved Argonian totem (Mud Mother Grove)",
+   "words": "argonian totem tribal marker"
+  },
+  {
+   "key": "ArgonianLakeHouse.esl:00002D",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a bone chime hung at a threshold (Mud Mother Grove)",
+   "words": "argonian bone chime threshold door"
+  },
+  {
+   "key": "King of the Murkmire.esp:01ACD5",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a hide drum",
+   "words": "argonian drum hide tribal"
+  },
+  {
+   "key": "King of the Murkmire.esp:0157EC",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a Saxhleel tapestry (King of the Murkmire)",
+   "words": "argonian saxhleel tapestry wall hanging"
+  },
+  {
+   "key": "King of the Murkmire.esp:0157ED",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a Saxhleel tapestry (King of the Murkmire)",
+   "words": "argonian saxhleel tapestry wall hanging"
+  },
+  {
+   "key": "King of the Murkmire.esp:01FC6B",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a line of bunting strung between posts (King of the Murkmire)",
+   "words": "argonian bunting flags festival market"
+  },
+  {
+   "key": "King of the Murkmire.esp:0C1E5C",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a wall basket hung with feathers (King of the Murkmire)",
+   "words": "argonian feathers wall hanging"
+  },
+  {
+   "key": "King of the Murkmire.esp:4B5B24",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a Xanmeer banner of the old Argonian ruins",
+   "words": "argonian xanmeer banner ruin ancient"
+  },
+  {
+   "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57DE",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a Xanmeer banner (Curse of Cipactli)",
+   "words": "argonian xanmeer banner ruin ancient"
+  },
+  {
+   "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57E7",
+   "kind": "argonian-hanging",
+   "trade": "",
+   "shows": "a long Xanmeer banner (Curse of Cipactli)",
+   "words": "argonian xanmeer long banner ruin ancient"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C057",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 32)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C058",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 33)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C059",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 34)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05A",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 35)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05B",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 36)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05C",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 37)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05D",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 38)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05E",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 39)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C05F",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 40)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C060",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 41)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C061",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 42)",
+   "words": "woven pattern banner hall household"
+  },
+  {
+   "key": "ArgoniaOwn.esp:00C062",
+   "kind": "woven-banner",
+   "trade": "",
+   "shows": "a woven-pattern banner (Incaendo 43)",
+   "words": "woven pattern banner hall household"
+  }
+ ]
+}

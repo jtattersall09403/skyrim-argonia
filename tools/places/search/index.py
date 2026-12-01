@@ -42,7 +42,8 @@ LOOK_WEIGHT = 0.1   # swept 0.1 to 0.8 on eight have-get-make queries: 0.1 puts 
 LOOK_HIT = 0.7      # a look z from which the look half counts as having matched
 LOOK_TEMPLATES = ("a 3d render of {}.", "a photo of {}.", "{}", "a 3d model of {}, a video game prop.")
 WORD_BOOST = 0.15   # times the share of the query's words (plurals folded) found in the base's words
-TEXT_FLOOR = 0.6    # a typical bge cosine of a query to an unrelated row
+PALETTE_BOOST = 0.25 # times the same share, for a piece of the sign palette (signs.py), so it leads its kind's queries
+TEXT_FLOOR = 0.6   # a typical bge cosine of a query to an unrelated row
 ROW_FIELDS = ("key", "edid", "name", "model", "type", "kind", "nordic", "plugin")
 
 
@@ -73,10 +74,12 @@ def base_text(b: dict) -> str:
     model = (b.get("model") or "").rsplit(".", 1)[0]
     found = set(words(b.get("edid"))) | set(words(b.get("name"))) | set(words(model.split("/")[-1]))
     gloss = ", ".join(sorted({g for w in found for k, g in GLOSS.items() if k in w}))
+    from tools.places.search.signs import sign_words
+    sign = sign_words(b)[1]   # a sign or banner says what it is, its trade and what it shows (signs.py)
     if b.get("text"):
-        return ". ".join(p for p in (gloss, b["text"]) if p)
+        return ". ".join(p for p in (gloss, b["text"], sign) if p)
     parts = [gloss, b.get("name") or "", " ".join(words(b.get("edid"))), TYPE_WORDS.get(b.get("type", ""), ""),
-             " ".join(words(model.replace("/", " "))), " ".join(words(" ".join(b.get("keywords") or [])))]
+             " ".join(words(model.replace("/", " "))), " ".join(words(" ".join(b.get("keywords") or []))), sign]
     return ". ".join(p for p in parts if p)
 
 
@@ -137,7 +140,7 @@ class Index:
         edid = [squash(r.get("edid")) for r in rows]
         name = [squash(r.get("name")) for r in rows]
         wordset = [{stem(w) for w in words(r.get("edid")) + words(r.get("name")) +
-                    words((r.get("model") or "").replace("/", " "))} for r in rows]
+                    words((r.get("model") or "").replace("/", " ")) + (r.get("tags") or [])} for r in rows]
         self._state = (rows, vec, edid, name, wordset)
         self.rows, self.vec, self.edid, self.name, self.wordset = self._state
         self._mtime = mtime
@@ -192,14 +195,20 @@ class Index:
     def update(self, catalogue: Path) -> dict:
         """Bring the index level with the catalogue, embedding only new or changed keys; atomic on disk."""
         old = {r["key"]: (r, self.vec[i]) for i, r in enumerate(self.rows)}
+        from tools.places.search.signs import palette, sign_words
         rows, vecs, todo = [], [], []
         for b in read_jsonl(catalogue):
             text = base_text(b)
             h = hashlib.sha1(text.encode()).hexdigest()[:16]
             row = {k: b.get(k) for k in ROW_FIELDS} | {"kind": base_kind(b), "nordic": bool(b.get("nordic")), "h": h}
             skin = sorted({(a.get("textures") or {}).get("diffuse") or "" for a in b.get("alt_tex") or []} - {""})
-            if skin and b.get("plugin") == "ArgoniaOwn.esp":   # a base of ours that reskins a model (a faction's banner) is its own look
+            if skin:   # a base that reskins a model (a faction's banner, a Dunmer shop banner) is its own look
                 row["skin"] = "|".join(skin)
+            is_sign, _, tags = sign_words(b)
+            if is_sign:   # a sign or banner: `--kind sign` keeps them, and its trade and kind words count as its words
+                row["sign"], row["tags"] = True, tags
+                if b["key"] in palette():
+                    row["palette"] = True
             prev = old.get(b["key"])
             if prev and prev[0].get("h") == h:
                 vecs.append(prev[1])
@@ -245,7 +254,8 @@ class Index:
             mask &= np.fromiter((r["key"] in keys for r in rows), bool, n)
         if kind:
             kinds = set(kind.split(","))
-            mask &= np.fromiter((r.get("kind") in kinds for r in rows), bool, n)
+            mask &= np.fromiter((r.get("kind") in kinds or ("sign" in kinds and bool(r.get("sign"))) for r in rows),
+                                bool, n)
         name = np.zeros(n, bool)
         text = np.zeros(n, np.float32)
         lookv = np.zeros(n, np.float32)
@@ -265,7 +275,10 @@ class Index:
                     score[i] += 5.0
                     name[i] = True
                 elif qw:
-                    score[i] += WORD_BOOST * len(qw & wordsets[i]) / len(qw)
+                    share = len(qw & wordsets[i]) / len(qw)
+                    score[i] += WORD_BOOST * share
+                    if share and rows[i].get("palette"):   # a sign or banner of the palette, ruled fit for our places
+                        score[i] += PALETTE_BOOST * share
             li, lv = self.look_state()
             if len(lv):
                 has = li >= 0

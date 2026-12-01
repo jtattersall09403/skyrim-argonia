@@ -108,7 +108,10 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
 ```
 
 - `source`: which source, why, and how this place differs from others on it.
-- `look`: a row for each thing the record's look names, with the source or added pieces that deliver it.
+- `look`: a row for each thing the record's look names, with the source or added pieces that deliver it. Weigh,
+  with the record's holder, factions, traders and inn in view, what the place needs to say whose it is and what is
+  plied where, at every scale; the signs and banners chosen for it (or that it needs none) are a look row
+  (`place-dressing`, Banners and signs). It is a judgement for the place, not a count.
 - `gives`: a row for each formal promise of the record (`place_give`), by its kind: the stock's deliveries. Everything
   else promised lives in the promise list, whose rows name a give as their evidence where one shows them.
 - `structures`: a row for each major source structure (`python -m tools.places draft structures <place_id>`) and each

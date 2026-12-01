@@ -1,6 +1,6 @@
 ---
 name: place-dressing
-description: A place's dressing - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool, crafting stations added by their workers, a promised shrine's Hist, and the source's collision boxes and triggers. Use when a room is furnished or refurnished, and when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
+description: A place's dressing - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), lights with their fixtures, lights on what we add, rope lanterns hung from the Hist and its trees, each living Hist's sap pool, crafting stations added by their workers, a promised shrine's Hist, the signs and banners that say whose a place, a locale or a thing is (the palette, found by the piece index), and the source's collision boxes and triggers. Use when a room is furnished or refurnished, and when a light, lantern, sap pool, station or invisible wall is judged, missing or wrong, including a lantern floating in the air.
 ---
 
 # Furnishing, lights, lanterns, sap and stations
@@ -92,23 +92,61 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 
 ## Banners and signs
 
-- A faction that holds the place or keeps a house in it (the record's holder, its line's halls, camps, forts and
-  ships) hangs its own banner, a base of ours: `ArgoniaBannerArchwardens`, `…TopalBayCompany`, `…Lampbearers`,
-  `…BrammansBrethren`, `…BlackguardsHeirs`, `…SiseiXul`, `…HouseCardruhn`, `…Eelskins`, `…Chainbreakers`
-  (`python -m tools.places search query "faction banner"` lists them, each with whose it is, where it hangs and
-  what it replaces; records in `newworld/sources/art/faction-banners.json`). It hangs where Skyrim hangs a hold's
-  banners: over the gate, in the hall behind the seat, on the keep's wall, one or a matched pair, never a row down a
-  street. A place no faction holds hangs none. The Eelskins and the Chainbreakers are secret: their scratched banner
-  hangs only inside their hidden room, never on a street, a door or a public room. Other secret orders (the
-  Toh-Reel-Ka, the Shadowscales) show nothing.
-- A carried source's banner of another power (Imperial, Legion, Stormcloak, Thalmor, a hold's, an unmarked cloth
-  standing for a house) where one of ours now holds the ground is swapped for that faction's banner in place
-  (`look <place> swap <piece> ArgoniaOwn.esp:<key>`), keeping its spot; where no faction of ours holds it, it is
-  deleted or swapped for a plain held cloth. Every banner of ours hangs straight down: its model's rest pose leans
-  27 degrees, so it is turned upright when hung or swapped in. The trade signs below are a separate set.
-- Every trader the record gives hangs the sign of its trade at its door, on the board and bracket over the door or
-  on a post beside it, the made trade marks on the sourced boards; never another culture's sign (Whiterun's, Riverwood's).
-- Each is hung by Hang on a wall (Lights, above) and looked at from the street at eye level.
+Signs and banners are a palette for identity at every scale: a place's (whose town, fort, camp or ship this is), a
+locale's within it (a quarter, a market, a wharf, a faction's hall, a camp ground, a hidden room) and a single
+thing's (this shop, this inn, this stall, this boat, this tent). Think about the place as a whole and at each of
+those scales, from its record, its people and its stories, and decide what it needs: where, when, which and how many
+is the drafter's design call, place by place and case by case.
+
+**Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
+`search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
+hanging", "faction banner"), and `--kind sign` keeps a query to signs and banners. The palette's records are
+`newworld/sources/art/sign-palette.json` and `faction-banners.json`.
+
+**The kinds, what each is, and what it tends to say to a player.**
+
+- *Faction banner* (`ArgoniaBanner<Faction>`, ours): a faction's emblem dyed into cloth. Says this ground, hall, camp
+  or ship is the faction's. Its index row gives whose it is and where the faction's story puts it. A faction's
+  nature is in its story line: the Eelskins and the Chainbreakers are secret and their banner is a scratched mark
+  that is found close to; a banner in the open tells the player what the story may want kept hidden. The
+  Toh-Reel-Ka and the Shadowscales have no banner.
+- *Argonian trade mark on the woven disc*: Mud Mother Grove's round woven disc on a stick frame, a trade's mark
+  painted on its weave. A native mark at a door, a stall or a threshold: here is the smith, the sap seller, the lodge.
+- *Trade banner*: a hanging in leather, reed mat, crocodile hide or snakeskin carrying a trade's emblem. Says the
+  same as the disc in a heavier, more public way; a market or a busy wharf reads it from further off.
+- *Argonian hangings*: the plain woven discs, the claw banner, totem, bone chimes and drum of Mud Mother Grove, King
+  of the Murkmire's Saxhleel tapestries, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
+  A household's, a tribe's or a festival's colours, or the old ruins' own; not a trade.
+- *Dunmer shop banner*: Journey to Baan Malur's Morrowind-style cloth banners (smith, cornerclub, clothier,
+  bookseller, alchemist, goods, pawn, welcome, danger, Telvanni), and Raven Rock's two trade banners. A Dunmer
+  hall's way of naming a trade: cloth on the wall beside the door.
+- *Board sign*: a painted board on a bracket or post, the Imperial and Nordic timber way: the game's trade boards,
+  Jokerine's magic board, Dawn of Skyrim's bookshop board, Project AHO's four unlettered boards (cauldron, anvil,
+  stag and arrows, quill), and the Topal Bay Company's ship on a blank board.
+- *Woven-pattern banner*: Incaendo's patterned banners and Dawn of Skyrim's cloth banners, unmarked: a hall's or a
+  household's colours.
+
+What a piece means is part of the call. Bread and mead are not an Argonian table, so the tankard-and-loaf inn board
+reads as a foreign inn; an Argonian marker is the disc or a hide or reed banner; Imperial and Nordic timber places
+take boards; a Dunmer hall takes cloth banners. A foreign-run shop in a marsh town may rightly hang its own foreign
+sign. A board lettered in English, or naming one Skyrim inn, reads as Skyrim and is passed over.
+
+**Two ways to use them.** A swap: a source's banner or sign that says the wrong thing for our place (another power's
+banner, a Nordic shop board) is swapped in place for one that says the right thing, keeping its spot
+(`look <place> swap <piece> <key>`, `place-adapt`), or deleted where the place needs nothing there. A piece placed
+fresh: added where the place, a locale or a thing needs to be known for what it is.
+
+**For reference, a comparator.** `python -m tools.places search signs-count <source-bundle> [--space S]` counts a
+held place's placed signs and banners by kind and space from its references (Riverwood, Whiterun, Raven Rock, a
+camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
+
+**Practical facts.**
+- Incaendo's banner model, and every faction banner on it, leans 27 degrees at rest: turn it upright when hung or
+  swapped in. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
+- The disc hangs from a short beam let into its post or wall: the beam is seated by the seat step
+  (`python3 -m tools.places seat <place>`) so it meets the post, the disc hung below it on two ties.
+- A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
+  street at eye level.
 
 ## Furnishing a room
 

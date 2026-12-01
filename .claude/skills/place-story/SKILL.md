@@ -97,6 +97,9 @@ ground that carries its whole footprint; the tools move one that does not, and `
 ground under part of it. A thing set on another names that row's id in `on` with `dz`. A map marker a story names is
 a row on `Skyrim.esm:000010` with `map_marker` (the name the map shows).
 
+A faction's hall, camp, ship or hidden room that a story names may be told to the player by its banner, or kept
+untold by having none, as the story wants it known (`place-dressing`, Banners and signs).
+
 ## Needs and the sight test
 
 1. `python3 -m tools.places needs open <place_id>` lists the needs not yet judged. Judge each from the player's

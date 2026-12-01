@@ -48,7 +48,7 @@ record or asset content into a place file.
 | 6 | The walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
-| 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household | `place-dressing` |
+| 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household; the signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
@@ -74,6 +74,7 @@ Which skill for a common job:
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
+| A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-dressing` (Banners and signs) |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |

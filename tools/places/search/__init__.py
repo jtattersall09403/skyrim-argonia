@@ -11,6 +11,10 @@
   python -m tools.places search look-report               counts: models, looked, failed by reason, embedded
   python -m tools.places search query <text> [--scope all|source --source-id ID --kind K --limit N --look]
                                     --look prints each hit's thumbnail path
+  python -m tools.places search palette [--kind K]   every sign and banner a drafter may hang, by kind (signs.py)
+  python -m tools.places search signs-count <source-bundle> [--space S]
+                                    a source place's placed signs and banners by kind: a reference, never a quota
+  (--kind sign on query keeps only signs and banners)
   python -m tools.places search sheet <text> | --keys K ... [--n 48] [--out PNG]
                                     one contact sheet of the top hits' thumbnails with key and editor id under each
 """
@@ -42,6 +46,11 @@ def main(argv: list[str]) -> int:
     q.add_argument("--kind")
     q.add_argument("--limit", type=int, default=10)
     q.add_argument("--look", action="store_true", help="print each hit's thumbnail path")
+    pl = sub.add_parser("palette")
+    pl.add_argument("--kind")
+    sc = sub.add_parser("signs-count")
+    sc.add_argument("bundle")
+    sc.add_argument("--space")
     s = sub.add_parser("sheet")
     s.add_argument("text", nargs="?")
     s.add_argument("--keys", nargs="+")
@@ -62,6 +71,14 @@ def main(argv: list[str]) -> int:
     if a.cmd == "look-report":
         from tools.places.search import look
         print(json.dumps(look.report(), indent=1))
+        return 0
+    if a.cmd == "palette":
+        from tools.places.search import signs
+        print("\n".join(signs.list_palette(a.kind)))
+        return 0
+    if a.cmd == "signs-count":
+        from tools.places.search import signs
+        print(json.dumps(signs.count(a.bundle, a.space), indent=1))
         return 0
     if a.cmd == "sheet":
         from tools.places.search import sheet
