@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261201T213551",
+ "place_id": "jal-veesa",
+ "name": "signs: the market's reed mat and the elders' hide banner turned so their painted face (the cloth's winding side, model -X) faces out, as signhang's flat lays it (#108 item 37)",
+ "at": "2026-12-01T21:35:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "before": {
+    "pos": [
+     -84359.06,
+     169042.38,
+     530.59
+    ],
+    "rot": [
+     0.19019,
+     -0.43765,
+     2.7152
+    ]
+   },
+   "after": {
+    "pos": [
+     -84358.5,
+     169043.18,
+     530.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:35:51Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "before": {
+    "pos": [
+     -83730.32,
+     173400.76,
+     1278.5
+    ],
+    "rot": [
+     -0.47473,
+     0.0,
+     -1.5708
+    ]
+   },
+   "after": {
+    "pos": [
+     -83729.68,
+     173399.7,
+     1278.5
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ]
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T21:35:51Z"
+  }
+ ]
+}
