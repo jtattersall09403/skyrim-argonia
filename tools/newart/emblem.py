@@ -16,7 +16,7 @@ picture's border, so a paper-coloured or slightly shaded ground still cuts clean
 
 `paint` reads the held model's own colour texture (never a capture), and lays the mark in one of three ways, each
 keeping the texture's own detail under it: `dye` (cloth: the dye colour times the weave's own light and dark, so folds,
-grain and wear still show), `scratch` (cloth: the mark scraped pale into the cloth, broken where the blade skipped) and
+grain and wear still show), `opaque` (a pale paint over a patterned skin, covering it, worn by `wear`), `scratch` (cloth: the mark scraped pale into the cloth, broken where the blade skipped) and
 `paint` (board: paint along the wood's grain, worn through in streaks along it). Wear comes from a noise field fixed by
 the piece's id, so a rerun gives the same picture. The model's other textures (its normal map, the board's frame and
 post) are the held ones, untouched; the painted colour texture is the only new one. Each piece is written as
@@ -104,6 +104,10 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
         if wear:
             a = worn(a, lum, seed, wear)
         new = np.clip(col * weave[..., None] ** 0.9, 0, 255)
+    elif how == "opaque":                                        # paint laid over a patterned hide or skin, covering it: a little of the ground's relief left
+        if wear:
+            a = worn(a, lum, seed, wear)
+        new = np.clip(col * (0.8 + 0.2 * weave[..., None]), 0, 255)
     elif how == "scratch":
         cut = _noise((H, W), seed, 6) > 0.32                     # where the blade skipped
         a = np.where(cut, a, a * 0.15)
@@ -130,7 +134,9 @@ def worn(a: np.ndarray, lum: np.ndarray, seed: str, w: dict) -> np.ndarray:
     edge). `w` (each optional, 0 to 1): `edge` breaks the outline along the weave's threads; `fine` drops the thin
     strokes (rays, bars) out in places, `fine_px` the stroke width counted thin; `patches` thins the dye in soft blotches
     (`patch_px` their size) and `lost` nearly loses the worst of them; `bleed` lets the dye creep into the cloth round
-    the heavy parts; `faint` takes the whole mark down."""
+    the heavy parts; `faint` takes the whole mark down. For a material other than cloth: `creases` cracks the mark along
+    a hide's dark creases; `rows` makes the dye take more on some reeds than others (`row_px` one reed); `stitch`
+    breaks it where a mat's binding crosses the reeds."""
     from scipy.ndimage import gaussian_filter, grey_dilation, grey_erosion, grey_opening, map_coordinates
     H, W = a.shape
     if w.get("warp"):           # a hand's line: the outline pushed a few pixels by a slow field, so no bar is ruler-straight
@@ -163,6 +169,16 @@ def worn(a: np.ndarray, lum: np.ndarray, seed: str, w: dict) -> np.ndarray:
         heavy = gaussian_filter((a > 0.5).astype(float), 6)
         halo = gaussian_filter(np.clip(out, 0, 1), 9) * (heavy > 0.5)
         out = np.maximum(out, w["bleed"] * halo * (0.6 + 0.4 * _noise((H, W), seed + "bleed", 20)))
+    if w.get("creases"):        # a hide: the burnt or painted mark cracked along the leather's own dark creases
+        crease = gaussian_filter(lum, 3) - gaussian_filter(lum, 0.8); crease /= max(np.percentile(crease, 98), 1)
+        out = out * np.clip(1 - w["creases"] * np.clip(crease, 0, 1) * 1.6, 0.05, 1)
+    if w.get("rows"):           # a reed mat: the dye taken more by some reeds than others, reed by reed (`row_px` one reed)
+        rp = max(2, int(w.get("row_px", 4))); r = np.random.default_rng(int(hashlib.sha1((seed + "rows").encode()).hexdigest()[:8], 16))
+        per = np.repeat(r.random(H // rp + 2), rp)[:H][:, None]
+        out = out * np.clip(1 - w["rows"] * (per - 0.35) * 1.4, 0.15, 1.15)
+    if w.get("stitch"):         # a reed mat: broken where the binding stitches cross the reeds (bright columns of the mat)
+        col = gaussian_filter(lum.mean(0), 2); col = (col - np.median(col)) / max(np.percentile(np.abs(col - np.median(col)), 95), 1)
+        out = out * np.clip(1 - w["stitch"] * np.clip(col, 0, 1.5), 0.05, 1)[None, :]
     return np.clip(out * (1 - w.get("faint", 0)), 0, 1)
 
 
@@ -244,6 +260,9 @@ def painted(p: dict) -> tuple:
         if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
         tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
     mk = mask(Path(p["stencil"]), size=2048)
+    if p.get("flat"):            # a brand or a reed dye carries a plain silhouette: the stencil's inner lines and highlights filled
+        from scipy.ndimage import binary_fill_holes, binary_closing
+        b = binary_fill_holes(binary_closing(np.asarray(mk) > 127, iterations=p.get("flat_px", 20))); mk = Image.fromarray((b * 255).astype(np.uint8))
     if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
         p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
     return lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),

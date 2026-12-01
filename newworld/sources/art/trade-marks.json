@@ -18,18 +18,19 @@
   },
   {
    "id": "smith",
-   "trade": "smith",
-   "subject": "a leaf-shaped blade standing point up over three flame strokes; the flames dabbed with red clay",
-   "instruction": "This is a woven reed disc hung outside a house in an Argonian marsh village; someone has painted a spiral with a tail on it. Repaint it as the sign of the village's smith. Remove the spiral entirely and, in its place, paint a new mark by the same hand: a single leaf-shaped blade standing point up, drawn as an outline, above three short upward flame strokes. Use exactly the same dark brown-black pigment, the same finger-wide confident stroke that swells and thins, the same soft soak into the woven fibres, and make the mark about the same size on the disc as the spiral was. The flames may be dabbed with a little red clay. The drawing should be bold, simple and sure, like a skilled tribal sign-painter's mark, well proportioned and pleasing. Keep the disc itself exactly as it is: the same weave, rim, colour, lighting and framing. It must not be an icon, a clip-art picture, a 3D object, a photograph, lettering, or a different disc.",
-   "chosen": "candidate 2 of 4",
-   "texture": "out/newart/trade-signs/rework3/marks/smith.png"
+   "trade": "smith (stone-smith)",
+   "subject": "a knapped jadeflint blade, its edges scalloped by flake scars, an antler punch across it, the blade dabbed bog-jasper blue-green (lore: jadeflint and obverdian, material-culture.md)",
+   "instruction": "This is a woven reed disc hung outside a house in an Argonian marsh village; someone has painted a spiral with a tail on it. Repaint it as the sign of the village's stone-smith, who knaps blades from jadeflint. Remove the spiral entirely and, in its place, paint a new mark by the same hand: a knapped stone blade standing point up, a broad leaf-shaped dagger outline whose edges are scalloped by a row of short curved flake scars along each side, clearly chipped stone and not a metal sword, with no line down its middle; and across its lower part, slanting, a short stubby antler punch, the knapper's tool. Use exactly the same dark brown-black pigment, the same finger-wide confident stroke that swells and thins, the same soft soak into the woven fibres, and make the mark about the same size on the disc as the spiral was. The blade may be dabbed inside with a little blue-green. No flames. The drawing should be bold, simple and sure, like a skilled tribal sign-painter's mark, well proportioned and pleasing. Keep the disc itself exactly as it is: the same weave, rim, colour, lighting and framing. It must not be an icon, a clip-art picture, a 3D object, a photograph, lettering, or a different disc.",
+   "chosen": "candidate 1 of 4, second batch (the leaf over flames was refused by the owner)",
+   "texture": "out/newart/trade-signs/rework3/marks/smith.png",
+   "finish": "accent_hue cool, accent 0.7"
   },
   {
    "id": "lodge",
    "trade": "lodge (inn)",
-   "subject": "a peaked roof on two stilt legs with a fish beneath it",
-   "instruction": "This is a woven reed disc hung outside a house in an Argonian marsh village; someone has painted a spiral with a tail on it. Repaint it as the sign of the village's lodge, where travellers sleep and eat. Remove the spiral entirely and, in its place, paint a new mark by the same hand: a steep peaked roof standing on two long stilt legs, drawn as one stroke, and under the roof, between the legs, a simple fish drawn side-on as an outline. Use exactly the same dark brown-black pigment, the same finger-wide confident stroke that swells and thins, the same soft soak into the woven fibres, and make the mark about the same size on the disc as the spiral was. The drawing should be bold, simple and sure, like a skilled tribal sign-painter's mark, well proportioned and pleasing. Keep the disc itself exactly as it is: the same weave, rim, colour, lighting and framing. It must not be an icon, a clip-art picture, a 3D object, a photograph, lettering, or a different disc.",
-   "chosen": "candidate 1 of 4",
+   "subject": "a stilt hut from the side: a low sagging thatch roof with a ragged eave on splayed legs, a large fish beneath",
+   "instruction": "This is a woven reed disc hung outside a house in an Argonian marsh village; someone has painted a spiral with a tail on it. Repaint it as the sign of the village's lodge, where travellers sleep and eat. Remove the spiral entirely and, in its place, paint a new mark by the same hand: a stilt hut seen from the side, its roof a low, wide, sagging thatch drawn as one curved stroke with a ragged fringed eave, standing on three splayed stilt legs that simply end, with no points and no feet; beneath it between the legs a large fish drawn side-on as an outline. Use exactly the same dark brown-black pigment, the same finger-wide confident stroke that swells and thins, the same soft soak into the woven fibres, and make the mark about the same size on the disc as the spiral was. The drawing should be bold, simple and sure, like a skilled tribal sign-painter's mark, well proportioned and pleasing. Keep the disc itself exactly as it is: the same weave, rim, colour, lighting and framing. It must not be an icon, a house pictogram, an arrow, a clip-art picture, a 3D object, a photograph, lettering, or a different disc.",
+   "chosen": "candidate 1 of 4, second batch (the first read as a house icon)",
    "texture": "out/newart/trade-signs/rework3/marks/lodge.png"
   },
   {
@@ -54,38 +55,43 @@
    "subject": "a bone needle with one thread through its eye, trailing in a loose curve (the brief's alternative, which drew better)",
    "instruction": "This is a woven reed disc hung outside a house in an Argonian marsh village; someone has painted a spiral with a tail on it. Repaint it as the sign of the village's clothier, a weaver of cloth. Remove the spiral entirely and, in its place, paint a new mark by the same hand: a long bone needle drawn slanting across, with one thread looping through its eye and trailing away in a loose wavy curve. Use exactly the same dark brown-black pigment, the same finger-wide confident stroke that swells and thins, the same soft soak into the woven fibres, and make the mark about the same size on the disc as the spiral was. No second colour. The drawing should be bold, simple and sure, like a skilled tribal sign-painter's mark, well proportioned and pleasing. Keep the disc itself exactly as it is: the same weave, rim, colour, lighting and framing. It must not be an icon, a clip-art picture, a 3D object, a photograph, lettering, or a different disc.",
    "chosen": "candidate 2 of 4",
-   "texture": "out/newart/trade-signs/rework3/marks/clothier.png"
+   "texture": "out/newart/trade-signs/rework3/marks/clothier.png",
+   "finish": "thicken 3 px"
   }
  ],
  "trade_banner": {
   "model": "Incaendo's banner 42 (the B2 trade banner), hung straight like the faction banners, scale 0.55",
-  "made_by": "tools/newart/material.py (the material laid at its real size from the model's texels per metre, the cloth's alpha cut and some of its shading kept, the material's normal map), the emblem by tools/newart/emblem.py dye",
+  "made_by": "tools/newart/material.py (the material at its real size on the banner as placed, scale 0.51); the emblem by tools/newart/emblem.py as a plain silhouette (flat), worn with the Lampbearers' wear values: dyed into leather (cracked along its creases) and reed (taken reed by reed, broken at the stitches), a pale opaque paint over crocodile and snakeskin (flaked off the scale ridges). Hung by tools/newart/hang.py banner: a rod under the beam's end on two rope ties, the beam seated into the post",
   "kept": [
    {
     "id": "ban-leather",
-    "material": "Ashlander Camp's tent leather (ashlanderhuts/leather.dds), 1 m repeat",
-    "emblem": "burnt dark into the leather",
-    "serves": "hunters', tanners' and herders' villages and inland market towns, where hides are the common goods"
+    "material": "Ashlander Camp's tent leather, 0.5 m repeat",
+    "emblem": "burnt dark, cracked along the creases",
+    "serves": "hunters', tanners' and herders' villages and inland market towns"
    },
    {
     "id": "ban-reedmat",
-    "material": "BM&V's woven wicker mat (architecture/Wicker01.dds), 0.6 m repeat",
-    "emblem": "dyed dark into the reeds",
+    "material": "BM&V's woven wicker mat, 1.2 m repeat (a reed about 1.2 cm)",
+    "emblem": "dyed dark, reed by reed",
     "serves": "river, lake and coast towns where reed is cut and woven, and fishing villages"
+   },
+   {
+    "id": "ban-crochide",
+    "material": "Cipactli's crocodile back, laid once as a pelt and lightened",
+    "emblem": "pale bone paint over the scutes",
+    "serves": "hunters' places in crocodile country: Shadowfen's ravines and river crossings (ecology-encounters-loot.md)"
+   },
+   {
+    "id": "ban-snakeskin",
+    "material": "Mud Mother Grove's snakeskin, 1.2 m repeat (scales about 3 cm, a giant snake's)",
+    "emblem": "pale bone paint over the scales",
+    "serves": "Shadowfen and Middle Argonia, where the lore puts giant snakes and their hide in use (ecology-encounters-loot.md)"
    }
   ],
   "dropped": [
    {
-    "id": "ban-snakeskin",
-    "why": "Mud Mother Grove's snakeskin tiles well at 0.7 m, but its bold diamond pattern swallows any emblem at 8 m"
-   },
-   {
-    "id": "ban-crochide",
-    "why": "Cipactli's crocodile has no tiling patch; the back laid once as a pelt is too dark for an emblem and its scutes stretch"
-   },
-   {
     "id": "ban-fibre",
-    "why": "Mud Mother Grove's dyed fibre weave reads as a Khajiit rug, and the emblem is lost in its colours"
+    "why": "Mud Mother Grove's dyed fibre weave reads as a Khajiit rug"
    }
   ]
  },
@@ -93,7 +99,7 @@
   "id": "board-factor",
   "carrier": "Jokerine's blank inn board (SignInnBlank.nif)",
   "picture": "the Topal Bay Company's ship stencil (out/newart/faction-emblems/stencils/topal-bay-company.png) in the Company's dull blue on a limewashed roundel with an ochre and brown ring",
-  "made_by": "tools/newart/picture.py (sat_max 0.6, tone 0.95, sink 0.6, wear 0.6, stain 0.3)",
+  "made_by": "tools/newart/picture.py (sat_max 0.6, tone 0.95, sink 0.6, wear 0.6, stain 0.3); its box centred on the board's visible panel, measured from the model's front panel face (UV centre 0.4254, 0.5019); the ring's margins to the panel edge: left 0.027, right 0.028, top 0.145, bottom 0.142 of the texture",
   "place": "the Company house on Blackwood Way, Gideon"
  }
 }

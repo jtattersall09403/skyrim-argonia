@@ -12,8 +12,8 @@ usage: material.py SPEC.json OUTDIR   writes OUTDIR/<id>.png and OUTDIR/<id>_n.p
                                       textures at the held texture's size) and prints the measures
 A spec (or a list): {"id", "model" (the held cloth model), "texture_key" (its colour texture's data path), "texture"
 (that texture's file), "material", "material_n" (the material's colour and normal files), "mode" ("tile"|"hide"),
-"tile_m" (tile mode: one repeat's size in metres), "crop" (hide mode), "shade" (0..1: the cloth's own shading kept,
-default 0.5), "tone" (a multiplier on the material's colour, default [1, 1, 1])}. Nothing it writes is committed."""
+"tile_m" (tile mode: one repeat's size in metres as placed), "scale" (the scale the model is placed at, default 1), "crop" (hide mode), "shade" (0..1: the cloth's own shading kept,
+default 0.5), "mirror" (true: repeat mirrored, for a material whose edges do not quite meet), "tone" (a multiplier on the material's colour, default [1, 1, 1])}. Nothing it writes is committed."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -50,9 +50,12 @@ def make(spec: dict, outdir: Path) -> dict:
     mat = load(spec["material"]).convert("RGB"); matn = load(spec["material_n"]).convert("RGB")
     c = cloth(spec["model"], base, spec["texture_key"]); ys, xs = np.nonzero(c)
     if spec.get("mode", "tile") == "tile":
-        ppm = texels_per_m(spec["model"], spec["texture_key"], W, H); rep = max(1, int(round(spec["tile_m"] * ppm)))
+        ppm = texels_per_m(spec["model"], spec["texture_key"], W, H); rep = max(1, int(round(spec["tile_m"] * ppm / spec.get("scale", 1.0))))   # at the scale the model is placed
         def lay(im):
-            t = np.asarray(im.resize((rep, rep), Image.LANCZOS)); return np.tile(t, (H // rep + 1, W // rep + 1, 1))[:H, :W]
+            t = np.asarray(im.resize((rep, rep), Image.LANCZOS))
+            if spec.get("mirror"):        # a texture that does not quite tile: repeated mirrored, so no seam shows
+                t = np.concatenate([t, t[:, ::-1]], 1); t = np.concatenate([t, t[::-1]], 0)
+            return np.tile(t, (H // t.shape[0] + 1, W // t.shape[1] + 1, 1))[:H, :W]
         col, nrm = lay(mat).astype(float), lay(matn)
         meas = {"texels_per_m": round(ppm, 1), "repeat_px": rep}
     else:

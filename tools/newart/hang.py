@@ -7,6 +7,7 @@ The beam's inner end is let into the post or wall it hangs from, never stood off
 surface where the beam's end face (the beam's own vertices, not its box) meets it, by rays along the beam's line, and
 gives the hanging's origin so every point of that end face reaches the surface and goes SET_IN beyond it.
 usage: hang.py DISC.glb OUT.glb [disc_m=0.8] [height=2.9]   (DISC.glb: the painted disc from picture.py, scale 1)
+       hang.py banner BANNER.glb OUT.glb [length_m=1.5] [height=3.3]   (a trade banner as a blade sign, face_on model)
        hang.py seat POST.glb X Z [facing_deg=0] [height=2.9]  (the origin and turn for a post at about X, Z, the beam
                                                               out along facing_deg, turned from +z about y)"""
 import json, sys
@@ -81,8 +82,39 @@ def seat(post_glb: str, x: float, z: float, facing: float = 0.0, height: float =
             "end_points": len(f)}
 
 
+def hang_banner(banner_glb: str, out: str, length_m: float = 1.5, height: float = 3.3) -> dict:
+    """A trade banner hung as a blade sign from the same beam as the disc: a rod (the beam's own log, thin) across the
+    banner's top edge under the beam's outer end, tied up to the beam by two ropes, the banner face across the street.
+    banner_glb is the banner model faced on (distances.face_on), length_m its hanging length."""
+    tmp = Path(out).with_suffix(""); tmp.mkdir(exist_ok=True)
+    held(str(BEAM), str(tmp / "beam.glb"), 1024); held(ROPE, str(tmp / "rope.glb"), 512)
+    scene = trimesh.Scene(); parts = {}
+    beam = trimesh.load(tmp / "beam.glb"); beam.apply_scale(0.6); bb = beam.bounds
+    beam.apply_translation([-(bb[0][0] + bb[1][0]) / 2, height - bb[0][1], -bb[0][2]]); bl = beam.bounds
+    ban = trimesh.load(banner_glb); ban.apply_scale(length_m / ban.extents[1]); ban.apply_transform(R([0, 1, 0], 90))   # face across x
+    w = ban.extents[2]; zc = bl[1][2] - w / 2 - 0.08; rod_y = bl[0][1] - TIE - 0.02
+    nb = ban.bounds; ban.apply_translation([-(nb[0][0] + nb[1][0]) / 2, rod_y + 0.04 - nb[1][1], zc - (nb[0][2] + nb[1][2]) / 2])
+    rod = trimesh.load(tmp / "beam.glb"); rb0 = rod.bounds; ln = rb0[1][2] - rb0[0][2]
+    rod.apply_transform(np.diag([0.22, 0.22, (w + 0.16) / ln, 1])); rb = rod.bounds          # the log made a rod, along z, the banner's width and a hand more
+    rod.apply_translation([-(rb[0][0] + rb[1][0]) / 2, rod_y - (rb[0][1] + rb[1][1]) / 2, zc - (rb[0][2] + rb[1][2]) / 2])
+    ties = []
+    for dz in (-w / 2 + 0.05, w / 2 - 0.05):
+        r = trimesh.load(tmp / "rope.glb"); r.apply_scale((TIE + 0.06) / r.extents[1]); q = r.bounds
+        r.apply_translation([-(q[0][0] + q[1][0]) / 2, rod_y - 0.02 - q[0][1], zc + dz - (q[0][2] + q[1][2]) / 2]); ties.append(r)
+    for n, g in (("beam", beam), ("rod", rod), ("banner", ban), ("tie_a", ties[0]), ("tie_b", ties[1])):
+        for i, m in enumerate(g.dump() if isinstance(g, trimesh.Scene) else [g]):
+            scene.add_geometry(m, node_name=f"{n}{i}")
+        parts[n] = [[round(float(v), 3) for v in g.bounds[0]], [round(float(v), 3) for v in g.bounds[1]]]
+    scene.export(out)
+    for f in tmp.iterdir(): f.unlink()
+    tmp.rmdir()
+    return {"banner_length_m": length_m, "beam_height_m": height, "bounds": parts}
+
+
 if __name__ == "__main__":
     a = sys.argv
+    if a[1] == "banner":
+        print(json.dumps(hang_banner(a[2], a[3], float(a[4]) if len(a) > 4 else 1.5, float(a[5]) if len(a) > 5 else 3.3))); sys.exit()
     if a[1] == "seat":
         print(json.dumps(seat(a[2], float(a[3]), float(a[4]), float(a[5]) if len(a) > 5 else 0.0, float(a[6]) if len(a) > 6 else 2.9))); sys.exit()
     print(json.dumps(hang(a[1], a[2], float(a[3]) if len(a) > 3 else 0.8, float(a[4]) if len(a) > 4 else 2.9)))

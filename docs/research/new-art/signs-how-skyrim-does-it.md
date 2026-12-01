@@ -256,7 +256,7 @@ One line per style and trade that has a place, with the places by name:
 - **Dunmer city, clothier** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_clothing_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindClothierBanner` (:0529BD).
 - **Dunmer city, books** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_de_banner_book_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindBooksBanner` (:014EDC).
 - **Dunmer city, fletcher** (Archon): nearest held, which the owner sees hung before it is settled: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_w_a_shop_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindSmithBanner` (:0529C9). No fletcher's banner exists, and the weapons and armour banner is the nearest.
-- **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship on a blank Imperial and timber board sign (Jokerine's blank board or the vanilla board shape), at the Company house on Blackwood Way; the picture is made by another lane.
+- **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship on a blank Imperial and timber board sign on Jokerine's blank board (`SignInnBlank.nif`), centred on its panel, at the Company house on Blackwood Way: made (`newworld/sources/art/trade-marks.json`).
 
 That comes to 30 cells: 16 held, 2 nearest held that the owner sees hung before they are settled (Archon's spell
 seller and fletcher), none sourced from a mod we do not hold, and 12 to make. The 12 cells to make come down to
@@ -265,7 +265,7 @@ seller and fletcher), none sourced from a mod we do not hold, and 12 to make. Th
 1. Six trade marks for the Argonian and BM&V towns (the alchemist and sap seller, the smith, the lodge, the general
    trader, the spell seller and the clothier). Each comes in two accepted kinds, and the drafter chooses between them
    case by case: a mark on the held woven disc, made by Fal from the held disc and finished by hand, or a trade banner
-   of the faction-banner kind in leather or a woven reed mat. Made: `newworld/sources/art/trade-marks.json` names each
+   of the faction-banner kind in leather, a woven reed mat, crocodile hide or snakeskin. Made: `newworld/sources/art/trade-marks.json` names each
    mark, its subject, its carrier and the instruction that made it.
 2. One factor's sign: the Topal Bay Company's ship on Jokerine's blank board, painted as the game paints a board
    (made; `trade-marks.json`).

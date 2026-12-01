@@ -11,7 +11,8 @@ spiral's painter would have left it, measured against the spiral itself:
   turns (`pool`), thinner and browner stretches where it narrows (`dry`, `tone`), worn a little off the high threads
   (`wear`);
 - its darkness `fade` of the spiral's (90th percentile);
-- an accent dab of Fal's (the ochre in the sap seller's drop) kept at `accent` of its strength.
+- an accent dab of Fal's (the ochre in the sap seller's drop) kept at `accent` of its strength;
+- a mark Fal drew thinner than the spiral thickened by `thicken` pixels each side.
 
 usage: discmark.py SPEC.json OUTDIR   writes OUTDIR/<id>.png (the whole texture), <id>-cmp.png (held spiral and the
                                       mark side by side at texture scale and doubled), <id>.json (measures beside the
@@ -19,7 +20,7 @@ usage: discmark.py SPEC.json OUTDIR   writes OUTDIR/<id>.png (the whole texture)
 A spec (or a list of them): {"id", "candidate" (Fal's picture of the box), "ground" (the bare disc texture), "held" (the
 texture with its spiral), "box" (x0, y0, x1, y1 fractions of the texture the candidate covers), "disc" (cx, cy, r of the
 painted field in box fractions), "size" (texture px, default 1024), "model", "texture_key", "seed", and the finish's
-parameters above (defaults in FINISH)}. Nothing it writes is committed (out/newart/ only)."""
+parameters above (defaults in FINISH), "accent_hue" ("cool": the accent is a blue-green dab, not a warm one)}. Nothing it writes is committed (out/newart/ only)."""
 import hashlib, json, sys
 from pathlib import Path
 import numpy as np
@@ -27,7 +28,7 @@ from PIL import Image
 from scipy.ndimage import (gaussian_filter, median_filter, distance_transform_edt, maximum_filter, binary_opening, label, map_coordinates)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-FINISH = {"fade": 0.95, "wobble": 3.0, "width": 0.5, "pool": 0.5, "dry": 0.5, "wear": 0.12, "tone": 0.4, "accent": 0.55}
+FINISH = {"fade": 0.95, "wobble": 3.0, "width": 0.5, "pool": 0.5, "dry": 0.5, "wear": 0.12, "tone": 0.4, "accent": 0.55, "thicken": 0.0}
 
 
 def noise(shape, seed, scale):
@@ -99,6 +100,9 @@ def finish(spec: dict, outdir: Path) -> dict:
     Lc = lum(cand); dc = np.clip(1 - Lc / (local_ground(Lc, 121) + 1), 0, 1) * field
     gr = cand[..., 1] / (cand[..., 0] + 1); red = 1 - gr / np.median(gr[field > 0.5])
     acc = ss(red, 0.12, 0.22) * (cand[..., 0] > 80) * field
+    if spec.get("accent_hue") == "cool":                          # a blue-green dab (bog jasper): bluer than the weave, not darker
+        br = cand[..., 2] / (cand[..., 0] + 1); blue = br / np.median(br[field > 0.5]) - 1
+        acc = ss(blue, 0.35, 0.7) * (Lc > 45) * field
     lab, n = label(acc > 0.3); keep = np.zeros_like(acc, bool)
     for i in range(1, n + 1):
         if (lab == i).sum() > 300: keep |= lab == i
@@ -109,7 +113,7 @@ def finish(spec: dict, outdir: Path) -> dict:
 
     # the path: the mark warped by a low displacement, so the line wanders and its corners go lumpy
     wob = p["wobble"]; dy = (noise(ink.shape, seed + "py", 90) - 0.5) * 2 * wob; dx = (noise(ink.shape, seed + "px", 90) - 0.5) * 2 * wob
-    sdm = map_coordinates(signed(ink), [yy + dy, xx + dx], order=1, mode="nearest")
+    sdm = map_coordinates(signed(ink), [yy + dy, xx + dx], order=1, mode="nearest") + p["thicken"]   # `thicken`: px added to a mark whose Fal line is thinner than the spiral's
     acc = map_coordinates(acc, [yy + dy, xx + dx], order=1, mode="nearest")
     # the width: swelling and narrowing smoothly along the run; broader still where it pools at starts and turns
     inside = np.where(sdm > 0, sdm, 0); half = gaussian_filter(maximum_filter(inside, 15), 6)
