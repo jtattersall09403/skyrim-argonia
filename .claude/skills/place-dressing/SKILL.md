@@ -141,12 +141,21 @@ held place's placed signs and banners by kind and space from its references (Riv
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
 **Practical facts.**
-- Incaendo's banner model, and every faction banner on it, leans 27 degrees at rest: turn it upright when hung or
-  swapped in. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
-- A woven disc or a trade banner hangs from a short beam let into its post or wall: `python3 tools/newart/hang.py seat
-  POST.glb X Z [facing]` measures the post's real surface where the beam's end meets it and gives the beam's position,
-  3 cm into the post; the disc hangs 12 cm below the beam's outer end on two ties, a trade banner on a rod and two ties
-  under it (`hang.py banner`). The pieces and offsets are in `newworld/sources/art/trade-marks.json` (`build`, `hang`).
+- Incaendo's banner model, and every faction banner and trade banner on it, leans 27 degrees at rest. `signhang`
+  turns it upright (`--lean`, 27 by default), and a swap of one is turned upright by hand. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
+- Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind disc|banner|flat --on <post
+  or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out ops.json`, then `look <place> op ops.json`, looked at
+  and committed. `--on` names the piece it hangs from; `--at` is a point on that piece's surface (x, y) and the
+  height of the beam's top (z), about 2.9 m over the ground so the lowest edge clears a head; `--facing` is the
+  heading out from the wall (0 north, 90 east). It reads the real triangles of the post or wall and writes every
+  piece of the hanging as rows named `<place>.SIGN<T><PART>`:
+  - `disc`: the woven disc hangs from a short beam let 3 cm into the post. Two discs hang back to back, 12 cm under
+    the beam's outer end, on two ties, with a bone chime under the inner end. The faces look across the street.
+  - `banner`: a trade banner hangs as a blade sign, its top on a rod tied under the same beam. It is turned
+    upright and its face looks across the street.
+  - `flat`: a faction banner or a hanging is turned upright and laid on a wall, its back on the wall's face and its
+    top at z.
+  To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk.
 - A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
   street at eye level.
 
