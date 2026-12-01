@@ -85,3 +85,4 @@
 {"kind": "item", "issue": 94, "k": 19, "comment": 7304212843, "date": "2026-12-01", "item": "Emblems still will not load in the explorer (held models may go on the private page)", "state": "done", "commit": "8f62ccdab", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7304441558", "confirmed_at": "2026-12-01T07:45:25Z"}
 {"kind": "item", "issue": 94, "k": 20, "comment": 7304212843, "date": "2026-12-01", "item": "Banners: single flat colours will look bad too; compare with Skyrim's banners and how they vary, wear and discolour", "state": "done", "commit": "dcd858b3a", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7305874228", "confirmed_at": "2026-12-01T08:51:22Z"}
 {"kind": "ack", "issue": 94, "at": "2026-12-01T07:35:46Z", "url": ""}
+{"kind": "status", "issue": 94, "at": "2026-12-01T10:14:59Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7307896189"}
