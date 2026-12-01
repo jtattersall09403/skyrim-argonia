@@ -6,7 +6,7 @@ import { nextSaveState } from './save_state.js';
 import { frameGate, REBUILDING } from './frame_gate.js';
 import { OfflineUI } from './offline_ui.js';
 import { loadBundle, seatZ } from './bundle.js';
-import { EditLog, modelFromFiles, describe, vegKey, expand } from './edits.js';
+import { EditLog, modelFromFiles, describe, vegKey, expand, clearRows } from './edits.js';
 import { unitsOf } from './units.js';
 import { isHelper } from './markers.js';
 import { View, drawState, onRendererEvent } from './view.js';
@@ -468,7 +468,16 @@ class Studio {
     if (!this._wbk) { this._wbk = new Map(); for (const r of this.worldRefs) if (VEG.has(r.kind) || r.kind === 'rock' || r.kind === 'clutter') this._wbk.set(this.vegKeyOf(r), r); }
     return this._wbk.get(k);
   }
-  isCleared(r) { return this.model.clear.has(this.vegKeyOf(r)); }
+  // The clear row's key that switches world plant r off (the build's rule, edits.js clearRows), or undefined.
+  clearKeyOf(r) {
+    const m = this.model, v = m.clearVer || 0;
+    if (!this._crk || this._crkModel !== m || this._crkVer !== v || this._crkWorld !== this.worldRefs) {
+      this._crk = clearRows(this.worldRefs, m.clear); this._crkModel = m; this._crkVer = v; this._crkWorld = this.worldRefs;
+    }
+    const k = this.vegKeyOf(r);
+    return this._crk.get(k) ?? (m.clear.has(k) ? k : undefined);
+  }
+  isCleared(r) { return this.clearKeyOf(r) !== undefined; }
   underPath(r) {
     for (const p of this.model.paths.values()) {
       const w = p.width / 2 + 40, bb = pathBox(p);

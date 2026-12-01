@@ -10,6 +10,32 @@ const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)
 const r1 = (v) => Math.round(v * 10) / 10;
 // A cleared plant's key: base and position to a tenth of a unit (tools/places/edits.py _veg_key).
 export const vegKey = (it) => `${it.base}|${it.pos.map(r1).join('|')}`;
+// How far in plan a clear row reaches for its world plant (tools/places/build.py CLEAR_TOL, held equal by
+// tools/tests/test_places_look_cleared.py).
+export const CLEAR_TOL = 64;
+// Which clear row switches off each world plant, by the build's rule (build.py plan_clear, the look scene's
+// cleared_ids): each row, in file order, takes the nearest world ref of its base within CLEAR_TOL in plan, one ref
+// per row, so a plant the world reseated a little since its row was written is still off, as it is in the game.
+// Returns a Map of the world ref's vegKey to the clear row's key.
+export function clearRows(worldRefs, clear) {
+  const byBase = new Map();
+  for (const w of worldRefs) {
+    if (!w.pos) continue;
+    if (!byBase.has(w.base)) byBase.set(w.base, []);
+    byBase.get(w.base).push(w);
+  }
+  const out = new Map(), taken = new Set();
+  for (const [k, c] of clear) {
+    let best = null, bd = CLEAR_TOL;
+    for (const w of byBase.get(c.base) || []) {
+      if (taken.has(w)) continue;
+      const d = Math.hypot(w.pos[0] - c.pos[0], w.pos[1] - c.pos[1]);
+      if (d <= bd) { best = w; bd = d; }
+    }
+    if (best) { taken.add(best); out.set(vegKey(best), k); }
+  }
+  return out;
+}
 
 export class EditConflict extends Error {}
 const conflict = (op, msg) => { throw new EditConflict(`op ${op.n} (${op.op}): ${msg}`); };
@@ -296,11 +322,13 @@ export function applyOp(m, op) {
     case 'veg.clear': {
       for (const it of op.items) if (m.clear.has(vegKey(it))) conflict(op, `plant ${it.base} at ${it.pos} is already cleared`);
       for (const it of op.items) m.clear.set(vegKey(it), { ...clone(it), by: it.by || 'owner' });
+      m.clearVer = (m.clearVer || 0) + 1;
       break;
     }
     case 'veg.restore': {
       for (const it of op.items) if (!m.clear.has(vegKey(it))) conflict(op, `plant ${it.base} at ${it.pos} is not cleared`);
       for (const it of op.items) m.clear.delete(vegKey(it));
+      m.clearVer = (m.clearVer || 0) + 1;
       break;
     }
     case 'land.patch': {
