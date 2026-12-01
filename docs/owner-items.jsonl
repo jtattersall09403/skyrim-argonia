@@ -113,3 +113,4 @@
 {"kind": "item", "issue": 117, "k": 6, "comment": 7325204092, "date": "2026-12-01", "item": "Add the handover line to CLAUDE.md's session start (the studio is closed)", "state": "done", "commit": "f2ef1203b", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/117#issuecomment-7325472048", "confirmed_at": "2026-12-01T20:55:14Z"}
 {"kind": "status", "issue": 108, "at": "2026-12-01T21:34:33Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/108#issuecomment-7326469036"}
 {"kind": "status", "issue": 117, "at": "2026-12-01T21:34:42Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/117#issuecomment-7326472746"}
+{"kind": "item", "issue": 117, "k": 7, "comment": 0, "date": "", "item": "Found by the check: Ultimate Dodge and Harvest Overhaul Redone are laid without working scripts; fix both and make the checks catch missing scripts", "state": "doing", "commit": "", "confirm": ""}
