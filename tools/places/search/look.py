@@ -106,6 +106,36 @@ def look_one(model: str) -> dict:
     return rec
 
 
+def skin_key(model: str, base_key: str) -> str:
+    """A reskinned base's own thumbnail key (a base of ours that swaps a held model's texture: a faction's banner, a
+    trade sign): the model and the base, so two skins of one model never share a picture."""
+    return model_key(model + "#" + base_key)
+
+
+def skinned(model: str, base_key: str) -> tuple[Path | None, str | None]:
+    """The base's thumbnail drawn with its own textures (assets.mesh_info's `alt`), drawn once and kept: (path, why
+    it could not be looked at or None)."""
+    import tools.places.assets as A
+    from tools.places.assets import render
+    p = thumb_path(skin_key(model, base_key))
+    if p.exists():
+        return p, None
+    try:
+        info = A.mesh_info(model, 1, alt=base_key)
+        if info.get("placeholder") or not info.get("tris"):
+            return None, "stand-in box: " + (info.get("why") or "")
+        img = render.render(Path(info["glb"]).read_bytes(), SIZE, *VIEWS[""])
+        p.parent.mkdir(parents=True, exist_ok=True)
+        buf = io.BytesIO()
+        img.save(buf, "WEBP", quality=72)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_bytes(buf.getvalue())
+        tmp.replace(p)
+        return p, judge(img)
+    except Exception as e:   # noqa: BLE001 - one picture's failure is said on the sheet, never a stopped sheet
+        return None, f"error: {type(e).__name__}: {str(e)[:120]}"
+
+
 def status() -> dict[str, dict]:
     p = look_dir() / "status.jsonl"
     out: dict[str, dict] = {}

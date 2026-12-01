@@ -41,10 +41,19 @@ def hits_for_keys(keys: list[str]) -> list[dict]:
     return out
 
 
+def _own_skin(h: dict) -> dict:
+    """A base that reskins its model (a faction's banner, a trade sign) is drawn with its own textures, never as the
+    bare model's thumbnail."""
+    if h.get("skin") and h.get("model"):
+        p, why = look.skinned(h["model"], h["key"])
+        h = h | {"look": str(p) if p else None, "look_why": why}
+    return h
+
+
 def make(query: str | None, keys: list[str] | None, n: int = 48, out: str | None = None,
          kind: str | None = None) -> Path:
     hits = hits_for_keys(keys) if keys else Index.open().query(query or "", kind=kind, limit=n)
-    hits = hits[:n]
+    hits = [_own_skin(h) for h in hits[:n]]
     cols = min(COLS, max(len(hits), 1))
     rows = math.ceil(max(len(hits), 1) / cols)
     sheet = Image.new("RGB", (cols * CELL, rows * (CELL + CAP)), (255, 255, 255))

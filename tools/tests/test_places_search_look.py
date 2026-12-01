@@ -105,3 +105,31 @@ def test_sheet_draws_hits_and_says_why_not(index, out):
     assert img.size == (3 * sheet.CELL, sheet.CELL + sheet.CAP)
     assert img.getpixel((sheet.CELL + 128, 128)) == (100, 80, 60)
     assert img.getpixel((2 * sheet.CELL + 2, 2))[0] == 200 or img.getpixel((2 * sheet.CELL + 3, 3))[0] == 200
+
+
+def test_a_reskinned_base_is_drawn_with_its_own_textures(out, monkeypatch):
+    """A base of ours that swaps a held model's texture (a trade sign, a faction's banner) is drawn on the sheet with
+    its swap, under its own thumbnail, never as the bare model's picture; a plain base keeps the model's."""
+    import tools.places.assets as A
+    from tools.places.assets import render
+    from tools.places.search import look, sheet
+    asked = []
+
+    def info(model, level=0, bounds=None, alt=None):
+        asked.append(alt)
+        g = out / f"{len(asked)}.glb"
+        g.write_bytes(b"x")
+        return {"glb": str(g), "tris": 10}
+    monkeypatch.setattr(A, "mesh_info", info)
+    monkeypatch.setattr(render, "render", lambda data, size, az, el: Image.new("RGB", (size, size), (150, 110, 60)))
+    bare = look.thumb_path(look.model_key("m/disc.nif"))
+    bare.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (256, 256), (10, 200, 10)).save(bare)
+    sign = {"key": "Own.esp:00D214", "edid": "SignDisc", "model": "m/disc.nif", "skin": "t/disc-spells.dds", "look": str(bare)}
+    plain = {"key": "Mod.esl:000010", "edid": "WallArt", "model": "m/disc.nif", "look": str(bare)}
+    got = sheet._own_skin(sign)
+    assert asked == ["Own.esp:00D214"] and got["look"] != str(bare) and got["look_why"] is None
+    assert Image.open(got["look"]).convert("RGB").getpixel((128, 128)) == (150, 110, 60)
+    assert sheet._own_skin(plain)["look"] == str(bare)
+    sheet._own_skin(sign)
+    assert asked == ["Own.esp:00D214"]   # drawn once and kept
