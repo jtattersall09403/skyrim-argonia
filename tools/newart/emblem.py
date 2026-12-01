@@ -131,7 +131,7 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
         f = f * (0.6 + 0.8 * _noise((H, W), seed + "fade", 30))[..., None] if f.ndim == 3 else (f * (0.6 + 0.8 * _noise((H, W), seed + "fade", 30)))[..., None]
         g = out.mean(-1, keepdims=True); out = out + ((g * 1.15) - out) * np.clip(f, 0, 0.8)
     sel = a > 0.5
-    im = Image.fromarray(out.round().astype(np.uint8))
+    im = Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8))
     if alpha is not None: im.putalpha(alpha)
     return im, {"box": [round(v, 3) for v in box], "field_lc": _lc(t[y0:y1, x0:x1]), "mark_lc": _lc(out[sel]) if sel.any() else None,
                                                             "mark_share": round(float((a[y0:y1, x0:x1] > 0.5).mean()), 3)}
