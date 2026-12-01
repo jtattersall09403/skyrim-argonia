@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261201T220136",
+ "place_id": "helstrom",
+ "name": "signs: the Chainbreakers' scratched banner on a rod inside their safe house",
+ "at": "2026-12-01T22:01:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAFEHOUSEROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -7034.79,
+     19650.0,
+     15016.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T22:01:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAFEHOUSEBANNER",
+    "base": "ArgoniaOwn.esp:00D018",
+    "kind": "clutter",
+    "pos": [
+     -7026.92,
+     19650.0,
+     15015.19
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T22:01:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAFEHOUSETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -7027.72,
+     19682.35,
+     15021.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T22:01:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAFEHOUSETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -7027.72,
+     19617.65,
+     15021.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T22:01:36Z"
+  }
+ ]
+}
