@@ -289,11 +289,17 @@ def _load(place: str, space: str, ref_id: str) -> tuple[dict, dict]:
     for line in open(root / "bases.jsonl"):
         b = json.loads(line)
         bases[b["key"]] = b
-    for line in open(root / "spaces" / space / "refs.jsonl"):
-        r = json.loads(line)
-        if r["id"] == ref_id or r["id"].endswith(ref_id):
-            return r, bases
-    raise SystemExit(f"{ref_id} is not a ref of {place}'s {space} in its draft bundle")
+    # the place's own files first (a piece placed and committed by `look commit` is there before the bundle is
+    # rebuilt), then the draft bundle
+    own = Path(__file__).resolve().parents[2] / "newworld" / "places" / place / "spaces" / space / "refs.jsonl"
+    for f in (own, root / "spaces" / space / "refs.jsonl"):
+        if not f.exists():
+            continue
+        for line in open(f):
+            r = json.loads(line)
+            if (r["id"] == ref_id or r["id"].endswith(ref_id)) and not r.get("removed") and "pos" in r:
+                return r, bases
+    raise SystemExit(f"{ref_id} is not a placed ref of {place}'s {space} (its files or its draft bundle)")
 
 
 def _bounds(keys, bases: dict) -> dict:
