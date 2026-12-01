@@ -77,3 +77,10 @@ origin.
 | 25 | Region and province pages: the wrecks' dive lengths, the Skeith approaches | story/design/world/regions/*.md, province.md (generated) | They are made from the database | remade by the db stage; nothing written by hand |
 
 Owed at the next rebuild that makes `place` stale anyway: `tools/newworld/place/texsets.py` takes `tex_key` from `tools/newworld/texkey.py` (a path is read from the last folder named textures, not from one ending in the word, such as gv_textures); until then only the read-back uses that reading.
+
+## Left for the next distant-land change (not noticeable in play)
+
+- The object tool's coverage notes five Creation Club mushroom-tree models it found LOD models of that our list lacks
+  (`creationclub\_shared\landscape\trees\mania\thinmushroomtree02`, `03`, `04`, `thinmushroomtreecluster02`, `03`).
+  Adding them to `tools/newworld/world/lod_models.json` makes the world's map stage and the tree and object steps
+  run again (about 40 minutes) for a difference no player would see, so it rides the next change to the plan.
