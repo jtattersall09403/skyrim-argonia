@@ -75,6 +75,7 @@ TOME_MARK, TOME_RECALL = "000804:Magic.esp", "000803:Magic.esp"
 SPELL_MARK, SPELL_RECALL = "000A8C:Magic.esp", "000A8E:Magic.esp"
 # and our own summon of a marsh creature, a tome of the magic patch in Argonia.esp (Conjure Mudcrab, Novice, 107)
 TOME_SUMMON, SPELL_SUMMON = "900029:Argonia.esp", "900028:Argonia.esp"
+POTION_MAGICKA = "03EAF7:Skyrim.esm"           # FortifyMagicka01, Potion of Extra Magicka: more magicka for a minute
 SPELL = "02B96B:Skyrim.esm"                    # Frostbite: a load-order spell taught under our name
 SPELL_NAME = "Proving Frost"
 BOUNTY_FACTION = "10CEE9:Skyrim.esm"
@@ -1313,6 +1314,9 @@ def _pg32(st):
     m = f.ref(f"thing.{f.sid}.mark", "thing", "item", TOME_MARK, container=c)
     r = f.ref(f"thing.{f.sid}.recall", "thing", "item", TOME_RECALL, container=c)
     u = f.ref(f"thing.{f.sid}.summon", "thing", "item", TOME_SUMMON, container=c)
+    # three Potions of Extra Magicka beside the tomes: the summon costs more than a new character's 100 magicka, and
+    # one drunk first lifts it over (the player takes them as he likes; no step waits on them)
+    next(x for x in f.form["refs"] if x["id"] == c)["contents"] = [{"item": POTION_MAGICKA, "count": 3}]
     # tomes are named as the game names them, in the chest as well (as the read-back holds them)
     f.form["names"].update({t: ITEM_NAMES[t] for t in (TOME_MARK, TOME_RECALL, TOME_SUMMON)})
     for rid, key in ((m, TOME_MARK), (r, TOME_RECALL), (u, TOME_SUMMON)):

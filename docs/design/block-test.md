@@ -106,7 +106,7 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 32 | A defence with an hour to prepare | a message and an hour's game-time clock; the raiders switched on at its end; their leader's death |
 | 33 | A potion you made, handed in | a created potion with the named effect taken for the stage; a bought one of the same effect is not |
 | 34 | A raider who stands with his camp | a hostile raider and a camp's keeper in one group: he fights the player, never the keeper |
-| 35 | The spell tomes | three spell tomes (two of Magic Expanded, one of the magic patch in Argonia.esp) in a chest outside, taken one after the other, read, the spells then known (a stand-in for sellers not yet built) |
+| 35 | The spell tomes | three spell tomes (two of Magic Expanded, one of the magic patch in Argonia.esp) in a chest outside (with three Potions of Extra Magicka), taken one after the other, read, the spells then known (a stand-in for sellers not yet built) |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
 That is 32 stations and about 70 minutes for the whole walk. Posts 21 to 33 are a second row, 960 units south of

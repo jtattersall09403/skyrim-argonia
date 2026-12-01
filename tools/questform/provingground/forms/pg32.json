@@ -178,7 +178,12 @@
     "z": 216.0,
     "rz": 0.0
    },
-   "contents": []
+   "contents": [
+    {
+     "item": "03EAF7:Skyrim.esm",
+     "count": 3
+    }
+   ]
   },
   {
    "id": "thing.pg32.mark",
