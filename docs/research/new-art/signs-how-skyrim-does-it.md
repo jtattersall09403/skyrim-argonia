@@ -238,7 +238,7 @@ One line per style and trade that has a place, with the places by name:
 - **Dunmer city, clothier** (Archon): make: clothier mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
 - **Dunmer city, books** (Archon): make: books mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
 - **Dunmer city, fletcher** (Archon): make: fletcher mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
-- **Dunmer city, factor** (Archon): make: the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), that sign as the style reference.
+- **Nordic and Imperial timber places, factor** (Gideon): make: the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), at the Company house on Blackwood Way; that sign as the style reference.
 
 That comes to 30 cells: 10 held, none sourced, and 20 to make. The 20 cells to make come down to **14 distinct things**:
 
@@ -248,3 +248,11 @@ That comes to 30 cells: 10 held, none sourced, and 20 to make. The 20 cells to m
    stalk), the spell seller, the clothier, the bookseller and the fletcher.
 3. One inn board: a fish over a cup on Jokerine's held blank board.
 4. One factor's plank: the Topal Bay Company's ship on the East Empire Company's held plank sign.
+
+**Checked against the records (2026-12-01).** The Topal Bay Company is Imperial. Its house is in Gideon, on Blackwood
+Way (`story/design/quests/lines/merchants.md`), so the factor's sign is in the timber row at Gideon and no longer in the
+Dunmer row: Archon has only the old Company yard, where its wharf smith works. The Company also has a trader in Fort
+Wrackmoth's yard; forts hang no sign. Two records disagree, and this is not yet settled: Archon's pinned-source note
+still says that the city's halls "hold the Company house". Archon's own traders are the Argonian harbour folk's, but
+they work in the Dunmer halls carried from Journey to Baan Malur, and the marker follows the building it hangs on, so
+Archon's cells stay Raven Rock banners.

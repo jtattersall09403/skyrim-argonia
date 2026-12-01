@@ -330,14 +330,14 @@
       "comparator": "DLC2BannerAlchemy01"
     },
     {
-      "style": "dunmer-city",
+      "style": "timber",
       "trade": "factor",
       "places": [
-        "Archon"
+        "Gideon"
       ],
       "verdict": "make",
-      "piece": "the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), that sign as the style reference",
-      "comparator": "DLC2BannerAlchemy01"
+      "piece": "the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), at the Company house on Blackwood Way; that sign as the style reference",
+      "rests_on": "story/design/quests/lines/merchants.md: the Company house in Gideon"
     }
   ],
   "counts": {
