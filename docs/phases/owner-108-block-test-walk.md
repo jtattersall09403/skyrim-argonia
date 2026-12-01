@@ -4,7 +4,7 @@ The text below is for the lead to post on #108 with `tooling/owner_inbox.py --po
 
 ---
 
-**Walk the quest proving ground: 24 small stations, about 50 minutes, on a new game**
+**Walk the quest proving ground: 32 small stations, about 70 minutes, on a new game**
 
 The proving ground is a small clearing with one domed mud hut, a short way north of Stormhold. Each station there tests one of the
 building blocks our quests are made from, in its simplest form, or two blocks that follow each other in real quests.
@@ -100,6 +100,12 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
 - **Post 34, A raider who stands with his camp.** Walk up to post 34 (the east end of the second row). A raider (Raider
   34) attacks you; the keeper beside him (Keeper 34) never fights, and the raider never attacks him. Kill the raider:
   the station completes. If the keeper is killed, the station fails, and that is a FAIL of this block.
+- **Post 35 (between posts 24 and 25 on the second row), the Mark and Recall tomes.** Ask Keeper 35 to begin. Take the
+  tome of Mark and the tome of Recall from the chest by his post, read both (the Magic menu, Alteration, now lists
+  Mark and Recall, 40 magicka each), and tell Keeper 35. Then test the spells: stand at post 35 and cast Mark; go to
+  another built place (`coc ANWHelstrom`, or an isle stop of the travel power) and cast Recall: you arrive back at
+  post 35, on the one mark. Cast Mark again somewhere else: the first mark is replaced. The spells are sold at
+  Stormhold, Thorn and Soulrest in the magic plan, which are not built yet; this chest stands in for them.
 - **Post 10, Who must live (walk this one last, because it kills).** Ask Keeper 10 to begin and speak with his
   witness. Then kill Keeper 10. The station should fail, as it is meant to, with the message you would see if a main
   quest's person died. That ending counts as a PASS.

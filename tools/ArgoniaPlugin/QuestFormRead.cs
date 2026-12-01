@@ -177,7 +177,7 @@ static class QuestFormRead
                     [personIds.Contains((uint)cr.AliasID) ? "carried_by" : "container"] = aliasName.TryGetValue((uint)cr.AliasID, out var cn) ? cn : throw No($"alias {a.Name}'s container alias {cr.AliasID}") };
                 j["enabled"] = true;
                 if (ItemName(c, cr.Object.FormKey) is { } cnm) j["name"] = cnm;
-                if (c.Recs.GetValueOrDefault(cr.Object.FormKey) is IBookGetter cbk && cbk.BookText?.String is { } cbt) j["text"] = cbt;
+                if (c.Recs.GetValueOrDefault(cr.Object.FormKey) is IBookGetter cbk && cbk.BookText?.String is { Length: > 0 } cbt) j["text"] = cbt;
                 refs.Add(j);
                 continue;
             }
@@ -250,7 +250,7 @@ static class QuestFormRead
                 var dest = dw.interior ? Full(c, dw.cell) : Full(c, CellOf(c, td.Door.FormKey, Placed(c, td.Door.FormKey)!)) ?? Full(c, dw.world);
                 if (dest != null) j["destination"] = dest;
             }
-            if (c.Recs.GetValueOrDefault(baseKey) is IBookGetter bk && bk.BookText?.String is { } bt) j["text"] = bt;
+            if (c.Recs.GetValueOrDefault(baseKey) is IBookGetter bk && bk.BookText?.String is { Length: > 0 } bt) j["text"] = bt;
             // a lock, an owner and a new container's contents: what our record says that the load order's winner does not
             if (rec is IPlacedObjectGetter plo)
             {

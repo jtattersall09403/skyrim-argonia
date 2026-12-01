@@ -1,0 +1,15 @@
+station pg32 ARG_PG_PG32 Station 35: The Mark and Recall tomes, to test the two spells
+step 1 ask Keeper 35 to begin
+when stage ARG_PG_PG32 >= 10
+expect alias ARG_PG_PG32 thing.pg32.chest filled
+step 2 take the tome of Mark from the chest
+when stage ARG_PG_PG32 >= 20
+expect items player 000804:Magic.esp >= 1
+step 3 take the tome of Recall
+when stage ARG_PG_PG32 >= 30
+expect items player 000803:Magic.esp >= 1
+step 4 read both tomes (Magic menu, Alteration), then tell Keeper 35
+when stage ARG_PG_PG32 >= 40
+expect spell 000A8C:Magic.esp known
+expect spell 000A8E:Magic.esp known
+expect quest ARG_PG_PG32 completed

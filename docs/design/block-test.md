@@ -106,9 +106,10 @@ tally. Every shape and adjacency in the tally is covered, and every station cove
 | 32 | A defence with an hour to prepare | a message and an hour's game-time clock; the raiders switched on at its end; their leader's death |
 | 33 | A potion you made, handed in | a created potion with the named effect taken for the stage; a bought one of the same effect is not |
 | 34 | A raider who stands with his camp | a hostile raider and a camp's keeper in one group: he fights the player, never the keeper |
+| 35 | The Mark and Recall tomes | two spell tomes of another plugin in a chest outside, taken one after the other, read, the two spells then known (a stand-in for sellers not yet built) |
 | 10 | Who must live (walk it last: it kills) | the failed ending with its message once; a person needed only until a stage |
 
-That is 31 stations and about 70 minutes for the whole walk. Posts 21 to 33 are a second row, 960 units south of
+That is 32 stations and about 70 minutes for the whole walk. Posts 21 to 33 are a second row, 960 units south of
 the first (posts 28 to 34 stand between and east of posts 21 to 27). The order puts the most-used shapes first, so the owner can stop anywhere: whatever he has walked is
 recorded as proven. A station is walked again alone on a new game of its own, because none depends on another.
 
