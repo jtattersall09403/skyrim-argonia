@@ -88,7 +88,7 @@
 {"kind": "status", "issue": 94, "at": "2026-12-01T10:14:59Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7307896189"}
 {"kind": "item", "issue": 117, "k": 1, "comment": 0, "date": "", "item": "The game will not start on the play machine: an error popup after 'Starting Skyrim...', apparently to do with SpellCrafting; find the cause and fix it", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 117, "k": 2, "comment": 0, "date": "", "item": "Check thoroughly for any other problem of the same kind that would stop the game starting", "state": "doing", "commit": "", "confirm": ""}
-{"kind": "item", "issue": 117, "k": 3, "comment": 0, "date": "", "item": "When the build machine is woken by an issue, a comment or a manual start, it resumes the most recent Claude session and re-reads all of it at full price; sort this out", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 117, "k": 3, "comment": 0, "date": "", "item": "When the build machine is woken by an issue, a comment or a manual start, it resumes the most recent Claude session and re-reads all of it at full price; sort this out", "state": "done", "commit": "93bb02d8b", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/117#issuecomment-7325155931", "confirmed_at": "2026-12-01T20:43:04Z"}
 {"kind": "ack", "issue": 117, "at": "2026-12-01T20:33:22Z", "url": ""}
 {"kind": "item", "issue": 108, "k": 31, "comment": 7324890538, "date": "2026-12-01", "item": "Althii Archipelago: turn the coast waves background sound down, it is far too loud", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 108, "k": 32, "comment": 7324890538, "date": "2026-12-01", "item": "Coast wave sounds play only when actually by the sea shore, in Althii and everywhere coastal wave sounds are used", "state": "doing", "commit": "", "confirm": ""}
@@ -101,8 +101,8 @@
 {"kind": "item", "issue": 111, "k": 11, "comment": 7324909188, "date": "2026-12-01", "item": "Are the invisible walls of the isle worldspaces out at sea?", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 108, "at": "2026-12-01T20:35:02Z", "url": ""}
 {"kind": "ack", "issue": 111, "at": "2026-12-01T20:35:11Z", "url": ""}
-{"kind": "item", "issue": 117, "k": 4, "comment": 7324966337, "date": "2026-12-01", "item": "No orphaned Claude Code sessions or tmux windows building up: they are closed and cleaned up cleanly", "state": "doing", "commit": "", "confirm": ""}
-{"kind": "item", "issue": 117, "k": 5, "comment": 7324966337, "date": "2026-12-01", "item": "A newly started session is set up so that I can reach it from the Claude app and the browser by remote control", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 117, "k": 4, "comment": 7324966337, "date": "2026-12-01", "item": "No orphaned Claude Code sessions or tmux windows building up: they are closed and cleaned up cleanly", "state": "done", "commit": "93bb02d8b", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/117#issuecomment-7325155931", "confirmed_at": "2026-12-01T20:43:04Z"}
+{"kind": "item", "issue": 117, "k": 5, "comment": 7324966337, "date": "2026-12-01", "item": "A newly started session is set up so that I can reach it from the Claude app and the browser by remote control", "state": "done", "commit": "93bb02d8b", "confirm": "https://github.com/jtattersall09403/skyrim-argonia/issues/117#issuecomment-7325155931", "confirmed_at": "2026-12-01T20:43:04Z"}
 {"kind": "item", "issue": 108, "k": 39, "comment": 7324997958, "date": "2026-12-01", "item": "Not only the waves: every sound the soundtrack explorer marks as louder against the music than Skyrim's own is brought to Skyrim's level", "state": "doing", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 117, "at": "2026-12-01T20:38:04Z", "url": ""}
 {"kind": "ack", "issue": 108, "at": "2026-12-01T20:38:13Z", "url": ""}
