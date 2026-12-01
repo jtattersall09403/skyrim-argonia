@@ -69,8 +69,9 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
     t = np.asarray(tex.convert("RGB"), float); H, W = t.shape[:2]
     if lift_mark:                                                # the held cloth's own emblem lifted out first (picture.lift)
         from tools.newart.picture import lift
-        lb = lift_mark if isinstance(lift_mark, list) else box          # a list: the area the held emblem covers
-        t = lift(t, (int(lb[0] * W), int(lb[1] * H), int(lb[2] * W), int(lb[3] * H)), False)
+        lb = lift_mark if isinstance(lift_mark, list) else box          # a list: the area the held emblem covers, and a fifth
+        t = lift(t, (int(lb[0] * W), int(lb[1] * H), int(lb[2] * W), int(lb[3] * H)), False,   # number the twin half's offset
+                 int(lb[4] * W) if isinstance(lift_mark, list) and len(lb) > 4 else None)
     if field_sat:
         cur = float(np.median(_sat(t)[int(box[1] * H):int(box[3] * H), int(box[0] * W):int(box[2] * W)]))
         mute = max(mute, 1 - field_sat / cur) if cur > field_sat else mute
@@ -112,8 +113,42 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
     sel = a > 0.5
     im = Image.fromarray(out.round().astype(np.uint8))
     if alpha is not None: im.putalpha(alpha)
-    return im, {"field_lc": _lc(t[y0:y1, x0:x1]), "mark_lc": _lc(out[sel]) if sel.any() else None,
+    return im, {"box": [round(v, 3) for v in box], "field_lc": _lc(t[y0:y1, x0:x1]), "mark_lc": _lc(out[sel]) if sel.any() else None,
                                                             "mark_share": round(float((a[y0:y1, x0:x1] > 0.5).mean()), 3)}
+
+
+FIT = {"width": 0.65, "height": 0.40, "top": 0.15}   # Skyrim's Imperial banner: emblem 59% of the cloth's width, centred, from 15% down
+
+
+def cloth(model: str, tex: Image.Image, texture_key: str = None) -> np.ndarray:
+    """The cloth a banner model really shows on its texture: its triangles drawn in UV space, less what its alpha test
+    cuts away (the ragged foot, the torn edges and the holes)."""
+    from PIL import ImageDraw
+    from tools.newart.held import reader
+    from tools.places.assets.nifglb import dump
+    key, read = reader(model); W, H = tex.size; m = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(m)
+    for s in dump(read(key))["shapes"]:
+        if s.get("UV") is None or s.get("I") is None: continue
+        if texture_key and not any(texture_key.lower().endswith(t.lower().replace("\\", "/").removeprefix("textures/")) for t in (s.get("tex") or [])[:1] if t): continue
+        uv = np.asarray(s["UV"], float) * [W, H]
+        for tri in np.asarray(s["I"]).reshape(-1, 3): dr.polygon([tuple(uv[i]) for i in tri], fill=255)
+    c = np.asarray(m) > 0
+    if "A" in tex.getbands(): c &= np.asarray(tex.getchannel("A")) >= 128
+    return c
+
+
+def fit_box(c: np.ndarray, stencil: Image.Image) -> list:
+    """The emblem's square box (fractions) on the cloth mask c: centred on the cloth's centre line, its full width no
+    more than FIT["width"] of the narrowest clear width over the emblem's rows, its height no more than FIT["height"] of
+    the cloth's height, its top FIT["top"] of the way down: so the field frames it on both sides, as on Skyrim's banners."""
+    H, W = c.shape; ys = np.nonzero(c.any(1))[0]; top, bot = ys.min(), ys.max(); ch = bot - top
+    a = np.asarray(stencil, float) > 127; yy, xx = np.nonzero(a); aspect = (np.ptp(xx) + 1) / (np.ptp(yy) + 1)
+    rows = range(int(top + FIT["top"] * ch), int(top + (FIT["top"] + FIT["height"]) * ch))
+    left = np.array([np.argmax(c[r]) for r in rows]); right = np.array([W - 1 - np.argmax(c[r][::-1]) for r in rows])
+    cx = float(np.median((left + right) / 2)); clear = float(np.min(np.minimum(cx - left, right - cx))) * 2
+    ew = min(FIT["width"] * clear, FIT["height"] * ch * aspect); eh = ew / aspect; side = max(ew, eh)
+    cy = top + FIT["top"] * ch + eh / 2
+    return [(cx - side / 2) / W, (cy - side / 2) / H, (cx + side / 2) / W, (cy + side / 2) / H]
 
 
 def paint(spec: dict, outdir: Path) -> dict:
@@ -125,7 +160,10 @@ def paint(spec: dict, outdir: Path) -> dict:
         tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
         if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
             tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
-        im, num = lay(tex, mask(Path(p["stencil"]), size=2048), p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
+        mk = mask(Path(p["stencil"]), size=2048)
+        if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
+            p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
+        im, num = lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
                        p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False))
         im.save(outdir / f"{p['id']}.png")
         up = outdir / f"{p['id']}.up.png"          # the upscaler's copy, once made and checked (upscale step), drawn in its place

@@ -45,7 +45,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "disc-smith",
+      "piece": "smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignWRBlacksmith01 for paint; DLC2BannerAlchemy01 for the idea"
     },
     {
@@ -56,7 +56,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "disc-alchemist",
+      "piece": "alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignWRAlchemyShop01"
     },
     {
@@ -70,7 +70,7 @@
         "Toklea"
       ],
       "verdict": "make",
-      "piece": "disc-inn",
+      "piece": "inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignWRBanneredMare01"
     },
     {
@@ -84,7 +84,7 @@
         "Toklea"
       ],
       "verdict": "make",
-      "piece": "disc-general",
+      "piece": "general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignWHGeneralGoods"
     },
     {
@@ -96,7 +96,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "disc-spells",
+      "piece": "spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignWRAlchemyShop01"
     },
     {
@@ -106,7 +106,7 @@
         "Lilmoth"
       ],
       "verdict": "make",
-      "piece": "disc-clothier",
+      "piece": "clothier mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference",
       "comparator": "SignSRadiantRaiments"
     },
     {
@@ -119,7 +119,7 @@
         "Thorn"
       ],
       "verdict": "make",
-      "piece": "disc-smith"
+      "piece": "smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
     },
     {
       "style": "bmv-town",
@@ -130,7 +130,7 @@
         "Thorn"
       ],
       "verdict": "make",
-      "piece": "disc-alchemist"
+      "piece": "alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
     },
     {
       "style": "bmv-town",
@@ -142,7 +142,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "disc-inn"
+      "piece": "inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
     },
     {
       "style": "bmv-town",
@@ -155,7 +155,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "disc-general"
+      "piece": "general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
     },
     {
       "style": "bmv-town",
@@ -167,7 +167,7 @@
         "Alten Corimont"
       ],
       "verdict": "make",
-      "piece": "disc-spells"
+      "piece": "spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference"
     },
     {
       "style": "bmv-town",
@@ -175,8 +175,8 @@
       "places": [
         "Alten Corimont"
       ],
-      "verdict": "make",
-      "piece": "disc-books",
+      "verdict": "held",
+      "piece": "dawn-of-skyrim SignBookstore (the bookshop board we hold; Jel has no written tradition, so the one bookseller of these towns is a foreign trade)",
       "comparator": "Dawn of Skyrim SignBookstore"
     },
     {
@@ -198,7 +198,7 @@
       "trade": "inn",
       "count": 26,
       "verdict": "make",
-      "piece": "inn picture on Jokerine SignInnBlank (held)",
+      "piece": "a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference",
       "comparator": "SignWRBanneredMare01"
     },
     {
@@ -237,7 +237,7 @@
         "Uzu-Tegh"
       ],
       "verdict": "make",
-      "piece": "inn picture on Jokerine SignInnBlank (held), the same as the timber inns",
+      "piece": "a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference",
       "comparator": "SignWRBanneredMare01"
     },
     {
@@ -276,7 +276,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-smith",
+      "piece": "smith mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -286,7 +286,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-inn",
+      "piece": "inn mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -296,7 +296,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-spells",
+      "piece": "spells mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -306,7 +306,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-clothier",
+      "piece": "clothier mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -316,7 +316,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-books",
+      "piece": "books mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -326,7 +326,7 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "banner-fletcher",
+      "piece": "fletcher mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     },
     {
@@ -336,17 +336,16 @@
         "Archon"
       ],
       "verdict": "make",
-      "piece": "the Topal Bay Company's own banner (faction-emblems: topal-bay-company), as Raven Rock marks a trade with a banner",
+      "piece": "the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), that sign as the style reference",
       "comparator": "DLC2BannerAlchemy01"
     }
   ],
   "counts": {
     "cells": 30,
-    "held": 9,
+    "held": 10,
     "sourced": 0,
-    "make": 21,
-    "pictures_to_make": 14,
+    "make": 20,
+    "distinct_to_make": 14,
     "new_models": 0
-  },
-  "made": "2026-12-01: 7 disc pictures, 6 Dunmer banners, 1 inn board; the factor's door takes the Company's banner from A6"
+  }
 }

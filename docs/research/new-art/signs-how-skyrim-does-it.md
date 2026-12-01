@@ -201,19 +201,50 @@ From sections 2 and 3, for every picture painted:
 - set beside its comparator in the same light at 2 m, 8 m and at an angle, and worked until an independent reader,
   not told which is ours, cannot pick ours as the worse one for flatness, contrast or finish.
 
-## 7. What was made (2026-12-01)
+## 7. The list: each cell, and what it hangs (2026-12-01)
 
-The table's 21 cells came down to 14 pictures, because the Company's factor at Archon hangs the Topal Bay Company's own
-banner (row A6), as Raven Rock marks a trade with a banner, and the Imperial stations' inns share the timber inns' board.
+The design of the marks that must be made is in [sign-design-brief](sign-design-brief.md). The first generated
+pictures and the brush-drawn glyphs were tried and dropped. The marks are now made with Fal, with the held piece's own
+painted mark as the style reference.
 
-- **Seven Argonian discs.** One trade picture each, painted by `tools/newart/picture.py` into Mud Mother Grove's woven
-  disc in one painter's hand: red clay, slate grey and ochre, a zigzag band, one object, two tones a shape and a firm
-  outline. The disc's own spiral is filled from its weave, turned about its centre. The disc hangs as
-  `tools/newart/hang.py` builds it: a King of the Murkmire beam, two rope ties, two discs back to back (the disc's back
-  is bare) at 80 cm, and bone chimes by the wall. The alchemist's disc took seven rounds beside the Whiterun sign, from
-  an illustration to a sign-painter's mark. A blind reader called it "credible" and "reads at once", and both signs
-  could be named at 8 m at full size.
-- **Six Dunmer banners.** Raven Rock's own alchemy mark is lifted from its cloth, and each new mark is dyed in pale
-  grey at about twice the cloth's brightness and broken by the weave.
-- **One inn board.** A tankard and a loaf painted into Jokerine's blank inn board in the vanilla hand.
-- **Nine faction banners**, reworked to section 3's numbers. The rounds and every picture are on the asset explorer.
+One line per style and trade that has a place, with the places by name:
+
+- **Argonian towns, smith** (Lilmoth): make: smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, alchemist** (Korydon, Lilmoth): make: alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, inn** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make: inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, general** (Inoja, Jal-Veesa, Korydon, Lilmoth, Toklea): make: general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, spells** (Jal-Veesa, Korydon, Lilmoth): make: spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **Argonian towns, clothier** (Lilmoth): make: clothier mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, smith** (Blackrose, Helstrom, Kharaxos, Thorn): make: smith mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, alchemist** (Blackrose, Helstrom, Thorn): make: alchemist mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, inn** (Alten Corimont, Blackrose, Helstrom, Thorn): make: inn mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, general** (Alten Corimont, Blackrose, Helstrom, Kharaxos, Thorn): make: general mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, spells** (Alten Corimont, Blackrose, Helstrom, Thorn): make: spells mark on the held woven disc (Mud Mother Grove WallHanging01), by Fal with the disc's own spiral as the style reference.
+- **BM&V towns, books** (Alten Corimont): held: dawn-of-skyrim SignBookstore (the bookshop board we hold; Jel has no written tradition, so the one bookseller of these towns is a foreign trade).
+- **Nordic and Imperial timber places, smith** (Gideon, Gul-Tej, Jarecai, Mir-Xal, Soulrest, Stormhold, Truowa, Tsonac): held: Skyrim.esm SignWRBlacksmith01 / DLC2SignRRBlacksmith01.
+- **Nordic and Imperial timber places, alchemist** (Gideon, Gul-Tej, Myroleon, Slough Point, Soulrest, Stormhold, Truowa, Tsonac, Uluo): held: Skyrim.esm SignWRAlchemyShop01 / SignRTAlchemyShop01.
+- **Nordic and Imperial timber places, inn** (Amalaja, Gaweja, Gideon, Gul-Tej, Hixinoag, Ixa-Ruu Farm, Mereweather Estate, Mir-Xal, Olvani, Reedfall Farm, Renhu, Sal-Axan, Slough Point, Soulrest, Stormhold, Surkina, Tal-Neesh Farm, Tapauo, Tenmal, Truowa, Tsonac, Uluo, Urvyn Farm, Wattle-Pool Farm, Xi-Inou, Yalugo): make: a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference.
+- **Nordic and Imperial timber places, general** (Aroxhu, Badal, Gideon, Gul-Tej, Jarecai, Ka-Asei, Karketa, Khiar, Marzai, Mir-Xal, Naxan, Nemeon, Oxayo, Sal-Axan, Shalaia, Slough Point, Soulrest, Stonecut Quarry, Stormhold, Tapauo, Tidewatch Homestead, Truowa, Tsonac, Uluo, Xi-Inou, Yuva-Goli): held: Skyrim.esm SignWRGeneralGoods / SignWHGeneralGoods.
+- **Nordic and Imperial timber places, spells** (Aroxhu, Gideon, Hirecan, Jarecai, Soulrest, Stormhold, Tsonac, Uluo, Xibcan): held: jokerine-misc-resources SignMagic1.
+- **Nordic and Imperial timber places, clothier** (Aroxhu, Badal, Soulrest, Truowa): held: Skyrim.esm SignSRadiantRaiments.
+- **Nordic and Imperial timber places, books** (Hirecan, Xibcan): held: dawn-of-skyrim SignBookstore.
+- **Imperial stations, inn** (Bell Station, Uzu-Tegh): make: a fish over a cup on Jokerine's held blank inn board, by Fal with a vanilla inn board as the style reference.
+- **Imperial stations, general** (Teth-Kasa Station): held: Skyrim.esm SignSbitsandPieces.
+- **Dunmer city, alchemist** (Archon): held: Dragonborn.esm DLC2BannerAlchemy01 on DLC2RRBannerPost01.
+- **Dunmer city, general** (Archon): held: Dragonborn.esm DLC2BannerGeneralGoods01 on DLC2RRBannerPost01.
+- **Dunmer city, smith** (Archon): make: smith mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, inn** (Archon): make: inn mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, spells** (Archon): make: spells mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, clothier** (Archon): make: clothier mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, books** (Archon): make: books mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, fletcher** (Archon): make: fletcher mark dyed on Raven Rock's held trade banner, by Fal with that banner as the style reference.
+- **Dunmer city, factor** (Archon): make: the Topal Bay Company's ship painted on the East Empire Company's held plank sign (seastempiresign.nif), that sign as the style reference.
+
+That comes to 30 cells: 10 held, none sourced, and 20 to make. The 20 cells to make come down to **14 distinct things**:
+
+1. Six marks on the held woven disc, one each for the alchemist and sap seller, the smith, the lodge, the general
+   trader, the spell seller and the clothier.
+2. Six marks dyed on Raven Rock's held trade banner, one each for the smith, the inn (a cornerclub cup and a saltrice
+   stalk), the spell seller, the clothier, the bookseller and the fletcher.
+3. One inn board: a fish over a cup on Jokerine's held blank board.
+4. One factor's plank: the Topal Bay Company's ship on the East Empire Company's held plank sign.
