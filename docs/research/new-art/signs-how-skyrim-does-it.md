@@ -200,3 +200,20 @@ From sections 2 and 3, for every picture painted:
   under 0.45, the weave and the folds showing through the dye;
 - set beside its comparator in the same light at 2 m, 8 m and at an angle, and worked until an independent reader,
   not told which is ours, cannot pick ours as the worse one for flatness, contrast or finish.
+
+## 7. What was made (2026-12-01)
+
+The table's 21 cells came down to 14 pictures, because the Company's factor at Archon hangs the Topal Bay Company's own
+banner (row A6), as Raven Rock marks a trade with a banner, and the Imperial stations' inns share the timber inns' board.
+
+- **Seven Argonian discs.** One trade picture each, painted by `tools/newart/picture.py` into Mud Mother Grove's woven
+  disc in one painter's hand: red clay, slate grey and ochre, a zigzag band, one object, two tones a shape and a firm
+  outline. The disc's own spiral is filled from its weave, turned about its centre. The disc hangs as
+  `tools/newart/hang.py` builds it: a King of the Murkmire beam, two rope ties, two discs back to back (the disc's back
+  is bare) at 80 cm, and bone chimes by the wall. The alchemist's disc took seven rounds beside the Whiterun sign, from
+  an illustration to a sign-painter's mark. A blind reader called it "credible" and "reads at once", and both signs
+  could be named at 8 m at full size.
+- **Six Dunmer banners.** Raven Rock's own alchemy mark is lifted from its cloth, and each new mark is dyed in pale
+  grey at about twice the cloth's brightness and broken by the weave.
+- **One inn board.** A tankard and a loaf painted into Jokerine's blank inn board in the vanilla hand.
+- **Nine faction banners**, reworked to section 3's numbers. The rounds and every picture are on the asset explorer.

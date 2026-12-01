@@ -3,18 +3,18 @@
  "name": "Trade signs",
  "short": "Signs",
  "order": 4,
- "kind": "Painted sign texture on a sourced model",
- "status": "Made for your look on the sheet. Not yet in the game: once you approve, each becomes a sign record pointing at Jokerine's board with our texture, hung by place-dressing at every trader's door.",
- "summary": "Eight trade marks painted on Jokerine's blank sign board (Jokerine's Misc Resources, now a mod row), each beside the game's Whiterun alchemist's sign.",
+ "kind": "Painted pictures on held models",
+ "status": "For your look. The table of which places hang which sign is in docs/research/new-art/signs-how-skyrim-does-it.md; nothing is in the game yet.",
+ "summary": "Trade signs reworked on #94: seven painted discs for the Argonian towns, six Dunmer trade banners for Archon, and one inn board for the timber places, each worked beside the game's own sign or banner.",
  "need": {
-  "verdict": "make (approved, #94)",
-  "why": "Every trader a place record gives needs a sign at the door; the game's own signs are Nordic and carry Nordic names."
+  "verdict": "make 15 pictures on held models (table, #94)",
+  "why": "30 places-and-trades need a sign: 9 take the game's own as they are, and 21 need one of these pictures."
  },
  "brief": {
-  "text": "A picture per trade, no words, painted on the plain board as old paint worn along the grain."
+  "text": "Each building style hangs the marker its own builders would. Each marker is a sign-painter's picture of one object in a few close tones, worn into the wood or the cloth, and it stands beside the game's own sign without looking worse."
  },
  "fees": {
-  "note": "Fal list prices: nano-banana-2 $0.08 an image, Real-ESRGAN about a cent an image; read 30 November 2026.",
+  "note": "Fal list prices: nano-banana-2 $0.08 an image; read 1 December 2026.",
   "lines": [
    [
     "8 stencil images (7 kept, the factor's dropped)",
@@ -23,14 +23,18 @@
    [
     "Real-ESRGAN over the eight boards, twice (the marks repainted stronger after the reader)",
     0.02
+   ],
+   [
+    "Rework: 26 pictures and stencils (alchemist rounds 3, the six discs 7, the inn twice, Dunmer stencils 6, the inn board twice, first set of illustrations 7 dropped)",
+    2.08
    ]
   ]
  },
  "stages": [
   {
    "id": "stencils",
-   "name": "1. Stencils",
-   "verdict": "pass",
+   "name": "First pass: Stencils",
+   "verdict": "replaced",
    "did": "One flat mark per trade by Fal (nano-banana-2); the Company's factor uses the Topal Bay Company's own emblem, so the factor's door and the Company's banner agree (its own stencil had a cross on its sail and was dropped).",
    "looked": "Each trade reads from its picture alone; no letters.",
    "decision": "Seven stencils and the Company's emblem kept.",
@@ -49,8 +53,8 @@
   },
   {
    "id": "painted",
-   "name": "2. Painted onto Jokerine's blank board",
-   "verdict": "for your look",
+   "name": "First pass: Painted onto Jokerine's blank board",
+   "verdict": "replaced",
    "did": "Each mark painted into the board's panel of Jokerine's blank inn sign (its own colour texture): the paint takes the wood's light and dark and is worn through in streaks along the grain. The frame, post and hangers keep their own textures; the board's normal map is Jokerine's own, used as it is.",
    "looked": "Captured beside the game's Whiterun alchemist's sign at 2, 8 and 30 m: every mark reads at 8 m.",
    "images": [
@@ -65,102 +69,270 @@
    ]
   },
   {
-   "id": "sharpness",
-   "name": "3. Sharpness",
+   "id": "r1",
+   "name": "Round 1: an illustration on the disc",
+   "verdict": "worse",
+   "did": "A rendered still life (a modelled bowl, a glass drop, curling leaves) painted on the woven disc at 1.18 m.",
+   "looked": "A pale, cold bowl laid on the disc like a sticker, and the disc's own spiral showing through.",
+   "images": [
+    [
+     "trade-signs.r1.png",
+     "Beside the Whiterun sign"
+    ],
+    [
+     "trade-signs.r1-tex.png",
+     "The texture"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Round 4: sunk into the weave",
+   "verdict": "worse",
+   "did": "The spiral lifted, the paint darkened under the ground, the weave sunk into it, the paint worn at the rim.",
+   "looked": "A blind reader did not pick it as worse, but the lead's look did: it was still an illustration, not a sign, busy at 8 m, and the ground read as smooth hide.",
+   "images": [
+    [
+     "trade-signs.r4.png",
+     "Unlabelled pair"
+    ],
+    [
+     "trade-signs.r4-tex.png",
+     "The texture"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "name": "Round 5: a sign-painter's mark",
+   "verdict": "better",
+   "did": "Redrawn as a sign: one mortar and one drop, four colours, two tones a shape, a firm outline, an Argonian zigzag band, red clay for the bowl. The old spiral filled from the disc's own weave.",
+   "looked": "The ground now matches the untouched disc beside it.",
+   "images": [
+    [
+     "trade-signs.r5-tex.png",
+     "Skyrim's, the held disc, ours"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "name": "Round 7: hung, the bar",
    "verdict": "pass",
-   "did": "Real-ESRGAN x2 on Fal over the painted board texture: 1,024 by 1,024, matching the original shrunk back at 0.98 or better on every channel. The model draws the upscaled copy."
+   "did": "Worn more, saturation down to 0.50, and hung from a held beam by two rope ties at 80 cm, with bone chimes by the wall.",
+   "looked": "The reader: 'reads at once ... paint is credible'. Both signs nameable at 8 m at full size.",
+   "images": [
+    [
+     "trade-signs.r7-wall.png",
+     "Hung beside the Whiterun sign"
+    ],
+    [
+     "trade-signs.r7-8m.png",
+     "8 m, full size"
+    ],
+    [
+     "trade-signs.r7-tex.png",
+     "The texture"
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "name": "The seven discs, one painter",
+   "verdict": "for your look",
+   "did": "The six other trades in the same hand: the same red clay, slate grey and ochre, the same zigzag band, one object each.",
+   "images": [
+    [
+     "trade-signs.discs.png",
+     "Seven discs hung on a King of the Murkmire house"
+    ]
+   ]
+  },
+  {
+   "id": "dunmer",
+   "name": "The Dunmer banners",
+   "verdict": "for your look",
+   "did": "Raven Rock's own alchemy mark lifted from its cloth, then each new mark dyed in pale grey at about twice the cloth's brightness and broken by the weave, as Raven Rock's are.",
+   "images": [
+    [
+     "trade-signs.rr.png",
+     "Raven Rock's own first, then the six"
+    ]
+   ]
+  },
+  {
+   "id": "board",
+   "name": "The inn board",
+   "verdict": "for your look",
+   "did": "A tankard and a loaf painted into Jokerine's blank inn board in the vanilla hand.",
+   "images": [
+    [
+     "trade-signs.board-inn.png",
+     "Beside the Whiterun alchemist's texture"
+    ]
+   ]
   }
  ],
- "best": "sign-smith",
+ "best": "disc-alchemist",
  "versions": [
   {
    "id": "game-neighbour",
-   "label": "The game's own, for comparison",
-   "line": "The game's own Whiterun alchemist's sign (clutter/signage/whiterun/signwralchemyshop01).",
+   "label": "Skyrim's own sign",
+   "line": "The game's own Whiterun alchemist's sign, the comparator for the painted discs.",
    "made_by": "Skyrim's own model and textures",
    "price_usd": 0,
    "verdict": "reference",
-   "why": "The line-up neighbour every piece is judged beside.",
+   "why": "Every disc was worked beside it, round by round.",
    "group": "comparison"
   },
   {
-   "id": "sign-smith",
-   "label": "Smith",
-   "line": "A hammer over an anvil, in near-black.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "game-banner-rr",
+   "label": "Raven Rock's alchemist banner",
+   "line": "Dragonborn's own trade banner for an alchemist (DLC2BannerAlchemy01), the comparator for the Dunmer banners.",
+   "made_by": "Skyrim's own model and textures",
+   "price_usd": 0,
+   "verdict": "reference",
+   "why": "The Dunmer banners are painted on this cloth.",
+   "group": "comparison"
+  },
+  {
+   "id": "disc-alchemist",
+   "label": "Argonian disc: alchemist",
+   "line": "A mortar and pestle with one drop of sap above it.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [33.5, 5.1] on a field of [68.3, 20.0]; the mark covers 33% of its field; the texture 1024 by 1024 (sign-smith.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-alchemist",
-   "label": "Alchemist",
-   "line": "A flask, a mortar and pestle and a sprig, in dark green.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-smith",
+   "label": "Argonian disc: smith",
+   "line": "A hammer laid across an anvil.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [54.6, 45.3] on a field of [68.3, 20.0]; the mark covers 27% of its field; the texture 1024 by 1024 (sign-alchemist.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-inn",
-   "label": "Inn",
-   "line": "A tankard and a loaf, in faded red.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-inn",
+   "label": "Argonian disc: inn",
+   "line": "A clay bowl with steam rising from it.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [50.1, 102.3] on a field of [68.3, 20.0]; the mark covers 35% of its field; the texture 1024 by 1024 (sign-inn.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-trader",
-   "label": "General trader",
-   "line": "A tied sack and a balance, in ochre.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-general",
+   "label": "Argonian disc: general",
+   "line": "A woven basket with a fish across its top.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [68.1, 128.6] on a field of [68.3, 20.0]; the mark covers 30% of its field; the texture 1024 by 1024 (sign-trader.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-sap",
-   "label": "Sap seller",
-   "line": "A drop falling from a leaf into a lidded jar, in amber.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-spells",
+   "label": "Argonian disc: spells",
+   "line": "An open hand with a spiral above the palm.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [70.1, 152.6] on a field of [68.3, 20.0]; the mark covers 28% of its field; the texture 1024 by 1024 (sign-sap.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-healer",
-   "label": "Healer",
-   "line": "An open hand holding a leaf with a drop, in blue-green.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-clothier",
+   "label": "Argonian disc: clothier",
+   "line": "A folded cloth with a needle through it.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [60.7, 70.9] on a field of [68.3, 20.0]; the mark covers 39% of its field; the texture 1024 by 1024 (sign-healer.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-boatman",
-   "label": "Boatman",
-   "line": "A dugout canoe with a crossed paddle over two waves, in dark blue.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "disc-books",
+   "label": "Argonian disc: books",
+   "line": "A single book standing half open.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Mud Mother Grove's woven disc, hung by tools/newart/hang.py",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [46.8, 75.9] on a field of [68.3, 20.0]; the mark covers 19% of its field; the texture 1024 by 1024 (sign-boatman.up.png).",
+   "why": "For the Argonian and BM&V towns. The disc hangs from a held beam by two rope ties, with bone chimes by the wall.",
    "group": "making"
   },
   {
-   "id": "sign-factor",
-   "label": "The Company's factor",
-   "line": "The Topal Bay Company's own ring and ship, in its blue.",
-   "made_by": "Stencil by Fal (nano-banana-2), painted by tools/newart/emblem.py (paint) onto Jokerine's blank inn sign",
+   "id": "rr-smith",
+   "label": "Dunmer banner: smith",
+   "line": "A hammer crossed over tongs.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
    "price_usd": 0.08,
    "verdict": "for your look",
-   "why": "Mark lightness and chroma [55.5, 63.8] on a field of [68.3, 20.0]; the mark covers 44% of its field; the texture 1024 by 1024 (sign-factor.up.png).",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "rr-inn",
+   "label": "Dunmer banner: inn",
+   "line": "A steaming bowl.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "rr-spells",
+   "label": "Dunmer banner: spells",
+   "line": "An open hand with a spiral rising from it.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "rr-clothier",
+   "label": "Dunmer banner: clothier",
+   "line": "A spool of thread with a needle through it.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "rr-books",
+   "label": "Dunmer banner: books",
+   "line": "An open book with a swirl above it.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "rr-fletcher",
+   "label": "Dunmer banner: fletcher",
+   "line": "A bow with two arrows crossed behind it.",
+   "made_by": "Stencil by Fal (nano-banana-2), dyed by tools/newart/emblem.py into Raven Rock's own trade-banner cloth",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For Archon. The cloth's own alchemy mark is lifted out first, and the new mark is dyed at about twice the cloth's brightness, as Raven Rock's are.",
+   "group": "making"
+  },
+  {
+   "id": "board-inn",
+   "label": "Inn board",
+   "line": "A tankard and a loaf on Jokerine's blank inn board.",
+   "made_by": "Picture by Fal (nano-banana-2), painted by tools/newart/picture.py into Jokerine's blank inn board",
+   "price_usd": 0.08,
+   "verdict": "for your look",
+   "why": "For the inns of the Nordic and Imperial timber places and the Imperial stations, whose other trades keep the game's own boards.",
    "group": "making"
   }
  ],

@@ -54,10 +54,26 @@ def _lc(rgb: np.ndarray) -> tuple:
     return round(float(np.median(l)), 1), round(float(np.median(c)), 1)
 
 
-def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, breakup: float = 0, depth: float = 0.55, mute: float = 0, thicken: int = 0):
-    """The mark laid on the texture in the box (fractions of the texture: x0, y0, x1, y1), fitted inside it."""
+def _sat(rgb):
+    mx, mn = rgb.max(-1), rgb.min(-1); return np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+
+
+def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, breakup: float = 0, depth: float = 0.55, mute: float = 0, thicken: int = 0,
+        field_sat: float = 0, ratio: float = 0, tint: float = 0, fade: float = 0, lift_mark=False):
+    """The mark laid on the texture in the box (fractions of the texture: x0, y0, x1, y1), fitted inside it.
+    Skyrim's dye (docs/research/new-art/signs-how-skyrim-does-it.md, section 3): field_sat brings the cloth's median
+    saturation down to that value; ratio sets the dyed mark's brightness to that many times the field's (Skyrim: 2 to
+    3); tint mixes the mark's colour that far toward the field's own hue, so it is never a clean white; fade lightens
+    and greys the cloth and the dye unevenly toward the foot and the edges."""
     alpha = tex.getchannel("A") if "A" in tex.getbands() else None    # a ragged cloth's cut edge, kept as it is
     t = np.asarray(tex.convert("RGB"), float); H, W = t.shape[:2]
+    if lift_mark:                                                # the held cloth's own emblem lifted out first (picture.lift)
+        from tools.newart.picture import lift
+        lb = lift_mark if isinstance(lift_mark, list) else box          # a list: the area the held emblem covers
+        t = lift(t, (int(lb[0] * W), int(lb[1] * H), int(lb[2] * W), int(lb[3] * H)), False)
+    if field_sat:
+        cur = float(np.median(_sat(t)[int(box[1] * H):int(box[3] * H), int(box[0] * W):int(box[2] * W)]))
+        mute = max(mute, 1 - field_sat / cur) if cur > field_sat else mute
     if mute:                                                     # a dyed cloth brighter than the game's cloths: its chroma brought down
         g = t.mean(-1, keepdims=True); t = g + (t - g) * (1 - mute)
     if thicken:                                                  # thin strokes that blur away at 8 m: the mark grown by that many pixels
@@ -68,6 +84,10 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
     lum = t.mean(-1); field = lum[y0:y1, x0:x1]
     weave = lum / max(np.median(field), 1)                       # the cloth's or board's own light and dark, about 1
     col = np.array(colour, float)
+    fmean = t[y0:y1, x0:x1].reshape(-1, 3).mean(0)
+    if tint: col = col * (1 - tint) + fmean / max(fmean.mean(), 1) * col.mean() * tint
+    if ratio: col = col * (ratio * np.median(field) / max(col.mean(), 1))
+    col = np.clip(col, 0, 255)
     if how == "dye":
         a *= 0.92 - 0.35 * _noise((H, W), seed, 40) ** 2          # worn thinner in patches, never everywhere at once
         if breakup:                                              # printed cloth: the dye skips the weave's raised threads
@@ -85,6 +105,10 @@ def lay(tex: Image.Image, m: Image.Image, box, how: str, colour, seed: str, brea
     else:
         raise SystemExit(f"unknown way {how}")
     out = t * (1 - a[..., None]) + new * a[..., None]
+    if fade:                                                     # sun and rain: paler and greyer toward the foot and the edges, unevenly
+        yy, xx = np.mgrid[0:H, 0:W]; f = fade * np.clip(0.55 * (yy / H) ** 2 + 0.45 * (np.abs(xx / W - 0.5) * 2) ** 3, 0, 1)
+        f = f * (0.6 + 0.8 * _noise((H, W), seed + "fade", 30))[..., None] if f.ndim == 3 else (f * (0.6 + 0.8 * _noise((H, W), seed + "fade", 30)))[..., None]
+        g = out.mean(-1, keepdims=True); out = out + ((g * 1.15) - out) * np.clip(f, 0, 0.8)
     sel = a > 0.5
     im = Image.fromarray(out.round().astype(np.uint8))
     if alpha is not None: im.putalpha(alpha)
@@ -97,10 +121,12 @@ def paint(spec: dict, outdir: Path) -> dict:
     from tools.newart.held import held
     outdir.mkdir(parents=True, exist_ok=True); res = {}
     for p in spec["pieces"]:
-        tex = decode(Path(p["texture"]).read_bytes()); tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
+        src = Path(p["texture"]); tex = decode(src.read_bytes()) if src.suffix.lower() == ".dds" else Image.open(src)
+        tex = tex if isinstance(tex, Image.Image) else Image.fromarray(tex)
         if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
             tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
-        im, num = lay(tex, mask(Path(p["stencil"]), size=2048), p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0))
+        im, num = lay(tex, mask(Path(p["stencil"]), size=2048), p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
+                       p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False))
         im.save(outdir / f"{p['id']}.png")
         up = outdir / f"{p['id']}.up.png"          # the upscaler's copy, once made and checked (upscale step), drawn in its place
         use = up if p.get("upscaled") and up.exists() else outdir / f"{p['id']}.png"

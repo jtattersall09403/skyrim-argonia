@@ -3,7 +3,7 @@
 at the views the scene names. The sign recipe's comparison: the piece and the game's own sign on one wall, at 2, 8 and
 15 m and at an angle (docs/research/new-art/signs-how-skyrim-does-it.md, section 6).
 usage: wall.py SCENE.json OUT.png    SCENE: {"pieces": [{"url": path, "pos": [x,y,z], "rot": [x,y,z], "scale": s}],
-                                             "figure": [x, z], "views": [[label, cx, cy, cz, lx, ly, lz, fov?]]}
+                                             "figure": [x, z], "px": [w, h] of a view, "views": [[label, cx, cy, cz, lx, ly, lz, fov?]]}
 Paths are relative to the scene file's folder, which is served."""
 import json, sys, threading, http.server, functools, socketserver, shutil, urllib.parse
 from pathlib import Path
@@ -19,7 +19,7 @@ def capture(scene_path: str, out: str) -> str:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True, args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        pg = b.new_page(viewport={"width": 490 * len(scene["views"]), "height": 330})
+        pw, ph = scene.get("px", [480, 320]); pg = b.new_page(viewport={"width": (pw + 10) * len(scene["views"]), "height": ph + 10})
         pg.goto(f"http://127.0.0.1:{port}/_wall.html?" + urllib.parse.urlencode({"scene": json.dumps(scene)}))
         pg.wait_for_function("document.title==='done'||document.title==='error'", timeout=300000)
         t = pg.title(); pg.screenshot(path=out, full_page=True); b.close()

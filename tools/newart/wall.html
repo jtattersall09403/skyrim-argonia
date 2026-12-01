@@ -8,9 +8,9 @@ body{margin:0;background:#2b2d31;font:13px sans-serif;color:#eee} .r{display:fle
 // One scene of placed pieces (each a GLB with a position, a turn in degrees about x, y, z, and a scale, as a placed
 // reference has), under one daylight, seen from a standing eye (1.7 m) at each named view: [label, camera x, y, z,
 // look x, y, z]. A 1.8 m standing figure stands where the scene says.
-const q=new URLSearchParams(location.search), S=JSON.parse(q.get('scene'));
+const q=new URLSearchParams(location.search), S=JSON.parse(q.get('scene')), [PW,PH]=S.px||[480,320];
 const L=new THREE.GLTFLoader(), load=u=>new Promise((ok,bad)=>L.load(u,g=>ok(g.scene),undefined,bad));
-const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(480,320); R.outputEncoding=THREE.sRGBEncoding;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(PW,PH); R.outputEncoding=THREE.sRGBEncoding;
 (async()=>{try{
  const sc=new THREE.Scene(); sc.background=new THREE.Color(0x8fa3b5);
  for(const p of S.pieces){const m=await load(p.url); m.traverse(x=>{if(x.isMesh){x.material.side=THREE.DoubleSide;}});
@@ -18,8 +18,8 @@ const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.
  const g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x5d5a48,roughness:1})); g.rotation.x=-Math.PI/2; sc.add(g);
  if(S.figure){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.22,1.8,12),new THREE.MeshStandardMaterial({color:0x6b5a4a})); f.position.set(S.figure[0],0.9,S.figure[1]); sc.add(f);}
  sc.add(new THREE.HemisphereLight(0xdfe8f0,0x4a4636,0.75)); const s=new THREE.DirectionalLight(0xfff2dd,0.9); s.position.set(3,8,6); sc.add(s);
- for(const [lab,...v] of S.views){const cam=new THREE.PerspectiveCamera(v[6]||40,480/320,0.05,500); cam.position.set(v[0],v[1],v[2]); cam.lookAt(v[3],v[4],v[5]);
+ for(const [lab,...v] of S.views){const cam=new THREE.PerspectiveCamera(v[6]||40,PW/PH,0.05,500); cam.position.set(v[0],v[1],v[2]); cam.lookAt(v[3],v[4],v[5]);
   R.render(sc,cam); const im=new Image(); im.src=R.domElement.toDataURL();
-  const c=document.createElement('div'); c.className='c'; c.appendChild(im); c.insertAdjacentHTML('beforeend',`<span>${lab}</span>`); document.getElementById('g').appendChild(c);}
+  const c=document.createElement('div'); c.className='c'; c.style.width=PW+'px'; c.style.height=PH+'px'; c.appendChild(im); c.insertAdjacentHTML('beforeend',`<span>${lab}</span>`); document.getElementById('g').appendChild(c);}
  document.title='done';}catch(e){document.title='error';console.log(e);}})();
 </script></body></html>

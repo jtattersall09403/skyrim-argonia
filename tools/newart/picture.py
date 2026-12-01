@@ -18,7 +18,7 @@ import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, median_filter, binary_dilation
+from scipy.ndimage import gaussian_filter, median_filter, percentile_filter, binary_dilation
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
@@ -38,15 +38,55 @@ def cut(picture: Image.Image):
     return a[y0:y1, x0:x1], alpha[y0:y1, x0:x1]
 
 
-def smooth(a, size):
-    """A wide median, taken on a quarter-size copy and brought back up (fast at texture size)."""
-    k = 4; sm = a[::k, ::k]; m = median_filter(sm, size=(max(3, size // k),) * 2 + ((1,) if a.ndim == 3 else ()))
+def smooth(a, size, pct=50):
+    """A wide median (or another percentile), taken on a quarter-size copy and brought back up (fast at texture size)."""
+    k = 4; sm = a[::k, ::k]; fs = (max(3, size // k),) * 2 + ((1,) if a.ndim == 3 else ())
+    m = median_filter(sm, size=fs) if pct == 50 else percentile_filter(sm, pct, size=fs)
     return np.stack([np.asarray(Image.fromarray(m[..., c].astype(np.float32)).resize(a.shape[1::-1], Image.BILINEAR)) for c in range(a.shape[2])], -1) if a.ndim == 3 \
         else np.asarray(Image.fromarray(m.astype(np.float32)).resize(a.shape[1::-1], Image.BILINEAR))
 
 
 def sat_of(rgb):
     mx, mn = rgb.max(-1), rgb.min(-1); return np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+
+
+def lift(t, box, rnd: bool):
+    """The held texture's own painted mark lifted out of the field in box (pixels x0, y0, x1, y1), filled from the
+    piece's own ground: on a disc the same ring turned about its centre (the weave runs round it, so a turned copy
+    matches, the first unmarked source winning); on a cloth the pale dyed emblem found by colour and filled with
+    the cloth's own folds from round it and its weave from above it."""
+    H, W = t.shape[:2]; x0, y0, x1, y1 = box; lum = t @ [0.299, 0.587, 0.114]
+    yy, xx = np.mgrid[0:H, 0:W]; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    rr = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) if rnd else np.maximum(abs(xx - cx) / rx, abs(yy - cy) / ry)
+    inside = rr < 1
+    bg = smooth(lum, max(31, W // 10))
+    if not rnd:                                             # a cloth: its dyed emblem is paler and greyer than the cloth round it
+        sb = sat_of(smooth(t, max(31, W // 10)))
+        mark = inside & (lum - bg > 3) & (sat_of(t) < sb * 0.8)
+        mark = binary_dilation(mark, iterations=max(3, W // 250))
+        clean = smooth(t, max(31, W // 12), 30)           # the folds, from the darker (undyed) cloth round it
+        weave = t - gaussian_filter(t, (2, 2, 0)); sy = np.clip(yy - int(1.2 * (y1 - y0)), 0, H - 1)
+        fill = np.clip(clean + weave[sy, xx], 0, 255)       # the weave's fine grain from the cloth above it
+        m = gaussian_filter(mark.astype(float), 1.5)[..., None]
+        return t * (1 - m) + fill * m
+    mark = inside & (rr < 0.82) & ((bg - lum > 12) | (sat_of(t) - sat_of(smooth(t, max(31, W // 10))) > 0.18))
+    mark = binary_dilation(mark, iterations=max(4, W // 150))
+    fill = t.copy(); todo = mark.copy()
+    for d in [70, 140, 210, 280, 35, 105, 175, 245, 315]:
+        if not todo.any(): break
+        th = np.radians(d); sx = cx + (xx - cx) * np.cos(th) - (yy - cy) * np.sin(th) * rx / ry
+        sy = cy + (xx - cx) * np.sin(th) * ry / rx + (yy - cy) * np.cos(th)
+        sx = np.clip(sx.round().astype(int), 0, W - 1); sy = np.clip(sy.round().astype(int), 0, H - 1)
+        ok = todo & ~mark[sy, sx]
+        fill[ok] = t[sy[ok], sx[ok]]; todo &= ~ok
+    for f in (0.3, 0.45, 0.6):                              # near the centre every turned copy is marked too: taken from further out on the same line
+        if not todo.any(): break
+        r = np.maximum(np.hypot((xx - cx) / rx, (yy - cy) / ry), 1e-3); k = (r + f) / r
+        sx = np.clip((cx + (xx - cx) * k).round().astype(int), 0, W - 1); sy = np.clip((cy + (yy - cy) * k).round().astype(int), 0, H - 1)
+        ok = todo & ~mark[sy, sx] & (r + f < 0.8)
+        fill[ok] = t[sy[ok], sx[ok]]; todo &= ~ok
+    m = gaussian_filter(mark.astype(float), 1.5)[..., None]
+    return t * (1 - m) + fill * m
 
 
 def grade(rgb, sat_max, contrast, base_lum, tone=0.85):
@@ -74,26 +114,8 @@ def paint(spec: dict, outdir: Path) -> dict:
     yy, xx = np.mgrid[0:H, 0:W]; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
     rr = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) if spec.get("round") else np.maximum(abs(xx - cx) / rx, abs(yy - cy) / ry)
     inside = rr < 1
-    if spec.get("lift"):                                     # the held texture's own painted mark lifted out of the field
-        bg = smooth(lum, max(31, W // 10))
-        mark = inside & (rr < 0.82) & ((bg - lum > 12) | (sat_of(t) - sat_of(smooth(t, max(31, W // 10))) > 0.18))
-        mark = binary_dilation(mark, iterations=max(4, W // 150))
-        # filled from the piece's own ground: on a disc the same ring turned about its centre (the weave runs round
-        # it, so a turned copy matches), on a board the field shifted sideways along the grain; first unmarked wins
-        fill = t.copy(); todo = mark.copy()
-        steps = [70, 140, 210, 280, 35, 105, 175, 245, 315] if spec.get("round") else [0.3, -0.3, 0.15, -0.15, 0.45, -0.45]
-        for d in steps:
-            if not todo.any(): break
-            if spec.get("round"):
-                th = np.radians(d); sx = cx + (xx - cx) * np.cos(th) - (yy - cy) * np.sin(th) * rx / ry
-                sy = cy + (xx - cx) * np.sin(th) * ry / rx + (yy - cy) * np.cos(th)
-            else:
-                sx, sy = xx + d * (x1 - x0), yy
-            sx = np.clip(sx.round().astype(int), 0, W - 1); sy = np.clip(sy.round().astype(int), 0, H - 1)
-            ok = todo & ~mark[sy, sx] & inside[sy, sx]
-            fill[ok] = t[sy[ok], sx[ok]]; todo &= ~ok
-        m = gaussian_filter(mark.astype(float), 1.5)[..., None]
-        t = t * (1 - m) + fill * m; lum = t @ [0.299, 0.587, 0.114]
+    if spec.get("lift"):
+        t = lift(t, (x0, y0, x1, y1), bool(spec.get("round"))); lum = t @ [0.299, 0.587, 0.114]
     weave = lum / max(np.median(lum[inside]), 1)                 # the grain's or weave's light and dark, about 1
     st = spec.get("stain", 0.25)
     if st:                                                   # the ground stained darker towards the rim, unevenly

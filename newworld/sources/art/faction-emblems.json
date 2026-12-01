@@ -77,6 +77,31 @@
    "name": "3. Sharpness",
    "verdict": "pass",
    "did": "Real-ESRGAN (x2, on Fal) was tried over all nine colour textures; shrunk back, its copies matched the originals by only 0.81 to 0.94 (the check asks 0.9): it smooths away the cloth's fine weave. So the cloth is enlarged here (Lanczos, 1,024 by 2,048) and the mark painted at that size from the 2,048-pixel stencil, which keeps the weave and makes the mark's edge sharp. The normal map is the game's own file, used as it is (nothing of it is shipped)."
+  },
+  {
+   "id": "rework",
+   "name": "Reworked as Skyrim dyes a banner",
+   "verdict": "for your look",
+   "did": "Each cloth's colour brought down to a natural dye (median saturation 0.30). Each emblem dyed at two to three times the field's brightness (darker than the field on a pale cloth), tinted toward the field, broken by the weave, and faded toward the foot and the edges. The Company's and the Blackguards' heirs' banners moved off the pale linen onto dyed cloths. The two scratched marks are toned to the cloth but still findable close to. Shown straight, as the game hangs them (the model's own rest pose leans 27 degrees).",
+   "looked": "Round 1: the reader found the fields 'saturated digital' and the emblems printed on top, with the linen reading as sacking. Round 2 fixed the fields and the linen; round 3 brought up the Lampbearers' gold, which had sunk into the black.",
+   "images": [
+    [
+     "faction-emblems.r1.png",
+     "Round 1 beside the Stormcloak banner"
+    ],
+    [
+     "faction-emblems.r2.png",
+     "Round 2"
+    ],
+    [
+     "faction-emblems.r3.png",
+     "Round 3"
+    ],
+    [
+     "faction-emblems.r4.png",
+     "All nine, final"
+    ]
+   ]
   }
  ],
  "best": "archwardens",
