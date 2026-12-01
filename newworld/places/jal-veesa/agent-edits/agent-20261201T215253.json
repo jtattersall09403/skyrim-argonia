@@ -1,0 +1,465 @@
+{
+ "save_id": "agent-20261201T215253",
+ "place_id": "jal-veesa",
+ "name": "signs: the hung pieces filed as clutter, as signhang files them (#108 item 37)",
+ "at": "2026-12-01T21:52:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "static",
+    "pos": [
+     -83730.0,
+     173398.56,
+     1276.49
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel elders' own hanging, the clawed hide banner, beside the door of the elders' hut (Vosh-Leera's): the house the town is ruled from, facing the bridge that comes to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83730.0,
+     173398.56,
+     1276.49
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Veesa-Teeleel elders' own hanging, the clawed hide banner, beside the door of the elders' hut (Vosh-Leera's): the house the town is ruled from, facing the bridge that comes to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83748.91,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83748.91,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -83711.09,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83711.09,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the elders' hide banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "static",
+    "pos": [
+     -84358.89,
+     169042.73,
+     528.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the jetty market's sign: a woven reed-mat trade banner with the general trader's mark on the post beside the store's door, facing the lane from the fish racks; reed mats are what the market sells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     -84358.89,
+     169042.73,
+     528.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the jetty market's sign: a woven reed-mat trade banner with the general trader's mark on the post beside the store's door, facing the lane from the fish racks; reed mats are what the market sells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETTIEA",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -84353.39,
+     169028.91,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84353.39,
+     169028.91,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETTIEB",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "static",
+    "pos": [
+     -84364.54,
+     169056.49,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84364.54,
+     169056.49,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNSPELLSDISC",
+   "before": {
+    "id": "jal-veesa.SIGNSPELLSDISC",
+    "base": "ArgoniaOwn.esp:00D214",
+    "kind": "static",
+    "pos": [
+     -85270.81,
+     173625.0,
+     1146.0
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Jeshun-Tal the weir-warden sells Water and Cure spells from his house: the spell seller's woven disc, flat on his wall beside the door, facing the walkway that comes straight to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSPELLSDISC",
+    "base": "ArgoniaOwn.esp:00D214",
+    "kind": "clutter",
+    "pos": [
+     -85270.81,
+     173625.0,
+     1146.0
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Jeshun-Tal the weir-warden sells Water and Cure spells from his house: the spell seller's woven disc, flat on his wall beside the door, facing the walkway that comes straight to it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-01T21:52:53Z"
+  }
+ ]
+}
