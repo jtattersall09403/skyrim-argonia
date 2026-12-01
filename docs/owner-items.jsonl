@@ -80,3 +80,8 @@
 {"kind": "status", "issue": 111, "at": "2026-11-30T23:28:50Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/111#issuecomment-7295165103"}
 {"kind": "status", "issue": 99, "at": "2026-11-30T23:28:58Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/99#issuecomment-7295167492"}
 {"kind": "status", "issue": 108, "at": "2026-11-30T23:48:54Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/108#issuecomment-7295555614"}
+{"kind": "item", "issue": 94, "k": 17, "comment": 7304212843, "date": "2026-12-01", "item": "Signs: ours look bad (flat, one high-contrast colour each); say what we are aiming for; rework them in a loop beside their Skyrim equivalent with a look at each round", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 94, "k": 18, "comment": 7304212843, "date": "2026-12-01", "item": "The sign board itself looks Nordic; a table of our real architectural styles against the trades, each cell: a held sign that fits, else one from a mod, else to be made; then make those one at a time against a comparator", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 94, "k": 19, "comment": 7304212843, "date": "2026-12-01", "item": "Emblems still will not load in the explorer (held models may go on the private page)", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 94, "k": 20, "comment": 7304212843, "date": "2026-12-01", "item": "Banners: single flat colours will look bad too; compare with Skyrim's banners and how they vary, wear and discolour", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 94, "at": "2026-12-01T07:35:46Z", "url": ""}
