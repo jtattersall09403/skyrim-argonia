@@ -66,3 +66,38 @@ def test_trade_banner_hangs_upright_from_its_rod_across_the_beam():
     assert math.isclose(p[:, 2].max(), rod[2], abs_tol=0.5)  # its top edge on the rod's middle
     assert rod[2] < 230 - 18 * 0.6 - sh.TIE + 1             # the rod under the beam by the ties' drop
     assert abs(np.ptp(p[:, 2]) - 183 * 0.55) < 2             # 1.5 m long at the trade banner's scale
+
+
+def test_wall_disc_lies_on_the_wall_face_out_picture_upright():
+    got = sh.wall_disc("p", "T", "disc", [10, 0, 150], 90, wall(10.0), BOUNDS, "w")
+    r = got["row"]
+    assert r["id"] == "p.SIGNTDISC" and r["scale"] == sh.WALL_DISC_SCALE
+    back = world_points(r, [[16.6, 0, 27.2], [-16.6, 0, 27.2], [0, 16.6, 27.2], [0, -16.6, 27.2]])
+    face = world_points(r, [[0, 0, 31.5]])[0]
+    assert np.allclose(back[:, 0], 10 + sh.GAP, atol=0.01)   # its back just off the wall's face
+    assert face[0] > back[:, 0].max()                         # the painted face (model +Z) out
+    assert math.isclose(back[:, 2].mean(), 150, abs_tol=0.01)  # its centre at z
+    top, bottom = world_points(r, [[0, 16.6, 31.5], [0, -16.6, 31.5]])
+    assert top[2] > bottom[2] and abs(top[1] - bottom[1]) < 0.01   # the picture's top (model +Y, seen on the disc) up
+
+
+def test_flat_on_rod_rod_let_into_the_post_cloth_on_its_front_ties_over_it():
+    a = math.radians(27)
+    tip = [-183 * math.sin(a), 0, -183 * math.cos(a)]
+    tris = np.array([[[0, -45, 0], [0, 45, 0], [tip[0], 45, tip[2]]], [[0, -45, 0], [tip[0], 45, tip[2]], [tip[0], -45, tip[2]]]])
+    rows = {r["id"].split("SIGNT")[-1]: r for r in sh.flat_on_rod("p", "T", "b", tris, 27, [10, 0, 300], 90, wall(10.0),
+                                                                  BOUNDS, "w", 0.4)}
+    assert set(rows) == {"ROD", "BANNER", "TIEA", "TIEB"}
+    rod = world_points(rows["ROD"], [[-11, 0, 0], [11, 0, 0], [0, -71, 0], [0, 71, 0], [0, 0, 9]])
+    assert math.isclose(rod[:2, 0].min(), 10 - sh.SET_IN, abs_tol=0.01)   # its back let into the wall
+    assert np.ptp(rod[2:4, 0]) < 0.01 and np.ptp(rod[2:4, 1]) > 50       # along the wall
+    assert math.isclose(rod[:4, 2].mean(), 300, abs_tol=0.01)
+    p = world_points(rows["BANNER"], tris.reshape(-1, 3))
+    assert np.ptp(p[:, 0]) < 1.0                                         # upright
+    assert math.isclose(p[:, 0].min(), rod[:2, 0].max() + sh.GAP, abs_tol=0.01)   # its back on the rod's front
+    assert math.isclose(p[:, 2].max(), 300, abs_tol=0.01)               # its top on the rod's middle
+    for k in "AB":
+        t = world_points(rows[f"TIE{k}"], [[0, 0, 0], [0, 0, -62]])
+        assert t[0, 2] > rod[4, 2] and t[1, 2] < 300 - 9 * 0.4           # over the rod's top, down past its underside
+        assert t[0, 0] > p[:, 0].max()                                   # in front of the cloth
+        assert abs(t[0, 1]) < 45 * 0.4                                   # at the cloth's top corners

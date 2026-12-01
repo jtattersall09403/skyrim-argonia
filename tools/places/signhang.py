@@ -1,9 +1,12 @@
-"""`python -m tools.places signhang <place> <sign key> [--kind disc|banner|flat] --on <ref id> --at x,y,z --facing deg
---why "<why>" [--tag T] [--space S] [--out ops.json]`: a sign or banner hung as place-dressing hangs it, by the real
-triangles of what it hangs from, as the studio's own ref.add ops for `look <place> op <ops.json>`.
+"""`python -m tools.places signhang <place> <sign key> [--kind disc|banner|flat|walldisc] [--rod] --on <ref id>
+--at x,y,z --facing deg --why "<why>" [--tag T] [--space S] [--scale s] [--out ops.json]`: a sign or banner hung as
+place-dressing hangs it, by the real triangles of what it hangs from, as the studio's own ref.add ops for
+`look <place> op <ops.json>`.
 
 disc: the woven trade disc on a beam. banner: a trade banner as a blade sign, on a rod tied under the same beam.
-flat: a banner (a faction's, a hanging) flat on a wall, its back on the wall's face, its top at z.
+flat: a banner (a faction's, a hanging, a trade banner) flat on a wall, its back on the wall's face, its top at z;
+with --rod, on a rod let into the wall or a post's front, its top on the rod's middle at z, two ties over the rod.
+walldisc: the woven disc laid flat on a wall or post, painted face out, picture upright, its centre at z.
 
 The hanging (newworld/sources/art/trade-marks.json, build.disc.hang): King of the Murkmire's short beam at 0.6 let into
 the post or wall it hangs from, its top at z; two painted discs back to back under its outer end, 12 cm below it on two
@@ -168,7 +171,7 @@ def end_face(bounds: dict, facing: float) -> np.ndarray:
 
 
 def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, facing: float, wall_tris: np.ndarray,
-         why: str, scale: float = 1.0) -> dict:
+         why: str, scale: float = 1.0, clear: float = -math.inf) -> dict:
     """A banner hung flat on a wall, its back on the wall's real face: Incaendo's banner model (every faction banner on
     it) hangs from its origin with its cloth along model Y and down -Z, its face toward -X, leaning `lean` degrees at
     rest; turned upright, model -X -> out, Y -> side, Z -> up, its top at at.z. The wall's depth is read by rays
@@ -189,7 +192,7 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
             deps.append(200.0 - t)
     if len(deps) < len(pts) * 0.8:
         raise ValueError(f"only {len(deps)} of {len(pts)} points of the banner's back meet the wall: move --at")
-    d = max(deps) + GAP                                       # clear of the wall's outermost point behind it
+    d = max(max(deps) + GAP, clear)                           # clear of the wall's outermost point behind it (and of a rod)
     R = W @ Ry
     origin = at + out * (d + back)                           # model origin so that back -> d out, top -> at.z
     origin[2] = at[2] - top
@@ -198,6 +201,72 @@ def flat(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, f
 
 
 GAP = 0.5
+WALL_DISC_SCALE = 1.5                             # a disc laid on a wall: 71 cm across, under a low eave
+ROD_SCALE = 0.4                                   # a flat hanging's rod: the beam's log at 57 units, 13 by 11 cm
+
+
+def _wall_depth(wall_tris: np.ndarray, at: np.ndarray, out: np.ndarray, offsets) -> list[float]:
+    """The wall's surface distance out from `at` along out, by rays inward through each offset point (world axes)."""
+    deps = []
+    for w in offsets:
+        t = _ray_mesh(at + w + out * 200.0, -out, wall_tris)
+        if t is not None:
+            deps.append(200.0 - t)
+    return deps
+
+
+def wall_disc(place: str, tag: str, sign: str, at, facing: float, wall_tris: np.ndarray, bounds: dict, why: str,
+              scale: float = WALL_DISC_SCALE) -> dict:
+    """A woven disc laid flat on a wall or post, as Mud Mother Grove hangs its wall discs: its painted face (model +Z,
+    the drum's top) out, the picture upright (model +Y up the wall, as the disc's painted mark reads), its centre at at, its back GAP off the wall's
+    outermost point behind it (rays inward over the back's rim and middle)."""
+    out, side, up = frame(facing)
+    R = np.column_stack([-side, up, out])                    # model X -> -side, Y -> up, Z -> out (a proper turn)
+    lo, hi = (np.asarray(v, float) for v in bounds[sign])
+    rad = max(hi[0] - lo[0], hi[1] - lo[1]) * scale / 2
+    at = np.asarray(at, float)
+    ring = [side * rad * math.cos(a) + up * rad * math.sin(a) for a in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+    deps = _wall_depth(wall_tris, at, out, ring + [side * 0.0])
+    if len(deps) < 14:
+        raise ValueError(f"only {len(deps)} of 17 points of the disc's back meet the wall: move --at")
+    d = max(deps) + GAP
+    origin = at + out * d - scale * R @ np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
+    return {"row": _row(f"{place}.SIGN{tag}DISC", sign, "static", origin, R, scale, why), "wall_spread": round(max(deps) - min(deps), 1)}
+
+
+def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, facing: float,
+                wall_tris: np.ndarray, bounds: dict, why: str, scale: float = 1.0) -> list[dict]:
+    """A hanging laid on a wall or a post's front on a rod: the rod (the beam's log at ROD_SCALE, along the wall, a
+    hand longer than the cloth is wide unless the beam is longer) let SET_IN into the wall's outermost point along its
+    length, its middle at at.z; the cloth turned upright as `flat`, its top on the rod's middle and its back GAP off
+    the rod's front (and off the wall below it); two ties over the rod at the cloth's top corners."""
+    out, side, up = frame(facing)
+    at = np.asarray(at, float)
+    blo, bhi = (np.asarray(v, float) for v in bounds[BEAM])
+    rod_half_out = (bhi[0] - blo[0]) * ROD_SCALE / 2
+    rod_d = (bhi[2] - blo[2]) * ROD_SCALE
+    rod_len = (bhi[1] - blo[1]) * ROD_SCALE
+    deps = _wall_depth(wall_tris, at, out, [side * s + up * u for s in np.linspace(-rod_len / 2, rod_len / 2, 9)
+                                            for u in (-rod_d / 2, 0.0, rod_d / 2)])
+    if len(deps) < 9:
+        raise ValueError(f"only {len(deps)} of 27 points along the rod meet the wall or post: move --at")
+    rod_c = at + out * (max(deps) - SET_IN + rod_half_out)
+    Rr = np.column_stack([-out, side, up])                   # model X -> -out, Y (its length) -> side, Z -> up
+    rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - ROD_SCALE * Rr @ ((blo + bhi) / 2), Rr, ROD_SCALE, why)
+    front = max(deps) - SET_IN + 2 * rod_half_out
+    got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale, clear=front + GAP)
+    P = tris.reshape(-1, 3) @ _upright(tris, lean).T * scale
+    width = np.ptp(P[:, 1])
+    rlo, rhi = (np.asarray(v, float) for v in bounds[ROPE])
+    tie_scale = round((rod_d + 6.0) / (rhi[2] - rlo[2]), 3)  # over the rod's top and down past its underside
+    head = P[P[:, 2] > P[:, 2].max() - 0.1 * np.ptp(P[:, 2])]     # the cloth's top band, where the ties go over it
+    cloth_front = front + GAP + np.ptp(head[:, 0]) + 1.0
+    rows = [rod, got["row"]]
+    for k, a in enumerate((-1, 1)):
+        p = at + side * a * (width / 2 - TIE_IN) + out * cloth_front
+        p[2] = at[2] + rod_d / 2 + 2.0
+        rows.append(_row(f"{place}.SIGN{tag}TIE{'AB'[k]}", ROPE, "static", p, Rr, tie_scale, why))
+    return rows
 
 
 def _upright(tris: np.ndarray, lean: float) -> np.ndarray:
@@ -235,8 +304,10 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="signhang", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
     ap.add_argument("sign", help="the sign's or banner's base key (search palette)")
-    ap.add_argument("--kind", choices=("disc", "banner", "flat"), default="disc",
-                    help="disc: a woven disc on a beam; banner: a trade banner on a rod under a beam; flat: a banner on the wall")
+    ap.add_argument("--kind", choices=("disc", "banner", "flat", "walldisc"), default="disc",
+                    help="disc: a woven disc on a beam; banner: a trade banner on a rod under a beam; flat: a banner on "
+                         "the wall (--rod: on a rod set into the wall or post, with ties); walldisc: a disc laid on the wall")
+    ap.add_argument("--rod", action="store_true", help="flat: the hanging on a rod let into the wall or post, with two ties")
     ap.add_argument("--on", required=True, help="the post or wall it hangs from (a ref id or its last characters)")
     ap.add_argument("--at", required=True, help="x,y on the post's surface; z the beam's top (flat: the banner's top)")
     ap.add_argument("--facing", type=float, required=True, help="the heading out from the wall, degrees (0 north, 90 east)")
@@ -245,7 +316,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--space", default="exterior")
     ap.add_argument("--out", help="write the ops here, for `look <place> op <file>`")
     ap.add_argument("--lean", type=float, default=27.0, help="banner, flat: the Incaendo model's lean at rest, taken out")
-    ap.add_argument("--scale", type=float, help="banner, flat: the banner's scale (banner 0.55, flat 1.0)")
+    ap.add_argument("--scale", type=float, help="the hung piece's scale (banner 0.55, flat 1.0, walldisc 1.5)")
     a = ap.parse_args(argv)
     from tools.places.look import outline
     post, bases = _load(a.place, a.space, a.on)
@@ -258,7 +329,13 @@ def main(argv: list[str]) -> int:
     at = np.array([float(v) for v in a.at.split(",")])
     bounds = _bounds([BEAM, ROPE, CHIME, a.sign], bases)
     said = {}
-    if a.kind == "flat":
+    if a.kind == "walldisc":
+        got = wall_disc(a.place, a.tag, a.sign, at, a.facing, Tw, bounds, a.why, a.scale or WALL_DISC_SCALE)
+        rows, said = [got["row"]], {"wall_spread": got["wall_spread"]}
+    elif a.kind == "flat" and a.rod:
+        rows = flat_on_rod(a.place, a.tag, a.sign, outline.model_tris(bases[a.sign]["model"]), a.lean, at, a.facing, Tw,
+                           bounds, a.why, a.scale or 1.0)
+    elif a.kind == "flat":
         got = flat(a.place, a.tag, a.sign, outline.model_tris(bases[a.sign]["model"]), a.lean, at, a.facing, Tw, a.why,
                    a.scale or 1.0)
         rows, said = [got["row"]], {"wall_spread": got["wall_spread"]}

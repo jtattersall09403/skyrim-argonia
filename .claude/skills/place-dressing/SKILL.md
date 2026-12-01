@@ -143,10 +143,11 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 **Practical facts.**
 - Incaendo's banner model, and every faction banner and trade banner on it, leans 27 degrees at rest. `signhang`
   turns it upright (`--lean`, 27 by default), and a swap of one is turned upright by hand. A Morrowind shop banner (the Whiterun hall banner model) is turned 37 degrees to hang straight.
-- Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind disc|banner|flat --on <post
-  or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out ops.json`, then `look <place> op ops.json`, looked at
-  and committed. `--on` names the piece it hangs from; `--at` is a point on that piece's surface (x, y) and the
-  height of the beam's top (z), about 2.9 m over the ground so the lowest edge clears a head; `--facing` is the
+- Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind
+  disc|banner|flat|walldisc [--rod] --on <post or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out
+  ops.json`, then `look <place> op ops.json`, looked at and committed. `--on` names the piece it hangs from; `--at`
+  is a point on that piece's surface (x, y) and the height of the beam's top (z), about 2.9 m over the ground so the
+  lowest edge clears a head (flat and walldisc: the heights below); `--facing` is the
   heading out from the wall (0 north, 90 east). It reads the real triangles of the post or wall and writes every
   piece of the hanging as rows named `<place>.SIGN<T><PART>`:
   - `disc`: the woven disc hangs from a short beam let 3 cm into the post. Two discs hang back to back, 12 cm under
@@ -154,7 +155,12 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   - `banner`: a trade banner hangs as a blade sign, its top on a rod tied under the same beam. It is turned
     upright and its face looks across the street.
   - `flat`: a faction banner or a hanging is turned upright and laid on a wall, its back on the wall's face and its
-    top at z.
+    top at z. With `--rod` it hangs from a rod let into the wall or into a post's front face, its top on the rod's
+    middle at z, its back on the rod's front, and two ties go over the rod at its top corners. A trade banner hung this
+    way is the shop's sign where the eave is too low for a beam: on the face of the post beside the door that the
+    way in looks at, scaled so its foot is at about waist to chest height.
+  - `walldisc`: the woven disc is laid flat on a wall or a post, its painted face out and its picture upright, its
+    centre at z (about 1.6 m up), 71 cm across by default. Use it under a low eave, beside the door the walk comes to.
   To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk.
 - A sign hangs where a walker sees it from the way in, by Hang on a wall (Lights, above), and is looked at from the
   street at eye level.
