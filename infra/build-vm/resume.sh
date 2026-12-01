@@ -41,6 +41,9 @@ for log in "$JOBS"/plugin-*.log "$JOBS"/deploy-*.log; do
   [ -f "$JOBS/$n.rc" ] || [ "$(date -r "$log" +%F)" != "$today" ] || echo "interrupted: $n"
 done
 
+# One lead session at a time: dead windows (no Claude under them, no client attached) are closed first, so a session
+# left behind by a Claude that ended does not block this start or pile up (tooling/session_tidy.sh).
+[ $DRY = 1 ] || "$(dirname "$0")/../../tooling/session_tidy.sh" >/dev/null
 if [ $DRY = 0 ] && tmux has-session -t argonia 2>/dev/null; then exit 0; fi
 
 CLAUDE="claude --permission-mode auto --model claude-fable-5-2 --effort medium"
@@ -117,6 +120,12 @@ case "$mode" in
   wake)   prompt=infra/build-vm/prompts/wake.md ;;
   idle)   prompt="" ;;
 esac
+# Every start is reachable from the owner's Claude app and browser by Remote Control, named so he can pick it out:
+# "argonia <UTC date and time> <mode>", with the owner issue that woke it on a wake.
+issue=""
+[ "$mode" = wake ] && [ $DRY = 0 ] && issue=$(python3 -I "$REPO/tooling/owner_inbox.py" --unread --peek 2>/dev/null | grep -oE '#[0-9]+' | head -1 || true)
+rcname="argonia $(date -u '+%F %H:%M') $mode${issue:+ $issue}"
+BASE=$CLAUDE; CLAUDE="$BASE --remote-control \"$rcname\""
 case "$session" in
   continue) cmd="$CLAUDE --continue \"\$(cat $prompt)\" || $CLAUDE \"\$(cat $prompt)\"" ;;
   fresh)    cmd="$CLAUDE \"\$(cat $prompt)\"" ;;
@@ -131,10 +140,11 @@ logger -t argonia-resume "boot mode: $mode ($start start), $session session: $wh
 # The tmux server is started in a scope of its own: started inside this unit it dies with it, at once when a timer's
 # oneshot (the watchdog, the owner wake) ends, and at boot whenever a later line of this script fails.
 scope=(); [ -n "${INVOCATION_ID:-}" ] && scope=(systemd-run --user --scope --quiet --collect)
-"${scope[@]}" tmux new-session -d -s argonia -c "$REPO" "bash -lc '$cmd; exec bash'"
+"${scope[@]}" tmux new-session -d -s argonia -c "$REPO" "bash -lc '$cmd'"
 
 # Parallel lanes (owner, 2026-10-29): --continue resumes only the newest session. On a resume, every other session
-# that wrote its transcript within 30 minutes of the newest was working too; each gets its own window.
+# that wrote its transcript within 30 minutes of the newest was working too; each gets its own window. A window closes
+# when its Claude exits (no shell is kept behind), so nothing is left to pile up.
 if [ "$lanes" = on ]; then
   prompt=infra/build-vm/prompts/resume.md
   dir="$HOME/.claude/projects/$(echo "$REPO" | tr '/' '-')"
@@ -143,7 +153,7 @@ if [ "$lanes" = on ]; then
   [ -n "$newest" ] && find "$dir" -maxdepth 1 -name '*.jsonl' ! -path "$newest" -newermt "$(date -u -d "$(stat -c %y "$newest") - 30 min" +%FT%TZ)" |
     while read -r f; do
       id=$(basename "$f" .jsonl)
-      tmux new-window -t argonia -n "lane-${id:0:8}" -c "$REPO" "bash -lc '$CLAUDE --resume $id \"\$(cat $prompt)\"; exec bash'"
+      tmux new-window -t argonia -n "lane-${id:0:8}" -c "$REPO" "bash -lc '$BASE --remote-control \"$rcname lane-${id:0:8}\" --resume $id \"\$(cat $prompt)\"'"
       logger -t argonia-resume "also resumed session $id"
     done
 fi

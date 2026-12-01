@@ -97,6 +97,34 @@ def test_an_owner_reply_after_a_clean_stop_starts_fresh(tmp_path):
     assert idle["mode"] == "idle" and "prompts" not in idle["command"]
 
 
+def test_every_start_is_named_for_remote_control(tmp_path):
+    for kw in ({"marker": True, "owed": True, "age_min": 600}, {"age_min": 5}, {"marker": True, "age_min": 600}):
+        cmd = dry(tmp_path, "", full=True, **kw)["command"]
+        assert '--remote-control "argonia 20' in cmd
+
+
+def test_tidy_closes_dead_windows_only(tmp_path):
+    """On a tmux server of its own: a window whose Claude ended is closed; one running claude stays."""
+    import shutil
+    sock = f"argonia-test-{os.getpid()}"
+    fake = tmp_path / "claude"
+    fake.write_text("#!/bin/sh\nsleep 300\n")
+    fake.chmod(0o755)
+    t = ["tmux", "-L", sock]
+    try:
+        subprocess.run(t + ["new-session", "-d", "-s", "argonia", "-n", "live", f"bash -c '{fake}; true'"], check=True)
+        subprocess.run(t + ["new-window", "-t", "argonia", "-n", "dead", "sleep 300"], check=True)
+        time.sleep(0.5)
+        tidy = Path(__file__).resolve().parents[2] / "tooling" / "session_tidy.sh"
+        out = subprocess.run(["bash", str(tidy)], env=dict(os.environ, TMUX_SOCKET=sock),
+                             capture_output=True, text=True).stdout
+        names = subprocess.run(t + ["list-windows", "-F", "#W"], capture_output=True, text=True).stdout.split()
+        assert names == ["live"], (out, names)
+    finally:
+        subprocess.run(t + ["kill-server"], capture_output=True)
+    assert shutil.which("tmux")
+
+
 HANDOVER = Path(__file__).resolve().parents[2] / "tooling" / "handover.py"
 sys.path.insert(0, str(HANDOVER.parent))
 import handover  # noqa: E402

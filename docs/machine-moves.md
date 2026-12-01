@@ -164,6 +164,13 @@ handed back gets a new agent of its type on its worktree with its whole brief, t
 handed back is landed. Permissions are the same either way: both run
 `claude --permission-mode auto --model claude-fable-5-2 --effort medium` with the project's `.claude/settings.json`.
 
+Every start carries `--remote-control "argonia <UTC date and time> <mode>"` (with the owner issue that woke it on a
+wake), so the owner can open it from the Claude app or the browser by that name. One lead session runs at a time, in
+tmux session `argonia`: a window closes when its Claude exits (no shell is kept behind), and `tooling/session_tidy.sh`
+(the watchdog every 2 minutes, and `resume.sh` before a start) closes any window with no Claude process under its pane
+and no client attached. A window with a live Claude is never closed. The idle stop powers the machine off, which ends
+the session with it; after a clean stop the session waits at its prompt until then.
+
 ## Interrupts: the job queue survives a reboot
 
 The build VM is a spot instance (reclaimed twelve times on 2026-11-02) and comes back within minutes. Every
