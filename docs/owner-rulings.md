@@ -1644,3 +1644,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   for the place, let place drafters decide case by case".
 - **The Company factor's sign** goes on the blank Imperial and timber board sign model, not a plank.
 - **The Morrowind-style Dunmer shop banners** are accepted "for where they are appropriate".
+
+## 2026-12-01: drafters know the signs and banners, and use them by judgement (in session)
+
+- His words: "make sure [place drafters] know about the availability of all these things we're making, can find
+  them easily in the index, are directed about when to put them in as 'swaps' or placed pieces for a place's identity
+  (or identity of a specific locale or thing or whatever within a place as well - e.g. ships, shops, halls, camp
+  grounds, forts, whatever - don't be restrictive - basically just want to be clear that place drafters have these
+  things available and should use their judgment place by place and case by case about exactly where and when and
+  how to use them)".
+- The rule: every sign and banner we hold or make (faction banners, Argonian disc marks, trade banners in leather,
+  reed, crocodile and snakeskin, the Morrowind shop banners, the held inn and trade boards, the Company's board) is in
+  the piece index under plain words, and the place skills present them as a palette with what each is for; where,
+  when and how is the drafter's judgement, place by place. The skills give no list of permitted spots.
+- Also ruled the same day: the smith's disc mark shows a knapped stone blade and its tool, not a leaf and flames;
+  crocodile and snakeskin trade banners are kept, with a pale emblem painted over the pattern; the Brethren's second
+  weapon is a plain-shafted boat hook; the Lampbearers' lantern has no rays; the Company's board keeps its dark ship,
+  centred.
