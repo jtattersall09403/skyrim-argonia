@@ -192,7 +192,7 @@
       "trade": "inn",
       "count": 26,
       "verdict": "held",
-      "piece": "held: Jokerine's inn board (jokerine-misc-resources, Pt 17 Generic Signs/SignInn.nif: a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
+      "piece": "held: Jokerine's inn board (static ArgoniaOwn.esp:00C3DD, found by \"inn sign\": a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
       "comparator": "signriverwoodsleepinggiantinn01.nif (out/newart/trade-signs/held/inn-sheet.png)"
     },
     {
@@ -207,7 +207,7 @@
       "trade": "spells",
       "count": 9,
       "verdict": "held",
-      "piece": "jokerine-misc-resources SignMagic1"
+      "piece": "Valenwood.esp:0B60D8 (01magicsign, the BM&V mod's own static of Jokerine's SignMagic1 model, a magic mark on a blank board)"
     },
     {
       "style": "timber",
@@ -231,7 +231,7 @@
         "Uzu-Tegh"
       ],
       "verdict": "held",
-      "piece": "held: Jokerine's inn board (jokerine-misc-resources, Pt 17 Generic Signs/SignInn.nif: a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
+      "piece": "held: Jokerine's inn board (static ArgoniaOwn.esp:00C3DD, found by \"inn sign\": a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
       "comparator": "signriverwoodsleepinggiantinn01.nif (out/newart/trade-signs/held/inn-sheet.png)"
     },
     {

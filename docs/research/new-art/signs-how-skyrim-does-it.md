@@ -140,7 +140,7 @@ What each verdict is, cell by cell:
   buildings, and the vanilla boards fit the walls they hang on. Smith: the Whiterun or Riften blacksmith's iron
   horseshoe sign. Alchemist: the Whiterun or Riften alchemist (mortar and fumes, no Nordic motif). General trader:
   Whiterun or Windhelm general goods (the scales). Clothier: Solitude's Radiant Raiment (thread and needle). Spell
-  seller: Jokerine's `SignMagic1` (in `jokerine-misc-resources`, already a row in our stack). Bookseller: Dawn of
+  seller: `Valenwood.esp:0B60D8` (`01magicsign`, the BM&V mod's static of Jokerine's `SignMagic1` model). Bookseller: Dawn of
   Skyrim's `SignBookstore` (in `dawn-of-skyrim`, already a row). Only the **inn** has no vanilla board of its own: every vanilla inn
   sign carries the name and picture of one particular Skyrim inn. Jokerine's held inn board (a tankard, a loaf and wheat,
   no name) is held for any inn where the drafter judges it fits the place's culture.
@@ -241,12 +241,12 @@ One line per style and trade that has a place, with the places by name:
 - **BM&V towns, books** (Alten Corimont): held: dawn-of-skyrim SignBookstore (the bookshop board we hold; Jel has no written tradition, so the one bookseller of these towns is a foreign trade).
 - **Nordic and Imperial timber places, smith** (Gideon, Gul-Tej, Jarecai, Mir-Xal, Soulrest, Stormhold, Truowa, Tsonac): held: Skyrim.esm SignWRBlacksmith01 / DLC2SignRRBlacksmith01.
 - **Nordic and Imperial timber places, alchemist** (Gideon, Gul-Tej, Myroleon, Slough Point, Soulrest, Stormhold, Truowa, Tsonac, Uluo): held: Skyrim.esm SignWRAlchemyShop01 / SignRTAlchemyShop01.
-- **Nordic and Imperial timber places, inn** (Amalaja, Gaweja, Gideon, Gul-Tej, Hixinoag, Ixa-Ruu Farm, Mereweather Estate, Mir-Xal, Olvani, Reedfall Farm, Renhu, Sal-Axan, Slough Point, Soulrest, Stormhold, Surkina, Tal-Neesh Farm, Tapauo, Tenmal, Truowa, Tsonac, Uluo, Urvyn Farm, Wattle-Pool Farm, Xi-Inou, Yalugo): held: Jokerine's inn board (`jokerine-misc-resources`, Pt 17 `Generic Signs/SignInn.nif`: a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
+- **Nordic and Imperial timber places, inn** (Amalaja, Gaweja, Gideon, Gul-Tej, Hixinoag, Ixa-Ruu Farm, Mereweather Estate, Mir-Xal, Olvani, Reedfall Farm, Renhu, Sal-Axan, Slough Point, Soulrest, Stormhold, Surkina, Tal-Neesh Farm, Tapauo, Tenmal, Truowa, Tsonac, Uluo, Urvyn Farm, Wattle-Pool Farm, Xi-Inou, Yalugo): held: Jokerine's inn board (our static `ArgoniaOwn.esp:00C3DD`, found by "inn sign": a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
 - **Nordic and Imperial timber places, general** (Aroxhu, Badal, Gideon, Gul-Tej, Jarecai, Ka-Asei, Karketa, Khiar, Marzai, Mir-Xal, Naxan, Nemeon, Oxayo, Sal-Axan, Shalaia, Slough Point, Soulrest, Stonecut Quarry, Stormhold, Tapauo, Tidewatch Homestead, Truowa, Tsonac, Uluo, Xi-Inou, Yuva-Goli): held: Skyrim.esm SignWRGeneralGoods / SignWHGeneralGoods.
-- **Nordic and Imperial timber places, spells** (Aroxhu, Gideon, Hirecan, Jarecai, Soulrest, Stormhold, Tsonac, Uluo, Xibcan): held: jokerine-misc-resources SignMagic1.
+- **Nordic and Imperial timber places, spells** (Aroxhu, Gideon, Hirecan, Jarecai, Soulrest, Stormhold, Tsonac, Uluo, Xibcan): held: `Valenwood.esp:0B60D8` (`01magicsign`, the BM&V mod's own static of Jokerine's `SignMagic1` model).
 - **Nordic and Imperial timber places, clothier** (Aroxhu, Badal, Soulrest, Truowa): held: Skyrim.esm SignSRadiantRaiments.
 - **Nordic and Imperial timber places, books** (Hirecan, Xibcan): held: dawn-of-skyrim SignBookstore.
-- **Imperial stations, inn** (Bell Station, Uzu-Tegh): held: Jokerine's inn board (`jokerine-misc-resources`, Pt 17 `Generic Signs/SignInn.nif`: a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
+- **Imperial stations, inn** (Bell Station, Uzu-Tegh): held: Jokerine's inn board (our static `ArgoniaOwn.esp:00C3DD`, found by "inn sign": a tankard, a loaf and wheat on a vanilla-style board on its own post), where the drafter judges it fits the place's culture.
 - **Imperial stations, general** (Teth-Kasa Station): held: Skyrim.esm SignSbitsandPieces.
 - **Dunmer city, alchemist** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_alchemy_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindAlchemyBanner` (Journey to Baan Malur.esp:0529C8).
 - **Dunmer city, general** (Archon): held: Journey to Baan Malur's Morrowind shop banner `tx_bannerd_goods_01` on the vanilla Whiterun hall banner (`citybannerwhiterun01inside.nif`), placed as the mod's own movable static `MorrowindGoodsBanner` (:00AC74).

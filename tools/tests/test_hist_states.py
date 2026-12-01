@@ -79,8 +79,9 @@ def test_build_makes_then_keeps(tmp_path):
 
 
 def test_every_texture_set_names_a_made_output_or_a_source():
-    from tools.newart import banners
+    from tools.newart import banners, signs
     made = set(hist_states.PARAMS) | {banners.texture_path(p["id"]) for p in banners.spec()["pieces"]}
+    made |= {signs.texture_path(p["id"]) for p in signs.pieces()}   # the made trade signs, from their record
     for k, t in own_bases.TEXTURE_SETS.items():
         if t["diffuse"].startswith("textures/argonia/"):
             assert t["diffuse"] in made, k
