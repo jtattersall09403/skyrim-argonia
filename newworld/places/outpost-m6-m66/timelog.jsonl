@@ -175,3 +175,8 @@
 {"t": "phase", "at": 1796059663.07, "name": "check", "note": "", "pass": "p1796054333"}
 {"t": "phase", "at": 1796059675.82, "name": "land", "note": "", "pass": "p1796054333"}
 {"t": "pass", "at": 1796059676.02, "edge": "end", "what": "hide moved west out of sight, law chest, rebuild findings, old positions in prose (#108)", "pass": "p1796054333"}
+{"t": "pass", "at": 1796157595.62, "edge": "start", "what": "signs and banners: review needs and hang them (#108 item 37)", "id": "p1796157595", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a12c01a7fd2dca7a4", "branch": "worktree-agent-a12c01a7fd2dca7a4"}
+{"t": "phase", "at": 1796157688.73, "name": "dressing: signs and banners, read the place", "note": "", "pass": "p1796157595"}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "look", "sub": "overview", "kind": "looking", "start": 1796157689.49, "end": 1796157796.66, "secs": 107.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796157595", "args": "outpost-m6-m66 overview", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "look", "sub": "overview", "kind": "looking", "start": 1796157799.32, "end": 1796157867.1, "secs": 67.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796157595", "args": "outpost-m6-m66 overview", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "placemap", "sub": "", "kind": "other", "start": 1796157874.84, "end": 1796157886.77, "secs": 11.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796157595", "args": "outpost-m6-m66", "counts": {}}
