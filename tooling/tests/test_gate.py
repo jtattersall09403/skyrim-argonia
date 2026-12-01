@@ -280,3 +280,19 @@ def test_a_rules_not_globs_leave_those_paths_to_a_more_exact_rule():
     rule = {"globs": ["newworld/*"], "not": ["newworld/places/*/*"]}
     assert not gate._rule_hit("newworld/places/a/place.json", rule)
     assert gate._rule_hit("newworld/places/formid_blocks.json", rule)
+
+
+def test_a_lane_branch_gates_its_whole_change(tmp_path):
+    """A committed, clean lane tree run with plain `make check` compared nothing (2026-12-01): in a lane the base is
+    origin/main."""
+    import subprocess
+    from tooling import gate
+    g = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, text=True)
+    g("init", "-q", "-b", "main"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    (tmp_path / "a").write_text("1"); g("add", "a"); g("commit", "-qm", "one")
+    g("update-ref", "refs/remotes/origin/main", "HEAD")
+    assert gate.lane_branch(tmp_path) is False          # on main
+    g("checkout", "-qb", "lane")
+    assert gate.lane_branch(tmp_path) is False          # a lane with nothing of its own yet
+    (tmp_path / "a").write_text("2"); g("commit", "-qam", "two")
+    assert gate.lane_branch(tmp_path) is True

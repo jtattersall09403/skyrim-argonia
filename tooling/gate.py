@@ -530,6 +530,18 @@ def base_map_text(base: str | None, repo: Path = REPO) -> str | None:
         return None
 
 
+def lane_branch(repo: Path = REPO) -> bool:
+    """True in a lane: HEAD is not main's branch and carries commits origin/main lacks. Then plain `make check` means
+    the branch's whole change, as a landing runs it; without this a committed, clean lane tree gated nothing."""
+    try:
+        git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout.strip()
+        if git("rev-parse", "--abbrev-ref", "HEAD") == "main":
+            return False
+        return int(git("rev-list", "--count", "origin/main..HEAD")) > 0
+    except Exception:
+        return False
+
+
 def changed_paths(base: str | None, repo: Path = REPO) -> list[str]:
     def git(*a):
         return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout.split("\n")
@@ -645,6 +657,8 @@ def main(argv=None) -> int:
             return 2
         plan = Plan(full=True, reason=f"asked for ({a.why})")
     else:
+        if not a.base and not a.paths and lane_branch():
+            a.base = "origin/main"   # a lane's committed work is its change: a clean lane tree against HEAD is empty
         try:
             plan = pick(a.paths or changed_paths(a.base), base_map=base_map_text(a.base))
         except Exception as e:   # the picker never makes the gate weaker: any error runs everything
