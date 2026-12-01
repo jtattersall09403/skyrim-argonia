@@ -27,6 +27,9 @@ mudcrabs off the dock to the pool's far bank (g4). Save and finalise are his alo
 ## Last verdicts
 - spacing: 2 failing, both the sight test on the mudcrabs (switched off for creatures by a tool lane); no distance
   finding. promises --check PASS. draft plan PASS.
+- build and check 2026-12-01 (signs pass): 17/17 green, built check current; probe --all 0. Built plugin read
+  back: ArgoniaSignDiscTrader_OutpostM13M65 (STAT) swaps shape `drum` for its own TXST (argonia\signs\disc-trader.dds);
+  two placed refs name it. Captures: out/places/signs/outpost-m13-m65/.
 - build and check 2026-11-30 evening: 17/17 green. replay: 0 conflicts (g4: 5 ops kept as answered).
 - draft people (fixed stage): 0 rows changed; all 15 routines held as agent answers to his notes (g13, n4).
 - captures: ~/.argonia/scratch/places/outpost-m13-m65/ (dock from arrival, crabs, croc from each stop, barge).
