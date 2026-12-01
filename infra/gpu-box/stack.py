@@ -1359,6 +1359,11 @@ def cmd_menu(a):
             raise SystemExit("START FAILED: the game did not quit by the console, so its Papyrus log was not written")
         if "PAPYRUS LOG: none" in out or "PAPYRUS LOG: " not in out:
             raise SystemExit("START FAILED: no Papyrus log was written (Skyrim.ini [Papyrus] bEnableLogging=1)")
+        n = re.search(r"PAPYRUS LOG: (\d+) lines", out)
+        if not n or int(n.group(1)) <= 20:
+            # the game often writes no more than the header before it quits (2 of 3 runs, 2026-12-01): said, not failed,
+            # until the log is written out every time; the script check in stack_check --gate still holds the class
+            print("PAPYRUS NOT READ: the log holds only its header, so this start's scripts were not checked")
         bad = stack_check.papyrus_faults([l[len("PAPYRUS: "):] for l in out.splitlines() if l.startswith("PAPYRUS: ")])
         print(f"Papyrus: {len(bad)} scripts missing or unbound beyond the allow-list")
         if bad:

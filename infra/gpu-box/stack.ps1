@@ -454,6 +454,8 @@ public static class Kb {
           }
         }
         $plog = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"
+        # the log is written out a little after the process ends: wait (up to 60 s) for more than its 4-line header
+        for ($i = 0; $i -lt 60 -and @(Get-Content $plog -EA SilentlyContinue).Count -le 20; $i++) { Start-Sleep 1 }
         if ((Test-Path $plog) -and (Get-Item $plog).LastWriteTime -ge $t0) {
           "PAPYRUS LOG: $(@(Get-Content $plog).Count) lines"
           Select-String -LiteralPath $plog -Pattern 'cannot be bound|base types do not match|missing script|Cannot open store for class|Unable to bind script' |

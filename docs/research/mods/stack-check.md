@@ -19,7 +19,8 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    sets Skyrim.ini `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script
    ("Cannot open store for class", "Unable to bind script", "base types do not match", "cannot be bound", "missing
    script") whose script is in neither allow-list. It also fails when the game did not quit by the console or no log
-   was written. `PAPYRUS_ALLOW` in `tools/stack_check.py` accepts five property lines of the first read, each with
+   was written; a log that holds only its 4-line header (2 of 3 runs on 2026-12-01, the game had not written it out
+   when it quit) is reported as "PAPYRUS NOT READ" and does not fail the start. `PAPYRUS_ALLOW` in `tools/stack_check.py` accepts five property lines of the first read, each with
    its reason: four vanilla MQ101 scenes, whose aliases are empty because a coc start never runs the Helgen
    opening, and Odin's `ODN_PopulateList_Script`, whose Dawnguard spell list property points at a form of another
    type in Odin's own plugin.
