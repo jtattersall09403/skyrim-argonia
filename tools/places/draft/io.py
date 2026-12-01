@@ -178,7 +178,22 @@ def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]
             if b["key"] in missing:
                 out[b["key"]] = dict(b, nordic=False, kind=kind(b), source="argonia", has_model=True,
                                      text=descriptor(b, "Argonia"))
+    world = {k for k in set(keys) - set(out) if k.startswith("ArgoniaNewWorld.esm:")}
+    if world:   # the world file's copies of foreign bases, as their sources (draft_bundle.world_copies)
+        from tools.places.draft_bundle import WORLD_FORMIDS, world_copies
+        srcs = catalogue_bases(_copy_sources(WORLD_FORMIDS), path)
+        out.update({k: v for k, v in world_copies(srcs, WORLD_FORMIDS).items() if k in world})
     return out
+
+
+def _copy_sources(registry: Path) -> set[str]:
+    """The source keys of the world file's copies of foreign bases."""
+    try:
+        ids = json.loads(registry.read_text(encoding="utf-8"))["ids"]
+    except (OSError, ValueError, KeyError):
+        return set()
+    return {f"{p[2]}:{p[1]}" for block in ("base", "ground") for n in ids.get(block, {})
+            if (p := n.split(":"))[0] == "copy" and len(p) == 3}
 
 
 _CAT: dict = {}

@@ -67,8 +67,34 @@ def catalogue(path: Path | None = None) -> dict:
                 if b["key"] not in rows or any(b.get(f) != rows[b["key"]].get(f) for f in ("alt_tex", "model", "bounds")):
                     b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
                     rows[b["key"]] = b
+            rows.update(world_copies(rows))
         _catalogue.update(at=(str(p), m), rows=rows)
     return _catalogue["rows"]
+
+
+WORLD = "ArgoniaNewWorld.esm"
+WORLD_FORMIDS = ROOT / "newworld" / "sources" / "world_formids.json"
+
+
+def world_copies(rows: dict, registry: Path = WORLD_FORMIDS) -> dict:
+    """The world file's copies of foreign bases (ForeignCopy.cs: a copy keeps its source's every field, its model
+    among them, under an id of ours named `copy:<form id>:<plugin>` in the world's registry), as catalogue rows under
+    their key in the world file, so a place that places one (a bone totem copied from Curse of Cipactli) draws and is
+    judged whether or not the world places that base round the place. The catalogue reads no row of the world file."""
+    try:
+        ids = json.loads(registry.read_text(encoding="utf-8"))["ids"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    out = {}
+    for block in ("base", "ground"):
+        for name, fid in ids.get(block, {}).items():
+            parts = name.split(":")
+            if parts[0] != "copy" or len(parts) != 3:
+                continue
+            src, ours = f"{parts[2]}:{parts[1]}", f"{WORLD}:{int(fid, 16):06X}"
+            if src in rows and ours not in rows:
+                out[ours] = {**rows[src], "key": ours, "copy_of": src}
+    return out
 
 
 def jsonl(p: Path) -> list[dict]:
