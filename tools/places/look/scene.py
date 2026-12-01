@@ -81,6 +81,27 @@ def state(place_id: str, places: Path | None = None) -> dict:
             "working_tree": bool(dirty and dirty.stdout.strip()), "bundles": bundles}
 
 
+def cleared_ids(world_refs: list[dict], clears: list[dict]) -> set:
+    """The world refs the place's clear rows switch off, by the build's own rule (build.plan_clear): each row takes the
+    nearest world ref of its base within CLEAR_TOL in plan, one ref per row, so a plant the world reseated a little
+    since its row was written is still off, as it is in the game."""
+    from tools.places.build import CLEAR_TOL
+    by_base: dict[str, list[dict]] = {}
+    for w in world_refs:
+        if "pos" in w:
+            by_base.setdefault(w["base"], []).append(w)
+    off: set = set()
+    for c in clears:
+        best, bd = None, CLEAR_TOL
+        for w in by_base.get(c["base"], ()):
+            d = ((w["pos"][0] - c["pos"][0]) ** 2 + (w["pos"][1] - c["pos"][1]) ** 2) ** 0.5
+            if w["id"] not in off and d <= bd:
+                best, bd = w, d
+        if best is not None:
+            off.add(best["id"])
+    return off
+
+
 def _jsonl(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
 
@@ -190,7 +211,8 @@ class Scene:
         # the world's own trees and rocks about the place: they hold up what hangs on them or rests on them
         if "world" not in st:
             st["world"] = [dict(p, world=True) for p in (self.piece(r) for r in st["world_refs"]) if p and p.get("resolved")]
-        self.world = st["world"]
+        off = cleared_ids(st["world_refs"], self.files.get("clear") or [])   # the place's clears, as the build reads them
+        self.world = [p for p in st["world"] if p["id"] not in off]
 
     def _room(self, place_id: str, sid: str, out: Path):
         """A room: its pieces as the draft bundle composes them (the source cell's copy with our rows over it, kept to
