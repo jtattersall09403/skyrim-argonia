@@ -1,0 +1,325 @@
+{
+ "save_id": "agent-20261201T214317",
+ "place_id": "jal-veesa",
+ "name": "signs: the three hangings set to signhang's own rows (walldisc; flat --rod for the market's reed mat and the elders' hide banner), within 2.5 units of the hand placement (#108 item 37)",
+ "at": "2026-12-01T21:43:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNSPELLSDISC",
+   "before": {
+    "pos": [
+     -85270.32,
+     173625.0,
+     1146.01
+    ],
+    "rot": [
+     -1.5708,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.5
+   },
+   "after": {
+    "pos": [
+     -85270.81,
+     173625.0,
+     1146.0
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.5
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETROD",
+   "before": {
+    "pos": [
+     -84353.48,
+     169044.92,
+     528.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4
+   },
+   "after": {
+    "pos": [
+     -84352.94,
+     169045.14,
+     529.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "before": {
+    "pos": [
+     -84358.5,
+     169043.18,
+     530.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ],
+    "scale": 0.41
+   },
+   "after": {
+    "pos": [
+     -84358.89,
+     169042.73,
+     528.59
+    ],
+    "rot": [
+     6.09458,
+     0.43447,
+     5.85747
+    ],
+    "scale": 0.41
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETTIEA",
+   "before": {
+    "pos": [
+     -84352.45,
+     169028.08,
+     535.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32842
+    ],
+    "scale": 0.22
+   },
+   "after": {
+    "pos": [
+     -84353.39,
+     169028.91,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNMARKETTIEB",
+   "before": {
+    "pos": [
+     -84364.44,
+     169057.75,
+     535.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32842
+    ],
+    "scale": 0.22
+   },
+   "after": {
+    "pos": [
+     -84364.54,
+     169056.49,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "before": {
+    "pos": [
+     -83730.0,
+     173393.97,
+     1276.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4
+   },
+   "after": {
+    "pos": [
+     -83730.0,
+     173391.81,
+     1277.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "before": {
+    "pos": [
+     -83729.68,
+     173399.7,
+     1278.5
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5
+   },
+   "after": {
+    "pos": [
+     -83730.0,
+     173398.56,
+     1276.49
+    ],
+    "rot": [
+     0.47124,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.5
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "before": {
+    "pos": [
+     -83750.3,
+     173399.2,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.22
+   },
+   "after": {
+    "pos": [
+     -83748.91,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "before": {
+    "pos": [
+     -83710.3,
+     173399.2,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.22
+   },
+   "after": {
+    "pos": [
+     -83711.09,
+     173398.44,
+     1282.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-01T21:43:17Z"
+  }
+ ]
+}

@@ -23,6 +23,15 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   verge (paint rows by agent); boardwalk and pier stand as carried (the move was reverted at the lead's ruling).
 - Tables refreshed (give_delivery, trader); story explorer and Atlas want republishing (lead).
 
+## Signs and banners (2026-12-01, #108 item 37)
+- Market (Sells-Dry-Fish): reed-mat trade banner, general trader (SIGNMARKET*), `signhang flat --rod` on the
+  lane-facing post north of the store's door, foot at ~1.1 m. Spells (Jeshun-Tal): disc `walldisc` (SIGNSPELLSDISC)
+  north of his door, 1.6 m, facing the west walkway. Elders' hut: Mud Mother Grove's clawed hide banner (SIGNELDERS*)
+  `flat --rod` west of the door, facing the bridge: the town is its elders' (no faction banner of theirs).
+- Not hung: the fish-smoker's stall (no fitting mark), bunkhouse, dockmaster, trainer, the Toh-Reel-Ka (secret).
+  Kept from the source: five bunting lines, the carpenter's Saxhleel tapestry, the store's plain blue cloth.
+- Eaves are 2.5 to 2.8 m over the decks: no beam-hung blade sign fits; flat hangings by decision.
+
 ## Last checks
 - draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
 - build + check jv-build5: 17/17 green, built check current.
