@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261201T230453",
+ "place_id": "outpost-m13-m65",
+ "name": "signs: a mooring piling of Baan Malur's docks at the jetty's land end, to carry Okeeh's trade mark",
+ "at": "2026-12-01T23:04:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK001PLACE",
+    "base": "Journey to Baan Malur.esp:033920",
+    "kind": "building",
+    "pos": [
+     -134140.0,
+     152300.0,
+     79.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -58.0
+    },
+    "why": "the sign post of Okeeh's mark: a mooring piling of Baan Malur's own docks (the hut's source), driven into the bank beside the jetty's land end, south of the lane from the camp, its top 3.3 m up; the jetty's own posts stand under a metre",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-01T23:04:53Z"
+  }
+ ]
+}
