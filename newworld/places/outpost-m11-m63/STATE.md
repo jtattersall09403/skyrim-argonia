@@ -31,6 +31,15 @@ shows no conflict: 1 row stands where he left it, and it is not a weir row. Stro
   under the landing deck's posts, unreachable) moved 1.5 m onto the landing deck (g1)
 - [ ] landed by the lead (place_land held while Helstrom's check is red)
 
+**Signs and banners (2026-12-01, #108 item 37).** The carried source held none (Ree-An-Wo hangs nothing).
+- The wardens' banner: Mud Mother Grove's clawed hide banner (the Veesa-Teeleel's own, as at Jal-Veesa and Teel-Fen
+  Weir) on a rod (SIGNWARDENS*) on the north post of the high deck's upper frame (5D6Y5W3DN23JNW), facing 345: the
+  first thing a walker meets on the road in from the north. Top 3.4 m, foot 1.9 m over the ground, under the deck's
+  crossbeams. Held piece only: no texture of ours to prove. Captures: out/places/signs/outpost-m11-m63/.
+- Not needed: trade marks (the wardens sell nothing: the weir's catch goes to Jal-Veesa), faction banners (none of the nine is
+  here), chimes or a second hanging (one household, one camp ground), the weir (work, and a mark there would pull the
+  eye from the moss the quest names; the wardens keep off it while the crocodiles hold it).
+
 **Last check verdicts (this branch, 2026-11-30 evening).** draft check PASS; all 17 build checks 0 failures;
 spacing 0 failing (13 stops); replay 0 conflicts, no row of his moved without an answer.
 
