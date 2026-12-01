@@ -1602,3 +1602,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   make it, from the lore; how those people paint or carve, from the pieces we hold; each item's content checked for
   sense in the marsh. The trade marks' brief is `docs/research/new-art/sign-design-brief.md`: glyphs in the held
   disc's own hand, drawn as strokes, not generated pictures.
+
+## 2026-12-01: no trade sign is made; held signs only (in session)
+
+- His words, on the stroke-drawn trade glyphs: "These are rubbish". Earlier the same day, of the generated pictures:
+  "something from flaticon for going in a PowerPoint presentation"; and before that: "Do we really need to generate
+  new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods".
+- What was wrong: two opposite attempts (generated pictures, then hand-stroke glyphs) both fell well short of a game
+  artist's sign, and the lead kept iterating where the evidence said our making does not reach this bar.
+- The lead's decision, his to overturn: we make no trade sign. A place hangs a sign only where the table has a held
+  one that fits (the game's boards on the timber and Imperial places, Raven Rock's two trade banners at Archon, the
+  two held mod signs). Every other cell hangs nothing: a shop there is known by its goods, its keeper and its door's
+  name, as in Skyrim's strongholds and camps. A native Argonian marker returns only as a held or sourced piece made by
+  an artist. The faction banners continue (he called them improving), fitted to the cloth.
