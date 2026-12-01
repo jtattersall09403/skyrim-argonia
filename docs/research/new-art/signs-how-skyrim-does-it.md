@@ -177,8 +177,24 @@ ruled on:
 | [Tapestries](https://www.nexusmods.com/skyrim/mods/94826) (RoboBirdie) | about 170 tapestries, Morrowind and Ashlander ones among them | "Feel free to use what you want just remember to give credit." |
 | [Khajiit Has Wares](https://www.nexusmods.com/skyrimspecialedition/mods/73500) (SassiestAssassin) | rugs, cloth and tents round Khajiit caravans | "If you want to use a resource from this mod please seek out the original mod author's permissions" |
 
-Replacers of the Nordic boards (Skyking, Signs of Skyrim, Skyrim 3D Signs, Willybach and the like) are candidates like
-any other sign art, and they are being inspected by eye in a separate lane.
+Replacers of the Nordic boards are candidates like any other sign art. Thirty-seven sign mods were looked at by eye
+(2026-12-01), each from its header and description pictures, since Nexus shows no more without a browser sign-in.
+Three are worth using or asking about:
+
+- **Project AHO's boards (held).** Eight vanilla-shaped boards on grey plank with one black stencilled picture each,
+  at `meshes/dwarfsphere/channels/clutter/dwaspchcluttersign01-08.nif`: 02 a cauldron (alchemist), 03 an anvil with
+  hammer and tongs (smith), 04 a stag over crossed arrows (fletcher or hunter), 05 a quill and ink (bookseller or
+  scribe). Board 01 is lettered and 06 to 08 are that mod's own glyphs. Timber and Imperial places only.
+- **[Rustic East Empire Company Signage](https://www.nexusmods.com/skyrim/mods/68196)** (Gamwich, Skyrim LE, not
+  held): a carved three-masted ship on a plank with two lettered bands; its files list blank-band sources. A candidate
+  for the Topal Bay Company's sign. It replaces vanilla files by path, so our own record would point at it under a
+  new path. No permission line in its description.
+- **[Lordbound: Highreach Shop Signs](https://www.nexusmods.com/skyrimspecialedition/mods/162343)** (Kelretu, not
+  held): new models that are not boards: an iron ring with an orb and hanging crystals (a spell seller, with no
+  lettering), a green bottle plate, basket scales under an arch, an anvil under a forge arch; the last two carry
+  English shop names. No permission line in its description.
+
+The rest are Nordic boards that keep Skyrim's shop names in English, and none serves a marsh town.
 
 ## 5. The calls for the owner
 
