@@ -588,6 +588,9 @@ def check_plugin(ctx) -> list[str]:
         bad.append(f"not mastered on {B.WORLD}: masters {d['masters']}")
     if ctx.get("esp"):
         bad += own_texture_paths(ctx["plan"].get("own") or [], ctx["esp"])
+        from tools.places import room_music
+        mine_rooms = {i.get("edid") for i in ctx["plan"].get("interiors") or []}
+        bad += [f for f in room_music.faults(Path(ctx["esp"]).read_bytes()) if f.split(":", 1)[0] in mine_rooms]
     return bad
 
 

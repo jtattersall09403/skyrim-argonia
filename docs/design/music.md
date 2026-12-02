@@ -189,7 +189,24 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   AudioExtTundraCity): a region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to every cell its footprint
   circle touches, its sound data Override at priority 60 over the region's 50 and carrying the region's ambient list,
   its music a type of the place's one track (`ANW_MUSPlace_<slot>`) that plays day and night; a piece still `pending`
-  is left out until made. The read-back's `music` rows check every city and town;
+  is left out until made. The place's type sits at priority 48 with a 6 s fade, one step over the land's exploring
+  types (49), as Skyrim's MUSTownTest: a lower number wins, so the place's piece takes over as the player walks in
+  instead of waiting out the land's track and its spacer. The read-back's `music` rows check every city and town and
+  that priority;
+- every room of a place (the place build, `Write.RoomMusic`) plays the place's own type (its music region's, else the
+  land's), never its source cell's type: those carry Skyrim's tracks or King of the Murkmire's copy of them. A room
+  copied from a dungeon cell (Skyrim's MUSDungeon, MUSDungeonCave, MUSDungeonFort, MUSDungeonIce or MUSDread) plays
+  `ANW_MUSDungeon` (records.json `dungeon`: explore-night and explore-hist, Skyrim's MUSDungeon as the template). A
+  traders' holding cell has none, as Skyrim's. `python3 -m tools.places.room_music` and the place check fail on any
+  room of ours on another type or none;
+- a new game opens on the theme: `ANW_MUSStart` (records.json `start`, Skyrim's MUSSpecialIntro as the template:
+  priority 1, plays one selection) is added by `ANW_TravelGive` when character creation closes and taken off after the
+  piece, as MQ101's first stage adds MUSSpecialIntro; the same step makes a pleasant weather of the player's region
+  active, as MQ101 forces its opening weather, so the region's sounds (which play by the weather's kind) start at once.
+  It runs wherever the start marker stands;
+- the main menu plays the Overture: the game's own setting `sMainMenuMusic` ([General], default
+  `\Data\Music\Special\MUS_MainTheme.xwm`, read from SkyrimSE.exe) names the laid theme slot
+  `\Data\Music\argonia\theme.wav`, set in Skyrim.ini by `infra/gpu-box/stack.ps1`; no game file is replaced;
 - the battle pieces join MUSCombat (battle-last and battle-deep also MUSCombatBoss), the death sting joins
   MUSSpecialDeath and the discovery sting the four MUSDiscovery types, each with `GetInWorldspace(new world) == 1`; every Skyrim track in those
   types gets `GetInWorldspace(new world) == 0` put first, so Skyrim's music is not heard

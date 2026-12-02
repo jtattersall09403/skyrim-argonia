@@ -270,6 +270,29 @@ static class NewWorldWorldspaces
         uint NextCell(int i) { var v = cellNext[i]++; if (v >= IdIsleBlock + IsleBlock * (uint)i + IsleRefs) throw new InvalidDataException($"isle {i}: cell copies overran"); return v; }
         uint NextRef(int i) { var v = refNext[i]++; if (v >= IdIsleBlock + IsleBlock * (uint)(i + 1)) throw new InvalidDataException($"isle {i}: reference copies overran"); return v; }
         var regionCopy = new Dictionary<(int, FormKey), FormKey>();
+        // a cell in an isle's worldspace lists the isle's copy of each region its mainland cell lists (its sound, music,
+        // weather), whether the cell moved there or is a scenery copy of a mainland cell: a cell inside the isle's border
+        // with no region is silent and has no weather of its own
+        ExtendedList<IFormLinkGetter<IRegionGetter>> IsleRegions(int i, IEnumerable<IFormLinkGetter<IRegionGetter>> regs)
+        {
+            var res = new ExtendedList<IFormLinkGetter<IRegionGetter>>();
+            foreach (var l in regs)
+            {
+                var rk = l.FormKey;
+                if (!regionCopy.TryGetValue((i, rk), out var ck))
+                {
+                    var src = mod.Regions[rk];
+                    var name = "region:" + (src.EditorID ?? rk.ToString()) + "@" + plan.Isles[i].Id;
+                    var copy = (Region)src.Duplicate(new FormKey(mk, ids.Take("region", name)));
+                    copy.EditorID = src.EditorID + "_" + plan.Isles[i].Id;
+                    copy.Worldspace = new FormLinkNullable<IWorldspaceGetter>(isleWs[i].FormKey);
+                    mod.Regions.Add(copy);
+                    regionCopy[(i, rk)] = ck = copy.FormKey;
+                }
+                res.Add(new FormLink<IRegionGetter>(ck));
+            }
+            return res;
+        }
         int nMoved = 0, nMainCopy = 0, nIsleCopy = 0, nRefCopy = 0, nPersist = 0, nNav = 0;
         foreach (var c in cells.OrderBy(c => c.FormKey.ID))
         {
@@ -281,6 +304,7 @@ static class NewWorldWorldspaces
                     if (cx >= s.Scenery[0] && cx <= s.Scenery[2] && cy >= s.Scenery[1] && cy <= s.Scenery[3])
                     {
                         var sc = Scenery(c, s.Dx, s.Dy, () => NextCell(s.Index), () => NextRef(s.Index), lod, mk);
+                        if (c.Regions is { Count: > 0 } mr) sc.Regions = IsleRegions(s.Index, mr);
                         nIsleCopy++; nRefCopy += sc.Temporary.Count;
                         isleCells[s.Index].Add(sc);
                     }
@@ -295,22 +319,7 @@ static class NewWorldWorldspaces
             foreach (var r in c.Persistent) MovePlaced(r, isle.Dx * CELL, isle.Dy * CELL);
             foreach (var n in c.NavigationMeshes) { MoveNavmesh(n, isleWs[i].FormKey, isle.Dx, isle.Dy, cx, cy); moved[n.FormKey] = isle; nNav++; }
             c.Grid.Point = new P2Int(cx + isle.Dx, cy + isle.Dy);
-            if (c.Regions is { } regs)
-                for (var k = 0; k < regs.Count; k++)
-                {
-                    var rk = regs[k].FormKey;
-                    if (!regionCopy.TryGetValue((i, rk), out var ck))
-                    {
-                        var src = mod.Regions[rk];
-                        var name = "region:" + (src.EditorID ?? rk.ToString()) + "@" + isle.Id;
-                        var copy = (Region)src.Duplicate(new FormKey(mk, ids.Take("region", name)));
-                        copy.EditorID = src.EditorID + "_" + isle.Id;
-                        copy.Worldspace = new FormLinkNullable<IWorldspaceGetter>(isleWs[i].FormKey);
-                        mod.Regions.Add(copy);
-                        regionCopy[(i, rk)] = ck = copy.FormKey;
-                    }
-                    regs[k] = new FormLink<IRegionGetter>(ck);
-                }
+            if (c.Regions is { } regs) c.Regions = IsleRegions(i, regs);
             isleCells[i].Add(c);
             nMoved++;
         }

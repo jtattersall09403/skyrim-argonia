@@ -189,6 +189,7 @@ static class Write
             return cells[(x, y)] = wc.DeepCopy(noChildren);
         }
         var interiors = new Dictionary<string, Cell>();
+        var srcMusic = new Dictionary<string, FormKey>();   // each copied room's source music type, before it is set to ours
         var nvmi = new List<byte[]>();
         int nRefs = 0, nClear = 0, nLand = 0, nNavm = 0;
         var refByKey = new Dictionary<string, PlacedObject>();
@@ -229,6 +230,7 @@ static class Write
                             ctx.Source[q.FormKey] = q;
                     }
                     cell = (Cell)src.Duplicate(fk, noChildren);
+                    srcMusic[I.GetProperty("space").GetString()!] = cell.Music.FormKey;
                     cell.Location.Clear(); cell.EncounterZone.Clear(); cell.Owner.Clear(); cell.Regions = null;
                     ctx.Localize(cell);
                 }
@@ -263,6 +265,7 @@ static class Write
                 nRefs++;
             }
             RoomLocations(plan, interiors, worldCells);
+            RoomMusic(plan, interiors, worldCells, world, srcMusic);
             // cleared world refs: the world's ref, Initially Disabled (each once, whatever the plans repeat)
             foreach (var r in plan.GetProperty("clear").EnumerateArray())
             {
@@ -421,6 +424,40 @@ static class Write
     /// WhiterunLocation's child or WhiterunLocation itself): the location of the world cell its outside door stands in,
     /// and a room entered only from another room takes that room's. What the map, the save list and a location-change
     /// trigger read as "here". Returns the rooms left with none (no door from the ground leads to them).
+    // Skyrim's dungeon music types (Skyrim.esm MUSDungeon, MUSDungeonCave, MUSDungeonFort, MUSDungeonIce, MUSDread): a room
+    // copied from a cell playing one of them is a dungeon, and plays the region's exploring music, not the town's
+    static readonly HashSet<uint> DungeonMusic = new() { 0x02D4C2, 0x094BDD, 0x05615B, 0x05228A, 0x04DA92 };
+
+    /// Each room of a place plays the new world's own music, never its source cell's (the source's types carry Skyrim's or
+    /// King of the Murkmire's tracks, vanilla music the new world keeps out). A room takes the music of the region its
+    /// place stands in, as the world's cells list it: the place's own music region (a city or town piece, the region of
+    /// highest sound priority) for a home, shop, hall or any room, the world's dungeon type ANW_MUSDungeon (our own dark
+    /// pieces) for a room copied from a dungeon. A place no music region covers leaves its rooms on the land's type.
+    public static void RoomMusic(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells,
+        ISkyrimModGetter world, Dictionary<string, FormKey> srcMusic)
+    {
+        var regions = world.Regions.ToDictionary(r => r.FormKey);
+        var spaces = plan.GetProperty("interiors").EnumerateArray().Select(i => i.GetProperty("space").GetString()!).ToHashSet();
+        var found = new List<(int pri, FormKey music)>();
+        foreach (var r in plan.GetProperty("refs").EnumerateArray())
+        {
+            if (S(r, "space") != "exterior" || !r.TryGetProperty("cell", out var c)) continue;
+            if (!worldCells.TryGetValue((c[0].GetInt32(), c[1].GetInt32()), out var wc) || wc.Regions is null) continue;
+            foreach (var l in wc.Regions)
+                if (regions.TryGetValue(l.FormKey, out var rg) && rg.Sounds is { } snd && !snd.Music.IsNull)
+                    found.Add((snd.Priority, snd.Music.FormKey));
+        }
+        if (found.Count == 0) return;
+        var place = found.MaxBy(f => f.pri).music;
+        var land = world.MusicTypes.FirstOrDefault(m => m.EditorID == "ANW_MUSDungeon")?.FormKey ?? found.MinBy(f => f.pri).music;
+        foreach (var space in spaces)
+        {
+            if (!interiors.TryGetValue(space, out var cell)) continue;
+            var dungeon = srcMusic.TryGetValue(space, out var sm) && sm.ModKey.FileName == "Skyrim.esm" && DungeonMusic.Contains(sm.ID);
+            cell.Music.SetTo(dungeon ? land : place);
+        }
+    }
+
     public static List<string> RoomLocations(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells)
     {
         var spaceOf = new Dictionary<string, string>();

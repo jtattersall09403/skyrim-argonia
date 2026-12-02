@@ -105,6 +105,10 @@ function Set-GameWindow {
   }
   & $set "$docs\SkyrimPrefs.ini" 'Display' @{ 'iSize W' = $b.Width; 'iSize H' = $b.Height; 'bFull Screen' = 0; 'bBorderless' = 1 }
   & $set "$docs\Skyrim.ini" 'General' @{ 'bAlwaysActive' = 1 }
+  # The main menu plays the owner's Black Marsh Overture, the soundtrack's theme slot as laid (Data\Music\argonia\theme.wav),
+  # in place of the engine's default \Data\Music\Special\MUS_MainTheme.xwm: the game's own setting sMainMenuMusic names the
+  # file, so no game file is replaced (read from SkyrimSE.exe: sMainMenuMusic:General and that default)
+  & $set "$docs\Skyrim.ini" 'General' @{ 'sMainMenuMusic' = '\Data\Music\argonia\theme.wav' }
   # the auto-vanity camera: after fAutoVanityModeDelay seconds idle the camera orbits the player and no first-person
   # switch takes; never in the studio
   & $set "$docs\Skyrim.ini" 'Camera' @{ 'fAutoVanityModeDelay' = 1000000 }

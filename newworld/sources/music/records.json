@@ -1,5 +1,5 @@
 {
-  "about": "How the soundtrack's slots (pieces.json) become the new world's music records (tools/ArgoniaPlugin/NewWorldMusic.cs; docs/design/music.md 'In game'). Each region plays its atmosphere class's exploration type (the class from newworld/sources/atmosphere/regions.json); its day pieces play 06:00-20:00 and the night pieces 20:00-06:00, as Skyrim's explore tracks are conditioned on GetCurrentTime. Combat, death and level-up are Skyrim's default music types: the battle pieces and stings are added to them for the new world only, and Skyrim's own tracks in them are kept out of the new world. Level-up: the sting the player hears is the UI sound UILevelUp (SNDR 057B44), which plays our slot levelup_sound from Data\\Sound\\fx\\argonia (the pack carries the copy); the level-up music type (played when the level is taken) plays the longer cut music-levelup, Skyrim's tracks kept out. Discovery: the sting joins the four MUSDiscovery types the same way. Cities and towns (NewWorldMusic.PlaceMusic): every place of kind city plays its own slot (cities) and every town its region's town slot (towns) while the player is in a cell its footprint touches, through a region of its own laid over those cells (Override sound data at a priority over the region's, carrying the region's ambient list); a slot still pending in pieces.json is left out until it is made.",
+  "about": "How the soundtrack's slots (pieces.json) become the new world's music records (tools/ArgoniaPlugin/NewWorldMusic.cs; docs/design/music.md 'In game'). Each region plays its atmosphere class's exploration type (the class from newworld/sources/atmosphere/regions.json); its day pieces play 06:00-20:00 and the night pieces 20:00-06:00, as Skyrim's explore tracks are conditioned on GetCurrentTime. Combat, death and level-up are Skyrim's default music types: the battle pieces and stings are added to them for the new world only, and Skyrim's own tracks in them are kept out of the new world. Level-up: the sting the player hears is the UI sound UILevelUp (SNDR 057B44), which plays our slot levelup_sound from Data\\Sound\\fx\\argonia (the pack carries the copy); the level-up music type (played when the level is taken) plays the longer cut music-levelup, Skyrim's tracks kept out. Discovery: the sting joins the four MUSDiscovery types the same way. Cities and towns (NewWorldMusic.PlaceMusic): every place of kind city plays its own slot (cities) and every town its region's town slot (towns) while the player is in a cell its footprint touches, through a region of its own laid over those cells (Override sound data at a priority over the region's, carrying the region's ambient list); a slot still pending in pieces.json is left out until it is made. Rooms (the place build, Write.RoomMusic): every room of a place plays the place's own music type, or ANW_MUSDungeon (`dungeon`: our dark pieces, Skyrim's MUSDungeon as the template) when it is copied from a dungeon cell; no room plays a source cell's type. A city's or town's type sits at priority 48 over the land's 49 with a 6 s fade, as Skyrim's MUSTownTest, so it takes over as the player walks in. A new game opens on `start` (the Overture) through ANW_MUSStart, Skyrim's MUSSpecialIntro as the template, added by ANW_TravelGive when character creation closes.",
   "files": "Data\\Music\\argonia\\{slot}.wav",
   "day": {
     "blackwater-swamp": [
@@ -95,5 +95,10 @@
     "tulmek-washes": "town-tulmek-washes",
     "ultherus-swamp": "town-ultherus-swamp",
     "valley-of-storms": "town-valley-of-storms"
-  }
+  },
+  "dungeon": [
+    "explore-night",
+    "explore-hist"
+  ],
+  "start": "theme"
 }

@@ -24,6 +24,9 @@ static class NewWorldMusic
 {
     public const uint IdTrack = 0x090100, IdNight = 0x090140, IdType = 0x090180, IdEnd = 0x0901FF;
     static readonly FormKey Spacer = FormKey.Factory("0C7027:Skyrim.esm");        // _MUSExploreSILENT30TypeSpacer
+    public const uint IdDungeon = 0x0901E0, IdStart = 0x0901E1;
+    static readonly FormKey IntroTemplate = FormKey.Factory("08DC7C:Skyrim.esm");   // MUSSpecialIntro
+    static readonly FormKey DungeonTemplate = FormKey.Factory("02D4C2:Skyrim.esm"); // MUSDungeon
     static readonly FormKey ExploreTemplate = FormKey.Factory("0C76D3:Skyrim.esm"); // MUSExploreMarsh
     // Skyrim's default music types our pieces join, by records.json key
     static readonly (string key, string type)[] Defaults =
@@ -98,6 +101,26 @@ static class NewWorldMusic
         }
         ws.Music.SetTo(typeOf[rec.GetProperty("world").GetString()!]);
         var places = PlaceMusic(mod, ws, sourcesDir, rec, template, j, Track);
+        // the dungeon type: a ruin's or cave's room plays it (the place build sets it on a room copied from a dungeon), as
+        // Skyrim.esm's MUSDungeon (02D4C2: priority 50, no cycling, fade 4 s), with the dark pieces of our own score
+        if (rec.TryGetProperty("dungeon", out var dun))
+        {
+            var dt = (MusicType)sky.MusicTypes.First(m => m.FormKey == DungeonTemplate).Duplicate(K(IdDungeon));
+            dt.EditorID = "ANW_MUSDungeon";
+            dt.Tracks = new();
+            foreach (var s in L(dun)) { dt.Tracks.Add(Track(s, null)); dt.Tracks.Add(Spacer); }
+            mod.MusicTypes.Add(dt);
+        }
+        // the start: a new game's opening plays the main theme once, as Skyrim's opening adds MUSSpecialIntro (priority 1,
+        // plays one selection) in MQ101's first stage instead of waiting on the region's music; ANW_TravelGive adds it
+        // when character creation closes, and the region's own music follows when the piece ends
+        if (rec.TryGetProperty("start", out var st))
+        {
+            var it = (MusicType)sky.MusicTypes.First(m => m.FormKey == IntroTemplate).Duplicate(K(IdStart));
+            it.EditorID = "ANW_MUSStart";
+            it.Tracks = new() { Track(st.GetString()!, null) };
+            mod.MusicTypes.Add(it);
+        }
 
 
         // combat, death, level-up, discovery: ours joined to Skyrim's types, Skyrim's tracks kept out of our world
@@ -137,6 +160,7 @@ static class NewWorldMusic
     // 0x0901C0 + k (the idspace row `music`).
     public const uint IdPlaceRegion = 0x0901C0, IdPlaceRegionEnd = 0x0901DF;
     public const int PlacePriority = NewWorldAtmosphere.RegionPriority + 10;
+    public const float PlaceFade = 6;
     static int PlaceMusic(SkyrimMod mod, Worldspace ws, string sourcesDir, JsonElement rec, IMusicTypeGetter template, int j,
                           Func<string, bool?, FormKey> track)
     {
@@ -157,6 +181,9 @@ static class NewWorldMusic
             if (mt.FormKey.ID >= IdPlaceRegion) throw new InvalidDataException("music: place types run into the place regions' ids");
             mt.EditorID = "ANW_MUSPlace_" + slot.Replace("-", "_");
             mt.Tracks = new() { track(slot, null), Spacer };
+            // a town's type sits one step over the land's (Skyrim.esm MUSTownTest: priority 48 against the explore types'
+            // 49, fade 6 s), so the place's piece takes over as the player walks in instead of waiting out the land's track
+            mt.Data!.Priority = (ushort)(template.Data!.Priority - 1); mt.FadeDuration = PlaceFade;
             mod.MusicTypes.Add(mt);
             return typeOfSlot[slot] = mt.FormKey;
         }

@@ -68,8 +68,37 @@ def place_rows(H: dict, cells: dict, has, places: dict) -> list[tuple]:
         laid += len(mine)
         if not ok:
             bad.append(edid)
-    return [("every city and town plays its own piece in the cells its footprint touches (its region over the region's)",
+    rows = [("every city and town plays its own piece in the cells its footprint touches (its region over the region's)",
              f"{len(places) - len(bad)}/{len(places)}", bool(places) and not bad, f"wrong: {bad[:4]}" if bad else f"{laid} cells")]
+    return rows + [priority_row(H, places), start_row(H)]
+
+
+def priority_row(H: dict, places: dict) -> tuple:
+    """A city's or town's music type takes over from the land's as the player walks in: its priority number is lower
+    than every exploring type's (Skyrim.esm MUSTownTest 48 against the MUSExplore types' 49; a lower number wins).
+    At the same number the land's track plays out first, its 30 s spacer after it, before the place's piece starts."""
+    types = H.get("music_types") or {}
+    regs = {r["edid"]: r for r in H.get("regions") or []}
+    explore = [t.get("priority") for e, t in types.items() if e.startswith("ANW_MUSExplore_")]
+    land = min((p for p in explore if p is not None), default=None)
+    slow = [e for e in places if e in regs
+            and ((types.get(regs[e].get("music")) or {}).get("priority") is None or land is None
+                 or types[regs[e]["music"]]["priority"] >= land)]
+    return ("every city and town music type cuts in over the land's (a lower priority number than every exploring type)",
+            f"{len(places) - len(slow)}/{len(places)}", bool(places) and land is not None and not slow,
+            f"same or behind the land's {land}: {slow[:4]}" if slow else f"land {land}")
+
+
+def start_row(H: dict) -> tuple:
+    """A new game opens on our theme: ANW_MUSStart (Skyrim's MUSSpecialIntro as its template, priority 1) holds the theme
+    slot's track, and the dungeon type ANW_MUSDungeon holds only our own pieces (the rooms copied from dungeons play it)."""
+    types = H.get("music_types") or {}
+    start, dun = types.get("ANW_MUSStart") or {}, types.get("ANW_MUSDungeon") or {}
+    ours = lambda t: [x for x in t.get("tracks") or [] if x.get("type") == "SingleTrack"]
+    ok = start.get("priority") == 1 and any(music_key(x.get("file") or "").endswith("argonia\\theme.wav") for x in ours(start)) \
+        and bool(ours(dun)) and all("\\argonia\\" in music_key(x.get("file") or "") for x in ours(dun))
+    return ("a new game opens on the theme (ANW_MUSStart) and dungeon rooms play our own dungeon type (ANW_MUSDungeon)",
+            f"start {bool(start)}, dungeon {bool(dun)}", ok, "" if ok else "missing, or holding another track")
 
 
 def music_rows(H: dict, cells: dict, has) -> list[tuple]:
@@ -101,7 +130,18 @@ def music_rows(H: dict, cells: dict, has) -> list[tuple]:
         theirs = [tr["edid"] for tr in tracks if tr.get("edid") and not tr["edid"].startswith("ANW_") and plays_in(tr, world, has)]
         rows.append((f"{t} plays our pieces in the new world, none of Skyrim's", f"{len(ours) - len(theirs)} ours, {len(theirs)} Skyrim's",
                      bool(ours) and not theirs, f"Skyrim's playing: {theirs[:3]}" if theirs else ""))
-    return rows
+    return rows + [soundscape_row(H, cells)]
+
+
+def soundscape_row(H: dict, cells: dict) -> tuple:
+    """Every cell inside a worldspace's border (its list names the border region) lists a region with sound data, so the
+    player hears the land's soundscape everywhere he can walk; a cell with none is silent and has no weather of its own."""
+    snd = {r["edid"] for r in H.get("regions") or [] if r.get("sound_priority") is not None}
+    inside = {k: [x for x in (c.get("regions") or c.get("region") or "").split(";") if x] for k, c in cells.items()}
+    inside = {k: v for k, v in inside.items() if any(x.endswith("BorderRegion") for x in v)}
+    bare = sorted(k for k, v in inside.items() if not any(x in snd for x in v))
+    return ("every cell inside a border lists a region with a soundscape", f"{len(inside) - len(bare)}/{len(inside)}",
+            bool(inside) and not bare, f"silent e.g. {bare[:4]}" if bare else "")
 
 
 def location_rows(H: dict, cells: dict) -> list[tuple]:

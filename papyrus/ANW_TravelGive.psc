@@ -41,4 +41,24 @@ Event OnUpdate()
 	EndIf
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
 	Game.ForceThirdPerson()
+	StartSound()
 EndEvent
+
+; A new game's sound, as Skyrim's opening sets it (MQ101's first stage forces a weather and adds MUSSpecialIntro)
+; instead of waiting on the region: a weather of the region the player stands in made active (region sounds play by
+; the weather's kind), and the opening theme added once (ANW_MUSStart, plays one selection; the region's music follows).
+; Wherever the start is, the region is the player's own.
+Function StartSound()
+	Weather w = Weather.FindWeather(0) ; 0: a pleasant weather of the current region's list
+	If w
+		w.SetActive(False, False)
+	EndIf
+	MusicType opening = Game.GetFormFromFile(StartMusicId, "ArgoniaNewWorld.esm") as MusicType
+	If opening
+		opening.Add()
+		Utility.Wait(150.0) ; the Overture is 2 min 22 s; then taken off, as MQ101 takes its intro music off
+		opening.Remove()
+	EndIf
+EndFunction
+
+Int Property StartMusicId = 0x901E1 AutoReadOnly ; ANW_MUSStart (tools/newworld/idspace.py row music)

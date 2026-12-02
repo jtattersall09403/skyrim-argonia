@@ -145,3 +145,43 @@ def test_every_city_and_town_has_its_piece_and_the_ids_fit():
     assert const["IdType"] + len(RECORDS["day"]) + len(cities) + len(town_regions) <= const["IdPlaceRegion"]
     assert const["IdPlaceRegion"] + len(cities) + sum(1 for p in places if p["place_kind_id"] == "town") - 1 <= const["IdPlaceRegionEnd"]
     assert const["IdPlaceRegionEnd"] <= idspace.SPAN["music"][1]
+
+
+def test_a_place_type_at_the_lands_priority_fails_the_read_back():
+    from tools.newworld.music import readback
+    H = {"regions": [{"edid": "ANW_RegionMus_x", "music": "ANW_MUSPlace_x"}],
+         "music_types": {"ANW_MUSExplore_a": {"priority": 49}, "ANW_MUSPlace_x": {"priority": 49}}}
+    assert not readback.priority_row(H, {"ANW_RegionMus_x": "city-x"})[2]
+    H["music_types"]["ANW_MUSPlace_x"]["priority"] = 48
+    assert readback.priority_row(H, {"ANW_RegionMus_x": "city-x"})[2]
+
+
+def test_the_start_and_dungeon_types_are_read_back():
+    from tools.newworld.music import readback
+    assert not readback.start_row({"music_types": {}})[2]
+    tr = lambda s: {"type": "SingleTrack", "file": f"Data\\Music\\argonia\\{s}.wav"}
+    H = {"music_types": {"ANW_MUSStart": {"priority": 1, "tracks": [tr("theme")]},
+                         "ANW_MUSDungeon": {"priority": 50, "tracks": [tr("explore-night")]}}}
+    assert readback.start_row(H)[2]
+    H["music_types"]["ANW_MUSDungeon"]["tracks"].append({"type": "SingleTrack", "file": "\\Data\\Music\\Dread\\x.wav"})
+    assert not readback.start_row(H)[2]
+
+
+def test_a_cell_inside_a_border_without_a_soundscape_fails():
+    from tools.newworld.music import readback
+    H = {"regions": [{"edid": "ANW_Region_a", "sound_priority": 50}, {"edid": "XBorderRegion", "sound_priority": None}]}
+    cells = {"1,1": {"regions": "ANW_Region_a;XBorderRegion"}, "2,2": {"regions": "ANW_Region_a"}}
+    assert readback.soundscape_row(H, cells)[2]
+    cells["3,3"] = {"regions": "XBorderRegion"}
+    assert not readback.soundscape_row(H, cells)[2]
+
+
+def test_the_main_menu_plays_the_theme_slot():
+    ps = (Path(__file__).resolve().parents[2] / "infra" / "gpu-box" / "stack.ps1").read_text()
+    want = "\\" + RECORDS["files"].replace("{slot}", RECORDS["start"])
+    assert f"'sMainMenuMusic' = '{want}'" in ps
+
+
+def test_the_ids_of_the_dungeon_and_start_types_fit_the_music_row():
+    const = {k: int(v, 16) for k, v in re.findall(r"(IdPlaceRegionEnd|IdDungeon|IdStart) = 0x([0-9A-F]+)", CS)}
+    assert const["IdPlaceRegionEnd"] < const["IdDungeon"] < const["IdStart"] <= idspace.SPAN["music"][1]
