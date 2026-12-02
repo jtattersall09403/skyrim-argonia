@@ -52,6 +52,8 @@ def test_synchronised_days_fail_then_stagger_passes():
     assert life.sync_faults(P(folk))
     dp.stagger(folk)
     assert not life.sync_faults(P(folk))
+    again = json.loads(json.dumps(folk))
+    assert dp.stagger(again) == [] and again == folk          # a second run changes nothing
     for p in folk:          # every hour of a day is covered at most once
         cover = Counter(h for s in p["routine"] for h in ((s["start"] + k) % 24 for k in range(s["hours"])))
         assert max(cover.values()) == 1 and len(cover) == 24, p["routine"]

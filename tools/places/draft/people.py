@@ -621,7 +621,8 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     adults = [p for p in folk if p.get("role") not in ("guard", "innkeeper") and p.get("routine")]
 
     def day_stop(p):
-        return next((s for s in p["routine"] if s.get("kind") == "wander" and s.get("start") == 8), None)
+        ws = [s for s in p["routine"] if s.get("kind") == "wander" and 6 <= s.get("start", 0) < 18]
+        return max(ws, key=lambda s: s["hours"]) if ws else None     # the day's own stop, as own_day keeps it
     # the tradeless people with a room of their own make up the place's day indoors to the measure: the share of
     # them indoors is what the rest (work rooms, outdoor trades, hand-set days) leave to reach DAY_INDOORS
     free = [p for p in adults if not p.get("routine_hand") and day_stop(p) is not None and not has_trade(p)
@@ -634,8 +635,7 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     # the venue's guests: the kind's share of the adults, no more than the venue takes, chosen by a hash weighted
     # towards people with a trade (Skyrim's evening drinkers are its smiths, millers and hunters after work)
     def evening_free(p):
-        last = max(p["routine"], key=lambda s: s["start"])
-        return not p.get("routine_hand") and last.get("kind") == "wander" and last["start"] >= 20
+        return not p.get("routine_hand") and evening_stop(p) is not None
     guests: set = set()
     if has_inn:
         staff = sum(1 for p in folk if p.get("role") != "guard"
@@ -644,7 +644,7 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
         cap = venue_cap(holds, staff)
         k = want_g if cap is None else min(want_g, cap)
         k -= sum(1 for p in adults if p.get("routine_hand")      # a guest set by hand takes a seat of the count
-                 and (max(p["routine"], key=lambda s: s["start"]).get("at") or {}).get("space") == inn)
+                 and ((evening_stop(p) or max(p["routine"], key=lambda s: s["start"])).get("at") or {}).get("space") == inn)
         free_e = [p for p in adults if evening_free(p) and p.get("home") != inn]
         free_e.sort(key=lambda p: -(_draw("inn", p["id"]) ** (1.0 / (2.0 if has_trade(p) else 1.0))))
         guests = {p["id"] for p in free_e[:max(0, k)]}
@@ -662,8 +662,8 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
             st["at"] = {"space": room, "radius": 1024} if indoors else outdoors(p, st.get("at"))
             day = "home" if indoors else "outdoors"
         evening = None
-        last = max(p["routine"], key=lambda s: s["start"])
-        if last.get("kind") == "wander" and last["start"] >= 20:
+        last = evening_stop(p)
+        if last is not None:
             x, acc, evening = _draw("evening", p["id"]) * total, 0.0, "outdoors"
             if p["id"] in guests:
                 evening = "inn"
@@ -696,6 +696,12 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
                      "measure21": round((len(guests) + (len(adults) - len(guests)) * sum(rest[:2]) / total)
                                         / n, 2)}
     return out
+
+
+def evening_stop(p: dict) -> dict | None:
+    """The late evening's stop: the last wander that starts from 18 (a day of one's own starts it 19 to 21)."""
+    ws = [s for s in p.get("routine") or [] if s.get("kind") == "wander" and s.get("start", 0) >= 18]
+    return max(ws, key=lambda s: s["start"]) if ws else None
 
 
 def stop_at(p: dict, hour: int) -> dict | None:
@@ -934,7 +940,8 @@ def own_day(p: dict) -> list[dict] | None:
     eat1 = (eats[0] if eats else by["sleep"][0])["at"]
     eat2 = (eats[-1] if eats else by["sleep"][0])["at"]
     wanders = by.get("wander") or []
-    day_at = next((s["at"] for s in wanders if 6 <= s["start"] < 18), wanders[0]["at"] if wanders else eat1)
+    days_ = [s for s in wanders if 6 <= s["start"] < 18]       # the day's stop is its longest (never the hour up
+    day_at = max(days_, key=lambda s: s["hours"])["at"] if days_ else (wanders[0]["at"] if wanders else eat1)  # before breakfast)
     eve_at = next((s["at"] for s in sorted(wanders, key=lambda s: -s["start"]) if s["start"] >= 18), day_at)
     works = by.get("work") or []
     if works and p.get("role") != "resident":
