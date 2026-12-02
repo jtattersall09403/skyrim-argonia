@@ -29,6 +29,17 @@ def test_every_built_place_spigot_is_swapped():
     assert taps and taps <= set(ob.HARVEST_REPLACES)
 
 
+def test_every_sign_and_banner_of_ours_names_what_it_stands_for():
+    """Owner #118 item 3: the crosshair names each sign and banner of ours (a named activator, no script)."""
+    keys = list(ob.SIGNS) + list(ob.BANNERS)
+    refs = [{"base": k} for k in keys]
+    rows = [r for r in ob.plan_own(refs, lambda n: "P:" + n, "helstrom") if r["kind"] not in ("txst",)]
+    assert len(rows) == len(keys) and all(r["kind"] == "modelactivator" and r["name"] for r in rows)
+    names = {r["name"] for r in rows}
+    assert "Banner of The Archwardens" in names and "Sap seller and alchemist" in names
+    assert not any(":" in n or "faction banner" in n for n in names)
+
+
 def test_the_sap_keys_are_no_other_base_of_ours():
     other = set()
     for n in ("WATER", "ACTIVATORS", "TEXTURE_SETS", "STATICS", "FURNITURE", "TWINS", "MATERIALS", "PACK_STATICS",

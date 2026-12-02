@@ -108,6 +108,12 @@ is the drafter's design call, place by place and case by case.
 hanging", "faction banner"), and `--kind sign` keeps a query to signs and banners. The palette's records are
 `newworld/sources/art/sign-palette.json` and `faction-banners.json`.
 
+**What the crosshair shows.** Every sign and banner of ours names what it stands for when the player looks at it, as
+a road sign's board names its town: a banner "Banner of <its faction>", a trade sign its trade ("Sap seller and
+alchemist"). The build writes each as a named activator with no script (`own_bases.py` `shown_name`, the writer's
+`modelactivator`), the same model and collision as the static it was, and the walking mesh treats it as that static.
+Place the palette's piece; the name comes with it.
+
 **The kinds, what each is, and what it tends to say to a player.**
 
 - *Faction banner* (`ArgoniaBanner<Faction>`, ours): a faction's emblem dyed into cloth. Says this ground, hall, camp

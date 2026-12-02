@@ -40,7 +40,7 @@ def test_a_place_using_a_banner_gets_its_texture_set_and_static():
     refs = [{"base": key}, {"base": key}]
     out = own_bases.plan_own(refs, lambda n: "P:" + n, "soulrest")
     kinds = [o["kind"] for o in out]
-    assert kinds == ["txst", "modelstatic"]
+    assert kinds == ["txst", "modelactivator"]
     st = out[1]
     assert st["edid"] == "ArgoniaBannerLampbearers_Soulrest" and st["swaps"] == [[*SPEC["shape"], out[0]["fk"]]]
     assert out[0]["normal"] == SPEC["normal"] and refs[0]["base"] == st["fk"]

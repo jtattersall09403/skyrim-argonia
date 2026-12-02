@@ -869,7 +869,10 @@ static class NewWorld
             if (mcell != mc || inCell != mc) Fail($"marker in cell {mcell}, position in {inCell}, manifest {mc}");
             if (markerCell.EditorID != StartCell) Fail($"marker cell edid {markerCell.EditorID}");
             if (marker.Base.FormKey != XMarkerHeading) Fail("marker base is not XMarkerHeading");
-            if (pos.Z < ground || pos.Z > ground + 64 || ground <= water) Fail($"marker z {pos.Z} vs ground {ground} (water {water})");
+            // the start place's own ground patch (the places plugin's) may lie under or over the world's ground: the
+            // marker is held to the lower and the higher of the two (teleports.json "start" carries the patched ground)
+            double placed = mk.TryGetProperty("ground", out var pg) && pg.ValueKind == JsonValueKind.Number ? pg.GetDouble() : ground;
+            if (pos.Z < Math.Min(ground, placed) || pos.Z > Math.Max(ground, placed) + 64 || Math.Max(ground, placed) <= water) Fail($"marker z {pos.Z} vs ground {ground} (water {water})");
             markerLine = $"marker {StartMarker} at {pos.X:F0},{pos.Y:F0},{pos.Z:F0} in cell {mcell} (ground {ground:F0}, dry)";
         }
         if (startCells != 1) Fail($"{startCells} cells named {StartCell}");

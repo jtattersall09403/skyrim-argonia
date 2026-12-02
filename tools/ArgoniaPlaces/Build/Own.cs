@@ -61,6 +61,20 @@ static class Own
                 ctx.Mod.Statics.Add(st);
                 continue;
             }
+            if (kind == "modelactivator")   // a sign or banner of ours: a named activator with no script, so the crosshair names what it stands for
+            {
+                var b = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
+                var ma = new Mutagen.Bethesda.Skyrim.Activator(fk, C.Rel)
+                {
+                    EditorID = r.GetProperty("edid").GetString(),
+                    Name = r.GetProperty("name").GetString(),
+                    Model = new Model { File = r.GetProperty("model").GetString()!.Replace('/', '\\').Replace("meshes\\", "") },
+                    ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) },
+                };
+                if (r.TryGetProperty("swaps", out var asw)) ma.Model = Swap(ma.Model, asw);
+                ctx.Mod.Activators.Add(ma);
+                continue;
+            }
             if (kind == "modelstatic")   // a plain static of a model-only resource pack's mesh (no record to copy)
             {
                 var b = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();

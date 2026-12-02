@@ -446,6 +446,15 @@ def own_rows() -> list[dict]:
          "name": POTIONS[h["potion"]]["name"], "plugin": PLUGIN, "keywords": []} for k, h in HARVESTS.items()]
 
 
+def shown_name(key: str) -> str:
+    """What the crosshair shows on a sign or banner of ours, as it shows a named thing: what it stands for. A banner
+    is "Banner of <its faction>", a trade sign the trade it offers ("Sap seller and alchemist")."""
+    if key in BANNERS:
+        return f"Banner of {BANNERS[key]['faction']}"
+    n = SIGNS[key]["name"].split(": ", 1)[-1]
+    return n[:1].upper() + n[1:]
+
+
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     """The records of ours one place needs, under the place's form ids (`ids(name)` -> its form key), and every ref
     whose base is ours swapped to the place's copy (editor id: ours + "_" + the place). Returns the writer's rows."""
@@ -523,8 +532,9 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                 out.append({"kind": "txst", "fk": fk[tk], "edid": f"{ts['edid']}_{tag}", "diffuse": ts["diffuse"],
                             "normal": ts["normal"]})
         fk[k] = ids(f"stat:own:{k}")
-        out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"],
-                    "swaps": [[sh, ix, fk[s]] for sh, ix, s in t["swaps"]]})
+        # a named activator with no script: the crosshair shows what it stands for, activating it does nothing
+        out.append({"kind": "modelactivator", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"],
+                    "name": shown_name(k), "swaps": [[sh, ix, fk[s]] for sh, ix, s in t["swaps"]]})
     for r in refs:
         if r.get("base") in fk:
             r["base"] = fk[r["base"]]
