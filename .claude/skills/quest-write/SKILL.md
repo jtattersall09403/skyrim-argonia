@@ -128,6 +128,10 @@ general.md's table of dramatic jobs, never scripted.
    outdoors, at least 18,000 units from it (a town's streets are one exterior: a person who "went ahead" waits in an
    interior); nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
    `endingScene`'s `before`), where a person may go or come beside the player.
+   A place's arrival moment and its town scenes are staged by a small quest of the place: its `arrive`
+   box at the way in the place's bible names, one two-person scene of four to six `scene` lines for the arrival and
+   two or three more between people the bible ties, its cast the place's own people by reference
+   (`docs/design/town-character.md`).
    The other moments a stage can stage: `killNpc` (their who-must-live row closes at the stage before), `showChoice`
    (a message box after the line has ended, one button per choice, each with its `when`), `setPlayerName` (the
    character menu), `placeEntered` (the player arriving at a place moves the quest: the arrival's trigger box gets

@@ -77,7 +77,7 @@ Every result is a row (`Op`, `What`, `Num`) that `ARG_Effects.Run` carries out; 
 | `show_message` | a message box of ours, `Show()` | DA06FailMessage from QF_DA06 |
 | `start_quest` | Start, then SetStage | a chained quest started at its first stage |
 | `bring_to_player` | the person moved a few steps in front of the player and switched on | the Dark Brotherhood's Astrid by the waking player |
-| `play_scene` | Start() on a Scene of the quest whose lines are the form's `scene` lines | the main quest's spoken scenes |
+| `play_scene` | Start() on a Scene of the quest whose lines are the form's `scene` lines | the main quest's spoken scenes; a place's arrival and town scenes (town-character.md) |
 | `take_made_potion` (a line's or a stage's) | a potion the player made with the effect is taken and the stage set; else nothing | none in Skyrim (quests ask for a named potion): Morrowind's alchemy hand-ins |
 | `give_ally` (a stage's) | two powers of ours taught: the call and the sending away | Skyrim's summoned allies (Arvak, Durnehviir) called by a power |
 | `speaker_hostile` (a line's only) | the speaker attacks the player | common in Morrowind (the smuggler who draws a blade when refused) |

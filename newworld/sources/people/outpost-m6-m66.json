@@ -177,9 +177,22 @@
       "place_give:outpost-m6-m66/1",
       "place_note:outpost-m6-m66/faith"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Paa-shei cooks for the camp and takes Heem-Jasa her food at the tree, because the minder will not leave it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m6-m66/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
+     "kind": "friend-of"
+    }
+   ]
   }
  ]
 }

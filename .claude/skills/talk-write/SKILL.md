@@ -5,7 +5,8 @@ description: General dialogue for everyone in one drafted place of the new world
 
 # Talk for one place
 
-**When.** A place's general lines are written when the owner finalises it: the finalise chain's `talk` step
+**When.** A place's general lines are written as soon as its people (place-people) and their spots (place-routines)
+are committed, so that no place stands silent while it waits on the owner; the finalise chain's `talk` step
 (`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
 still without a lines file (loop step 4), at most eight at once; a writer that fails leaves its person without
 lines and the others keep theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
@@ -49,7 +50,14 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it
    as folk practice, never as a college: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
    "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.
-8. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
+8. **The place's bible is the frame.** Every person's lines sit inside the bible's one idea and conflict
+   (`newworld/places/P/bible.md`, which the brief quotes). Each news item of the bible ("What people talk about",
+   `- <Name>: <item>`) is that person's alone, told under `talk.news` (menu "Local news") in their own voice, from
+   where they stand, one fact a line, as Morrowind's "latest rumors" and "little secret" are; a news item never
+   starts a quest (that is a rumour, rule 6). A person speaks of their ties (friend, rival, debt) as their own
+   notes say. The two people of the bible's first five minutes carry its quarrel in their greetings, so the player
+   hears it from either.
+9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all).
 
 ## The loop
@@ -61,7 +69,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 3. **Briefs.** `python3 -m tools.argonia_world.talk_place briefs --place P --out out/talk/P` (one per person;
    `brief --person ID` for one). Each brief holds who the person is and their voice card, the place, the facts they
    hold and those they leave to a holder, where they stand, the directions they can give, the story here and their
-   part in it, the topics they answer (both greetings, `talk.self`, the place, their work, directions; a rumour where
+   part in it, the place's idea and quarrel from its bible, the news they tell (`talk.news`), the topics they answer
+   (both greetings, `talk.self`, the place, their work, directions, the news where they hold some; a rumour where
    they carry one, for the quest record), and **Already said near you**.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, in parallel (at most 20 at once), each given its brief and an output path

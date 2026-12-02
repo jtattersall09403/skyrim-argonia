@@ -119,7 +119,8 @@ one row per state, exactly one `default` (the game's start):
 
 `{id, name, default?, set_by: {quest, stage | ending(s), flag}, parents: {<enable parent ref>: true|false}, hide: [people or quest refs switched off], moves: {<id>: [x, y, z]}, key: [refs], why}`
 
-1. The promise list's `[state]` sentences say which states the quests need. The quest record keeps what sets each.
+1. The promise list's `[state]` sentences say which states the quests need, and the place's bible ("What changes")
+   says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record keeps what sets each.
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of
    the Murkmire's villages carry one), else a marker added as the parent. Each ref of the state carries
    `enable_parent` `{ref, flags}`: `"0"` shows with the parent, `SetEnableStateToOppositeOfParent` shows without it.

@@ -214,7 +214,8 @@ the table moves, so the large pieces are settled before anything goes on them.
    bowl for a visitor, a sick child's mat by the fire, a drinker's jugs by his bed and his tally of debts on the
    table). The furniture says who sleeps here: one bed and two mats is a mother and her young; a double bed and a
    floor mat are a couple and their grown child; a chest of women's clothes beside a smaller one of men's tells a
-   house of more women than men.
+   house of more women than men. Each household's rooms hold at least one thing of its own trade or story that no
+   other room of the place holds, read from its people rows and the place's bible ("The made place").
 2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
    trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
    better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
@@ -280,6 +281,16 @@ Never copy a whole arrangement from another room or source (take single pieces, 
 only as the household needs, judged by eye against Skyrim's comparable rooms, never to a count. Never build a piece
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.
+
+## Point sounds
+
+The place's bible ("Sound, music and light") names where the place is heard. Lay Skyrim's own sound markers there
+(vanilla `SOUN` records, placed refs, no art), the kinds Skyrim's towns use most (`newworld/sources/life/skyrim_towns.json`,
+`sound_bases`): boats lapping at a landing or jetty (`AMBWaterBoatLapExteriorSmallLP`), water through a weir or over
+rapids (`AMBWaterfallRapidsSmall`), the inn's bed at its door and inside (`AMBTavernExteriorLP`,
+`AMBTavernInteriorA2DLP`), embers at a fire (`FXFireEmbers02LP`). Skyrim's cities place 13 to 72, its towns 3 to 54;
+a camp needs two or three. A forge or a market is heard from its people at work, never from a marker. The region's
+bed and the music are the world's and the sound design's (`docs/design/soundscape.md`, `docs/design/music.md`).
 
 ## Collision boxes and triggers
 

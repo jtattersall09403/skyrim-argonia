@@ -134,6 +134,14 @@
       "place_give:jal-veesa/1",
       "place_give:jal-veesa/2"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Sells-Dry-Fish and Mizeera both sell fish on the lane to the jetty, the one dried and the other smoked, and each tells the Stormhold buyers that the other's fish goes off first.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
    "relations": [
@@ -148,6 +156,10 @@
     {
      "to": "jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C",
      "kind": "sibling-of"
+    },
+    {
+     "to": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
+     "kind": "rival-of"
     }
    ]
   },
@@ -214,9 +226,22 @@
       "place_note:jal-veesa/economy",
       "place_note:jal-veesa/look"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Luxeela and Tsemeena plait mats on the same deck and have done since they were hatchlings.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C",
@@ -348,9 +373,22 @@
       "place_note:jal-veesa/economy",
       "place_give:jal-veesa/4"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Keeshu-Ra and Azhuuk-Ma take turns watching the ruins at Loriasel, and each has saved the other from looters at least once.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6",
@@ -474,9 +512,22 @@
       "place_note:jal-veesa/economy",
       "place_note:jal-veesa/people"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "He carries Sells-Dry-Fish's mats and rope to the buyers at Stormhold and is paid by the load.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33",
@@ -665,9 +716,22 @@
       "place_give:jal-veesa/5",
       "place_note:jal-veesa/dangers"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Pezuul-Ja thinks the fee Jeshun-Tal takes for each fish trap is too high, and he says so every time he pays it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
@@ -695,9 +759,22 @@
       "place_note:jal-veesa/dangers",
       "place_give:jal-veesa/5"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "He is two months behind with the fee for his eel traps, and Jeshun-Tal has stopped asking politely.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
+     "kind": "owes"
+    }
+   ]
   },
   {
    "id": "jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33",

@@ -156,9 +156,22 @@
       "place_note:outpost-m11-m63/economy",
       "place_note:outpost-m11-m63/hooks"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Nur-daro counts the traps at dusk and Dee-kai guts the catch, and since the traps began to be robbed each one says that the other miscounts.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
+     "kind": "rival-of"
+    }
+   ]
   }
  ]
 }

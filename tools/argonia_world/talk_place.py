@@ -261,6 +261,24 @@ class Place:
             out[q["id"]] = [p["id"] for p in free[:RUMOUR_TELLERS]]
         return out
 
+    def bible_section(self, title: str) -> str:
+        """One section of the place's bible (newworld/places/<id>/bible.md, docs/design/town-character.md), joined."""
+        f = PLACES / self.pid / "bible.md"
+        if not f.exists():
+            return ""
+        from tools.places.bible import sections
+        return " ".join(sections(f.read_text()).get(title, "").split())
+
+    def news_for(self, person: dict) -> list[str]:
+        """The bible's news items whose teller is this person: lines `- <Name>: <item>` under 'What people talk about'."""
+        f = PLACES / self.pid / "bible.md"
+        if not f.exists():
+            return []
+        from tools.places.bible import sections
+        body = sections(f.read_text()).get("What people talk about", "")
+        pre = f"- {person['name']}:"
+        return [l[len(pre):].strip() for l in body.splitlines() if l.startswith(pre)]
+
     def relations(self, person: dict) -> list[str]:
         rows = self.w.query("SELECT other_id, relation_kind_id FROM person_relation WHERE person_id = ?", person["id"])
         rows += [{"other_id": r["person_id"], "relation_kind_id": f"{r['relation_kind_id']} (of you)"}
@@ -300,6 +318,13 @@ def brief(pl: Place, person: dict) -> str:
     if gv:
         L.append("- what the place gives: " + "; ".join(gv))
     L.append("")
+    idea = pl.bible_section("The one idea")
+    if idea:
+        L += ["## The place's idea (every line of yours sits inside it; from its bible)", f"- {idea}"]
+        conflict = pl.bible_section("The conflict")
+        if conflict:
+            L.append(f"- the quarrel here: {conflict}")
+        L.append("")
     L += ["## Facts you hold (yours to tell)"]
     L += [f"- place.{a}: {tr.in_words(notes[a])}" for a in mine if a in notes] or ["- (none of the place's; your own"
                                                                                   " work and story only)"]
@@ -344,7 +369,14 @@ def brief(pl: Place, person: dict) -> str:
     if not roles and not any(person["id"] in v for v in rum.values()):
         L.append("- none of yours")
     L.append("")
+    news = pl.news_for(person)
+    if news:
+        L += ["## News you tell (talk.news; yours alone in this place, told from where you stand, one item a line)"]
+        L += [f"- {n}" for n in news]
+        L.append("")
     L += ["## Topics you answer", *[f"- {t}" for t in TOPICS]]
+    if news:
+        L.append("- talk.news (the news above)")
     if any(person["id"] in v for v in rum.values()):
         L.append("- talk.rumours (the quest's rumour topic: these lines go to the quest record, not the talk store)")
     L.append("")

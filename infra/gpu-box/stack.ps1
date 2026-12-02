@@ -115,7 +115,10 @@ function Set-GameWindow {
   # The compass is on (owner walk 2026-11-07: "I need the compass so I can follow directions"), and so are the quest
   # markers on the compass, the map and over the target in the world (owner ruling 2026-11-12: "Quest markers on the map
   # and in game for objectives and things to pick up or use").
-  & $set "$docs\SkyrimPrefs.ini" 'Interface' @{ 'bShowCompass' = 1 }
+  # Subtitles for what people say to each other as well as to the player (general subtitles), so that unvoiced lines
+  # overheard in a town (hellos, a place's arrival and town scenes, timed by Fuz Ro D-oh) are read at walking distance
+  # (docs/design/town-character.md).
+  & $set "$docs\SkyrimPrefs.ini" 'Interface' @{ 'bShowCompass' = 1; 'bDialogueSubtitles' = 1; 'bGeneralSubtitles' = 1 }
   # Light shafts: the engine's volumetric lighting, linked per weather (WTHR HNAM, lane 1.15-r6-light); off by default in the prefs the stack writes.
   & $set "$docs\SkyrimPrefs.ini" 'Display' @{ 'bVolumetricLightingEnable' = 1 }
   & $set "$docs\SkyrimPrefs.ini" 'GamePlay' @{ 'bShowQuestMarkers' = 1; 'bShowFloatingQuestMarkers' = 1 }

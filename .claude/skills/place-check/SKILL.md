@@ -24,7 +24,9 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. Then
    `draft check <place_id>` PASS: the same fast phase, and only when it is clean the draft built and every build
    check run.
-2. `python3 -m tools.places seat <place_id>`: 0 refs moved.
+2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places bible <place_id>`: ok (the
+   place's bible and what records hold of its life: sections and cites, the arrival and talk naming its people,
+   services by size, ties across households; a failure goes to `place-plan` for the bible, `place-people` for ties).
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path) and whether the story explorer or the Atlas needs republishing.

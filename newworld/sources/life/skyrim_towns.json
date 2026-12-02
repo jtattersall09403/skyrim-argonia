@@ -1,0 +1,1655 @@
+{
+ "freeform": [
+  "Favor001",
+  "Favor013",
+  "Favor017",
+  "Favor018",
+  "Favor019",
+  "Favor104",
+  "Favor109",
+  "Favor110",
+  "Favor151",
+  "Favor153",
+  "Favor154",
+  "Favor157",
+  "Favor158",
+  "Favor204",
+  "Favor205",
+  "Favor250",
+  "Favor252",
+  "Favor253",
+  "Favor254",
+  "Favor255",
+  "Favor256",
+  "Favor257",
+  "Favor258",
+  "FavorJarlsMakeFriends",
+  "FavorJarlsMakeFriendsTrackEvent",
+  "FavorJobsBeggars",
+  "FavorJobsChopWood",
+  "FavorJobsDrunks",
+  "FavorJobsDrunksScene",
+  "FavorJobsGatherWheat",
+  "FavorJobsMineOre",
+  "FavorOrcsIntro",
+  "FreeformCaravansA",
+  "FreeformCidhnaMineA",
+  "FreeformDragonBridge01",
+  "FreeformDushnikhYalA",
+  "FreeformFalkreathQuest01",
+  "FreeformFalkreathQuest02",
+  "FreeformFalkreathQuest03",
+  "FreeformFalkreathQuest03B",
+  "FreeformFrostRiver",
+  "FreeformHeartwoodMill",
+  "FreeformHighHrothgarA",
+  "FreeformHighHrothgarB",
+  "FreeformIvarstead01",
+  "FreeformIvarstead02",
+  "FreeformIvarstead03",
+  "FreeformIvarstead04",
+  "FreeformKarthwastenA",
+  "FreeformKolskeggrA",
+  "FreeformKynesgroveA",
+  "FreeformMarkarthD",
+  "FreeformMarkarthE",
+  "FreeformMarkarthJ",
+  "FreeformMarkarthL",
+  "FreeformMarkarthM",
+  "FreeformMarkarthMPostQuest",
+  "FreeformMarkarthN",
+  "FreeformMarkarthO",
+  "FreeformMerryfairFarm",
+  "FreeformMorthalA",
+  "FreeformMorthalB",
+  "FreeformOldHroldanB",
+  "FreeformRiften01",
+  "FreeformRiften02",
+  "FreeformRiften03",
+  "FreeformRiften04",
+  "FreeformRiften05",
+  "FreeformRiften06",
+  "FreeformRiften07",
+  "FreeformRiften08",
+  "FreeformRiften09",
+  "FreeformRiften10",
+  "FreeformRiften11",
+  "FreeformRiften12",
+  "FreeformRiften13",
+  "FreeformRiften14",
+  "FreeformRiften15",
+  "FreeformRiften16",
+  "FreeformRiften17",
+  "FreeformRiften18",
+  "FreeformRiften19",
+  "FreeformRiften20",
+  "FreeformRiften21",
+  "FreeformRiften22",
+  "FreeformRiftenThane",
+  "FreeformRiverwood01",
+  "FreeformSalviusFarmA",
+  "FreeformSarethiFarm",
+  "FreeformShipsDawnstar",
+  "FreeformShipsWindhelm",
+  "FreeformShorsStone01",
+  "FreeformShorsStone02",
+  "FreeformSkyHavenTempleB",
+  "FreeformSkyHavenTempleC",
+  "FreeformSkyHavenTempleD",
+  "FreeformSkyhavenTempleA",
+  "FreeformSoljundsSinkholeA",
+  "FreeformStonehillsA",
+  "FreeformValdDebt",
+  "FreeformWhiterunQuest01",
+  "FreeformWhiterunQuest02",
+  "FreeformWhiterunQuest03",
+  "FreeformWhiterunQuest04",
+  "FreeformWhiterunQuest05",
+  "FreeformWindhelmA",
+  "FreeformWinterholdA",
+  "FreeformWinterholdC",
+  "FreeformWinterholdCFin",
+  "FreeformWinterholdCollegeA",
+  "FreeformWinterholdCollegeB"
+ ],
+ "quest_prefix": {
+  "BQ": 5,
+  "C0": 24,
+  "CW": 72,
+  "DA": 60,
+  "DB": 43,
+  "Dialogue": 827,
+  "Favor": 32,
+  "Freeform": 79,
+  "MG": 43,
+  "MS": 48,
+  "RelationshipMarriage": 4,
+  "T0": 7,
+  "TG": 83,
+  "WE": 112,
+  "WI": 61
+ },
+ "rela_total": {
+  "Acquaintance|": 65,
+  "Ally|": 248,
+  "Confidant|": 88,
+  "Enemy|": 1,
+  "Foe|": 8,
+  "Friend|": 143,
+  "Lover|": 41,
+  "Rival|": 48
+ },
+ "settlements": {
+  "AbandonedShackLocation": {
+   "books": 0,
+   "children": {
+    "LocTypeDwelling": 1
+   },
+   "furniture": 8,
+   "idle_markers": 0,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 7,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {},
+   "sound_markers": 0
+  },
+  "AngasMillLocation": {
+   "books": 3,
+   "children": {
+    "LocTypeDwelling": 2,
+    "LocTypeHouse": 2
+   },
+   "furniture": 25,
+   "idle_markers": 2,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobLumberjackFaction": 3
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 11,
+   "load_doors": 2,
+   "people": 8,
+   "rela": {
+    "Acquaintance": 3,
+    "Foe": 1,
+    "Rival": 1
+   },
+   "sound_markers": 19
+  },
+  "BattleBornFarmLocation": {
+   "books": 11,
+   "children": {
+    "LocTypeDwelling": 1
+   },
+   "furniture": 14,
+   "idle_markers": 4,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 8,
+   "load_doors": 1,
+   "people": 4,
+   "rela": {},
+   "sound_markers": 2
+  },
+  "BrandyMugFarmLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 8,
+   "idle_markers": 5,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 5,
+   "load_doors": 1,
+   "people": 3,
+   "rela": {},
+   "sound_markers": 0
+  },
+  "ChillfurrowFarmLocation": {
+   "books": 21,
+   "children": {
+    "LocTypeDwelling": 1
+   },
+   "furniture": 10,
+   "idle_markers": 5,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 10,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {},
+   "sound_markers": 2
+  },
+  "DarkBrotherhoodSanctuaryLocation": {
+   "books": 13,
+   "children": {},
+   "furniture": 57,
+   "idle_markers": 8,
+   "interiors": 1,
+   "interiors_aspc": 0,
+   "interiors_music": 0,
+   "jobs": {
+    "JobApothecaryFaction": 1,
+    "JobMerchantFaction": 1,
+    "JobMiscFaction": 1,
+    "JobTrainerAlchemyFaction": 1,
+    "JobTrainerFaction": 2,
+    "JobTrainerLightArmorFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 74,
+   "load_doors": 1,
+   "people": 24,
+   "rela": {
+    "Ally": 21
+   },
+   "sound_markers": 13
+  },
+  "DarkwaterCrossingLocation": {
+   "books": 2,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 2,
+    "LocTypeMine": 1
+   },
+   "furniture": 27,
+   "idle_markers": 7,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 16,
+   "load_doors": 2,
+   "people": 11,
+   "rela": {
+    "Ally": 1,
+    "Confidant": 1,
+    "Friend": 2
+   },
+   "sound_markers": 10
+  },
+  "DawnstarLocation": {
+   "books": 23,
+   "children": {
+    "LocTypeCastle": 1,
+    "LocTypeDwelling": 12,
+    "LocTypeHouse": 9,
+    "LocTypeInn": 1,
+    "LocTypeMine": 2,
+    "LocTypeStore": 1
+   },
+   "furniture": 161,
+   "idle_markers": 56,
+   "interiors": 14,
+   "interiors_aspc": 14,
+   "interiors_music": 14,
+   "jobs": {
+    "BardSingerFaction": 1,
+    "BardSingerNoAutostart": 1,
+    "JobApothecaryFaction": 1,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 2,
+    "JobHousecarlFaction": 2,
+    "JobInnkeeperFaction": 2,
+    "JobJarlFaction": 2,
+    "JobMerchantFaction": 6,
+    "JobMinerFaction": 7,
+    "JobRentRoomFaction": 2,
+    "JobSpellFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 84,
+   "load_doors": 18,
+   "people": 52,
+   "rela": {
+    "Acquaintance": 1,
+    "Ally": 1,
+    "Confidant": 3,
+    "Friend": 3,
+    "Lover": 2,
+    "Rival": 1
+   },
+   "sound_markers": 10
+  },
+  "DawnstarSanctuaryLocation": {
+   "books": 67,
+   "children": {},
+   "furniture": 34,
+   "idle_markers": 15,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 53,
+   "load_doors": 2,
+   "people": 15,
+   "rela": {},
+   "sound_markers": 7
+  },
+  "DragonBridgeLocation": {
+   "books": 12,
+   "children": {
+    "LocTypeBarracks": 1,
+    "LocTypeDwelling": 5,
+    "LocTypeFarm": 1,
+    "LocTypeHouse": 1,
+    "LocTypeInn": 1,
+    "LocTypeLumberMill": 1
+   },
+   "furniture": 56,
+   "idle_markers": 22,
+   "interiors": 5,
+   "interiors_aspc": 5,
+   "interiors_music": 5,
+   "jobs": {
+    "JobInnkeeperFaction": 1,
+    "JobLumberjackFaction": 3,
+    "JobMerchantFaction": 1,
+    "JobRentRoomFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 25,
+   "load_doors": 5,
+   "people": 15,
+   "rela": {
+    "Acquaintance": 1,
+    "Ally": 5,
+    "Confidant": 1,
+    "Friend": 1,
+    "Lover": 1,
+    "Rival": 1
+   },
+   "sound_markers": 8
+  },
+  "FalkreathLocation": {
+   "books": 31,
+   "children": {
+    "LocTypeBarracks": 1,
+    "LocTypeCastle": 1,
+    "LocTypeCemetery": 1,
+    "LocTypeDwelling": 10,
+    "LocTypeFarm": 2,
+    "LocTypeHouse": 2,
+    "LocTypeInn": 2,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 1,
+    "LocTypeTemple": 1
+   },
+   "furniture": 125,
+   "idle_markers": 64,
+   "interiors": 10,
+   "interiors_aspc": 10,
+   "interiors_music": 10,
+   "jobs": {
+    "BardSingerFaction": 1,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 1,
+    "JobHousecarlFaction": 2,
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 1,
+    "JobJarlFaction": 2,
+    "JobLumberjackFaction": 2,
+    "JobMerchantFaction": 3,
+    "JobRentRoomFaction": 1,
+    "JobStewardFaction": 2,
+    "JobTrainerConjurationFaction": 1,
+    "JobTrainerFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 57,
+   "load_doors": 14,
+   "people": 30,
+   "rela": {
+    "Acquaintance": 2,
+    "Ally": 11,
+    "Confidant": 11,
+    "Friend": 3,
+    "Lover": 1,
+    "Rival": 13
+   },
+   "sound_markers": 3
+  },
+  "GloomboundMineLocation": {
+   "books": 0,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 24,
+   "idle_markers": 0,
+   "interiors": 1,
+   "interiors_aspc": 0,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 17,
+   "load_doors": 1,
+   "people": 4,
+   "rela": {
+    "Confidant": 1
+   },
+   "sound_markers": 2
+  },
+  "HalfmoonMillLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 11,
+   "idle_markers": 1,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobLumberjackFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 6,
+   "load_doors": 1,
+   "people": 3,
+   "rela": {
+    "Lover": 1
+   },
+   "sound_markers": 4
+  },
+  "HeartwoodMillLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 8,
+   "idle_markers": 1,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobLumberjackFaction": 1
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 3,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 0
+  },
+  "HlaaluFarmLocation": {
+   "books": 6,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 6,
+   "idle_markers": 2,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 5,
+   "load_doors": 1,
+   "people": 3,
+   "rela": {},
+   "sound_markers": 0
+  },
+  "HollyfrostFarmLocation": {
+   "books": 3,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 10,
+   "idle_markers": 8,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 6,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {},
+   "sound_markers": 0
+  },
+  "IvarsteadLocation": {
+   "books": 17,
+   "children": {
+    "LocTypeClearable": 1,
+    "LocTypeDraugrCrypt": 1,
+    "LocTypeDungeon": 1,
+    "LocTypeDwelling": 3,
+    "LocTypeHouse": 2,
+    "LocTypeInn": 1
+   },
+   "furniture": 90,
+   "idle_markers": 36,
+   "interiors": 5,
+   "interiors_aspc": 5,
+   "interiors_music": 5,
+   "jobs": {
+    "JobFarmerFaction": 3,
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 2,
+    "JobMerchantFaction": 2,
+    "JobRentRoomFaction": 2
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 105,
+   "load_doors": 8,
+   "people": 39,
+   "rela": {
+    "Acquaintance": 1,
+    "Ally": 3,
+    "Confidant": 1,
+    "Friend": 2,
+    "Lover": 1
+   },
+   "sound_markers": 54
+  },
+  "KarthwastenLocation": {
+   "books": 3,
+   "children": {
+    "LocTypeDwelling": 5,
+    "LocTypeHouse": 3,
+    "LocTypeMine": 2
+   },
+   "furniture": 56,
+   "idle_markers": 24,
+   "interiors": 5,
+   "interiors_aspc": 5,
+   "interiors_music": 5,
+   "jobs": {
+    "JobMinerFaction": 5
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 35,
+   "load_doors": 6,
+   "people": 12,
+   "rela": {
+    "Acquaintance": 2,
+    "Confidant": 2,
+    "Friend": 1,
+    "Lover": 1
+   },
+   "sound_markers": 8
+  },
+  "KatlasFarmLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 17,
+   "idle_markers": 8,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 10,
+   "load_doors": 1,
+   "people": 9,
+   "rela": {
+    "Ally": 2,
+    "Lover": 1
+   },
+   "sound_markers": 2
+  },
+  "KolskeggrMineLocation": {
+   "books": 0,
+   "children": {
+    "LocTypeDwelling": 2,
+    "LocTypeHouse": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 30,
+   "idle_markers": 20,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobMinerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 29,
+   "load_doors": 2,
+   "people": 10,
+   "rela": {
+    "Friend": 1
+   },
+   "sound_markers": 11
+  },
+  "KynesgroveLocation": {
+   "books": 7,
+   "children": {
+    "LocTypeDwelling": 2,
+    "LocTypeInn": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 46,
+   "idle_markers": 5,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobCourtWizardFaction": 1,
+    "JobInnkeeperFaction": 1,
+    "JobLumberjackFaction": 2,
+    "JobMerchantFaction": 4,
+    "JobRentRoomFaction": 2,
+    "JobTrainerAlterationFaction": 1,
+    "JobTrainerFaction": 1
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 20,
+   "load_doors": 2,
+   "people": 12,
+   "rela": {
+    "Acquaintance": 3,
+    "Friend": 4
+   },
+   "sound_markers": 5
+  },
+  "LeftHandMineLocation": {
+   "books": 4,
+   "children": {
+    "LocTypeDwelling": 4,
+    "LocTypeHouse": 3,
+    "LocTypeMine": 1
+   },
+   "furniture": 25,
+   "idle_markers": 16,
+   "interiors": 4,
+   "interiors_aspc": 4,
+   "interiors_music": 4,
+   "jobs": {
+    "JobMinerFaction": 5
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 20,
+   "load_doors": 4,
+   "people": 12,
+   "rela": {
+    "Acquaintance": 1,
+    "Ally": 4
+   },
+   "sound_markers": 10
+  },
+  "LoreiusFarmLocation": {
+   "books": 5,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 9,
+   "idle_markers": 7,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobFarmerFaction": 3
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 5,
+   "load_doors": 1,
+   "people": 7,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 2
+  },
+  "MarkarthLocation": {
+   "books": 282,
+   "children": {
+    "LocTypeBarracks": 1,
+    "LocTypeCastle": 1,
+    "LocTypeCemetery": 1,
+    "LocTypeDwelling": 16,
+    "LocTypeHouse": 8,
+    "LocTypeInn": 1,
+    "LocTypeJail": 1,
+    "LocTypePlayerHouse": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 2,
+    "LocTypeTemple": 2
+   },
+   "furniture": 431,
+   "idle_markers": 189,
+   "interiors": 24,
+   "interiors_aspc": 24,
+   "interiors_music": 24,
+   "jobs": {
+    "BardAudienceExcludedFaction": 2,
+    "BardSingerFaction": 1,
+    "FavorJobsBeggarsFaction": 1,
+    "JobAnimalTrainerFaction": 1,
+    "JobApothecaryFaction": 2,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 3,
+    "JobCourtWizardFaction": 2,
+    "JobFenceFaction": 1,
+    "JobHostlerFaction": 2,
+    "JobHousecarlFaction": 2,
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 2,
+    "JobJarlFaction": 2,
+    "JobJewelerFaction": 3,
+    "JobJusticiar": 1,
+    "JobMerchantFaction": 19,
+    "JobMiscFaction": 2,
+    "JobRentRoomFaction": 2,
+    "JobStewardFaction": 2,
+    "JobStreetVendorFaction": 1,
+    "JobTrainerEnchantingFaction": 1,
+    "JobTrainerFaction": 4,
+    "JobTrainerSmithingFaction": 1,
+    "JobTrainerSneakFaction": 1,
+    "JobTrainerSpeechcraftFaction": 1
+   },
+   "kind": [
+    "LocTypeCity"
+   ],
+   "lights": 454,
+   "load_doors": 34,
+   "people": 105,
+   "rela": {
+    "Acquaintance": 10,
+    "Ally": 22,
+    "Confidant": 4,
+    "Friend": 4,
+    "Lover": 5,
+    "Rival": 4
+   },
+   "sound_markers": 72
+  },
+  "MerryfairFarmLocation": {
+   "books": 5,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 7,
+   "idle_markers": 16,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobFarmerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 5,
+   "load_doors": 1,
+   "people": 6,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 0
+  },
+  "MixwaterMillLocation": {
+   "books": 7,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 2
+   },
+   "furniture": 15,
+   "idle_markers": 5,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobLumberjackFaction": 1,
+    "JobMerchantFaction": 1
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 7,
+   "load_doors": 2,
+   "people": 2,
+   "rela": {},
+   "sound_markers": 1
+  },
+  "MorthalLocation": {
+   "books": 46,
+   "children": {
+    "LocTypeBarracks": 1,
+    "LocTypeCastle": 1,
+    "LocTypeDwelling": 9,
+    "LocTypeHouse": 4,
+    "LocTypeInn": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 2
+   },
+   "furniture": 114,
+   "idle_markers": 26,
+   "interiors": 10,
+   "interiors_aspc": 9,
+   "interiors_music": 9,
+   "jobs": {
+    "BardSingerInstrumentalOnlyFaction": 1,
+    "JobApothecaryFaction": 1,
+    "JobBardFaction": 1,
+    "JobHousecarlFaction": 1,
+    "JobInnkeeperFaction": 1,
+    "JobJarlFaction": 1,
+    "JobLumberjackFaction": 3,
+    "JobMerchantFaction": 3,
+    "JobSpellFaction": 1,
+    "JobStewardFaction": 1,
+    "JobTrainerAlchemyFaction": 1,
+    "JobTrainerConjurationFaction": 1,
+    "JobTrainerFaction": 2
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 48,
+   "load_doors": 14,
+   "people": 33,
+   "rela": {
+    "Ally": 8,
+    "Confidant": 2,
+    "Friend": 4,
+    "Lover": 1,
+    "Rival": 1
+   },
+   "sound_markers": 5
+  },
+  "OldHroldanLocation": {
+   "books": 5,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeInn": 1
+   },
+   "furniture": 22,
+   "idle_markers": 5,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 2,
+    "JobMerchantFaction": 3,
+    "JobRentRoomFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 7,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 1
+  },
+  "PelagiaFarmLocation": {
+   "books": 20,
+   "children": {
+    "LocTypeDwelling": 1
+   },
+   "furniture": 9,
+   "idle_markers": 3,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {},
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 10,
+   "load_doors": 1,
+   "people": 6,
+   "rela": {},
+   "sound_markers": 2
+  },
+  "RiftenLocation": {
+   "books": 292,
+   "children": {
+    "LocTypeCastle": 1,
+    "LocTypeCemetery": 1,
+    "LocTypeDwelling": 27,
+    "LocTypeGuild": 1,
+    "LocTypeHouse": 10,
+    "LocTypeInn": 2,
+    "LocTypeJail": 1,
+    "LocTypePlayerHouse": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 8,
+    "LocTypeTemple": 2
+   },
+   "furniture": 534,
+   "idle_markers": 113,
+   "interiors": 33,
+   "interiors_aspc": 33,
+   "interiors_music": 33,
+   "jobs": {
+    "JobApothecaryFaction": 3,
+    "JobBlacksmithFaction": 4,
+    "JobCourtWizardFaction": 1,
+    "JobFenceFaction": 1,
+    "JobFletcherFaction": 1,
+    "JobHostlerFaction": 1,
+    "JobHousecarlFaction": 1,
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 2,
+    "JobJarlFaction": 2,
+    "JobMerchantFaction": 22,
+    "JobMiscFaction": 5,
+    "JobPriestFaction": 2,
+    "JobRentRoomFaction": 3,
+    "JobSpellFaction": 1,
+    "JobStewardFaction": 2,
+    "JobStreetVendorFaction": 3,
+    "JobTrainerFaction": 6,
+    "JobTrainerLightArmorFaction": 1,
+    "JobTrainerLockpickingFaction": 1,
+    "JobTrainerMarksmanFaction": 1,
+    "JobTrainerPickpocketFaction": 1,
+    "JobTrainerSmithingFaction": 1,
+    "JobTrainerSneakFaction": 1
+   },
+   "kind": [
+    "LocTypeCity"
+   ],
+   "lights": 401,
+   "load_doors": 65,
+   "people": 118,
+   "rela": {
+    "Acquaintance": 6,
+    "Ally": 21,
+    "Confidant": 3,
+    "Friend": 18,
+    "Lover": 4
+   },
+   "sound_markers": 51
+  },
+  "RiverwoodLocation": {
+   "books": 17,
+   "children": {
+    "LocTypeDwelling": 6,
+    "LocTypeHouse": 4,
+    "LocTypeInn": 1,
+    "LocTypeStore": 1
+   },
+   "furniture": 96,
+   "idle_markers": 38,
+   "interiors": 6,
+   "interiors_aspc": 6,
+   "interiors_music": 6,
+   "jobs": {
+    "BardSingerFaction": 1,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 1,
+    "JobInnkeeperFaction": 1,
+    "JobLumberjackFaction": 4,
+    "JobMerchantFaction": 4,
+    "JobMiscFaction": 2,
+    "JobRentRoomFaction": 2,
+    "JobTrainerFaction": 1,
+    "JobTrainerMarksmanFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 38,
+   "load_doors": 7,
+   "people": 25,
+   "rela": {
+    "Acquaintance": 2,
+    "Ally": 5,
+    "Confidant": 4,
+    "Friend": 7,
+    "Lover": 1,
+    "Rival": 1
+   },
+   "sound_markers": 10
+  },
+  "RoriksteadLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 4,
+    "LocTypeFarm": 2,
+    "LocTypeHouse": 1,
+    "LocTypeInn": 1
+   },
+   "furniture": 45,
+   "idle_markers": 16,
+   "interiors": 4,
+   "interiors_aspc": 4,
+   "interiors_music": 4,
+   "jobs": {
+    "JobFarmerFaction": 4,
+    "JobInnkeeperFaction": 1,
+    "JobMerchantFaction": 1,
+    "JobRentRoomFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 23,
+   "load_doors": 4,
+   "people": 15,
+   "rela": {
+    "Ally": 2,
+    "Confidant": 2,
+    "Friend": 1,
+    "Rival": 3
+   },
+   "sound_markers": 0
+  },
+  "SalviusFarmLocation": {
+   "books": 3,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 11,
+   "idle_markers": 9,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobFarmerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 4,
+   "load_doors": 1,
+   "people": 5,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 0
+  },
+  "SarethiFarmLocation": {
+   "books": 3,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 10,
+   "idle_markers": 14,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobFarmerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 3,
+   "load_doors": 1,
+   "people": 6,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 2
+  },
+  "ShorsStoneLocation": {
+   "books": 4,
+   "children": {
+    "LocTypeDwelling": 3,
+    "LocTypeHouse": 3,
+    "LocTypeMine": 1
+   },
+   "furniture": 42,
+   "idle_markers": 3,
+   "interiors": 4,
+   "interiors_aspc": 4,
+   "interiors_music": 4,
+   "jobs": {
+    "JobBlacksmithFaction": 1,
+    "JobMerchantFaction": 1,
+    "JobMinerFaction": 2
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 24,
+   "load_doors": 4,
+   "people": 14,
+   "rela": {
+    "Acquaintance": 2,
+    "Friend": 1
+   },
+   "sound_markers": 3
+  },
+  "SnowShodFarmLocation": {
+   "books": 2,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeHouse": 1
+   },
+   "furniture": 5,
+   "idle_markers": 9,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobFarmerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 4,
+   "load_doors": 1,
+   "people": 6,
+   "rela": {
+    "Ally": 1
+   },
+   "sound_markers": 2
+  },
+  "SolitudeLocation": {
+   "books": 808,
+   "children": {
+    "LocTypeCastle": 3,
+    "LocTypeCemetery": 1,
+    "LocTypeClearable": 1,
+    "LocTypeDungeon": 1,
+    "LocTypeDwelling": 22,
+    "LocTypeGuild": 1,
+    "LocTypeHouse": 9,
+    "LocTypeInn": 1,
+    "LocTypeJail": 1,
+    "LocTypePlayerHouse": 1,
+    "LocTypeShip": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 4,
+    "LocTypeTemple": 1
+   },
+   "furniture": 621,
+   "idle_markers": 90,
+   "interiors": 27,
+   "interiors_aspc": 27,
+   "interiors_music": 27,
+   "jobs": {
+    "BardAudienceExcludedFaction": 1,
+    "BardSingerFaction": 4,
+    "BardSingerNoAutostart": 1,
+    "FavorJobsBeggarsFaction": 3,
+    "JobApothecaryFaction": 2,
+    "JobBardFaction": 9,
+    "JobBlacksmithFaction": 2,
+    "JobCourtWizardFaction": 2,
+    "JobFenceFaction": 1,
+    "JobFletcherFaction": 1,
+    "JobHostlerFaction": 2,
+    "JobInnkeeperFaction": 2,
+    "JobJarlFaction": 3,
+    "JobMerchantFaction": 18,
+    "JobMiscFaction": 1,
+    "JobRentRoomFaction": 2,
+    "JobSpellFaction": 1,
+    "JobStewardFaction": 1,
+    "JobStreetVendorFaction": 3,
+    "JobTailorFaction": 2,
+    "JobTrainerDestructionFaction": 1,
+    "JobTrainerFaction": 2,
+    "JobTrainerSpeechcraftFaction": 1,
+    "SolitudeBardsCollegeFaction": 8
+   },
+   "kind": [
+    "LocTypeCity"
+   ],
+   "lights": 598,
+   "load_doors": 50,
+   "people": 107,
+   "rela": {
+    "Acquaintance": 12,
+    "Ally": 19,
+    "Confidant": 14,
+    "Friend": 42,
+    "Lover": 4,
+    "Rival": 11
+   },
+   "sound_markers": 39
+  },
+  "SolitudeSawmillLocation": {
+   "books": 4,
+   "children": {
+    "LocTypeDwelling": 1
+   },
+   "furniture": 16,
+   "idle_markers": 1,
+   "interiors": 1,
+   "interiors_aspc": 1,
+   "interiors_music": 1,
+   "jobs": {
+    "JobLumberjackFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 9,
+   "load_doors": 1,
+   "people": 6,
+   "rela": {
+    "Friend": 1
+   },
+   "sound_markers": 0
+  },
+  "SoljundsSinkholeLocation": {
+   "books": 9,
+   "children": {
+    "LocTypeDwelling": 2,
+    "LocTypeHouse": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 15,
+   "idle_markers": 14,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobMinerFaction": 2
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 41,
+   "load_doors": 2,
+   "people": 12,
+   "rela": {
+    "Friend": 1
+   },
+   "sound_markers": 4
+  },
+  "StonehillsLocation": {
+   "books": 2,
+   "children": {
+    "LocTypeDwelling": 2,
+    "LocTypeHouse": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 17,
+   "idle_markers": 5,
+   "interiors": 2,
+   "interiors_aspc": 2,
+   "interiors_music": 2,
+   "jobs": {
+    "JobHousecarlFaction": 1,
+    "JobJarlFaction": 1,
+    "JobStewardFaction": 1
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 14,
+   "load_doors": 2,
+   "people": 10,
+   "rela": {
+    "Ally": 2,
+    "Friend": 6,
+    "Lover": 1
+   },
+   "sound_markers": 2
+  },
+  "WhistlingMineLocation": {
+   "books": 1,
+   "children": {
+    "LocTypeDwelling": 1,
+    "LocTypeMine": 1
+   },
+   "furniture": 9,
+   "idle_markers": 0,
+   "interiors": 1,
+   "interiors_aspc": 0,
+   "interiors_music": 1,
+   "jobs": {
+    "JobMinerFaction": 1
+   },
+   "kind": [
+    "LocTypeSettlement"
+   ],
+   "lights": 8,
+   "load_doors": 1,
+   "people": 7,
+   "rela": {},
+   "sound_markers": 0
+  },
+  "WhiterunLocation": {
+   "books": 485,
+   "children": {
+    "LocTypeCastle": 1,
+    "LocTypeCemetery": 1,
+    "LocTypeDwelling": 29,
+    "LocTypeGuild": 2,
+    "LocTypeHabitation": 1,
+    "LocTypeHouse": 17,
+    "LocTypeInn": 1,
+    "LocTypeJail": 2,
+    "LocTypePlayerHouse": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 4,
+    "LocTypeTemple": 3
+   },
+   "furniture": 489,
+   "idle_markers": 120,
+   "interiors": 30,
+   "interiors_aspc": 30,
+   "interiors_music": 30,
+   "jobs": {
+    "BardSingerFaction": 1,
+    "FavorJobsBeggarsFaction": 1,
+    "JobApothecaryFaction": 2,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 3,
+    "JobCourtWizardFaction": 1,
+    "JobFenceFaction": 1,
+    "JobFletcherFaction": 1,
+    "JobGuardCaptainFaction": 2,
+    "JobHostlerFaction": 2,
+    "JobHousecarlFaction": 3,
+    "JobInnServer": 1,
+    "JobInnkeeperFaction": 3,
+    "JobJarlFaction": 3,
+    "JobMerchantFaction": 18,
+    "JobMiscFaction": 4,
+    "JobPriestFaction": 1,
+    "JobRentRoomFaction": 3,
+    "JobStewardFaction": 2,
+    "JobStreetVendorFaction": 1,
+    "JobTrainerAlchemyFaction": 1,
+    "JobTrainerBlockFaction": 1,
+    "JobTrainerFaction": 9,
+    "JobTrainerHeavyArmorFaction": 1,
+    "JobTrainerMarksmanFaction": 1,
+    "JobTrainerOneHandedFaction": 2,
+    "JobTrainerRestorationFaction": 1,
+    "JobTrainerSmithingFaction": 1,
+    "JobTrainerTwoHandedFaction": 1
+   },
+   "kind": [
+    "LocTypeCity"
+   ],
+   "lights": 395,
+   "load_doors": 57,
+   "people": 105,
+   "rela": {
+    "Acquaintance": 5,
+    "Ally": 21,
+    "Confidant": 11,
+    "Foe": 1,
+    "Friend": 10,
+    "Lover": 1,
+    "Rival": 2
+   },
+   "sound_markers": 35
+  },
+  "WindhelmLocation": {
+   "books": 295,
+   "children": {
+    "LocTypeCastle": 1,
+    "LocTypeCemetery": 1,
+    "LocTypeDwelling": 23,
+    "LocTypeHouse": 11,
+    "LocTypeInn": 2,
+    "LocTypePlayerHouse": 1,
+    "LocTypeStewardsDwelling": 1,
+    "LocTypeStore": 3,
+    "LocTypeTemple": 1
+   },
+   "furniture": 296,
+   "idle_markers": 62,
+   "interiors": 27,
+   "interiors_aspc": 27,
+   "interiors_music": 27,
+   "jobs": {
+    "BardSingerFaction": 1,
+    "FavorJobsBeggarsFaction": 2,
+    "JobApothecaryFaction": 2,
+    "JobBardFaction": 1,
+    "JobBlacksmithFaction": 1,
+    "JobCourtWizardFaction": 1,
+    "JobFenceFaction": 1,
+    "JobHostlerFaction": 2,
+    "JobHousecarlFaction": 1,
+    "JobInnkeeperFaction": 4,
+    "JobJarlFaction": 2,
+    "JobMerchantFaction": 13,
+    "JobMiscFaction": 2,
+    "JobRentRoomFaction": 2,
+    "JobStewardFaction": 1,
+    "JobStreetVendorFaction": 2,
+    "JobTrainerDestructionFaction": 1,
+    "JobTrainerFaction": 5,
+    "JobTrainerLightArmorFaction": 1,
+    "JobTrainerPickpocketFaction": 1,
+    "JobTrainerSpeechcraftFaction": 1,
+    "JobTrainerTwoHandedFaction": 1
+   },
+   "kind": [
+    "LocTypeCity"
+   ],
+   "lights": 329,
+   "load_doors": 36,
+   "people": 71,
+   "rela": {
+    "Acquaintance": 3,
+    "Ally": 11,
+    "Confidant": 8,
+    "Friend": 13,
+    "Lover": 2,
+    "Rival": 1
+   },
+   "sound_markers": 13
+  },
+  "WinterholdLocation": {
+   "books": 34,
+   "children": {
+    "LocTypeDwelling": 5,
+    "LocTypeGuild": 1,
+    "LocTypeHouse": 3,
+    "LocTypeInn": 1
+   },
+   "furniture": 78,
+   "idle_markers": 26,
+   "interiors": 7,
+   "interiors_aspc": 7,
+   "interiors_music": 7,
+   "jobs": {
+    "JobHousecarlFaction": 2,
+    "JobInnkeeperFaction": 1,
+    "JobJarlFaction": 2,
+    "JobMerchantFaction": 3,
+    "JobMiscFaction": 1,
+    "JobRentRoomFaction": 1,
+    "JobSpellFaction": 1,
+    "JobStewardFaction": 1
+   },
+   "kind": [
+    "LocTypeTown"
+   ],
+   "lights": 92,
+   "load_doors": 12,
+   "people": 30,
+   "rela": {
+    "Acquaintance": 1,
+    "Ally": 6,
+    "Confidant": 4,
+    "Lover": 2,
+    "Rival": 1
+   },
+   "sound_markers": 20
+  }
+ },
+ "sound_bases": {
+  "AMBDungeonCaveDripsA2DLP": 9,
+  "AMBDungeonCaveDripsB2DLP": 3,
+  "AMBDungeonCaveWindRadius2DLP": 6,
+  "AMBDungeonDwemerMachineryA2DLP": 3,
+  "AMBDungeonDwemerMachineryB2DLP": 3,
+  "AMBDungeonDwemerSteamLP": 11,
+  "AMBDungeonFortWindRadius2DLP": 14,
+  "AMBDungeonIceDripRadius2DLP": 3,
+  "AMBDungeonIceWindRadius2DLP": 4,
+  "AMBDungeonMineWindRadius2D": 16,
+  "AMBDungeonWindrDoorLP": 19,
+  "AMBRumbleALP": 27,
+  "AMBRumbleBLP": 33,
+  "AMBRumbleCLP": 18,
+  "AMBTavernExteriorLP": 5,
+  "AMBTavernInteriorA2DLP": 13,
+  "AMBWaterBoatLapExteriorSmallLP": 6,
+  "AMBWaterChurnLP": 4,
+  "AMBWaterDrain01LP": 5,
+  "AMBWaterDungeonCaveSmall2DLP": 8,
+  "AMBWaterStreamFallsLP": 4,
+  "AMBWaterfallLargeDistantLP": 6,
+  "AMBWaterfallLargeLP": 6,
+  "AMBWaterfallMedium2DLP": 6,
+  "AMBWaterfallMediumDistantCloseLP": 7,
+  "AMBWaterfallMediumDistantLP": 10,
+  "AMBWaterfallMediumLP": 7,
+  "AMBWaterfallRapidsMedium": 37,
+  "AMBWaterfallRapidsMedium2D": 10,
+  "AMBWaterfallRapidsSmall": 12,
+  "AMBWaterfallSmallLP": 5,
+  "AMBWaterfallSplatterLarge": 3,
+  "AMBWaterfallTallLP": 6,
+  "AMBWaterwheelLP": 5,
+  "AMBtSewerLargeRatwayRadius2DLP": 4,
+  "AMBtSewerMediumRadius2DLP": 3,
+  "FXFireEmbers02LP": 5,
+  "OBJWindmillColumnLP": 7,
+  "OBJWindmillWheelLP": 7,
+  "QSTWordWallGlowLP": 6
+ },
+ "wi_quests": [
+  "WI",
+  "WIAddItem01",
+  "WIAddItem02",
+  "WIAddItem03",
+  "WIAddItem07",
+  "WIAssault01",
+  "WIAssault02",
+  "WIAssaultRemember",
+  "WIAssaultRememberDialogue",
+  "WICastMagic01",
+  "WICastMagic01ActorDialogueEvent",
+  "WICastMagic02",
+  "WICastMagic03",
+  "WICastMagic04",
+  "WICastMagicNonHostileSpell01",
+  "WIChangeLocation01",
+  "WIChangeLocation02",
+  "WIChangeLocation03",
+  "WIChangeLocation04",
+  "WIChangeLocation05",
+  "WIChangeLocation08",
+  "WIChangeLocation09",
+  "WICommentCollegeRobes",
+  "WICommentDiseased",
+  "WICommentMagicColorful",
+  "WICommentMagicDangerous",
+  "WICommentMagicFlames",
+  "WICommentNaked",
+  "WICommentSneaking",
+  "WICourier",
+  "WICraftItem01",
+  "WICraftItem02",
+  "WICraftItem03",
+  "WICrowd",
+  "WIDeadBody01",
+  "WIDragonKilled",
+  "WIGamesHideAndSeek",
+  "WIGamesTag",
+  "WIGreeting",
+  "WIKill01",
+  "WIKill02",
+  "WIKill03",
+  "WIKill04",
+  "WIKill04RivalDialgoue",
+  "WIKill05",
+  "WIKill06",
+  "WIMourningAllVoiceTypesSplitIntoSeperateQuestsLater",
+  "WINewVoicePower01",
+  "WIRemoveItem01",
+  "WIRemoveItem02",
+  "WIRemoveItem03",
+  "WIRemoveItem04",
+  "WIRemoveItem05",
+  "WIRentRoomWalkTo",
+  "WISabotage",
+  "WISharedInfos",
+  "WISkillIncrease01",
+  "WISkillIncrease02",
+  "WITavern",
+  "WITavernServerPatronSceneA",
+  "WIThief01"
+ ]
+}

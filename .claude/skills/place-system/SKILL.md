@@ -27,6 +27,9 @@ record or asset content into a place file.
 - **The place record is the brief.** `python3 -m tools.newworld.place_card <place_id>`: summary, `look`, people,
   promises (`gives`), dangers, hooks and the `source` note. What the record does not support is pruned; what it
   needs and the source lacks is added.
+- **The place's bible is the brief for every layer** (`newworld/places/<id>/bible.md`, written at `place-plan` step 1
+  from the record and the lore): its one idea, ruler, conflict, secret, first five minutes, society, day and night,
+  talk, sense and what changes. People, routines, rooms, dressing, stock, story and talk are each made against it.
 - **The drafter** makes the judgement calls: the source, how much of its ground to bring, the transform, every
   adaptation, where an added building stands, people's spots, quest spots, what is accepted after looking.
 - **The tools** lay the baseline, carry what works, measure and check. Their checks are the floor, never the finish.
@@ -41,7 +44,7 @@ record or asset content into a place file.
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger | `place-research` |
-| 2 | Read the record as the brief; make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
+| 2 | Read the record as the brief; write the place's bible (its one idea and every layer's brief, `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); choose the source against it; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 4 | Adapt to the record: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
@@ -54,7 +57,7 @@ record or asset content into a place file.
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the eighteen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
-| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written by the finalise chain's `talk` step when the owner finalises, never before | `talk-write` |
+| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed (a place is never silent while it waits on a finalise), and by the finalise chain's `talk` step for anyone still without lines | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
 | 15 | The owner finalises a save: record, build, lessons, talk (step 13a for each person still without lines), report | `place-lessons` (the finalise chain) |
 
@@ -78,6 +81,7 @@ Which skill for a common job:
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |
+| A place that reads as parts, not one place; what its people do, say and are known for | the place's bible (`place-plan`, step 1; `docs/design/town-character.md`) |
 | An owner's note | `place-change` |
 
 Read `docs/design/consistency.md` before any work: one world, told the same everywhere, and which side changes when two disagree.

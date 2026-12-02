@@ -197,9 +197,22 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Okaw-Neesa makes the nets and Ohanga-Tsei mends them, and they sit together at the landing in the afternoons.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
@@ -781,9 +794,22 @@
       "place_note:helstrom/economy",
       "place_note:helstrom/faith"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Deetsa-Hul and Shuxeeta are both porters at the landing, and they race each other for every raft that ties up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
@@ -811,9 +837,22 @@
       "place_note:helstrom/present",
       "story/lore/extrapolation/gap-register.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Hixee-Ra and Ooxa-Leet sit in the assembly as naheesh and seldom agree. Before each Root Talk Hixee-Ra would let in any outsider a naheesh vouches for, but Ooxa-Leet would close the landing to every stranger until the tribes have gone home.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF",
@@ -928,9 +967,22 @@
       "place_give:helstrom/18",
       "story/lore/topics/hist-and-sap.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Ajum-Teel's scale balm sells for half the price of the sap-seller's salve, and Wujeel tells anyone who asks that it does half the good.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.BW3NCY7HAY3B814SESJG6NG0ZW",
@@ -956,9 +1008,22 @@
      "cites": [
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "He carves the stakes for the graves that Ekaneesh sings over, and the two of them work side by side at every burial.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
@@ -985,9 +1050,22 @@
       "place_give:helstrom/8",
       "place_give:helstrom/11"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "She is apprenticed to Meshu-Ka at the market smithy, who lets her work the bellows and the grindstone but not yet the anvil.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "helstrom.C2855503QH3SHVRJDJSG1E9MKM",
@@ -1044,9 +1122,22 @@
       "story/lore/topics/material-culture.md",
       "story/lore/topics/hist-placement.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "She is learning the tree-minder's work from Taleeka-Ma, and for now she mostly sweeps the roots and carries water.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "helstrom.CWA9CJ68VPK5676GCNK6NK109T",
@@ -1129,9 +1220,22 @@
       "place_note:helstrom/economy",
       "story/design/quests/35-cast.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "When the market stalls were given out, Hixee-Ra spoke for her and she got the stall nearest the smithy. She has not yet repaid the favour, and Hixee-Ra has not yet asked for it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
+     "kind": "owes"
+    }
+   ]
   },
   {
    "id": "helstrom.GB97J7STHRZRTTP72ZHG4RN4BE",
@@ -1332,9 +1436,22 @@
       "place_note:helstrom/faith",
       "story/lore/topics/sky-moons-calendar.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Meeja-Tsoi guides pilgrims to the city tree, and Kuxeesh lodges them. Each of them tells the pilgrims that the other one cheats them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.JVCV7101QV5QE2000KQ5RJ8WRY",
@@ -1509,6 +1626,14 @@
       "story/lore/topics/material-culture.md",
       "region:murkwood"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Ajum-Teel undersells Wujeel's salve with his own scale balm and does not hide that he enjoys it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
    "relations": []
@@ -1566,6 +1691,14 @@
      "cites": [
       "story/lore/topics/material-culture.md",
       "story/design/quests/35-cast.md"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Ooxa-Leet has argued against Hixee-Ra in the assembly for years. She thinks Hixee-Ra lets in too many outsiders before the Root Talk, and she says so in open session.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
      ]
     }
    ],
@@ -1651,9 +1784,22 @@
      "cites": [
       "story/lore/topics/labour-and-bondage.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "She is working off an Owing by carrying for Weighs-Every-Coin, who bought out the months he owed and counts every load.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.FSF6529VRX65YHFS9SDR8JD794",
+     "kind": "owes"
+    }
+   ]
   },
   {
    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
@@ -1682,9 +1828,22 @@
       "culture:forest-green",
       "place_note:helstrom/economy"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Meshu-Ka eats at the boatmen's lodge most evenings, and Sleeps-Last keeps the seat by the hearth for him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.T6GST0YXKCQPYBXWZ0JP71REBA",
@@ -1772,9 +1931,22 @@
       "story/lore/topics/material-culture.md",
       "story/lore/topics/hist-placement.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "The healer and the grave-singer meet at the same bedsides, one early and one late, and have become friends over the years.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK",
@@ -1800,6 +1972,20 @@
      "cites": [
       "story/design/quests/lines/thieves.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Gathe-Ru cooks for the council house and buys his stew-roots from Leeshaa, who is the only one he trusts to choose them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "helstrom.9KTJXVEC98AQMA102H36RAZ4NC",
+     "kind": "friend-of"
     }
    ]
   },
@@ -1916,9 +2102,22 @@
       "story/lore/regions/middle-argonia.md",
       "story/design/quests/35-cast.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Poles-Upriver has raft-mastered out of the city landing since before Sleeps-Last kept the lodge, and the two of them settle the boatmen's quarrels between them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1",

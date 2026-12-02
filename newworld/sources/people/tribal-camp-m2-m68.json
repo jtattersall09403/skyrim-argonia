@@ -159,9 +159,22 @@
       "place_note:tribal-camp-m2-m68/faith",
       "place_note:tribal-camp-m2-m68/people"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Vuxalt keeps the bone shrine and holds that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to keep quiet about it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-m2-m68/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "tribal-camp-m2-m68.RNT2SPEMAH3J1PPYVW2TQWA1JT",
@@ -245,9 +258,22 @@
      "cites": [
       "place_note:tribal-camp-m2-m68/economy"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Druuz poles the jars that Ozhi-Rak carries down to the boat, and the two of them share the fire at night.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tribal-camp-m2-m68/people"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "tribal-camp-m2-m68.62Z5T9BK5AG21A4P08BR3XGXSM",
+     "kind": "friend-of"
+    }
+   ]
   }
  ]
 }

@@ -108,7 +108,8 @@ whose region, culture, kind, wealth and the holder's kit allow it, whatever plug
 
 ## 5. Author the stock source
 
-Write `newworld/sources/stock/places/<place>.json` from the draft and the facts. For each kind of holder:
+Write `newworld/sources/stock/places/<place>.json` from the draft and the facts, with the place's bible beside them:
+a trader sells first what the place itself makes, and each household keeps the tools of its trade. For each kind of holder:
 
 **People's possessions** follow from who they are: role, household, wealth band, fixed level and backstory.
 - The baseline is the archetype of role × band × culture: the band's carried gold and clothes, a tool or weapon
