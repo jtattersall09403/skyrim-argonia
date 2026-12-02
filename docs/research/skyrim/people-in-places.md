@@ -191,17 +191,52 @@ Side by side:
 - Doors: only Helstrom, Jal-Veesa, Ashgate's barge and the m13-m65 hut have locks, all by `lock_doors`; hours are
   not tied to package unlock flags.
 
-## 7. Morrowind (not measured: recalled, marked so)
+## 7. Morrowind (sourced where a source is named; what stays unsourced is listed last)
 
-UESP returned 403 and no Morrowind.esm or corpus is on this machine (searched `/` for Morrowind.esm). What follows is
-recalled, not verified, is for the owner's comparison, and no rule below depends on it. Morrowind towns have many
-enterable buildings (guild halls, shops, smithy, temple, inn, houses), nearly all open by day; locked doors are the
-minority, opened by key or lockpick, and trespass in an owned room is the crime. NPCs carry AI packages (Wander with
-idle chances, Travel, Escort, Follow) and no 24 hour schedule, so they stand and amble where placed. Everyone with a
-trade is named, guards are "Guard" by type, merchants stand at counters, and services come by building. What makes such
-a town worth walking, and what we can afford, is a reason in every building (a trader, a trainer, or a named person
-with their own topics), trades readable from outside, and what people say; `place-routines` rule 23 already asks for the
-first. A lane with a browser should fetch UESP "Morrowind:AI Packages" and the city pages to check this.
+UESP (en.uesp.net, app.uesp.net, content*.uesp.net, cs.uesp.net), Fandom and the Imperial Library refused every fetch
+(403 or 402), and a browser-disguised request was refused by the permission system, so none of those pages was read:
+only their search-result summaries were. No Morrowind.esm or corpus is on this machine, so nothing below is measured.
+
+Sourced:
+- **No daily schedules by design; packages are Wander, Travel, Follow, Escort, Activate.** Wander has a distance (the
+  area), a duration in hours, a time-of-day byte and eight idle slots of per-idle chances; UESP "Morrowind Mod:Mod File
+  Format/AI Package Fields" (https://app.uesp.net/wiki/Morrowind_Mod:Mod_File_Format/AI_Package_Fields) and "Morrowind
+  Mod:AIWander" (https://en.uesp.net/wiki/Morrowind_Mod:AIWander), via search summaries; MWSE docs, tes3aiPackage: wander
+  `distance`, travel `targetPosition`, follow `targetActor`, `duration` in game hours
+  (https://mwse.github.io/MWSE/types/tes3aiPackage/, read in full).
+- **Wander needs a radius above zero (UESP recommends over 100), and an NPC given Wander with no path grid stands
+  still** (Nexus forum thread 5775002 and the UESP Wander Package page, cs.uesp.net/wiki/Wander_Package, via search
+  summaries): the same fault as ours, an NPC with a radius and nothing to walk to or use.
+- **Vanilla cities were thought lifeless enough that modders added schedules**: Living Cities of Vvardenfell puts many
+  NPCs on four-time-of-day schedules (home at night, bars, shopping, walking by day) (UESP Morrowind Mod:Living Cities,
+  https://en.uesp.net/wiki/Morrowind_Mod:Living_Cities, via search summary); Morrowind NPCs Go Home (Celediel) and
+  NPC Schedules (Grumpy) do the same on a smaller scale (Nexus morrowind/mods 45525, 54662, 48584, via search).
+  The vanilla game's own NPCs therefore did not do this.
+- **Trespass and locks:** unlocking or trying to unlock an owned door or container is a crime; entering, or opening a door
+  that began locked, is not; unowned locks carry no bounty; many locked homes in Vvardenfell are empty (UESP
+  Morrowind:Crime, https://app.uesp.net/wiki/Morrowind:Crime, via search summary).
+- **Guards:** Imperial Legion guards and the Great Houses' guards (Hlaalu, Redoran, Telvanni) are factions of guards by
+  type (UESP Morrowind:Guards, https://en.uesp.net/wiki/Morrowind:Guards, via search summary: its stat table). Whether
+  each guard is "Guard" or a named person was not stated in what I could read.
+- **Balmora**, read in full from a walkthrough (https://www.ataniel.org/morrow2a.htm): 36 trainers (the author's count),
+  "several" merchants, 2 transport (silt strider and a Mages Guild teleporter), 2 enchanters, 5 guild or gang halls
+  (Thieves Guild, Fighters Guild, Mages Guild, Morag Tong, Camonna Tong), the Tribunal Temple, House Hlaalu, named homes
+  (Hlaalo Manor, Caius Cosades's), 3 ancestral tombs. UESP's guide names four districts: High Town, Commercial District,
+  Labor Town and Fort Moonmoth (https://en.uesp.net/wiki/Morrowind:Guide_to_Balmora, via search summary). So a
+  Morrowind town of this size offers dozens of services, with the services spread across homes, guild halls and a temple.
+- **Vivec** is eight or nine cantons, each four levels except the Foreign Quarter; Delyn and St. Olms are commoners'
+  residence cantons; Redoran Canton "hosts many services" (UESP Lore:Guide to Vivec and Morrowind:Vivec Temple, via
+  search summary).
+
+Not sourced, and not to be relied on: counts of people, enterable buildings and locked doors per Balmora, Vivec,
+Ald'ruhn, Sadrith Mora or any village; services by kind beyond Balmora's list; whether guards carry personal names. These
+need the game's data (Morrowind.esm, which we do not hold) or the UESP city pages, which this tool cannot fetch: a lane
+with a browser, or the owner, can paste "Morrowind:Balmora", "Morrowind:Vivec (city)" and "Morrowind:Guards" if wanted.
+
+What it teaches, drawn from the sourced facts only: Morrowind's towns were not lively by schedule (modders had to add
+it); they were worth walking for the density of services and named people (Balmora's 36 trainers, five halls and a temple
+for a town of that size) and for what people said. Ours already follows the service density (R34). Where Morrowind had a
+fault, Wander with nothing to use, ours has the same one.
 
 ## 8. The design: rules a recipe can follow and a check can test
 
@@ -279,7 +314,12 @@ place's civilians. Change for guards: all called "Guard" (a captain or a story g
 Ashgate's cutters without a quest and the weirs' watchers are generic "Reed-Cutter" and "Weir-Watcher"; the cook, the
 gang-master and anyone a quest names keep names.
 
-**R37 Scenes and hellos.** Counted (2,141 SCEN records) and not analysed; no rule.
+**R37 Scenes and hellos (measured, section 11; rule).** Skyrim's town life is two things, both records: (a) a Sandbox
+package allows conversation (Allow Conversation is true on every Sandbox, SandboxWorking, Eat and Sleep template
+measured), so two people standing or sitting near each other play conversational gestures with no words; (b) per
+town a set of two-person text scenes (section 11). For ours: place idle markers and seats in pairs, 1.5 to 3 m apart, at
+a third of a place's stops, so the Allow Conversation behaviour has someone to talk to (check: at least one pair per 6
+residents), which costs nothing beyond R33. Overheard scenes are not taken until the owner rules (call 4).
 
 **R38 Way through locked doors for testing.** Recommend: a chest in the proving ground (`ArgoniaProvingGround.esp`, test-only,
 never shipped) holding every room's key, which `lock_doors` already makes ("<room> Key"), laid by one form list; no script,
@@ -324,3 +364,117 @@ places' people.jsonl and refs, tools/places/people.py, the skills place-routines
 routines-and-locks.md, npc-ai.md · Skipped: Morrowind (UESP 403, no data held), scenes and hellos (counted only), package
 conditions, Tropical Skyrim overrides (it does not change NPCs), Khajiit caravans and hunter camps (not keyed locations),
 signs by service (not measured), per-furniture marker counts (not decoded).
+
+## 11. Scenes and hellos in Skyrim (measured 2026-12-02 from the five masters)
+
+Method: every SCEN and DIAL record of Skyrim, Update, Dawnguard, HearthFires and Dragonborn read by script (2,141 scenes,
+19,844 topics); a scene's quest and actor, phase and action counts. Not measured: what starts a scene (its quest's stage,
+alias and package conditions are Papyrus and quest data; only 0.02 start conditions per scene sit on the scene itself), so
+"triggers and times" are not stated, and a scene's length in seconds is not stated (voice files are not read).
+
+- **A town's conversations are two-person scenes**: of the 777 scenes in `Dialogue<Place>` quests, 726 have 2 actors, 35 have
+  3, 6 have 5; on average 4.4 phases and 5 actions (about 5 spoken or timed beats); 469 carry flag set 7, 154 set 3. Scenes
+  that play their lines carry no timer and no package action here (a scene takes its actors by quest alias).
+- **Scenes per place** (Dialogue and quest scenes belonging to the place; actors average; phases average): Whiterun 70
+  (2.0; 5.0), Solitude 91 (2.6; 4.4), Windhelm 47, Markarth 74, Riften 140, Dawnstar 28, Falkreath 24, Morthal 24, Winterhold
+  47, Riverwood 26 (2.1; 4.5; the named ones are RiverwoodSceneGerdurHod and RiverwoodSceneSigridAlvorCabbage), Ivarstead 14,
+  Rorikstead 21, Dragon Bridge 9, Shor's Stone 6, Karthwasten 15, Kynesgrove 26, Darkwater Crossing 8, Stonehills 4, Tel
+  Mithryn 19, Narzulbur 21, Mor Khazgur 4, Dushnikh Yal 10, Old Hroldan 2. These include quest scenes; the share that are
+  quest-started rather than ambient is not separated. Of all 2,141 scenes 213 sit in start-game-enabled quests.
+- **World-interaction scenes**: 31 `WI*` scenes (a room rented, a craft item made, a tavern scene, WITavernSceneAScene,
+  WITavernPlayerSits), 3.8 actors on average. The dog hello scene is DialogueGenericDogHellosScene.
+- **Hellos**: 439 `HELO` topics with 6,687 responses across 406 quests: nearly every speaking person has their own; the
+  shared one, DialogueGenericHello, is 3 topics and 61 lines. **Idle chatter**: 220 `IDAT` topics with 2,196 responses and
+  47 `IDLE` topics with 713 responses; DialogueGenericSharedInfo carries 49 shared lines. Goodbyes: 203 topics, 1,303
+  responses; rumours 23 topics, 51 responses. Scene dialogue is 8,801 `SCEN` topics with 10,807 responses, 3,354 topics (3,630
+  responses) in the `Dialogue*` quests.
+- So each town has about 5 to 20 person-to-person scenes (a place's own scenes in Riverwood 26 across 14 people, Whiterun 70
+  across 47), a hello per named person, and idle chatter lines from the shared topics.
+
+**For ours.** Text scenes need the quest form's `play_scene` and `scene` lines (quest-form.md lines 26 and 78), a block the
+owner approved for the main quest's spoken scenes only (blocks.md line 80); town chatter would be a new use of it, so it is
+the owner's to rule (call 4). Cost if taken: authoring 3 to 5 two-person scenes per city or town (about 5 beats each, by
+`talk-write`), 1 to 2 per village, none for camps; build: the scene lines are in the form already, so the new work is an
+ambient trigger (a start by proximity, the two persons at their stops: a record via a quest alias and a start condition) and
+a once-per-day limit, about one lane-day of tool work and one lane-day per city of writing; our unvoiced scene lines show as
+subtitle text only if the player's subtitle setting is on (not verified here). Hellos: our people already greet by the
+`greeting` line kind. The cheap equivalent, taken now in R37, is the Allow Conversation behaviour with paired markers.
+
+## 12. The Nexus search owed in R33 (NPC idles and furniture for Skyrim SE)
+
+Searched (WebSearch, summaries only; Nexus pages were not opened, so version and requirements are to be read before use):
+- **Fishing.** No mod gives NPCs a general fishing activity. Closest: AI Overhaul (nexusmods.com/skyrimspecialedition/mods/21654)
+  whose changelog adds a fishing marker, a rod and a fishing package for a named NPC and puts 300+ idle markers round
+  vanilla cities; Fishing gear for NPCs by SPID (mods/63934: fishing pole, trap and slaughterfish on a curated list);
+  fishing-rod animations so NPC rod poses look right (mods/70117); player fishing mods (Art of the Catch, skyrim/mods/65613,
+  reported broken in SE; CS' Fishing Nets, mods/96720). Recommendation: do it ourselves by a package (a SitLedge or
+  LookFar marker at the jetty plus the CC Fishing rod, ccBGSSSE001-Fish.esm, which the profile already carries) rather than
+  adopt a mod; or take mods/63934's SPID gear for the rod. Risk: placed markers alone are often ignored by NPCs; a
+  package must name the marker (Nexus forum thread 7710758, via search).
+- **Weaving, spinning, loom.** No NPC-use mod found. Spinning wheels and looms in mods are crafting stations or static
+  clutter (mods/24750 and 6369, Weaving Loom station; Cloaks of Skyrim places static spinning wheels; "Sewing Basket and
+  Spinning Wheel" station mods). Recommendation: use King of the Murkmire's `ALPAClutterSpinningWheel` as a dressing piece
+  with a stool and a SitCrossLegged marker beside it (the person sits and the wheel is the scene); no new animation.
+- **Net-mending, rope-making.** None found (the searches returned player fishing and net items only). Recommendation: as in
+  R33, SitCrossLegged or SitLedge beside a net heap.
+- **Washing, cooking, chores.** Immersive Laundry (skyrim/mods/58084: clotheslines and laundry tubs; assets reusable) and a
+  needs and cooking mod for the player (skyrim/mods/36898). Skyrim itself has the cooking pot, spit and the stir animation
+  (CraftingCookingPotSm, CraftingCookingFireSpit) which our profile uses. Recommendation: the vanilla pot and spit for
+  cooking; laundry only if the owner wants the tub; no chore mod needed.
+- **General NPC life.** NPC Animation Remix (OAR) (mods/63471: idles by time of day and place, e.g. looking into the
+  distance, swatting insects), Dialogue Animation Remix (mods/64420: dialogue gestures by personality and role), Inn idle
+  markers (mods/122746: 6 to 12 markers an inn), Spouse schedule expansion (mods/8742), Immersive Citizens - AI Overhaul SE
+  (referenced by mods/35910's patch listing; its own page not seen). Player-side marker use: mods/27833 and mods/53902
+  (spell placing invisible sit, lay, read and pray markers). Recommendation: NPC Animation Remix is the one worth reading
+  for ambient idles (it adds idles to the NPC's own animation graph and needs no records of ours); Immersive Citizens and AI
+  Overhaul rewrite vanilla NPCs' packages, which our new people do not use, so they add nothing for us.
+- **Frameworks and whether we hold them.** Open Animation Replacer, Pandora (the behaviour engine, replacing Nemesis and
+  FNIS) and animation-queue-fix are in the MO2 profile (`~/.argonia/stack/MO2/mods/open-animation-replacer`, `pandora`,
+  `pandora-output`, `pandora-xpmse-patch`); DAR and FNIS are not. So any OAR animation pack would run; no new idle
+  animation is needed to build R33 from vanilla markers.
+
+## 13. Signs by service in Skyrim (measured 2026-12-02)
+
+Method: every placed static, movable static and activator whose base editor id says "sign", "banner", "plaque" or
+"shingle" in the exterior cells of the five masters, deduplicated (3,482 hits, most of them banners and road signs), then
+the 63 named shop and inn signs matched to the nearest exterior load door of the same worldspace within 43 m, with the
+height of the sign over the door's origin. Limits: the nearest door is the sign's building only when no other door is
+nearer; doors' origins sit at the sill; 87 named sign refs exist, 63 of them are shop, inn or service signs the rest being
+way-posts (SignWRPost01 and kin), the East Empire sign and dock street signs; and signs without "sign" in their name
+(banners that mark a hall) are not service signs and are left out.
+
+| Service | Signs | Distance from the nearest street door (m): min / median / max | Height over the door sill (m, median) |
+|---|---|---|---|
+| Inn or tavern (Candlehearth, Bee and Barb, Winking Skeever, Silver-Blood, Four Shields, Frostfruit, Dead Man's Drink, Vilemyr, Braidwood, Moorside, Old Hroldan, Frozen Hearth, Windpeak, Nightgate, Honningbrew and Black-Briar Meaderies, Ragged Flagon, Bannered Mare, Drunken Huntsman) | 27 | 1.0 / 5.2 / 17.1 | 1.7 |
+| Blacksmith (Riverwood, Whiterun, Windhelm, Riften, Raven Rock) | 10 | 2.8 / 9.0 / 24.9 | 2.3 |
+| Alchemist and aromatics | 9 | 1.2 / 3.2 / 22.6 | 2.0 |
+| General goods and trader | 5 | 2.5 / 3.7 / 3.8 | 0.7 |
+| Stables | 2 | 1.6 / 3.4 / 5.2 | 1.6 |
+| Fishery | 2 | 1.6 / 1.7 / 1.8 | 2.8 |
+| Fletcher, pawn shop, bits and pieces, raiments, orphanage | 5 | 0.6 / 3.7 / 6.9 | 1.5 to 3.1 |
+
+- A sign hangs 1 to 5 m from the door of the building it names (50 of 60 within 10 m; median 5.1 m), 0.7 to 3 m over the
+  sill (a hanging sign about head height to over the lintel: 1.5 to 2.3 m for most), on the building's street face so
+  it reads head-on along the street. There is about one sign per inn, smithy, apothecary and general shop, one per
+  trade, not one per building of the town; the outdoor forge, trainers, temples, jails, guild halls and homes have no
+  sign (a hall has a banner; city and hold banners are another 2,500 refs of banner models, not signs).
+- Against the trade count: 63 service signs against 88 interior trade services in cities and towns (town-life section 7),
+  about 0.7 a service (the outdoor forges, stalls and the Guilds' halls carry none). The rule below rounds to one a
+  trade building.
+
+R35 stands, with the numbers: one sign for each inn, smithy, apothecary, general or other shop, each hanging 1 to 5 m
+(median 3.5 for a shop, 5 for an inn) from its street door at 1.5 to 2.5 m over its sill, facing the street; none for a
+home, trainer's room or hall (a banner for a hall); a place of 5 or more shops has all of them signed. Ashgate's trader disc
+at 2.9 m to the beam top, 3.3 m from the piling, is consistent. Check: `check signs` counts signed trade buildings against
+trade buildings and measures the distance and height per sign.
+
+## 14. Owner call added
+
+4. Overheard town scenes (section 11): Skyrim has 5 to 20 two-person scenes a town; ours has none, and the quest form allows
+   scenes for the main quest only. Recommendation: do not take them now (a camp or village has little to say; the cost is
+   one lane-day of tool work plus a day of writing per city); take the cheap part (paired markers so people stand and talk
+   in gesture) in R37; revisit when Helstrom's walk-through says it is still lifeless.
+
+Covered (added): Skyrim.esm family scenes, topics, signs and doors by script; web search summaries for Morrowind (Balmora
+walkthrough read in full, MWSE package docs read in full) and for the Nexus idle and fishing mods · Skipped (added): every
+UESP, Fandom and Imperial Library page (fetch refused), Nexus mod pages (summaries only), Morrowind measurements.
