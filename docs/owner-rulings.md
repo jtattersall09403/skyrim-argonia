@@ -1767,3 +1767,8 @@ hand.
   thorough designer's study of how Bethesda designs approaches, thresholds and main streets, then a design and
   implementation method of very high quality for Helstrom and every town and city after it. No agent walks in game
   to do it.
+- The rootworm's travel drop-off is a way in too, and is designed as one.
+- A second study, beyond placement: how Bethesda makes its cities feel alive, the design principles of towns in
+  open-world fantasy RPGs, Skyrim modding guides and any other sensible source, "covering absolutely all aspects...
+  everything else about how you make a place feels properly alive and with real personality"; critically evaluated
+  and applied to us, keeping our approach of starting from a source place and adjusting.
