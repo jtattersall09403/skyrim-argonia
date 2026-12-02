@@ -55,8 +55,11 @@ HOUR = (r"morning|noon|evening|night|dusk|dawn|midnight|all day|every day|each d
 STATE = r"dead(?!\s+(?:swamp\s+)?trees?\b)|dies|died|dying|sick|cold|empty|gone|burn\w*|ruin\w*|abandon\w*|leave|deserted|healed|green|blacken\w*"
 GATHER = re.compile(rf"\b(?:{THING})\w*|\b(?:{STATION})\b|\b(?:{HOUR})\b|\b(?:{STATE})\b", re.I)
 STATE_RE = re.compile(rf"\b(?:{STATE})\b", re.I)
-# a place note's aspects that say nothing of the built place
-NOTE_SKIP = {"climate", "ecology"}
+# a place note's aspects that say nothing of the built place, and the place's character (its idea, conflict and arrival
+# moment, docs/design/town-character.md), which `tools.places character` checks and the routines deliver
+NOTE_SKIP = {"climate", "ecology", "idea", "conflict", "arrival"}
+# a person's notes that are talk, not things: their ties and the news they tell
+PERSON_NOTE_SKIP = {"relationships", "news"}
 
 
 def jsonl(p: Path) -> list[dict]:
@@ -126,7 +129,7 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
             _cand(out, seen, f"person {who} trade", f"{who}: {p['trade']}", always=True)
     for n in jsonl(db / "person_note.jsonl"):
         p = people.get(n.get("person_id"))
-        if p:
+        if p and n.get("aspect_id") not in PERSON_NOTE_SKIP:
             _cand(out, seen, f"person {p.get('name') or p['id']} {n.get('aspect_id')}", n.get("text"))
     for t in jsonl(db / "trader.jsonl"):
         if (t.get("place_id") == rec or t.get("person_id") in people) and t.get("why"):

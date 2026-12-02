@@ -1758,10 +1758,12 @@ hand.
   (in session): he had later overruled Tropical Skyrim's look because it was not what he wanted, the attempts since
   are still not right, and he wants all of them reviewed and a new look designed that gives the feel he wants, never
   a revert to an earlier version he also disliked.
-- Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are not taken now:
-  the quest form allows scenes only for the main quest, and the cost is about a lane-day of tools plus a day of
-  writing per city. People are placed in pairs at markers and seats so they turn and gesture to each other, which
-  the game gives for free. His to overrule.
+- Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened
+  by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival
+  moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and
+  `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and
+  read as subtitles, which the play machine now shows for what people say to each other
+  (docs/design/town-character.md). People also stand in pairs at markers and seats, as before.
 
 ### 2 December 2026, later the same night (in session, on the people work for #118)
 

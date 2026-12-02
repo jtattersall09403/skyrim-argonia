@@ -261,23 +261,9 @@ class Place:
             out[q["id"]] = [p["id"] for p in free[:RUMOUR_TELLERS]]
         return out
 
-    def bible_section(self, title: str) -> str:
-        """One section of the place's bible (newworld/places/<id>/bible.md, docs/design/town-character.md), joined."""
-        f = PLACES / self.pid / "bible.md"
-        if not f.exists():
-            return ""
-        from tools.places.bible import sections
-        return " ".join(sections(f.read_text()).get(title, "").split())
-
     def news_for(self, person: dict) -> list[str]:
-        """The bible's news items whose teller is this person: lines `- <Name>: <item>` under 'What people talk about'."""
-        f = PLACES / self.pid / "bible.md"
-        if not f.exists():
-            return []
-        from tools.places.bible import sections
-        body = sections(f.read_text()).get("What people talk about", "")
-        pre = f"- {person['name']}:"
-        return [l[len(pre):].strip() for l in body.splitlines() if l.startswith(pre)]
+        """The local news this person tells: their `news` notes (docs/design/town-character.md), theirs alone here."""
+        return [n["text"] for n in person.get("notes", []) if n.get("aspect") == "news"]
 
     def relations(self, person: dict) -> list[str]:
         rows = self.w.query("SELECT other_id, relation_kind_id FROM person_relation WHERE person_id = ?", person["id"])
@@ -308,7 +294,8 @@ def brief(pl: Place, person: dict) -> str:
           f"- household: {person.get('household_role') or 'none'}"]
     L += [f"- {r}" for r in pl.relations(person)]
     for n in person.get("notes", []):
-        L.append(f"- {n.get('aspect')}: {n.get('text')}")
+        if n.get("aspect") != "news":   # told under talk.news below
+            L.append(f"- {n.get('aspect')}: {n.get('text')}")
     L += [f"- voice card: {voice_row(race)}", ""]
     L += ["## The place", f"- {rec['name']} ({rec['place_kind_id']}, {rec['status']}, held by {rec.get('held_by')}):"
           f" {rec['summary']}",
@@ -318,10 +305,9 @@ def brief(pl: Place, person: dict) -> str:
     if gv:
         L.append("- what the place gives: " + "; ".join(gv))
     L.append("")
-    idea = pl.bible_section("The one idea")
+    idea, conflict = notes.get("idea"), notes.get("conflict")
     if idea:
-        L += ["## The place's idea (every line of yours sits inside it; from its bible)", f"- {idea}"]
-        conflict = pl.bible_section("The conflict")
+        L += ["## The place's idea (every line of yours sits inside it; from its record)", f"- {idea}"]
         if conflict:
             L.append(f"- the quarrel here: {conflict}")
         L.append("")

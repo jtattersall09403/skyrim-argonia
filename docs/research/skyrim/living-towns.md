@@ -105,8 +105,8 @@ set of parts.
 
 **For us.** Our records already hold the material: Helstrom's notes say the danger is social, the levy answers to no
 outsider and the assembly's politics run deep; Jal-Veesa's Hist is sick and its elders refuse Stormhold's courts.
-What is missing is the sentence each layer is made against, written before the layers. That is the place bible of
-the method.
+What is missing is the sentence each layer is made against, written before the layers. That is the method's
+`idea` note, with the `conflict` and `arrival` notes beside it in the place record.
 
 ## 3. The people as a society
 
@@ -244,7 +244,7 @@ on greetings and talk (the talk builder gates by reference; a stage condition is
 the after-quest world: Whiterun's Gray-Manes and Battle-Borns speak differently after the war, Markarth's court
 changes hands.
 
-**For us.** A place's quests already set its states; the bible names what each quest changes in people and talk, and
+**For us.** A place's quests already set its states; the quest record names what each changes in people and talk, and
 place-story builds it (a person who leaves, a stall that closes, a line that changes).
 
 ## 12. Small places: villages, camps, docks and weirs
@@ -255,7 +255,7 @@ Stonehills' jarl-less miners.
 
 **For us.** A place of five to eight people needs one memorable thing and one small quarrel between two of its people,
 told in their lines. The weirs and camps hold that already in their records (the robbed traps at Reed-Sill, the
-caged sap-drawer at Karsh-Naal, the closed scar at Teel-Fen); the bible makes it the place's idea.
+caged sap-drawer at Karsh-Naal, the closed scar at Teel-Fen); the record's `idea` note makes it the place's idea.
 
 ## 13. What goes wrong
 
@@ -287,8 +287,8 @@ first, and this lane's own are marked.
 | 3 | Open doors and shops by day, signs on every service | Something to do, and where | people lane (R32, R34, R35) |
 | 4 | Talk for everyone, readable at walking distance | People who say things of their own | this lane: general subtitles on (play machine ini); Teel-Fen Weir's talk written tonight; talk ahead of finalise wherever a place's people are settled |
 | 5 | Sound on arrival: the town's music, the region's bed, point sounds | The place is heard before it is seen | sound lane (music not firing, #118); point sounds hand work (this lane's list) |
-| 6 | The arrival moment: two of the place's people placed at the way in, quarrelling in their talk | The town's conflict in the first minute | this lane: in each bible; stops are hand work |
-| 7 | Ties and local news, one teller an item | People who know and judge each other | this lane: done as data (ties in five places, news in six bibles) |
+| 6 | The arrival moment: two of the place's people placed at the way in, quarrelling in their talk | The town's conflict in the first minute | this lane: an `arrival` note in each of the six records; stops are hand work |
+| 7 | Ties and local news, one teller an item | People who know and judge each other | this lane: done as data (ties in five places, news on 24 people of five places; Ashgate's with its recast) |
 | 8 | Few, known people: a camp of eight, guards as "Guard" | Faces to remember | people lane (Ashgate to eight, R36) |
 | 9 | Benign wildlife and critters round the place | The wild meets the town | ecology lane (landed, #118 item 8) |
 | 10 | Arrival and town scenes read as subtitles | People with lives seen from the street | this lane: the form decided (no new block); written per place by the quest skills |
@@ -306,5 +306,5 @@ kin): an outside service, not shippable.
 A source place comes with its own character: its building style, its clutter, its layout's centre. The method reads
 it first: what the source's maker built the place around (King of the Murkmire's villages round a Hist, Skyrim's
 camps round a fire), keeps what says our idea, re-voices what is the source's own (its banners, its names, its
-shrine), and adds what our record says the source lacks. The bible's section "The source's own character" holds that
+shrine), and adds what our record says the source lacks. The record's `source` note holds that
 reading, so the place agent keeps what works and the record decides the rest.

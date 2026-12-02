@@ -762,10 +762,11 @@ def check_drafts(ctx, R: Report, only=None):
             R.add("draft", "a draft with no place record", pid, rel, rel)
             continue
         check_redraft(ctx, R, pid, d)
-        from tools.places import bible
-        for span in bible.record_restated(pid):
-            R.add("draft", "the place's bible restates its record", pid, f"'{span}'",
-                  f"newworld/places/{pid}/bible.md; place_note:{pid}")
+        from tools.places import character
+        if pid in character.drafted():
+            for fault in character.faults_of(pid):
+                R.add("draft", "the place's character falls short", pid, fault,
+                      f"place_note:{pid}; newworld/sources/people/{pid}.json")
         draft = d["place"].get("draft") or {}
         from tools.places.draft import plan
         gives = ctx["gives"].get(pid, [])

@@ -62,8 +62,8 @@ pieces laid.
 
 ## Each household its own room
 
-A carried room is the source's, made for the source's people; ours live there now, and the place's bible says who
-they are ("The people as a society"). No two rooms of a place, and
+A carried room is the source's, made for the source's people; ours live there now, and the place's people source and its
+record's `idea` say who they are. No two rooms of a place, and
 no room and the source's own, are left near copies: `python -m tools.places interiors <place> alike [--with
 <place> ...]` names every pair that holds nearly the same things on nearly the same spots: half or more of their
 furnishing by base (0.5) and three tenths or more of the furniture on the same spots from the way in (0.3). Each

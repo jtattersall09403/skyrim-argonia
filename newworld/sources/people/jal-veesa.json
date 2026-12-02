@@ -142,6 +142,14 @@
      "cites": [
       "place_note:jal-veesa/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Mizeera's smoked fish goes off before the buyers get it home to Stormhold, and the buyers know it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
+     ]
     }
    ],
    "relations": [
@@ -234,6 +242,14 @@
      "cites": [
       "place_note:jal-veesa/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The eggs in the pool are not hatching the way they did when she was a hatchling.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
+     ]
     }
    ],
    "relations": [
@@ -300,6 +316,14 @@
       "place_give:jal-veesa/5",
       "place_give:jal-veesa/9"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The trap fees pay for the weirs' upkeep, and Okazhu has paid nothing for two months.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
+     ]
     }
    ],
    "relations": [
@@ -338,6 +362,14 @@
       "place_note:jal-veesa/economy",
       "place_give:jal-veesa/6",
       "place_note:jal-veesa/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Dried fish is fit for rope-makers and Stormhold buyers, and the whole town eats at her smoke-fire.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
      ]
     }
    ],
@@ -380,6 +412,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Looters come up the track toward the ruins, and the elders would not hand the last one over to Stormhold.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
      ]
     }
    ],
@@ -519,6 +559,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "He knows what Stormhold's buyers are paying for rope this month, and what they say about Jal-Veesa there.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
      ]
     }
    ],
@@ -723,6 +771,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Jeshun-Tal takes more for a trap every season and gives the town nothing more for it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:jal-veesa/conflict"
      ]
     }
    ],

@@ -50,12 +50,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it
    as folk practice, never as a college: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
    "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.
-8. **The place's bible is the frame.** Every person's lines sit inside the bible's one idea and conflict
-   (`newworld/places/P/bible.md`, which the brief quotes). Each news item of the bible ("What people talk about",
-   `- <Name>: <item>`) is that person's alone, told under `talk.news` (menu "Local news") in their own voice, from
-   where they stand, one fact a line, as Morrowind's "latest rumors" and "little secret" are; a news item never
-   starts a quest (that is a rumour, rule 6). A person speaks of their ties (friend, rival, debt) as their own
-   notes say. The two people of the bible's first five minutes carry its quarrel in their greetings, so the player
+8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` and `conflict` notes
+   (the brief quotes them). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
+   in their own voice, from what they saw or were told; news never starts a quest (that is a rumour, rule 6). A person
+   speaks of their ties (friend, rival, debt) as their own notes say. The two people of the record's `arrival` note carry its quarrel in their greetings, so the player
    hears it from either.
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all).
@@ -69,7 +67,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
 3. **Briefs.** `python3 -m tools.argonia_world.talk_place briefs --place P --out out/talk/P` (one per person;
    `brief --person ID` for one). Each brief holds who the person is and their voice card, the place, the facts they
    hold and those they leave to a holder, where they stand, the directions they can give, the story here and their
-   part in it, the place's idea and quarrel from its bible, the news they tell (`talk.news`), the topics they answer
+   part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings, `talk.self`, the place, their work, directions, the news where they hold some; a rumour where
    they carry one, for the quest record), and **Already said near you**.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One

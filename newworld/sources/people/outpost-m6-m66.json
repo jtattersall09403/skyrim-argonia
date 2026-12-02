@@ -114,6 +114,14 @@
       "place_give:outpost-m6-m66/0",
       "place_note:outpost-m6-m66/dangers"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "His father sleeps by day so that he can count strangers by night.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m6-m66/conflict"
+     ]
     }
    ],
    "relations": []
@@ -142,6 +150,14 @@
      "cites": [
       "place_note:outpost-m6-m66/economy",
       "place_note:outpost-m6-m66/dangers"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The catch goes to Urvyn Farm, and from there by cart to market.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m6-m66/conflict"
      ]
     }
    ],
@@ -184,6 +200,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Heem-Jasa eats only what is carried to her at the tree, and has done since the scar closed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m6-m66/conflict"
      ]
     }
    ],

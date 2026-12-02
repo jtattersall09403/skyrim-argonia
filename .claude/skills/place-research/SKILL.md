@@ -32,7 +32,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
 5. Write the record: every field, every aspect FORMAT.md requires (its `source` note among them), and its terrain
-   needs. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in
+   needs. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
+   the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in
    Skyrim): Skyrim and our mods can show or do it with at most a small addition (a thing placed, a person, a lock);
    every structure it names is in the sources or named in the `source` note as added, from which mod's pieces; it
    agrees with the record's `siting` and with the ground: a water word (river, creek, lake, sea, docks, boats,

@@ -215,7 +215,7 @@ the table moves, so the large pieces are settled before anything goes on them.
    table). The furniture says who sleeps here: one bed and two mats is a mother and her young; a double bed and a
    floor mat are a couple and their grown child; a chest of women's clothes beside a smaller one of men's tells a
    house of more women than men. Each household's rooms hold at least one thing of its own trade or story that no
-   other room of the place holds, read from its people rows and the place's bible ("The made place").
+   other room of the place holds, read from its people rows and the place record's `idea` and `look` notes.
 2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
    trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
    better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
@@ -284,7 +284,7 @@ held piece that does the job, or name the gap to the lead.
 
 ## Point sounds
 
-The place's bible ("Sound, music and light") names where the place is heard. Lay Skyrim's own sound markers there
+The place record (`look`, `economy`) and its people's stations say where the place is heard. Lay Skyrim's own sound markers there
 (vanilla `SOUN` records, placed refs, no art), the kinds Skyrim's towns use most (`newworld/sources/life/skyrim_towns.json`,
 `sound_bases`): boats lapping at a landing or jetty (`AMBWaterBoatLapExteriorSmallLP`), water through a weir or over
 rapids (`AMBWaterfallRapidsSmall`), the inn's bed at its door and inside (`AMBTavernExteriorLP`,

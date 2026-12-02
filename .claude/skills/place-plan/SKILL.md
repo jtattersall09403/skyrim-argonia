@@ -24,17 +24,14 @@ nearest places and road, the water bodies, the relief, the plants on the footpri
 mended in the record (`place-research`: the place moves to the nearest site that passes, `--at x,y` to try one), never
 in the draft. Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
 
-Then write the place's bible, `newworld/places/<place_id>/bible.md`, from the template in
-`docs/design/town-character.md`: the place's one idea in a sentence the player could say after five minutes, and
-under it who rules and how it shows, the conflict and the named people on each side, the secret, the first five
-minutes (the moment that greets the player at a way in: two named people, an hour and a spot), the people as a
-society, a day and a night, what people talk about (one line `- <Name>: <item>` per news item, each held by its one
-teller), things to do, the made place, sound and light, law and the edge, what each quest state changes, the
-source's own character, and the ranked list that makes it alive. Every section cites the record, the lore, a person's
-note or a quest record, or says it is our extrapolation. Read the candidate sources (section 3) with the idea in view
-and write "The source's own character" once the source is pinned: what its maker built it round, what we keep, what
-we re-voice as ours, what we add. `python -m tools.places bible <place_id>` checks what records can hold (its
-sections and cites, the arrival and talk naming the place's people, services by size, ties across households).
+Then write the place's character into its record, as three notes of the research record (`docs/design/town-character.md`):
+`idea`, the one idea in a sentence the player could say after five minutes there; `conflict`, the quarrel inside the
+place and who stands on each side; `arrival`, the moment that meets the player at a way in (two people, an hour and a
+spot). Write them from the record and the lore, read the candidate sources (section 3) with the idea in view, and
+once place-people has named the people, rewrite the conflict and the arrival to name them. Run
+`python3 -m tools.newworld.refresh` to load them. Nothing else about the place's life is written down twice: who
+rules is `held_by`, the secret is `hooks`, the source's character is `source`, the day is the people's routines.
+`python -m tools.places character <place_id>` checks the notes, news, services by size and ties.
 
 ## 2. Make the promise list
 

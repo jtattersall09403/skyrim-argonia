@@ -72,6 +72,7 @@
 {"id":"cite-place-give-outpost-m6-m66-4","kind":"reasoning","title":"place_give:outpost-m6-m66/4","locator":"place_give:outpost-m6-m66/4"}
 {"id":"cite-place-give-outpost-m6-m66-6","kind":"reasoning","title":"place_give:outpost-m6-m66/6","locator":"place_give:outpost-m6-m66/6"}
 {"id":"cite-place-give-tribal-camp-m2-m68-1","kind":"reasoning","title":"place_give:tribal-camp-m2-m68/1","locator":"place_give:tribal-camp-m2-m68/1"}
+{"id":"cite-place-note-helstrom-conflict","kind":"reasoning","title":"place_note:helstrom/conflict","locator":"place_note:helstrom/conflict"}
 {"id":"cite-place-note-helstrom-dangers","kind":"reasoning","title":"place_note:helstrom/dangers","locator":"place_note:helstrom/dangers"}
 {"id":"cite-place-note-helstrom-economy","kind":"reasoning","title":"place_note:helstrom/economy","locator":"place_note:helstrom/economy"}
 {"id":"cite-place-note-helstrom-faith","kind":"reasoning","title":"place_note:helstrom/faith","locator":"place_note:helstrom/faith"}
@@ -79,6 +80,7 @@
 {"id":"cite-place-note-helstrom-look","kind":"reasoning","title":"place_note:helstrom/look","locator":"place_note:helstrom/look"}
 {"id":"cite-place-note-helstrom-people","kind":"reasoning","title":"place_note:helstrom/people","locator":"place_note:helstrom/people"}
 {"id":"cite-place-note-helstrom-present","kind":"reasoning","title":"place_note:helstrom/present","locator":"place_note:helstrom/present"}
+{"id":"cite-place-note-jal-veesa-conflict","kind":"reasoning","title":"place_note:jal-veesa/conflict","locator":"place_note:jal-veesa/conflict"}
 {"id":"cite-place-note-jal-veesa-dangers","kind":"reasoning","title":"place_note:jal-veesa/dangers","locator":"place_note:jal-veesa/dangers"}
 {"id":"cite-place-note-jal-veesa-economy","kind":"reasoning","title":"place_note:jal-veesa/economy","locator":"place_note:jal-veesa/economy"}
 {"id":"cite-place-note-jal-veesa-faith","kind":"reasoning","title":"place_note:jal-veesa/faith","locator":"place_note:jal-veesa/faith"}
@@ -86,6 +88,7 @@
 {"id":"cite-place-note-jal-veesa-look","kind":"reasoning","title":"place_note:jal-veesa/look","locator":"place_note:jal-veesa/look"}
 {"id":"cite-place-note-jal-veesa-people","kind":"reasoning","title":"place_note:jal-veesa/people","locator":"place_note:jal-veesa/people"}
 {"id":"cite-place-note-jal-veesa-present","kind":"reasoning","title":"place_note:jal-veesa/present","locator":"place_note:jal-veesa/present"}
+{"id":"cite-place-note-outpost-m11-m63-conflict","kind":"reasoning","title":"place_note:outpost-m11-m63/conflict","locator":"place_note:outpost-m11-m63/conflict"}
 {"id":"cite-place-note-outpost-m11-m63-dangers","kind":"reasoning","title":"place_note:outpost-m11-m63/dangers","locator":"place_note:outpost-m11-m63/dangers"}
 {"id":"cite-place-note-outpost-m11-m63-economy","kind":"reasoning","title":"place_note:outpost-m11-m63/economy","locator":"place_note:outpost-m11-m63/economy"}
 {"id":"cite-place-note-outpost-m11-m63-faith","kind":"reasoning","title":"place_note:outpost-m11-m63/faith","locator":"place_note:outpost-m11-m63/faith"}
@@ -96,12 +99,14 @@
 {"id":"cite-place-note-outpost-m13-m65-look","kind":"reasoning","title":"place_note:outpost-m13-m65/look","locator":"place_note:outpost-m13-m65/look"}
 {"id":"cite-place-note-outpost-m13-m65-people","kind":"reasoning","title":"place_note:outpost-m13-m65/people","locator":"place_note:outpost-m13-m65/people"}
 {"id":"cite-place-note-outpost-m13-m65-present","kind":"reasoning","title":"place_note:outpost-m13-m65/present","locator":"place_note:outpost-m13-m65/present"}
+{"id":"cite-place-note-outpost-m6-m66-conflict","kind":"reasoning","title":"place_note:outpost-m6-m66/conflict","locator":"place_note:outpost-m6-m66/conflict"}
 {"id":"cite-place-note-outpost-m6-m66-dangers","kind":"reasoning","title":"place_note:outpost-m6-m66/dangers","locator":"place_note:outpost-m6-m66/dangers"}
 {"id":"cite-place-note-outpost-m6-m66-economy","kind":"reasoning","title":"place_note:outpost-m6-m66/economy","locator":"place_note:outpost-m6-m66/economy"}
 {"id":"cite-place-note-outpost-m6-m66-faith","kind":"reasoning","title":"place_note:outpost-m6-m66/faith","locator":"place_note:outpost-m6-m66/faith"}
 {"id":"cite-place-note-outpost-m6-m66-hooks","kind":"reasoning","title":"place_note:outpost-m6-m66/hooks","locator":"place_note:outpost-m6-m66/hooks"}
 {"id":"cite-place-note-outpost-m6-m66-people","kind":"reasoning","title":"place_note:outpost-m6-m66/people","locator":"place_note:outpost-m6-m66/people"}
 {"id":"cite-place-note-outpost-m6-m66-present","kind":"reasoning","title":"place_note:outpost-m6-m66/present","locator":"place_note:outpost-m6-m66/present"}
+{"id":"cite-place-note-tribal-camp-m2-m68-conflict","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/conflict","locator":"place_note:tribal-camp-m2-m68/conflict"}
 {"id":"cite-place-note-tribal-camp-m2-m68-dangers","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/dangers","locator":"place_note:tribal-camp-m2-m68/dangers"}
 {"id":"cite-place-note-tribal-camp-m2-m68-economy","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/economy","locator":"place_note:tribal-camp-m2-m68/economy"}
 {"id":"cite-place-note-tribal-camp-m2-m68-faith","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/faith","locator":"place_note:tribal-camp-m2-m68/faith"}
@@ -176,6 +181,7 @@
 {"id":"dossier-tribes-md","kind":"dossier","title":"story/lore/tribes.md","locator":"tribes.md"}
 {"id":"extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"argonia-4e201-state.md"}
 {"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
+{"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
 {"id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"extrapolation-story-lore-extrapolation-settlement-register-md","kind":"extrapolation","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}

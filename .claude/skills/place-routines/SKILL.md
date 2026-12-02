@@ -21,8 +21,7 @@ idle and sit markers. Put each person there by hand, by trade and household: the
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`); every spot stands on the walking mesh.
 
-The place's bible (`newworld/places/<place_id>/bible.md`) gives the day: "A day and a night" says what is done where
-by hour, and "The first five minutes" names the two people of the arrival moment, their spot in sight of a way in and
+The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives
 meets them and hears their quarrel on speaking to either (their lines are talk-write's).
 

@@ -216,6 +216,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Helstrom has never needed a wall, because the marsh keeps every army out, so its dangers are its own: a levy that answers to no outsider, an assembly whose quarrels run deep, and a whole city watching to learn whose word let the stranger in.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "The city quarrels over outsiders. Hixee-Ra, a naheesh of the assembly, would let in any stranger a naheesh vouches for before the Root Talk, and the traders, the lodge and the pilgrim trade stand with her. Ooxa-Leet, the other naheesh the player meets, would close the landing to every stranger until the tribes have gone home, and the levy and the old families stand with her.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "At the city landing from eight in the morning until eleven, Ooxa-Leet stands with the levy's day guard and asks every raft who vouches for the strangers aboard. At nine Hixee-Ra comes down to vouch for a feather trader from upriver, and the two of them argue in front of the porters Deetsa-Hul and Shuxeeta, who are racing each other for the raft's loads.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [

@@ -19,8 +19,8 @@ place is in the skill `place-system`.
   `base_from`.
 - The actor each person is built on: the row of `base_from` in the source bundle's `npcs.jsonl`
   (`out/places/bundles/src.<source_id>/`). It fixes the person's `sex` and `race`.
-- The place's bible, `newworld/places/<place_id>/bible.md` (`place-plan`): its one idea, conflict and the named
-  people on each side, the society it describes and the news each person tells. A person is made to fit it.
+- The place record's `idea`, `conflict` and `arrival` notes (`place-plan`). A person is made to fit them, and the
+  conflict and arrival are rewritten to name the people once they exist.
 - The place record: `db.open("newworld")`, tables `place` (kind, culture, population, held by), `place_note` (read
   `people`, `economy`, `present`, `faith`, `look`, `dangers`, `hooks`) and `place_give` (its promises, by `seq`).
 - The place's wealth: `python3 -m tools.newworld.wealth show <place_id>` (band P1 to P5).
@@ -67,12 +67,12 @@ place, and gets no row here. Every other person is invented below.
 3. Make each household a family that reads as one: at most three generations, the elder a parent of the head or
    the partner, ties that agree with each person's sex. Record every tie a backstory states as a `relations` row
    (`{to, kind}`) on the person it is said of, so that the tie is a fact of the database.
-4. Tie the households to each other, as the bible's society and conflict say: friends, rivals, a debt (`owes`), a
+4. Tie the households to each other, as the record's conflict says: friends, rivals, a debt (`owes`), a
    master and apprentice (`works-for`), each a `relations` row on the person it is said of, with a `relationships`
    note on each side that says why in a full sentence. In a town or city at least one person in five holds a tie that
    is not kin, and ties of every kind number at least one person in five (Skyrim's settlements: 0.21 to 1.4
-   relationships a person, 0.10 to 0.42 not of kin; `python -m tools.places bible` checks it). The one or two people
-   the bible says stick in the mind get the most. A quest's cast is tied only as its record allows.
+   relationships a person, 0.10 to 0.42 not of kin; `python -m tools.places character` checks it). Give at least two people of a place of
+   eight or more a `news` note: what they tell as local news, theirs alone there, one item a sentence. A quest's cast is tied only as its record allows.
 
 ## 2. Give each person a trade
 

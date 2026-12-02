@@ -123,7 +123,11 @@
   {"id": "backstory", "applies_to": "person", "about": "Who they are in a line or two: their trade, their household, how they came to it."},
   {"id": "personality", "applies_to": "person", "about": "How they meet the world: temper, manner, what they care about."},
   {"id": "secrets", "applies_to": "person", "about": "What they hide, and from whom."},
-  {"id": "relationships", "applies_to": "person", "about": "Their ties beyond the household tables: debts, grudges, loves."}
+  {"id": "relationships", "applies_to": "person", "about": "Their ties beyond the household tables: debts, grudges, loves."},
+  {"id": "idea", "applies_to": "place", "about": "The one idea the place is built on: a sentence the player could say after five minutes there, which every layer of it says or plays against."},
+  {"id": "conflict", "applies_to": "place", "about": "The quarrel inside the place: what it is about and the named people of the place on each side."},
+  {"id": "arrival", "applies_to": "place", "about": "The moment that meets the player at a way in: two named people of the place, the hours and the spot, and what passes between them."},
+  {"id": "news", "applies_to": "person", "about": "What this person tells as the place's local news, theirs alone there: about a neighbour, the ruler, the quarrel or outsiders, one item a sentence."}
  ],
  "water_kind": [
   {"id": "ocean", "flows": false, "about": "The open sea.", "watr_editor_id": "DefaultWater", "watr_form_key": "000018:Skyrim.esm", "flow_handling": "still; the world water (WRLD NAM2) and LOD water (NAM3); Update.esm's record wins in the stack (shallow 38,39,24, deep 5,14,18)"},

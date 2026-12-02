@@ -96,6 +96,14 @@
       "place_note:outpost-m11-m63/economy",
       "place_note:outpost-m11-m63/hooks"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The moss on the fences is for the tree-minders, and nobody strips it while she is at the weir.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/conflict"
+     ]
     }
    ],
    "relations": []
@@ -125,6 +133,14 @@
       "place_note:outpost-m11-m63/people",
       "place_note:outpost-m11-m63/economy",
       "place_note:outpost-m11-m63/hooks"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The thief comes from downstream, and Nur-daro's counting will never catch him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/conflict"
      ]
     }
    ],
@@ -163,6 +179,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The count was short again this dawn, and Dee-kai cannot count past his own claws.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/conflict"
      ]
     }
    ],

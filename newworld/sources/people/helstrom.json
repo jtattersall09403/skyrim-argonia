@@ -736,6 +736,14 @@
       "place_note:helstrom/people",
       "story/design/quests/35-cast.md"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The boatmen say the river fork is running high this season, and strangers who sleep at the lodge are safer than those who sleep in the alleys.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
+     ]
     }
    ],
    "relations": []
@@ -802,6 +810,14 @@
      "cites": [
       "place_note:helstrom/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Some raftsmen tip and some do not, and Shuxeeta steals her loads at the landing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
+     ]
     }
    ],
    "relations": [
@@ -844,6 +860,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The city should welcome the tribes' traders before the Root Talk, and Ooxa-Leet would starve the market to keep three strangers out.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
      ]
     }
    ],
@@ -974,6 +998,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Ajum-Teel's scale balm does half the good of his own salve, whatever it costs.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
      ]
     }
    ],
@@ -1228,6 +1260,14 @@
      "cites": [
       "place_note:helstrom/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Feathers are fetching more this month than last, and she owes Hixee-Ra a favour that she would rather pay in coin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
+     ]
     }
    ],
    "relations": [
@@ -1443,6 +1483,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Kuxeesh charges pilgrims too much for a mat by the water.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
      ]
     }
    ],
@@ -1700,6 +1748,14 @@
      "cites": [
       "place_note:helstrom/people"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The levy turned back a stranger last month who could name no naheesh to speak for him, and Hixee-Ra vouches for anyone who flatters her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
+     ]
     }
    ],
    "relations": []
@@ -1938,6 +1994,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Pilgrims for the Root Talk have begun to arrive early this year.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/conflict"
      ]
     }
    ],

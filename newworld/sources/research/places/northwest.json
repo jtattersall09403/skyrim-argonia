@@ -556,6 +556,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Jal-Veesa is a market town of reed, rope and fish that trades with Stormhold every day but will not let Stormhold judge it, and it is built in a ring round a Hist that is quietly dying.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "The town lives on Stormhold's buyers and keeps Stormhold's law out, and Vosh-Leera speaks for the elders who refuse it. On the market lane the quarrel is smaller: Sells-Dry-Fish and Mizeera both sell fish to the Stormhold buyers and run each other down, and Pezuul-Ja grumbles at the fee that Jeshun-Tal takes for every trap.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "On the lane to the jetty from nine in the morning until noon, Sells-Dry-Fish and Mizeera stand at their racks a few steps apart, each calling to the Stormhold buyers, while Walks-To-Stormhold loads mats and rope between them. Past them, at the heart of the town, the tree-minder Weeltul kneels at the cooling pool.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [
@@ -3745,6 +3781,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Karsh-Naal Camp is a camp of tribeless Naga who once robbed the road and now guard stolen Hist sap for the Unbound's coin, and the cage at the edge of the camp is for any of them who tries to leave.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Vuxalt keeps the bone shrine and holds that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to keep quiet about it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The guards attack a stranger on sight, so the player sees the camp first from the marsh: Jeeta-Sakka at the fire by the longhouse, the jars stacked by its wall and the cage at the far edge.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [
@@ -6095,6 +6167,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Five wardens keep a woven weir on their family's turn, their traps are being robbed at night, and young crocodiles wait under the log walk for the offal.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Someone is robbing the traps. Nur-daro counts them on the landing at dusk, and Dee-kai, who guts the catch, says the thief is a stranger from downstream. Since the robbing began each of them has said that the other one miscounts.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "At dusk Nur-daro counts the traps aloud on the landing while Dee-kai throws the offal in below the weir and the young crocodiles surface for it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [
@@ -6297,6 +6405,42 @@
       {
        "kind": "reasoning",
        "title": "barge measured 2026-11-17: tools/argonia_world/esm.py OBND of ImperialShip01Base; out/newworld/water_classified.png and terrain/heightmap.npy"
+      }
+     ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Ashgate Landing is a camp of Argonians serving out their Owing, cutting reed for a Dunmer who cuts none, and the barge that brought them lies moored at the landing where they can see it every day.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "The cutters count the months they still owe, and Dralin Uveran counts the bundles. Nobody at the camp says so to his face.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The game begins here: the player wakes in the barge's hold, meets Okeeh at her spit pot, and is freed on the landing by Dralin Uveran. A player who comes later by the road sees the cutters wading the reed beds and Dralin Uveran watching them from the door of the stone hut.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
       }
      ]
     }
@@ -6746,6 +6890,42 @@
       {
        "kind": "reasoning",
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+      }
+     ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Teel-Fen Weir is a weir camp that grew up round a young Hist, a daughter of Jal-Veesa's tree, and three nights ago strangers whom the wardens never saw sealed its scar.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Heem-Jasa grieves at her tree and will not leave it, and Hulzeeth counts every stranger who comes up the creek, while the sap-takers wait at their hide over the rise.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "Heem-Jasa stands at the young Hist's pool turning the wardens' clutch in the sap, and at noon Paa-shei carries her food there because the minder will not leave the tree.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
       }
      ]
     }
