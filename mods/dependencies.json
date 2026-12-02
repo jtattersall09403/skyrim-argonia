@@ -2136,6 +2136,7 @@
      "text": "{\n \"enablePitchZoom\": true,\n \"pitchZoomAfterInterp\": false,\n \"pitchZoomMaxAngle\": 90.0,\n \"pitchZoomMax\": 100.0\n}\n"
     }
    ],
+   "camera_note": "Camera collision: SmoothCam computes the camera position and then calls the engine's own camera caster (Raycast::CastRay, the vanilla camera layer) with a 15-unit sphere (BaseThird::ComputeRaycast), so walls and ceilings stop it as in vanilla; the souls-like preset (SmoothCamPreset0.json) is only a selectable preset and is not loaded unless chosen in the menu. Plants with no collision (grass, ferns, shrubs, leaves) let the camera pass, as in vanilla. Skyrim.ini [Display] fNearDistance=10 (stack.ps1) keeps the near plane's corners inside that sphere (owner #118 item 6; tools/tests/test_camera_near_plane.py).",
    "settings_note": "SmoothCam.json laid with pitch zoom on (SmoothCam's own defaults for its angle and distance): SmoothCam turns the engine's pitch zoom off by default, so looking up swung the camera down at full distance into the ground; vanilla pulls the camera in as it looks up (walk 2, L19). Keys absent from the file keep SmoothCam's defaults (Config::ReadConfigFile, j.value).",
    "ai_clause_evidence": {
     "read": "2026-11-29",

@@ -129,6 +129,12 @@ function Set-GameWindow {
   Set-ItemProperty -Path $layers -Name "$Game\SkyrimSE.exe" -Value '~ HIGHDPIAWARE'
   # Third person only (owner, 2026-10-29): scrolling in stops before first person.
   & $set "$docs\Skyrim.ini" 'Camera' @{ 'fMinCurrentZoom' = '0.1' }
+  # The third-person camera's near plane (owner #118 item 6, the camera showing through walls and ceilings indoors).
+  # The camera collision (the engine's camera caster, which SmoothCam calls with a 15-unit sphere) holds the camera's
+  # centre 15 units off a wall, but at the game's default near plane of 15 the corners of the near plane lie about
+  # 22 units out at a 16:9 screen (15 x 1.46 at the default 70-degree field of view), so the screen's edges cut into
+  # the wall. At 10 the corners lie at about 14.6, inside the sphere, so nothing the collision keeps out is drawn.
+  & $set "$docs\Skyrim.ini" 'Display' @{ 'fNearDistance' = '10.0000' }
   # The Papyrus log, so a smoke run can read script errors (a missing native from a cut helper mod reads
   # "Unable to bind" or "Cannot call"); a dev machine's setting, never a player's.
   & $set "$docs\Skyrim.ini" 'Papyrus' @{ 'bEnableLogging' = 1; 'bEnableTrace' = 1; 'bLoadDebugInformation' = 1 }

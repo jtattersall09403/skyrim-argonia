@@ -789,7 +789,7 @@ def vanilla_plugins():
 DOC_FIELDS = {"licence", "permission_summary", "ai_clause", "permission_ask", "permission_evidence", "runtime",
               "conflicts", "linked_or_forked_by", "plugins",
               "name", "why", "note", "drop_note", "keep_note", "vanilla_note",
-              "permissions_evidence", "ai_clause_evidence", "author", "settings_why", "settings_note", "install_note",
+              "permissions_evidence", "ai_clause_evidence", "author", "settings_why", "settings_note", "camera_note", "install_note",
               "drop_why", "contents", "required", "pick_note", "held_why"}
 LAID_FIELDS = {"id", "group", "source", "profile", "sha256", "version", "archive", "size_kb", "asset_only", "from",
                "pick", "pick_to", "masters", "ini", "convert_le", "install", "drop", "drop_nonascii", "check", "files",
