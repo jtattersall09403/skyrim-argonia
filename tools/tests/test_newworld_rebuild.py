@@ -114,6 +114,8 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
             **{("readback", f): "the read-back's places group alone calls it, and the stage's read-back leaves that group out"
                for f in ("tools/places/__init__.py", "tools/places/worldparts.py")},
+            **{(n, "tools/newworld/looks.py"): "the stage calls atmosphere.py's classes and database rows; the looks are built by its "
+               "build_spec alone, which the atmosphere stage runs" for n in ("db", "db-water", "mist")},
             **{(n, "tools/newworld/keyed.py"): "it ends the tool's key with the build key and changes nothing the tool writes"
                for n in keyed.TOOLS}}
 # a table a stage's tool module names in a function the stage does not run

@@ -59,7 +59,7 @@ static class NewWorldAtmosphere
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(allowed.Append(modKey).ToList()).WithDataFolder(data)
             .WithExtraIncludedMasters(allowed[0], allowed[1]).SingleThread().Write();
         File.Move(tmp, outPath, true);
-        Console.WriteLine($"atmos sample: {outPath}: {mod.Weathers.Count} WTHR, {mod.ImageSpaces.Count} IMGS, {mod.VolumetricLightings.Count} VOLI, {mod.Climates.Count} CLMT, {mod.Regions.Count} REGN");
+        Console.WriteLine($"atmos sample: {outPath}: {mod.Weathers.Count} WTHR, {mod.ImageSpaces.Count} IMGS, {mod.VolumetricLightings.Count} VOLI, {mod.Climates.Count} CLMT, {mod.Regions.Count} REGN, {mod.FormLists.Count} FLST of {string.Join("/", mod.FormLists.Select(f => f.Items.Count))}, {mod.Spells.Count} SPEL");
         return 0;
     }
 
@@ -134,6 +134,56 @@ static class NewWorldAtmosphere
             { CompareOperator = op, ComparisonValue = h, Data = new GetCurrentTimeConditionData(), Flags = or ? Condition.Flag.OR : 0 };
         if (a < b) { d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, a, false)); d.Conditions.Add(H(CompareOperator.LessThan, b, false)); }
         else { d.Conditions.Add(H(CompareOperator.LessThan, b, true)); d.Conditions.Add(H(CompareOperator.GreaterThanOrEqualTo, a, false)); }
+    }
+
+    // The "Argonia Light" lesser power: one weather list per look, every list in the same order (a region's fair weather
+    // in look A at the index of its fair weather in B and C); casting runs ANW_LightEffect, which finds the current
+    // weather in a list and forces the next look's weather at the same index. The giving quest is Argonia Travel's own
+    // script (ANW_TravelGive) with this power: a new game has it and so does any save the plugin joins.
+    static void LightPower(SkyrimMod mod, JsonElement spec, JsonElement light, Dictionary<string, FormKey> keys)
+    {
+        FormKey K(string k) => new(mod.ModKey, light.GetProperty(k).GetUInt32());
+        var ids = light.GetProperty("lists").EnumerateArray().Select(x => x.GetUInt32()).ToList();
+        var looks = spec.GetProperty("looks").EnumerateObject().ToList();
+        if (looks.Count != ids.Count) throw new InvalidDataException($"atmosphere.json: {looks.Count} looks, {ids.Count} light lists");
+        var lists = new List<FormList>(); var names = new List<string>();
+        for (var i = 0; i < looks.Count; i++)
+        {
+            var fl = new FormList(new FormKey(mod.ModKey, ids[i]), SkyrimRelease.SkyrimSE) { EditorID = "ANW_LightLook" + looks[i].Name };
+            foreach (var w in looks[i].Value.GetProperty("weathers").EnumerateArray())
+                fl.Items.Add(new FormLink<ISkyrimMajorRecordGetter>(keys[w.GetString()!]));
+            if (i > 0 && fl.Items.Count != lists[0].Items.Count) throw new InvalidDataException($"look {looks[i].Name}: {fl.Items.Count} weathers, look {looks[0].Name} {lists[0].Items.Count}");
+            mod.FormLists.Add(fl); lists.Add(fl);
+            names.Add($"{looks[i].Name} {looks[i].Value.GetProperty("name").GetString()}");
+        }
+        var mgef = new MagicEffect(K("MGEF"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "ANW_LightEffect", Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, "Argonia Light"),
+            Flags = MagicEffect.Flag.NoArea | MagicEffect.Flag.NoDuration | MagicEffect.Flag.NoHitEvent,
+            Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script),
+            CastType = CastType.FireAndForget, TargetType = TargetType.Self,
+            MagicSkill = ActorValue.None, ResistValue = ActorValue.None, SecondActorValue = ActorValue.None,
+            VirtualMachineAdapter = new VirtualMachineAdapter { Scripts = { new ScriptEntry { Name = "ANW_LightEffect", Properties = {
+                new ScriptObjectListProperty { Name = "Looks", Objects = lists.Select(l => new ScriptObjectProperty { Object = l.ToLink<ISkyrimMajorRecordGetter>() }).ToExtendedList() },
+                new ScriptStringListProperty { Name = "Names", Data = names.ToExtendedList() } } } } },
+        };
+        mod.MagicEffects.Add(mgef);
+        var spel = new Spell(K("SPEL"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "ANW_Light", Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, "Argonia Light"),
+            Description = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English,
+                "Changes the light of the region you stand in to the next of the three looks, and says which is on."),
+            Type = SpellType.LesserPower, CastType = CastType.FireAndForget, TargetType = TargetType.Self, ChargeTime = 0,
+            Effects = { new Effect { BaseEffect = mgef.ToNullableLink(), Data = new EffectData() } },
+        };
+        spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm"));
+        mod.Spells.Add(spel);
+        mod.Quests.Add(new Quest(K("QUST"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = "ANW_LightGive", Flags = Quest.Flag.StartGameEnabled | Quest.Flag.RunOnce, Priority = 0,
+            VirtualMachineAdapter = new QuestAdapter { Scripts = { new ScriptEntry { Name = "ANW_TravelGive", Properties = {
+                new ScriptObjectProperty { Name = "Power", Object = spel.ToLink<ISkyrimMajorRecordGetter>() } } } } },
+        });
     }
 
     // ---- the writer's hook --------------------------------------------------------------------------------------
@@ -275,6 +325,7 @@ static class NewWorldAtmosphere
         clim.SunriseBegin = T("sunrise_begin"); clim.SunriseEnd = T("sunrise_end");
         clim.SunsetBegin = T("sunset_begin"); clim.SunsetEnd = T("sunset_end");
         mod.Climates.Add(clim);
+        if (spec.TryGetProperty("light", out var light)) LightPower(mod, spec, light, keys);
         var regions = spec.GetProperty("regions");
         return (clim.FormKey, rid => List(regions.GetProperty(rid)));
     }
@@ -288,6 +339,13 @@ static class NewWorldAtmosphere
             object cur = rec;
             for (var i = 0; i < parts.Length - 1; i++)
             {
+                // a list's element by its index (a weather's cloud layers: Clouds.<layer>.Colors.<hour>)
+                if (cur is System.Collections.IList list && int.TryParse(parts[i], out var idx))
+                {
+                    if (idx >= list.Count) throw new InvalidDataException($"{rec.GetType().Name}: {p.Name}: only {list.Count} entries");
+                    cur = list[idx]!;
+                    continue;
+                }
                 var pi = cur.GetType().GetProperty(parts[i]) ?? throw new InvalidDataException($"{rec.GetType().Name}: no {p.Name}");
                 var next = pi.GetValue(cur);
                 if (next is null)
@@ -330,7 +388,15 @@ static class NewWorldAtmosphere
                 var l = recs[sig] = new List<object>();
                 foreach (var r in rs) l.Add(Dump(r, 0));
             }
-            Add("WTHR", m.Weathers); Add("CLMT", m.Climates); Add("IMGS", m.ImageSpaces); Add("VOLI", m.VolumetricLightings);
+            Add("WTHR", m.Weathers);
+            // each weather's cloud layers' colours by the hour (the rest of the cloud data stays out of the study)
+            foreach (var (d, w) in recs["WTHR"].Cast<Dictionary<string, object?>>().Zip(m.Weathers))
+                d["Clouds"] = (w.Clouds ?? (IReadOnlyList<ICloudLayerGetter>)Array.Empty<ICloudLayerGetter>()).Select(c => c?.Colors is null ? null : (object)new Dictionary<string, object?> { ["Colors"] = new Dictionary<string, object?>
+                {
+                    ["Sunrise"] = Dump(c.Colors.Sunrise, 0), ["Day"] = Dump(c.Colors.Day, 0),
+                    ["Sunset"] = Dump(c.Colors.Sunset, 0), ["Night"] = Dump(c.Colors.Night, 0),
+                } }).ToList();
+            Add("CLMT", m.Climates); Add("IMGS", m.ImageSpaces); Add("VOLI", m.VolumetricLightings);
             Add("REGN", m.Regions.Where(r => r.Weather is not null));
             recs["SNDR"] = m.SoundDescriptors.Select(d => (object)new Dictionary<string, object?> { ["FormKey"] = d.FormKey.ToString(), ["EditorID"] = d.EditorID }).ToList();
             recs["REGNSounds"] = m.Regions.Where(r => r.Sounds is not null).Select(r => (object)new Dictionary<string, object?>

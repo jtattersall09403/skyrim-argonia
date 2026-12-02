@@ -18,10 +18,11 @@ Sources: `newworld/sources/atmosphere/` and the identity sheets, `newworld/sourc
   ground colour, dawn mist, steam, volumetric share, the low mist and the height fog's strength. A sea region takes
   the class of the coast it washes. The latitude band (north, middle, south; measured from the region's province
   cells) shifts the sun's temperature.
-- **A weather set per region.** Six kinds: fair, cloudy, mist, rain, storm, steam (the air after rain). Each is our
-  own copy of the vanilla weather of the same kind in the Bethesda regional set the class's family names (marsh:
-  Hjaalmarch's MA; forest: the Rift's FF; upland: the Reach's RE; coast: CO), the load order's winner, with its own
-  four image spaces; the set has four volumetric lightings shared by its non-rain kinds.
+- **A weather set per region, in three looks.** Six kinds: fair, cloudy, mist, rain, storm, steam (the air after
+  rain). Each is our own copy of the vanilla weather of the same kind in the Bethesda regional set the class's family
+  names (marsh: Hjaalmarch's MA; forest: the Rift's FF; upland: the Reach's RE; coast: CO), the load order's winner,
+  coloured from the region kind's palette, with its own four image spaces. The set has four volumetric lightings
+  shared by its non-rain kinds. Each set is written in looks A, B and C (records, item 7).
 - **Weather only on the research regions.** A city's or town's music region (`ANW_RegionMus_*`, docs/design/music.md)
   carries sound data alone and no weather list, so the cell keeps its research region's weather. Bethesda's way,
   measured on Skyrim.esm (2026-11-30): of its 317 REGN, 53 carry weather; its town audio regions (AudioExtTundraCity,
@@ -51,48 +52,57 @@ Skyrim's most); Murkwood's and Ultherus's 0.3 (cloudy 30,000, mist and rain held
 
 ## The records
 
-0. **The source is the load order's winner.** The weathers and image spaces are copied from Skyrim.esm, Update.esm
-   and Tropical Skyrim.esp, the last one winning (`VANILLA`): Tropical Skyrim overrides the regional weathers and
-   image spaces the families name, and its sky, clouds and colour grade are the owner's choice. Where the winner
-   names no volumetric lighting for an hour, the latest version of the weather that names one gives it. The copies
-   link nothing inside Tropical Skyrim, so the world file never masters it.
-1. **Colours: sky and light agree by construction** (the family). For each colour slot and hour, keep the source
-   weather's luminance (Bethesda's level for that weather and hour) and move its hue toward the region's (`recolour`):
-   - sky upper, sky lower and horizon: the source's, untouched; the clouds are the source's too;
-   - sunlight and effect lighting: the black body at the class's colour temperature for the hour plus the band's
-     offset (`sun_k`), at the kind's strength;
-   - fog far: toward the haze a quarter of the way to the sky (by day the region's mood colour, at dawn and dusk
-     half way from the class's to it, at night the class's), at `MOOD` (0.35) of the kind's strength; fog near: the
-     far fog's hue at its own level, so the haze is one colour from near to far;
-   - ambient and the directional ambient's sides: toward the class's fill (by day half way to the mood); from the
-     ground (Z+) toward the ground colour; from the sky (Z-) toward sky and fill halved; each at `MOOD` of the kind's
-     strength;
-   - a fog or ambient that would lean yellow past `SMOG_MAX` (0.25) or green past `GREEN_MAX` (0.10), more than its
-     source by 0.03, or move its hue more than `HUE_SHIFT_MAX` from the source's, has its strength held back (x 0.7
-     a step) until it does not.
-   By day the fog's luminance is multiplied by the class's fog gain times the region's brightness (steam 1.1 more),
-   the ambient by its ambient gain and the sun by its sun gain, each times the brightness; at night every slot by
-   the region's night level. Rain and storm take the hue at 0.7 and 0.6 strength. Every colour's luminance is then
-   held inside Skyrim's range for that slot and hour.
+0. **The source is the load order's winner.** Each weather and image space is copied from the winner among
+   Skyrim.esm, Update.esm and Tropical Skyrim.esp (`VANILLA`). The copy keeps the winner's cloud textures, timings,
+   sounds and precipitation. Every colour is then set as item 1 says. Where the winner names no volumetric lighting
+   for an hour, the latest version of the weather that names one gives it. The copies link nothing inside Tropical
+   Skyrim, so the world file never masters it.
+1. **Colours: one palette per region kind** (`tools/newworld/looks.py`). Every region kind has a palette: its real
+   place's sky at dawn, noon, dusk and night (zenith and horizon), its rain sky, its sun's colour temperature, the
+   bounce from its ground and leaves, how closed its canopy is and how clean its air is (references in
+   `newworld/sources/atmosphere/references.json`). The latitude band moves it: the south is hazier and warmer, the
+   north clearer and cooler. Every slot of every hour comes from that one palette (`looks.palette`):
+   - sky upper, sky lower, horizon: the hour's zenith and horizon;
+   - fog far: the horizon at 0.95 of its level; fog near: the horizon at 0.8 of it;
+   - clouds, every layer: the sun over the horizon;
+   - sunlight and effect lighting: the sun's black body for the hour, golder at dawn and dusk, the moon at night;
+   - ambient: the sky between zenith and horizon, a quarter of the way to the sun;
+   - directional ambient: the sides the ambient with a quarter of the bounce, from below (Z+) the bounce, from
+     above (Z-) the zenith.
+   A weather kind moves the sky toward the kind's rain sky (`OVERCAST`) and lets less sun through (`SUN_THROUGH`).
+   Mist and steam become a pale, luminous veil of the horizon's own colour, never grey. Rain light is cool-neutral,
+   so wet leaves stay deep green. A night keeps only part of a weather's darkening, so a rain night stays walkable.
+   Night ambient is at least Skyrim's own median (85). The region's identity sets the light's brightness by day and
+   its night level. Every luminance is held inside Skyrim's range for its slot and hour.
 2. **Fog distances.** Start from Skyrim's base weathers of the same kind (`reference_fog`: Clear, Cloudy, Fog,
-   OvercastRain, StormRain) and multiply by the region's visibility; hold inside Skyrim's range. Day near is 0.
-   Steam's day far is the mist's times `steam_scale`.
+   OvercastRain, StormRain), multiply by the region's visibility, and hold inside Skyrim's range. Day near is 0.
+   Steam's day far is the mist's times `steam_scale`. Fair weather keeps the long fog, so the sky stays in view; the
+   low mist is the height fog's job (below).
 3. **The dawn mist.** Fair and cloudy weathers get a dense night slot (near 0, far `night_mist.far`, power 0.4, max
-   `night_mist.max`). The climate's sunrise window (05:00-11:00) lerps it to the day slot: thick at dawn, gone
-   before noon; the sunset window (16:30-20:30, centred on the tropical sunset at about 18:30) brings it back.
-4. **Image spaces.** Copy each source weather's image space per hour, the winner's grade and tint whole; only the
-   saturation follows the region (the source's times the class's `saturation` times the region's, at the kind's
-   strength), held inside the winners' range.
-5. **Volumetric lighting.** Copy the class family's fair weather's volumetric lighting per hour; set its custom
-   colour to the haze, its colour share and density from the class (`voli`).
-6. **Region lists.** Each region lists its own six weathers with its identity's chances (each at least 1, summing
-   to 100), with the Override flag and priority 50 as Bethesda's regional sets carry them (50 to 55), so the
-   region's list replaces the climate's.
-7. **Form ids are fixed** (`atmosphere.py`): a region's set is its identity `slot` (never renumbered; a new region
-   takes the next slot): image spaces 0x80800 + slot x 24 + kind x 4 + hour, volumetric 0x80A40 + slot x 4 + hour,
-   weathers 0x80B00 + slot x 8 + kind (`REGION_BASE`); the climate 0x80600. The class sets' ids (`BASE`, 0x80000 to
-   0x805FF) stay reserved and unused. A weather's console id is the new world file's load index followed by its id
-   (`fw <index>080BXX`).
+   `night_mist.max`). The climate's sunrise window (05:00 to 11:00) lerps it to the day slot: thick at dawn, gone
+   before noon. The sunset window (16:30 to 20:30, centred on the tropical sunset at about 18:30) brings it back.
+4. **Image spaces: the look's grade.** Each copy takes the look's saturation, contrast, brightness, bloom scale and
+   threshold and sun scale (`looks.grade`), with saturation and contrast eased in overcast and at night. Each value
+   is held inside the range of the winners' own regional grades. The tint is the hour's sun over the horizon.
+5. **Volumetric lighting.** Copy the class family's fair weather's volumetric lighting per hour. Set its custom
+   colour to the default look's far fog, and its colour share and density from the class (`voli`). Every look
+   shares the four.
+6. **Region lists.** Each region lists its own six weathers in the default look (A), with its identity's chances
+   (each at least 1, summing to 100). The list carries the Override flag and priority 50, as Bethesda's regional
+   sets carry them (50 to 55), so the region's list replaces the climate's.
+7. **Three looks and the Argonia Light power.** Every region's set is written three times, as three readings of
+   Black Marsh: A Natural (the default), B Sombre (lower, closer, deeper warm shade) and C Luminous (brighter,
+   softer, lifted shade, glowing haze). They differ only in `looks.LOOKS`: the levels, the warmth, the closeness and
+   the grade. The lesser power "Argonia Light" (given at the start, like Argonia Travel) holds three form lists of
+   the looks' weathers in one order (`ANW_LightLookA`, `B`, `C`). Its script, `papyrus/ANW_LightEffect.psc`, finds
+   the current weather in a list and forces the next look's weather at the same index. B and C hold until the
+   next cast; back on A, the region's own weathers run again. A notification names the look.
+8. **Form ids are fixed** (`atmosphere.py`). A region's set is its identity `slot`; a slot is never renumbered,
+   and a new region takes the next one. Look A: image spaces 0x80800 + slot x 24 + kind x 4 + hour, volumetric
+   0x80A40 + slot x 4 + hour, weathers 0x80B00 + slot x 8 + kind (`REGION_BASE`). Look B: image spaces 0x80000 +,
+   weathers 0x80240 +; look C: 0x80300 +, 0x80540 + (`LOOK_BASE`, the same formulas). The climate is 0x80600. The
+   power's lists, effect, spell and giving quest are 0x80610 to 0x8061A (`LIGHT_IDS`). A weather's console id is
+   the new world file's load index followed by its id (`fw <index>080BXX`).
 
 ## The low mist
 
@@ -129,12 +139,16 @@ into the `cs-height-fog` row; then `stack.py stage`) -> `esm` (`NewWorldAtmosphe
   priority at least 50; the climate's list, chances and four sun times; every two neighbouring regions distinct
   by colour as much as Bethesda's two closest regions (`measured.json`, from `atmosphere study`; adjacency from
   `newworld/sources/identity/adjacency.json`), or by a quarter in fair day fog distance, or by 20 points of weather
-  mix (`neighbours_alike`); warm: noon sun at most 6,000 K with warmth at least +0.05; the family
-  (`family_failures`, also run by `atmosphere.py spec`, which refuses to write a spec outside it): every weather and
-  image space copies the load order's winner, every hour and kind keeps its source's sky, its far fog and ambient
-  within the mood's shift, its near fog on the far fog's hue, no green ambient and no yellow smog past the bounds,
-  the grade inside the winners' range and no tint of ours.
+  mix (`neighbours_alike`); warm: noon sun at most 6,000 K with warmth at least +0.05. The family
+  (`family_failures`, also run by `atmosphere.py spec`, which refuses to write a spec outside it), over every look,
+  kind and hour: every weather and image space copies the load order's winner; every sky, fog, ambient and sun slot
+  is set (none left as the source's, which split sky from light); the far fog is the horizon's hue and the near fog
+  the far fog's; the ambient stays on the sky's hue; no green ambient past `GREEN_MAX`; no yellow far fog past
+  `SMOG_MAX` by day or night (dawn and dusk are gold by right); the grade inside the winners' range.
 - `python -m tools.newworld.identity check` and `table`: the identity sheets whole and the neighbour contrast table.
+- `python -m tools.newworld.looks swatch --out <dir>`: one sheet per region kind (`looks-<kind>.png`), a row per look,
+  a cell per hour and weather: the sky with sun and cloud, the land into the fog, a grey ball, and leaf, water,
+  Argonian skin and thatch lit by that cell's light; the reference photograph's five colours and source below.
 - `python -m tools.newworld.atmosphere swatch`: per region set, the fair weather's sky, horizon, fog near and far, ambient
   and sun at dawn, noon, dusk and night, beside Skyrim's base weathers and Tropical Skyrim's.
 - `ArgoniaPlugin atmos sample <dir> <Data> <out.esm>` writes only the atmosphere's records through the writer's own

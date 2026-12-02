@@ -1,0 +1,475 @@
+{
+ "blackwater-swamp": {
+  "file": "File:Peat Forest Swamp (10712654875).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Peat_Forest_Swamp_(10712654875).jpg",
+  "palette": [
+   [
+    99,
+    110,
+    105
+   ],
+   [
+    72,
+    94,
+    71
+   ],
+   [
+    123,
+    138,
+    137
+   ],
+   [
+    159,
+    173,
+    178
+   ],
+   [
+    200,
+    212,
+    220
+   ]
+  ],
+  "share": [
+   0.35,
+   0.25,
+   0.19,
+   0.11,
+   0.1
+  ],
+  "top_band": [
+   145,
+   166,
+   161
+  ]
+ },
+ "green-marsh": {
+  "file": "File:Kerala Backwaters Kuttanad Paddy fields.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters_Kuttanad_Paddy_fields.JPG",
+  "palette": [
+   [
+    248,
+    249,
+    250
+   ],
+   [
+    120,
+    118,
+    79
+   ],
+   [
+    90,
+    90,
+    62
+   ],
+   [
+    164,
+    170,
+    102
+   ],
+   [
+    200,
+    202,
+    174
+   ]
+  ],
+  "share": [
+   0.32,
+   0.28,
+   0.19,
+   0.14,
+   0.06
+  ],
+  "top_band": [
+   244,
+   246,
+   244
+  ]
+ },
+ "river-corridor": {
+  "file": "File:Sukau Sabah Malaysia Kinabatangan-River-at-Sukau-01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sukau_Sabah_Malaysia_Kinabatangan-River-at-Sukau-01.jpg",
+  "palette": [
+   [
+    224,
+    192,
+    137
+   ],
+   [
+    179,
+    198,
+    210
+   ],
+   [
+    77,
+    93,
+    49
+   ],
+   [
+    34,
+    45,
+    25
+   ],
+   [
+    126,
+    138,
+    91
+   ]
+  ],
+  "share": [
+   0.36,
+   0.22,
+   0.15,
+   0.15,
+   0.13
+  ],
+  "top_band": [
+   105,
+   133,
+   125
+  ]
+ },
+ "rainforest": {
+  "file": "File:Dipterocarp Forest at Danum Valley (13997742647).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dipterocarp_Forest_at_Danum_Valley_(13997742647).jpg",
+  "palette": [
+   [
+    66,
+    78,
+    57
+   ],
+   [
+    109,
+    120,
+    98
+   ],
+   [
+    25,
+    34,
+    26
+   ],
+   [
+    158,
+    163,
+    154
+   ],
+   [
+    245,
+    245,
+    246
+   ]
+  ],
+  "share": [
+   0.28,
+   0.23,
+   0.23,
+   0.14,
+   0.12
+  ],
+  "top_band": [
+   187,
+   190,
+   191
+  ]
+ },
+ "highland": {
+  "file": "File:Munnar tea gardens.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Munnar_tea_gardens.jpg",
+  "palette": [
+   [
+    124,
+    138,
+    104
+   ],
+   [
+    103,
+    115,
+    78
+   ],
+   [
+    161,
+    173,
+    150
+   ],
+   [
+    228,
+    234,
+    246
+   ],
+   [
+    189,
+    201,
+    213
+   ]
+  ],
+  "share": [
+   0.34,
+   0.28,
+   0.13,
+   0.13,
+   0.12
+  ],
+  "top_band": [
+   193,
+   203,
+   203
+  ]
+ },
+ "coast-east": {
+  "file": "File:Tourist Boat in Sundarbans, West Bengal, India 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tourist_Boat_in_Sundarbans,_West_Bengal,_India_03.jpg",
+  "palette": [
+   [
+    148,
+    154,
+    153
+   ],
+   [
+    156,
+    177,
+    216
+   ],
+   [
+    110,
+    148,
+    208
+   ],
+   [
+    198,
+    209,
+    234
+   ],
+   [
+    76,
+    75,
+    56
+   ]
+  ],
+  "share": [
+   0.29,
+   0.25,
+   0.23,
+   0.15,
+   0.08
+  ],
+  "top_band": [
+   177,
+   192,
+   227
+  ]
+ },
+ "coast-south": {
+  "file": "File:Sundarbans 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sundarbans_02.jpg",
+  "palette": [
+   [
+    39,
+    46,
+    13
+   ],
+   [
+    80,
+    93,
+    29
+   ],
+   [
+    131,
+    142,
+    48
+   ],
+   [
+    193,
+    196,
+    89
+   ],
+   [
+    241,
+    241,
+    202
+   ]
+  ],
+  "share": [
+   0.29,
+   0.29,
+   0.21,
+   0.13,
+   0.08
+  ],
+  "top_band": [
+   131,
+   142,
+   67
+  ]
+ },
+ "coast-west": {
+  "file": "File:Mangrove Vegetation of Sundarban, West Bengal, India 05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mangrove_Vegetation_of_Sundarban,_West_Bengal,_India_05.jpg",
+  "palette": [
+   [
+    206,
+    214,
+    230
+   ],
+   [
+    65,
+    79,
+    40
+   ],
+   [
+    97,
+    112,
+    61
+   ],
+   [
+    32,
+    40,
+    24
+   ],
+   [
+    145,
+    143,
+    129
+   ]
+  ],
+  "share": [
+   0.31,
+   0.22,
+   0.18,
+   0.15,
+   0.14
+  ],
+  "top_band": [
+   199,
+   208,
+   217
+  ]
+ },
+ "island": {
+  "file": "File:Mataking Island Sabah.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mataking_Island_Sabah.jpg",
+  "palette": [
+   [
+    236,
+    235,
+    220
+   ],
+   [
+    183,
+    221,
+    246
+   ],
+   [
+    133,
+    200,
+    241
+   ],
+   [
+    16,
+    159,
+    197
+   ],
+   [
+    98,
+    107,
+    99
+   ]
+  ],
+  "share": [
+   0.32,
+   0.31,
+   0.2,
+   0.15,
+   0.02
+  ],
+  "top_band": [
+   149,
+   207,
+   246
+  ]
+ },
+ "dawn": {
+  "file": "File:Sunrise in Danum Valley, Borneo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Danum_Valley,_Borneo.jpg",
+  "palette": [
+   [
+    184,
+    184,
+    183
+   ],
+   [
+    152,
+    156,
+    159
+   ],
+   [
+    110,
+    118,
+    123
+   ],
+   [
+    71,
+    83,
+    89
+   ],
+   [
+    18,
+    20,
+    19
+   ]
+  ],
+  "share": [
+   0.33,
+   0.25,
+   0.2,
+   0.15,
+   0.08
+  ],
+  "top_band": [
+   169,
+   173,
+   176
+  ]
+ },
+ "dusk": {
+  "file": "File:Kuttanad sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuttanad_sunset.jpg",
+  "palette": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    90,
+    66,
+    44
+   ],
+   [
+    135,
+    101,
+    71
+   ],
+   [
+    34,
+    24,
+    16
+   ],
+   [
+    225,
+    194,
+    163
+   ]
+  ],
+  "share": [
+   0.54,
+   0.2,
+   0.15,
+   0.09,
+   0.02
+  ],
+  "top_band": [
+   84,
+   64,
+   47
+  ]
+ }
+}

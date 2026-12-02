@@ -7,6 +7,7 @@ import json
 import pytest
 
 from tools.newworld import atmosphere as A
+from tools.newworld import looks
 from tools.newworld.world import mist as M
 
 
@@ -98,14 +99,18 @@ def synthetic_study() -> dict:
             imgs.append({"FormKey": ifk, "EditorID": f"IS{edid}{t}", "Tint": {"Color": [200, 200, 200], "Amount": 0.5},
                          "Cinematic": {"Saturation": 1.2}})
             ims[t] = ifk
-        rec = {"FormKey": f"{n:06X}:Skyrim.esm", "EditorID": edid, "FogDistanceDayFar": 80000.0, "FogDistanceNightFar": 40000.0,
+        rec = {"FormKey": f"{n:06X}:Skyrim.esm", "EditorID": edid, "FogDistanceDayFar": 60000.0 + n * 400, "FogDistanceNightFar": 30000.0 + n * 200,
                "ImageSpaces": ims, "VolumetricLighting": vl,
                "DirectionalAmbientLightingColors": {t: {s: [90, 100, 110] for s in A.DALC_SIDES + ("DirectionalZPlus", "DirectionalZMinus")}
                                                     for t in A.TODS}}
         for i, s in enumerate(slots):
             rec[s] = _colour_set(n + i)
         wthr.append(rec)
-    return {"Skyrim.esm": {"WTHR": wthr, "IMGS": imgs, "VOLI": []}, "Update.esm": {"WTHR": [], "IMGS": [], "VOLI": voli}}
+    regn = [{"FormKey": "000F00:Skyrim.esm", "EditorID": "RegionTest", "Weather": {"Weathers": [{"Weather": w["FormKey"]} for w in wthr]}}]
+    for i, im in enumerate(imgs):   # a spread of grades, so the winners' range is a range
+        im["Cinematic"] = {"Saturation": 0.8 + (i % 9) * 0.2, "Contrast": 1.0 + (i % 5) * 0.2, "Brightness": 0.9 + (i % 4) * 0.1}
+        im["Hdr"] = {"BloomScale": 0.8 + (i % 5) * 0.5, "BloomThreshold": 0.3 + (i % 4) * 0.1, "SunlightScale": 1.0 + (i % 3) * 0.3}
+    return {"Skyrim.esm": {"WTHR": wthr, "IMGS": imgs, "VOLI": [], "REGN": regn}, "Update.esm": {"WTHR": [], "IMGS": [], "VOLI": voli}}
 
 
 def test_spec_over_synthetic_records():
@@ -116,23 +121,32 @@ def test_spec_over_synthetic_records():
     ids = [e["formid"] for k in ("weathers", "imagespaces", "volumetric") for e in sp[k]] + [sp["climate"]["formid"]]
     assert len(ids) == len(set(ids))
     for sig, key, n in (("WTHR", "weathers", 8), ("IMGS", "imagespaces", 24), ("VOLI", "volumetric", 4)):
-        lo = A.REGION_BASE[sig]
-        assert all(lo <= e["formid"] < lo + 24 * n for e in sp[key]), sig
-        assert all(not (A.BASE["IMGS"] <= e["formid"] <= A.BASE["CLMT"]) for e in sp[key]), "a class set's id reused"
+        for e in sp[key]:   # each look in its own block; the volumetric lightings only once, shared by every look
+            lo = A.look_ids(e.get("look", looks.DEFAULT) if key == "weathers" else looks.DEFAULT if key == "volumetric"
+                            else ("B" if e["edid"].endswith("_B") else "C" if e["edid"].endswith("_C") else "A"))[sig]
+            assert lo <= e["formid"] < lo + 24 * n, (sig, e["edid"])
+    assert all(A.LIGHT_IDS["FLST"] > i or i > A.LIGHT_IDS["QUST"] for i in ids)
+    # every look holds every region's six weathers, in the same order (the Argonia Light power's parallel lists)
+    order = [[w.rsplit("_", 1)[0] if lk != "A" else w for w in sp["looks"][lk]["weathers"]] for lk in looks.LOOKS]
+    assert order[1] == order[2] == [w for w in order[0]]
+    assert len(sp["light"]["lists"]) == len(looks.LOOKS)
     edids = {e["edid"] for e in sp["weathers"]}
     for rid, lst in sp["regions"].items():
         assert sum(ch for _, ch in lst) == 100 and all(w in edids for w, _ in lst), rid
         assert len(lst) == len(cls["kinds"])
     fair = next(e for e in sp["weathers"] if e["kind"] == "fair")
     assert fair["set"]["FogDistanceNightFar"] == cls["classes"][fair["class"]]["night_mist"]["far"]
-    steam = next(e for e in sp["weathers"] if e["kind"] == "steam" and e["region"] == fair["region"])
-    mist = next(e for e in sp["weathers"] if e["kind"] == "mist" and e["region"] == fair["region"])
-    assert steam["set"]["FogDistanceDayFar"] < mist["set"]["FogDistanceDayFar"]
+    lo, hi = sp["limits"]["FogDistanceDayFar"]   # steam is closer than mist wherever the range leaves room
+    for rid in sp["regions"]:
+        mist = next(e for e in sp["weathers"] if e["kind"] == "mist" and e["region"] == rid)["set"]["FogDistanceDayFar"]
+        steam = next(e for e in sp["weathers"] if e["kind"] == "steam" and e["region"] == rid)["set"]["FogDistanceDayFar"]
+        assert steam < mist or round(lo) == steam or round(hi) == mist, rid
     ident = json.loads(A.IDENTITY.read_text())["regions"]
     for rid, lst in sp["regions"].items():  # the identity's weather mix, each region its own
         assert {w.rsplit("_", 1)[1].lower(): ch for w, ch in lst} == ident[rid]["weather"]["chances"], rid
-    far = {e["region"]: e["set"]["FogDistanceDayFar"] for e in sp["weathers"] if e["kind"] == "cloudy"}
-    assert far["chixathe-mesa"] > 3 * far["murkwood"]  # visibility 1.2 against 0.3
+    far = {e["region"]: e["set"]["FogDistanceDayFar"] for e in sp["weathers"] if e["kind"] == "cloudy" and e["look"] == "A"}
+    assert far["chixathe-mesa"] > far["murkwood"]  # visibility 1.2 against 0.3, inside the range
+    assert all(e["edid"] in edids for lk in sp["looks"].values() for e in [{"edid": w} for w in lk["weathers"]])  # visibility 1.2 against 0.3
     assert all("volumetric" not in e for e in sp["weathers"] if e["kind"] in ("rain", "storm"))
     json.dumps(sp)
 
@@ -178,10 +192,12 @@ def test_the_spec_is_in_the_family_by_construction():
     sp, rec, ts_edid = _spec_and_records()
     assert A.family_failures(sp, rec) == []
     w = next((w for w in sp["weathers"] if w["copy"].endswith(":" + ts_edid)), None)
-    if w is not None:   # copied from the winner, so its sky is Tropical Skyrim's
+    if w is not None:   # copied from the winner (its cloud textures and timings), every colour our own
         assert w["copy"].startswith("Tropical Skyrim.esp:")
-    assert not any(k.startswith(A.SKY_SLOTS) for w in sp["weathers"] for k in w["set"])
-    assert all("Tint.Color" not in i["set"] for i in sp["imagespaces"])
+    for w in sp["weathers"]:   # every sky, fog, light and cloud colour of every hour is set, from one palette
+        for t in A.TODS:
+            assert all(f"{s}.{t}" in w["set"] for s in A.SLOT_ROLE), w["edid"]
+            assert f"Clouds.0.Colors.{t}" in w["set"]
 
 
 def _broken(sp, edit):
@@ -196,16 +212,31 @@ def _first_copy_from_skyrim(sp):
 
 @pytest.mark.parametrize("what,edit", [
     ("winner is", _first_copy_from_skyrim),
-    ("sky not", lambda sp: sp["weathers"][0]["set"].update({"SkyUpperColor.Day": [1, 2, 3]})),
-    ("hue moved", lambda sp: sp["weathers"][0]["set"].update({"FogFarColor.Day": [250, 40, 40], "FogNearColor.Day": [250, 40, 40]})),
-    ("different hues", lambda sp: sp["weathers"][0]["set"].update({"FogNearColor.Night": [40, 40, 250]})),
-    ("green lean", lambda sp: sp["weathers"][0]["set"].update({"AmbientColor.Day": [120, 250, 120]})),
-    ("yellow smog", lambda sp: sp["weathers"][0]["set"].update({"FogFarColor.Sunset": [182, 185, 30], "FogNearColor.Sunset": [182, 185, 30]})),
-    ("tint of ours", lambda sp: sp["imagespaces"][0]["set"].update({"Tint.Color": [200, 180, 120]})),
+    ("left as the source's", lambda sp: sp["weathers"][0]["set"].pop("SkyUpperColor.Day")),      # sky apart from light (#37)
+    ("not the horizon's hue", lambda sp: sp["weathers"][0]["set"].update({"FogFarColor.Day": [250, 40, 40], "FogNearColor.Day": [250, 40, 40]})),
+    ("different hues", lambda sp: sp["weathers"][0]["set"].update({"FogNearColor.Night": [40, 40, 250]})),   # olive near fog
+    ("off the sky's hue", lambda sp: sp["weathers"][0]["set"].update({"AmbientColor.Day": [250, 120, 40]})),
+    ("green lean", lambda sp: sp["weathers"][0]["set"].update({"AmbientColor.Day": [120, 250, 120]})),         # #118 alien
+    ("yellow smog", lambda sp: sp["weathers"][0]["set"].update({"HorizonColor.Day": [182, 185, 30], "FogFarColor.Day": [182, 185, 30], "FogNearColor.Day": [182, 185, 30]})),   # #41
+    ("outside the winners'", lambda sp: sp["imagespaces"][0]["set"].update({"Cinematic.Saturation": 9.0})),  # the harsh grade
 ])
 def test_the_family_check_catches_each_earlier_failure(what, edit):
     sp, rec, _ = _spec_and_records()
     assert any(what in b for b in A.family_failures(_broken(sp, edit), rec)), what
+
+
+@pytest.mark.parametrize("cid", list(looks.CLASSES))
+def test_the_looks_read_as_three_and_stay_in_the_owners_bounds(cid):
+    """B dimmer and C brighter than A at once; nights at Skyrim's own level (night ambient median 85) and a rain night
+    still lit; the day haze never yellow, the ambient never green."""
+    amb = {lk: looks.lum(looks.palette(lk, cid, "middle", "Day", "fair")["AmbientColor"]) for lk in looks.LOOKS}
+    assert amb["B"] < 0.8 * amb["A"] and amb["C"] > 1.15 * amb["A"]
+    assert looks.lum(looks.palette("A", cid, "middle", "Night", "fair")["AmbientColor"]) >= 70
+    rain_night = looks.palette("A", cid, "middle", "Night", "rain")
+    assert looks.lum(looks.lit(looks.MATERIALS["leaf"], rain_night)) >= 20
+    for kind in looks.OVERCAST:
+        p = looks.palette("A", cid, "middle", "Day", kind)
+        assert A.yellow_lean(p["FogFarColor"]) <= A.SMOG_MAX and A.green_lean(p["AmbientColor"]) <= A.GREEN_MAX, kind
 
 
 def test_neighbours_differ_by_colour_sight_or_weather():
