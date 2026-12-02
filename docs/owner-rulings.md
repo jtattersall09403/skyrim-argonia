@@ -1724,3 +1724,5 @@ hand.
 - The full music and the correct soundscapes are delivered and in the game as part of that work.
 - He left the work unattended: decisions are made for him and recorded; the session stops itself when everything
   is delivered or when only a blocking call of his remains.
+- A further world rebuild is allowed where it is necessary, for example when the rebuild at the end shows faults
+  that need fixing; rebuilds along the way for convenience are still not wanted (owner, in session, same day).
