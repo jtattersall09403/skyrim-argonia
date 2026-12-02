@@ -1753,3 +1753,13 @@ hand.
   the quest form allows scenes only for the main quest, and the cost is about a lane-day of tools plus a day of
   writing per city. People are placed in pairs at markers and seats so they turn and gesture to each other, which
   the game gives for free. His to overrule.
+
+### 2 December 2026, later the same night (in session, on the people work for #118)
+
+- A change is done with everything it drags in: "do the cut, action anything that needs actioning as a result. Same
+  for everything else in this session (sort the database, place record, anything else)". Ashgate Landing's cut to
+  eight people is done whole, with the story database, the place record and his open studio sessions handled.
+- The guards' kit of 24 November was chosen deliberately and is not withdrawn: only a piece proven to throw the grey
+  planes is put right or replaced. This overrules the lead's call above.
+- One voice for every Argonian man and one for every Argonian woman "is still going to sound pretty bad": the lane
+  finds every fitting voice the load order and Nexus offer and spreads people over them.
