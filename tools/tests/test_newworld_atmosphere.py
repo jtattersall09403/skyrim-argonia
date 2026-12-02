@@ -160,3 +160,56 @@ def test_mist_measures():
     d = M.density([(0, 0), (0, 0), (2, 0)], cells)
     assert d["green-marsh"]["refs"] == 2 and d["green-marsh"]["per_ha"] == pytest.approx(2 / M.CELL_HA, abs=0.01)
     assert d["river"]["refs"] == 1 and d["land"]["refs"] == 0
+
+
+def _spec_and_records():
+    _cls, regs = A.load_sources()
+    study = synthetic_study()
+    # Tropical Skyrim overrides one source weather (the load order's winner), as it does the regional sets
+    first = dict(study["Skyrim.esm"]["WTHR"][0])
+    first["SkyUpperColor"] = {t: [20, 80, 160] for t in A.TODS}
+    study["Tropical Skyrim.esp"] = {"WTHR": [first], "IMGS": [], "VOLI": []}
+    rec = A.Records(study, A.VANILLA)
+    rc = {rid: (cid, ("north", "middle", "south")[i % 3]) for i, (rid, (cid, _a, _w)) in enumerate(sorted(regs["regions"].items()))}
+    return A.build_spec(rec, rc), rec, first["EditorID"]
+
+
+def test_the_spec_is_in_the_family_by_construction():
+    sp, rec, ts_edid = _spec_and_records()
+    assert A.family_failures(sp, rec) == []
+    w = next((w for w in sp["weathers"] if w["copy"].endswith(":" + ts_edid)), None)
+    if w is not None:   # copied from the winner, so its sky is Tropical Skyrim's
+        assert w["copy"].startswith("Tropical Skyrim.esp:")
+    assert not any(k.startswith(A.SKY_SLOTS) for w in sp["weathers"] for k in w["set"])
+    assert all("Tint.Color" not in i["set"] for i in sp["imagespaces"])
+
+
+def _broken(sp, edit):
+    sp = json.loads(json.dumps(sp))
+    edit(sp)
+    return sp
+
+
+def _first_copy_from_skyrim(sp):
+    sp["weathers"][0]["copy"] = "Update.esm:" + sp["weathers"][0]["copy"].split(":")[1]
+
+
+@pytest.mark.parametrize("what,edit", [
+    ("winner is", _first_copy_from_skyrim),
+    ("sky not", lambda sp: sp["weathers"][0]["set"].update({"SkyUpperColor.Day": [1, 2, 3]})),
+    ("hue moved", lambda sp: sp["weathers"][0]["set"].update({"FogFarColor.Day": [250, 40, 40], "FogNearColor.Day": [250, 40, 40]})),
+    ("different hues", lambda sp: sp["weathers"][0]["set"].update({"FogNearColor.Night": [40, 40, 250]})),
+    ("green lean", lambda sp: sp["weathers"][0]["set"].update({"AmbientColor.Day": [120, 250, 120]})),
+    ("yellow smog", lambda sp: sp["weathers"][0]["set"].update({"FogFarColor.Sunset": [182, 185, 30], "FogNearColor.Sunset": [182, 185, 30]})),
+    ("tint of ours", lambda sp: sp["imagespaces"][0]["set"].update({"Tint.Color": [200, 180, 120]})),
+])
+def test_the_family_check_catches_each_earlier_failure(what, edit):
+    sp, rec, _ = _spec_and_records()
+    assert any(what in b for b in A.family_failures(_broken(sp, edit), rec)), what
+
+
+def test_neighbours_differ_by_colour_sight_or_weather():
+    sp = {"weathers": [{"region": r, "kind": "fair", "set": {"FogDistanceDayFar": f}} for r, f in (("a", 40000), ("b", 41000), ("c", 60000))],
+          "sets": {r: [["W_Fair", 50], ["W_Rain", 50]] for r in "abc"}}
+    assert A.neighbours_alike(sp, {"a vs b": 5.0, "a vs c": 5.0}, 10.0) == ["a vs b"]
+    assert A.neighbours_alike(sp, {"a vs b": 11.0}, 10.0) == []

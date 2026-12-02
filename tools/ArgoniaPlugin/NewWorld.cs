@@ -169,6 +169,9 @@ static class NewWorld
         var gt = GroundTextures.Load(GroundTextures.SourcesNear(idsPath));
         var grassyMat = new HashSet<int>();
         var roadMat = new HashSet<int>();
+        // ground materials whose texture set draws other held files (newworld/sources/ground_texture_sets.json, beside the registry)
+        var gsPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(idsPath))!, "ground_texture_sets.json");
+        var groundSets = File.Exists(gsPath) ? JsonDocument.Parse(File.ReadAllText(gsPath)).RootElement : JsonDocument.Parse("{}").RootElement;
         foreach (var m in JsonDocument.Parse(File.ReadAllText(Path.Combine(texDir, "materials.json"))).RootElement.EnumerateArray())
         {
             var spec = m.GetProperty("ltex").GetString()!.Split(':');
@@ -184,6 +187,14 @@ static class NewWorld
             if (gt.Normals.TryGetValue(mid.Split('~')[0], out var nrm) && mod.TextureSets.TryGetValue(lt.TextureSet.FormKey, out var ownTs))
                 ownTs.NormalOrGloss = nrm;
             if (m.GetProperty("road").GetBoolean()) roadMat.Add(matKeys.Count);
+            // a material whose texture set takes other held files (texture.py TEXTURE_SETS): diffuse and normal
+            // (after the normal above, so a whole set here wins)
+            if (groundSets.TryGetProperty(mid.Split('~')[0], out var gset) && mod.TextureSets.TryGetValue(lt.TextureSet.FormKey, out var txst))
+            {
+                var files = gset.GetProperty("files");
+                txst.Diffuse = files[0].GetString();
+                txst.NormalOrGloss = files[1].GetString();
+            }
             lt.Grasses.Clear();
             foreach (var gs in m.GetProperty("grass").EnumerateArray().Select(x => x.GetString()!.Split(':')))
             {

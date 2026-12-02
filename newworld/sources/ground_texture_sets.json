@@ -1,0 +1,7 @@
+{
+ "_about": "Ground materials (tools/newworld/world/texture.py MATERIALS ids) whose copied texture set the world writer (NewWorld.cs) points at other held files than its source LTEX's: [diffuse, normal]. The ground's paint is untouched; only what the land texture record draws changes. Measured diffuses as the NewWorld profile resolves them (mean RGB, luminance).",
+ "clay_verge": {
+  "files": ["CTQ\\landscape\\CTQ_Dirt_Ground_02.dds", "CTQ\\landscape\\CTQ_Dirt_Ground_02_n.dds"],
+  "why": "Tropical Skyrim's FieldGrass01, which LFieldGrass01 draws in the NewWorld profile, is rippled desert sand, (121,89,58), luminance 94 at contrast 8.8: the brightest flat ground we paint (vanilla's own FieldGrass01 is (53,44,22), luminance 45), so in sun it blooms and glows (owner, #118 item 24, Jal-Veesa). Tropical Lands' packed dry earth, (85,70,45), luminance 72, sits with the other tracks and verges (70 to 87) and carries no grass. Its specular is not the cause: the LTEX's specular exponent is 30 like every ground's, and FieldGrass01's alpha (mean 73 of 255) is lower than the opaque DXT1 diffuses of the rest."
+ }
+}

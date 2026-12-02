@@ -36,8 +36,8 @@ BIN = REPO / "out/tools/ArgoniaPlugin"
 TODS = ("Sunrise", "Day", "Sunset", "Night")
 BANDS = ("north", "middle", "south")
 # warm enough: tropical noon sun 5,000-6,000 K (research 1.1, 1.8); Skyrim's base set as BM&V lists it measures 7,446 K,
-# sun warmth -0.09, far fog warmth -0.34
-WARM_SUN_K, WARM_SUN_W, WARM_FOG_W = 6000, 0.05, -0.10
+# sun warmth -0.09
+WARM_SUN_K, WARM_SUN_W = 6000, 0.05
 REGION_PRIORITY = 50     # NewWorldAtmosphere.cs RegionPriority: Skyrim's regional weather sets carry Override, 50 to 55
 # fixed form ids (NewWorldAtmosphere.cs takes them from the spec): set s = class index * 3 + band index
 BASE = {"IMGS": 0x80000, "VOLI": 0x80400, "WTHR": 0x80500, "CLMT": 0x80600}
@@ -137,11 +137,12 @@ class Records:
     """Load-order winners of a study's WTHR, IMGS, VOLI, CLMT and REGN, by form key and by editor id."""
 
     def __init__(self, study: dict, order: list[str]):
-        self.win, self.src, self.edid = {}, {}, {}
+        self.win, self.src, self.edid, self.versions = {}, {}, {}, {}
         for p in order:
             for sig, recs in study.get(p, {}).items():
                 for r in recs:
                     self.win[(sig, r["FormKey"])] = r
+                    self.versions.setdefault((sig, r["FormKey"]), []).append(r)
                     self.src[(sig, r["FormKey"])] = p
         for (sig, fk), r in self.win.items():
             if r.get("EditorID"):
@@ -155,7 +156,113 @@ class Records:
         return self.src[(sig, r["FormKey"])]
 
 
-VANILLA = ["Skyrim.esm", "Update.esm"]
+# The sources are the load order's winners: Tropical Skyrim overrides the regional weathers and image spaces the
+# families copy (SkyrimClearMA, ISSkyrimClearDAY_MA, ...), and its sky and colour grade are the owner's (#41, #43).
+VANILLA = ["Skyrim.esm", "Update.esm", "Tropical Skyrim.esp"]
+
+
+# ---- the family: sky and light agree by construction ------------------------------------------------------------
+# A weather's sky, horizon and clouds are its source's (the winner's), untouched; the region's mood moves the fog and
+# the ambient only at MOOD of the kind's strength, so the haze keeps the hue of the sky it lies under; the near fog
+# takes the far fog's hue; the image space is the winner's with only its saturation scaled inside the winners' range.
+MOOD = 0.35
+HUE_SHIFT_MAX = 0.14      # chromaticity distance of the far fog or the ambient from its source's (MOOD 0.35 reaches 0.13)
+FOG_PAIR_MAX = 0.02       # chromaticity distance of the near fog from the far fog
+LEAN_MARGIN = 0.03        # over its source's lean, a weather's ambient may be no greener and its fog no yellower
+GREEN_MAX = 0.10          # past this an ambient reads green (the walk-5 mint, (194,226,198), leans 0.14)
+SMOG_MAX = 0.25           # past this a fog reads yellow smog (the walk-5 tan haze leans 0.34, SkyrimFog's olive 1.0)
+FAMILY_SLOTS = ("FogFarColor", "AmbientColor")   # the near fog is held to the far fog instead
+SKY_SLOTS = ("SkyUpperColor", "SkyLowerColor", "HorizonColor")
+IMGS_FIELDS = (("Cinematic", "Saturation"), ("Cinematic", "Brightness"), ("Cinematic", "Contrast"), ("Hdr", "BloomScale"),
+               ("Hdr", "BloomThreshold"), ("Hdr", "EyeAdaptStrength"), ("Hdr", "SunlightScale"))
+
+
+def chroma(c) -> list[float]:
+    t = sum(c) or 1
+    return [v / t for v in c]
+
+
+def hue_dist(a, b) -> float:
+    """Chromaticity distance (the largest channel share difference); 0 where either colour is near black."""
+    if sum(a) < 30 or sum(b) < 30:
+        return 0.0
+    return max(abs(x - y) for x, y in zip(chroma(a), chroma(b)))
+
+
+def green_lean(c) -> float:
+    return (c[1] - (c[0] + c[2]) / 2) / (sum(c) / 3 or 1)
+
+
+def yellow_lean(c) -> float:
+    """How far a colour leans to yellow (red and green over blue): the smoggy yellow fog the owner refused."""
+    return ((c[0] + c[1]) / 2 - c[2]) / (sum(c) / 3 or 1) if sum(c) >= 30 else 0.0
+
+
+def regional_weathers(rec: "Records") -> dict:
+    """The Skyrim* weathers the load order's regions list (snow and blizzard left out), winners, by editor id."""
+    ws = {}
+    for (sig, _), r in rec.win.items():
+        if sig == "REGN":
+            for w in ((r.get("Weather") or {}).get("Weathers") or []):
+                x = rec.win.get(("WTHR", w["Weather"]))
+                e = (x or {}).get("EditorID") or ""
+                if e.startswith("Skyrim") and "Snow" not in e and "Blizzard" not in e:
+                    ws[e] = x
+    return ws
+
+
+def family_bounds(rec: "Records") -> dict:
+    """The range of the winners' regional image spaces (a weather's leans are held to its own source's instead)."""
+    ws = regional_weathers(rec)
+    out = {}
+    ims = [rec.win[("IMGS", w["ImageSpaces"][t])] for w in ws.values() for t in TODS
+           if w.get("ImageSpaces") and ("IMGS", w["ImageSpaces"][t]) in rec.win]
+    for a, b in IMGS_FIELDS:
+        v = [i[a][b] for i in ims if (i.get(a) or {}).get(b) is not None]
+        if v:
+            out[f"{a}.{b}"] = [min(v), max(v)]
+    return out
+
+
+def family_failures(sp: dict, rec: "Records") -> list[str]:
+    """Every way a record of the spec leaves the family, at every hour and in every kind of weather: a copy that is not
+    the load order's winner; a sky slot not the source's; a fog or ambient hue moved past HUE_SHIFT_MAX; near and far
+    fog of different hues; an ambient greener, or a fog yellower, than the winners' own; an image space value outside
+    the winners' range, or a tint of ours."""
+    fb, bad = family_bounds(rec), []
+    for w in sp["weathers"]:
+        f, e = w["copy"].split(":")
+        src = rec.get("WTHR", e)
+        if rec.winner_file("WTHR", src) != f:
+            bad.append(f"{w['edid']}: copies {f}, the winner is {rec.winner_file('WTHR', src)}")
+        s = lambda slot, t: w["set"].get(f"{slot}.{t}", src[slot][t])
+        for t in TODS:
+            for slot in SKY_SLOTS:
+                if list(s(slot, t)) != list(src[slot][t]):
+                    bad.append(f"{w['edid']} {slot}.{t}: sky not the source's")
+            for slot in FAMILY_SLOTS:
+                if hue_dist(s(slot, t), src[slot][t]) > HUE_SHIFT_MAX:
+                    bad.append(f"{w['edid']} {slot}.{t}: hue moved {hue_dist(s(slot, t), src[slot][t]):.3f} from the source")
+            if hue_dist(s("FogNearColor", t), s("FogFarColor", t)) > FOG_PAIR_MAX:
+                bad.append(f"{w['edid']} {t}: near and far fog of different hues")
+            if green_lean(s("AmbientColor", t)) > max(GREEN_MAX, green_lean(src["AmbientColor"][t]) + LEAN_MARGIN):
+                bad.append(f"{w['edid']} AmbientColor.{t}: green lean {green_lean(s('AmbientColor', t)):.2f}")
+            for slot in ("FogFarColor",):   # the near fog has the far fog's hue (the pair rule above)
+                if yellow_lean(s(slot, t)) > max(SMOG_MAX, yellow_lean(src[slot][t]) + LEAN_MARGIN):
+                    bad.append(f"{w['edid']} {slot}.{t}: yellow smog, lean {yellow_lean(s(slot, t)):.2f}")
+    for i in sp["imagespaces"]:
+        f, e = i["copy"].split(":")
+        src = rec.get("IMGS", e)
+        if rec.winner_file("IMGS", src) != f:
+            bad.append(f"{i['edid']}: copies {f}, the winner is {rec.winner_file('IMGS', src)}")
+        if "Tint.Color" in i["set"]:
+            bad.append(f"{i['edid']}: a tint of ours")
+        for a, b in IMGS_FIELDS:
+            v = i["set"].get(f"{a}.{b}", (src.get(a) or {}).get(b))
+            lo_hi = fb.get(f"{a}.{b}")
+            if v is not None and lo_hi and not lo_hi[0] - 1e-6 <= v <= lo_hi[1] + 1e-6:
+                bad.append(f"{i['edid']} {a}.{b} {v} outside the winners' {lo_hi}")
+    return bad
 
 
 # ---- the database ------------------------------------------------------------------------------------------------
@@ -301,10 +408,14 @@ def weather_set(cls: dict, cid: str, band_id: str, rec: Records, rid: str | None
     night_gain = c.get("night_gain", 1.0)
     fam = cls["families"][c["family"]]
     out = {"weathers": [], "imagespaces": [], "volumetric": []}
-    voli_src = rec.get("WTHR", fam["fair"].split(":")[1])["VolumetricLighting"]
+    fair = rec.get("WTHR", fam["fair"].split(":")[1])
     vl = {}
     for ti, tod in enumerate(TODS):
-        src = rec.win[("VOLI", voli_src[tod])]
+        # the winner's volumetric lighting for the hour; where the winner (Tropical Skyrim) clears it, the latest
+        # version of the weather that names one
+        key = next(v["VolumetricLighting"][tod] for v in reversed(rec.versions.get(("WTHR", fair["FormKey"]), [fair]))
+                   if (v.get("VolumetricLighting") or {}).get(tod))
+        src = rec.win[("VOLI", key)]
         t = targets(c, band, tod)
         col = [v / 255 for v in recolour([255, 255, 255], t["haze"], 1.0)]
         edid = f"ANW_VL_{name}_{tod}"
@@ -332,14 +443,26 @@ def weather_set(cls: dict, cid: str, band_id: str, rec: Records, rid: str | None
                     gain = c["gain"]["sun"]
                 if not day:
                     gain *= night_gain
-                strength = st * (c["sky_mix"] if role in ("sky", "horizon") else 1.0)
-                sets[f"{slot}.{tod}"] = clamp_lum(recolour(src[slot][tod], t[role], gain, strength), lim.get(f"{slot}.{tod}"))
+                if role in ("sky", "horizon"):  # the winner's sky, untouched (the family)
+                    continue
+                strength = st if role == "sun" else st * MOOD
+                col = clamp_lum(recolour(src[slot][tod], t[role], gain, strength), lim.get(f"{slot}.{tod}"))
+                lean = green_lean if role == "fill" else yellow_lean if role in ("haze", "far") else None
+                limit = GREEN_MAX if role == "fill" else SMOG_MAX
+                while lean and strength > 0.01 and (lean(col) > max(limit, lean(src[slot][tod]) + LEAN_MARGIN)
+                                                    or hue_dist(col, src[slot][tod]) > HUE_SHIFT_MAX):
+                    strength *= 0.7   # a mood that would read green or smoggy is held back toward the winner's colour
+                    col = clamp_lum(recolour(src[slot][tod], t[role], gain, strength), lim.get(f"{slot}.{tod}"))
+                sets[f"{slot}.{tod}"] = col
+            # the near fog takes the far fog's hue at its own level: one haze from near to far
+            sets[f"FogNearColor.{tod}"] = clamp_lum(recolour(sets[f"FogNearColor.{tod}"], sets[f"FogFarColor.{tod}"], 1.0, 1.0),
+                                                    lim.get(f"FogNearColor.{tod}"))
             d = src["DirectionalAmbientLightingColors"][tod]
             ng = 1.0 if day else night_gain
             for side in DALC_SIDES:
-                sets[f"DirectionalAmbientLightingColors.{tod}.{side}"] = recolour(d[side], t["fill"], c["gain"]["ambient"] * ng, st)
-            sets[f"DirectionalAmbientLightingColors.{tod}.DirectionalZPlus"] = recolour(d["DirectionalZPlus"], t["ground"], 1.0, st)
-            sets[f"DirectionalAmbientLightingColors.{tod}.DirectionalZMinus"] = recolour(d["DirectionalZMinus"], t["zenith"], 1.0, st)
+                sets[f"DirectionalAmbientLightingColors.{tod}.{side}"] = recolour(d[side], t["fill"], c["gain"]["ambient"] * ng, st * MOOD)
+            sets[f"DirectionalAmbientLightingColors.{tod}.DirectionalZPlus"] = recolour(d["DirectionalZPlus"], t["ground"], 1.0, st * MOOD)
+            sets[f"DirectionalAmbientLightingColors.{tod}.DirectionalZMinus"] = recolour(d["DirectionalZMinus"], t["zenith"], 1.0, st * MOOD)
         ref = rec.get("WTHR", cls["reference_fog"][kind].split(":")[1])
         dfar = ref["FogDistanceDayFar"] * vis
         if steam:
@@ -357,13 +480,13 @@ def weather_set(cls: dict, cid: str, band_id: str, rec: Records, rid: str | None
             isrc = rec.win[("IMGS", src["ImageSpaces"][tod])]
             t = targets(c, band, tod)
             ie = f"ANW_IS_{name}_{kind.capitalize()}_{tod}"
-            tint = recolour(isrc["Tint"]["Color"], t["tint"], 1.0, st)
+            # the winner's grade and tint; only the region's saturation, inside the winners' range
             sat = isrc["Cinematic"]["Saturation"] * (1 + (c["saturation"] - 1) * st)
             if "Saturation" in lim:
                 sat = min(max(sat, lim["Saturation"][0]), lim["Saturation"][1])
             out["imagespaces"].append({"formid": base["IMGS"] + s * 24 + ki * 4 + ti, "edid": ie,
                                        "copy": f"{rec.winner_file('IMGS', isrc)}:{isrc['EditorID']}",
-                                       "set": {"Tint.Color": tint, "Cinematic.Saturation": round(sat, 4)}})
+                                       "set": {"Cinematic.Saturation": round(sat, 4)}})
             ims[tod] = ie
         w = {"formid": base["WTHR"] + s * 8 + ki, "edid": edid, "kind": kind, "class": cid, "band": band_id, "region": rid,
              "copy": f"{rec.winner_file('WTHR', src)}:{src['EditorID']}", "set": sets, "imagespaces": ims}
@@ -400,6 +523,9 @@ def build_spec(rec: Records, rc: dict[str, tuple[str, str]], ident: dict | None 
 def spec(plugin: Path) -> dict:
     rec = Records(run_study([DATA / p for p in VANILLA], plugin / "atmosphere-sources.json"), VANILLA)
     sp = build_spec(rec, region_classes())
+    bad = family_failures(sp, rec)
+    if bad:
+        raise SystemExit(f"atmosphere: {len(bad)} records out of the family: " + "; ".join(bad[:6]))
     (plugin / "atmosphere.json").write_text(json.dumps(sp, indent=0))
     print(f"atmosphere: {len(sp['weathers'])} weathers, {len(sp['imagespaces'])} image spaces, {len(sp['volumetric'])} "
           f"volumetric lightings, {len(sp['regions'])} regions -> {plugin / 'atmosphere.json'}", file=sys.stderr)
@@ -499,6 +625,24 @@ def neighbour_distances(cols: dict, pairs) -> dict[str, float]:
             for a, b in pairs if a in cols and b in cols}
 
 
+SIGHT_RATIO, MIX_POINTS = 1.25, 20
+
+
+def neighbours_alike(sp: dict, d: dict[str, float], floor: float) -> list[str]:
+    """The neighbouring pairs that differ in none of colour (dE at least the floor), sight (fair day fog distance by
+    SIGHT_RATIO) and weather (MIX_POINTS of the mix): a region reads as its own by any one of them."""
+    far = {w["region"]: w["set"]["FogDistanceDayFar"] for w in sp["weathers"] if w["kind"] == "fair"}
+    mix = {r: {e.rsplit("_", 1)[1]: ch for e, ch in lst} for r, lst in sp["sets"].items()}
+    out = []
+    for k, v in d.items():
+        a, b = k.split(" vs ")
+        sight = max(far[a], far[b]) / max(1, min(far[a], far[b]))
+        moved = sum(abs(mix[a][x] - mix[b].get(x, 0)) for x in mix[a]) / 2
+        if v < floor and sight < SIGHT_RATIO and moved < MIX_POINTS:
+            out.append(k)
+    return out
+
+
 def bethesda_floor() -> float:
     """The smallest of Bethesda's regional differences (Hjaalmarch, the Rift, the Reach, the coast), measured."""
     return min(max(v.values()) for v in json.loads(MEASURED.read_text())["bethesda_regional_delta_e"].values())
@@ -589,11 +733,17 @@ def rows(plugin: Path) -> list[tuple[str, object, bool, str]]:
     keys = sorted(cols)
     pairs = [p.split("|") for p in json.loads((IDENTITY.parent / "adjacency.json").read_text())["pairs"]]
     d = neighbour_distances(cols, pairs)
-    worst = min(d.items(), key=lambda kv: kv[1])
     ref = bethesda_floor()
-    out.append((f"neighbours are distinct: every two neighbouring regions differ at least as much as Bethesda's closest two regions "
-                f"(dE {ref:.1f}; chance-weighted fog near, fog far, ambient, sunlight at dawn and noon)", round(worst[1], 1),
-                worst[1] >= ref, f"closest {worst[0]}"))
+    same = neighbours_alike(sp, d, ref)
+    worst = min(d.items(), key=lambda kv: kv[1])
+    out.append((f"neighbours are distinct: every two neighbouring regions differ in colour at least as much as Bethesda's closest "
+                f"two regions (dE {ref:.1f}; chance-weighted fog near, fog far, ambient, sunlight at dawn and noon), or in sight "
+                f"(fair day fog distance {SIGHT_RATIO}x) or weather (at least {MIX_POINTS} points of the mix)",
+                f"{len(d) - len(same)}/{len(d)}, closest colour {worst[0]} {worst[1]:.1f}", not same, f"alike {same[:3]}"))
+    fam = family_failures(sp, Records(json.loads((plugin / "atmosphere-sources.json").read_text()), VANILLA))
+    out.append(("the family: every weather and image space copies the load order's winner, its sky the source's, fog and "
+                "ambient within the mood's shift, near fog the far fog's hue, no green ambient, no yellow smog, the grade "
+                "inside the winners' range (every hour, every kind)", f"{len(fam)} out", not fam, "; ".join(fam[:3])))
     # warmth: fixed thresholds, set against Skyrim's base weathers as BM&V's climate lists them (measured.json)
     refs = json.loads(MEASURED.read_text())["references"]
     province = mean_colour([(cols[k]["list"]["SunlightColor"]["Day"], 1) for k in keys])
@@ -601,10 +751,10 @@ def rows(plugin: Path) -> list[tuple[str, object, bool, str]]:
     detail = [f"{name}: sun {refs[name]['SunlightColor.Day']['cct']} K w {refs[name]['SunlightColor.Day']['warmth']:+.2f}, "
               f"fog {refs[name]['FogFarColor.Day']['cct']} K w {refs[name]['FogFarColor.Day']['warmth']:+.2f}"
               for name in ("BM&V (BlackMarshClimate)", "Tropical Skyrim (its BM&V weathers)") if name in refs]
-    out.append((f"warm: noon sunlight at most {WARM_SUN_K} K with warmth at least {WARM_SUN_W:+.2f}, far fog warmth at least "
-                f"{WARM_FOG_W:+.2f} (chance-weighted, mean of the sets)",
+    # the warmth is the sun's; the haze keeps the hue of the sky it lies under (the family row), so it is reported only
+    out.append((f"warm: noon sunlight at most {WARM_SUN_K} K with warmth at least {WARM_SUN_W:+.2f} (chance-weighted, mean of the sets)",
                 f"sun {round(cct(province))} K w {warmth(province):+.2f}, fog {round(cct(fog))} K w {warmth(fog):+.2f}",
-                cct(province) <= WARM_SUN_K and warmth(province) >= WARM_SUN_W and warmth(fog) >= WARM_FOG_W, "; ".join(detail)))
+                cct(province) <= WARM_SUN_K and warmth(province) >= WARM_SUN_W, "; ".join(detail)))
     return out
 
 
