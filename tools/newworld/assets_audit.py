@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import struct
 import sys
@@ -206,7 +207,217 @@ def active_plugins(profile_dir: Path) -> set[str]:
     return names
 
 
+# ---- worn-mesh audit: what the place people wear, read from the NIFs themselves -------------------------------
+HUMAN_BODY = ("handmale", "malehands", "femalehands", "malebody", "femalebody")  # human body shapes and textures
+_PHYS = re.compile(r"hdt|smp|\.xml$|\.hkx$", re.I)
+_PHYS_BLOCKS = ("NiStringExtraData", "BSBehaviorGraphExtraData")
+
+
+class WornNif:
+    """A Skyrim SE NIF (20.2.0.7) read as far as the worn audit needs: header strings and block types, and per
+    shape its name, vertex count, skin bones (names of the nodes the skin instance lists) and whether every
+    vertex, normal and tangent float is finite (BSTriShape positions and bitangent X; NiTriShapeData arrays)."""
+
+    def __init__(self, b: bytes):
+        self.b = b
+        if not b.startswith(b"Gamebryo File Format"):
+            raise ValueError("not a NIF")
+        o = b.index(b"\n") + 1
+        version, endian, _user, n = struct.unpack_from("<IBII", b, o)
+        if version != 0x14020007 or endian != 1:
+            raise ValueError(f"NIF version {version:#x} unsupported")
+        o += 13
+        self.bsver = struct.unpack_from("<I", b, o)[0]
+        o += 4
+        for _ in range(3):
+            o += 1 + b[o]
+        if self.bsver >= 103:
+            o += 1 + b[o]
+        nt = struct.unpack_from("<H", b, o)[0]
+        o += 2
+        types = []
+        for _ in range(nt):
+            ln = struct.unpack_from("<I", b, o)[0]
+            types.append(b[o + 4:o + 4 + ln].decode("ascii"))
+            o += 4 + ln
+        idx = struct.unpack_from(f"<{n}H", b, o)
+        o += 2 * n
+        self.types = [types[i & 0x7FFF] for i in idx]
+        sizes = struct.unpack_from(f"<{n}I", b, o)
+        o += 4 * n
+        ns = struct.unpack_from("<I", b, o)[0]
+        o += 8
+        self.strings = []
+        for _ in range(ns):
+            ln = struct.unpack_from("<I", b, o)[0]
+            self.strings.append(b[o + 4:o + 4 + ln].decode("latin-1"))
+            o += 4 + ln
+        o += 4 + 4 * struct.unpack_from("<I", b, o)[0]
+        self.offsets = []
+        for sz in sizes:
+            self.offsets.append(o)
+            o += sz
+
+    def name(self, i: int) -> str:
+        k = struct.unpack_from("<i", self.b, self.offsets[i])[0]
+        return self.strings[k] if 0 <= k < len(self.strings) else ""
+
+    def _av_end(self, o: int) -> int:
+        ne = struct.unpack_from("<I", self.b, o + 4)[0]
+        o += 8 + 4 * ne + 4  # name, extra count, refs, controller
+        return o + 4 + 12 + 36 + 4 + 4  # flags, translation, rotation, scale, collision
+
+    def _floats_ok(self, o: int, n: int) -> bool:
+        return all(math.isfinite(v) for v in struct.unpack_from(f"<{n}f", self.b, o))
+
+    def _bones(self, ref: int) -> list[str]:
+        if ref < 0 or ref >= len(self.types) or "SkinInstance" not in self.types[ref]:
+            return []
+        o = self.offsets[ref] + 12
+        nb = struct.unpack_from("<I", self.b, o)[0]
+        refs = struct.unpack_from(f"<{nb}i", self.b, o + 4)
+        return [self.name(r) for r in refs if r >= 0]
+
+    def _tri_shape(self, i: int) -> dict:
+        o = self._av_end(self.offsets[i])
+        skin = struct.unpack_from("<i", self.b, o + 16)[0]
+        o += 16 + 4 + 4 + 4  # bounds, skin, shader, alpha
+        desc, _ntri, nv, size = struct.unpack_from("<QIHI", self.b, o)
+        o += 18
+        vsize, attrs = (desc & 0xF) * 4, (desc >> 44) & 0xFFF
+        ok = True
+        if size and vsize and attrs & 1:
+            for v in range(nv):
+                ok = ok and self._floats_ok(o + v * vsize, 4 if attrs & 0x10 else 3)
+        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok}
+
+    def _old_shape(self, i: int) -> dict:
+        o = self._av_end(self.offsets[i])
+        data, skin = struct.unpack_from("<ii", self.b, o)
+        nv, ok = 0, True
+        if 0 <= data < len(self.types) and self.types[data].startswith("NiTri"):
+            d = self.offsets[data] + 4  # group id
+            nv = struct.unpack_from("<H", self.b, d)[0]
+            d += 2 + 2  # count, keep and compress flags
+            if self.b[d]:
+                ok = self._floats_ok(d + 1, 3 * nv)
+                d += 1 + 12 * nv
+                flags = struct.unpack_from("<H", self.b, d)[0]
+                d += 2
+                if self.b[d]:
+                    ok = ok and self._floats_ok(d + 1, 3 * nv)
+                    d += 1 + 12 * nv
+                    if flags & 0x1000:
+                        ok = ok and self._floats_ok(d, 6 * nv)
+        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok}
+
+    def shapes(self) -> list[dict]:
+        out = []
+        for i, t in enumerate(self.types):
+            if t in ("BSTriShape", "BSDynamicTriShape", "BSSubIndexTriShape"):
+                out.append(self._tri_shape(i))
+            elif t in ("NiTriShape", "NiTriStrips"):
+                out.append(self._old_shape(i))
+        return out
+
+    def physics(self) -> list[str]:
+        """Physics and behaviour hooks the mesh carries: extra data blocks, bhk blocks, hdt/smp/xml strings."""
+        out = [f"block {t}" for t in sorted({t for t in self.types if t.startswith("bhk") or t in _PHYS_BLOCKS})]
+        return out + [f"string {s}" for s in self.strings if _PHYS.search(s)]
+
+
+def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
+               textures_root: Path | None = None) -> tuple[list[str], list[str]]:
+    """(faults, notes) for worn meshes {label: bytes}: (a) skin bones the skeleton lacks, (b) _0/_1 pairs that
+    differ, (c) non-finite floats, (d) human body shapes or textures in a beast race's mesh, (e) textures missing
+    under textures_root. Notes list each mesh's physics hooks."""
+    skel = {s.lower() for s in WornNif(skeleton).strings}
+    faults, notes, read = [], [], {}
+    for label, data in sorted(meshes.items()):
+        try:
+            n = WornNif(data)
+            sh = n.shapes()
+        except (ValueError, struct.error, IndexError) as e:
+            faults.append(f"{label}: unreadable ({e})")
+            continue
+        read[label] = sh
+        for s in sh:
+            for bone in sorted({x for x in s["bones"] if x.lower() not in skel}):
+                faults.append(f"{label}: shape {s['name']!r} skins bone {bone!r} the skeleton lacks")
+            if not s["finite"]:
+                faults.append(f"{label}: shape {s['name']!r} has a vertex, normal or tangent that is not finite")
+        texs = nif_textures(data)
+        if beast:
+            for what in [s["name"] for s in sh] + texs:
+                hit = next((t for t in HUMAN_BODY if t in what.lower()), None)
+                if hit:
+                    faults.append(f"{label}: human body piece {what!r} ({hit}) in a mesh a beast race wears")
+        if textures_root is not None:
+            for t in texs:
+                rel = t.replace("\\", "/")
+                rel = rel[len("textures/"):] if rel.startswith("textures/") else rel
+                if not (textures_root / rel).exists() and not (textures_root / "textures" / rel).exists():
+                    faults.append(f"{label}: texture {t} not under {textures_root}")
+        notes += [f"{label}: {p}" for p in n.physics()]
+    for label in sorted(read):
+        m = re.match(r"(.*)_0(\.nif)$", label, re.I)
+        other = m and m.group(1) + "_1" + m.group(2)
+        key = next((k for k in read if other and k.lower() == other.lower()), None)
+        if key:
+            a, b = read[label], read[key]
+            if [(s["verts"], s["bones"]) for s in a] != [(s["verts"], s["bones"]) for s in b]:
+                faults.append(f"{label} / {key}: the _0 and _1 meshes differ in skin bones or vertex counts")
+    return faults, notes
+
+
+def scan_distr(root: Path, terms: list[str] | None = None) -> list[str]:
+    """Every live line of the SPID (*_DISTR.ini) and KID (*_KID.ini) files under root that names a guard: 'Guard',
+    'IsGuardFaction', an 'ANP_' editor id, or any of terms. Lines are `file:line: text`."""
+    pat = re.compile("|".join(re.escape(t) for t in ["Guard", "IsGuardFaction", "ANP_", *(terms or [])]), re.I)
+    out = []
+    for f in sorted(p for p in root.rglob("*") if p.is_file() and re.search(r"_(DISTR|KID)\.ini$", p.name, re.I)):
+        for n, ln in enumerate(f.read_text(errors="replace").splitlines(), 1):
+            t = ln.strip()
+            if t and not t.startswith(";") and pat.search(t):
+                out.append(f"{f.relative_to(root)}:{n}: {t}")
+    return out
+
+
+def worn_main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="assets_audit worn")
+    ap.add_argument("skeleton", type=Path)
+    ap.add_argument("meshes", nargs="+", type=Path)
+    ap.add_argument("--human", action="store_true", help="the mesh is worn by a human race (skip check d)")
+    ap.add_argument("--textures", type=Path, help="textures root: every texture path must exist under it")
+    a = ap.parse_args(argv)
+    faults, notes = audit_worn(a.skeleton.read_bytes(), {str(p): p.read_bytes() for p in a.meshes},
+                               not a.human, a.textures)
+    print(f"worn audit: {len(a.meshes)} meshes, {len(faults)} faults, {len(notes)} physics notes")
+    for line in faults:
+        print("  FAULT " + line)
+    for line in notes:
+        print("  note  " + line)
+    return 1 if faults else 0
+
+
+def distr_main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="assets_audit distr")
+    ap.add_argument("data_root", type=Path)
+    ap.add_argument("--match", action="append", default=[])
+    a = ap.parse_args(argv)
+    hits = scan_distr(a.data_root, a.match)
+    print(f"distr audit: {len(hits)} lines")
+    for h in hits:
+        print("  " + h)
+    return 0
+
+
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["worn"]:
+        return worn_main(argv[1:])
+    if argv[:1] == ["distr"]:
+        return distr_main(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--plugin", action="append", type=Path)
     ap.add_argument("--json", type=Path)

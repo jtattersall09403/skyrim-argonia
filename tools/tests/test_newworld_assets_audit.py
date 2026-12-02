@@ -104,3 +104,92 @@ def test_engine_effect_mesh_judged_by_the_load_orders_winner(tmp_path):
     assert [(e["path"], e["mod"], e["missing"]) for e in got] == [
         ("meshes\\effects\\watersplash.nif", "bmv", ["textures\\effects\\water_ring.dds"])]
     assert A.engine_overrides(resolver("argonia-skse"), sky) == []
+
+
+# ---- worn-mesh audit -------------------------------------------------------------------------------------------
+def _nif(strings, blocks):
+    """A minimal SSE NIF: blocks are (type, bytes); strings the header string table."""
+    types = sorted({t for t, _ in blocks})
+    h = b"Gamebryo File Format, Version 20.2.0.7\n" + struct.pack("<IBII", 0x14020007, 1, 12, len(blocks))
+    h += struct.pack("<I", 100) + b"\0\0\0"
+    h += struct.pack("<H", len(types)) + b"".join(s(t.encode()) for t in types)
+    h += struct.pack(f"<{len(blocks)}H", *[types.index(t) for t, _ in blocks])
+    h += struct.pack(f"<{len(blocks)}I", *[len(d) for _, d in blocks])
+    h += struct.pack("<II", len(strings), 64) + b"".join(s(x.encode()) for x in strings)
+    return h + struct.pack("<I", 0) + b"".join(d for _, d in blocks)
+
+
+def _av(name_idx):
+    return struct.pack("<IIiI", name_idx, 0, -1, 0) + b"\0" * (12 + 36 + 4) + struct.pack("<i", -1)
+
+
+def _node(name_idx):
+    return ("NiNode", _av(name_idx) + struct.pack("<II", 0, 0))
+
+
+def _shape(name_idx, nverts, skin=-1, x=0.0):
+    desc = 4 | (1 << 44)  # 16 byte vertex, position only
+    verts = b"".join(struct.pack("<4f", x if v == 0 else 1.0, 0, 0, 0) for v in range(nverts))
+    d = _av(name_idx) + b"\0" * 16 + struct.pack("<iii", skin, -1, -1)
+    d += struct.pack("<QIHI", desc, 0, nverts, len(verts)) + verts
+    return ("BSTriShape", d)
+
+
+def _skin(bones):
+    return ("BSDismemberSkinInstance",
+            struct.pack("<iiiI", -1, -1, -1, len(bones)) + struct.pack(f"<{len(bones)}i", *bones))
+
+
+def _worn(shape_name, bones, nverts=3, x=0.0, extra=()):
+    strs = [shape_name, *bones, *extra]
+    blocks = [_node(1 + i) for i in range(len(bones))]
+    blocks += [_skin(list(range(len(bones)))), _shape(0, nverts, len(bones), x)]
+    return _nif(strs, blocks)
+
+
+SKEL = _nif(["NPC Head [Head]", "NPC L Hand [LHnd]"], [_node(0), _node(1)])
+
+
+def test_worn_clean_mesh_passes():
+    f, n = A.audit_worn(SKEL, {"a_0.nif": _worn("Gauntlets", ["NPC L Hand [LHnd]"])})
+    assert f == [] and n == []
+
+
+def test_worn_missing_bone_nonfinite_and_human_shape():
+    bad = _worn("HandMale_Big1stperson", ["NPC Tail [Tail1]"], x=float("nan"))
+    text = "\n".join(A.audit_worn(SKEL, {"g_0.nif": bad})[0])
+    assert "Tail [Tail1]" in text and "not finite" in text and "handmale" in text
+    assert "handmale" not in "\n".join(A.audit_worn(SKEL, {"g_0.nif": bad}, beast=False)[0])
+    inf = _worn("Robe", ["NPC Head [Head]"], x=float("inf"))
+    assert any("not finite" in x for x in A.audit_worn(SKEL, {"r_0.nif": inf})[0])
+
+
+def test_worn_human_texture_flagged():
+    mesh = _nif(["Robe"], [_node(0)]) + s(b"textures\\x\\MaleHands_d.dds")
+    f, _ = A.audit_worn(SKEL, {"r_1.nif": mesh})
+    assert any("malehands" in x for x in f)
+
+
+def test_worn_pair_must_match():
+    a = _worn("Robe", ["NPC Head [Head]"], nverts=3)
+    b = _worn("Robe", ["NPC Head [Head]"], nverts=4)
+    f, _ = A.audit_worn(SKEL, {"robe_0.nif": a, "robe_1.nif": b})
+    assert any("differ" in x for x in f)
+    assert A.audit_worn(SKEL, {"robe_0.nif": a, "robe_1.nif": a})[0] == []
+
+
+def test_worn_textures_root_and_physics_notes(tmp_path):
+    mesh = _worn("Robe", ["NPC Head [Head]"], extra=["robe_hdt.xml"]) + s(b"textures\\a\\robe.dds")
+    f, n = A.audit_worn(SKEL, {"r_0.nif": mesh}, textures_root=tmp_path)
+    assert any("robe.dds" in x for x in f) and any("robe_hdt.xml" in x for x in n)
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "robe.dds").write_bytes(b"")
+    assert A.audit_worn(SKEL, {"r_0.nif": mesh}, textures_root=tmp_path)[0] == []
+
+
+def test_distr_scan(tmp_path):
+    (tmp_path / "Argonia_DISTR.ini").write_text("; Guard comment\nOutfit = 0x1|IsGuardFaction\nSpell = 0x2|Bandit\n")
+    (tmp_path / "x_KID.ini").write_text("Keyword = K|ANP_Guard,Foo\nKeyword = K|NPCBard\n")
+    hits = A.scan_distr(tmp_path)
+    assert len(hits) == 2 and "IsGuardFaction" in hits[0] and "ANP_Guard" in hits[1]
+    assert len(A.scan_distr(tmp_path, ["Bard"])) == 3
