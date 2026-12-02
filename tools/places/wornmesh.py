@@ -116,8 +116,10 @@ def piece_verdict(gear: Gear, resolver, key: str, race: str, female: bool) -> tu
         # weapon of Skyrim is env-mapped (the vanilla iron sword fails the same way), so env-mapping is judged in
         # armour and clothes only
         faults = [f for f in faults if "skins bone" not in f and "is env-mapped" not in f]
-    elif any(w in p for p in paths for w in JEWELLERY):   # rings and amulets: tiny env-mapped metal, vanilla's own
-        faults = [f for f in faults if "is env-mapped" not in f]
+    # env-mapping alone proves nothing: Skyrim's own steel armour is env-mapped and fails no one; it is a note of the
+    # audit, never a reason to withdraw a piece (a fault is a proven one: a human-hand skin tint, broken geometry, a
+    # missing texture, a bone the skeleton lacks)
+    faults = [f for f in faults if "is env-mapped" not in f]
     return faults, paths
 
 

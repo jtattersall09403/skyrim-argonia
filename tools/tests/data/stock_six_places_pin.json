@@ -5,13 +5,13 @@
    "by_material": {
     "bog-iron": 47,
     "bone": 35,
+    "scale": 31,
     "hide": 20,
-    "scale": 17,
-    "saxhleel": 15,
     "flint": 10,
     "leather": 7,
     "wood": 4,
-    "copper-steel": 2
+    "copper-steel": 2,
+    "saxhleel": 1
    },
    "targets": [
     [
@@ -19,7 +19,7 @@
       "organic"
      ],
      43,
-     58
+     49
     ],
     [
      [
@@ -33,7 +33,7 @@
       "plate"
      ],
      9,
-     11
+     20
     ],
     [
      [

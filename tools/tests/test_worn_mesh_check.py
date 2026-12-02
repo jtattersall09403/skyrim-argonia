@@ -10,7 +10,7 @@ from tools.places.stock import plan
 
 PLACES = ("helstrom", "jal-veesa", "outpost-m11-m63", "outpost-m13-m65", "outpost-m6-m66", "tribal-camp-m2-m68")
 GLOVES = "King of the Murkmire.esp:000D6B"          # the Saxhleel gloves: env-mapped, human hands tinted with skin
-BM_BOOTS = "Black Marsh North.esp:037DF3"           # env-mapped body shape
+BM_BOOTS = "Black Marsh North.esp:037DF3"           # env-mapped only: a note, never a fault
 BM_GLOVES = "Black Marsh North.esp:037DF7"
 BRACERS = "King of the Murkmire.esp:27F428"
 CLUB = "PrvtI_ArgonianWeapons.esp:00082E"           # the Saxhleel war club Hulzeeth carries
@@ -39,9 +39,10 @@ def _failing(stack, worn=(), carried=()):
     return {piece.split()[0] for _id, _n, piece, _f in W.audit_place("p", gear, {"p": {"p.1": person}}, res)}
 
 
-def test_the_saxhleel_gloves_and_the_black_marsh_boots_and_gloves_fail_a_place(stack):
-    for k, edid in ((GLOVES, "SaxhleelGloves"), (BM_BOOTS, "BMArgboots"), (BM_GLOVES, "BMArggloves")):
+def test_human_hands_tinted_with_skin_fail_a_place_and_env_mapping_alone_does_not(stack):
+    for k, edid in ((GLOVES, "SaxhleelGloves"), (BM_GLOVES, "BMArggloves")):
         assert edid in _failing(stack, worn=[k]), edid
+    assert _failing(stack, worn=[BM_BOOTS]) == set()   # Skyrim's own steel armour is env-mapped and fails no one
 
 
 def test_what_the_guard_kit_wears_and_carries_passes(stack):
@@ -65,10 +66,10 @@ def test_no_person_of_a_stocked_place_wears_or_carries_a_failing_mesh(place):
 
 def test_a_base_outfit_never_keeps_a_piece_the_scale_withdraws():
     withdrawn = plan.split.scale()["worn_withdrawn"]
-    assert BM_BOOTS in withdrawn and BM_GLOVES in withdrawn
+    assert BM_GLOVES in withdrawn and BM_BOOTS not in withdrawn
 
     class Rec:
         def item(self, k):
             return {"slots": {BM_BOOTS: 0x80, BM_GLOVES: 0x8, "x:1": 0x4}[k]}
 
-    assert plan.base_dressing(Rec(), [BM_BOOTS, BM_GLOVES, "x:1"], [], lambda k: False) == ["x:1"]
+    assert plan.base_dressing(Rec(), [BM_BOOTS, BM_GLOVES, "x:1"], [], lambda k: False) == [BM_BOOTS, "x:1"]

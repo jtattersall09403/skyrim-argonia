@@ -111,8 +111,6 @@
   }
  ],
  "worn_withdrawn": {
-  "Black Marsh North.esp:037DF0": "Black Marsh North's Argonian scale body (BMArgBody): an env-mapped body shape, which no outfit proven worn on our people uses (the worn audit); a base outfit's set dressing never keeps it",
-  "Black Marsh North.esp:037DF3": "Black Marsh North's Argonian boots (BMArgboots): an env-mapped body shape, which no outfit proven worn on our people uses (the worn audit); a base outfit's set dressing never keeps them",
   "Black Marsh North.esp:037DF7": "Black Marsh North's Argonian gloves (BMArggloves): a human hand shape tinted with skin and an env-mapped shape (the worn audit); a base outfit's set dressing never keeps them"
  },
  "worn_withdrawn_why": "A piece the worn audit (tools/places/wornmesh.py, tools/newworld/assets_audit.py worn) fails, found only in a base outfit's set dressing: the stock plan drops it from every person's outfit, and the place check names any other failing piece a person wears or carries.",
@@ -197,7 +195,7 @@
     "cultures": ["crimson-red", "forest-green", "gold", "indigo", "jade", "lime", "magenta", "olive", "oxblood", "pale-green", "pearl", "plum", "rose", "rust", "sky-blue", "steel-blue", "stone-grey", "umber"],
     "min_ceiling": "T3",
     "tier": "T3",
-    "items": ["King of the Murkmire.esp:086686", "King of the Murkmire.esp:00ADB4", "King of the Murkmire.esp:27F428"],
+    "items": ["Black Marsh North.esp:037DF0", "Black Marsh North.esp:037DF3", "King of the Murkmire.esp:27F428"],
     "outfit": "Black Marsh North.esp:037DF8",
     "was": ["Black Marsh North.esp:037DF0"],
     "weapon": null,
