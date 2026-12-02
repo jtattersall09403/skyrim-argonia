@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# One hand action on the play machine's running game and one still back: an agent's check worked by hand.
+#   hand.sh <label> [hand.ps1 args...]    e.g. hand.sh menu -Keys ENTER ; hand.sh gate -Console 'player.getpos x'
+# Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg (never
+# in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
+set -euo pipefail
+here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
+label=$1; shift
+# A person connected (Sunshine or DCV client), not the traffic test: this tool's own stills trip that.
+c=$(ARGONIA_PEEK=1 "$run" ps '. C:\argonia\infra\stream-activity.ps1; (Get-StreamActivity).clients -join ","' | tr -d '\r')
+[ -n "$c" ] && { echo "owner is streaming ($c): refused" >&2; exit 3; }
+[ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" C:/argonia/infra/ >/dev/null
+dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
+n=$(printf '%03d' $(( $(ls "$dir"/*.[pj][np]g 2>/dev/null | wc -l) + 1 )))
+q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
+DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
+"$run" get 'C:/argonia/logs/hand.jpg' "$dir/$n-$label.jpg" >/dev/null
+echo "$dir/$n-$label.jpg"
