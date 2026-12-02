@@ -148,9 +148,11 @@ on takes Black Marsh's own. The build's `levelled` and `people` checks and `draf
 beast, a levelled character or a template that is no fitting base.
 
 A place the record calls hostile (`place_danger` disposition `hostile`: a bandit camp, a raiders' or a cult's
-ground) attacks the player as Skyrim's bandit camps do: every person row of it carries `"aggression": "aggressive"`,
-which the build writes as the actor's Aggressive (never a faction set against the player: Skyrim's BanditFaction has
-no relation to the player at all). The test `test_hostile_places` fails a hostile place with one person not set.
+ground) attacks the player as Skyrim's bandit camps do: the people its record and promises call hostile (its guards,
+its raiders) carry `"aggression": "aggressive"`, which the build writes as the actor's Aggressive (never a faction set
+against the player: Skyrim's BanditFaction has no relation to the player at all). A captive, a worker the record does
+not call hostile, and anyone a quest needs to speak to stay calm. The test `test_hostile_places` fails a hostile
+place whose guards are not set.
 
 ## The law
 
