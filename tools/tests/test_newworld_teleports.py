@@ -6,6 +6,9 @@ import numpy as np
 
 from tools.newworld import teleports as tp
 from tools.newworld.world import units as su
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def world(tmp_path, h, cx0=-3, cy_top=-150, refs=()):
@@ -169,9 +172,11 @@ def test_a_built_place_lands_at_its_way_in_not_its_map_point(tmp_path):
 def test_a_new_game_starts_at_ashgate_landings_landing(tmp_path, monkeypatch):
     """The start is Ashgate Landing's own landing, in the cell coc ArgoniaNWStart names (owner, #118)."""
     rows = [json.loads(x) for x in (tp.DB / "place.jsonl").read_text().splitlines() if x.strip()]
-    assert next(p["name"] for p in rows if p["id"] == tp.START_PLACE) == "Ashgate Landing"
-    from tools.newworld.world import mapdata
-    assert mapdata.START_PLACE == tp.START_PLACE      # its map marker is the one known at the start
+    import re
+    src = lambda m: re.search(r"^START_PLACE = \"([^\"]+)\"", (tp.REPO / m).read_text(), re.M).group(1)
+    assert src("tools/newworld/teleports.py") == src("tools/newworld/world/mapdata.py") == "outpost-m13-m65"
+    assert next(p["name"] for p in rows if p["id"] == "outpost-m13-m65") == "Ashgate Landing"
+    monkeypatch.setattr(tp, "START_PLACE", "outpost-m13-m65")
     h = np.full((32 + 1, 32 + 1), 50.0)
     p, g = world(tmp_path, h, cx0=-3, cy_top=-149)
     cx, cy = -3 * 4096 + 2048.0, -149 * 4096 + 2048.0

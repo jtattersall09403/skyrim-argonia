@@ -420,7 +420,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/lod_models.json", LAID,
                  "src:tools/newworld/world/mapdata.py", "src:tools/newworld/teleports.py",
                  "src:tools/newworld/world/lodplan.py", "src:tools/newworld/world/units.py",
-                 "src:tools/newworld/travel_menu.py", "src:newworld/sources/worldspaces.json"),
+                 "src:tools/newworld/travel_menu.py", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json"),
           writes=("out:newworld/plugin/map/map.json", "out:newworld/plugin/map/markers.json",
                   "out:newworld/plugin/map/teleports.json", "out:newworld/plugin/map/lodplan.json",
                   "src:newworld/sources/travel/menu.json"),
