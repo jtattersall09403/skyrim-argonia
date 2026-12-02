@@ -273,11 +273,14 @@ stale beyond this build. The order keeps every long job on a world file that can
    world file (of a built place's files, a change to the fields the world reads: [changes.md](changes.md)).
    Otherwise it names what is owed: land or wait for that lane, bring the tree level, rebuild.
    Nothing below starts on a world file that is not settled.
-4. **The play machine's copy.** `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map` and
-   `infra/gpu-box/lod.sh send` (the skill `world-lod`, section 5): the world file with its map data and LOD plan
-   is on the play machine, and its hash is recorded here. Never under the owner's stream: `infra/gpu-box/run.sh
-   streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh send` asks the same guard first and
-   refuses at once (exit 4) while a stream is live; run it again when the stream has ended.
+4. **The play machine's copy.** `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map`, then
+   `infra/gpu-box/lod.sh deploy`: it sends the world file with its map data and LOD plan, lays the NewWorld profile
+   (`stack.ps1 -World NewWorld on`, which copies the world file into the game's Data folder) and reads back the
+   SHA-256 of the world file in that Data folder, failing unless it equals the build's. A send alone leaves the
+   game's copy as it was, so `lod.sh deploy` is the whole deploy of a world-file-only change and its last line,
+   `DEPLOY OK`, is its proof: the hash of the file in the game's Data folder. Never under the owner's stream:
+   `infra/gpu-box/run.sh streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh deploy` asks
+   the same guard first and refuses at once (exit 4) while a stream is live; run it again when the stream has ended.
 5. **Each built place the run left stale**, before any LOD is built over it.
    `python3 -m tools.places worldparts <place_id>` says whether the world records under its ground bundle or its
    build moved, and which; a place it calls current needs nothing. With the base fixed, only a world patch in the

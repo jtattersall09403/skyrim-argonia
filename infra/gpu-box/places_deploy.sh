@@ -104,7 +104,9 @@ send_faces() {
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done
   return 0
 }
-stack_on() { "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\stack.ps1 -World NewWorld on; if ($LASTEXITCODE) { exit $LASTEXITCODE }'; }
+# the one lay and read-back (readback.sh): the Data copy of each plugin must equal the build's
+. "$here/readback.sh"
+stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "places deploy: a plugin in the game's Data folder is not the build's (above)" >&2; exit 1; }; }
 send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
 stack_on

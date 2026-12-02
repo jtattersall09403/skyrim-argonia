@@ -14,6 +14,10 @@
 #   read-machine do neither. `run.sh streaming` prints streaming | idle | stopped.)
 #   lod.sh send                the ESM to C:\argonia\ours\newworld\, the .lod, the plan files and the LOD models to
 #                              C:\argonia\lod\ (each when changed)
+#   lod.sh deploy              the one command of a world-file-only deploy: send, then the NewWorld profile laid
+#                              (stack.ps1 -World NewWorld on, which copies the world file into the game's Data folder),
+#                              then the SHA-256 of the world file read back from Data and compared with the build's
+#                              (readback.sh); exit 1 when it differs. Guarded like send (exit 4 / 5).
 #   lod.sh preflight           every check that needs no long step, one "FAULT ..." line each (exit 1 on any): the
 #                              world file settled (rebuild.sh settled), the
 #                              plan against the world file and the profile, then tools, send and the machine's own
@@ -359,7 +363,7 @@ cmd=${1:-}; shift || true
 # never under the owner's stream: these steps lay the world file and LOD in the game's folders or start the LOD tools
 . "$here/stream_guard.sh"
 case "$cmd:${NW_LOD:-0}" in
-  send:*|preflight:*|run:*|survey:*|selftest:*|stage:1) stream_guard || exit $? ;;
+  send:*|deploy:*|preflight:*|run:*|survey:*|selftest:*|stage:1) stream_guard || exit $? ;;
 esac
 case "$cmd" in
   map) do_map ;;
@@ -371,12 +375,15 @@ case "$cmd" in
   tools) put_ps1; do_tools ;;
   read-machine) read_machine "$(cat "$1")" "${@:2}" ;;   # a saved preflight output read as the preflight reads it
   send) put_ps1; do_send ;;
+  deploy) put_ps1; do_send; . "$here/readback.sh"; stack_on_world NewWorld
+          readback_all "$esm" || { echo "lod.sh deploy: the game's Data folder does not hold the build's world file (above)" >&2; exit 1; }
+          echo "DEPLOY OK: $ESM in the game's Data folder is the build's" ;;
   run) put_ps1; do_run "$@" ;;
   check) put_ps1; do_check ;;
   archive) do_archive ;;
-  survey) [ -n "${1:-}" ] || { sed -n '2,31p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
+  survey) [ -n "${1:-}" ] || { sed -n '2,35p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
   stage)
     t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
     if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_archive; fi ;;
-  *) sed -n '2,31p' "$0"; exit 2 ;;
+  *) sed -n '2,35p' "$0"; exit 2 ;;
 esac

@@ -194,14 +194,20 @@ long step starts on a red preflight.
 
 ## 8. Deploy, read-back, walk
 
-- Every step that writes game files on the machine or starts a program there (`lod.sh send`, `preflight`, `run`,
+- Every step that writes game files on the machine or starts a program there (`lod.sh send`, `deploy`, `preflight`, `run`,
   `survey`, `selftest`, and `stage` with `NW_LOD=1`; `deploy.sh`; `places_deploy.sh`) asks one guard first
   (`infra/gpu-box/stream_guard.sh`). While the owner is streaming it refuses at once, never waiting: `lod.sh` exits 4
   (5 when the state cannot be read), saying nothing was sent; run it again when the stream has ended. Ask the state
   alone with `infra/gpu-box/run.sh streaming` (`streaming`, `idle` or `stopped`).
-- The world file is laid by `lod.sh send` (the preflight and the stage run it): `C:\argonia\ours\newworld\`, which
-  the NewWorld profile alone loads. `collect` lays the profile again with the LOD folder. The place layer follows
-  with `infra/gpu-box/places_deploy.sh`; a changed mod stack with `python3 infra/gpu-box/stack.py stage` and its push.
+- A world-file-only change is deployed by `lod.sh deploy`: `lod.sh send` (the world file to
+  `C:\argonia\ours\newworld\`, the `.lod`, the plan files and the LOD models to `C:\argonia\lod\`, each when
+  changed), then the NewWorld profile laid (`stack.ps1 -World NewWorld on`), then the SHA-256 of the world file in the
+  game's Data folder read back and compared with the build's (`infra/gpu-box/readback.sh`; exit 1 when it differs).
+  The game loads the Data copy, which changes only when the profile is laid, so that hash is the proof of a deploy;
+  `send` alone proves nothing about it. `collect` lays the profile again with the LOD folder.
+- The place layer follows with `infra/gpu-box/places_deploy.sh`, and the whole stack with `infra/gpu-box/deploy.sh`;
+  each reads back the Data copy of the plugins it lays by the same function and fails when one differs. A changed
+  mod stack goes with `python3 infra/gpu-box/stack.py stage` and its push.
 - Then the whole read-back on the build VM: `python3 -m tools.newworld.verify` (the `lod` and `deploy` rows read
   this stage's files and the machine's copy of the world file). It passes in full before the owner is asked to walk.
 - The owner judges the look in the walk; what a file proves is never asked of the owner.

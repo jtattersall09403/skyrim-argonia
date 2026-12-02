@@ -54,6 +54,9 @@ step "controls" controls
 # A child powershell's failure (stack.ps1's throw, e.g. "Data is held by ...") does not reach ssh's exit code on its
 # own: the outer shell exits 0 unless it passes $LASTEXITCODE on. Without this the deploy said OK over a failed lay.
 step "stack on" "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\stack.ps1 on; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
+# The proof of the lay: the game's Data copy of Argonia.esp (the plugin stack.ps1 lays from what was sent) is the build's.
+. "$here/readback.sh"
+[ ! -f out/Argonia.esp ] || readback_all out/Argonia.esp || { echo "deploy: Argonia.esp in the game's Data folder is not the build's (above)" >&2; exit 1; }
 # The walk's console batches (repro_a to repro_g) beside SkyrimSE.exe, with the laid load order's index; never fails the deploy.
 step "console batches" bash -c '"$0" || echo "console batches: failed; run infra/gpu-box/bodies_repro.sh"' "$here/bodies_repro.sh"
 # Community Shaders' cache for the laid card: laid from the archive of its key when the machine lacks it, archived when
