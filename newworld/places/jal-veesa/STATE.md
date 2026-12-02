@@ -42,10 +42,11 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - SeekhatRitualMarker's 11 children (bloody bones, blood sprays on the west rock pile): removed (lead's ruling; no story
   of ours has a killing there). arrival.json = ARRIVAL's spot, facing the boardwalk. Cupboard 1C1D25 1.39 -> 1.35.
 - Way-in banner: the elders' hide banner (SIGNWAYIN*, flat --rod, 0.7) on a 2.4 mud-hut pole east of the boardwalk
-  head, facing north to the roads. No faction banner exists for the elders (their own town).
+  head, clear of its deck (section), facing north to the roads. Gap in our banner set: no authored banner for the
+  Veesa-Teeleel elders (lead's note, not filled here).
 
 ## Last checks
-- draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
-- build + check jv-build5: 17/17 green, built check current.
-- jv-118-check (before the removals): draft check PASS, seat 0, 17/17 green, spacing 0. Parity (new 18th check,
-  not yet on this branch): free-seat findings are the check judging origins, not meshes (lead told). Next: rebuild.
+- jv-118-check6 (all of this pass): draft check PASS, seat 0, 17/17 green, spacing 0, probe 0; the place build
+  waits on the integration lane (lead's ruling: no build until it lands). Parity's seat-free findings are the
+  check's origin rule (tool lane); door "thin air" is with the parity lane (9 doors carry the source's 0.1 rad tilt).
+- Next: rebase on main after the integration, build and check, parity to zero, people hand work.

@@ -559,3 +559,4 @@
 {"t": "cmd", "place": "jal-veesa", "verb": "handover", "sub": "", "kind": "checking", "start": 1796247676.55, "end": 1796247677.56, "secs": 1.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796241832", "args": "jal-veesa", "counts": {}}
 {"t": "cmd", "place": "jal-veesa", "verb": "build", "sub": "", "kind": "building", "start": 1796247693.89, "end": 1796247720.46, "secs": 26.6, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796241832", "args": "jal-veesa", "counts": {"dotnet_s": 24}}
 {"t": "cmd", "place": "jal-veesa", "verb": "build", "sub": "", "kind": "building", "start": 1796247749.99, "end": 1796247800.18, "secs": 50.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796241832", "args": "jal-veesa", "counts": {"dotnet_s": 28}}
+{"t": "pass", "at": 1796249520.61, "edge": "end", "what": "#118: doors in doorways, market stall sign and every service sign, way in from road and arrival row", "pass": "p1796241832"}
