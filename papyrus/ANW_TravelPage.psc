@@ -15,5 +15,11 @@ Function Open()
 		Pages[b].Open()
 	ElseIf Cells[b] != ""
 		Debug.CenterOnCell(Cells[b])
+		; a debug move sets no weather of the arrival's region, and its sounds play by the weather's kind: make one of
+		; them active, as the new game's start does (ANW_TravelGive.StartSound)
+		Weather w = Weather.FindWeather(0)
+		If w
+			w.SetActive(False, False)
+		EndIf
 	EndIf
 EndFunction

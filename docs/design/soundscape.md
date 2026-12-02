@@ -203,5 +203,9 @@ atmosphere section checks every region's list against the spec. `ArgoniaPlugin a
 A cell plays a soundscape only when its region list names a region with sound data. Every cell inside a worldspace's
 border does: the mainland's by the region map, an isle's by the isle's copies of its mainland cell's regions, the cells
 that moved to the isle and the scenery copies of mainland cells round it alike (`NewWorldWorldspaces.IsleRegions`).
-The read-back's music section fails on any cell inside a border with none. A new game makes a weather of the player's
-region active as it starts (music.md, "In game"), since the region's sounds play by the weather's kind.
+The read-back's music section fails on any cell inside a border with none. The region's sounds play by the current
+weather's kind, and a scripted move sets no weather of the region it lands in, so every scripted arrival makes one
+active (`Weather.FindWeather(0).SetActive(False, False)`): a new game's start (music.md, "In game") and each jump of
+the Argonia Travel power (`ANW_TravelPage`, after `Debug.CenterOnCell`). Skyrim's own scripted travel goes through
+`Game.FastTravel` (CarriageSystemScript), the engine's fast travel, which updates the weather itself.
+`tools/tests/test_newworld_music.py` fails on a scripted arrival without the step.

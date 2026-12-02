@@ -185,3 +185,12 @@ def test_the_main_menu_plays_the_theme_slot():
 def test_the_ids_of_the_dungeon_and_start_types_fit_the_music_row():
     const = {k: int(v, 16) for k, v in re.findall(r"(IdPlaceRegionEnd|IdDungeon|IdStart) = 0x([0-9A-F]+)", CS)}
     assert const["IdPlaceRegionEnd"] < const["IdDungeon"] < const["IdStart"] <= idspace.SPAN["music"][1]
+
+
+def test_every_scripted_arrival_makes_a_region_weather_active():
+    # region sounds play by the current weather's kind; a scripted move (CenterOnCell, the start's MoveTo) sets none
+    root = Path(__file__).resolve().parents[2] / "papyrus"
+    for name, move in (("ANW_TravelPage.psc", "Debug.CenterOnCell"), ("ANW_TravelGive.psc", "Game.ShowRaceMenu")):
+        src = (root / name).read_text()
+        after = src[src.index(move):]
+        assert "Weather.FindWeather(0)" in after and "SetActive(False, False)" in after, name
