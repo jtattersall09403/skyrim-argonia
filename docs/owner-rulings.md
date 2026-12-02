@@ -1763,3 +1763,7 @@ hand.
   planes is put right or replaced. This overrules the lead's call above.
 - One voice for every Argonian man and one for every Argonian woman "is still going to sound pretty bad": the lane
   finds every fitting voice the load order and Nexus offer and spreads people over them.
+- The ways into Helstrom "really didn't feel intentionally designed... nothing like the quality of Bethesda's": a
+  thorough designer's study of how Bethesda designs approaches, thresholds and main streets, then a design and
+  implementation method of very high quality for Helstrom and every town and city after it. No agent walks in game
+  to do it.
