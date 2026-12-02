@@ -236,7 +236,7 @@ def dist_to_route(p, route) -> tuple[float, float]:
 
 def landmark(pieces, centre, hint: str, r: float):
     from tools.places import shape
-    cand = [p for p in pieces if p.get("model") and not re.search(r"glow|window|fx", p["model"]) and p["k"] in ("building", "static", "tower", "standing stone")
+    cand = [p for p in pieces if p.get("model") and not re.search(r"^sky/|glow|window|fx|effects/", p["model"]) and p["k"] in ("building", "static", "tower", "standing stone")
             and math.dist(p["pos"][:2], centre[:2]) < r]
     if hint:
         h = [p for p in cand if hint in (p.get("model") or "").lower()]
@@ -249,7 +249,7 @@ def landmark(pieces, centre, hint: str, r: float):
     if best is None:
         return None, []
     S = shape.posed(best)
-    ii, jj = np.nonzero(S.top >= bz - 400)
+    ii, jj = np.nonzero(S.top >= S.lo[2] + 0.4 * (bz - S.lo[2]))   # its upper part, not only its very top
     wx, wy = S.cell_xy(ii, jj)
     pts = [[float(x), float(y), float(S.top[i, j]) - 8] for x, y, i, j in zip(wx, wy, ii, jj)]
     pts = pts[:: max(1, len(pts) // 24)]
@@ -275,11 +275,11 @@ def measure(name: str) -> dict:
     start = gate["pos"] if gate else (marker["pos"] if marker else anchor)
     G, frame = road_grid(T, box)
     blds = [p for p in pieces if p["k"] == "building"]
-    field = SF.Field.build([p for p in pieces if p["k"] not in ("actor", "marker", "door") and p.get("kind") not in ("plant", "marker", "actor")],
-                           T.height_at, box)
-    routes = routes_out(G, frame, start, ROUTE_M * M, field)
     lm, lpts = landmark(pieces, start, hint, 300 * M)
-    out = {"name": n, "kind": kind, "walled": bool(city), "routes": [], "landmark": lm and {"id": lm["id"], "model": lm["model"]}}
+    field = SF.Field.build([p for p in pieces if p["k"] not in ("actor", "marker", "door") and p.get("kind") not in ("plant", "marker", "actor")],
+                           T, box, skip=lambda p: lm is not None and p["id"] == lm["id"])
+    routes = routes_out(G, frame, start, ROUTE_M * M, field)
+    out = {"name": n, "kind": kind, "walled": bool(city), "threshold": [round(v) for v in start[:3]], "routes": [], "landmark": lm and {"id": lm["id"], "model": lm["model"]}}
     if marker:
         rz = marker["rot"][2] if marker.get("rot") else 0
         to = math.atan2(start[1] - marker["pos"][1], start[0] - marker["pos"][0])
@@ -295,7 +295,7 @@ def measure(name: str) -> dict:
         out["carriage_m"] = round(min(math.dist(p["pos"][:2], start[:2]) for p in car) / M, 1)
     for route in routes:
         Lr = SF.length(route)
-        R = {"length_m": round(Lr / M), "stations": {}, "flank": {}, "first_building_m": None, "first_signpost_m": None}
+        R = {"route": [[round(q[0]), round(q[1])] for q in route], "length_m": round(Lr / M), "stations": {}, "flank": {}, "first_building_m": None, "first_signpost_m": None}
         bands = [(0, 20), (20, 60), (60, 150), (150, 300), (300, 400)]
         for p in pieces:
             if p["k"] in ("marker", "plant", "tree", "rock", "clutter", "other") and p["k"] != "actor":

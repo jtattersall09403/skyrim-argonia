@@ -30,7 +30,7 @@ def lamps(every_m, length_m):
 
 
 def test_a_town_with_no_file_fails_designed_and_a_blank_edge_arrival():
-    ctx = base_ctx(marker={"x": 5000.0 * 2, "y": 0.0}, paths=[street("s1", [[0, 0], [0, 7000]], style="trodden")])
+    ctx = base_ctx(marker={"x": 200 * 70.0, "y": 0.0}, paths=[street("s1", [[0, 0], [0, 7000]], style="trodden")])
     got = A.faults("t", ctx, sight=False)
     assert any(g.startswith("A1 designed") for g in got)
     assert any(g.startswith("A2 arrival") and "blank edge" in g for g in got)
@@ -115,3 +115,11 @@ def test_first_seen_finds_the_far_sighting():
     route = [[0, 0], [0, -25000]]
     assert SF.first_seen(F, route, [[0, 1000, 600]]) > 20000
     assert np.isclose(SF.length(route), 25000)
+
+
+def test_an_arrival_outside_the_gate_faces_the_gate():
+    ok = base_ctx(file=designed(), arrival={"x": 0.0, "y": -100 * M, "face": [0.0, 0.0]},
+                  paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100), people=[{"role": "guard", "work": {"pos": [0, 0]}}])
+    assert A.faults("t", ok, sight=False) == []
+    bad = dict(ok, arrival={"x": 0.0, "y": -100 * M, "face": [5000.0, -100 * M]})
+    assert any("faces the gate" in g for g in A.faults("t", bad, sight=False))

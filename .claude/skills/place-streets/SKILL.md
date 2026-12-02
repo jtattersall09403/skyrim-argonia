@@ -56,53 +56,59 @@ side of its deck").
 
 ## A town's plan: ways in, streets, lanes and squares
 
-A town or city is laid out as a person would walk it: from each way in along a main street to its centre, with
-lanes off it to every house and open places where people gather. It is designed by hand and by eye, a stretch at a
-time, looking and adjusting; the tools measure and check, they never choose a line. Skyrim's own towns are the
-measure (Riverwood): each road's arrival is marked on the road's line, the world's road goes on as the main street,
-houses front it five to nine metres from its line with their doors facing it or a short lane, and no door faces the
-back of another building.
+A town, city or village is designed as a person arrives in it and walks it: each way in as a sequence of views from
+300 m out to the heart, then the main street, the lanes to every house and the squares where people gather. The
+method, the rules with their reasons and the evidence from Skyrim are in
+[town-approaches](../../../docs/design/town-approaches.md); read it whole before laying or changing a town's ways.
+It is designed by hand and by eye, a stretch at a time; the tools measure, check and show, they never choose a line.
 
-1. **Read the plan.** `python -m tools.places planview <place> [--working] [--box=x0,y0,x1,y1]` draws the ground,
-   every footprint from its mesh, the world's roads, the place's walks by level, every porch with its front (green on
-   a walk, red off one; a doorless house's porch counts, its front learned from the doored copies of its model),
-   the ways in and the open spaces. The studio's Ways in list and `placemap <place>` say which way in no street meets.
-2. **Ways in.** Every world road that reaches the place, and the place's own road node where roads meet away from
-   its houses, gets a designed arrival: the street continues the road into the place (a street row from the
-   arrival, never a gap), and the arrival is marked on the street's line with the place's own culture's pieces either
-   side (a carved totem and a banner on its pole for the Root-Folk, a lamp post), with room to stand and a clear
-   sightline in. A channel or a creek on the way is crossed by a bridge of the culture's kit (a rope bridge of King of
-   the Murkmire's cypress stockade), landing on both banks. Boat and rootworm arrivals are their landings.
-3. **The main street and the rest by level.** One main street: the world's road where it runs through, carried on
-   to the centre by a painted street (`kind` street, `style` street, 256 wide). A second street is narrower and
-   lighter (192, `style` path). Lanes are 192, painted as paths, and each serves several houses; a door's or an
-   outlier's own walk is 128, painted as a path. Every street, lane and walk on the ground is painted, so a player
-   sees where the town's ways run and no grass stands on them; a walk that runs out of texture slots beside a
-   square takes the square's own texture (its `style` the land texture's key). Where two streets meet, make the junction deliberate (a widening, a lamp
-   post). A street is laid a stretch at a time on the plan, then `look <place> probe --all` says what stands in it,
-   then `look <place> along <street> [--no-plants]` shows it end to end at eye height.
-4. **Nothing on the road.** No building stands on the world road's painted bed: move it off to front the road (by
+1. **The idea and the image.** From the place record and its lore, write in `approaches.json` the one sentence a
+   visitor should feel and understand on the way in (`idea`), the heart (`heart`, the centre the record implies), and
+   the landmarks (`landmarks`: the one or two things a walker steers by, each by its refs). Draw the town's image on
+   the plan (`python -m tools.places planview <place> [--working]`): its paths, edges, districts, nodes and landmarks.
+2. **Every way in is a way.** Every world road that reaches the place (the studio's Ways in list and
+   `placemap <place>`), every landing by water, every travel stop (the rootworm's drop-off, a boat stop) and the
+   place's arrival (`arrival.json`: where the travel power and the map marker both land) is a row of `ways` in
+   `approaches.json`: its kind, its route from 300 m out to its threshold, its threshold, its streets from the
+   threshold to the heart in order, its landmark and the stations it is seen from.
+3. **A storyboard per way.** Write each way's stations (300, 150, 60 and 20 m out, the threshold, the first view
+   inside) as what is seen, what is hidden, what is revealed, what is heard and who is met at each, in the place's
+   notes; then build to it. Make the strip and read it against the storyboard:
+   `look <place> strip <way id>` (eye-height stills at each station, one sheet).
+4. **The threshold.** Each way's threshold is a made thing of the place's own culture: a gate in a stockade, an arch,
+   a pair of carved posts with the place's banners, a bridge's landing, a jetty's head; with room to stand, a light,
+   and a guard where the town keeps one. The arrival stands just inside it, facing along the way's first street.
+5. **The main street and the rest by level.** One main street from each road's threshold to the heart: the world's
+   road where it runs through, carried on by a painted street (`kind` street, `style` street, 256 wide or more), lit
+   at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
+   path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
+   painted as a path. Every street, lane and walk on the ground is painted, so a player sees where the town's ways
+   run and no grass stands on them; a walk that runs out of texture slots beside a square takes the square's own
+   texture (its `style` the land texture's key). Where two streets meet, make the
+   junction deliberate (a widening, a lamp post, a sign). Lay a street a stretch at a time on the plan, then
+   `look <place> probe --all` says what stands in it and `look <place> along <street> [--no-plants]` shows it.
+6. **Keep the landmarks in sight.** From each way's stations the landmark is seen at eye height through the canopy:
+   where a crown, a house or a rock hides it, clear or move that one thing, or move the street a little; never cut a
+   clearing wider than the sightline needs.
+7. **Nothing on the road.** No building stands on the world road's painted bed: move it off to front the road (by
    the least shift that clears the bed and the street's shoulder, then seat it and look); a rock on a city's road
-   goes. The ways check misses this where the walking mesh goes round the house; the streets check does not.
-   Where the world's road runs on through the carried town (the world drew it before the town stood there), the town
-   is never cut for it: the road comes up to the town's way in and the town's ground takes over. Paint the road out
-   under the town's pieces with the place's own ground (`look <place> paint "<mud or the town's ground>" --polygon
-   ...`, its edge feathered at the way in so the road runs up to the town rather than stopping short), and let the
-   town's streets and boardwalks carry the walker on; the checks read the road as the built ground shows it, the
-   place's paint over the world's. Look from above and at eye height at each way in.
-5. **Every porch on a walk.** A house whose porch faces a bank, a wall or the back of another building is turned or
-   moved to face a street or lane, rather than a lane bent round to its back; a cluster gets one lane with a small
-   shared yard its porches face; a house standing alone keeps its own short walk. Door walks end on their street.
-6. **Squares are places.** The centre the record implies (its tree, hall or market), a market, a landing: each a
-   `draft.squares` row {name, at, r, why}, on level ground (`look <place> land <x,y> <r> --level <z>` only where it is
-   not), surfaced in the road's own material with a sharp edge (`look <place> paint "mud track" --polygon ...
-   --softness 0.15`), cleared (the clearance stage clears the plants inside it), and dressed at its edge facing in
-   (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth. Look from where a
-   player arrives, by day.
+   goes. Where the world's road runs on through the carried town, the town is never cut for it: the road comes up to
+   the town's threshold and the town's streets take over. Paint the road out under the town's pieces with the place's
+   own ground (`look <place> paint "<mud or the town's ground>" --polygon ...`, feathered at the threshold so the road
+   runs up to the town rather than stopping short).
+8. **Every porch on a walk.** A house whose porch faces a bank, a wall or the back of another building is turned or
+   moved to face a street or lane; a cluster gets one lane with a small shared yard its porches face; a house
+   standing alone keeps its own short walk. Door walks end on their street.
+9. **Squares are places.** The heart, a market, a landing: each a `draft.squares` row {name, at, r, why}, on level
+   ground (`look <place> land <x,y> <r> --level <z>` only where it is not), surfaced in the road's own material with
+   a sharp edge (`look <place> paint "mud track" --polygon ... --softness 0.15`), cleared, and dressed at its edge
+   facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
 
-Enforced by the streets check (`tools/places/townplan.py`, `python -m tools.places townplan <place>`): no building
-on the world road's bed (and in a city no rock); in a city every road's way in met by a street and every porch
-within 300 units of a walk.
+Enforced by the streets check: `tools/places/townplan.py` (no building on the world road's bed, and in a city no
+rock; every road's way in met by a street; every porch within 300 units of a walk) and `tools/places/approach.py`
+(`python -m tools.places approach <place>`: every way in designed, every arrival at a threshold facing in, streets
+unbroken, wide and painted, the landmark in sight from the stations, lights, signs and guards; the rules A1 to A7 in
+town-approaches.md).
 
 ## The source's mesh is the place's
 

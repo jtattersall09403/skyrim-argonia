@@ -62,8 +62,10 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle; this brings it level
    and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its
    rooms, every service in the Services list with its spot, and the Ways in list. A town or city whose Ways in list
-   says no street of the place meets a road has no designed way in: give it one (`place-streets`, a street from the
-   road's arrival into the place) before hand-over.
+   says no street of the place meets a road has no designed way in: give it one (`place-streets`, A town's plan)
+   before hand-over. Then `python3 -m tools.places approach <place_id>` (the streets check runs it too): every way in
+   designed, seen, lit, signed and guarded (A1 to A7, town-approaches.md); and `look <place> strip <way id>` for each
+   way, read against its storyboard.
 7. `look truth <place_id> --sample 40`: the pictures hold against the numbers for this place.
 8. `units <place_id>` and `units <place_id> --joints`: every flag mended or accepted.
 9. `look <place> probe --all` and `probe --mesh`: nothing open; no door or street point off the main network.

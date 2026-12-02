@@ -8,8 +8,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
 
   A1 designed     the place has the file, and every road's way in, every travel stop and the map marker is a way
   A2 arrival      the place's arrival (arrival.json, where the travel power and the map marker both land), the map
-                  marker and every travel stop's arrival stand within ARRIVAL of a way's threshold; the arrival and
-                  each stop face along the way's first street (within FACING degrees)
+                  marker and every travel stop's arrival stand within ARRIVAL of a way's threshold; an arrival outside
+                  its threshold faces it, one at it faces along the way's first street (within FACING degrees)
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parents[2]
 M = 70.0
 TOWN_KINDS = {"city", "town", "village"}
 ROAD_KINDS = {"city", "town"}
-ARRIVAL = 40 * M          # Bethesda's fast-travel arrival stands 0 to 50 m from the gate or the road's first house
+ARRIVAL = 170 * M         # Skyrim's cities land fast travel at the stables on the road, 24 to 165 m short of the gate
+AT_GATE = 20 * M          # an arrival this near its threshold looks along the first street; further out, at the gate
 FACING = 45.0
 STREET_W = 256.0
 LIGHT_GAP = 30 * M
@@ -191,6 +192,11 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
         run = street_runs(w, paths) if w else []
         if not arv.get("face"):
             out.append("A2 arrival: arrival.json gives no `face`: the arrival must look along its way in")
+        elif w and math.dist((arv["x"], arv["y"]), w["threshold"][:2]) > AT_GATE:
+            want, got = bearing((arv["x"], arv["y"]), w["threshold"]), bearing((arv["x"], arv["y"]), arv["face"])
+            if ang_diff(want, got) > FACING:
+                out.append(f"A2 arrival: the arrival stands outside {w.get('name', w['id'])} facing {got:.0f} degrees, "
+                           f"but the threshold lies at {want:.0f}: an arrival outside a gate faces the gate")
         elif run and len(run[0]) > 1:
             p0 = min(run[0], key=lambda q: math.dist(q[:2], (arv["x"], arv["y"])))
             far = max((run[0][0], run[0][-1]), key=lambda q: math.dist(q[:2], p0[:2]))
@@ -255,9 +261,12 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                 continue
             route = list(reversed(w.get("route") or []))   # threshold first
             if len(route) < 2:
-                out.append(f"A4 landmark: way {w['id']} has no route from 300 m out to its threshold")
-                continue
-            for st in tuple(w.get("seen_from") or STATIONS) + (0,):
+                if w.get("kind") in ("road", "water"):
+                    out.append(f"A4 landmark: way {w['id']} has no route from 300 m out to its threshold")
+                    continue
+                route = [w["threshold"], w["threshold"]]   # an arrival by travel: judged from where it lands
+            stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS
+            for st in tuple(stations) + (0,):
                 if st * M > SF.length(route) + 1:
                     out.append(f"A4 landmark: way {w['id']}'s route is shorter than its {st} m station")
                     continue
@@ -346,8 +355,13 @@ def context(place: str, sight: bool = True) -> dict:
         import numpy as np
         g = Bundle(f"ground.{pid}")
         T = g.space("exterior").terrain
-        world = [dict(r, model=(g.bases.get(r["base"]) or {}).get("model")) for r in g.space("exterior").refs
-                 if r.get("kind") in ("tree", "rock", "building", "static")]
+        from tools.places.look.scene import cleared_ids
+        wrefs = g.space("exterior").refs
+        clears = [json.loads(l) for l in (placemap.PLACES / pid / "clear.jsonl").read_text().splitlines() if l.strip()] \
+            if (placemap.PLACES / pid / "clear.jsonl").exists() else []
+        gone = cleared_ids(wrefs, clears)   # the world's plants and rocks the place clears, as the scene draws it
+        world = [dict(r, model=(g.bases.get(r["base"]) or {}).get("model")) for r in wrefs
+                 if r.get("kind") in ("tree", "rock", "building", "static") and r["id"] not in gone]
         pieces = [r for r in refs if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
         for p in pieces:
             p["m"] = xform.matrix(p["pos"], p.get("rot") or [0, 0, 0], p.get("scale", 1))
@@ -355,7 +369,8 @@ def context(place: str, sight: bool = True) -> dict:
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         box = (min(xs) - 3000, min(ys) - 3000, max(xs) + 3000, max(ys) + 3000)
         near = [p for p in pieces if box[0] <= p["pos"][0] <= box[2] and box[1] <= p["pos"][1] <= box[3]]
-        ctx["field"] = SF.Field.build(near, T, box)
+        own = {rid for l in A.get("landmarks") or [] for rid in l.get("refs") or []}
+        ctx["field"] = SF.Field.build(near, T, box, skip=lambda p: p["id"] in own)   # a landmark never hides itself
         lp = {}
         byid = {r["id"]: r for r in refs}
         for l in A.get("landmarks") or []:
@@ -366,8 +381,8 @@ def context(place: str, sight: bool = True) -> dict:
                     continue
                 S = shape.posed(dict(r, m=xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1))))
                 if S.occ.any():
-                    top = float(np.nanmax(S.top))
-                    ii, jj = np.nonzero(S.top >= top - 300)
+                    top, low = float(np.nanmax(S.top)), float(S.lo[2])
+                    ii, jj = np.nonzero(S.top >= low + 0.4 * (top - low))   # its upper part, trunk to crown: what a walker knows it by
                     wx, wy = S.cell_xy(ii, jj)
                     got += [[float(x), float(y), float(S.top[i, j]) - 8] for x, y, i, j in zip(wx, wy, ii, jj)]
             lp[l["id"]] = got[:: max(1, len(got) // 24)]

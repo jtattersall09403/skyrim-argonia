@@ -43,6 +43,7 @@ code changes.
 | The numbers of every house, deck, door, tree and loose piece | `measure` |
 | See what stands under trees | any view with `--no-canopy` (from high or above it is cut by itself when the canopy hides most of the subject; the subject itself, a Hist looked at, keeps its crown, and a sap pool is never cut) |
 | Is the way open | `walk <from> <to>` |
+| A way in judged station by station | `strip <way id \| path id \| x,y x,y ...> [--stations 300,150,60,20,0]`: eye-height stills at each station out from the threshold (the line's end, or the way's in `approaches.json`), the threshold and the first view inside, each looking 40 m on along the way; one sheet to read against the way's storyboard |
 | A street or lane judged end to end | `along <path id or name \| x,y x,y ...> [--n 3]`: standing on it at eye height looking along it; a stop under a crown steps a pace on or back, then lowers the eye |
 | The built town in a forest | any view with `--no-plants` (trees, plants and ground cover left out, as the studio's hide-plants switch); the hand-over looks with plants on, by day |
 | A town's plan from above | `python -m tools.places planview <place> [--working]` (footprints, walks by level, porch fronts, ways in, squares) |

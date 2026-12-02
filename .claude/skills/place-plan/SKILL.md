@@ -139,10 +139,10 @@ fail on the same ones. The plan is updated whenever the adaptation changes a ver
 
 ## 5. A town's ways in, planned before the baseline is fitted
 
-For a town or a city, read where the world's roads reach the chosen spot before the source is fitted to it: the
-place's road node and every road into it (`placemap <place>` once a draft bundle stands, or the Atlas), the water and
-rootworm landings, and the ground between. Choose the fit so the source's own main street can continue the arriving
-road, its centre (tree, hall, market) lies at the far end of that street, and no source building lands on a road's
-line; where the roads meet at a node away from the houses, plan the street that brings them in. Write it in the
-place's notes as the plan of the town (`place-streets`, A town's plan): each way in, the main street, the squares,
-one line each with why it runs there.
+For a town, a city or a village, design its ways in before the source is fitted to its spot, by
+[town-approaches](../../../docs/design/town-approaches.md) (The method, steps 1 to 4): read where the world's roads,
+the water and the travel stops reach the spot (`placemap <place>` once a draft bundle stands, or the Atlas); write the
+place's idea, heart and landmarks; and storyboard each way in from 300 m out to the heart. Choose the fit so each
+road's threshold leads straight into the source's own main street, the heart lies at its far end with its landmark
+in sight on the way, and no source building lands on a road's line. Write `approaches.json` and the storyboards in the
+place's notes (`place-streets`, A town's plan); the arrival (`arrival.json`) stands at the main way's threshold.

@@ -22,7 +22,7 @@ import numpy as np
 import re
 
 CELL = 32.0
-NOT_SOLID = re.compile(r"^effects/|(^|/)fx|marker|glow|lightbeam|mist|fog", re.I)   # light, mist, water spray
+NOT_SOLID = re.compile(r"^effects/|^sky/|(^|/)fx|marker|glow|lightbeam|mist|fog", re.I)   # light, mist, water spray
 EYE = 120.0            # a standing walker's eye over the ground (Skyrim's first-person camera, about 1.7 m)
 UNITS_PER_M = 70.0
 

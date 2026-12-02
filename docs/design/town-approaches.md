@@ -1,0 +1,115 @@
+# Ways into a town: the rules and the method
+
+Current truth for how every town, city and village of the new world is entered and crossed: what a visitor should
+see, feel and learn from 300 metres out to the heart of the place, and how a place agent designs, builds and checks it
+by hand. The evidence (Skyrim's settlements measured from the game's records and real meshes, published level-design
+writing, real marsh and river towns) is in [approaches-and-ways-in](../research/skyrim/approaches-and-ways-in.md).
+The recipe a place agent follows is the skill `place-streets` (A town's plan); this file holds the reasons.
+
+## What a way in is
+
+A way in is any way a player arrives: a world road that reaches the place, a landing where water is the road, a
+travel stop (the rootworm's drop-off, a boat stop, a carriage), and the place's arrival, where the travel power and
+fast travel from the map land. Each is designed, built and checked the same way. A way in has:
+
+- a **route**: the last 300 metres before the place, as the player comes (the road's line, the boat's channel, the
+  tunnel mouth's surroundings);
+- a **threshold**: the made thing where outside becomes inside (a gate, an arch, carved posts, a bridge's landing, a
+  jetty's head, the lip of a root pool);
+- a **first street**: from the threshold toward the heart, unbroken, with the streets after it to the heart;
+- a **landmark** the walker steers by, and the **stations** it is seen from;
+- a **storyboard**: what is seen, hidden, revealed, heard and met at 300, 150, 60 and 20 m out, at the threshold and
+  at the first view inside.
+
+## The rules, each with its reason
+
+1. **Every way in is designed, not left over.** Bethesda gives every way into a settlement a made threshold and a
+   reason to cross it; nothing in Skyrim arrives at a town's back fence. A way that is not designed is where a
+   player's first impression is made by accident. (Checked: A1.)
+2. **Arrive outside the threshold, facing in.** Fast travel in Skyrim lands a player at the stables or the road just
+   outside the gate (Whiterun 49 m, Riften 24 m from the gate), facing the city, so the first frame is the city's
+   face and the first act is to walk through its gate. The arrival is a threshold experience, never the middle of the
+   place and never its edge. Ours stand within 40 m of a way's threshold, facing along its first street. (A2.)
+3. **The landmark is seen from far out, then hidden, then revealed.** At Whiterun and Riften the landmark is first
+   seen 360 to 380 m out along the road, then lost behind walls, farms and the road's bends from about 150 m in, and
+   given back only at or past the gate. Seeing the goal tells the walker where they are going; losing it builds the
+   wish to arrive; getting it back at the threshold is the reward. Under a canopy the far view is short, so ours keep
+   the landmark in sight from the stations each way names (by default 150 m and 60 m out, and the threshold):
+   cleared sightlines, not clearings. (A4.)
+4. **The road is a made thing all the way to the threshold.** Skyrim's road texture runs to the gate; its last
+   stretch is stone, a bridge, a causeway or a drawbridge, never grass. A street is painted, wide enough to read as
+   the main way (256 units, about 3.7 m, for a road's way into a town or city), unbroken from threshold to heart.
+   A street left `trodden` paints nothing and the world's grass covers it. (A3.)
+5. **The outskirts announce the town before it is reached.** Farms, a stable, a mill, a shrine, fences and people at
+   work line the last 150 to 300 m of every Skyrim city's road; the first building fronts the road 0 to 70 m from the
+   gate. The town begins before its gate, so the threshold confirms what the outskirts promised.
+6. **The threshold is a pause.** A gate, a bridge or a pair of posts narrows the way, carries the place's banners and
+   a light, and has someone standing there: a guard in a city or town (Riften: two within 40 m; Whiterun's stand on
+   the road and the drawbridge), a fisher or an elder in a village. The pause is where a player looks up and takes the
+   place in. (Guards: A7.)
+7. **The first view inside is composed.** Inside Skyrim's gates the first lamp stands within 1 to 15 m, the first
+   doors within 15 to 20 m, a banner or a sign within 60 m, and the street runs on to something worth walking to. The
+   camera faces the main street, not a wall.
+8. **Light marks the way.** Inside Skyrim's gates lamps and braziers stand a few metres apart near the gate (Whiterun:
+   12 within 60 m, Riften: 26). Ours put a lamp post, a brazier or a lantern at least every 30 m along a main street
+   (A5), denser at the threshold and at junctions, so the way reads at night and from far off.
+9. **Services say what they are from the street.** A trader's, smith's, inn's or healer's door near a way's street
+   has its sign or banner within 10 m, facing the street, so a stranger can find them without asking. (A6.)
+10. **Water is a road.** Where a place is reached by water, its landing is a way in with its own threshold (a jetty's
+    head, a covered landing, a stair up from the water), its route the channel the boat comes up, and its landmark
+    seen over the water, as Riften's docks and Kampong Ayer's landings are.
+
+## The method, in order (who decides, what each step makes)
+
+1. **The idea** (the place agent, from the place record and the lore, decision 0032): one sentence of what a visitor
+   should feel and understand on the way in. Output: `idea` in `approaches.json`.
+2. **The image** (the place agent): the place's paths, edges, districts, nodes and landmarks (Lynch), drawn on the
+   plan (`python -m tools.places planview <place> [--working]`). Output: `heart` and `landmarks` in `approaches.json`.
+3. **The ways** (the place agent): one row per world road, landing, travel stop and the arrival, each with its route,
+   threshold, streets and landmark. Output: `ways` in `approaches.json`, and `arrival.json` at the main way's threshold.
+4. **The storyboards** (the place agent): station by station for each way, what is seen, hidden, revealed, heard and
+   met. Output: the place's notes (for Helstrom, `docs/design/places/helstrom-approaches.md`).
+5. **The threshold set, the streets, the landmarks' sightlines, signs, lights, guards and people** built by hand in the
+   studio's scene from held pieces (found with `python -m tools.places search query "<words>"`; nothing Nordic,
+   decision 0006; no new art), a station at a time.
+6. **Judged without anyone walking in game**: `look <place> strip <way id>` for each way (eye-height stills at every
+   station, one sheet) read against the storyboard, then `python -m tools.places approach <place>`. The lead or the
+   owner reads a way in from its strip.
+
+## The approaches file
+
+`newworld/places/<place>/approaches.json`, written by the place's agent:
+
+```json
+{
+ "idea": "a sentence",
+ "heart": [x, y],
+ "landmarks": [{"id": "hist", "name": "the Hist", "refs": ["<ref id>"]}],
+ "ways": [
+  {"id": "south-gate", "name": "the South Gate", "kind": "road | water | rootworm | boat-travel | travel-power",
+   "road": "<world road id, for a road>", "threshold": [x, y], "facing_deg": 0,
+   "route": [[x, y], "... from 300 m out to the threshold, outside first"],
+   "streets": ["<path id from the threshold>", "<the next>", "... to the heart"],
+   "landmark": "hist", "seen_from": [150, 60]}
+ ]
+}
+```
+
+`arrival.json` (`{x, y, face: [x, y], why}`) stands at the main way's threshold: the travel power lands there and the
+world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both kinds of fast travel arrive at the gate.
+
+## The checks (`python -m tools.places approach <place>`, and the streets check)
+
+| | What fails |
+|---|---|
+| A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
+| A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 40 m from every threshold; an arrival facing more than 45 degrees off its first street |
+| A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
+| A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from a named station or the threshold |
+| A5 lights | more than 30 m of a way's street with no light within 8 m |
+| A6 signs | a trader, smith, inn or healer by a way's street with no sign or banner within 10 m of its door |
+| A7 guards | a road's or water way's threshold into a city or town with no guard posted within 20 m |
+
+The study tool (`python -m tools.places approach-study extract|measure`) measures the same things on Skyrim's
+settlements; every rule above is held by Bethesda's settlements in the study's tables, or the study says why the rule
+differs for a marsh town.
