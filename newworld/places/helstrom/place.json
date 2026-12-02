@@ -495,12 +495,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -73895.9,
-     64142.1
+     -73953.55,
+     64177.67
     ],
     "rot_z": 0.5528,
-    "scale": 1.3,
-    "dz": -165.7,
+    "scale": 0.7708,
+    "dz": -98.24,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
@@ -522,12 +522,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -74410.2,
-     62848.8
+     -74477.15,
+     62859.11
     ],
     "rot_z": 0.1528,
-    "scale": 1.3,
-    "dz": -180.0,
+    "scale": 0.7708,
+    "dz": -106.72,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
@@ -549,12 +549,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -74853.1,
-     69134.4
+     -74902.26,
+     69078.76
     ],
     "rot_z": 5.436,
-    "scale": 1.3,
-    "dz": -264.6,
+    "scale": 0.7199,
+    "dz": -146.53,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothMerchantManor02Barracks",
@@ -576,12 +576,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -79744.4,
-     70402.9
+     -79768.01,
+     70332.51
     ],
     "rot_z": 5.03599,
-    "scale": 1.3,
-    "dz": -277.1,
+    "scale": 0.7199,
+    "dz": -153.46,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
@@ -603,12 +603,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -82954.0,
-     73565.0
+     -83015.08,
+     73535.71
     ],
     "rot_z": 5.836,
-    "scale": 1.3,
-    "dz": -156.7,
+    "scale": 0.7708,
+    "dz": -92.91,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
@@ -630,12 +630,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -85563.1,
-     72239.1
+     -85510.72,
+     72291.84
     ],
     "rot_z": 2.35281,
-    "scale": 1.3,
-    "dz": -125.8,
+    "scale": 0.7193,
+    "dz": -69.61,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatCarpenterHut",
@@ -657,12 +657,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -86890.5,
-     73057.2
+     -86834.16,
+     73094.82
     ],
     "rot_z": 2.5528,
-    "scale": 1.3,
-    "dz": -184.5,
+    "scale": 0.7708,
+    "dz": -109.39,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworksBarracksInt",
@@ -684,12 +684,12 @@
     "base": "Black Marsh.esm:1DE5DF",
     "kind": "door",
     "pos": [
-     -85470.2,
-     76910.2
+     -85542.27,
+     76892.01
     ],
     "rot_z": 6.036,
-    "scale": 1.3,
-    "dz": -193.8,
+    "scale": 0.7193,
+    "dz": -107.23,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPusbottomBunkhouse01",
@@ -2487,7 +2487,8 @@
   "agent-20261201T215528",
   "agent-20261201T215827",
   "agent-20261201T220136",
-  "agent-20261201T222246"
+  "agent-20261201T222246",
+  "agent-20261202T203457"
  ],
  "wholesale": {
   "offset": 180.0,
