@@ -109,6 +109,7 @@ send_faces() {
 stack_on() { stack_on_world NewWorld && readback_all "$esm" "$esp" || { echo "places deploy: a plugin in the game's Data folder is not the build's (above)" >&2; exit 1; }; }
 send_faces
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null
+python3 "$here/stack.py" pscheck stack.ps1   # parsed on the machine before it runs: a fault stops here by file and line
 stack_on
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
 # facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full

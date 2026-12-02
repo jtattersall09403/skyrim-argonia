@@ -9,7 +9,11 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
 1. `tools/stack_check.py --gate --profile NewWorld`. `stack.py push` runs it first and refuses on any fault. It also
    refuses an Address Library DLL built (PE time stamp) before its runtime family existed (1.7: 2026-08-20) unless
    the DLL lists the runtime, and it checks that the Address Library file and SKSE's runtime DLL are laid.
-2. `stack.py menu --world NewWorld --coc ANWHelstrom`, the start proof. It starts the owner's own card command and passes only when
+2. `stack.py menu --world NewWorld --coc ANWHelstrom`, the start proof. Before anything starts, `stack.ps1` as laid
+   on the machine is parsed there by `pscheck.ps1` (`stack.py pscheck <files>`; `deploy.sh` parses every script it
+   lays, `places_deploy.sh` its `stack.ps1`), and a parse error stops the step by file and line; pscheck's other kinds
+   are printed as advice. A desktop job that ends in a terminating error writes it, with its line, into its log
+   (`run.sh desktop`), so a job never ends with no output. The proof then starts the owner's own card command and passes only when
    SKSE reports the data loaded, with no DLL refused, no window other than the game's and no new crash log; it then
    waits 20 s for the main menu to settle (`ARGONIA_MENU_SETTLE` sets it), types `coc ANWHelstrom` into the console
    (a still of the console before Enter is kept at C:\argonia\logs\start-proof-<cell>-console.png) and, 90 s later,
@@ -18,7 +22,9 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    console (the game makes no save at the main menu), sends the save's header to the build VM and deletes the save.
    `stack.py` passes ("IN-WORLD OK") only when the header names a location that contains the cell's name in the
    travel menu (`newworld/sources/travel/menu.json`, "Helstrom" for ANWHelstrom); with no save it fails with "main
-   menu reached, world not entered", and with another location it fails as entered elsewhere. The rule is
+   menu reached, world not entered", unless the Papyrus log read after the quit holds more than its header (scripts
+   ran, which they never do at the main menu): then it fails as "save refused in the world". With another location
+   it fails as entered elsewhere. The rule is
    `start_proof_verdict`, tested in `tools/tests/test_stack_start_proof.py`. The still of the world is kept at
    C:\argonia\logs\start-proof-<cell>.png, for a person to look at, never as the evidence. Both
    `deploy.sh` and `places_deploy.sh` end with it. It never moves the player: walks in the world are the owner's. Before it sends anything, `places_deploy.sh` holds the world file, the place layer and the proving ground's plugin to their borders (`nwborders check`).

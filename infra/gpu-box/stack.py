@@ -1356,6 +1356,10 @@ def start_proof_verdict(out, cell, label):
         return False, f"the game did not stand 90 s after coc {cell} (a popup, a crash or the game gone)"
     m = re.search(r"^SAVE HEADER (\S+)", out, re.M)
     if not m:
+        n = re.search(r"^PAPYRUS LOG: (\d+) lines", out, re.M)
+        if n and int(n.group(1)) > 20:  # scripts ran, which they never do at the main menu
+            return False, (f"save refused in the world: no save after coc {cell}, yet the Papyrus log holds "
+                           f"{n.group(1)} lines, so scripts ran in a world")
         return False, f"main menu reached, world not entered: coc {cell} took no effect (no save could be made)"
     try:
         where = save_location(base64.b64decode(m.group(1)))
@@ -1368,7 +1372,33 @@ def start_proof_verdict(out, cell, label):
     return True, f"IN-WORLD OK: coc {cell}, the save names '{where}'"
 
 
+def parse_faults(out):
+    """pscheck.ps1's lines that stop a start: a parser error ("PARSE <file>:<line> <message>"). Its other kinds are
+    advice and are printed, never blocking. A run that printed no "pscheck: N faults" line did not check at all."""
+    if not re.search(r"^pscheck: \d+ faults", out, re.M):
+        return ["pscheck did not run: " + (out.strip().splitlines() or ["no output"])[-1][:300]]
+    return [l.strip() for l in out.splitlines() if l.startswith("PARSE ")]
+
+
+def check_laid_scripts(names):
+    """Parse each named script as laid in C:\\argonia\\infra on the machine (pscheck.ps1, sent first), without running
+    it; refuses by file and line before any game start."""
+    run("put", str(HERE / "pscheck.ps1"), "C:/argonia/infra/pscheck.ps1")
+    files = ",".join(rf"C:\argonia\infra\{n}" for n in names)
+    out = run("ps", rf"powershell -NoProfile -ExecutionPolicy Bypass -File C:\argonia\infra\pscheck.ps1 -Files {files}",
+              check=False, capture=True)
+    bad = parse_faults(out)
+    if bad:
+        raise SystemExit("LAID SCRIPT FAULT (nothing started):\n" + "\n".join(bad))
+    print(f"laid scripts parse: {len(names)} files, 0 parse errors")
+
+
+def cmd_pscheck(a):
+    check_laid_scripts(a.files)
+
+
 def cmd_menu(a):
+    check_laid_scripts(["stack.ps1"])
     """The start proof: the owner's card command in the desktop session (stack.ps1 menu), standing, never walking (walks
     are the owner's, #117); it passes on SKSE's
     data-loaded message with the game running, no DLL refused, no popup window and no new crash log."""
@@ -1569,13 +1599,14 @@ def main():
                                      "pass only if the game stands there with no popup or crash")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
+    sub.add_parser("pscheck").add_argument("files", nargs="+", help="scripts laid in C:\\argonia\\infra to parse there")
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")
     a = p.parse_args()
     if a.machine:
         os.environ["ARGONIA_PLAY"] = a.machine  # run.sh reads it
     {"fetch": cmd_fetch, "stage": cmd_stage, "plan": cmd_plan, "push": cmd_push, "install": cmd_install, "menu": cmd_menu,
      "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata,
-     "proven-pushed": cmd_proven_pushed}[a.cmd](a)
+     "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck}[a.cmd](a)
 
 
 if __name__ == "__main__":

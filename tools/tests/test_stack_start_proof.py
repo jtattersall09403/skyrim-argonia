@@ -61,3 +61,23 @@ def test_popup_or_crash_fails_before_the_save():
 
 def test_cell_label_from_the_travel_menu():
     assert stack.cell_label("ANWHelstrom") == "Helstrom"
+
+
+def test_parse_fault_blocks_by_file_and_line():
+    out = "PARSE stack.ps1:412 Missing closing '}' in statement block.\nCASE stack.ps1:9 $x and $X\npscheck: 2 faults\n"
+    assert stack.parse_faults(out) == ["PARSE stack.ps1:412 Missing closing '}' in statement block."]
+
+
+def test_advice_alone_passes():
+    assert stack.parse_faults("SHADOW stack.ps1:50 $out hides $Out\npscheck: 1 faults\n") == []
+
+
+def test_a_check_that_did_not_run_blocks():
+    assert stack.parse_faults("ssh: connect to host timed out\n")[0].startswith("pscheck did not run")
+
+
+def test_refused_save_in_a_world_is_named_apart_from_the_menu():
+    ok, why = stack.start_proof_verdict(out(None) + "PAPYRUS LOG: 423 lines\n", "ANWHelstrom", "Helstrom")
+    assert not ok and why.startswith("save refused in the world")
+    ok, why = stack.start_proof_verdict(out(None) + "PAPYRUS LOG: 4 lines\n", "ANWHelstrom", "Helstrom")
+    assert not ok and "main menu reached" in why

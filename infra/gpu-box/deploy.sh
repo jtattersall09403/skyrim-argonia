@@ -38,6 +38,8 @@ send() {
   [ ${#seq[@]} -gt 0 ] && { "$run" put "${seq[@]}" C:/argonia/ours/SEQ/ >/dev/null; echo "${#seq[@]} .seq sent"; }
   # the machine-side helpers and Moonlight's cards
   "$run" put "$here"/{stack.ps1,idle-stop.ps1,spot-watch.ps1,stream-activity.ps1,saves-sync.ps1,vanilla-data-files.txt,sunshine-apps.json,make-cards.ps1} C:/argonia/infra/ >/dev/null
+  # each laid script parsed on the machine before anything runs it (a parse error starts nothing, says file and line)
+  python3 "$here/stack.py" pscheck stack.ps1 idle-stop.ps1 spot-watch.ps1 stream-activity.ps1 saves-sync.ps1 make-cards.ps1
   "$run" ps "& C:\\argonia\\infra\\make-cards.ps1; \$a='C:\\Program Files\\Sunshine\\config\\apps.json'; \$n='C:\\argonia\\infra\\sunshine-apps.json'; if ((Get-FileHash \$n).Hash -ne (Get-FileHash \$a -EA SilentlyContinue).Hash) { Copy-Item \$n \$a -Force; Restart-Service SunshineService; 'sunshine: app list changed, restarted' } else { 'sunshine: app list unchanged' }"
 }
 step "send" send
