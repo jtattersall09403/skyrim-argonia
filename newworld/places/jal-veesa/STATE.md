@@ -21,19 +21,30 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - Overlaps: 14 pairs accepted after sections (rock footings, Seekhat Yol's own joins).
 - Road: the world road's bed in town is two fragments (landing boardwalk, north pier); painted out as the town's
   verge (paint rows by agent); boardwalk and pier stand as carried (the move was reverted at the lead's ruling).
-- Tables refreshed (give_delivery, trader); story explorer and Atlas want republishing (lead).
 
 ## Signs and banners (2026-12-01, #108 item 37)
 - Market (Sells-Dry-Fish): reed-mat trade banner, general trader (SIGNMARKET*), `signhang flat --rod` on the
   lane-facing post north of the store's door, foot at ~1.1 m. Spells (Jeshun-Tal): disc `walldisc` (SIGNSPELLSDISC)
   north of his door, 1.6 m, facing the west walkway. Elders' hut: Mud Mother Grove's clawed hide banner (SIGNELDERS*)
   `flat --rod` west of the door, facing the bridge: the town is its elders' (no faction banner of theirs).
-- Not hung: the fish-smoker's stall (no fitting mark), bunkhouse, dockmaster, trainer, the Toh-Reel-Ka (secret).
+- Fish-smoker's stall (Mizeera, food and drink; #118): the lodge's disc (SIGNSTALL*) hung `disc` from Alten's mud-hut
+  pole (SIGNSTALLPOST, scale 2, 30 into the ground) at the stall's NW corner, beam west, faces to the lane and market.
+  The stall's own posts cannot carry it: the studio's mesh of marketstand01 has holes where the posts are.
+- Not hung: bunkhouse, dockmaster, trainer (Skyrim's trainers hang none), the Toh-Reel-Ka (secret).
   Kept from the source: five bunting lines, the carpenter's Saxhleel tapestry, the store's plain blue cloth.
 - Eaves are 2.5 to 2.8 m over the decks: no beam-hung blade sign fits; flat hangings by decision.
 - Built plugin read back: the disc and the reed mat carry their own texture sets on the right shapes (drum, Banner1_Banner).
   Last: build + check jv-signs-build4 17/17 green, built check current; spacing 0 failing; replay 0 conflicts; probe 0.
 
+## Pass 2026-12-02 (#118: doors, stall sign, arrival)
+- Doors: all 12 outside doors seen from the walk at eye level (9 Seekhat thatch doors in their frames on their decks,
+  3 Alten mud-hut doors on their porches against the wall, as Alten Meerhleel sets them); rooms probe 0; plugin rows
+  match the files. The "160-485 from any building" was origin to origin. No door changed.
+- Arrival: jal-veesa.ARRIVAL (XMarkerHeading, persistent) at the meeting of the two major roads north of the town,
+  head of the landing boardwalk, facing 189 (into the town).
+- SeekhatRitualMarker's 10 children (bloody human bones and blood decals, 70-100 over the ground): keep them hidden.
+
 ## Last checks
 - draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
 - build + check jv-build5: 17/17 green, built check current.
+- Next: build + check after the #118 pass (job jv-118-build).
