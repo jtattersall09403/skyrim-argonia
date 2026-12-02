@@ -30,7 +30,12 @@ for p in "${paths[@]}"; do
   case "$p" in .|./|:/|/|'') die "refused pathspec '$p' (too broad)" ;; esac
 done
 
-git add -- "${paths[@]}" || die "git add failed"
+# -A so a deletion is staged too. A path a staged revert deletes is in neither the tree nor the index, so git add
+# refuses it ("pathspec did not match"): it is already staged, and counts when HEAD holds it. Nothing is unstaged.
+for p in "${paths[@]}"; do
+  git add -A -- "$p" 2>/dev/null && continue
+  [ -n "$(git ls-tree -r --name-only HEAD -- "$p" 2>/dev/null)" ] || die "git add failed: $p"
+done
 if git diff --cached --quiet -- "${paths[@]}"; then die "nothing to commit in the given paths"; fi
 # A commit made from a tree behind main must not undo other lanes' work: refuse any staged file that goes back to an
 # earlier version from main's last 50 commits, or that deletes a file main added in that span (a stale tree swept

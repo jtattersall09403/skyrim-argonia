@@ -167,3 +167,16 @@ def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_
     assert g(env, main, "rev-parse", "HEAD") == g(env, main, "rev-parse", "origin/main")
     assert (main / "b.txt").read_text() == "b from lane x\n" and (main / "a.txt").read_text() == "a2\n"
     assert not (tmp / "home/.argonia/jobs/level-pending").exists()
+
+
+def test_a_deliberate_revert_is_not_stale_and_is_not_cleared(scene):
+    env, main, other, tmp = scene
+    level(env, main)
+    g(env, main, "revert", "--no-commit", "HEAD")   # a deliberate revert, staged, back to older committed content
+    before = g(env, main, "status", "--porcelain")
+    assert level(env, main, "--check").returncode == 1   # an ordinary run calls it stale
+    e = {**env, "LANE_ALLOW_REVERT": "1"}
+    assert level(e, main, "--check").returncode == 0
+    level(e, main, "--auto")
+    assert g(env, main, "status", "--porcelain") == before
+    assert (main / "a.txt").read_text() == "a1\n" and not (main / "n.txt").exists()

@@ -6,7 +6,7 @@
 | `guards/allowlist.txt` | The only paths allowed over 1 MB |
 | `guards/install_hooks.sh` | Installs the guard as the git pre-commit hook (`make hooks`) |
 | `shell_guard.py` | Claude Code Bash hook: no sleep or polling, no destructive git, no pkill, no reading secrets |
-| `lane_commit.sh` | Commits exact paths and lands them on main; never stashes or checks out |
+| `lane_commit.sh` | Commits exact paths and lands them on main; never stashes or checks out; a deliberate revert (`git revert --no-commit`, then `LANE_ALLOW_REVERT=1 tooling/lane_commit.sh`) commits in one call, deletions included, and while that variable is set the gate's stale-leftover check and the level step leave the reverted files alone |
 | `job_guard.sh`, `job_resume.sh` | Long jobs in the background that survive a spot reclaim and resume at boot (decision 0037); the play-machine lock |
 | `agent_stop.sh` | Records a clean stop and writes the handover; the machine then idle-stops |
 | `session_tidy.sh` | Closes tmux windows with no Claude under them and no client attached (the watchdog, resume.sh) |

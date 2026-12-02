@@ -50,5 +50,16 @@ before=$(git -C "$t/o.git" rev-parse main)
 out=$("$script" -m "from a lane" -- lane.txt 2>&1) && fail "a lane's worktree was let through"
 echo "$out" | grep -q "lane_land.sh" || fail "the refusal does not name lane_land.sh: $out"
 [ "$(git -C "$t/o.git" rev-parse main)" = "$before" ] || fail "a lane pushed to main"
+git worktree remove --force "$t/lane"
+
+# 4: a deliberate revert (a commit that modified two files and added one) commits in one call, deletion included
+cd "$t/a"; git fetch -q origin; git merge -q --ff-only origin/main; git checkout -q -- other.txt
+echo m1 > m1.txt; echo m2 > m2.txt; git add .; git commit -qm "two files"; git push -q origin HEAD:main
+echo m1b > m1.txt; echo m2b > m2.txt; echo added > added.txt; git add .; git commit -qm "modify two, add one"; git push -q origin HEAD:main
+git revert --no-commit HEAD >/dev/null
+LANE_ALLOW_REVERT=1 "$script" -m "revert" -- m1.txt m2.txt added.txt >/dev/null || fail "revert with a deletion not committed"
+[ "$(cat m1.txt)" = m1 ] && [ ! -e added.txt ] || fail "revert content wrong"
+git -C "$t/o.git" cat-file -e main:added.txt 2>/dev/null && fail "origin still has the added file"
+[ -z "$(git status --porcelain)" ] || fail "tree not clean: $(git status --porcelain)"
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || fail "a lane's refused commit was made"
 echo PASS

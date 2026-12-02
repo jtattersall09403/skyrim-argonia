@@ -19,6 +19,9 @@ never overwritten, named with when and by whom it was last written. Never touche
 owner's saves and notes), `.claude/settings*.json`, ignored files (out/, where the owner's autosave lives) and
 anything outside the repository.
 
+With LANE_ALLOW_REVERT set in the environment (a deliberate revert, committed by lane_commit.sh) no file is judged
+stale or cleared: the revert's files are older committed copies by design, and stay in the tree as work.
+
 Exit: 0 level and clean; 3 level, real unlanded work left in the tree (named); 1 behind and could not level (real work
 collides with what landed, or the tree has commits of its own); 4 deferred to a running job's end; 5 a passing git
 lock (another command in the tree), tried again by the next caller.
@@ -234,6 +237,10 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
     incoming = set(out(tree, "diff", "--name-only", "--no-renames", "HEAD", target).splitlines()) if res["behind"] else set()
     res["places_behind"] = places_of(sorted(incoming))
     stale, real = classify(tree, target)
+    if os.environ.get("LANE_ALLOW_REVERT"):
+        # a deliberate revert is being committed (lane_commit.sh): its files are copies of older committed work by
+        # design, so none is stale and none is cleared; they stay named as work in the tree
+        stale, real = [], real + stale
     res["stale"] = [r["path"] for r in stale]
     res["real"] = [r["path"] for r in real]
     res["collide"] = [r for r in real if r["path"] in incoming]
