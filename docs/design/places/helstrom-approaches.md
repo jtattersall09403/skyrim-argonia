@@ -135,7 +135,7 @@ same gate.
 
 ## The approaches file to write
 
-`newworld/places/helstrom/approaches.json`, written by the place agent (routes are the world roads' last 300 m,
+`approaches.json` in Helstrom's place folder, written by the place agent (routes are the world roads' last 300 m,
 read from the place map; the threshold is the route's last point):
 
 ```json
@@ -165,7 +165,7 @@ read from the place map; the threshold is the route's last point):
 }
 ```
 
-and `newworld/places/helstrom/arrival.json`:
+and `arrival.json` beside it:
 `{"x": <25 m south-west of the South Gate on road 266>, "y": ..., "face": [-76098, 54600], "why": "outside the South Gate, facing it"}`.
 
 ## The order to build, and the check each step passes
