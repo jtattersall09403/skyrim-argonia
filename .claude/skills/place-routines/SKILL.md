@@ -57,6 +57,8 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    and owns no bed.
 4. Guards keep two 12-hour shifts on the streets and sleep in a barracks or their camp's beds, one to a bed, never in
    the inn. A guard whose camp bed the network does not reach sleeps in a home's free bed as its lodger.
+   A guard's dress is its place's issue (place-stock, the scale's `guard_issue` row): every guard of a place wears
+   and carries that place's kit, and the kit's pieces are those the worn-mesh audit passes.
 5. A place with no watch sets `draft.guards` (0); a free bed the record promises is named in `draft.free_beds`.
 6. Every person lives on one side of a gangway or boarding plank: a ship's people sleep, eat, work and wander
    aboard (its hold and decks), land people ashore; no routine stop and no wander radius reaches across the plank

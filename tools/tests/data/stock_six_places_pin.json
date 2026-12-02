@@ -50,11 +50,11 @@
   "mix": {
    "by_material": {
     "bone": 14,
+    "saxhleel": 13,
     "bog-iron": 12,
-    "scale": 9,
+    "wood": 8,
     "flint": 7,
-    "wood": 5,
-    "saxhleel": 4,
+    "hide": 3,
     "bonemold": 1
    },
    "targets": [
@@ -64,14 +64,14 @@
       "plate"
      ],
      67,
-     75
+     78
     ],
     [
      [
       "metal"
      ],
      24,
-     23
+     21
     ],
     [
      [
@@ -87,8 +87,10 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "hide": 6,
-    "bog-iron": 5,
+    "saxhleel": 6,
+    "bog-iron": 3,
+    "hide": 2,
+    "leather": 2,
     "flint": 1,
     "bone": 1
    },
@@ -99,14 +101,14 @@
       "plate"
      ],
      71,
-     62
+     80
     ],
     [
      [
       "metal"
      ],
      24,
-     38
+     20
     ],
     [
      [
@@ -122,7 +124,7 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 22
+    "bog-iron": 15
    },
    "targets": [
     [
@@ -154,10 +156,12 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "hide": 6,
-    "flint": 3,
-    "bone": 2,
-    "wood": 1
+    "saxhleel": 4,
+    "bone": 3,
+    "wood": 3,
+    "hide": 2,
+    "leather": 2,
+    "flint": 1
    },
    "targets": [
     [

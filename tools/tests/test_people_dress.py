@@ -1,4 +1,4 @@
-"""People's dress (issue #118): guards wear and carry what Karsh-Naal's guards do, a place's people wear varied clothes
+"""People's dress (issue #118): the guards' kit stands but for the Saxhleel gloves, a place's people wear varied clothes
 chosen by a stable hash of their ids, headgear never hides the faces of most of a place, and a beast addon comes first
 in a copied armour's Armature."""
 from __future__ import annotations
@@ -15,38 +15,29 @@ from tools.places.stock import split
 
 REPO = Path(__file__).resolve().parents[2]
 PLACES = ("helstrom", "jal-veesa", "outpost-m11-m63", "outpost-m13-m65", "outpost-m6-m66", "tribal-camp-m2-m68")
-# the 24 November guard rule's pieces: the An-Wamasu robe and boots, the Saxhleel gloves, the hood, the leather helmet
-WITHDRAWN = {"King of the Murkmire.esp:00ADB5", "King of the Murkmire.esp:00ADB4", "King of the Murkmire.esp:000D6B",
-             "King of the Murkmire.esp:00ADB8", "ArgoniaNewWorld.esm:0211D6", "ArgoniaNewWorld.esm:0211D3",
-             "ArgoniaNewWorld.esm:0205FE", "ArgoniaNewWorld.esm:0206DA"}
+# the Saxhleel gloves: the worn audit finds an env-mapped shape and human-hand shapes tinted with skin in them
+WITHDRAWN = {"King of the Murkmire.esp:000D6B"}
+BRACERS = "King of the Murkmire.esp:27F428"     # Karsh-Naal's Saxhleel Tribal Bracers, worn without fault
 
 
 def _row(rid):
     return next(r for r in split.scale()["guard_issue"]["table"] if r["id"] == rid)
 
 
-def test_the_levy_issue_is_the_tribal_hide_kit_and_names_nothing_of_the_withdrawn_rule():
-    row, tribal = _row("saxhleel-issue"), _row("tribal-hide")
-    for k in ("materials", "fallback", "weapon_materials"):
-        assert row[k] == tribal[k], k
-    assert "saxhleel" not in row["materials"] + row["fallback"] + row["weapon_materials"]
-    assert not row.get("items") and not row.get("weapon")
+def test_the_levy_kit_stands_and_only_its_gauntlets_are_replaced_by_the_tribal_bracers():
+    row = _row("saxhleel-issue")
+    assert row["materials"] == ["saxhleel"] and row["weapon_materials"] == ["saxhleel", "bog-iron"]
+    assert row["slot_pieces"] == {"ArmorGauntlets": BRACERS}
+    tribal = _row("tribal-hide")
+    assert tribal["materials"] == ["hide"] and not tribal.get("slot_pieces")     # Karsh-Naal's kit stays its own
 
 
 @pytest.mark.parametrize("place", PLACES)
-def test_no_guard_of_a_stocked_place_wears_or_carries_the_withdrawn_pieces(place):
+def test_no_one_in_a_stocked_place_wears_the_withdrawn_gloves(place):
     doc = json.loads((REPO / "newworld/sources/stock/places" / f"{place}.json").read_text())
-    role = {}
-    for line in (REPO / "newworld/places" / place / "people.jsonl").read_text().splitlines():
-        r = json.loads(line)
-        role[r["id"]] = r["role"]
-    gear = split.item_materials()["gear"]
     for p in doc["possessions"]:
-        if role.get(p["person"]) != "guard":
-            continue
         for i in p["items"]:
             assert i["item"] not in WITHDRAWN, (p["person"], i["item"])
-            assert (gear.get(i["item"]) or {}).get("material") != "saxhleel", (p["person"], i["item"], i["why"])
 
 
 def _who(pid, race="ArgonianRace"):

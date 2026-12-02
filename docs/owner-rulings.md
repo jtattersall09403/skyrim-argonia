@@ -1717,6 +1717,15 @@ hand.
 - Spell crafting "was always a nice to have for me rather than essential": whether to drop it is being answered
   from the story and quest plan.
 
+## 2026-12-02: the guards' outfit (lead's call on his #118 walk, corrected after his question)
+
+- The 24 November guard kit was chosen on purpose and stands: the Saxhleel bone-and-leather robe, boots, hood and
+  helmet, and the Saxhleel and bog-iron arms. Only the Saxhleel gloves are withdrawn, because the worn audit
+  proves them faulty (an env-mapped shape, and human-hand shapes tinted with skin) and flags nothing else in the
+  kit. The guards of the Saxhleel issue wear Karsh-Naal's Saxhleel Tribal Bracers in their place; Karsh-Naal's own
+  hide kit stays Karsh-Naal's. The audit cannot say which piece throws the grey planes, so nothing else is taken
+  away on a guess.
+
 ## 2026-12-02: one world rebuild and redeploy at the end of the #118 work (owner, in session)
 
 - The owner authorised a world rebuild and a redeploy as part of delivering his #118 walk feedback: once, at the

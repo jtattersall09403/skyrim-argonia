@@ -44,7 +44,6 @@ TRADER_LISTS = {  # what a trader kind sells: (slot or kind, types) at each tier
 }
 
 
-GUARD_SLOTS = ("ArmorCuirass", "ArmorBoots", "ArmorGauntlets")   # a guard's issue has no helmet: faces stay seen
 
 
 def _table_keys() -> frozenset:
@@ -441,13 +440,16 @@ def derive(p: Place) -> dict:
             if not keys:      # a row of materials: each slot's best piece of them, the fallback materials after
                 mats = issue["set"].get("materials", []) + issue["set"].get("fallback", [])
                 cap_t = min(issue["set"]["tier"], ceiling, key=lambda x: rank[x])
-                keys = [a["key"] for a in (pick.issue_piece(mats, slot, cap_t, person=r) for slot in GUARD_SLOTS) if a]
+                fixed = issue["set"].get("slot_pieces") or {}   # a slot the row names by item
+                keys = [fixed[slot] if slot in fixed else a["key"] for a, slot in
+                        ((pick.issue_piece(mats, slot, cap_t, person=r) if slot not in fixed else True, slot)
+                         for slot in ARMOUR_SLOTS) if a]
             for k in keys:
                 items.append({"item": k, "count": 1, "worn": True,
                               "why": f"the levy's issue: {place.name}'s guards wear {issue['why']}"})
         elif guard:
             ti = issue_plain
-            for slot in GUARD_SLOTS:
+            for slot in ARMOUR_SLOTS:
                 a = pick.gear(ti, "light", slot, person=r)
                 if a:
                     step, prov = provenance(a, "armour")

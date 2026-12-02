@@ -126,7 +126,8 @@ Write `newworld/sources/stock/places/<place>.json` from the draft and the facts.
 - Guards carry the guard's issue, a table of ours (scale.json `guard_issue.table`, which the derive applies and
   `stock reach` checks): the first row that fits the place's kind, culture, holder and ceiling. An Argonian city, town,
   fort, keep or prison of ceiling T3 or more issues BM&V's Argonian scale armour; any other settled Argonian place of
-  ceiling T2 or more, Saxhleel bone-and-leather; a Dunmer holdout, bonemold; an Imperial post, Imperial issue; a tribal
+  ceiling T2 or more, Saxhleel bone-and-leather with the Saxhleel Tribal Bracers for gauntlets (the row's
+  `slot_pieces`: a worn piece is issued only when the worn-mesh audit, `assets_audit worn`, passes it); a Dunmer holdout, bonemold; an Imperial post, Imperial issue; a tribal
   camp, hide and flint; anywhere else the plain issue (T2). Every guard also carries one plain torch to light the way
   after dark. Each reason names the row. A place that keeps another issue by choice gives the rows an `exception`.
 - Differences come from the facts: a net-maker carries a knife and twine, a feather-dresser a fine blade, a
