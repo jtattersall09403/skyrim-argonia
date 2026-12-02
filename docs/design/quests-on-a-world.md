@@ -149,7 +149,8 @@ Every person who can be talked to gets a name, a short backstory, a personality 
 [talk-write](../../.claude/skills/talk-write/SKILL.md): facts from the loaded world, directions told the Morrowind way
 by landmark, way, compass point and a word for how far (checked against the measured route), a cool first greeting
 and warmth only with regard, a trader's services matching their stock, and rumours that point to a quest only while
-it can start. A settlement's people do not repeat each other: each fact has one holder there, and anyone else points
+it can start (the quest record's `rumours` rows: the place, the teller and the line, built into ARG_Talk's "Rumours"
+topic gated to the quest's start window). A settlement's people do not repeat each other: each fact has one holder there, and anyone else points
 to that holder. Everyone the player can walk up to is covered, a quest's people included. Each place's news, told
 under "Local news", comes from its people's `news` notes ([town-character](town-character.md)), one teller an item. A city's or
 town's arrival moment and its town scenes are a small quest of the one form: its `arrive` box at a way in starts a

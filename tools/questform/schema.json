@@ -7,6 +7,15 @@
   "required": ["version", "quest", "stages", "objectives", "refs", "lines", "triggers", "must_live"],
   "properties": {
     "version": {"const": 1},
+    "rumours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["place", "person", "text"],
+        "properties": {"place": {"$ref": "#/$defs/id"}, "person": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/text"}}
+      }
+    },
     "names": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
     "texts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
     "places": {

@@ -592,9 +592,29 @@ class Compiler:
         places = self.places(refs)
         if places:
             form["places"] = places
+        rumours = self.rumours()
+        if rumours:
+            form["rumours"] = rumours
         if self.refused:
             return None
         return form
+
+    # -- a rumour: a place person who is not in the cast points at the quest while it can start (talk-write rule 6) ---
+    def rumours(self) -> list[dict]:
+        out = []
+        for i, r in enumerate(self.rec.get("rumours") or []):
+            where = f"rumour {i + 1}"
+            src = NW_PLACES.parent / "sources" / "people" / f"{r.get('place')}.json"
+            people = {p["id"] for p in json.loads(src.read_text())["people"]} if src.exists() else set()
+            if r.get("person") not in people:
+                self.refuse("rumour person", where, f"{r.get('person')} is not a person of {r.get('place')}'s people "
+                            "source: name a place person by id")
+                continue
+            if not (r.get("text") or "").strip():
+                self.refuse("rumour text", where, "write the rumour line (talk-write rule 6)")
+                continue
+            out.append({"place": r["place"], "person": r["person"], "text": r["text"].strip()})
+        return out
 
     # -- a trigger that would come late closes when the step it replaces does --------------------------------------
     def _until(self, form):

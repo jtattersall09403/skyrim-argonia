@@ -267,6 +267,49 @@ def check_place_names(place_id: str) -> int:
     return bad
 
 
+KIN_TIES = {"parent-of", "partner-of", "sibling-of", "kin-of"}
+
+
+def check_place_store(place_id: str, root: Path | None = None) -> int:
+    """The place's talk store (talk-write loop step 7) against its people: each file is a person of the people source
+    with a placed ref (`actor:<id>` in formids.json), each topic is in topics.json, a person who holds news tells it
+    (talk.news), and a person tied to someone outside their kin names them somewhere in their lines."""
+    import json as _json
+    root = root or Path(__file__).resolve().parents[2]
+    store = root / "newworld/story/talk" / place_id
+    if not store.is_dir():
+        print(f"talk_check store {place_id}: no talk yet")
+        return 0
+    people = {p["id"]: p for p in _json.loads((root / f"newworld/sources/people/{place_id}.json").read_text())["people"]}
+    topics = set(_json.loads((root / "newworld/story/talk/topics.json").read_text()))
+    refs = set()
+    for f in (root / "newworld/places" / place_id).glob("formids*.json"):
+        refs |= set(_json.loads(f.read_text()))
+    bad = 0
+    for f in sorted(store.glob("*.tsv")):
+        pid, why = f.stem, []
+        lines = [l.split("\t", 1) for l in f.read_text().splitlines() if l.strip()]
+        p = people.get(pid)
+        if p is None:
+            why.append("not a person of the people source (the file is named by the person's id)")
+        elif refs and f"actor:{pid}" not in refs:
+            why.append("no placed ref in formids.json")
+        why += [f"topic {t!r} not in topics.json" for t, *_ in lines if t not in topics]
+        if p is not None:
+            said = " ".join(x[1] for x in lines if len(x) > 1)
+            if any(n.get("aspect") == "news" for n in p.get("notes", [])) and not any(x[0] == "talk.news" for x in lines):
+                why.append("holds news but tells none (talk.news)")
+            for r in p.get("relations", []):
+                other = people.get(r["to"], {}).get("name")
+                if r["kind"] not in KIN_TIES and other and other not in said:
+                    why.append(f"never names {other}, whom they are {r['kind']}")
+        if why:
+            bad += 1
+            print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
+    print(f"talk_check store {place_id}: {bad} problems")
+    return bad
+
+
 def check_rumours(w, pl, recs) -> int:
     """Each quest rumour (a talk.rumours fact whose source is 'quest ARG_X stage N; giver ...'): the quest is in the
     plugin, Start Game Enabled with N its start-up stage; the giver's opening INFO (a topic of the quest's own gated
@@ -349,7 +392,7 @@ def main() -> int:
     ap.add_argument("--place", action="append", help="a drafted place of the new world: its people's names")
     a = ap.parse_args()
     if a.place:
-        return 1 if sum(check_place_names(p) for p in a.place) else 0
+        return 1 if sum(check_place_names(p) + check_place_store(p) for p in a.place) else 0
     w = db.open()
     sets = a.settlement or sorted({w.get("bmv_talker", t.id).settlement for t in w.rows("talker")} - {None})
     nlines = check_lines(w) + check_facts(w, sets) + check_names(w, sets)

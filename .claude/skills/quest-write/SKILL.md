@@ -102,8 +102,9 @@ general.md's table of dramatic jobs, never scripted.
    giver's opening topic, open at stage 0 and gated on the giver alive, sets the first shown stage (the build makes
    the quest run from a new game, waiting at stage 0, and starts it with the game; nothing is listed by hand).
    *Another quest*: `startWhen` names that quest's stage. *Speaking first*: the giver's opening line is the quest's
-   one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours,
-   which the build gates on the quest's start window.
+   one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours:
+   the record's `rumours` rows, one each (`place`, `person` by people-source id, `text`), which the build gates on the
+   quest's start window. A rumour never tells how the quest ends.
 2. **A stage moves only by an allowed trigger**: a line the player picks, a named thing taken, a named thing used or
    read, a named person dying, another quest's stage. To have the player find a place, put a named thing there to
    use, read or take, or a person there to speak to. A person who must be elsewhere next is switched off while the

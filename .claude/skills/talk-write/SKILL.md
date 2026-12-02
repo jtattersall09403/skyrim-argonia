@@ -43,9 +43,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    note of the place has one holder, the person whose work or standing it is (`talk_place` assigns them, spread
    over the people); the others point to the holder in a few words and never tell it.
 6. **Rumours are retold, never copied.** A quest anchored at the place that none of its people is cast in is carried
-   as a rumour by at most two people, each from where they stand, in their own words. A rumour line is gated to the
-   stages in which the quest can start, so it is the quest's: the brief names the tellers and the writer's rumour
-   lines go to the quest record as its rumour topic (quest-write), never into the place's talk store.
+   as a rumour by at most two people, each from where they stand, in their own words, and never tells how the quest
+   ends. A rumour line is the quest's: the writer puts it in its own file beside the lines (`<person>.rumours.tsv`), and
+   it goes into the quest record's `rumours` rows (`place`, `person`, `text`; quest-write), never into the place's
+   talk store. The build gates each to the quest's start window.
 7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
    (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it
    as folk practice, never as a college: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say

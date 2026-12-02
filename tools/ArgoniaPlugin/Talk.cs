@@ -117,6 +117,57 @@ static class Talk
         return infos;
     }
 
+    /// The quests' rumours (a form's `rumours`: a place person outside the cast pointing at the quest, talk-write rule
+    /// 6) into ARG_Talk: one top-level topic ARG_Talk_Rumours ("Rumours"), one INFO per quest and person, gated
+    /// GetIsReference to the person's placed ref and to the quest's start window (QuestForm.StartWindow), so the rumour is
+    /// heard only while the quest can start. A quest not built (refused) carries no rumour; a person with no placed
+    /// ref stops the build.
+    public static int Rumours(SkyrimMod mod, List<(string path, JsonElement form)> forms, string placesDir, FormIds ids,
+                              Func<string, List<ConditionFloat>?>? window = null)
+    {
+        window ??= QuestForm.StartWindow;
+        var rows = new List<(string edid, string person, FormKey who, List<string> lines)>();
+        foreach (var (path, f) in forms)
+        {
+            if (!f.TryGetProperty("rumours", out var rs)) continue;
+            var edid = f.GetProperty("quest").GetProperty("editor_id").GetString()!;
+            foreach (var r in rs.EnumerateArray())
+            {
+                var place = r.GetProperty("place").GetString()!; var person = r.GetProperty("person").GetString()!;
+                var fids = PlaceFormIds(Path.Combine(placesDir, place));
+                if (!fids.TryGetValue("actor:" + person, out var local)) throw new InvalidOperationException($"rumours: {person} has no placed ref in {place}/formids.json ({path})");
+                var text = r.GetProperty("text").GetString()!;
+                var at = rows.FindIndex(x => x.edid == edid && x.person == person);
+                if (at >= 0) rows[at].lines.Add(text);
+                else rows.Add((edid, person, new FormKey(ModKey.FromFileName(PlacesEsp), local), [text]));
+            }
+        }
+        if (rows.Count == 0) return 0;
+        var q = mod.Quests.First(x => x.EditorID == "ARG_Talk");
+        FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
+        const string prompt = "Have you heard any rumours?";
+        var branch = new DialogBranch(Key("branch:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_RumoursBranch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
+        var t = new DialogTopic(Key("topic:talk.rumours"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_Talk_Rumours", Name = "Rumours", Priority = 50 };
+        branch.Quest.SetTo(q.FormKey); branch.StartingTopic.SetTo(t.FormKey);
+        t.Quest.SetTo(q.FormKey); t.Branch.SetTo(branch.FormKey);
+        t.Category = DialogTopic.CategoryEnum.Topic; t.Subtype = DialogTopic.SubtypeEnum.Custom; t.SubtypeName = new RecordType("CUST");
+        mod.DialogBranches.Add(branch); mod.DialogTopics.Add(t);
+        foreach (var r in rows.OrderBy(x => x.edid, StringComparer.Ordinal).ThenBy(x => x.person, StringComparer.Ordinal))
+        {
+            var gate = window(r.edid);
+            if (gate == null) { Console.WriteLine($"rumours: {r.edid} was not built, so {r.person} tells none of it"); continue; }
+            var info = new DialogResponses(Key($"info:talk.rumours:{r.edid}:{r.person}"), SkyrimRelease.SkyrimSE) { Prompt = prompt };
+            byte n = 1;
+            foreach (var piece in r.lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
+            var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who);
+            info.Conditions.Add(Cond(d, CompareOperator.EqualTo));
+            info.Conditions.AddRange(gate);
+            t.Responses.Add(info);
+        }
+        Console.WriteLine($"rumours: {t.Responses.Count} responses for {t.Responses.Count} quest and person pairs");
+        return t.Responses.Count;
+    }
+
     public static int SelfTest()
     {
         var fx = Path.Combine("tools", "tests", "fixtures", "talk_place");
@@ -125,7 +176,16 @@ static class Talk
         var reg = Path.Combine(Path.GetTempPath(), $"talk-selftest-ids-{Environment.ProcessId}.json");
         File.WriteAllText(reg, "{\"blocks\":{\"questform\":\"0x800000-0x8FFFFF\"},\"ids\":{}}");
         int infos;
-        try { infos = Place(mod, Path.Combine(fx, "talk"), Path.Combine(fx, "places"), FormIds.Load(reg)); }
+        var rumourForm = JsonDocument.Parse("{\"quest\":{\"editor_id\":\"ARG_TEST\"},\"rumours\":[{\"place\":\"fxplace\",\"person\":\"fxplace.ana\",\"text\":\"They say the weir is robbed.\"}]}").RootElement;
+        var startGate = new GetStageConditionData(); startGate.Quest.Link.SetTo(FormKey.Factory("000D62:Skyrim.esm"));
+        int rumours;
+        try
+        {
+            var fids = FormIds.Load(reg);
+            infos = Place(mod, Path.Combine(fx, "talk"), Path.Combine(fx, "places"), fids);
+            rumours = Rumours(mod, [("fixture", rumourForm)], Path.Combine(fx, "places"), fids,
+                              e => e == "ARG_TEST" ? [new ConditionFloat { CompareOperator = CompareOperator.LessThanOrEqualTo, ComparisonValue = 10, Data = startGate }] : null);
+        }
         finally { File.Delete(reg); }
         Generate.InfoOrder(mod);
         var dir = Directory.CreateTempSubdirectory("talk-selftest").FullName;
@@ -137,7 +197,10 @@ static class Talk
             mod.BeginWrite.ToPath(path).WithNoLoadOrder().WithExtraIncludedMasters([ModKey.FromFileName(PlacesEsp)]).Write();
             var back = (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE);
             var rec = back.DialogTopics.SelectMany(t => t.Responses.Select(r => (t, r))).ToList();
-            Check(infos == 4 && rec.Count == 4, $"4 responses, built {infos} read back {rec.Count}");
+            Check(infos == 4 && rumours == 1 && rec.Count == 5, $"5 responses, built {infos} + {rumours} read back {rec.Count}");
+            var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
+            Check(rum.Count == 1 && rum[0].Responses[0].Text.String == "They say the weir is robbed." && rum[0].Conditions.Any(c => c.Data is IGetStageConditionDataGetter && c.CompareOperator == CompareOperator.LessThanOrEqualTo),
+                  "the rumour is gated to its person and to the quest's start window");
             var ana = FormKey.Factory("010001:" + PlacesEsp); var bo = FormKey.Factory("010002:" + PlacesEsp);
             static bool Gated(IDialogResponsesGetter r, FormKey who, CompareOperator? rank) =>
                 r.Conditions.Any(c => c.Data is IGetIsReferenceConditionDataGetter g && g.Target.Link.FormKey == who && c.CompareOperator == CompareOperator.EqualTo)
@@ -150,7 +213,7 @@ static class Talk
             Check(self.Count == 1 && self[0].Name?.String == "Yourself" && self[0].Responses.Count == 2, "one top-level Yourself topic with two responses");
             Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, ana, null) && r.Responses.Count == 2 && r.Responses[1].Text.String == "Second line."), "Ana's two lines are one INFO, in order");
             Check(self.Count == 1 && self[0].Responses.Any(r => Gated(r, bo, null) && r.Responses[0].Text.String == "Bo speaks."), "Bo's response is gated to Bo's ref");
-            Check(back.DialogBranches.Count == 1 && back.DialogBranches.First().Flags == DialogBranch.Flag.TopLevel, "one top-level branch");
+            Check(back.DialogBranches.Count == 2 && back.DialogBranches.All(b => b.Flags == DialogBranch.Flag.TopLevel), "two top-level branches (Yourself, Rumours)");
         }
         finally { Directory.Delete(dir, true); }
         foreach (var f in fails) Console.WriteLine("FAIL " + f);

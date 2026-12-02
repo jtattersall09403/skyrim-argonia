@@ -1041,3 +1041,13 @@ review:
     - topics.topic.mn02-give-moss
     finding: The blessing is the town's shrine-blessing (waterbreathing; resist poison for an Argonian).
     answer: 'sourced: jal-veesa place card "gives shrine-blessing"'
+rumours:
+- place: outpost-m11-m63
+  person: outpost-m11-m63.01HWZ17E54W9YDV2CPHGS15WJJ
+  text: The Hist in Jal-Veesa, our sacred tree there, is sick. If you are going to the town, pick some Sithis' beard here
+    and take it to Vosh-Leera. It is the grey moss on our weir. Take care when you reach for it, because young crocodiles
+    wait below.
+- place: outpost-m11-m63
+  person: outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W
+  text: Vosh-Leera in Jal-Veesa wants moss for the town's sick tree. We call it Sithis' beard, and it grows on our fences.
+    Pick it from the bank side, where the crocodiles cannot reach you.

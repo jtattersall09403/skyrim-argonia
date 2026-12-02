@@ -787,3 +787,18 @@ review:
       (main-plot §1 and §4; Cuts-the-Old-Knot), from their aim of cutting the old bond (argonia-4e201-state.md §11.3: the
       tribeless are cast out of a tree''s bond) and Cuts-the-Old-Knot''s own spell, Knot-Breaker''s Storm (main-plot §8);
       a plain-word title like the faction''s own name, where the order''s ranks are Jel (retired-names.json)'
+rumours:
+- place: outpost-m6-m66
+  person: outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+  text: The old ones say there is an eye of stone at the Root, where the roots of every Hist meet. Strangers who come up
+    this creek ask about it more often than they used to.
+- place: outpost-m6-m66
+  person: outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD
+  text: More strangers go down the creek looking for the Root than come back up it. That is all I know of it.
+- place: outpost-m6-m66
+  person: outpost-m6-m66.VH5KST5J9YZKCX5FDTFKQCG8CS
+  text: My mother told me that every Hist drinks from one Root, far to the south, and that something sits there which the
+    trees guard.
+- place: outpost-m6-m66
+  person: outpost-m6-m66.VH5KST5J9YZKCX5FDTFKQCG8CS
+  text: If you mean to look for the Root, ask a tree-minder. We fishers hear only what the minders let slip.
