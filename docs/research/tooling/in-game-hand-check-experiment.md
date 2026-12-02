@@ -218,3 +218,48 @@ reading the console, and take a second angle before it calls anything a fault.
 The Helstrom observations above were written before reading what you reported. The Jal-Veesa part was a check the lead
 added because of your note about doors; I did not see a door in the air, but I did find a large brown surface over the
 town that looks wrong and may be what you saw.
+
+## Third check: what the dark slab is (a second session, 23:37 to 23:56)
+
+The lead asked me to find what the dark brown slab over Jal-Veesa is, because the owner has also seen "a big charcoal
+grey flat plane" black out the sky at Reed-Sill Weir, and planes at Jal-Veesa and Hulzeeth; a records lane had blamed
+the guards' clothing without proof. The screenshots are in `~/.argonia/state/ingame-check/slab/`.
+
+Method this time: from the main menu, a console travel command straight into the world (no character creation), then
+the same one-action, one-look loop at 960 pixels wide. 22 screenshots in 19 minutes.
+
+| Shot | What I did | What it showed | What it tells us |
+|---|---|---|---|
+| 005, 006 | Stood at the second door at noon, first person, then looked up. | The door square in its doorway. Above: grey rain clouds and trees. No slab. | The slab is not always there at the same spot. |
+| 008, 009 | Repeated the north-east viewpoint where the slab showed most in the first session. | Tall flat dark walls round the view and a black shape near the middle. The console said I had fallen from 1,450 to 508 (god mode had not taken). | The walls showed in the moment after the move. |
+| 011, 012 | The same spot, a few seconds later. | No walls. An armoured figure with a horned helmet stood ahead; clicking it with the console gave RefID 00000014, which is the player. | The "guard" was my own character, and no grey planes stood round it. |
+| 014, 015 | Lifted myself to repeat the fall test. | My character died from the fall and the game brought it back elsewhere, now in plain clothes, at night. | My mistake (god mode was off); it cost two looks. |
+| 016 | At the second door, third person. | Daylight on the sand, with a large hard-edged shadow over it. | |
+| 017 | The same, looking up. | A night sky full of stars, two seconds after a daylight frame. A huge dark silhouette of my character's head and shoulders against the stars, with stars showing through it. | The sky shows night while the ground is lit as day, and the sky draws over my own character. |
+| 018 | Took off all my character's clothes, same view. | The silhouette is still there, now without the collar. | It is not clothing that makes it. |
+| 019 | First person, same spot. | Daylight again, the hut and door clear, the big shadow on the sand. | Day and night swap between frames a few seconds apart. |
+| 021, 022 | Third person, looking up, then the sky switched off with the console (`ts`). | With the sky on: stars over and through my character's dark shape. With the sky off: the same shape is plainly my character's back, solid, with its scale pattern. | The "silhouette in the sky" is my own character near the camera, with the night sky drawn over it. |
+
+What this shows, and what it does not:
+
+- **The sky is drawn wrong at Jal-Veesa.** Within seconds the same spot shows a daylit ground and a starry night sky,
+  and the sky is drawn over near objects (stars through my character). The first session's night at Helstrom (047)
+  showed the reverse: bright light at 11 at night with a sun-like glare. A sky that is out of step with the light, and
+  drawn on top of things, is the leading candidate for "the sky gets completely blacked out by a big charcoal grey flat
+  plane": the dark night sky, or something wrongly drawn in front of it, appearing over parts of the view while the
+  ground is lit as day.
+- **The guards' clothing is not the cause of what I saw.** The shapes came with my own plain-clothed character, stayed
+  when it wore nothing, and no grey planes stood round the one armoured figure I saw (which was my own character). I
+  did not see a guard of the 24 November kit at Jal-Veesa in either session, so I cannot clear that kit as a separate,
+  second cause.
+- **I did not reproduce the first session's brown slab itself**, and I did not get to switch off LOD (`tll`), water
+  (`tws`) or fog one at a time under it. I stopped the machine early, at 19 minutes of a 40-minute allowance; that was
+  my error, not a limit of the method.
+
+What should come next, cheapest first:
+
+1. Records: the new world's worldspace and its region weathers, the climate's sunrise and sunset hours, and whether
+   any weather used there (or Community Shaders' sky settings) has a cloud or sky layer that is dark or drawn without
+   depth. A sky drawn over near objects points at the sky settings rather than at the place.
+2. In game, one short session: stand where the sky flips, and switch off one thing at a time (sky, LOD, water, fog,
+   Community Shaders' features from its menu), one look after each, until the flip and the dark shapes stop.
