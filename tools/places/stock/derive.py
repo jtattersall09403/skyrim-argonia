@@ -18,6 +18,8 @@ a person's trade picks their tool, and every choice of a base is the first by va
 from __future__ import annotations
 
 import argparse
+import functools
+import hashlib
 import heapq
 import re
 import json
@@ -42,6 +44,22 @@ TRADER_LISTS = {  # what a trader kind sells: (slot or kind, types) at each tier
 }
 
 
+GUARD_SLOTS = ("ArmorCuirass", "ArmorBoots", "ArmorGauntlets")   # a guard's issue has no helmet: faces stay seen
+
+
+def _table_keys() -> frozenset:
+    """The items the stock tables hold (items.json): a guard is issued only what a person_item row can name."""
+    global _TABLE
+    if _TABLE is None:
+        p = split.STOCK / "items.json"
+        _TABLE = frozenset(i["id"] for i in json.loads(p.read_text(encoding="utf-8"))["items"]) if p.exists() else frozenset()
+    return _TABLE
+
+
+_TABLE = None
+
+
+@functools.lru_cache(maxsize=1)
 def ladder_records():
     """The records of every item the ladder files (item_material.json `gear`), or None where its plugins are not
     on this machine."""
@@ -124,12 +142,15 @@ class Picker:
                                                i["key"].rsplit(":", 1)[0] in VANILLA_PLUGINS, i["value"], i["key"]))
         return None
 
-    def clothing(self, materials: list[str], person, band_rank: int, top_rank: int = 5) -> dict | None:
+    def clothing(self, materials: list[str], person, band_rank: int, top_rank: int = 5,
+                 taken: set | None = None) -> dict | None:
         """A person's one worn outfit: a body piece of clothing filed under the first of `materials` that has one the
         wearer's race fits (item_material `races`: the pieces made for the race first, then those every race wears,
         Skyrim's own) and that is the wearer's to wear (dress.may_wear: a people's or an office's garment only for
         its own; a person's own people's garments before neutral ones), cheapest for the poorest band and dearer up
-        the bands."""
+        the bands. With `taken` (the garments already given in the place), the piece is one of the alternatives near
+        the band's, chosen by a stable hash of the person's id and not one already taken while another is free; the
+        garment is added to `taken`."""
         race = person.race_id
         gear = split.item_materials()["gear"]
         for m in materials:
@@ -139,9 +160,25 @@ class Picker:
             for races in ([race], ["*"]):
                 pool = sorted((i for i in body if set(gear[i["key"]]["races"]) & set(races)
                                and dress.may_wear(gear[i["key"]], person)), key=lambda i: (i["value"], i["key"]))
+                rest = pool
                 pool = [i for i in pool if gear[i["key"]].get("people") in dress.peoples_of(person)] or pool
                 if pool:
-                    return pool[min(len(pool) - 1, (max(band_rank, 1) - 1) * len(pool) // top_rank)]
+                    centre = min(len(pool) - 1, (max(band_rank, 1) - 1) * len(pool) // top_rank)
+                    if taken is None:
+                        return pool[centre]
+                    # the band's neighbours first, then the rest of the alternatives, the nearest to the band first
+                    order = sorted(range(len(pool)), key=lambda j: (abs(j - centre) > 3, j))
+                    near = [pool[j] for j in order if abs(j - centre) <= 3]
+                    far = [pool[j] for j in order if abs(j - centre) > 3]
+                    h = int(hashlib.sha256(str(person.id).encode()).hexdigest(), 16)
+                    more = [i for i in rest if i not in pool]     # the other garments the wearer may wear
+                    for group in (near, far, more):
+                        free = [i for i in group if i["key"] not in taken]
+                        if free:
+                            got = free[h % len(free)]
+                            taken.add(got["key"])
+                            return got
+                    return near[h % len(near)]
         return None
 
     def issue_piece(self, materials: list[str], slot: str, cap: str, person=None) -> dict | None:
@@ -151,6 +188,7 @@ class Picker:
         rank = {t["id"]: t["rank"] for t in self.scale["tiers"]}
         for m in materials:
             fit = [i for i in self.items if i["sig"] == "ARMO" and slot in i["keywords"] and self.ok(i)
+                   and i["key"] in _table_keys()
                    and split.material_of(i)[0] == m and rank[split.item_tier(i, self.scale)[0]] <= rank[cap]
                    and self.whose(i, person)]
             if fit:
@@ -364,9 +402,10 @@ def derive(p: Place) -> dict:
     # possessions: by role and wealth band, the tier the band reaches in this place; a guard's gear is the issue
     issue = split.guard_issue(split.place_facts(w, pid), ceiling, sc)
     issue_plain = next(o for o in sc["owner"] if o["id"] == "faction")["issue_tier"]
+    worn_clothes: set[str] = set()    # the garments given so far: no two people of a place wear the same while another fits
     for r in sorted(persons.values(), key=lambda x: x.id):
         b = wb[r.person_wealth_band_id]
-        guard = r.person_role_id == "guard"
+        guard =r.person_role_id == "guard"
         t = person_tier(b["id"]) if not guard else tier_cap(tier_of[max(1, min(b["rank"], 3))])
         items = []
         kits = reach.kits_for(w, r)       # the trade kit (kits.json) and the household's race overlay
@@ -391,7 +430,7 @@ def derive(p: Place) -> dict:
         if not guard:   # one worn outfit from the kit's clothing row (the race overlay's own before the trade's)
             row = next((x for k in sorted(kits, key=lambda k: not (k.races or k.cultures))
                         for x in w.rows("trade_kit_item", kit_id=k.id) if x.use == "wear" and x.slot == "clothing"), None)
-            cloth = pick.clothing(row.materials.split(), r, b["rank"]) if row and row.materials else None
+            cloth = pick.clothing(row.materials.split(), r, b["rank"], taken=worn_clothes) if row and row.materials else None
             if cloth:
                 step, prov = provenance(cloth, "clothing")
                 items.append({"item": cloth["key"], "count": 1, "worn": True,
@@ -402,13 +441,13 @@ def derive(p: Place) -> dict:
             if not keys:      # a row of materials: each slot's best piece of them, the fallback materials after
                 mats = issue["set"].get("materials", []) + issue["set"].get("fallback", [])
                 cap_t = min(issue["set"]["tier"], ceiling, key=lambda x: rank[x])
-                keys = [a["key"] for a in (pick.issue_piece(mats, slot, cap_t, person=r) for slot in ARMOUR_SLOTS) if a]
+                keys = [a["key"] for a in (pick.issue_piece(mats, slot, cap_t, person=r) for slot in GUARD_SLOTS) if a]
             for k in keys:
                 items.append({"item": k, "count": 1, "worn": True,
                               "why": f"the levy's issue: {place.name}'s guards wear {issue['why']}"})
         elif guard:
             ti = issue_plain
-            for slot in ARMOUR_SLOTS:
+            for slot in GUARD_SLOTS:
                 a = pick.gear(ti, "light", slot, person=r)
                 if a:
                     step, prov = provenance(a, "armour")

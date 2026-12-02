@@ -298,44 +298,28 @@
    "person": "jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E",
    "items": [
     {
-     "item": "Skyrim.esm:012EB7",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the town levy, leads the day watch: the levy's issue blade, an iron sword of bog iron (scale.json guard_issue plain issue, kit guard: bog iron first) (from a neighbour (an import gate or maker, 7 km by road))"
+     "why": "the town levy, leads the day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 7 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:098ECB",
-     "count": 1,
-     "worn": false,
-     "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB5",
+     "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:00ADB4",
+     "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's boots at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:000D6B",
+     "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's gauntlets at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB8",
-     "count": 1,
-     "worn": true,
-     "why": "the levy's helmet at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -716,44 +700,28 @@
    "person": "jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK",
    "items": [
     {
-     "item": "Skyrim.esm:012EB7",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the town levy, night watch: the levy's issue blade, an iron sword of bog iron (scale.json guard_issue plain issue, kit guard: bog iron first) (from a neighbour (an import gate or maker, 7 km by road))"
+     "why": "the town levy, night watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 7 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:098ECB",
-     "count": 1,
-     "worn": false,
-     "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB5",
+     "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:00ADB4",
+     "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's boots at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:000D6B",
+     "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's gauntlets at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB8",
-     "count": 1,
-     "worn": true,
-     "why": "the levy's helmet at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -804,44 +772,28 @@
    "person": "jal-veesa.KQAS45HH44MD7ES41DPSY2BG52",
    "items": [
     {
-     "item": "Skyrim.esm:012EB7",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the town levy, day watch: the levy's issue blade, an iron sword of bog iron (scale.json guard_issue plain issue, kit guard: bog iron first) (from a neighbour (an import gate or maker, 7 km by road))"
+     "why": "the town levy, day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 7 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:098ECB",
-     "count": 1,
-     "worn": false,
-     "why": "the watch's bow, a plain Saxhleel bow (kit guard: wood), made here"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB5",
+     "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
      "worn": true,
-     "why": "the levy's cuirass at T2, light for the marsh: the Saxhleel bone-and-leather robe the weir's wardens of the same levy wear (Naga leathers are the Naga's dress, never the town levy's)",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:00ADB4",
+     "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's boots at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
-     "item": "King of the Murkmire.esp:000D6B",
+     "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's gauntlets at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
-    },
-    {
-     "item": "King of the Murkmire.esp:00ADB8",
-     "count": 1,
-     "worn": true,
-     "why": "the levy's helmet at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))",
-     "exception": "guard issue: kept as stocked, owner 2026-11-22"
+     "why": "the levy's issue: Jal-Veesa's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",

@@ -189,6 +189,7 @@ sealed class ForeignCopy : IDisposable
             Console.WriteLine($"foreign copy: {dup.EditorID}: {placed.Count} link(s) into the source's world (placed refs, cells, quests, dialogue) nulled");
         }
         DropDangling(dup);
+        if (dup is Armor armour) BeastAddonFirst(armour, file);
         // nothing in our file is levelled against the player (decision 0035): a copied actor keeps a fixed level, the
         // lowest its multiplier allowed (a band copy sets its own; a template copy is never placed)
         if (dup is Npc npc)
@@ -203,6 +204,27 @@ sealed class ForeignCopy : IDisposable
     }
 
     public readonly Dictionary<FormKey, IMajorRecord> Copies = new();
+
+    /// An armour's Armature list, the beast addons (one that lists ArgonianRace or KhajiitRace) before the others, the
+    /// order within each kept: the game dresses a wearer from the first addon that fits its race, and an Argonian
+    /// must never be given the human mesh of a hood whose beast addon comes second.
+    static readonly FormKey ArgonianRace = FormKey.Factory("013740:Skyrim.esm"), KhajiitRace = FormKey.Factory("013745:Skyrim.esm");
+
+    void BeastAddonFirst(Armor armour, string file)
+    {
+        bool Beast(FormKey fk)
+        {
+            var a = (Copies.TryGetValue(fk, out var c) ? c : Find(fk, file)) as IArmorAddonGetter;
+            if (a is null) return false;
+            bool Is(FormKey k) => k == ArgonianRace || k == KhajiitRace;
+            return Is(a.Race.FormKey) || a.AdditionalRaces.Any(r => Is(r.FormKey));
+        }
+        var all = armour.Armature.ToList();
+        var ordered = all.Where(l => Beast(l.FormKey)).Concat(all.Where(l => !Beast(l.FormKey))).ToList();
+        if (ordered.Select(l => l.FormKey).SequenceEqual(all.Select(l => l.FormKey))) return;
+        armour.Armature.Clear();
+        foreach (var l in ordered) armour.Armature.Add(l);
+    }
 
     // A record that belongs to its plugin's world or story (a placed reference, a cell, a worldspace, a quest, its
     // dialogue, a navmesh, a story-manager node): a copy never carries one over; its link to it is nulled.

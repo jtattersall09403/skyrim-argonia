@@ -143,9 +143,43 @@ def _rows(pid: str) -> dict[str, dict]:
     return {r["id"]: r for r in json.loads(f.read_text())["people"]} if f.exists() else {}
 
 
-def plan(places: list[dict], dump_npcs: dict[str, dict], rows: dict[str, dict], exists) -> tuple[list[dict], list[tuple]]:
+HEAD_SLOTS = 0x3    # biped slots Head (30) and Hair (31): a piece holding both covers the whole head
+
+
+def full_head_of(records):
+    """`full_head` for `plan` from a stock Records read: a worn piece whose biped slots hold head and hair."""
+    def f(key: str) -> bool:
+        it = records.item(key)
+        return bool(it) and (it.get("slots") or 0) & HEAD_SLOTS == HEAD_SLOTS
+    return f
+
+
+def dress_findings(pl: dict, dump_npcs: dict[str, dict], full_head) -> list[tuple]:
+    """`same_dress`: two people of one place whose outfits hold the same items; `hidden_face`: full-head headgear on
+    more than half of a place's people (the faces the bake made are then not seen)."""
+    out, by_dress, covered, n_all = [], {}, [], 0
+    for n in pl["npcs"]:
+        items = (dump_npcs.get(n["fk"]) or {}).get("outfit_items")
+        if not items:
+            continue
+        n_all += 1
+        by_dress.setdefault(tuple(sorted(items)), []).append(n)
+        if any(full_head(k) for k in items):
+            covered.append(n)
+    for ns in by_dress.values():
+        if len(ns) > 1:
+            out.append(("same_dress", pl["id"], ", ".join(f"{x.get('name')} ({x['id']})" for x in ns),
+                        f"{len(ns)} people wear one set of clothes"))
+    if len(covered) * 2 > n_all:
+        out.append(("hidden_face", pl["id"], f"{len(covered)} of {n_all} people",
+                    "full-head headgear on more than half of the place's people"))
+    return out
+
+
+def plan(places: list[dict], dump_npcs: dict[str, dict], rows: dict[str, dict], exists,
+         full_head=None) -> tuple[list[dict], list[tuple]]:
     """`places`: [{"id", "npcs": the plan's people npcs}]; `exists(path)`: whether the player's files hold a data
-    path. Returns (one entry per person: place, id, name, fk, kind, face (the record whose pair is drawn), src and dst
+    path; `full_head(item key)`: whether a worn piece covers the whole head (default: none does). Returns (one entry per person: place, id, name, fk, kind, face (the record whose pair is drawn), src and dst
     pairs for a copy), findings (class, place, person, detail)."""
     people, findings = [], []
     for pl in places:
@@ -195,11 +229,24 @@ def plan(places: list[dict], dump_npcs: dict[str, dict], rows: dict[str, dict], 
         for ns in by_look.values():
             if len(ns) > 1:
                 findings.append(("same_look", pl["id"], ", ".join(f"{x.get('name')} ({x['id']})" for x in ns), "one look for several people"))
+        findings += dress_findings(pl, dump_npcs, full_head or (lambda k: False))
         for face, es in sorted(seen.items()):
             if len(es) > 1:
                 names = ", ".join(f"{x['name']} ({x['id']})" for x in es)
                 findings.append(("twin", pl["id"], names, f"{len(es)} people wear the face of {face}"))
     return people, findings
+
+
+def _full_head(dump: dict):
+    """The full-head test read from the plugins that hold the worn pieces; None where they are not on this machine."""
+    keys = {k for n in dump.values() for k in (n.get("outfit_items") or [])}
+    plugins = ["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm"]
+    plugins += sorted({k.rsplit(":", 1)[0] for k in keys} - set(plugins) - {PLUGIN})
+    try:
+        from tools.places.stock.records import Records
+        return full_head_of(Records.load(plugins))
+    except FileNotFoundError:
+        return None
 
 
 def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
@@ -214,7 +261,7 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     if resolver is None:
         from tools.places.assets.resolve import Resolver
         resolver = Resolver(derived=None)   # the player's mods as laid, never our own outputs
-    people, findings = plan(places, dump, rows, lambda p: resolver.ident(_key(p)) is not None)
+    people, findings = plan(places, dump, rows, lambda p: resolver.ident(_key(p)) is not None, _full_head(dump))
     from tools.places import looks
     parts = looks.load_parts()
     for pl in places:

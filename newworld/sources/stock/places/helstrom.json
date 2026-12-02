@@ -1105,10 +1105,10 @@
    "person": "helstrom.0J7C4M95NPCBJYGSFHACG9FWP5",
    "items": [
     {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -1120,13 +1120,13 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -1147,46 +1147,40 @@
    "person": "helstrom.1WMHR9CC0ASZH8S4KYVNRGTYW0",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, night watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 9,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Hulun-Kesh: guard, the city levy, night watch, W2 Poor"
@@ -1309,10 +1303,10 @@
    "person": "helstrom.4AMYC78958ZTBFVYW3CJSSAYHP",
    "items": [
     {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -1324,13 +1318,13 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -1351,58 +1345,10 @@
    "person": "helstrom.4GBW9ZEQ76A1V9ZGQ97EVH2G8Y",
    "items": [
     {
-     "item": "Black Marsh North.esp:03E3E2",
-     "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
-    },
-    {
-     "item": "Black Marsh North.esp:037DF3",
-     "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Black Marsh North.esp:037DF7",
-     "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:01D4EC",
-     "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 9,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
-    }
-   ],
-   "why": "Gahzeel: guard, the city levy, night watch, W2 Poor"
-  },
-  {
-   "person": "helstrom.5R90EQ7W21933RPBYHCSFY327T",
-   "items": [
-    {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, night watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -1414,13 +1360,55 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Gahzeel: guard, the city levy, night watch, W2 Poor"
+  },
+  {
+   "person": "helstrom.5R90EQ7W21933RPBYHCSFY327T",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
+     "item": "Black Marsh North.esp:03E3E2",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF7",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -1441,10 +1429,10 @@
    "person": "helstrom.61JP2A6CW1AQA3223ZEBEF74XP",
    "items": [
     {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -1456,13 +1444,13 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -1483,46 +1471,40 @@
    "person": "helstrom.6E8A5X2P02B4VC5QE4D7CPY62V",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, night watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 9,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Nine-Teeth: guard, the city levy, night watch, W2 Poor"
@@ -1531,46 +1513,40 @@
    "person": "helstrom.6K5TAAAS7NZWRCPFSWQ7K7H912",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 6,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Ruweel-Ta: guard, the city levy, day watch, W2 Poor"
@@ -1717,46 +1693,46 @@
    "person": "helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, leads the day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
-     "item": "Skyrim.esm:03EADD",
+     "item": "Skyrim.esm:03B97C",
      "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": true,
+     "why": "modest: worn jewellery"
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 25,
-     "why": "carried gold, 8-25 for W3 Modest",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
     }
    ],
    "why": "Tzalun: guard, the city levy, leads the day watch, W3 Modest"
@@ -2059,10 +2035,10 @@
    "person": "helstrom.CWA9CJ68VPK5676GCNK6NK109T",
    "items": [
     {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -2074,13 +2050,13 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
@@ -2209,46 +2185,40 @@
    "person": "helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 6,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Raxeela-Hut: guard, the city levy, day watch, W2 Poor"
@@ -2413,46 +2383,40 @@
    "person": "helstrom.K4PGMQRCH4TMQD9YTKRX4889CV",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, night watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 9,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Uxal-Dee: guard, the city levy, night watch, W2 Poor"
@@ -2461,46 +2425,40 @@
    "person": "helstrom.KXGAGQM60ANV7DVJBNTY46FYAN",
    "items": [
     {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "the city levy, day watch: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
+    },
+    {
      "item": "Black Marsh North.esp:03E3E2",
      "count": 1,
-     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword.",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard boots of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
-     "why": "the levy's issue: the Argonian guard gauntlets of the same set (T3; Helstrom, the capital, issues the set)",
-     "worn": true
-    },
-    {
-     "item": "Skyrim.esm:013989",
-     "count": 1,
-     "why": "the levy's issue: a steel sword from the market smithy (T2, ironwork made here); the source's guards carried Ebony and Daedric blades, which go, and the Argonian set has no sword of its own",
-     "worn": true
+     "worn": true,
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "the levy's torch: one plain torch, as Skyrim's guards carry, to light the night watch's way; never a levelled list",
-     "worn": false
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "the levy's field dressing: one minor healing draught",
-     "worn": false
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
     },
     {
      "item": "Skyrim.esm:00000F",
      "count": 6,
-     "why": "carried gold, 2-10 for W2 Poor",
-     "worn": false
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
    "why": "Sakka-Zuul: guard, the city levy, day watch, W2 Poor"
@@ -2599,10 +2557,10 @@
    "person": "helstrom.QEY7K2WJP4FPXTKFPDZ9CM5BFT",
    "items": [
     {
-     "item": "Skyrim.esm:07A91A",
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
      "count": 1,
      "worn": true,
-     "why": "the city levy, warden of the council house by night: a sword of T2 (made here)"
+     "why": "the city levy, warden of the council house by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here)"
     },
     {
      "item": "Black Marsh North.esp:03E3E2",
@@ -2614,13 +2572,13 @@
      "item": "Black Marsh North.esp:037DF3",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Black Marsh North.esp:037DF7",
      "count": 1,
      "worn": true,
-     "why": "the levy's issue: Helstrom's guards wear its own culture's guard set, BM&V's Argonian guard armour (T3): the place's mods provide it and its ceiling (T4) reaches it"
+     "why": "the levy's issue: Helstrom's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
     },
     {
      "item": "Skyrim.esm:01D4EC",
