@@ -14,7 +14,7 @@ def test_rumours_compile_with_their_tellers():
     rec = yaml.safe_load(MN19.read_text())
     out = _compiler(rec).rumours()
     assert out and all(set(r) == {"place", "person", "text"} for r in out)
-    assert {r["place"] for r in out} == {"outpost-m6-m66"}
+    assert {r["place"] for r in out} <= set(rec["anchorPlaces"])
 
 
 def test_a_rumour_of_no_place_person_is_refused():

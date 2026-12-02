@@ -802,3 +802,19 @@ rumours:
 - place: outpost-m6-m66
   person: outpost-m6-m66.VH5KST5J9YZKCX5FDTFKQCG8CS
   text: If you mean to look for the Root, ask a tree-minder. We fishers hear only what the minders let slip.
+- place: jal-veesa
+  person: jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
+  text: Travellers on the road speak of a stone eye at the Root, the place where every Hist drinks. I watch the road, so
+    I hear such things, but I do not know if they are true.
+- place: jal-veesa
+  person: jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+  text: The buyers from Stormhold ask me about something they call the Eye of Argonia, at the Root. I sell fish, so I
+    tell them to ask a tree-minder.
+- place: tribal-camp-m2-m68
+  person: tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR
+  text: The Unbound speak of the Root when they think we are not listening. They call something there the Eye. I do not
+    ask them about it. I take their coin.
+- place: tribal-camp-m2-m68
+  person: tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1
+  text: On the night watch the Unbound's people talk about the Root, and about an eye of stone that lies there. They stop
+    talking when I come near.
