@@ -1,0 +1,326 @@
+# People in places: how Skyrim does it, how ours departs, the design (owner #118, 2026-12-02)
+
+Measured 2026-12-02 by script over the whole of Skyrim.esm with Update.esm, Dawnguard, HearthFires and Dragonborn
+(12,862 placed actors, 80,708 placed doors, furniture, idle markers, markers and containers, 759 interiors, 7,611
+packages). The reader is a throw-away Mutagen program (scratch, not kept; it needs recreating from this section if the
+numbers are wanted again): per placed actor its base, factions, class, race, package list (template, hour, duration,
+location type, radius) and cell; per placed object its base editor id, cell, owner, lock level and teleport. A
+settlement is the topmost ancestor location keyed city, town, Orc stronghold or settlement (so farms, mills and mines
+inside a village fold into it) else the nearest keyed farm, mill, mine, camp, fort or inn. Exterior actors and objects in
+cells with no location are given the nearest load door's settlement within 10,000 units (city), 6,000 (town), 4,500
+(other): counts at a settlement's edge are therefore a little soft, and a hold's guards are counted for both allegiances
+(halve a city's guards). Guard counts do not enter "residents". Names cannot be read (no strings), so "named" means a
+Unique NPC with a name.
+Not measured: Morrowind (see its section: UESP returned 403 and no Morrowind data is on the machine); scenes and hellos
+(2,141 SCEN records are in `out/scen.jsonl`, not analysed); package conditions; the engine's own start-time behaviour.
+Earlier studies that still stand and are not repeated: `docs/research/skyrim/town-life.md` (sections 1 to 10, rules 1
+to 27) and `routines-and-locks.md`. The rules below are `town-life.md` rules 28 to 38; `.claude/skills/place-routines/SKILL.md` points at them, and
+`tools/places/life.py` checks them.
+
+## 1. Findings first
+
+1. **Ashgate Landing has more people than any Skyrim village.** 15 people (14 residents and a cook) on a camp of six
+   tents, a hut and a barge, against Skyrim's military camps at 10 to 18 (median 11, all soldiers), farms 1 to 7 (median
+   3), mills 1 to 5, mines 3 to 8, villages 2 to 13 (median 7), Orc strongholds 8 to 12. The record's number
+   (`place.population` 15, from the place record "twelve cutters and their cook" plus the gang-master) is the cause,
+   not the drafter. A camp of this size and kind by Skyrim's own numbers holds 6 to 11.
+2. **Every person in our places lives the same day.** Helstrom: 95 of 110 sleep 0:00 for 7 h, 89 eat at 7 and 18, 89
+   "wander" 8 for 10 h and 20 for 4 h. Ashgate: 15 of 15 sleep 0:00 for 7 h, 15 eat at 7, 14 eat at 18. That is the
+   creepy synchronised bedtime. Skyrim is also not staggered in its records (60 to 70% of city sleepers start at 0:00)
+   but varies duration (4 to 12 h, 6 and 8 h each a third to half), the bed's distance, and gives each sleeper their own
+   package; in a Skyrim place the modal (start, duration) pair covers 14 to 93% of its sleepers (Whiterun 50%, Riften
+   27%, Windhelm 44%, Morthal 14%), median about 50%. Ours is 86% to 100%.
+3. **Our people do nothing because nothing is placed for them to do.** In Skyrim a "Sandbox" package is how a person
+   acts: the template allows eating, sleeping, conversation, idle markers, sitting and special furniture and forbids
+   wandering (Skyrim.esm PACK template Sandbox: inputs Allow Eating/Sleeping/Conversation/Idle Markers/Sitting/Special
+   Furniture true, Allow Wandering false, Energy 50). Within its radius the person uses what is placed: sits on chairs,
+   uses sweep, browse, warm-hands, farming markers, forges, grindstones. Skyrim places per resident about 2 idle
+   markers (patrol markers left out), 3 to 5 seats and 1.3 beds (1.8 / 5.4 / 1.5 in cities, 2.1 / 4.2 / 1.25 in towns,
+   1.6 / 3.1 / 1.3 in villages) and 0.7 (cities) to 2.3 (villages) pieces of work furniture. Ours: Helstrom 0 idle
+   markers for 110 people, Ashgate 2 (warm hands) for 15, Teel-Fen Weir 0 for 5, the camp at m11-m63 1 for 5 (plus 2
+   patrol), Jal-Veesa 8 for 22 (3 sweep, 5 look-far; 7 patrol markers left out). Our "wander" is the same copied Sandbox
+   (SolitudeTempleMinister0x8) at a radius of 512 to 1024 round one point: in a bare radius it stands.
+4. **The smith was locked at 10 am by our own routine.** Helstrom's smith Meshu-Ka works at `exterior` 8 to 11 and in
+   MarketSmithy only from 11 to 20 (people.jsonl, routine "work 8 hours 3 exterior; work 11 hours 9 MarketSmithy"). The
+   shop door is locked Adept by `lock_doors`, and the only thing that opens a locked owned door by day in Skyrim is the
+   owner arriving at a package with "Unlock On Arrival" true (324 of 1,059 sandbox-type packages of settled people; 452
+   of 496 eat packages; 315 of 434 sleep packages carry Lock Doors true). The apothecary has the same 8 to 11 outdoors
+   stop. Of Helstrom's five traders only the merchant (8 to 12 in his shop) and the innkeeper (24 h) are in their rooms
+   at 10. The "3 hour outdoors then indoors" shape comes from the days stage (section 5 of place-routines): it must not
+   apply to a person with a shop.
+5. **Skyrim keeps most buildings open, and the lock is on the inner door.** Reached by a load door from outside, a city's
+   buildings by kind (this run; the earlier lockstudy had the same shape): inns 9 of 9 public, temples 14 of 14 public, halls
+   18 of 20 public, jails 9 of 10 public; homes 60 of which 29 (48%) have a locked inner door (11 Novice, 10 Apprentice, 3
+   Adept, 5 key-only), 8 public; shops/workplaces 35 of which 16 (46%) locked (14 Apprentice or Adept). Towns: homes
+   24 with 5 locked (21%); farms 10 with 3 (30%, all Novice); village homes 3 with 0. Street-side (exterior) doors are
+   locked in 3 of 60 city homes. Every building in the city table is owned. So a visitor at any hour finds inns, temples,
+   halls, jails, guild halls open, and roughly half of homes and shops closed until their owner is in.
+6. **The lock level follows wealth and the key is in the household's pockets**: already measured (routines-and-locks.md)
+   and already built (`tools/places/stock/doors.py`). It is not the fault; the missing open hours are.
+7. **Helstrom's homes sleep on bedrolls.** 42 of its 55 sleep spots are `AshlanderBedrollL`, in houses of reed. Skyrim
+   uses a bedroll for beggars, soldiers' camps, bandit camps, giant camps and Orc hide huts, and CommonBed or UpperBed
+   in every house (Skyrim places 1.25 to 1.5 bed spots per resident in towns and cities, mostly CommonBed01/L/R and
+   double beds, 2 spots).
+8. **Guards are "Guard" in Skyrim.** Of settled people measured, guards are 39 named (hold captains, a few unique) and
+   396 generic; soldiers 1 named, 440 generic; bandits 356 generic of 357. Everyone who works at a trade is named: 61
+   of 72 merchants, all smiths, innkeepers, trainers, bards, jarls, stewards, housecarls, apothecaries, priests,
+   fences, farmers, miners, lumberjacks, children; residents are 258 named and 198 generic (town and city crowds, miners'
+   and camp hands). The people who are always generic: guards, soldiers, bandits, Forsworn, vigilants, caravan guards,
+   hostile mages, and the crowd of a stronghold or mine. In ours every one of 110, 22, 15 people is named, including
+   14 guards at Helstrom (Okeem-Zuul, Hulun-Kesh, ...), and Ashgate's 14 cutters.
+9. **Most of Skyrim's settled places are small and have almost no indoor life**: farms 1 building and 3 people, mills 1
+   to 2 buildings, mines 1 to 4, villages 1 to 5, towns 4 to 10 buildings, capitals 7 to 16, cities 12 to 44 (median 34)
+   enterable doors (exterior load doors with a destination). A town's buildings carry a service in 39%, a city's 52%
+   (town-life section 7), 86 to 88% a named person; services and signs are the player's reason to enter.
+
+## 2. Skyrim by kind of place (measured; min / median / max over the places of the kind)
+
+| Kind | Places | People (no hostiles; camps: all) | Of them named | Guards or soldiers | Enterable doors | Interiors | Bed spots | Seats | Idle markers out / in | Work furniture |
+|---|---|---|---|---|---|---|---|---|---|---|
+| City (Whiterun, Solitude, Windhelm, Markarth, Riften, Raven Rock) | 6 | 42 / 118 / 167 | 24 / 67 / 83 | 11 / 48 / 76 (both sides counted) | 12 / 34 / 44 | 13 / 27 / 33 | 33 / 95 / 150 | 133 / 372 / 659 | 21 / 34 / 52 ; 0 / 106 / 128 | 32 / 50 / 60 |
+| Hold capital (Dawnstar, Falkreath, Morthal, Winterhold) | 4 | 21 / 37 / 44 | 13 / 17 / 32 | 8 / 16 / 20 | 7 / 11 / 16 | 7 / 10 / 14 | 16 / 26 / 36 | 43 / 83 / 105 | 6 / 16 / 39 ; 19 / 24 / 35 | 12 / 23 / 39 |
+| Town (Riverwood, Ivarstead, Rorikstead, Dragon Bridge, Shor's Stone, Karthwasten, Skaal Village) | 7 | 10 / 13 / 20 | 4 / 9 / 14 | 0 / 4 / 8 | 4 / 5 / 10 | 4 / 5 / 8 | 5 / 13 / 17 | 21 / 37 / 56 | 0 / 12 / 21 ; 0 / 7 / 21 | 10 / 21 / 28 |
+| Village (Kynesgrove, Stonehills, Darkwater Crossing, Thirsk, Tel Mithryn, Old Hroldan) | 6 | 2 / 7 / 13 | 2 / 5 / 7 | 0 / 0 / 6 | 1 / 2 / 5 | 1 / 2 / 4 | 5 / 6 / 9 | 1 / 13 / 28 | 0 / 3 / 7 ; 0 / 1 / 25 | 3 / 12 / 18 |
+| Farm | 12 | 1 / 3 / 7 | 1 / 2 / 6 | 0 / 1 / 3 | 1 | 1 | 1 / 2 / 5 | 4 / 5 / 7 | 3 / 8 / 18 ; 0 / 0 / 2 | 2 / 4 / 6 |
+| Mill, sawmill | 4 | 1 / 3 / 5 | 1 / 2 / 3 | 0 / 1 / 2 | 1 / 2 / 2 | 1 / 2 / 2 | 2 / 4 / 5 | 2 / 7 / 16 | 0 / 2 / 2 ; 0 / 0 / 3 | 6 / 9 / 16 |
+| Mine | 4 | 3 / 5 / 8 (people) | 1 / 2 / 7 | 1 | 1 / 2 / 4 | 1 / 2 / 4 | 2 / 5 / 7 | 2 / 7 / 8 | 0 / 2 / 5 ; 0 / 4 / 11 | 7 / 10 / 21 |
+| Orc stronghold | 4 | 8 / 10 / 12 | 7 / 9 / 12 | 7 / 8 / 11 | 2 / 3 / 3 | 2 / 3 / 3 | 6 / 8 / 9 | 11 / 14 / 27 | 4 / 7 / 9 ; 1 / 3 / 3 | 12 / 17 / 35 |
+| Military camp (hold camps, one per side) | 16 | 10 / 11 / 18 | 0 | 9 / 10 / 10 (soldiers) | 0 (tents, no interior) | 0 | 4 / 4 / 8 (bedrolls) | 1 / 1 / 10 | 5 / 6 / 9 ; 0 | 5 / 8 / 11 |
+| Bandit camp | 35 | 1 / 6 / 32 | 0 / 0 / 1 | 0 | 0 / 1 / 5 | 0 / 1 / 4 | 0 / 6 / 14 | 1 / 10 / 41 | 0 / 0 / 6 | 2 / 7 / 33 |
+| Giant camp | 2 | 2 | 0 | 0 | 0 | 0 | 0 / 1 / 2 | 0 / 1 | 2 / 3 | 3 / 4 / 5 |
+| Fort (Imperial, Stormcloak, bandit) | 14 | 2 / 36 / 59 | 0 / 0 / 2 | 28 | 0 / 4 / 14 | 0 / 2 / 5 | 2 / 13 / 29 | 0 / 25 / 90 | 0 / 2 / 22 | 1 / 8 / 18 |
+
+Residents (everyone but guards, soldiers, bandits) against the settlement's size, from the same data: city median 71 (29 at
+Raven Rock to 93 at Riften); town 13 (Dragon Bridge 13, Rorikstead 11, Shor's Stone 10); village 7; farm 3.
+Smallest places with their numbers (people / enterable buildings / bed spots): Hlaalu Farm 1/1/1, Hollyfrost Farm 1/1/3,
+Brandy-Mug Farm 1/1/2, Battle-Born Farm 2/1/1, Mixwater Mill 1/2/5, Heartwood Mill 3/1/2, Thirsk Mead Hall 2/1/5, Old
+Hroldan Inn 3/1/5, Nightgate Inn 3/2/6, Kolskeggr Mine 3/2/3, Tel Mithryn 5/5/5, Stonehills 7/2/9, the hold military
+camps 10/0/4 to 5. **People per enterable building** are 1 to 3 in farms and mills, 1.5 to 3 in towns and villages, 3 to
+4 in cities; people per bed spot 0.7 to 1.0 throughout (a spare bed or two, in the inn). Ashgate Landing: 15 people / 3
+spaces (hut, barge, dock, no interiors beyond the hut and the hold) / 15 bedrolls (13 L, 2 R).
+
+Settlement kinds by name: docks (Solitude Docks, Raven Rock docks) and lighthouses (Solitude's) carry no location keyword
+and no people of their own (Solitude's lighthouse is a 1-person dwelling); Khajiit caravans are placed by the Khajiit
+caravan quest and are not keyed locations; hunter camps are not keyed; none of these three kinds is measured as a place.
+Say so rather than give a number: for a dock or landing use the farm/mill figures (1 to 5 people).
+
+## 3. A person's package stack (Skyrim, measured)
+
+Packages per person: city 3.1, capital 2.8, town 3.6, village 3.9, farm 2.9, mill 5.1, mine 3.6, Orc stronghold 3.1,
+military camp 1.3 (one template package), bandit camp 1.9 (patrol 1.0 plus sandbox 0.45). Mix per person (templates):
+
+- City: Sandbox 0.89, Sleep 0.57, Eat 0.48, Travel 0.19, Patrol 0.18, SitTarget 0.17, SandboxMultiLocation 0.06, Sit 0.05,
+  SandboxWorking 0.03, UseIdleMarker 0.03.
+- Town: Sandbox 0.93, Sleep 0.65, Eat 0.63, SandboxWorking 0.26, Travel 0.15, Sit 0.13, Patrol 0.13.
+- Village: Sandbox 1.03, Eat 0.87, Sleep 0.64, SandboxWorking 0.41, SandboxMultiLocation 0.21, CarryAndDropItem 0.13.
+- Mill: Eat 1.64, Sandbox 0.91, Sleep 0.73, SandboxWorking 0.45, plus Activate, ActivateSpecialFurniture,
+  CarryAndKeepItem, CarryAndDropItem (the sawmill's lever, log and board).
+- Farm: Eat 0.87, Sandbox 0.68, Sleep 0.55, SandboxMultiLocation 0.16 (the farm's idle-farming markers).
+- Mine: Sandbox 1.0, Eat 0.85, Sleep 0.6, Travel 0.3, SandboxWorkingMultiLocation 0.2 (pickaxe markers).
+- Guards: Patrol on a chain of linked PatrolIdleMarkers (1,625 patrol markers placed), a fixed post by an XMarkerHeading or
+  SoldierWallIdle, two 12 h shifts; soldiers of a camp: one template (CWFortSoldierMasterTemplate) and SitTarget at the
+  fire.
+
+Locations: Sandbox packages name a placed marker (`LocationTarget`, 334 of 544 distinct packages, radius median 512, max
+2,048), a cell (128, radius 0: the person's own room), or the editor location (79, median 512). Sleep: a target ref (the
+owned bed, radius median 100, 107 packages), the cell (44), editor location (79, median 500). Eat: a marker or a table
+(median 256), the home cell (97), editor location (41, median 500). SandboxWorking radius median 512. SandboxMultiLocation
+carries 3 to 4 locations, radius median 225 (the multi-spot day of farmers, beggars, miners). Whole-package schedule
+anatomy: sleep start hours of settled sleepers (city / capital / town / village / farm): 0:00 for 62 / 54 / 56 / 30 /
+71%; 20:00 to 23:00 for 20 / 31 / 38 / 52 / 24%; the rest 1:00 to 6:00 and daytime shifts; durations 8 h (62% of city
+sleepers), 6 h (22%), 7, 4 and 12 h (5% each). The package minute is nearly always unset (587 of 631): starts are whole
+hours. So Skyrim's synchronisation is broken by (a) each person having their own package records with their own
+durations, (b) different distances from the bed, (c) the NPC's own walk time, (d) the engine, not measured here, and
+(e) most of the day not being on the clock at all: a Sandbox with no hours is the fallback (DefaultSandboxHomeowner,
+DefaultSandboxEditorLocation512) that fills every gap.
+
+Door behaviour is in the packages, not the door: Sleep (Whiterun Braith's, the template ours copies) carries Lock Doors
+true and Warn Before Locking true; Sandbox, SandboxWorking and Eat carry Unlock On Arrival (true on 31% of sandbox-type
+packages, 91% of eat packages, 100% of the shop-service packages sampled that carry the 0x1 "offers services" flag).
+Door-lock flags in PKDT are rare (8 of 725).
+
+Sandbox furniture use: the person uses the nearest unclaimed matching furniture or idle marker in the radius: chairs and
+benches (Eat and Sit templates seat them; SitTarget names the one), bar leans, wall-lean markers (213 placed), counter
+leans (75), sweep markers (421 sweep markers, 36 sweep-patrol), browse (310), farming (117), warm-hands (101 plus 65 stand and
+crouch), look-far (90), reading (54), prayer (31), study (28), child play (46), play flute, lute, drum, drinking at the
+inn (8), drunk (17). Outside the inn the most placed work furniture is the cooking pot (142), grindstone/sharpening wheel
+(88), tanning rack (69), chopping block (69), armor workbench (61), alchemy workbench (52), mining markers (617),
+woodpile (42).
+
+## 4. Shops, locks, enterable buildings and signs (Skyrim)
+
+- A vendor is open the hours its faction's VENV says (7 or 8 to 20 for most; 0 to 24 for smiths at an outdoor forge and
+  innkeepers), and the shopkeeper's package puts the person at the counter for the same hours. Hours and the person agree.
+- Shops in cities: 46% have a locked inner door; the lock is opened by the keeper's arrival (see section 3) and closed
+  by sleep. No shop locks by day with its keeper at his counter.
+- Services indoors: 75% in cities, 73% in towns (town-life section 7); outdoors only the forge, stall, tanning rack and
+  carriage driver.
+- Signs: not re-measured; the recipe already has trader signs (Ashgate's disc, `place-dressing`).
+- Trespass: the hold's CrimeFaction trespass fine 5; homes and shops are owned, so entering while locked needs a key,
+  lockpick or the owner's arrival.
+
+## 5. Naming (Skyrim)
+
+Named (Unique with a name): every merchant of a shop, smith, innkeeper, trainer, bard, jarl, steward, housecarl, healer,
+priest, fence, farmer, lumberjack, miner of a mine, child, and a resident of a household. Generic ("Guard", "Soldier",
+"Bandit", "Forsworn"): guards (396 generic, 39 unique captains), soldiers (440 of 441), bandits, Forsworn, vigilants and
+caravan guards, giant camp hands, hostile mages, and about 40% of residents (198 of 456), who are the crowd of a city's
+marketplace, docks and mines. Counts: 2,077 people with a role in settled units: 638 named, 1,439 generic; without guards, soldiers, bandits, Forsworn and hostiles, 854 civilians of whom 216 (25%) are generic.
+
+## 6. Ours, measured the same way (as built)
+
+| Place | People | Roles | Sleep (start, h) | Eats | Day (wander/work) | Beds / bedrolls | Seats | Work furniture | Idle markers (patrol left out) |
+|---|---|---|---|---|---|---|---|---|---|
+| Helstrom | 110 | 90 residents, 14 guards, 6 service | 95 at 0 for 7; 10 at 10 for 11 (night guards); 4 at 22 for 11 | 7 (95), 18 (89), 9, 20, 21 | wander 8 for 10 (89); wander 20 for 4 (89); work 8 for 12 (4) | 55 spots: 42 bedrolls, 13 beds | 33 | 7 | 0 |
+| Jal-Veesa | 22 | 15 residents, 3 guards, 4 service | 19 at 0 for 7; 2 at 22; 1 at 10 | 7 (19), 12 (7), 18 (15) | wander 20 for 4 (15); 8 for 4 / 8 for 10 | 17 spots, 2 bedrolls | 10 | 9 | 8 (3 sweep, 5 look-far) |
+| Ashgate Landing | 15 | 14 residents, 1 cook | 15 at 0 for 7 | 7 (15), 18 (14) | wander 8 for 10 (14); wander 20 for 4 (14); 1 work | 15 bedrolls (13 L, 2 R) | 1 | 3 (spit, pot, chopping block) | 2 (warm hands) |
+| Teel-Fen Weir | 5 | 2 residents, 2 guards, 1 apothecary | 3 at 0; 1 at 10; 1 at 22 | 7 (3), 18 (2) | wander 8 for 10 (2); 20 for 4 (2) | 6 (3 beds, 3 bedrolls) | 1 | 2 | 0 |
+| Weir camp m11-m63 | 5 | 3 residents, 2 guards | 3 at 0; 1 at 10; 1 at 22 | 7 (3), 18 (3) | wander 8 for 10 (3); 20 for 4 (3) | 6 bedrolls | 1 | 1 | 1 (warm hands) |
+| Tribal camp m2-m68 | 8 | 6 residents, 2 guards | 6 at 0; 1 at 22; 1 at 10 | 7 (6), 18 (6) | work 8 for 4, 12 for 4; wander 12 for 6, 8 for 4, 16 for 2 | 12 spots, 9 L + 3 R bedrolls | 13 | 3 | 2 warm hands, 2 search-body |
+
+Side by side:
+- Ashgate Landing (15) against camps and mills and farms: 1.4 to 2.5 times a military camp (median 11, all of whom are
+  the camp's soldiers) and 2 to 5 times a farm or mill; the same as the largest Skyrim village (13). It has the one
+  stall and the fire; Skyrim's camps put 6 to 9 idle markers and 4 to 8 bedrolls for 10 people, ours puts 2 and 15.
+- Helstrom (110; 96 residents, 14 guards) against cities: its residents are at the top of the range (Skyrim cities 29 to 93,
+  median 71; Riften 93) but this is the place's record, a capital of 110; its buildings (19 homes and 3 public rooms by `doors.kinds`, plus the smithy and shops) against cities' 12 to 44 enterable doors; its idle markers 0 against a city's 21 to 52 outdoors and 0 to 128
+  inside (median 106); seats 33 against 133 to 659 (median 372): 0.3 seats per resident against Skyrim's 5.4.
+- Weirs and the guard camp (5 to 8 people) against small camps, farms and villages: people in range (farm 1 to 7, village 2
+  to 13); idle markers 0 to 2 against a farm's 3 to 18.
+- Names: 100% named; Skyrim names 75% of its civilians and 9% of its guards (39 of 435).
+- Doors: only Helstrom, Jal-Veesa, Ashgate's barge and the m13-m65 hut have locks, all by `lock_doors`; hours are
+  not tied to package unlock flags.
+
+## 7. Morrowind (not measured: recalled, marked so)
+
+UESP returned 403 and no Morrowind.esm or corpus is on this machine (searched `/` for Morrowind.esm). What follows is
+recalled, not verified, is for the owner's comparison, and no rule below depends on it. Morrowind towns have many
+enterable buildings (guild halls, shops, smithy, temple, inn, houses), nearly all open by day; locked doors are the
+minority, opened by key or lockpick, and trespass in an owned room is the crime. NPCs carry AI packages (Wander with
+idle chances, Travel, Escort, Follow) and no 24 hour schedule, so they stand and amble where placed. Everyone with a
+trade is named, guards are "Guard" by type, merchants stand at counters, and services come by building. What makes such
+a town worth walking, and what we can afford, is a reason in every building (a trader, a trainer, or a named person
+with their own topics), trades readable from outside, and what people say; `place-routines` rule 23 already asks for the
+first. A lane with a browser should fetch UESP "Morrowind:AI Packages" and the city pages to check this.
+
+## 8. The design: rules a recipe can follow and a check can test
+
+Each rule carries its Skyrim number. The rules go into `town-life.md` as rules 28 to 38 and `place-routines` links to
+them; the code is in `tools/places/draft/people.py` and the `people` stage unless noted.
+
+**R28 People per place.** The place record's population is an upper bound, cut to Skyrim's range for the kind unless the
+story needs the people: a camp or outpost 6 to 11 (military camps 10 to 11), a farm, mill, mine or landing 1 to 5, a
+village 4 to 9 (median 7), a town 10 to 20, a hold capital 21 to 44, a city 42 to 100 residents plus guards. Ashgate's 15
+exceeds every Skyrim village (13): make it 8 (gang-master, cook, six cutters). Check: `draft check` warns above the kind's
+maximum and fails above 1.25 times it unless `draft.plan.people.why` gives a story reason.
+
+**R29 Beds.** 1.0 to 1.3 bed spots per resident, one spare in the inn. A house gets CommonBed or UpperBed (double = 2);
+bedrolls only in tents, camps, guards' barracks, the Chainbreakers' safe house and for beggars. Helstrom's 42 bedrolls in
+its homes become beds. A camp's people eat at the fire, never at a tent bedroll.
+
+**R30 Bedroll placement (Skyrim's practice).** In a military camp 4 to 5 bedrolls for 10 soldiers stand in or against
+tents, none at the fire; bandit camps put bedrolls within a few metres of the fire, one per bed-user; a beggar's sits by
+a wall or bench (Narfi at Ivarstead). Skyrim places no lone bedroll beside a shrine or altar. Teel-Fen Weir's bedroll
+by the Hist tree moves to the side of a hut or lean-to, with the Hist's ring left to the minder. The check reads each
+bedroll's nearest of tent, hut, fire, wall and sacred thing and fails one whose nearest is sacred. (The distances are
+Skyrim practice from reading its camps, not measured here.)
+
+**R31 A day, staggered.** Each person has their own start and length from a hash of their id: night rest starts 22:00 to
+2:00 (0:00 for about 60%, 22 or 23 for 25%, 1 or 2 for 15%) and lasts 6 to 9 hours (8 most); breakfast 6 to 8, dinner 18 to
+20, an inn visit 19 to 23 for 2 to 4 hours for the inn's share (15, 26, 50%). At most 40% of a place's people (six or more)
+share one (start, duration), except a household sharing a bed (Skyrim: Whiterun 50%, Riften 27%, Windhelm 44%, Morthal
+14%). Package minutes stay unset (Skyrim 93%). `draft check` fails above 40%.
+
+**R32 Package stack per role** (each a copy of a vanilla package of the template, a record):
+- Resident: Sleep at the bed, two Eats, a Sandbox (radius 512) with or without hours, and a SandboxMultiLocation (3 to 4
+  markers, radius 225 to 800) for a day that moves.
+- Worker (smith, tanner, carpenter, net-mender, sap-worker, boatman): Sleep, Eat, SandboxWorking at the station for 11 to 13
+  hours from 7 or 8, radius 256 to 800, Unlock On Arrival true; a worker with a room works in it all shift.
+- Shopkeeper: Sandbox or SandboxAndKeepEyeOn at the counter for the shop's hours, Unlock On Arrival true; breakfast at home
+  at 6; dinner at the inn at 20 for 4 hours (Lucan, Belethor). Never an outdoor stop within the shop's hours.
+- Innkeeper: one 24 hour SandboxWorking at the bar and no Sleep; the barmaid sits or leans.
+- Guard: Patrol over a chain of 6 to 21 markers for a 12 hour shift, Sleep in the barracks for the other 12; a post guard
+  stands at one XMarkerHeading.
+- Child: play 7 for 12 hours at a play marker, eat 6, rest 0 for 8. Beggar: SandboxMultiLocation over 3 to 4 markers,
+  radius 128 to 256, bedroll from 4 for 5.
+- Eat copies a package with Unlock On Arrival true (91% of Skyrim's); ours copies one set false.
+
+**R33 Idle markers and furniture per person.** Per resident at least 1.5 idle markers (patrol markers apart; Skyrim 1.6 to
+2.2), 3 seats (3.1 to 5.4), 1 bed spot (1.25 to 1.5) and 0.7 to 2 pieces of work furniture; a third of a village's or camp's
+markers outdoors; every fire has a warm-hands marker and a seat, every stall a browse marker, the jetty a look-far marker.
+Markers lie inside the radius of the sandbox meant to use them and on the walking mesh. `check people` fails below half
+the floor. Kit in our profile that suits marsh people: SweepIdleMarker, BrowseIdleMarker, IdleFarmingMarker,
+WarmHandsIdleMarker (and Stand, Crouch), LookFarMarker, PrayerIdleMarker and King of the Murkmire's PrayCrouchedSandboxMarker
+(the Hist), SitLedgeMarker, SitCrossLeggedMarker, PickaxeMining markers, WoodChoppingBlock and the Cypress block,
+CraftingTanningRackScaleMarker, CraftingCookingPotSmArgonian, CraftingCookingFireSpit, CraftingSmelterArgonianMarker,
+the blacksmith's wheel, anvil and workbench, NPCCarpentersWorkbench, HammerTableMarker and HammerWallMarker, the alchemy
+workbench, WoodPileCypress, King of the Murkmire's ALPARustic chair, bench and bed set, and ArgonianLakeHouse's
+`00GV_FishRack`. Gap: no held mod has an NPC fishing, net-weaving or rope-making idle (`ALPAClutterSpinningWheel` is
+clutter, not furniture; a Nexus search is owed and was not done). Until one is found use SitCrossLegged or SitLedge with a
+net beside it for mending, the chopping block for reed-cutting, the tanning rack for drying fish, the carpenter's bench for
+boat work, and LookFar for watching the water.
+
+**R34 Enterable buildings and locks.** A city has 12 to 44 enterable doors (median 34), a hold capital 7 to 16, a town 4 to
+10, a village 1 to 5; every one holds a named person by day or a service (86 to 88%, none empty in a town or city). Inns,
+temples, halls, jails and guild halls are public and unlocked. Homes: about 48% locked in a city, 21% in a town, 0 to 30%
+in a village or farm, level by wealth (built). A shop's inner door is locked Adept, and the keeper's package begins
+inside the shop with Unlock On Arrival true so it is open for its hours. New: `doors.py` leaves the kind's unlocked share
+of homes unlocked (Helstrom locks all 19 homes (2 Novice, 14 Apprentice, 3 Adept, routines-and-locks.md), against a city's 48%: unlock about 9, keeping the elder's, the
+council's and the rich ones locked). Check: no trader outdoors within their shop's hours; locked share within 15 points of
+the kind's.
+
+**R35 Signs.** Every shop and service building shows a sign on its street side naming the trade by shape (Ashgate's trader
+disc is the model); a place with more than four buildings has a sign for each service building. Services are half of a
+city's buildings and 39% of a town's.
+
+**R36 Naming (Skyrim's practice).** Named: everyone with a trade or service, a household's people, children, leaders.
+Generic: every guard, soldier, bandit and hostile, and the crowd with no trade of a mine, dock or camp, at most 25% of a
+place's civilians. Change for guards: all called "Guard" (a captain or a story guard is named). Change for others:
+Ashgate's cutters without a quest and the weirs' watchers are generic "Reed-Cutter" and "Weir-Watcher"; the cook, the
+gang-master and anyone a quest names keep names.
+
+**R37 Scenes and hellos.** Counted (2,141 SCEN records) and not analysed; no rule.
+
+**R38 Way through locked doors for testing.** Recommend: a chest in the proving ground (`ArgoniaProvingGround.esp`, test-only,
+never shipped) holding every room's key, which `lock_doors` already makes ("<room> Key"), laid by one form list; no script,
+and nothing in the player's game changes. The console's `tcl` and `player.additem <key id from formids.json>` also work.
+Modders use the Skeleton Key and "open all locks" spells; the chest is the cheaper record.
+
+## 9. New work in the generic builder and scripts (record before script)
+
+1. `draft/people.py` `days()`: staggered starts and lengths from the id hash (R31), shop people kept in their cell in shop
+   hours, no outdoor 8 to 11 stop for a trader, the stacks of R32 (data in the draft stage, no script).
+   `People.cs` kinds to add: `sandbox_multi`, `sit`, `use_idle_marker`, `work_station`, each a copy of a vanilla
+   package, a record. Pick an Eat package with Unlock True.
+2. People count by kind (R28) and `named: false` with a `generic_name` per role in `lookups.json` (R36); `identities`
+   accepts it.
+3. A `place-dressing` step laying idle markers and seats at each person's stops to the floors of R33 (placed refs, no
+   script).
+4. `stock/doors.py`: unlocked share by kind; bed for bedroll swap by building; bedroll position check (R29, R30, R34).
+5. The key chest in the proving ground (R38): a form list and a chest, records.
+6. Checks: people count, staggering share, shop hours against location, idle and seat floors, locked share, generic share.
+Estimate by place, in lane-hours of work plus a build (an assumption, not a measurement): Ashgate 1, Teel-Fen Weir 1, the
+weir camp 1, tribal camp 1.5, Jal-Veesa 2, Helstrom 6 to 8; tool and recipe work (items 1, 2, 4, 6) 8 to 10 once, item 3
+about 3.
+
+## 10. The calls that are truly the owner's
+
+1. How many people Ashgate and the other camps hold. The record's 15 is the story's; Skyrim's number for the kind is 6 to
+   11. Recommendation: Ashgate 8 (gang-master, cook, six cutters), the others by R28; Helstrom's 110 stays, since its
+   96 residents sit inside Skyrim's city range of 29 to 93 plus guards.
+2. Who is unnamed. Recommendation: guards, levy and the crowd hands as R36 says.
+3. Teel-Fen Weir's bedroll by the Hist. Recommendation: move it to a hut's side and keep the Hist's ring for the minder;
+   if the owner meant a pilgrim, name the pilgrim.
+
+## Recommendations
+
+- Edit one doc: `docs/research/skyrim/town-life.md` (rules 28 to 38); `place-routines` links to it. No new file.
+- Keep the reader: it ran in 14 s over all five masters. It could be added as a `Build` command `people-study`.
+- Biggest effect for least cost, first: stagger days, put the smith and apothecary in their rooms 8 to 20, and place idle
+  markers and seats at fires and work spots; then cut the camp populations.
+
+Covered: Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm (every settled place by script), our six
+places' people.jsonl and refs, tools/places/people.py, the skills place-routines and place-people, town-life.md,
+routines-and-locks.md, npc-ai.md · Skipped: Morrowind (UESP 403, no data held), scenes and hellos (counted only), package
+conditions, Tropical Skyrim overrides (it does not change NPCs), Khajiit caravans and hunter camps (not keyed locations),
+signs by service (not measured), per-furniture marker counts (not decoded).

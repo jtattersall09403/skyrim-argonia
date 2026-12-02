@@ -334,3 +334,33 @@ people at any hour than it has seats and standing spots.
 27. The late evening goes by the kind of place (section 10): a place with an inn sends a quarter of a city's adults,
     four in ten of a town's and a fifth of a village's to it; a place with no inn sends nobody, and about half its
     adults are at home (two thirds or more on a farm or in a camp), the rest outdoors or at work.
+28. A place holds no more people than Skyrim's places of its kind (people-in-places.md, section 2), unless a story needs
+    them: a camp or outpost 6 to 11, a farm, mill, mine or landing 1 to 5, a village 4 to 9, a town 10 to 20, a hold
+    capital 21 to 44, a city 42 to 100 residents plus guards. The place record's population is an upper bound. Above
+    the kind's maximum is a warning; above one and a quarter times it is a fault unless `draft.plan.people.why` gives
+    the story's reason.
+29. A house sleeps its people in beds (CommonBed, UpperBed; a double bed holds two), 1.0 to 1.3 bed spots per resident.
+    Bedrolls are for tents, camps, guards' barracks, safe houses and beggars only.
+30. A bedroll stands in or against a tent, hut or lean-to, or within a few metres of a camp's fire; never alone beside a
+    shrine, an altar or a Hist.
+31. People do not live the same day. Each person's night rest starts between 22:00 and 2:00 (midnight for about six
+    in ten) and lasts 6 to 9 hours, breakfast falls between 6 and 8 and dinner between 18 and 20, each from a hash of
+    the person's id. People who share a bed share their hours. No more than 40% of a place's people share one rest
+    (start, length). Shop and service hours are not staggered: they are the trade's fixed hours.
+32. Each role has its own stack of packages, each a copy of a vanilla package: a resident sleeps, eats twice, and
+    spends the day in a sandbox at their own spots; a worker works at their station for 11 to 13 hours from 7 or 8;
+    a shopkeeper is in the shop for all its hours (8 to 20), with Unlock On Arrival, and never outdoors in those
+    hours; an innkeeper keeps the bar all day; guards patrol 12 hours and sleep 12. Eat and work packages carry
+    Unlock On Arrival. No more than three people share one wander or work target.
+33. Per resident a place holds at least 1.5 idle markers (patrol markers apart), 3 seats, 1 bed spot and 0.7 to 2
+    pieces of work furniture; every fire has a warm-hands marker and a seat, every stall a browse marker, every jetty
+    a look-far marker. Markers lie inside the radius of the sandbox meant to use them. Below half these floors is a
+    fault.
+34. Every shop and service door is open, with its keeper inside, for the whole of its posted hours. Inns, temples,
+    halls, jails and guild halls are never locked. About half of a city's homes are locked, a fifth of a town's, and
+    up to three in ten of a village's or farm's; the richest stay locked.
+35. Every shop and service building shows a sign on its street side that names the trade by its shape.
+36. Everyone with a trade or service, a household's people, children and leaders are named; guards, soldiers, bandits
+    and the crowd with no trade of a mine, dock or camp are generic (at most a quarter of a place's civilians).
+37. Scenes and hellos: counted (2,141 SCEN records), no rule yet.
+38. For testing, a chest in the proving ground holds every room's key; nothing in the player's game changes.
