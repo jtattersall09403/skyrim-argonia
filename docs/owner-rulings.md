@@ -1716,3 +1716,11 @@ hand.
   records, deployed, and put to him as a check.
 - Spell crafting "was always a nice to have for me rather than essential": whether to drop it is being answered
   from the story and quest plan.
+
+## 2026-12-02: one world rebuild and redeploy at the end of the #118 work (owner, in session)
+
+- The owner authorised a world rebuild and a redeploy as part of delivering his #118 walk feedback: once, at the
+  end, when every fix is in, never several times along the way.
+- The full music and the correct soundscapes are delivered and in the game as part of that work.
+- He left the work unattended: decisions are made for him and recorded; the session stops itself when everything
+  is delivered or when only a blocking call of his remains.
