@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261202T210002",
+ "place_id": "jal-veesa",
+ "name": "Mizeera's fish-smoker's stall: the lodge's woven disc hung from its sign post (owner #118)",
+ "at": "2026-12-02T21:00:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84600.44,
+     170270.0,
+     596.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -84613.58,
+     170224.03,
+     554.75
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -84613.58,
+     170315.97,
+     554.75
+    ],
+    "rot": [
+     4.71239,
+     0.0,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84598.18,
+     170270.0,
+     592.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84628.98,
+     170270.0,
+     592.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNSTALLCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -84572.89,
+     170270.83,
+     579.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T21:00:02Z"
+  }
+ ]
+}
