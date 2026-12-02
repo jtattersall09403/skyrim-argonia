@@ -195,9 +195,8 @@ def bury_dz(pieces: list[dict], ground, depth: float = 8.0) -> float | None:
     foot over the ground of the piece standing lowest goes `depth` under. Never up (0.0 when already buried); None
     when no foot stands over known ground."""
     per = []
-    for p in pieces:
-        if not solid(p):
-            continue
+    held = [p for p in pieces if solid(p)] or [p for p in pieces if p.get("resolved")]   # a plant alone sinks by its own feet
+    for p in held:
         over = [f["z"] - g for f in legs(shape.posed(p)) if (g := ground.height(*f["at"])) is not None]
         if over:
             per.append(max(over))

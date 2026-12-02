@@ -90,5 +90,19 @@ def test_parity_textures_doors_scale_and_footing(tmp_path):
     assert "t.door: a load door (HutDoorLoad) with no teleport" in text
     assert "t.door: scale 2 is outside 0.75 to 1.35" in text
     assert "t.door: an added door more than 128 units from any building" in text
-    assert "t.fire: seat free, +44 units from the ground" in text
+    assert "t.fire: seat free, its mesh's lowest foot +44 units over the ground" in text
     assert "t.house" not in text
+
+
+def test_parity_both_ways(tmp_path):
+    dump = [dref(1, pos=[100.0, 100.0, 0.0]), dref(2, base_edid="RoomMarker", model=None),
+            dref(3, base_edid="CampTent", pos=[200.0, 200.0, 0.0]), dref(4, base_edid="PortalMarkerBox", pos=[50.0, 50.0, 0.0])]
+    plan = [{"fk": k(1), "id": "t.hut"}, {"fk": k(4), "id": "t.portal"}]
+    rows = [{"id": "t.hut", "pos": [130.0, 100.0, 0.0]}, {"id": "t.portal"}]
+    c = ctx(tmp_path, dump, plan, rows)
+    c["plan"]["cells"] = [{"x": 0, "y": 0}]
+    text = "\n".join(C.check_parity(c))
+    assert f"{k(3)} (CampTent): built here, and no row of the studio shows it" in text
+    assert k(2) not in text                                   # a marker draws nothing
+    assert "t.hut: built 30 units" in text
+    assert "t.portal: a PortalMarkerBox in the open world" in text

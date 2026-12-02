@@ -1360,7 +1360,10 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             dz = -abs(float(pos[1]))
         else:   # until every foot is in the ground by --depth (8): its mesh's feet, never a deck's underside
             depth = float(o.get("depth") or 8.0)
-            dz = geom.bury_dz(th["pieces"], sc.ground, depth) or 0.0
+            dz = geom.bury_dz(th["pieces"], sc.ground, depth)
+            if dz is None:
+                raise ValueError(f"sink --until-feet-buried: no foot of {pos[0]} stands over known ground; give a depth "
+                                 f"(sink {pos[0]} <units>)")
             if -dz > geom.SINK_LIMIT and not o.get("force"):
                 raise ValueError(f"sink --until-feet-buried would move {pos[0]} {dz:.0f}, over {geom.SINK_LIMIT:.0f}: "
                                  f"look at its feet (probe) and give a depth, or add --force")

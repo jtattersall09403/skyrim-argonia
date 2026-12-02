@@ -40,8 +40,11 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`, `parity`). `parity` holds the game to the studio: every row the studio shows at the start
    is built and shown at the game's start, its model and every texture the model names are laid in the NewWorld
-   profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row
-   stands on the ground or on something, and an added door stands at a building. Mend the row by the skill that owns
+   profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row's
+   mesh reaches the ground by its lowest feet or touches another piece, and an added door stands at a building. The
+   other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
+   position, rotation and scale, and no room marker, portal, occlusion plane or multibound stands in the open world.
+   `draft check` reports overlaps by the build's own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
    it (`place-site` footing, `place-rooms` doors, `place-dressing` textures and scale), or accept a finding after
    looking.
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or

@@ -711,6 +711,12 @@ def check_overlap(ctx) -> list[str]:
         ep = t.get("enable_parent")
         if ep and not isinstance(ep, dict):
             t["enable_parent"] = {"ref": rows.get(ep, {}).get("id", ep), "flags": str(t.get("enable_parent_flags") or "0")}
+    return overlap_lines(things, sts)
+
+
+def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
+    """The one overlap rule's findings, worded once: the build's check runs it on the read-back, `draft check` on the
+    place rows (tools/places/draft/overlap.thing), and both split off the same `draft.accepted_checks` rows."""
     from tools.places import outline_overlap as OO   # large things on their traced outlines, never their boxes
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)] \
         + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts))
@@ -1981,7 +1987,72 @@ def check_parity(ctx) -> list[str]:
         if not lo <= sc <= hi:
             bad.append(f"{rid}: scale {sc:g} is outside {lo:g} to {hi:g} for a {got.get('base_type')}")
     bad += _parity_footing(ctx, built, rows)
+    bad += _parity_reverse(ctx, rows, place, every)
     return bad
+
+
+CULLERS = re.compile(r"roommarker|portalmarker|occlusion|multibound", re.I)   # what hides other things by where one stands
+
+
+def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
+    """The other way: every reference the plugin puts in the place's cells and rooms is a row the studio draws, at the
+    same world pose; no room marker, portal, occlusion plane or multibound stands in the open world."""
+    plan = ctx["plan"]
+    cells = {(c["x"], c["y"]) for c in plan.get("cells") or []}
+    rooms = {I.get("fk") for I in plan.get("interiors") or []} | {I.get("edid") for I in plan.get("interiors") or []}
+    known = set(rows) | {m["fk"] for m in (plan.get("people") or {}).get("markers", [])} \
+        | {a["fk"] for a in (plan.get("people") or {}).get("actors", [])}
+    own = B.PLUGIN + ":"
+    bad = []
+    for fk, r in every.items():
+        if not fk.startswith(own) or fk in known:
+            continue
+        here = r.get("space") in rooms or (r.get("space") == "exterior" and r.get("pos") is not None
+                                           and (int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) in cells)
+        if here and not is_marker(r):
+            bad.append(f"{fk} ({r.get('base_edid')}): built here, and no row of the studio shows it")
+    for fk, row in rows.items():
+        r = every.get(fk)
+        if r is None:
+            continue
+        if r.get("space") == "exterior" and CULLERS.search(str(r.get("base_edid") or "")):
+            bad.append(f"{row.get('id')}: a {r.get('base_edid')} in the open world (it hides things by where one stands)")
+        p = place.get(row.get("id"))
+        if not p or not p.get("pos"):
+            continue
+        d = math.dist(p["pos"][:2], r["pos"][:2])
+        rot = [float(v) for v in (p.get("rot") or [0, 0, 0])]
+        drot = max(abs(math.remainder(a - b, 2 * math.pi)) for a, b in zip(rot, r.get("rot") or [0, 0, 0]))
+        dsc = abs(float(p.get("scale") or 1.0) - float(r.get("scale") or 1.0))
+        if d > 2.0 or drot > 0.01 or dsc > 0.01:
+            bad.append(f"{row.get('id')}: built {d:.0f} units, {math.degrees(drot):.1f} degrees or {dsc:.2f} in scale "
+                       f"from where the studio draws it")
+    return bad
+
+
+def _piece(r: dict) -> dict:
+    """A built reference as the shape tools' piece: its model, its record box and its pose (tools/places/shape.py)."""
+    from tools.places import xform
+    b = r["bounds"]
+    return {"id": r["fk"], "model": str(r.get("model") or "").removeprefix("meshes/") or None, "resolved": True,
+            "m": xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], float(r.get("scale") or 1.0)),
+            "lo": list(b[:3]), "hi": list(b[3:])}
+
+
+def _lowest_over(p: dict, height) -> float | None:
+    """How far the mesh's lowest foot (its real triangles, look/geom.legs) stands over the ground under it."""
+    from tools.places import shape
+    from tools.places.look import geom
+    over = [f["z"] - h for f in geom.legs(shape.posed(p)) if (h := height(*f["at"])) is not None]
+    return min(over) if over else None
+
+
+def _rests(p: dict, pieces: dict, skip: str) -> bool:
+    """Is the mesh held by another piece: its underside rests on it (a deck, a hearth stone), or it touches it (a Hist
+    flower on its trunk, ivy on a wall, a wind chime under an eave)? Only a thing clear of every other is in the air."""
+    from tools.places import shape
+    a = shape.posed(p)
+    return any(k != skip and not shape.boxes_apart(a, shape.posed(q), 8.0) for k, q in pieces.items())
 
 
 def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
@@ -1994,14 +2065,15 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
     except Exception:          # no ground bundle for the place: the footing is not judged
         g = None
     bad = []
+    pieces = {r["fk"]: _piece(r) for _row, r in ext if r.get("bounds") and not is_marker(r)}
     for row, r in ext:
         x, y, z = r["pos"]
-        if g is not None and (row.get("seat") or {}).get("mode") == "free" and not is_marker(r) \
+        if g is not None and (row.get("seat") or {}).get("mode") == "free" and r["fk"] in pieces \
                 and r.get("base_type") not in ("LIGH",):
-            h = g(x, y)
-            if h is not None and abs(z - h) > FREE_TOL and not any(
-                    o is not r and obb_contains(o, (x, y), pad=16.0, z=False) for o in solids):
-                bad.append(f"{row['id']}: seat free, {z - h:+.0f} units from the ground with nothing under it")
+            over = _lowest_over(pieces[r["fk"]], g)
+            if over is not None and over > FREE_TOL and not _rests(pieces[r["fk"]], pieces, r["fk"]):
+                bad.append(f"{row['id']}: seat free, its mesh's lowest foot {over:+.0f} units over the ground "
+                           f"with nothing under it")
         if r.get("base_type") == "DOOR" and not row.get("src") and not is_marker(r) and (r.get("door") or is_load_door(r)):
             big = [o for o in solids if o is not r and o.get("base_type") == "STAT"
                    and max(o["bounds"][3] - o["bounds"][0], o["bounds"][4] - o["bounds"][1]) * float(o.get("scale") or 1) >= 256]

@@ -99,6 +99,14 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     wrefs = grd.exterior.refs if grd.exterior else []
     bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
                           (place.get("draft") or {}).get("accepted_faults") or [])
+    from tools.places import check as build_check          # one overlap rule and one accepted list with the build's check
+    from tools.places import states as quest_states
+    from tools.places.draft import overlap as ovl
+    found = build_check.overlap_lines([ovl.thing(r, bases) for r in refs if not r.get("removed")], quest_states.load(pdir))
+    fails, _acc = build_check.apply_accepted({"overlap": found}, [a for a in build_check.accepted_checks({"place_dir": pdir})
+                                                                  if a.get("check") == "overlap"   # the rows it reads
+                                                                  and set(map(str, a.get("ids") or [])) <= {r["id"] for r in refs}])
+    bad += [f"overlap: {f}" for f in fails.get("overlap", [])]
     from tools.places.draft import companions              # a thing its source makes of two models stays one thing
     srcs = [src.exterior.refs if src.exterior else []]
     for sid in sorted({str((sp.get("space") or {}).get("copy_of") or "").split("/")[0] for sp in files["spaces"].values()} - {""}):
