@@ -99,13 +99,6 @@ sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 "$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
 "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-signs -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-signs | Out-Null' >/dev/null
 "$run" put "$sg_dir/textures" C:/argonia/ours/derived-NewWorld/argonia-signs/ >/dev/null
-# the barks' voice files (Barks.cs, tools/places/voices.py): copied on the play machine from the owner's own King of
-# the Murkmire folder into ours\derived-NewWorld\argonia-voices, laid by stack.ps1 over every mod (decision 0003)
-vm="$esp.voices.json"
-"$hs_py" -m tools.places.voices check "$vm" | tail -5 || { echo "places deploy refused: tools.places.voices check" >&2; exit 1; }
-vs=$(mktemp --suffix=.ps1); "$hs_py" -m tools.places.voices script "$vm" > "$vs"
-"$run" put "$vs" C:/argonia/infra/voices_lay.ps1 >/dev/null; rm -f "$vs"
-"$run" ps '& C:\argonia\infra\voices_lay.ps1' | tail -3
 send_faces() {
   "$run" ps 'Remove-Item C:\argonia\ours\derived-NewWorld\argonia-faces -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\ours\derived-NewWorld\argonia-faces | Out-Null' >/dev/null
   for d in meshes textures; do [ -d "$fc_dir/$d" ] && "$run" put "$fc_dir/$d" C:/argonia/ours/derived-NewWorld/argonia-faces/ >/dev/null; done

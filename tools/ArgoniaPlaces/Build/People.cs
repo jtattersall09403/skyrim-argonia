@@ -323,13 +323,13 @@ static class People
     /// A voice type that is a member of the form list: the base's own when it is in the list, else the list's voice of the
     /// base's sex, an Argonian one for an Argonian base, else the Commoner one (the list holds Male/Female Commoner and Argonian).
     /// A person's voice: one of the voices of their race and sex, picked by a stable hash of their id, so neighbours of
-    /// one race and sex speak with different voices. Argonians draw on vanilla's and King of the Murkmire's Argonian
-    /// voices, whose generic lines our plugin carries (Barks.cs); other races on the voices vanilla gives that race.
+    /// one race and sex speak with different voices, from the voices vanilla gives that race (an Argonian: the Argonian
+    /// voice or the even-toned one). No mod's voices: King of the Murkmire's terms forbid any use of its voice files.
     /// The source's own voice is never kept: a copied source would give everyone built on it one voice.
     static readonly Dictionary<string, string[]> VoicePool = new()
     {
-        ["MaleArgonian"] = new[] { "MaleArgonian", "ANW_KotM_ALPAMaleArgonianYoung", "ANW_KotM_ALPAMaleArgonianRough", "ANW_KotM_ALPAMaleArgonianAlternate" },
-        ["FemaleArgonian"] = new[] { "FemaleArgonian", "ANW_KotM_ALPAFemaleArgonianYoung", "ANW_KotM_ALPAFemaleArgonianRough" },
+        ["MaleArgonian"] = new[] { "MaleArgonian", "MaleEvenToned" },
+        ["FemaleArgonian"] = new[] { "FemaleArgonian", "FemaleEvenToned" },
         ["MaleKhajiit"] = new[] { "MaleKhajiit" }, ["FemaleKhajiit"] = new[] { "FemaleKhajiit" },
         ["MaleDarkElf"] = new[] { "MaleDarkElf", "DLC2MaleDarkElfCommoner", "DLC2MaleDarkElfCynical", "MaleEvenToned" },
         ["FemaleDarkElf"] = new[] { "FemaleDarkElf", "DLC2FemaleDarkElfCommoner", "FemaleEvenToned" },
@@ -348,8 +348,6 @@ static class People
             _voices = new();
             foreach (var v in Cache.PriorityOrder.WinningOverrides<IVoiceTypeGetter>())
                 if (v.EditorID is { } e) _voices.TryAdd(e, v.FormKey);
-            for (var i = 0; i < Barks.VoiceList.Length; i++)
-                _voices["ANW_KotM_" + Barks.VoiceList[i].Edid] = new FormKey(self, Barks.First + (uint)i);
         }
         var sex = src.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female) ? "Female" : "Male";
         var race = Cache.TryResolve<IRaceGetter>(src.Race.FormKey, out var r) ? (r.EditorID ?? "") : "";

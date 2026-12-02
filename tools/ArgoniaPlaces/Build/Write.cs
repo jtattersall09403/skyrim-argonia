@@ -141,11 +141,6 @@ static class Write
         mod.ModHeader.Author = "Argonia";
         mod.ModHeader.Description = "The new world's places: built by tools/places/build.py";
         var fc = new ForeignCopy(mod, Masters.Select(m => ModKey.FromFileName(m)).Append(world.ModKey), C.Data, CopyFirst);
-        // KotM's generic barks first (Barks.cs): their voices and lines at fixed ids, each voice in fc.Map before any
-        // KotM person's copy names it
-        var barks = Barks.Add(mod, fc, world, Masters.Append(world.ModKey.FileName.String));
-        Barks.WriteManifest(barks, esp + ".voices.json", mod.ModKey.FileName);
-        Barks.Print(barks);
         // the items ladder (docs/design/items.md): when the world file carries it (smithing/copies.json beside it, its
         // copies in it), a stock row naming a mod's item gets the world's copy; until then this plugin writes the ladder
         // itself (items.json beside it, from tools/places/build.py): the ladder items, their stat overrides, the new
