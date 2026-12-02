@@ -1734,3 +1734,16 @@ hand.
   and its helper were never in the game, and keeping it costs days of work. It is dropped: the book of spellmaking,
   the two mods (Fourth Era Spell-Crafting, Dynamic Persistent Forms) and the Sisei-Xul's gift leave the plan. Lore
   still allows spellmaking to exist. He can reverse it with `spell crafting: keep it`.
+
+## 2026-12-02: decided by the lead while the owner was away, for him to confirm (#118)
+
+- Ashgate Landing holds 8 people (gang-master, cook, six cutters), not 15, unless a quest needs one of the others:
+  Skyrim's camps hold 6 to 11 and its villages at most 13. Helstrom's 110 stays, inside Skyrim's range for a city.
+- Unnamed, as Skyrim does: guards, and the crowd with no trade at a camp, dock or weir ("Reed-Cutter",
+  "Weir-Watcher"); a captain, anyone with a trade or service, and anyone a quest or story names keep their names.
+- Teel-Fen Weir's bedroll by the Hist moves to a hut's side; the Hist's ring is left to the minder.
+- The guards' outfit of 24 November (the An-Wamasu robe set and Saxhleel gloves) is withdrawn: only the guards who
+  wear it throw the charcoal-grey planes.
+- The market stall trader at Jal-Veesa gets a sign, as every trader and service does.
+- The lighting returns to his ruling of 4-5 November: Tropical Skyrim's sky and colour grade are kept; regions differ
+  by weather mix, fog and a gentle shift of ambient light.
