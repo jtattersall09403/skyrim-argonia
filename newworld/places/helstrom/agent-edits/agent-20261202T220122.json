@@ -1,0 +1,1965 @@
+{
+ "save_id": "agent-20261202T220122",
+ "place_id": "helstrom",
+ "name": "owner #118: banners of ours at the council house, levy's post, wardens' quarters, Xanmeer door, the Hist Square's way in, the landing and the tree-minders' hall; the untextured serpent skull swapped for Skyrim's dragon skull, seated on its mound; the waterfall spray over it removed",
+ "at": "2026-12-02T22:01:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -63493.27,
+     54549.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.92,
+     54549.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -63485.62,
+     54599.27,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -63485.62,
+     54498.73,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -63493.28,
+     54029.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -63483.93,
+     54029.0,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -63485.63,
+     54079.27,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -63485.63,
+     53978.73,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68601.28,
+     58255.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -68600.0,
+     58255.0,
+     429.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "The levy's claw banner"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68592.43,
+     58296.31,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68592.43,
+     58213.69,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65369.98,
+     54449.0,
+     435.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -65368.7,
+     54449.0,
+     432.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "The levy's claw banner"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65361.13,
+     54490.31,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65361.13,
+     54407.69,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87580.48,
+     89765.15,
+     560.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87572.92,
+     89759.66,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87544.74,
+     89801.33,
+     565.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87603.84,
+     89719.98,
+     565.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87970.26,
+     89232.43,
+     560.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87962.69,
+     89226.94,
+     558.79
+    ],
+    "rot": [
+     5.9922,
+     5.9071,
+     3.82566
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87934.52,
+     89268.61,
+     565.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87993.62,
+     89187.26,
+     565.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68647.38,
+     52738.34,
+     440.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68646.89,
+     52747.68,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68697.18,
+     52748.62,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68596.77,
+     52743.35,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68208.18,
+     52712.72,
+     440.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68207.69,
+     52722.05,
+     438.79
+    ],
+    "rot": [
+     0.47068,
+     6.25942,
+     1.61746
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68257.98,
+     52722.99,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSQUARE2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68157.57,
+     52717.73,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hist Square's way in from the Hist Road: the Sisei-Xul's banners, the tree-minders of the city's Hist, seen by everyone who walks up from the South Gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLANDING1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62843.57,
+     47596.52,
+     440.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31416
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLANDING1BANNER",
+    "base": "ArgoniaOwn.esp:00D24A",
+    "kind": "clutter",
+    "pos": [
+     -62851.05,
+     47598.95,
+     439.19
+    ],
+    "rot": [
+     0.15617,
+     0.44645,
+     0.34968
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED",
+    "name": "The Boatmen's Lodge"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLANDING1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62860.29,
+     47567.94,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31416
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLANDING1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62840.3,
+     47629.47,
+     445.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31416
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the landing at the Landing Walk's foot: the boatmen's lodge banner, the raft-master's stop and the Boatmen's Lodge in the moored ship's hold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70814.65,
+     53290.1,
+     468.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS1BANNER",
+    "base": "ArgoniaOwn.esp:00D24C",
+    "kind": "clutter",
+    "pos": [
+     -70806.79,
+     53290.1,
+     467.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED",
+    "name": "Spells and healing"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70807.58,
+     53322.45,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70807.58,
+     53257.75,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLEVY1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68601.28,
+     58255.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -68600.0,
+     58255.0,
+     429.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "The levy's claw banner"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLEVY1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68592.43,
+     58296.31,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNLEVY1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68592.43,
+     58213.69,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65369.98,
+     54449.0,
+     435.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -65368.7,
+     54449.0,
+     432.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "The levy's claw banner"
+   },
+   "n": 46,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65361.13,
+     54490.31,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65361.13,
+     54407.69,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the levy's claw banner on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 2,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68601.28,
+     58255.0,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68592.67,
+     58255.0,
+     431.89
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 50,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68593.92,
+     58296.31,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68593.92,
+     58213.69,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65369.98,
+     54449.0,
+     435.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65361.37,
+     54449.0,
+     434.39
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 54,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65362.62,
+     54490.31,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65362.62,
+     54407.69,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 3,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.E2EGG276V8T6TDPZHRDEVVJQ85",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.E2EGG276V8T6TDPZHRDEVVJQ85",
+    "base": "Dragonborn.esm:02B5D3",
+    "kind": "other",
+    "pos": [
+     -73267.14,
+     68660.53,
+     1005.25
+    ],
+    "rot": [
+     0,
+     0,
+     7.71919
+    ],
+    "scale": 10,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE955",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01"
+   },
+   "n": 57,
+   "stroke": 4,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.R34EB2VVQAE2538KHR39EJ6CMM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.R34EB2VVQAE2538KHR39EJ6CMM",
+    "base": "Black Marsh.esm:0A53B4",
+    "kind": "static",
+    "pos": [
+     -72964.96,
+     68689.57,
+     577.72
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:069B62",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s13"
+   },
+   "n": 58,
+   "stroke": 5,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SKULLSWAP",
+    "base": "Skyrim.esm:102089",
+    "kind": "static",
+    "pos": [
+     -72964.96,
+     68689.57,
+     395.0
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "owner #118: the source's great serpent skull (Black Marsh cobraskull) showed untextured in game; swapped like for like for Skyrim's own dragon skull at the same size and turn, its jaw resting on the mound, a relic of the old hunts by the Hist Road; the waterfall spray that came over it with the source is removed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 5,
+   "at": "2026-12-02T22:01:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SKULLSWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -72964.96,
+     68689.57,
+     395.0
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -72964.96,
+     68689.57,
+     630.0
+    ],
+    "rot": [
+     0,
+     0,
+     10.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 6,
+   "at": "2026-12-02T22:01:22Z"
+  }
+ ]
+}
