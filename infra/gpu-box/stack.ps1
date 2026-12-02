@@ -419,7 +419,8 @@ public static class Wins {
     elseif ($ok -and $alive -and -not $popup) {
       'MAIN-MENU OK'
       # -Coc <cell>: the game is entered from the main menu by the console (`coc`, typed as scan codes, which the
-      # game's DirectInput reads), as a fresh character; passes when the game still runs 90 s later with no popup.
+      # game's DirectInput reads), as a fresh character; after 90 s it holds the engine's own evidence that the world was
+      # entered (a console save and the location its header names, read by stack.py), never a judgement of the still.
       # It stands; it never walks the player: walks in the world are the owner's (#117).
       if ($Coc) {
         $cmd = "coc $Coc"
@@ -443,18 +444,42 @@ public static class Kb {
   $row = 'asdfghjkl'; for ($k=0;$k -lt 9;$k++) { $sc[[string]$row[$k]] = 0x1E+$k }
   $row = 'zxcvbnm'; for ($k=0;$k -lt 7;$k++) { $sc[[string]$row[$k]] = 0x2C+$k }
   $row = '1234567890'; for ($k=0;$k -lt 10;$k++) { $sc[[string]$row[$k]] = 0x02+$k }
+  Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+  function Save-Still($path) { $bd = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
+    [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size); $bmp.Save($path) }
+  function Send-Text($t) { foreach ($ch in $t.ToCharArray()) { $c = [string]$ch; $up = $c -cmatch '[A-Z]'; [Kb]::Key($sc[$c.ToLower()], $up) } }
+  # the main menu takes the console only once it has faded in and its news panel has settled
+  Start-Sleep ([int]$(if ($env:ARGONIA_MENU_SETTLE) { $env:ARGONIA_MENU_SETTLE } else { 20 }))
   $g = Get-Process SkyrimSE | Select -First 1; [void][Kb]::SetForegroundWindow($g.MainWindowHandle); Start-Sleep 3
-  foreach ($ch in ("~" + $cmd + "`n").ToCharArray()) { $c = [string]$ch; $up = $c -cmatch '[A-Z]'; [Kb]::Key($sc[$c.ToLower()], $up) }
+  # the command typed but not yet entered: this still shows whether the console opened and what it holds
+  Send-Text ("~" + $cmd); Start-Sleep 1; Save-Still "$Root\logs\start-proof-$Coc-console.png"; "console still $Root\logs\start-proof-$Coc-console.png"
+  Send-Text "`n"
         $w0 = Get-Date
         for ($i = 0; $i -lt 45 -and (Get-Process SkyrimSE -EA SilentlyContinue); $i++) { Start-Sleep 2 }
         $pop2 = @([Wins]::Of(@(Get-Process SkyrimSE -EA SilentlyContinue | % Id)) | ? { $_ -notmatch '^Skyrim Special Edition \|' })
         foreach ($w in $pop2) { "POPUP: $w" }
-        Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-        $bd = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
-        [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
-        $still = "$Root\logs\start-proof-$Coc.png"; $bmp.Save($still); "still $still"
+        $still = "$Root\logs\start-proof-$Coc.png"; Save-Still $still; "still $still"
         $new2 = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
-        if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "IN-WORLD OK: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s" }
+        if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "STANDING: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s, no popup or crash" }
+        # The evidence that the world was entered: the console's `save`, which the game refuses at the main menu, and
+        # the player's location the save's header names (stack.py reads it: start_proof_verdict). The save is
+        # deleted at once, its SKSE co-save with it. The console is still open after the coc; a second try opens it.
+        $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
+        $ess = $null
+        if (Get-Process SkyrimSE -EA SilentlyContinue) {
+          foreach ($q in @("save ArgoniaStartProof`n", "~save ArgoniaStartProof`n")) {
+            [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
+            Send-Text $q
+            for ($i = 0; $i -lt 20 -and -not $ess; $i++) { Start-Sleep 1
+              $ess = Get-ChildItem $saveDirs -Filter 'ArgoniaStartProof*.ess' -EA SilentlyContinue | ? { $_.LastWriteTime -ge $w0 } | Select -First 1 }
+            if ($ess) { Start-Sleep 3; break }
+          }
+        }
+        if ($ess) {
+          $fs = [IO.File]::OpenRead($ess.FullName); $buf = New-Object byte[] 4096; $n = $fs.Read($buf, 0, 4096); $fs.Close()
+          "SAVE HEADER $([Convert]::ToBase64String($buf, 0, $n))"
+        } else { 'SAVE: none written (the console save is refused at the main menu)' }
+        Get-ChildItem $saveDirs -Filter 'ArgoniaStartProof*' -EA SilentlyContinue | Remove-Item -Force -EA SilentlyContinue
         # The Papyrus log of this start (Set-GameWindow sets Skyrim.ini [Papyrus] bEnableLogging=1 at every card):
         # each line of a script that is missing or does not bind; stack.py menu fails on any beyond stack_check's
         # allow-list. The game writes the log out only when it quits, so it is quit by the console's `qqq` first
@@ -462,9 +487,9 @@ public static class Kb {
         if (-not $env:ARGONIA_KEEP -and (Get-Process SkyrimSE -EA SilentlyContinue)) {
           foreach ($q in @("qqq`n", "~qqq`n")) {
             [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
-            foreach ($ch in $q.ToCharArray()) { $c = [string]$ch; [Kb]::Key($sc[$c.ToLower()], $false) }
+            Send-Text $q
             for ($i = 0; $i -lt 30 -and (Get-Process SkyrimSE -EA SilentlyContinue); $i++) { Start-Sleep 1 }
-            if (-not (Get-Process SkyrimSE -EA SilentlyContinue)) { 'game quit by qqq'; break }
+            if (-not (Get-Process SkyrimSE -EA SilentlyContinue)) { "game quit by qqq ($($q.Trim()))"; break }
           }
         }
         $plog = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"

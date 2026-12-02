@@ -21,6 +21,7 @@ Machine: `stack.py --machine NAME <cmd>` (or ARGONIA_PLAY) drives that game mach
 `stack.ps1 on` always starts from bare Data, which is the exact undo. Nothing staged here is committed (decision 0003).
 """
 import argparse
+import base64
 import fnmatch
 import hashlib
 import io
@@ -1328,6 +1329,45 @@ def read_profile_mods(profile):
     return [x[1:].strip() for x in (MO2 / "profiles" / profile / "modlist.txt").read_text().splitlines() if x.startswith("+")]
 
 
+def save_location(head):
+    """The player's location named by a Skyrim SE save's header (.ess): magic, header size, version, save number,
+    player name, level, then the location, each string a uint16 length and its bytes."""
+    if not head.startswith(b"TESV_SAVEGAME"):
+        raise ValueError("not a Skyrim save")
+    o = 13 + 4 + 4 + 4
+    n = struct.unpack_from("<H", head, o)[0]; o += 2 + n + 4   # player name, then level
+    n = struct.unpack_from("<H", head, o)[0]
+    return head[o + 2:o + 2 + n].decode("cp1252", "replace")
+
+
+def cell_label(cell):
+    """The place's name the travel menu gives a cell (newworld/sources/travel/menu.json), or None."""
+    p = HERE.parent.parent / "newworld/sources/travel/menu.json"
+    if not p.exists():
+        return None
+    found = re.search(r'"label":\s*"([^"]*)",\s*"cell":\s*"' + re.escape(cell) + '"', p.read_text())
+    return found.group(1) if found else None
+
+
+def start_proof_verdict(out, cell, label):
+    """The start proof's rule: the game stood 90 s after the coc with no popup or crash, and a console save made then
+    (refused by the game at the main menu) names a location that is the cell's place. Returns (passed, reason)."""
+    if not re.search(r"^STANDING: ", out, re.M):
+        return False, f"the game did not stand 90 s after coc {cell} (a popup, a crash or the game gone)"
+    m = re.search(r"^SAVE HEADER (\S+)", out, re.M)
+    if not m:
+        return False, f"main menu reached, world not entered: coc {cell} took no effect (no save could be made)"
+    try:
+        where = save_location(base64.b64decode(m.group(1)))
+    except (ValueError, struct.error) as e:
+        return False, f"the proof's save could not be read: {e}"
+    if not where.strip():
+        return False, f"main menu reached, world not entered: the save after coc {cell} names no location"
+    if label and label.lower() not in where.lower():
+        return False, f"world entered but not at {cell}: the save names '{where}', not '{label}'"
+    return True, f"IN-WORLD OK: coc {cell}, the save names '{where}'"
+
+
 def cmd_menu(a):
     """The start proof: the owner's card command in the desktop session (stack.ps1 menu), standing, never walking (walks
     are the owner's, #117); it passes on SKSE's
@@ -1343,8 +1383,11 @@ def cmd_menu(a):
         raise SystemExit("START FAILED: a window other than the game's is open:\n" + "\n".join(popups))
     if "MAIN-MENU OK" not in out:
         raise SystemExit("START FAILED: main menu not reached")
-    if getattr(a, "coc", None) and "IN-WORLD OK" not in out:
-        raise SystemExit(f"START FAILED: the game did not stand in {a.coc} with no popup or crash")
+    if getattr(a, "coc", None):
+        ok, why = start_proof_verdict(out, a.coc, cell_label(a.coc))
+        print(why)
+        if not ok:
+            raise SystemExit("START FAILED: " + why)
     loaded = [l for l in out.splitlines() if "loaded correctly" in l]
     # SKSE logs one "plugin <name>.dll (...)" line per DLL it finds; msdia140.dll (Crash Logger's helper) is no plugin
     failed = [l for l in out.splitlines() if re.match(r"plugin \S.*\.dll \(", l, re.I) and "loaded correctly" not in l

@@ -11,16 +11,25 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    the DLL lists the runtime, and it checks that the Address Library file and SKSE's runtime DLL are laid.
 2. `stack.py menu --world NewWorld --coc ANWHelstrom`, the start proof. It starts the owner's own card command and passes only when
    SKSE reports the data loaded, with no DLL refused, no window other than the game's and no new crash log; it then
-   enters Helstrom from the main menu as a fresh character (`coc`, typed into the console) and passes only when the
-   game still runs there 90 s later, with no popup or crash, keeping a still at C:\argonia\logs\start-proof-<cell>.png. Both
+   waits 20 s for the main menu to settle (`ARGONIA_MENU_SETTLE` sets it), types `coc ANWHelstrom` into the console
+   (a still of the console before Enter is kept at C:\argonia\logs\start-proof-<cell>-console.png) and, 90 s later,
+   requires the game to be running with no popup or crash. A game standing at the main menu also meets that, so the
+   proof then holds the engine's own evidence that the world was entered: it types `save ArgoniaStartProof` into the
+   console (the game makes no save at the main menu), sends the save's header to the build VM and deletes the save.
+   `stack.py` passes ("IN-WORLD OK") only when the header names a location that contains the cell's name in the
+   travel menu (`newworld/sources/travel/menu.json`, "Helstrom" for ANWHelstrom); with no save it fails with "main
+   menu reached, world not entered", and with another location it fails as entered elsewhere. The rule is
+   `start_proof_verdict`, tested in `tools/tests/test_stack_start_proof.py`. The still of the world is kept at
+   C:\argonia\logs\start-proof-<cell>.png, for a person to look at, never as the evidence. Both
    `deploy.sh` and `places_deploy.sh` end with it. It never moves the player: walks in the world are the owner's. Before it sends anything, `places_deploy.sh` holds the world file, the place layer and the proving ground's plugin to their borders (`nwborders check`).
    After the 90 s it quits the game by the console's `qqq`, because the game writes its Papyrus log out only when
    it quits (a killed game left a log of 4 lines). It then reads that log (`Logs\Script\Papyrus.0.log`; `stack.ps1`
    sets Skyrim.ini `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script
    ("Cannot open store for class", "Unable to bind script", "base types do not match", "cannot be bound", "missing
    script") whose script is in neither allow-list. It also fails when the game did not quit by the console or no log
-   was written; a log that holds only its 4-line header (2 of 3 runs on 2026-12-01, the game had not written it out
-   when it quit) is reported as "PAPYRUS NOT READ" and does not fail the start. `PAPYRUS_ALLOW` in `tools/stack_check.py` accepts five property lines of the first read, each with
+   was written. A log that holds only its 4-line header is reported as "PAPYRUS NOT READ". Every such log so far
+   came from a start whose coc had not entered the world (no script runs at the main menu), so it is a sign of that
+   fault, which the save evidence now fails, not of a log written late. `PAPYRUS_ALLOW` in `tools/stack_check.py` accepts five property lines of the first read, each with
    its reason: four vanilla MQ101 scenes, whose aliases are empty because a coc start never runs the Helgen
    opening, and Odin's `ODN_PopulateList_Script`, whose Dawnguard spell list property points at a form of another
    type in Odin's own plugin.
