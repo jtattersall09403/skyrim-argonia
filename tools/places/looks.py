@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -132,6 +133,19 @@ def _hair_set(race: str, parts: list[dict], cats: list[str], cat: str) -> list[d
     return (longs if cat in ("long", "braids") else shorts) or parts
 
 
+HEAVY_WORK = re.compile(r"smith|guard|warden|cutter|hunter|loader|porter|labour|fisher|boat|oar|miner|smelter|soldier", re.I)
+LIGHT_WORK = re.compile(r"scribe|priest|scholar|healer|elder|seer|mystic|clerk|beggar", re.I)
+WEALTH_BIAS = {"W1": -8, "W2": -4, "W4": 6, "W5": 10}
+
+
+def build_bias(row: dict) -> float:
+    """Weight follows the person: heavy work builds bulk, light work and old age leave a person slighter, wealth
+    feeds them (added to the profile's draw, then held inside 0 to 100)."""
+    t = f"{row.get('trade') or ''} {row.get('role') or ''}"
+    return (15.0 * bool(HEAVY_WORK.search(t)) - 12.0 * bool(LIGHT_WORK.search(t))
+            + WEALTH_BIAS.get(str(row.get("wealth") or ""), 0))
+
+
 def person_look(cfg: dict, parts: dict, row: dict, salt: int = 0) -> dict:
     """A person's own look, from their race, sex, culture or people and their id (deterministic), as the record
     takes it: head parts, face morphs and parts, tint layers, skin tone and weight. A row's own `look` (a named or
@@ -147,7 +161,8 @@ def person_look(cfg: dict, parts: dict, row: dict, salt: int = 0) -> dict:
             pick[k] = own[k]
         elif k in p:
             pick[k] = _pick(p[k], _seed(pid, k))
-    weight = float(own["weight"]) if "weight" in own else _within(p["weight"], _seed(pid, "weight"))
+    weight = float(own["weight"]) if "weight" in own else \
+        max(0.0, min(100.0, _within(p["weight"], _seed(pid, "weight")) + build_bias(row)))
     by_type = rp["head_parts"]
     heads = []
     for d in rp["defaults"]:
@@ -201,7 +216,8 @@ def face_distance(a: dict, b: dict) -> float:
               + 1.0 * (set(a["head_parts"][:-1]) != set(b["head_parts"][:-1])))
     shape = (min(1.0, 4 * abs(sa["value"] - sb["value"])) + 0.5 * sum(x != y for x, y in zip(a["face_parts"], b["face_parts"]))
              + min(1.5, 6 * sum(abs(x - y) for x, y in zip(a["morphs"], b["morphs"])) / max(1, len(a["morphs"])))
-             + min(0.5, abs(a["weight"] - b["weight"]) / 100))
+             + min(0.5, abs(a["weight"] - b["weight"]) / 100)
+             + min(0.5, 10 * abs(a.get("height", 1.0) - b.get("height", 1.0))))
     return round(glance + (shape if glance else min(shape, NEAR_FACE - 0.01)), 3)
 
 

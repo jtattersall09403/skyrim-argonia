@@ -170,7 +170,10 @@ People of one place look and sound like different people, as a Skyrim village's 
   and mouth, weight and height, inside what the race's own people span), baked by the Creation Kit at the build. The
   place's faces are drawn together (`place_looks`): a face that reads like one already given at walking distance (the
   same crest, skin and markings, whatever its shape) is drawn again, and `faces` fails a pair that still does
-  (`near_face`). A row's `look` pins any choice by hand. The source person gives only body, kit and behaviour data,
+  (`near_face`). The body is drawn with the face: weight follows the trade and wealth (heavy work heavier, light work
+  slighter, `build_bias`), height varies within 0.95 to 1.05, and the body's tone is the face's own skin-tone preset
+  (the record's texture lighting is set from it), so head and body never part at the neck; the distance counts
+  height and build too. A row's `look` pins any choice by hand. The source person gives only body, kit and behaviour data,
   never the face. Each person is also built
   on a source person of their own: one source person serves one person of a place, while the held sources of that
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one

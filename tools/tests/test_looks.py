@@ -121,6 +121,8 @@ def test_an_authored_look_wins_and_a_shared_look_is_found():
     # the same crest, skin and markings with only the face's shape changed still reads alike at walking distance
     shaped = dict(a, morphs=[m * 0.5 for m in a["morphs"]], weight=a["weight"] - 20)
     assert [c for c, _, _ in looks.look_findings(parts, rows, {"x.a": a, "x.b": shaped})] == ["near_face"]
+    smith, scribe = dict(row, id="x.s", look={}, trade="smith"), dict(row, id="x.s", look={}, trade="scribe")
+    assert looks.person_look(cfg, parts, smith)["weight"] > looks.person_look(cfg, parts, scribe)["weight"]
     free = {"x.a": dict(row, look={}), "x.b": dict(row, id="x.b", look={})}
     drawn = looks.place_looks(cfg, parts, list(free.values()))
     assert looks.face_distance(drawn["x.a"], drawn["x.b"]) >= looks.NEAR_FACE
