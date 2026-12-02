@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
 <title>Black Marsh Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -549,7 +551,7 @@ function showPlace(id) {
     ["Morrowind cell", `<span class="mono">${p.cell[0]}, ${p.cell[1]}</span>`],
     ["Skyrim cell", `<span class="mono">${p.skyrim_cell[0]}, ${p.skyrim_cell[1]}</span>`],
     ["Game position", `<span class="mono">${p.world[0]}, ${p.world[1]}</span>`],
-    ["Worldspace", WS.places[p.id] ? esc(WS.places[p.id]) + (WS.worlds[0] && WS.places[p.id] !== WS.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
+    ["Worldspace", WSP.places[p.id] ? esc(WSP.places[p.id]) + (WSP.worlds[0] && WSP.places[p.id] !== WSP.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
     ["Also called", p.alias.length ? p.alias.map(esc).join(", ") : null],
     ["Canon page", p.lore ? `<a href="https://en.uesp.net/wiki/${encodeURIComponent(p.lore.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(p.lore)}</a>` : null],
   ].filter(f => f[1] != null && f[1] !== "");
@@ -857,10 +859,10 @@ function limitWhere(o) {       // in words: how far the origin moves from where 
 }
 // ---- the worldspaces (docs/design/worldspaces.md): the mainland and each isle, its border where the player meets
 // "You cannot go that way"; an isle is reached only by its boat, a loading screen between
-const WS = D.worldspaces || { worlds: [], places: {} };
+const WSP = D.worldspaces || { worlds: [], places: {} };
 function drawWorldspaces() {
   ctx.save();
-  WS.worlds.forEach((w, i) => {
+  WSP.worlds.forEach((w, i) => {
     if (w.p.length < 6) return;
     ctx.strokeStyle = i === 0 ? "#ffd34d" : "#6fd3ff"; ctx.lineWidth = 3 / view.s; ctx.setLineDash(i === 0 ? [] : [8 / view.s, 5 / view.s]);
     ctx.beginPath(); ctx.moveTo(w.p[0], w.p[1]); for (let k = 2; k < w.p.length; k += 2) ctx.lineTo(w.p[k], w.p[k + 1]); ctx.closePath(); ctx.stroke();

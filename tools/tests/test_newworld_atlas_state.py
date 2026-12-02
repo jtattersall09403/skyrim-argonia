@@ -36,3 +36,14 @@ def test_travel_change_makes_atlas_behind(tmp_path: Path):
     route = tmp_path / a.DB / "travel_route.jsonl"
     route.write_text(route.read_text().replace('"fare":', '"fare":1', 1))
     assert "Atlas behind" in (a.check(tmp_path, rec) or "")
+
+
+def test_a_partial_publish_is_refused():
+    """The Atlas is marked published only when the artifact serves exactly the built files, so a republish of some
+    files can never leave the page and its files out of step unnoticed."""
+    built = {"index.html": "a", "water_shapes.json": "b"}
+    same = {"files": [{"path": "index.html", "sha256": "a"}, {"path": "water_shapes.json", "sha256": "b"}]}
+    assert a.served_faults(same, built) == []
+    bad = a.served_faults({"files": [{"path": "index.html", "sha256": "old"}, {"path": "gone.json", "sha256": "c"}]}, built)
+    assert bad == ["missing on the artifact: water_shapes.json", "served but not built: gone.json",
+                   "differs from the build: index.html"]

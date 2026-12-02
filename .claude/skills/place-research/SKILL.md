@@ -111,10 +111,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    with people, an ore vein only with a mine) show 0 problems. A water fault is fixed in the record's words, never by moving the place.
 3. Text review (the `text-review` skill) by someone other than the writer: reader passes over the exported prose,
    the rewrites applied, then the linter at 0 hard hits.
-4. Whenever the places or the travel network changed, rebuild the Atlas
-   (`~/.argonia/venv/bin/python -m tools.newworld.map_page`), publish `out/newworld/map/index.html` to
-   the url in `tools/newworld/atlas.json` with the Artifact tool (index.html alone unless the terrain or water
-   changed), then `python3 -m tools.newworld.atlas_state mark-published`.
+4. Whenever the places or the travel network changed, rebuild and republish the Atlas by the recipe in the
+   `world-build` skill (section 7, step 2): build, look, publish every file, prove the served files equal the
+   build with `python3 -m tools.newworld.atlas_state mark-published --served <list_files answer>`.
 
 ## Change a record narrowly
 

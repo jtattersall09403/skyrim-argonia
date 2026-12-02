@@ -1,7 +1,9 @@
 """Whether the published Atlas (the new world's map page) is current with the place records and the fast travel network it shows.
 
     python3 -m tools.newworld.atlas_state check            # exit 1 when the Atlas is behind
-    python3 -m tools.newworld.atlas_state mark-published   # after publishing out/newworld/map/index.html
+    python3 -m tools.newworld.atlas_state mark-published --served FILE
+        # after publishing every file of out/newworld/map: FILE is the artifact's list_files answer saved as JSON;
+        # refused unless the served files are exactly the build's, path by path and sha256 by sha256
 
 Runs on system python3 (no numpy). The tables are the ones tools/newworld/map_page.py reads for places and regions.
 """
@@ -24,6 +26,7 @@ TABLES = (
 TEMPLATE = Path("tools/newworld/map_page.html")
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
+BUILD = Path("out/newworld/map")   # the built page and its files, as tools/newworld/map_page.py writes them
 MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css")
 PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
 
@@ -58,8 +61,25 @@ def check(root: Path = ROOT, path: Path = RECORD) -> str | None:
         return None
     return (f"Atlas behind: the place records are at {now}, the published page at {rec.get('published_hash')}. "
             f"Rebuild and republish it ({rec.get('url', 'no url recorded')}): "
-            "~/.argonia/venv/bin/python -m tools.newworld.map_page; publish out/newworld/map/index.html to that url; "
-            "python3 -m tools.newworld.atlas_state mark-published")
+            "~/.argonia/venv/bin/python -m tools.newworld.map_page; publish every file of out/newworld/map to that url "
+            "(publish_files, mode replace); save its list_files answer; "
+            "python3 -m tools.newworld.atlas_state mark-published --served <that file>")
+
+
+def build_files(root: Path = ROOT) -> dict:
+    """{served path: sha256} of every file of the built page."""
+    d = root / BUILD
+    return {p.relative_to(d).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(d.rglob("*")) if p.is_file()}
+
+
+def served_faults(served: dict, built: dict) -> list:
+    """How the served artifact differs from the build. served is list_files' answer ({"files": [{path, sha256}]})."""
+    got = {f["path"]: f.get("sha256") for f in served.get("files", [])}
+    bad = [f"missing on the artifact: {p}" for p in sorted(built.keys() - got.keys())]
+    bad += [f"served but not built: {p}" for p in sorted(got.keys() - built.keys())]
+    bad += [f"differs from the build: {p}" for p in sorted(built.keys() & got.keys()) if got[p] != built[p]]
+    return bad
 
 
 def main(argv: list[str]) -> int:
@@ -69,6 +89,14 @@ def main(argv: list[str]) -> int:
         print(msg or "Atlas current")
         return 1 if msg else 0
     if cmd == "mark-published":
+        if len(argv) != 3 or argv[1] != "--served":
+            print("mark-published needs --served FILE: the artifact's list_files answer, saved as JSON")
+            return 2
+        bad = served_faults(json.loads(Path(argv[2]).read_text()), build_files())
+        if bad:
+            print(f"not marked: the artifact does not serve the build ({len(bad)} files)")
+            print("\n".join(bad[:20]))
+            return 1
         rec = record()
         rec["published_hash"] = sources_hash()
         rec["published"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")

@@ -357,8 +357,10 @@ def water_shapes(rows: list) -> dict:
     for k, sl in enumerate(ndi.find_objects(r), 1):
         if sl is None:
             continue
-        y0, x0 = max(sl[0].start - 2, 0), max(sl[1].start - 2, 0)
-        m = (r[y0:sl[0].stop + 2, x0:sl[1].stop + 2] == k).astype(np.float32)
+        # padded with dry ground on every side, so a body touching the raster's edge still traces as closed rings
+        # (an open contour closed by the page joins its two far ends: one straight edge across the map)
+        y0, x0 = sl[0].start - 2, sl[1].start - 2
+        m = np.pad((r[sl] == k).astype(np.float32), 2)
         m = ndi.gaussian_filter(m, 1.2)
         rings = []
         for c in find_contours(m, 0.5):
@@ -372,6 +374,21 @@ def water_shapes(rows: list) -> dict:
         if rings:
             out[k] = rings
     return out
+
+
+def shape_faults(shapes: dict, w: float, h: float) -> list:
+    """What is wrong with the traced water rings: a ring not closed or a point outside the map. The page fills each
+    ring, so an open one is closed by a straight edge between its two far ends: a huge wedge of water across the map.
+    (A long straight edge in itself is fine: the simplified outline of a straight shore.)"""
+    bad = []
+    for k, rings in shapes.items():
+        for r in rings:
+            xs, ys = r[0::2], r[1::2]
+            if (xs[0], ys[0]) != (xs[-1], ys[-1]):
+                bad.append(f"body {k}: a ring not closed")
+            if min(xs) < 0 or min(ys) < 0 or max(xs) > w or max(ys) > h:
+                bad.append(f"body {k}: a ring outside the map")
+    return bad
 
 
 def place_maps() -> dict:
@@ -427,8 +444,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     if wb:
         rows = json.loads((f.OUT / "water_classified.json").read_text())
-        (OUT / "water_shapes.json").write_text(json.dumps(water_shapes(rows), separators=(",", ":")))
         r = np.asarray(Image.open(f.OUT / "water_classified.png")).astype(np.int32)
+        shapes = water_shapes(rows)
+        bad = shape_faults(shapes, r.shape[1] * SCALE, r.shape[0] * SCALE)
+        if bad:
+            raise SystemExit("water shapes: " + "; ".join(bad[:5]))
+        (OUT / "water_shapes.json").write_text(json.dumps(shapes, separators=(",", ":")))
         rgb = np.zeros(r.shape + (3,), np.uint8)
         rgb[..., 0], rgb[..., 1] = r % 256, r // 256          # body number = red + 256 * green, for tapping
         Image.fromarray(rgb).save(OUT / "water_index_rgb.png", optimize=True)
