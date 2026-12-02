@@ -1726,3 +1726,11 @@ hand.
   is delivered or when only a blocking call of his remains.
 - A further world rebuild is allowed where it is necessary, for example when the rebuild at the end shows faults
   that need fixing; rebuilds along the way for convenience are still not wanted (owner, in session, same day).
+
+## 2026-12-02: spell crafting is dropped (decided for the owner while unattended, #118 item 55)
+
+- The owner asked "Do we need spell crafting?... Can we just drop it? It was always a nice to have for me rather
+  than essential", and left the lead to decide for him. No quest, person, place or story row depends on it, the mod
+  and its helper were never in the game, and keeping it costs days of work. It is dropped: the book of spellmaking,
+  the two mods (Fourth Era Spell-Crafting, Dynamic Persistent Forms) and the Sisei-Xul's gift leave the plan. Lore
+  still allows spellmaking to exist. He can reverse it with `spell crafting: keep it`.
