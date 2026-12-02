@@ -37,7 +37,7 @@ from tools.newworld.world import units as su
 REPO = Path(__file__).resolve().parents[3]
 DB = REPO / "newworld/story/data/db"
 WORLD = "ArgoniaBlackMarsh"
-START_PLACE = "stormhold"  # land.py's start place: its marker is the one discovered at the start
+START_PLACE = "outpost-m13-m65"  # teleports.py START_PLACE: a new game starts there, its marker discovered at the start
 LEVELS = (4, 8, 16, 32)
 SCOPE = REPO / "out/newworld"  # scope_cells.json, margin_cells.json (tools/newworld/tiles.py scope)
 MAP_MARGIN = 3  # cells the pan box keeps inside the built cells: Tamriel's least (south: box -40, LAND to -43)

@@ -26,7 +26,8 @@ and CLEAR from every placed object (a built place's buildings by their footprint
 ground: newworld/places/<id>/, the places plugin's own content); when the own cell has none, the nearest such sample in the cells around (named
 in the list as a neighbour cell, the place being on water); a place on water with no dry land within SEARCH_CELLS
 (a seabed ruin, a wreck at sea) lands on the water's surface above its centre. Two places in one cell share its name (the first by
-importance names it). The start cell keeps NewWorld.cs's name, ArgoniaNWStart.
+importance names it). A new game starts at START_PLACE's landing: teleports.json's "start" is where NewWorld.cs lays the
+start marker, and its cell keeps NewWorld.cs's name, ArgoniaNWStart (the start place's own teleport is that cell).
 """
 from __future__ import annotations
 
@@ -49,6 +50,7 @@ DB = REPO / "newworld/story/data/db"
 PLACES = REPO / "newworld/places"  # the built places: their exterior refs and land patches are in the places plugin
 WORLD = "ArgoniaBlackMarsh"
 START_CELL = "ArgoniaNWStart"  # NewWorld.cs StartCell: the start marker's cell
+START_PLACE = "outpost-m13-m65"  # Ashgate Landing: a new game starts at its landing (owner, #118, 2026-12-02)
 LAND_MIN = 8.0  # units above the water: one VHGT step
 SLOPE_MAX = 32.0  # units of height change per sample (128 units): about 14 degrees
 CLEAR = 96.0  # units from any placed object (a trunk, a rock)
@@ -237,28 +239,13 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
     file is written and the world's placed objects, not yet placed on this land, keep nothing clear."""
     g = grid(plugin)
     h = ground(plugin, g, built)
-    man = json.loads((plugin / "land" / "manifest.json").read_text())
-    start_cell = tuple(man["marker"]["cell"])
     cells = json.loads((plugin / "cells.json").read_text())["cells"]
     refs = refs_by_cell(plugin, built, world_refs)
     places = [json.loads(ln) for ln in (DB / "place.jsonl").read_text().splitlines() if ln.strip()]
     places.sort(key=lambda p: (-(p.get("importance") or 0), p["id"]))
-    names: dict[tuple[int, int], str] = {start_cell: START_CELL}
-    taken = {START_CELL}
     out = []
 
-    def name_cell(cell, want):
-        c = tuple(cell)
-        if c in names:
-            return names[c], True
-        n, k = want, 2
-        while n in taken:
-            n, k = f"{want}{k}", k + 1
-        names[c] = n
-        taken.add(n)
-        return n, False
-
-    for p in places:
+    def place_landing(p):
         own = (int(p["world_x"] // su.CELL_UNITS), int(p["world_y"] // su.CELL_UNITS))
         if not (g.cx0 <= own[0] < g.cx0 + g.cells_x and g.cy_bottom <= own[1] <= g.cy_top):
             raise ValueError(f"{p['id']} lies outside the land grid")
@@ -274,6 +261,32 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
             if not p.get("on_water"):
                 raise ValueError(f"{p['id']}: no dry landing within {SEARCH_CELLS} cells")
             lnd = surface(g, p["world_x"], p["world_y"], own)
+        return own, lnd
+
+    # the start: the start place's landing, on dry clear ground facing the place
+    sp = next((p for p in places if p["id"] == START_PLACE), None)
+    if sp is None:
+        raise ValueError(f"the start place {START_PLACE} is not a place")
+    slnd = place_landing(sp)[1]
+    if slnd.get("surface"):
+        raise ValueError(f"the start place {START_PLACE} has no dry landing")
+    start = {"place": START_PLACE, **{k: slnd[k] for k in ("x", "y", "z", "rot_z", "cell", "ground")}}
+    names: dict[tuple[int, int], str] = {tuple(start["cell"]): START_CELL}
+    taken = {START_CELL}
+
+    def name_cell(cell, want):
+        c = tuple(cell)
+        if c in names:
+            return names[c], True
+        n, k = want, 2
+        while n in taken:
+            n, k = f"{want}{k}", k + 1
+        names[c] = n
+        taken.add(n)
+        return n, False
+
+    for p in places:
+        own, lnd = place_landing(p)
         n, shared = name_cell(lnd["cell"], coc_name(p["name"]))
         out.append({"kind": "place", "id": p["id"], "what": p["name"], "place_cell": list(own), "coc": n,
                     "shared": shared, "on_water": bool(p.get("on_water")), **lnd})
@@ -291,6 +304,7 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
         out.append({"kind": w.get("kind", "walk"), "id": w["name"], "check": w["check"], "what": w["what"], "water": w["water"],
                     "place_cell": list(near), "coc": n, "shared": shared, **lnd})
     doc = {"build_id": g.build_id, "world": WORLD, "marker_base": "000032:Skyrim.esm",  # COCMarkerHeading
+           "start": start,
            "cells": [{"coc": n, "cell": list(c)} for c, n in sorted(names.items(), key=lambda kv: kv[1]) if n != START_CELL],
            "teleports": out}
     if not write:
@@ -311,6 +325,17 @@ def markdown(doc: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def start_faults(doc: dict) -> list[str]:
+    """The start is START_PLACE's own landing, in the cell named START_CELL."""
+    st = doc.get("start") or {}
+    own = next((t for t in doc["teleports"] if t["kind"] == "place" and t["id"] == START_PLACE), None)
+    if st.get("place") != START_PLACE or own is None:
+        return [f"the start is not at {START_PLACE}'s landing"]
+    if (own["coc"], own["x"], own["y"], own["cell"]) != (START_CELL, st["x"], st["y"], st["cell"]):
+        return [f"the start ({st['x']:.0f}, {st['y']:.0f}) is not {START_PLACE}'s landing in {START_CELL}"]
+    return []
+
+
 def check(plugin: Path, built: Path | None = PLACES) -> list[str]:
     """Faults: a landing not above the water (itself and its neighbours), not in its named cell, a place landing
     outside its own cell while its own cell has dry land, a landing inside a placed object's keep-out (a world ref,
@@ -323,6 +348,7 @@ def check(plugin: Path, built: Path | None = PLACES) -> list[str]:
     bad = []
     if doc["build_id"] != g.build_id:
         bad.append(f"teleports.json is of build {doc['build_id']}, the land is {g.build_id}")
+    bad += start_faults(doc)
     seen: dict[str, tuple] = {}
     for c in doc["cells"]:
         if seen.setdefault(c["coc"], tuple(c["cell"])) != tuple(c["cell"]):

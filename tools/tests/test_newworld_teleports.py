@@ -106,6 +106,7 @@ def test_a_places_own_arrival_point_is_its_landing(tmp_path, monkeypatch):
     (db / "place.jsonl").write_text(json.dumps({"id": "pg", "name": "Proving Ground", "world_x": cx, "world_y": cy}) + "\n")
     monkeypatch.setattr(tp, "DB", db)
     monkeypatch.setattr(tp, "WALK", [])
+    monkeypatch.setattr(tp, "START_PLACE", "pg")
     assert tp.arrival(built, "pg") is None
     (built / "pg" / "arrival.json").write_text(json.dumps({"x": cx - 1600, "y": cy, "face": [cx, cy], "why": "post 1"}))
     lnd = tp.build(p, built, write=False)["teleports"][0]
@@ -132,6 +133,7 @@ def test_landings_prove_every_teleport_before_the_plants_are_placed(tmp_path, mo
     (db / "place.jsonl").write_text(json.dumps({"id": "helstrom", "name": "Helstrom", "world_x": cx, "world_y": cy}) + "\n")
     monkeypatch.setattr(tp, "DB", db)
     monkeypatch.setattr(tp, "WALK", [])
+    monkeypatch.setattr(tp, "START_PLACE", "helstrom")
     assert tp.main(["landings", "--plugin", str(p)]) == 0
     assert "1 found" in capsys.readouterr().out and not (p / "map").exists()     # nothing written
     early = tp.build(p, None, write=False, world_refs=False)["teleports"][0]
@@ -142,3 +144,25 @@ def test_landings_prove_every_teleport_before_the_plants_are_placed(tmp_path, mo
     monkeypatch.setattr(tp, "WALK", [{"name": "ANWWalkPond", "check": "G", "what": "a pond", "water": "pond", "near": [-3, -150]}])
     assert tp.main(["landings", "--plugin", str(p)]) == 1
     assert "ANWWalkPond: no bank of pond" in capsys.readouterr().out
+
+
+def test_a_new_game_starts_at_ashgate_landings_landing(tmp_path, monkeypatch):
+    """The start is Ashgate Landing's own landing, in the cell coc ArgoniaNWStart names (owner, #118)."""
+    rows = [json.loads(x) for x in (tp.DB / "place.jsonl").read_text().splitlines() if x.strip()]
+    assert next(p["name"] for p in rows if p["id"] == tp.START_PLACE) == "Ashgate Landing"
+    from tools.newworld.world import mapdata
+    assert mapdata.START_PLACE == tp.START_PLACE      # its map marker is the one known at the start
+    h = np.full((32 + 1, 32 + 1), 50.0)
+    p, g = world(tmp_path, h, cx0=-3, cy_top=-149)
+    cx, cy = -3 * 4096 + 2048.0, -149 * 4096 + 2048.0
+    db = tmp_path / "db"
+    db.mkdir()
+    (db / "place.jsonl").write_text(json.dumps({"id": tp.START_PLACE, "name": "Ashgate Landing", "world_x": cx, "world_y": cy}) + "\n")
+    monkeypatch.setattr(tp, "DB", db)
+    monkeypatch.setattr(tp, "WALK", [])
+    doc = tp.build(p, None, write=False)
+    own = doc["teleports"][0]
+    assert doc["start"]["place"] == tp.START_PLACE and own["coc"] == tp.START_CELL
+    assert (doc["start"]["x"], doc["start"]["y"]) == (own["x"], own["y"]) and tp.start_faults(doc) == []
+    doc["start"]["place"] = "stormhold"
+    assert tp.start_faults(doc)

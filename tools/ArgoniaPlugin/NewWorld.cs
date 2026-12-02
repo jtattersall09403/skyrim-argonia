@@ -47,7 +47,18 @@ static class NewWorld
         public int G(string k) => Grid.GetProperty(k).GetInt32();
         public string Dir = "";
         public string BuildId => Root.GetProperty("build_id").GetString()!;
-        public JsonElement Marker => Root.GetProperty("marker");
+        // the start marker: the start place's landing (teleports.json "start", tools/newworld/teleports.py START_PLACE,
+        // Ashgate Landing), which the map stage writes before the file; the fixed base's own marker only without it
+        public JsonElement Marker
+        {
+            get
+            {
+                var tj = Path.Combine(Path.GetDirectoryName(Dir)!, "map", "teleports.json");
+                if (File.Exists(tj) && JsonDocument.Parse(File.ReadAllText(tj)).RootElement.TryGetProperty("start", out var st))
+                    return st;
+                return Root.GetProperty("marker");
+            }
+        }
     }
 
     // The ground patches' row of cells (tools/newworld/world/patches.py) when one is written, else the fixed base's
