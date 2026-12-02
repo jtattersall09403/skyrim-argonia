@@ -35,7 +35,7 @@ end. The rebuild is now running, as the last part of this reply explains.
 **Magic proposal feedback**
 
 - One proposal, from broad research of the Nexus, replaces the options: `docs/research/magic/PROPOSAL.md`, with its
-  tables as data in `newworld/sources/magic/magic.json`. It covers the alchemy mod, the spellmaking mod, the nature
+  tables as data in `newworld/sources/magic/magic.json`. It covers the alchemy mod, the nature
   arts mod, Magic Expanded, Mark and Recall at Morrowind's level, Argonian destruction and conjuration, communion
   worked out for each tree and tree minder, the Argonian magic faction, whether the ecology really gives disease and
   poison, and Call the Wind taken out.

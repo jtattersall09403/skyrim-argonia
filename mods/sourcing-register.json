@@ -2196,24 +2196,6 @@
   "notes": "credited at first use (docs/phases/nw-magic.md M2)"
  },
  {
-  "name": "Dynamic Persistent Forms (Nexus 116001)",
-  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/116001?tab=files&file_id=494598",
-  "version": "2.21 (mods/dependencies.json row dynamic-persistent-forms)",
-  "licence": "none stated",
-  "used_by": "the Argonia profile (laid by infra/gpu-box/stack.py; the player downloads it): the library Fourth Era Spell-Crafting needs",
-  "linked_or_forked_by": "none: depended on as the player’s own download",
-  "notes": "credited at first use (docs/phases/nw-magic.md M2)"
- },
- {
-  "name": "Fourth Era Spell-Crafting (Nexus 157287)",
-  "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/157287?tab=files&file_id=690661",
-  "version": "1.0 (mods/dependencies.json row fourth-era-spell-crafting)",
-  "licence": "none stated",
-  "used_by": "the Argonia profile (laid by infra/gpu-box/stack.py; the player downloads it): spellmaking, its book given only at Helstrom after three communions (owner, #105; docs/phases/nw-magic.md)",
-  "linked_or_forked_by": "none: depended on as the player’s own download",
-  "notes": "credited at first use (docs/phases/nw-magic.md M2)"
- },
- {
   "name": "Apothecary - An Alchemy Overhaul (Nexus 52130)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/52130?tab=files&file_id=447818",
   "version": "1.3.9 (mods/dependencies.json row apothecary)",

@@ -110,8 +110,7 @@ Use the **Argonia Travel** power and choose **Proving ground**. Then walk the st
   the first mark is replaced. The summon: Conjure Mudcrab costs 107 magicka and a new character has 100, so drink one
   Potion of Extra Magicka first, then cast it: a mudcrab stands beside you and fights for you until the spell ends.
   The spells are sold in places that are not built yet (Mark and Recall at Stormhold, Thorn and Soulrest; the summons
-  at Yulca and Hirecan), so this chest stands in for them. The book of spellmaking is not on this walk: it is given
-  at Helstrom's Hist after three communions, a quest line that is not built yet.
+  at Yulca and Hirecan), so this chest stands in for them.
 - **Post 10, Who must live (walk this one last, because it kills).** Ask Keeper 10 to begin and speak with his
   witness. Then kill Keeper 10. The station should fail, as it is meant to, with the message you would see if a main
   quest's person died. That ending counts as a PASS.

@@ -229,8 +229,7 @@ spell-groups.md:60-67 lists three: Chameleon (only as an enchantment; Still Wate
 | a native Conjuration summon for the Argonians | none in plan | Conjuration is all necromancy and atronachs in the plan (house-cardruhn.md:36); no marsh summon is promised anywhere |
 | anything for the Chime-Keepers, Island of Blackrose, Spray-Folk, Three Waters, Naka-Desh, Hutan-Tzel, Mine-Burners, Warden Marches | db/culture.jsonl | no plan line gives these cultures any magic, seller or blessing beyond a shrine blessing |
 
-Not in the plan at all: a Destruction seller; Master-level sellers; Mark/Recall; Levitate; potions of Alchemy beyond the named ones; any spellmaking service
-(magic-practice.md:88-89 licenses "spell vendors, spellmaking and enchanting services"; only enchanters exist).
+Not in the plan at all: a Destruction seller; Master-level sellers; Mark/Recall; Levitate; potions of Alchemy beyond the named ones; spellmaking (dropped by the owner, 2026-12-02: there is no spellmaking service; only enchanters exist).
 
 Counts: section 1a about 63 rows (spells, scrolls, powers, enchantments, blessings, potions), 15 Hist blessings, 13 spell sellers, 7 enchanters, 17 magic trainers, 4 named persons in db, 22 named persons or offices in section 2, 24 findings in section 4, 17 gaps in section 5.
 

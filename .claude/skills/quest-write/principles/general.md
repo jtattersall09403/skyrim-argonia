@@ -15,7 +15,7 @@ Binding for `quest-write` and `quest-review`. Each principle ends with its sourc
 | IN | [quest-shape-investigation](../../../../docs/research/writing/quest-shape-investigation.md) | `P` Principles, `M1` to `M8` Methods, `A` Anti-patterns, `D` Notes for the detectives' line |
 | TJ | [quest-shape-threat-and-journey](../../../../docs/research/writing/quest-shape-threat-and-journey.md) | `P` Principles, `M` Methods (by shape), `D` Writing directions, `A` Anti-patterns |
 | OT | [quest-shape-otherworldly](../../../../docs/research/writing/quest-shape-otherworldly.md) | `P` Principles, `M1` to `M7` Methods, `A` Anti-patterns |
-| CC | [choice-and-consequence](../../../../docs/research/writing/choice-and-consequence.md) | `P` Principles, `WS` What the sources establish, `K` The kinds of consequence, `SM` Spellmaking |
+| CC | [choice-and-consequence](../../../../docs/research/writing/choice-and-consequence.md) | `P` Principles, `WS` What the sources establish, `K` The kinds of consequence |
 | GK | [outcome-kinds](../../../../docs/research/skyrim/outcome-kinds.md) | the table's rows, by kind |
 
 ## What a quest may use

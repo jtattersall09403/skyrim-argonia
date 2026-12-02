@@ -66,7 +66,7 @@ writes a record with a condition and nothing runs. Morrowind's mechanism is from
 | a later quest easier or harder | journal indices read by later lines | a stage or global read by later lines | a stored number read by later lines |
 | vampirism, lycanthropy and their cures | `PCVampire`, `BecomeWerewolf` and their quests [S] | the vanilla vampire and werewolf quests' own scripts | not given: they need watching (hunger, transformations) |
 | a follower | `AiFollow` | a follower framework | never: nobody walks for a quest |
-| spellmaking | the spellmaker service | none; mods add it (proposal in [choice-and-consequence](../writing/choice-and-consequence.md), "Spellmaking") | later, a plugin of ours |
+| spellmaking | the spellmaker service | dropped by the owner, 2026-12-02: not in the game | none |
 
 Every "Ours" word is in the quest form now, through the compiler, the rules, `sketch`, the paper game, `ARG_Effects`,
 the builder and the reader ([quest-form](../../design/quest-form.md)); `open_recipe` and `learn_ingredient` are the

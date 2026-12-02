@@ -116,36 +116,6 @@
    "without": "Teel-Fen Weir's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
   },
   {
-   "id": "fourth-era-spell-crafting",
-   "nexus": 157287,
-   "file": 690661,
-   "set": "extended",
-   "dll": "EM03SpellCrafting.dll",
-   "needs": [
-    "address-library",
-    "engine-fixes",
-    "skse-menu-framework",
-    "dynamic-persistent-forms"
-   ],
-   "lines": [
-    "the book of spellmaking, given only at Helstrom after three communions"
-   ],
-   "patch": "its one dialogue branch (the College's enchanting teacher handing out the book) turned off",
-   "fallback": "our own SKSE plugin only if it fails to load when first played (owner, #105)",
-   "held": "its DLL cannot run on 1.7.104 (#117): the row is held in mods/dependencies.json until a 1.7 build exists; the fallback applies"
-  },
-  {
-   "id": "dynamic-persistent-forms",
-   "nexus": 116001,
-   "file": 494598,
-   "set": "extended",
-   "dll": "DynamicPersistentForms.dll",
-   "lines": [
-    "library under Fourth Era Spell-Crafting"
-   ],
-   "held": "SKSE 2.3.1 refuses its 2.21 DLL on 1.7.104 (#117): held with Fourth Era Spell-Crafting"
-  },
-  {
    "id": "apothecary",
    "nexus": 52130,
    "file": 447818,
@@ -392,8 +362,7 @@
    "seafalls (beyond any Hist's reach)"
   ],
   "learning": "the learn_power block: the minder sends the player to the scar (marker); a trigger round the tree plays QSTWordWallWhisper2DLPSD, the scar loops QSTWordWallGlowLPSD; activating the scar (an activator of ours placed by the place's story step) plays the Greybeards' word-giving look, LearnWordImod, UIShoutLearnSingle, then teach_spell",
-  "endings": "Use: every power gives its stronger copy; Take and Give: every communion power is taken (owner, #105)",
-  "spellmaking": "after three communions a Sisei-Xul tree-minder gives the book of spellmaking at Helstrom's Hist (give_item in the Sisei-Xul line); the book is never sold or found"
+  "endings": "Use: every power gives its stronger copy; Take and Give: every communion power is taken (owner, #105)"
  },
  "communion": [
   {
@@ -897,8 +866,7 @@
    "aroxhu",
    "tsonac"
   ],
-  "people_cast": "grave-singers Turn Undead and Circle of Protection against bog blights; alchemists throw poison; healers Fast Healing",
-  "guards": "the book of spellmaking, given only to a player who has heard three trees"
+  "people_cast": "grave-singers Turn Undead and Circle of Protection against bog blights; alchemists throw poison; healers Fast Healing"
  },
  "tomes_found": {
   "velothi-ruin": "the planned Adept tomes",
@@ -926,7 +894,7 @@
   },
   {
    "line": "sisei-xul",
-   "what": "the book of spellmaking after three communions; the rank sellers at Helstrom, Aroxhu and Tsonac"
+   "what": "the rank sellers at Helstrom, Aroxhu and Tsonac"
   },
   {
    "line": "shadowscales",
