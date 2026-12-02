@@ -149,3 +149,4 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "handover", "sub": "", "kind": "checking", "start": 1796167680.91, "end": 1796167681.34, "secs": 0.4, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796157619", "args": "tribal-camp-m2-m68", "counts": {}}
 {"t": "phase", "at": 1796167834.16, "name": "landing", "note": "", "pass": "p1796157619"}
 {"t": "pass", "at": 1796167924.52, "edge": "end", "what": "signs and banners: review and hang (#108 item 37)", "pass": "p1796157619"}
+{"t": "pass", "at": 1796246310.34, "edge": "start", "what": "#118: fire seated with its light, cage raised and door hung, rocks into the ground; arrival.json; banners; parity findings", "id": "p1796246310", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/agent-a3b75953a33476be3", "branch": "worktree-agent-a3b75953a33476be3"}
