@@ -230,4 +230,4 @@ def test_the_place_deploy_holds_its_plugins_to_their_borders():
     s = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
     i = s.index("nwborders check")
     assert '"$esm" "$esp"' in s and "ArgoniaProvingGround.esp" in s
-    assert i < s.index('run.sh" ps') and "exit 1" in s[i:i + 300]
+    assert i < s.index('stream_raw') and "exit 1" in s[i:i + 300]

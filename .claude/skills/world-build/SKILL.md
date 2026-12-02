@@ -275,7 +275,9 @@ stale beyond this build. The order keeps every long job on a world file that can
    Nothing below starts on a world file that is not settled.
 4. **The play machine's copy.** `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map` and
    `infra/gpu-box/lod.sh send` (the skill `world-lod`, section 5): the world file with its map data and LOD plan
-   is on the play machine, and its hash is recorded here.
+   is on the play machine, and its hash is recorded here. Never under the owner's stream: `infra/gpu-box/run.sh
+   streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh send` asks the same guard first and
+   refuses at once (exit 4) while a stream is live; run it again when the stream has ended.
 5. **Each built place the run left stale**, before any LOD is built over it.
    `python3 -m tools.places worldparts <place_id>` says whether the world records under its ground bundle or its
    build moved, and which; a place it calls current needs nothing. With the base fixed, only a world patch in the

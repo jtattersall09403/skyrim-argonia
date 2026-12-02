@@ -8,6 +8,10 @@
 #                              C:\argonia\tools\<id> (never Data; sent again only when the archive changed)
 #   lod.sh models              the far-off models of the heavy bases (tools/newworld/world/lodmodels.py) into
 #                              out/newworld/lodmodels/, then the plan again (they change it): part of map
+#   (send, preflight, run, survey, selftest and stage with NW_LOD=1 write game files on the machine or start a program
+#   there: each first asks the one stream guard (stream_guard.sh) and refuses at once, exit 4, while the owner is
+#   streaming (exit 5 when the state cannot be read), never waiting; map, tools, models, keys, check, archive and
+#   read-machine do neither. `run.sh streaming` prints streaming | idle | stopped.)
 #   lod.sh send                the ESM to C:\argonia\ours\newworld\, the .lod, the plan files and the LOD models to
 #                              C:\argonia\lod\ (each when changed)
 #   lod.sh preflight           every check that needs no long step, one "FAULT ..." line each (exit 1 on any): the
@@ -352,6 +356,11 @@ do_archive() {
 }
 
 cmd=${1:-}; shift || true
+# never under the owner's stream: these steps lay the world file and LOD in the game's folders or start the LOD tools
+. "$here/stream_guard.sh"
+case "$cmd:${NW_LOD:-0}" in
+  send:*|preflight:*|run:*|survey:*|selftest:*|stage:1) stream_guard || exit $? ;;
+esac
 case "$cmd" in
   map) do_map ;;
   models) do_models ;;

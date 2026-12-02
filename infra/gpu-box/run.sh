@@ -10,6 +10,7 @@
 #   run.sh desktop '<powershell>'   run in the logged-in desktop session (GUI apps, display settings); waits
 #   run.sh start | stop             start or stop the instance
 #   run.sh up                       start it whatever its state: waits out a stop still in progress first
+#   run.sh streaming                read-only: print streaming | idle | stopped (unknown if unreadable); exit 0
 set -euo pipefail
 # Wait N seconds without CPU: read on a private FIFO opened read-write blocks until the timeout (a read on /dev/zero spun a core).
 idle_wait() { local f; f=$(mktemp -u); mkfifo "$f" && { read -r -t "$1" <> "$f" 2>/dev/null || true; rm -f "$f"; }; return 0; }
@@ -85,7 +86,7 @@ case "${1:-}" in
   start|stop|up) rm -f "$C/ip-$M" ;;
 esac
 case "${1:-}" in
-  machine|stop) ;;
+  machine|stop|streaming) ;;
   *) open_ssh ;;
 esac
 # No address (no such machine in its region, or stopped with a public address) fails here by name, not as ssh's
@@ -95,6 +96,7 @@ case "${1:-}" in
 esac
 case "${1:-}" in
   machine) echo "$M $(id)" ;;
+  streaming) . "$here/stream_guard.sh"; stream_state ;;
   ip) ip ;;
   ps) shift; ps "$*" ;;
   desktop)
@@ -163,5 +165,5 @@ Get-Content $o -EA SilentlyContinue' ;;
       [ "$s" != running ] && break; idle_wait 2
     done
     echo "stopping $M" ;;
-  *) sed -n '2,10p' "$0"; exit 2 ;;
+  *) sed -n '2,11p' "$0"; exit 2 ;;
 esac

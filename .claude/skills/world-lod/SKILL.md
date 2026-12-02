@@ -194,6 +194,11 @@ long step starts on a red preflight.
 
 ## 8. Deploy, read-back, walk
 
+- Every step that writes game files on the machine or starts a program there (`lod.sh send`, `preflight`, `run`,
+  `survey`, `selftest`, and `stage` with `NW_LOD=1`; `deploy.sh`; `places_deploy.sh`) asks one guard first
+  (`infra/gpu-box/stream_guard.sh`). While the owner is streaming it refuses at once, never waiting: `lod.sh` exits 4
+  (5 when the state cannot be read), saying nothing was sent; run it again when the stream has ended. Ask the state
+  alone with `infra/gpu-box/run.sh streaming` (`streaming`, `idle` or `stopped`).
 - The world file is laid by `lod.sh send` (the preflight and the stage run it): `C:\argonia\ours\newworld\`, which
   the NewWorld profile alone loads. `collect` lays the profile again with the LOD folder. The place layer follows
   with `infra/gpu-box/places_deploy.sh`; a changed mod stack with `python3 infra/gpu-box/stack.py stage` and its push.
