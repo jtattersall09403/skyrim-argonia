@@ -59,9 +59,9 @@ in one frame.
 - **Borders, as Bethesda's, measured with our reader.**
   - Skyrim.esm's `BorderRegionSkyrim` is one REGN with major flag 0x40 (Border Region), WNAM Tamriel, edge 0 and one
     RPLD polygon of 173 points. Dragonborn's `DLC2SolstheimBorderRegion` is the same with 8 points.
-  - Beyond Tamriel's border lie 5,775 of its 11,187 cells. Every one has LAND, and between them they hold 5,375 REFR
+  - Counted by each cell's centre, 5,775 of Tamriel's 11,187 cells lie beyond its border. Every one has LAND, and between them they hold 5,375 REFR
     (2% of the world's), 7 ACHR and 720 NAVM, all near the edge.
-  - Beyond Solstheim's border lie 33,831 cells with LAND, 1,644 REFR, 44 ACHR and 391 NAVM.
+  - Counted the same way, 33,831 of Solstheim's cells lie beyond its border, with LAND, 1,644 REFR, 44 ACHR and 391 NAVM.
 
   Ours follow the same pattern: one border REGN for each worldspace.
   - **The mainland's** polygon is the 64-cell square, pulled in so that it stops `clear_cells` (3) short of any
@@ -70,6 +70,32 @@ in one frame.
   - **An isle's** polygon is its box, pulled in the same way short of the mainland's land.
 
   Measured at the chosen origin, at least 4 cells of open water are left on every side.
+- **Borders in the cells.** The game knows where a border is only from the cells: each exterior cell lists its
+  worldspace's border region in its region list (XCLR) when the cell's square meets the inside of the border's
+  polygon, that is, when the two share some area. A cell whose square only touches the line from outside does not
+  list it, nor does any cell beyond it. Measured with `nwborders bethesda`:
+  - Tamriel lists `BorderRegionSkyrim` in exactly the 5,610 of its 11,186 grid cells that meet the inside, and in no
+    other cell. Solstheim lists `DLC2SolstheimBorderRegion` in exactly 599 of 34,557.
+  - The wider rule, "meets the inside or touches the line", names the same cells for both, because neither line runs
+    along a cell edge. Our lines do run along cell edges, so the rule is "meets the inside": a cell beyond our wall is
+    never listed.
+  - A cell that does not list its border is outside it to the game. The player cannot move there ("You cannot go
+    that way"), a move into it is refused, and the world map draws cloud over it. The clouds on Tamriel's map stand
+    beyond its border for this reason.
+
+  The rebuild's `border` stage writes these lists into the world file as it stands (`python -m
+  tools.newworld.border apply`, ArgoniaPlugin `nwborders apply`), after `esm`. It is a patch: run again, it changes
+  nothing, and it touches no other record. Scenery cells that meet a border list it too: 31 do. The mainland lists
+  its border in 16,342 cells, Aphon in 452 and Skeith in 361. The stage's check (`border check`, its output
+  `border-check.txt`):
+  - every cell of each worldspace lists its border by the rule, and no other cell does;
+  - every marker the game moves a player to lies inside its worldspace's border and bounds: the start, the travel
+    power's targets and the map markers;
+  - the rule still names exactly Bethesda's cells on Skyrim.esm and Dragonborn.esm.
+
+  A plugin over the world file that overrides a cell carries the cell's region list with it, and its override wins.
+  The place layer copies each exterior cell it overrides from the world file, so a place build after the `border`
+  stage carries the border. `nwborders check <esm> <plugin>...` holds the overrides of the plugins named to the rule.
 - **Ids.** `tools/newworld/idspace.py` has a row `worldspaces`, 0xE00000..0xEFFFFF. The water registry gives up that
   range: it uses ids only to 0x801F46.
 

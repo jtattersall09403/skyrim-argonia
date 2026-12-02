@@ -16,6 +16,7 @@ def main(argv=None) -> int:
     ap.add_argument("--from", dest="src", help="the real build to cut from (default: this tree's, else the main tree's)")
     ap.add_argument("--to")
     ap.add_argument("--force", action="append", default=[])
+    ap.add_argument("--patch", help="a patch stage over the block's file as it stands, and what reads it")
     a = ap.parse_args(argv)
     src = small.source(a.src)
     if a.cmd == "cut":
@@ -36,7 +37,7 @@ def main(argv=None) -> int:
     if a.cmd == "play":
         small.play()
         return 0
-    return small.run(src, a.to, tuple(a.force), plan_only=a.cmd == "plan")
+    return small.run(src, a.to, tuple(a.force), plan_only=a.cmd == "plan", patch=a.patch)
 
 
 if __name__ == "__main__":

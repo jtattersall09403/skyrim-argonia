@@ -24,6 +24,7 @@ switch (args.FirstOrDefault())
     case "inspect": Inspect.Run(args[1], args[2..]); break;
     case "quests": Study2.Run(args[1], args[2..]); break;
     case "newworld": return NewWorld.Run(args[1..]);
+    case "nwborders": return NewWorldBorders.Run(args[1..]);
     case "formids": return FormIds.Run(args[1..]);
     case "atmos": return NewWorldAtmosphere.Run(args[1..]);
     case "sound": return SoundStudy.Run(args[1..]);

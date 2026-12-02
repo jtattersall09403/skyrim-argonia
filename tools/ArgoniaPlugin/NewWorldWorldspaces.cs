@@ -411,17 +411,18 @@ static class NewWorldWorldspaces
             Console.WriteLine($"  {(ok ? "PASS" : "FAIL")} {name} has one border region: {(ok ? b!.RegionAreas[0].RegionPointListData.Count : 0)} points");
             if (!ok) fails.Add($"{name} border");
         }
+        var borderIds = borders.Values.Select(r => r.FormKey).ToHashSet();   // a scenery cell inside a border lists it (NewWorldBorders)
         int life = 0, regionsBad = 0;
         var cellsOf = wsBy.ToDictionary(kv => kv.Key, kv => kv.Value.SubCells.SelectMany(x => x.Items).SelectMany(x => x.Items).ToList());
         foreach (var (name, cs) in cellsOf)
             foreach (var c in cs)
             {
                 var scenery = c.FormKey.ID >= IdBase && c.FormKey.ID <= IdEnd;
-                if (scenery && (c.Temporary.Any(r => r is IPlacedNpcGetter) || c.NavigationMeshes.Count > 0 || (c.Regions?.Count ?? 0) > 0)) life++;
+                if (scenery && (c.Temporary.Any(r => r is IPlacedNpcGetter) || c.NavigationMeshes.Count > 0 || (c.Regions ?? []).Any(l => !borderIds.Contains(l.FormKey)))) life++;
                 foreach (var rl in c.Regions ?? [])
                     if (mod.Regions.TryGetValue(rl.FormKey, out var rg) && rg.Worldspace.FormKey != wsBy[name].FormKey) regionsBad++;
             }
-        Console.WriteLine($"  {(life == 0 ? "PASS" : "FAIL")} scenery cells hold no actor, navmesh or region: {life} do");
+        Console.WriteLine($"  {(life == 0 ? "PASS" : "FAIL")} scenery cells hold no actor, navmesh or region but their border: {life} do");
         Console.WriteLine($"  {(regionsBad == 0 ? "PASS" : "FAIL")} every cell's regions name its own worldspace: {regionsBad} do not");
         if (life > 0) fails.Add("scenery life"); if (regionsBad > 0) fails.Add("regions");
         foreach (var (name, w) in wsBy)

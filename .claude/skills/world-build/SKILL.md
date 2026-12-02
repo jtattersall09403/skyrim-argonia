@@ -223,6 +223,13 @@ Then the full run:
   again, and the long stages keep the rows and cells they had built for it.
 - `run --to <stage>` runs only what that stage needs. `run --force <stage>` runs a current stage again; it refuses
   a base stage.
+- `run --patch <stage>` runs a patch stage over its output as it stands: the stage, the stages it waits for (the
+  tools) and the stages that read what it writes (the read-back, the upload). The stages before it are left as they
+  are, stale or not, so their changes do not reach the file. The patch stages are those marked `patch` in
+  `rebuild.py`: `border`, which lists each worldspace's border region in its cells (docs/design/worldspaces.md,
+  Borders in the cells). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
+  stage's code first, as for any run. A change to a patch stage's own code is shipped this way, without waiting for a
+  world rebuild.
 - Never run a stage's tool by hand in the main tree to move the build on: the plan cannot tell what it read.
 - The run ends with a summary: stages run, stages skipped, checks passed and failed, what went stale beyond
   this build, and the tracked files it rewrote.
@@ -419,6 +426,10 @@ proves it.
   it, and is never given a second copy of the rule.
 - **A change to an isle's extent, margin or scenery reach** is a row of that file. The esm stage goes stale and
   writes the file again whole: a split file is never split again.
+- **The borders in the cells.** The `border` stage, after `esm`, lists each worldspace's border region in every cell
+  that meets the border's inside, as Bethesda's files do. Without that list the game holds the player outside the
+  border wherever he stands, and the map is clouded over. It is a patch stage (`run --patch border`), and a place
+  build after it carries the lists on the cells the place layer overrides.
 - **The step's proof** is `out/newworld/plugin/worldspaces-check.txt`. Every moved record is the original moved by
   exactly the offset, every other record is the same byte for byte, and the province's navmesh has no link across a
   border. A step that does not prove puts the file back as it was.

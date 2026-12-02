@@ -1,0 +1,55 @@
+"""The worldspaces' borders listed in their cells: a patch over the world file as it stands (docs/design/worldspaces.md,
+"Borders"; the rebuild's stage `border`).
+
+    python3 -m tools.newworld.border apply --plugin out/newworld/plugin
+    python3 -m tools.newworld.border check --plugin out/newworld/plugin
+
+A border region stops the player and frames the world map only in the cells that list it: each exterior cell lists
+its worldspace's border region when the cell's square meets the inside of the border's polygon, and no other cell
+does (Bethesda's rule, measured on Skyrim.esm and Dragonborn.esm by `check`). `apply` writes the lists into
+ArgoniaNewWorld.esm in place (ArgoniaPlugin `nwborders apply`); a file already so is not written, so the step run
+again changes nothing, and it never touches another record. `check` reads the file back: every border cell by the
+rule, every marker the game moves a player to inside its worldspace's border and bounds, and the rule against
+Bethesda's own borders (5610 cells of Tamriel, 599 of Solstheim).
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+DLL = REPO / "out/tools/ArgoniaPlugin/ArgoniaPlugin.dll"
+DATA = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
+ESM = "ArgoniaNewWorld.esm"
+
+
+def plugin(*a: str) -> int:
+    env = {**os.environ, "DOTNET_ROOT": str(Path.home() / ".dotnet"), "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1",
+           "PATH": f"{Path.home() / '.dotnet'}:{os.environ.get('PATH', '')}"}
+    return subprocess.run(["dotnet", str(DLL), "nwborders", *a], cwd=REPO, env=env).returncode
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("step", choices=("apply", "check"))
+    ap.add_argument("--plugin", default="out/newworld/plugin", help="the world's plugin folder")
+    a = ap.parse_args(argv)
+    esm = str((REPO / a.plugin / ESM) if not Path(a.plugin).is_absolute() else Path(a.plugin) / ESM)
+    if a.step == "apply":
+        return plugin("apply", esm, str(DATA))
+    with open(Path(esm).parent / "border-check.txt", "w") as out:
+        rc = 0
+        for args in (("check", esm), ("bethesda", str(DATA))):
+            p = subprocess.run(["dotnet", str(DLL), "nwborders", *args], cwd=REPO, capture_output=True, text=True,
+                               env={**os.environ, "DOTNET_ROOT": str(Path.home() / ".dotnet")})
+            sys.stdout.write(p.stdout + p.stderr)
+            out.write(p.stdout)
+            rc = rc or p.returncode
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

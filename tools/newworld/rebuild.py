@@ -118,6 +118,7 @@ class Stage:
     alone: bool = False
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
     base: bool = False      # the province's ground: a fixed base, pinned by identity (BASE_PIN), never regenerated
+    patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
 
 
 PY = "{py}"
@@ -481,6 +482,13 @@ STAGES: tuple[Stage, ...] = (
                   "out:newworld/plugin/worldspaces.json", "out:newworld/plugin/worldspaces-check.txt"),
           agree=(("out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
+    Stage("border", "each worldspace's border region listed in the cells that meet its inside, as Bethesda's are: a patch "
+                    "over the world file as it stands (docs/design/worldspaces.md, Borders)",
+          cmds=((PY, "-m", "tools.newworld.border", "apply", "--plugin", PLUGIN),),
+          checks=((PY, "-m", "tools.newworld.border", "check", "--plugin", PLUGIN),),
+          reads=(ESM, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs"),
+          check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm"),
+          adds=(ESM,), writes=(ESM,), after=("tools",), gb=6.5, minutes=1.0, lock="dotnet", patch=True),
     Stage("readback", "the read-back of the written file: every requirement with a number",
           checks=((PY, "-m", "tools.newworld.verify", "--skip", f"{DOWNSTREAM_GROUPS},relief"),
                   (PY, "-m", "tools.newworld.assets_audit", "--plugin", PLUGIN + "/ArgoniaNewWorld.esm", "--json", "out/newworld/verify/assets.json"),
@@ -506,8 +514,8 @@ STAGES: tuple[Stage, ...] = (
 DOWNSTREAM = (
     ("the LOD on the play machine (terrain, trees, objects, the map)", ("land", "paint", "ground-patch", "place", "edits", "map", "esm"),
      "the skill world-lod"),
-    ("the play machine's deploy of ArgoniaNewWorld.esm", ("esm",), "the skill world-build, section Deploy"),
-    ("each built place's ground bundle, stages and build ({places})", ("terrain", "land", "paint", "ground-patch", "place", "edits", "navmesh", "esm"),
+    ("the play machine's deploy of ArgoniaNewWorld.esm", ("esm", "border"), "the skill world-build, section Deploy"),
+    ("each built place's ground bundle, stages and build ({places})", ("terrain", "land", "paint", "ground-patch", "place", "edits", "navmesh", "esm", "border"),
      "the skill place-change"),
 )
 
@@ -1448,8 +1456,20 @@ def take_lock(pidf: Path) -> str | None:
         mine.unlink(missing_ok=True)
 
 
-def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float | None = None, check_first: bool = True) -> int:
-    for n in (*force, *([to] if to else [])):
+def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
+    """A patch stage's run: the patch, the stages it waits for (the tools) and the stages that read what it writes,
+    those of them not current; never a stage it reads from, so what is stale before it stays as it is."""
+    reads = deps(tree.stages, waits=False)
+    down = {patch}
+    for n in order(tree.stages):
+        if any(d in down for d in reads[n]):
+            down.add(n)
+    return [n for n in todo if n in down or n in tree.by_name[patch].after]
+
+
+def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float | None = None, check_first: bool = True,
+        patch: str | None = None) -> int:
+    for n in (*force, *([to] if to else []), *([patch] if patch else [])):
         if n not in tree.by_name:
             print(f"no stage {n!r}; stages: {', '.join(order(tree.stages))}", file=sys.stderr)
             return 2
@@ -1477,6 +1497,11 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                 keep.add(n)
                 stack += d[n]
         todo = [n for n in todo if n in keep]
+    if patch:
+        if not tree.by_name[patch].patch:
+            print(f"refused: {patch} is not a patch stage; run it with --to", file=sys.stderr)
+            return 2
+        todo = patch_todo(tree, todo, patch)
     if not todo:
         print_summary(summary(tree, rows, {}))
         return 0
@@ -1491,7 +1516,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     try:
         if check_first:
             print("preflight")
-            if not print_preflight(preflight(tree, rows)):
+            if not print_preflight(preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])):
                 print("preflight red: nothing was run")
                 return 2
         budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, 1.0)
@@ -1644,6 +1669,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("run", help="run the stale stages")
     r.add_argument("--to", help="only the stale stages this stage needs, and itself")
     r.add_argument("--force", action="append", default=[], help="treat this stage as stale (repeatable)")
+    r.add_argument("--patch", help="a patch stage over its output as it stands: it, its waits and what reads it; "
+                                   "the stale stages before it are left stale")
     r.add_argument("--budget-gb", type=float, help="memory the stages may use side by side (default: available less 2)")
     r.add_argument(OVERRIDE, dest="regenerate", action="store_true",
                    help="ONLY WHEN THE OWNER HAS ASKED: run the province's ground (the base stages) again and pin the result")
@@ -1677,7 +1704,7 @@ def main(argv=None) -> int:
         why = unsettled(tree)
         print("\n".join(why) if why else "settled: the world file is what origin/main builds, and no lane changes its sources")
         return 1 if why else 0
-    return run(tree, a.to, tuple(a.force), a.budget_gb)
+    return run(tree, a.to, tuple(a.force), a.budget_gb, patch=a.patch)
 
 
 if __name__ == "__main__":

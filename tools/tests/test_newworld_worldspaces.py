@@ -181,3 +181,43 @@ def test_wrld_bounds_are_their_cells_as_skyrims_are():
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "worldspaces selftest: PASS" in r.stdout
+
+
+def test_border_cells_by_bethesdas_rule():
+    """NewWorldBorders.cs: a cell lists its worldspace's border when its square meets the border's inside; a square
+    whose side or corner only touches the line from outside does not (`nwborders selftest`). With the game's data,
+    the rule names exactly Bethesda's own border cells (Tamriel 5,610, Solstheim 599: `nwborders bethesda`)."""
+    import os
+    import subprocess
+    from pathlib import Path
+    import pytest
+    dotnet = Path.home() / ".dotnet"
+    if not dotnet.exists():
+        pytest.skip("~/.dotnet is absent")
+    env = {**os.environ, "DOTNET_ROOT": str(dotnet), "PATH": f"{dotnet}:{os.environ['PATH']}",
+           "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
+    repo = Path(__file__).resolve().parents[2]
+    out = repo / "out" / "tools" / "ArgoniaPlugin"
+    b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=repo, env=env,
+                       capture_output=True, text=True)
+    assert b.returncode == 0, b.stdout[-2000:]
+    r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "nwborders", "selftest"], cwd=repo, env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "nwborders selftest: PASS" in r.stdout, r.stdout + r.stderr
+    data = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
+    if (data / "Dragonborn.esm").exists():
+        r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "nwborders", "bethesda", str(data)], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_patch_run_never_takes_in_the_stages_before_it():
+    """`run --patch border`: the border stage, the tools it waits for, and the stages that read the world file after
+    it; never `esm` or any stage before it, however stale."""
+    from tools.newworld import rebuild as R
+    tree = R.Tree.__new__(R.Tree)
+    tree.stages = R.STAGES
+    tree.by_name = {s.name: s for s in R.STAGES}
+    todo = list(R.order(R.STAGES))
+    got = R.patch_todo(tree, todo, "border")
+    assert got == ["tools", "border", "readback", "upload"], got
+    assert [s.name for s in R.STAGES if s.patch] == ["border"]

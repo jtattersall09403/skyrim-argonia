@@ -55,7 +55,7 @@ PATCHES = {"START_PLACE": START_PLACE, "WALK": []}
 PLAY_ESM, PLAY_WORLD = "ArgoniaSmallWorld.esm", "ArgoniaSmallWorld"     # the world's name, letter for letter as long
 REAL_ESM, REAL_WORLD = "ArgoniaNewWorld.esm", "ArgoniaBlackMarsh"
 # the rebuild's stages that run on the block, and the read-back's groups that judge a block's file
-STAGES = ("tools", "land", "landcover", "cells", "place", "edits", "paint", "ground-patch", "mist", "atmosphere", "navmesh", "map", "ecology", "dressing", "smithing", "esm", "readback")
+STAGES = ("tools", "land", "landcover", "cells", "place", "edits", "paint", "ground-patch", "mist", "atmosphere", "navmesh", "map", "ecology", "dressing", "smithing", "esm", "border", "readback")
 # the block's own edits of single placed things (the province's name cells the block does not hold): a file beside
 # the block, absent until a test of the edits writes rows to it (`small tool tools.newworld.place edit ... --edits <it>`)
 EDITS = "out/newworld-small/placed_edits.jsonl"
@@ -431,13 +431,16 @@ def untouched(since: float, real: Path = REAL) -> list[str]:
     return hits
 
 
-def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = False) -> int:
+def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = False, patch: str | None = None) -> int:
     rb = _rb()
     t = tree(src)
-    for n in (*force, *([to] if to else [])):
+    for n in (*force, *([to] if to else []), *([patch] if patch else [])):
         if n not in t.by_name:
             print(f"no stage {n!r}; stages: {', '.join(rb.order(t.stages))}", file=sys.stderr)
             return 2
+    if patch and not t.by_name[patch].patch:
+        print(f"refused: {patch} is not a patch stage; run it with --to", file=sys.stderr)
+        return 2
     t.fresh = not plan_only
     rows = rb.plan(t, force)
     rb.print_plan(rows)
@@ -453,6 +456,8 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
                 keep.add(n)
                 stack += d[n]
         todo = [n for n in todo if n in keep]
+    if patch:
+        todo = rb.patch_todo(t, todo, patch)
     if not (src / "terrain/build.json").exists():
         print(f"no real build to cut from at {src} (--from <a tree's out/newworld>)", file=sys.stderr)
         return 2
