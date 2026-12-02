@@ -2053,5 +2053,171 @@
     "quest.main.mn01/npc.mn01.mudcrab-2"
    ]
   }
+ ],
+ "saves_applied": [
+  "autosave-2026-12-02"
+ ],
+ "preferences": [
+  {
+   "save": "autosave-2026-12-02",
+   "n": 308,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 309,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 310,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 311,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 312,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 313,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 314,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 315,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 316,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 317,
+   "op": "person.edit",
+   "what": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 318,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.7HPC5MTENFFM4HVCWF0AVVERMT",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 319,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.7HPC5MTENFFM4HVCWF0AVVERMT",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 320,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 321,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 322,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 323,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 324,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 325,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.E9ARFX3QKBKZQ8HAQ7ATWNTGCQ",
+   "note": "think these were just some taste moves."
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 337,
+   "op": "ref.add",
+   "what": "outpost-m13-m65.01M86PJA0NTHW7226VRWD5EWSC",
+   "note": "Arranging orientation of gangplank to my taste"
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 338,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.01M86PJA0NTHW7226VRWD5EWSC",
+   "note": "Arranging orientation of gangplank to my taste"
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 339,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.01M86PJA0NTHW7226VRWD5EWSC",
+   "note": "Arranging orientation of gangplank to my taste"
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 340,
+   "op": "ref.move",
+   "what": "outpost-m13-m65.01M86PJA0NTHW7226VRWD5EWSC",
+   "note": "Arranging orientation of gangplank to my taste"
+  },
+  {
+   "save": "autosave-2026-12-02",
+   "n": 341,
+   "op": "ref.remove",
+   "what": "outpost-m13-m65.01M86PJA0NTHW7226VRWD5EWSC",
+   "note": "Arranging orientation of gangplank to my taste"
+  }
  ]
 }
