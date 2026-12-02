@@ -93,27 +93,32 @@ class Field:
             return float(self.land[i, j])
         return -1e9
 
-    def seen(self, eye, target, near_target: float = 48.0) -> bool:
-        """True when nothing solid stands between eye and target (the last near_target units are the target's own)."""
+    def first_block(self, eye, target, near_target: float = 48.0):
+        """The first point (x, y, z) where something solid or the land stands between eye and target; None when the
+        way is open (the last near_target units are the target's own)."""
         e, t = np.asarray(eye, float), np.asarray(target, float)
         d = t - e
         L = float(np.linalg.norm(d[:2]))
         if L < 1:
-            return True
+            return None
         n = int(L / (CELL / 2))
         s = np.linspace(0, 1, n + 1)[1:]
         s = s[s * L < L - near_target]
         if not len(s):
-            return True
+            return None
         P = e + np.outer(s, d)
         gi = np.floor((P[:, 0] - self.x0) / CELL).astype(int)
         gj = np.floor((P[:, 1] - self.y0) / CELL).astype(int)
         ok = (gi >= 0) & (gi < self.nx) & (gj >= 0) & (gj < self.ny)
         P, gi, gj = P[ok], gi[ok], gj[ok]
         z = P[:, 2]
-        if (z < self.land[gi, gj] - 4).any():
-            return False
-        return not ((z >= self.under[gi, gj]) & (z <= self.top[gi, gj])).any()
+        hit = (z < self.land[gi, gj] - 4) | ((z >= self.under[gi, gj]) & (z <= self.top[gi, gj]))
+        k = np.flatnonzero(hit)
+        return None if not len(k) else tuple(float(v) for v in P[k[0]])
+
+    def seen(self, eye, target, near_target: float = 48.0) -> bool:
+        """True when nothing solid stands between eye and target (the last near_target units are the target's own)."""
+        return self.first_block(eye, target, near_target) is None
 
     def seen_any(self, eye, targets) -> bool:
         return any(self.seen(eye, t) for t in targets)

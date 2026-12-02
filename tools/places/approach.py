@@ -274,9 +274,12 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                 eye = (x, y, F.ground(x, y) + SF.EYE)
                 if not F.seen_any(eye, pts):
                     where = "the threshold" if st == 0 else f"{st} m out"
+                    mid = min(pts, key=lambda q: math.dist(q[:2], (x, y)))
+                    blk = F.first_block(eye, mid)
+                    at = f"; the nearest line to it is first stopped at {round(blk[0])},{round(blk[1])} at {blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground" if blk else ""
                     out.append(f"A4 landmark: from {where} on way {w['id']} ({round(x)},{round(y)}) {lm.get('name', lm['id'])} "
-                               "is hidden at eye height: open the sightline (clear or move what stands in it) or move the "
-                               "station's view")
+                               f"is hidden at eye height{at}: open the sightline (clear or move what stands in it) or move "
+                               "the station's view")
     # A5
     lights = [r["pos"] for r in ctx.get("refs") or [] if r.get("kind") == "light"
               or LIGHTISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
