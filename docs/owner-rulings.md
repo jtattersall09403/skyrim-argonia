@@ -1778,3 +1778,7 @@ hand.
   this becomes part of active development (never a test or gate). This is the owner's exception to "walks are his".
 - No two people of a place may look alike: "I cannot have three identical clones in one place!" One source person
   serves at most one person of a place, in every place.
+- The autosaved studio edits at Ashgate Landing and Reed-Sill Weir, which he did not know were unsaved, are applied
+  to the place files as his edits, as finalise would: "Yeah apply the edits now." For these two autosaves only.
+- Autosaved studio edits are not put in the game automatically: "No I don't want auto save edits put in the game
+  automatically." Save and finalise stays the step that does it.
