@@ -166,8 +166,12 @@ remove it. Build the rest of the person round it.
 People of one place look and sound like different people, as a Skyrim village's do:
 
 - No two people of a place look alike, guards included. Every person with a row in the people source gets a face of
-  their own (`looks.py` `person_look`: head parts, morphs, tints and weight drawn from their id), baked by the
-  Creation Kit at the build; `faces` fails a place where two people wear one face (`twin`). Each person is also built
+  their own (`looks.py` `person_look`: crest or horns, eyes, skin tone, markings, the eighteen face morphs, nose, eyes
+  and mouth, weight and height, inside what the race's own people span), baked by the Creation Kit at the build. The
+  place's faces are drawn together (`place_looks`): a face that reads like one already given at walking distance (the
+  same crest, skin and markings, whatever its shape) is drawn again, and `faces` fails a pair that still does
+  (`near_face`). A row's `look` pins any choice by hand. The source person gives only body, kit and behaviour data,
+  never the face. Each person is also built
   on a source person of their own: one source person serves one person of a place, while the held sources of that
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
   household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the

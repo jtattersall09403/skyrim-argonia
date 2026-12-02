@@ -67,7 +67,10 @@ times in one city, and most of those source people have no baked face at all.
   colours, and the span of each morph over the load order's own people of that race and sex (Skyrim's 69 Argonians
   span nearly the whole range; a look is drawn from the middle three-fifths of it). A palette is the race's own
   skin-tone preset nearest the palette's colour (`palettes` in `profiles.json`). The same person always gets the same
-  look, and no two people of one place share one.
+  look, and height within 0.95 to 1.05. A place's looks are drawn together (`place_looks`, in id order): one that
+  reads like a face already given at walking distance is drawn again with a salt. Distance (`face_distance`) counts
+  what reads at a glance first (crest or horns 3, skin tone 2, markings 1.5, eyes 1) and the face's shape and build
+  only on top of a glance difference; two faces of one place nearer than 2.0 fail `faces` (`near_face`).
 - **Named and quest people** keep an authored look: a `look` object in their row of the people source
   (`newworld/sources/people/<place>.json`) names any of `heads`, `markings`, `palette`, `weight`, and each one it
   names wins over the drawn choice.

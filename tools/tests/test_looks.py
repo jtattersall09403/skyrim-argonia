@@ -104,9 +104,9 @@ DRAFTED = ["helstrom", "jal-veesa", "outpost-m11-m63", "outpost-m13-m65", "outpo
 def test_every_person_has_an_own_look_inside_the_race(pid):
     cfg, parts = looks.load(), looks.load_parts()
     rows = {r["id"]: r for r in looks.persons_of(pid)}
-    lk = {k: looks.person_look(cfg, parts, r) for k, r in rows.items()}
+    lk = looks.place_looks(cfg, parts, list(rows.values()))
     assert looks.look_findings(parts, rows, lk) == []
-    assert lk == {k: looks.person_look(cfg, parts, r) for k, r in rows.items()}   # deterministic
+    assert lk == looks.place_looks(cfg, parts, list(rows.values()))   # deterministic
 
 
 def test_an_authored_look_wins_and_a_shared_look_is_found():
@@ -117,6 +117,12 @@ def test_an_authored_look_wins_and_a_shared_look_is_found():
     assert a["choices"] == {"heads": "horned", "markings": "none", "palette": "ink"} and a["weight"] == 90.0
     assert len(a["tints"]) == 1 and a["skin_rgb"] == [15, 4, 64]   # the race's own preset nearest ink
     rows = {"x.a": row, "x.b": dict(row, id="x.b")}
-    assert [c for c, _, _ in looks.look_findings(parts, rows, {"x.a": a, "x.b": a})] == ["same_look"]
+    assert [c for c, _, _ in looks.look_findings(parts, rows, {"x.a": a, "x.b": a})] == ["near_face", "same_look"]
+    # the same crest, skin and markings with only the face's shape changed still reads alike at walking distance
+    shaped = dict(a, morphs=[m * 0.5 for m in a["morphs"]], weight=a["weight"] - 20)
+    assert [c for c, _, _ in looks.look_findings(parts, rows, {"x.a": a, "x.b": shaped})] == ["near_face"]
+    free = {"x.a": dict(row, look={}), "x.b": dict(row, id="x.b", look={})}
+    drawn = looks.place_looks(cfg, parts, list(free.values()))
+    assert looks.face_distance(drawn["x.a"], drawn["x.b"]) >= looks.NEAR_FACE
     bad = dict(a, morphs=[5.0] + a["morphs"][1:])
     assert [c for c, _, _ in looks.look_findings(parts, {"x.a": row}, {"x.a": bad})] == ["outside_race"]

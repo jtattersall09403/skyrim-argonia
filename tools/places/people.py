@@ -127,6 +127,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     # the name the game shows: a guard, a weir's watcher, a gang's cutter by their generic name (identities.shown_name)
     from tools.places import identities
     shown = {i: identities.shown_name(pid, r) for i, r in identities.read(pid).items() if r.get("name")}
+    # every face of the place drawn together, so no two read alike at walking distance (looks.place_looks)
+    place_look = looks.place_looks(look_cfg, look_parts, [look_rows[p["id"]] for p in people if p["id"] in look_rows])
     out = {"crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
            "factions": [], "classes": [], "containers": [], "npcs": [], "packages": [], "actors": [], "markers": [],
            "owned_beds": [], "chest_cell": None}
@@ -468,7 +470,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                             **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else {}),
                             **({"travel": travel} if travel else {}),
                             **({"aggression": p["aggression"]} if p.get("aggression") else {}),
-                            **({"look": looks.person_look(look_cfg, look_parts, look_rows[who])} if who in look_rows else {})})
+                            **({"look": place_look[who]} if who in place_look else {})})
         out["actors"].append({"fk": ids(f"actor:{who}"), "base": npc_fk, "space": space, "pos": pos, "rot": [0.0, 0.0, 0.0],
                               "cell": list(cell_of(*pos[:2])) if space == "exterior" else None, "person": who,
                               **({"linked": ([{"ref": patrol_start, "keyword": ""}] if patrol_start else []) + way_links}

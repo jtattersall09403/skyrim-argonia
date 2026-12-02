@@ -21,6 +21,7 @@ Findings fail the deploy, each naming the place and the person:
   levelled       the face comes through a levelled list (picked at run time)
   row_mismatch   the built record's race or sex is not the people row's
   twin           two people of one place wear the same face (a place agent recasts one from another source person)
+  near_face      two people's own looks read alike at walking distance (looks.face_distance under NEAR_FACE)
   not_built      check only: a copy's made pair is missing or stale (run build)
 
   python -m tools.places.faces plan [place ...]    the dry run: every person, the face it gets, the findings
@@ -266,7 +267,7 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     parts = looks.load_parts()
     for pl in places:
         lk = {n["id"]: n["look"] for n in pl["npcs"] if n.get("look") and n["id"] in rows}
-        findings += [(c, pl["id"], who, why) for c, who, why in looks.look_findings(parts, rows, lk) if c == "outside_race"]
+        findings += [(c, pl["id"], who, why) for c, who, why in looks.look_findings(parts, rows, lk) if c in ("outside_race", "near_face")]
     return people, findings, resolver
 
 

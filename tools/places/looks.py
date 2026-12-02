@@ -132,11 +132,12 @@ def _hair_set(race: str, parts: list[dict], cats: list[str], cat: str) -> list[d
     return (longs if cat in ("long", "braids") else shorts) or parts
 
 
-def person_look(cfg: dict, parts: dict, row: dict) -> dict:
+def person_look(cfg: dict, parts: dict, row: dict, salt: int = 0) -> dict:
     """A person's own look, from their race, sex, culture or people and their id (deterministic), as the record
     takes it: head parts, face morphs and parts, tint layers, skin tone and weight. A row's own `look` (a named or
     quest person's authored choices) wins over each drawn choice it names."""
-    race, sex, pid = row.get("race") or "ArgonianRace", row.get("sex") or "male", row["id"]
+    race, sex = row.get("race") or "ArgonianRace", row.get("sex") or "male"
+    pid = row["id"] + (f"#{salt}" if salt else "")   # a redraw (place_looks) salts every choice
     rp = parts["races"][race]["sexes"][sex]
     p = profile(cfg, race, row.get("culture_id"), row.get("people"))
     own = row.get("look") or {}
@@ -180,7 +181,46 @@ def person_look(cfg: dict, parts: dict, row: dict) -> dict:
         tints.append({"index": m["index"], "preset": mp["index"], "rgb": mp["rgb"],
                       "value": round(0.4 + 0.5 * _u(_seed(pid, "maskv")), 3)})
     return {"choices": pick, "head_parts": heads, "morphs": morphs, "face_parts": face_parts, "tints": tints,
-            "skin_rgb": sp["rgb"], "weight": weight}
+            "skin_rgb": sp["rgb"], "weight": weight,
+            # height within what Bethesda gives its own townsfolk (0.95 to 1.05 of the race's)
+            "height": float(own["height"]) if "height" in own else round(0.95 + 0.1 * _u(_seed(pid, "height")), 3)}
+
+
+# how far apart two faces read at walking distance: the crest or horns and the skin first, then markings and eyes,
+# then the face's shape (morphs, nose, eyes, mouth) and build. Two people of one place are never nearer than
+# NEAR_FACE: place_looks redraws the later one, and look_findings fails a pair that is.
+NEAR_FACE = 2.0
+
+
+def face_distance(a: dict, b: dict) -> float:
+    """What tells two faces apart at a glance (crest or horns 3, skin tone 2, markings 1.5, eyes 1); the face's
+    shape (morphs, nose, eyes, mouth) and build only add to a glance difference, never stand in for one."""
+    sa, sb = a["tints"][0], b["tints"][0]
+    glance = (3.0 * (a["head_parts"][-1:] != b["head_parts"][-1:]) + 2.0 * (sa["preset"] != sb["preset"])
+              + 1.5 * ({(t["index"], t["preset"]) for t in a["tints"][1:]} != {(t["index"], t["preset"]) for t in b["tints"][1:]})
+              + 1.0 * (set(a["head_parts"][:-1]) != set(b["head_parts"][:-1])))
+    shape = (min(1.0, 4 * abs(sa["value"] - sb["value"])) + 0.5 * sum(x != y for x, y in zip(a["face_parts"], b["face_parts"]))
+             + min(1.5, 6 * sum(abs(x - y) for x, y in zip(a["morphs"], b["morphs"])) / max(1, len(a["morphs"])))
+             + min(0.5, abs(a["weight"] - b["weight"]) / 100))
+    return round(glance + (shape if glance else min(shape, NEAR_FACE - 0.01)), 3)
+
+
+def place_looks(cfg: dict, parts: dict, rows: list[dict], tries: int = 40) -> dict[str, dict]:
+    """Every person's look in a place, in id order: their own draw, redrawn with a salt while it is nearer than
+    NEAR_FACE to a face already given (a row's own `look` choices still win); deterministic."""
+    out: dict[str, dict] = {}
+    for r in sorted(rows, key=lambda r: r["id"]):
+        best, bd = None, -1.0
+        for salt in range(tries):
+            lk = person_look(cfg, parts, r, salt)
+            near = min((face_distance(lk, o) for o in out.values()), default=99.0)
+            if near >= NEAR_FACE:
+                best = lk
+                break
+            if near > bd:
+                best, bd = lk, near
+        out[r["id"]] = best
+    return out
 
 
 def look_key(look: dict) -> str:
@@ -205,6 +245,9 @@ def look_findings(parts: dict, rows: dict[str, dict], looks: dict[str, dict]) ->
         bad += [f"tint {t['index']} preset {t['preset']}" for t in lk["tints"] if t["preset"] not in masks.get(t["index"], set())]
         if bad:
             out.append(("outside_race", pid, "; ".join(map(str, bad))))
+        near = [(face_distance(lk, olk), o) for o, olk in sorted(looks.items()) if o < pid]
+        if near and min(near)[0] < NEAR_FACE:
+            out.append(("near_face", pid, f"reads like {min(near)[1]} at walking distance ({min(near)[0]})"))
         k = look_key(lk)
         if k in seen:
             out.append(("same_look", pid, f"the look of {seen[k]}"))

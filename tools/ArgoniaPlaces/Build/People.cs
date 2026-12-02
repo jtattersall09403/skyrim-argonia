@@ -441,6 +441,7 @@ static class People
         var skin = look.GetProperty("skin_rgb").EnumerateArray().Select(v => (byte)v.GetInt32()).ToArray();
         o.TextureLighting = System.Drawing.Color.FromArgb(0, skin[0], skin[1], skin[2]);
         o.Weight = (float)look.GetProperty("weight").GetDouble();
+        if (look.TryGetProperty("height", out var ht)) o.Height = (float)ht.GetDouble();
         o.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Traits;
     }
 
