@@ -62,3 +62,19 @@ def test_no_plants_draws_only_the_built():
     sc = _Sc()
     assert [p["id"] for p in verbs.drawn(sc, True)] == ["b"]
     assert len(verbs.drawn(sc, False)) == 3
+
+
+def test_strip_stops_stand_at_each_station_out_from_the_threshold_and_one_inside():
+    from tools.places.look import verbs
+    line = [[0.0, -400 * 70.0], [0.0, 0.0], [0.0, 100 * 70.0]]
+    stops, labels = verbs.strip_stops(line, 400 * 70.0, None)
+    assert labels == ["300 m out", "150 m out", "60 m out", "20 m out", "threshold", "first view inside"]
+    ys = [s[0][1] / 70.0 for s in stops]
+    assert [round(y) for y in ys] == [-300, -150, -60, -20, 0, 15]
+    assert all(round(a[1] - s[1]) == 40 * 70 for s, a in stops)
+
+
+def test_strip_stops_skip_a_station_beyond_the_line():
+    from tools.places.look import verbs
+    stops, labels = verbs.strip_stops([[0.0, 0.0], [0.0, 100 * 70.0]], 100 * 70.0, "300,60,0")
+    assert labels == ["60 m out", "threshold", "first view inside"]

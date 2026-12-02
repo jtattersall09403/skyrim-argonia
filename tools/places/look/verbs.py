@@ -16,7 +16,7 @@ from tools.places.look import canopy, capture, draw, framing, geom, hands, room
 from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
 
-VIEWS = ("at", "orbit", "walk", "section", "overview", "along")
+VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
 HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "op", "land", "paint")
 
@@ -236,7 +236,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "own-light": False,
-                          "no-plants": False})
+                          "no-plants": False, "stations": True})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -356,11 +356,17 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             png, files = save_panels(_out(place, f"orbit-{_slug(th['name'])}"), tiles, 2)
             img = tiles[0]
             res = {"png": png, "panels": files, "thing": th["name"], "tiles": caps}
-    elif verb == "along":   # a street judged end to end: standing on it at eye height, looking along it
-        line = along_line(sc, pos)
-        n = max(1, int(o.get("n", 3)))
+    elif verb in ("along", "strip"):   # a street end to end, or a way in station by station, at eye height
+        if verb == "strip":
+            line, thr = strip_line(sc, place, pos)
+            stops_, labels = strip_stops(line, thr, o.get("stations"))
+        else:
+            line = along_line(sc, pos)
+            stops_ = along_stops(line, max(1, int(o.get("n", 3))))
+            labels = [f"along {k + 1}/{len(stops_)}" for k in range(len(stops_))]
+        n = len(stops_)
         tiles, caps, rms = [], [], []
-        for k, (st0, ahead) in enumerate(along_stops(line, n)):
+        for k, (st0, ahead) in enumerate(stops_):
             th = sc.resolve(f"{ahead[0]:.0f},{ahead[1]:.0f}")
             img = c = sco = None
             why = []
@@ -381,17 +387,17 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 caps.append({"stop": k, "at": [round(v) for v in st0[:2]], "capture": "failed", "why": "; ".join(why)})
                 continue
             if not plain:
-                img, _ = draw.annotate(img, c, sc, th, faults, f"along {k + 1}/{n} from {c['pos'][0]:.0f},{c['pos'][1]:.0f}",
+                img, _ = draw.annotate(img, c, sc, th, faults, f"{labels[k]} from {c['pos'][0]:.0f},{c['pos'][1]:.0f}",
                                        grid=bool(o.get("grid")))
             tiles.append(img)
-            caps.append({"stop": k, "at": [round(v) for v in c["pos"][:2]], "looking_at": [round(v) for v in ahead[:2]],
+            caps.append({"stop": k, "label": labels[k], "at": [round(v) for v in c["pos"][:2]], "looking_at": [round(v) for v in ahead[:2]],
                          "tried": len(why) + 1} | sco)
         timing |= {"shot_ms": rms}
         if not tiles:
             raise ValueError("along: no stop on the line had ground to stand on: " + "; ".join(x.get("why", "") for x in caps))
         res = {"cam": None, "img": draw.sheet(tiles, min(3, len(tiles))) if keep else None}
         if not keep:
-            png, files = save_panels(_out(place, f"along-{_slug(pos[0])}"), tiles, min(3, len(tiles)))
+            png, files = save_panels(_out(place, f"{verb}-{_slug(pos[0])}"), tiles, min(3, len(tiles)))
             img = tiles[0]
             res = {"png": png, "panels": files, "tiles": caps}
     elif verb == "walk":
@@ -975,6 +981,63 @@ def along_plant_fault(why) -> bool:
     """A failed along capture that a pace or a lower eye mends: the camera in a tree's crown or a plant at the lens."""
     w = str(why or "").lower()
     return "crown" in w or ("lens" in w and any(k in w for k in ("tree", "palm", "tropic", "cypress", "plant", "fern", "shrub", "hist")))
+
+
+STRIP_STATIONS = (300, 150, 60, 20, 0)
+STRIP_INSIDE = 15.0      # metres past the threshold: the first view inside
+STRIP_AHEAD = 40.0       # metres: each station looks this far on along the way
+
+
+def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
+    """A way in's line, outside first, and how far along it the threshold stands (units): a way of the place's
+    approaches.json by its id (its route, then its streets), else a path row or x,y points ending at the threshold."""
+    if len(pos) == 1 and "," not in pos[0]:
+        from tools.places import approach
+        A = approach.load_file(place) or {}
+        w = next((x for x in A.get("ways") or [] if x.get("id") == pos[0]), None)
+        if w:
+            route = [q[:2] for q in w.get("route") or []]
+            if len(route) < 2:
+                raise ValueError(f"strip: way {pos[0]} has no route from 300 m out to its threshold")
+            thr = float(sum(math.dist(a, b) for a, b in zip(route, route[1:])))
+            paths = {p["id"]: p for p in sc.files.get("paths") or []}
+            tail = []
+            for pid in w.get("streets") or []:
+                pts = [q[:2] for q in (paths.get(pid) or {}).get("points") or []]
+                if pts and tail and math.dist(tail[-1], pts[-1]) < math.dist(tail[-1], pts[0]):
+                    pts = pts[::-1]
+                elif pts and not tail and math.dist(route[-1], pts[-1]) < math.dist(route[-1], pts[0]):
+                    pts = pts[::-1]
+                tail += pts
+            return route + tail, thr
+    line = along_line(sc, pos)
+    return line, float(sum(math.dist(a[:2], b[:2]) for a, b in zip(line, line[1:])))
+
+
+def strip_stops(line: list, thr: float, stations: str | None) -> tuple[list[tuple], list[str]]:
+    """The strip's stands: each station so many metres out from the threshold, the threshold, and the first view
+    inside; each looking STRIP_AHEAD on along the line (past its end, straight on)."""
+    P = np.asarray([q[:2] for q in line], float)
+    seg = np.hypot(*(P[1:] - P[:-1]).T)
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    L = float(cum[-1])
+
+    def at(d):
+        if d >= L:
+            u = (P[-1] - P[-2]) / (seg[-1] or 1.0)
+            return (P[-1] + u * (d - L)).tolist()
+        d = max(d, 0.0)
+        i = min(int(np.searchsorted(cum, d, side="right")) - 1, len(seg) - 1)
+        return (P[i] + (P[i + 1] - P[i]) * ((d - cum[i]) / (seg[i] or 1.0))).tolist()
+    ms = [float(v) for v in stations.split(",")] if stations else list(STRIP_STATIONS)
+    out, labels = [], []
+    for m in ms + [-STRIP_INSIDE]:
+        d = thr - m * 70.0
+        if d < 0:
+            continue
+        out.append((at(d), at(d + STRIP_AHEAD * 70.0)))
+        labels.append("first view inside" if m < 0 else ("threshold" if m == 0 else f"{m:.0f} m out"))
+    return out, labels
 
 
 def along_tries(st, ahead, ground) -> list:
