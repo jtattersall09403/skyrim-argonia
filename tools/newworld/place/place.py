@@ -51,7 +51,8 @@ The recipe (numbers from research/nw-02-flora-rules.md, nw-02-ground-water-rules
    (clockwise yaw) +- 30 deg, so the open side faces into the hill; shells of unmeasured open side are not placed.
 4. Spacing: 1 m between any two refs (points within 0.5 m of a cell edge are refused, so it holds across cells),
    2.2 m between trunks, cliffs 0.6 x footprint, nothing small inside a rock's footprint. Budget: 162 natural refs
-   a cell (vanilla max), lowest priority dropped first.
+   a cell (vanilla max), lowest priority dropped first. Tall plants (tops 100 to 600 units) stop at the camera's
+   screen budget (SCREEN_P): no cell screens the player from a camera behind him more than Skyrim's lushest ground.
 5. Road dressing per km within 10 m of the edge (study 2.4): rock piles 40 at 1-4 m out, boulders 30 at 2.5-7 m,
    cairns 3 at 1.5-4 m (KoTM's Argonian-textured vanilla rocks); BM&V's own signpost beside each junction at 0.8 m;
    KoTM's woven and Saxhleel fences along roads within 150 m of a farm, estate or homestead.
@@ -109,6 +110,28 @@ SAMPLE = 128.0
 CELL = 4096.0
 SAMPLE_HA = (SAMPLE / UPM) ** 2 / 10_000
 CAP = 162  # natural refs a cell: vanilla forested max (salvage: VANILLA_MAX)
+# The third-person camera's view (owner #118 item 6, plants hiding the player): a plant whose top stands between a
+# player's shoulder and a small tree's height (SCREEN_LO..SCREEN_HI units) hides the player when it stands between him
+# and a camera 300 units behind. A cell's chance that such a sight line meets one is 1 - exp(-sum(width) x L / area)
+# over its tall plants; Skyrim.esm's lushest ground (the Rift, Falkreath, the Hjaalmarch marsh; 1,827 cells) is at
+# most 0.21 at its 99th percentile and never over 0.25. A cell's tall plants stop at that share (screen_widths).
+SCREEN_LO, SCREEN_HI, SCREEN_L = 100.0, 600.0, 300.0
+SCREEN_P = 0.21
+SCREEN_MAX = -math.log(1 - SCREEN_P) * CELL * CELL / SCREEN_L   # summed widths a cell, game units
+
+
+def screen_width(cls: str, obnd, scale: float) -> float:
+    """The width a plant puts across the camera's sight line (0 when it is no screen: a tree, a rock, a log, a low or
+    a very tall thing)."""
+    if cls in TREES or cls in ROCKS or cls in ("log",) or cls.startswith(("road_", "seabed", "water")):
+        return 0.0
+    if not obnd or not (SCREEN_LO <= obnd[5] * scale <= SCREEN_HI):
+        return 0.0
+    return max(obnd[3] - obnd[0], obnd[4] - obnd[1]) * scale
+
+
+def screen_share(widths) -> float:
+    return 1 - math.exp(-sum(widths) * SCREEN_L / (CELL * CELL))
 EDGE_M = 0.5  # refused within this of a cell edge: the 1 m spacing holds across cells
 MIN_SPACING_M = 1.0
 TRUNK_SPACING_M = 2.2
@@ -753,6 +776,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     for o in occ:
         grid[(int(o[0] // 700), int(o[1] // 700))].append(o)
     natural = 0
+    screen = 0.0
     for i in order:
         if natural >= CAP:
             tally["refused: budget"] += 1
@@ -762,6 +786,10 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
         sc = (P.base[b].get("scale_med") or 1.0) * rng.uniform(0.85, 1.15)
         rad = max(abs(ob[0]), abs(ob[1]), abs(ob[3]), abs(ob[4])) * sc
         x, y = round(float(xs[i]), 1), round(float(ys[i]), 1)  # as the shard holds it
+        sw = screen_width(c, ob, sc)
+        if sw and screen + sw > SCREEN_MAX:
+            tally["refused: tall-plant screen"] += 1
+            continue
         bad = False
         gk = (int(x // 700), int(y // 700))
         for dx in (-1, 0, 1):
@@ -819,6 +847,7 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
         placed.append(p)
         grid[gk].append((x, y, rad, c))
         natural += 1
+        screen += sw
         tally[f"placed {c}"] += 1
     return placed, tally
 

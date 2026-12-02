@@ -32,6 +32,20 @@ def load(d=None):
     return refs
 
 
+def screen_cells(refs, rec) -> dict:
+    """Each cell's share of camera-to-player sight lines its tall plants cross (place.screen_share), and the cells over
+    P.SCREEN_P."""
+    widths = defaultdict(list)
+    for r in refs:
+        b = rec.get(r["key"])
+        w = P.screen_width(r.get("cls") or "", b["obnd"] if b else None, r.get("scale", 1.0))
+        if w:
+            widths[tuple(r["cell"])].append(w)
+    share = {c: P.screen_share(w) for c, w in widths.items()}
+    over = sorted(([list(c), round(v, 3)] for c, v in share.items() if v > P.SCREEN_P + 1e-9), key=lambda t: -t[1])
+    return {"max": round(max(share.values(), default=0.0), 3), "over": over}
+
+
 def run(folder=None, refs=None) -> int:
     """`folder`: the folder of shards judged, with its bases.json (default: the placement); `refs`: its references
     when the caller holds them already (the read-back's, from the world file)."""
@@ -154,6 +168,10 @@ def run(folder=None, refs=None) -> int:
                             "nonempty_p50": float(np.percentile(nz, 50)), "nonempty_p95": float(np.percentile(nz, 95)),
                             "vanilla_forested": {"p95": 83, "max": 162}}
     hard("cells_over_budget", int((cnt > P.CAP).sum()), (cnt > P.CAP).sum() == 0)
+    # the camera's view: no cell's tall plants screen the player more than Skyrim's lushest ground does
+    sc_ = screen_cells(refs, rec)
+    hard("cells_over_plant_screen", {"count": len(sc_["over"]), "max": sc_["max"], "limit": P.SCREEN_P,
+                                     "first": sc_["over"][:5]}, not sc_["over"])
     # variety
     regs = W.legend["regions"]
     rg = W.at("region", xs, ys)
