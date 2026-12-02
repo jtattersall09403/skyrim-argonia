@@ -1,3 +1,9 @@
+{"id":"Black Marsh.esm:1F5AF2","src":"Black Marsh.esm:1F5AF2","removed":true}
+{"id":"Dawnguard.esm:0009C4","src":"Dawnguard.esm:0009C4","removed":true}
+{"id":"Dawnguard.esm:0009DD","src":"Dawnguard.esm:0009DD","removed":true}
+{"id":"Dawnguard.esm:005EB3","edid":null,"base":"Skyrim.esm:04E300","kind":"door","pos":[2790.5679,-6967.1387,6970.39],"rot":[0,0,3.129206],"scale":1,"layer":"place","flags":[],"src":"Dawnguard.esm:005EB3","seat":{"mode":"free"}}
+{"id":"Dawnguard.esm:00F559","src":"Dawnguard.esm:00F559","removed":true}
+{"id":"Dawnguard.esm:00F55A","src":"Dawnguard.esm:00F55A","removed":true}
 {"id":"helstrom.1QWG2Z5MMQFW8XENZXZNASQ0BF","src":"Dawnguard.esm:00088D","removed":true}
 {"id":"helstrom.5VNY99JW8ASP2MJJ4TTG7VRA46","src":"Dawnguard.esm:00F552","removed":true}
 {"id":"helstrom.6RMDVXGB0T5EQGXQZE3CRYA5EN","edid":null,"base":"King of the Murkmire.esp:5E249F","kind":"door","pos":[1797.76,-6015.23,7166.883],"rot":[0,0,4.71239],"scale":1,"layer":"place","flags":[],"src":"Dawnguard.esm:00F59A","align":{"turn_deg":90.0,"shift":[396.2,-1.5],"of":"Skyrim.esm:03C308"},"seat":{"mode":"free"}}
