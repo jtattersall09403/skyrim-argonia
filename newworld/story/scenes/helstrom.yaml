@@ -5,17 +5,799 @@ scenes:
   near: ref:helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3
   cites: place_note:helstrom/arrival
   lines:
-  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "That raft carries a stranger. Which naheesh speaks for him? Nobody comes off at this landing until somebody does."]
-  - [helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK, "I speak for him. He brings feathers from upriver, and the market has been waiting for them all month."]
-  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "You spoke for three of them last week, Hixee-Ra. One of them left without paying the lodge."]
-  - [helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK, "And the rest of them paid. If you turned away every stranger before the Root Talk, Ooxa-Leet, the market would starve."]
-  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "Then his name is on your word. Let him off, and let the porters stop fighting over his bundles."]
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - That raft carries a stranger. Which naheesh speaks for him? Nobody comes off at this landing until somebody does.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - I speak for him. He brings feathers from upriver, and the market has been waiting for them all month.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - You spoke for three of them last week, Hixee-Ra. One of them left without paying the lodge.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - And the rest of them paid. If you turned away every stranger before the Root Talk, Ooxa-Leet, the market would starve.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Then his name is on your word. Let him off, and let the porters stop fighting over his bundles.
 - id: arrival-south-gate
   kind: arrival
   near: ref:helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW
   cites: place_note:helstrom/arrival
   lines:
-  - [helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, "Pilgrims! Come up from the road and rest. I have mats by the water, a short walk from the Hist."]
-  - [helstrom.JTM30R0H4G18Z3F47P0AS01C6B, "And he charges twice what a mat is worth. Pilgrims, there is room in my house, and I ask a fair price."]
-  - [helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, "There is room in her house because nobody sleeps there twice. I have more pilgrims this month than I have mats for."]
-  - [helstrom.JTM30R0H4G18Z3F47P0AS01C6B, "Then send the rest to me, Kuxeesh, before they have to sleep in the mud."]
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - Pilgrims! Come up from the road and rest. I have mats by the water, a short walk from the Hist.
+  - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+    - And he charges twice what a mat is worth. Pilgrims, there is room in my house, and I ask a fair price.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - There is room in her house because nobody sleeps there twice. I have more pilgrims this month than I have mats for.
+  - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+    - Then send the rest to me, Kuxeesh, before they have to sleep in the mud.
+- id: town-01
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/relationships
+  lines:
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - You were on my bend of the river before dawn again. You know that is where I set my net.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - You were not there when I brought my raft in. I am not going to leave good water empty until you wake.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - I have caught very little today. Your raft drove the trodh out of the shallows.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - My own catch is thin too, and I blame you for it. You stamp about in the shallows until every fish has fled.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - My buyers want live trodh, but I have hardly any for them. Tomorrow I will be on the bend first.
+- id: town-02
+  kind: town
+  near: ref:helstrom.LOOK001PLACE
+  cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/relationships
+  lines:
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Do not lean on the rack. This hide came from the levy's hunt, and it is better than any that the traders bring in.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - I did not come to admire your hide. I have just been at the market, paying for bone that you could have sold to me.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - I sold my bones to the snare-minders. They are my bones, and I may sell them to anyone who pays.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - I sell my needles by the handful, and now I must pay at the market before I can carve one. I have not forgiven you.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Then be angry. I will not ask the snare-minders to give them back.
+- id: town-03
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY/relationships
+  lines:
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - I saw that raft crew buying your balm. If they had asked me, I would have told them that it does half the good of my
+      salve.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - They did not ask you. They asked the price, and mine is half of yours.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - A cheap jar is no bargain when the flesh-flies are biting you all the way down the river.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - The season has not begun, and I have already sold the crews a great deal of balm. I enjoy it very much, Wujeel.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Enjoy it, then. I will go on telling anyone who asks me. Half the good!
+- id: town-04
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: person_note:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW/relationships
+  lines:
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - Turn the stake towards you a little. Yes, like that, so that I can finish the point.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - You hardly need my help. Of all the carvers whose stakes I have sung over, you are the fastest.
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - I work quickly because you have the dead to stake, and I do not like to make you wait.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - Families have noticed it too. They come to me about the song, and then they ask for your stakes, and they ask for you
+      by name.
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - Then they will have this one soon. I will stand beside you when you sing over it, as I always do.
+- id: town-05
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A/relationships
+  lines:
+  - - helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
+    - Look at the shape of this shingle before you say anything. My father's crew taught me to cut them like that.
+  - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
+    - It is a fine one, but it is only one. You owe me a load of them for the raft that carries your bundles downriver.
+  - - helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
+    - You will have your load. Send the bundles down first, and I will cut it while they travel.
+  - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
+    - No. Two rafts went down the river fork last month, but only one came back. I want my shingle before I risk a raft for
+      you.
+- id: town-06
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: person_note:helstrom.GXND23X5N514GARXRSWJ4Y7QJ5/relationships
+  lines:
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - Are you still on the same tear? Ha! I have never seen fingers move so slowly.
+  - - helstrom.VT71KAR18C85YJV38BTMS9WE2X
+    - I am tying it properly. If I hurry, the knots will come loose and you will lose your fish.
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - I am losing them now. The trodh are running thick in the river fork, and every fisher in the city is out after them.
+  - - helstrom.VT71KAR18C85YJV38BTMS9WE2X
+    - Let me try a throw with the net when it is mended. I still cannot throw as straight as my father.
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - You may throw it once, if you finish before the other fishers have caught everything.
+- id: town-07
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: person_note:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM/relationships
+  lines:
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - Hold the pot nearer, Lumeexa. I took this sap from a rested tree, and I do not want to spill any of it.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - That is good sap for my cooking. Sit down, there is food for you before you go back to your father.
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - I will eat quickly. He is waiting at the high taps, and he wants me to tell him which tree is tired.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - You will eat slowly. I am grateful for your sap, but I will not feed someone who swallows without tasting.
+- id: town-08
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1/relationships
+  lines:
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - Careful, Tsiraxi! Put that jar down gently. It is for Wujeel, and I cannot spare a single one.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - When we were small in our neighbouring houses, you let me touch anything you made. Now I may not lift a jar?
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - He has ordered more than I can fire before the Root Talk. I am shaping them as fast as my hands will go.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - Then you will still eat with me at the market today. I will bring fish from my raft, and you can leave your clay for
+      that long.
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - I will come. Let me press my thumb into the base of this one first.
+- id: town-09
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.S0DK76G100XS52WQZDVVYBTVE2/relationships
+  lines:
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - These jars are heavier than the last ones, Wujeel. The trees near the square are running well.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Then walk carefully with them. If you drop one between the trees and my stall, you will be carrying for nothing.
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - I have not dropped one. Will you pay me in coin this time? I have my cord ready.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - You had coin the last time. Today it is salve, and you will be glad of it when your shoulders ache.
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - Salve again, then. But next time I want something to tie into the cord.
+- id: town-10
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ/relationships
+  lines:
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - Wait, Meesha-Rul, there are more eggs to come out. I want you to lay them in the basket yourself.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - There are many today. Shall I find someone to help me carry them to the market?
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - No. I have been poling from colony to colony since first light, and I will not see these cracked by careless hands.
+      I trust you with them and no one else.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - Then give them here. I will line the basket well, and I will name my price at the market once.
+- id: town-11
+  kind: town
+  near: ref:helstrom.LOOK001PLACE
+  cites: person_note:helstrom.C96468PJHSE2DMV1HV8BR6P8D1/relationships
+  lines:
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - Two more for your stall, Chuxee. Now sit a moment and tell me what you heard at the market.
+  - - helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D
+    - I heard plenty while I was weighing out the cakes, mostly from people who still owe me for them. First let me see whether
+      these are as sound as the last ones.
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - No basket of mine has leaked a yolk yet. Sell them to the pilgrims, because they buy more than the townsfolk do.
+  - - helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D
+    - I have seen that myself. They want something in which to carry their offerings to the Hist, so I will set these two
+      where they will be seen.
+- id: town-12
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD/relationships
+  lines:
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - You have finished that lashing already? Hameel-Jo must have given you the easy one.
+  - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
+    - Easy? You are the one who ties a bad knot and is allowed to try again. Hameel-Jo favours you.
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - It is you who is favoured. You are sent off to the landing on the new rafts while I carry tools.
+  - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
+    - I pole them there, and my other work is still unfinished when I come back. Hameel-Jo promised the next raft to whoever
+      finishes first.
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - Then I will finish first, and that raft will be mine.
+  - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
+    - Tie that knot again before you say so. I have been saving for a raft of my own, and I will not give this one up to you.
+- id: town-13
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.HD30TDCTDY5CBQWW164SXD9DA4/relationships
+  lines:
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - Put your basket under this branch, Kuxeesh. The ripe ones here are for you.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - It is a small basket for a whole season's lodging.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - The rest of the picking is for my father. I can only pay you out of my own share, so you will have it a little at a
+      time.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - Then fill it to the top. There are more pilgrims sleeping under my roof this month than there were before, and fruit
+      does not last long among them.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - You took me in for a season, and I have not forgotten it. There will be more fruit for you after this.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - Good. If you have a spare mat as well, bring that too, because I have run out.
+- id: town-14
+  kind: town
+  near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
+  cites: person_note:helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55/relationships
+  lines:
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - Is that bundle ready, Nuexa-Lei? Give it to me while I still have a hand free from the cakes.
+  - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+    - Nearly. These came from Murkwood in a sorry state, and I will not send them to the stall dirty.
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - Be quick with them. The feather traders from upriver are here early. You can hardly move between the stalls for them.
+  - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+    - Already? Then run this one over now, and come straight back for the next.
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - I will run all day for you, as long as you have the pipe ready at dusk.
+  - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+    - When have I ever smoked it without you? Go on, and mind the tips.
+- id: town-15
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
+  lines:
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - Smell this, Lieshu. I have only just scraped it clean, and it already stinks of your herbs.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - It smells better than it did before. You should be thanking me.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - My mother has to tan this. She expects a clean hide from me, but the smell of your drying has got right into it.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - I waded about in the swamp for those roots. If I do not dry them, I will have nothing for our stall.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - Then dry them somewhere that I am not working.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - My racks are well enough where they are. Scrape further off, if your nose is so tender.
+- id: town-16
+  kind: town
+  near: ref:helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES
+  cites: person_note:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R/relationships
+  lines:
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - Neeshal, my arm aches from swinging this frond, and I still have not seen my pay.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - You will see it. Look at this hide first. The levy hunted this beast, and no trader has brought me one so good.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - I have been looking at it all morning. I would admire it more if I had been paid on time.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - I have straps to cut for my partner's fittings. Ask me when they are done.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - You are always late with it. Shall I let the flies have your fine hide while I wait?
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Do not even think of it! Keep that frond moving. You will have your pay, late or not.
+- id: town-17
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: person_note:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T/relationships
+  lines:
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - These long ones are no good, Kuzuul-Se. I am putting them to one side.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - No good? I waded in at low water for those, and they are the longest stalks that I brought out.
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - They are long, but you cut them too green. Weave these into a mat and it will be split within the year.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - My father makes the mats, and he has you to sort for him, not to teach me how to cut.
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - Then let me sort. Bend this one between your fingers and tell me that it is ready.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - It is ready enough. Put it back with the others before you lose count of your own piles.
+- id: town-18
+  kind: town
+  near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
+  cites: person_note:helstrom.2XGAS6151RPSP9V039WAPCAVWE/news
+  lines:
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - Pass me that bunch of roots, Ekaneesh. No, I am not taking the rack down. I am only filling it.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - I thought you might be moving it. Ruzeel-Ai has told the whole market that she wants your racks away from her hides.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - The whole market! She works with raw hides all day, and it is my herbs that she complains about.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - She is complaining very loudly. Could you not set them a little further from her?
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - If I move them once, she will want them moved again. They are staying here.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - Then I will not come between you. But she will go on talking of it for as long as your racks are there.
+- id: town-19
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/news
+  lines:
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - Move your pole, friend. I have live trodh by your feet, and there are few enough of them.
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - So few? You are usually at the bend of the river before the light.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - I was there before the light. Tsiraxi was there before dawn, in my place, again.
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - Did you tell him to move?
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - He had his nets in the water already. If his catch is thin today, he will still blame me for it.
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - And you will blame him for yours. I have heard this from both of you.
+- id: town-20
+  kind: town
+  near: ref:helstrom.LOOK001PLACE
+  cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/news
+  lines:
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Put your hand on this one, Opaxi. It came from the levy's hunting, and there is hardly a flaw in it.
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - It is thick. The last one you showed me was from a trader, and it had a split near the neck.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - The traders bring nothing so good. I will take the levy's hides over theirs every time.
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - Then cut me two straps from it. The pilgrims are buying my baskets to carry offerings to the Hist, and a good strap
+      would help them.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Two straps. Bring me a basket that is going to have them, and I will cut them to fit.
+- id: town-21
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY/news
+  lines:
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - No, put that jar down over there. I will not have Ajum-Teel's scale balm beside my salve.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - I only bought it for my hands. The cooking pots are hard on them, and it was half the price.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Half the price, and it does half the good. It would do half the good if it cost twice as much.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - Your salve is dear, Wujeel. I have pilgrims to feed.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Sap is dear because the tree-minders let us take very little. Try mine on one hand and that balm on the other, and then
+      argue with me.
+- id: town-22
+  kind: town
+  near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
+  cites: person_note:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC/news
+  lines:
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - Roll the mat a little tighter, Dasheel-Ko. I must carry it past the stakes Huzeel-Tan has just finished.
+  - - helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q
+    - Finished already? I thought he had only begun them.
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - I have sung over the work of other carvers, but I have not seen one so quick. The families ask for him by name now.
+  - - helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q
+    - Does he hurry the cutting?
+  - - helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
+    - If he did, the families would not ask for him again. He is quick, and they are content.
+- id: town-23
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.TQRTJ0F942RQNR31D17MBB4J60/news
+  lines:
+  - - helstrom.TQRTJ0F942RQNR31D17MBB4J60
+    - Still nothing. I have stood at the root landing so long that my legs are stiff.
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - Are you waiting for the rootworm? I thought you would be in the tunnels by now.
+  - - helstrom.TQRTJ0F942RQNR31D17MBB4J60
+    - Not these last few days. It has been slow to come up, and the orders for the stall will be late.
+  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
+    - I would not care to wait like that with eggs. Meesha-Rul carries mine to the market, and no rootworm is needed for that.
+  - - helstrom.TQRTJ0F942RQNR31D17MBB4J60
+    - Be glad of it. If it is slow again tomorrow, I will bring something to sit on.
+- id: town-24
+  kind: town
+  near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
+  cites: person_note:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN/news
+  lines:
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - Has your father finished any more mats, Kuzuul-Se? I will take as many as he has.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - You had mats from us for your pilgrims. Have they worn through?
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - They are all whole, and all slept on. More pilgrims are in my house this month than last, and the newest ones are lying
+      on the bare floor.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - He needs stalks first. I will wade in at low water and cut more.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - Cut long ones, and watch for teeth.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - I have never been bitten yet. Watch your pilgrims, and leave the water to me.
+- id: town-25
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: person_note:helstrom.GXND23X5N514GARXRSWJ4Y7QJ5/news
+  lines:
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - Not now, Veexa-Oon, my net is full again. I have never seen so many trodh crowding up the river fork.
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - So that is where everyone has gone. I came down from the high taps with my father, and I saw very few people about.
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - All the fishers of Helstrom have gone after them. My father and I left our backwaters to come, and there is hardly room
+      to throw.
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - Your net has a tear near your hand. Will Xeeko-Dul mend it for you?
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - He will, and slowly. The trodh will be gone before he has tied the second knot, so I will fish with the tear.
+- id: town-26
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: person_note:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1/news
+  lines:
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - Take your wet fish away from my clay, Jeelixus. I have no time to spoil a jar and shape it again.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - I brought you a live trodh. You can eat it here and now, before it dies.
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - My hands are in clay to the wrists. Wujeel wants so many sap jars that I cannot fire them all in time for the Root Talk.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - Did you tell him so?
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - I told him, and he still wants every one. Some of them will have to wait until the Talk has begun, and he will not like
+      it.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - Then I will take this one to the market. A buyer with clean hands will be happy to eat it.
+- id: town-27
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.S0DK76G100XS52WQZDVVYBTVE2/news
+  lines:
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - Let me set these down beside your pot for a moment, Lumeexa. My arms are shaking.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - You carry Wujeel's jars every day. Have you eaten nothing this morning?
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - I have eaten. It is the weight. The sap is running well by the square this season, so each jar is heavier to carry.
+  - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
+    - Then sit, and have some of this before the pilgrims finish the pot.
+  - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
+    - Only a little. If I sit long, Wujeel will pay me in salve and tell me to rub it on my lazy legs.
+- id: town-28
+  kind: town
+  near: ref:helstrom.LOOK001PLACE
+  cites: person_note:helstrom.C96468PJHSE2DMV1HV8BR6P8D1/news
+  lines:
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - Wash your hands before you touch that, Xeeko-Dul. A pilgrim will not carry an offering to the Hist in a basket with
+      fish scales on it.
+  - - helstrom.VT71KAR18C85YJV38BTMS9WE2X
+    - I only wanted one for the catch. Is it promised to a pilgrim already?
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - Not to any one of them, but it will go soon. The pilgrims buy more baskets than the townsfolk do.
+  - - helstrom.VT71KAR18C85YJV38BTMS9WE2X
+    - I am from this town, and I would buy one if you waited until I had the coin.
+  - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
+    - That is why I weave for pilgrims. Finish your gutting, and then we can talk about an old basket for the fish.
+- id: town-29
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8/news
+  lines:
+  - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
+    - Step over that lashing, Nesh-Deeka, not on it. I am pulling these logs tight.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - You are pulling much harder than usual. Is something wrong with your lashings?
+  - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
+    - I do not know. Last month I saw two rafts off down the river fork. One of them came back.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - I am at the river fork whenever goods are landed. I saw one raft come in, but I have not seen the other.
+  - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
+    - If you hear of it from anyone who lands there, come and tell me. I want to know whether it was the lashing that failed.
+- id: town-30
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: person_note:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD/news
+  lines:
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - I cannot stop, Nesh-Deeka. I have these tools to carry and three knots still to tie.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - You are in a great hurry today. Is the builder angry with you?
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - No, he has made us a promise. Hameel-Jo will give the next raft to whichever helper finishes their work first.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - That knot by your foot is already coming loose. Will he count the work as finished like that?
+  - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
+    - He lets me try again. I will tie it again very fast, and I will still be first.
+- id: town-31
+  kind: town
+  near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
+  cites: person_note:helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55/news
+  lines:
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - Take this cake before I drop it. I could hardly squeeze between the stalls with Nuexa-Lei's feathers.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - You usually slip through there like an eel. What was in your way?
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - The feather traders from upriver. They have come early this year, and the stalls are full of them.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - Already? Nuexa-Lei will not be pleased to see so many feathers beside hers.
+  - - helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55
+    - She has not seen them yet. I will tell her at dusk, when we have the pipe lit.
+- id: town-32
+  kind: town
+  near: ref:helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES
+  cites: person_note:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04/news
+  lines:
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - Look what I paid good coin for at the market. This bone is thinner than I like, but I must carve something.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - From the market? Neeshal has hides on my frames, and those beasts had bones in them.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - He sells those bones to the snare-minders. None of them come to me, so I have to buy mine.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - He finds buyers quickly enough. I wish he were as quick to pay me for minding his frames.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - Ask him before the next hide is cured, girl. He will not remember it by himself.
+- id: town-33
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: person_note:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T/news
+  lines:
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - No, this bundle goes by itself. Feel the stalks. Kuzuul-Se has cut them too green again.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - They feel sound enough to me. I would cut a depth stick from something stouter, but these are for mats.
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - Mats woven from these will split before the year is out. I argued with her about it, but she will not have it.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - You sort quickly for someone with so many complaints. How many of the stalks are bad?
+  - - helstrom.YZJDRDTCVBY1H416H6H5M1WW9T
+    - Too many. I can sort them by length and thickness, but sorting will not ripen them.
+- id: town-34
+  kind: town
+  near: ref:helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.1X5VCA76VVSKZ77C7XSYFY05YG
+    - Move your bundles along, Nuexa-Lei. Otherwise I will weave a feather into this basket. Did the hunters from Murkwood
+      bring all those?
+  - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+    - They did, and I want buyers for them. Hixee-Ra would let a stranger in before the Root Talk, if a naheesh vouched for
+      him.
+  - - helstrom.1X5VCA76VVSKZ77C7XSYFY05YG
+    - I would rather wait for my buyers. Ooxa-Leet would close the landing to every stranger until the tribes have gone home.
+  - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
+    - You can wait, with your small baskets. My feathers are cleaned and sorted now, and the traders side with Hixee-Ra.
+  - - helstrom.1X5VCA76VVSKZ77C7XSYFY05YG
+    - The old families side with Ooxa-Leet, and so does the levy. I have woven these the same way all my life, and I was never
+      in need of strangers.
+- id: town-35
+  kind: town
+  near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - Set the jars at the end of the table, Ajum-Teel. Gently. What are they asking at your stall today?
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - The same as the whole city. They want to know whose word let the stranger in.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - They will not stop asking. No army gets through this marsh, but one stranger has, and now everyone is watching.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - The naheesh can quarrel over it in the assembly. I only hope the stranger buys balm.
+  - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+    - Hope that the levy takes no interest in who sold him balm. The levy answers to no outsider, and an outsider's friends
+      may have much to answer for.
+- id: town-36
+  kind: town
+  near: ref:helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - Wipe your feet before you come near my needles. You have brought half the city's edge in with you.
+  - - helstrom.VPMG44DPGP6JWZDYSAW9DBG459
+    - I came straight from the snare lines. There was talk on the way that Ooxa-Leet wants the landing closed to strangers
+      until the tribes go home.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - And who would buy my needles by the handful then? Hixee-Ra has more sense. Let a stranger land if a naheesh will vouch
+      for him.
+  - - helstrom.VPMG44DPGP6JWZDYSAW9DBG459
+    - The levy stands with Ooxa-Leet, and so do the old families. They do not want people they cannot answer for.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - I am old enough to answer for myself. The traders want the landing open, and so do those who live by the pilgrims. I
+      am with them.
+- id: town-37
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - Speak up, Huzeel-Tan, I can hardly hear you from this branch. Is it the stranger again?
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - It is. I have been stopped again and again this morning, and each time I was asked whether I know who spoke for the
+      stranger.
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - I was asked too, on my way to the tree. I told them that I am still learning which trunks are tired, and I know nothing
+      about guests.
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - Nobody is looking past the reeds for an army. Every eye is on the neighbours, to see which of them gave their word.
+  - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
+    - Then I will give the stranger no greeting until I know who did. I do not want people looking at my father and me in
+      that way.
+- id: town-38
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - That is another stick gone to a visitor, Ruzeel-Ai. If Ooxa-Leet has her way, who will buy the next one from me?
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - You will have to wait for the tribes to go home. She would shut out strangers only for as long as the tribes are here.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - I cannot eat my sticks while I wait. Under Hixee-Ra's way, one naheesh can vouch for a visitor and bring them in before
+      the Root Talk. That is enough for me.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - It is not enough for me. The levy are with Ooxa-Leet, and so are the old families, and I would sooner stand where they
+      stand.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - The traders are with Hixee-Ra, and so is the lodge. They can see that a visitor who does not know our pools needs to
+      be let in to buy a stick.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - Then sell as many as you can today. I have a hide to scrape, and none of your visitors will scrape it for me.
+- id: town-39
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - Rest your load against my bench for a breath, Kassa-Weel. Did you see the stranger to whom I sold a stick?
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - I saw the stranger at the landing. I asked who had spoken for them before I would go near, and I could not find out.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - I did not ask until the coin was in my hand. Now my neighbours are asking me whether it was my word, as if a carver
+      could vouch for anyone.
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - Tell them quickly that it was not. I am working off one Owing already, and a season of carrying is very long.
+  - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
+    - I have never lain awake over an army coming through the marsh. One guest with a new stick will keep me awake tonight.
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - Lie awake, then, but let me have my load. Weighs-Every-Coin counts each one, and this one is late.
+- id: town-40
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - This grain is fighting my blade. Talk to me while I cut, Hazeeka. Is Ooxa-Leet still asking for the landing to be shut?
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - Yes, and she would turn every stranger away from it. I think she is wrong. Hixee-Ra asks only that a naheesh should
+      vouch for a stranger before the Root Talk.
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - And if that naheesh is mistaken? I do not want a person we cannot trust standing by while Ekaneesh sings over a grave.
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - The pilgrim trade is on Hixee-Ra's side. Do you think that pilgrims come all this way to disturb a song?
+  - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
+    - Perhaps they do not. But the old families have sided with Ooxa-Leet, and I find that I lean towards them.
+  - - helstrom.GXND23X5N514GARXRSWJ4Y7QJ5
+    - Lean as far as you like. I am going back to the river while the trodh are still thick there.
+- id: town-41
+  kind: town
+  near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - My arms are wet to the elbows, so you must tell me from there, Kassa-Weel. Why was there such a crowd at the landing?
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - A stranger came in, and all those people were asking one another who had given their word. I could hardly get my load
+      through.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - Did the stranger not tell them?
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - I did not hear. One thing I am sure of is that the levy will not simply believe what an outsider tells them, or do as
+      an outsider asks.
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - My mother has never asked me to watch the marsh for soldiers. But if a guest comes near our hides, she wants to know
+      at once who spoke for that guest.
+  - - helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
+    - She is wise. I wronged one household, and the assembly's naheesh gave me a season of labour for it. I would not want
+      to answer for a stranger as well.
+- id: town-42
+  kind: town
+  near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - Stay up on the bank with those eggs, Meesha-Rul. The mud is soft down here. Were they still quarrelling at the market?
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - They were, right over my baskets. The traders want Hixee-Ra to have her way, and they were very loud about it.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - I hope that Ooxa-Leet has hers instead. Let her shut the landing against every outsider, and open it when the tribes
+      have left.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - There would be fewer mouths for my eggs. Hixee-Ra would still admit, before the Root Talk, anyone for whom a naheesh
+      will speak. I think that is sensible.
+  - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
+    - One naheesh can be fooled. The levy do not like it, and neither do I.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - I do not haggle twice, and I will not argue twice. I am for Hixee-Ra. Now cut your reeds.
+- id: town-43
+  kind: town
+  near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - A second dozen, Kuxeesh? Let me lay them in the basket before you touch it.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - I have more pilgrims in my house than I had last month, and they all wake hungry. I have run out of mats for them too.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - Are any of them strangers? I was asked that about your house, and about whose word let them in.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - One man asked me for a place to sleep, but no naheesh had spoken for him. I would not have the whole city asking whether
+      the word was mine.
+  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
+    - That was careful. Carry these level, and tell your guests not to ask me for a lower price.
+- id: town-44
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - Not from that pile, Yeelu. That fruit is for Kuxeesh, because I still owe him for a season's lodging.
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - Then give me a bruised one. Wujeel has ordered more jars than I can fire before the Root Talk, and I have not eaten.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - Here. I hope Hixee-Ra has her way, so that a stranger can come in if a naheesh vouches for him. Kuxeesh lives partly
+      by his lodgers, and I want him to do well.
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - I am for Ooxa-Leet. Close the landing to every stranger until the tribes have gone home, and let us be busy with our
+      own.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - You are busier with your own than you can bear already.
+  - - helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1
+    - That is Wujeel's doing, and he is no stranger.
+- id: town-45
+  kind: town
+  near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - You are tying up your raft as if someone were chasing you, Tsiraxi.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - I came away from the market in a hurry. There was shouting about what one naheesh had said of the other.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - I would sooner hear that an army was coming. It would sink in the marsh, and I could go on picking.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - A quarrel in the assembly does not sink so easily. And if a stranger told the levy to put an end to it, they would only
+      laugh at him.
+  - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
+    - Then sit under the low branches until the shouting is over.
+- id: town-46
+  kind: town
+  near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
+  cites: place_note:helstrom/conflict
+  lines:
+  - - helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D
+    - Three cakes, Rilsa-Wen, and you already owe me for two.
+  - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
+    - You will have it when I have poled the next rafts to the landing. If Ooxa-Leet gets it closed to strangers, I do not
+      know how many boatmen will be left waiting for them.
+  - - helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D
+    - She would only close it until the tribes have gone home. The old families say that is not long to wait.
+  - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
+    - It is long for someone who is saving for a raft. Hixee-Ra would let a stranger land if a naheesh spoke for him, and
+      I would pole for that.
+  - - helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D
+    - Pole for whom you like, but I have not forgotten the two cakes.
+- id: town-47
+  kind: town
+  near: ref:helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES
+  cites: place_note:helstrom/idea
+  lines:
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - Stand on the other side, Neeta-Pho. You are bringing more flies to my frames.
+  - - helstrom.VPMG44DPGP6JWZDYSAW9DBG459
+    - They followed me in from the short snare lines. Give me the frond, and I will chase them while you rest your arm.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - Are you not afraid out at the edge of the city? There is nothing between you and whoever might come.
+  - - helstrom.VPMG44DPGP6JWZDYSAW9DBG459
+    - No army will come through that marsh. I am more careful on the way back, because the levy are our own and no outsider
+      can call them off.
+  - - helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R
+    - I wish someone could call on Neeshal. He has paid me late again.

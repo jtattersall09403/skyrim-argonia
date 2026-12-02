@@ -5,7 +5,240 @@ scenes:
   near: ref:jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST
   cites: place_note:jal-veesa/arrival
   lines:
-  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Dried fish! Dried this morning, and it will keep all the way to Stormhold and back!"]
-  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "It will keep because nobody can bite through it. Smoked fish here, buyers, soft enough to eat on the road."]
-  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Soft because it went off yesterday. Ask her where it sat all night."]
-  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "It sat over my fire, where the whole town eats. Go on, buyers, ask who in Jal-Veesa eats her dried fish."]
+  - - jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+    - Dried fish! Dried this morning, and it will keep all the way to Stormhold and back!
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - It will keep because nobody can bite through it. Smoked fish here, buyers, soft enough to eat on the road.
+  - - jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
+    - Soft because it went off yesterday. Ask her where it sat all night.
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - It sat over my fire, where the whole town eats. Go on, buyers, ask who in Jal-Veesa eats her dried fish.
+- id: town-01
+  kind: town
+  near: ref:jal-veesa.CYP072KDHBFAHD6WP245H3CTG7
+  cites: person_note:jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC/relationships
+  lines:
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - Your mats are over on my side of the deck again, Tsemeena.
+  - - jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ
+    - You have said that since we were hatchlings, but you have never once moved to the other end.
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - This one is not even mine. I can feel that it was cut from Kuxan-Deel's sedge.
+  - - jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ
+    - Then it is mine. Give it here, I am trading it to Sells-Dry-Fish at the jetty.
+- id: town-02
+  kind: town
+  near: ref:jal-veesa.41NFAP0D10N6QEG6T0C5CS1B04
+  cites: person_note:jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ/relationships
+  lines:
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - Jeshun-Tal, let me carry these gar to my mother first. We can talk after that.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - No. You will talk now. Where is the fee for your eel traps?
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - You used to ask me more kindly than that.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - I did ask kindly, but you paid nothing. You are two months behind, and I am finished with being polite.
+- id: town-03
+  kind: town
+  near: ref:jal-veesa.CYP072KDHBFAHD6WP245H3CTG7
+  cites: person_note:jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC/news
+  lines:
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - Not there, Jeshun-Tal, those mats are still wet. Have you looked into the egg pool lately?
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - Not lately. I have been out at the weirs. Why do you ask?
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - The eggs are not hatching as they did when I was a hatchling.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - You were very small then. Are you certain of it?
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - I was small, but I remember it. It is not the same now.
+- id: town-04
+  kind: town
+  near: ref:jal-veesa.XG4CCRCGRD4T46H3Q66YVW02TB
+  cites: person_note:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC/news
+  lines:
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - If Okazhu comes to you for rope, Sheeluxa, ask to see his coin first.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - Why should I do that? What has he done?
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - He has paid me nothing for his traps in two months.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - Is it so great a matter? They are only eel traps.
+  - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
+    - There is a fee for every eel trap. I look after the weirs with those fees.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - Then I will see his coin before he touches my rope.
+- id: town-05
+  kind: town
+  near: ref:jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST
+  cites: person_note:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV/news
+  lines:
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - This one from the end of the rack has had the most smoke, Luxeela. Take it.
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - Is it not meant for the buyers from Stormhold?
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - I dry them all alike. My fish is fit for those buyers, and it is fit for our rope-makers too.
+  - - jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC
+    - I do see the whole town eating at your smoke-fire.
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - So sit down with the others and eat while it is warm.
+- id: town-06
+  kind: town
+  near: ref:jal-veesa.EVXHJTP1GVZV6GPGGBBJ4QBRQZ
+  cites: person_note:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q/news
+  lines:
+  - - jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+    - Wait until I have loosed this arrow, Weeltul.
+  - - jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+    - You have drawn that bow very hard. What troubles you?
+  - - jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+    - Looters are coming up the track toward the ruins again.
+  - - jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+    - Did the last one not go to Stormhold?
+  - - jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q
+    - No. The elders would not give that looter over to them.
+  - - jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+    - Then come to the pool for a blessing before you next stand watch.
+- id: town-07
+  kind: town
+  near: ref:jal-veesa.652AAPBBMPEYNDHZQVG5W8WZ4G
+  cites: person_note:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7/news
+  lines:
+  - - jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+    - Do not agree a price for that coil yet, Taxhu-Neel. Let me put these mats down first.
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - Have you been on that road again? You walk it more often than you pole the creek.
+  - - jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+    - I have, and I know what the buyers at Stormhold are paying for rope this month.
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - Then tell me before I bargain. I will not sell a coil to a buyer who knows more than I do.
+  - - jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
+    - You will hear it. You should also hear what they are saying there about Jal-Veesa.
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - Sit down by my stakes and tell me both. I can lay strands while I listen.
+- id: town-08
+  kind: town
+  near: ref:jal-veesa.CRR8HGXCH3JQV9N12T8HFD7JJ7
+  cites: person_note:jal-veesa.PT329S5J02ND56EMP6XQYX391H/news
+  lines:
+  - - jal-veesa.PT329S5J02ND56EMP6XQYX391H
+    - Take these eels, Mizeera. I need a good price for them, because I have just paid Jeshun-Tal.
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - You grumble every time you pay him. Lay them here, where I can see them.
+  - - jal-veesa.PT329S5J02ND56EMP6XQYX391H
+    - I have cause. He takes more for a trap every season, and this season he has done it again.
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - Does he give the town anything more for it?
+  - - jal-veesa.PT329S5J02ND56EMP6XQYX391H
+    - Nothing at all. I set the same traps in the same channels, but I take less coin home.
+  - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
+    - Then bring me the gar as well. Everyone in town eats at my smoke-fire, and I must have enough for them.
+- id: town-09
+  kind: town
+  near: ref:jal-veesa.973T94ZDCETENTTG4F5F2VSBBM
+  cites: place_note:jal-veesa/conflict
+  lines:
+  - - jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+    - How soon can you plait this sedge, Tsemeena? The buyers from Stormhold will pay nothing for it as it is.
+  - - jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ
+    - Soon enough. The mats will go to Sells-Dry-Fish at the jetty when the knots are tight, and not before.
+  - - jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+    - Make them very tight. I do not want a buyer taking us before a judge in his city over a loose mat.
+  - - jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ
+    - He will take nobody there. If he has a complaint, Vosh-Leera can give him the answer of the elders. We do not let his
+      law into this town.
+  - - jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK
+    - And if he stops buying? I pole out before dawn for what those mats bring.
+  - - jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ
+    - Then we will be poorer, and we will have mats that we cannot sell. I would still not answer to his law.
+- id: town-10
+  kind: town
+  near: ref:jal-veesa.QH4V20MENMJWEW70G3ATSZN3PS
+  cites: place_note:jal-veesa/idea
+  lines:
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - Move that basket, please, Tikaasi. I have gar for my sister, and I cannot stand here with them.
+  - - jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33
+    - Go the other way round. The lanes make a ring, so you will still reach her.
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - That way takes me close by the Hist. I do not like to look at it now.
+  - - jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33
+    - Look at it. It is dying, even if it makes no noise, and we should not turn our eyes from it.
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - Some of this fish is for a buyer from Stormhold. I will not speak of the Hist in front of him.
+  - - jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33
+    - Good. Sell him fish as we do every day, but it is not for his city to judge our troubles.
+- id: town-11
+  kind: town
+  near: ref:jal-veesa.WHPAS9FBWPTZCR70E54M3HRWX8
+  cites: place_note:jal-veesa/conflict
+  lines:
+  - - jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+    - Leave the guest mat until later and sit with me, Ixheela. I have had to answer a buyer from Stormhold.
+  - - jal-veesa.EKZ821NZRVCMEK7M532SH6978X
+    - Eat while you tell me. Did he want more than he could buy?
+  - - jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+    - He asked why we will not take our quarrels to his city to be judged.
+  - - jal-veesa.EKZ821NZRVCMEK7M532SH6978X
+    - I hope you did not soften your answer for the sake of his coin.
+  - - jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33
+    - We need his coin, so I spoke politely. But the elders refuse his law, and I told him so.
+  - - jal-veesa.EKZ821NZRVCMEK7M532SH6978X
+    - Then eat all of it. If he asks for a bed tonight, I will still lay out the mat for him.
+- id: town-12
+  kind: town
+  near: ref:jal-veesa.QH4V20MENMJWEW70G3ATSZN3PS
+  cites: place_note:jal-veesa/idea
+  lines:
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - May I step over your strands, Taxhu-Neel? The traps were full, and my arms are tired.
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - Step high. This rope is for buyers from Stormhold, and I will not have mud on it.
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - Do those buyers ever tell you that we should live as people do in their city?
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - Some try. I will sell them rope on any day they come, but people from their city will never be our judges.
+  - - jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C
+    - Walk to the middle of the ring with me afterwards. I want to see if the Hist looks any better.
+  - - jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33
+    - It will not. We built all round it to have it near us, and now we must watch it die.
+- id: town-13
+  kind: town
+  near: ref:jal-veesa.41NFAP0D10N6QEG6T0C5CS1B04
+  cites: place_note:jal-veesa/conflict
+  lines:
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - No, leave the rope here with me. I will pay you for it when the Stormhold buyers have paid me for this gar.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - You may have it until then. I take their coin at the jetty as well, but I do not hum while they are near.
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - Their coin is good. If one of them ever cheated you, you could take him before a judge in Stormhold.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - I would rather lose the coin. Vosh-Leera speaks for the elders when she says that no judge from Stormhold will rule
+      on us, and I stand with them.
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - Then count their coin with care, because you will have no judge to run to afterwards.
+  - - jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY
+    - I always do. Sell them your gar and bring me what you owe for the rope, but leave their law in Stormhold.
+- id: town-14
+  kind: town
+  near: ref:jal-veesa.41NFAP0D10N6QEG6T0C5CS1B04
+  cites: place_note:jal-veesa/idea
+  lines:
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - '...and that is why I am late to my traps. I came the long way round the ring and stopped beside the Hist. It is dying,
+      Dazhul-Tei.'
+  - - jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+    - Speak lower. There are buyers from Stormhold at the jetty, and the tree is no concern of theirs.
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - It is a concern of mine. My father has his weirs here and my mother has her racks. Where would they go without the tree?
+  - - jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+    - I do not know. I have been worried about it too, but I had hoped that I was wrong.
+  - - jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ
+    - You can mend a boat when it is badly split. Is there nothing that can be done for a tree?
+  - - jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
+    - I know reed boats and how to caulk them, as my mother taught me. She taught me nothing that would mend a Hist.
