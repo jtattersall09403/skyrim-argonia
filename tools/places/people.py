@@ -124,6 +124,9 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     look_cfg, look_parts = looks.load(), looks.load_parts()
     src_rows = looks.PEOPLE / f"{pid}.json"
     look_rows = {r["id"]: r for r in json.loads(src_rows.read_text())["people"]} if src_rows.exists() else {}
+    # the name the game shows: a guard, a weir's watcher, a gang's cutter by their generic name (identities.shown_name)
+    from tools.places import identities
+    shown = {i: identities.shown_name(pid, r) for i, r in identities.read(pid).items() if r.get("name")}
     out = {"crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
            "factions": [], "classes": [], "containers": [], "npcs": [], "packages": [], "actors": [], "markers": [],
            "owned_beds": [], "chest_cell": None}
@@ -459,7 +462,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         pos, space = _spot(norm_at(spot), by_id)
         seen_f: set = set()  # one rank per faction: a service's faction the row also lists is the same membership
         factions = [f for f in factions if not (f["faction"] in seen_f or seen_f.add(f["faction"]))]
-        out["npcs"].append({"fk": npc_fk, "edid": f"ANP_{pid}_{_edid(who)}", "name": p.get("name") or who, "from": p["base_from"],
+        out["npcs"].append({"fk": npc_fk, "edid": f"ANP_{pid}_{_edid(who)}", "name": shown.get(who) or p.get("name") or who, "from": p["base_from"],
                             "level": int(p.get("level", 10)), "factions": factions, "packages": packs,
                             "class": cls["fk"] if cls else None, "gives": gives, "role": p.get("role"), "id": who,
                             **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else {}),

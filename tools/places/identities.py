@@ -59,6 +59,37 @@ def person_rows(place_id: str, places: Path = PLACES) -> list[dict]:
     return out
 
 
+def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
+    """The name the game shows for a person: their own, or the generic name the lookups' `generic_people` rules give
+    (a guard as "<Place> Guard", a weir's watcher, a cutter of a reed gang), as Skyrim shows its guards and crowd. A
+    cast person (a quest names them) and one whose trade says they lead keep their own name."""
+    from tools.places import variant
+    look = json.loads((places.parent / "sources" / "people" / "lookups.json").read_text()).get("generic_people") or {}
+    trade = (person.get("trade") or "").lower()
+    if person.get("cast") or any(w in trade for w in look.get("keeps_name", [])):
+        return person["name"]
+    for r in look.get("rules", []):
+        if r.get("places") and variant.record_id(place_id) not in r["places"]:
+            continue
+        if ("role" in r and person.get("role") == r["role"]) or ("trade" in r and trade.startswith(r["trade"])):
+            return r["name"].replace("{guard}", guard_name(place_id, places))
+    return person["name"]
+
+
+def guard_name(place_id: str, places: Path = PLACES) -> str:
+    """A place's guards' shown name: its people source's guard_name, else its record's name and "Guard"."""
+    src = source(place_id, places)
+    g = json.loads(src.read_text()).get("guard_name") if src.exists() else None
+    if g:
+        return g
+    from tools.places import variant
+    rid = variant.record_id(place_id)
+    for ln in (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines():
+        if ln.strip() and json.loads(ln)["id"] == rid:
+            return json.loads(ln)["name"] + " Guard"
+    return "Guard"
+
+
 def read(place_id: str, places: Path = PLACES) -> dict[str, dict]:
     """The place's identities by person id; {} when it has none yet."""
     return {r["id"]: r for r in person_rows(place_id, places)}

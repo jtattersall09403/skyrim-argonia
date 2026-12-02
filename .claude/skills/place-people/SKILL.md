@@ -127,6 +127,14 @@ Read the band's `about` in the scale and choose the one that describes the perso
 4. No canon name, no name the lore files carry, no name on the never-reuse list, no name another place, the
    story's roster or a quest record gives (but the one a quest record gives the person the row casts), no name of a talker of BM&V (Black Marsh & Valenwood, the source mod),
    and nothing Nordic (decision 0006).
+5. Every person gets a name here, but the game shows some by a generic name, as Skyrim shows "Whiterun Guard" and
+   "Dawnstar Guard": every guard as the place's guard name ("<place> Guard", or the source's `guard_name` where the
+   watch has its own: "Weir-Watcher" at a weir, "Karsh-Naal Guard" for a camp's hired guards), and the crowd of a
+   work camp with no trade of their own (the lookups' `generic_people` rules: a weir's wardens, a reed gang's
+   cutters). A guard who leads the watch says so in the trade and keeps the name, and so does anyone a quest casts;
+   everyone with a trade or service, a household's head, children and leaders are named. Keep the generic crowd to
+   a quarter of a place's people who are not guards. The rule is `identities.shown_name`; the place build writes
+   the shown name. A new crowd kind is a row of `generic_people`, not a name left out.
 
 ## 5. Write each backstory
 

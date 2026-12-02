@@ -2,6 +2,7 @@
  "place_id": "outpost-m11-m63",
  "about": "Reed-Sill Weir's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The camp has no roof of its own: the two wardens on their turn at the weir sleep in its open bedrolls as one household. The two young crocodiles the main quest's second quest places below the weir are the quest's to place.",
  "guard_body": "levy",
+ "guard_name": "Weir-Watcher",
  "households": [
   {
    "id": "outpost-m11-m63.household.exterior",
