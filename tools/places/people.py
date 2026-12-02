@@ -464,6 +464,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                             "class": cls["fk"] if cls else None, "gives": gives, "role": p.get("role"), "id": who,
                             **({"scripts": scripts} if scripts else {}), **({"voice_list": voice_list} if voice_list else {}),
                             **({"travel": travel} if travel else {}),
+                            **({"aggression": p["aggression"]} if p.get("aggression") else {}),
                             **({"look": looks.person_look(look_cfg, look_parts, look_rows[who])} if who in look_rows else {})})
         out["actors"].append({"fk": ids(f"actor:{who}"), "base": npc_fk, "space": space, "pos": pos, "rot": [0.0, 0.0, 0.0],
                               "cell": list(cell_of(*pos[:2])) if space == "exterior" else None, "person": who,

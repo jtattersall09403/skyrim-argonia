@@ -244,6 +244,13 @@ static class People
             foreach (var f in n.GetProperty("factions").EnumerateArray())
                 o.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(ctx.Link(f.GetProperty("faction").GetString()!)), Rank = (sbyte)f.GetProperty("rank").GetInt32() });
             o.CrimeFaction.SetTo(crime.FormKey);
+            // a hostile place's people (place_danger disposition hostile): Aggressive, as Skyrim's bandits, whose
+            // BanditFaction has no relation to the player at all; they attack on sight and do not flee
+            if (S(n, "aggression") == "aggressive")
+            {
+                o.AIData.Aggression = Aggression.Aggressive;
+                if (o.AIData.Confidence < Confidence.Average) o.AIData.Confidence = Confidence.Average;
+            }
             if (S(n, "class") is { } ck)
             {
                 var c = classes[ck];

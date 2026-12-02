@@ -147,6 +147,11 @@ Bases come from the source's own actors. Where the source's people are not the p
 on takes Black Marsh's own. The build's `levelled` and `people` checks and `draft check` fail a person built on a
 beast, a levelled character or a template that is no fitting base.
 
+A place the record calls hostile (`place_danger` disposition `hostile`: a bandit camp, a raiders' or a cult's
+ground) attacks the player as Skyrim's bandit camps do: every person row of it carries `"aggression": "aggressive"`,
+which the build writes as the actor's Aggressive (never a faction set against the player: Skyrim's BanditFaction has
+no relation to the player at all). The test `test_hostile_places` fails a hostile place with one person not set.
+
 ## The law
 
 The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.
