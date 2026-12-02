@@ -1747,3 +1747,7 @@ hand.
 - The market stall trader at Jal-Veesa gets a sign, as every trader and service does.
 - The lighting returns to his ruling of 4-5 November: Tropical Skyrim's sky and colour grade are kept; regions differ
   by weather mix, fog and a gentle shift of ambient light.
+- Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are not taken now:
+  the quest form allows scenes only for the main quest, and the cost is about a lane-day of tools plus a day of
+  writing per city. People are placed in pairs at markers and seats so they turn and gesture to each other, which
+  the game gives for free. His to overrule.
