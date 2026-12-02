@@ -1,0 +1,11 @@
+place: jal-veesa
+scenes:
+- id: arrival
+  kind: arrival
+  near: ref:jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST
+  cites: place_note:jal-veesa/arrival
+  lines:
+  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Dried fish! Dried this morning, and it will keep all the way to Stormhold and back!"]
+  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "It will keep because nobody can bite through it. Smoked fish here, buyers, soft enough to eat on the road."]
+  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Soft because it went off yesterday. Ask her where it sat all night."]
+  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "It sat over my fire, where the whole town eats. Go on, buyers, ask who in Jal-Veesa eats her dried fish."]

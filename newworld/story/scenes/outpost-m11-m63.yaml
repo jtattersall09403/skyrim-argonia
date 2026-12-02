@@ -1,0 +1,11 @@
+place: outpost-m11-m63
+scenes:
+- id: arrival
+  kind: arrival
+  near: ref:outpost-m11-m63.LOOK013PLACE
+  cites: place_note:outpost-m11-m63/arrival
+  lines:
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Nine traps. There were twelve on the weir at dawn, and there are nine."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then count them again, slowly this time. You lost two last week and found them in the reeds."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "I found one in the reeds. The other one was cut loose. Somebody cut the rope with a knife."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Somebody from downstream, then. Help me with this bucket. The young ones are waiting under the walk, and they will not wait quietly."]

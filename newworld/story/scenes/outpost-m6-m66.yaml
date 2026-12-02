@@ -1,0 +1,12 @@
+place: outpost-m6-m66
+scenes:
+- id: arrival
+  kind: arrival
+  near: ref:outpost-m6-m66.0124E35MRNEZ0J2E5E59SGH3D5
+  cites: place_note:outpost-m6-m66/arrival
+  lines:
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "I brought you fish. My mother smoked it this morning, so eat it while it is warm, Heem-Jasa."]
+  - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, "Put it there, by the roots. I will eat when I have turned the clutch."]
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "You said that at noon yesterday, and the fish was still there at dusk."]
+  - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, "Three nights ago strangers came and sealed her scar, and I did not wake. I will not leave her again."]
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "Then I will bring it again tomorrow. Hulzeeth counts every stranger who comes up the creek now, so you can sleep."]

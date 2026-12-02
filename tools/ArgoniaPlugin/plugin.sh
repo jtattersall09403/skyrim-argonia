@@ -30,7 +30,7 @@ spr=(-p Spriggit.Yaml -v 0.41.0)
 yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=out/tools/ArgoniaPlugin
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
-forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
+forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; "$py" -m tools.questform.scenes build --out out/questform >/dev/null; }  # every record that fits, and every place's scenes
 tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null && dotnet "$bin/ArgoniaPlugin.dll" "$@"; }
 build() {
   mkdir -p out; "${spriggit[@]}" deserialize -i "$yaml" -o "$esp" "${spr[@]}" >/dev/null

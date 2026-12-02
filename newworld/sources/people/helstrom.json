@@ -326,6 +326,14 @@
       "place_give:helstrom/4",
       "region:murkwood"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Ruzeel-Ai wants Lieshu's drying racks moved away from her hides, and she has told the whole market so.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
    "relations": []
@@ -527,9 +535,30 @@
       "story/lore/topics/material-culture.md",
       "place_note:helstrom/economy"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Jeelixus and Tsiraxi fish the same bend of the river, and each blames the other when the catch is thin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Tsiraxi took his place at the bend of the river before dawn again.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E",
@@ -583,9 +612,30 @@
      "cites": [
       "place_give:helstrom/13"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Neeshal sells the bones from his hides to the snare-minders, and Fuleeka, who carves needles from bone, has not forgiven him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The hides from the levy's hunts are better than any that the traders bring in.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
@@ -1221,6 +1271,14 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/material-culture.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Huzeel-Tan carves grave-stakes faster than any carver she has sung over, and families ask for him by name.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
      ]
     }
    ],
@@ -1955,6 +2013,14 @@
       "story/lore/regions/middle-argonia.md",
       "place_note:helstrom/economy"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "The rootworm has been slow to come up at the root landing these last few days.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
    "relations": []
@@ -2078,6 +2144,14 @@
       "place_note:helstrom/faith",
       "story/lore/topics/sky-moons-calendar.md"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "More pilgrims are sleeping in his house this month than last, and he has run out of mats for them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
    "relations": []
@@ -2106,9 +2180,22 @@
      "cites": [
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Weeruk-Ta owes Hameel-Jo a load of bark shingle for the raft that carries his bundles downriver.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8",
+     "kind": "owes"
+    }
+   ]
   },
   {
    "id": "helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0",
@@ -2318,9 +2405,30 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Hazeeka lets Xeeko-Dul mend her nets, and she laughs at how slowly he does it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The trodh are running thick in the river fork, and every fisher in the city is out after them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
@@ -2712,9 +2820,22 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Veexa-Oon brings Lumeexa sap for her cooking, and Lumeexa feeds her in return.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1",
@@ -2741,9 +2862,30 @@
       "place_note:helstrom/economy",
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Yeelu and Tsiraxi grew up in neighbouring houses, and they still eat together at the market.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Wujeel has ordered more sap jars than she can fire before the Root Talk.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
@@ -2770,9 +2912,30 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Tsoonu-Ba carries Wujeel's sap jars from the trees to his stall, and is paid in salve as often as in coin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Wujeel's sap jars are heavier this season, because the trees near the square are running well.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
@@ -2799,6 +2962,14 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Kehluk-Aa gathers the eggs that Meesha-Rul carries to the market, and he trusts no one else to carry them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
    "relations": [
@@ -2813,6 +2984,10 @@
     {
      "to": "helstrom.XJKEWR69HF9X5F38J2NPJ0629N",
      "kind": "parent-of"
+    },
+    {
+     "to": "helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097",
+     "kind": "friend-of"
     }
    ]
   },
@@ -2909,9 +3084,30 @@
       "place_note:helstrom/economy",
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Opaxi gives Chuxee baskets to sell at her stall, and she brings him the talk of the market.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The pilgrims buy more baskets than the townsfolk do, to carry their offerings to the Hist.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6",
@@ -2995,6 +3191,14 @@
      "cites": [
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Two rafts went down the river fork last month, and only one came back.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
      ]
     }
    ],
@@ -3164,9 +3368,30 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Teexu-Ri and Rilsa-Wen both want to build rafts of their own, and each says that Hameel-Jo favours the other.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Hameel-Jo has promised the next raft to whichever of his helpers finishes their work first.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P",
@@ -3303,9 +3528,22 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Bakheel-Ne owes Kuxeesh for a season's lodging, and pays him in fruit.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+     "kind": "owes"
+    }
+   ]
   },
   {
    "id": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
@@ -3361,9 +3599,30 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Imeel-Vah runs Nuexa-Lei's feathers to the stalls, and the two of them share a pipe at dusk.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The feather traders from upriver arrived early this year, and the stalls are full of them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
+     "kind": "friend-of"
+    }
+   ]
   },
   {
    "id": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
@@ -3466,6 +3725,14 @@
       "place_note:helstrom/economy",
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "news",
+     "text": "Neeshal sells the bones from his hides to the snare-minders, so she has to buy hers at the market.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
    "relations": [
@@ -3500,9 +3767,22 @@
       "place_note:helstrom/economy",
       "story/lore/topics/material-culture.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Ruzeel-Ai says that the smell of Lieshu's drying herbs gets into the hides she scrapes.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
+     "kind": "rival-of"
+    }
+   ]
   },
   {
    "id": "helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX",
@@ -3558,9 +3838,22 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Vexaa minds Neeshal's curing frames, and he pays her late.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
+     "kind": "works-for"
+    }
+   ]
   },
   {
    "id": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
@@ -3755,9 +4048,30 @@
       "place_note:helstrom/economy",
       "story/lore/regions/middle-argonia.md"
      ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "Wethu-Zan sorts the reed that Kuzuul-Se cuts, and argues with her about which stalks are any good.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Kuzuul-Se cuts the reed too green, and the mats made from it will split before the year is out.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/idea"
+     ]
     }
    ],
-   "relations": []
+   "relations": [
+    {
+     "to": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
+     "kind": "works-for"
+    }
+   ]
   }
  ]
 }

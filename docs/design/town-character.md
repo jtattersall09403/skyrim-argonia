@@ -96,19 +96,27 @@ engine, all of it in hand:
 - **Overheard lines are shown as subtitles** when the game's general subtitles are on; the play machine's
   `SkyrimPrefs.ini` turns them on with the dialogue subtitles (`infra/gpu-box/stack.ps1`), so a hello or a scene
   between two townsfolk is read at walking distance.
-- **The quest form already has every piece**: the `arrive` trigger box (a stage set when the player walks into the
-  place), the `scene` lines and `play_scene` (one Scene of the quest, one phase a line, each line said by its
-  speaker's alias), and a place's people as cast by reference (`docs/design/blocks.md`). No new block and no tool
-  work: an arrival event or a town scene is a small quest record of the one form, its people cast from the place.
+- **The quest form has the pieces**: the `arrive` trigger box (blocks.md station 23) and the `scene` lines with
+  `play_scene` (station 29: one Scene of the quest, one phase a line, each line said by its speaker's alias). Both are
+  built by the one builder and stand in the proving ground; both are proven in the engine when the owner walks those
+  stations (`tools/questform/provingground/proven.json`).
 
-So the form is: for each city and town, one place quest whose `arrive` box at the busiest way in starts the record's
-arrival moment as a two-person scene of four to six lines (Skyrim's scenes average five beats), and two or three more
-scenes between people the place's `relations` tie together, started by the same quest's stages at their meeting spots; villages
-and camps get the arrival scene alone where the record's `arrival` note names one. The two people also stand where the `arrival` note says
-(`place-routines`), so a player who comes another way still finds them and hears the quarrel in their talk.
-Written by the quest skills (`quest-write` from the `arrival` note and the ties; its review and paper playtest as for any
-quest), at the place's finalise beside its talk. Cost: about half a lane-day of writing and review a scene set for a
-town, a lane-day for a city; nothing for the builder.
+**The form.** A place's scenes are data, `newworld/story/scenes/<place id>.yaml`, and each scene is one small quest
+of the one form, made by `python3 -m tools.questform.scenes build` (the plugin's `forms` step runs it beside the
+records' compile): it runs from a new game and waits at stage 0; the player walking into a trigger box at the scene's
+spot (`near`: a placed ref of the place) moves it to stage 10, which plays the scene; its last line sets stage 20.
+Every stage is hidden: a scene is overheard, never a journal entry. Its speakers are the place's own placed people,
+so nothing is added to the world but the box. A scene is four to six lines between two people taking turns, and
+cites what it says: the place's `arrival`, `conflict` or `idea` note, or a person's `news` or `relationships` note.
+`python3 -m tools.questform.scenes check` and the questform gate hold the rules; each built form passes the form's
+rules.
+
+**How many.** Every drafted place has an arrival scene at the way in a new player uses first, and one at each other
+way in that a city's record names (Helstrom: the landing and the South Gate). A city has about as many town scenes as
+Skyrim's smallest city (47) and a town of twenty or more as Skyrim's smallest town (14) (living-towns, section 4).
+Town scenes are between people who work near each other by day, the box at the first speaker's work spot; the
+arrival pair is given a stop at the box for the hours the `arrival` note names (`place-routines`), placed by eye.
+The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row.
 
 ## Planned, with costs (not started: each needs a new block)
 

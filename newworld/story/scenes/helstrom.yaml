@@ -1,0 +1,21 @@
+place: helstrom
+scenes:
+- id: arrival-landing
+  kind: arrival
+  near: ref:helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3
+  cites: place_note:helstrom/arrival
+  lines:
+  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "That raft carries a stranger. Which naheesh speaks for him? Nobody comes off at this landing until somebody does."]
+  - [helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK, "I speak for him. He brings feathers from upriver, and the market has been waiting for them all month."]
+  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "You spoke for three of them last week, Hixee-Ra. One of them left without paying the lodge."]
+  - [helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK, "And the rest of them paid. If you turned away every stranger before the Root Talk, Ooxa-Leet, the market would starve."]
+  - [helstrom.PADKRG87WPNXXSJ0N7W8TWYS51, "Then his name is on your word. Let him off, and let the porters stop fighting over his bundles."]
+- id: arrival-south-gate
+  kind: arrival
+  near: ref:helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW
+  cites: place_note:helstrom/arrival
+  lines:
+  - [helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, "Pilgrims! Come up from the road and rest. I have mats by the water, a short walk from the Hist."]
+  - [helstrom.JTM30R0H4G18Z3F47P0AS01C6B, "And he charges twice what a mat is worth. Pilgrims, there is room in my house, and I ask a fair price."]
+  - [helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, "There is room in her house because nobody sleeps there twice. I have more pilgrims this month than I have mats for."]
+  - [helstrom.JTM30R0H4G18Z3F47P0AS01C6B, "Then send the rest to me, Kuxeesh, before they have to sleep in the mud."]

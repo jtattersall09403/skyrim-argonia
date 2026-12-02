@@ -121,6 +121,15 @@ def gate(w: db.World) -> list[str]:
     errs += [f"set: {r}: {m}" for r, m in rules.check_set(fitting(w))]
     for p in sorted(VIEWS.glob("*/*.yaml")):
         errs += [f"{p.relative_to(db.REPO)}: {t} at {where}: {hint}" for t, where, hint in qc.lint_view(w, p)[0]]
+    from tools.questform import scenes          # every place's overheard scenes: their rules, then each built form's
+    for place in scenes.places():
+        doc = scenes.load(place)
+        bad = scenes.faults(doc)
+        errs += [f"scenes: {f}" for f in bad]
+        if not bad:
+            for sc in doc["scenes"]:
+                form = scenes.form_of(doc, sc)
+                errs += [f"scene {form['quest']['id']}: {r}: {m}" for r, m in rules.check(form)]
     return errs
 
 

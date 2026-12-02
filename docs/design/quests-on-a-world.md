@@ -153,8 +153,9 @@ it can start (the quest record's `rumours` rows: the place, the teller and the l
 topic gated to the quest's start window). A settlement's people do not repeat each other: each fact has one holder there, and anyone else points
 to that holder. Everyone the player can walk up to is covered, a quest's people included. Each place's news, told
 under "Local news", comes from its people's `news` notes ([town-character](town-character.md)), one teller an item. A city's or
-town's arrival moment and its town scenes are a small quest of the one form: its `arrive` box at a way in starts a
-two-person scene (`scene` lines, `play_scene`) of the place's own people, read as subtitles.
+place's arrival moment and its town scenes are its scene data (`newworld/story/scenes/<place>.yaml`), each built by
+`tools.questform.scenes` as a small quest of the one form: a trigger box at the scene's spot starts a two-person scene
+(`scene` lines, `play_scene`) of the place's own people, read as subtitles.
 
 ## 7. Write the quest dialogue
 
