@@ -145,4 +145,4 @@ the water and the travel stops reach the spot (`placemap <place>` once a draft b
 place's idea, heart and landmarks; and storyboard each way in from 300 m out to the heart. Choose the fit so each
 road's threshold leads straight into the source's own main street, the heart lies at its far end with its landmark
 in sight on the way, and no source building lands on a road's line. Write `approaches.json` and the storyboards in the
-place's notes (`place-streets`, A town's plan); the arrival (`arrival.json`) stands at the main way's threshold.
+place's notes (`place-streets`, A town's plan); the arrival (`arrival.json`) stands on the main way just outside its threshold, facing it.

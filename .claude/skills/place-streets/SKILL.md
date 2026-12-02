@@ -77,7 +77,8 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    `look <place> strip <way id>` (eye-height stills at each station, one sheet).
 4. **The threshold.** Each way's threshold is a made thing of the place's own culture: a gate in a stockade, an arch,
    a pair of carved posts with the place's banners, a bridge's landing, a jetty's head; with room to stand, a light,
-   and a guard where the town keeps one. The arrival stands just inside it, facing along the way's first street.
+   and a guard where the town keeps one. The main way's arrival (`arrival.json`) stands on the way just outside it,
+   in sight of it and facing it, as Skyrim lands a traveller at the stables before the gate.
 5. **The main street and the rest by level.** One main street from each road's threshold to the heart: the world's
    road where it runs through, carried on by a painted street (`kind` street, `style` street, 256 wide or more), lit
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`

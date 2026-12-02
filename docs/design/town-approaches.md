@@ -29,7 +29,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
 2. **Arrive outside the threshold, facing in.** Fast travel in Skyrim lands a player at the stables or the road just
    outside the gate (Whiterun 49 m, Riften 24 m from the gate), facing the city, so the first frame is the city's
    face and the first act is to walk through its gate. The arrival is a threshold experience, never the middle of the
-   place and never its edge. Ours stand within 40 m of a way's threshold, facing along its first street. (A2.)
+   place and never its edge. Ours stand on the way, at most 170 m outside its threshold and in sight of it, facing it;
+   a travel stop that lands inside (the rootworm under the Hist) faces along its first street. (A2.)
 3. **The landmark is seen from far out, then hidden, then revealed.** At Whiterun and Riften the landmark is first
    seen 360 to 380 m out along the road, then lost behind walls, farms and the road's bends from about 150 m in, and
    given back only at or past the gate. Seeing the goal tells the walker where they are going; losing it builds the
@@ -66,7 +67,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
 2. **The image** (the place agent): the place's paths, edges, districts, nodes and landmarks (Lynch), drawn on the
    plan (`python -m tools.places planview <place> [--working]`). Output: `heart` and `landmarks` in `approaches.json`.
 3. **The ways** (the place agent): one row per world road, landing, travel stop and the arrival, each with its route,
-   threshold, streets and landmark. Output: `ways` in `approaches.json`, and `arrival.json` at the main way's threshold.
+   threshold, streets and landmark. Output: `ways` in `approaches.json`, and `arrival.json` just outside the main
+   way's threshold, facing it.
 4. **The storyboards** (the place agent): station by station for each way, what is seen, hidden, revealed, heard and
    met. Output: the place's notes (for Helstrom, `docs/design/places/helstrom-approaches.md`).
 5. **The threshold set, the streets, the landmarks' sightlines, signs, lights, guards and people** built by hand in the
@@ -95,7 +97,7 @@ fast travel from the map land. Each is designed, built and checked the same way.
 }
 ```
 
-`arrival.json` (`{x, y, face: [x, y], why}`) stands at the main way's threshold: the travel power lands there and the
+`arrival.json` (`{x, y, face: [x, y], why}`) stands on the main way just outside its threshold, facing it: the travel power lands there and the
 world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both kinds of fast travel arrive at the gate.
 
 ## The checks (`python -m tools.places approach <place>`, and the streets check)
@@ -103,7 +105,7 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 | | What fails |
 |---|---|
 | A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
-| A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 40 m from every threshold; an arrival facing more than 45 degrees off its first street |
+| A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street |
 | A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
 | A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from a named station or the threshold |
 | A5 lights | more than 30 m of a way's street with no light within 8 m |
