@@ -11,11 +11,8 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   stands in sick and healed (STATE.DEAD opposite).
 
 ## Pass 2026-11-30 (issue #108)
-- Shrine: one, the sap tap LOOK039PLACE (`draft.shrine.ref`, written to stations.found by `draft stations`); the
-  eight gland rows were matched by an old rule (fixed). The blessing is read from the record's words (waterbreathing,
-  resist poison for an Argonian).
-- Gives 9 (trader-spells) -> Jeshun-Tal, spell-trader, sells from his house ("Weir-Warden's House"; scrolls and a
-  primer on his table; trader row in the stock source); 10 (communion) -> Weeltul; deed quest owed (nw-magic M30).
+- Shrine: the sap tap LOOK039PLACE (`draft.shrine.ref`); blessing from the record (waterbreathing, resist poison).
+- Gives 9 (spells) -> Jeshun-Tal from his house; 10 (communion) -> Weeltul; deed quest owed (nw-magic M30).
 - Indoors (town): services in 3/3, day 61%, 0/10 rooms empty; every routine hand-set (routine_hand).
 - Law chest: AltenBunkhouse, north wall (7962, -3478), front to the room.
 - Overlaps: 14 pairs accepted after sections (rock footings, Seekhat Yol's own joins).
@@ -42,9 +39,13 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   match the files. The "160-485 from any building" was origin to origin. No door changed.
 - Arrival: jal-veesa.ARRIVAL (XMarkerHeading, persistent) at the meeting of the two major roads north of the town,
   head of the landing boardwalk, facing 189 (into the town).
-- SeekhatRitualMarker's 10 children (bloody human bones and blood decals, 70-100 over the ground): keep them hidden.
+- SeekhatRitualMarker's 11 children (bloody bones, blood sprays on the west rock pile): removed (lead's ruling; no story
+  of ours has a killing there). arrival.json = ARRIVAL's spot, facing the boardwalk. Cupboard 1C1D25 1.39 -> 1.35.
+- Way-in banner: the elders' hide banner (SIGNWAYIN*, flat --rod, 0.7) on a 2.4 mud-hut pole east of the boardwalk
+  head, facing north to the roads. No faction banner exists for the elders (their own town).
 
 ## Last checks
 - draft check --no-build PASS; seat 0; spacing 0 failing; promises PASS; townplan holds.
 - build + check jv-build5: 17/17 green, built check current.
-- Next: build + check after the #118 pass (job jv-118-build).
+- jv-118-check (before the removals): draft check PASS, seat 0, 17/17 green, spacing 0. Parity (new 18th check,
+  not yet on this branch): free-seat findings are the check judging origins, not meshes (lead told). Next: rebuild.
