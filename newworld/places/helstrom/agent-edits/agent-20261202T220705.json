@@ -1,0 +1,2416 @@
+{
+ "save_id": "agent-20261202T220705",
+ "place_id": "helstrom",
+ "name": "owner #118: the houses sleep in beds (35 mats in 13 houses made the town's rustic beds, same spot and owner); poles for the council house's square-side banners; the arrival marker at the South Gate",
+ "at": "2026-12-02T22:07:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.ARRIVALSOUTHGATE",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -76030.0,
+     54740.0,
+     0.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.0316
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "owner #118: the arrival at Helstrom's main entrance, the South Gate, facing north into the city (arrival.json)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK677PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK677PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7739.0,
+     -4020.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK677PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7739.0,
+     -4020.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK678PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK678PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7195.0,
+     -4148.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK678PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7195.0,
+     -4148.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK679PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK679PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7323.0,
+     -4244.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.10",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK679PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7323.0,
+     -4244.0,
+     6285.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK680PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK680PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7788.0,
+     -6404.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK680PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7788.0,
+     -6404.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK681PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK681PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7980.0,
+     -6564.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK681PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7980.0,
+     -6564.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK682PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK682PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8108.0,
+     -6660.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.11",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK682PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8108.0,
+     -6660.0,
+     5883.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK683PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK683PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8320.0,
+     -4236.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.13",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK683PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8320.0,
+     -4236.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.13",
+   "id": "helstrom.LOOK684PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK684PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7823.0,
+     -4624.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.13",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK684PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7823.0,
+     -4624.0,
+     6746.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK685PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK685PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7603.0,
+     -4198.0,
+     5818.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK685PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7603.0,
+     -4198.0,
+     5818.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK686PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK686PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7681.0,
+     -3976.0,
+     6063.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK686PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7681.0,
+     -3976.0,
+     6063.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     7.15585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK687PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK687PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7345.0,
+     -3848.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK687PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7345.0,
+     -3848.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.14",
+   "id": "helstrom.LOOK688PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK688PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7473.0,
+     -3752.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.14",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK688PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7473.0,
+     -3752.0,
+     6062.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK689PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK689PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8485.0,
+     -2776.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK689PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8485.0,
+     -2776.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.15",
+   "id": "helstrom.LOOK693PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK693PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8120.0,
+     -2684.0,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.15",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK693PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8120.0,
+     -2684.0,
+     6800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK690PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK690PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7524.0,
+     -5429.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK690PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7524.0,
+     -5429.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK656PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK656PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7140.0,
+     -5465.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK656PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7140.0,
+     -5465.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK659PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7670.0,
+     -5300.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK659PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7670.0,
+     -5300.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK663PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK663PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8430.0,
+     -3201.0,
+     6798.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK663PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8430.0,
+     -3201.0,
+     6798.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK664PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK664PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8509.0,
+     -3387.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.3",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK664PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8509.0,
+     -3387.0,
+     6799.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK665PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK665PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4377.0,
+     -7643.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK665PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4377.0,
+     -7643.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK666PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK666PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4313.0,
+     -7483.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK666PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4313.0,
+     -7483.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK667PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK667PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4473.0,
+     -7515.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK667PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4473.0,
+     -7515.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK668PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK668PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4624.0,
+     -7620.0,
+     6084.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK668PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4624.0,
+     -7620.0,
+     6084.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 47,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK669PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK669PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     4409.0,
+     -7355.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK669PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4409.0,
+     -7355.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 49,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK670PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK670PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7242.0,
+     -3798.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK670PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7242.0,
+     -3798.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 51,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK671PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK671PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7184.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK671PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7184.0,
+     -4069.0,
+     6106.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 53,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK672PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK672PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7376.0,
+     -3909.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK672PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7376.0,
+     -3909.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 55,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK673PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK673PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7408.0,
+     -4069.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK673PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7408.0,
+     -4069.0,
+     5867.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 57,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.5",
+   "id": "helstrom.LOOK674PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK674PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7504.0,
+     -3813.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.5",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK674PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7504.0,
+     -3813.0,
+     5868.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 59,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK675PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK675PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     7417.0,
+     -4404.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.6",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK675PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     7417.0,
+     -4404.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 61,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK676PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK676PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     9092.0,
+     -5681.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.7",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK676PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     9092.0,
+     -5681.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 63,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK653PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK653PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8352.0,
+     -3235.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK653PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8352.0,
+     -3235.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 65,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK654PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK654PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8624.0,
+     -3203.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK654PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8624.0,
+     -3203.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 67,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK655PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK655PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8476.0,
+     -3237.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK655PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8476.0,
+     -3237.0,
+     6789.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK691PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK691PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8240.0,
+     -3363.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sleeping mat on the room's floor beside the household's others: six sleep here, the rest on mats (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK691PLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8240.0,
+     -3363.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed where a sleeping mat lay: a house sleeps its people in beds (people hand work, life check R29)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.POLECOUNCILW1",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65194.49,
+     53995.2,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side: its cypress pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 3,
+   "at": "2026-12-02T22:07:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.POLECOUNCILW2",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65229.52,
+     54453.86,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side: its cypress pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 3,
+   "at": "2026-12-02T22:07:05Z"
+  }
+ ]
+}
