@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261202T221046",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: a fern cluster that grew on the south dirt island lowered with it (#118)",
+ "at": "2026-12-02T22:10:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.B0ZAXYF6C20E7AZJKJ2AC6XPPP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44658.63,
+     123944.86,
+     408.88
+    ],
+    "rot": [
+     0,
+     0,
+     4.25399
+    ],
+    "scale": 1.28,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44658.63,
+     123944.86,
+     312.88
+    ],
+    "rot": [
+     0,
+     0,
+     4.25399
+    ],
+    "scale": 1.28,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T22:10:46Z"
+  }
+ ]
+}

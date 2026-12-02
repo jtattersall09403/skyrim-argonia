@@ -39,4 +39,14 @@ settled tribe or a festival. Bone already marks the camp at every scale (trophy 
 Captures: `out/places/signs/tribal-camp-m2-m68/`. Tool fixed: world-file copies of foreign bases resolve in the
 draft bundle and draft check (the two Cipactli totems were stand-ins).
 
-**Next.** Nothing is owed by the place. The quest lane owns the guards' faction and Jeeta-Sakka's casting.
+**Pass 2026-12-02 (#118).** Cage LOOK017PLACE: ground levelled at 133 (land patch), cage held `free` at 248
+(MetalCage01's origin is 115 over its floor; the `above` seat had buried the floor 60 to 120); thing.mn04.cage and
+Sesk raised with it (quest.edit). Fire LOOK008PLACE and its light LOOK009PLACE: ground levelled at 228, both lowered
+45 (the logs stood 14 to 45 over it). Rocks: six had underside rims out of the ground and were sunk until every rim is
+in it (north edge Y4RB.. 141-201 over; creek-side LOOK021 138; GW05, 6AXF, 3FRC, XC80 37-87); a fern on XC80
+lowered with it. Why the n2 fix did not hold: it added LOOK021/022 judged from above, and LOOK021's own rim stood
+138 out. Looked at from the water and the north at eye height: no underside shows. ground-check PASS. seat 3 moved
+(LOOK001 steps to the new ground). arrival.json: south edge, facing the fire. Banners: none (no authored banner for
+the Unbound; a gap in our banner set). Parity: 4 cellar sacks at Dushnikh Yal's own scales (0.44-0.71) to accept
+once the check lands; the seat-free findings are the check's origin rule (tool lane).
+**Next.** Build and check after the integration lands (lead's ruling); draft check --no-build PASS.

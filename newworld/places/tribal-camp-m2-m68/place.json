@@ -244,7 +244,7 @@
  },
  "ground": {
   "bundle": "ground.tribal-camp-m2-m68",
-  "sha": "55a7b4621b93be314c702d8a8be57d0cbdd3f102ce5456e6f347a95fdeddcafc",
+  "sha": "cf6a89e8062c3b59d120a0ca6a6cc8ae66e35385a8313a425ac724adc142c26a",
   "stamp": "85df25bc9f0c645b"
  },
  "radius_m": 45,
@@ -320,6 +320,7 @@
   "agent-20261201T232133",
   "agent-20261202T215020",
   "agent-20261202T215150",
-  "agent-20261202T215356"
+  "agent-20261202T215356",
+  "agent-20261202T221046"
  ]
 }
