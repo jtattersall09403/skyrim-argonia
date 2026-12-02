@@ -175,6 +175,12 @@ def test_worn_shader_types():
     assert A.audit_worn(SKEL, {"a.nif": _shaded("Robe", 0, own)})[0] == []
 
 
+def test_worn_body_skin_under_robes_is_a_note_not_a_fault():
+    body = "textures\\actors\\character\\female\\femalebody_1.dds"
+    f, n = A.audit_worn(SKEL, {"a.nif": _shaded("robesskin", 5, body)})
+    assert f == [] and any("femalebody" in x for x in n)
+
+
 def test_worn_female_label_names_the_female_piece():
     mesh = _nif(["Hands"], [_node(0)]) + s(b"textures\\x\\FemaleHands_1.dds")
     f, _ = A.audit_worn(SKEL, {"g_0.nif": mesh})

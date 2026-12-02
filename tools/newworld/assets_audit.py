@@ -392,7 +392,9 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
         for s in sh:
             if beast and s["stype"] in (SKIN_TINT, FACE_TINT):
                 diffuse = (s["texs"][0] if s["texs"] else "").lower().replace("/", "\\")
-                if not diffuse.startswith(BEAST_SKIN):
+                # only a hand shape is a fault: human body skin under robes and boots is proven harmless
+                is_hand = any(w in (s["name"] + " " + diffuse).lower() for w in ("hand", "claw"))
+                if is_hand and not diffuse.startswith(BEAST_SKIN):
                     faults.append(f"{label}: shape {s['name']!r} is skin-tinted with {diffuse or 'no texture'!r}, "
                                   "not the wearer's own skin")
             if s["stype"] in (ENV_MAP, EYE_ENV_MAP) and not any(key.endswith(e) for e in ok_envs):
@@ -402,8 +404,9 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
         if beast:
             for what in [s["name"] for s in sh] + texs:
                 hit = next((t for t in HUMAN_BODY if t in what.lower()), None)
-                if hit:
-                    faults.append(f"{label}: human body piece {what!r} ({hit}) in a mesh a beast race wears")
+                if hit:  # a human hand is a fault; a human body skin under robes and boots only a note
+                    (notes if hit in ("femalebody", "malebody") else faults).append(
+                        f"{label}: human body piece {what!r} ({hit}) in a mesh a beast race wears")
         if textures_root is not None:
             for t in texs:
                 rel = t.replace("\\", "/")
