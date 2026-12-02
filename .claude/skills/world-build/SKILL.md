@@ -270,8 +270,10 @@ stale beyond this build. The order keeps every long job on a world file that can
      parses);
    - look: serve `out/newworld/map` with a static server and open it in the browser tools: no console error, the
      places and search work, the water layer on at several zooms;
-   - publish every file of `out/newworld/map` with `publish_files`, `mode: "replace"`, to the slug of the url in
-     `tools/newworld/atlas.json` (title and url kept); never the page alone over older files;
+   - publish with `publish_files` to the slug of the url in `tools/newworld/atlas.json` (title and url kept):
+     every file whose sha256 differs from the artifact's `list_files` answer, and `remove` any served file the
+     build no longer has (the place maps under `places/` change at every build); a page is never left over files
+     of another build;
    - prove: save the artifact's `list_files` answer as JSON, then
      `python3 -m tools.newworld.atlas_state mark-published --served <that file>`, which records the publish only
      when every served file's sha256 equals the build's; commit `tools/newworld/atlas.json`. The page names the terrain build it shows (its id, date
