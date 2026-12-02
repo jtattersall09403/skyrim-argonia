@@ -20,6 +20,7 @@ import { fitPoint, unfitPoint } from './xform.js';
 import { Tools } from './tools.js';
 import { People } from './people.js';
 import { stateView, defaultState, stateLabel } from './states.js';
+import { gameLine } from './ingame.js';
 import { Needs } from './needs.js';
 import { Quests } from './quests.js';
 import { Panels, plainKind } from './panels.js';
@@ -90,7 +91,7 @@ class Studio {
     if (!this.places?.length) { this.loading('No place has a draft yet. Run the draft step for a place first.'); return; }
     const sel = $('#place-pick'); sel.innerHTML = '';
     // a variant draft is listed under its place, labelled as a draft of it
-    for (const p of this.places) sel.add(new Option((p.variant_of ? '\u2003\u21b3 ' : '') + (p.title || p.place_id) + (p.served_behind ? ' (not the latest version yet)' : ''), p.place_id));
+    for (const p of this.places) sel.add(new Option((p.variant_of ? '\u2003\u21b3 ' : '') + (p.title || p.place_id) + (p.variant_of ? ' (not in the game)' : '') + (p.served_behind ? ' (not the latest version yet)' : ''), p.place_id));
     // the place asked for in the address, else the one this browser last had open, else the lightest
     const has = (id) => id && this.places.some((p) => p.place_id === id);
     const asked = new URLSearchParams(location.search).get('place'), last = AGENT ? null : store.get('studio.place');
@@ -181,7 +182,7 @@ class Studio {
     if (!AGENT) this.walkLayer.loadState();
     this.log = new EditLog(this.model);
     this.log.on((kind, ops) => this.afterEdit(kind, ops)); this.noteBar.render();
-    this.loadStates();
+    this.loadStates(); this.showGameLine();
     this.leavePlace();
     this.worldRefs = (ground.spaces.exterior?.refs || []).filter((r) => r.layer !== 'place'); this._wbk = null;
     const origin = ground.meta.anchor ? ground.meta.anchor.map(Math.round) : [0, 0, 0];
@@ -651,10 +652,18 @@ class Studio {
     clearTimeout(this.autoT); this.autoT = setTimeout(() => this.autosave(), 1500);
   }
   saveState(s) {
-    const el = $('#save-state'); s = nextSaveState(el.dataset.state, s); el.dataset.state = s;
+    const el = $('#save-state'); s = nextSaveState(el.dataset.state, s); el.dataset.state = s; this.showGameLine();
     el.textContent = { saved: 'Stored on the build machine', unsaved: 'Unsaved changes', saving: 'Saving…',
       failed: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open. Trying again.`,
       conflict: `Not stored on the build machine${this.saveError ? `: ${this.saveError}` : ''}. Your work is in this tab: keep it open.`, tablet: 'Kept on this tablet' }[s];
+  }
+  // the line saying what of the place shown the game does not have yet (ingame.js); never in the agent's scene
+  showGameLine() {
+    const el = $('#game-line'); if (!el) return;
+    const p = this.place, n = this.finalised || !this.log ? 0 : this.log.applied().length;
+    const gameTitle = this.places?.find((x) => x.place_id === p?.game?.game_place)?.title;
+    const text = AGENT || !p ? '' : gameLine(p.game, n, p.title || p.place_id, gameTitle);
+    el.textContent = text; el.hidden = !text;
   }
   saveBody(save_id, name, final = false) {
     return { save_id, place_id: this.place.place_id, name, at: new Date().toISOString(), final, rev: this.revs[save_id] || 0,

@@ -1,6 +1,6 @@
 ---
 name: place-check
-description: Verify a drafted place once at the end - draft check, the seat check, the build with the carried walking mesh, the seventeen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
+description: Verify a drafted place once at the end - draft check, the seat check, the build with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
 ---
 
 # Verify once
@@ -36,9 +36,14 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    unchanged source face; or a template's) and no finding (`same_look`, `outside_race`, `twin`, `row_mismatch`,
    `no_face`, `levelled`); the places deploy refuses a place with one, and bakes and lays the faces itself
    (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
-5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the seventeen checks green (`plugin`, `seat`, `overlap`, `doors`,
+5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the eighteen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
-   `stock`, `promises`).
+   `stock`, `promises`, `parity`). `parity` holds the game to the studio: every row the studio shows at the start
+   is built and shown at the game's start, its model and every texture the model names are laid in the NewWorld
+   profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row
+   stands on the ground or on something, and an added door stands at a building. Mend the row by the skill that owns
+   it (`place-site` footing, `place-rooms` doors, `place-dressing` textures and scale), or accept a finding after
+   looking.
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or
    a hidden thing nearer a friendly stop than the rule, or in sight of one), `depth` (a thing, stop or marker more
    than 2 m under its ground or floor, an unreachable chest more than 15 m, or a thing over 2 m above the ground with

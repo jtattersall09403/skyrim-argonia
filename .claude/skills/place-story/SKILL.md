@@ -123,6 +123,9 @@ one row per state, exactly one `default` (the game's start):
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of
    the Murkmire's villages carry one), else a marker added as the parent. Each ref of the state carries
    `enable_parent` `{ref, flags}`: `"0"` shows with the parent, `SetEnableStateToOppositeOfParent` shows without it.
+   Only a parent some state names in `parents` is built: any other parent a ref carries from its source (a Civil War
+   garrison switch, a source quest's marker) is dropped by the build, so the ref shows at the game's start as the
+   studio shows it. To keep a carried parent as a state, name it in the states.
    A Hist's states are the Eldergleam's and the Gildergreen's: one model, a second static whose alternate textures
    swap its look, each on its own parent (tools/places/own_bases.py; the looks are made on the machine from the
    Hist's own textures by tools/places/hist_states.py). A place with a sick Hist has three parents: sick (enabled

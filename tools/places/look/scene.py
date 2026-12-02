@@ -190,8 +190,9 @@ class Scene:
         from tools.places import states as quest_states
         st = quest_states.find(quest_states.load(places / place_id), state) if (places / place_id / "states.jsonl").exists() else None
         if st is not None:
+            named = quest_states.named_parents(quest_states.load(places / place_id))
             for sp in self.files["spaces"].values():
-                sp["refs"] = [r for r in sp["refs"] if quest_states.enabled(r, st)]
+                sp["refs"] = [r for r in sp["refs"] if quest_states.enabled(r, st, named)]
         self.state = (st or {}).get("id")
         st = _static(place_id, self.files["place"]["source_id"], out)
         self.bases, self.footprints = st["bases"], st["footprints"]

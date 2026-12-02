@@ -1,0 +1,94 @@
+"""The game shows what the studio shows (tools/places/check.py check_parity; build.drop_unnamed_parents;
+states.enabled with the parents the states name)."""
+import json
+
+from tools.places import build as B
+from tools.places import check as C
+from tools.places import states as ST
+
+P = "ArgoniaNWPlaces.esp"
+
+
+def k(n):
+    return f"{P}:{n:06X}"
+
+
+def dref(n, **kw):
+    r = {"fk": k(n), "flags": 0, "base": "Skyrim.esm:000001", "base_type": "STAT", "base_edid": "Thing",
+         "model": "meshes/clutter/thing.nif", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0,
+         "bounds": [-10, -10, 0, 10, 10, 20], "space": "exterior"}
+    r.update(kw)
+    return r
+
+
+def place(tmp_path, rows, states=()):
+    d = tmp_path / "t"
+    (d / "spaces" / "exterior").mkdir(parents=True, exist_ok=True)
+    (d / "spaces" / "exterior" / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    if states:
+        (d / "states.jsonl").write_text("".join(json.dumps(s) + "\n" for s in states))
+    return d
+
+
+def ctx(tmp_path, dump, plan, rows, states=(), laid=lambda p: True, nif=lambda p: []):
+    return {"place_id": "t", "place_dir": place(tmp_path, rows, states), "dump": {"refs": dump, "actors": [], "npcs": []},
+            "plan": {"refs": plan}, "assets": (laid, nif, lambda p: p.lower()), "ground_fn": lambda x, y: 0.0}
+
+
+def test_a_parent_no_state_names_is_dropped_at_the_build():
+    by = {"t.marker": {"fk": k(1)}, "t.tent": {"fk": k(2), "enable_parent": k(1), "enable_parent_flags": "0"},
+          "t.tree": {"fk": k(3), "enable_parent": k(4)}, "t.state": {"fk": k(4)}}
+    refs = [dict(v, id=i) for i, v in by.items()]
+    by = {r["id"]: r for r in refs}
+    assert B.drop_unnamed_parents(refs, by, {"t.state"}) == ["t.tent"]
+    assert "enable_parent" not in by["t.tent"] and "enable_parent_flags" not in by["t.tent"]
+    assert by["t.tree"]["enable_parent"] == k(4)
+
+
+def test_states_enabled_ignores_unnamed_parents():
+    states = [{"id": "s", "default": True, "parents": {"t.state": True}}]
+    ref = {"id": "t.tent", "enable_parent": {"ref": "t.cw", "flags": "0"}}
+    opp = {"id": "t.o", "enable_parent": {"ref": "t.cw", "flags": ST.OPPOSITE}}
+    named = ST.named_parents(states)
+    assert ST.enabled(ref, states[0], named) and ST.enabled(opp, states[0], named)
+    assert not ST.enabled(opp, states[0])      # without the build's rule the studio hid it
+
+
+def test_parity_fails_a_thing_the_game_hides_at_the_start(tmp_path):
+    dump = [dref(1, flags=C.DISABLED, model="meshes/marker.nif", base_edid="XMarker"),
+            dref(2, enable_parent=k(1), base_edid="CampTent")]
+    plan = [{"fk": k(1), "id": "t.cw"}, {"fk": k(2), "id": "t.tent", "enable_parent": k(1)}]
+    rows = [{"id": "t.cw"}, {"id": "t.tent", "enable_parent": {"ref": "t.cw", "flags": "0"}}]
+    bad = C.check_parity(ctx(tmp_path, dump, plan, rows))
+    assert any("t.tent" in b and "game hides it" in b for b in bad), bad
+    dump[1].pop("enable_parent")             # after the build's rule: the tent shows
+    assert C.check_parity(ctx(tmp_path, dump, plan, rows)) == []
+
+
+def test_parity_keeps_a_state_of_ours(tmp_path):
+    dump = [dref(1, flags=C.DISABLED, model=None), dref(2, enable_parent=k(1))]
+    plan = [{"fk": k(1), "id": "t.state"}, {"fk": k(2), "id": "t.dead", "enable_parent": k(1)}]
+    rows = [{"id": "t.state"}, {"id": "t.dead", "enable_parent": {"ref": "t.state", "flags": "0"}}]
+    states = [{"id": "alive", "default": True, "parents": {"t.state": False}, "key": ["t.state"]},
+              {"id": "dead", "parents": {"t.state": True}, "set_by": {"quest": "q"}, "key": ["t.dead"]}]
+    assert C.check_parity(ctx(tmp_path, dump, plan, rows, states)) == []
+
+
+def test_parity_textures_doors_scale_and_footing(tmp_path):
+    dump = [dref(1, model="meshes/banner01.nif"),
+            dref(2, base_type="DOOR", base_edid="HutDoorLoad", model="meshes/hutdoorload.nif", scale=2.0, pos=[5000.0, 0, 0]),
+            dref(3, pos=[900.0, 900.0, 44.0]),
+            dref(4, base_type="STAT", bounds=[-200, -200, 0, 200, 200, 300], pos=[0.0, 0.0, 0.0])]
+    plan = [{"fk": k(1), "id": "t.banner", "src": "x"}, {"fk": k(2), "id": "t.door"},
+            {"fk": k(3), "id": "t.fire", "seat": {"mode": "free"}, "src": "y"}, {"fk": k(4), "id": "t.house", "src": "z"}]
+    rows = [{"id": r["id"]} for r in plan]
+    laid = lambda p: p != "textures/banner01.dds"   # noqa: E731
+    bad = C.check_parity(ctx(tmp_path, dump, plan, rows, laid=laid,
+                             nif=lambda p: ["textures/banner01.dds"] if "banner" in p else []))
+    text = "\n".join(bad)
+    assert "t.banner: its model meshes/banner01.nif names textures not laid" in text
+    assert "t.door: a load door (HutDoorLoad) with no teleport" in text
+    assert "t.door: scale 2 is outside 0.75 to 1.35" in text
+    assert "t.door: an added door more than 128 units from any building" in text
+    assert "t.fire: seat free, +44 units from the ground" in text
+    assert "t.house" not in text

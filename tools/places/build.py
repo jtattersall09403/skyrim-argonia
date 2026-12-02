@@ -294,15 +294,16 @@ def place_key(pdir: Path, world_key: str) -> str:
     return h.hexdigest()
 
 
-# the place's files no build step reads: the time log, the promise list and the quest states (the checks read those
-# two: checked_files), the owner's saves and notes (edits/), prose; and its form ids, which the build writes
-NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "states.jsonl", "formids.json"}
+# the place's files no build step reads: the time log, the promise list (the checks read it: checked_files), the
+# owner's saves and notes (edits/), prose; and its form ids, which the build writes. The quest states are read: an
+# enable parent no state names is dropped (plan_spaces)
+NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json"}
 
 
 def formids_part(name: str) -> bool:
     from tools.places import formids
     return formids.is_part(name)
-CHECKED_TOO = ("promises.jsonl", "states.jsonl")
+CHECKED_TOO = ("promises.jsonl",)
 
 
 def built_files(pdir: Path) -> dict[str, str]:
@@ -935,8 +936,14 @@ def source_light_fields(source_id: str | None) -> dict[str, dict]:
             for r in rows if r.get("light_data") is not None or r.get("emittance") is not None}
 
 
-def plan_spaces(P: dict, ids: Ids, tmp: Path) -> dict:
-    """Every space's refs as rows of ours; interiors with their copied header and navmesh source."""
+def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: dict | None = None) -> dict:
+    """Every space's refs as rows of ours; interiors with their copied header and navmesh source.
+
+    `named`: the enable parents the place's quest states name (states.named_parents). A ref is enabled at the game's
+    start unless one of our states says otherwise: an enable parent carried from the source that no state names (a
+    Civil War garrison switch, a source quest's ritual marker) is dropped with its flags, so the ref shows as the
+    studio shows it. None keeps every parent. `start`: the start state's parents {id: on}; each is built enabled or
+    Initially Disabled as it lists."""
     refs, interiors, by_our = [], [], {}
     for sid, S in P["spaces"].items():
         if sid == "exterior":
@@ -1073,7 +1080,26 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path) -> dict:
                 row.pop("enable_parent")
             else:
                 row["enable_parent"] = tgt["fk"]
+    if named is not None:
+        drop_unnamed_parents(refs, by_our, named)
+    for pid, on in (start or {}).items():   # a state's parent starts as the start state lists it (Initially Disabled when off)
+        if pid in by_our:
+            by_our[pid]["disabled"] = not on
     return {"refs": refs, "interiors": interiors, "by_id": by_our}
+
+
+def drop_unnamed_parents(refs: list[dict], by_our: dict, named: set) -> list[str]:
+    """Drop each built row's enable parent (a form key by now) that is no row named by a state of ours, with its flags:
+    the row is then enabled at the game's start, as the studio shows it. Returns the ids of the rows let go."""
+    our_of = {r["fk"]: rid for rid, r in by_our.items()}
+    gone = []
+    for row in refs:
+        ep = row.get("enable_parent")
+        if ep and our_of.get(ep, ep) not in named:
+            row.pop("enable_parent")
+            row.pop("enable_parent_flags", None)
+            gone.append(row.get("id"))
+    return gone
 
 
 def kind_of(r: dict) -> str:
@@ -2393,7 +2419,9 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     P = read_place(pdir)
     ids = Ids(pdir.parent, pid)
     notes: list[str] = []
-    S = plan_spaces(P, ids, tmp)
+    from tools.places import states as quest_states
+    qs = quest_states.load(pdir)
+    S = plan_spaces(P, ids, tmp, quest_states.named_parents(qs), (quest_states.default(qs) or {}).get("parents"))
     notes += pair_doors(S)
     named_keys(S, ids)
     for r in P["paths"]:

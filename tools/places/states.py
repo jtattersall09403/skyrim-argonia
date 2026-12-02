@@ -57,8 +57,15 @@ def place_refs(pdir: Path) -> list[dict]:
     return out
 
 
-def enabled(ref: dict, state: dict | None) -> bool:
-    """Is the ref enabled in this state? (No state: everything shows, as the place files stand.)"""
+def named_parents(states: list[dict]) -> set[str]:
+    """The enable parents some state of ours names: the only parents the build keeps (build.plan_spaces). Any other
+    parent a ref carries from its source is dropped, so the ref is enabled at the game's start."""
+    return {p for s in states for p in (s.get("parents") or {})}
+
+
+def enabled(ref: dict, state: dict | None, named: set[str] | None = None) -> bool:
+    """Is the ref enabled in this state? (No state: everything shows, as the place files stand.) A parent outside
+    `named` (named_parents of the place's states) is one the build drops: the ref then follows no parent."""
     if state is None:
         return True
     rid = ref.get("id")
@@ -67,7 +74,7 @@ def enabled(ref: dict, state: dict | None) -> bool:
     if rid in (state.get("show") or []):
         return True
     ep = ref.get("enable_parent") or {}
-    if not ep.get("ref"):
+    if not ep.get("ref") or (named is not None and ep["ref"] not in named):
         return True
     on = bool((state.get("parents") or {}).get(ep["ref"], True))
     return (not on) if OPPOSITE in str(ep.get("flags") or "") else on
@@ -83,12 +90,13 @@ def resolve(pdir: Path, name: str | None = None, refs: list[dict] | None = None,
     people = jsonl(Path(pdir) / "people.jsonl") if people is None else people
     switching = [r for r in refs if (r.get("enable_parent") or {}).get("ref")
                  or any(r.get("id") in (s.get("hide") or []) + (s.get("show") or []) for s in states)]
-    hidden = [r["id"] for r in refs if not enabled(r, st)]
+    named = named_parents(states)
+    hidden = [r["id"] for r in refs if not enabled(r, st, named)]
     hidden += [p["id"] for p in people if st and p["id"] in (st.get("hide") or [])]
     # a quest's person or thing at the place (quests.jsonl), named by its quest ref or its spot id
     hidden += [q["id"] for q in jsonl(Path(pdir) / "quests.jsonl")
                if st and ({q.get("ref"), q.get("id")} & set(st.get("hide") or []))]
-    return {"state": st, "hidden": hidden, "shown": [r["id"] for r in switching if enabled(r, st)],
+    return {"state": st, "hidden": hidden, "shown": [r["id"] for r in switching if enabled(r, st, named)],
             "moves": dict((st or {}).get("moves") or {})}
 
 
@@ -121,7 +129,7 @@ def faults(pdir: Path) -> list[str]:
         if not s.get("key"):
             bad.append(f"state {sid}: no key refs (what makes the state recognisable)")
         for x in s.get("key") or []:
-            if x in by and not enabled(by[x], s):
+            if x in by and not enabled(by[x], s, named_parents(states)):
                 bad.append(f"state {sid}: its key ref {x} is hidden in it")
     return bad
 

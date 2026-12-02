@@ -51,7 +51,7 @@ record or asset content into a place file.
 | 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household; the signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
-| 11 | Verify once at the end: draft check, seat, build with the carried mesh, the seventeen checks, the promises check green | `place-check` |
+| 11 | Verify once at the end: draft check, seat, build with the carried mesh, the eighteen checks, the promises check green | `place-check` |
 | 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written by the finalise chain's `talk` step when the owner finalises, never before | `talk-write` |
@@ -125,7 +125,7 @@ A place is drafted to this bar; the owner may open and edit it in the studio as 
 with builds and checks run beside his editing:
 
 1. `look <place> probe --all` reports nothing open (accepted faults listed with their reasons).
-2. `draft check` PASS, `needs check` PASS, `seat` 0 refs moved, the build's seventeen checks green with accepted
+2. `draft check` PASS, `needs check` PASS, `seat` 0 refs moved, the build's eighteen checks green with accepted
    findings named, `units` and `units --joints` read and every flag mended or accepted (`place-check`).
 3. `look survey` of the place and of every structure read; the playwalk tour walked and read (its strips and map
    whole, full size where a strip is doubtful and at every door, stair, bridge end and quest spot) and every room's

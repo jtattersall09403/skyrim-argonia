@@ -170,6 +170,7 @@ async def places(req: web.Request) -> web.Response:
     titles = place_titles()
     out = []
     from tools.places import variant
+    from tools.places.studio import ingame
     ids = variant.game_places(cfg.places)
     ids = [x for p in ids for x in [p] + [variant.variant_id(p, v) for v in variant.variants_of(p, cfg.places)]]
     for pid in ids:   # each place, then its variant drafts under it
@@ -189,6 +190,7 @@ async def places(req: web.Request) -> web.Response:
                     "stamps": {"draft": draft, "ground": bundle_stamp(cfg, variant.ground(pid)),
                                "source": bundle_stamp(cfg, f"src.{pl.get('source_id')}")},
                     "fit": pl.get("fit"),
+                    "game": ingame.status(pid, cfg.places, cfg.out),   # what of it the game has (web/js/ingame.js)
                     "agent_answers": pl.get("agent_answers") or [],   # replayed over and shown beside his session
                     "bytes": bundle_bytes(cfg, f"draft.{pid}") + bundle_bytes(cfg, f"src.{pl.get('source_id')}"),
                     **({"draft_error": draft_error} if draft_error else {}),

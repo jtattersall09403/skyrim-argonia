@@ -8,7 +8,8 @@ place (ground, refs) and the world's own navmesh beside ours. Exit 1 when any ch
 function of one context dict, so tools/tests can feed it a small broken fixture each.
 
 Checks: seat, overlap, doors, people, navmesh, land, clear, services, nordic, rooms, levelled, plugin (masters, links),
-jail, primitives, stock and promises (a stocked place: tools/places/stock/verify.py).
+jail, primitives, stock and promises (a stocked place: tools/places/stock/verify.py), and parity (the game shows
+what the studio shows: enabled at the start, models and textures laid, load doors with teleports, sane scales).
 """
 from __future__ import annotations
 
@@ -794,7 +795,7 @@ def never_together(a: dict, b: dict, states: list[dict] | None = None) -> bool:
     if not (states and ra and rb and isinstance(a.get("enable_parent"), dict) and isinstance(b.get("enable_parent"), dict)):
         return False
     from tools.places import states as ST
-    return not any(ST.enabled(a, s) and ST.enabled(b, s) for s in states)
+    return not any(ST.enabled(a, s, ST.named_parents(states)) and ST.enabled(b, s, ST.named_parents(states)) for s in states)
 
 
 def _source_had(a: dict, b: dict, states: list[dict] | None = None) -> bool:
@@ -1869,13 +1870,146 @@ def check_primitives(ctx) -> list[str]:
     return bad
 
 
+# ---- parity: what the studio shows is what the game shows -----------------------------------------------------------
+
+DISABLED = 0x800                      # a reference's Initially Disabled flag
+SCALE_USED = {"DOOR": (0.75, 1.35), "FURN": (0.75, 1.35), "CONT": (0.75, 1.35)}   # a thing the player walks through or uses
+SCALE_ANY = (0.05, 10.0)              # anything else (Skyrim.esm's own references stay inside this)
+FREE_TOL = 32.0                       # units a `free` row may stand off the ground with nothing under it
+DOOR_REACH = 128.0                    # units an added door may stand from the box of the building it opens
+
+
+def is_marker(r: dict) -> bool:
+    """A reference the game never draws: an editor marker (no model, or a marker's model or editor id)."""
+    m, e = str(r.get("model") or "").lower(), str(r.get("base_edid") or "").lower()
+    return not m or "marker" in m or "marker" in e
+
+
+def is_load_door(r: dict) -> bool:
+    """A door whose mesh is a load door (a leaf that does not swing: one uses it to go elsewhere), by Bethesda's names."""
+    if r.get("base_type") != "DOOR":
+        return False
+    m, e = str(r.get("model") or "").lower(), str(r.get("base_edid") or "").lower()
+    return "load" in Path(m).name or "load" in e
+
+
+def game_enabled(fk: str, refs: dict, opp_of: dict, seen=()) -> bool:
+    """Whether the game shows a reference at the start: its own Initially Disabled flag, then its enable parent's
+    state (the opposite with SetEnableStateToOppositeOfParent). A parent outside the plugin (the player) is enabled."""
+    r = refs.get(fk)
+    if r is None or fk in seen:
+        return True
+    if int(r.get("flags") or 0) & DISABLED:
+        return False
+    ep = r.get("enable_parent")
+    if not ep:
+        return True
+    on = game_enabled(ep, refs, opp_of, seen + (fk,))
+    return (not on) if "SetEnableStateToOppositeOfParent" in str(opp_of.get(fk) or "") else on
+
+
+def asset_resolver(shared: dict):
+    """path -> bool: whether a model or texture is laid in the NewWorld profile, as the assets audit reads it (its
+    aliases and its allow-list of names nothing draws count as laid); and model -> the textures it names."""
+    if "assets" not in shared:
+        from tools.newworld import assets_audit as AA
+        from tools.places.assets.resolve import Resolver, STACK
+        aliases = json.loads(AA.ALIASES.read_text())["aliases"] if AA.ALIASES.exists() else {}
+        allowed = json.loads(AA.ALLOWED.read_text())["allowed"] if AA.ALLOWED.exists() else {}
+        audit = AA.Audit(Resolver(), AA.active_plugins(STACK / "MO2/profiles/NewWorld"), aliases=aliases, allowed=allowed)
+
+        def laid(key: str) -> bool:
+            return key in audit.aliases or key in audit.allowed or audit.R.where(key) is not None
+        shared["assets"] = (laid, audit.nif, AA.norm_asset)
+    return shared["assets"]
+
+
+def check_parity(ctx) -> list[str]:
+    """What the studio shows is what the game shows. Every row the studio draws has a built reference, shown at the
+    game's start exactly when the studio's start state shows it (a parent no state of ours names hides nothing); its
+    model and every texture the model names are laid in the NewWorld profile; a load door has its teleport; a scale
+    is sane for the thing's kind; a `free` row stands on the ground or on something; an added door stands at a
+    building."""
+    from tools.places import states as ST
+    m = mine(ctx)
+    built, rows = m["refs"], m["rows"]
+    every = {r["fk"]: r for r in ctx["dump"]["refs"]}
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
+    states = ST.load(pdir)
+    start, named = ST.default(states), ST.named_parents(states)
+    place = {r["id"]: r for r in ST.place_refs(pdir)} if (pdir / "spaces").is_dir() else {}
+    opp_of = {r["fk"]: r.get("enable_parent_flags") for r in rows.values()}
+    assets = ctx.get("assets") or (asset_resolver(ctx.setdefault("_shared", {})) if ctx.get("esp") else None)
+    bad = []
+    for fk, row in rows.items():
+        rid = row.get("id") or fk
+        got = built.get(fk)
+        if got is None:
+            bad.append(f"{rid}: the studio shows it; the plugin has no reference for it")
+            continue
+        if is_marker(got):
+            continue
+        studio = ST.enabled(place.get(rid, {"id": rid}), start, named) if start else True
+        game = game_enabled(fk, every, opp_of)
+        if studio and not game:
+            ep = got.get("enable_parent")
+            why = (f"its enable parent {ep} is off at the start" if ep and not int(got.get("flags") or 0) & DISABLED
+                   else "it is built Initially Disabled")
+            bad.append(f"{rid}: the studio shows it at the start; the game hides it ({why}, and no state of ours says so)")
+        elif game and not studio:
+            bad.append(f"{rid}: the studio hides it at the start ({start.get('id')}); the game shows it")
+        if assets:
+            laid, nif, norm = assets
+            mk = norm(got["model"])
+            if not laid(mk):
+                bad.append(f"{rid}: its model {mk} is not laid in the NewWorld profile")
+            else:
+                gone = sorted({norm(t) for t in nif(mk) or () if not laid(norm(t))})
+                if gone:
+                    bad.append(f"{rid}: its model {mk} names textures not laid in the NewWorld profile: {', '.join(gone)}")
+        if is_load_door(got) and not got.get("door"):
+            bad.append(f"{rid}: a load door ({got.get('base_edid')}) with no teleport: it opens nowhere")
+        lo, hi = SCALE_USED.get(got.get("base_type"), SCALE_ANY)
+        sc = float(got.get("scale") or 1.0)
+        if not lo <= sc <= hi:
+            bad.append(f"{rid}: scale {sc:g} is outside {lo:g} to {hi:g} for a {got.get('base_type')}")
+    bad += _parity_footing(ctx, built, rows)
+    return bad
+
+
+def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
+    """A `free` exterior row off the ground with nothing under it, and an added door far from every building."""
+    ext = [(rows[fk], r) for fk, r in built.items() if fk in rows and r.get("space") == "exterior"]
+    solids = [r for _row, r in ext if r.get("base_type") in ("STAT", "MSTT", "FURN", "CONT", "ACTI") and r.get("bounds")
+              and not is_marker(r)]
+    try:
+        g = ctx.get("ground_fn") or built_ground(ctx).height
+    except Exception:          # no ground bundle for the place: the footing is not judged
+        g = None
+    bad = []
+    for row, r in ext:
+        x, y, z = r["pos"]
+        if g is not None and (row.get("seat") or {}).get("mode") == "free" and not is_marker(r) \
+                and r.get("base_type") not in ("LIGH",):
+            h = g(x, y)
+            if h is not None and abs(z - h) > FREE_TOL and not any(
+                    o is not r and obb_contains(o, (x, y), pad=16.0, z=False) for o in solids):
+                bad.append(f"{row['id']}: seat free, {z - h:+.0f} units from the ground with nothing under it")
+        if r.get("base_type") == "DOOR" and not row.get("src") and not is_marker(r) and (r.get("door") or is_load_door(r)):
+            big = [o for o in solids if o is not r and o.get("base_type") == "STAT"
+                   and max(o["bounds"][3] - o["bounds"][0], o["bounds"][4] - o["bounds"][1]) * float(o.get("scale") or 1) >= 256]
+            if not any(obb_contains(o, (x, y), pad=DOOR_REACH, z=False) for o in big):
+                bad.append(f"{row['id']}: an added door more than {DOOR_REACH:.0f} units from any building")
+    return bad
+
+
 CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, "doors": check_doors, "people": check_people,
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
-          "primitives": check_primitives, "stock": check_stock, "promises": check_promises}
+          "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity}
 
 
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic")   # the checks a drafter may accept a finding of, after looking
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity")   # the checks a drafter may accept a finding of, after looking
 OWN_READER = ("spacing",)   # accepted rows another tool reads itself (tools/places/spacing.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
