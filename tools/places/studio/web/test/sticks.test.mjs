@@ -55,3 +55,21 @@ test('a slow frame still turns as far as the time it took', () => {
   const a = stepCamera(cam0, { look: { x: 1, y: 0 } }, 0.2);
   near(a.yaw, cam0.yaw - 1.8 * 0.2);
 });
+
+test('keyboard: W/S forward and back, A/D strafe, Q/E down and up, Shift faster; opposite keys cancel', async () => {
+  const { keyPush, isTyping, KEY_FAST } = await import('../js/sticks.js');
+  const k = (s, sh) => keyPush(new Set(s), sh);
+  assert.deepEqual(k('w').move, { x: 0, y: -1, m: 1 });
+  assert.deepEqual(k('s').move, { x: 0, y: 1, m: 1 });
+  assert.deepEqual(k('a').move, { x: -1, y: 0, m: 1 });
+  assert.deepEqual(k('d').move, { x: 1, y: 0, m: 1 });
+  assert.equal(k('wd').move.m, 1); near(k('wd').move.x, Math.SQRT1_2);
+  assert.equal(k('ws').move.m, 0); assert.equal(k('').move.m, 0);
+  assert.equal(k('e').rise, 1); assert.equal(k('q').rise, -1); assert.equal(k('qe').rise, 0);
+  assert.equal(k('w', true).fast, KEY_FAST); assert.equal(k('w').fast, 1);
+  // W moves the camera the way it faces
+  const north = { ...cam0, yaw: Math.PI / 2 }, a = stepCamera(north, { move: k('w').move }, 0.1);
+  near(a.x, 0); assert.ok(a.y > 0);
+  const el = (match, editable = false) => ({ isContentEditable: editable, matches: (q) => match && q.includes(match) });
+  assert.ok(isTyping(el('textarea'))); assert.ok(isTyping(el('', true))); assert.ok(!isTyping(el(''))); assert.ok(!isTyping(null));
+});

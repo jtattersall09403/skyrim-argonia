@@ -560,6 +560,33 @@ def test_27_thumb_sticks(pad):
     pad.page.wait_for_timeout(200)
     assert abs(pad.ev(CAM)["x"] - e0["x"]) < 1 and abs(pad.ev(CAM)["y"] - e0["y"]) < 1
     assert pad.ev("[...studio.selection]") == [rid]
+    import math
+    # the keyboard: W forward and S back the way the view faces; a w typed into a field moves nothing
+    pad.ev("studio.ours.view.rig.pitch = 0.4; studio.ours.view.changed()")
+    a = pad.ev(CAM)
+    pad.page.keyboard.down("w")
+    pad.page.wait_for_function("""(a) => { const v = studio.ours.view; v.updateCamera(); const p = v.camera.position; return Math.hypot(p.x - a.x, p.y - a.y) > 120; }""", arg=a, timeout=WAIT)
+    pad.page.keyboard.up("w")
+    pad.page.wait_for_timeout(300)
+    b = pad.ev(CAM)
+    h = a["heading"] * math.pi / 180
+    fwd = (b["x"] - a["x"]) * math.sin(h) + (b["y"] - a["y"]) * math.cos(h)
+    assert fwd > 50, (a, b, fwd)
+    assert abs(b["heading"] - a["heading"]) < 0.5
+    pad.page.keyboard.down("s")
+    pad.page.wait_for_function("""(a) => { const v = studio.ours.view; v.updateCamera(); const p = v.camera.position; return Math.hypot(p.x - a.x, p.y - a.y) > 120; }""", arg=b, timeout=WAIT)
+    pad.page.keyboard.up("s")
+    pad.page.wait_for_timeout(300)
+    c = pad.ev(CAM)
+    assert (c["x"] - b["x"]) * math.sin(h) + (c["y"] - b["y"]) * math.cos(h) < -50, (b, c)
+    pad.ev("(() => { const t = document.createElement('textarea'); t.id = 'kbtest'; document.body.append(t); t.focus(); })()")
+    d = pad.ev(CAM)
+    pad.page.keyboard.type("wasdwwww")
+    pad.page.wait_for_timeout(400)
+    assert pad.ev("document.getElementById('kbtest').value") == "wasdwwww"
+    e = pad.ev(CAM)
+    assert abs(e["x"] - d["x"]) < 0.5 and abs(e["y"] - d["y"]) < 0.5 and abs(e["z"] - d["z"]) < 0.5, (d, e)
+    pad.ev("document.getElementById('kbtest').remove()")
     # walk: the eye at a person's height over the ground, kept there while moving
     pad.ev("""(id) => { const v = studio.ours.view, r = studio.model.spaces.exterior.refs.get(id);
               v.rig.target.set(r.pos[0] - v.origin[0] - 600, r.pos[1] - v.origin[1] - 600, r.pos[2] - v.origin[2]); v.changed(); }""", rid)

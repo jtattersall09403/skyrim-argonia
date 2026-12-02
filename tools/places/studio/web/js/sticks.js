@@ -14,6 +14,18 @@ export const PITCH_MIN = -1.45, PITCH_MAX = 1.3;   // look down / look up limits
 export const EYE = 120;             // a person's eye above the ground (game units; a Skyrim player's camera is ~ 120)
 export const STEP_UP = 70;          // a deck this far above the feet is stepped onto
 export const STEPS = [1, 2, 4];
+export const KEY_FAST = 4;          // Shift held: the keyboard moves this many times faster
+export const KEY_RAMP = 9;          // how quickly a held key reaches full speed and a released one stops (a second's fraction)
+
+// True where the keyboard types into something (so W, A, S and D are letters there, not movement).
+export function isTyping(t) { return !!(t && (t.isContentEditable || (t.matches && t.matches('input, textarea, select, [contenteditable=""], [contenteditable="true"]')))); }
+// The keys held now (a set of lower-case letters) to the keyboard's push: move in the stick's unit disc (W forward,
+// S back, A left, D right), rise (E up, Q down) and the speed factor (Shift).
+export function keyPush(keys, shift = false) {
+  const has = (k) => keys.has(k), axis = (pos, neg) => (has(pos) ? 1 : 0) - (has(neg) ? 1 : 0);
+  const x = axis('d', 'a'), y = axis('s', 'w'), m = Math.hypot(x, y);
+  return { move: m ? { x: x / m, y: y / m, m: 1 } : { x: 0, y: 0, m: 0 }, rise: axis('e', 'q'), fast: shift ? KEY_FAST : 1 };
+}
 
 // A stick's offset in pixels to a deflection in the unit disc, with a dead zone.
 export function deflection(dx, dy, radius) {
@@ -76,13 +88,38 @@ export class Sticks {
       <div class="stick-tools right"><button type="button" class="stick-btn walk" data-act="walk" aria-pressed="false" aria-label="Walk at eye height on the ground">Walk</button><button type="button" class="stick-btn" data-act="step" aria-label="Speed">x1</button></div>
       <div class="stick-tune"><label>Walk speed <input type="range" data-tune="speed" min="0" max="${SPEEDS.length - 1}" step="1" aria-label="Walk speed"><output data-out="speed"></output></label>
         <label>Look <input type="range" data-tune="look" min="0" max="${LOOKS.length - 1}" step="1" aria-label="Look sensitivity"><output data-out="look"></output></label>
-        <span class="note">Controller: left stick walks, right stick looks; LB slower, RB faster; LT down, RT up.</span></div>`;
+        <span class="note">Keyboard: W, A, S, D move, Q and E lower and raise, Shift is faster. Controller: left stick walks, right stick looks; LB slower, RB faster; LT down, RT up.</span></div>`;
     host.appendChild(el); this.el = el;
     for (const s of el.querySelectorAll('.stick')) this.wireStick(s);
     for (const b of el.querySelectorAll('.stick-btn')) this.wireButton(b);
     for (const r of el.querySelectorAll('[data-tune]')) r.addEventListener('input', () => { const k = r.dataset.tune; this.state[k] = (k === 'speed' ? SPEEDS : LOOKS)[Number(r.value)]; this.save(); this.render(); });
+    this.keys = new Set(); this.shift = false; this.kp = { x: 0, y: 0, rise: 0, fast: 1 };
+    this.wireKeys();
     this.pad = { move: { x: 0, y: 0, m: 0 }, look: { x: 0, y: 0, m: 0 }, rise: 0, held: new Set() };
     this.render();
+  }
+  // The keyboard (a touch screen sends no keys, so only a desktop or a tablet with a keyboard uses it): W, A, S, D move over the ground the way the view faces, Q and E lower
+  // and raise it, Shift is faster. It does nothing while anything takes typing, and with Ctrl, Alt or Cmd held.
+  wireKeys() {
+    const down = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      const k = (e.key || '').toLowerCase(); this.shift = e.shiftKey;
+      if (!'wasdqe'.includes(k) || k.length !== 1) return;
+      e.preventDefault(); this.keys.add(k); this.app.focusView?.(this.view());
+    };
+    const up = (e) => { this.shift = e.shiftKey; this.keys.delete((e.key || '').toLowerCase()); };
+    const clear = () => { this.keys.clear(); this.shift = false; };
+    addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', clear);
+  }
+  // The keyboard's push eased in and out, so a tap does not jerk the camera.
+  keyInput(dt) {
+    const t = keyPush(this.keys, this.shift), k = this.kp, a = Math.min(1, dt * KEY_RAMP);
+    k.x += (t.move.x - k.x) * a; k.y += (t.move.y - k.y) * a; k.rise += (t.rise - k.rise) * a; k.fast = t.fast;
+    if (Math.hypot(k.x, k.y) < 0.02 && !t.move.m) { k.x = 0; k.y = 0; }
+    if (Math.abs(k.rise) < 0.02 && !t.rise) k.rise = 0;
+    const m = Math.hypot(k.x, k.y);
+    return { move: m ? { x: k.x / m, y: k.y / m, m: Math.min(1, m) } : { x: 0, y: 0, m: 0 }, rise: k.rise * WALK, fast: k.fast };
   }
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch { /* private window */ } }
   render() {
@@ -151,7 +188,7 @@ export class Sticks {
       if (act === 'step') { this.state.step = STEPS[(STEPS.indexOf(this.state.step) + 1) % STEPS.length]; this.save(); this.render(); }
     });
   }
-  active() { const P = this.pad || {}; return !!(this.move.m || this.look.m || this.rise || P.move?.m || P.look?.m || P.rise); }
+  active() { const P = this.pad || {}, k = this.kp; return !!(this.move.m || this.look.m || this.rise || P.move?.m || P.look?.m || P.rise || this.keys.size || k.x || k.y || k.rise); }
   // The camera as an eye: where it is and which way it looks, from the view's orbit rig (and back).
   eyeOf(v) {
     const r = v.rig; v.updateCamera(); const p = v.camera.position;
@@ -223,7 +260,9 @@ export class Sticks {
         const g = this.groundAt(v, x, y, feet); this._gc = { x, y, g }; return g;
       };
     }
-    this.setEye(v, stepCamera(cam, this.input(), dt, { step: this.state.step * this.state.speed, walk, ground, sens: this.state.look }));
+    const K = this.keyInput(dt), I = this.input(), fromKeys = !I.move.m && !I.rise && (K.move.m || K.rise);
+    const inp = fromKeys ? { move: K.move, look: I.look, rise: K.rise } : I;
+    this.setEye(v, stepCamera(cam, inp, dt, { step: this.state.step * this.state.speed * (fromKeys ? K.fast : 1), walk, ground, sens: this.state.look }));
     return true;
   }
 }
