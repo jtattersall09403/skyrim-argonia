@@ -482,12 +482,13 @@ STAGES: tuple[Stage, ...] = (
                   "out:newworld/plugin/worldspaces.json", "out:newworld/plugin/worldspaces-check.txt"),
           agree=(("out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
-    Stage("border", "each worldspace's border region listed in the cells that meet its inside, as Bethesda's are: a patch "
-                    "over the world file as it stands (docs/design/worldspaces.md, Borders)",
+    Stage("border", "two things: the border in the cells and the map's cloud model. Each worldspace's border region listed "
+                    "in the cells that meet its inside, as Bethesda's are, and each worldspace given the blank map cloud model: "
+                    "a patch over the world file as it stands (docs/design/worldspaces.md, Borders)",
           cmds=((PY, "-m", "tools.newworld.border", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.border", "check", "--plugin", PLUGIN),),
           reads=(ESM, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs"),
-          check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm"),
+          check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm", f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt"),
           adds=(ESM,), writes=(ESM,), after=("tools",), gb=6.5, minutes=1.0, lock="dotnet", patch=True),
     Stage("readback", "the read-back of the written file: every requirement with a number",
           checks=((PY, "-m", "tools.newworld.verify", "--skip", f"{DOWNSTREAM_GROUPS},relief"),

@@ -11,7 +11,7 @@ digest per part:
               placed reference) but the references to the map stage's marker bases (a teleport marker moves no ground)
   bases       the world file's own base records those references name (model, bounds, flags)
   persistent  the references of the world's persistent cell that are no map or teleport marker
-  world       the worldspace record but for its map box (MNAM)
+  world       the worldspace record but for its map fields (the box MNAM, the cloud model MODL)
   ltex        the land textures and the texture sets they name
   header      the file's masters and description (the land build's id), never its record count
   markers     every map marker of the persistent cell: editor id -> form id (what a travel line links)
@@ -38,6 +38,7 @@ WORLD_ESM = REPO / "out" / "newworld" / "plugin" / "ArgoniaNewWorld.esm"
 SHARDS = REPO / "out" / "places" / "shards"
 CACHE = REPO / "out" / "places" / "cache" / "worldparts.json"
 MAP_MARKER = 0x00000010
+MAP_SUBS = (b"MNAM", b"MODL", b"MODT")   # the worldspace's map fields: its box and its cloud model
 HEADER_SUBS = {b"CNAM", b"SNAM", b"MAST"}   # author, description, masters: HEDR counts the file's records
 PLACED = {b"REFR", b"ACHR", b"PGRE", b"PHZD", b"PMIS", b"PARW", b"PBAR", b"PBEA", b"PCON", b"PFLA"}
 NAMES = {"header": "the file's masters or description", "world": "the worldspace record", "ltex": "the land textures",
@@ -173,7 +174,7 @@ def read(esm: Path, cells) -> dict:
                 if edid != world_edid:
                     continue
                 main_fid[0] = struct.unpack_from("<I", h, 12)[0]
-                out["world"] = _sha(h[:4] + h[8:16], *(s + struct.pack("<I", len(d)) + d for s, d in _subs(_body(h, raw)) if s != b"MNAM"))
+                out["world"] = _sha(h[:4] + h[8:16], *(s + struct.pack("<I", len(d)) + d for s, d in _subs(_body(h, raw)) if s not in MAP_SUBS))
             elif sig == b"CELL":
                 b = _body(h, raw)
                 xclc = next((d for s, d in _subs(b) if s == b"XCLC"), None)

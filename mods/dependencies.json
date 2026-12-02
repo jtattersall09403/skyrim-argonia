@@ -4209,7 +4209,7 @@
    "version": "1.1.1",
    "archive": "King of the Murkmire - Main 190459 1.1.1 2026-10-18T16-06Z N2AYL5DmV.7z",
    "size_kb": 700308,
-   "why": "Saxhleel clothing, Murkmire buildings and props; the new world (phase nw-02) reads its records and assets: asset-only: its meshes and textures laid loose (its BSAs extracted) in the NewWorld profile alone, its plugins never active; ArgoniaNewWorld.esm carries its own base records pointing at these paths (owner, 2026-11-08); a source place for 40 of the new world's places (nw-04, newworld/sources/source_match/)",
+   "why": "Saxhleel clothing, Murkmire buildings and props, and its blank world map cloud bank (meshes/sky/blankworldmapcloudbank.nif, named by every worldspace of ours: docs/design/worldspaces.md); the new world (phase nw-02) reads its records and assets: asset-only: its meshes and textures laid loose (its BSAs extracted) in the NewWorld profile alone, its plugins never active; ArgoniaNewWorld.esm carries its own base records pointing at these paths (owner, 2026-11-08); a source place for 40 of the new world's places (nw-04, newworld/sources/source_match/)",
    "required": true,
    "profile": "newworld",
    "sha256": "00abb3b460ee395e0c2df62330aaa63f6a02d78eb9f5ad4e6497c346205746b0",

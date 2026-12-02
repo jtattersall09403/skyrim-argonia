@@ -1,15 +1,21 @@
-// The worldspaces' borders as the engine reads them (docs/design/worldspaces.md, "Borders"). A border region (REGN flag
-// 0x40) is listed in the region list (XCLR) of every exterior cell of its worldspace whose square meets the inside of
-// the border's polygon (an overlap of more than nothing: a cell whose square only touches the line from outside is not
-// listed). That is Bethesda's rule, measured: Skyrim.esm's Tamriel lists BorderRegionSkyrim in exactly the 5610 of
-// its 11186 cells that meet the inside of the border, Dragonborn.esm's Solstheim lists DLC2SolstheimBorderRegion in
-// exactly 599 of 34557, and no other cell lists either. A cell that does not list the border is outside it to the game:
-// the player cannot walk in it ("You cannot go that way") and the world map draws cloud over it.
-//   nwborders apply <esm> <data>        list each border in the cells the rule names and in no other; a file already
-//                                       so is left as it is (not written): the step is a patch, run again it changes nothing
-//   nwborders check <esm> [<plugin>...] the rule read back from the file; every marker the game moves the player to
-//                                       (the start, the travel power's targets, the map markers, those of the plugins
-//                                       named, read over the file) inside its worldspace's border and bounds
+// The worldspaces' borders as the engine reads them (docs/design/worldspaces.md, "Borders"), and the world map's cloud.
+// A border region (REGN flag 0x40) is listed in the region list (XCLR) of every exterior cell of its worldspace whose
+// square meets the inside of the border's polygon (an overlap of more than nothing: a cell whose square only touches
+// the line from outside is not listed). That is Bethesda's rule, measured: Skyrim.esm's Tamriel lists
+// BorderRegionSkyrim in exactly the 5610 of its 11186 cells that meet the inside of the border, Dragonborn.esm's
+// Solstheim lists DLC2SolstheimBorderRegion in exactly 599 of 34557, and no other cell lists either. A cell that does
+// not list the border is outside it to the game: the player cannot walk in it ("You cannot go that way").
+// The world map's cloud is the worldspace's cloud model (WRLD MODL), drawn by the map at the world's origin; a
+// worldspace without one gets the game's Meshes\Sky\SkyrimWorldMapCloudBank.nif, a disc of cloud 111 cells in radius
+// cut clear only over Skyrim's own outline. Each of our worldspaces names King of the Murkmire's blank cloud bank (an
+// empty model, as that mod's own Black Marsh worldspace does), so the map draws no cloud over our land.
+//   nwborders apply <esm> <data>        list each border in the cells the rule names and in no other, and give each
+//                                       worldspace the blank cloud model; a file already so is left as it is (not
+//                                       written): the step is a patch, run again it changes nothing
+//   nwborders check <esm> [<plugin>...] the rule read back from the file; every worldspace's cloud model the blank
+//                                       one; every marker the game moves the player to (the start, the travel
+//                                       power's targets, the map markers, those of the plugins named, read over the
+//                                       file) inside its worldspace's border and bounds
 //   nwborders bethesda <data>           the rule measured on Skyrim.esm and Dragonborn.esm: PASS when it names
 //                                       exactly the cells Bethesda listed (5610 and 599)
 using Mutagen.Bethesda;
@@ -25,6 +31,10 @@ static class NewWorldBorders
     // the markers the game moves a player to: XMarkerHeading (the start, a door's arrival), COCMarkerHeading (the
     // travel power's targets), MapMarker
     static readonly uint[] MarkerBases = { 0x34, 0x32, 0x10 };
+    // the blank world map cloud bank (a lone BSFadeNode, no shape), loose in King of the Murkmire in the NewWorld profile
+    public const string CloudModel = @"sky\blankworldmapcloudbank.nif";
+    static bool Blank(IWorldspaceGetter w) => string.Equals(w.CloudModel?.File.DataRelativePath.Path, @"meshes\" + CloudModel, StringComparison.OrdinalIgnoreCase)
+                                              || string.Equals(w.CloudModel?.File.GivenPath, CloudModel, StringComparison.OrdinalIgnoreCase);
 
     public static int Run(string[] a) => a[0] switch
     {
@@ -110,7 +120,9 @@ static class NewWorldBorders
     static int Apply(string esm, string data)
     {
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
-        int added = 0, removed = 0, listed = 0;
+        int added = 0, removed = 0, listed = 0, clouds = 0;
+        foreach (var w in mod.Worldspaces)
+            if (!Blank(w)) { w.CloudModel = new Model { File = CloudModel }; clouds++; }
         foreach (var w in mod.Worldspaces)
             foreach (var (r, poly) in Borders(mod, w.FormKey))
                 foreach (var c in CellsOf<Cell>(w))
@@ -121,9 +133,9 @@ static class NewWorldBorders
                     if (want && !has) { (c.Regions ??= new ExtendedList<IFormLinkGetter<IRegionGetter>>()).Add(new FormLink<IRegionGetter>(r.FormKey)); added++; }
                     else if (!want && has) { c.Regions!.RemoveWhere(l => l.FormKey == r.FormKey); if (c.Regions.Count == 0) c.Regions = null; removed++; }
                 }
-        if (added + removed == 0)
+        if (added + removed + clouds == 0)
         {
-            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already; the file is left as it is");
+            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already and every map cloud is blank; the file is left as it is");
             return 0;
         }
         var lo = mod.ModHeader.MasterReferences.Select(m => m.Master).Append(mod.ModKey).ToList();
@@ -133,7 +145,7 @@ static class NewWorldBorders
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
         File.Move(tmp, esm, true);
         Directory.Delete(tmpDir);
-        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border");
+        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border; {clouds} worldspaces given the blank map cloud");
         return 0;
     }
 
@@ -158,6 +170,9 @@ static class NewWorldBorders
         var wss = mod.Worldspaces.ToList();
         foreach (var w in wss)
         {
+            var blank = Blank(w);
+            Console.WriteLine($"  {(blank ? "PASS" : "FAIL")} {w.EditorID}: map cloud model {(w.CloudModel is null ? "none (the game's Skyrim cloud bank)" : w.CloudModel.File.GivenPath)}, {(blank ? "the blank one" : "not " + CloudModel)}");
+            if (!blank) fails.Add($"{w.EditorID} map cloud");
             var bs = Borders(mod, w.FormKey);
             if (bs.Count == 0) { Console.WriteLine($"  -    {w.EditorID}: no border region"); continue; }
             foreach (var (r, poly) in bs)

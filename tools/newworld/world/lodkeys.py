@@ -111,7 +111,7 @@ def esm_parts(esm: Path) -> dict[str, str]:
                 continue  # walk into the group
             raw = f.read(n)
             if sig == b"WRLD":
-                world(h, raw, {b"MNAM"})
+                world(h, raw, {b"MNAM", b"MODL", b"MODT"})  # the map's fields: its box and its cloud
             elif sig == b"CELL":
                 world(h, raw, {b"EDID"})
             elif sig == b"REFR":

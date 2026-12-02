@@ -80,15 +80,28 @@ in one frame.
     along a cell edge. Our lines do run along cell edges, so the rule is "meets the inside": a cell beyond our wall is
     never listed.
   - A cell that does not list its border is outside it to the game. The player cannot move there ("You cannot go
-    that way"), a move into it is refused, and the world map draws cloud over it. The clouds on Tamriel's map stand
-    beyond its border for this reason.
+    that way") and a move into it is refused. The border has no part in the world map's cloud (below).
 
-  The rebuild's `border` stage writes these lists into the world file as it stands (`python -m
+- **The world map's cloud.** The map draws one model of cloud, the worldspace's cloud model (WRLD `MODL`), at the
+  world's origin, unscaled and unmoved; the border and the cells play no part in it. A worldspace with none gets the
+  game's own `Meshes\Sky\SkyrimWorldMapCloudBank.nif` (named in the game's executable; Tamriel has no `MODL`).
+  Measured: that model, and Solstheim's `DLC02\Sky\DLC2WorldMapCloudBank_Low.nif`, are each a disc of cloud 111 cells
+  in radius round the origin, thick out to about 95 cells and cut clear only over their own world's land (Skyrim's
+  outline, about cells -55 to 45 east and -30 to 30 north). Our mainland spans cells -108 to 106 and -92 to 88 round
+  the same origin (since the origin was moved onto the province), so Skyrim's model drew thick cloud over most of it.
+  A model is a path and nothing else: it cannot be moved or fitted to another world. Each of our worldspaces names
+  `sky\blankworldmapcloudbank.nif`, King of the Murkmire's empty model (a lone node, no shape), loose in the
+  NewWorld profile, as that mod's own Black Marsh worldspace does: the map shows our land with no cloud. Cloud round
+  the map's edge alone would need a cloud model made for our outline, which is new art and the owner's call.
+
+  The rebuild's `border` stage does two things: the border in the cells and the map's cloud model. It writes these
+  lists and the blank cloud model into the world file as it stands (`python -m
   tools.newworld.border apply`, ArgoniaPlugin `nwborders apply`), after `esm`. It is a patch: run again, it changes
   nothing, and it touches no other record. Scenery cells that meet a border list it too: 31 do. The mainland lists
   its border in 16,342 cells, Aphon in 452 and Skeith in 361. The stage's check (`border check`, its output
   `border-check.txt`):
   - every cell of each worldspace lists its border by the rule, and no other cell does;
+  - every worldspace names the blank cloud model, and an enabled mod of the NewWorld profile lays that file loose;
   - every marker the game moves a player to lies inside its worldspace's border and bounds: the start, the travel
     power's targets and the map markers;
   - the rule still names exactly Bethesda's cells on Skyrim.esm and Dragonborn.esm.

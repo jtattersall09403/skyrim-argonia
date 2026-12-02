@@ -226,8 +226,8 @@ Then the full run:
 - `run --patch <stage>` runs a patch stage over its output as it stands: the stage, the stages it waits for (the
   tools) and the stages that read what it writes (the read-back, the upload). The stages before it are left as they
   are, stale or not, so their changes do not reach the file. The patch stages are those marked `patch` in
-  `rebuild.py`: `border`, which lists each worldspace's border region in its cells (docs/design/worldspaces.md,
-  Borders in the cells). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
+  `rebuild.py`: `border`, which lists each worldspace's border region in its cells and gives each worldspace the
+  blank map cloud (docs/design/worldspaces.md, Borders in the cells, The world map's cloud). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
   stage's code first, as for any run. A change to a patch stage's own code is shipped this way, without waiting for a
   world rebuild.
 - Never run a stage's tool by hand in the main tree to move the build on: the plan cannot tell what it read.
