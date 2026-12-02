@@ -65,6 +65,14 @@ def test_parity_fails_a_thing_the_game_hides_at_the_start(tmp_path):
     assert C.check_parity(ctx(tmp_path, dump, plan, rows)) == []
 
 
+def test_parity_holds_a_landmark_to_its_visible_when_distant_flag(tmp_path):
+    plan = [{"fk": k(1), "id": "t.hist"}]
+    rows = [{"id": "t.hist", "flags": ["visible_when_distant"]}]
+    bad = C.check_parity(ctx(tmp_path, [dref(1)], plan, rows))
+    assert any("t.hist" in b and "landmark" in b for b in bad), bad
+    assert C.check_parity(ctx(tmp_path, [dref(1, flags=C.VISIBLE_WHEN_DISTANT)], plan, rows)) == []
+
+
 def test_parity_keeps_a_state_of_ours(tmp_path):
     dump = [dref(1, flags=C.DISABLED, model=None), dref(2, enable_parent=k(1))]
     plan = [{"fk": k(1), "id": "t.state"}, {"fk": k(2), "id": "t.dead", "enable_parent": k(1)}]

@@ -79,6 +79,10 @@ BUDGET = {4: 9327, 8: 14263}
 # a post is drawn in the loaded cells only, as Skyrim's own clutter-sized architecture), and never a flora model:
 PLACE_MAGNITUDE = 1024.0
 PLACE_FLORA = ("\\trees\\", "\\plants\\", "\\vurt\\", "\\flora\\")
+# A place row flagged visible_when_distant (the reference flag Skyrim.esm sets on 10,149 of the 16,494 refs whose base
+# has distant LOD) is a landmark: its own reference rule, at LOD4, LOD8 and LOD16 as Skyrim's landmark LOD models are
+# (HighHrothgarTower01, SBluePalace, Windhelmbridge: MNAM at levels 4, 8, 16; none at 32), within the LOD4/LOD8 budget.
+VISIBLE_WHEN_DISTANT = 0x8000
 
 
 def initials(file: str) -> str:
@@ -181,10 +185,10 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
     by_model: dict[str, list[dict]] = {}
     for r in rows:
         if r["mech"] == "object":
-            by_model.setdefault(r["model"].lower(), []).append(r)
+            by_model.setdefault(r.get("mask") or r["model"].lower(), []).append(r)  # a landmark: its own rule
     load = {4: collections.Counter(), 8: collections.Counter()}
     for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
-        t = tris.get(model)
+        t = tris.get(rs[0]["model"].lower())
         add = {lvl: collections.Counter() for lvl in (4, 8)}
         for r in rs:
             for lvl in (4, 8) if r["lod8"] else (4,):
@@ -244,21 +248,27 @@ def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
     bases: dict[str, dict] = {}
 
     def take(plug) -> None:
-        for r in plug.records("STAT"):
+        for r in plug.records():
+            if r.sig not in ("STAT", "ACTI"):
+                continue
             m, o = r.zstr("MODL"), r.sub("OBND")
             if m and o and len(o) == 12:
-                bases[r.key] = {"edid": r.edid, "model": m, "obnd": list(struct.unpack("<6h", o))}
+                bases[r.key] = {"edid": r.edid, "model": m, "obnd": list(struct.unpack("<6h", o)), "sig": r.sig}
     for name in p.masters:
         f = meshes.plugin_file(name, data)
         if f is not None:
-            take(esm.Plugin.read(f, {"STAT"}))
+            take(esm.Plugin.read(f, {"STAT", "ACTI"}))
     take(p)
     out = []
     for r in p.records("REFR"):
         d, base = r.sub("DATA"), r.ref("NAME")
         if r.flags & 0x820 or not d or len(d) < 24 or base not in bases or not any(g == 1 for g, _ in r.parents):
             continue  # deleted, disabled (a quest state's), no static, or in an interior
-        out.append({"base": base, **bases[base], "pos": list(struct.unpack_from("<3f", d))})
+        landmark = bool(r.flags & VISIBLE_WHEN_DISTANT)
+        if bases[base]["sig"] != "STAT" and not landmark:
+            continue  # an activator gets LOD only as a landmark (a Hist that is a shrine)
+        out.append({"base": base, **bases[base], "pos": list(struct.unpack_from("<3f", d)), "landmark": landmark,
+                    "mask": f"{esp.name.lower()};{r.formid & 0xFFFFFF:08X}"})
     return out
 
 
@@ -267,7 +277,7 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
     refs_per_base gives the world's."""
     n, blocks, first = collections.Counter(), {}, {}
     for r in refs:
-        src = "places:" + r["base"]
+        src = "landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"]
         n[src] += 1
         first.setdefault(src, r)
         cx, cy = int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)
@@ -279,7 +289,10 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
         o, model = r["obnd"], r["model"].replace("/", "\\").lower()
         mag = math.dist(o[:3], o[3:])
         lm = None
-        if model in own:
+        mark = bool(r.get("landmark"))
+        if mark and model not in own and not (lm := lod_model(model, read)):
+            mech, why = "object", "a landmark: its full model at LOD4, LOD8 and LOD16 by a rule naming the reference"
+        elif model in own:
             mech, why = "own", "its own LOD models (DynDOLOD's catch-all rule)"
         elif any(s in "\\" + model for s in SKYRIM_NONE) or model.startswith("trdata\\"):
             mech, why = "none", "a model family Skyrim's own LOD rules give none, or one DynDOLOD cannot find"
@@ -293,10 +306,13 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
             mech, why = "object", "a place's large static without LOD models: full model rule at LOD4"
         else:
             mech, why = "none", f"small or low (bounds {mag:.0f}, {o[5]} units high): drawn in the loaded cells only"
-        rows.append({"edid": r["edid"], "plugin": r["base"].split(":", 1)[1], "key": r["base"], "source": src,
-                     "sig": "STAT", "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
-                     "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
-                     "lod_model": lm, "lod8": False})
+        row = {"edid": r["edid"], "plugin": r["base"].split(":", 1)[1], "key": r["base"], "source": src,
+               "sig": r.get("sig", "STAT"), "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
+               "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
+               "lod_model": lm, "lod8": mark and mech == "object"}
+        if mark:
+            row.update(landmark=True, mask=r["mask"], lod16=mech == "object")
+        rows.append(row)
     return rows, blocks
 
 
@@ -367,6 +383,8 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             r["why"] += f"; its refs are too dense for a LOD model of {LOD_MIN} triangles or more"
         elif m in made and made[m]["target"] == targets[m] and made[m]["triangles"] <= targets[m]:
             r["mech"], r["lod_model"], r["lod_triangles"] = "lodmodel", made[m]["lod"], made[m]["triangles"]
+            if r.get("landmark"):  # a landmark keeps its far levels, drawn from the LOD model
+                r["lod8"] = r["lod16"] = True
             r["why"] = (f"heavy full model ({r['triangles']} triangles): its derived LOD model {made[m]['lod']} "
                         f"({made[m]['triangles']} triangles) at LOD4, by a rule naming it")
             for k, v in blocks[r["source"]][4].items():

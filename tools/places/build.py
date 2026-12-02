@@ -956,7 +956,8 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                     r = {**{k: v for k, v in got.items() if k != "base"}, **r}
                 row = {**r, "fk": ids(f"ref:{r['id']}"), "space": "exterior", "cell": list(cell_of(*r["pos"][:2])),
                        "persistent": "persistent" in (r.get("flags") or []) or bool(r.get("persistent")),
-                       "disabled": is_disabled(r)}
+                       "disabled": is_disabled(r),
+                       "visible_when_distant": "visible_when_distant" in (r.get("flags") or [])}  # a landmark: LOD from afar
                 row.pop("flags", None)
                 refs.append(row)
                 by_our[r["id"]] = row

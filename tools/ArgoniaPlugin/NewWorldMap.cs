@@ -219,6 +219,17 @@ static class NewWorldMap
     //       full model at LOD4 (and LOD8), "\<model>,Full,Full|None,None,None,FarLOD,Unchanged,0" (a plugin;form id
     //       mask is a reference's, never a base's); and one per heavy model with a derived LOD model
     //       (lodmodels.py), that model at LOD4: "<model>,Level0,None,None,None,FarLOD,Unchanged,0"
+    // A row's rule mask: a landmark's own reference ("<plugin>;<form id>", the plan's "mask"), else its model.
+    static string RuleMask(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
+        ? m.GetString()!.ToLowerInvariant() : b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
+    // Its LOD4, LOD8 and LOD16 models: the full model ("Full") or its derived LOD model ("Level0") at LOD4, and at LOD8
+    // and LOD16 as the plan's lod8 and lod16 say (a landmark: all three, as Skyrim's own landmarks' LOD models are).
+    static string RuleLevels(JsonElement b)
+    {
+        var m = b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full";
+        bool On(string k) => b.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
+        return $"{m},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
+    }
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
 
     static (int, int, int) LodPlan(SkyrimMod mod, string mapDir, string data)
@@ -270,10 +281,10 @@ static class NewWorldMap
             }
             else
             {
-                var mask = b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
-                var lod8 = b.GetProperty("lod8").GetBoolean() ? "Full" : "None";
-                var rule = mech == "lodmodel" ? $"{mask},Level0,None,None,None,FarLOD,Unchanged,0" : $"{mask},Full,{lod8},None,None,FarLOD,Unchanged,0";
-                if (!rules.Any(r => r.StartsWith(mask + ","))) rules.Add(rule);
+                var mask = RuleMask(b);
+                var rule = $"{mask},{RuleLevels(b)},None,FarLOD,Unchanged,0";
+                // a landmark's reference rule goes ahead of every model rule: DynDOLOD takes a reference's first match
+                if (!rules.Any(r => r.StartsWith(mask + ","))) { if (mask.Contains(';')) rules.Insert(rules.Count(r => r.Split(',')[0].Contains(';')), rule); else rules.Add(rule); }
             }
         }
         // One order of the STAT group, whatever the file held before: our statics as written, then our overrides of
@@ -399,8 +410,8 @@ static class NewWorldMap
             if (nt > 256) fails.Add($"{nt} tree billboards: past DynDOLOD's 256 a world");
             // the rule file: [Skyrim LODGen], LODGen1..n, 8 fields, the mask a planned object model, LOD8 as planned
             var rf = Path.Combine(mapDir, $"DynDOLOD_SSE_{Squash(mod.ModKey.FileName)}.ini");
-            var objs = plan.Where(b => Mech(b) == "object" || Mech(b) == "lodmodel").GroupBy(b => b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant())
-                .ToDictionary(g => g.Key, g => Mech(g.First()) == "lodmodel" ? "Level0,None" : g.First().GetProperty("lod8").GetBoolean() ? "Full,Full" : "Full,None");
+            var objs = plan.Where(b => Mech(b) == "object" || Mech(b) == "lodmodel").GroupBy(RuleMask)
+                .ToDictionary(g => g.Key, g => RuleLevels(g.First()));
             if (!File.Exists(rf)) fails.Add("no DynDOLOD rule file: nwmap apply owed");
             else
             {
@@ -415,7 +426,7 @@ static class NewWorldMap
                     if (f.Length != 8) { fails.Add($"rule {i}: {f.Length} fields, not 8"); continue; }
                     if (f[0].StartsWith('\\') || !objs.TryGetValue(f[0], out var l8)) { fails.Add($"rule {i}: mask {f[0]} is no planned object model"); continue; }
                     seenMasks.Add(f[0]);
-                    if ($"{f[1]},{f[2]}" != l8 || f[3] != "None" || f[4] != "None") fails.Add($"rule {i}: levels {string.Join(",", f[1..5])}, plan {l8}");
+                    if ($"{f[1]},{f[2]},{f[3]}" != l8 || f[4] != "None") fails.Add($"rule {i}: levels {string.Join(",", f[1..5])}, plan {l8}");
                 }
                 foreach (var miss in objs.Keys.Where(k => !seenMasks.Contains(k))) fails.Add($"planned object model {miss} has no rule");
             }

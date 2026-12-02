@@ -523,6 +523,7 @@ static class Write
         uint flags = 0;
         if (B(r, "persistent")) flags |= 0x400;
         if (B(r, "disabled")) flags |= 0x800;
+        if (B(r, "visible_when_distant")) flags |= 0x8000;   // a landmark (the LOD plan gives it its far levels)
         o.MajorRecordFlagsRaw = (int)flags;
         if (S(r, "edid") is { } ed) o.EditorID = ed;
         if (r.TryGetProperty("teleport", out var t) && t.ValueKind == JsonValueKind.Object)

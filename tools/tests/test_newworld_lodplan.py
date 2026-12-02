@@ -89,6 +89,18 @@ def test_a_places_large_buildings_get_full_model_lod_and_its_small_pieces_and_tr
     assert blocks["places:H:KotM.esp"][4] == collections.Counter({(0, 0): 2})  # both in LOD4 block (0, 0)
 
 
+def test_a_landmark_gets_its_own_reference_rule_at_three_levels_and_a_heavy_one_its_lod_model(tmp_path):
+    hist = {"base": "A:KotM.esp", "edid": "Hist", "model": "argonia\\trees\\hist trees\\histtree01.nif", "sig": "ACTI",
+            "obnd": [-900, -900, 0, 900, 900, 3000], "pos": [100.0, 0.0, 0.0], "landmark": True,
+            "mask": "argonianwplaces.esp;00012345"}
+    rows, blocks = lodplan.place_rows([hist], lambda p: None, set())
+    (r,) = rows
+    assert (r["mech"], r["lod8"], r["lod16"], r["mask"]) == ("object", True, True, "argonianwplaces.esp;00012345")
+    assert "landmark:argonianwplaces.esp;00012345" in blocks   # its own row, apart from the model's other refs
+    lodplan.budget(rows, blocks, {r["model"].lower(): 38018})  # the Hist's 38,018 triangles: past the LOD4 budget
+    assert r["mech"] == "none" and r["heavy"]                  # owed a derived LOD model, which keeps its levels
+
+
 def _coverage(tmp_path, plan_rows, billboards, export_rows):
     import json
     plugin, logs = tmp_path / "plugin", tmp_path / "logs"

@@ -174,7 +174,7 @@ export class Panels {
     const rows = u.members.map((id) => refs.get(id)).filter(Boolean).map((r) => ({ r, b: a.bases.get(r.base) || {} }))
       .sort((p, q) => plainKind(p.r.kind).localeCompare(plainKind(q.r.kind)) || pieceName(p.b, p.r).localeCompare(pieceName(q.b, q.r)));
     for (const { r, b } of rows) {
-      const li = el(`<li><label class="moves"><input type="checkbox" aria-label="Moves with the unit"><img class="thumb" alt="" width="40" height="40"><span>${esc(pieceName(b, r))} <small>${esc(plainKind(r.kind))}</small></span></label></li>`);
+      const li = el(`<li><label class="moves"><input type="checkbox" aria-label="Moves with the unit"><img class="thumb" alt="" width="40" height="40"><span>${esc(pieceName(b, r))} <small>${esc(plainKind(r.kind))}${(r.flags || []).includes('visible_when_distant') ? ', landmark: seen from afar' : ''}</small></span></label></li>`);
       li.querySelector('img').src = thumb({ ...b, key: b.key || r.base, kind: r.kind });
       const box = li.querySelector('input'); box.checked = !left.has(r.id);
       box.onchange = () => { T.leavePiece(r.id, !box.checked); box.checked = !T.leave?.has(r.id); };

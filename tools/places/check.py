@@ -1886,6 +1886,7 @@ def check_primitives(ctx) -> list[str]:
 # ---- parity: what the studio shows is what the game shows -----------------------------------------------------------
 
 DISABLED = 0x800                      # a reference's Initially Disabled flag
+VISIBLE_WHEN_DISTANT = 0x8000          # a landmark: Visible When Distant (tools/newworld/world/lodplan.py gives it far LOD)
 SCALE_USED = {"DOOR": (0.75, 1.35), "FURN": (0.75, 1.35), "CONT": (0.75, 1.35)}   # a thing the player walks through or uses
 SCALE_ANY = (0.05, 10.0)              # anything else (Skyrim.esm's own references stay inside this)
 FREE_TOL = 32.0                       # units a `free` row may stand off the ground with nothing under it
@@ -1980,6 +1981,12 @@ def check_parity(ctx) -> list[str]:
                 gone = sorted({norm(t) for t in nif(mk) or () if not laid(norm(t))})
                 if gone:
                     bad.append(f"{rid}: its model {mk} names textures not laid in the NewWorld profile: {', '.join(gone)}")
+        mark = "visible_when_distant" in (place.get(rid, {}).get("flags") or [])
+        if mark != bool(int(got.get("flags") or 0) & VISIBLE_WHEN_DISTANT):
+            bad.append(f"{rid}: the studio {'marks' if mark else 'does not mark'} it a landmark; the plugin "
+                       f"{'does not' if mark else 'does'} (Visible When Distant)")
+        if mark and got.get("space") != "exterior":
+            bad.append(f"{rid}: a landmark inside a room: no one sees it from afar")
         if is_load_door(got) and not got.get("door"):
             bad.append(f"{rid}: a load door ({got.get('base_edid')}) with no teleport: it opens nowhere")
         lo, hi = SCALE_USED.get(got.get("base_type"), SCALE_ANY)
