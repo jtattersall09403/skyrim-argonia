@@ -208,7 +208,21 @@ def active_plugins(profile_dir: Path) -> set[str]:
 
 
 # ---- worn-mesh audit: what the place people wear, read from the NIFs themselves -------------------------------
-HUMAN_BODY = ("handmale", "malehands", "femalehands", "malebody", "femalebody")  # human body shapes and textures
+HUMAN_BODY = ("femalehands", "femalebody", "handmale", "malehands", "malebody")  # human body shapes and textures;
+# the female names come first because they hold the male ones ("femalehands" contains "malehands")
+BEAST_SKIN = ("textures\\actors\\character\\argonian", "textures\\actors\\character\\khajiit")  # a beast's own skin
+SKIN_TINT, FACE_TINT, ENV_MAP, EYE_ENV_MAP = 5, 4, 1, 16  # BSLightingShaderProperty shader types
+# Proven outfits of ours (Karsh-Naal's and Ashgate's people, worn without fault in the owner's walk of 2026-12-02)
+# use no env-mapped shape; add a mesh here only once the owner has seen it worn. A mesh path (data path, any case,
+# any slashes) is allowed when it ends with an entry.
+# Derived by flattening each person's outfit (OTFT, levelled lists, ARMO) in the two plans' people to the ArmorAddons
+# that serve ArgonianRace and running this audit on their meshes: these four env-map, so they are listed.
+WORN_ENVMAP_OK: frozenset[str] = frozenset({
+    "armor/amuletsandrings/silverring_1.nif",
+    "armor/naga priest/f/outfitf_1.nif",
+    "armor/naga priest/m/dawnguardbody3m_1.nif",
+    "armor/naga savage/f/dx_wh_bra_1.nif",
+})
 _PHYS = re.compile(r"hdt|smp|\.xml$|\.hkx$", re.I)
 _PHYS_BLOCKS = ("NiStringExtraData", "BSBehaviorGraphExtraData")
 
@@ -280,7 +294,7 @@ class WornNif:
 
     def _tri_shape(self, i: int) -> dict:
         o = self._av_end(self.offsets[i])
-        skin = struct.unpack_from("<i", self.b, o + 16)[0]
+        skin, shader = struct.unpack_from("<ii", self.b, o + 16)
         o += 16 + 4 + 4 + 4  # bounds, skin, shader, alpha
         desc, _ntri, nv, size = struct.unpack_from("<QIHI", self.b, o)
         o += 18
@@ -289,7 +303,31 @@ class WornNif:
         if size and vsize and attrs & 1:
             for v in range(nv):
                 ok = ok and self._floats_ok(o + v * vsize, 4 if attrs & 0x10 else 3)
-        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok}
+        stype, texs = self._shader(shader)
+        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok, "stype": stype,
+                "texs": texs}
+
+    def _shader(self, ref: int) -> tuple[int | None, list[str]]:
+        """(shader type, texture paths) of a BSLightingShaderProperty: the type is its first field; after the
+        NiObjectNET header come two flag words, UV offset and scale, then the BSShaderTextureSet."""
+        if ref < 0 or ref >= len(self.types) or self.types[ref] != "BSLightingShaderProperty":
+            return None, []
+        o = self.offsets[ref]
+        stype = struct.unpack_from("<I", self.b, o)[0]
+        ne = struct.unpack_from("<I", self.b, o + 8)[0]
+        o += 4 + 8 + 4 * ne + 4 + 8 + 16
+        ts = struct.unpack_from("<i", self.b, o)[0]
+        if ts < 0 or ts >= len(self.types):
+            return stype, []
+        o = self.offsets[ts]
+        n = struct.unpack_from("<I", self.b, o)[0]
+        o += 4
+        texs = []
+        for _ in range(n):
+            ln = struct.unpack_from("<I", self.b, o)[0]
+            texs.append(self.b[o + 4:o + 4 + ln].decode("latin-1"))
+            o += 4 + ln
+        return stype, texs
 
     def _old_shape(self, i: int) -> dict:
         o = self._av_end(self.offsets[i])
@@ -309,7 +347,8 @@ class WornNif:
                     d += 1 + 12 * nv
                     if flags & 0x1000:
                         ok = ok and self._floats_ok(d, 6 * nv)
-        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok}
+        return {"name": self.name(i), "verts": nv, "bones": self._bones(skin), "finite": ok, "stype": None,
+                "texs": []}
 
     def shapes(self) -> list[dict]:
         out = []
@@ -327,10 +366,12 @@ class WornNif:
 
 
 def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
-               textures_root: Path | None = None) -> tuple[list[str], list[str]]:
+               textures_root: Path | None = None,
+               envmap_ok: frozenset[str] = WORN_ENVMAP_OK) -> tuple[list[str], list[str]]:
     """(faults, notes) for worn meshes {label: bytes}: (a) skin bones the skeleton lacks, (b) _0/_1 pairs that
     differ, (c) non-finite floats, (d) human body shapes or textures in a beast race's mesh, (e) textures missing
-    under textures_root. Notes list each mesh's physics hooks."""
+    under textures_root, (f) a skin or face tint shape in a beast mesh whose diffuse is not the beast's own skin,
+    (g) an env-mapped or eye env-mapped shape in a mesh not in envmap_ok. Notes list each mesh's physics hooks."""
     skel = {s.lower() for s in WornNif(skeleton).strings}
     faults, notes, read = [], [], {}
     for label, data in sorted(meshes.items()):
@@ -346,6 +387,17 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
                 faults.append(f"{label}: shape {s['name']!r} skins bone {bone!r} the skeleton lacks")
             if not s["finite"]:
                 faults.append(f"{label}: shape {s['name']!r} has a vertex, normal or tangent that is not finite")
+        key = label.lower().replace("\\", "/")
+        ok_envs = [e.lower().replace("\\", "/") for e in envmap_ok]
+        for s in sh:
+            if beast and s["stype"] in (SKIN_TINT, FACE_TINT):
+                diffuse = (s["texs"][0] if s["texs"] else "").lower().replace("/", "\\")
+                if not diffuse.startswith(BEAST_SKIN):
+                    faults.append(f"{label}: shape {s['name']!r} is skin-tinted with {diffuse or 'no texture'!r}, "
+                                  "not the wearer's own skin")
+            if s["stype"] in (ENV_MAP, EYE_ENV_MAP) and not any(key.endswith(e) for e in ok_envs):
+                faults.append(f"{label}: shape {s['name']!r} is env-mapped (shader type {s['stype']}), a layout "
+                              "no proven outfit of ours uses")
         texs = nif_textures(data)
         if beast:
             for what in [s["name"] for s in sh] + texs:

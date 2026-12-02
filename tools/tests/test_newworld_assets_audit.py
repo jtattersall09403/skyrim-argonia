@@ -147,6 +147,40 @@ def _worn(shape_name, bones, nverts=3, x=0.0, extra=()):
     return _nif(strs, blocks)
 
 
+def _shaded(shape_name, stype, diffuse):
+    """A mesh of one shape (block 0) with a lighting shader (1) of the type and a texture set (2)."""
+    shape = _shape(0, 3, -1)
+    d = bytearray(shape[1])
+    # the shader ref sits after the AV object, bounds and skin ref
+    at = len(_av(0)) + 16 + 4
+    d[at:at + 4] = struct.pack("<i", 1)
+    shader = struct.pack("<IIIiII4fi", stype, 0xFFFFFFFF, 0, -1, 0, 0, 0, 0, 1, 1, 2)
+    texset = struct.pack("<I", 2) + s(diffuse.encode()) + s(b"")
+    return _nif([shape_name], [("BSTriShape", bytes(d)), ("BSLightingShaderProperty", shader),
+                               ("BSShaderTextureSet", texset)])
+
+
+def test_worn_shader_types():
+    own = "textures\\actors\\character\\argonian\\skin.dds"
+    human = "textures\\actors\\character\\male\\malehands_1.dds"
+    assert A.audit_worn(SKEL, {"a.nif": _shaded("Hand", 5, own)})[0] == []
+    f, _ = A.audit_worn(SKEL, {"a.nif": _shaded("Hand", 5, human)}, beast=True)
+    assert any("skin-tinted" in x and "malehands" in x for x in f)
+    assert not any("skin-tinted" in x for x in A.audit_worn(SKEL, {"a.nif": _shaded("Hand", 5, human)}, beast=False)[0])
+    for t in (1, 16):
+        f, _ = A.audit_worn(SKEL, {"meshes/x/robe_0.nif": _shaded("Robe", t, own)})
+        assert any("env-mapped" in x for x in f)
+    ok = frozenset({"x\\Robe_0.nif"})
+    assert A.audit_worn(SKEL, {"meshes/x/robe_0.nif": _shaded("Robe", 1, own)}, envmap_ok=ok)[0] == []
+    assert A.audit_worn(SKEL, {"a.nif": _shaded("Robe", 0, own)})[0] == []
+
+
+def test_worn_female_label_names_the_female_piece():
+    mesh = _nif(["Hands"], [_node(0)]) + s(b"textures\\x\\FemaleHands_1.dds")
+    f, _ = A.audit_worn(SKEL, {"g_0.nif": mesh})
+    assert any("(femalehands)" in x for x in f)
+
+
 SKEL = _nif(["NPC Head [Head]", "NPC L Hand [LHnd]"], [_node(0), _node(1)])
 
 
