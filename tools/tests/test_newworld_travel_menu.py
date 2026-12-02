@@ -45,3 +45,23 @@ def test_pager_fits_every_item_and_each_page_but_the_last_has_more():
     got = [b["cell"] for p in pages.values() for b in p["buttons"] if "cell" in b]
     assert sorted(got) == sorted(i["cell"] for i in items)
     assert all(any(b["label"] == T.MORE for b in p["buttons"]) for k, p in pages.items() if k != f"p-{len(pages)}")
+
+
+def test_every_place_button_names_a_current_place_teleport():
+    """A button names the teleport cell of a place as the place is named today: a renamed place's old cell is in no
+    built file, and the power then does nothing (Aphon Belvedere, now Bramman's Watch, owner #118)."""
+    from tools.newworld import teleports as tp
+    rows = [json.loads(x) for x in (T.DB / "place.jsonl").read_text().splitlines() if x.strip()]
+    known = {tp.coc_name(p["name"]) for p in rows} | {s["name"] for s in tp.SPOTS + tp.WALK}
+    known |= {tp.START_CELL, T.PROVING_GROUND}
+    doc = json.loads(T.MENU.read_text())
+    stale = sorted({b["cell"] for p in doc["pages"].values() for b in p["buttons"] if "cell" in b} - known)
+    assert stale == []
+
+
+def test_the_map_stage_regenerates_and_checks_the_pages():
+    from tools.newworld import rebuild
+    st = next(s for s in rebuild.STAGES if s.name == "map")
+    assert any("tools.newworld.travel_menu" in c and "generate" in c for c in st.cmds)
+    assert any("tools.newworld.travel_menu" in c and "check" in c for c in st.checks)
+    assert "src:newworld/sources/travel/menu.json" in st.writes

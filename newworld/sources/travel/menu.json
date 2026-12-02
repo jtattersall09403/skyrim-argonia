@@ -38,12 +38,12 @@
    "title": "Aphon Isle (1 of 2)",
    "buttons": [
     {
-     "label": "Aphon Belvedere",
-     "cell": "ANWAphonBelvedere"
-    },
-    {
      "label": "Aphon Signal Tower",
      "cell": "ANWAphonSignalTower"
+    },
+    {
+     "label": "Bramman's Watch",
+     "cell": "ANWBrammansWatch"
     },
     {
      "label": "Kelp-Mouth Cave",
@@ -88,10 +88,6 @@
      "cell": "ANWRainbreakerKeep"
     },
     {
-     "label": "The Grey Tooth",
-     "cell": "ANWTheGreyTooth"
-    },
-    {
      "label": "More...",
      "page": "isle-skeith-2"
     },
@@ -102,8 +98,17 @@
    ]
   },
   "isle-skeith-2": {
-   "title": "Skeith Isle (2 of 2)",
+   "title": "Skeith Isle (2 of 2)\nResolute Crest wreck: Wreck of the Resolute Crest",
    "buttons": [
+    {
+     "label": "Resolute Crest wreck",
+     "cell": "ANWWreckOfTheResoluteCrest",
+     "about": "Wreck of the Resolute Crest"
+    },
+    {
+     "label": "The Grey Tooth",
+     "cell": "ANWTheGreyTooth"
+    },
     {
      "label": "Wreck of the Stormwidow",
      "cell": "ANWWreckOfTheStormwidow"
@@ -280,12 +285,12 @@
    "title": "Aphon Isle (1 of 2)",
    "buttons": [
     {
-     "label": "Aphon Belvedere",
-     "cell": "ANWAphonBelvedere"
-    },
-    {
      "label": "Aphon Signal Tower",
      "cell": "ANWAphonSignalTower"
+    },
+    {
+     "label": "Bramman's Watch",
+     "cell": "ANWBrammansWatch"
     },
     {
      "label": "Kelp-Mouth Cave",
@@ -517,8 +522,8 @@
      "cell": "ANWAgiaNero"
     },
     {
-     "label": "Ashgate Post",
-     "cell": "ANWAshgatePost"
+     "label": "Ashgate Landing",
+     "cell": "ANWAshgateLanding"
     },
     {
      "label": "Fort Rustmoth",
@@ -941,7 +946,7 @@
    ]
   },
   "r-hatandros-bight": {
-   "title": "Hatandros Bight (1 of 2)",
+   "title": "Hatandros Bight (1 of 3)\nBrindle Gull wreck: Wreck of the Brindle Gull",
    "buttons": [
     {
      "label": "Arorha",
@@ -952,16 +957,17 @@
      "cell": "ANWBalaKarag"
     },
     {
+     "label": "Brindle Gull wreck",
+     "cell": "ANWWreckOfTheBrindleGull",
+     "about": "Wreck of the Brindle Gull"
+    },
+    {
      "label": "Coldbrine Mine",
      "cell": "ANWColdbrineMine"
     },
     {
      "label": "Kornakim",
      "cell": "ANWKornakim"
-    },
-    {
-     "label": "Marshgate Watch",
-     "cell": "ANWMarshgateWatch"
     },
     {
      "label": "More...",
@@ -974,8 +980,12 @@
    ]
   },
   "r-hatandros-bight-2": {
-   "title": "Hatandros Bight (2 of 2)\nPale Harvest wreck: Wreck of the Pale Harvest",
+   "title": "Hatandros Bight (2 of 3)\nPale Harvest wreck: Wreck of the Pale Harvest",
    "buttons": [
+    {
+     "label": "Marshgate Watch",
+     "cell": "ANWMarshgateWatch"
+    },
     {
      "label": "Pale Harvest wreck",
      "cell": "ANWWreckOfThePaleHarvest",
@@ -994,12 +1004,25 @@
      "cell": "ANWYuvaGoli"
     },
     {
+     "label": "More...",
+     "page": "r-hatandros-bight-3"
+    },
+    {
+     "label": "Back",
+     "page": "r-hatandros-bight"
+    }
+   ]
+  },
+  "r-hatandros-bight-3": {
+   "title": "Hatandros Bight (3 of 3)",
+   "buttons": [
+    {
      "label": "Zeeraxun Roost",
      "cell": "ANWZeeraxunRoost"
     },
     {
      "label": "Back",
-     "page": "r-hatandros-bight"
+     "page": "r-hatandros-bight-2"
     }
    ]
   },
@@ -1356,6 +1379,10 @@
    "title": "Okuwun Rahei (1 of 4)",
    "buttons": [
     {
+     "label": "Alten Corimont",
+     "cell": "ANWAltenCorimont"
+    },
+    {
      "label": "Anvadas",
      "cell": "ANWAnvadas"
     },
@@ -1376,14 +1403,6 @@
      "cell": "ANWIcalca"
     },
     {
-     "label": "Inoja",
-     "cell": "ANWInoja"
-    },
-    {
-     "label": "Joxhi",
-     "cell": "ANWJoxhi"
-    },
-    {
      "label": "More...",
      "page": "r-okuwun-rahei-2"
     },
@@ -1396,6 +1415,14 @@
   "r-okuwun-rahei-2": {
    "title": "Okuwun Rahei (2 of 4)",
    "buttons": [
+    {
+     "label": "Inoja",
+     "cell": "ANWInoja"
+    },
+    {
+     "label": "Joxhi",
+     "cell": "ANWJoxhi"
+    },
     {
      "label": "Khiar",
      "cell": "ANWKhiar"
@@ -1413,10 +1440,6 @@
      "cell": "ANWRenhu"
     },
     {
-     "label": "Saltmeadow Farm",
-     "cell": "ANWSaltmeadowFarm"
-    },
-    {
      "label": "More...",
      "page": "r-okuwun-rahei-3"
     },
@@ -1430,6 +1453,10 @@
    "title": "Okuwun Rahei (3 of 4)",
    "buttons": [
     {
+     "label": "Saltmeadow Farm",
+     "cell": "ANWSaltmeadowFarm"
+    },
+    {
      "label": "Seafalls",
      "cell": "ANWSeafalls"
     },
@@ -1440,14 +1467,6 @@
     {
      "label": "Seth-Alaxh Roost",
      "cell": "ANWSethAlaxhRoost"
-    },
-    {
-     "label": "Sethiral",
-     "cell": "ANWSethiral"
-    },
-    {
-     "label": "Tazhul",
-     "cell": "ANWTazhul"
     },
     {
      "label": "More...",
@@ -1462,6 +1481,14 @@
   "r-okuwun-rahei-4": {
    "title": "Okuwun Rahei (4 of 4)",
    "buttons": [
+    {
+     "label": "Sethiral",
+     "cell": "ANWSethiral"
+    },
+    {
+     "label": "Tazhul",
+     "cell": "ANWTazhul"
+    },
     {
      "label": "Tidewatch Homestead",
      "cell": "ANWTidewatchHomestead"
@@ -1479,23 +1506,14 @@
      "cell": "ANWYina"
     },
     {
-     "label": "Yulca",
-     "cell": "ANWYulca"
-    },
-    {
      "label": "Back",
      "page": "r-okuwun-rahei-3"
     }
    ]
   },
   "r-padomaic-ocean": {
-   "title": "Padomaic Ocean\nBrindle Gull wreck: Wreck of the Brindle Gull\nResolute Crest wreck: Wreck of the Resolute Crest",
+   "title": "Padomaic Ocean\nResolute Crest wreck: Wreck of the Resolute Crest",
    "buttons": [
-    {
-     "label": "Brindle Gull wreck",
-     "cell": "ANWWreckOfTheBrindleGull",
-     "about": "Wreck of the Brindle Gull"
-    },
     {
      "label": "Resolute Crest wreck",
      "cell": "ANWWreckOfTheResoluteCrest",
@@ -1810,12 +1828,12 @@
      "cell": "ANWNenria"
     },
     {
-     "label": "Ranvos Landing",
-     "cell": "ANWRanvosLanding"
+     "label": "Proving Ground",
+     "cell": "ANWProvingGround"
     },
     {
-     "label": "Sedge-Kal Camp",
-     "cell": "ANWSedgeKalCamp"
+     "label": "Ranvos Landing",
+     "cell": "ANWRanvosLanding"
     },
     {
      "label": "More...",
@@ -1830,6 +1848,10 @@
   "r-valley-of-storms-3": {
    "title": "Valley of Storms (3 of 4)",
    "buttons": [
+    {
+     "label": "Sedge-Kal Camp",
+     "cell": "ANWSedgeKalCamp"
+    },
     {
      "label": "Sedgeweir",
      "cell": "ANWSedgeweir"
@@ -1847,10 +1869,6 @@
      "cell": "ANWTenmal"
     },
     {
-     "label": "Tenmal Pits",
-     "cell": "ANWTenmalPits"
-    },
-    {
      "label": "More...",
      "page": "r-valley-of-storms-4"
     },
@@ -1863,6 +1881,10 @@
   "r-valley-of-storms-4": {
    "title": "Valley of Storms (4 of 4)",
    "buttons": [
+    {
+     "label": "Tenmal Pits",
+     "cell": "ANWTenmalPits"
+    },
     {
      "label": "Vandrel Farm",
      "cell": "ANWVandrelFarm"
@@ -2044,7 +2066,7 @@
    ]
   },
   "spots": {
-   "title": "Walk-check spots (1 of 4)\nD1 Cape Percar: D1, the lowest danger: Cape Percar open coast\nD5 Murkwood: D5, the highest danger: Murkwood cypress swamp\nFresh water: Fresh black water creatures: Banujha Basin\nSalt water: Salt water creatures: the Nha-Enasa coast\nCanopy: Under the canopy: Arnesian Jungle",
+   "title": "Walk-check spots (1 of 4)\nD1 Cape Percar: D1, the lowest danger: Cape Percar open coast\nD5 Murkwood: D5, the highest danger: Murkwood cypress swamp\nFresh water: Fresh black water creatures: Banujha Basin\nSalt water: Salt water creatures: Aphon Isle coast\nCanopy: Under the canopy: Arnesian Jungle",
    "buttons": [
     {
      "label": "D1 Cape Percar",
@@ -2064,7 +2086,7 @@
     {
      "label": "Salt water",
      "cell": "ANWSpotSaltWater",
-     "about": "Salt water creatures: the Nha-Enasa coast"
+     "about": "Salt water creatures: Aphon Isle coast"
     },
     {
      "label": "Canopy",
