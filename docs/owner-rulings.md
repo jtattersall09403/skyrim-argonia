@@ -1700,3 +1700,19 @@ worker reading the repository every two minutes) and he ruled against it: "mm no
 just rely on github, they don't have incidents very often." The second path is taken out (4b3232c9b) and the worker
 redeployed without it. No second wake path is built or proposed again; when GitHub is late, he starts the machine by
 hand.
+
+## 2026-12-02: rulings from his walk of the six places (owner, #118)
+
+- Guards are not named: "It's actually surprisingly confusing having them have names rather than being called just
+  'guard'." They are called "Guard". Who else Skyrim leaves unnamed is measured and done the same way.
+- A new game starts at Ashgate Landing.
+- The Bosmer follower is dropped: "never heard of this before. Have no plans for this. Don't need it."
+- Ashgate's hold: the old Nordic banners stay down, and "something of ours" goes "in their place, for whoever owns
+  the ship/the place", hung with fastenings that fit.
+- Signs and banners say what they are under the crosshair, as road signs do: "sap-seller", "Banner of The
+  Chainbreakers".
+- The main menu plays our Black Marsh Overture, not Skyrim's theme.
+- Walks in the world are his alone: agents do not walk or move the player as a proof. A fix is proven on the
+  records, deployed, and put to him as a check.
+- Spell crafting "was always a nice to have for me rather than essential": whether to drop it is being answered
+  from the story and quest plan.

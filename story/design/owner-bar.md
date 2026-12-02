@@ -311,6 +311,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 
 ## People and talk
 
+- Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
+  just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
+  measured.
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
   adapted to Black Marsh (OR, "The game" and "Writing").
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
