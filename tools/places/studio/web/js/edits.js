@@ -135,6 +135,10 @@ export function modelFromFiles(files) {
 // A copied room's refs as copied from the source, which the place files list only when changed (m.source:
 // {space id: [rows]}, set by the caller; edits.py `apply(..., source)`).
 const SOURCE_KEYS = ['base', 'pos', 'rot', 'scale'];
+// What the draft bundle stamps on a row for drawing (draft_bundle: each carried row's source structure), never a
+// place file's: a row is compared and written without it, as edits.py `file_row`.
+const BUNDLE_KEYS = ['struct'];
+export function fileRow(r) { const o = { ...r }; for (const k of BUNDLE_KEYS) delete o[k]; return o; }
 function sourceRows(m, sp) {
   const info = m.spaces[sp]?.space, rows = m.source?.[sp];
   if (!info?.copy_of || !rows) return null;
@@ -283,7 +287,7 @@ export function applyOp(m, op) {
         for (const k of SOURCE_KEYS) if (k in op.before && !same(src[k], op.before[k])) conflict(op, `ref ${op.id} ${k} is ${JSON.stringify(src[k])}, the save expected ${JSON.stringify(op.before[k])}`);
         s.refs.set(op.id, { id: op.id, src: op.id, removed: true });
       } else {
-        if (!same(r, op.before)) conflict(op, `ref ${op.id} differs from the save's before`);
+        if (!same(fileRow(r), fileRow(op.before))) conflict(op, `ref ${op.id} differs from the save's before`);
         s.refs.delete(op.id);
         if (r.src && s.space?.copy_of && sourceRows(m, sp)?.has(r.src)) s.refs.set(r.id, { id: r.id, src: r.src, removed: true });
       }
@@ -484,7 +488,7 @@ const sortKeys = (o) => (Array.isArray(o) ? o.map(sortKeys) : o && typeof o === 
 export function modelToFiles(m) {
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const spaces = {};
-  for (const [sid, s] of Object.entries(m.spaces)) spaces[sid] = { refs: [...s.refs.values()].sort(byId), space: s.space ?? null };
+  for (const [sid, s] of Object.entries(m.spaces)) spaces[sid] = { refs: [...s.refs.values()].map(fileRow).sort(byId), space: s.space ?? null };
   const land = [];
   for (const [k, cm] of m.land) {
     if (!cm.size && !m.landRows.get(k)?.textures) continue;

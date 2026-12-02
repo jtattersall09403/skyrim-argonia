@@ -127,6 +127,13 @@ CASES2["unit_member"] = [
     {"n": 2, "op": "ref.move", "space": "exterior", "id": "fix.03", "before": {"unit": None}, "after": {"unit": ""}},
     {"n": 3, "op": "ref.move", "space": "exterior", "id": "fix.02", "before": {"unit": "u.house"}, "after": {"unit": None}},
 ]
+# a row as the studio's draft bundle drew it (its source structure stamped on it) is removed, and an added row
+# written, as the place files hold it: the bundle's own keys never make a conflict and never reach the files
+CASES2["bundle_keys"] = [
+    {"n": 1, "op": "ref.remove", "space": "exterior", "id": "fix.03",
+     "before": dict(PLACE["spaces"]["exterior"]["refs"][2], struct="s.7")},
+    {"n": 2, "op": "ref.add", "space": "exterior", "ref": dict(NEW, struct="s.7")},
+]
 CONFLICTS2 = {
     "interior_door_unpaired": ([COPY[0], dict(COPY[1], ref=dict(DOOR_IN, door=dict(DOOR_IN["door"], to_ref="fix.99"))), COPY[2]],
                                "does not lead back"),

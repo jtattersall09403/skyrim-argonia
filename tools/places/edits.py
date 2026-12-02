@@ -281,6 +281,14 @@ def _find(rows, rid):
 
 
 SOURCE_KEYS = ("base", "pos", "rot", "scale")  # what a before is checked against on a copied space's implicit ref
+# what the draft bundle stamps on a row for the studio's drawing (draft_bundle: each carried row's source structure);
+# never a place file's: a row is compared and stored without it, whichever side's copy of the row an op carries
+BUNDLE_KEYS = ("struct",)
+
+
+def file_row(r: dict) -> dict:
+    """A ref row as the place files hold it: without the draft bundle's own keys."""
+    return {k: v for k, v in r.items() if k not in BUNDLE_KEYS}
 
 
 def _implicit(files, op, rid):
@@ -465,7 +473,7 @@ def _apply_one(files, op):
         if i is not None:   # a copy ref removed by an override row comes back
             rows.pop(i)
         if not _matches_source(files, op, op["ref"]):
-            rows.append(copy.deepcopy(op["ref"]))
+            rows.append(copy.deepcopy(file_row(op["ref"])))
         sp = files["spaces"][op["space"]]
         if op.get("space_copy_of"):
             if not new_space and (sp["space"] or len(rows) > 1):
@@ -494,7 +502,7 @@ def _apply_one(files, op):
                     _conflict(op, f"ref {op['id']} {k} is {src.get(k)}, the save expected {op['before'][k]}")
             rows.append({"id": op["id"], "src": op["id"], "removed": True})
         else:
-            if not same(rows[i], op["before"]):
+            if not same(file_row(rows[i]), file_row(op["before"])):
                 _conflict(op, f"ref {op['id']} differs from the save's before")
             row = rows.pop(i)
             info = files["spaces"][op["space"]].get("space") or {}
