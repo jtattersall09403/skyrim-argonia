@@ -358,6 +358,9 @@ def check_stock(ctx) -> list[str]:
         if got and fk not in lock_keys.values():
             bad.append(f"keys: key {fk} placed with {got} opens no lock of the place")
 
+    from tools.places import bodypair   # every worn piece has both weight meshes (an NPC's weight runs 0 to 100)
+    bad += bodypair.faults(X["pid"])
+
     # the ledger, game-wide
     if len(X["unique"]) > X["caps"]["unique"]:
         bad.append(f"ledger: {len(X['unique'])} unique_item rows, over the cap {X['caps']['unique']}")

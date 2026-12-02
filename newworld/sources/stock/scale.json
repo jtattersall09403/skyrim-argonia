@@ -191,7 +191,7 @@
     "cultures": ["crimson-red", "forest-green", "gold", "indigo", "jade", "lime", "magenta", "olive", "oxblood", "pale-green", "pearl", "plum", "rose", "rust", "sky-blue", "steel-blue", "stone-grey", "umber"],
     "min_ceiling": "T3",
     "tier": "T3",
-    "items": ["Black Marsh North.esp:03E3E2", "Black Marsh North.esp:037DF3", "Black Marsh North.esp:037DF7"],
+    "items": ["Black Marsh North.esp:037DF0", "Black Marsh North.esp:037DF3", "Black Marsh North.esp:037DF7"],
     "outfit": "Black Marsh North.esp:037DF8",
     "was": ["Black Marsh North.esp:037DF0"],
     "weapon": null,
