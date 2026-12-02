@@ -89,6 +89,15 @@ export default {
   },
 
   async scheduled(event, env) {
+    if (event.cron === WAKE_CRON) {
+      try { console.log("wake poll:", await wakePoll(env)) } catch (e) {
+        const msg = String(e?.message || e)
+        console.log(/StartInstances 4\d\d.*UnauthorizedOperation/.test(msg)
+          ? "wake poll: the owner wrote, but AWS refused the start: the IAM user argonia-play-switch lacks the studio-start policy (infra/OWNER-SETUP.md); last-seen kept, tried again next run"
+          : "wake poll error: " + msg)
+      }
+      return
+    }
     const m = await machineState(env)
     if (m.state !== "running") return
     const hours = (Date.now() - Date.parse(m.launched)) / 3.6e6
@@ -236,6 +245,83 @@ export function reclaimed(state, code) {
 }
 
 export const RECLAIMED_TEXT = "AWS took the machine back; your game was saved."
+
+// ---- wake poll: the owner's GitHub words start the stopped build machine ----------------------------------------
+// The second path beside .github/workflows/wake.yml, which waits on GitHub's issue_comment event (GitHub can run it
+// late: "Incident with Webhooks and Actions", 2026-12-02, seven minutes). Every WAKE_CRON the worker reads the public
+// repo itself (no token unless GH_TOKEN is bound; If-None-Match while the isolate lives) and, when the build machine
+// is stopped and the owner has written since it stopped, starts it. The rule is wake.yml's: his comment without the
+// agent marker on an issue he opened or labelled owner-check or owner-call, or an issue he opened. A failed read or a
+// refused start starts nothing and is tried again at the next run. Errors are logged, never thrown.
+export const WAKE_CRON = "*/2 * * * *"
+const OWNER_LOGIN = "jtattersall09403", AGENT_MARK = "<!-- argonia-agent"
+const etags = new Map()
+
+async function gh(env, path) {
+  const url = `https://api.github.com/repos/${env.GH_REPO || "jtattersall09403/skyrim-argonia"}${path}`
+  const h = { accept: "application/vnd.github+json", "user-agent": "argonia-play-switch" }
+  if (env.GH_TOKEN) h.authorization = `Bearer ${env.GH_TOKEN}`
+  const hit = etags.get(url)
+  if (hit) h["if-none-match"] = hit.etag
+  const r = await fetch(url, { headers: h })
+  if (r.status === 304 && hit) return hit.body
+  if (!r.ok) {
+    const rl = ["x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset"].map((k) => `${k}=${r.headers.get(k)}`).join(" ")
+    throw new Error(`GitHub read failed ${r.status} ${path.split("?")[0]} ${rl}`)
+  }
+  const body = await r.json(), etag = r.headers.get("etag")
+  if (etag) etags.set(url, { etag, body })
+  return body
+}
+
+/** The time (ms) of the owner's newest words after `seen`, or 0. Throws on a failed read. */
+export async function ownerWordsSince(env, seen, now = Date.now()) {
+  const iso = new Date(seen).toISOString()
+  let newest = 0
+  // his comments: the repo's comment list (current within seconds; the issue list's since/sort lagged by hours on
+  // 2026-12-02), then each candidate's issue for the owner rule
+  for (const c of await gh(env, `/issues/comments?since=${iso}&sort=created&direction=desc&per_page=100`)) {
+    const ct = Date.parse(c.created_at)
+    if (c.user?.login !== OWNER_LOGIN || ct <= seen || ct <= newest || (c.body || "").includes(AGENT_MARK)) continue
+    const i = await gh(env, `/issues/${c.issue_url.split("/").pop()}`)
+    const labels = (i.labels || []).map((l) => l.name)
+    if (i.user?.login === OWNER_LOGIN || labels.includes("owner-check") || labels.includes("owner-call")) newest = ct
+  }
+  // issues he opens: every tenth minute only, keeping a stopped machine's reads near 36 an hour (60 unauthenticated)
+  if (new Date(now).getUTCMinutes() % 10 < 2) for (const i of await gh(env, `/issues?state=all&creator=${OWNER_LOGIN}&sort=created&direction=desc&per_page=10`)) {
+    const t = Date.parse(i.created_at)
+    if (t > seen && !i.pull_request && !(i.body || "").includes(AGENT_MARK)) newest = Math.max(newest, t)
+  }
+  return newest
+}
+
+/** When a stopped machine stopped (ms), from DescribeInstances' state reason "User initiated (2026-12-02 16:20:00
+ *  GMT)" (idle-stop and agent_stop stop it through the API); failing that its last launch. */
+export function stoppedAt(xml) {
+  const r = /<reason>[^<]*\((\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) GMT\)<\/reason>/.exec(xml)
+  if (r) return Date.parse(`${r[1]}T${r[2]}Z`)
+  return Date.parse(/<launchTime>([^<]+)<\/launchTime>/.exec(xml)?.[1] || "") || 0
+}
+
+/** One poll; returns what it did, for the log. Last-seen is the machine's own stop time: it moves only when the
+ *  machine ran and stopped again, so a failed start loses nothing, his words before a stop are never new, and no
+ *  store is needed. */
+export async function wakePoll(env, now = Date.now()) {
+  const which = studioMachine(env)
+  const xml = await ec2(env, which.region, { Action: "DescribeInstances", "Filter.1.Name": "tag:Name", "Filter.1.Value.1": which.name,
+    "Filter.2.Name": "instance-state-name", "Filter.2.Value.1": "pending", "Filter.2.Value.2": "running", "Filter.2.Value.3": "stopping", "Filter.2.Value.4": "stopped" })
+  const m = { region: which.region, ...parseInstance(xml) }
+  if (!m.id) return "build machine missing"
+  if (m.state !== "stopped") return `build machine ${m.state}`
+  const seen = stoppedAt(xml)
+  if (!seen) return "stopped, stop time unknown"
+  const newest = await ownerWordsSince(env, seen, now)
+  if (!newest) return "stopped, nothing new"
+  if (env.WAKE_DRY_RUN) return `would start for the owner's words of ${new Date(newest).toISOString()}`
+  await ec2(env, m.region, { Action: "StartInstances", "InstanceId.1": m.id })
+  cache.clear()
+  return `started for the owner's words of ${new Date(newest).toISOString()}`
+}
 
 // ---- the studio's address: the build machine ---------------------------------------------------------------------
 

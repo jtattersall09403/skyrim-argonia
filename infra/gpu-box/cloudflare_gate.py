@@ -187,8 +187,19 @@ def apply():
 NIGHT_STOP = "0 3 * * *"  # 03:00 UTC: 03:00 UK in winter, 04:00 in summer
 
 
+WAKE_CRON = "*/2 * * * *"  # the wake poll (play-switch.js WAKE_CRON)
+ROLLBACK = pathlib.Path.home() / ".argonia" / "state" / "play-switch-previous-version"
+
+
 def worker():
     import uuid
+    try:  # the live version before this upload, kept for a rollback (docs: infra/README.md)
+        live = cf("GET", f"/accounts/{ACCT}/workers/scripts/argonia-play-switch/deployments")["deployments"][0]
+        ROLLBACK.parent.mkdir(parents=True, exist_ok=True)
+        ROLLBACK.write_text(live["versions"][0]["version_id"] + "\n")
+        print("previous version", live["versions"][0]["version_id"], "kept in", ROLLBACK)
+    except (SystemExit, KeyError, IndexError) as e:
+        print("no previous version recorded:", e)
     src = (pathlib.Path(__file__).resolve().parents[1] / "cloudflare" / "play-switch.js").read_text()
     meta = {"main_module": "play-switch.js", "compatibility_date": "2026-10-01", "bindings": [
         {"type": "secret_text", "name": "AWS_KEY_ID", "text": env["AWS_SWITCH_KEY_ID"]},
@@ -217,13 +228,13 @@ def worker():
     except urllib.error.HTTPError as e:
         raise SystemExit(f"worker upload: {e.code} {e.read().decode()[:400]}")
     cf("PUT", f"/accounts/{ACCT}/workers/scripts/argonia-play-switch/schedules",
-       [{"cron": "*/10 * * * *"}, {"cron": NIGHT_STOP}])
+       [{"cron": "*/10 * * * *"}, {"cron": NIGHT_STOP}, {"cron": WAKE_CRON}])
     zid = zone_id()
     have = {r["pattern"] for r in cf("GET", f"/zones/{zid}/workers/routes")}
     for pattern in [f"{prefix}.{DOMAIN}/*" for prefix in ("play", "dcv")] + STUDIO_ROUTES:
         if pattern not in have:
             cf("POST", f"/zones/{zid}/workers/routes", {"pattern": pattern, "script": "argonia-play-switch"})
-    print("play switch deployed on", ", ".join(f"{p}.{DOMAIN}" for p in ROUTES), "with schedules every 10 min and", NIGHT_STOP)
+    print("play switch deployed on", ", ".join(f"{p}.{DOMAIN}" for p in ROUTES), "with schedules every 10 min,", NIGHT_STOP, "and the wake poll", WAKE_CRON)
     print("and on the studio's address:", ", ".join(STUDIO_ROUTES))
 
 
