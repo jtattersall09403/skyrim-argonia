@@ -83,7 +83,10 @@ its size-class floors with the kinds that remain.
 `out/newworld/plugin/ecology/`, beside `refs/` and never in it: everything under `refs/` feeds the navmesh and its
 key, and an actor is no obstacle; nothing of it reaches the LOD.
 
-A cell (never a margin cell, a held cell of a built place, or a teleport landing's cell) is filled so:
+A cell (never a margin cell, nor a cell whose ground a built place carries itself) is filled so. A held cell of a
+built place (the country round it) and a teleport landing's cell take benign creatures and critters only, never a
+hostile creature or roaming people, each at least 20 m from every exterior thing, person and patrol marker the place
+built and from the landing; Skyrim keeps its animals out of its towns, not off the country round them:
 
 1. Its class as Skyrim classed its cells: water (most samples water), shore (some water), mountain (rock habitats
    most), forest (canopy), open. Skyrim's density is measured where the player walks: the Tamriel cells that carry a
@@ -184,11 +187,13 @@ Cipactli's serpent; Black Marsh's swamp wyvern and centipede (body meshes no lai
 
 ## Checks
 
-The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a held, landing or margin
-cell; no cell over its band's cap; no hostile in D0; levels as the band's; ids in range and once; no two neighbouring regions
+The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's
+carried ground; in a held or landing cell only benign kinds, 20 m clear of what is built (3 m slack for the sample); every
+region with banded land holding benign creatures; the country of every built place holding Skyrim's benign count for its
+cells' classes less three Poisson deviations; no cell over its band's cap; no hostile in D0; levels as the band's; ids in range and once; no two neighbouring regions
 sharing more than half their kinds; creatures per class within 0.5 to 1.6 of Skyrim's measure times band density
 where 20 or more are expected. For critters: every spawner on ground or water of its kind, on the base its kind
-binds, a night or day kind on a spawner of that time, outside held cells, ids once and in range, at most 8 a cell,
+binds, a night or day kind on a spawner of that time, 20 m clear of what a place built, ids once and in range, at most 8 a cell,
 no class over 1.6 times its rate, every region expected to hold critters holding some. The readback (`verify.py`, part `ecology`) proves each actor is in the written file
 at its id, place and cell, and each band actor's level is fixed and its band's; and each critter a REFR of its base
 at its id, place and cell.

@@ -457,6 +457,13 @@ static class NewWorld
             cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Stats;
             cfg.Flags &= ~(NpcConfiguration.Flag.Unique | NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.AutoCalcStats
                            | NpcConfiguration.Flag.Summonable);   // a placed body stays and is searched; a summoned one vanishes
+            // a benign or defensive kind's copy never starts a fight, whatever its source's temper (a mod's "aggressive"
+            // mudcrab or a spriggan standing for a calm kind): its own AI data, unaggressive; it still fights back
+            if (a.TryGetProperty("hostile", out var ho) && !ho.GetBoolean())
+            {
+                cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
+                n.AIData.Aggression = Aggression.Unaggressive;
+            }
             var hm = a.GetProperty("health_mult").GetDouble();
             if (n.PlayerSkills is { } ps) ps.Health = (ushort)Math.Clamp(Math.Max((int)ps.Health, 20) * hm, 1, 65535);
             cfg.HealthOffset = (short)Math.Clamp(cfg.HealthOffset * hm, short.MinValue, short.MaxValue);

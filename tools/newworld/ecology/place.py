@@ -26,7 +26,9 @@ How a cell is filled (decision 0034: Skyrim's own numbers; decision 0035: nothin
   habitats; bush kinds within BUSH_M of a placed understorey, fern or reed; canopy kinds under canopy; rock kinds
   on rock habitats; shore kinds on shore habitats or within SHORE_M of water; swimmers in water of their kind
   (fresh, brackish, salt) at least SWIM_DEPTH deep, set mid-depth; insects over water at its surface.
-- Hostiles keep HOSTILE_ROAD_M off roads; nothing in a held cell, a teleport landing's cell or the margin.
+- Hostiles keep HOSTILE_ROAD_M off roads; nothing in the margin or on a place's carried ground (its land layer); a
+  held cell (a built place's country) or a landing's cell takes benign creatures and critters only, CLEAR_M from
+  every exterior thing, person and marker the place built and from the landing (place_clear).
 - The record is chosen by band from the kind's records (weakest first); its band copy has the band's fixed level
   (danger_band.foe_level times the size class's share) and health (BAND_HEALTH).
 - Hostile people: the region's lore-backed groups (npc_encounters.json, bound in bindings.json), a roaming group in
@@ -94,6 +96,10 @@ BUSHY = ("understorey", "fern", "reed")
 TREES = ("canopy_tree", "palm")
 TOLERANCE = (0.5, 1.6)   # actors placed / Skyrim's measure for the same cells (band density applied)
 CRITTER_CAP = 8          # critter spawners in one cell
+CLEAR_M = 20.0           # benign wildlife and critters in a built place's held ground keep this far from what it built
+PLACE_BENIGN_SD = 3.0     # a built place's country holds at least Skyrim's benign count for it less this many Poisson deviations
+CLEAR_SLACK_M = 3.0      # a spot lies anywhere in its 1.8 m sample, so the check allows this much under CLEAR_M
+SHARDS = REPO / "out/places/shards"
 CRITTER_MIN_EXPECT = 3.0  # a region expected to hold at least this many critters holds one
 
 
@@ -194,6 +200,36 @@ def held_cells(out: Path) -> set:
     return held
 
 
+def place_clear(out: Path) -> tuple[dict, set, dict]:
+    """What wildlife keeps clear of in held and landing cells, as Skyrim keeps its animals out of its towns but not
+    off the country round them. -> ((cx, cy) -> [(x, y)] of every built exterior thing, person and marker of a
+    place and every landing, bucketed into each cell within CLEAR_M; the cells whose ground a place carries itself
+    (its land layer, whose heights the world's heightmap does not hold), which take nothing; place -> its held cells)."""
+    pts: dict = defaultdict(list)
+    r = CLEAR_M * 70.0
+
+    def add(x: float, y: float) -> None:
+        for cx in {math.floor((x - r) / 4096), math.floor((x + r) / 4096)}:
+            for cy in {math.floor((y - r) / 4096), math.floor((y + r) / 4096)}:
+                pts[(cx, cy)].append((x, y))
+    land, by_place = set(), {}
+    for name, row in json.loads(HELD.read_text())["places"].items():
+        by_place[name] = {tuple(c) for c in row["cells"]}
+        plan = SHARDS / name / "plan.json"
+        if not plan.exists():   # a held place with no built plan: its whole held ground stays clear
+            land |= by_place[name]
+            continue
+        p = json.loads(plan.read_text())
+        land |= {(c["x"], c["y"]) for c in p.get("land", [])}
+        ppl = p.get("people") or {}
+        for o in [*p.get("refs", []), *ppl.get("actors", []), *ppl.get("markers", [])]:
+            if isinstance(o, dict) and o.get("pos") and (o.get("space") or "exterior") == "exterior":
+                add(o["pos"][0], o["pos"][1])
+    for x, y in landings(out).values():
+        add(x, y)
+    return pts, land, by_place
+
+
 def flora_near(out: Path) -> dict:
     """(cx, cy) -> {"bush": [(x, y)], "tree": [(x, y)]} from the placed flora."""
     res: dict = defaultdict(lambda: {"bush": [], "tree": []})
@@ -263,6 +299,18 @@ class Cellview:
         self.surface = {k: self.water & np.isin(self.kind, v) for k, v in
                         (("water-fresh", FRESH), ("water-salt", SALT), ("water-brackish", BRACKISH))}
 
+    def keep_clear(self, pts: list, metres: float) -> None:
+        """Take every sample within metres of any of pts out of every habitat mask."""
+        if not pts:
+            return
+        jj, ii = np.mgrid[0:33, 0:33]
+        wx, wy = self.world(jj, ii)
+        near = np.zeros(self.h.shape, bool)
+        for x, y in pts:
+            near |= np.hypot(wx - x, wy - y) <= metres * 70.0
+        self.masks = {k: m & ~near for k, m in self.masks.items()}
+        self.surface = {k: m & ~near for k, m in self.surface.items()}
+
     def _near(self, pts: list, metres: float) -> np.ndarray:
         m = np.zeros(self.h.shape, bool)
         r = metres * 70 / SAMPLE
@@ -329,6 +377,8 @@ def build(out: Path) -> dict:
     tough = toughness.load()
     cells = {(c["x"], c["y"]): c for c in jsonl("cell")}
     held = held_cells(out)
+    clear_pts, carried, by_place = place_clear(out)
+    benign_expect = Counter()   # held cell -> Skyrim's benign creatures for its class
     flora = flora_near(out)
     crow, crate = critter_rows(bind), critter_rates(bind, meas)
     cdir = out / "ecology" / "critters"
@@ -367,9 +417,11 @@ def build(out: Path) -> dict:
         lvl = band_level(band, p["size"], foe)
         if name in actors and actors[name]["level"] != lvl:   # one record serving kinds of two sizes: an actor a size
             name += f"/{p['size']}"
+        if name in actors and actors[name]["hostile"] != p["hostile"]:   # one record serving a calm and a hostile kind
+            name += ("-" if "/" in name else "/") + ("hostile" if p["hostile"] else "calm")
         gear = p.pop("gear", None)
         actors[name] = {"name": name, "src": src, "band": band, "level": lvl, "edid_suffix": edid_suffix(name, band),
-                        "health_mult": BAND_HEALTH[band], "kind": p["kind"], "size": p["size"],
+                        "health_mult": BAND_HEALTH[band], "kind": p["kind"], "size": p["size"], "hostile": p["hostile"],
                         "damage_bonus": 0 if p["people"] else toughness.bonus(src, p["size"], band, tough)}
         if gear:
             actors[name]["gear"] = gear
@@ -388,15 +440,24 @@ def build(out: Path) -> dict:
         for i in range(g["cells_x"]):
             cx = g["cx0"] + i
             c = cells.get((cx // 2, cy // 2))   # the database cell is a map (Morrowind) cell, two Skyrim cells a side
-            if not c or c.get("margin") or not c.get("danger_band_id") or (cx, cy) in held:
+            if not c or c.get("margin") or not c.get("danger_band_id") or (cx, cy) in carried:
                 continue
+            # a held or landing cell (a built place's country, a travel landing) takes benign wildlife and critters
+            # clear of what is built there, never a hostile one
+            inheld = (cx, cy) in held
             band, reg = c["danger_band_id"], c["region_id"]
             rng = np.random.default_rng((0xEC0, *_frame.seed_cell(cx, cy)))
             cv = Cellview(sl, i, legend, flora[(cx, cy)], origin, north)
             cl = cv.cls()
+            if inheld:
+                cv.keep_clear(clear_pts.get((cx, cy), []), CLEAR_M)
             placed = []
             for hostile, rate in ((False, benign100[cl] / 100), (True, hostile100[cl] / 100 * HOSTILE_DENSITY[band])):
+                if hostile and inheld:
+                    continue
                 expect[(reg, band, cl)] += rate
+                if inheld and not hostile:
+                    benign_expect[(cx, cy)] += rate
                 target = int(rng.poisson(rate))   # Skyrim's creatures of the temper for the class; groups until it is met
                 drawn = 0
                 for _ in range(4 * target):
@@ -419,7 +480,7 @@ def build(out: Path) -> dict:
                                rec=pick_record(bind["kinds"][r["kind"]]["records"], band, rng))
                     placed += got
                     drawn += max(1, len(got))
-            if groups.get(reg) and band in NPC_SIZE and rng.random() < NPC_CHANCE[band]:
+            if not inheld and groups.get(reg) and band in NPC_SIZE and rng.random() < NPC_CHANCE[band]:
                 gb = groups[reg][int(rng.integers(len(groups[reg])))]
                 lo, hi = NPC_SIZE[band]
                 row = {"habitat": "open", "size_class": "npc"}
@@ -475,6 +536,7 @@ def build(out: Path) -> dict:
     (d / "actors.json").write_text(json.dumps({"build_id": man["build_id"], "actors": sorted(actors.values(), key=lambda a: a["name"])}, indent=1))
     res = summary(tally, expect, man["build_id"])
     res["critters"] = critter_summary(ctally, cexpect, ckind_expect)
+    res["place_benign_expected"] = {n: round(sum(benign_expect[c] for c in cs), 1) for n, cs in sorted(by_place.items())}
     h = hashlib.sha256()
     for f in sorted([*d.glob("cy*.jsonl"), *cdir.glob("cy*.jsonl")], key=_frame.source_path_key):
         h.update(f.name.encode() + f.read_bytes())
@@ -671,6 +733,8 @@ def check(out: Path) -> int:
     foe = {r["id"]: r["foe_level"] for r in jsonl("danger_band")}
     cells = {(c["x"], c["y"]): c for c in jsonl("cell")}
     held = held_cells(out)
+    clear_pts, carried, by_place = place_clear(out)
+    benign_at, benign_region = Counter(), Counter()
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
     kinds = legend["kinds"]
@@ -691,8 +755,10 @@ def check(out: Path) -> int:
             if not ECO_FIRST <= fid <= ECO_LAST or fid in seen:
                 faults.append(f"{o['id']}: id {o['fid']} outside the ecology range or given twice")
             seen.add(fid)
-            if (cx, cy) in held:
-                faults.append(f"{o['id']}: in a held or landing cell")
+            faults += clear_faults(o, held, carried, clear_pts)
+            if not o["hostile"] and not o["people"]:
+                benign_region[o["region"]] += 1
+                benign_at[(cx, cy)] += 1
             c = cells.get((cx // 2, cy // 2), {})
             if c.get("danger_band_id") != o["band"]:
                 faults.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
@@ -766,18 +832,57 @@ def check(out: Path) -> int:
         density[cl] = {"expected": e, "placed": got, "ratio": round(got / e, 2) if e else None}
         if e >= 20 and not TOLERANCE[0] <= got / e <= TOLERANCE[1]:
             faults.append(f"density of {cl}: {got} placed against {e} by Skyrim's measure, outside {TOLERANCE}")
-    cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults)
+    wildlife = check_wildlife(res, cells, by_place, carried, benign_at, benign_region, faults)
+    cres = check_critters(d, res, bind, seen, held, cells, arr, kinds, g, faults, carried, clear_pts)
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
     walk = check_promises(out, cells, found, faults)
     out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:50], "fault_count": len(faults),
-               "max_region_overlap": worst, "density": density, "people_variety": variety, "gear_value_by_band": worn_mean, "toughness": tough_doc, "by_band": res["by_band"], "walk_spots": walk}
+               "max_region_overlap": worst, "density": density, "people_variety": variety, "gear_value_by_band": worn_mean, "toughness": tough_doc, "by_band": res["by_band"], "walk_spots": walk, "wildlife": wildlife}
     (d / "check.json").write_text(json.dumps(out_doc, indent=1, sort_keys=True))
     print(f"ecology check: {n} actors, {len(faults)} faults; worst region overlap {worst}; density {density}")
     print(f"  critters: {cres['refs']} spawners; by region {cres['by_region']}; by class {cres['by_class']} against {cres['expected_by_class']}")
     for x in faults[:20]:
         print("  " + x)
     return 1 if faults else 0
+
+
+def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
+    """A ref in a held or landing cell must be benign, off a place's carried ground and CLEAR_M from what is built."""
+    cell = tuple(o["cell"])
+    if cell in carried:
+        return [f"{o['id']}: on a place's carried ground"]
+    if cell not in held:
+        return []
+    if o["hostile"]:
+        return [f"{o['id']}: hostile in a held or landing cell"]
+    near = min((math.hypot(o["x"] - x, o["y"] - y) for x, y in clear_pts.get(cell, [])), default=1e9)
+    return [f"{o['id']}: {near / 70:.0f} m from a built thing or landing, under {CLEAR_M:.0f} m"] if near < (CLEAR_M - CLEAR_SLACK_M) * 70 else []
+
+
+def check_wildlife(res: dict, cells: dict, by_place: dict, carried: set, benign_at: Counter, benign_region: Counter,
+                   faults: list) -> dict:
+    """The benign wildlife a walker meets: every region holding banded land holds some, and the country of every
+    built place (its held cells off its carried ground) at least Skyrim's benign creatures for
+    as many cells of the same classes (the build's place_benign_expected). -> {"by_region": n, "by_place": {place: {cells, benign, expected}}}."""
+    expected = res.get("place_benign_expected", {})
+    regions = {c.get("region_id") for c in cells.values() if c.get("danger_band_id") and not c.get("margin")}
+    for reg in sorted(r for r in regions if r):
+        if not benign_region.get(reg):
+            faults.append(f"{reg}: no benign wildlife placed")
+    places = {}
+    for name, held in sorted(by_place.items()):
+        open_cells = [c for c in held if c not in carried]
+        got = sum(benign_at[c] for c in open_cells)
+        want = expected.get(name, 0.0)
+        if name not in expected:
+            faults.append(f"{name}: the build gave no expectation for its country (an older ecology build: rerun it)")
+        places[name] = {"cells": len(open_cells), "benign": got, "expected": want}
+        floor = max(1.0, want - PLACE_BENIGN_SD * math.sqrt(want))
+        if want >= 4 and got < floor:
+            faults.append(f"{name}: {got} benign creatures in its country of {len(open_cells)} cells, "
+                          f"under {floor:.0f} (Skyrim's {want} less {PLACE_BENIGN_SD:.0f} deviations)")
+    return {"by_region": dict(sorted(benign_region.items())), "by_place": places}
 
 
 def check_promises(out: Path, cells: dict, found: list, faults: list) -> dict:
@@ -803,7 +908,7 @@ def check_promises(out: Path, cells: dict, found: list, faults: list) -> dict:
 
 
 def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: dict, arr: dict, kinds: list, g: dict,
-                   faults: list) -> dict:
+                   faults: list, carried: set = frozenset(), clear_pts: dict | None = None) -> dict:
     """Every critter spawner on the ground or water of its kind, outside held and landing cells, of the base its kind
     binds (a night kind on a night-only spawner), its id in the ecology range and given once, at most CRITTER_CAP a
     cell, no class over 1.6 times Skyrim's spawners per cell, and every region expected to hold critters holding some."""
@@ -824,8 +929,7 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
             if not ECO_FIRST <= fid <= ECO_LAST or fid in seen:
                 faults.append(f"{o['id']}: id {o['fid']} outside the ecology range or given twice")
             seen.add(fid)
-            if (cx, cy) in held:
-                faults.append(f"{o['id']}: in a held or landing cell")
+            faults += clear_faults(dict(o, hostile=False), held, carried, clear_pts or {})
             b = bind["critter_kinds"].get(o["kind"], {})
             if o["base"] != b.get("critter"):
                 faults.append(f"{o['id']}: base {o['base']} is not the one {o['kind']} binds")

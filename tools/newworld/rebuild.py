@@ -179,6 +179,8 @@ MAPS = ("src:newworld/sources/maps/PT3-map-Black_Marsh.png", "src:newworld/sourc
 PLACE_PEOPLE = "src:newworld/places/*/people.jsonl#id,role,services.seq"
 PLACE_STATIONS = "src:newworld/places/*/place.json#stations.found"
 PLACE_CELLS = "out:places/shards/*/plan.json#cells.x,cells.y"
+PLACE_CLEAR = ("out:places/shards/*/plan.json#land.x,land.y,refs.pos,refs.space,people.actors.pos,people.actors.space,"
+               "people.markers.pos,people.markers.space")   # what the ecology keeps wildlife clear of
 # A read named more narrowly than a stage's record names it: the record stands while the wider read it holds is
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
@@ -430,7 +432,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
-                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY),
+                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR),
           writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",
                   "out:newworld/plugin/ecology/check.json", "out:newworld/plugin/ecology/harvest/manifest.json",
                   "out:newworld/plugin/ecology/harvest/records.json", "out:newworld/plugin/ecology/harvest/check.json"),

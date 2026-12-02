@@ -43,7 +43,7 @@ def test_real_order_is_derived_and_true():
 def test_every_output_read_has_a_writer_or_is_the_extraction():
     writes = [w for s in R.STAGES for w in s.writes]
     # a built place's plan and the hollow study's extras: each absent until its tool has run
-    optional = {R.PLACE_CELLS, "out:newworld/research/hollow_extra.json"}
+    optional = {R.PLACE_CELLS, R.PLACE_CLEAR, "out:newworld/research/hollow_extra.json"}
     for s in R.STAGES:
         assert not set(s.reads) & set(s.check_reads), s.name
         for r in s.reads + s.check_reads:
