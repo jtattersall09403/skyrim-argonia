@@ -32,11 +32,13 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import teleports
 from tools.newworld.world import units as su
 
 REPO = Path(__file__).resolve().parents[3]
 DB = REPO / "newworld/story/data/db"
 WORLD = "ArgoniaBlackMarsh"
+PLACES = REPO / "newworld/places"
 START_PLACE = "outpost-m13-m65"  # teleports.py START_PLACE: a new game starts there, its marker discovered at the start
 LEVELS = (4, 8, 16, 32)
 SCOPE = REPO / "out/newworld"  # scope_cells.json, margin_cells.json (tools/newworld/tiles.py scope)
@@ -180,6 +182,14 @@ def marker_z(h, row: int, col: int, water: float) -> float:
     return max(float(h[row, col]) * su.VHGT_STEP_UNITS, water) + 64.0
 
 
+def marker_xy(p: dict, places: Path | None = None) -> tuple[float, float]:
+    """Where a settlement's map marker stands: its designed arrival (newworld/places/<id>/arrival.json, at the
+    threshold of its way in, docs/design/town-approaches.md), where the travel power lands too, so fast travel from the
+    map and the power arrive at the same gate; else the place record's point."""
+    a = teleports.arrival(places or PLACES, p["id"])
+    return (a["x"], a["y"]) if a else (p["world_x"], p["world_y"])
+
+
 def build(plugin: Path, scope_dir: Path = None) -> dict:
     scope_dir = scope_dir or SCOPE
     g, man = grid(plugin)
@@ -192,8 +202,9 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
         p = json.loads(ln)
         if kinds.get(p["place_kind_id"], {}).get("family") != "settlement":
             continue
-        col = round((p["world_x"] - g.origin_x) / su.VERTEX_SPACING_UNITS)
-        row = round((g.origin_y - p["world_y"]) / su.VERTEX_SPACING_UNITS)
+        wx, wy = marker_xy(p)
+        col = round((wx - g.origin_x) / su.VERTEX_SPACING_UNITS)
+        row = round((g.origin_y - wy) / su.VERTEX_SPACING_UNITS)
         if not (0 <= row < g.height and 0 <= col < g.width):
             raise ValueError(f"{p['id']} lies outside the land grid")
         x = g.origin_x + col * su.VERTEX_SPACING_UNITS

@@ -1093,6 +1093,13 @@ def check_streets(ctx) -> list[str]:
         plan = townplan.faults(ctx["place_id"])
         ways += plan
         ctx["streets"]["town_plan"] = len(plan)
+        from tools.places import approach   # each way into a town designed, seen and lit (docs/design/town-approaches.md)
+        try:
+            appr = approach.faults(ctx["place_id"])
+        except FileNotFoundError as e:   # no draft or ground bundle yet: the build makes them before this check runs
+            appr = [f"A0 approach: not read ({e})"]
+        ways += appr
+        ctx["streets"]["approach"] = len(appr)
     gz = ground(ctx)[0]
 
     def why(q):

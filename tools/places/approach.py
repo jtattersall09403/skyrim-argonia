@@ -7,8 +7,9 @@ stop (rootworm, boat) and the fast-travel arrival (the world's map marker) is a 
 out to its threshold, the streets from the threshold to the heart, its landmark and its facing. The findings:
 
   A1 designed     the place has the file, and every road's way in, every travel stop and the map marker is a way
-  A2 arrival      the map marker and every travel stop's arrival stand within ARRIVAL of a way's threshold, with a
-                  stated facing that looks along the way's first street (within FACING degrees)
+  A2 arrival      the place's arrival (arrival.json, where the travel power and the map marker both land), the map
+                  marker and every travel stop's arrival stand within ARRIVAL of a way's threshold; the arrival and
+                  each stop face along the way's first street (within FACING degrees)
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
@@ -65,6 +66,12 @@ def marker_of(place: str) -> dict | None:
         if m.get("place") == place.split("@")[0]:
             return m
     return None
+
+
+def arrival_of(place: str, places: Path | None = None) -> dict | None:
+    """The place's designed arrival (arrival.json: x, y, face), where the travel power and the map marker land."""
+    from tools.newworld import teleports
+    return teleports.arrival(places or ROOT / "newworld" / "places", place.split("@")[0])
 
 
 def seg_dist(p, a, b) -> float:
@@ -147,6 +154,9 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
     if A is None:
         out.append(f"A1 designed: {place} is a {kind} with no approaches.json: none of its ways in is designed (route, "
                    "threshold, streets to the heart, landmark, facing); design each by docs/design/town-approaches.md")
+        if not ctx.get("arrival"):
+            out.append("A2 arrival: no arrival.json: the travel power lands at the record's middle point and the map "
+                       "marker stands there too; set the arrival at the threshold of the main way in, facing along it")
         if mk:
             d = min((line_dist((mk["x"], mk["y"]), p["points"]) for p in streets), default=math.inf)
             if d > ARRIVAL:
@@ -170,7 +180,24 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             out.append(f"A1 designed: the travel stop {s['name']} arrives at {[round(v) for v in s['at']]}, at no way in's "
                        "threshold: design its arrival as a way in (route, threshold, first view)")
     # A2
+    arv = ctx.get("arrival")
     arrivals = [("the map marker", (mk["x"], mk["y"]))] if mk else []
+    if not arv:
+        out.append("A2 arrival: no arrival.json: the travel power lands at the record's middle point, not at a way in")
+    else:
+        arrivals.append(("the travel power's arrival", (arv["x"], arv["y"])))
+        w = min((x for x in ways if x.get("threshold")), key=lambda x: math.dist((arv["x"], arv["y"]), x["threshold"][:2]),
+                default=None)
+        run = street_runs(w, paths) if w else []
+        if not arv.get("face"):
+            out.append("A2 arrival: arrival.json gives no `face`: the arrival must look along its way in")
+        elif run and len(run[0]) > 1:
+            p0 = min(run[0], key=lambda q: math.dist(q[:2], (arv["x"], arv["y"])))
+            far = max((run[0][0], run[0][-1]), key=lambda q: math.dist(q[:2], p0[:2]))
+            want, got = bearing((arv["x"], arv["y"]), far), bearing((arv["x"], arv["y"]), arv["face"])
+            if ang_diff(want, got) > FACING:
+                out.append(f"A2 arrival: the arrival faces {got:.0f} degrees but its way's first street runs {want:.0f}: "
+                           "an arrival looks along the way in, toward the heart")
     arrivals += [(f"the stop {s['name']}", tuple(s["at"])) for s in stops(ctx.get("place") or {})]
     for name, at in arrivals:
         near = [x for x in ways if x.get("threshold") and math.dist(at, x["threshold"][:2]) <= ARRIVAL]
@@ -302,7 +329,7 @@ def context(place: str, sight: bool = True) -> dict:
     for s in Mp.get("services") or []:
         d = doors.get(s.get("door")) or {}
         services.append(dict(s, door_at=d.get("at") or d.get("pos")))
-    ctx = {"kind": Mp.get("kind"), "file": load_file(place), "marker": marker_of(place), "paths": Mp.get("paths") or [],
+    ctx = {"kind": Mp.get("kind"), "file": load_file(place), "marker": marker_of(place), "arrival": arrival_of(place), "paths": Mp.get("paths") or [],
            "services": services, "people": people, "ways_in": Mp.get("ways_in") or [], "place": P, "road_share": share}
     from tools.places.bundle import Bundle
     db = Bundle(f"draft.{place}")

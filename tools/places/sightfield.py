@@ -19,7 +19,10 @@ import math
 
 import numpy as np
 
+import re
+
 CELL = 32.0
+NOT_SOLID = re.compile(r"^effects/|(^|/)fx|marker|glow|lightbeam|mist|fog", re.I)   # light, mist, water spray
 EYE = 120.0            # a standing walker's eye over the ground (Skyrim's first-person camera, about 1.7 m)
 UNITS_PER_M = 70.0
 
@@ -40,7 +43,7 @@ class Field:
         F = cls(x0, y0, nx, ny)
         F.fill_land(height_at)
         for p in pieces:
-            if skip(p) or not p.get("model"):
+            if skip(p) or not p.get("model") or NOT_SOLID.search(p["model"]):
                 continue
             S = shape.posed(p)
             if not S.occ.any():

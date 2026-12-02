@@ -93,3 +93,11 @@ def test_an_isle_without_its_distant_land_fails_the_check():
     for gone in (f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\trees\\{d}.4.0.0.btt", f"textures\\terrain\\{d}\\{d}.8.0.0_n.dds"):
         assert mapdata.check_world("ArgoniaTestIsle", full - {gone}, terrain=True) == 1
     assert mapdata.check_world("ArgoniaTestIsle", set(), terrain=True) == 1 + len(mapdata.LEVELS) + 2
+
+
+def test_a_marker_stands_at_the_places_designed_arrival(tmp_path):
+    import json
+    (tmp_path / "town").mkdir()
+    (tmp_path / "town" / "arrival.json").write_text(json.dumps({"x": 10.0, "y": 20.0, "face": [10.0, 900.0], "why": "gate"}))
+    assert mapdata.marker_xy({"id": "town", "world_x": 1.0, "world_y": 2.0}, tmp_path) == (10.0, 20.0)
+    assert mapdata.marker_xy({"id": "other", "world_x": 1.0, "world_y": 2.0}, tmp_path) == (1.0, 2.0)

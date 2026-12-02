@@ -12,7 +12,7 @@ def street(id_, pts, style="street", width=256.0, name=None):
 
 
 def base_ctx(**kw):
-    c = {"kind": "city", "file": None, "marker": {"x": 0.0, "y": 0.0}, "paths": [], "services": [], "people": [],
+    c = {"kind": "city", "file": None, "marker": {"x": 0.0, "y": 0.0}, "arrival": {"x": 0.0, "y": 0.0, "face": [0.0, 500.0]}, "paths": [], "services": [], "people": [],
          "ways_in": [], "place": {}, "road_share": lambda pts: 0.0, "refs": []}
     c.update(kw)
     return c
@@ -48,10 +48,12 @@ def test_a_designed_way_with_a_lit_painted_street_holds():
 
 
 def test_arrival_facing_away_from_the_street_fails():
-    ctx = base_ctx(file=designed(facing_deg=180), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+    ctx = base_ctx(file=designed(), arrival={"x": 0.0, "y": 0.0, "face": [0.0, -500.0]}, paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
                    people=[{"role": "guard", "work": {"pos": [100, 100]}}])
     got = A.faults("t", ctx, sight=False)
     assert any("faces 180" in g for g in got)
+    got = A.faults("t", dict(ctx, arrival=None), sight=False)
+    assert any("no arrival.json" in g for g in got)
 
 
 def test_dark_stretch_unsigned_service_and_unguarded_gate_fail():
