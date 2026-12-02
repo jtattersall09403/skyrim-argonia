@@ -1,17 +1,23 @@
 {"id":"Black Marsh.esm:0AA6CA","src":"Black Marsh.esm:0AA6CA","removed":true}
+{"id":"Black Marsh.esm:0AA6CC","src":"Black Marsh.esm:0AA6CC","removed":true}
 {"id":"Black Marsh.esm:0AA72B","src":"Black Marsh.esm:0AA72B","removed":true}
+{"id":"Black Marsh.esm:0AA742","edid":null,"base":"Skyrim.esm:097F54","kind":"container","pos":[3110.977,4121.585,7180.594],"rot":[0.29259935,0.067191646,4.4930954],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:0AA742","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:0AA759","src":"Black Marsh.esm:0AA759","removed":true}
 {"id":"Black Marsh.esm:0AA7D4","src":"Black Marsh.esm:0AA7D4","removed":true}
 {"id":"Black Marsh.esm:0AA7F7","src":"Black Marsh.esm:0AA7F7","removed":true}
+{"id":"Black Marsh.esm:0AA811","edid":null,"base":"Skyrim.esm:097F6E","kind":"container","pos":[3110.0125,4102.7446,7085.967],"rot":[0,0,1.4000022],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:0AA811","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:0AA825","src":"Black Marsh.esm:0AA825","removed":true}
 {"id":"Black Marsh.esm:0AA861","src":"Black Marsh.esm:0AA861","removed":true}
 {"id":"Black Marsh.esm:23D498","src":"Black Marsh.esm:23D498","removed":true}
+{"id":"Black Marsh.esm:23D4A8","edid":null,"base":"Skyrim.esm:097F6E","kind":"container","pos":[6223.1104,6075.304,7884.5386],"rot":[0,0,1.4000022],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:23D4A8","seat":{"mode":"free"}}
+{"id":"Black Marsh.esm:23D4B4","edid":null,"base":"Skyrim.esm:097F54","kind":"container","pos":[6224.0747,6094.1445,7979.166],"rot":[0.29259935,0.067191646,4.4930954],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:23D4B4","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:23D51B","src":"Black Marsh.esm:23D51B","removed":true}
 {"id":"Black Marsh.esm:23D559","src":"Black Marsh.esm:23D559","removed":true}
 {"id":"Black Marsh.esm:23D60A","src":"Black Marsh.esm:23D60A","removed":true}
 {"id":"Black Marsh.esm:23D612","src":"Black Marsh.esm:23D612","removed":true}
 {"id":"Black Marsh.esm:23D633","src":"Black Marsh.esm:23D633","removed":true}
 {"id":"Black Marsh.esm:23D65A","src":"Black Marsh.esm:23D65A","removed":true}
+{"id":"Black Marsh.esm:23D679","src":"Black Marsh.esm:23D679","removed":true}
 {"id":"helstrom.28D1NAF921MN56Z2N6NWK1KD76","src":"Black Marsh.esm:0AA87D","removed":true}
 {"id":"helstrom.621Y5WGCF6SMQWB8KM83QD89Q5","src":"Black Marsh North.esp:0830AD","removed":true}
 {"id":"helstrom.6KPNAEFFQFBDQSZVWMK8304P6N","src":"Black Marsh North.esp:0830AE","removed":true}

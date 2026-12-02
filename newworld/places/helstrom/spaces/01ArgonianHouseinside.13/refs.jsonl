@@ -2,6 +2,7 @@
 {"id":"King of the Murkmire.esp:1C1D1A","src":"King of the Murkmire.esp:1C1D1A","removed":true}
 {"id":"King of the Murkmire.esp:1C1D1B","src":"King of the Murkmire.esp:1C1D1B","removed":true}
 {"id":"King of the Murkmire.esp:1C1D1C","src":"King of the Murkmire.esp:1C1D1C","removed":true}
+{"id":"King of the Murkmire.esp:1C1D25","edid":null,"base":"King of the Murkmire.esp:08EAD6","kind":"container","pos":[8311.509,-4072.9216,6832.1157],"rot":[0,0,0],"scale":1.35,"layer":"place","flags":[],"src":"King of the Murkmire.esp:1C1D25","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:1C1D6F","edid":null,"base":"King of the Murkmire.esp:08EAD7","kind":"container","pos":[7914.192,-4682.26,6765.391],"rot":[0,0,3.1000004],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:1C1D6F","seat":{"mode":"free"}}
 {"id":"helstrom.2YGP9DFGGXP8NZFYMZP1VZSBSK","src":"King of the Murkmire.esp:1C1CCA","removed":true}
 {"id":"helstrom.6NDPNFZSZTSXTGKGWCFR8S3ME2","src":"King of the Murkmire.esp:1C1CA8","removed":true}

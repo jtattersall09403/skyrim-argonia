@@ -1,0 +1,2036 @@
+{
+ "save_id": "agent-20261202T212309",
+ "place_id": "helstrom",
+ "name": "owner #118: shut static doors in the doorways of houses with no room; the source's stand-in hut load doors (2.0, no room) and three roomless load doors removed; a stray ship door in the woods removed; the parity check's room faults (Skyrim quest ale and Dawnguard's parked pieces built disabled, a mine door to nowhere removed, a hole door made plain, containers brought to 0.75..1.35); the Market Cave door to 1.35; plants left in the air set on the ground",
+ "at": "2026-12-02T21:23:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4YYFS2443G9T534AHYA0VW9YJ2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4YYFS2443G9T534AHYA0VW9YJ2",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -90001.89,
+     74649.223,
+     192.0
+    ],
+    "rot": [
+     0,
+     0,
+     8.236
+    ],
+    "scale": 0.7193,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207723",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b19"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.JC5FH223GR0VM0WJ449DAH21T7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.JC5FH223GR0VM0WJ449DAH21T7",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -82681.622,
+     68083.134,
+     489.77
+    ],
+    "rot": [
+     0,
+     0,
+     9.23599
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207725",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KBKMCC6TTGAFAX3CK99J963YJX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KBKMCC6TTGAFAX3CK99J963YJX",
+    "base": "Black Marsh.esm:1DE5DF",
+    "kind": "door",
+    "pos": [
+     -87109.273,
+     78384.325,
+     -51.9
+    ],
+    "rot": [
+     0,
+     0,
+     11.11919
+    ],
+    "scale": 0.7708,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207722",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b24"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK004PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK004PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -71488.479,
+     68567.274,
+     98.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19441
+    ],
+    "scale": 1.1066,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.32D1FHP7MJNM9CT3KJFN9XKTDT; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK005PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK005PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -74185.251,
+     72473.858,
+     -43.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39442
+    ],
+    "scale": 1.1076,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.3KC6JBNGKS3KDY5XRHMRF8NXNB; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK006PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK006PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -81781.34,
+     58176.83,
+     238.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1944
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.5K6ZXRH6J53HHAM0TDX7CF8R4D; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK007PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK007PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -77767.35,
+     76367.12,
+     49.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.19442
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.6MQJS2J80KJFV3HD8RFXQZWWV5; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK008PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK008PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -81887.791,
+     62202.96,
+     89.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59442
+    ],
+    "scale": 1.1076,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.73XKARY89H7YDK7RMGPH4V6JWQ; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK009PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK009PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -84008.77,
+     65617.85,
+     336.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79441
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.8J7VRXQGC2S9SX1T72SAH74P1Q; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK010PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK010PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -85552.11,
+     63662.327,
+     78.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53601
+    ],
+    "scale": 1.1858,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.9T7BAX9X9BFJ1EFE6R56JCNAMT; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK011PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK011PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -74722.79,
+     75117.659,
+     -3.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59441
+    ],
+    "scale": 1.1066,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.DQNHMXW68T2KHC9XG7M1CG026F; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK012PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK012PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -71443.26,
+     65621.62,
+     -19.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39442
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.ESP1YAA2SQ8YJC7K1EDXEHDGFV; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK013PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK013PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -77331.429,
+     56339.213,
+     236.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13601
+    ],
+    "scale": 1.1066,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.JH09XJC68VF3HNXMSW7PEYHT4J; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK014PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK014PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -82472.61,
+     63153.09,
+     132.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53601
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.JM1WZ0HQHCDJHVJRRX5JRJS7DH; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK015PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK015PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -77101.61,
+     58261.767,
+     169.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53601
+    ],
+    "scale": 1.1858,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.N7J80BR3JXDP2NFA6BS9N9HT8X; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK016PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK016PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -83939.15,
+     58534.297,
+     102.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53601
+    ],
+    "scale": 1.1858,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.P555PAYV93BVEVTJ70S6YKRQYD; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK017PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK017PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -84173.701,
+     56274.008,
+     105.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39442
+    ],
+    "scale": 1.1076,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.WFV40T534KC0375MZMN3Z1E13A; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK018PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK018PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "kind": "door",
+    "pos": [
+     -79136.875,
+     73776.55,
+     41.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59441
+    ],
+    "scale": 1.1076,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the house's arched doorway closed by an Argonian village hut door in place of the Solitude plank door (helstrom.ZEG6JWYPQYT5768WX2CJ8392NA; swaps.json SHouseDoor02 to CIPHTBMVillageHutDoorLoad, same leaf size, its foot where the old door's foot stood)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR01",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -74740.28,
+     75093.9,
+     19.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.1S0MPNHKF9D8Z6079E75ED22E5: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR02",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -89972.61,
+     74734.63,
+     182.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.4SCDT2PHR2XAN65B5BHQSJ296K: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR03",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -74108.36,
+     72604.41,
+     13.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.28299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.60BWMK5FVCW8NSWAFMV341TESB: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR04",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -88672.87,
+     65095.74,
+     158.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12342
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR05",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -85530.25,
+     63660.92,
+     132.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.74HBCHK593YJEXTHC8W0RM2RFR: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR06",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -83233.92,
+     63430.83,
+     48.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR07",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -84134.77,
+     56285.59,
+     141.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.AMQA0G6QNRE38ZA62770J1CK24: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR08",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -77314.73,
+     56347.09,
+     272.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.1236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.C5WWYN4F2Z79097WNBZABE3EVP: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR09",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -87122.38,
+     78289.03,
+     -48.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR10",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -75966.35,
+     76835.57,
+     135.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4652
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR11",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -86212.6,
+     60581.83,
+     28.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.FYBWE5666G7NAJDCAN5B2X7K1R: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR12",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -71491.72,
+     68540.58,
+     133.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.GAHGA55A8A818SRSA8G351BX69: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR13",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -82590.47,
+     68097.57,
+     487.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.HB02QFEQDTRGVS7ATGK2TN9E4K: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR14",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -79144.53,
+     73778.33,
+     101.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.KJ4DW42808037NNRSSCCQS2JRW: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR15",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -70591.68,
+     66765.34,
+     81.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR16",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -83903.83,
+     58534.6,
+     154.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR17",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -81789.85,
+     58204.2,
+     344.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.SS1KFGWGFKR3KXP1FMPJR860KR: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR18",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -84962.5,
+     64898.91,
+     433.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.76618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.V8C5N1RP6KG3RDKK2AV344DS1X: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR19",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -81802.5,
+     62214.81,
+     149.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR20",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -77174.95,
+     58095.67,
+     227.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SHUTDOOR21",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -68787.42,
+     68159.23,
+     69.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12361
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.ZHQC0GM9R182NGG535M4HWPY90: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 19,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.407180BV0325VSBDETNT3G5Z4Q",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -90022.65,
+     87886.46,
+     498.35
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -90022.65,
+     87886.46,
+     498.35
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 40,
+   "stroke": 20,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7QGZNKFDJG1DCEQGF70KX4TH39",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92472.69,
+     81724.46,
+     953.83
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92472.69,
+     81724.46,
+     953.83
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 41,
+   "stroke": 21,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9R0TFWZ7A0W21E2MN8FXTKBMQX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92525.24,
+     81439.83,
+     941.7
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92525.24,
+     81439.83,
+     941.7
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 42,
+   "stroke": 22,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.C8797VDNM27BC7MH10CDNNP7ES",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92530.44,
+     82006.4,
+     598.13
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92530.44,
+     82006.4,
+     598.13
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 43,
+   "stroke": 23,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HQHYDXYFA0SGEYDZP3RPE16PD0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -90362.09,
+     86768.24,
+     431.97
+    ],
+    "rot": [
+     0,
+     0,
+     9.81918
+    ],
+    "scale": 1.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -90362.09,
+     86768.24,
+     431.97
+    ],
+    "rot": [
+     0,
+     0,
+     9.81918
+    ],
+    "scale": 1.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 44,
+   "stroke": 24,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YRCJQHDS316F85QKRXDVW2K999",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92432.47,
+     82146.55,
+     718.99
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92432.47,
+     82146.55,
+     718.99
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 45,
+   "stroke": 25,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZXTWFGMD2ZWV4XCDRX6ZDWKC70",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91606.06,
+     81560.19,
+     697.67
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -91606.06,
+     81560.19,
+     697.67
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 46,
+   "stroke": 26,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SHUTDOOR15",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SHUTDOOR15",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:00F474",
+    "kind": "static",
+    "pos": [
+     -70591.68,
+     66765.34,
+     81.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shut door in the doorway of helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND: the house has no room, so its door is a static that shows no prompt (Curse of Cipactli's village hut door), set where the carried house doors stand in their entrances (owner #118: doors missing, doors out of their doorways, \"E open\" that did nothing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 27,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA6CC",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:0AA6CC",
+    "edid": null,
+    "base": "Skyrim.esm:09380D",
+    "kind": "clutter",
+    "pos": [
+     2617.711,
+     4263.0864,
+     7073.8687
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Black Marsh.esm:0AA6CC",
+    "owner": {
+     "owner": "Skyrim.esm:013BA3",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 48,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D679",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:23D679",
+    "edid": null,
+    "base": "Skyrim.esm:09380D",
+    "kind": "clutter",
+    "pos": [
+     5730.8086,
+     6235.646,
+     7872.4404
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Black Marsh.esm:23D679",
+    "owner": {
+     "owner": "Skyrim.esm:013BA3",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 49,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D4A8",
+   "call": "fault",
+   "before": {
+    "scale": 0.74
+   },
+   "after": {
+    "scale": 0.75
+   },
+   "n": 50,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA811",
+   "call": "fault",
+   "before": {
+    "scale": 0.74
+   },
+   "after": {
+    "scale": 0.75
+   },
+   "n": 51,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA742",
+   "call": "fault",
+   "before": {
+    "scale": 0.69
+   },
+   "after": {
+    "scale": 0.75
+   },
+   "n": 52,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D4B4",
+   "call": "fault",
+   "before": {
+    "scale": 0.69
+   },
+   "after": {
+    "scale": 0.75
+   },
+   "n": 53,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:00F55A",
+   "call": "fault",
+   "before": {
+    "id": "Dawnguard.esm:00F55A",
+    "edid": null,
+    "base": "Dawnguard.esm:0008BD",
+    "kind": "static",
+    "pos": [
+     2304.0002,
+     -5984,
+     -30000
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Dawnguard.esm:00F55A",
+    "enable_parent": {
+     "ref": "Skyrim.esm:000014",
+     "flags": "SetEnableStateToOppositeOfParent"
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 54,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:00F559",
+   "call": "fault",
+   "before": {
+    "id": "Dawnguard.esm:00F559",
+    "edid": null,
+    "base": "Dawnguard.esm:0008BD",
+    "kind": "static",
+    "pos": [
+     2816.0002,
+     -6112,
+     -30000
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Dawnguard.esm:00F559",
+    "enable_parent": {
+     "ref": "Skyrim.esm:000014",
+     "flags": "SetEnableStateToOppositeOfParent"
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 55,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:0009DD",
+   "call": "fault",
+   "before": {
+    "id": "Dawnguard.esm:0009DD",
+    "edid": null,
+    "base": "Dawnguard.esm:0008BD",
+    "kind": "static",
+    "pos": [
+     2816.0002,
+     -5600,
+     -30000
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Dawnguard.esm:0009DD",
+    "enable_parent": {
+     "ref": "Skyrim.esm:000014",
+     "flags": "SetEnableStateToOppositeOfParent"
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 56,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:0009C4",
+   "call": "fault",
+   "before": {
+    "id": "Dawnguard.esm:0009C4",
+    "edid": null,
+    "base": "Skyrim.esm:03E1FA",
+    "kind": "clutter",
+    "pos": [
+     2408.7065,
+     -4840.7065,
+     -30000
+    ],
+    "rot": [
+     0,
+     0,
+     2.3561945
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "initially_disabled"
+    ],
+    "src": "Dawnguard.esm:0009C4",
+    "enable_parent": {
+     "ref": "Skyrim.esm:000014",
+     "flags": "SetEnableStateToOppositeOfParent"
+    },
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 57,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.13",
+   "id": "King of the Murkmire.esp:1C1D25",
+   "call": "fault",
+   "before": {
+    "scale": 1.39
+   },
+   "after": {
+    "scale": 1.35
+   },
+   "n": 58,
+   "stroke": 28,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01BlackRoseJail",
+   "id": "Black Marsh.esm:1F5AF2",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1F5AF2",
+    "edid": null,
+    "base": "Skyrim.esm:037CFE",
+    "kind": "door",
+    "pos": [
+     -10255.096,
+     -9996.89,
+     7607.369
+    ],
+    "rot": [
+     0,
+     0,
+     5.0831876
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1F5AF2",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 59,
+   "stroke": 29,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:005EB3",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04E2C2"
+   },
+   "after": {
+    "base": "Skyrim.esm:04E300"
+   },
+   "n": 60,
+   "stroke": 29,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.H1AKX11EC5YCHF3K2Y08G8KR69",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.H1AKX11EC5YCHF3K2Y08G8KR69",
+    "base": "Skyrim.esm:0E74F6",
+    "kind": "door",
+    "pos": [
+     -60031.21,
+     48488.79,
+     792.9
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh North.esp:083220",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w01"
+   },
+   "n": 61,
+   "stroke": 30,
+   "at": "2026-12-02T21:23:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1TS7A5V3QWCH5CNQ90WDJE5874",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82821.33,
+     70532.16,
+     200.71
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82821.33,
+     70532.16,
+     200.71
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 62,
+   "stroke": 31,
+   "at": "2026-12-02T21:23:09Z"
+  }
+ ]
+}
