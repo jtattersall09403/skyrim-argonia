@@ -1776,3 +1776,5 @@ hand.
   screenshots and data at each step (load, main menu, new game, character creation, travel, the check), never a
   blind script, always asking whether a capture shows what it meant to show. The lead draws conclusions on whether
   this becomes part of active development (never a test or gate). This is the owner's exception to "walks are his".
+- No two people of a place may look alike: "I cannot have three identical clones in one place!" One source person
+  serves at most one person of a place, in every place.
