@@ -572,6 +572,12 @@ def people_stage(st: Standing, log=print) -> None:
             f"{v['wanted']}, the venue takes {v['cap']}: {hold['seats']} seats and {hold['idles']} standing spots, "
             f"half of them, less its {v['staff']} own people)")
     days_guard(st, got["set"], inside)
+    from tools.places import life                # each a day of their own and a spot of their own (rules 31, 32, 34)
+    retimed = people.stagger(st.files["people"])
+    P = {"place": st.place, "folk": st.files["people"], "bases": st.bases,
+         "refs": [dict(r, space=r.get("space") or "exterior") for r in st.ext]}
+    moved = people.spread(st.files["people"], life.spots(P))
+    log(f"draft people {st.place_id}: own hours for {len(retimed)}, a spot of their own for {len(moved)}")
     bad = people.venue_faults(st.files["people"], (hold or {}).get("space"), hold)
     if bad:
         raise SystemExit("draft people " + st.place_id + ": " + "; ".join(bad))

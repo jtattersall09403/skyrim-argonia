@@ -96,6 +96,7 @@ static class Dump
             ["faction_keys"] = n.Factions.Select(f => C.Key(f.Faction.FormKey)).ToList(),
             ["faction_ranks"] = n.Factions.Select(f => new Dictionary<string, object?> { ["faction"] = C.Key(f.Faction.FormKey), ["rank"] = (int)f.Rank }).ToList(),
             ["voice"] = C.Key(n.Voice.FormKey),
+            ["voice_edid"] = cache.TryResolve<IVoiceTypeGetter>(n.Voice.FormKey, out var vt) ? vt.EditorID : null,
             ["scripts"] = n.VirtualMachineAdapter?.Scripts.Select(sc => new Dictionary<string, object?>
             {
                 ["name"] = sc.Name,

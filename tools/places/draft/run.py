@@ -818,6 +818,10 @@ def draft(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, r
     # the day and the late evening Skyrim's kind of place has, over the place's own public spots (the people stage's)
     spots, inside = people.public_spots(st.place, st.ext)
     people.days(st.files["people"], rec.get("place_kind_id"), spots=spots, inside=inside, holds=stages.venue(st))
+    from tools.places import life      # each a day and a spot of their own (town-life.md rules 31, 32, 34)
+    people.stagger(st.files["people"])
+    people.spread(st.files["people"], life.spots({"place": st.place, "folk": st.files["people"], "bases": st.bases,
+                                                  "refs": [dict(r, space=r.get("space") or "exterior") for r in st.ext]}))
     st.write()
     # a first spot for each quest thing the records put here (never over the owner's)
     counts["quests"] = stages.run("quests", place_id, places, bundles, log=lambda *_: None)

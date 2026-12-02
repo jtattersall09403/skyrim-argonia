@@ -1,0 +1,335 @@
+"""How people live in a place (docs/research/skyrim/town-life.md rules 28 to 34): the checks a draft must pass, the
+tool that gives each person a day of their own and a spot of their own, and the hand work it proposes.
+
+    python -m tools.places.life check <place>...     faults by rule, on the committed place files
+    python -m tools.places.life apply <place>...     own days (rule 31, 32) and spread targets, written to people.jsonl
+    python -m tools.places.life handwork <place>...  what a place agent must judge by eye (markers, seats, beds)
+
+The tool measures, applies only what needs no hand's judgement (hours and which of the place's existing spots a
+person uses), and proposes the rest. It never moves, adds or removes a placed thing.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from tools.places.draft import people as dpeople
+
+PLACES = Path(__file__).resolve().parents[2] / "newworld" / "places"
+
+# Rule 28: the most people Skyrim's places of a kind hold (people-in-places.md section 2); a city counts residents.
+KIND_MAX = {"outpost": 11, "camp": 11, "tribal-camp": 12, "outlaw-camp": 12, "fort": 36, "farm": 5, "homestead": 5,
+            "landing": 5, "mill": 5, "mine": 8, "hamlet": 9, "village": 9, "town": 20, "hold-capital": 44, "city": 100}
+OVER = 1.25
+SYNC_SHARE = 0.4            # rule 31: no more than 40% of a place's people share one rest (start, length)
+FLOOR_IDLE, FLOOR_SEAT = 1.5, 3.0   # rule 33, per resident; a fault below half
+TRADE_ROLES = {"merchant", "smith", "apothecary", "fence", "spell-trader", "trainer"}
+BEDROLL = re.compile(r"bedroll", re.I)
+TENT = re.compile(r"^(?!.*(walkway|platform|bridge|dock|stair|ramp)).*(tent|leanto|lean-to|hut|shack|yurt|house)", re.I)
+SACRED_REACH = 700.0      # 10 m: a bedroll this near a Hist, shrine or altar, with no shelter nearer, lies beside it
+FIRE = re.compile(r"campfire|firepit|fire(?!wood)|spit|brazier|cookingpot", re.I)
+SACRED = re.compile(r"hist|shrine|altar|wayshrine", re.I)
+SEAT = re.compile(r"chair|bench|stool|throne|seat|sit|lean", re.I)
+PATROL = re.compile(r"patrol", re.I)
+# Rule 33: an idle marker plays an animation aimed at a thing; with no such thing drawn within reach it is played at
+# nothing (a person warming their hands with their arms out over bare ground). (marker edid, the thing, reach)
+NEEDS = [(re.compile(r"warmhands", re.I), FIRE, 260.0, "a fire, spit or brazier"),
+         (re.compile(r"browse", re.I), re.compile(r"stall|counter|table|shelf|market|cart", re.I), 200.0, "a stall, counter or table"),
+         (re.compile(r"woodchop|choppingmarker", re.I), re.compile(r"chopping|woodpile|block", re.I), 150.0, "a chopping block"),
+         (re.compile(r"lean(?!.*counter)|wall", re.I), re.compile(r"wall|house|hut|building|tent|fence|post", re.I), 150.0, "a wall")]
+
+
+def place_kind(place_id: str) -> tuple[str | None, int | None]:
+    from tools.argonia_world import db
+    w = db.open("newworld")
+    for r in w.rows("place"):
+        r = r if isinstance(r, dict) else dict(vars(r))
+        if r.get("id") == place_id:
+            return r.get("place_kind_id"), r.get("population")
+    return None, None
+
+
+def load(place_id: str, places: Path = PLACES, bases: dict | None = None) -> dict:
+    """The place's files as the checks read them: people, every ref with its space, and the bases of their pieces."""
+    pdir = places / place_id
+    place = json.loads((pdir / "place.json").read_text())
+    folk = [json.loads(ln) for ln in (pdir / "people.jsonl").read_text().splitlines() if ln.strip()]
+    refs = []
+    for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                r.setdefault("space", f.parent.name)
+                refs.append(r)
+    from tools.places.draft import io
+    if bases is None:
+        bases = {}
+        try:
+            bases = io.place_bases(io.load(f"src.{place['source_id']}"), io.load(f"ground.{place_id}"), place)
+        except (OSError, KeyError, ValueError):      # no bundle on this machine: the catalogue alone
+            pass
+    bases = {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases}
+    return {"id": place_id, "dir": pdir, "place": place, "folk": folk, "refs": refs, "bases": bases}
+
+
+def _live(refs):
+    return [r for r in refs if r.get("base") and not r.get("removed") and not r.get("disabled")]
+
+
+def edid(P: dict, r: dict) -> str:
+    return str((P["bases"].get(r.get("base")) or {}).get("edid") or "")
+
+
+def btype(P: dict, r: dict) -> str:
+    return str((P["bases"].get(r.get("base")) or {}).get("type") or "")
+
+
+def is_idle(P, r) -> bool:
+    return btype(P, r) in ("IdleMarker", "IDLM") and not PATROL.search(edid(P, r))
+
+
+def is_seat(P, r) -> bool:
+    e = edid(P, r)
+    return btype(P, r) in ("Furniture", "FURN") and bool(SEAT.search(e)) and "bed" not in e.lower()
+
+
+def is_bedroll(P, r) -> bool:
+    return BEDROLL.search(edid(P, r)) is not None
+
+
+def _xy(r):
+    return (float(r["pos"][0]), float(r["pos"][1]))
+
+
+# ---------------------------------------------------------------- checks, one per rule
+def count_faults(P: dict, kind: str | None) -> tuple[list[str], list[str]]:
+    """Rule 28. (faults, warnings)."""
+    mx = KIND_MAX.get(kind or "")
+    if mx is None:
+        return [], []
+    folk = P["folk"]
+    n = len([p for p in folk if p.get("role") != "guard"]) if kind == "city" else len(folk)
+    why = (((P["place"].get("draft") or {}).get("plan") or {}).get("people") or {}).get("why")
+    if n > mx * OVER and not why:
+        return [f"R28 people: {n} for a place of kind {kind} (Skyrim's most {mx}; a story reason goes in draft.plan.people.why)"], []
+    if n > mx:
+        return [], [f"R28 people: {n} for a place of kind {kind}, above Skyrim's most of {mx}"]
+    return [], []
+
+
+def sync_faults(P: dict) -> list[str]:
+    """Rule 31: no more than 40% of the place's sleepers (a shared bed counted once) share one rest (start, length)."""
+    seen = {}
+    for p in P["folk"]:
+        s = next((s for s in p.get("routine") or [] if s.get("kind") == "sleep"), None)
+        if s:
+            seen[dpeople.day_key(p)] = (s["start"], s["hours"])
+    if len(seen) < 3:
+        return []
+    (pair, k), = Counter(seen.values()).most_common(1)
+    if k > max(2, SYNC_SHARE * len(seen)):
+        return [f"R31 days: {k} of {len(seen)} sleepers rest from {pair[0]}:00 for {pair[1]} h (at most "
+                f"{SYNC_SHARE:.0%})"]
+    return []
+
+
+def shop_faults(P: dict) -> list[str]:
+    """Rule 34: every keeper with a shop room is in it for every hour of the trade's posted hours."""
+    bad = []
+    o, c = dpeople.SERVICE_HOURS
+    for p in P["folk"]:
+        if p.get("role") not in TRADE_ROLES or not p.get("services"):
+            continue
+        room = dpeople.shop_room(p)
+        if not room:
+            continue
+        out = [h for h in range(o, c) if ((dpeople.stop_at(p, h) or {}).get("at") or {}).get("space") != room]
+        if out:
+            bad.append(f"R34 shop: {p.get('name')} ({p['role']}) is out of {room} at {out[0]}:00"
+                       f"{' to ' + str(out[-1] + 1) + ':00' if len(out) > 1 else ''}; the shop is locked then")
+    return bad
+
+
+def target_faults(P: dict, cap: int = dpeople.TARGET_CAP) -> list[str]:
+    """Rule 32: no more than `cap` people share one outdoor wander target."""
+    use: dict = {}
+    for p in P["folk"]:
+        for s in p.get("routine") or []:
+            k = dpeople.target_key(s.get("at")) if s.get("kind") == "wander" else None
+            if k:
+                use.setdefault(k, set()).add(p["id"])
+    return [f"R32 targets: {len(v)} people wander at one spot {k[1] if k[0] == 'ref' else k[1:]}"
+            for k, v in use.items() if len(v) > cap]
+
+
+ROLL_ROOMS = re.compile(r"ship|boat|barge|dock|safe ?house|barracks|longhouse|tent|cave", re.I)
+CAMP_KINDS = {"outpost", "camp", "tribal-camp", "outlaw-camp", "fort", "mine"}
+
+
+def bed_faults(P: dict, kind: str | None = None) -> list[str]:
+    """Rule 29: no bedroll in a house: an interior of a town or city (a camp's huts and tents sleep on bedrolls) that is
+    not a ship, barracks, longhouse or safe house, and whose sleepers are not all guards."""
+    by_space = Counter(r["space"] for r in _live(P["refs"]) if r["space"] != "exterior" and is_bedroll(P, r))
+    guards: dict = {}
+    for p in P["folk"]:
+        sp = (p.get("bed") or {}).get("space") if isinstance(p.get("bed"), dict) else None
+        if sp:
+            guards.setdefault(sp, set()).add(p.get("role") == "guard")
+    if kind in CAMP_KINDS:
+        return []
+    return [f"R29 beds: {n} bedroll(s) in the house {sp}: a house sleeps in beds" for sp, n in sorted(by_space.items())
+            if guards.get(sp) != {True} and not ROLL_ROOMS.search(sp)]
+
+
+def bedroll_faults(P: dict, reach: float = 1500.0) -> list[str]:
+    """Rule 30: a bedroll outdoors whose nearest of tent or hut, fire, and sacred thing is the sacred thing."""
+    live = [r for r in _live(P["refs"]) if r["space"] == "exterior" and r.get("pos")]
+    live = [r for r in live if btype(P, r) not in ("Light", "LIGH")]     # a light alone is no fire
+    near = [(r, "sacred" if SACRED.search(edid(P, r)) else "fire" if FIRE.search(edid(P, r))
+             else "shelter" if TENT.search(edid(P, r)) else None) for r in live]
+    near = [(r, k) for r, k in near if k]
+    bad = []
+    for b in live:
+        if not is_bedroll(P, b):
+            continue
+        d = sorted(((math.dist(_xy(b), _xy(r)), k, r) for r, k in near if r is not b), key=lambda t: t[0])
+        d = [t for t in d if t[0] <= reach]
+        if d and d[0][1] == "sacred" and d[0][0] <= SACRED_REACH:
+            bad.append(f"R30 bedroll {b['id']} at {[round(v) for v in b['pos'][:2]]}: nearest is "
+                       f"{edid(P, d[0][2])} ({d[0][0] / 70:.0f} m); it goes against a hut or tent")
+    return bad
+
+
+def marker_faults(P: dict) -> list[str]:
+    """Rule 33: an idle marker that plays at a thing has that thing drawn within reach in its own space."""
+    live = _live(P["refs"])
+    bad = []
+    for m in live:
+        if not is_idle(P, m) or not m.get("pos"):
+            continue
+        for pat, thing, reach, words in NEEDS:
+            if not pat.search(edid(P, m)):
+                continue
+            ok = any(r is not m and r["space"] == m["space"] and r.get("pos") and thing.search(edid(P, r))
+                     and not is_idle(P, r) and btype(P, r) not in ("Light", "LIGH") and math.dist(_xy(m), _xy(r)) <= reach for r in live)
+            if not ok:
+                bad.append(f"R33 marker {m['id']} ({edid(P, m)}) at {[round(v) for v in m['pos'][:2]]} has nothing it plays at "
+                           f"({words}) within {reach / 70:.1f} m: a person there acts at nothing")
+            break
+    return bad
+
+
+def floor_faults(P: dict) -> list[str]:
+    """Rule 33: idle markers and seats per resident (guards apart) at least half the floor."""
+    n = len([p for p in P["folk"] if p.get("role") != "guard"])
+    if not n:
+        return []
+    live = _live(P["refs"])
+    idles = sum(1 for r in live if is_idle(P, r))
+    seats = sum(2 if "bench" in edid(P, r).lower() else 1 for r in live if is_seat(P, r))
+    bad = []
+    if idles < FLOOR_IDLE * n / 2:
+        bad.append(f"R33 idle markers: {idles} for {n} people (floor {FLOOR_IDLE * n:.0f}, fault below "
+                   f"{FLOOR_IDLE * n / 2:.0f})")
+    if seats < FLOOR_SEAT * n / 2:
+        bad.append(f"R33 seats: {seats} for {n} people (floor {FLOOR_SEAT * n:.0f}, fault below "
+                   f"{FLOOR_SEAT * n / 2:.0f})")
+    return bad
+
+
+def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
+    """Every rule's faults for one place, and the warnings."""
+    f, w = count_faults(P, kind)
+    f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
+        + floor_faults(P)
+    return f, w
+
+
+# ---------------------------------------------------------------- the tool
+def spots(P: dict) -> list[dict]:
+    """The place's own outdoor spots a person can spend the day at: its idle markers (each with its thing drawn),
+    seats, work stations and fires, inside its footprint, then its public spots."""
+    bad_markers = {f.split()[2] for f in marker_faults(P)}
+    ext = [r for r in _live(P["refs"]) if r["space"] == "exterior" and r.get("pos")]
+    centre, radius, _ = dpeople.footprint(P["place"], ext)
+    out = []
+    for r in ext:
+        if math.dist(_xy(r), centre) > radius or r["id"] in bad_markers:
+            continue
+        e = edid(P, r)
+        if is_idle(P, r) or is_seat(P, r) or (btype(P, r) in ("Furniture", "FURN") and re.search(
+                r"crafting|cooking|tanning|chopping|workbench|anvil|forge|grind|alchemy", e, re.I)):
+            out.append({"space": "exterior", "ref": r["id"], "radius": 256})
+    pub, _ = dpeople.public_spots(P["place"], ext)
+    return out + [s for s in pub if s not in out]
+
+
+def apply(P: dict) -> dict:
+    """Own days and spread targets, on people.jsonl: hours and the choice among existing spots only."""
+    retimed = dpeople.stagger(P["folk"])
+    moved = dpeople.spread(P["folk"], spots(P))
+    path = P["dir"] / "people.jsonl"
+    path.write_text("".join(json.dumps(p, ensure_ascii=False, separators=(",", ":")) + "\n" for p in P["folk"]))
+    return {"retimed": len(retimed), "moved": len(moved)}
+
+
+def handwork(P: dict, kind: str | None) -> list[str]:
+    """What a place agent judges by eye: the faults the tool cannot mend, each with where to look, and the marker
+    and seat spots it proposes (by every fire, stall and jetty), never placed by the tool."""
+    out = []
+    f, w = faults(P, kind)
+    for x in f + w:
+        if x.startswith(("R31", "R32 targets", "R34 shop")):
+            continue
+        out.append(x)
+    live = [r for r in _live(P["refs"]) if r["space"] == "exterior" and r.get("pos")
+            and btype(P, r) not in ("Light", "LIGH")]          # a light is no fire to warm hands at
+    idles = [r for r in live if is_idle(P, r)]
+    docks: list = []                                            # one look-far spot per jetty, not per plank
+    for r in live:
+        if re.search(r"dock|jetty|pier", edid(P, r), re.I) and any(math.dist(_xy(r), _xy(d)) < 2000 for d in docks):
+            continue
+        if re.search(r"dock|jetty|pier", edid(P, r), re.I):
+            docks.append(r)
+        e = edid(P, r)
+        if FIRE.search(e) and not is_idle(P, r) and not any(
+                re.search("warmhands", edid(P, m), re.I) and math.dist(_xy(m), _xy(r)) <= 260 for m in idles):
+            out.append(f"propose: a WarmHandsIdleMarker and a seat by {e} {r['id']} at {[round(v) for v in r['pos'][:2]]}")
+        if re.search(r"stall|counter|market", e, re.I) and not any(
+                re.search("browse", edid(P, m), re.I) and math.dist(_xy(m), _xy(r)) <= 200 for m in idles):
+            out.append(f"propose: a BrowseIdleMarker at the {e} {r['id']} at {[round(v) for v in r['pos'][:2]]}")
+        if r in docks and not any(
+                re.search("lookfar", edid(P, m), re.I) and math.dist(_xy(m), _xy(r)) <= 600 for m in idles):
+            out.append(f"propose: a LookFarMarker at the end of {e} {r['id']} at {[round(v) for v in r['pos'][:2]]}")
+    return list(dict.fromkeys(out))
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2 or argv[0] not in ("check", "apply", "handwork"):
+        print(__doc__)
+        return 2
+    rc = 0
+    for pid in argv[1:]:
+        P = load(pid)
+        kind, _ = place_kind(pid)
+        if argv[0] == "apply":
+            print(pid, apply(P))
+            P = load(pid, bases=P["bases"])
+        if argv[0] == "handwork":
+            print(f"## {pid}")
+            print("\n".join(f"- {x}" for x in handwork(P, kind)) or "- nothing")
+            continue
+        f, w = faults(P, kind)
+        print(f"{pid} ({kind}): {len(f)} faults, {len(w)} warnings")
+        for x in f + w:
+            print("  " + x)
+        rc |= bool(f)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

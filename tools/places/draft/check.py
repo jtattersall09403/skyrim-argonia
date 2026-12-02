@@ -123,6 +123,13 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     from tools.places.draft import people as dpeople, stages as dstages
     bad += dpeople.venue_faults(folk, *(lambda v: ((v or {}).get("space"), v))(dstages.venue(dstages.Standing(place_id, places, bundles))))
 
+    # how people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers
+    from tools.places import life
+    kind = life.place_kind(place_id)[0] if places == io.PLACES else None
+    # (the floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over)
+    bad += [f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
+            if not f.startswith(("R33 idle markers", "R33 seats"))]
+
     # 2. seated as the rule says
     want = [dict(r, pos=list(r["pos"])) for r in refs]
     seat_all(want, G)

@@ -897,6 +897,10 @@ def check_people(ctx) -> list[str]:
         if got is None:
             bad.append(f"{who}: no actor base in the plugin")
             continue
+        # every person speaks (town-life.md rule 32: a voice by race and sex, never a quest-only one), else they never bark
+        if not got.get("voice") or got.get("voice") == "Null" or str(got.get("voice_edid") or "").startswith("000"):
+            bad.append(f"{who}: voice {got.get('voice_edid') or got.get('voice') or 'none'}: a person needs a voice type "
+                       f"of their race and sex")
         # a couple's bed is owned by their household's faction (never the vendor faction an inn's rented bed has)
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]

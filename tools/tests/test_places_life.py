@@ -1,0 +1,135 @@
+"""How people live in a place (tools/places/life.py; town-life.md rules 28 to 34)."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+
+from tools.places import life
+from tools.places.draft import people as dp
+from tools.places.stock import doors
+
+BASES = {
+    "b:roll": {"edid": "AshlanderBedrollL", "type": "Furniture"},
+    "b:hist": {"edid": "HistTree04", "type": "Tree"},
+    "b:tent": {"edid": "ALPAScaleTent03", "type": "Static"},
+    "b:warm": {"edid": "WarmHandsIdleMarker", "type": "IdleMarker"},
+    "b:spit": {"edid": "CraftingCookingFireSpit", "type": "Furniture"},
+    "b:bench": {"edid": "ALPARusticBench02", "type": "Furniture"},
+    "b:fire": {"edid": "LightCampFire01", "type": "Light"},
+}
+
+
+def resident(i, start=0, hours=7, at=None, bed=None, **kw):
+    at = at or {"space": "exterior", "pos": [0.0, 0.0], "radius": 1024}
+    bed = bed or {"space": "exterior", "ref": f"bed{i}", "radius": 128}
+    return {"id": f"p.{i}", "name": f"P{i}", "role": "resident", "bed": bed, "home": "exterior", "services": [],
+            "routine": [{"start": start, "hours": hours, "kind": "sleep", "at": bed},
+                        {"start": 7, "hours": 1, "kind": "eat", "at": {"space": "exterior", "pos": [5.0, 5.0]}},
+                        {"start": 8, "hours": 10, "kind": "wander", "at": dict(at)},
+                        {"start": 18, "hours": 2, "kind": "eat", "at": {"space": "exterior", "pos": [5.0, 5.0]}},
+                        {"start": 20, "hours": 4, "kind": "wander", "at": dict(at)}], **kw}
+
+
+def smith():
+    room = "Smithy"
+    return {"id": "p.smith", "name": "Smith", "role": "smith", "home": "House", "work": {"space": room, "radius": 256},
+            "services": [{"kind": "trader-blacksmith"}], "routine_hand": True,
+            "bed": {"space": "House", "ref": "bedS"},
+            "routine": [{"start": 0, "hours": 7, "kind": "sleep", "at": {"space": "House", "ref": "bedS"}},
+                        {"start": 7, "hours": 1, "kind": "eat", "at": {"space": "House"}},
+                        {"start": 8, "hours": 3, "kind": "work", "at": {"space": "exterior", "pos": [1.0, 1.0]}},
+                        {"start": 11, "hours": 9, "kind": "work", "at": {"space": room}},
+                        {"start": 20, "hours": 1, "kind": "eat", "at": {"space": "House"}},
+                        {"start": 21, "hours": 3, "kind": "wander", "at": {"space": "exterior", "pos": [9.0, 9.0]}}]}
+
+
+def P(folk, refs=()):
+    return {"place": {"radius_m": 100, "fit": {"anchor": [0, 0]}}, "folk": folk, "refs": list(refs), "bases": BASES}
+
+
+def test_synchronised_days_fail_then_stagger_passes():
+    folk = [resident(i) for i in range(10)]
+    assert life.sync_faults(P(folk))
+    dp.stagger(folk)
+    assert not life.sync_faults(P(folk))
+    for p in folk:          # every hour of a day is covered at most once
+        cover = Counter(h for s in p["routine"] for h in ((s["start"] + k) % 24 for k in range(s["hours"])))
+        assert max(cover.values()) == 1 and len(cover) == 24, p["routine"]
+
+
+def test_a_shared_bed_keeps_one_rest():
+    bed = {"space": "exterior", "ref": "dbl", "radius": 128}
+    a = resident(1, bed=bed, household={"id": "h", "relation": "head"})
+    b = resident(2, bed=bed, household={"id": "h", "relation": "partner"})
+    dp.stagger([a, b])
+    assert a["routine"][0]["start"] == b["routine"][0]["start"] and a["routine"][0]["hours"] == b["routine"][0]["hours"]
+
+
+def test_the_smith_keeps_shop_all_its_hours():
+    s = smith()
+    assert life.shop_faults(P([s]))
+    dp.stagger([s])
+    assert not life.shop_faults(P([s]))
+    assert all((dp.stop_at(s, h) or {}).get("at", {}).get("space") == "Smithy" for h in range(8, 20))
+
+
+def test_no_more_than_three_on_one_spot():
+    folk = [resident(i) for i in range(10)]
+    assert life.target_faults(P(folk))
+    spots = [{"space": "exterior", "ref": f"m{i}", "radius": 256} for i in range(3)]
+    dp.spread(folk, spots)
+    assert not life.target_faults(P(folk))
+
+
+def test_bedroll_by_the_hist_and_a_marker_with_no_fire():
+    refs = [{"id": "roll", "base": "b:roll", "space": "exterior", "pos": [0, 0, 0]},
+            {"id": "hist", "base": "b:hist", "space": "exterior", "pos": [400, 0, 0]},
+            {"id": "tent", "base": "b:tent", "space": "exterior", "pos": [1200, 0, 0]},
+            {"id": "warm", "base": "b:warm", "space": "exterior", "pos": [3000, 0, 0]},
+            {"id": "light", "base": "b:fire", "space": "exterior", "pos": [3050, 0, 0]}]
+    x = P([], refs)
+    assert life.bedroll_faults(x) and life.marker_faults(x)
+    refs[2]["pos"] = [100, 0, 0]                     # a tent nearer than the Hist
+    x["refs"].append({"id": "spit", "base": "b:spit", "space": "exterior", "pos": [3100, 0, 0]})
+    assert not life.bedroll_faults(x) and not life.marker_faults(x)
+
+
+def test_bedrolls_in_a_town_house_but_not_in_a_camp():
+    refs = [{"id": "r", "base": "b:roll", "space": "House", "pos": [0, 0, 0]}]
+    assert life.bed_faults(P([], refs), "town")
+    assert not life.bed_faults(P([], refs), "outpost")
+
+
+def test_count_by_kind():
+    folk = [resident(i) for i in range(15)]
+    assert life.count_faults(P(folk), "outpost")[0]
+    assert not life.count_faults(P(folk[:8]), "outpost")[0]
+
+
+def test_floors():
+    folk = [resident(i) for i in range(4)]
+    assert len(life.floor_faults(P(folk))) == 2
+    refs = [{"id": f"w{i}", "base": "b:warm", "space": "exterior", "pos": [0, 0, 0]} for i in range(3)] + \
+           [{"id": f"b{i}", "base": "b:bench", "space": "exterior", "pos": [0, 0, 0]} for i in range(3)]
+    assert not life.floor_faults(P(folk, refs))
+
+
+def test_open_homes_by_kind():
+    rooms = {f"h{i}": {"kind": "home", "wealth": "W4" if i < 2 else "W2"} for i in range(10)}
+    rooms["shop"] = {"kind": "shop"}
+    city = doors.open_homes(rooms, "city")
+    assert len(city) == 5 and "h0" not in city and "h1" not in city and "shop" not in city
+    assert len(doors.open_homes(rooms, "town")) == 8
+
+
+def test_check_runs_on_place_files(tmp_path):
+    d = tmp_path / "x"
+    (d / "spaces" / "exterior").mkdir(parents=True)
+    (d / "place.json").write_text(json.dumps({"source_id": "none", "radius_m": 50}))
+    (d / "people.jsonl").write_text("".join(json.dumps(resident(i)) + "\n" for i in range(5)))
+    (d / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    got = life.load("x", tmp_path, bases=BASES)
+    f, _ = life.faults(got, "outpost")
+    assert any(x.startswith("R31") for x in f)
+    life.apply(got)
+    assert not any(x.startswith("R31") for x in life.faults(life.load("x", tmp_path, bases=BASES), "outpost")[0])

@@ -115,7 +115,7 @@ static class Read
             var r = cache.Resolve<IMajorRecordGetter>(C.Fk(k));
             Console.WriteLine($"{k} {r.EditorID}: " + string.Join(", ", r.EnumerateFormLinks().Select(l => $"{C.Key(l.FormKey)}<{l.Type.Name.Replace("Getter", "")}>")));
             if (r is IPackageGetter p)
-                foreach (var kv in p.Data) Console.WriteLine($"   data {kv.Key}: {kv.Value.GetType().Name.Replace("BinaryOverlay", "")} {Describe(kv.Value)}");
+                foreach (var kv in p.Data) Console.WriteLine($"   data {kv.Key} {kv.Value.Name}: {kv.Value.GetType().Name.Replace("BinaryOverlay", "")} {Describe(kv.Value)}");
         }
         return 0;
     }

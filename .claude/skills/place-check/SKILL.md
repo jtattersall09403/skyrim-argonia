@@ -49,6 +49,10 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    than 2 m under its ground or floor, an unreachable chest more than 15 m, or a thing over 2 m above the ground with
    nothing solid under it) fail; `indoors` reports the shares against the kind of place. Mend by `place-story` (Who
    sees what) and `place-routines` (Indoors by kind of place).
+   Then `python3 -m tools.places.life check <place_id>`: how its people live (town-life.md rules 28 to 34): the
+   count for the kind, own days, shops open with their keepers in, no more than three on a spot, beds in houses,
+   bedrolls by shelter, every idle marker with the thing it plays at, and the floors of idle markers and seats. Mend
+   by `place-routines` (A day of one's own) and `place-dressing` (Where people spend the day).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
    `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle; this brings it level
    and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its

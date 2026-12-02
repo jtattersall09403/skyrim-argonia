@@ -79,6 +79,29 @@ A pool the record's look promises that is not a Hist's (black mud, a still pond)
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an
 exterior row seated `stilts` on a flat low spot between roots, clear of streets, houses and the water line.
 
+## Where people spend the day
+
+People do what the place lets them do: a sandbox uses the idle markers, seats and work furniture within its radius,
+and with none there a person stands. Each place carries, per resident (guards apart), at least 1.5 idle markers, 3
+seats and 0.7 to 2 pieces of work furniture ([town-life rule 33](../../../docs/research/skyrim/town-life.md)); a third
+of a village's or camp's outdoors.
+
+1. `python -m tools.places.life handwork <place>` lists the faults and proposes spots: a warm-hands marker and a seat
+   by every fire, a browse marker at every stall or counter, a look-far marker at the end of every jetty.
+2. Judge each spot by eye in the studio scene and place it by hand: the marker stands on the walking mesh, inside the
+   radius of the sandbox meant to use it, facing what it plays at.
+3. An idle marker plays at a thing: warm-hands at a lit fire, spit or brazier within 3.7 m; browse at a stall,
+   counter or table; chopping at a block; a lean at a wall. A marker carried without its thing drawn (its fire's
+   enable parent left disabled, or the fire pruned) is a person acting at nothing: give it its thing or take it out.
+4. The marsh kit: SweepIdleMarker, BrowseIdleMarker, IdleFarmingMarker, WarmHandsIdleMarker (and its stand and
+   crouch kin), LookFarMarker, PrayerIdleMarker, King of the Murkmire's PrayCrouchedSandboxMarker at the Hist,
+   SitLedgeMarker and SitCrossLeggedMarker, the chopping block and the Cypress block, the tanning rack, the Argonian
+   cooking pot and spit, NPCCarpentersWorkbench, HammerTableMarker and HammerWallMarker, the alchemy workbench,
+   WoodPileCypress, King of the Murkmire's ALPA rustic chairs, benches and beds, and the fish rack. Net-mending is
+   SitCrossLegged with a net beside it; reed-cutting the chopping block; drying fish the tanning rack; boat work the
+   carpenter's bench; watching the water LookFar.
+5. Run `life check` again: the floors met, every marker with its thing.
+
 ## Stations and a shrine
 
 - The `stations` stage adds each promised crafting station the source lacks by the person who works it, as Skyrim's

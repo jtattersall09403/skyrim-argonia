@@ -37,7 +37,9 @@ def _ids(s):
     return f"Ours.esp:{abs(hash(s)) % 0xFFFFFF:06X}"
 
 
-def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock():
+def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock(monkeypatch):
+    from tools.places import life
+    monkeypatch.setattr(life, "place_kind", lambda pid: ("city", None))   # a city locks about half its homes, the richest
     rows = [{"id": k, **v} for k, v in PERSONS.items()]
     st = NS(persons={r["id"]: NS(household_id=r["household_id"], person_wealth_band_id=r["wealth"]) for r in rows},
             households={k: NS(home_space=v["home_space"]) for k, v in HOUSEHOLDS.items()},

@@ -40,7 +40,11 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 - every named person with a role has a bed (their own, or a shared bunk of their faction), a sleep package and a
   work spot;
 - ferrymen and hostiles have none;
-- no crowds: the record's population, no more.
+- no crowds: the record's population, and no more than Skyrim's places of the kind hold
+  ([town-life rule 28](../../../docs/research/skyrim/town-life.md): a camp or outpost 6 to 11, a farm or landing 1
+  to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger record is cut to the kind's
+  range, keeping every person a quest or story row names; a story reason to exceed it goes in
+  `draft.plan.people.why`.
 
 ## Beds decide the people
 
@@ -59,9 +63,12 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
    that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
    point against the ship's deck and hold: `look <place> at <person>` per stop.
-7. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
+7. A house sleeps its people in beds, never bedrolls (rule 29); bedrolls belong to tents, camps, barracks, ships, a
+   longhouse and a safe house. A bedroll outdoors lies in or against a tent, hut or lean-to, or near the camp's fire,
+   never beside a Hist, shrine or altar (rule 30).
+8. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
-8. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
+9. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
    day and the late evening go by the kind of place, and the `people` stage sets both (`people.days`):
    - By day a person with a trade (a work stop of their own: a room, a station, a weir, a stall; whatever their
      role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
@@ -93,6 +100,26 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      the person's row so the stage leaves it. Redo one place's days with `python -m tools.places draft people <place>`.
    The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
    `{<role>: {space, pos}}`.
+
+## A day of one's own
+
+Nobody lives the same day as everyone else ([town-life rules 31, 32 and 34](../../../docs/research/skyrim/town-life.md)).
+The `people` stage, after the days above, runs `people.stagger` and `people.spread`; for committed places without a
+stage run, `python -m tools.places.life apply <place>` does the same on `people.jsonl` alone.
+
+- Each person rests from their own hour (22:00 to 2:00, midnight for about six in ten) for their own length (6 to 9
+  hours), and eats breakfast (6 to 8) and dinner (18 to 20) at their own hours, all by a hash of their id. People
+  sharing a bed share their hours. No more than 40% of a place's sleepers share one rest.
+- Trade hours are the trade's, never hashed: a keeper with a shop room is in it from 8 to 20 every day, with no
+  outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival (Unlock On Arrival),
+  so the shop is open whenever its keeper is in.
+- A hand-set day (`routine_hand`) keeps its stops and places; only its rest moves to the person's own hours, and a
+  keeper's outdoor work stop inside shop hours moves into the shop.
+- No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
+  (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
+  pitch. More spots are made by `place-dressing`, never by raising the cap.
+- `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
+  markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`).
 
 ## Services and travel stops
 

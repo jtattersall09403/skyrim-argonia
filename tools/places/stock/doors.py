@@ -53,6 +53,21 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
     return out
 
 
+# The share of homes Skyrim keeps locked, by kind of place (people-in-places.md section 1, finding 5; town-life.md
+# rule 34): a city's 48%, a town's 21%, a village's or farm's 0 to 30%; a camp's huts as a village's.
+LOCKED_SHARE = {"city": 0.48, "hold-capital": 0.35, "town": 0.21}
+LOCKED_SHARE_ELSE = 0.15
+
+
+def open_homes(rooms: dict[str, dict], kind: str | None) -> set[str]:
+    """The homes left unlocked so the kind's share stays locked: the poorest first (the richest keep their locks),
+    ties by the room's name. Returns their spaces."""
+    homes = sorted((sp for sp, r in rooms.items() if r.get("kind") == "home"),
+                   key=lambda sp: (WEALTH_RANK.get(rooms[sp].get("wealth") or "W2", 2), sp))
+    locked = round(LOCKED_SHARE.get(kind or "", LOCKED_SHARE_ELSE) * len(homes))
+    return set(homes[:len(homes) - locked])
+
+
 def level(room: dict) -> str | None:
     """The lock on a room's way in: none for a public room, Adept for a shop, a home's by its richest member."""
     if room["kind"] == "public":

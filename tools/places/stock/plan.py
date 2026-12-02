@@ -386,6 +386,8 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
     households = {k: {"home_space": getattr(h, "home_space", None)} for k, h in (getattr(st, "households", None) or {}).items()}
     rooms = doors.kinds(P.get("people") or [], households, persons)
     vendor = {f["fk"] for f in (people or {}).get("factions", []) if f.get("vendor")}
+    from tools.places.life import place_kind
+    unlocked = doors.open_homes(rooms, place_kind(pid)[0])
     for I in S.get("interiors") or []:
         room = rooms.get(I["space"])
         if room is None:
@@ -397,7 +399,7 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
             elif room.get("trader") in npc_of:
                 I["owner"] = next((f["faction"] for f in npc_of[room["trader"]]["factions"] if f["faction"] in vendor), None)
         I["public"] = room["kind"] == "public"
-        lvl = doors.level(room)
+        lvl = None if I["space"] in unlocked else doors.level(room)
         holders = [h for h in room["holders"] if h in npc_of]
         if lvl is None or not holders:
             continue

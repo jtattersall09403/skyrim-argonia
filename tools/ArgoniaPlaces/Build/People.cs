@@ -188,6 +188,12 @@ static class People
             k.ScheduleHour = (sbyte)p.GetProperty("hour").GetInt32();
             k.ScheduleDurationInMinutes = p.GetProperty("minutes").GetInt32();
             var kind = p.GetProperty("kind").GetString();
+            // a keeper or worker opens their own door when they arrive, as 91% of Skyrim's eat packages and every
+            // shop-service package do (town-life.md rule 32): the template's "Unlock On Arrival" input set true
+            if (kind is "work" or "wander" or "eat" or "sandbox" && Cache.TryResolve<IPackageGetter>(k.PackageTemplate.FormKey, out var tpl))
+                foreach (var (key, d) in tpl.Data)
+                    if ((d.Name ?? "").Contains("Unlock", StringComparison.OrdinalIgnoreCase) && k.Data.TryGetValue(key, out var mine) && mine is PackageDataBool ub)
+                        ub.Data = true;
             if (p.TryGetProperty("location", out var loc))
             {
                 var at = C.Fk(loc.GetProperty("ref").GetString()!);
@@ -233,6 +239,7 @@ static class People
             o.VirtualMachineAdapter = n.TryGetProperty("scripts", out var scs) && scs.GetArrayLength() > 0 ? C.Vmad(scs) : null;
             if (S(n, "voice") is { } vk) o.Voice.SetTo(C.Fk(vk));
             else if (S(n, "voice_list") is { } vl) o.Voice.SetTo(RentVoice(src, C.Fk(vl)));
+            else if (OwnVoice(src) is { } ov) o.Voice.SetTo(ov);
             o.Configuration.Flags |= NpcConfiguration.Flag.Unique;
             // a person, never a character-creation preset: the Creation Kit bakes no face for a preset (the source's
             // presets, copied as people, came out with none)
@@ -315,6 +322,30 @@ static class People
 
     /// A voice type that is a member of the form list: the base's own when it is in the list, else the list's voice of the
     /// base's sex, an Argonian one for an Argonian base, else the Commoner one (the list holds Male/Female Commoner and Argonian).
+    /// A person speaks as vanilla gives a person of their race and sex a voice: the source's own voice when it has a
+    /// sayable one, else Male/Female + the race's word (Argonian, DarkElf, Khajiit, Orc, Nord, ...) when Skyrim.esm has
+    /// such a voice type, else Male/FemaleEvenToned. A quest-only voice (000MainQuest and kin) is never kept.
+    /// null when the source's own voice stands.
+    static FormKey? OwnVoice(INpcGetter src)
+    {
+        if (!src.Voice.IsNull && Cache.TryResolve<IVoiceTypeGetter>(src.Voice.FormKey, out var have)
+            && !(have.EditorID ?? "").StartsWith("000")) return null;
+        if (_voices == null)
+        {
+            _voices = new();
+            foreach (var v in Cache.PriorityOrder.WinningOverrides<IVoiceTypeGetter>())
+                if (v.FormKey.ModKey.FileName == "Skyrim.esm" && v.EditorID is { } e) _voices.TryAdd(e, v.FormKey);
+        }
+        var sex = src.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female) ? "Female" : "Male";
+        var race = Cache.TryResolve<IRaceGetter>(src.Race.FormKey, out var r) ? (r.EditorID ?? "") : "";
+        var word = race.Replace("RaceVampire", "").Replace("Race", "");
+        if (_voices.TryGetValue(sex + word, out var fk)) return fk;
+        if (word is "HighElf" or "WoodElf" && _voices.TryGetValue(sex + "ElfHaughty", out fk)) return fk;
+        if (_voices.TryGetValue(sex + "EvenToned", out fk)) return fk;
+        throw new InvalidDataException($"{src.EditorID}: no voice for {sex} {race}");
+    }
+    static Dictionary<string, FormKey>? _voices;
+
     static FormKey RentVoice(INpcGetter src, FormKey list)
     {
         var members = Cache.Resolve<IFormListGetter>(list).Items.Select(i => i.FormKey).ToList();

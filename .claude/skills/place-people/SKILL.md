@@ -161,6 +161,19 @@ the place's culture unless the backstory makes the person an outsider. `level` s
 A name, note or reason at the tier `OWNER_STATED` is the owner's own words, written in the studio. Never change or
 remove it. Build the rest of the person round it.
 
+## Looks and voices
+
+People of one place look and sound like different people, as a Skyrim village's do:
+
+- No source person is copied for more than three people of a place; spread the place's people over the source's and
+  the region's Argonians of both sexes. A person whose source changes needs their face baked again (the build's
+  FaceGen job on the play machine, laid by the final deploy).
+- Every person speaks with a voice of their race and sex, as vanilla gives them (MaleArgonian or FemaleArgonian for
+  an Argonian; MaleDarkElf, MaleEvenToned and kin for others): the build sets one where the source has none or only a
+  quest-only voice, and `check people` fails a built person with none.
+- No two people of a place wear the same clothes, and headgear that hides the crest and horns is on at most half of
+  them (`place-stock`; `faces` reports `same_dress` and `hidden_face`).
+
 ## 7. Check, review and hand on
 
 1. `python3 -m tools.newworld.refresh` loads the source into the database and brings the story digest and explorer level. A load error is mended in the source, never in the table.
