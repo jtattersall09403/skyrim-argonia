@@ -1772,3 +1772,7 @@ hand.
   open-world fantasy RPGs, Skyrim modding guides and any other sensible source, "covering absolutely all aspects...
   everything else about how you make a place feels properly alive and with real personality"; critically evaluated
   and applied to us, keeping our approach of starting from a source place and adjusting.
+- An experiment, once: an agent does one short in-game check by hand, sending commands to the game and looking at
+  screenshots and data at each step (load, main menu, new game, character creation, travel, the check), never a
+  blind script, always asking whether a capture shows what it meant to show. The lead draws conclusions on whether
+  this becomes part of active development (never a test or gate). This is the owner's exception to "walks are his".
