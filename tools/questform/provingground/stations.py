@@ -63,6 +63,7 @@ ITEMS = {"token": "00000A:Skyrim.esm", "lockpick": "00000A:Skyrim.esm", "salt": 
          "garlic": "034D22:Skyrim.esm", "note": "0E1640:Skyrim.esm",
          "stew": "064B3A:Skyrim.esm", "flower": "077E1C:Skyrim.esm", "wheat": "04B0BA:Skyrim.esm",
          "healing": "03EADD:Skyrim.esm"}
+BOOKS = {ITEMS["note"]}                        # items the game holds as books: the reader's item table names none
 # the names the player sees of the items a station gives, takes or asks for, as the game shows them (the reader
 # names them from the game; base_faults holds this table to the load order's own names)
 ITEM_NAMES = {"00000A:Skyrim.esm": "Lockpick", "034CDF:Skyrim.esm": "Salt Pile", "034D22:Skyrim.esm": "Garlic",
@@ -495,24 +496,26 @@ class Form:
         not one of the form's own refs (a thing's own name is the item's)."""
         # as the reader writes them: `names` holds the items a stage or line gives, takes, asks for or cooks with that
         # are not a ref's own item; a thing lying loose or carried by a person shows its item's name, a thing in a
-        # container or a book with its own text none
+        # container or a book with its own text none, unless a stage or line also gives, takes or asks for it (then the
+        # reader names the item, and the thing in the container with it)
         used = set()
         for blk in [s["results"] for s in self.form["stages"]] + [ln["results"] + ln["conditions"]
                                                                    for ln in self.form["lines"]]:
             for x in blk:
                 used |= {x["item"]} if "item" in x else set()
                 used |= {n["item"] for n in x.get("needs") or []}
+                used |= {x["if_held"]} if "if_held" in x else set()
         def item(r):
             b = r["placement"].get("base") or {}
             return b.get("id") if b.get("kind") == "item" else None
         boxed = {item(r) for r in self.form["refs"] if "container" in r["placement"]}
+        booked = {item(r) for r in self.form["refs"] if "text" in r} | BOOKS  # a book is no row of the item table
         shown = {item(r) for r in self.form["refs"] if "container" not in r["placement"] and "text" not in r}
-        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted((used | shown) - boxed - {None})
+        self.form["names"].update({k: ITEM_NAMES[k] for k in sorted((used - booked) | (shown - boxed) - {None})
                                    if k in ITEM_NAMES})
         for r in self.form["refs"]:
             b = (r["placement"].get("base") or {})
-            if (b.get("kind") == "item" and b["id"] in ITEM_NAMES and "text" not in r
-                    and "container" not in r["placement"]):
+            if b.get("kind") == "item" and b["id"] in self.form["names"] and "text" not in r:
                 r["name"] = ITEM_NAMES[b["id"]]
 
     def expect_text(self) -> str:
