@@ -267,7 +267,11 @@ def measure(name: str) -> dict:
     gate = None
     if city:
         gates = [p for p in pieces if p.get("kind") == "door" and re.search(r"gate", f"{p.get('edid')} {p.get('bedid')} {p.get('model')}", re.I)]
-        gates.sort(key=lambda p: math.dist(p["pos"][:2], anchor[:2]))
+        into = {r["id"] for r in read_jsonl(Path(Bundle(f"study.{n}.city").dir) / "spaces" / "exterior" / "refs.jsonl")
+                if r.get("kind") == "door"}
+        gates = [p for p in pieces if p.get("kind") == "door" and (p.get("door") or {}).get("to_ref") in into] or gates
+        gates.sort(key=lambda p: (not re.search(r"gate", f"{p.get('edid')} {p.get('bedid')}", re.I),
+                                  math.dist(p["pos"][:2], anchor[:2])))
         gate = gates[0] if gates else None
     markers = [p for p in pieces if p.get("map_marker")]
     markers.sort(key=lambda p: math.dist(p["pos"][:2], anchor[:2]))
@@ -275,10 +279,10 @@ def measure(name: str) -> dict:
     start = gate["pos"] if gate else (marker["pos"] if marker else anchor)
     G, frame = road_grid(T, box)
     blds = [p for p in pieces if p["k"] == "building"]
-    lm, lpts = landmark(pieces, start, hint, 300 * M)
+    lm, lpts = landmark(pieces, start, hint, (300 if city else 150) * M)
     field = SF.Field.build([p for p in pieces if p["k"] not in ("actor", "marker", "door") and p.get("kind") not in ("plant", "marker", "actor")],
                            T, box, skip=lambda p: lm is not None and p["id"] == lm["id"])
-    routes = routes_out(G, frame, start, ROUTE_M * M, field)
+    routes = routes_out(G, frame, start, (ROUTE_M if city else ROUTE_M + 300) * M, field)
     out = {"name": n, "kind": kind, "walled": bool(city), "threshold": [round(v) for v in start[:3]], "routes": [], "landmark": lm and {"id": lm["id"], "model": lm["model"]}}
     if marker:
         rz = marker["rot"][2] if marker.get("rot") else 0
@@ -294,6 +298,13 @@ def measure(name: str) -> dict:
     if car:
         out["carriage_m"] = round(min(math.dist(p["pos"][:2], start[:2]) for p in car) / M, 1)
     for route in routes:
+        if not city:   # a town's threshold on this road: where its first building fronts the road, walking in
+            edge = 0.0
+            for p in blds:
+                d, s_ = dist_to_route(p["pos"], route)
+                if d < FRONT and s_ > edge and s_ < SF.length(route) - 100 * M:
+                    edge = s_
+            route = cut_from(route, edge)
         Lr = SF.length(route)
         R = {"route": [[round(q[0]), round(q[1])] for q in route], "length_m": round(Lr / M), "stations": {}, "flank": {}, "first_building_m": None, "first_signpost_m": None}
         bands = [(0, 20), (20, 60), (60, 150), (150, 300), (300, 400)]
@@ -328,6 +339,19 @@ def measure(name: str) -> dict:
         out["inside"] = inside(name, gate)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{n}.json").write_text(json.dumps(out, indent=1, default=str))
+    return out
+
+
+def cut_from(route, s: float) -> list:
+    """The polyline from s units along it to its end."""
+    if s <= 0:
+        return route
+    x, y = SF.along(route, s)
+    acc, out = 0.0, [[x, y]]
+    for a, b in zip(route, route[1:]):
+        acc += math.dist(a[:2], b[:2])
+        if acc > s:
+            out.append(list(b[:2]))
     return out
 
 
