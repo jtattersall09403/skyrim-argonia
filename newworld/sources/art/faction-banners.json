@@ -209,7 +209,7 @@
    "faction": "The Sisei-Xul",
    "shown": "open",
    "line": "story/design/quests/lines/sisei-xul.md",
-   "where": "the order's house in Aroxhu (aroxhu) and the tree-minders' hall at Helstrom (helstrom)",
+   "where": "the order's house in Aroxhu (aroxhu) and, in Helstrom (helstrom), where the tree-minders sit in the city's assembly: its three ways in, the Hist Square, the council house, the Xanmeer's door, the levy's post and the wardens' quarters",
    "look": "a leaf cupping a drop over a burial urn, cream on teal",
    "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
   },
