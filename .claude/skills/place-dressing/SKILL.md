@@ -14,8 +14,9 @@ baseline carried from the source (its lights with fixtures, its lanterns, its co
 - A light belongs to its fixture: the nearest lantern, sconce, window or fire within 128 units in the source. It
   stands at its source offset and goes when the fixture goes; `draft check` fails a light more than 16 units off.
 - What we add is lit as Skyrim lights it: an added forge carries LightForgeFire01 in its own frame (`draft check`
-  fails an unlit added forge); an added smelter or alchemy lab carries none. Added walks and steps are lit at the rate
-  the source lit its own, usually none.
+  fails an unlit added forge); an added smelter or alchemy lab carries none. A town's streets on a way in are lit as
+  [town-approaches](../../../docs/design/town-approaches.md) says (a lamp post, brazier or lantern every 30 m at most,
+  and at each threshold and junction); other added walks and steps at the rate the source lit its own, usually none.
 - Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or
   anything else the measured pairing holds (`tools/places/light_pairs.json`: what Skyrim, its DLCs and our source mods
   place with a light beside it, that light and its offset in the thing's own frame). The `lights` stage, `look place`
@@ -124,7 +125,9 @@ Signs and banners are a palette for identity at every scale: a place's (whose to
 locale's within it (a quarter, a market, a wharf, a faction's hall, a camp ground, a hidden room) and a single
 thing's (this shop, this inn, this stall, this boat, this tent). Think about the place as a whole and at each of
 those scales, from its record, its people and its stories, and decide what it needs: where, when, which and how many
-is the drafter's design call, place by place and case by case.
+is the drafter's design call, place by place and case by case. In a town, each way in's threshold carries the
+place's own banners, and each trader, smith, inn and healer by a way's street has its sign within 10 m of its door,
+facing the street (town-approaches.md; the approach check's A6).
 
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
 `search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
