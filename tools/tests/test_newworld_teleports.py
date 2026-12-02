@@ -130,10 +130,10 @@ def test_landings_prove_every_teleport_before_the_plants_are_placed(tmp_path, mo
     p, g = world(tmp_path, h, refs=[(cx, cy)])   # a plant of the build before, on the place's centre
     db = tmp_path / "db"
     db.mkdir()
-    (db / "place.jsonl").write_text(json.dumps({"id": "helstrom", "name": "Helstrom", "world_x": cx, "world_y": cy}) + "\n")
+    (db / "place.jsonl").write_text(json.dumps({"id": "no-such-place", "name": "Helstrom", "world_x": cx, "world_y": cy}) + "\n")
     monkeypatch.setattr(tp, "DB", db)
     monkeypatch.setattr(tp, "WALK", [])
-    monkeypatch.setattr(tp, "START_PLACE", "helstrom")
+    monkeypatch.setattr(tp, "START_PLACE", "no-such-place")
     assert tp.main(["landings", "--plugin", str(p)]) == 0
     assert "1 found" in capsys.readouterr().out and not (p / "map").exists()     # nothing written
     early = tp.build(p, None, write=False, world_refs=False)["teleports"][0]
@@ -144,6 +144,26 @@ def test_landings_prove_every_teleport_before_the_plants_are_placed(tmp_path, mo
     monkeypatch.setattr(tp, "WALK", [{"name": "ANWWalkPond", "check": "G", "what": "a pond", "water": "pond", "near": [-3, -150]}])
     assert tp.main(["landings", "--plugin", str(p)]) == 1
     assert "ANWWalkPond: no bank of pond" in capsys.readouterr().out
+
+
+def test_a_built_place_lands_at_its_way_in_not_its_map_point(tmp_path):
+    """Travel lands at a built place's landing or its way in from the road, facing its middle; a place with only
+    paths falls back to the path point nearest its middle and says so (the map point put the owner at Helstrom's edge)."""
+    b = tmp_path / "places"
+    ext = b / "town" / "spaces" / "exterior"
+    ext.mkdir(parents=True)
+    (ext / "refs.jsonl").write_text("".join(json.dumps({"pos": [x, 0.0, 0.0]}) + "\n" for x in (0.0, 1000.0, 2000.0)))
+    path = lambda pts, **k: json.dumps({"kind": "path", "points": pts, **k}) + "\n"
+    (b / "town" / "paths.jsonl").write_text(path([[5000.0, 0, 0], [3000.0, 0, 0]]) + path([[900.0, 50, 0], [1500.0, 0, 0]], to="The Hist Road"))
+    a = tp.arrival(b, "town")
+    assert (a["x"], a["y"]) == (1500.0, 0.0) and a["face"] == [1000.0, 0.0] and not a.get("fallback")
+    (b / "town" / "walk.jsonl").write_text(json.dumps({"id": "town.walk.jetty", "kind": "walk", "outline": [[0, 0, 0], [200, 0, 0], [200, 200, 0], [0, 200, 0]]}) + "\n")
+    assert tp.arrival(b, "town")["by"].startswith("landing")
+    (b / "town" / "walk.jsonl").unlink()
+    (b / "town" / "paths.jsonl").write_text(path([[5000.0, 0, 0], [2100.0, 0, 0]]))
+    a = tp.arrival(b, "town")
+    assert a["fallback"] and (a["x"], a["y"]) == (2100.0, 0.0)
+    assert tp.arrival(b, "nowhere") is None
 
 
 def test_a_new_game_starts_at_ashgate_landings_landing(tmp_path, monkeypatch):

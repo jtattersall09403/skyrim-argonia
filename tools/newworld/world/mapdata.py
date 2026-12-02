@@ -223,12 +223,19 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
     out = plugin / "map"
     (out / "LODSettings").mkdir(parents=True, exist_ok=True)
     (out / "LODSettings" / f"{WORLD}.lod").write_bytes(struct.pack("<hhiii", *lod))
-    (out / "markers.json").write_text(json.dumps({"build_id": g.build_id, "markers": markers}, indent=1))
     (out / "map.json").write_text(json.dumps(mp, indent=1))
     # the files nwmap apply reads beside these: the named teleport cells, and which bases get LOD and how
     from tools.newworld import teleports
     from tools.newworld.world import lodplan
-    teleports.build(plugin)
+    tele = teleports.build(plugin)
+    # a built place's marker stands at its way in, facing into it, as Bethesda's town markers stand at the gate or
+    # dock: fast travel lands on the marker, so it arrives where the travel power does
+    way_in = {t["id"]: t for t in tele["teleports"] if t["kind"] == "place" and t.get("arrival")}
+    for m in markers:
+        t = way_in.get(m["place"])
+        if t:
+            m.update(x=t["x"], y=t["y"], z=t["z"], rot_z=t["rot_z"], cell=list(t["cell"]), arrival=t["arrival"])
+    (out / "markers.json").write_text(json.dumps({"build_id": g.build_id, "markers": markers}, indent=1))
     lodplan.build(plugin)
     return mp
 

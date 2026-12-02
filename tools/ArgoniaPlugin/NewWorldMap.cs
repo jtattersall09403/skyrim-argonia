@@ -122,7 +122,9 @@ static class NewWorldMap
             {
                 EditorID = "ANW_MapMarker_" + m.GetProperty("place").GetString()!.Replace("-", "_"),
                 Base = new FormLinkNullable<IPlaceableObjectGetter>(MapMarkerBase),
-                Placement = new Placement { Position = new P3Float((float)m.GetProperty("x").GetDouble(), (float)m.GetProperty("y").GetDouble(), (float)m.GetProperty("z").GetDouble()) },
+                // a built place's marker stands at its way in, facing into it: fast travel lands on the marker
+                Placement = new Placement { Position = new P3Float((float)m.GetProperty("x").GetDouble(), (float)m.GetProperty("y").GetDouble(), (float)m.GetProperty("z").GetDouble()),
+                                            Rotation = new P3Float(0, 0, m.TryGetProperty("rot_z", out var rz) ? (float)rz.GetDouble() : 0f) },
                 MapMarker = new MapMarker
                 {
                     Flags = disc ? MapMarker.Flag.Visible | MapMarker.Flag.CanTravelTo : 0,

@@ -54,6 +54,7 @@ START_PLACE = "outpost-m13-m65"  # Ashgate Landing: a new game starts at its lan
 LAND_MIN = 8.0  # units above the water: one VHGT step
 SLOPE_MAX = 32.0  # units of height change per sample (128 units): about 14 degrees
 CLEAR = 96.0  # units from any placed object (a trunk, a rock)
+FOOT_MARGIN = 1024.0  # units round a built place's rows inside which its arrival must lie
 SEARCH_CELLS = 3  # rings of neighbour cells searched when the own cell has no landing
 
 # The walk's checks that are not a place: a kind of water (cells.json "water") near an anchor cell, landing on the
@@ -224,14 +225,63 @@ def surface(g: su.Grid, x: float, y: float, own: tuple[int, int]) -> dict:
             "own_cell": True, "surface": True}
 
 
-def arrival(built: Path | None, place_id: str) -> dict | None:
-    """A place's own arrival point, `newworld/places/<id>/arrival.json` `{x, y, face?: [x, y], why}`: where its
-    drafter wants the travel to land (a proving ground's first post, not its middle), facing `face`."""
-    f = built / place_id / "arrival.json" if built else None
+WAY_IN = ("road", "landing", "jetty", "dock", "pier", "gate")   # a path end or walk that names one is a way in
+
+
+def _rows(f: Path) -> list[dict]:
+    return [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()] if f.exists() else []
+
+
+def footprint(built: Path | None, place_id: str) -> np.ndarray | None:
+    """A built place's exterior rows' positions (x, y), or None for a place not built."""
+    f = built / place_id / "spaces" / "exterior" / "refs.jsonl" if built else None
     if not f or not f.exists():
         return None
-    a = json.loads(f.read_text())
-    return {"x": float(a["x"]), "y": float(a["y"]), "face": a.get("face")}
+    pts = np.array([r["pos"][:2] for r in _rows(f) if r.get("pos")], np.float64)
+    return pts if len(pts) else None
+
+
+def arrival(built: Path | None, place_id: str) -> dict | None:
+    """A built place's designed way in, where travel and a new game land, facing into the place (the median of its
+    exterior rows), as Bethesda's map markers lead to an arrival point at a town's gate or dock, never its map point:
+    1. its drafter's own point, `newworld/places/<id>/arrival.json` `{x, y, face?: [x, y], why}`;
+    2. its landing: the middle of a walk row (walk.jsonl) whose id or note names a landing, jetty, dock or pier;
+    3. its way in from the world's road: the end of a path or street (paths.jsonl) that names a road, a landing or a
+       gate, the one nearest the place's middle (where the road meets its lanes);
+    4. else the point of its paths nearest its middle (`fallback`: the place agent owes a way in).
+    None for a place not built (the map point stands) or a built place with no paths and no walks."""
+    if not built:
+        return None
+    f = built / place_id / "arrival.json"
+    pts = footprint(built, place_id)
+    mid = np.median(pts, axis=0) if pts is not None else None
+    face = [float(mid[0]), float(mid[1])] if mid is not None else None
+    if f.exists():
+        a = json.loads(f.read_text())
+        return {"x": float(a["x"]), "y": float(a["y"]), "face": a.get("face"), "by": "arrival.json"}
+    if mid is None:
+        return None
+    named = lambda *t: any(w in " ".join(str(x or "") for x in t).lower() for w in WAY_IN)
+    for w in _rows(built / place_id / "walk.jsonl"):
+        if w.get("kind") == "walk" and w.get("outline") and named(w.get("id", "").rsplit(".", 1)[-1], w.get("note")):
+            o = np.array([q[:2] for q in w["outline"]], np.float64).mean(axis=0)
+            return {"x": float(o[0]), "y": float(o[1]), "face": face, "by": f"landing {w['id']}"}
+    ends, every = [], []
+    for r in _rows(built / place_id / "paths.jsonl"):
+        q = r.get("points") or []
+        if not q:
+            continue
+        every += [x[:2] for x in q]
+        if named(r.get("from")):
+            ends.append(q[0][:2])
+        if named(r.get("to"), r.get("name")):
+            ends.append(q[-1][:2])
+    pick, by = (ends, "way in from the road") if ends else (every, "fallback: the path point nearest the middle")
+    if not pick:
+        return None
+    a = np.array(pick, np.float64)
+    k = int(np.argmin(np.hypot(a[:, 0] - mid[0], a[:, 1] - mid[1])))
+    return {"x": float(a[k, 0]), "y": float(a[k, 1]), "face": face, "by": by, **({"fallback": True} if not ends else {})}
 
 
 def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_refs: bool = True) -> dict:
@@ -255,6 +305,10 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
             lnd = landing(g, h, refs, arr["x"], arr["y"], own)
             if lnd and arr.get("face"):
                 lnd["rot_z"] = round(math.atan2(arr["face"][0] - lnd["x"], arr["face"][1] - lnd["y"]), 5)
+            if lnd:
+                lnd["arrival"] = arr["by"]
+                if arr.get("fallback"):
+                    lnd["fallback"] = True
         else:
             lnd = landing(g, h, refs, p["world_x"], p["world_y"], own)
         if lnd is None:
@@ -349,6 +403,16 @@ def check(plugin: Path, built: Path | None = PLACES) -> list[str]:
     if doc["build_id"] != g.build_id:
         bad.append(f"teleports.json is of build {doc['build_id']}, the land is {g.build_id}")
     bad += start_faults(doc)
+    for t in doc["teleports"]:
+        pts = footprint(built, t["id"]) if t["kind"] == "place" else None
+        if pts is None:
+            continue
+        if not t.get("arrival"):
+            bad.append(f"{t['id']}: a built place landing at its map point, not its way in")
+            continue
+        lo, hi = pts.min(axis=0) - FOOT_MARGIN, pts.max(axis=0) + FOOT_MARGIN
+        if not (lo[0] <= t["x"] <= hi[0] and lo[1] <= t["y"] <= hi[1]):
+            bad.append(f"{t['id']}: lands at ({t['x']:.0f}, {t['y']:.0f}), outside its built footprint")
     seen: dict[str, tuple] = {}
     for c in doc["cells"]:
         if seen.setdefault(c["coc"], tuple(c["cell"])) != tuple(c["cell"]):
