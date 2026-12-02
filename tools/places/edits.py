@@ -577,12 +577,23 @@ def _apply_one(files, op):
             if i is None:
                 _conflict(op, f"{table} {row['id']} does not exist")
             expect = op["before"] if verb == "edit" else op.get("before", row)
-            if not same(rows[i], expect):
+            # who a person is (their source, name, household, voice, look) is the people source's fact, and where and
+            # when they are is the session's: an edit that did not change a fact neither checks nor carries it, so a
+            # recast made after his session replays under his moves and his moves keep the recast
+            keep = [k for k in PERSON_FACTS if not same(expect.get(k), row.get(k))] if table == "person" and verb == "edit" else None
+            skip = set(PERSON_FACTS) - set(keep) if keep is not None else set()
+            if not same({k: v for k, v in rows[i].items() if k not in skip}, {k: v for k, v in expect.items() if k not in skip}):
                 _conflict(op, f"{table} {row['id']} differs from the save's before")
             if verb == "remove":
                 rows.pop(i)
             else:
-                rows[i] = copy.deepcopy(row)
+                new = copy.deepcopy(row)
+                for k in skip:
+                    if k in rows[i]:
+                        new[k] = copy.deepcopy(rows[i][k])
+                    else:
+                        new.pop(k, None)
+                rows[i] = new
 
 
 def _words(x, out: dict) -> dict:
@@ -791,6 +802,8 @@ def _rebased(files, op, answered: dict):
 
 
 ROW_EDITS = ("person.edit", "quest.edit", "walk.edit", "path.edit")
+# a person's facts that are the people source's, not a session's placement (see _apply_one)
+PERSON_FACTS = ("base_from", "name", "household", "sex", "race", "voice", "look", "level")
 
 
 def _rebased_clear(files, op):

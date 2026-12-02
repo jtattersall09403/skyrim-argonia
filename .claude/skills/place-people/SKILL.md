@@ -165,9 +165,13 @@ remove it. Build the rest of the person round it.
 
 People of one place look and sound like different people, as a Skyrim village's do:
 
-- No source person is copied for more than three people of a place; spread the place's people over the source's and
-  the region's Argonians of both sexes. A person whose source changes needs their face baked again (the build's
-  FaceGen job on the play machine, laid by the final deploy).
+- No two people of a place look alike, guards included. Every person with a row in the people source gets a face of
+  their own (`looks.py` `person_look`: head parts, morphs, tints and weight drawn from their id), baked by the
+  Creation Kit at the build; `faces` fails a place where two people wear one face (`twin`). Each person is also built
+  on a source person of their own: one source person serves one person of a place, while the held sources of that
+  race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
+  household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
+  play machine, laid by the final deploy).
 - Every person speaks with one of the voices of their race and sex, picked by a stable hash of their id so
   neighbours differ: an Argonian with the Argonian or the even-toned voice of their sex (no mod's voice files: King
   of the Murkmire's terms forbid any use of its voices), a Dunmer with MaleDarkElf, the two Dragonborn Dunmer voices or MaleEvenToned, and so on for each race (the build,

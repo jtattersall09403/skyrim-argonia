@@ -358,3 +358,22 @@ def test_an_agents_cleared_plant_is_the_agents_row():
     out, left = apply_agent_save(copy.deepcopy(PLACE), save)
     assert not left
     assert [c["by"] for c in out["clear"] if c["base"] == "W:000001"] == ["agent"]
+
+
+def test_a_recast_survives_his_move_and_his_move_survives_the_recast():
+    """A recast (base_from, a people-source fact) made after his session: his edit of the person's place replays with
+    no conflict, keeps the recast and still lands his change; an edit of his that changed the fact itself wins only
+    from a before that holds."""
+    files = copy.deepcopy(PLACE)
+    p0 = copy.deepcopy(files["people"][0])
+    moved = dict(copy.deepcopy(p0), placed_at=[1.0, 2.0, 3.0])
+    op = {"n": 1, "op": "person.edit", "person": moved, "before": p0}
+    files["people"][0]["base_from"] = "Black Marsh.esm:015194"
+    out = apply(files, [op])
+    assert out["people"][0]["base_from"] == "Black Marsh.esm:015194"
+    assert out["people"][0]["placed_at"] == [1.0, 2.0, 3.0]
+    his = dict(op, person=dict(moved, base_from="Skyrim.esm:000007"))
+    with pytest.raises(EditConflict):
+        apply(files, [his])
+    held = dict(his, before=dict(p0, base_from="Black Marsh.esm:015194"))
+    assert apply(files, [held])["people"][0]["base_from"] == "Skyrim.esm:000007"

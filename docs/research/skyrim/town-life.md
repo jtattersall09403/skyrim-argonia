@@ -364,3 +364,7 @@ people at any hour than it has seats and standing spots.
     and the crowd with no trade of a mine, dock or camp are generic (at most a quarter of a place's civilians).
 37. Scenes and hellos: counted (2,141 SCEN records), no rule yet.
 38. For testing, a chest in the proving ground holds every room's key; nothing in the player's game changes.
+39. No two people of a place look alike, guards included. Bethesda draws a hold's guards from a levelled list of
+    nine baked faces (LCharGuardSons, LCharGuardImperial: nine each), so about 39 guards repeat nine faces, often under a
+    full helmet; we go further: every person has a face of their own (looks.py, baked at the build), and each person is
+    built on a source person of their own while the held sources last (owner, #118, 2026-12-02).

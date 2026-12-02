@@ -6,6 +6,7 @@ import { newNoteId } from './note_groups.js';
 
 export const GRID = 33;
 const TOL = 1e-3;
+const PERSON_FACTS = ['base_from', 'name', 'household', 'sex', 'race', 'voice', 'look', 'level'];
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 const r1 = (v) => Math.round(v * 10) / 10;
 // A cleared plant's key: base and position to a tenth of a unit (tools/places/edits.py _veg_key).
@@ -345,8 +346,16 @@ export function applyOp(m, op) {
       const cur = rows.get(row.id);
       if (verb === 'add') { if (cur) conflict(op, `${table} ${row.id} already exists`); rows.set(row.id, clone(row)); break; }
       if (!cur) conflict(op, `${table} ${row.id} does not exist`);
-      if (!same(cur, verb === 'edit' ? op.before : op.before || row)) conflict(op, `${table} ${row.id} differs from the save's before`);
-      if (verb === 'remove') rows.delete(row.id); else rows.set(row.id, clone(row));
+      const expect = verb === 'edit' ? op.before : op.before || row;
+      // who a person is (source, name, household, voice, look) is the people source's fact, where and when they are
+      // the session's: an edit that did not change a fact neither checks nor carries it (edits.py PERSON_FACTS)
+      const skip = table === 'person' && verb === 'edit' ? PERSON_FACTS.filter((k) => same(expect[k] ?? null, row[k] ?? null)) : [];
+      const strip = (r) => Object.fromEntries(Object.entries(r).filter(([k]) => !skip.includes(k)));
+      if (!same(strip(cur), strip(expect))) conflict(op, `${table} ${row.id} differs from the save's before`);
+      if (verb === 'remove') { rows.delete(row.id); break; }
+      const nr = clone(row);
+      for (const k of skip) { if (k in cur) nr[k] = clone(cur[k]); else delete nr[k]; }
+      rows.set(row.id, nr);
       break;
     }
     case 'identity.edit': case 'stock.container.set': case 'stock.container.remove': case 'stock.loose.add': case 'stock.loose.remove':
