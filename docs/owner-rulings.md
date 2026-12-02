@@ -1691,3 +1691,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - His words: "Archon spell seller using telvanni banner: yes. Archon fletcher using smith weapons banner: yes." Both
   cells of the sign table are held: the spell seller hangs the Telvanni banner and the fletcher the smith's weapons
   and armour banner. The table is 30 cells: 18 held, 12 to make, all 12 made.
+
+## 2026-12-02: the wake relies on GitHub alone (owner, #117)
+
+His comments of 16:41 and 16:45 UTC did not start the build machine: GitHub had an incident ("Incident with Webhooks
+and Actions", from 16:26 UTC) and ran the wake workflow seven minutes late. A second path was built (the play page's
+worker reading the repository every two minutes) and he ruled against it: "mm no i don't like that solution. we can
+just rely on github, they don't have incidents very often." The second path is taken out (4b3232c9b) and the worker
+redeployed without it. No second wake path is built or proposed again; when GitHub is late, he starts the machine by
+hand.
