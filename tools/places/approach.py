@@ -1,0 +1,361 @@
+"""The approach check: is each way into a town designed, and does a walker coming in see what the design promises?
+(docs/design/town-approaches.md; the rules' evidence in docs/research/skyrim/approaches-and-ways-in.md.)
+
+A town, city or village of ours declares its ways in in `newworld/places/<place>/approaches.json` (the schema is in
+town-approaches.md, "The approaches file"): every world road that reaches it, every landing by water, every travel
+stop (rootworm, boat) and the fast-travel arrival (the world's map marker) is a way, each with its route from 300 m
+out to its threshold, the streets from the threshold to the heart, its landmark and its facing. The findings:
+
+  A1 designed     the place has the file, and every road's way in, every travel stop and the map marker is a way
+  A2 arrival      the map marker and every travel stop's arrival stand within ARRIVAL of a way's threshold, with a
+                  stated facing that looks along the way's first street (within FACING degrees)
+  A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
+                  way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
+                  unless the world's road paint already lies under it)
+  A4 landmark     the way's landmark is in sight at eye height, through the real meshes and the canopy, from each of
+                  its stations (default 150 m and 60 m out) and from the threshold
+  A5 lights       no stretch of a way's streets longer than LIGHT_GAP without a light within LIGHT_REACH of its line
+  A6 signs        every trader, smith, inn and healer whose door is within SIGN_STREET of a way's street has its
+                  sign or banner within SIGN_DOOR of the door
+  A7 guards       a road's or a water way's threshold into a city or town has a guard whose post is within GUARD_R
+
+Without the file a town still gets the findings that need none: its map marker against its streets (A2) and its
+streets' paint (A3), so a place drafted before this check shows its faults at once.
+
+    python -m tools.places approach <place> [--no-sight]
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+M = 70.0
+TOWN_KINDS = {"city", "town", "village"}
+ROAD_KINDS = {"city", "town"}
+ARRIVAL = 40 * M          # Bethesda's fast-travel arrival stands 0 to 50 m from the gate or the road's first house
+FACING = 45.0
+STREET_W = 256.0
+LIGHT_GAP = 30 * M
+LIGHT_REACH = 8 * M
+SIGN_STREET = 25 * M
+SIGN_DOOR = 10 * M
+GUARD_R = 20 * M
+JOIN = 6 * M              # two streets of a way meet when their ends are this close
+STATIONS = (150, 60)
+ROAD_SHARE_PAINTED = 0.6
+SERVICE = re.compile(r"trader|smith|inn|healer|apothecary|merchant", re.I)
+LIGHTISH = re.compile(r"lantern|lamp|brazier|torch|candle|fire", re.I)
+SIGNISH = re.compile(r"sign|banner", re.I)
+
+
+def load_file(place: str, places: Path | None = None) -> dict | None:
+    f = (places or ROOT / "newworld" / "places") / place.split("@")[0] / "approaches.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def marker_of(place: str) -> dict | None:
+    f = ROOT / "out" / "newworld" / "plugin" / "map" / "markers.json"
+    if not f.exists():
+        return None
+    for m in json.loads(f.read_text()).get("markers", []):
+        if m.get("place") == place.split("@")[0]:
+            return m
+    return None
+
+
+def seg_dist(p, a, b) -> float:
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    L2 = (bx - ax) ** 2 + (by - ay) ** 2
+    t = 0 if not L2 else max(0.0, min(1.0, ((p[0] - ax) * (bx - ax) + (p[1] - ay) * (by - ay)) / L2))
+    return math.hypot(p[0] - (ax + t * (bx - ax)), p[1] - (ay + t * (by - ay)))
+
+
+def line_dist(p, pts) -> float:
+    if len(pts) == 1:
+        return math.dist(p[:2], pts[0][:2])
+    return min(seg_dist(p, a, b) for a, b in zip(pts, pts[1:]))
+
+
+def bearing(a, b) -> float:
+    """Compass bearing from a to b: 0 north, 90 east."""
+    return math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360
+
+
+def ang_diff(a: float, b: float) -> float:
+    return abs((a - b + 180) % 360 - 180)
+
+
+def stops(P: dict) -> list[dict]:
+    """The place's travel stops' arrivals: its added rows that are a map marker or name a stop."""
+    out = []
+    for r in ((P.get("draft") or {}).get("add") or []):
+        if r.get("map_marker") or r.get("stop"):
+            out.append({"name": r.get("map_marker") or r.get("stop"), "at": r["pos"][:2], "stop": r.get("stop"),
+                        "marker": bool(r.get("map_marker"))})
+    return [s for s in out if s["marker"]]
+
+
+def street_runs(way: dict, paths: dict) -> list[list]:
+    return [paths[i]["points"] for i in way.get("streets") or [] if i in paths]
+
+
+def gaps_without(points_line: list, lights: list, gap: float, reach: float) -> list[tuple[float, float]]:
+    """Stretches (start, length) of a line longer than gap with no light within reach."""
+    near = [q for q in lights if line_dist(q, points_line) <= reach]
+    out, s, last = [], 0.0, 0.0
+    step = 2 * M
+    for a, b in zip(points_line, points_line[1:]):
+        L = math.dist(a[:2], b[:2])
+        t = 0.0
+        while t <= L:
+            x, y = a[0] + (b[0] - a[0]) * (t / L if L else 0), a[1] + (b[1] - a[1]) * (t / L if L else 0)
+            if any(math.dist((x, y), q[:2]) <= reach for q in near):
+                if s - last > gap:
+                    out.append((last, s - last))
+                last = s
+            t += step
+            s += step
+    if s - last > gap:
+        out.append((last, s - last))
+    return out
+
+
+def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]:
+    """The findings. ctx (a test's) may give: kind, file, marker, paths, services, refs (x, y, model/edid/kind),
+    people, ways_in, place (place.json), road_share (fn of points -> share), field (a sightfield.Field), pieces."""
+    ctx = ctx if ctx is not None else context(place, sight)
+    kind = ctx.get("kind")
+    if kind not in TOWN_KINDS:
+        return []
+    A = ctx.get("file")
+    paths = {p["id"]: p for p in ctx.get("paths") or []}
+    streets = [p for p in paths.values() if p.get("kind") == "street"]
+    out: list[str] = []
+    mk = ctx.get("marker")
+    share = ctx.get("road_share") or (lambda pts: 0.0)
+    # A3 without the file: every street of the place painted
+    def paint_faults(ps):
+        for p in ps:
+            if p.get("style") == "trodden" and share(p["points"]) < ROAD_SHARE_PAINTED:
+                out.append(f"A3 street: {p.get('name') or p['id']} is `trodden`: nothing is painted under it and the "
+                           f"world's road paint covers {share(p['points']):.0%} of it, so grass grows over the way; paint "
+                           "it as a street")
+    if A is None:
+        out.append(f"A1 designed: {place} is a {kind} with no approaches.json: none of its ways in is designed (route, "
+                   "threshold, streets to the heart, landmark, facing); design each by docs/design/town-approaches.md")
+        if mk:
+            d = min((line_dist((mk["x"], mk["y"]), p["points"]) for p in streets), default=math.inf)
+            if d > ARRIVAL:
+                out.append(f"A2 arrival: the map marker (fast travel's arrival) at {round(mk['x'])},{round(mk['y'])} is "
+                           f"{d / M:.0f} m from any street of the place: a traveller arrives at a blank edge, not at a way in")
+        paint_faults(streets)
+        return out
+    ways = A.get("ways") or []
+    heart = A.get("heart")
+    marks = {l["id"]: l for l in A.get("landmarks") or []}
+    # A1
+    for w in ctx.get("ways_in") or []:
+        if w.get("kind") != "road":
+            continue
+        if not any(math.dist(w["at"][:2], x["threshold"][:2]) <= ARRIVAL * 2 or str(x.get("road")) == str(w.get("road"))
+                   for x in ways if x.get("threshold")):
+            out.append(f"A1 designed: the world road {w.get('road')} reaches the place at {[round(v) for v in w['at'][:2]]} "
+                       f"({w.get('label')}) and no way in of approaches.json takes it")
+    for s in stops(ctx.get("place") or {}):
+        if not any(x.get("threshold") and math.dist(s["at"], x["threshold"][:2]) <= ARRIVAL for x in ways):
+            out.append(f"A1 designed: the travel stop {s['name']} arrives at {[round(v) for v in s['at']]}, at no way in's "
+                       "threshold: design its arrival as a way in (route, threshold, first view)")
+    # A2
+    arrivals = [("the map marker", (mk["x"], mk["y"]))] if mk else []
+    arrivals += [(f"the stop {s['name']}", tuple(s["at"])) for s in stops(ctx.get("place") or {})]
+    for name, at in arrivals:
+        near = [x for x in ways if x.get("threshold") and math.dist(at, x["threshold"][:2]) <= ARRIVAL]
+        if not near:
+            out.append(f"A2 arrival: {name} at {round(at[0])},{round(at[1])} is not within {ARRIVAL / M:.0f} m of any way's "
+                       "threshold: a traveller arrives at a blank edge")
+            continue
+    for w in ways:
+        if w.get("kind") in ("travel-power", "rootworm", "boat-travel") and w.get("facing_deg") is None:
+            out.append(f"A2 arrival: way {w['id']} is an arrival with no facing_deg")
+        if w.get("facing_deg") is not None:
+            run = street_runs(w, paths)
+            if run and len(run[0]) > 1:
+                p0 = min(run[0], key=lambda q: math.dist(q[:2], w["threshold"][:2]))
+                ahead = run[0][-1] if math.dist(run[0][0][:2], p0[:2]) < math.dist(run[0][-1][:2], p0[:2]) else run[0][0]
+                want = bearing(w["threshold"], ahead)
+                if ang_diff(want, w["facing_deg"]) > FACING:
+                    out.append(f"A2 arrival: way {w['id']} faces {w['facing_deg']:.0f} degrees but its first street runs "
+                               f"{want:.0f}: an arrival looks along the way in, toward the heart")
+    # A3
+    for w in ways:
+        run = street_runs(w, paths)
+        missing = [i for i in w.get("streets") or [] if i not in paths]
+        if missing:
+            out.append(f"A3 street: way {w['id']} names streets that are not in paths.jsonl: {missing}")
+        if not run:
+            out.append(f"A3 street: way {w['id']} has no street from its threshold to the heart")
+            continue
+        if w.get("threshold") and line_dist(w["threshold"], run[0]) > JOIN:
+            out.append(f"A3 street: way {w['id']}'s first street starts {line_dist(w['threshold'], run[0]) / M:.0f} m from "
+                       "its threshold: the street must begin at the threshold")
+        for a, b in zip(run, run[1:]):
+            d = min(math.dist(p[:2], q[:2]) for p in (a[0], a[-1]) for q in b) if b else math.inf
+            d = min(d, min(line_dist(q, a) for q in (b[0], b[-1])))
+            if d > JOIN:
+                out.append(f"A3 street: way {w['id']}'s streets break: {d / M:.0f} m between one and the next")
+        if heart and min(line_dist(heart, r) for r in run) > 30 * M:
+            out.append(f"A3 street: way {w['id']}'s streets end {min(line_dist(heart, r) for r in run) / M:.0f} m short of "
+                       "the heart")
+        if kind in ROAD_KINDS and w.get("kind") in ("road", "travel-power"):
+            first = paths.get((w.get("streets") or [None])[0])
+            if first and float(first.get("width") or 0) < STREET_W:
+                out.append(f"A3 street: way {w['id']}'s first street {first.get('name') or first['id']} is "
+                           f"{first.get('width')} wide: a main street is at least {STREET_W:.0f}")
+        paint_faults([paths[i] for i in w.get("streets") or [] if i in paths])
+    # A4
+    F = ctx.get("field")
+    if sight and F is not None:
+        from tools.places import sightfield as SF
+        for w in ways:
+            lm = marks.get(w.get("landmark") or "")
+            pts = (ctx.get("landmark_points") or {}).get(w.get("landmark") or "")
+            if not lm or not pts:
+                out.append(f"A4 landmark: way {w['id']} names no landmark of approaches.json with pieces in the place")
+                continue
+            route = list(reversed(w.get("route") or []))   # threshold first
+            if len(route) < 2:
+                out.append(f"A4 landmark: way {w['id']} has no route from 300 m out to its threshold")
+                continue
+            for st in tuple(w.get("seen_from") or STATIONS) + (0,):
+                if st * M > SF.length(route) + 1:
+                    out.append(f"A4 landmark: way {w['id']}'s route is shorter than its {st} m station")
+                    continue
+                x, y = SF.along(route, st * M)
+                eye = (x, y, F.ground(x, y) + SF.EYE)
+                if not F.seen_any(eye, pts):
+                    where = "the threshold" if st == 0 else f"{st} m out"
+                    out.append(f"A4 landmark: from {where} on way {w['id']} ({round(x)},{round(y)}) {lm.get('name', lm['id'])} "
+                               "is hidden at eye height: open the sightline (clear or move what stands in it) or move the "
+                               "station's view")
+    # A5
+    lights = [r["pos"] for r in ctx.get("refs") or [] if r.get("kind") == "light"
+              or LIGHTISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
+    for w in ways:
+        for p in [paths[i] for i in w.get("streets") or [] if i in paths]:
+            for s0, L in gaps_without(p["points"], lights, LIGHT_GAP, LIGHT_REACH):
+                out.append(f"A5 lights: {p.get('name') or p['id']} on way {w['id']} runs {L / M:.0f} m (from {s0 / M:.0f} m) "
+                           f"with no light within {LIGHT_REACH / M:.0f} m: a lamp post or a brazier every {LIGHT_GAP / M:.0f} m at most")
+    # A6
+    signs = [r["pos"] for r in ctx.get("refs") or [] if "SIGN" in str(r.get("id")) or SIGNISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
+    way_streets = [paths[i]["points"] for w in ways for i in w.get("streets") or [] if i in paths]
+    seen = set()
+    for s in ctx.get("services") or []:
+        if not SERVICE.search(f"{s.get('kind')} {s.get('role')}") or s.get("space") not in (None, "exterior") and not s.get("door_at"):
+            continue
+        door = s.get("door_at") or s.get("pos")
+        if not door or not way_streets or s.get("who") in seen:
+            continue
+        seen.add(s.get("who"))
+        if min(line_dist(door, r) for r in way_streets) > SIGN_STREET:
+            continue
+        if not any(math.dist(door[:2], q[:2]) <= SIGN_DOOR for q in signs):
+            out.append(f"A6 signs: {s.get('detail') or s.get('kind')} ({s.get('who')}) by a way's street has no sign or "
+                       f"banner within {SIGN_DOOR / M:.0f} m of its door at {[round(v) for v in door[:2]]}")
+    # A7
+    if kind in ROAD_KINDS:
+        guards = [p for p in ctx.get("people") or [] if p.get("role") == "guard"]
+        posts = [g["work"]["pos"] for g in guards if (g.get("work") or {}).get("pos")]
+        for w in ways:
+            if w.get("kind") in ("road", "water") and w.get("threshold"):
+                if not any(math.dist(w["threshold"][:2], q[:2]) <= GUARD_R for q in posts):
+                    out.append(f"A7 guards: way {w['id']}'s threshold has no guard posted within {GUARD_R / M:.0f} m")
+    return out
+
+
+def context(place: str, sight: bool = True) -> dict:
+    """Everything the check reads of a place as its files stand (the place map, the draft bundle, the ground)."""
+    from tools.places import placemap
+    pid = place.split("@")[0]
+    placemap.ensure(place)
+    Mp = json.loads((placemap.MAPS / f"{place}.json").read_text())
+    P = json.loads((placemap.PLACES / pid / "place.json").read_text())
+    people = [json.loads(l) for l in (placemap.PLACES / pid / "people.jsonl").read_text().splitlines() if l.strip()] \
+        if (placemap.PLACES / pid / "people.jsonl").exists() else []
+    from tools.places import ways
+    rp = ways.road_paint(pid)
+
+    def share(pts):
+        import numpy as np
+        P_ = []
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.dist(a[:2], b[:2]) / 64))
+            P_ += [[a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n] for k in range(n)]
+        if not P_:
+            return 0.0
+        return float((rp.many(np.asarray(P_, float)) >= ways.ROAD_SHARE).mean())
+    services = []
+    doors = {d.get("id"): d for d in Mp.get("doors") or []}
+    for s in Mp.get("services") or []:
+        d = doors.get(s.get("door")) or {}
+        services.append(dict(s, door_at=d.get("at") or d.get("pos")))
+    ctx = {"kind": Mp.get("kind"), "file": load_file(place), "marker": marker_of(place), "paths": Mp.get("paths") or [],
+           "services": services, "people": people, "ways_in": Mp.get("ways_in") or [], "place": P, "road_share": share}
+    from tools.places.bundle import Bundle
+    db = Bundle(f"draft.{place}")
+    bases = db.bases
+    refs = []
+    for r in db.space("exterior").refs:
+        b = bases.get(r["base"]) or {}
+        refs.append(dict(r, model=b.get("model"), edid=b.get("edid"), kind=r.get("kind") or b.get("kind")))
+    ctx["refs"] = refs
+    A = ctx["file"]
+    if sight and A:
+        from tools.places import sightfield as SF, xform
+        from tools.places import shape
+        import numpy as np
+        g = Bundle(f"ground.{pid}")
+        T = g.space("exterior").terrain
+        world = [dict(r, model=(g.bases.get(r["base"]) or {}).get("model")) for r in g.space("exterior").refs
+                 if r.get("kind") in ("tree", "rock", "building", "static")]
+        pieces = [r for r in refs if r.get("kind") not in ("marker", "actor", "light", "plant")] + world
+        for p in pieces:
+            p["m"] = xform.matrix(p["pos"], p.get("rot") or [0, 0, 0], p.get("scale", 1))
+        pts = [q for w in A.get("ways") or [] for q in (w.get("route") or [])] + [A.get("heart") or Mp["centre"]]
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        box = (min(xs) - 3000, min(ys) - 3000, max(xs) + 3000, max(ys) + 3000)
+        near = [p for p in pieces if box[0] <= p["pos"][0] <= box[2] and box[1] <= p["pos"][1] <= box[3]]
+        ctx["field"] = SF.Field.build(near, T, box)
+        lp = {}
+        byid = {r["id"]: r for r in refs}
+        for l in A.get("landmarks") or []:
+            got = []
+            for rid in l.get("refs") or []:
+                r = byid.get(rid)
+                if not r:
+                    continue
+                S = shape.posed(dict(r, m=xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1))))
+                if S.occ.any():
+                    top = float(np.nanmax(S.top))
+                    ii, jj = np.nonzero(S.top >= top - 300)
+                    wx, wy = S.cell_xy(ii, jj)
+                    got += [[float(x), float(y), float(S.top[i, j]) - 8] for x, y, i, j in zip(wx, wy, ii, jj)]
+            lp[l["id"]] = got[:: max(1, len(got) // 24)]
+        ctx["landmark_points"] = lp
+    return ctx
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        print(__doc__.split("\n\n")[0])
+        return 2
+    got = faults(argv[0], sight="--no-sight" not in argv)
+    print("\n".join(got) if got else f"{argv[0]}: every way in is designed and holds")
+    return 1 if got else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

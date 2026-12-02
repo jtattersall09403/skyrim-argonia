@@ -1,0 +1,115 @@
+"""The approach check (tools/places/approach.py) and the sight field it reads (tools/places/sightfield.py)."""
+import numpy as np
+
+from tools.places import approach as A
+from tools.places import sightfield as SF
+
+M = 70.0
+
+
+def street(id_, pts, style="street", width=256.0, name=None):
+    return {"id": id_, "kind": "street", "style": style, "width": width, "name": name or id_, "points": pts}
+
+
+def base_ctx(**kw):
+    c = {"kind": "city", "file": None, "marker": {"x": 0.0, "y": 0.0}, "paths": [], "services": [], "people": [],
+         "ways_in": [], "place": {}, "road_share": lambda pts: 0.0, "refs": []}
+    c.update(kw)
+    return c
+
+
+def designed(**kw):
+    w = {"id": "south", "kind": "road", "road": "1", "threshold": [0, 0], "facing_deg": 0, "streets": ["s1"],
+         "landmark": "pyramid", "route": [[0, -300 * M], [0, 0]]}
+    w.update(kw)
+    return {"heart": [0, 100 * M], "landmarks": [{"id": "pyramid", "name": "the pyramid"}], "ways": [w]}
+
+
+def lamps(every_m, length_m):
+    return [{"id": f"l{i}", "kind": "light", "pos": [300.0, i * every_m * M, 0]} for i in range(int(length_m / every_m) + 1)]
+
+
+def test_a_town_with_no_file_fails_designed_and_a_blank_edge_arrival():
+    ctx = base_ctx(marker={"x": 5000.0 * 2, "y": 0.0}, paths=[street("s1", [[0, 0], [0, 7000]], style="trodden")])
+    got = A.faults("t", ctx, sight=False)
+    assert any(g.startswith("A1 designed") for g in got)
+    assert any(g.startswith("A2 arrival") and "blank edge" in g for g in got)
+    assert any(g.startswith("A3 street") and "trodden" in g for g in got)
+
+
+def test_a_village_kind_outside_towns_is_not_checked():
+    assert A.faults("t", base_ctx(kind="camp"), sight=False) == []
+
+
+def test_a_designed_way_with_a_lit_painted_street_holds():
+    ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+                   people=[{"role": "guard", "work": {"pos": [100, 100]}}])
+    assert A.faults("t", ctx, sight=False) == []
+
+
+def test_arrival_facing_away_from_the_street_fails():
+    ctx = base_ctx(file=designed(facing_deg=180), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+                   people=[{"role": "guard", "work": {"pos": [100, 100]}}])
+    got = A.faults("t", ctx, sight=False)
+    assert any("faces 180" in g for g in got)
+
+
+def test_dark_stretch_unsigned_service_and_unguarded_gate_fail():
+    ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(50, 100),
+                   services=[{"kind": "trader-blacksmith", "who": "smith", "door_at": [5 * M, 50 * M]}])
+    got = A.faults("t", ctx, sight=False)
+    assert any(g.startswith("A5 lights") for g in got)
+    assert any(g.startswith("A6 signs") for g in got)
+    assert any(g.startswith("A7 guards") for g in got)
+
+
+def test_broken_streets_and_a_road_left_undesigned_fail():
+    f = designed(streets=["s1", "s2"])
+    ctx = base_ctx(file=f, paths=[street("s1", [[0, 0], [0, 50 * M]]), street("s2", [[0, 70 * M], [0, 100 * M]])],
+                   refs=lamps(20, 100), people=[{"role": "guard", "work": {"pos": [0, 0]}}],
+                   ways_in=[{"kind": "road", "road": "9", "at": [90000, 0], "label": "east road"}])
+    got = A.faults("t", ctx, sight=False)
+    assert any("streets break" in g for g in got)
+    assert any(g.startswith("A1 designed") and "road 9" in g for g in got)
+
+
+def flat_field(wall_at=None):
+    F = SF.Field(-1000.0, -30000.0, 70, 1000)
+    F.land[:] = 0.0
+    if wall_at is not None:
+        j = int((wall_at - F.y0) // SF.CELL)
+        F.under[:, j] = 0.0
+        F.top[:, j] = 900.0
+    return F
+
+
+def test_sight_field_sees_over_open_ground_and_not_through_a_wall():
+    eye, target = (0, -20000, 120), (0, 1000, 600)
+    assert flat_field().seen(eye, target)
+    assert not flat_field(wall_at=-5000).seen(eye, target)
+
+
+def test_sight_field_sees_under_a_crown():
+    F = flat_field()
+    j = int((-5000 - F.y0) // SF.CELL)
+    F.under[:, j] = 300.0     # a crown from 300 up: a walker's eye at 120 passes under it to a low target
+    F.top[:, j] = 900.0
+    assert F.seen((0, -20000, 120), (0, 1000, 120))
+    assert not F.seen((0, -20000, 120), (0, 1000, 1200))
+
+
+def test_landmark_hidden_from_a_station_fails_a4():
+    F = flat_field(wall_at=-100 * M)
+    ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+                   people=[{"role": "guard", "work": {"pos": [0, 0]}}], field=F,
+                   landmark_points={"pyramid": [[0, 1000, 600]]})
+    got = A.faults("t", ctx, sight=True)
+    assert any(g.startswith("A4 landmark") and "150 m out" in g for g in got)
+    assert not any("60 m out" in g for g in got)
+
+
+def test_first_seen_finds_the_far_sighting():
+    F = flat_field()
+    route = [[0, 0], [0, -25000]]
+    assert SF.first_seen(F, route, [[0, 1000, 600]]) > 20000
+    assert np.isclose(SF.length(route), 25000)
