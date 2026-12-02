@@ -93,6 +93,42 @@ static class Own
                 ctx.Mod.MaterialObjects.Add(m);
                 continue;
             }
+            if (kind == "potion")   // a copy of a vanilla potion with our name and our effects (Hist Sap)
+            {
+                var src = C.Fk(r.GetProperty("copy").GetString()!);
+                var al = (Ingestible)Cache.Resolve<IIngestibleGetter>(src).Duplicate(fk);
+                al.EditorID = r.GetProperty("edid").GetString();
+                al.Name = r.GetProperty("name").GetString();
+                al.Effects.Clear();
+                foreach (var e in r.GetProperty("effects").EnumerateArray())
+                {
+                    var mgef = Cache.Resolve<IMagicEffectGetter>(e[0].GetString()!);
+                    al.Effects.Add(new Effect
+                    {
+                        BaseEffect = new FormLinkNullable<IMagicEffectGetter>(mgef.FormKey),
+                        Data = new EffectData { Magnitude = e[1].GetSingle(), Area = 0, Duration = e[2].GetInt32() },
+                    });
+                }
+                ctx.Mod.Ingestibles.Add(al);
+                continue;
+            }
+            if (kind == "harvest")   // a copy of a fake-harvestable activator (a spigot) whose harvest is our potion
+            {
+                var src = C.Fk(r.GetProperty("copy").GetString()!);
+                var ac = (Mutagen.Bethesda.Skyrim.Activator)Cache.Resolve<IActivatorGetter>(src).Duplicate(fk);
+                ac.EditorID = r.GetProperty("edid").GetString();
+                var prop = r.GetProperty("property").GetString()!;
+                var set = false;
+                foreach (var sc in ac.VirtualMachineAdapter?.Scripts ?? new())
+                    foreach (var pr in sc.Properties.OfType<ScriptObjectProperty>().Where(x => x.Name == prop))
+                    {
+                        pr.Object.SetTo(C.Fk(r.GetProperty("potion").GetString()!));
+                        set = true;
+                    }
+                if (!set) throw new InvalidDataException($"{C.Key(src)} has no script property {prop}");
+                ctx.Mod.Activators.Add(ac);
+                continue;
+            }
             if (kind == "water")
             {
                 var src = r.GetProperty("copy").GetString()!.Split(':', 2);

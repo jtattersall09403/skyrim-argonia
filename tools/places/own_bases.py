@@ -86,6 +86,29 @@ ACTIVATORS = {
 #   weeping lesions ringed in yellow, the crown yellowed, browned and half bare). Places use our key directly.
 # The looks are textures of ours derived from the Hist's own (tools/places/hist_states.py, made on the machine,
 # decision 0014); each set keeps the source's normal map.
+# Hist sap from a living Hist's spigot (docs/design/dressing.md, Hist sap). The tap the places carry is Skyrim's
+# dunSleepingTreeSapSpigot, a harvestable activator (defaultFakeHarvestableScript) whose PotionHarvested is the
+# Sleeping Tree's sap. Every place's copy hands out our own drink instead: Hist Sap, the Sleeping Tree Camp's sap
+# jar (dunSleepingTreeCampSap) with our name and effects, each grounded in the lore (story/lore/loading-facts.json,
+# Lore:Hist Sap): drunk, the sap strengthens the body (the Hist make behemoths of those who drink it), opens the
+# drinker to the Hist's visions (communion, "sap-speakers"), and poisons the one who takes too much (sap-poisoning).
+HIST_SAP = f"{PLUGIN}:00F000"
+HIST_SPIGOT = f"{PLUGIN}:00F001"
+POTIONS = {
+    HIST_SAP: {"edid": "ArgoniaHistSap", "copy": "Skyrim.esm:0AED90", "name": "Hist Sap",
+               # (magic effect's editor id in Skyrim.esm, magnitude, duration in seconds)
+               "effects": [["AlchFortifyHealth", 20, 60],      # the body strengthened, as the Hist's behemoths are
+                           ["AlchRestoreMagicka", 40, 0],      # communion: the Hist speaks through the sap
+                           ["AlchFortifyIllusion", 10, 60],    # its visions
+                           ["AlchDamageMagickaRate", 50, 60]]},  # sap-poisoning: the mind slow to recover
+}
+HARVESTS = {
+    HIST_SPIGOT: {"edid": "ArgoniaHistSapSpigot", "copy": "Skyrim.esm:0E1FC1", "property": "PotionHarvested",
+                  "potion": HIST_SAP, "model": "clutter/meadery/spigot01.nif", "bounds": [[-3, -8, 0], [3, 8, 2]]},
+}
+HARVEST_REPLACES = {h["copy"]: k for k, h in HARVESTS.items()}   # a carried spigot: every place's copy hands out ours
+
+
 CLEAR_TXST = f"{PLUGIN}:000A03"
 HIST_SRC = "textures/skyfall/sleeping tree overhaul/"
 SICK_BARK, SICK_LEAVES, SICK_VINES, DEAD_BARK, DEAD_VINES = (f"{PLUGIN}:000A{n}" for n in ("06", "07", "08", "09", "0A"))
@@ -418,16 +441,20 @@ def own_rows() -> list[dict]:
          "about": f"faction banner of {t['faction']}, a faction of ours ({t['look']}); {t['shown']}; hangs at {t['where']}; replaces {t['replaces']}"}
         for k, t in BANNERS.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
-         "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t), "about": t["about"]} for k, t in SIGNS.items()]
+         "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t), "about": t["about"]} for k, t in SIGNS.items()] + [
+        {"key": k, "edid": h["edid"], "type": "ACTI", "model": h["model"], "bounds": h["bounds"],
+         "name": POTIONS[h["potion"]]["name"], "plugin": PLUGIN, "keywords": []} for k, h in HARVESTS.items()]
 
 
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     """The records of ours one place needs, under the place's form ids (`ids(name)` -> its form key), and every ref
     whose base is ours swapped to the place's copy (editor id: ours + "_" + the place). Returns the writer's rows."""
     tag = "".join(c for c in place_id.title() if c.isalnum())
-    for r in refs:   # a replaced base (a dead Hist of the mod's): the ref takes our copy
+    for r in refs:   # a replaced base (a dead Hist of the mod's, the Sleeping Tree's spigot): the ref takes our copy
         if r.get("base") in REPLACES:
             r["base"] = REPLACES[r["base"]]
+        elif r.get("base") in HARVEST_REPLACES:
+            r["base"] = HARVEST_REPLACES[r["base"]]
     used = sorted({r["base"] for r in refs if is_own(r.get("base", ""))})
     out, fk = [], {}
     for k in [u for u in used if u in STATICS]:
@@ -451,6 +478,16 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                             "set": WATER[wk]["set"]})
         fk[k] = ids(f"acti:own:{k}")
         out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]})
+    for k in [u for u in used if u in HARVESTS]:
+        h = HARVESTS[k]
+        pk, pt = h["potion"], POTIONS[h["potion"]]
+        if pk not in fk:
+            fk[pk] = ids(f"alch:own:{pk}")
+            out.append({"kind": "potion", "fk": fk[pk], "edid": f"{pt['edid']}_{tag}", "copy": pt["copy"],
+                        "name": pt["name"], "effects": pt["effects"]})
+        fk[k] = ids(f"acti:own:{k}")
+        out.append({"kind": "harvest", "fk": fk[k], "edid": f"{h['edid']}_{tag}", "copy": h["copy"],
+                    "property": h["property"], "potion": fk[pk]})
     for k in [u for u in used if u in FURNITURE]:
         f = FURNITURE[k]
         for tk in [t for _, _, t in f.get("swaps") or []]:

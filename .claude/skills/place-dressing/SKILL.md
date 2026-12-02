@@ -60,6 +60,11 @@ a crown over trunk bases is one Hist with one pool. Run `sap` after a Hist is ad
 check` fails a living Hist with no pool that `sap.none` does not list. How the pool must read in the game, and which
 field to change if it does not: [dressing](../../../docs/design/dressing.md), Hist sap.
 
+A Hist whose minder or sap-seller draws its sap has a tap: Skyrim's `dunSleepingTreeSapSpigot` (Skyrim.esm:0E1FC1),
+driven into the trunk or a root over the pool, facing where the minder stands, at about twice its size on a big tree.
+Place the vanilla spigot; the build swaps it at every place for our `ArgoniaHistSapSpigot`, which hands out our own
+drink, Hist Sap (`own_bases.py` HARVESTS and POTIONS), never the Sleeping Tree's.
+
 Where the record, its people or a quest say eggs are kept or hatched at the Hist (an egg-pool, hatchlings at the
 pool), the pool holds them: King of the Murkmire's `ArgonianEgg*01` (Pale, Bronze, Black, Blue, Red) at scale 1.3
 to 1.5, tilted on their sides as Seekhat Yol's hatchery lays them (rot x about 2 to 2.7, y up to 1), their middles

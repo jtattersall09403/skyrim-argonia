@@ -100,6 +100,11 @@ Skyrim's own water machinery and nothing of ours but records and ground (researc
   cosine from the rim to 64 units under the surface at the middle, higher ground round it eased down over 128 units.
   The dig only lowers, at most 105 units, and keeps dry land 8 units over our water, so a pool near the water is
   shallower.
+- **The tap and its sap.** A minder's tap is Skyrim's harvestable `dunSleepingTreeSapSpigot`, swapped by the build
+  at every place for our copy `ArgoniaHistSapSpigot`, which hands out our drink Hist Sap (a copy of the Sleeping Tree
+  Camp's sap jar): Fortify Health 20 for 60 seconds (the Hist make behemoths of those who drink its sap), Restore
+  Magicka 40 (the Hist speaks through the sap), Fortify Illusion 10 for 60 seconds (its visions), and Damage Magicka
+  Regeneration 50 for 60 seconds (sap-poisoning); Lore:Hist Sap in `story/lore/loading-facts.json`.
 - **Never on open water.** A Hist standing in our water has its pool on the nearest dry bank at its foot; with none
   within 600 units of its crown it has no pool, place.json `sap.none` says so, and the place's plan says how it shows
   its sap.
