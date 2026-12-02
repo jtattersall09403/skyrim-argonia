@@ -1782,3 +1782,6 @@ hand.
   to the place files as his edits, as finalise would: "Yeah apply the edits now." For these two autosaves only.
 - Autosaved studio edits are not put in the game automatically: "No I don't want auto save edits put in the game
   automatically." Save and finalise stays the step that does it.
+- People's faces are made, not only picked from a pool of existing NPCs: "I could create as many different versions
+  of a character through character creation as I wanted by varying different sliders so you should be able to for
+  NPCs as well... surely we *can* if and when we want to". Researched and built as a face generator.
