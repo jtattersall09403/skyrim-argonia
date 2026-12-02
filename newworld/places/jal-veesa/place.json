@@ -1846,7 +1846,7 @@
  },
  "ground": {
   "bundle": "ground.jal-veesa",
-  "sha": "dbd8a3d131f28743a790142a29604f24f79b923bc3675130d19d1eb500c5b297",
+  "sha": "6edba6f050b18ed6645affa2735d84c56d915a31f6990da83558bb1c3fb0084f",
   "stamp": "b567c944dceaf9d5"
  },
  "source": {
@@ -1930,7 +1930,9 @@
   "agent-20261201T215253",
   "agent-20261202T205828",
   "agent-20261202T210002",
-  "agent-20261202T210455"
+  "agent-20261202T210455",
+  "agent-20261202T211158",
+  "agent-20261202T211203"
  ],
  "wholesale": {
   "offset": 470.0,
@@ -2227,6 +2229,16 @@
    "owner_save": "open session",
    "rows": [
     "King of the Murkmire.esp:198CEB"
+   ]
+  },
+  {
+   "save": "agent-20261202T211203",
+   "stroke": 1,
+   "answers": "lead-agent-20261202T211203",
+   "note": "the lead's ruling on #118: carried source things the source kept hidden are looked at and removed where they should not stand; this ribcage is one of Seekhat Yol's ritual remains (the owner's only ops on it were a move and its exact undo)",
+   "owner_save": "open session",
+   "rows": [
+    "jal-veesa.02F244QXPRSNS3CEBNS3VSF4NC"
    ]
   }
  ],
