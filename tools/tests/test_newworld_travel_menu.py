@@ -59,6 +59,16 @@ def test_every_place_button_names_a_current_place_teleport():
     assert stale == []
 
 
+def test_the_unlock_test_power_is_given_beside_travel():
+    """Argonia Unlock (owner #118 item 7): a test power given with Argonia Travel, unlocking what the crosshair is on."""
+    cs = (T.REPO / "tools/ArgoniaPlugin/NewWorldTravel.cs").read_text()
+    give = (T.REPO / "papyrus/ANW_TravelGive.psc").read_text()
+    eff = (T.REPO / "papyrus/ANW_UnlockEffect.psc").read_text()
+    assert '"ANW_Unlock"' in cs and '"ANW_UnlockEffect"' in cs and 'Name = "Unlock"' in cs
+    assert "Spell Property Unlock Auto" in give and give.count("AddSpell(Unlock") == 2
+    assert "GetCurrentCrosshairRef()" in eff and "Lock(False)" in eff
+
+
 def test_the_map_stage_regenerates_and_checks_the_pages():
     from tools.newworld import rebuild
     st = next(s for s in rebuild.STAGES if s.name == "map")

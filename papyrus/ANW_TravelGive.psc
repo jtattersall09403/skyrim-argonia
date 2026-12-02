@@ -1,7 +1,8 @@
 Scriptname ANW_TravelGive extends Quest
-{ANW_TravelGive (ArgoniaNewWorld.esm, start game enabled): gives the player the lesser power "Argonia Travel" (any new game, and any save the plugin joins) and runs the new world's own start: ARG_QF_MQ101 (Argonia.esp) puts a new game's player on ArgoniaNWStartMarker and calls BeginNewGame, which opens character creation, dresses the player and puts the power on the shout button. Engine glue only.}
+{ANW_TravelGive (ArgoniaNewWorld.esm, start game enabled): gives the player the test lesser powers "Argonia Travel" and "Argonia Unlock" (any new game, and any save the plugin joins) and runs the new world's own start: ARG_QF_MQ101 (Argonia.esp) puts a new game's player on ArgoniaNWStartMarker and calls BeginNewGame, which opens character creation, dresses the player and puts the power on the shout button. Engine glue only.}
 
 Spell Property Power Auto
+Spell Property Unlock Auto
 Armor Property Tunic Auto
 Armor Property Footwraps Auto
 
@@ -9,6 +10,9 @@ Event OnInit()
 	Actor player = Game.GetPlayer()
 	If !player.HasSpell(Power)
 		player.AddSpell(Power, False)
+	EndIf
+	If Unlock && !player.HasSpell(Unlock)
+		player.AddSpell(Unlock, False)
 	EndIf
 EndEvent
 
@@ -31,6 +35,9 @@ Event OnUpdate()
 	player.EquipItem(Footwraps, False, True)
 	If !player.HasSpell(Power)
 		player.AddSpell(Power, False)
+	EndIf
+	If Unlock && !player.HasSpell(Unlock)
+		player.AddSpell(Unlock, False)
 	EndIf
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
 	Game.ForceThirdPerson()

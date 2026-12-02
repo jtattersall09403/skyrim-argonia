@@ -11,7 +11,9 @@ using Noggog;
 // root page; each page is a message box (<= 10 buttons) held by a quest holding ANW_TravelPage, whose buttons open
 // another page or move the player to a named cell as `coc` does (Debug.CenterOnCell). The pages are
 // newworld/sources/travel/menu.json (tools/newworld/travel_menu.py): a new spot is a data row. Every record's id is its
-// name's in the registry (kind "base"). Scripts: papyrus/ANW_Travel*.psc.
+// name's in the registry (kind "base"). Scripts: papyrus/ANW_Travel*.psc. The same quest gives the test power
+// "Argonia Unlock" (papyrus/ANW_UnlockEffect.psc): it unlocks the door or container under the crosshair, so the
+// owner gets through every locked door while testing; the game's locks are unchanged for a player.
 static class NewWorldTravel
 {
     const int MaxButtons = 10;
@@ -92,12 +94,15 @@ static class NewWorldTravel
         };
         spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm")); // EitherHand, as Skyrim's lesser powers
         mod.Spells.Add(spel);
+        var unlock = Power(mod, K, "unlock", "ANW_Unlock", "Argonia Unlock", "ANW_UnlockEffect",
+            "A test power: unlocks the door or container under the crosshair.");
         // the quest that hands the power over: start game enabled, so a new game has it and so does any save the file joins
         var give = new Quest(new FormKey(mod.ModKey, GiveId), SkyrimRelease.SkyrimSE)
         {
             EditorID = "ANW_TravelGive", Flags = Quest.Flag.StartGameEnabled | Quest.Flag.RunOnce, Priority = 0,
             VirtualMachineAdapter = new QuestAdapter { Scripts = { new ScriptEntry { Name = "ANW_TravelGive", Properties = {
                 new ScriptObjectProperty { Name = "Power", Object = spel.ToLink() },
+                new ScriptObjectProperty { Name = "Unlock", Object = unlock.ToLink() },
                 new ScriptObjectProperty { Name = "Tunic", Object = new FormLink<ISkyrimMajorRecordGetter>(FormKey.Factory("03C9FE:Skyrim.esm")) },
                 new ScriptObjectProperty { Name = "Footwraps", Object = new FormLink<ISkyrimMajorRecordGetter>(FormKey.Factory("03CA00:Skyrim.esm")) } } } } },
         };
@@ -117,10 +122,45 @@ static class NewWorldTravel
         var pages = back.Quests.Count(q => q.EditorID!.StartsWith("ANW_TravelPage_"));
         var btn = back.Messages.Sum(m => m.MenuButtons.Count);
         var give = back.Quests.FirstOrDefault(q => q.EditorID == "ANW_TravelGive");
-        var bad = give is null || give.FormKey.ID != GiveId || back.Messages.Count != pages || back.Spells.Count != 1 || back.MagicEffects.Count != 1 || back.Quests.Count != pages + 1
-            || back.Quests.Any(q => q.VirtualMachineAdapter is null) || back.MagicEffects.First().VirtualMachineAdapter is null;
+        var bad = give is null || give.FormKey.ID != GiveId || back.Messages.Count != pages || back.Spells.Count != 2 || back.MagicEffects.Count != 2 || back.Quests.Count != pages + 1
+            || back.Quests.Any(q => q.VirtualMachineAdapter is null) || back.MagicEffects.Any(m => m.VirtualMachineAdapter is null)
+            || !back.Spells.Any(s => s.EditorID == "ANW_Unlock")
+            || give.VirtualMachineAdapter?.Scripts.FirstOrDefault()?.Properties.Any(p => p.Name == "Unlock") != true;
         Console.WriteLine($"newworld travel: {pages} pages, {btn} buttons, {back.Quests.Count} quests, {back.Spells.Count} spell: " + (bad ? "FAIL" : "ok"));
         return bad ? 1 : 0;
+    }
+
+    // a self-cast lesser power whose one effect runs `script`, as "Argonia Travel"
+    static Spell Power(SkyrimMod mod, Func<string, FormKey> K, string key, string edid, string name, string script, string about)
+    {
+        var mgef = new MagicEffect(K(key + ":mgef"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = edid + "Effect",
+            Name = new TranslatedString(Language.English, name),
+            Flags = MagicEffect.Flag.NoArea | MagicEffect.Flag.NoDuration | MagicEffect.Flag.NoHitEvent,
+            Archetype = new MagicEffectArchetype(MagicEffectArchetype.TypeEnum.Script),
+            CastType = CastType.FireAndForget,
+            TargetType = TargetType.Self,
+            MagicSkill = ActorValue.None,
+            ResistValue = ActorValue.None,
+            SecondActorValue = ActorValue.None,
+            VirtualMachineAdapter = new VirtualMachineAdapter { Scripts = { new ScriptEntry { Name = script } } },
+        };
+        mod.MagicEffects.Add(mgef);
+        var spel = new Spell(K(key + ":spell"), SkyrimRelease.SkyrimSE)
+        {
+            EditorID = edid,
+            Name = new TranslatedString(Language.English, name),
+            Description = new TranslatedString(Language.English, about),
+            Type = SpellType.LesserPower,
+            CastType = CastType.FireAndForget,
+            TargetType = TargetType.Self,
+            ChargeTime = 0,
+            Effects = { new Effect { BaseEffect = mgef.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 0 } } },
+        };
+        spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm")); // EitherHand, as Skyrim's lesser powers
+        mod.Spells.Add(spel);
+        return spel;
     }
 
     static string Edid(string page) => new string(page.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
