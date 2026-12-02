@@ -296,8 +296,10 @@ class WornNif:
         o = self._av_end(self.offsets[i])
         skin, shader = struct.unpack_from("<ii", self.b, o + 16)
         o += 16 + 4 + 4 + 4  # bounds, skin, shader, alpha
-        desc, _ntri, nv, size = struct.unpack_from("<QIHI", self.b, o)
-        o += 18
+        # the triangle count is a ushort below BS version 130 (Skyrim SE is 100), a uint from it
+        gap = 2 if self.bsver < 130 else 4
+        desc, nv, size = struct.unpack_from(f"<Q{gap}xHI", self.b, o)
+        o += 14 + gap
         vsize, attrs = (desc & 0xF) * 4, (desc >> 44) & 0xFFF
         ok = True
         if size and vsize and attrs & 1:
@@ -402,7 +404,13 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
                               "no proven outfit of ours uses")
         texs = nif_textures(data)
         if beast:
-            for what in [s["name"] for s in sh] + texs:
+            # a shape drawn in the beast's own skin, and every texture slot of it (a skin-tint map of the human hand
+            # sits in its subsurface slot), is no human piece
+            own_sk = [s for s in sh if (s["texs"][0] if s["texs"] else "").lower().replace("/", "\\").startswith(BEAST_SKIN)]
+            own_names = {s["name"] for s in own_sk}
+            own_texs = {t.lower().replace("/", "\\") for s in own_sk for t in s["texs"]}
+            for what in [s["name"] for s in sh if s["name"] not in own_names] + \
+                    [t for t in texs if t.lower().replace("/", "\\") not in own_texs]:
                 hit = next((t for t in HUMAN_BODY if t in what.lower()), None)
                 if hit:  # a human hand is a fault; a human body skin under robes and boots only a note
                     (notes if hit in ("femalebody", "malebody") else faults).append(

@@ -110,6 +110,12 @@
    "power_armour": ["ArmorMaterialDaedric", "ArmorMaterialDragonscale", "ArmorMaterialDragonplate"]
   }
  ],
+ "worn_withdrawn": {
+  "Black Marsh North.esp:037DF0": "Black Marsh North's Argonian scale body (BMArgBody): an env-mapped body shape, which no outfit proven worn on our people uses (the worn audit); a base outfit's set dressing never keeps it",
+  "Black Marsh North.esp:037DF3": "Black Marsh North's Argonian boots (BMArgboots): an env-mapped body shape, which no outfit proven worn on our people uses (the worn audit); a base outfit's set dressing never keeps them",
+  "Black Marsh North.esp:037DF7": "Black Marsh North's Argonian gloves (BMArggloves): a human hand shape tinted with skin and an env-mapped shape (the worn audit); a base outfit's set dressing never keeps them"
+ },
+ "worn_withdrawn_why": "A piece the worn audit (tools/places/wornmesh.py, tools/newworld/assets_audit.py worn) fails, found only in a base outfit's set dressing: the stock plan drops it from every person's outfit, and the place check names any other failing piece a person wears or carries.",
  "danger_tier": {"D0": "T1", "D1": "T1", "D2": "T2", "D3": "T3", "D4": "T4", "D5": "T5"},
  "danger_tier_why": "A band's foes and its loot share one ladder: each band's foe level falls in the tier whose vanilla gates it has reached (D1 level 1, D2 10, D3 20, D4 35, D5 50). A place takes the tier of its reward band (the higher of the way in and what lives inside; tools/newworld/place_danger.py, docs/design/danger.md): its hardest spot holds that tier and the way to it the tier below (`below`).",
  "ceiling_why": "Whose goods they are sets the ceiling. A friendly or wary place's goods are its people's own, so its ceiling is its wealth band's, as a city's is: a lone tree-minder's post in lethal country holds the goods that a tree-minder owns. Its people are still formidable (their strength stays the natural band of the country round them), and a fight near it has its own reward band. A hostile or abandoned place's goods are those that its fight defends. Its ceiling is its reward band's tier, or its wealth band's where people live there and that is higher.",
@@ -191,7 +197,7 @@
     "cultures": ["crimson-red", "forest-green", "gold", "indigo", "jade", "lime", "magenta", "olive", "oxblood", "pale-green", "pearl", "plum", "rose", "rust", "sky-blue", "steel-blue", "stone-grey", "umber"],
     "min_ceiling": "T3",
     "tier": "T3",
-    "items": ["Black Marsh North.esp:037DF0", "Black Marsh North.esp:037DF3", "Black Marsh North.esp:037DF7"],
+    "items": ["King of the Murkmire.esp:086686", "King of the Murkmire.esp:00ADB4", "King of the Murkmire.esp:27F428"],
     "outfit": "Black Marsh North.esp:037DF8",
     "was": ["Black Marsh North.esp:037DF0"],
     "weapon": null,

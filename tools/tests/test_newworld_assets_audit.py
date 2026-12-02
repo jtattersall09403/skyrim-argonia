@@ -131,7 +131,7 @@ def _shape(name_idx, nverts, skin=-1, x=0.0):
     desc = 4 | (1 << 44)  # 16 byte vertex, position only
     verts = b"".join(struct.pack("<4f", x if v == 0 else 1.0, 0, 0, 0) for v in range(nverts))
     d = _av(name_idx) + b"\0" * 16 + struct.pack("<iii", skin, -1, -1)
-    d += struct.pack("<QIHI", desc, 0, nverts, len(verts)) + verts
+    d += struct.pack("<QHHI", desc, 0, nverts, len(verts)) + verts   # SSE (BS 100): the triangle count is a ushort
     return ("BSTriShape", d)
 
 

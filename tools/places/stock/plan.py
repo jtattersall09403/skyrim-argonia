@@ -92,6 +92,23 @@ def plugins_of(keys) -> list[str]:
     return [m for m in MASTER_ORDER] + sorted(names - set(MASTER_ORDER))
 
 
+def base_dressing(rec: Records, base_worn: list[str], worn: list[str], significant) -> list[str]:
+    """The pieces of a base outfit a person keeps: set dressing (the insignificant), in the slots the worn rows leave
+    free, none of a piece withdrawn by the worn audit (scale.json `worn_withdrawn`)."""
+    withdrawn = split.scale().get("worn_withdrawn") or {}
+    taken = sum((rec.item(k) or {}).get("slots", 0) for k in worn)
+    keep = []
+    for x in base_worn:
+        it = rec.item(x)
+        if it is None or significant(x) or x in withdrawn:
+            continue
+        if it.get("slots", 0) & taken:
+            continue                                # the worn row takes this slot
+        taken |= it.get("slots", 0)
+        keep.append(x)
+    return keep
+
+
 class Stock:
     """The place's stock rows from the database, by holder."""
 
@@ -291,17 +308,8 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
         carried = [{"item": i.item_id, "count": i.count} for i in rows if not (i.worn and rec.sig(i.item_id) == "ARMO")]
         worn = [i.item_id for i in rows if i.worn and rec.sig(i.item_id) == "ARMO"]
         n["inventory"] = dressing(npc.get("items") or []) + carried
-        taken = sum((rec.item(k) or {}).get("slots", 0) for k in worn)
         base_worn = [x for k in rec.outfit(npc.get("outfit") or "") for x, _ in rec.fixed(k)]
-        keep = []
-        for x in base_worn:
-            it = rec.item(x)
-            if it is None or significant(x):
-                continue
-            if it.get("slots", 0) & taken:
-                continue                                # the worn row takes this slot
-            taken |= it.get("slots", 0)
-            keep.append(x)
+        keep = base_dressing(rec, base_worn, worn, significant)
         ofk = ids(f"otft:stock:{who}")
         out["outfits"].append({"fk": ofk, "edid": f"{n['edid']}_StockOutfit", "items": keep + worn})
         n["outfit"] = ofk

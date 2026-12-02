@@ -130,6 +130,11 @@ def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, g
     bad += [f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
             if not f.startswith(("R33 idle markers", "R33 seats"))]
 
+    # no person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py; cached by its inputs)
+    if places == io.PLACES:
+        from tools.places import wornmesh
+        bad += wornmesh.faults(place_id)
+
     # 2. seated as the rule says
     want = [dict(r, pos=list(r["pos"])) for r in refs]
     seat_all(want, G)
