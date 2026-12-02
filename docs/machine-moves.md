@@ -138,9 +138,8 @@ main tree and from every lane worktree. `mods/` (the mod cache) and every other 
 
 ## Waking the build machine: a fresh session reads the handover
 
-The build machine starts at boot, from the owner's GitHub words (the wake workflow, and the play switch's wake poll
-every two minutes in case GitHub runs the workflow late; infra/README.md), from the studio's address, or from the
-console. `infra/build-vm/resume.sh` (run by `argonia-resume.service` at boot and by the watchdog when Claude
+The build machine starts at boot, from the owner's GitHub words (the wake workflow), from the studio's address, or
+from the console. `infra/build-vm/resume.sh` (run by `argonia-resume.service` at boot and by the watchdog when Claude
 died without a reboot) picks a mode from the clean-stop marker and the inbox: `resume` (work was part-way), `wake`
 (the owner wrote, or a job ended, after a clean stop) or `idle` (nothing to do; Claude waits at its prompt, reading
 nothing). A studio start never resumes. While Claude is alive, `owner-wake.sh` types the wake prompt into the live

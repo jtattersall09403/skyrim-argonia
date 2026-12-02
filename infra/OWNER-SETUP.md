@@ -73,6 +73,5 @@ IAM -> Roles -> `argonia-build-ssm` -> inline policy `argonia-agent`. It lets ag
 }
 ```
 
-## Wake on reply (two paths; infra/README.md, "Waking the build VM")
-- The wake workflow: role `argonia-github-wake` trusts GitHub's OIDC provider for `repo:jtattersall09403/skyrim-argonia:ref:refs/heads/main`. It may only describe instances and start the one tagged `Name=argonia-build`. Its ARN is the repo Actions variable `AWS_WAKE_ROLE_ARN`. Details are in the role's trust and inline policies in IAM.
-- The wake poll in the play switch Worker needs no setup beyond the `studio-start` policy above: it starts the build machine with that same permission. Until that policy is added, its log says "AWS refused the start" and nothing starts by that path.
+## Wake on reply (GitHub to AWS, no stored keys)
+Role `argonia-github-wake` trusts GitHub's OIDC provider for `repo:jtattersall09403/skyrim-argonia:ref:refs/heads/main` and may only describe instances and start the one tagged `Name=argonia-build`. Its ARN is the repo Actions variable `AWS_WAKE_ROLE_ARN`. The workflow runs only for the owner's comments. Details are in the role's trust and inline policies in IAM.
