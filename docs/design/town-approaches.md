@@ -31,12 +31,12 @@ fast travel from the map land. Each is designed, built and checked the same way.
    face and the first act is to walk through its gate. The arrival is a threshold experience, never the middle of the
    place and never its edge. Ours stand on the way, at most 170 m outside its threshold and in sight of it, facing it;
    a travel stop that lands inside (the rootworm under the Hist) faces along its first street. (A2.)
-3. **The landmark is seen from far out, then hidden, then revealed.** At Whiterun and Riften the landmark is first
-   seen 360 to 380 m out along the road, then lost behind walls, farms and the road's bends from about 150 m in, and
-   given back only at or past the gate. Seeing the goal tells the walker where they are going; losing it builds the
-   wish to arrive; getting it back at the threshold is the reward. Under a canopy the far view is short, so ours keep
-   the landmark in sight from the stations each way names (by default 150 m and 60 m out, and the threshold):
-   cleared sightlines, not clearings. (A4.)
+3. **The landmark is seen from far out, then hidden, then revealed.** At Whiterun the landmark is first seen 383 to
+   386 m out along both roads, then lost behind the walls from 150 m in; Markarth and Windhelm give theirs at 60 m and
+   take it back at the gate; no measured city shows its landmark at its own gate. Seeing the goal tells the walker where
+   they are going; losing it builds the wish to arrive; the first view inside gives it back. Under a canopy the far
+   view is short, so ours keep the landmark in sight from at least one station a way names (300, 150 or 60 m out: a
+   cleared sightline, not a clearing) and from the first view inside, 15 m along the first street. (A4.)
 4. **The road is a made thing all the way to the threshold.** Skyrim's road texture runs to the gate; its last
    stretch is stone, a bridge, a causeway or a drawbridge, never grass. A street is painted, wide enough to read as
    the main way (256 units, about 3.7 m, for a road's way into a town or city), unbroken from threshold to heart.
@@ -51,8 +51,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
 7. **The first view inside is composed.** Inside Skyrim's gates the first lamp stands within 1 to 15 m, the first
    doors within 15 to 20 m, a banner or a sign within 60 m, and the street runs on to something worth walking to. The
    camera faces the main street, not a wall.
-8. **Light marks the way.** Inside Skyrim's gates lamps and braziers stand a few metres apart near the gate (Whiterun:
-   12 within 60 m, Riften: 26). Ours put a lamp post, a brazier or a lantern at least every 30 m along a main street
+8. **Light marks the way.** Inside Skyrim's gates lamps and braziers stand a few metres apart near the gate (12 to 61
+   within 60 m; the first within 1 to 19 m). Ours put a lamp post, a brazier or a lantern at least every 30 m along a main street
    (A5), denser at the threshold and at junctions, so the way reads at night and from far off.
 9. **Services say what they are from the street.** A trader's, smith's, inn's or healer's door near a way's street
    has its sign or banner within 10 m, facing the street, so a stranger can find them without asking. (A6.)
@@ -107,7 +107,7 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 | A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
 | A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street |
 | A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
-| A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from a named station or the threshold |
+| A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from every station the way names, or from the first view inside (15 m along the first street) |
 | A5 lights | more than 30 m of a way's street with no light within 8 m |
 | A6 signs | a trader, smith, inn or healer by a way's street with no sign or banner within 10 m of its door |
 | A7 guards | a road's or water way's threshold into a city or town with no guard posted within 20 m |

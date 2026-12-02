@@ -47,11 +47,11 @@ AREA_R = 26000.0
 
 # name, kind, worldspace, location, city worldspace (walled), landmark hint (a model word for the landmark)
 SETTLEMENTS = [
-    ("whiterun", "city", "Tamriel", "WhiterunLocation", "WhiterunWorld", "dragonsreach"),
-    ("riften", "city", "Tamriel", "RiftenLocation", "RiftenWorld", ""),
-    ("solitude", "city", "Tamriel", "SolitudeLocation", "SolitudeWorld", ""),
-    ("markarth", "city", "Tamriel", "MarkarthLocation", "MarkarthWorld", ""),
-    ("windhelm", "city", "Tamriel", "WindhelmLocation", "WindhelmWorld", ""),
+    ("whiterun", "city", "Tamriel", "WhiterunLocation", "WhiterunWorld", "architecture/whiterun"),
+    ("riften", "city", "Tamriel", "RiftenLocation", "RiftenWorld", "architecture/riften"),
+    ("solitude", "city", "Tamriel", "SolitudeLocation", "SolitudeWorld", "architecture/solitude"),
+    ("markarth", "city", "Tamriel", "MarkarthLocation", "MarkarthWorld", "architecture/markarth"),
+    ("windhelm", "city", "Tamriel", "WindhelmLocation", "WindhelmWorld", "architecture/windhelm"),
     ("riverwood", "town", "Tamriel", "RiverwoodLocation", "", ""),
     ("falkreath", "town", "Tamriel", "FalkreathLocation", "", ""),
     ("morthal", "town", "Tamriel", "MorthalLocation", "", ""),
@@ -236,15 +236,17 @@ def dist_to_route(p, route) -> tuple[float, float]:
 
 def landmark(pieces, centre, hint: str, r: float):
     from tools.places import shape
-    cand = [p for p in pieces if p.get("model") and not re.search(r"^sky/|glow|window|fx|effects/", p["model"]) and p["k"] in ("building", "static", "tower", "standing stone")
+    cand = [p for p in pieces if p.get("model") and not re.search(r"^sky/|glow|window|fx|effects/", p["model"]) and (p["k"] in ("building", "tower") or p.get("kind") == "building")
+            and not re.search(r"snow|rubble|rock|cliff|shack|fence|wall|farm|mill|lod|marker|^furniture/|^clutter/", p["model"], re.I)
             and math.dist(p["pos"][:2], centre[:2]) < r]
-    if hint:
+    if hint:   # a city's own kit: its keep, palace or towers, never a ruin or a rock outside its walls
         h = [p for p in cand if hint in (p.get("model") or "").lower()]
         cand = h or cand
+    cand = [p for p in cand if not (p.get("model") or "").lower().startswith("dungeons/")]
     best, bz = None, -1e18
     for p in cand:
         S = shape.posed(p)
-        if S.occ.any() and S.hi[2] > bz:
+        if S.occ.any() and S.hi[2] - S.lo[2] > 600 and S.hi[2] > bz:   # the highest roof of a real building
             best, bz = p, float(S.hi[2])
     if best is None:
         return None, []
@@ -282,7 +284,7 @@ def measure(name: str) -> dict:
     lm, lpts = landmark(pieces, start, hint, (300 if city else 150) * M)
     field = SF.Field.build([p for p in pieces if p["k"] not in ("actor", "marker", "door") and p.get("kind") not in ("plant", "marker", "actor")],
                            T, box, skip=lambda p: lm is not None and p["id"] == lm["id"])
-    routes = routes_out(G, frame, start, (ROUTE_M if city else ROUTE_M + 300) * M, field)
+    routes = routes_out(G, frame, start, ROUTE_M * M, field)
     out = {"name": n, "kind": kind, "walled": bool(city), "threshold": [round(v) for v in start[:3]], "routes": [], "landmark": lm and {"id": lm["id"], "model": lm["model"]}}
     if marker:
         rz = marker["rot"][2] if marker.get("rot") else 0

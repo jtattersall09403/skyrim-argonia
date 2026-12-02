@@ -100,14 +100,18 @@ def test_sight_field_sees_under_a_crown():
     assert not F.seen((0, -20000, 120), (0, 1000, 1200))
 
 
-def test_landmark_hidden_from_a_station_fails_a4():
-    F = flat_field(wall_at=-100 * M)
+def test_landmark_hidden_from_every_station_and_inside_fails_a4_but_one_station_is_enough():
     ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
-                   people=[{"role": "guard", "work": {"pos": [0, 0]}}], field=F,
+                   people=[{"role": "guard", "work": {"pos": [0, 0]}}], field=flat_field(wall_at=-100 * M),
                    landmark_points={"pyramid": [[0, 1000, 600]]})
+    assert not any(g.startswith("A4") for g in A.faults("t", ctx, sight=True))   # seen from 60 m and inside
+    ctx["field"] = flat_field(wall_at=-10 * M)                                    # a wall at the gate hides it out there
     got = A.faults("t", ctx, sight=True)
-    assert any(g.startswith("A4 landmark") and "150 m out" in g for g in got)
-    assert not any("60 m out" in g for g in got)
+    assert any(g.startswith("A4 landmark") and "any station" in g for g in got)
+    assert not any("first view inside" in g for g in got)
+    ctx["field"] = flat_field(wall_at=20 * M)                                     # a wall inside hides it within
+    ctx["landmark_points"] = {"pyramid": [[0, 60 * M, 600]]}
+    assert any("first view inside" in g for g in A.faults("t", ctx, sight=True))
 
 
 def test_first_seen_finds_the_far_sighting():

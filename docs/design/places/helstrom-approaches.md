@@ -61,7 +61,7 @@ The plan as it stands: `python -m tools.places planview helstrom` (and `--workin
 | "No streets or paths visible", "paths/roads covered by grass" | The West Road is `trodden` over the world road's paint, the Landing Walk is `trodden` over nothing; the painted streets are grown over (the roads lane mends the paint and the grass; this design asks only that every street of a way be painted) | A3 |
 | Services and signs hard to find | The boatmen's lodge has no sign within 10 m of its door; signs are hung but no street is lit to them (the Hist Road has two dark stretches of 144 m) | A5, A6 |
 | "Where is the Xanmeer anyway???" | It stands at the north-west edge, 600 m from the Hist Square, and is hidden from 150 m and 60 m out on its own road | A4 |
-| It "didn't feel like a city" | No way has a made threshold, a guard at it (the South Gate and the Landing have none within 20 m), a lit street or a landmark in sight from outside: the Hist is hidden from every station of the South Gate and the East Causeway | A4, A7 |
+| It "didn't feel like a city" | No way has a made threshold, a guard at it (the South Gate and the Landing have none within 20 m), a lit street or a landmark in sight: the Hist is hidden from every station of the South Gate and the East Causeway and from the South Gate's first view inside | A4, A7 |
 
 ## The ways in
 

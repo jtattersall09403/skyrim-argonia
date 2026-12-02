@@ -13,8 +13,9 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
-  A4 landmark     the way's landmark is in sight at eye height, through the real meshes and the canopy, from each of
-                  its stations (default 150 m and 60 m out) and from the threshold
+  A4 landmark     the way's landmark is in sight at eye height, through the real meshes and the canopy, from at
+                  least one of its stations out (default 300, 150, 60 m: the reveal; Skyrim's cities hide theirs
+                  again under the walls) and from the first view inside, 15 m along the first street
   A5 lights       no stretch of a way's streets longer than LIGHT_GAP without a light within LIGHT_REACH of its line
   A6 signs        every trader, smith, inn and healer whose door is within SIGN_STREET of a way's street has its
                   sign or banner within SIGN_DOOR of the door
@@ -47,7 +48,8 @@ SIGN_STREET = 25 * M
 SIGN_DOOR = 10 * M
 GUARD_R = 20 * M
 JOIN = 6 * M              # two streets of a way meet when their ends are this close
-STATIONS = (150, 60)
+STATIONS = (300, 150, 60)   # the reveal: the landmark seen from at least one of a way's stations out
+INSIDE = 15 * M             # the first view inside: this far along the first street from the threshold
 ROAD_SHARE_PAINTED = 0.6
 SERVICE = re.compile(r"trader|smith|inn|healer|apothecary|merchant", re.I)
 LIGHTISH = re.compile(r"lantern|lamp|brazier|torch|candle|fire", re.I)
@@ -109,6 +111,11 @@ def stops(P: dict) -> list[dict]:
 
 def street_runs(way: dict, paths: dict) -> list[list]:
     return [paths[i]["points"] for i in way.get("streets") or [] if i in paths]
+
+
+def street_from(pts: list, at) -> list:
+    """A street's points running away from `at` (its nearer end first)."""
+    return pts if math.dist(pts[0][:2], at[:2]) <= math.dist(pts[-1][:2], at[:2]) else pts[::-1]
 
 
 def gaps_without(points_line: list, lights: list, gap: float, reach: float) -> list[tuple[float, float]]:
@@ -266,20 +273,31 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
                     continue
                 route = [w["threshold"], w["threshold"]]   # an arrival by travel: judged from where it lands
             stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS
-            for st in tuple(stations) + (0,):
-                if st * M > SF.length(route) + 1:
-                    out.append(f"A4 landmark: way {w['id']}'s route is shorter than its {st} m station")
-                    continue
-                x, y = SF.along(route, st * M)
+            name = lm.get("name", lm["id"])
+
+            def look(x, y):
                 eye = (x, y, F.ground(x, y) + SF.EYE)
-                if not F.seen_any(eye, pts):
-                    where = "the threshold" if st == 0 else f"{st} m out"
-                    mid = min(pts, key=lambda q: math.dist(q[:2], (x, y)))
-                    blk = F.first_block(eye, mid)
-                    at = f"; the nearest line to it is first stopped at {round(blk[0])},{round(blk[1])} at {blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground" if blk else ""
-                    out.append(f"A4 landmark: from {where} on way {w['id']} ({round(x)},{round(y)}) {lm.get('name', lm['id'])} "
-                               f"is hidden at eye height{at}: open the sightline (clear or move what stands in it) or move "
-                               "the station's view")
+                if F.seen_any(eye, pts):
+                    return None
+                mid = min(pts, key=lambda q: math.dist(q[:2], (x, y)))
+                blk = F.first_block(eye, mid)
+                return (f"; the nearest line to it is first stopped at {round(blk[0])},{round(blk[1])} at "
+                        f"{blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground") if blk else ""
+            far = [(st, SF.along(route, st * M)) for st in stations if st * M <= SF.length(route) + 1]
+            if stations and not far:
+                out.append(f"A4 landmark: way {w['id']}'s route is shorter than its stations {list(stations)}")
+            misses = [(st, xy, look(*xy)) for st, xy in far]
+            if far and all(m[2] is not None for m in misses):   # the reveal: seen from at least one station out
+                st, (x, y), why = misses[0]
+                out.append(f"A4 landmark: {name} is not in sight at eye height from any station of way {w['id']} "
+                           f"({', '.join(f'{m[0]} m' for m in misses)} out); from {st} m ({round(x)},{round(y)}){why}: open "
+                           "one sightline (clear or move what stands in it) or name the station it is seen from")
+            run = street_runs(w, paths)
+            inside = SF.along(street_from(run[0], w["threshold"]), INSIDE) if run else tuple(w["threshold"][:2])
+            why = look(*inside)
+            if why is not None:
+                out.append(f"A4 landmark: from the first view inside way {w['id']} ({round(inside[0])},{round(inside[1])}) "
+                           f"{name} is hidden at eye height{why}: the walker must see where the street leads")
     # A5
     lights = [r["pos"] for r in ctx.get("refs") or [] if r.get("kind") == "light"
               or LIGHTISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
