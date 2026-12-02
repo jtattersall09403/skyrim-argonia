@@ -1785,3 +1785,5 @@ hand.
 - People's faces are made, not only picked from a pool of existing NPCs: "I could create as many different versions
   of a character through character creation as I wanted by varying different sliders so you should be able to for
   NPCs as well... surely we *can* if and when we want to". Researched and built as a face generator.
+- Generated people vary in body as well as face, and the two match: "Not just faces! Matching bodies too. You can
+  vary parameters for bodies as well".
