@@ -1,0 +1,298 @@
+{
+ "min_tilt": 0.5,
+ "tol": 12.0,
+ "pieces": 701,
+ "winner": "Rx(-x)Ry(-y)Rz(-z)",
+ "totals": {
+  "Rz(-z)Ry(-y)Rx(-x)": 901,
+  "best:Rz(-z)Ry(-y)Rx(-x)": 16,
+  "Rx(-x)Ry(-y)Rz(-z)": 30380,
+  "best:Rx(-x)Ry(-y)Rz(-z)": 651,
+  "Rz(z)Ry(y)Rx(x)": 1348,
+  "best:Rz(z)Ry(y)Rx(x)": 19,
+  "Rx(x)Ry(y)Rz(z)": 643,
+  "best:Rx(x)Ry(y)Rz(z)": 23,
+  "Rz(-z)Rx(-x)Ry(-y)": 1976,
+  "best:Rz(-z)Rx(-x)Ry(-y)": 19,
+  "Ry(-y)Rx(-x)Rz(-z)": 2031,
+  "best:Ry(-y)Rx(-x)Rz(-z)": 23
+ },
+ "telling": [
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    166360.4,
+    -80193.5,
+    10919.9
+   ],
+   "rot": [
+    -0.8862,
+    -0.8973,
+    6.2076
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 10,
+    "Rx(-x)Ry(-y)Rz(-z)": 509,
+    "Rz(z)Ry(y)Rx(x)": 1,
+    "Rx(x)Ry(y)Rz(z)": 2,
+    "Rz(-z)Rx(-x)Ry(-y)": 65,
+    "Ry(-y)Rx(-x)Rz(-z)": 8
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    182050.8,
+    101185.5,
+    -18333.8
+   ],
+   "rot": [
+    -0.9114,
+    -0.7599,
+    6.1617
+   ],
+   "scale": 1.81,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 6,
+    "Rx(-x)Ry(-y)Rz(-z)": 439,
+    "Rz(z)Ry(y)Rx(x)": 2,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 31,
+    "Ry(-y)Rx(-x)Rz(-z)": 7
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F274",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -164444.4,
+    70946.6,
+    -2490.8
+   ],
+   "rot": [
+    -0.8061,
+    0.6198,
+    0.1719
+   ],
+   "scale": 1.75,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 13,
+    "Rx(-x)Ry(-y)Rz(-z)": 425,
+    "Rz(z)Ry(y)Rx(x)": 0,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 42,
+    "Ry(-y)Rx(-x)Rz(-z)": 18
+   }
+  },
+  {
+   "base": "Skyrim.esm:098E90",
+   "model": "Landscape\\Mountains\\MountainCliff02.nif",
+   "pos": [
+    -160933.7,
+    86218.7,
+    -3575.3
+   ],
+   "rot": [
+    -0.6622,
+    0.6594,
+    5.8832
+   ],
+   "scale": 1.27,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 15,
+    "Rx(-x)Ry(-y)Rz(-z)": 353,
+    "Rz(z)Ry(y)Rx(x)": 0,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 7,
+    "Ry(-y)Rx(-x)Rz(-z)": 11
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -83732.1,
+    145309.1,
+    -13736.9
+   ],
+   "rot": [
+    -0.6686,
+    0.8902,
+    0.85
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 4,
+    "Rx(-x)Ry(-y)Rz(-z)": 348,
+    "Rz(z)Ry(y)Rx(x)": 0,
+    "Rx(x)Ry(y)Rz(z)": 1,
+    "Rz(-z)Rx(-x)Ry(-y)": 3,
+    "Ry(-y)Rx(-x)Rz(-z)": 19
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    164974.6,
+    108392.4,
+    -15843.6
+   ],
+   "rot": [
+    -0.7775,
+    -0.8951,
+    5.4976
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 1,
+    "Rx(-x)Ry(-y)Rz(-z)": 328,
+    "Rz(z)Ry(y)Rx(x)": 0,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 4,
+    "Ry(-y)Rx(-x)Rz(-z)": 18
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    141519.4,
+    145052.6,
+    -15458.6
+   ],
+   "rot": [
+    0.6301,
+    -0.9224,
+    3.9248
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 1,
+    "Rx(-x)Ry(-y)Rz(-z)": 273,
+    "Rz(z)Ry(y)Rx(x)": 1,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 0,
+    "Ry(-y)Rx(-x)Rz(-z)": 14
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F274",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    15166.4,
+    79468.0,
+    -10491.3
+   ],
+   "rot": [
+    1.0807,
+    -1.2014,
+    3.6033
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 0,
+    "Rx(-x)Ry(-y)Rz(-z)": 257,
+    "Rz(z)Ry(y)Rx(x)": 2,
+    "Rx(x)Ry(y)Rz(z)": 0,
+    "Rz(-z)Rx(-x)Ry(-y)": 2,
+    "Ry(-y)Rx(-x)Rz(-z)": 1
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F273",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -150906.0,
+    137297.0,
+    -13786.5
+   ],
+   "rot": [
+    0.6663,
+    0.813,
+    2.3958
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 0,
+    "Rx(-x)Ry(-y)Rz(-z)": 263,
+    "Rz(z)Ry(y)Rx(x)": 0,
+    "Rx(x)Ry(y)Rz(z)": 2,
+    "Rz(-z)Rx(-x)Ry(-y)": 1,
+    "Ry(-y)Rx(-x)Rz(-z)": 15
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F274",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -10206.8,
+    103821.2,
+    -11595.8
+   ],
+   "rot": [
+    1.3159,
+    1.3823,
+    2.3091
+   ],
+   "scale": 1.24,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 0,
+    "Rx(-x)Ry(-y)Rz(-z)": 243,
+    "Rz(z)Ry(y)Rx(x)": 1,
+    "Rx(x)Ry(y)Rz(z)": 1,
+    "Rz(-z)Rx(-x)Ry(-y)": 1,
+    "Ry(-y)Rx(-x)Rz(-z)": 1
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F275",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -123909.4,
+    82015.2,
+    -4858.9
+   ],
+   "rot": [
+    -1.1944,
+    -0.5068,
+    0.2818
+   ],
+   "scale": 1.0,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 4,
+    "Rx(-x)Ry(-y)Rz(-z)": 253,
+    "Rz(z)Ry(y)Rx(x)": 1,
+    "Rx(x)Ry(y)Rz(z)": 1,
+    "Rz(-z)Rx(-x)Ry(-y)": 23,
+    "Ry(-y)Rx(-x)Rz(-z)": 7
+   }
+  },
+  {
+   "base": "Skyrim.esm:06F274",
+   "model": "Landscape\\Mountains\\MountainTrimSlab.nif",
+   "pos": [
+    -3841.8,
+    84256.5,
+    -10275.9
+   ],
+   "rot": [
+    -0.8016,
+    -0.9214,
+    5.9524
+   ],
+   "scale": 1.41,
+   "hits": {
+    "Rz(-z)Ry(-y)Rx(-x)": 3,
+    "Rx(-x)Ry(-y)Rz(-z)": 232,
+    "Rz(z)Ry(y)Rx(x)": 2,
+    "Rx(x)Ry(y)Rz(z)": 1,
+    "Rz(-z)Rx(-x)Ry(-y)": 6,
+    "Ry(-y)Rx(-x)Rz(-z)": 4
+   }
+  }
+ ]
+}

@@ -92,6 +92,13 @@ counter-clockwise rotations, column vectors): world = pos + scale * R . model. O
 record's position, angles and scale into a matrix and back; nothing else does that maths. `python -m tools.places
 xform prove <bundle_id>` proves the convention on a bundle's real data (slope-conformed refs against the land's
 normal; door teleport markers against their doors). The browser converts to its own axes only at render time.
+The rule is the engine's, proven from Bethesda's own data by geometry: `python -m tools.places xform prove-navmesh`
+poses the real collision of every Skyrim.esm static in Tamriel tilted at least 0.5 radians on both X and Y (701
+mountain slabs, cliffs and rocks, most also turned) under each of six candidate readings. It then counts the vertices
+of Bethesda's navmesh that lie on each posed top. `Rx(-x) Ry(-y) Rz(-z)` puts 30,380 vertices on the surfaces and
+seats 651 of the 701 pieces best. The other five readings, the swapped X and Y order and the Z-last orders among
+them, put 643 to 2,031 vertices there. The numbers and the most telling pieces are kept in
+`tools/places/xform_navmesh_evidence.json`, and `tools/tests/test_places_xform_navmesh.py` holds every tool to that rule.
 Every hand change of an angle goes through the same pair: `turn_rot` / `turnRot` turns a ref about the world's up
 axis (a level ref adds to its Z angle alone, so a place with no tilt reads and builds byte for byte as before; a tilted
 one keeps its tilt in the world: `Rz(-a) . R`), and `tilt_rot` / `tiltRot` tilts it about its own X axis (Tilt: its

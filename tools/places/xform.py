@@ -219,5 +219,8 @@ def main(argv: list[str]) -> int:
         res = prove(argv[1])
         print(json.dumps(res, indent=2))
         return 0 if res["proven"] else 1
-    print("usage: python -m tools.places xform prove <bundle_id> | vectors", file=sys.stderr)
+    if argv[:1] == ["prove-navmesh"]:
+        from tools.places import xform_navmesh
+        return xform_navmesh.main(argv[1:])
+    print("usage: python -m tools.places xform prove <bundle_id> | prove-navmesh | vectors", file=sys.stderr)
     return 2
