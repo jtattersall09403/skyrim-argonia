@@ -1,0 +1,132 @@
+{
+ "save_id": "agent-20261202T223541",
+ "place_id": "outpost-m6-m66",
+ "name": "#118: Vasha-ree's bedroll moved in under the middle of the waterside tent (it lay across the tent's west side); the Owing bedroll moved from beside the Hist to the north tent's deck (the lead's decision: the Hist's ring stays the minder's); the lone stair 18KF deleted, a flight to nothing standing in the mud south of the camp",
+ "at": "2026-12-02T22:35:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.TF24BEDROLL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74568.0,
+     141906.2,
+     92.543
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41289
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74395.0,
+     141950.2,
+     92.543
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41289
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T22:35:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77059.74,
+     141219.98,
+     145.653
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 210.543
+    }
+   },
+   "after": {
+    "pos": [
+     -75929.74,
+     141899.98,
+     95.653
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m6-m66.00KD9D822DJ5RQBVP0TRV8G6FQ",
+     "dz": 160.543
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-02T22:35:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m6-m66.18KF8T3ZT0W9WNREDAJS2SY131",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m6-m66.18KF8T3ZT0W9WNREDAJS2SY131",
+    "base": "King of the Murkmire.esp:025C36",
+    "kind": "building",
+    "pos": [
+     -76700.21,
+     138971.28,
+     163.69
+    ],
+    "rot": [
+     0,
+     0,
+     5.07945
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:66DDC7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s01",
+    "walk": -4.8
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-02T22:35:41Z"
+  }
+ ]
+}
