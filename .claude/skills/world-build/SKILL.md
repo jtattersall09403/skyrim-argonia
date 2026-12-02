@@ -430,6 +430,8 @@ proves it.
   that meets the border's inside, as Bethesda's files do. Without that list the game holds the player outside the
   border wherever he stands, and the map is clouded over. It is a patch stage (`run --patch border`), and a place
   build after it carries the lists on the cells the place layer overrides.
+  `places_deploy.sh` runs `nwborders check` over the world file, the place layer and the proving ground's
+  plugin before it sends anything, and refuses when a cell override or a marker misses its border.
 - **The step's proof** is `out/newworld/plugin/worldspaces-check.txt`. Every moved record is the original moved by
   exactly the offset, every other record is the same byte for byte, and the province's navmesh has no link across a
   border. A step that does not prove puts the file back as it was.

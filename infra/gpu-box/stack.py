@@ -1329,13 +1329,13 @@ def read_profile_mods(profile):
 
 
 def cmd_menu(a):
-    """The start proof: the owner's card command in the desktop session (stack.ps1 menu); it passes on SKSE's
+    """The start proof: the owner's card command in the desktop session (stack.ps1 menu), standing, never walking (walks
+    are the owner's, #117); it passes on SKSE's
     data-loaded message with the game running, no DLL refused, no popup window and no new crash log."""
     os.environ.setdefault("DESKTOP_WAIT", "600")
     keep = "$env:ARGONIA_KEEP = '1'; " if os.environ.get("ARGONIA_KEEP") else ""  # leave the game running after
     world = f" -World {a.world}" if getattr(a, "world", None) else ""
     world += f" -Coc {a.coc}" if getattr(a, "coc", None) else ""
-    world += f" -Walk {a.walk}" if getattr(a, "walk", None) else ""
     out = run("desktop", keep + r"& C:\argonia\infra\stack.ps1 menu" + world, capture=True)
     print(out)
     popups = [l for l in out.splitlines() if l.startswith("POPUP: ")]
@@ -1345,10 +1345,6 @@ def cmd_menu(a):
         raise SystemExit("START FAILED: main menu not reached")
     if getattr(a, "coc", None) and "IN-WORLD OK" not in out:
         raise SystemExit(f"START FAILED: the game did not stand in {a.coc} with no popup or crash")
-    if getattr(a, "walk", None):
-        for cell in a.walk.split(","):
-            if f"WALK OK {cell}:" not in out:
-                raise SystemExit(f"START FAILED: the player could not walk in {cell} (the WALK lines above)")
     loaded = [l for l in out.splitlines() if "loaded correctly" in l]
     # SKSE logs one "plugin <name>.dll (...)" line per DLL it finds; msdia140.dll (Crash Logger's helper) is no plugin
     failed = [l for l in out.splitlines() if re.match(r"plugin \S.*\.dll \(", l, re.I) and "loaded correctly" not in l
@@ -1528,10 +1524,6 @@ def main():
                                         help="the card to start (default: the profile laid last)")
     sub.choices["menu"].add_argument("--coc", help="then enter this cell from the main menu (a fresh character) and "
                                      "pass only if the game stands there with no popup or crash")
-    sub.choices["menu"].add_argument("--walk", help="with --coc: then in each of these cells (comma-separated, entered by "
-                                     "coc; powerN: by casting the Argonia Travel power and choosing its root page's button N, "
-                                     "0-based) walk the player in four directions, 120 s in the first and 75 s in the rest; fail "
-                                     "when two legs in a row leave the player where he stood (the border holding him)")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")

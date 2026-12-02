@@ -221,3 +221,13 @@ def test_a_patch_run_never_takes_in_the_stages_before_it():
     got = R.patch_todo(tree, todo, "border")
     assert got == ["tools", "border", "readback", "upload"], got
     assert [s.name for s in R.STAGES if s.patch] == ["border"]
+
+
+def test_the_place_deploy_holds_its_plugins_to_their_borders():
+    """places_deploy.sh runs `nwborders check` over the world file, the place layer and the proving ground's plugin
+    before anything is sent, and stops on a cell override or marker outside its border."""
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
+    i = s.index("nwborders check")
+    assert '"$esm" "$esp"' in s and "ArgoniaProvingGround.esp" in s
+    assert i < s.index('run.sh" ps') and "exit 1" in s[i:i + 300]

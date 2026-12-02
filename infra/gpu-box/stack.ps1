@@ -14,7 +14,7 @@
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [string]$Walk = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -406,7 +406,8 @@ public static class Wins {
     elseif ($ok -and $alive -and -not $popup) {
       'MAIN-MENU OK'
       # -Coc <cell>: the game is entered from the main menu by the console (`coc`, typed as scan codes, which the
-      # game's DirectInput reads), as a fresh character; passes when the game still runs 90 s later with no popup
+      # game's DirectInput reads), as a fresh character; passes when the game still runs 90 s later with no popup.
+      # It stands; it never walks the player: walks in the world are the owner's (#117).
       if ($Coc) {
         $cmd = "coc $Coc"
   Add-Type @"
@@ -441,85 +442,6 @@ public static class Kb {
         $still = "$Root\logs\start-proof-$Coc.png"; $bmp.Save($still); "still $still"
         $new2 = @(Get-ChildItem "$skse\crash-*.log" -EA SilentlyContinue).Count
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "IN-WORLD OK: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s" }
-        # -Walk <cell>,<cell>: then in each cell in turn (entered by the console's coc, as the travel power moves the
-        # player) the player walks, 15 s a leg, forward, right, back and left in turn, for 120 s in the first and 75 s
-        # in the rest; the player's position is read by the console after each leg (player.getpos into the console's
-        # output file, scof). A cell passes when no two legs in a row leave the player within 64 units of where the
-        # leg began: a wall stops one direction, never all; the border holding the player stops every one.
-        if ($Walk -and (Get-Process SkyrimSE -EA SilentlyContinue)) {
-          Add-Type @"
-using System; using System.Runtime.InteropServices;
-public static class Hold {
-  [StructLayout(LayoutKind.Sequential)] struct KI { public ushort vk, sc; public uint fl, t; public IntPtr x; }
-  [StructLayout(LayoutKind.Explicit, Size=40)] struct IN { [FieldOffset(0)] public uint type; [FieldOffset(8)] public KI ki; }
-  [DllImport("user32.dll")] static extern uint SendInput(uint n, IN[] i, int s);
-  public static void Key(ushort sc, bool up) { Key(sc, up, false); }
-  public static void Key(ushort sc, bool up, bool ext) { var i = new IN(); i.type = 1; i.ki.sc = sc; i.ki.fl = (up ? 8u|2u : 8u) | (ext ? 1u : 0u);
-    SendInput(1, new[] { i }, Marshal.SizeOf(typeof(IN))); } }
-"@
-          $sc['.'] = 0x34
-          Set-Content "$Game\argpos.txt" "player.getpos x`r`nplayer.getpos y`r`nplayer.getpos z" -Encoding ASCII
-          $wlog = "$Game\argwalk.log"; Remove-Item $wlog -EA SilentlyContinue
-          function Con([string]$text, [switch]$Open) {
-            [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
-            $keys = $(if ($Open) { '' } else { '~' }) + $text + "`n"
-            foreach ($ch in $keys.ToCharArray()) { $c = [string]$ch; [Kb]::Key($sc[$c.ToLower()], ($c -cmatch '[A-Z]')) }
-            Start-Sleep 1; [Kb]::Key(0x29, $false); Start-Sleep 1
-          }
-          function Pos {
-            Con 'bat argpos'; Start-Sleep 1
-            $v = @(Select-String -LiteralPath $wlog -Pattern 'GetPos.*?(-?[0-9]+(\.[0-9]+)?)\s*$' -EA SilentlyContinue | % { [double]$_.Matches[0].Groups[1].Value })
-            if ($v.Count -lt 3) { return $null }
-            return @($v[-3], $v[-2], $v[-1])
-          }
-          Con 'scof argwalk.log' -Open    # the console is still open from the coc above
-          $first = $true
-          foreach ($cell in $Walk.Split(',')) {
-            if (-not (Get-Process SkyrimSE -EA SilentlyContinue)) { "WALK STUCK $cell`: the game is gone"; break }
-            if ($cell -match '^power(\d+)$') {
-              # the Argonia Travel power itself (ANW_Travel, 0x020BF9 of ArgoniaNewWorld.esm): cast by the console, then
-              # its menu's root page answered by the keys, button N (0-based) chosen by N presses of Down, then Enter.
-              # The load index as the game makes it: the five base files, then enabled full masters, then the rest.
-              $full = @(); foreach ($l in Get-Content "$env:LOCALAPPDATA\Skyrim Special Edition\Plugins.txt") {
-                if (-not $l.StartsWith('*')) { continue }; $n = $l.Substring(1)
-                $f = [BitConverter]::ToUInt32([IO.File]::ReadAllBytes("$Data\$n")[0..11], 8)
-                if (-not ($f -band 0x200)) { $full += ,@($n, $f) } }
-              $order = @($full | ? { $_[1] -band 1 } | % { $_[0] }) + @($full | ? { -not ($_[1] -band 1) } | % { $_[0] })
-              $idx = '{0:X2}' -f (5 + [array]::IndexOf($order, 'ArgoniaNewWorld.esm'))
-              Set-Content "$Game\argtravel.txt" "player.cast $($idx)020BF9 player" -Encoding ASCII
-              Con 'bat argtravel'; Start-Sleep 4
-              for ($k = 0; $k -lt [int]$Matches[1]; $k++) { [Hold]::Key(0xD0, $false, $true); Start-Sleep -Milliseconds 100; [Hold]::Key(0xD0, $true, $true); Start-Sleep -Milliseconds 300 }
-              $bmpm = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
-              [System.Drawing.Graphics]::FromImage($bmpm).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
-              $bmpm.Save("$Root\logs\walk-proof-$cell-menu.png"); "still $Root\logs\walk-proof-$cell-menu.png"
-              [Hold]::Key(0x1C, $false, $false); Start-Sleep -Milliseconds 100; [Hold]::Key(0x1C, $true, $false)
-              Start-Sleep 25
-            } else { Con "coc $cell"; Start-Sleep 25 }
-            $legs = if ($first) { 8 } else { 5 }; $first = $false
-            $p = Pos; if (-not $p) { "WALK UNREAD $cell`: the console wrote no position to $wlog"; continue }
-            "WALK START $cell at $([int]$p[0]), $([int]$p[1]), $([int]$p[2])"
-            $still0 = 0; $worst = 0; $path = 0
-            for ($leg = 0; $leg -lt $legs; $leg++) {
-              $k = @(0x11, 0x20, 0x1F, 0x1E)[$leg % 4]
-              [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle)
-              [Hold]::Key($k, $false); Start-Sleep 15; [Hold]::Key($k, $true)
-              $q = Pos; if (-not $q) { "WALK UNREAD $cell leg $leg"; $still0 = 99; break }
-              $d = [math]::Sqrt(($q[0] - $p[0]) * ($q[0] - $p[0]) + ($q[1] - $p[1]) * ($q[1] - $p[1]))
-              "WALK LEG $cell $leg $('WDSA'[$leg % 4]) moved $([int]$d) to $([int]$q[0]), $([int]$q[1])"
-              $bl = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
-              [System.Drawing.Graphics]::FromImage($bl).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
-              $bl.Save("$Root\logs\walk-proof-$cell-leg$leg.png")
-              $path += $d; if ($d -lt 64) { $still0++ } else { $still0 = 0 }; if ($still0 -gt $worst) { $worst = $still0 }
-              $p = $q
-            }
-            $bmp2 = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
-            [System.Drawing.Graphics]::FromImage($bmp2).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
-            $s2 = "$Root\logs\walk-proof-$cell.png"; $bmp2.Save($s2); "still $s2"
-            if ($worst -ge 2) { "WALK STUCK $cell`: $worst legs in a row moved under 64 units ($([int]$path) walked)" }
-            else { "WALK OK $cell`: $($legs * 15) s, $([int]$path) units walked, never two legs in a row held still" }
-          }
-          Con 'scof 0'
-        }
         # The Papyrus log of this start (Set-GameWindow sets Skyrim.ini [Papyrus] bEnableLogging=1 at every card):
         # each line of a script that is missing or does not bind; stack.py menu fails on any beyond stack_check's
         # allow-list. The game writes the log out only when it quits, so it is quit by the console's `qqq` first

@@ -40,6 +40,12 @@ if bad:
     print("\n".join(bad))
 sys.exit(1 if bad else 0)
 PY
+# every cell the place layer (and the proving ground's stations) override lists its worldspace's border as the world
+# file does, and every marker a player is moved to lies inside its border and bounds (docs/design/worldspaces.md,
+# Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
+borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
+DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
+  || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
 # never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
 if [ $dry = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
@@ -111,5 +117,5 @@ if [ "$todo" != 0 ]; then
 fi
 "$hs_py" -m tools.places.faces check | tail -40 || { echo "places deploy: faces still missing after the bake (above)" >&2; exit 1; }
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
-python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom --walk ArgoniaNWStart,power6 || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
+python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom || { echo "places deploy: the game does not start (above)" >&2; exit 1; }
 echo "PLACES DEPLOY OK"
