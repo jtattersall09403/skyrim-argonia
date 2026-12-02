@@ -20,7 +20,8 @@
             LOD models, and stands on the other two steps' outputs (it culls object LOD under the terrain LOD and
             reads TexGen's textures): every record of the ESM bar what no LOD is made from (the teleport and map
             markers, the cells' names, the world's map box), the plan files, the LOD models' key, both other keys,
-            lod-settings.json's "dyndolod" section, the preset, the DynDOLOD and Resources archives.
+            lod-settings.json's "dyndolod" section, the preset, the DynDOLOD and Resources archives; and, in the real
+            run, the places plugin's bytes (--places), whose references DynDOLOD reads after the world file's.
 
 "proof" is each step's code key: the scripts that drive it, its settings, its tools and what writes its plan
 (PROOF). `lod.sh selftest` records it on the machine for each step it ran green on the small world, and
@@ -167,7 +168,7 @@ def proof_keys(settings: dict | None = None, tools: dict | None = None, repo: Pa
 
 def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: dict | None = None,
          tools: dict | None = None, parts: dict | None = None, esm: str = "ArgoniaNewWorld.esm",
-         world: str = "ArgoniaBlackMarsh") -> dict:
+         world: str = "ArgoniaBlackMarsh", places: str = "") -> dict:
     settings = settings or json.loads(SETTINGS.read_text())
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
     parts = parts or esm_parts(plugin / esm)
@@ -184,7 +185,11 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     terrain = _sha("terrain", terrain_tool, settings["terrain"]["post"])
     texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn)
     texgen = _sha("texgen", texgen_tool, settings["texgen"]["post"])
-    dyndolod = _sha("dyndolod", parts["world"], bills, rules, lodmodels, terrain, texgen, settings["dyndolod"], preset, dyn)
+    # the places plugin (the real run loads it after the world file): its whole bytes, so a places build reruns DynDOLOD
+    dyn_parts = [parts["world"], bills, rules, lodmodels, terrain, texgen, settings["dyndolod"], preset, dyn]
+    if places:
+        dyn_parts.append(hashlib.sha256(Path(places).read_bytes()).hexdigest())
+    dyndolod = _sha("dyndolod", *dyn_parts)
     return {"terrain": terrain, "texgen": texgen, "dyndolod": dyndolod, "terrain-tool": terrain_tool, "texgen-tool": texgen_tool,
             "proof": proof_keys(settings, tools),
             "parts": {**parts, "lod": lod, "billboards": bills, "rules": rules, "lodmodels": lodmodels, "preset": preset}}
@@ -197,11 +202,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--lodmodels", default="", help="the derived LOD models' manifest (its key enters dyndolod's)")
     ap.add_argument("--esm", default="ArgoniaNewWorld.esm", help="the world file's name in the plugin folder")
     ap.add_argument("--world", default="ArgoniaBlackMarsh", help="the worldspace (its .lod's name), or several comma-separated")
+    ap.add_argument("--places", default="", help="the built places plugin the real run loads (its bytes enter dyndolod's key)")
     a = ap.parse_args(argv)
     lm = ""
     if a.lodmodels and Path(a.lodmodels).exists():
         lm = json.loads(Path(a.lodmodels).read_text())["key"]
-    print(json.dumps(keys(Path(a.plugin), a.preset, lm, esm=a.esm, world=a.world)))
+    print(json.dumps(keys(Path(a.plugin), a.preset, lm, esm=a.esm, world=a.world, places=a.places)))
     return 0
 
 

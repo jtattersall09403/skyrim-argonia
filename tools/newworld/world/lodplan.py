@@ -18,11 +18,19 @@ of 2026-11-09 (DynDOLOD_SSE_BillboardsUsed_ArgoniaBlackMarsh.txt, LODGen_SSE_Exp
     LOD model (lodmodels.py: <model>_lod_0.nif, drawn at LOD4 by a rule naming it) with a triangle target that
     keeps every block within BUDGET, and none when no such model could be made. Skyrim's own None families
     (RockL/M/S, rock piles) and rocks under 1,500 units get none.
+  - a place's pieces (the places plugin, ArgoniaNWPlaces.esp, loaded after the world file in the real LOD run) take
+    object LOD by the same mechanisms: a static with LOD models of its own is found by DynDOLOD by name, as anywhere;
+    a large static without (a house, a temple, a tower, a hull: bounds diagonal at least PLACE_MAGNITUDE and
+    MIN_HEIGHT high) gets the full-model rule at LOD4 within the same per-block budget as the world's own; a
+    static tree, a small piece, a rock under BOULDER_MAGNITUDE and Skyrim's None families get none. A place's TREE
+    bases get tree LOD when the world already billboards their base, and none otherwise (TexGen's list is the
+    world's). Read from the built plugin by place_refs (--places).
   - small things get no LOD in Skyrim (grass, ground cover, herbs, ferns, small rocks: DynDOLOD's Medium preset
     rules \\rockl, \\rockm, \\rockpile None): they are drawn only inside the loaded cells, fading by the ini's
     fLODFadeOutMultObjects; nothing here changes that.
 
     python -m tools.newworld.world.lodplan build [--plugin out/newworld/plugin] [--lodmodels <manifest.json>]
+                                                 [--places out/places/plugin/ArgoniaNWPlaces.esp]
         -> <plugin>/map/lodplan.json   per placed base: mechanism (tree, object, lodmodel, own, none) and why, with
            counts, and "lod_targets": the triangle target of each heavy model's LOD model (lodmodels.py reads it;
            a model the manifest holds at its target is planned "lodmodel")
@@ -43,6 +51,7 @@ import glob
 import json
 import math
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -66,6 +75,10 @@ SKYRIM_NONE = ("\\rockl", "\\rockm", "\\rocks0", "\\rockpile", "\\icepile", "\\s
 # carries per block (Skyrim - Meshes1.bsa, meshes\terrain\tamriel\objects: 517 LOD4 .bto p50 3,864, p90 9,327,
 # max 18,141; 152 LOD8 .bto p50 6,156, p90 14,263), measured 2026-11-10.
 BUDGET = {4: 9327, 8: 14263}
+# A place's static gets a full-model rule from this bounds diagonal (a house, a tower, a temple, a hull; a tent, a boat,
+# a post is drawn in the loaded cells only, as Skyrim's own clutter-sized architecture), and never a flora model:
+PLACE_MAGNITUDE = 1024.0
+PLACE_FLORA = ("\\trees\\", "\\plants\\", "\\vurt\\", "\\flora\\")
 
 
 def initials(file: str) -> str:
@@ -219,12 +232,80 @@ def lod_targets(rows: list[dict], blocks: dict, load: dict) -> dict[str, int]:
     return {m: t for m, t in sorted(out.items()) if t >= LOD_MIN}
 
 
-def build_rows(plugin: Path, read=None, lodmodels: Path | None = None) -> list[dict]:
-    return _plan(plugin, read, lodmodels)[0]
+def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
+    """The places plugin's enabled exterior references of statics, each with its base: {base (form key), edid, model,
+    obnd, pos}. A base is the plugin's own record or the last master's that holds it (each master read where the game
+    loads it from)."""
+    from tools.argonia_world import esm
+    from tools.navmesh import meshes
+    from tools.places.assets.resolve import DATA
+    data = data or DATA
+    p = esm.Plugin.read(esp)
+    bases: dict[str, dict] = {}
+
+    def take(plug) -> None:
+        for r in plug.records("STAT"):
+            m, o = r.zstr("MODL"), r.sub("OBND")
+            if m and o and len(o) == 12:
+                bases[r.key] = {"edid": r.edid, "model": m, "obnd": list(struct.unpack("<6h", o))}
+    for name in p.masters:
+        f = meshes.plugin_file(name, data)
+        if f is not None:
+            take(esm.Plugin.read(f, {"STAT"}))
+    take(p)
+    out = []
+    for r in p.records("REFR"):
+        d, base = r.sub("DATA"), r.ref("NAME")
+        if r.flags & 0x820 or not d or len(d) < 24 or base not in bases or not any(g == 1 for g, _ in r.parents):
+            continue  # deleted, disabled (a quest state's), no static, or in an interior
+        out.append({"base": base, **bases[base], "pos": list(struct.unpack_from("<3f", d))})
+    return out
 
 
-def build(plugin: Path, read=None, lodmodels: Path | None = None) -> dict:
-    rows, targets, bases = _plan(plugin, read, lodmodels)
+def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]:
+    """The plan's rows for a place's statics (one per base, cls "place") and their refs per LOD block, as
+    refs_per_base gives the world's."""
+    n, blocks, first = collections.Counter(), {}, {}
+    for r in refs:
+        src = "places:" + r["base"]
+        n[src] += 1
+        first.setdefault(src, r)
+        cx, cy = int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)
+        b = blocks.setdefault(src, {4: collections.Counter(), 8: collections.Counter()})
+        for lvl in (4, 8):
+            b[lvl][(cx // lvl, cy // lvl)] += 1
+    rows = []
+    for src, r in first.items():
+        o, model = r["obnd"], r["model"].replace("/", "\\").lower()
+        mag = math.dist(o[:3], o[3:])
+        lm = None
+        if model in own:
+            mech, why = "own", "its own LOD models (DynDOLOD's catch-all rule)"
+        elif any(s in "\\" + model for s in SKYRIM_NONE) or model.startswith("trdata\\"):
+            mech, why = "none", "a model family Skyrim's own LOD rules give none, or one DynDOLOD cannot find"
+        elif (lm := lod_model(model, read)):
+            mech, why = "own", f"a LOD model of the same shape, {lm} (DynDOLOD's catch-all rule finds it)"
+        elif any(s in "\\" + model for s in PLACE_FLORA) or "tree" in model.rsplit("\\", 1)[-1]:
+            mech, why = "none", "a place's static tree or plant: no billboard planned (TexGen's list is the world's)"
+        elif "rock" in model and mag < BOULDER_MAGNITUDE:
+            mech, why = "none", f"rock under {BOULDER_MAGNITUDE:.0f} units: no LOD, as Skyrim's RockL/M/S"
+        elif mag >= PLACE_MAGNITUDE and o[5] >= MIN_HEIGHT:
+            mech, why = "object", "a place's large static without LOD models: full model rule at LOD4"
+        else:
+            mech, why = "none", f"small or low (bounds {mag:.0f}, {o[5]} units high): drawn in the loaded cells only"
+        rows.append({"edid": r["edid"], "plugin": r["base"].split(":", 1)[1], "key": r["base"], "source": src,
+                     "sig": "STAT", "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
+                     "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
+                     "lod_model": lm, "lod8": False})
+    return rows, blocks
+
+
+def build_rows(plugin: Path, read=None, lodmodels: Path | None = None, places: Path | None = None) -> list[dict]:
+    return _plan(plugin, read, lodmodels, places)[0]
+
+
+def build(plugin: Path, read=None, lodmodels: Path | None = None, places: Path | None = None) -> dict:
+    rows, targets, bases = _plan(plugin, read, lodmodels, places)
     tally = collections.defaultdict(lambda: [0, 0])
     for r in rows:
         tally[r["mech"]][0] += 1
@@ -238,7 +319,8 @@ def build(plugin: Path, read=None, lodmodels: Path | None = None) -> dict:
     return doc
 
 
-def _plan(plugin: Path, read=None, lodmodels: Path | None = None) -> tuple[list[dict], dict, dict]:
+def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path | None = None,
+          place_list: list[dict] | None = None) -> tuple[list[dict], dict, dict]:
     bases = json.loads((plugin / "refs" / "flora" / "bases.json").read_text())
     n, cls, blocks = refs_per_base(plugin)
     own = own_lod_models()
@@ -265,6 +347,15 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None) -> tuple[list[
                      "magnitude": round(math.dist(o[:3], o[3:])), "model": b["model"], "mech": mech, "why": why,
                      "triangles": tris.get(model), "lod_model": lm,
                      "lod8": mech == "object" and cls.get(b["ref"]) in LOD8_CLASSES})
+    if place_list is None and places is not None and places.exists():
+        place_list = place_refs(places)
+    if place_list:
+        prow, pblocks = place_rows(place_list, read, own)
+        for r in prow:
+            if r["triangles"] is not None:
+                tris.setdefault(r["model"].lower(), r["triangles"])
+        rows += prow
+        blocks.update(pblocks)
     load = budget(rows, blocks, tris)
     targets = lod_targets(rows, blocks, load)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
@@ -525,10 +616,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("logs", nargs="?")
     ap.add_argument("--plugin", default=str(REPO / "out/newworld/plugin"))
     ap.add_argument("--lodmodels", default=None, help="the derived LOD models' manifest (default: beside the plugin folder)")
+    ap.add_argument("--places", default="", help="the built places plugin, whose statics are planned too (the real run)")
     a = ap.parse_args(argv)
     lm = Path(a.lodmodels) if a.lodmodels else Path(a.plugin).parent / "lodmodels" / "manifest.json"
     if a.cmd == "build":
-        doc = build(Path(a.plugin), lodmodels=lm)
+        doc = build(Path(a.plugin), lodmodels=lm, places=Path(a.places) if a.places else None)
         print(json.dumps(doc["counts"]))
         return 0
     if a.cmd == "preflight":

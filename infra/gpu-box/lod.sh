@@ -60,10 +60,12 @@ SMALL=; [ "${1:-}" = selftest ] && SMALL=1
 if [ -n "$SMALL" ]; then
   # the small world: built here under the stage tools' own names (src), sent under the play machine's (plug)
   root=out/newworld-small; src=$root/plugin; plug=$root/play/plugin; WORLD=ArgoniaSmallWorld; ESM=$WORLD.esm
-  MWORK='C:\argonia\lod-small'; MESM="$MWORK\\$ESM"; PSX="-World $WORLD -Small"
+  MWORK='C:\argonia\lod-small'; MESM="$MWORK\\$ESM"; PSX="-World $WORLD -Small"; PLACES=
 else
   root=out/newworld; src=$root/plugin; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
+  # the places plugin, loaded after the world file in the real run: its statics are planned and its bytes keyed
+  PLACES=out/places/plugin/ArgoniaNWPlaces.esp; [ -f "$PLACES" ] || PLACES=
 fi
 # the worldspaces the file holds (docs/design/worldspaces.md: the mainland, then each isle, from the plan beside it),
 # made in one run of each tool; WORLD stays the first, which names the small world's file (its mainland renamed, its
@@ -85,7 +87,7 @@ lm=$root/lodmodels   # the derived far-off models: manifest.json and a Data-shap
 plan_files() { ls "$plug"/map/DynDOLOD_SSE_* 2>/dev/null; }  # nwmap apply's TexGen billboard and DynDOLOD rule files
 KEYS=
 keys() {  # each step's key (lodkeys.py), computed once a call of this script
-  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys --plugin "$plug" --preset "$PRESET" --lodmodels "$lm/manifest.json" --esm "$ESM" --world "$WORLDS")
+  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys --plugin "$plug" --preset "$PRESET" --lodmodels "$lm/manifest.json" --esm "$ESM" --world "$WORLDS" --places "$PLACES")
 }
 proof() { keys; "$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["proof"][sys.argv[2]])' "$KEYS" "$1"; }
 # the code keys the small world's selftest recorded on the machine, one "<step>=<key>" a line
@@ -126,7 +128,7 @@ do_map() {
   mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
   "$PY" -m tools.newworld.world.mapdata build --plugin "$plug"
   do_models
-  "$PY" -m tools.newworld.world.lodplan build --plugin "$plug" --lodmodels "$lm/manifest.json" >/dev/null
+  "$PY" -m tools.newworld.world.lodplan build --plugin "$plug" --lodmodels "$lm/manifest.json" --places "$PLACES" >/dev/null
   dotnet "$bin/ArgoniaPlugin.dll" nwmap apply "$esm" "$plug/map" "$data"
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$esm" "$plug/map" | tee "$out/map-check.txt"
   if [ "${NW_UPLOAD:-1}" = 1 ]; then
@@ -181,6 +183,12 @@ do_send() {  # each file only when the machine's copy differs
     # the machine's copy, read back after the send: the verifier's deploy row compares it with the build
     [ -n "$SMALL" ] || case "$f" in *.esm) mkdir -p "$repo/out/newworld/verify"; echo "$have" > "$repo/out/newworld/verify/play-esm.sha256" ;; esac
   done
+  # the places plugin is laid by places_deploy.sh alone (with its SEQ and scripts); the LOD is made over the one laid
+  if [ -n "$PLACES" ]; then
+    have=$("$run" ps "(Get-FileHash 'C:\\argonia\\ours\\newworld\\ArgoniaNWPlaces.esp' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tr 'A-F' 'a-f' | tail -1)
+    [ "$have" = "$(sha256sum "$PLACES" | cut -c1-64)" ] || { echo "send: the machine's ArgoniaNWPlaces.esp is not the build's: infra/gpu-box/places_deploy.sh first" >&2; exit 1; }
+    echo "send: ArgoniaNWPlaces.esp current"
+  fi
   # the LOD plan files (small): sent whole each time, old ones removed first
   [ -n "$(plan_files)" ] || { echo "send: no $plug/map/DynDOLOD_SSE_* (lod.sh map)" >&2; exit 1; }
   "$run" ps "Remove-Item $MWORK\\DynDOLOD_SSE_* -EA SilentlyContinue" >/dev/null

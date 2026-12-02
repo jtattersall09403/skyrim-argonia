@@ -83,6 +83,18 @@ def test_a_change_to_placed_references_alone_reruns_dyndolod_and_not_terrain(tmp
     assert (ti, xi) == (t0, x0) and di != d0
 
 
+def test_a_places_build_reruns_dyndolod_alone(tmp_path):
+    keys(tmp_path, esm())
+    plugin, esp = tmp_path / "plugin", tmp_path / "ArgoniaNWPlaces.esp"
+    k = lambda p: lodkeys.keys(plugin, "Medium", "", SETTINGS, TOOLS, places=p)  # noqa: E731
+    esp.write_bytes(b"one")
+    a = k(str(esp))
+    esp.write_bytes(b"two")
+    b = k(str(esp))
+    assert (a["terrain"], a["texgen"]) == (b["terrain"], b["texgen"]) and a["dyndolod"] != b["dyndolod"]
+    assert k("")["dyndolod"] not in (a["dyndolod"], b["dyndolod"])  # the small world loads no places
+
+
 def test_what_the_map_stage_writes_reruns_nothing(tmp_path):
     # the map's box, a teleport marker moved, a cell named for its teleport: no LOD is made from any of them
     k0 = keys(tmp_path, esm())

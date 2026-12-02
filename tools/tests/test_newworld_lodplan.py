@@ -73,6 +73,22 @@ def test_full_models_are_refused_past_tamriels_per_block_budget():
     assert rows[1]["heavy"] and not rows[0].get("heavy")  # the refused model is owed a LOD model
 
 
+def test_a_places_large_buildings_get_full_model_lod_and_its_small_pieces_and_trees_none():
+    def ref(base, model, obnd, x=100.0):
+        return {"base": base, "edid": base.split(":")[0], "model": model, "obnd": obnd, "pos": [x, 0.0, 0.0]}
+    house = [-600, -600, 0, 600, 600, 700]  # diagonal ~1840, 700 high
+    refs = [ref("H:KotM.esp", "argonia\\blackwood\\house1.nif", house), ref("H:KotM.esp", "argonia\\blackwood\\house1.nif", house, 5000.0),
+            ref("T:KotM.esp", "landscape\\trees\\mangrove.nif", house), ref("P:KotM.esp", "clutter\\post.nif", [-20, -20, 0, 20, 20, 300]),
+            ref("C:Skyrim.esm", "landscape\\rocks\\rockcliff02.nif", house), ref("R:Skyrim.esm", "landscape\\rocks\\rockl01.nif", house)]
+    read = lambda p: b"x" if p == "landscape\\rocks\\rockcliff02_lod.nif" else None  # noqa: E731
+    rows, blocks = lodplan.place_rows(refs, read, set())
+    got = {r["edid"]: r["mech"] for r in rows}
+    assert got == {"H": "object", "T": "none", "P": "none", "C": "own", "R": "none"}
+    h = next(r for r in rows if r["edid"] == "H")
+    assert h["refs"] == 2 and h["key"] == "H:KotM.esp" and not h["lod8"]
+    assert blocks["places:H:KotM.esp"][4] == collections.Counter({(0, 0): 2})  # both in LOD4 block (0, 0)
+
+
 def _coverage(tmp_path, plan_rows, billboards, export_rows):
     import json
     plugin, logs = tmp_path / "plugin", tmp_path / "logs"

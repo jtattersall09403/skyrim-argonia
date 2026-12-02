@@ -38,6 +38,7 @@ files the tools read. Change the plan there, never in a tool's window.
 | Statics with LOD models of their own (cliffs, mountain trims, cairns, cypresses: `lod_models.json`) | Object LOD from those models | Nothing: DynDOLOD finds `<model>_lod_N.nif` by name |
 | Large statics without LOD models, where the block budget allows | Object LOD from the full model at LOD4 (cliffs also LOD8) | A mesh rule in our rule file |
 | Heavy statics: the full model is past the block budget | Object LOD from a derived LOD model at LOD4 | `lodmodels.py` derives `meshes\lod\<model>_lod_0.nif`; a mesh rule names it. A model that fails its checks is not made, and its bases get none |
+| A place's pieces (`ArgoniaNWPlaces.esp`, loaded after the world file in the real run) | The same mechanisms: LOD models of their own found by name; a large static without (a house, a tower, a temple, a hull: bounds diagonal 1,024 units and 256 high) the full model at LOD4 within the same block budget, a heavy one a derived LOD model; static trees and plants, small pieces and small rocks none; a place's TREE gets tree LOD only where the world already billboards its base | `lodplan.py --places` reads the built plugin's enabled exterior statics; `lod.sh` passes it in the real run, never in the small world (whose file stands in for the places plugin's master) |
 | Skyrim's own no-LOD families (small rocks, rock piles), harvestable flora, things under 512 units, ground cover under 256 units high | None | Drawn in the loaded cells only, as in Skyrim |
 
 DynDOLOD does not decimate, so what a rule adds to one LOD block is capped at what Skyrim's own object LOD carries
@@ -68,7 +69,7 @@ and stops at the first breach:
 | `prepare` | machine | The NewWorld profile laid fresh without our LOD; the outputs that stand linked into Data again | Runs when a step will | 1 min |
 | `terrain` | machine | xLODGen, then our mesh pass | The ESM's land, water, cell grid and ground textures (each land texture and the texture set it names); the `.lod`; the xLODGen archive; `terrain.tool` for the tool run, `terrain.post` for our pass | 34 min, then 82 s |
 | `texgen` | machine | TexGen with our billboard files, then every planned billboard checked | The billboard files; the ESM's tree and static base records; the DynDOLOD archives; `texgen.tool`, `texgen.post` | 6 min |
-| `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models | The whole ESM bar markers and names; the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
+| `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models, over the world file and the places plugin | The whole ESM bar markers and names; the places plugin's bytes (the one `places_deploy.sh` laid: `lod.sh send` stops when the machine's differs from the build's); the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
 | `collect` | machine | The three outputs into the derived mod folder; the profile laid again with it | Skipped when the mod holds the three keys | 2 min |
 | `check` | both | Every expected terrain LOD file a level; then the plan's coverage | | seconds |
 | `archive` | build VM | The mod folder and the LOD models to the private bucket | The three keys | 2 min |
@@ -80,7 +81,7 @@ own: a change reaches only the steps that read it.
 
 | A change to | Reruns | Leaves alone |
 |---|---|---|
-| Placed references only (places built, plants scattered again with the same bases) | `dyndolod`, `collect` | `terrain`, `texgen` |
+| Placed references only (places built and laid by `places_deploy.sh`, plants scattered again with the same bases) | `map` (the plan reads the places), `dyndolod`, `collect` | `terrain`, `texgen` |
 | A re-place or a navmesh rebuild (land, water and ground paint as they were) | `dyndolod`, `collect`; `texgen` only when a tree or static base is new or changed | `terrain`, always: every record keeps its registered form id (the skill `world-build`) |
 | Edits of placed things, one thing or every thing of a base (`seat`, `drop`) (the skill `world-build`, [changes.md](../world-build/changes.md)) | `dyndolod`, `collect`, once for a session's edits; `texgen` only when an edit brings a tree or static base new to the world. Without the run an edit shows in the loaded cells and not far off: a seated or dropped tree's billboard stands where it stood | `terrain`, always |
 | A new or changed tree base, or the billboard plan | `texgen`, `dyndolod`, `collect` | `terrain` |

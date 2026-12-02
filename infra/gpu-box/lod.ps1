@@ -341,6 +341,8 @@ function Lay-Small-Data {
   }
   if (-not (Test-Path $WorldFile)) { throw "prepare: no $WorldFile (lod.sh sends it)" }
   Copy-Item $WorldFile "$Data\$World.esm"
+  # the small world stands in for the world file, so the real one and the places plugin (whose master it is) are left
+  # out; the real run loads both, and its places' pieces get their LOD there
   $rows = @(Get-Content "$Prefs\Plugins.txt" | ? { $_ -notmatch 'ArgoniaNewWorld\.esm|ArgoniaNWPlaces\.esp' }) + "*$World.esm"
   Set-Content $PluginsFile $rows -Encoding ASCII
   Say "small Data: $n files linked from the game's Data ($($skip.Count) of our LOD mod and the real world left out), $World.esm laid"
@@ -477,6 +479,8 @@ switch ($Step) {
     if ($Small) { Lay-Small-Data; foreach ($w in $Worlds) { Copy-Into-Data "$Work\$w.lod" "LODSettings\$w.lod" } }
     foreach ($w in $Worlds) { if (-not (Test-Path "$Data\LODSettings\$w.lod")) { throw "prepare: LODSettings\$w.lod not laid in Data" } }
     if (-not (Test-Path "$Data\$(Split-Path $WorldFile -Leaf)")) { throw "prepare: $(Split-Path $WorldFile -Leaf) not in Data (lod.sh sends it)" }
+    # the real run's places: their pieces' LOD is made with the world's, so the places plugin must be loaded
+    if (-not $Small -and (Test-Path "$Root\ours\newworld\ArgoniaNWPlaces.esp") -and -not (Get-Content $PluginsFile | ? { $_ -match '^\*ArgoniaNWPlaces\.esp$' })) { throw 'prepare: ArgoniaNWPlaces.esp not enabled in Plugins.txt' }
     Link-Resources
     # the outputs that stand, into the fresh Data: DynDOLOD culls under the terrain LOD and reads TexGen's textures
     foreach ($s in 'terrain', 'texgen') { if (Test-Path "$Work\out\$s.key") { Say "kept: $s ($((Get-Content "$Work\out\$s.key" -Raw).Trim()))"; Link-Into-Data $Out[$s] } }
