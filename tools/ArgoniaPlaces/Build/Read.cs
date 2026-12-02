@@ -162,7 +162,7 @@ static class Read
                 ["refs"] = c.Temporary.Concat(c.Persistent).Select(r => { var d = C.Ref(r, null); if (r is IPlacedNpcGetter) d["actor"] = true; return d; }).ToList(),
             });
         }
-        var ltex = m.LandscapeTextures.Select(t => new Dictionary<string, object?> { ["fk"] = C.Key(t.FormKey), ["edid"] = t.EditorID }).ToList();
+        var ltex = m.LandscapeTextures.Select(t => new Dictionary<string, object?> { ["fk"] = C.Key(t.FormKey), ["edid"] = t.EditorID, ["grass"] = t.Grasses?.Count ?? 0 }).ToList();
         C.WriteJson(outPath, new Dictionary<string, object?>
         {
             ["worldspace"] = C.Key(ws.FormKey), ["world_edid"] = ws.EditorID, ["top_cell"] = ws.TopCell == null ? null : C.Key(ws.TopCell.FormKey),

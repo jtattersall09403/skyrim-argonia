@@ -9,7 +9,8 @@ from tools.newworld.world import roadpaint as rp
 
 W = "ArgoniaNewWorld.esm:"
 NAMES = ["gravel_track", "mud_track", "verge", "swamp_mud", "forest_floor", "moss", "rock", "sand", "meadow", "silt"]
-LTEX = [{"edid": f"ANW_Ground_{n}", "fk": f"{W}{900 + i:06X}"} for i, n in enumerate(NAMES)]
+GRASSY = {"swamp_mud", "forest_floor", "moss", "meadow"}
+LTEX = [{"edid": f"ANW_Ground_{n}", "fk": f"{W}{900 + i:06X}", "grass": int(n in GRASSY)} for i, n in enumerate(NAMES)]
 KEY = {n: f"{W}{900 + i:06X}" for i, n in enumerate(NAMES)}
 LINE = [[100.0, 100.0], [900.0, 100.0]]
 FLAT = base64.b64encode(bytes(33 * 33)).decode()
@@ -78,7 +79,7 @@ def test_a_texture_picked_by_key_is_the_one_painted():
     used = {la["texture"] for quads in out.values() for q in quads for la in q["layers"]} | {q["base"] for quads in out.values() for q in quads}
     assert KEY["swamp_mud"] in used and KEY["gravel_track"] not in used
     out = plan("Black Marsh.esm:0A1B2C")   # a master's own road texture
-    assert not build.PROBLEMS and any(la["texture"] == "Black Marsh.esm:0A1B2C" for quads in out.values() for q in quads for la in q["layers"])
+    assert not build.PROBLEMS and any("Black Marsh.esm:0A1B2C" in [q["base"]] + [la["texture"] for la in q["layers"]] for quads in out.values() for q in quads)
 
 
 def test_a_texture_of_a_plugin_that_is_not_loaded_is_a_listed_problem():
@@ -159,6 +160,20 @@ def test_a_trodden_walk_is_walked_and_never_painted():
     out = build.plan_paths([{"id": "p.1", "kind": "path", "style": "trodden", "points": LINE, "width": 160}],
                            facts(), walked)
     assert out == {} and (0, 0) in walked
+
+
+def test_a_quadrant_a_path_reaches_never_stands_on_a_grassy_base_and_its_picture_is_unchanged():
+    # the engine grows a quadrant's base texture's grass all over the quadrant (tools/newworld/world/groundtex.py)
+    out = plan("dirt", facts(("meadow", "forest_floor")))
+    assert not build.PROBLEMS
+    grassy = {KEY[n] for n in GRASSY}
+    reached = [q for quads in out.values() for q in quads
+               if max(composite(q).get(KEY[n], np.zeros(289)).max() for n in rp.ROAD_SETS["forest"]) >= 0.5]
+    assert reached and all(q["base"] not in grassy for q in reached)
+    for q in reached:   # the grassy ground stays off the road, an alpha layer of its own weight
+        w = composite(q)
+        assert w[KEY["meadow"]].max() > 0.3
+        assert np.abs(sum(w.values()) - 1).max() < 0.02
 
 
 def test_two_clear_rows_naming_one_world_ref_are_named_plainly(monkeypatch):

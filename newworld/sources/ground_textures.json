@@ -1,0 +1,18 @@
+{
+  "about": "The ground's texture sets and the grass rule on roads, read by the world file's writer (tools/ArgoniaPlugin/GroundTextures.cs) and the places build (tools/places/build.py), checked by tools/newworld/world/groundtex.py. normals: a ground material whose source texture set names no normal map (BM&V's name the colour texture in the normal slot, which lights the ground dark and glossy, the road's 'black tarmac') gets this normal, its own _n where one is held, else a held normal of a like material. road_grass: in a quadrant where a road layer reaches road_quadrant_opacity, the base is never a grassy texture (the engine grows the base's grass over the whole quadrant), and on a vertex the road holds to road_vertex_opacity, grassy layers weigh at most grass_on_road_max (Skyrim.esm's road vertices: p99 0.083).",
+  "road_grass": {"road_quadrant_opacity": 0.5, "road_vertex_opacity": 0.9, "grass_on_road_max": 0.1},
+  "normals": {
+    "gravel_track": {"normal": "dirtroad01_n.dds", "why": "its own"},
+    "sand_track": {"normal": "landscape\\sand\\Sand06_n.dds", "why": "its own"},
+    "sand": {"normal": "landscape\\sand\\Sand03_n.dds", "why": "its own"},
+    "dark_grass_rocks": {"normal": "landscape\\darklandgrassrocks_n.dds", "why": "its own"},
+    "rock2": {"normal": "vvardenfell\\rm\\rm_rock02_n.dds", "why": "its own"},
+    "red_rock": {"normal": "landscape\\Rocks\\RedRock04_n.dds", "why": "its own"},
+    "moss": {"normal": "Landscape\\ReachMoss01_N.dds", "why": "no own normal; a moss floor"},
+    "wet_rock_moss": {"normal": "Landscape\\TundraRocks01_N.dds", "why": "no own normal; rocks in grass"},
+    "swamp_mud": {"normal": "Landscape\\RiverMud_N.dds", "why": "no own normal; the same river mud"},
+    "dirt_grass": {"normal": "Landscape\\FieldDirtGrass01_N.dds", "why": "no own normal; the vanilla texture it repaints"},
+    "rock": {"normal": "Landscape\\Rocks01_N.dds", "why": "no normal slot; a rock face"},
+    "pale_rock": {"normal": "Landscape\\Mountains\\MountainSlab01_N.dds", "why": "no normal slot; the vanilla slab it repaints"}
+  }
+}

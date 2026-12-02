@@ -1,0 +1,35 @@
+"""The grass rule on roads and the ground's normal maps (tools/newworld/world/groundtex.py)."""
+import json
+
+import numpy as np
+
+from tools.newworld.world import groundtex as g
+
+GRASSY, ROAD = {"meadow", "moss"}, {"gravel", "verge"}
+
+
+def test_a_road_quadrant_on_a_grassy_base_takes_the_heaviest_grassless_road_texture_as_base():
+    keys = ["meadow", "gravel", "verge", "rock"]
+    w = np.zeros((289, 4))
+    w[:, 0], w[:, 1], w[:, 2], w[:, 3] = 0.5, 0.3, 0.1, 0.1
+    w[0, 1] = 0.9
+    assert g.choose_base([0, 1, 2, 3], keys, w, GRASSY, ROAD) == [1, 0, 2, 3]
+
+
+def test_a_quadrant_no_road_reaches_keeps_its_order():
+    keys = ["meadow", "gravel"]
+    w = np.full((289, 2), 0.2)
+    assert g.choose_base([0, 1], keys, w, GRASSY, ROAD) == [0, 1]
+
+
+def test_the_check_fails_a_grassy_base_and_grass_on_the_road_line():
+    lay = [("gravel", {i: 0.95 for i in range(289)}), ("moss", {0: 0.05})]
+    assert g.quadrant_faults("meadow", lay, GRASSY, ROAD) == ["a road quadrant on a grassy base"]
+    assert g.quadrant_faults("rock", lay, GRASSY, ROAD) == []
+    lay = [("gravel", {0: 0.9}), ("moss", {0: 0.3})]
+    assert g.quadrant_faults("rock", lay, GRASSY, ROAD) == [f"1 road vertices under grassy weight over {g.rule()['grass_on_road_max']}"]
+
+
+def test_every_normal_the_sources_give_is_a_normal_map():
+    for mid, n in json.loads(g.SOURCES.read_text())["normals"].items():
+        assert n["normal"].lower().endswith("_n.dds"), mid

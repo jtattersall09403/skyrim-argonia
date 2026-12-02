@@ -76,7 +76,9 @@ back of another building.
 3. **The main street and the rest by level.** One main street: the world's road where it runs through, carried on
    to the centre by a painted street (`kind` street, `style` street, 256 wide). A second street is narrower and
    lighter (192, `style` path). Lanes are 192, painted as paths, and each serves several houses; a door's or an
-   outlier's own walk is 128, trodden. Where two streets meet, make the junction deliberate (a widening, a lamp
+   outlier's own walk is 128, painted as a path. Every street, lane and walk on the ground is painted, so a player
+   sees where the town's ways run and no grass stands on them; a walk that runs out of texture slots beside a
+   square takes the square's own texture (its `style` the land texture's key). Where two streets meet, make the junction deliberate (a widening, a lamp
    post). A street is laid a stretch at a time on the plan, then `look <place> probe --all` says what stands in it,
    then `look <place> along <street> [--no-plants]` shows it end to end at eye height.
 4. **Nothing on the road.** No building stands on the world road's painted bed: move it off to front the road (by
@@ -147,8 +149,10 @@ What a hand must keep true for it:
   to its arrival (a `paths.jsonl` row the drafter adds, its points on the walked surface). Where the source's own mesh
   is unlinked patches and gives no walk, route each door's walk over the place's BUILT mesh (after a build), from the
   door's landing along the mesh's own portals, and key the row's `from` as the check keys the door (its `src`, else
-  its id). A walk is painted onto the ground by its style; `trodden` paints nothing: the world's ground is repainted
-  only where a check, a walk or a plain fault needs it, never to tidy it.
+  its id). A walk is painted onto the ground by its style. The build keeps grass off it by the world's own rule: a
+  quadrant a walk reaches stands on a grassless base (the engine grows a base texture's grass over its whole
+  quadrant), the grassy ground kept as a layer of its own weight, so grass stands up to the verge
+  (`tools/newworld/world/groundtex.py`). `trodden` paints nothing and is for a walk on a deck or a floor only.
 - Patrols are the source's own marker chains, kept where they still run on our place; a chain across water or a
   pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points).
 - People's ways between their stops follow the walks: the paths and walks are preferred-path triangles on the built

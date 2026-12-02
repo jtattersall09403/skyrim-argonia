@@ -149,6 +149,7 @@ WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/New
              "src:newworld/sources/music/records.json", "src:newworld/sources/music/pieces.json",
              "src:newworld/sources/atmosphere/regions.json", "src:tools/ArgoniaPlugin/NewWorldAlarm.cs",
              "src:tools/ArgoniaPlugin/NewWorldWorldspaces.cs", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json",
+             "src:tools/ArgoniaPlugin/GroundTextures.cs", "src:newworld/sources/ground_textures.json",
              "db:place[id,place_kind_id,region_id,world_x,world_y,footprint_radius_m]",
              IDSPACE + "#music,soundscape,worldspaces", "out:newworld/cell_region.json", "out:newworld/terrain/build.json")
 # A stage reads of the table only the rows it allocates from (`#row,row`): a row added for another stage moves none.
@@ -470,7 +471,8 @@ STAGES: tuple[Stage, ...] = (
                 ("tools/newworld/world/world.sh", "isles")),
           checks=(("tools/newworld/world/world.sh", "check"),
                   (PY, "-m", "tools.newworld.ecology.loot_check", "--esm", PLUGIN + "/ArgoniaNewWorld.esm"),
-                  (PY, "-m", "tools.newworld.world.smithing", "check", "--out", PLUGIN)),
+                  (PY, "-m", "tools.newworld.world.smithing", "check", "--out", PLUGIN),
+                  (PY, "-m", "tools.newworld.world.groundtex", "--no-places", "--esm", PLUGIN + "/ArgoniaNewWorld.esm")),
           reads=(LAND, "out:newworld/plugin/patch/land", "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json", CELLS,
                  "out:newworld/plugin/atmosphere.json", FLORA, "out:newworld/plugin/refs/flora/bases.json",
                  "out:newworld/plugin/refs/mist", "out:newworld/plugin/refs/shore", "out:newworld/plugin/navmesh/build.json#sha256",
@@ -481,7 +483,7 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/dressing/manifest.json", "out:newworld/plugin/smithing/records.json",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", f"ext:{GAME}/Black Marsh.esm", LAID,
                  "src:tools/newworld/world/world.sh", "src:tools/newworld/ecology/loot_check.py", "src:tools/argonia_world/esm.py", FORMIDS),
-          check_reads=("src:tools/newworld/world/smithing.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/extract.py",
+          check_reads=("src:tools/newworld/world/smithing.py", "src:tools/newworld/world/groundtex.py", "src:tools/newworld/world/roadpaint.py", "src:tools/places/assets/resolve.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/extract.py",
                        "src:tools/places/stock/__init__.py", "src:tools/places/stock/records.py", "src:tools/places/stock/split.py"),
           adds=(FORMIDS,),
           writes=("out:newworld/plugin/ArgoniaNewWorld.esm", "out:newworld/plugin/ArgoniaNewWorld.json",

@@ -166,6 +166,9 @@ static class NewWorld
         if (texMan.GetProperty("build_id").GetString() != man.BuildId) throw new InvalidDataException("tex shards are another terrain build");
         int qBytes = texMan.GetProperty("quad_bytes").GetInt32(), maxL = texMan.GetProperty("max_layers").GetInt32();
         var matKeys = new List<FormKey>();
+        var gt = GroundTextures.Load(GroundTextures.SourcesNear(idsPath));
+        var grassyMat = new HashSet<int>();
+        var roadMat = new HashSet<int>();
         foreach (var m in JsonDocument.Parse(File.ReadAllText(Path.Combine(texDir, "materials.json"))).RootElement.EnumerateArray())
         {
             var spec = m.GetProperty("ltex").GetString()!.Split(':');
@@ -175,6 +178,12 @@ static class NewWorld
             lt.EditorID = "ANW_Ground_" + m.GetProperty("id").GetString();
             var ts = lt.TextureSet.FormKey;  // our own TXST too, so the ground's diffuse paths read from this plugin alone
             if (!ts.IsNull && ts.ModKey != modKey) lt.TextureSet.SetTo(fc.Get(ts, ts.ModKey.FileName, forceCopy: true));
+            var mid = m.GetProperty("id").GetString()!;
+            // a source texture set whose normal slot names no normal map (BM&V's name the colour texture there, which
+            // lights the ground dark and glossy): its normal from newworld/sources/ground_textures.json
+            if (gt.Normals.TryGetValue(mid.Split('~')[0], out var nrm) && mod.TextureSets.TryGetValue(lt.TextureSet.FormKey, out var ownTs))
+                ownTs.NormalOrGloss = nrm;
+            if (m.GetProperty("road").GetBoolean()) roadMat.Add(matKeys.Count);
             lt.Grasses.Clear();
             foreach (var gs in m.GetProperty("grass").EnumerateArray().Select(x => x.GetString()!.Split(':')))
             {
@@ -184,8 +193,10 @@ static class NewWorld
                 if (gs[0] == "FlowerFields.esp" && mod.Grasses.TryGetValue(gk, out var gr) && gr.Density > FlowerGrassDensity) gr.Density = FlowerGrassDensity;
                 lt.Grasses.Add(new FormLink<IGrassGetter>(gk));
             }
+            if (lt.Grasses.Count > 0) grassyMat.Add(matKeys.Count);
             matKeys.Add(key);
         }
+        var roadBase = new RoadBase(roadMat, grassyMat, gt);
         // water types, regions and weather, placed refs (tools/newworld/world/cells.py)
         var plugDir = Path.GetDirectoryName(man.Dir)!;
         var cj = JsonDocument.Parse(File.ReadAllText(Path.Combine(plugDir, "cells.json"))).RootElement;
@@ -279,7 +290,7 @@ static class NewWorld
                     VertexHeightMap = new LandscapeVertexHeightMap { Offset = BitConverter.ToSingle(buf, o), HeightMap = hm },
                     VertexNormals = nm,
                     VertexColors = cm,
-                    Layers = GroundLayers(tbuf, i * 4 * qBytes, qBytes, maxL, matKeys),
+                    Layers = GroundLayers(tbuf, i * 4 * qBytes, qBytes, maxL, matKeys, roadBase),
                 };
                 var c = new Cell(K(IdCells + 2 * k), Rel)
                 {
@@ -746,22 +757,22 @@ static class NewWorld
 
     // One cell's LAND layers from its 4 tex quadrants: per quadrant one base (BTXT, layer 0xFFFF) then alpha layers
     // 0..n-2 (ATXT + VTXT, only non-zero points), in the shard's order.
-    static ExtendedList<BaseLayer> GroundLayers(byte[] t, int off, int qBytes, int maxL, List<FormKey> mats)
+    static ExtendedList<BaseLayer> GroundLayers(byte[] t, int off, int qBytes, int maxL, List<FormKey> mats, RoadBase roadBase)
     {
         var layers = new ExtendedList<BaseLayer>();
         for (var q = 0; q < 4; q++)
         {
-            int o = off + q * qBytes, n = t[o];
+            var (bm, alphas) = roadBase.Apply(RoadBase.Decode(t, off + q * qBytes, maxL));
             var quad = Quads[q];
-            layers.Add(new BaseLayer { Header = new LayerHeader { Texture = new FormLink<ILandscapeTextureGetter>(mats[t[o + 1]]), Quadrant = quad, LayerNumber = 0xFFFF } });
-            for (var k = 1; k < n; k++)
+            layers.Add(new BaseLayer { Header = new LayerHeader { Texture = new FormLink<ILandscapeTextureGetter>(mats[bm]), Quadrant = quad, LayerNumber = 0xFFFF } });
+            for (var k = 0; k < alphas.Count; k++)
             {
                 var ad = new ExtendedList<AlphaLayerData>();
-                int a = o + 1 + maxL + (k - 1) * 289;
-                for (ushort p = 0; p < 289; p++) if (t[a + p] > 0) ad.Add(new AlphaLayerData { Position = p, Opacity = t[a + p] / 255f });
+                var op = alphas[k].Op;
+                for (ushort p = 0; p < 289; p++) if (op[p] > 0) ad.Add(new AlphaLayerData { Position = p, Opacity = op[p] / 255f });
                 layers.Add(new AlphaLayer
                 {
-                    Header = new LayerHeader { Texture = new FormLink<ILandscapeTextureGetter>(mats[t[o + 1 + k]]), Quadrant = quad, LayerNumber = (ushort)(k - 1) },
+                    Header = new LayerHeader { Texture = new FormLink<ILandscapeTextureGetter>(mats[alphas[k].Mat]), Quadrant = quad, LayerNumber = (ushort)k },
                     AlphaLayerData = ad,
                 });
             }
@@ -901,8 +912,11 @@ static class NewWorld
         var texDirC = Path.Combine(Path.GetDirectoryName(man.Dir)!, "tex");
         var texManC = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDirC, "manifest.json"))).RootElement;
         int qBytesC = texManC.GetProperty("quad_bytes").GetInt32(), maxLC = texManC.GetProperty("max_layers").GetInt32();
-        var matEdid = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDirC, "materials.json"))).RootElement.EnumerateArray()
-            .Select(m => "ANW_Ground_" + m.GetProperty("id").GetString()).ToList();
+        var matRows = JsonDocument.Parse(File.ReadAllText(Path.Combine(texDirC, "materials.json"))).RootElement.EnumerateArray().ToList();
+        var matEdid = matRows.Select(m => "ANW_Ground_" + m.GetProperty("id").GetString()).ToList();
+        // the written quadrants against the shards as GroundLayers turns them: a road quadrant's base is grassless
+        var roadBaseC = RoadBase.FromRows(matRows, GroundTextures.Load(GroundTextures.SourcesNear(esmPath)));
+        long roadQuads = 0, roadGrassBase = 0, roadGrassOver = 0;
         var shardRow = new Dictionary<int, byte[]>(); long texDiff = 0, texQuads = 0;
         var watrCells = new Dictionary<string, int>(); long regionCells = 0, cellsAll = 0;
         var regionName = mod.Regions.ToDictionary(r => r.FormKey, r => r.EditorID ?? "");
@@ -943,15 +957,27 @@ static class NewWorld
                     int gx = cg.Point.X, gy = cg.Point.Y;
                     if (!shardRow.TryGetValue(gy, out var t))
                         shardRow[gy] = t = File.ReadAllBytes(Path.Combine(texDirC, $"cy{(gy < 0 ? "-" : "+")}{Math.Abs(gy):000}.bin"));
-                    int o = (gx - cx0) * 4 * qBytesC + Array.IndexOf(Quads, g.Key) * qBytesC, n = t[o];
-                    bool same = n == 1 + alphas.Count && ours[bases[0].Header!.Texture.FormKey].EditorID == matEdid[t[o + 1]];
-                    for (var k = 1; same && k < n; k++)
+                    int o = (gx - cx0) * 4 * qBytesC + Array.IndexOf(Quads, g.Key) * qBytesC;
+                    var shard = RoadBase.Decode(t, o, maxLC);
+                    var (wb, wa) = roadBaseC.Apply(shard);
+                    bool same = wa.Count == alphas.Count && ours[bases[0].Header!.Texture.FormKey].EditorID == matEdid[wb];
+                    var written = new List<(int Mat, byte[] Op)>();
+                    for (var k = 0; same && k < wa.Count; k++)
                     {
-                        var al = alphas[k - 1];
+                        var al = alphas[k];
                         var op = new byte[289];
                         foreach (var pnt in al.AlphaLayerData!) op[pnt.Position] = (byte)Math.Round(pnt.Opacity * 255f);
-                        same = ours[al.Header!.Texture.FormKey].EditorID == matEdid[t[o + 1 + k]]
-                               && op.AsSpan().SequenceEqual(t.AsSpan(o + 1 + maxLC + (k - 1) * 289, 289));
+                        same = ours[al.Header!.Texture.FormKey].EditorID == matEdid[wa[k].Mat] && op.AsSpan().SequenceEqual(wa[k].Op);
+                        written.Add((wa[k].Mat, op));
+                    }
+                    // grass off the road: a quadrant a road reaches has a grassless base, and no grassy layer weighs
+                    // more than the threshold where the road holds the vertex (RoadBase, ground_textures.json)
+                    if (same && roadBaseC.IsRoad(shard.Alphas))
+                    {
+                        roadQuads++;
+                        if (roadBaseC.Grassy.Contains(wb) && roadGrassBase++ < 5) Fail($"cell {gx},{gy} quadrant {g.Key}: a road quadrant on a grassy base");
+                        var over = roadBaseC.GrassOnRoad(wb, written);
+                        if (over > 0 && roadGrassOver++ < 5) Fail($"cell {gx},{gy} quadrant {g.Key}: {over} road vertices under grassy weight over the threshold");
                     }
                     texQuads++;
                     if (!same && texDiff++ < 5) Fail($"cell {gx},{gy} quadrant {g.Key}: the written layers are not the painted shard's");
@@ -967,7 +993,7 @@ static class NewWorld
         Console.WriteLine($"  seams {seamEdges} edges, {seamBad} mismatches; VHGT overflow pairs before/after limiter {stats.GetProperty("overflow_pairs_before")}/{stats.GetProperty("overflow_pairs_after")}, limited vertices {stats.GetProperty("limited_vertices")}");
         Console.WriteLine($"  water: WRLD default {ws.LandDefaults?.DefaultWaterHeight}, cells off {wrongWater}; {markerLine}; coc {StartCell} (unique)");
         Console.WriteLine($"  masters {string.Join(", ", masters)}; {links} links, {badLinks} into asset-only plugins");
-        Console.WriteLine($"  ground: {quads} quadrants, layers per quadrant (base + alpha) {string.Join(" ", layerHist.Select((n, i) => $"{i}:{n}").Skip(1))}, bad {badLayers}; {texQuads - texDiff}/{texQuads} equal to the painted shards; our LTEX {ours.Count} ({grassy} with grass)");
+        Console.WriteLine($"  ground: {quads} quadrants, layers per quadrant (base + alpha) {string.Join(" ", layerHist.Select((n, i) => $"{i}:{n}").Skip(1))}, bad {badLayers}; {texQuads - texDiff}/{texQuads} equal to the painted shards; road quadrants {roadQuads} (grassy base {roadGrassBase}, grass on the road {roadGrassOver}); our LTEX {ours.Count} ({grassy} with grass)");
         Console.WriteLine($"  water types by cell: {string.Join(", ", watrCells.OrderByDescending(x => x.Value).Take(12).Select(x => $"{x.Key} {x.Value}"))}");
         Console.WriteLine($"  regions: {mod.Regions.Count} REGN, cells with a region {regionCells}/{cellsAll}; climate {ws.Climate.FormKey}");
         Console.WriteLine($"  refs by region: {string.Join(", ", refsByRegion.OrderByDescending(x => x.Value).Select(x => $"{x.Key} {x.Value}"))}");

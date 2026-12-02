@@ -97,6 +97,14 @@ it is not ready to build.
   there and gives ids inside it alone; a range is never moved once a build has shipped its ids.
   `python3 -m tools.newworld.idspace` prints the table and judges what is built.
   Commit the file after a run that added ids (section 7).
+- **Roads carry no grass, and the ground lights true.** The engine grows a quadrant's base texture's grass over the
+  whole quadrant and an alpha layer's grass only where the layer weighs enough. So the world file's writer and the
+  places build give a quadrant a road or a walk reaches (a road layer of 0.5 somewhere) a grassless base, the
+  grassy ground an alpha layer of exactly the weight it showed: the picture is unchanged and grass stands to the
+  verge, as in Skyrim.esm (`GroundTextures.cs`, `tools/newworld/world/groundtex.py`; thresholds in
+  `newworld/sources/ground_textures.json`). Every ground texture set names a real normal map; a source's set
+  that names its colour texture there (BM&V's) takes the one that file gives it. `python -m
+  tools.newworld.world.groundtex` checks both, on the world file after the `esm` stage and with the places plugin.
 - **A terrain need is mended by a patch, not waved through.** `terrain_needs` judges every place's need on the
   base and fails on a failure that `newworld/sources/terrain_needs_accepted.json` does not name. A failing need at
   a drafted place is met by the place's own ground (the skill `place-site`); a row is added to the accepted file
