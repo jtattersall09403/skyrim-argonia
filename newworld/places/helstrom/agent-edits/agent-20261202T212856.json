@@ -1,0 +1,784 @@
+{
+ "save_id": "agent-20261202T212856",
+ "place_id": "helstrom",
+ "name": "owner #118: the Sisei-Xul's banner on a cypress pole either side of each way in (South Gate, Xanmeer Gate, East Causeway), facing the traveller",
+ "at": "2026-12-02T21:28:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83282.45,
+     88263.81,
+     459.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83273.72,
+     88267.16,
+     458.69
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83293.32,
+     88313.49,
+     465.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83257.29,
+     88219.62,
+     465.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83559.45,
+     88971.81,
+     472.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83550.72,
+     88975.16,
+     470.89
+    ],
+    "rot": [
+     0.18061,
+     5.84551,
+     2.7348
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83570.32,
+     89021.49,
+     477.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83534.29,
+     88927.62,
+     477.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76359.42,
+     55320.35,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76359.1,
+     55311.01,
+     431.69
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76308.91,
+     55314.46,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76409.4,
+     55310.95,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75599.42,
+     55352.35,
+     455.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -75599.1,
+     55343.01,
+     454.39
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75548.91,
+     55346.46,
+     461.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75649.4,
+     55342.95,
+     461.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65620.18,
+     73668.0,
+     391.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     73668.0,
+     389.79
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65612.53,
+     73718.27,
+     396.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65612.53,
+     73617.73,
+     396.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65620.18,
+     74308.0,
+     404.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65610.84,
+     74308.0,
+     402.99
+    ],
+    "rot": [
+     0.0,
+     5.81195,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED",
+    "name": "Banner of the Sisei-Xul"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65612.53,
+     74358.27,
+     409.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65612.53,
+     74257.73,
+     409.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-02T21:28:56Z"
+  }
+ ]
+}

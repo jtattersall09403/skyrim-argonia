@@ -1,0 +1,951 @@
+{
+ "save_id": "agent-20261202T214506",
+ "place_id": "helstrom",
+ "name": "owner #118: the four foreign stone-and-timber houses (smithy, levy's post, wardens' quarters, council house) swapped for the city's own stronghold houses (the council house the larger Velothi-entrance tower, with a second entrance for its back door), their doors and rooms kept; the old porch boardwalk gone; the plants left floating on old roofs removed",
+ "at": "2026-12-02T21:45:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
+    "base": "King of the Murkmire.esp:05CCD1",
+    "kind": "building",
+    "pos": [
+     -65880.0,
+     56524.0,
+     80.875
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0,
+     "foot": [
+      -518.4,
+      -501.2,
+      719.8,
+      737.4
+     ]
+    },
+    "why": "the market smithy's house (the record's gives: forge, anvil, armour bench, grindstone, smelter and tanning rack at the market smithy): the house Lilmoth's buildings stand in (MurkmireHouse06Beige), on the smith's yard's west side, its door opening east onto the yard",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SMITHYHOUSE",
+    "base": "Black Marsh.esm:1CE8FC",
+    "kind": "building",
+    "pos": [
+     -66260.83,
+     56777.01,
+     248.13
+    ],
+    "rot": [
+     0,
+     0,
+     2.5857
+    ],
+    "scale": 0.7746,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Market Smithy: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SMITHYENTRANCE",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -65663.88,
+     56798.1,
+     159.34
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Market Smithy: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -65553.1,
+     56777.0,
+     89.735
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
+     "dz": 8.86
+    }
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -65642.44,
+     56799.25,
+     89.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
+    "base": "King of the Murkmire.esp:05CCD1",
+    "kind": "building",
+    "pos": [
+     -69176.0,
+     58232.0,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0,
+     "foot": [
+      -518.4,
+      -501.2,
+      719.8,
+      737.4
+     ]
+    },
+    "why": "the levy's post (the source note: Lilmoth's guardhouse set here as the levy's post; a tribal levy keeps the guard): the house Lilmoth's buildings stand in (MurkmireHouse06Beige), by the levy's guard stand west of the market",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LEVYHOUSE",
+    "base": "Black Marsh.esm:1CE8FC",
+    "kind": "building",
+    "pos": [
+     -69556.83,
+     58485.01,
+     311.25
+    ],
+    "rot": [
+     0,
+     0,
+     2.5857
+    ],
+    "scale": 0.7746,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LEVYENTRANCE",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -68959.88,
+     58506.1,
+     222.47
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -68849.1,
+     58485.0,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
+     "dz": 8.86
+    }
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -68938.44,
+     58507.25,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.EZK9HHJ7SHHNK293XWGKGR71BN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.EZK9HHJ7SHHNK293XWGKGR71BN",
+    "base": "King of the Murkmire.esp:0D45E5",
+    "kind": "building",
+    "pos": [
+     -65737.7,
+     54235.2,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0,
+     "foot": [
+      -753.7,
+      -407.2,
+      626.8,
+      416.9
+     ]
+    },
+    "why": "the wardens' quarters behind the council house, set back from it as Lilmoth sets Dragonthorn Manor's barracks behind the manor, with room for the back door between (MurkmireHouse07Red), seated on the town's ground",
+    "need": 6,
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WARDENSHOUSE",
+    "base": "Black Marsh.esm:1CE8FC",
+    "kind": "building",
+    "pos": [
+     -66325.53,
+     54679.01,
+     313.76
+    ],
+    "rot": [
+     0,
+     0,
+     2.5857
+    ],
+    "scale": 0.7746,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WARDENSENTRANCE",
+    "base": "Black Marsh.esm:1CE8D6",
+    "kind": "building",
+    "pos": [
+     -65728.58,
+     54700.1,
+     224.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -65617.8,
+     54679.0,
+     155.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.EZK9HHJ7SHHNK293XWGKGR71BN",
+     "dz": 11.37
+    }
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -65707.14,
+     54701.25,
+     155.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38571
+    ],
+    "scale": 0.7193,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
+    "base": "King of the Murkmire.esp:05CCD1",
+    "kind": "building",
+    "pos": [
+     -64068.0,
+     54036.0,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0,
+     "foot": [
+      -518.4,
+      -501.2,
+      719.8,
+      737.4
+     ]
+    },
+    "why": "the council house of the Xeech-Leel (thieves, 9. The Council's Strongroom, 10. Two of Four, 12. The Great Heist): the house Dragonthorn Manor stands in at King of the Murkmire's Lilmoth (MurkmireHouse06Beige), on flat dry ground in the town south-east of the sacred tree, its front door opening east onto the street",
+    "need": 6,
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WZP84AFDFNRTBKGKFKGQ6T4HYJ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WZP84AFDFNRTBKGKFKGQ6T4HYJ",
+    "base": "King of the Murkmire.esp:1616CD",
+    "kind": "static",
+    "pos": [
+     -63352.5,
+     53708.2,
+     90.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
+     "dz": -53.54
+    },
+    "why": "the boardwalk off the council house's porch, laid where Lilmoth lays it at Dragonthorn Manor (MurkmireWalkwayShort01), so one walks from the porch onto the town's ground",
+    "need": 6,
+    "tier": "AGENT_INVENTED",
+    "walk": 64.0
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.COUNCILHOUSE",
+    "base": "Black Marsh.esm:1CE8D8",
+    "kind": "building",
+    "pos": [
+     -64367.78,
+     54289.01,
+     270.24
+    ],
+    "rot": [
+     0,
+     0,
+     2.88005
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.COUNCILENTRANCE",
+    "base": "Black Marsh.esm:1CE8D9",
+    "kind": "building",
+    "pos": [
+     -63840.54,
+     54287.12,
+     306.32
+    ],
+    "rot": [
+     0,
+     0,
+     4.68005
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.COUNCILENTRANCE2",
+    "base": "Black Marsh.esm:1CE8D9",
+    "kind": "building",
+    "pos": [
+     -64893.63,
+     54250.73,
+     306.32
+    ],
+    "rot": [
+     0,
+     0,
+     1.46221
+    ],
+    "scale": 0.7199,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house: the city's own stronghold house (the source's dome and mud entrance, as a working house of Helstrom is built) in place of King of the Murkmire's Lilmoth stone-and-timber house, a foreign town's building in a city no invader took (owner #118: odd stone buildings; a like-for-like swap keeping the room, door and people)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -63741.1,
+     54289.0,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
+     "dz": 8.86
+    }
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -63833.07,
+     54283.33,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08005
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -64813.0,
+     54255.0,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
+     "dz": 8.86
+    }
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -64901.37,
+     54253.94,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14539
+    ],
+    "scale": 0.7199,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.407180BV0325VSBDETNT3G5Z4Q",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.407180BV0325VSBDETNT3G5Z4Q",
+    "base": "Black Marsh.esm:155105",
+    "kind": "plant",
+    "pos": [
+     -90022.65,
+     87886.46,
+     498.35
+    ],
+    "rot": [
+     0,
+     0,
+     10.61918
+    ],
+    "scale": 1.9,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1F0159",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 3,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7QGZNKFDJG1DCEQGF70KX4TH39",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7QGZNKFDJG1DCEQGF70KX4TH39",
+    "base": "Black Marsh.esm:1961A5",
+    "kind": "plant",
+    "pos": [
+     -92472.69,
+     81724.46,
+     953.83
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEA81",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 4,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.9R0TFWZ7A0W21E2MN8FXTKBMQX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.9R0TFWZ7A0W21E2MN8FXTKBMQX",
+    "base": "Black Marsh.esm:155105",
+    "kind": "plant",
+    "pos": [
+     -92525.24,
+     81439.83,
+     941.7
+    ],
+    "rot": [
+     0.10101,
+     0.17291,
+     5.14475
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEA82",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 5,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.C8797VDNM27BC7MH10CDNNP7ES",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.C8797VDNM27BC7MH10CDNNP7ES",
+    "base": "Black Marsh.esm:155105",
+    "kind": "plant",
+    "pos": [
+     -92530.44,
+     82006.4,
+     598.13
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEAAA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 6,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HQHYDXYFA0SGEYDZP3RPE16PD0",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HQHYDXYFA0SGEYDZP3RPE16PD0",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -90362.09,
+     86768.24,
+     431.97
+    ],
+    "rot": [
+     0,
+     0,
+     9.81918
+    ],
+    "scale": 1.8,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1F017D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 7,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.YRCJQHDS316F85QKRXDVW2K999",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.YRCJQHDS316F85QKRXDVW2K999",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -92432.47,
+     82146.55,
+     718.99
+    ],
+    "rot": [
+     5.75144,
+     0.731,
+     5.0993
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEAAF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 8,
+   "at": "2026-12-02T21:45:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ZXTWFGMD2ZWV4XCDRX6ZDWKC70",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ZXTWFGMD2ZWV4XCDRX6ZDWKC70",
+    "base": "Black Marsh.esm:155105",
+    "kind": "plant",
+    "pos": [
+     -91606.06,
+     81560.19,
+     697.67
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEA7A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 9,
+   "at": "2026-12-02T21:45:06Z"
+  }
+ ]
+}
