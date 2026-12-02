@@ -1,0 +1,148 @@
+{
+ "save_id": "agent-20261202T212606",
+ "place_id": "helstrom",
+ "name": "owner #118: the gate poles stood upright",
+ "at": "2026-12-02T21:26:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE076",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -1.93732
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE078",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -1.93732
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE083",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -0.03491
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE085",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -0.03491
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE090",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -1.5708
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GATEPOLE092",
+   "call": "fault",
+   "before": {
+    "rot": [
+     1.5708,
+     0.0,
+     -1.5708
+    ]
+   },
+   "after": {
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T21:26:06Z"
+  }
+ ]
+}

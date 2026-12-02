@@ -1,0 +1,400 @@
+{
+ "save_id": "agent-20261202T212455",
+ "place_id": "helstrom",
+ "name": "owner #118: the Cipactli long banners (another place's colours) at the three ways in replaced by cypress poles for our banners",
+ "at": "2026-12-02T21:24:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK076PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK076PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -83308.0,
+     88254.0,
+     179.875
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE076",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83308.0,
+     88254.0,
+     325.27
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -1.93732
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK078PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK078PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -83585.0,
+     88962.0,
+     192.062
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.93732
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE078",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83585.0,
+     88962.0,
+     337.46
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -1.93732
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Gate, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK083PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK083PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -76360.0,
+     55338.0,
+     152.875
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE083",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76360.0,
+     55338.0,
+     298.27
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -0.03491
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK085PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK085PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -75600.0,
+     55370.0,
+     175.625
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.03491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the South Gate: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE085",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75600.0,
+     55370.0,
+     321.02
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -0.03491
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK090PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK090PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -65648.0,
+     73668.0,
+     111.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a Xanmeer long banner on its pole on the left, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE090",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65648.0,
+     73668.0,
+     256.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -1.5708
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway head, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK092PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK092PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4B57EB",
+    "kind": "clutter",
+    "pos": [
+     -65648.0,
+     74308.0,
+     124.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the East Causeway's head at the road hub: a Xanmeer long banner on its pole on the right, the Root-Folk's colours at the way in (owner #108)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE092",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65648.0,
+     74308.0,
+     269.65
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     -1.5708
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway head, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-02T21:24:55Z"
+  }
+ ]
+}

@@ -121,18 +121,19 @@
     "need": 6,
     "tier": "AGENT_INVENTED",
     "why": "the council house of the Xeech-Leel (thieves, 9. The Council's Strongroom, 10. Two of Four, 12. The Great Heist): the house Dragonthorn Manor stands in at King of the Murkmire's Lilmoth (MurkmireHouse06Beige), on flat dry ground in the town south-east of the sacred tree, its front door opening east onto the street",
-    "key": "6"
+    "key": "6",
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -63741.1,
-     54289.0
+     -63833.07,
+     54283.33
     ],
-    "rot_z": 4.7124,
+    "rot_z": 3.08005,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
-    "dz": 8.86,
+    "dz": 0.0,
     "need": 6,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -148,7 +149,8 @@
      }
     },
     "why": "the council house's front door (MudHutLDoor02, where Lilmoth sets it on the house, without Lilmoth's door frame, which the door would stand inside), into a copy of Dragonthorn Manor's interior (King of the Murkmire's Lilmoth: a Murkmire house with its hall, writing desks, stair to an upper room and partition doors), the hall open by day",
-    "key": "7"
+    "key": "7",
+    "scale": 0.7199
    },
    {
     "base": "King of the Murkmire.esp:1616CD",
@@ -164,7 +166,8 @@
     "need": 6,
     "tier": "AGENT_INVENTED",
     "why": "the boardwalk off the council house's porch, laid where Lilmoth lays it at Dragonthorn Manor (MurkmireWalkwayShort01), so one walks from the porch onto the town's ground",
-    "key": "8"
+    "key": "8",
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:0D45E5",
@@ -177,18 +180,19 @@
     "need": 6,
     "tier": "AGENT_INVENTED",
     "why": "the wardens' quarters behind the council house, set back from it as Lilmoth sets Dragonthorn Manor's barracks behind the manor, with room for the back door between (MurkmireHouse07Red), seated on the town's ground",
-    "key": "9"
+    "key": "9",
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -65617.8,
-     54679.0
+     -65707.14,
+     54701.25
     ],
-    "rot_z": 4.7124,
+    "rot_z": 3.38571,
     "on": "helstrom.EZK9HHJ7SHHNK293XWGKGR71BN",
-    "dz": 11.37,
+    "dz": 0.0,
     "need": 6,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -202,7 +206,8 @@
      ]
     },
     "why": "the wardens' quarters' door, where Lilmoth sets the barracks' ground door, into a copy of Dragonthorn Manor Barracks (its beds for the council's wardens)",
-    "key": "10"
+    "key": "10",
+    "scale": 0.7193
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
@@ -223,12 +228,12 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -64813.0,
-     54255.0
+     -64901.37,
+     54253.94
     ],
-    "rot_z": 1.5708,
+    "rot_z": 6.14539,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
-    "dz": 8.86,
+    "dz": 0.0,
     "pair": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
     "arrival": [
      -64948.0,
@@ -242,7 +247,8 @@
      "flags": "0"
     },
     "why": "the council house's back door, outside, in the house's back wall towards the wardens' quarters, locked at Expert (thieves.md:350)",
-    "key": "12"
+    "key": "12",
+    "scale": 0.7199
    },
    {
     "base": "Skyrim.esm:0163F0",
@@ -376,18 +382,19 @@
     "rot_z": 4.7124,
     "tier": "AGENT_INVENTED",
     "why": "the market smithy's house (the record's gives: forge, anvil, armour bench, grindstone, smelter and tanning rack at the market smithy): the house Lilmoth's buildings stand in (MurkmireHouse06Beige), on the smith's yard's west side, its door opening east onto the yard",
-    "key": "19"
+    "key": "19",
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -65553.1,
-     56777.0
+     -65642.44,
+     56799.25
     ],
-    "rot_z": 4.7124,
+    "rot_z": 3.38571,
     "on": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
-    "dz": 8.86,
+    "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothIronworks",
@@ -400,7 +407,8 @@
      "whole": true
     },
     "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
-    "key": "20"
+    "key": "20",
+    "scale": 0.7193
    },
    {
     "base": "King of the Murkmire.esp:05CCD1",
@@ -412,18 +420,19 @@
     "rot_z": 4.7124,
     "tier": "AGENT_INVENTED",
     "why": "the levy's post (the source note: Lilmoth's guardhouse set here as the levy's post; a tribal levy keeps the guard): the house Lilmoth's buildings stand in (MurkmireHouse06Beige), by the levy's guard stand west of the market",
-    "key": "21"
+    "key": "21",
+    "dropped": true
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -68849.1,
-     58485.0
+     -68938.44,
+     58507.25
     ],
-    "rot_z": 4.7124,
+    "rot_z": 3.38571,
     "on": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
-    "dz": 8.86,
+    "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothGuardhouse01",
@@ -435,7 +444,8 @@
      ]
     },
     "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
-    "key": "22"
+    "key": "22",
+    "scale": 0.7193
    },
    {
     "base": "Black Marsh.esm:084B54",
@@ -2489,7 +2499,11 @@
   "agent-20261201T220136",
   "agent-20261201T222246",
   "agent-20261202T203457",
-  "agent-20261202T212309"
+  "agent-20261202T212309",
+  "agent-20261202T212455",
+  "agent-20261202T212606",
+  "agent-20261202T212856",
+  "agent-20261202T214506"
  ],
  "wholesale": {
   "offset": 180.0,
