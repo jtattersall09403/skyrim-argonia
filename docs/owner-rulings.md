@@ -1745,8 +1745,10 @@ hand.
 - The guards' outfit of 24 November (the An-Wamasu robe set and Saxhleel gloves) is withdrawn: only the guards who
   wear it throw the charcoal-grey planes.
 - The market stall trader at Jal-Veesa gets a sign, as every trader and service does.
-- The lighting returns to his ruling of 4-5 November: Tropical Skyrim's sky and colour grade are kept; regions differ
-  by weather mix, fog and a gentle shift of ambient light.
+- The lighting does NOT go back to Tropical Skyrim's sky and colour grade: the owner corrected this the same night
+  (in session): he had later overruled Tropical Skyrim's look because it was not what he wanted, the attempts since
+  are still not right, and he wants all of them reviewed and a new look designed that gives the feel he wants, never
+  a revert to an earlier version he also disliked.
 - Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are not taken now:
   the quest form allows scenes only for the main quest, and the cost is about a lane-day of tools plus a day of
   writing per city. People are placed in pairs at markers and seats so they turn and gesture to each other, which
