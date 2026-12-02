@@ -169,30 +169,6 @@
    "why": "Ah-ja: resident, reed-cutter on the east bank, W2; best tier T1"
   },
   {
-   "person": "outpost-m13-m65.6F7H1CEAFXJEG9E4XYF2YEJPQ8",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
-     "count": 1,
-     "worn": true,
-     "why": "reed-bundler at the landing: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-bundler at the landing: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 10,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Chee-jeem: resident, reed-bundler at the landing, W2; best tier T1"
-  },
-  {
    "person": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
    "items": [
     {
@@ -241,30 +217,6 @@
    "why": "Naa-wulm: resident, reed-cutter, the gang's longest-serving, W2; best tier T1"
   },
   {
-   "person": "outpost-m13-m65.GKE6V3YB9K1ZXG5ZAXM3V45EGZ",
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:08666B",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the west reach: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the west reach: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 3,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Okee-teel: resident, reed-cutter on the west reach, W2; best tier T1"
-  },
-  {
    "person": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
    "items": [
     {
@@ -311,54 +263,6 @@
     }
    ],
    "why": "Kee-tul: resident, fungus gatherer and sharpener of the cutters' knives, W2; best tier T1"
-  },
-  {
-   "person": "outpost-m13-m65.Q0KE6KDG9J24N4HDYZVGPT8CG3",
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:08666E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the north reach: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the north reach: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 5,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Ra-tah: resident, reed-cutter on the north reach, W2; best tier T1"
-  },
-  {
-   "person": "outpost-m13-m65.QER3N9APP2GQWZ1CH4GKQCS8H9",
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:08666D",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter, mender of the tent's hides: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter, mender of the tent's hides: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 7,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Chee-mar: resident, reed-cutter, mender of the tent's hides, W2; best tier T1"
   },
   {
    "person": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
@@ -413,78 +317,6 @@
     }
    ],
    "why": "Dralin Uveran: resident, gang-master of the reed gang; keeps the hut and its strongbox, W3; best tier T2"
-  },
-  {
-   "person": "outpost-m13-m65.RY5TFQN2QN6JFDE656C8M7R26X",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the east bank: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the east bank: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 2,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Ee-wulm: resident, reed-cutter on the east bank, W2; best tier T1"
-  },
-  {
-   "person": "outpost-m13-m65.V87NJ88BEGP98H8B9GHN2WX61J",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
-     "count": 1,
-     "worn": true,
-     "why": "fire-tender at the cook's fire: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the gang's work, as the cutters he tends the fire for)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "fire-tender at the cook's fire: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 5,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Xil-lei: resident, fire-tender at the cook's fire, W2; best tier T1"
-  },
-  {
-   "person": "outpost-m13-m65.ZNWCS6X12YXYQ1SW3R4F04QQ1E",
-   "items": [
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the south reach: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here)"
-    },
-    {
-     "item": "Skyrim.esm:01397E",
-     "count": 1,
-     "worn": true,
-     "why": "reed-cutter on the south reach: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:00000F",
-     "count": 5,
-     "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
-    }
-   ],
-   "why": "Lee-nassa: resident, reed-cutter on the south reach, W2; best tier T1"
   }
  ],
  "traders": [

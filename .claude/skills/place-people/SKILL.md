@@ -168,9 +168,12 @@ People of one place look and sound like different people, as a Skyrim village's 
 - No source person is copied for more than three people of a place; spread the place's people over the source's and
   the region's Argonians of both sexes. A person whose source changes needs their face baked again (the build's
   FaceGen job on the play machine, laid by the final deploy).
-- Every person speaks with a voice of their race and sex, as vanilla gives them (MaleArgonian or FemaleArgonian for
-  an Argonian; MaleDarkElf, MaleEvenToned and kin for others): the build sets one where the source has none or only a
-  quest-only voice, and `check people` fails a built person with none.
+- Every person speaks with one of the voices of their race and sex, picked by a stable hash of their id so
+  neighbours differ: an Argonian man with MaleArgonian or one of King of the Murkmire's three Argonian men's voices,
+  an Argonian woman with FemaleArgonian or its two women's voices (their generic lines are carried by our plugin),
+  a Dunmer with MaleDarkElf, the two Dragonborn Dunmer voices or MaleEvenToned, and so on for each race (the build,
+  `People.cs` VoicePool). A row's own `voice` and an innkeeper's rent list stand; `check people` fails a built person
+  with no voice.
 - No two people of a place wear the same clothes, and headgear that hides the crest and horns is on at most half of
   them (`place-stock`; `faces` reports `same_dress` and `hidden_face`).
 

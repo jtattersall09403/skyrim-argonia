@@ -6140,7 +6140,7 @@
    "culture_id": "stone-grey",
    "status": "inhabited",
    "held_by": "A Dunmer gang-master and his Owing reed-cutters",
-   "population": 15,
+   "population": 8,
    "footprint_radius_m": 50,
    "siting": "inland",
    "danger_band_id": "D2",
@@ -6189,7 +6189,7 @@
     },
     {
      "aspect": "present",
-     "text": "Twelve cutters of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll.",
+     "text": "Six Argonians serving their months of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6205,7 +6205,7 @@
     },
     {
      "aspect": "people",
-     "text": "A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and a dozen Argonian cutters, each serving months of the Owing.",
+     "text": "A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and six Argonian reed-hands, each serving months of the Owing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

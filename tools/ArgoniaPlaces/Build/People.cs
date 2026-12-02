@@ -239,7 +239,7 @@ static class People
             o.VirtualMachineAdapter = n.TryGetProperty("scripts", out var scs) && scs.GetArrayLength() > 0 ? C.Vmad(scs) : null;
             if (S(n, "voice") is { } vk) o.Voice.SetTo(C.Fk(vk));
             else if (S(n, "voice_list") is { } vl) o.Voice.SetTo(RentVoice(src, C.Fk(vl)));
-            else if (OwnVoice(src) is { } ov) o.Voice.SetTo(ov);
+            else o.Voice.SetTo(OwnVoice(src, n.GetProperty("id").GetString()!, mod.ModKey));
             o.Configuration.Flags |= NpcConfiguration.Flag.Unique;
             // a person, never a character-creation preset: the Creation Kit bakes no face for a preset (the source's
             // presets, copied as people, came out with none)
@@ -322,27 +322,48 @@ static class People
 
     /// A voice type that is a member of the form list: the base's own when it is in the list, else the list's voice of the
     /// base's sex, an Argonian one for an Argonian base, else the Commoner one (the list holds Male/Female Commoner and Argonian).
-    /// A person speaks as vanilla gives a person of their race and sex a voice: the source's own voice when it has a
-    /// sayable one, else Male/Female + the race's word (Argonian, DarkElf, Khajiit, Orc, Nord, ...) when Skyrim.esm has
-    /// such a voice type, else Male/FemaleEvenToned. A quest-only voice (000MainQuest and kin) is never kept.
-    /// null when the source's own voice stands.
-    static FormKey? OwnVoice(INpcGetter src)
+    /// A person's voice: one of the voices of their race and sex, picked by a stable hash of their id, so neighbours of
+    /// one race and sex speak with different voices. Argonians draw on vanilla's and King of the Murkmire's Argonian
+    /// voices, whose generic lines our plugin carries (Barks.cs); other races on the voices vanilla gives that race.
+    /// The source's own voice is never kept: a copied source would give everyone built on it one voice.
+    static readonly Dictionary<string, string[]> VoicePool = new()
     {
-        if (!src.Voice.IsNull && Cache.TryResolve<IVoiceTypeGetter>(src.Voice.FormKey, out var have)
-            && !(have.EditorID ?? "").StartsWith("000")) return null;
+        ["MaleArgonian"] = new[] { "MaleArgonian", "ANW_KotM_ALPAMaleArgonianYoung", "ANW_KotM_ALPAMaleArgonianRough", "ANW_KotM_ALPAMaleArgonianAlternate" },
+        ["FemaleArgonian"] = new[] { "FemaleArgonian", "ANW_KotM_ALPAFemaleArgonianYoung", "ANW_KotM_ALPAFemaleArgonianRough" },
+        ["MaleKhajiit"] = new[] { "MaleKhajiit" }, ["FemaleKhajiit"] = new[] { "FemaleKhajiit" },
+        ["MaleDarkElf"] = new[] { "MaleDarkElf", "DLC2MaleDarkElfCommoner", "DLC2MaleDarkElfCynical", "MaleEvenToned" },
+        ["FemaleDarkElf"] = new[] { "FemaleDarkElf", "DLC2FemaleDarkElfCommoner", "FemaleEvenToned" },
+        ["MaleOrc"] = new[] { "MaleOrc" }, ["FemaleOrc"] = new[] { "FemaleOrc" },
+        ["MaleHighElf"] = new[] { "MaleElfHaughty", "MaleEvenToned" }, ["FemaleHighElf"] = new[] { "FemaleElfHaughty", "FemaleEvenToned" },
+        ["MaleWoodElf"] = new[] { "MaleElfHaughty", "MaleYoungEager", "MaleEvenToned" },
+        ["FemaleWoodElf"] = new[] { "FemaleElfHaughty", "FemaleYoungEager", "FemaleEvenToned" },
+        ["Male"] = new[] { "MaleEvenToned", "MaleCommoner", "MaleYoungEager", "MaleCondescending", "MaleCommonerAccented" },
+        ["Female"] = new[] { "FemaleEvenToned", "FemaleCommoner", "FemaleYoungEager", "FemaleCondescending", "FemaleSultry" },
+    };
+
+    public static FormKey OwnVoice(INpcGetter src, string personId, ModKey self)
+    {
         if (_voices == null)
         {
             _voices = new();
             foreach (var v in Cache.PriorityOrder.WinningOverrides<IVoiceTypeGetter>())
-                if (v.FormKey.ModKey.FileName == "Skyrim.esm" && v.EditorID is { } e) _voices.TryAdd(e, v.FormKey);
+                if (v.EditorID is { } e) _voices.TryAdd(e, v.FormKey);
+            for (var i = 0; i < Barks.VoiceList.Length; i++)
+                _voices["ANW_KotM_" + Barks.VoiceList[i].Edid] = new FormKey(self, Barks.First + (uint)i);
         }
         var sex = src.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female) ? "Female" : "Male";
         var race = Cache.TryResolve<IRaceGetter>(src.Race.FormKey, out var r) ? (r.EditorID ?? "") : "";
         var word = race.Replace("RaceVampire", "").Replace("Race", "");
-        if (_voices.TryGetValue(sex + word, out var fk)) return fk;
-        if (word is "HighElf" or "WoodElf" && _voices.TryGetValue(sex + "ElfHaughty", out fk)) return fk;
-        if (_voices.TryGetValue(sex + "EvenToned", out fk)) return fk;
-        throw new InvalidDataException($"{src.EditorID}: no voice for {sex} {race}");
+        var pool = (VoicePool.GetValueOrDefault(sex + word) ?? VoicePool[sex]).Where(_voices.ContainsKey).ToArray();
+        if (pool.Length == 0) throw new InvalidDataException($"{personId}: no voice for {sex} {race}");
+        return _voices[pool[StableHash(personId) % (uint)pool.Length]];
+    }
+
+    static uint StableHash(string s)
+    {
+        uint h = 2166136261;
+        foreach (var ch in s) { h ^= ch; h *= 16777619; }
+        return h;
     }
     static Dictionary<string, FormKey>? _voices;
 
