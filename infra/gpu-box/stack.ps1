@@ -453,7 +453,8 @@ public static class Hold {
   [StructLayout(LayoutKind.Sequential)] struct KI { public ushort vk, sc; public uint fl, t; public IntPtr x; }
   [StructLayout(LayoutKind.Explicit, Size=40)] struct IN { [FieldOffset(0)] public uint type; [FieldOffset(8)] public KI ki; }
   [DllImport("user32.dll")] static extern uint SendInput(uint n, IN[] i, int s);
-  public static void Key(ushort sc, bool up) { var i = new IN(); i.type = 1; i.ki.sc = sc; i.ki.fl = up ? 8u|2u : 8u;
+  public static void Key(ushort sc, bool up) { Key(sc, up, false); }
+  public static void Key(ushort sc, bool up, bool ext) { var i = new IN(); i.type = 1; i.ki.sc = sc; i.ki.fl = (up ? 8u|2u : 8u) | (ext ? 1u : 0u);
     SendInput(1, new[] { i }, Marshal.SizeOf(typeof(IN))); } }
 "@
           $sc['.'] = 0x34
@@ -475,7 +476,25 @@ public static class Hold {
           $first = $true
           foreach ($cell in $Walk.Split(',')) {
             if (-not (Get-Process SkyrimSE -EA SilentlyContinue)) { "WALK STUCK $cell`: the game is gone"; break }
-            Con "coc $cell"; Start-Sleep 25
+            if ($cell -match '^power(\d+)$') {
+              # the Argonia Travel power itself (ANW_Travel, 0x020BF9 of ArgoniaNewWorld.esm): cast by the console, then
+              # its menu's root page answered by the keys, button N (0-based) chosen by N presses of Down, then Enter.
+              # The load index as the game makes it: the five base files, then enabled full masters, then the rest.
+              $full = @(); foreach ($l in Get-Content "$env:LOCALAPPDATA\Skyrim Special Edition\Plugins.txt") {
+                if (-not $l.StartsWith('*')) { continue }; $n = $l.Substring(1)
+                $f = [BitConverter]::ToUInt32([IO.File]::ReadAllBytes("$Data\$n")[0..11], 8)
+                if (-not ($f -band 0x200)) { $full += ,@($n, $f) } }
+              $order = @($full | ? { $_[1] -band 1 } | % { $_[0] }) + @($full | ? { -not ($_[1] -band 1) } | % { $_[0] })
+              $idx = '{0:X2}' -f (5 + [array]::IndexOf($order, 'ArgoniaNewWorld.esm'))
+              Set-Content "$Game\argtravel.txt" "player.cast $($idx)020BF9 player" -Encoding ASCII
+              Con 'bat argtravel'; Start-Sleep 4
+              for ($k = 0; $k -lt [int]$Matches[1]; $k++) { [Hold]::Key(0xD0, $false, $true); Start-Sleep -Milliseconds 100; [Hold]::Key(0xD0, $true, $true); Start-Sleep -Milliseconds 300 }
+              $bmpm = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
+              [System.Drawing.Graphics]::FromImage($bmpm).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
+              $bmpm.Save("$Root\logs\walk-proof-$cell-menu.png"); "still $Root\logs\walk-proof-$cell-menu.png"
+              [Hold]::Key(0x1C, $false, $false); Start-Sleep -Milliseconds 100; [Hold]::Key(0x1C, $true, $false)
+              Start-Sleep 25
+            } else { Con "coc $cell"; Start-Sleep 25 }
             $legs = if ($first) { 8 } else { 5 }; $first = $false
             $p = Pos; if (-not $p) { "WALK UNREAD $cell`: the console wrote no position to $wlog"; continue }
             "WALK START $cell at $([int]$p[0]), $([int]$p[1]), $([int]$p[2])"
@@ -487,6 +506,9 @@ public static class Hold {
               $q = Pos; if (-not $q) { "WALK UNREAD $cell leg $leg"; $still0 = 99; break }
               $d = [math]::Sqrt(($q[0] - $p[0]) * ($q[0] - $p[0]) + ($q[1] - $p[1]) * ($q[1] - $p[1]))
               "WALK LEG $cell $leg $('WDSA'[$leg % 4]) moved $([int]$d) to $([int]$q[0]), $([int]$q[1])"
+              $bl = New-Object System.Drawing.Bitmap $bd.Width, $bd.Height
+              [System.Drawing.Graphics]::FromImage($bl).CopyFromScreen($bd.Location, [System.Drawing.Point]::Empty, $bd.Size)
+              $bl.Save("$Root\logs\walk-proof-$cell-leg$leg.png")
               $path += $d; if ($d -lt 64) { $still0++ } else { $still0 = 0 }; if ($still0 -gt $worst) { $worst = $still0 }
               $p = $q
             }

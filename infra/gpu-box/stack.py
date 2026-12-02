@@ -1529,7 +1529,8 @@ def main():
     sub.choices["menu"].add_argument("--coc", help="then enter this cell from the main menu (a fresh character) and "
                                      "pass only if the game stands there with no popup or crash")
     sub.choices["menu"].add_argument("--walk", help="with --coc: then in each of these cells (comma-separated, entered by "
-                                     "coc) walk the player in four directions, 120 s in the first and 75 s in the rest; fail "
+                                     "coc; powerN: by casting the Argonia Travel power and choosing its root page's button N, "
+                                     "0-based) walk the player in four directions, 120 s in the first and 75 s in the rest; fail "
                                      "when two legs in a row leave the player where he stood (the border holding him)")
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)

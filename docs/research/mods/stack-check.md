@@ -13,7 +13,15 @@ SKSE refused `DynamicPersistentForms.dll`. The check is now in three parts:
    SKSE reports the data loaded, with no DLL refused, no window other than the game's and no new crash log; it then
    enters Helstrom from the main menu as a fresh character (`coc`, typed into the console) and passes only when the
    game still runs there 90 s later, with no popup or crash, keeping a still at C:\argonia\logs\start-proof-<cell>.png. Both
-   `deploy.sh` and `places_deploy.sh` end with it.
+   `deploy.sh` and `places_deploy.sh` end with it, with `--walk ArgoniaNWStart,power6`:
+   - The player is taken to the start by `coc` and walks for 120 s. Then the Argonia Travel power is cast by the
+     console, its menu's 'Proving ground' button is chosen by the keys (Down six times, then Enter), and he walks
+     there for 75 s.
+   - Each walk is 15 s legs: forward, right, back and left in turn. After each leg the player's position is read by
+     `player.getpos` into the console's output file (`scof`), and a still is kept at
+     C:\argonia\logs\walk-proof-<cell>-leg<n>.png.
+   - A cell fails when two legs in a row leave the player within 64 units of where the leg began. A wall stops one
+     direction; the border holding the player outside it stops every direction.
    After the 90 s it quits the game by the console's `qqq`, because the game writes its Papyrus log out only when
    it quits (a killed game left a log of 4 lines). It then reads that log (`Logs\Script\Papyrus.0.log`; `stack.ps1`
    sets Skyrim.ini `[Papyrus] bEnableLogging=1` at every card) and fails on any line of a missing or unbound script
