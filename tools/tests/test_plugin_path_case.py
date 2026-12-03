@@ -18,7 +18,7 @@ def _env():
 def test_a_plugin_named_in_another_case_is_found(tmp_path):
     if not DOTNET.exists():
         pytest.skip("~/.dotnet is absent")
-    out = REPO / "out" / "tools" / "ArgoniaPlugin"
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
     b = subprocess.run(["flock", "-o", str(Path.home() / ".argonia/dotnet-build.lock"), "dotnet", "build", "-c",
                         "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, env=_env(), capture_output=True,
                        text=True)

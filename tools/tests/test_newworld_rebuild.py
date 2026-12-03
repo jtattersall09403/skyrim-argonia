@@ -271,6 +271,19 @@ def test_a_missing_output_makes_its_stage_stale(tree):
     assert rows["a"]["state"] == "current" and rows["b"]["state"] == "stale" and "missing" in rows["b"]["why"]
 
 
+def test_an_owned_output_another_build_rewrote_makes_its_stage_stale(tree):
+    """The tools stage owns out/tools: a lane's worktree that shares out/ and builds there leaves the main tree's
+    binaries of the lane's code; the stage sees its output is not the one it built and builds it again."""
+    t = Tree(repo=tree.repo, stages=(Stage("a", "", cmds=(cat("in.txt", "a.txt", "a.runs"),), reads=("src:in.txt",),
+                                           writes=("out:a.txt",), owns=True),), py=tree.py)
+    assert R.run(t, check_first=False) == 0 and R.plan(t)[0]["state"] == "current"
+    (t.out / "a.txt").write_text("a lane's build")
+    row = R.plan(t)[0]
+    assert row["state"] == "stale" and "not the one it built" in row["why"]
+    assert R.run(t, check_first=False) == 0 and (t.out / "a.txt").read_text() == "one"
+    assert R.plan(t)[0]["state"] == "current"
+
+
 def test_a_red_check_stops_the_run_there_and_prints_its_line(tree, capsys):
     (tree.repo / "gate.txt").write_text("fail")
     assert R.run(tree, check_first=False) == 1

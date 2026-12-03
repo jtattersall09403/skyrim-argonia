@@ -13,7 +13,7 @@ from tools.argonia_world import talk_place
 
 REPO = Path(__file__).resolve().parents[2]
 DOTNET = Path.home() / ".dotnet"
-OUT = REPO / "out" / "tools" / "ArgoniaPlugin"
+OUT = REPO / "build" / "tests" / "ArgoniaPlugin"
 
 
 def test_store_prompts_cover_every_topic_a_brief_asks_for():

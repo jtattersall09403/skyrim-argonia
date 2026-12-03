@@ -173,7 +173,7 @@ def test_wrld_bounds_are_their_cells_as_skyrims_are():
     env = {**os.environ, "DOTNET_ROOT": str(dotnet), "PATH": f"{dotnet}:{os.environ['PATH']}",
            "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
     repo = Path(__file__).resolve().parents[2]
-    out = repo / "out" / "tools" / "ArgoniaPlugin"
+    out = repo / "build" / "tests" / "ArgoniaPlugin"
     b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=repo, env=env,
                        capture_output=True, text=True)
     assert b.returncode == 0, b.stdout[-2000:]
@@ -197,7 +197,7 @@ def test_border_cells_by_bethesdas_rule():
     env = {**os.environ, "DOTNET_ROOT": str(dotnet), "PATH": f"{dotnet}:{os.environ['PATH']}",
            "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1"}
     repo = Path(__file__).resolve().parents[2]
-    out = repo / "out" / "tools" / "ArgoniaPlugin"
+    out = repo / "build" / "tests" / "ArgoniaPlugin"
     b = subprocess.run(["dotnet", "build", "-c", "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=repo, env=env,
                        capture_output=True, text=True)
     assert b.returncode == 0, b.stdout[-2000:]

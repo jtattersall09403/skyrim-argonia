@@ -119,6 +119,8 @@ class Stage:
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
     base: bool = False      # the province's ground: a fixed base, pinned by identity (BASE_PIN), never regenerated
     patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
+    owns: bool = False      # its outputs are its alone: their digests are kept in its record, and an output another
+                            # build rewrote (a lane's worktree that shares out/) makes it stale
 
 
 PY = "{py}"
@@ -219,7 +221,7 @@ STAGES: tuple[Stage, ...] = (
                 ("dotnet", "build", "-c", "Release", "-o", "out/tools/ArgoniaNav", "tools/navmesh/ArgoniaNav", "-v", "q", "-nologo")),
           reads=("src:tools/ArgoniaPlugin/**/*.cs", "src:tools/ArgoniaPlugin/*.csproj", "src:tools/navmesh/ArgoniaNav/**/*.cs",
                  "src:tools/navmesh/ArgoniaNav/*.csproj"),
-          writes=(DLL, "out:tools/ArgoniaNav/ArgoniaNav.dll"), gb=1.0, minutes=0.5, lock="dotnet"),
+          writes=(DLL, "out:tools/ArgoniaNav/ArgoniaNav.dll"), gb=1.0, minutes=0.5, lock="dotnet", owns=True),
     Stage("scope", "the cells the world covers: the province, its margin and the cells beyond the picture",
           cmds=((PY, "-m", "tools.newworld.tiles", "scope"),),
           reads=(*MAPS, "src:tools/newworld/tiles.py", *ORIGIN),
@@ -842,12 +844,22 @@ class Tree:
             return None
         return (self.repo if kind == "src" else self.out) / rest.split("#")[0]
 
+    def owned(self, s: Stage) -> dict:
+        """The record's digests of the outputs a stage owns ({"outputs": ...}), or {}."""
+        return {"outputs": {w: self.digest(w) for w in s.writes}} if s.owns else {}
+
     def disagreement(self, s: Stage) -> str | None:
         """Why the stage's outputs are not of the builds they stand on, or None."""
         for w in s.writes:
             p = self.path_of(w)
             if p is not None and not p.exists():
                 return f"its output {w.split(':', 1)[1]} is missing"
+        if s.owns:
+            held = self.stamp(s).get("outputs") or {}
+            for w in s.writes:
+                if held.get(w) != self.digest(w):
+                    return (f"its output {w.split(':', 1)[1]} is not the one it built" if w in held else
+                            f"its record holds no digest of {w.split(':', 1)[1]}")
         for a, b, how in s.agree:
             va, vb = self.digest(a), self.digest(b)
             if "absent" in (va, vb):
@@ -1322,7 +1334,7 @@ class Run:
                         inputs.update({spec: tree.digest(spec) for spec in s.adds})
                         key, bkey = tree.key_of(inputs), tree.build_key(s, inputs)
                     if kind == "stage" and state != "proved":      # the commands stand: a check is repeated alone
-                        tree.write_stamp(s, {"built": bkey, "at": at})
+                        tree.write_stamp(s, {"built": bkey, "at": at, **tree.owned(s)})
             # the stage's own tracked or database outputs may be among another stage's reads, never its own
             bad = tree.disagreement(s)
             if bad:
@@ -1332,7 +1344,8 @@ class Run:
                 tree.write_stamp(s, {"proved": key, "built": bkey, "inputs": inputs, "at": at})
                 res.update(result="proved", line="its own record proves it" + ("; its checks are green" if s.checks else ""))
                 return
-            tree.write_stamp(s, {"key": key, "built": bkey, "inputs": inputs, "seconds": round(time.time() - t0, 1), "at": at})
+            tree.write_stamp(s, {"key": key, "built": bkey, "inputs": inputs, "seconds": round(time.time() - t0, 1), "at": at,
+                                 **tree.owned(s)})
         except Exception as e:  # a stage that cannot start is a red stage, never a hung run
             res.update(result="red", failed="stage", line=f"{type(e).__name__}: {e}")
         finally:
