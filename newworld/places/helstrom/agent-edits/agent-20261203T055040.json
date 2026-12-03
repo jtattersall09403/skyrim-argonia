@@ -1,0 +1,225 @@
+{
+ "save_id": "agent-20261203T055040",
+ "place_id": "helstrom",
+ "name": "the lean-to, racks, a stump and the totem seated by their legs",
+ "at": "2026-12-03T05:50:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATELEANTO",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76865.5,
+     54136.8,
+     164.1
+    ],
+    "rot": [
+     0,
+     0,
+     1.70248
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76865.5,
+     54136.8,
+     158.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.70248
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -5.6
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T05:50:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEFISHRACK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75700.4,
+     53336.9,
+     182.3
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75700.4,
+     53336.9,
+     159.737
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -22.563
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T05:50:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.OUTSKIRTSRACK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81645.2,
+     51871.6,
+     84.8
+    ],
+    "rot": [
+     0,
+     0,
+     3.16037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81645.2,
+     51871.6,
+     53.7
+    ],
+    "rot": [
+     0,
+     0,
+     3.16037
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -31.1
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T05:50:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTUMP2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75835.6,
+     53001.7,
+     211.4
+    ],
+    "rot": [
+     0,
+     0,
+     2.1
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75835.6,
+     53001.7,
+     193.531
+    ],
+    "rot": [
+     0,
+     0,
+     2.1
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "ground",
+     "dz": -17.869
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T05:50:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.OUTSKIRTSTOTEM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82047.9,
+     51012.9,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     6.0906
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82047.9,
+     51012.9,
+     161.5
+    ],
+    "rot": [
+     0,
+     0,
+     6.0906
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": -6.5
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T05:50:40Z"
+  }
+ ]
+}
