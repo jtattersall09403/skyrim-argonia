@@ -722,6 +722,24 @@ def add_stroke(sess: dict, stroke: list[dict]) -> None:
     sess["strokes"].append(stroke)
 
 
+def unreadable(place: str, strokes: list[list[dict]]) -> str | None:
+    """Why the look could not read these session strokes back (an op unnumbered or out of order, an op that does not
+    apply to the place files), or None: the strokes are applied to the place files as the look applies them."""
+    from tools.places import edits
+    from tools.places.look.daemon import flat
+    from tools.places.look.scene import data_out
+    from tools.places.seat import PLACES
+    ops = flat(strokes)
+    ns = [o.get("n") for o in ops]
+    if any(not isinstance(n, int) for n in ns) or ns != sorted(set(ns)):
+        return f"the session's ops are not numbered one after another: {ns[-8:]}"
+    try:
+        edits.apply(edits.load_place(PLACES / place), ops, edits.bundle_source(data_out() / "bundles"))
+    except Exception as e:  # noqa: BLE001  any failure to apply is a stroke the look cannot read
+        return f"{type(e).__name__}: {e}"[:300]
+    return None
+
+
 def settle_main(a) -> int:
     """`settle`: the room as this tree's look session has it, its named pieces settled; one row per piece."""
     from tools.places import settle
@@ -744,6 +762,10 @@ def settle_main(a) -> int:
         print(json.dumps({"settled": len(stroke)} | verbs.write_agent_save(a.place, [stroke], a.commit), default=str))
     else:
         add_stroke(sess, stroke)
+        why = unreadable(a.place, sess["strokes"])
+        if why:   # never a stroke the look cannot read back: the session is left as it was
+            print(json.dumps({"settled": 0, "written": False, "refused": why}))
+            return 1
         save_session(a.place, sess)
         print(json.dumps({"settled": len(stroke), "written": "the look session (look, then look commit -m ...)"}))
     return 1 if any(g["left"] and not g["did"].startswith("left alone") for g in got) else 0

@@ -10,9 +10,12 @@ A hand chooses where each piece goes; settle only finishes its seat, from the me
   cuts no wall and no hard neighbour by more than CLEAR, measured as the interiors check measures a bleeder
   (interiors.cut_depth, interiors.shell_cut_depth). Its heading is kept; a spot off its surface (the surface under it
   no longer at the same height) or outside the room's shell from above is never taken, so it never goes through a
-  wall or off a table. No such spot: it is left where it dropped and reported with what it still cuts.
+  wall or off a table. No such spot: it is left exactly where the hand put it and reported with what it still
+  cuts. A thing standing on the piece rides on it and is no obstacle; a pot, cauldron or spit over its fire, hearth
+  or stand is borne by it and neither is an obstacle to the other (cooks_on).
 - LEFT ALONE: a room's shell, walls, doors, frames and beams (let into a wall by design: interiors.in_its_frame,
-  classify.FRAME_WORDS, the structural words of interiors.furnishing), a thing that hangs (classify.HANG_WORDS), a
+  classify.FRAME_WORDS, the structural words of interiors.furnishing), a thing set on a wall (hung_on_wall: flat,
+  upright, its face against a wall's face), a thing that hangs by its kind with no surface under its foot (hangs), a
   piece the drafter accepted a fault of (place.json `draft.accepted_faults`), and a row the owner's hand placed
   (hands.placed, his finalised saves). Each is reported with why.
 
@@ -58,8 +61,73 @@ def fixed_why(p: dict) -> str | None:
         return "a frame: let into its wall by design"
     if not interiors.furnishing([p]):
         return "a wall, beam, post or other part of the room: let in by design"
-    if any(h in w for h in classify.HANG_WORDS):
-        return "hangs on a wall, hook or beam: never dropped"
+    return None
+
+
+FIRE = re.compile(r"fire|hearth|brazier|firepit|fire_?pit|tripod|spit|cookstand|potstand|stand", re.I)
+COOK = re.compile(r"pot\b|pot\d|cookingpot|cooking|cauldron|kettle|spit|pan\b|skillet", re.I)
+
+
+def cooks_on(p: dict, q: dict) -> bool:
+    """p cooks on q: a pot, cauldron, kettle or spit (COOK) whose middle stands over a fire, hearth, tripod, spit or
+    stand (FIRE) in plan. The fire bears it and is never an obstacle to it, nor it to the fire."""
+    if not (COOK.search(_words(p)) and FIRE.search(_words(q)) and not COOK.search(_words(q))):
+        return False
+    from tools.places import shape
+    S, Q = shape.posed(p), shape.posed(q)
+    cx, cy = (S.lo[0] + S.hi[0]) / 2, (S.lo[1] + S.hi[1]) / 2
+    return bool(Q.lo[0] <= cx <= Q.hi[0] and Q.lo[1] <= cy <= Q.hi[1])
+
+
+def hung_on_wall(p: dict, pieces: list[dict], gap: float = 16.0, stands: list[dict] | None = None) -> bool:
+    """A piece set on a wall by design (a mat, a hide, a runner, a pane, a sign, a shelf fixed to a wall): flat (its
+    thinnest side under a quarter of its broadest, from its mesh), its broad face upright (the thin side lies level),
+    and a wall's upright face (the room's shell or a building piece: surface points facing sideways) within `gap` of
+    that face across its own spread, or nothing within RISE under its foot (`stands`: what could bear it)."""
+    import numpy as np
+    from tools.places import shape
+    S = shape.posed(p)
+    P = S.P
+    if len(P) < 6:
+        return False
+    c = P.mean(0)
+    w, v = np.linalg.eigh(np.cov((P - c).T))
+    thin, broad = float(np.sqrt(max(w[0], 0))), float(np.sqrt(max(w[2], 0)))
+    a = v[:, 0]
+    if broad <= 0 or thin > broad / 4 or abs(a[2]) > 0.35:
+        return False
+    if stands is not None:   # flat and upright with nothing to stand on under its foot: it is hung, not stood
+        r = rest(p, stands)
+        if r is None or r[0] < -RISE:
+            return True
+    for q in pieces:
+        if q["id"] == p["id"] or not q.get("model") or q.get("kind") not in ("building", "static", "rock"):
+            continue
+        Q = shape.posed(q)
+        if shape.boxes_apart(S, Q, gap):
+            continue
+        W = Q.P[np.abs(Q.N[:, 2]) < 0.6] if len(Q.P) else Q.P
+        if not len(W):
+            continue
+        d = W - c
+        across = np.abs(d @ a)
+        along = np.linalg.norm(d - np.outer(d @ a, a), axis=1)
+        if int(((across <= gap + thin) & (along <= broad)).sum()) >= 3:
+            return True
+    return False
+
+
+def hangs(p: dict, pieces: list[dict], stands: list[dict]) -> str | None:
+    """Why a piece hangs and is never dropped, or None when it stands: set on a wall (hung_on_wall), or a thing that
+    hangs by its kind (classify.HANG_WORDS: a lantern, a rope, hung game) with no surface within RISE under its foot.
+    A candle lantern on a table stands; the same lantern on its hook hangs."""
+    from tools.places import classify
+    if hung_on_wall(p, pieces, stands=stands):
+        return "set on a wall by design (a flat piece with its face against the wall): never dropped"
+    if any(h in _words(p) for h in classify.HANG_WORDS):
+        r = rest(p, stands)
+        if r is None or r[0] < -RISE:
+            return "hangs (a hook, chain or beam holds it, nothing stands under it): never dropped"
     return None
 
 
@@ -72,6 +140,12 @@ NEVER_BEAR = re.compile(r"bed|chair|stool|throne|seat|rug|pelt|mat\b|bedroll", r
 
 
 def bears(q: dict, p: dict) -> bool:
+    if cooks_on(p, q):
+        return True
+    return _bears(q, p)
+
+
+def _bears(q: dict, p: dict) -> bool:
     """Whether q is a surface meant to bear p. The room itself bears anything: its shell, its building and rock
     pieces and a static that is no furnishing (a floor, a platform, a step). A piece of furnishing bears only small
     things (clutter and containers, never furniture: no chair on a table, no bed on a bed), and only when it is made
@@ -179,8 +253,10 @@ def cut(p: dict, others: list[dict]) -> tuple[float, str | None]:
     worst, by = 0.0, None
     for q in others:
         Q = shape.posed(q)
-        if shape.boxes_apart(S, Q) or interiors.in_its_frame(p, q):
+        if shape.boxes_apart(S, Q) or interiors.in_its_frame(p, q) or cooks_on(p, q) or cooks_on(q, p):
             continue
+        if Q.lo[2] >= max(S.hi[2] - RISE, (S.lo[2] + S.hi[2]) / 2) and not capture.shell(q) and q.get("kind") not in ("building", "rock"):
+            continue   # a thing standing on p (a lantern on a table) rides on it: no obstacle
         if capture.shell(q):
             d = interiors.shell_cut_depth(Q, S, CLEAR)
         else:
@@ -220,6 +296,14 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
             continue
         stands = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")
                   and bears(q, p)]
+        fire = next((q for q in now.values() if q["id"] != i and cooks_on(p, q)), None)
+        if fire is not None:
+            out.append(row | {"left": True, "did": f"left alone: cooks over {fire['id']} as the hand set it on its fire"})
+            continue
+        hung = hangs(p, list(now.values()), stands)
+        if hung:
+            out.append(row | {"left": True, "did": f"left alone: {hung}"})
+            continue
         r = rest(p, stands)
         if r is None:
             out.append(row | {"left": True, "did": f"could not settle: nothing under it within {MAX_DROP:.0f}"})
@@ -230,8 +314,11 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
         if abs(dz) <= 0.5:
             dz, q = 0.0, p
         near = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")]
+        from tools.places.look import capture
         blockers = [b for b in near if not interiors.soft(b) and (b.get("kind") in interiors.HARD_KINDS
-                    or b.get("kind") in ("building", "door", "rock"))]
+                    or b.get("kind") in ("building", "door", "rock"))
+                    and not (b["id"] == on and not capture.shell(b) and b.get("kind") not in ("building", "rock"))]
+        # the table it stands on is what bears it, never what it is pushed out of
         depth, by = (0.0, None) if interiors.soft(p) else cut(q, blockers)
         dx = dy = 0.0
         if depth > CLEAR:
