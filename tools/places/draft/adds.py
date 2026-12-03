@@ -29,12 +29,23 @@ keeps it.
 from __future__ import annotations
 
 import copy
+import math
 
 from tools.places.draft import geom, interiors, io
 from tools.places.edits import expand
 
 FIELDS = ("name", "need", "tier", "lock")
 
+
+
+def away(door_pos, landing, fallback: float) -> float:
+    """The heading of one who steps out of a door onto its landing: from the door toward the landing, so the player
+    faces the yard, never the door just used (a door's own yaw faces either way by its model); the door's yaw when
+    the landing stands on the door."""
+    dx, dy = float(landing[0]) - float(door_pos[0]), float(landing[1]) - float(door_pos[1])
+    if math.hypot(dx, dy) < 1.0:
+        return float(fallback)
+    return round(math.atan2(dx, dy) % (2 * math.pi), 5)
 
 def keys(adds: list[dict]) -> list[str]:
     """The key each `draft.add` row's id is minted from: its own `key`; a row without one takes the smallest unused
@@ -253,7 +264,7 @@ def room(place_id: str, door: dict, spec: dict, src, replace: dict, nordic: set,
                     "to_rot": list(into[1] or back.get("rot") or [0, 0, 0]), "flags": "0", "arrival": list(arrival)}
     out = [{**back, "id": back_id, "src": back["id"], "seat": {"mode": "free"},
             "door": {**back["door"], "to_space": parent, "to_ref": door["id"], "to_pos": list(arrival),
-                     "to_rot": [0.0, 0.0, door["rot"][2]]}}]
+                     "to_rot": [0.0, 0.0, away(door["pos"], arrival, door["rot"][2])]}}]
     for r in sorted(sp.refs, key=lambda r: r["id"]):
         if r is back or r.get("kind") == "actor" or (keep is not None and r["id"] not in keep):
             continue
@@ -307,7 +318,7 @@ def _room_by_added_door(place_id: str, door: dict, spec: dict, sp, src, ours: tu
     door["door"] = {"to_space": sid, "to_ref": inner["id"], "to_pos": front,
                     "to_rot": [0.0, 0.0, round(face, 5)], "flags": "0", "arrival": list(out_at)}
     inner["door"] = {"to_space": parent, "to_ref": door["id"], "to_pos": list(out_at),
-                     "to_rot": [0.0, 0.0, door["rot"][2]], "flags": "0"}
+                     "to_rot": [0.0, 0.0, away(door["pos"], out_at, door["rot"][2])], "flags": "0"}
     for x in (door, inner):
         x["flags"] = sorted(set(x.get("flags") or []) | {"persistent"})
     cut = spec.get("cut")

@@ -1,0 +1,319 @@
+{
+ "save_id": "agent-20261203T234342",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 6: leaving the dockmaster's and the jetty market the player faces the lane, not the door; inside the bunkhouse, the dockmaster's and the market the player lands a step in, facing the room; a mud ramp up to the market's door",
+ "at": "2026-12-03T23:43:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    41
+   ],
+   "verts": [
+    [
+     7,
+     12,
+     0.0,
+     10.6
+    ],
+    [
+     7,
+     13,
+     0.0,
+     5.2
+    ],
+    [
+     8,
+     12,
+     0.0,
+     22.1
+    ],
+    [
+     8,
+     13,
+     0.0,
+     13.1
+    ]
+   ],
+   "call": "fault",
+   "note": "a mud ramp up to the jetty market's door, which stands 50 units over the bank (walk 1 F012: door_reach)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:43:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "exterior",
+   "unit": "door.KW6A8AR0SAXCJJA8DSTMEXNKQQ",
+   "refs": [
+    {
+     "id": "jal-veesa.KW6A8AR0SAXCJJA8DSTMEXNKQQ",
+     "before": {
+      "door": {
+       "to_space": "AltenBunkhouse",
+       "to_ref": "jal-veesa.QJ8DDTECYEFBFQ14XFD1ZJEF6J",
+       "to_pos": [
+        8041.9736,
+        -3898.909,
+        5839.798
+       ],
+       "to_rot": [
+        0,
+        0,
+        4.6539865
+       ],
+       "flags": "0",
+       "arrival": [
+        -85815.6,
+        169405.6,
+        381.57
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "AltenBunkhouse",
+       "to_ref": "jal-veesa.QJ8DDTECYEFBFQ14XFD1ZJEF6J",
+       "to_pos": [
+        7988.61,
+        -3901.68,
+        5839.798
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        4.66046
+       ],
+       "flags": "0",
+       "arrival": [
+        -85815.6,
+        169405.6,
+        381.57
+       ]
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T23:43:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "AltenDockmasterHouse",
+   "unit": "door.0HNDHKE3JHQ9S4QBRFN9J6XX2B",
+   "refs": [
+    {
+     "id": "jal-veesa.0HNDHKE3JHQ9S4QBRFN9J6XX2B",
+     "before": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+       "to_pos": [
+        -85229.3,
+        169178.4,
+        432.0
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        3.8686
+       ],
+       "flags": "0"
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+       "to_pos": [
+        -85229.3,
+        169178.4,
+        432.0
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        0.76986
+       ],
+       "flags": "0"
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-03T23:43:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "exterior",
+   "unit": "door.MFSTZXD2ETFP05RGHR25KX19F5",
+   "refs": [
+    {
+     "id": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+     "before": {
+      "door": {
+       "to_space": "AltenDockmasterHouse",
+       "to_ref": "jal-veesa.0HNDHKE3JHQ9S4QBRFN9J6XX2B",
+       "to_pos": [
+        7845.0967,
+        -4664.551,
+        5839.798
+       ],
+       "to_rot": [
+        0,
+        0,
+        6.224781
+       ],
+       "flags": "0",
+       "arrival": [
+        -85229.3,
+        169178.4,
+        432.0
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "AltenDockmasterHouse",
+       "to_ref": "jal-veesa.0HNDHKE3JHQ9S4QBRFN9J6XX2B",
+       "to_pos": [
+        7845.1,
+        -4622.87,
+        5839.798
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        8e-05
+       ],
+       "flags": "0",
+       "arrival": [
+        -85229.3,
+        169178.4,
+        432.0
+       ]
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-03T23:43:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "AltenGeneralStore",
+   "unit": "door.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+   "refs": [
+    {
+     "id": "jal-veesa.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+     "before": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+       "to_pos": [
+        -84464.6,
+        168897.9,
+        350.0
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        1.1854
+       ],
+       "flags": "0"
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+       "to_pos": [
+        -84464.6,
+        168897.9,
+        350.0
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        4.2708
+       ],
+       "flags": "0"
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-03T23:43:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "exterior",
+   "unit": "door.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "refs": [
+    {
+     "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+     "before": {
+      "door": {
+       "to_space": "AltenGeneralStore",
+       "to_ref": "jal-veesa.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+       "to_pos": [
+        7836.8486,
+        -5502.705,
+        5839.798
+       ],
+       "to_rot": [
+        0,
+        0,
+        0.041598175
+       ],
+       "flags": "0",
+       "arrival": [
+        -84464.6,
+        168897.9,
+        350.0
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "AltenGeneralStore",
+       "to_ref": "jal-veesa.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+       "to_pos": [
+        7827.23,
+        -5444.26,
+        5839.798
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        6.12012
+       ],
+       "flags": "0",
+       "arrival": [
+        -84464.6,
+        168897.9,
+        350.0
+       ]
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-03T23:43:42Z"
+  }
+ ]
+}

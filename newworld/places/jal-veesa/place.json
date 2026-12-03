@@ -13,6 +13,18 @@
    "SeekhatFishersHut": {
     "name": "Weir-Warden's House",
     "why": "the house where Jeshun-Tal, the weir-warden, sells Water and Cure spells by day (trader-spells, give 9: 'the weir-warden'); his household lives in it, so the door names the warden, not the sheet he sells"
+   },
+   "AltenBunkhouse": {
+    "name": "Levy Bunkhouse",
+    "why": "the levy's bunkhouse the place record names (source: 'the levy's bunkhouse'); three guards share it, so the door names the building, not its head (walk 1 F011)"
+   },
+   "AltenDockmasterHouse": {
+    "name": "Dockmaster's House",
+    "why": "the dockmaster's house the place record names at the south edge; the door says what the building is to a player at the jetty (walk 1 F011)"
+   },
+   "SeekhatEldersHut": {
+    "name": "Elders' Hut",
+    "why": "the elders' hut the record names (its free bed, a mat in the elders' hut; Vosh-Leera heads the elders' household): the town's hall, so the door names its use (walk 1 F011)"
    }
   },
   "add": [
@@ -2090,7 +2102,10 @@
   "agent-20261203T184713",
   "agent-20261203T232423",
   "agent-20261203T233010",
-  "agent-20261203T234022"
+  "agent-20261203T234022",
+  "agent-20261203T234342",
+  "agent-20261203T234353",
+  "agent-20261203T234403"
  ],
  "wholesale": {
   "offset": 470.0,

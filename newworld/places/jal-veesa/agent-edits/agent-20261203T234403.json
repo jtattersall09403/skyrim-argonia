@@ -1,0 +1,68 @@
+{
+ "save_id": "agent-20261203T234403",
+ "place_id": "jal-veesa",
+ "name": "walk 1 group 6: the market's outside landing on its ramp",
+ "at": "2026-12-03T23:44:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "unit.move",
+   "space": "exterior",
+   "unit": "door.QQ1R",
+   "refs": [
+    {
+     "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+     "before": {
+      "door": {
+       "to_space": "AltenGeneralStore",
+       "to_ref": "jal-veesa.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+       "to_pos": [
+        7827.23,
+        -5444.26,
+        5839.798
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        6.12012
+       ],
+       "flags": "0",
+       "arrival": [
+        -84464.6,
+        168897.9,
+        350.0
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "AltenGeneralStore",
+       "to_ref": "jal-veesa.1WY1CK29XGQCX9N9BYX5CQPCFQ",
+       "to_pos": [
+        7827.23,
+        -5444.26,
+        5839.798
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        6.12012
+       ],
+       "flags": "0",
+       "arrival": [
+        -84464.6,
+        168897.9,
+        373.0
+       ]
+      }
+     }
+    }
+   ],
+   "call": "fault",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T23:44:03Z"
+  }
+ ]
+}
