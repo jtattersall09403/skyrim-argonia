@@ -473,14 +473,17 @@ public static class Kb {
         if ((Get-Process SkyrimSE -EA SilentlyContinue) -and -not $pop2 -and $new2 -eq $new.Count) { "STANDING: $cmd, $([int]((Get-Date) - $w0).TotalSeconds) s, no popup or crash" }
         # The evidence that the world was entered: the console's `save`, which the game refuses at the main menu, and
         # the player's location the save's header names (stack.py reads it: start_proof_verdict). The save is
-        # deleted at once, its SKSE co-save with it. The console is still open after the coc, so the save is typed into
-        # it, and typed again into the open console when the first was not yet written (a save of a big world can take
-        # longer than the first wait); only a third try toggles the console with ~ first, as a ~ before an open
-        # console closes it and the letters then reach the game (P opens the Magic menu, and the save is refused).
+        # deleted at once, its SKSE co-save with it. A coc from the main menu always raises the "Enable Survival
+        # Mode?" box within the wait, the box closes the console, and the game refuses a save while it is open; letters
+        # typed then reach the box and the Enter answers its default, Yes. So the box is answered No first (Tab moves
+        # the choice to No, Enter takes it: the owner's setting is untouched), then the console opened by ~ and the save
+        # typed; a second try types into the console left open, a third closes and opens it again (~~).
         $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
         $ess = $null
         if (Get-Process SkyrimSE -EA SilentlyContinue) {
-          foreach ($q in @("save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~save ArgoniaStartProof`n")) {
+          [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
+          [Kb]::Key(0x0F, $false); Start-Sleep 1; Send-Text "`n"; Start-Sleep 2; 'survival box answered No (Tab, Enter)'
+          foreach ($q in @("~save ArgoniaStartProof`n", "save ArgoniaStartProof`n", "~~save ArgoniaStartProof`n")) {
             [void][Kb]::SetForegroundWindow((Get-Process SkyrimSE | Select -First 1).MainWindowHandle); Start-Sleep 1
             Send-Text $q
             for ($i = 0; $i -lt 30 -and -not $ess; $i++) { Start-Sleep 1

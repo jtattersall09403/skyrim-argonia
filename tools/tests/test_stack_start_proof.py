@@ -81,3 +81,11 @@ def test_refused_save_in_a_world_is_named_apart_from_the_menu():
     assert not ok and why.startswith("save refused in the world")
     ok, why = stack.start_proof_verdict(out(None) + "PAPYRUS LOG: 4 lines\n", "ANWHelstrom", "Helstrom")
     assert not ok and "main menu reached" in why
+
+
+def test_survival_box_answered_no_before_the_save():
+    # the box a coc from the main menu raises closes the console and refuses a save; Enter alone would answer Yes
+    src = (Path(stack.__file__).with_name("stack.ps1")).read_text(encoding="utf-8")
+    box = src.index("[Kb]::Key(0x0F, $false)")             # Tab: the choice moved to No
+    assert src.index('"~save ArgoniaStartProof`n"') > box
+    assert src.index('Send-Text "`n"', box) < src.index('"~save ArgoniaStartProof`n"')
