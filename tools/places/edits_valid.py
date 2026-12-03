@@ -3,7 +3,8 @@
     python -m tools.places.edits_valid [paths...]      # each given file; --all: every edits file in newworld/places
 
 A save (`edits/<save_id>.json`) parses and passes the studio's schema check (tools/places/edits.py check_save: save_id,
-place_id, ops, notes); a notes file (`edits/notes.jsonl`) is one JSON object a line with an id and its text. Nothing
+place_id, ops, notes); a notes file (`edits/notes.jsonl`) is one JSON object a line with an id and its text; the lessons ledger
+(`edits/lessons-taken.jsonl`) one a line with the key of the edit it taught. Nothing
 else reads these files into a build or a check (the draft's and the build's identity leave edits/ out), so this is
 all a save's commit needs (tooling/gate_map.toml, the `only` rule).
 """
@@ -23,7 +24,12 @@ def check_file(p: Path) -> str | None:
     if not p.exists():
         return None   # a deleted save
     try:
-        if p.suffix == ".jsonl":
+        if p.name == "lessons-taken.jsonl":   # the lessons ledger (tools/places/lessons_now.py): each edit taught once
+            for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                row = json.loads(line) if line.strip() else {"key": ""}
+                if not (isinstance(row, dict) and isinstance(row.get("key"), str)):
+                    return f"line {i}: a lessons row is an object with the key of the edit it taught"
+        elif p.suffix == ".jsonl":
             for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 if not line.strip():
                     continue

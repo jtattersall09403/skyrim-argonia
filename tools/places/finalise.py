@@ -442,12 +442,22 @@ def put_back(run: Run) -> None:
             restore_from_head(src)
 
 
+def run_taught(run: Run) -> set[str]:
+    """The edit keys this run's lessons agent has marked taught in the place's ledger."""
+    from tools.places import lessons_now
+    led = lessons_now.ledger(run.place)
+    rows = [json.loads(ln) for ln in led.read_text().splitlines() if ln.strip()] if led.exists() else []
+    return {r.get("key") for r in rows if r.get("run") == run.run_id}
+
+
 def step_learn(run: Run, budget: float, turns: int) -> dict:
     from tools.places import lessons_now
     save = json.loads(run.save_path.read_text())
     faults = [op for op in save["ops"] if op.get("call", "fault") == "fault"]
     if not faults:
         return {"status": "nothing to learn", "why": "every edit was marked as a taste call"}
+    if (run.dir / "learn.commit-owed").exists():   # the agent ran; its commit was refused
+        return commit_lessons(run, {**save, "ops": [op for op in faults if lessons_now.op_key(op) in run_taught(run)]})
     learnt = lessons_now.taken(run.place)   # edits a lessons run took mid-session are never learnt twice
     save["ops"] = [op for op in save["ops"] if op.get("call", "fault") != "fault" or lessons_now.op_key(op) not in learnt]
     if not any(op.get("call", "fault") == "fault" for op in save["ops"]):
@@ -498,7 +508,14 @@ def step_learn(run: Run, budget: float, turns: int) -> dict:
                else "it stopped with an error" if rc != 0 or meta.get("is_error")
                else "it finished without writing its lessons")
         return {"status": "did not run", "why": why, "cost_usd": cost, "turns": turns_used}
-    lessons = json.loads(lessons_p.read_text())
+    return commit_lessons(run, save, cost, turns_used)
+
+
+def commit_lessons(run: Run, save: dict, cost=None, turns_used=None) -> dict:
+    """Put the agent's skill drafts in place, mark its edits taught and commit them; a refused commit is made again by
+    a rerun from the drafts and the ledger already in the tree, without running the agent again."""
+    from tools.places import lessons_now
+    lessons = json.loads((run.dir / "lessons.json").read_text())
     if run.draft_skill.exists() and run.draft_skill.read_text().strip():
         run.skill.write_text(run.draft_skill.read_text())
     rewritten = []
@@ -509,8 +526,11 @@ def step_learn(run: Run, budget: float, turns: int) -> dict:
     titles = "; ".join(lz.get("lesson", "")[:90] for lz in lessons.get("lessons", []))
     taken = lessons_now.mark(run.place, [op for op in save["ops"] if op.get("call", "fault") == "fault"], run.run_id)
     paths = [run.skill] + rewritten + ([run.fixes] if run.fixes.exists() else []) + [taken]
+    owed = run.dir / "learn.commit-owed"
+    owed.write_text(now())
     sha = commit_skill(run, f"place skills: lessons from {run.place_id} (save {run.save_id}): {titles or 'nothing general'}",
                        paths)
+    owed.unlink()
     return {"status": "ok", "commit": sha, "cost_usd": cost, "turns": turns_used}
 
 

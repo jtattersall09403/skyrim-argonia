@@ -175,6 +175,19 @@ def test_the_commit_owes_the_places_atlas_page_in_the_same_commit_and_stops_if_t
     assert len(made) == 1
 
 
+def test_a_refused_lessons_commit_is_made_again_by_a_rerun_without_the_agent(repo):
+    r, agent = repo
+    hook = r / ".git/hooks/commit-msg"
+    hook.write_text("#!/bin/sh\ngrep -q 'place skills' \"$1\" && [ -e \"$(dirname \"$0\")/refuse\" ] && exit 1\nexit 0\n")
+    hook.chmod(0o755)
+    (r / ".git/hooks/refuse").write_text("")
+    assert run_chain(r, agent).returncode != 0
+    (r / ".git/hooks/refuse").unlink()
+    assert run_chain(r, f"{sys.executable} -c 'raise SystemExit(3)'").returncode == 0   # the agent is not run again
+    log = subprocess.run(["git", "-C", str(r), "log", "--format=%s"], capture_output=True, text=True).stdout
+    assert log.count("place skills: lessons") == 1 and "whole footprint" in (r / "skill/SKILL.md").read_text()
+
+
 def test_agent_fails_chain_completes(repo):
     r, agent = repo
     skill = r / "skill/SKILL.md"

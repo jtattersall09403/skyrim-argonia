@@ -34,3 +34,11 @@ def test_a_broken_save_or_note_is_named(tmp_path):
 def test_a_variants_save_and_a_deleted_file_pass(tmp_path):
     assert edits_valid.check_file(_save(tmp_path, place="p1@v", name="s2", place_id="p1")) is None
     assert edits_valid.check_file(tmp_path / "p1" / "edits" / "gone.json") is None
+
+
+def test_the_lessons_ledger_passes_and_a_row_without_its_key_is_named(tmp_path):
+    p = tmp_path / "lessons-taken.jsonl"
+    p.write_text(json.dumps({"key": "bcd08b", "run": "p.s1", "at": "2026-12-03T05:09:51Z"}) + "\n")
+    assert edits_valid.check_file(p) is None
+    p.write_text(json.dumps({"run": "p.s1"}) + "\n")
+    assert "key" in edits_valid.check_file(p)
