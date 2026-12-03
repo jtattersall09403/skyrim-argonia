@@ -1,0 +1,130 @@
+# Agent walks: checking the deployed game by hand
+
+After each deploy, an agent walks the game on the play machine and judges by eye whether each item was delivered.
+The agent plays the game the way the owner would. It moves the player, looks, reads what cannot be seen, and writes
+down what it found. This page is the recipe. The owner's ruling behind it is in
+[owner-rulings](../owner-rulings.md) (2026-12-03, #118).
+
+## The rules of a walk
+
+- No route is scripted. The walker decides where to go next from what it sees, one action at a time.
+- No verdict is automatic. A capture or a state line never passes an item by itself. The walker looks at the
+  capture and judges the item.
+- The game state is read only for what the eye cannot see: a door's lock, who owns a thing or a room, the music
+  that is playing, the hour and the place.
+- One loaded game serves a whole walk. The walker never quits the game, never loads a save and never switches the
+  stack in the middle of a walk. It moves by the console's `coc` and by the plugin's move command.
+- The play machine is used only when the owner is not streaming on it.
+- Build-time checks of the records are a gate on the build. They are never evidence that something was delivered
+  in the game.
+
+## The machine and the start
+
+The play machine is the Windows game machine (`infra/gpu-box/run.sh`). One command takes it from stopped to a
+loaded game:
+
+    tools/ingame/walk_ready.sh [--coc ANWHelstrom]
+    tools/ingame/walk_ready.sh --new-game [--name Walker]
+
+The command refuses unless `infra/gpu-box/run.sh streaming` says `idle` or `stopped`. It then does these steps:
+
+1. It starts the machine.
+2. It builds the hand plugin if the plugin's source has changed, and stages it (`infra/gpu-box/hand_plugin.sh`).
+3. It starts the New World card with the hand plugin laid (`stack.py menu --hand`) and keeps the game running.
+4. It enters the world. By default it types `coc <cell>` at the main menu, as the deploy's start check does. With
+   `--new-game` it starts a real new game instead: New, then yes, then the race menu with Argonian chosen, then the
+   name. A new game starts at Ashgate Landing.
+5. It closes the console and any menu the start left open.
+6. It takes one still and prints its caption.
+
+The command only chains these existing actions. It drives no route and judges nothing.
+
+A walk needs a new game only when an item is about the start of the game. Otherwise `coc` is faster: about 6
+minutes from a stopped machine.
+
+When the walk is done, stop the machine with `infra/gpu-box/run.sh stop`. It also stops itself when idle. Never
+switch off the idle-stop alarm.
+
+## The hand plugin
+
+`skse/ArgoniaHandState` is our own SKSE plugin. It is the walker's hands and its reader of the game state. Four
+times a second it does two things. It applies the latest command from `C:\argonia\logs\hand-cmd.txt`, and it
+writes the game's state as one line to `C:\argonia\logs\hand-state.json`.
+
+The plugin is laid only when the game is started with the `-Hand` switch (`stack.ps1 on -Hand`, which
+`walk_ready.sh` uses). The owner's cards never pass that switch, and the next `stack.ps1 on` without it takes the
+plugin away again. So the owner's game never holds the plugin. It is kept out of his game for two reasons. It
+reads a command file and does a few ray casts four times a second. Also, a command left in that file would move
+his player when his game starts.
+
+`deploy.sh` stages the plugin at every deploy. If the staging fails, the deploy still goes ahead, and
+`walk_ready.sh` stages the plugin again.
+
+## Moving, looking and reading
+
+Every action is one call. It ends with one still at `~/.argonia/state/ingame-check/<NNN>-<label>.jpg`, and the
+game's state is written beside the still and burnt into a caption strip under it:
+
+    tools/ingame/hand.sh <label> <action>
+
+- **Keys**: `-Keys 'W:1.5,SPACE'` holds W for 1.5 seconds and then presses Space. E activates, Tab closes a menu,
+  and the tilde key opens or closes the console.
+- **Mouse**: `-Mouse '400,0'` turns the view. `-Mouse 'wheel,10'` zooms in and `'wheel,-10'` zooms out.
+  `-Mouse click` clicks. When the console is open, `-Mouse 'pick,x,y'` selects the thing under that screen pixel.
+- **Console**: `-Console 'line|line'` opens the console, enters each line and closes it again. `-KeepConsole` leaves
+  it open, so the still shows the replies. Start every call with the console closed.
+- **Move**: `-Console 'coc ANWReedSillWeir'` travels to a place. The cell names are listed in
+  `out/newworld/plugin/map/teleports.md`. The plugin's command
+  `-Cmd 'pos=x,y,z|drop=1|angle=pitch,heading|view=first' -Wait` moves the player, puts them on the surface under the
+  point and turns them. `-Wait` returns only after the game has finished loading and the player has stood still for
+  a second.
+- **Look**: `python3 -m tools.ingame.look <place> <from> <at>` stands the player at one point, turns them towards
+  another point and takes a still. Take each look twice, from two angles.
+- **Set the hour**: `-Cmd 'hour=22' -Wait` sets the game's hour. Wait about 20 seconds and take the still again,
+  because the sky changes slowly.
+- **Read a lock and an owner**: open the console, pick the door or chest with `-Mouse 'pick,x,y'`, then send
+  `-Cmd 'ref=selected' -Wait`. To read a thing whose form id you know, send `-Cmd 'ref=<hex id>'` instead. From then
+  on every caption shows that thing's lock (unlocked, novice, apprentice, adept, expert, or "master or needs a key"),
+  its owner, and the owner of the cell it stands in.
+
+The caption has three lines:
+
+1. Where the player stands: the position, the cell, the facing, the hour, the weather, and first or third person.
+2. What the eye cannot see: the music that is playing (its music type), the cell's own music type, its acoustic
+   space, the cell's owner, and the chosen thing's lock and owner.
+3. A red REFUSED line, when the still cannot be trusted. That happens when the camera is inside something, when it
+   is pressed against the player's body, while the world is still loading, or while a menu or the console is open.
+   Fix the cause and take the still again.
+
+Music: the caption names which music is playing, so the walker can judge from it whether town music comes on, or
+whether eerie music plays indoors. Nothing on the machine records sound, so how the music and the soundscape sound
+can be judged only by the owner.
+
+## The walk sheet
+
+A walk checks many items in one loaded game. Before the walk, the walker lists the items and plans the order to
+visit them in. It visits each item, captures it and judges it, and writes one row per item:
+
+| Column | What goes in it |
+|---|---|
+| item | the owner's item, with its issue and number |
+| where | the place and the spot: the landmark, and the side of it |
+| hour | the game hour of the look |
+| what was looked at | the thing judged, and from where |
+| capture | the still's path, or more than one |
+| verdict | delivered, partly or not |
+| what is wrong | in plain words: what the walker saw, and where. Empty when the item was delivered |
+| walker's impression | how the place feels to walk through: its mood, its life, whether it is believable. Marked as the walker's impression |
+
+An item that only the owner can judge, such as how something sounds, gets the verdict "owner only" and the reason.
+
+## What breaks
+
+- Loading any save makes the game refuse every engine save for the rest of the session. A walk does not need
+  saves: go back to a place with `coc`.
+- A `coc` from an interior straight to an exterior can stop the world from loading. Go through a door instead.
+- Placing the player by command can put them inside a mesh. The REFUSED line says so. Step out and take the still
+  again.
+- A "Survival Mode?" box can appear after the first travel. Answer no.
+- Leave the crash-prone steps for last: Helstrom (heavy), travel to the island worldspaces, and `coc` into an
+  interior.
