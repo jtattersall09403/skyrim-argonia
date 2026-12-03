@@ -35,11 +35,24 @@ TRIES = 200        # joins tried per island, shortest first, for one no house or
 JOIN_MAX = 768.0    # plan units: a join is a gangway; an island further off than this is no join's to reach
 
 
+def scratch_out(place_id: str, places: Path) -> tuple[Path | None, dict]:
+    """Where a copy of the places (a scratch run, a test) builds and maps: under its own folder, never into the
+    real out. (None, {}) for the real places."""
+    if Path(places).resolve() == Path(io.PLACES).resolve():
+        return None, {}
+    root = Path(places).resolve().parent / ".build"
+    return root / place_id, {"PLACES_MAPS": str(root / "maps")}
+
+
 def build(place_id: str, places: Path = io.PLACES, out: Path | None = None) -> list[str]:
-    """`build <place_id> --keep-going` into `out` (`check_out`): the build's problems, or the failure."""
-    out = out or check_out(place_id)
+    """`build <place_id> --keep-going` into `out` (`check_out`; a copy of the places: `scratch_out`): the build's
+    problems, or the failure."""
+    import os
+    own, env = scratch_out(place_id, places)
+    out = out or own or check_out(place_id)
+    Path(out).mkdir(parents=True, exist_ok=True)
     p = subprocess.run([sys.executable, "-m", "tools.places", "build", place_id, "--keep-going", "--places-dir", str(places),
-                        "--out", str(out)], cwd=io.ROOT, capture_output=True, text=True)
+                        "--out", str(out)], cwd=io.ROOT, capture_output=True, text=True, env={**os.environ, **env})
     lines = [x.strip() for x in (p.stdout + p.stderr).splitlines() if x.strip()]
     bad = [f"build: {x}" for x in lines if x.startswith(f"{place_id}: ")]
     if p.returncode != 0:
@@ -49,7 +62,7 @@ def build(place_id: str, places: Path = io.PLACES, out: Path | None = None) -> l
 
 def network(place_id: str, places: Path = io.PLACES, out: Path | None = None) -> tuple[dict | None, list[str]]:
     """The built place as `check` loads it (its context dict), and the build's problems."""
-    out = out or check_out(place_id)
+    out = out or scratch_out(place_id, places)[0] or check_out(place_id)
     bad = build(place_id, places, out)
     if any(b.startswith("build failed") for b in bad):
         return None, bad

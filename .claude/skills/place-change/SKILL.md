@@ -40,7 +40,7 @@ changes (the lead continues it); a change is as narrow as it can be correct.
 - On a place hands have worked on (any file in `agent-edits/` or `edits/`) a stage is narrow: it adds what is new
   and leaves every standing row as it stands, naming in one line per file the rows it would have changed. Give
   `--only <id,id>` to let it change those rows, or `--whole` for the first-draft pass over every row (a row a hand
-  placed still stands as the hand left it). `add` and `quests` prove their own rows and are always narrow; `refresh`
+  placed still stands as the hand left it). `add` and `quests` prove their own rows and are always narrow (`streets` is gated like the rest); `refresh`
   runs `clearance` whole, as the world moved under the place. A second run changes nothing.
 
 | Stage | Run it when | Skill |

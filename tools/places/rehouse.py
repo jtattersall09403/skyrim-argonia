@@ -71,11 +71,16 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
                          + ("" if refit else ", or give --refit to take an agent's own furnishing out with the old plan"))
     if refit and placed:
         _write_jsonl(sdir / "refs.jsonl", [r for r in old_refs if r not in placed])
-    if info_old.get("added"):
+    place = json.loads((pdir / "place.json").read_text())
+    if info_old.get("added") and any((a.get("room") or {}).get("space") == space
+                                     for a in (place.get("draft") or {}).get("add") or []):
         return rehouse_added(place_id, space, copy_of, why, door_src, places, bundles)
+    # a carried room, or a room added by hand (no draft.add row leads into it): re-housed behind its door outside
     ext_p = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = _jsonl(ext_p)
     outside = [r for r in ext if (r.get("door") or {}).get("to_space") == space]
+    if not outside and info_old.get("door_from"):
+        raise ValueError(f"{space}: its door {info_old['door_from']} is not laid yet: lay the door, then re-house")
     if len(outside) != 1:
         raise ValueError(f"{space} has {len(outside)} doors outside: re-house a room with one way in")
     door = outside[0]
@@ -85,12 +90,12 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
     keys = {x["base"] for x in (src.spaces[cell].refs if cell in src.spaces else [])}
     bases = io.catalogue_bases(keys)
     nordic = adds.room_nordic(keys, bases, io.nordic_review())
-    place = json.loads((pdir / "place.json").read_text())
     replace = io.replacements(place.get("draft") or {}, {**bases})
     arrival = (door.get("door") or {}).get("arrival")
     spec = {"copy_of": copy_of, "space": space, **({"door": door_src} if door_src else {})}
     sid, info, refs = adds.room(place_id, door, spec, src, replace, nordic, None, arrival)
-    info.pop("added", None)
+    if not info_old.get("added"):
+        info.pop("added", None)     # a room added by hand stays marked added: no stage takes it out
     info.update(name=info_old.get("name") or info.get("name"), rehoused={"from": info_old.get("copy_of"), "why": why})
     (sdir / "space.json").write_text(json.dumps(info, indent=1, ensure_ascii=False) + "\n")
     _write_jsonl(sdir / "refs.jsonl", refs)

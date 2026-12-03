@@ -991,7 +991,7 @@ def diff(before: dict[str, str], after: dict[str, str], owns: dict | None = None
     return counts, bad
 
 
-OWN_PROOF = ("add", "quests", "streets")   # stages that prove what they made themselves (adds.py) or own their file whole
+OWN_PROOF = ("add", "quests")   # stages that prove what they made themselves (adds.py) or own their file whole
 GATE_ADDS = ("land.jsonl",)               # a file where a new row beside a kept one would seam: new rows are asked for too
 
 

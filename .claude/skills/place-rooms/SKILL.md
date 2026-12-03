@@ -95,7 +95,7 @@ furniture on the same spots).
    one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
    in the place's notes; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
    choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
-   an agent's own furnishing out with the old plan, never an owner's). A room a quest stands in keeps its plan. Choose a
+   an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid). A room a quest stands in keeps its plan. Choose a
    home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
    only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would.
    Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made

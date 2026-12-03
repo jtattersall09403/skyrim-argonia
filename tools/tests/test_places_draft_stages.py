@@ -526,3 +526,42 @@ def test_a_stage_on_a_place_hands_worked_on_leaves_standing_rows(fx, stage):
     assert stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}
     if stage == "seating":
         assert stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None, whole=True)
+
+
+def test_a_first_draft_runs_every_stage_whole_without_a_flag(fx):
+    """A place no hand has worked on (no agent-edits, no edits) takes each stage whole by default: seating reseats
+    the stirred rows, as a first draft needs."""
+    pdir = fx / "places/fx"
+    assert not stages.edited(pdir)
+    ep = pdir / "spaces/exterior/refs.jsonl"
+    ext = rows(ep)
+    for r in ext:
+        r["seat"] = {"mode": "free", "dz": 0.0}
+        r["pos"] = [r["pos"][0], r["pos"][1], r["pos"][2] + 7.0]
+    _write(ep, ext)
+    assert stages.run("seating", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+
+
+def test_rehouse_takes_a_room_added_by_hand_behind_its_door(fx):
+    """A room added by hand (no draft.add row leads into it) is re-housed like a carried room behind its door and
+    stays marked added; one whose door is still to come is refused by name."""
+    from tools.places import rehouse
+    pdir = fx / "places/fx"
+    hand = pdir / "spaces/HandRoom"
+    hand.mkdir()
+    (hand / "space.json").write_text(json.dumps({"space_id": "HandRoom", "copy_of": "t.fx/HallInt", "name": "A Room",
+                                                 "door_from": "fx.RPOUTHAND", "parent": "exterior", "room": None,
+                                                 "added": True}) + "\n")
+    _write(hand / "refs.jsonl", [])
+    with pytest.raises(ValueError, match="not laid yet"):
+        rehouse.rehouse("fx", "HandRoom", "t.fx/HallInt", "test", places=fx / "places", bundles=fx / "bundles")
+    ep = pdir / "spaces/exterior/refs.jsonl"
+    ext = rows(ep)
+    door = dict(ext[0], id="fx.RPOUTHAND", kind="door", door={"to_space": "HandRoom", "to_ref": None,
+                                                             "to_pos": [0.0, 0.0, 0.0], "to_rot": [0.0, 0.0, 0.0],
+                                                             "flags": "0", "arrival": list(ext[0]["pos"])})
+    _write(ep, ext + [door])
+    rehouse.rehouse("fx", "HandRoom", "t.fx/HallInt", "test", places=fx / "places", bundles=fx / "bundles")
+    sj = json.loads((hand / "space.json").read_text())
+    assert sj["added"] and sj["copy_of"] == "t.fx/HallInt" and sj["rehoused"]["why"] == "test"
+    assert any(r.get("src") == "HLD" for r in rows(hand / "refs.jsonl"))
