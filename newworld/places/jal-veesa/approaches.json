@@ -11,6 +11,13 @@
    "refs": [
     "jal-veesa.7SWK29SQSJ276Q5JVM1M6FCTK4"
    ]
+  },
+  {
+   "id": "great-tree",
+   "name": "the great swamp tree over the walks",
+   "refs": [
+    "jal-veesa.QVQ1JD5XFQ6MNW3FS66799FPJG"
+   ]
   }
  ],
  "ways": [
@@ -51,11 +58,11 @@
     ]
    ],
    "streets": [
-    "jal-veesa.B9A3BNYNCH9JGB65M4VP4H13M0"
+    "jal-veesa.path.add.northwalk"
    ],
    "landmark": "hist",
    "seen_from": [
-    60
+    84
    ]
   },
   {
@@ -69,6 +76,14 @@
     174767
    ],
    "route": [
+    [
+     -71615,
+     178736
+    ],
+    [
+     -76574,
+     177013
+    ],
     [
      -81533,
      175290
@@ -85,7 +100,7 @@
    "streets": [
     "jal-veesa.YVR72EC7JMZC4MDFCQ3WJ08G51"
    ],
-   "landmark": "hist",
+   "landmark": "great-tree",
    "seen_from": [
     60
    ]
@@ -127,7 +142,7 @@
     "jal-veesa.path.add.MFSTZXD2ETFP05RGHR25KX19F5",
     "jal-veesa.V78BN7A385Z0T8RMW4P593DNQB"
    ],
-   "landmark": "hist",
+   "landmark": "great-tree",
    "seen_from": [
     60
    ]
@@ -140,9 +155,9 @@
     -88854,
     174498
    ],
-   "facing_deg": 120,
+   "facing_deg": 95,
    "streets": [
-    "jal-veesa.B9A3BNYNCH9JGB65M4VP4H13M0"
+    "jal-veesa.path.add.northwalk"
    ],
    "landmark": "hist",
    "seen_from": []
