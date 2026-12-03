@@ -15,6 +15,8 @@ while [ $# -gt 0 ]; do case "$1" in
 s=$("$run" streaming)
 case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 "$run" up >/dev/null
+# a running game holds the staged plugin (laid by hard link): it is closed first; the start below restarts it anyway
+"$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
 "$gpu/hand_plugin.sh"
 # the machine-side scripts as this tree has them (the -Hand switch, the hand actions), and no command left from a past
 # walk for the plugin to apply at the start

@@ -16,6 +16,7 @@ echo "hand plugin: staged copy is ${have:-none}, this tree's $want: building"
 SKSE_TARGET=ArgoniaHandState "${HAND_BUILD:-$here/skse_build.sh}" build >/dev/null \
   || { echo "hand plugin: skse_build.sh failed (C:\\argonia\\logs\\skse-build.log)" >&2; exit 1; }
 dll='C:\argonia\skse\build\windows-dev\ArgoniaHandState\ArgoniaHandState.dll'
-"$run" ps "if (-not (Test-Path '$dll')) { exit 1 }; New-Item -ItemType Directory -Force '$to\\argonia-hand\\SKSE\\Plugins' | Out-Null; Copy-Item '$dll' '$to\\argonia-hand\\SKSE\\Plugins\\' -Force; Set-Content -NoNewline '$to\\stamp' '$want'" >/dev/null \
-  || { echo "hand plugin: no $dll after the build" >&2; exit 1; }
+p="$to\\argonia-hand\\SKSE\\Plugins"  # paths unquoted: they hold no spaces
+"$run" ps "if (-not (Test-Path $dll)) { exit 1 }; New-Item -ItemType Directory -Force -Path $p | Out-Null; Copy-Item -Path $dll -Destination $p -Force -EA Stop; Set-Content -NoNewline -Path $to\\stamp -Value $want" >/dev/null \
+  || { echo "hand plugin: $dll not copied (a running game holds the staged copy?)" >&2; exit 1; }
 echo "hand plugin: staged ($want)"
