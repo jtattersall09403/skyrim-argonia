@@ -25,14 +25,10 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - Not hung: bunkhouse, dockmaster, trainer, the Toh-Reel-Ka (secret). Eaves too low for blade signs: flat hangings.
 
 ## Pass 2026-12-02 (#118: doors, stall sign, arrival)
-- Doors: all 12 seen from the walk at eye level, in their frames; plugin rows match the files. No door changed.
-- Arrival: jal-veesa.ARRIVAL (XMarkerHeading, persistent) at the meeting of the two major roads north of the town,
+- Doors: all 12 seen from the walk at eye level, in their frames. Arrival: jal-veesa.ARRIVAL (XMarkerHeading, persistent) at the meeting of the two major roads north of the town,
   head of the landing boardwalk, facing 189 (into the town).
-- SeekhatRitualMarker's 11 children (bloody bones, blood sprays on the west rock pile): removed (lead's ruling; no story
-  of ours has a killing there). arrival.json = ARRIVAL's spot, facing the boardwalk. Cupboard 1C1D25 1.39 -> 1.35.
-- Way-in banner: the elders' hide banner (SIGNWAYIN*, flat --rod, 0.7) on a 2.4 mud-hut pole east of the boardwalk
-  head, clear of its deck (section), facing north to the roads. Gap in our banner set: no authored banner for the
-  Veesa-Teeleel elders (lead's note, not filled here).
+- SeekhatRitualMarker's 11 blood children removed (lead's ruling). Way-in banner: the elders' hide banner (SIGNWAYIN*)
+  east of the boardwalk head, facing the roads.
 
 ## Pass 2026-12-03 (after the integration: build, parity, life, hand work)
 - Parity: 20 acceptances (walkway kit, trees, rocks, a plant, his removed tree); ZJKR (tree buried 4.7 m) deleted;
@@ -44,7 +40,11 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
 - One thing per household: rope coils (Taxhu-Neel), mat stack and trap baskets (Kuxan-Deel's), mats (Sells-Dry-
   Fish's), boat planks (Dazhul-Tei). Tool: life counts a copied room's own source pieces (test added).
 - R29: the elders' guest mat 1C08XYCB.. is ours, kept: the record promises a traveller's mat there (his note n2).
-- Point sounds wait on the tools lane (no SOUN in the catalogue).
+- Approaches (approaches.json): north way's mark the Hist, seen from 84 m out; its first street the north walk
+  (path.add.northwalk, the source walk B9A3's run). South and east ways' mark the great swamp tree QVQ1. East
+  threshold on Vaxu-Teel's patrol stop LOOK119 (15-17). Composed inside view: -87534,174403 on the bridge.
+  Accepted (streets, approach rows): boardwalk widths (A3 ruling), inside views, east way's far mark = the town.
 
 ## Last checks
-- jv-bc7 2026-12-03: 17/18, parity 3 (above), built check current; life R33 passes.
+- jvkn-build5b 2026-12-03: 17/18, streets 20 (two lantern posts in walks, since moved; the approach rows, since
+  accepted). Next: rebuild once the lead lifts the build hold, expect 18/18.

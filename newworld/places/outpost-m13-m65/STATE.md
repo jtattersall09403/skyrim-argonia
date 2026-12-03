@@ -33,8 +33,9 @@ unit (g16).
   Naa-wulm), each pair facing, off the walk.
 - life: idle 6, seats 15 for 15 people; with the 8 of the people branch both floors pass.
 
-## Last verdicts
-- Build and check 2026-12-03: 17/18 (parity 3 as above), built check current.
+- The eight: beds, work spots, the scenes' stop markers in their routines, life floors met; point sounds by use
+  (boat lap at the jetty, the cook's fire). approaches.json (light: the barge, the Reed-Sill road, the landing);
+  arrival.json moved to the Reed-Sill road past the hut, facing west down the camp to the barge (looked at).
 
-## Next
-- When the people branch is on main: people's beds and spots, the scene stops tied to the eight by routine rows.
+## Last verdicts
+- jvkn-build5b 2026-12-03 (with approaches and arrival): 18/18, built check current.

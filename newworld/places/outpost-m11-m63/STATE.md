@@ -30,8 +30,10 @@ carries an answer (g1 to g3). Never move a row of his. His saves name old LOOK i
 - Parity: the landing ramp YSQ1 is seat free and was looked at: its foot meets the bank and its top meets the
   deck. Left unaccepted, as ruled.
 
-**Last verdicts (rs-bc4, before the trap line).** 15/18: overlap (fire seat LOOK041 in the fire; moved 0.35 m
-clear since), levelled (ANW_KotM_BogBlight01's death item: a shared record, with the tools lane), parity (ramp).
+- 2026-12-03: the bush hiding the trap line cleared (clear.jsonl); a second lantern post with its light at the
+  line's far end in the creek (LOOK083/084), so the line reads from the arrival as a made thing; point sounds by
+  use (rapids at the weir, boat lap at the landing, embers at the fire); the weir-head pole seated at its built
+  depth; approaches.json (light: the trap line's lanterns, the lane from the north road hub).
 
-**Next.** Build and check when the lead allows builds again (the trap line, the weir-head banner, the moved seat
-are unchecked). The travel landing moves to the new arrival only when the teleports stage next runs.
+**Last verdicts (jvkn build 2026-12-03).** 17/18: seat (LOOK076, since seated). Next: rebuild when the lead lifts
+the build hold, expect 18/18. The travel landing moves to the new arrival only when the teleports stage next runs.
