@@ -1,0 +1,8 @@
+{"id": "helstrom.1EREKFRFN45ABN4D7APSKY3E29", "src": "King of the Murkmire.esp:768310", "removed": true}
+{"id": "helstrom.7402K6GKX5X9P357P2VWT883NA", "edid": null, "base": "King of the Murkmire.esp:093D0D", "kind": "door", "pos": [6867.0947, -5216.8057, 5656.6475], "rot": [0, 0, 0], "scale": 1, "layer": "place", "flags": ["persistent"], "src": "King of the Murkmire.esp:768289", "door": {"to_space": "exterior", "to_ref": "helstrom.RPOUTCARVERSHALL", "to_pos": [-71453.0, 68867.0, 200.0], "to_rot": [0.0, 0.0, 0.0], "flags": "0"}, "seat": {"mode": "free"}}
+{"id": "helstrom.D0JK39CP6B3XC462H2VJRNNJTX", "src": "King of the Murkmire.esp:768307", "removed": true}
+{"id": "helstrom.H19KC7BRQ2Q3GQFE0VG23PFBX2", "src": "King of the Murkmire.esp:768302", "removed": true}
+{"id": "helstrom.JJN1JVQSTJAP5AF8Q3TTCCKE1F", "src": "King of the Murkmire.esp:76830E", "removed": true}
+{"id": "helstrom.NZVZ0A0RJ5J0QFRP9ANQBVRWMJ", "src": "King of the Murkmire.esp:76831F", "removed": true}
+{"id": "helstrom.T22WPZ0FZ16QJVVHWEBGQ43HSP", "src": "King of the Murkmire.esp:7682FB", "removed": true}
+{"id": "helstrom.W9NVFR697YBMMG59TZYP2VNMJF", "src": "King of the Murkmire.esp:7682F6", "removed": true}
