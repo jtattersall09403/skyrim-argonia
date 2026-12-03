@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261203T081527",
+ "place_id": "helstrom",
+ "name": "the Hist opened from the South Gate's first view",
+ "at": "2026-12-03T08:15:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.0YPRCB33KDRGJ3GGDN9SPHJE7G",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.0YPRCB33KDRGJ3GGDN9SPHJE7G",
+    "base": "Black Marsh.esm:1B32DC",
+    "kind": "tree",
+    "pos": [
+     -72709.05,
+     54228.72,
+     97.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9D8",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s57"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T08:15:27Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.B6M56DAN0CWWTQ2MX6FATPNBZ9",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.B6M56DAN0CWWTQ2MX6FATPNBZ9",
+    "base": "Skyrim.esm:0E9622",
+    "kind": "tree",
+    "pos": [
+     -74755.39,
+     54868.03,
+     449.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh North.esp:05460E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b17"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T08:15:27Z"
+  }
+ ]
+}
