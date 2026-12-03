@@ -219,6 +219,16 @@ def test_sight_field_sees_between_a_rock_and_a_crown_over_the_same_square():
     assert not F.seen((0, -20000, 120), (0, 1000, 1200))  # up into the crown
 
 
+def test_a_guard_posted_at_the_gate_for_part_of_his_day_guards_it():
+    """A guard whose day has a work stop at the threshold (his main post elsewhere) is the threshold's guard."""
+    far = {"pos": [9000.0, 9000.0]}
+    g = {"role": "guard", "work": far, "routine": [{"kind": "work", "start": 9, "hours": 6, "at": {"pos": [100, 100]}}]}
+    ctx = base_ctx(file=designed(), paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100), people=[g])
+    assert not any(x.startswith("A7") for x in A.faults("t", ctx, sight=False))
+    ctx["people"] = [{"role": "guard", "work": far}]
+    assert any(x.startswith("A7") for x in A.faults("t", ctx, sight=False))
+
+
 def test_an_arrival_at_the_heart_faces_its_landmark_not_back_down_the_street():
     """A rootworm surfacing at the heart looks at the tree it came to, whatever way the street runs off."""
     f = designed(kind="rootworm", threshold=[0, 100 * M], facing_deg=90)
