@@ -108,7 +108,7 @@ def test_checks_green_seams_and_paths(built):
     assert ck["road"]["share"] > 0.95
 
 
-def test_rerun_reuses_every_cell_and_a_change_rebuilds_its_ring(built, tmp_path):
+def test_rerun_reuses_every_cell_and_a_change_rebuilds_two_cells_out(built, tmp_path):
     out, box, cells, first, again, (ld, obj, road) = built
     assert again["totals"]["built"] == 0 and again["sha256"] == first["sha256"]
     h = ground()
@@ -117,7 +117,7 @@ def test_rerun_reuses_every_cell_and_a_change_rebuilds_its_ring(built, tmp_path)
     h[r - 2:r + 3, c - 2:c + 3] += 400
     before = {k: ln for k, ln in lines(out).items()}
     edited = nav.build(out, box, run_check=False, objects=obj, cells=cells, land=ld, heights=h, polylines=road)
-    ring = {(13 + dx, -17 + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)} & set(before)
+    ring = {(13 + dx, -17 + dy) for dx in range(-2, 3) for dy in range(-2, 3)} & set(before)  # two out: stitch.KEY_RING
     assert edited["totals"]["built"] == len(ring)
     after = lines(out)
     assert {k for k in after if after[k] != before.get(k)} <= ring
@@ -135,3 +135,21 @@ def lines(out):
 def test_pairs_take_nearest_unused():
     ps = [{"id": i, "kind": "city", "x": x, "y": 0} for i, x in (("a", 0), ("b", 10), ("c", 100), ("d", 105))]
     assert [(p["id"], q["id"]) for p, q in province.pairs(ps)] == [("a", "b"), ("c", "d")]
+
+
+def test_a_change_stitches_its_ring_as_a_whole_build_would(built, tmp_path):
+    """A cell kept beside a rebuilt one is stitched again in memory to link the rebuilt one to it: its seams must be
+    split at all its own neighbours' vertices, as in the stored copy, or the rebuilt cell's links point one triangle
+    off (two asymmetric links in the province, 2026-12-03). The edited build's records equal a whole build's."""
+    out, box, cells, first, again, (ld, obj, road) = built
+    h = ground()
+    c = (12 - CX0) * 32 + 27  # a hollow near cell (12, -17)'s east seam: the kept cells of its ring have seams
+    r = (CY_TOP - (-17)) * 32 + 16  # with cells outside it (this one split them one triangle off before the fix)
+    h[r - 3:r + 4, c - 3:c + 4] -= 300
+    inc = tmp_path / "inc"
+    import shutil
+    shutil.copytree(out, inc)
+    nav.build(inc, box, run_check=False, objects=obj, cells=cells, land=ld, heights=h, polylines=road)
+    whole = nav.build(tmp_path / "whole", box, run_check=False, objects=obj, cells=cells, land=ld, heights=h, polylines=road)
+    assert whole["totals"]["reused"] == 0
+    assert lines(inc) == lines(tmp_path / "whole")

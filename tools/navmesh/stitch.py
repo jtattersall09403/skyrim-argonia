@@ -407,8 +407,11 @@ def finish(m: Mesh, grid: Grid, world_local: int) -> tuple[bytes, bytes, dict]:
     return nvnm.encode(n), mi, stats
 
 
-STITCH_VERSION = "stitch/1"  # bump when the stitch's method changes outside the files hashed below
+STITCH_VERSION = "stitch/2"  # bump when the stitch's method changes outside the files hashed below
 RING = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
+# what a cell's stitched record is made from: its neighbours' seam vertices split its seams, and its links name the
+# neighbours' triangles as their own neighbours split them, so the raw meshes two cells out
+KEY_RING = [(dx, dy) for dx in range(-2, 3) for dy in range(-2, 3) if dx or dy]
 
 
 def _salt(grid: Grid, world_local: int) -> bytes:
@@ -430,10 +433,11 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
     """Stitch every raw cell of `box` under out/raw into out/navm and out/navi.json; returns the totals.
 
     Checkpoint (decision 0037): each cell's NAVM line and NVMI are kept in out/stitch/x_y.json under the sha256 of
-    its raw mesh and its eight neighbours' (a seam is split at the neighbour's vertices and linked to the
-    neighbour's edge, so a changed cell changes its ring), the stitch's code and the grid; a cell whose key holds is
-    copied as it was (same FormIDs, so the NAVI and the edge links stay valid), the rest are stitched with their
-    ring loaded. Totals carry `reused` and `built`."""
+    its raw mesh and those of the cells two out (KEY_RING: a seam is split at the neighbour's vertices and linked to
+    the neighbour's triangles as the neighbour's own seams split them, so a changed cell changes the cells two out),
+    the stitch's code and the grid; a cell whose key holds is copied as it was (same FormIDs, so the NAVI and the
+    edge links stay valid), the rest are stitched with their ring and its ring loaded: an edited build writes the
+    bytes a whole build would. Totals carry `reused` and `built`."""
     raw = out / "raw"
     dest = out / "navm"
     dest.mkdir(parents=True, exist_ok=True)
@@ -451,7 +455,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
     keys = {}
     for (x, y) in cells:
         h = hashlib.sha256(salt + digests[(x, y)])
-        for dx, dy in RING:
+        for dx, dy in KEY_RING:
             h.update(digests.get((x + dx, y + dy)) or b"-")
         keys[(x, y)] = h.digest().hex()
     meta = {}
@@ -465,6 +469,11 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
     active = set(built)
     for (x, y) in built:
         active.update((x + dx, y + dy) for dx, dy in RING if (x + dx, y + dy) in cells)
+    # a kept cell of the ring is stitched again only to be linked to, so it must be split as its stored copy was: at
+    # every one of its own neighbours' seam vertices, or a built cell's links point at triangles numbered otherwise
+    loaded = set(active)
+    for (x, y) in active:
+        loaded.update((x + dx, y + dy) for dx, dy in RING if (x + dx, y + dy) in cells)
     rows: dict[int, dict[int, Mesh]] = {}
     seam_pts: dict[int, dict[int, dict[str, list]]] = {}
     done: dict[int, dict[int, Mesh]] = {}
@@ -473,7 +482,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
 
     def load(cy):
         if cy not in rows and y0 <= cy <= y1:
-            rows[cy] = {x: m for x, m in raw_row(raw, cy, want=lambda x, y: (x, y) in active).items() if m.tris}
+            rows[cy] = {x: m for x, m in raw_row(raw, cy, want=lambda x, y: (x, y) in loaded).items() if m.tris}
             for m in rows[cy].values():
                 own[(m.x, m.y)] = {"slivers_dropped": drop_slivers(m), "t_junction_splits": repair_t_junctions(m)}
             seam_pts[cy] = {x: {s: seam_points(m, s) for s in "WESN"} for x, m in rows[cy].items()}

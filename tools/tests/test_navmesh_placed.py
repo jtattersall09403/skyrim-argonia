@@ -214,7 +214,7 @@ def test_a_low_stone_is_stepped_over(built):
 def test_a_rescatter_rebuilds_only_the_cells_it_touches(built):
     out, first, again, moved = built
     assert again["totals"]["built"] == 0 and again["sha256"] == first["sha256"]
-    assert 1 <= moved["totals"]["built"] <= 9 and moved["sha256"] != first["sha256"]
+    assert 1 <= moved["totals"]["built"] <= 25 and moved["sha256"] != first["sha256"]  # its cell and two out (stitch.KEY_RING)
 
 
 def test_a_shard_reads_the_same_in_any_order(tmp_path):
@@ -227,3 +227,25 @@ def test_a_shard_reads_the_same_in_any_order(tmp_path):
     mist = placed.read_shard(a)[0]
     assert (mist["base"], mist["edid"], mist["pos"], mist["rot"]) == (None, "Skyrim.esm:FXMist", [1.0, 2.0, 3.0], [0.0, 0.0, 0.5])
     assert placed.shard_row(a) == 0 and placed.shard_row(b) is None
+
+
+def test_a_sound_marker_is_found_and_collides_with_nothing(tmp_path):
+    """A producer that places sound markers by editor id (the shore's coast waves: SOUN, no mesh at all) feeds nothing
+    and is no fault; an editor id the plugin does not hold stays unresolved."""
+    import struct
+
+    from tools.navmesh.esm import pack_subrecord
+    from tools.navmesh.stitch import record
+
+    def grup(label, body):
+        return struct.pack("<4sI4siHHHH", b"GRUP", 24 + len(body), label, 0, 0, 0, 0, 0) + body
+    soun = record(b"SOUN", 0x800, pack_subrecord(b"EDID", b"Waves\0"))
+    stat = record(b"STAT", 0x801, pack_subrecord(b"EDID", b"Rock\0") + pack_subrecord(b"MODL", b"rock.nif\0"))
+    (tmp_path / "Mod.esp").write_bytes(record(b"TES4", 0, b"") + grup(b"SOUN", soun) + grup(b"STAT", stat))
+    assert placed.models_by_edid(tmp_path, {"Mod.esp:Waves", "Mod.esp:Rock", "Mod.esp:Gone"}) == {
+        "Mod.esp:Waves": placed.NO_MESH, "Mod.esp:Rock": "rock.nif"}
+    (tmp_path / "refs" / "shore").mkdir(parents=True)
+    (tmp_path / "refs" / "shore" / "cy-016.jsonl").write_text("".join(json.dumps(
+        {"base": f"Mod.esp:{b}", "x": ROCK[0] + i, "y": ROCK[1], "z": ROCK[2]}) + "\n" for i, b in enumerate(("Waves", "Gone"))))
+    t = placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, resolver=Resolver())
+    assert (t["refs"], t["no_collision"], t["unresolved"], t["unresolved_models"]) == (2, 1, 1, ["Mod.esp:Gone"])
