@@ -1,3 +1,8 @@
+{"id":"helstrom.11ACEKFK23012TACCJWB9ZQDKJ","src":"King of the Murkmire.esp:893377","removed":true}
 {"id":"helstrom.30WKY8A6B8728JWMWPMBF4NH4A","src":"King of the Murkmire.esp:8933BE","removed":true}
 {"id":"helstrom.6HBP0ZJQZANTZP3CNGZVM5WMJQ","src":"King of the Murkmire.esp:989B70","removed":true}
+{"id":"helstrom.BZYPZYKRSDX4JFRJGF19C6CKCW","src":"King of the Murkmire.esp:8933B5","removed":true}
+{"id":"helstrom.EAFD8WXFGQ68M3EWE5AATCWJJ8","src":"King of the Murkmire.esp:8933CE","removed":true}
+{"id":"helstrom.Q6WZBY2QAY200HBW92742FRQKH","src":"King of the Murkmire.esp:89338B","removed":true}
+{"id":"helstrom.QJMQB5NZE2NH2XFNSW5SC6RMFK","src":"King of the Murkmire.esp:8933D8","removed":true}
 {"id":"helstrom.SDGF5TZ3R38D6J8VS4KY86VAWC","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[8698.963,-5122.132,5711.551],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:8933E1","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTBALMHOUSE","to_pos":[-85568.0,70063.0,200.0],"to_rot":[0.0,0.0,0.0],"flags":"0"},"seat":{"mode":"free"}}
