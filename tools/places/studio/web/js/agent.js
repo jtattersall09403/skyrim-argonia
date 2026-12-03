@@ -95,7 +95,9 @@ function idPass(view, studio, c, w, h, subject, refW) {
   const sc = view.scene, r = view.renderer, table = [], swap = [];
   const land = studio.ours.terrainMesh?.group, water = studio.ours.terrainMesh?.water;
   const groupIds = new Map();
-  for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
+  // grass is drawn in the picture but kept out of the ids (a still's blades are thousands of pieces no judgement
+  // names; its meshes fall to the stand-in rule below and are left out of the pass)
+  for (const lay of view.objects || []) for (const g of lay.isGrass ? [] : lay.groups?.values() || []) {
     const n = g.full?.[0]?.visible ? g.full[0].count : 0;
     if (!n) continue;
     groupIds.set(g, table.length + ID0);
@@ -307,7 +309,7 @@ export function install(studio) {
       if (grass) {   // the grass grown round where this shot stands, not round the studio's view; unpinned after the shot
         grass.root.visible = !!cam.grass;
         // an agent's page grows no grass by default (it costs every other shot); a shot that asks for it switches it on
-        if (cam.grass && !cam.ortho) { grass.wasOn = grass.on; grass.on = true; grass.pin = shotPin(cam.pos, cam.target); grass.invalidate(); }
+        if (cam.grass && !cam.ortho) { grass.wasOn = grass.on; grass.on = true; grass.pin = { ...shotPin(cam.pos, cam.target), eye: cam.pos }; grass.invalidate(); }
       }
       // --no-plants: the studio's hide-plants switch for this shot (trees, plants and ground cover neither drawn nor
       // picked), so a street in the forest shows the built town; put back as it was after the shot

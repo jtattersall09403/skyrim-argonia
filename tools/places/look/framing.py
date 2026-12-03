@@ -146,9 +146,11 @@ def inside_mesh(pieces: list[dict], pt) -> str | None:
     return None
 
 
-def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0) -> dict:
+def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None) -> dict:
     """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface),
-    or at z when given, looking at the subject box's middle. Refused (ValueError) inside a piece's mesh."""
+    or at z when given, looking at the subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the
+    game's setangle z) looking level along that heading instead, as a player standing there faces. Refused
+    (ValueError) inside a piece's mesh."""
     x, y = float(point[0]), float(point[1])
     if len(point) > 2:
         eye, on = [x, y, float(point[2])], "asked"
@@ -160,8 +162,13 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
     hit = inside_mesh(pieces, eye)
     if hit:
         raise ValueError(f"--stand {','.join(f'{v:.0f}' for v in eye)} is inside the mesh of {hit}: stand elsewhere")
-    tgt = (np.asarray(lo, float) + np.asarray(hi, float)) / 2
-    d = float(np.linalg.norm(tgt - np.asarray(eye)))
-    r = float(np.linalg.norm(np.asarray(hi, float) - np.asarray(lo, float))) / 2
+    if face is not None:
+        a = np.radians(float(face))
+        tgt = np.asarray(eye, float) + np.array([np.sin(a), np.cos(a), -0.05]) * 4000.0
+        d, r = 4000.0, 2000.0
+    else:
+        tgt = (np.asarray(lo, float) + np.asarray(hi, float)) / 2
+        d = float(np.linalg.norm(tgt - np.asarray(eye)))
+        r = float(np.linalg.norm(np.asarray(hi, float) - np.asarray(lo, float))) / 2
     return {"pos": [round(v, 2) for v in eye], "target": [round(float(v), 2) for v in tgt], "up": [0, 0, 1],
             "fov": fov, "w": w, "h": h, "near": 8, "far": round(d + 3 * r + 2000), "stood": {"on": on}}

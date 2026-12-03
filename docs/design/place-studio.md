@@ -846,11 +846,21 @@ thing is drawn whole at any zoom, its placed ground cover too. Geometry the game
 (models under `effects\` or named `fx*`, records named `FX*`: the game's shader tricks, wherever a mod keeps
 them, as Dragonborn's Apocrypha mist in `dlc02\dungeons`), things with no model (markers, triggers, sounds; a light is drawn as a bulb, below) and any part of a
 model under a node named `EditorMarker` (the Creation Kit's own marker shapes, as on mist, fog and trap gas). Markers with a model are the exception, shown while Markers is on (below). Grass
-is grown as the game grows it, from each land texture's grass list (`grass.js`, rules in `grass_rules.js`): a ring
-round where the view looks, out to the view's distance (at most 16,000 units), every spot near the eye and, beyond
-4,500 units, a spot kept with chance (4500 / d)^2 and drawn up to twice the size, so the ground keeps its cover for at
-most 6,000 blades; none once the view stands back past 30,000 units, and none from a model the converter could not
-read. Drawn paths are painted as the build paints them, by the world's road rule (`path_paint.js`; node tests it
+is grown as the game grows it, from each land texture's grass list (`grass.js`, rules in `grass_rules.js`), with the
+game's own grass models and textures. Where: the quadrant's base texture grows its grass over the whole quadrant and an
+alpha layer grows its own where it leads; the textures alone decide, so a road is bare only where its quadrant stands on
+a grassless base (the world build and the place build both put a road's quadrant on one: `groundtex.choose_base`, the
+way Bethesda lays its own roads on a dirt base), and a path the place paints is kept bare as its build makes it. How
+much: the engine's 20-unit grid (iMinGrassSize, which our stack leaves at the game's default), each grass of the list
+grown on its own with chance density / 100 a point, within the record's slope and water limits, sized by its height
+range, never under a building. The blades' positions are hashed from the ground (the same ground grows the same blades);
+the game's own positions differ. A blade is a strip of texture cut out by its alpha, kept whole at a distance by
+raising each smaller mip level's alpha a quarter per level, cut at 0.3. The browser grows a light density by default
+(8% of the game's, smooth on a tablet) and the view bar's Grass button steps off, light and full; the ring round where
+the view looks reaches out to the view's distance (at most 16,000 units), every spot near the eye and, beyond 4,500
+units, a spot kept with chance (4500 / d)^2 and drawn up to twice the size, at most 20,000 blades; none once the view
+stands back past 30,000 units, and none from a model the converter could not read. An agent's still (every `look` view
+but the top-down ones) grows the game's full density within 3,500 units of the eye. read. Drawn paths are painted as the build paints them, by the world's road rule (`path_paint.js`; node tests it
 against `test/road_rule.json`, numbers the Python rule wrote and a Python test keeps current): three alpha layers over
 the ground (verge, second track, first track) whose composite is the build's weights: full on the path, a straight ramp
 from its edge (0 by 8.55 m out for a road or a street, 6.8 m for a path, a dirt track or a boardwalk), the track core

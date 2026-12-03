@@ -12,7 +12,7 @@ import { isHelper } from './markers.js';
 import { View, drawState, onRendererEvent } from './view.js';
 import { TerrainMesh, LandTex } from './terrain_mesh.js';
 import { ObjectLayer, releaseModels } from './objects.js';
-import { GrassLayer } from './grass.js';
+import { GrassLayer, DENSITY } from './grass.js';
 import { pathLtexes, roadSetName } from './path_paint.js';
 import { bounds as paintBounds } from './paint_rule.js';
 import { setupAtlas } from './atlas.js';
@@ -497,9 +497,22 @@ class Studio {
         return { pos: r.pos, r: s * (r.scale ?? 1) * 0.8 };
       }),
     });
-    g.on = this.grassOn() && this.floraOn(); return g;
+    g.on = this.grassOn() && this.floraOn(); g.densityScale = DENSITY[this.grassDensity()]; return g;
   }
   grassOn() { return !AGENT && store.get('studio.grass.v1') !== 'off'; }
+  // Grass density: light (the default, smooth on a tablet) or full (every blade the game grows near the eye)
+  grassDensity() { return store.get('studio.grass.density.v1') === 'full' ? 'full' : 'light'; }
+  // The view bar's Grass button steps off, light, full; the Detail panel says the same
+  stepGrass() {
+    const now = !this.grassOn() ? 'off' : this.grassDensity(), next = { off: 'light', light: 'full', full: 'off' }[now];
+    if (next !== 'off') { store.set('studio.grass.density.v1', next); for (const s of [this.ours, this.src]) s.grass?.setDensity(DENSITY[next]); }
+    this.setGrass(next !== 'off');
+  }
+  showGrassBtn() {
+    const b = $('#grass-btn'); if (!b) return;
+    const now = !this.grassOn() ? 'off' : this.grassDensity();
+    b.querySelector('span').textContent = `Grass: ${now}`; b.setAttribute('aria-pressed', String(now !== 'off'));
+  }
   // The helpers the game never shows in play (markers.js): drawn and picked while Markers is on (on by default).
   markersOn() { return store.get('studio.markers.v1') !== 'off'; }
   setMarkers(on) {
@@ -511,6 +524,7 @@ class Studio {
   setGrass(on) {
     store.set('studio.grass.v1', on ? 'on' : 'off');
     for (const s of [this.ours, this.src]) s.grass?.setOn(on && this.floraOn());
+    this.showGrassBtn();
   }
   // Trees and plants (the world's and the place's trees, plants, ground cover and grass): hidden, they are neither
   // drawn nor picked, so the built things can be seen and worked; kept for this browser session.
@@ -764,6 +778,7 @@ class Studio {
     if (store.get('studio.src.v1') === 'hidden') srcShown(false);
     $('#swap').onclick = () => { const v = $('#views'); v.dataset.swapped = v.dataset.swapped === 'true' ? 'false' : 'true'; };
     $('#frame-sel').onclick = () => this.frameSelection();
+    $('#grass-btn').onclick = () => this.stepGrass(); this.showGrassBtn();
     $('#markers-btn').onclick = () => this.setMarkers(!this.markersOn()); $('#markers-btn').setAttribute('aria-pressed', String(this.markersOn()));
     // A small dot in the middle of each view: the point a turn goes about. On by default; the choice is kept.
     const centreDot = (on) => { store.set('studio.centredot.v1', on ? 'on' : 'off'); $('#views').classList.toggle('no-centre-dot', !on); $('#centre-dot-btn').setAttribute('aria-pressed', String(on)); };

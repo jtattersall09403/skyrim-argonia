@@ -245,7 +245,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     pos, o = _opts(args, {"from": True, "eye": False, "high": False, "top": False, "plain": False, "size": True,
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
-                          "once": False, "grid": False, "distance": True, "stand": True, "own-light": False,
+                          "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False,
                           "no-plants": False, "stations": True, "no-grass": False, "no-inside": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
@@ -288,6 +288,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     def shot(c, th_=None):   # each frame judged by its id buffer; the built mesh over it when asked
         t1 = time.time()
         c = c | ({"noplants": True} if o.get("no-plants") else {})
+        c = c | {"grass": c.get("grass", True) and not o.get("no-grass")}   # every view grows the grass the game grows
         img_, r_ = raw_shot(c | {"ids": True, "subject": [p_["id"] for p_ in (th_ or {}).get("pieces", [])][:400]})
         t2 = time.time()
         if r_.get("census"):
@@ -321,8 +322,9 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             pt = [float(v) for v in str(o["stand"]).split(",")]
             if len(pt) not in (2, 3):
                 raise ValueError("--stand takes x,y or x,y,z")
-            c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h)
-            c |= {"grass": bool(o.get("grass")), "space": space}
+            c = framing.stand_camera(drawn(sc, bool(o.get("no-plants"))), None if inside else sc.ground, pt, th["lo"], th["hi"], w, h,
+                                     face=float(o["face"]) if o.get("face") is not None else None)
+            c |= {"grass": not o.get("no-grass"), "space": space}
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
             if not plain:
@@ -389,7 +391,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 except ValueError as e:
                     why.append(str(e))
                     continue
-                c |= {"grass": bool(o.get("grass")) or (verb == "strip" and not o.get("no-grass")), "space": space}
+                c |= {"grass": not o.get("no-grass"), "space": space}
                 img, r = shot(c, th)
                 rms.append(r["ms"])
                 sco = r.get("score") or {"capture": "good"}
@@ -732,7 +734,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
             if c is None:
                 attempts.append(att | {"capture": "failed", "why": "no spot a person can stand there"})
                 continue
-            c |= {"grass": bool(o.get("grass")), "space": space, "part": part}
+            c |= {"grass": not o.get("no-grass"), "space": space, "part": part}
             c = (c | {"canopy": {"z": canopy.cut_height(gz)}}) if cut and not inside else past_trees(c, th)
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
@@ -1003,9 +1005,9 @@ STRIP_INSIDE = 15.0      # metres past the threshold: the first view inside
 STRIP_AHEAD = 40.0       # metres: each station looks this far on along the way
 STRIP_LEGEND = ["Eye-height stills, 1.7 m, along the way in.",
                 "Drawn: the land, every placed piece by its real mesh,",
-                "trees and plants, and the grass where the land's",
-                "textures grow it, as stand-in tufts at its real height",
-                "(not the game's own grass models).",
+                "trees and plants, and the grass the land's textures",
+                "grow, by the game's own grass models at the game's",
+                "density (blade positions differ from the game's).",
                 "Not drawn: daylight and shadow, weather, fog,",
                 "people, animals, sound. Labels name pieces."]
 STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants. NOT the grass (--no-grass):",

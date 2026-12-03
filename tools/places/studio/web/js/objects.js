@@ -93,7 +93,8 @@ export function plainMaterial(m, kind, tint = null) {
   const cut = m.alphaTest > 0 || m.transparent;
   const colour = (map || look === 'effect') ? m.color.getHexString() : tint ? tint.map((v) => v.toString(16).padStart(2, '0')).join('') : (KIND_COLOUR[kind] || '#8a8270').replace('#', '');
   const glow = glowMap || (m.emissive && m.emissive.getHex()) ? m.emissive.getHexString() : '';
-  const key = `${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${!!m.userData?.env}`;
+  const blades = kind === 'groundcover' && cut && !!map;   // grass: cut-out blades kept whole at a distance (below)
+  const key = `${blades}|${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${!!m.userData?.env}`;
   if (!matCache.has(key)) {
     let made;
     if (look === 'glass') {
@@ -104,6 +105,7 @@ export function plainMaterial(m, kind, tint = null) {
     } else {
       made = new THREE.MeshLambertMaterial({ map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
         alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name });
+      if (blades) keepCoverage(made);
       if (glow) { made.emissive.set(`#${glow}`); made.emissiveMap = glowMap; }
       else if (m.userData?.env) made.emissive.set(SHEEN);   // a polished or metal surface: its environment's sheen
     }
@@ -112,6 +114,25 @@ export function plainMaterial(m, kind, tint = null) {
     if (missing) console.info(`studio: texture missing on the server, drawn plain: ${missing}`);
   }
   return matCache.get(key);
+}
+
+// A grass blade is a strip of texture a few texels wide, cut out by its alpha. Seen from a few metres the texture's
+// smaller mip levels average the blade's alpha with the empty texels round it, the cut drops below the threshold and the
+// blade vanishes (the agent's stills showed bare ground where the game shows grass to the chest). The game keeps
+// its grass whole: so here each mip level's alpha is raised by a quarter per level (the usual coverage fix), and the
+// cut sits at 0.3.
+export const GRASS_CUT = 0.3, GRASS_MIP_GAIN = 0.25;
+function keepCoverage(made) {
+  made.alphaTest = GRASS_CUT;
+  made.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+#ifdef USE_MAP
+  { vec2 tx = vMapUv * vec2(textureSize(map, 0)); vec2 dx = dFdx(tx), dy = dFdy(tx);
+    float lod = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy))));
+    diffuseColor.a *= 1.0 + lod * ${GRASS_MIP_GAIN.toFixed(3)}; }
+#endif`);
+  };
+  made.customProgramCacheKey = () => 'grass-coverage';
 }
 
 let inFlight = 0, asked = 0; const queue = [];
@@ -149,6 +170,13 @@ export function loadModel(model, pri = 0, level = 0, kind = 'other', tint = null
             for (let q = o; q; q = q.parent) if (/^editormarker/i.test(q.name || '')) return;
             const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
             for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
+            // a grass mesh's vertex alpha is its sway weight for the game's grass shader (0 at the blade tips), not
+            // its opacity: kept, it would cut every blade down to its foot
+            if (kind === 'groundcover' && g.attributes.color?.itemSize === 4) {
+              const c4 = g.attributes.color, c3 = new Float32Array(c4.count * 3);
+              for (let i = 0; i < c4.count; i++) { c3[3 * i] = c4.getX(i); c3[3 * i + 1] = c4.getY(i); c3[3 * i + 2] = c4.getZ(i); }
+              g.setAttribute('color', new THREE.BufferAttribute(c3, 3));
+            }
             parts.push({ geometry: g, material: plainMaterial(o.material, kind, tint) });
           });
           if (!level || !readyParts.has(String(model).toLowerCase())) readyParts.set(String(model).toLowerCase(), parts);
