@@ -1,0 +1,324 @@
+{
+ "save_id": "agent-20261203T070741",
+ "place_id": "helstrom",
+ "name": "the South Way a threshold, no wall: stockade runs gone; the Sisei-Xul banner on the lintel; totems at the posts",
+ "at": "2026-12-03T07:07:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEE1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATESTOCKADEE1",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -75669.2,
+     54413.2,
+     272.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "a run of cypress stockade either side of the South Gate's arch, ending in the wet ground, so the arch is the way in (helstrom-approaches, way 1)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEE2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATESTOCKADEE2",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -75314.8,
+     54366.3,
+     279.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "a run of cypress stockade either side of the South Gate's arch, ending in the wet ground, so the arch is the way in (helstrom-approaches, way 1)"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEW1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATESTOCKADEW1",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -76526.8,
+     54526.8,
+     254.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "a run of cypress stockade either side of the South Gate's arch, ending in the wet ground, so the arch is the way in (helstrom-approaches, way 1)"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATESTOCKADEW2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATESTOCKADEW2",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -76881.2,
+     54573.7,
+     256.038
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "a run of cypress stockade either side of the South Gate's arch, ending in the wet ground, so the arch is the way in (helstrom-approaches, way 1)"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYLINTELBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76117.38,
+     54441.96,
+     433.79
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYLINTELROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76117.7,
+     54451.3,
+     435.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYLINTELTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76067.19,
+     54445.41,
+     440.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYLINTELTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76167.68,
+     54441.9,
+     440.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYTOTEM1",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -76524.1,
+     54505.1,
+     153.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.1317
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a carved totem at the foot of the South Way's post, as the marsh's peoples mark a threshold (helstrom-approaches way 1)"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHWAYTOTEM2",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "static",
+    "pos": [
+     -75711.3,
+     54397.5,
+     167.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.1317
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "a carved totem at the foot of the South Way's post, as the marsh's peoples mark a threshold (helstrom-approaches way 1)"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-03T07:07:41Z"
+  }
+ ]
+}

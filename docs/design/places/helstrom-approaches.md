@@ -22,7 +22,7 @@ the Hist in sight, to the Hist Square.
 
 ```
                          N
-     Xanmeer Gate  [X]--------------------------.                 roads 271, 272 (north)
+     Xanmeer Way  [X]--------------------------.                 roads 271, 272 (north)
    (the old Xanmeer, |  West Road (world road 266)  \
     25 m, NW edge)   |                               East Causeway ===[H]  the road hub: roads 264, 265, 271
                      |   Market Street               (over the channel)     (where the map marker stands today)
@@ -31,7 +31,7 @@ the Hist in sight, to the Hist Square.
        old city      |        \
                      |    Root Lane   \
                      |                 \
-     South Gate  [S]-'---- Hist Road -----> ( HIST SQUARE )--- council house (east, door onto the square's street)
+     South Way  [S]-'---- Hist Road -----> ( HIST SQUARE )--- council house (east, door onto the square's street)
    (road 266 from        (north, then east)    the Hist, 46 m      \
     Hutan-Ketu, SW)                             root pool: rootworm   \ Landing Walk
                                                                         [L] the Landing: piers, the raft-masters
@@ -47,7 +47,7 @@ the Hist in sight, to the Hist Square.
 - **Nodes**: the Hist Square (the heart), the Market Cave Square, each gate's threshold, the junction of the Hist
   Road and Market Street.
 - **Landmarks**: the Hist (`helstrom.LOOK001PLACE`, 46 m high, at the heart) for every way but one; the Xanmeer
-  (`helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM`, 25 m, at the north-west edge) for the Xanmeer Gate.
+  (`helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM`, 25 m, at the north-west edge) for the Xanmeer Way.
 
 The plan as it stands: `python -m tools.places planview helstrom` (and `--working` while building).
 
@@ -61,12 +61,12 @@ The plan as it stands: `python -m tools.places planview helstrom` (and `--workin
 | "No streets or paths visible", "paths/roads covered by grass" | The West Road is `trodden` over the world road's paint, the Landing Walk is `trodden` over nothing; the painted streets are grown over (the roads lane mends the paint and the grass; this design asks only that every street of a way be painted) | A3 |
 | Services and signs hard to find | The boatmen's lodge has no sign within 10 m of its door; signs are hung but no street is lit to them (the Hist Road has two dark stretches of 144 m) | A5, A6 |
 | "Where is the Xanmeer anyway???" | It stands at the north-west edge, 600 m from the Hist Square, and is hidden from 150 m and 60 m out on its own road | A4 |
-| It "didn't feel like a city" | No way has a made threshold, a guard at it (the South Gate and the Landing have none within 20 m), a lit street or a landmark in sight: the Hist is hidden from every station of the South Gate and the East Causeway and from the South Gate's first view inside | A4, A7 |
+| It "didn't feel like a city" | No way has a made threshold, a guard at it (the South Way and the Landing have none within 20 m), a lit street or a landmark in sight: the Hist is hidden from every station of the South Way and the East Causeway and from the South Way's first view inside | A4, A7 |
 
-### The South Gate's grass, before and after the road rule
+### The South Way's grass, before and after the road rule
 
 Main's road rule (the build puts a quadrant a road reaches on a grassless base and keeps the grassy ground as a layer
-of its own weight) is now drawn by the studio's grass as well. Eye-height strips of the South Gate, standing on the
+of its own weight) is now drawn by the studio's grass as well. Eye-height strips of the South Way, standing on the
 road 150, 60 and 20 m out, at the threshold and 15 m in:
 
 | Station | Before the rule | With the rule |
@@ -85,10 +85,10 @@ station numbers of the storyboard are unchanged.
 
 Six ways, each a row of `approaches.json` and each built and checked the same way. Distances are along the way.
 
-### 1. The South Gate (the main way, and the arrival)
+### 1. The South Way (the main way, and the arrival)
 
 World road 266 from Hutan-Ketu comes up from the south-west (road 267, then 266 north). The arrival
-(`arrival.json`) stands here: **fast travel and the travel power land 25 m outside the South Gate, facing north-east
+(`arrival.json`) stands here: **fast travel and the travel power land 25 m outside the South Way, facing north-east
 at it**, as Skyrim's cities land a traveller at the stables in sight of the gate.
 
 | Station | What is seen, hidden, revealed, heard, met (the storyboard) | Build |
@@ -100,7 +100,7 @@ at it**, as Skyrim's cities land a traveller at the stables in sight of the gate
 | Threshold (about -76098, 54600) | Under the arch the way narrows to the street's width; a lantern hangs at the arch | A light at the arch (a lantern from the palette hung by `signhang`, or a brazier) |
 | First view inside (15 m in) | The Hist Road runs north, lit, and turns east; the Hist's crown stands at the end over the roofs; the first service (the market's stalls or a sign) is in sight within 60 m | Extend the Hist Road south to the threshold (today it starts 35 m north of it); a lamp at the turn |
 
-### 2. The Xanmeer Gate (the old city)
+### 2. The Xanmeer Way (the old city)
 
 World road 266 from Gaxu-Reet comes from the north-east (roads 272, 273, then 266). The landmark is the Xanmeer
 itself, the oldest thing in the city: this way is about age.
@@ -110,13 +110,13 @@ itself, the oldest thing in the city: this way is about age.
 | 300 m | Forest road. Nothing of the city | Nothing |
 | 150 m (about -73250, 89400) | The Xanmeer's stepped top shows through a gap in the trees, ahead and to the right: stone, older than the forest. Hidden today (stopped at -75120, 89665) | Clear the named blockers for this sightline only |
 | 60 m (about -78900, 88800) | The road runs between the Xanmeer's fallen pieces: a ruined arch beside the road (`King of the Murkmire.esp:04B5E6`, XanmeerRuinArch02) and the pillars already there. Hidden today (stopped at the station itself) | Clear what stands over the road at eye height |
-| Threshold (-82983, 88768) | Two Sisei-Xul banners on poles and a brazier at each; a levy guard by night (the record has Uxal-Dee on the night watch here) | Banners, braziers as at the South Gate |
+| Threshold (-82983, 88768) | Two Sisei-Xul banners on poles and a brazier at each; a levy guard by night (the record has Uxal-Dee on the night watch here) | Banners, braziers as at the South Way |
 | First view inside | The West Road runs south, lit; Market Street leaves it toward the Xanmeer's stairs (`King of the Murkmire.esp:05BF22`, XanmeerExtStairs01 where the stairs need a foot) | Lamps every 30 m along the West Road's 700 m; today it has stretches of 112 m, 378 m and 136 m with none |
 
 ### 3. The East Causeway (from the road hub)
 
 Roads 264, 265 and 271 meet at the hub, 330 m north-east of the heart across a channel. Today this is where
-everyone arrives; after this design it is a way in like the others, and the arrival moves to the South Gate.
+everyone arrives; after this design it is a way in like the others, and the arrival moves to the South Way.
 
 | Station | Storyboard | Build |
 |---|---|---|
@@ -147,7 +147,7 @@ The rootworm surfaces at the root pool's west lip under the Hist (-68918, 52936)
 
 ### 6. Fast travel and the travel power
 
-Both land at `arrival.json`, outside the South Gate (way 1). The world's map marker follows it
+Both land at `arrival.json`, outside the South Way (way 1). The world's map marker follows it
 (`tools/newworld/world/mapdata.py` places it at the arrival), so the map's fast travel and the power arrive at the
 same gate.
 
@@ -165,10 +165,10 @@ read from the place map; the threshold is the route's last point):
   {"id": "xanmeer", "name": "the Xanmeer", "refs": ["helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"]}
  ],
  "ways": [
-  {"id": "south-gate", "name": "the South Gate", "kind": "road", "road": "266", "threshold": [-76098, 54600],
+  {"id": "south-gate", "name": "the South Way", "kind": "road", "road": "266", "threshold": [-76098, 54600],
    "route": "road 267 then 266 from 300 m out (the place map's roads), ending at the threshold",
    "streets": ["<the Hist Road, extended south to the threshold>"], "landmark": "hist", "seen_from": [300, 150, 60]},
-  {"id": "xanmeer-gate", "name": "the Xanmeer Gate", "kind": "road", "road": "266", "threshold": [-82983, 88768],
+  {"id": "xanmeer-gate", "name": "the Xanmeer Way", "kind": "road", "road": "266", "threshold": [-82983, 88768],
    "route": "roads 272, 273, 266 from 300 m out", "streets": ["helstrom.GWKYWS55M5C0W8N49SJGMZ2747",
    "helstrom.HFYJ889FRJQXBTDZ4NV45K4ZCZ"], "landmark": "xanmeer", "seen_from": [150]},
   {"id": "east-causeway", "name": "the East Causeway", "kind": "road", "road": "264", "threshold": [-65616, 75088],
@@ -184,20 +184,20 @@ read from the place map; the threshold is the route's last point):
 ```
 
 and `arrival.json` beside it:
-`{"x": <25 m south-west of the South Gate on road 266>, "y": ..., "face": [-76098, 54600], "why": "outside the South Gate, facing it"}`.
+`{"x": <25 m south-west of the South Way on road 266>, "y": ..., "face": [-76098, 54600], "why": "outside the South Way, facing it"}`.
 
 ## The order to build, and the check each step passes
 
 1. Write `approaches.json` and `arrival.json` as above. `approach helstrom` then lists every finding of this design.
-2. **The South Gate**: the arch, the stockade runs, banners, braziers, the lantern, the levy's post; extend the Hist
+2. **The South Way**: the arch, the stockade runs, banners, braziers, the lantern, the levy's post; extend the Hist
    Road to the threshold. Passes: A3 for way 1, A7 for way 1. Look: `look helstrom strip south-gate`.
-3. **The Hist in sight from the South Gate's stations**: clear, one at a time, what each A4 finding names. Passes: A4
+3. **The Hist in sight from the South Way's stations**: clear, one at a time, what each A4 finding names. Passes: A4
    for way 1. Look: the strip again; the Hist's crown must read in the 300 m still and at the threshold.
 4. **Lights along every way's streets** (lamp posts every 30 m at most; braziers at thresholds and junctions). Passes:
    A5. Look: `look helstrom strip <way>` by night (`--night` where the scene offers it) or the along view.
-5. **The outskirts of the South Gate** (racks, baskets, fire, totem at the bend), placed by eye 5 to 9 m off the
+5. **The outskirts of the South Way** (racks, baskets, fire, totem at the bend), placed by eye 5 to 9 m off the
    road. Look: the 150 m still.
-6. **The Xanmeer Gate**: banners, braziers, the ruined arch, the Xanmeer's sightline from 150 m. Passes: A4, A5 for
+6. **The Xanmeer Way**: banners, braziers, the ruined arch, the Xanmeer's sightline from 150 m. Passes: A4, A5 for
    way 2.
 7. **The East Causeway**: widen to 256, the bridge over the channel's arm, lamps, the street carried on to the
    heart, the signpost at the hub. Passes: A3, A5 for way 3.
@@ -206,7 +206,7 @@ and `arrival.json` beside it:
 9. **The root landing**: face the arrival east at the Hist; lamps on the Hist Road's first 52 m. Passes: A2, A5 for
    way 5.
 10. `python -m tools.places approach helstrom` reports nothing; each way's strip read against its storyboard above;
-    the owner's check on #118 names the South Gate arrival and the four other ways to walk.
+    the owner's check on #118 names the South Way arrival and the four other ways to walk.
 
 Every piece named here is held; nothing is new art; none is Nordic except the city lamp post already in use
 (`Black Marsh.esm:1DEE16`, Solitude's light post, kept as nearly fine under the owner's case-by-case ruling; a held

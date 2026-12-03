@@ -4,13 +4,13 @@
   2026-12-02 (#118); branch worktree-agent-a27dd905b93ea3da7.
 
 ## Done (committed on the branch, #118)
-- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Gate, beds (git log).
+- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Way, beds (git log).
 - Ways in (approaches.json; town-approaches A1 to A8 all hold):
-  - South Gate: an irregular forecourt cleared, framing trees kept, the cypress moved off the line; a wider arch;
+  - South Way: an irregular forecourt cleared, framing trees kept, the cypress moved off the line; a wider arch;
     stockades, braziers and banners; a toll post worked by Sakka-Zuul (day) and Tuxeel-Ra (night); a lean-to, stumps
     and a fish rack giving the clearing its reason; an outskirts camp about 100 m out. The Hist is seen by the sight
     field from 100 m and 40 m.
-  - Xanmeer Gate: braziers, and a ruined arch on the road's south verge 60 m out. East Causeway: widened to 256.
+  - Xanmeer Way: braziers, and a ruined arch on the road's south verge 60 m out. East Causeway: widened to 256.
   - The Landing: a 300 m channel route over water to the pier head; the lodge sign on the pier by the ship.
   - The root landing faces the Hist (59 degrees).
   - The ways are lit (lamp posts with hung lanterns; a brazier where the Hist Road meets the square); the music

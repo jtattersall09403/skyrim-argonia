@@ -23,7 +23,7 @@
  "ways": [
   {
    "id": "south-gate",
-   "name": "the South Gate",
+   "name": "the South Way",
    "kind": "road",
    "road": "266",
    "threshold": [
@@ -143,7 +143,7 @@
   },
   {
    "id": "xanmeer-gate",
-   "name": "the Xanmeer Gate",
+   "name": "the Xanmeer Way",
    "kind": "road",
    "road": "266",
    "threshold": [
