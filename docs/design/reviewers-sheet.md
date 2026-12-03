@@ -25,7 +25,7 @@ Read this before judging any still. What the studio does not draw, or draws its 
 
 | The still shows | Why | Real fault or the viewer, in one step |
 |---|---|---|
-| A red CAPTURE FAILED banner | the camera missed its subject (`place-look`, Reading a capture) | Judge nothing in it; look again with `at --stand` or `in <room> at --eye`. |
+| A red CAPTURE FAILED banner | the tool's guess that the camera missed its subject | Look and decide by eye whether the still shows its subject well enough to judge, and say so in a line; ask for another angle only when it does not. |
 | No flame, smoke, mist, steam, sparks | effects are not drawn (agent-view, Not guaranteed) | `pick` the fire: a base named `...Off` or a fire ring with no flame record is a real dead fire; a lit fire's missing flame is the viewer. |
 | A soft glowing orb in the air | a placed light is drawn as a bulb at its point, and its fixture glows | `pick` it: a light within about 30 units of a candle, lantern or brazier is fine; a light with no fixture near is a real fault (IDR C3-10). |
 | Light, shadow, warmth, darkness | the studio's light is not the game's (`--own-light` comes closest) | Never judged from a still; on the walk, by day and at night. |
@@ -158,3 +158,8 @@ Stand at each station of `strip` and ask:
 - Is the place heard: water, a tavern, embers, work? [G] (LT §1.7)
 - Is there something to read and do in every quarter? [G] (LT §1.8)
 - What would the owner say in the first three seconds? Write the sentence. [S+G] (cold look)
+
+## On a walk in the game
+
+At each stop of a walk, after the cold look, answer this sheet's questions marked [G] or [S+G] for what the stop
+shows, each with a capture, on the walk sheet; feel is written as the walker's impression.
