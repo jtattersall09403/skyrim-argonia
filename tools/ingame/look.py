@@ -1,0 +1,111 @@
+"""Stand here and look at that: one still of the running game from a chosen spot, facing a chosen thing.
+
+    python3 -m tools.ingame.look <place> <from> <at> [--label L] [--third] [--width 1920] [--dry]
+
+`from` and `at` are each a reference id of the place's files (`jal-veesa.KW6A8AR0...`, the id's tail alone is enough)
+or a point `x,y[,z]` in world units. The player is moved to `from` and seated on the first surface under it (a deck or
+a floor, else the ground: cast down from 160 units over the point's z, or from the top of the sky when no z is given),
+set to first person (`--third` for third), faced at `at` with the camera's pitch towards it, and the still is taken
+only when ArgoniaHandState reports the move applied and the game settled (no loading, every grid cell attached, the
+player still for a second), never after a fixed time. The still comes back with its state line (tools/ingame/state.py);
+the look is refused, with the reason, when the camera is inside something, pressed against the player's body, or the
+game did not settle: exit 4, the still kept for the record. `--dry` prints the hand.sh call without making it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+PLACES = REPO / "newworld" / "places"
+HAND = REPO / "tools" / "ingame" / "hand.sh"
+OVER = 160.0        # the seat ray starts this far over a given z (a step over a deck's planks, under a roof)
+SKY = 30000.0       # with no z: from high over the world, the topmost surface
+EYE = 120.0         # the head over the feet, for the pitch
+
+
+def refs(place: str, places: Path = PLACES) -> dict[str, list[float]]:
+    from tools.places import edits
+    P = edits.load_place(places / place)
+    out = {}
+    for sp in P["spaces"].values():
+        for r in sp.get("refs") or []:
+            if r.get("pos") and not r.get("removed"):
+                out[r["id"]] = [float(v) for v in r["pos"]]
+    return out
+
+
+def where(spec: str, place: str, known: dict | None = None) -> tuple[list[float], bool]:
+    """A point (x, y, z) and whether its z was given, from `x,y[,z]` or a reference id (or the id's tail)."""
+    parts = spec.split(",")
+    try:
+        nums = [float(p) for p in parts]
+    except ValueError:
+        nums = None
+    if nums is not None:
+        if len(nums) not in (2, 3):
+            raise ValueError(f"{spec!r}: a point is x,y or x,y,z")
+        return (nums + [0.0])[:3], len(nums) == 3
+    known = refs(place) if known is None else known
+    hits = [k for k in known if k == spec or k.endswith("." + spec) or k == f"{place}.{spec}"]
+    if len(hits) != 1:
+        raise ValueError(f"{spec!r}: {'no' if not hits else len(hits)} reference{'s' if len(hits) != 1 else ''} of {place} by that id")
+    return known[hits[0]], True
+
+
+def facing(src: list[float], dst: list[float], eye: float = EYE) -> tuple[float, float]:
+    """(pitch, heading) in degrees as the game takes them: heading 0 north (+y), clockwise; pitch positive looks down."""
+    dx, dy, dz = dst[0] - src[0], dst[1] - src[1], dst[2] - (src[2] + eye)
+    heading = math.degrees(math.atan2(dx, dy)) % 360
+    pitch = -math.degrees(math.atan2(dz, math.hypot(dx, dy)))
+    return round(pitch, 1), round(heading, 1)
+
+
+def command(src: list[float], has_z: bool, dst: list[float], third: bool = False) -> str:
+    start = src[2] + OVER if has_z else SKY
+    pitch, heading = facing(src, dst)
+    return "|".join([f"pos={src[0]:.1f},{src[1]:.1f},{start:.1f}", "drop=1", f"angle={pitch},{heading}",
+                     f"view={'third' if third else 'first'}"])
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="python3 -m tools.ingame.look", description=__doc__.split("\n\n")[0])
+    ap.add_argument("place")
+    ap.add_argument("frm", metavar="from")
+    ap.add_argument("at")
+    ap.add_argument("--label")
+    ap.add_argument("--third", action="store_true")
+    ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        src, has_z = where(a.frm, a.place)
+        dst, _ = where(a.at, a.place)
+    except ValueError as e:
+        print(f"look: {e}", file=sys.stderr)
+        return 2
+    cmd = ["bash", str(HAND), a.label or f"look-{a.place}", "-Cmd", command(src, has_z, dst, a.third), "-Wait",
+           "-Width", str(a.width)]
+    if a.dry:
+        print(" ".join(cmd))
+        return 0
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    sys.stderr.write(r.stderr)
+    if r.returncode != 0:
+        return r.returncode
+    still = Path(r.stdout.strip().splitlines()[-1])
+    side = json.loads(still.with_suffix(".json").read_text())
+    print(still)
+    if side.get("refused"):
+        print(f"look refused: {side['refused']}. Choose another spot (a step out from under an eave, off a wall) "
+              f"and look again; the still is kept for the record.", file=sys.stderr)
+        return 4
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

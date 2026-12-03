@@ -24,4 +24,7 @@ else
   c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaRecorder/core" \
     "$here/ArgoniaRecorder/tests/test_recorder.cpp" -o "$out/test_recorder"
   "$out/test_recorder"
+  c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaHandState/core" \
+    "$here/ArgoniaHandState/tests/test_handstate.cpp" -o "$out/test_handstate"
+  "$out/test_handstate"
 fi

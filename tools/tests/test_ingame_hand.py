@@ -1,22 +1,44 @@
-"""tools/ingame/hand.sh: one action per call, parameter names passed bare and values quoted for PowerShell, and a
-refusal while a person is connected to the play machine (a stream client, not the traffic test)."""
+"""tools/ingame: hand.sh passes one action with parameter names bare and values quoted for PowerShell, refuses while a
+person is connected to the play machine, and brings back every still with the game's state line beside it and burnt
+into a caption; state.py's caption and refusal; look.py's arguments, facing and refusal. The game answers below are
+written in ArgoniaHandState's format (skse/ArgoniaHandState/core/handstate.h json())."""
+import json
 import os
 import stat
 import subprocess
+import sys
 from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from tools.ingame import look, state
 
 REPO = Path(__file__).resolve().parents[2]
 HAND = REPO / "tools/ingame/hand.sh"
 
+GOOD = {"pos": [-75985.0, 40211.5, 362.0], "facing": {"x": 4.0, "z": 90.0}, "camera": [-75985, 40211, 482],
+        "camera_to_head": 0.0, "hour": 13.5, "first_person": True, "loading": False, "console": False, "menu": False,
+        "cells_attached": True, "settled": True, "close_hits": 0, "inside": False, "pressed": False, "done": 7,
+        "cell": "ANW_JalVeesa01 0A01C2F0", "worldspace": "ArgoniaNewWorld 0A000D62", "weather": "ANW_BarsaebicaFair 0A080B28",
+        "why": ""}
+UNDER_EAVE = {**GOOD, "first_person": False, "camera_to_head": 22.0, "pressed": True,
+              "why": "the camera is pressed against the player's body (it fades out)"}
+IN_TREE = {**GOOD, "close_hits": 6, "inside": True, "why": "the camera is walled in on 6 of 6 sides"}
 
-def fake_run(tmp_path, clients=""):
+
+def fake_run(tmp_path, clients="", answer=None):
     log = tmp_path / "calls.log"
     run = tmp_path / "run.sh"
+    jpg = tmp_path / "frame.jpg"
+    Image.new("RGB", (64, 36), (40, 80, 40)).save(jpg)
+    ans = tmp_path / "answer.json"
+    ans.write_text(json.dumps(answer if answer is not None else {"state": GOOD, "wait": "settled"}))
     run.write_text(f"""#!/usr/bin/env bash
 echo "$*" >> {log}
 case "$1" in
   ps) printf '%s\\r\\n' "{clients}" ;;
-  get) touch "$3" ;;
+  get) case "$2" in *.jpg) cp {jpg} "$3" ;; *.json) cp {ans} "$3" ;; esac ;;
 esac
 """)
     run.chmod(run.stat().st_mode | stat.S_IEXEC)
@@ -24,7 +46,7 @@ esac
 
 
 def call(tmp_path, run, *args):
-    env = dict(os.environ, HAND_RUN=str(run), HAND_DIR=str(tmp_path / "shots"))
+    env = dict(os.environ, HAND_RUN=str(run), HAND_DIR=str(tmp_path / "shots"), HAND_PY=sys.executable)
     return subprocess.run(["bash", str(HAND), *args], env=env, capture_output=True, text=True)
 
 
@@ -50,3 +72,53 @@ def test_refuses_when_a_client_is_connected(tmp_path):
     r = call(tmp_path, run, "x", "-Keys", "ENTER")
     assert r.returncode == 3 and "refused" in r.stderr
     assert "desktop" not in log.read_text()
+
+
+def test_every_still_has_its_state_beside_it_and_a_caption_strip(tmp_path):
+    run, _ = fake_run(tmp_path)
+    r = call(tmp_path, run, "door", "-Keys", "W")
+    still = Path(r.stdout.strip())
+    side = json.loads(still.with_suffix(".json").read_text())
+    assert side["state"]["cell"].startswith("ANW_JalVeesa01") and side["refused"] is None
+    assert "hour 13:30" in side["caption"] and "first person" in side["caption"]
+    assert Image.open(still).size[1] > 36                       # the strip under the frame
+    assert not list(still.parent.glob("*.answer"))
+
+
+def test_caption_and_refusal_read_the_games_answer():
+    assert state.refusal({"state": GOOD, "wait": "settled"}) is None
+    assert "pressed against the player's own body" in state.refusal({"state": UNDER_EAVE, "wait": "settled"})
+    assert "inside something" in state.refusal({"state": IN_TREE, "wait": "settled"})
+    assert "did not settle" in state.refusal({"state": GOOD, "wait": "not settled"})
+    assert "not loaded" in state.refusal({"state": None})
+    assert "loading" in state.refusal({"state": {**GOOD, "cells_attached": False}, "wait": "settled"})
+    assert "weather ANW_BarsaebicaFair" in state.caption({"state": GOOD})
+
+
+def test_look_faces_the_target_and_seats_on_the_surface_under_the_spot():
+    known = {"jal-veesa.KW6A8AR0": [100.0, 0.0, 300.0], "jal-veesa.MARKET": [100.0, 500.0, 300.0]}
+    src, has_z = look.where("KW6A8AR0", "jal-veesa", known)
+    dst, _ = look.where("MARKET", "jal-veesa", known)
+    assert src == [100.0, 0.0, 300.0] and has_z
+    pitch, heading = look.facing(src, dst)
+    assert heading == 0.0 and pitch == pytest.approx(13.5, abs=0.1)      # north, a little down to the door
+    assert look.facing([0, 0, 0], [-10, 0, 120])[1] == 270.0                # west
+    c = look.command(src, has_z, dst)
+    assert c.startswith("pos=100.0,0.0,460.0|drop=1|angle=") and c.endswith("view=first")
+    p, has = look.where("5,6", "jal-veesa", known)
+    assert p == [5.0, 6.0, 0.0] and not has and look.command(p, has, dst, third=True).startswith(f"pos=5.0,6.0,{look.SKY:.1f}")
+    with pytest.raises(ValueError):
+        look.where("NOPE", "jal-veesa", known)
+    with pytest.raises(ValueError):
+        look.where("1,2,3,4", "jal-veesa", known)
+
+
+def test_look_refuses_a_still_from_inside_something(tmp_path, monkeypatch):
+    run, log = fake_run(tmp_path, answer={"state": IN_TREE, "wait": "settled"})
+    monkeypatch.setenv("HAND_RUN", str(run)); monkeypatch.setenv("HAND_DIR", str(tmp_path / "shots"))
+    monkeypatch.setenv("HAND_PY", sys.executable)
+    monkeypatch.setattr(look, "refs", lambda place: {"p.a": [0.0, 0.0, 0.0], "p.b": [0.0, 100.0, 0.0]})
+    assert look.main(["p", "a", "b"]) == 4
+    desktop = [l for l in log.read_text().splitlines() if l.startswith("desktop")][0]
+    assert "-Cmd 'pos=0.0,0.0,160.0|drop=1|angle=" in desktop and "-Wait" in desktop
+    assert look.main(["p", "a", "b", "--dry"]) == 0

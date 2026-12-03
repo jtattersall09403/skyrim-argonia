@@ -8,9 +8,26 @@
 #                                        'pick,x,y' clicks screen pixel x,y (with the console open: selects that reference)
 #                                        'wheel,10' scrolls 10 notches in (first person), 'wheel,-10' out
 #   hand.ps1 -Type 'Check'               type text (a name box)
-#   every call ends with one JPEG still (-Width wide, 1280 by default; 1920 for detail) to -Out (Desktop Duplication, as the stream sees it) and the game's state line
-param([string]$Keys = '', [string]$Console = '', [string]$Mouse = '', [string]$Type = '',
-      [string]$Out = 'C:\argonia\logs\hand.jpg', [double]$Settle = 0.6, [int]$Width = 1280, [switch]$KeepConsole)
+#   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait
+#                                        a command to ArgoniaHandState (skse/ArgoniaHandState): move, seat on the surface
+#                                        under the point, face, first or third person; -Wait then waits until the
+#                                        plugin reports it applied and the game settled (no loading, every grid cell
+#                                        attached, the player still for a second); no fixed wait
+#   hand.ps1 -Install                    copy the built ArgoniaHandState.dll into Data\SKSE\Plugins (before the game
+#                                        starts; the next stack lay takes it off again, so it never reaches a player)
+#   every call ends with one JPEG still (-Width wide, 1280 by default; 1920 for detail) to -Out (Desktop Duplication,
+#   as the stream sees it) and the game's state line at that moment beside it (-Out with .json: the plugin's
+#   hand-state.json, or {"state": null} when the plugin is not loaded)
+param([string]$Keys = '', [string]$Console = '', [string]$Mouse = '', [string]$Type = '', [string]$Cmd = '',
+      [string]$Out = 'C:\argonia\logs\hand.jpg', [double]$Settle = 0.6, [int]$Width = 1280, [switch]$KeepConsole,
+      [switch]$Wait, [switch]$Install, [int]$WaitCap = 180)
+$Logs = 'C:\argonia\logs'
+if ($Install) {
+  $dll = 'C:\argonia\skse\out\windows-dev\hand\SKSE\Plugins\ArgoniaHandState.dll'
+  $to = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins'
+  if (-not (Test-Path $dll)) { "no $dll: build it first (infra/gpu-box/skse_build.sh build)"; exit 2 }
+  Copy-Item $dll $to -Force; "installed $dll"; exit 0
+}
 Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class Hand {
@@ -70,7 +87,28 @@ if ($Mouse -eq 'click') { [Hand]::Click() }
 elseif ($Mouse -like 'pick,*') { $p = $Mouse -split ','; [Hand]::SetCursorPos([int]$p[1], [int]$p[2]) | Out-Null; Start-Sleep -Milliseconds 100; [Hand]::Click() }
 elseif ($Mouse -like 'wheel,*') { $n = [int]($Mouse -split ',')[1]; for ($i = 0; $i -lt [math]::Abs($n); $i++) { [Hand]::Wheel([math]::Sign($n) * 120); Start-Sleep -Milliseconds 40 } }
 elseif ($Mouse) { $dx, $dy = $Mouse -split ','; for ($i = 0; $i -lt 10; $i++) { [Hand]::Move([int]$dx / 10, [int]$dy / 10); Start-Sleep -Milliseconds 15 } }
+function State { try { Get-Content "$Logs\hand-state.json" -Raw -EA Stop | ConvertFrom-Json } catch { $null } }
+$waited = 'no'
+if ($Cmd) {
+  $id = [int64]((Get-Date).ToUniversalTime() - [datetime]'2026-01-01').TotalSeconds
+  Set-Content "$Logs\hand-cmd.tmp" ("id=$id`n" + ($Cmd -split '\|' -join "`n")) -NoNewline
+  Move-Item "$Logs\hand-cmd.tmp" "$Logs\hand-cmd.txt" -Force
+  if ($Wait) {
+    # the plugin writes its state four times a second; this reads it until the command is applied and the game has
+    # settled (the plugin's own test: no loading, every grid cell attached, the player still for a second). The cap
+    # is a failure, never the wait: an answer after it says "not settled".
+    $t0 = Get-Date; $waited = 'not settled'
+    while (((Get-Date) - $t0).TotalSeconds -lt $WaitCap) {
+      $s = State
+      if ($s -and $s.done -ge $id -and $s.settled) { $waited = 'settled'; break }
+      Start-Sleep -Milliseconds 250
+    }
+  }
+}
 Start-Sleep -Milliseconds ([int](1000 * $Settle))
 $ff = 'C:\argonia\tools\ffmpeg\bin\ffmpeg.exe'
 & $ff -hide_banner -loglevel error -y -f lavfi -i 'ddagrab=output_idx=0:framerate=10,hwdownload,format=bgra' -vf "scale=${Width}:-2" -frames:v 1 -q:v 3 $Out
-"alive=$([bool]$g) grabbed=$(Test-Path $Out)"
+$st = State
+$side = [IO.Path]::ChangeExtension($Out, '.json')
+@{ state = $st; wait = $waited; taken = (Get-Date).ToUniversalTime().ToString('o') } | ConvertTo-Json -Depth 5 -Compress | Set-Content $side
+"alive=$([bool]$g) grabbed=$(Test-Path $Out) wait=$waited"

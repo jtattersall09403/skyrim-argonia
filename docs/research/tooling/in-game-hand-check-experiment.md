@@ -15,21 +15,53 @@ The screenshots are not in the repository: decision 0003 keeps every capture of 
 build machine in `~/.argonia/state/ingame-check/`, numbered in the order they were taken, and each one below is named
 by its number.
 
-## The hands and eyes
+## How to use it
 
-Nothing that could send a key to the game was left in the repository: the old bridge and walk harness had been taken
-out. I wrote one small helper and kept it.
+The tools:
 
 - `tools/ingame/hand.sh <label> [action]` does one action on the running game and brings back one screenshot. The
-  action is one of: press keys (`-Keys 'DOWN,ENTER'`), type text (`-Type check`), open the console and enter lines
-  (`-Console 'player.setpos x -75985|player.setangle z 0'`; it closes the console again unless `-KeepConsole` is
-  given, so that the replies stay on screen), turn the camera (`-Mouse '0,-300'`), scroll the camera in or out
-  (`-Mouse 'wheel,15'`), or click a point on the screen (`-Mouse 'pick,960,150'`; with the console open this selects
-  the object there and shows its reference number). The screenshot is a JPEG 1280 pixels wide, or 1920 with
-  `-Width 1920` when detail matters.
-- `infra/gpu-box/hand.ps1` is the part that runs on the play machine, inside the desktop session.
-- `hand.sh` refuses to act while a person is connected to the machine by Moonlight or DCV.
-- `tools/tests/test_ingame_hand.py` tests how the helper passes its arguments and that it refuses.
+  action is one of these:
+  - press keys: `-Keys 'DOWN,ENTER'`
+  - type text: `-Type check`
+  - enter console lines: `-Console 'line|line'`. The helper closes the console again unless `-KeepConsole` is given.
+  - turn the camera: `-Mouse '0,-300'`
+  - scroll the camera in or out: `-Mouse 'wheel,15'`
+  - click a screen point: `-Mouse 'pick,960,150'`. With the console open, this names the object there.
+  - give a command to the state plugin: `-Cmd '...' -Wait`
+
+  The still is a JPEG 1280 pixels wide, or 1920 with `-Width 1920`. It lands in `~/.argonia/state/ingame-check/`,
+  never in git.
+- **A state line beside every still.** `ArgoniaHandState` is a small SKSE plugin of ours (`skse/ArgoniaHandState`).
+  Four times a second it writes the game's state: position, cell, worldspace, facing, game hour, weather, first or
+  third person, menus and loading, and whether every nearby cell has loaded. It also reports whether the camera is
+  inside something (walled in on five or six of six short rays, or cut off from the head by geometry) or pressed
+  against the player's own body.
+
+  Every still comes back with that line beside it (`<NNN>-<label>.json`) and burnt into a strip under the picture. A
+  look that cannot be trusted says so on the strip in red.
+- **Stand here and look at that.** `python3 -m tools.ingame.look <place> <from> <at>` stands the player at `from`. Both
+  `from` and `at` are a reference id from the place's files or a point `x,y[,z]`. The player is seated on the first
+  surface under that point, set to first person (`--third` for third person) and turned towards `at`. The still is
+  taken only when the plugin reports that the move has been made and the game has settled: nothing loading, every
+  nearby cell loaded, and the player still for a second. There is no fixed wait. The command refuses the look (exit
+  4) when the camera is inside something, is pressed against the body, or the game did not settle. It keeps the
+  still and says why.
+- `hand.sh` refuses to act while a person is connected to the play machine. Tests: `tools/tests/test_ingame_hand.py`
+  and `skse/ArgoniaHandState/tests`.
+
+The recipe:
+
+1. Only while `infra/gpu-box/run.sh streaming` says idle or stopped, and only for a lane that has changed how a place
+   looks, or that cannot find the cause of something the owner saw.
+2. Once per build of the plugin: `infra/gpu-box/skse_build.sh build`. This leaves the DLL in
+   `C:\argonia\skse\out\windows-dev\hand\`.
+3. Before starting the game: `infra/gpu-box/run.sh put infra/gpu-box/hand.ps1 C:/argonia/infra/` sends the helper.
+   Then `infra/gpu-box/run.sh desktop "& C:\argonia\infra\hand.ps1 -Install"` copies the plugin into the game's Data
+   folder. The next time the mod stack is laid, the plugin is taken off again, so it never reaches a player's game.
+4. Start the game with `stack.ps1 play-newworld` and travel from the main menu with a console travel command.
+5. Take each viewpoint with `tools.ingame.look`. Read the strip on every still before you judge the picture. Take a
+   second angle before you call anything a fault.
+6. Stop the game, then the machine.
 
 The game was started with the owner's own launch command (`stack.ps1 play-newworld`). The wait for the main menu was
 a single command that waited until the game's own log said its data had loaded, which took 35 seconds; no timed waits.
@@ -208,9 +240,9 @@ a place looks, or cannot find the cause of something the owner saw, sends an age
 to fifteen chosen viewpoints and come back with screenshots and a plain account. It should run only while the owner is
 not streaming, at night or between his sessions.
 
-Before it is used again, build the two tools that made this run slow and error-prone: the state line beside every
-screenshot (1 above) and "stand here and look at that" (2 above). With those, a check like the South Gate should take
-about 15 minutes and very few wasted looks. The agent must keep the critical habit shown here: prove its position by
+Use it with the two tools that "How to use it" describes: the state line beside every still (1 above) and "stand here
+and look at that" (2 above). With them, a check like the South Gate should take about 15 minutes and waste few looks.
+The agent must keep the critical habit shown here: prove its position by
 reading the console, and take a second angle before it calls anything a fault.
 
 ## For the owner, to compare with his walk

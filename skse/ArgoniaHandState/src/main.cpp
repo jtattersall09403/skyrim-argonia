@@ -1,0 +1,128 @@
+// ArgoniaHandState: the game side of the in-game hand check (tools/ingame/hand.sh, look.py). Four times a second a
+// task on the main thread applies the hand command file (C:/argonia/logs/hand-cmd.txt: move, seat on the surface
+// under a point, face, first or third person) once per id, reads the state (position, facing, cell, worldspace, hour,
+// weather, first person, menus and loading, whether every grid cell is attached, the camera against geometry and
+// against the player's own head) and writes it as one JSON line to C:/argonia/logs/hand-state.json. Loaded only for a
+// hand check, never in a player's build. The decisions are core/handstate.h's, tested on Linux.
+#include "pch.h"
+
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <numbers>
+#include <thread>
+
+#include "handstate.h"
+
+namespace fs = std::filesystem;
+using namespace argonia::handstate;
+
+namespace {
+
+const fs::path DIR = "C:/argonia/logs";
+long applied = 0;
+Settle settle;
+
+std::string Key(const RE::TESForm* f) {
+  if (!f) return "";
+  char b[16];
+  std::snprintf(b, sizeof b, "%08X", f->GetFormID());
+  auto ed = f->GetFormEditorID();
+  return ed && *ed ? std::string(ed) + " " + b : std::string(b);
+}
+
+// A havok ray from a to b (game units): whether it hits, and at what share of the way.
+std::optional<float> Ray(const RE::NiPoint3& a, const RE::NiPoint3& b) {
+  auto* tes = RE::TES::GetSingleton();
+  if (!tes) return std::nullopt;
+  const float s = RE::bhkWorld::GetWorldScale();
+  RE::bhkPickData pick;
+  pick.rayInput.from = RE::hkVector4(a.x * s, a.y * s, a.z * s, 0);
+  pick.rayInput.to = RE::hkVector4(b.x * s, b.y * s, b.z * s, 0);
+  tes->Pick(pick);
+  if (!pick.rayOutput.HasHit()) return std::nullopt;
+  return pick.rayOutput.hitFraction;
+}
+
+void Apply(const Command& c) {
+  auto* p = RE::PlayerCharacter::GetSingleton();
+  if (!p) return;
+  if (c.pos) {
+    RE::NiPoint3 at((float)(*c.pos)[0], (float)(*c.pos)[1], (float)(*c.pos)[2]);
+    if (c.drop) {  // seat on the first surface under the point: a deck or a floor, else the ground
+      RE::NiPoint3 down(at.x, at.y, at.z - 8000.f);
+      if (auto f = Ray(at, down)) at.z = at.z + (down.z - at.z) * *f + 4.f;
+    }
+    p->SetPosition(at, true);
+  }
+  if (c.angle) {
+    constexpr float R = std::numbers::pi_v<float> / 180.f;
+    p->SetAngle(RE::NiPoint3((float)(*c.angle)[0] * R, 0.f, (float)(*c.angle)[1] * R));
+  }
+  if (auto* cam = RE::PlayerCamera::GetSingleton()) {
+    if (c.view == "first") cam->ForceFirstPerson();
+    else if (c.view == "third") cam->ForceThirdPerson();
+  }
+  applied = c.id;
+}
+
+void Tick() {
+  if (std::ifstream in(DIR / "hand-cmd.txt"); in) {
+    std::string text((std::istreambuf_iterator<char>(in)), {});
+    if (auto c = parse(text); c && c->id != applied) Apply(*c);
+  }
+  auto* p = RE::PlayerCharacter::GetSingleton();
+  auto* ui = RE::UI::GetSingleton();
+  if (!p || !ui) return;
+  Sample s;
+  s.t = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+  auto pos = p->GetPosition();
+  s.pos[0] = pos.x; s.pos[1] = pos.y; s.pos[2] = pos.z;
+  constexpr double D = 180.0 / std::numbers::pi;
+  s.angle_x = p->GetAngleX() * D; s.angle_z = p->GetAngleZ() * D;
+  s.cell = Key(p->GetParentCell());
+  s.worldspace = Key(p->GetWorldspace());
+  if (auto* cal = RE::Calendar::GetSingleton()) s.hour = cal->GetHour();
+  if (auto* sky = RE::Sky::GetSingleton()) s.weather = Key(sky->currentWeather);
+  s.loading = ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME);
+  s.console = ui->IsMenuOpen(RE::Console::MENU_NAME);
+  s.menu = ui->GameIsPaused();
+  s.has3d = p->Get3D() != nullptr;
+  s.cells_attached = true;
+  if (auto* tes = RE::TES::GetSingleton(); tes && tes->gridCells) {
+    auto* g = tes->gridCells;
+    for (std::uint32_t i = 0; i < g->length * g->length; ++i)
+      if (auto* cell = g->cells[i]; cell && !cell->IsAttached()) s.cells_attached = false;
+  }
+  RE::NiPoint3 eye = pos + RE::NiPoint3(0, 0, 120);
+  if (auto* root = p->Get3D(); root)
+    if (auto* head = root->GetObjectByName("NPC Head [Head]"sv)) eye = head->world.translate;
+  s.eye[0] = eye.x; s.eye[1] = eye.y; s.eye[2] = eye.z;
+  if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->cameraRoot) {
+    s.first_person = cam->IsInFirstPerson();
+    auto c = cam->cameraRoot->world.translate;
+    s.cam[0] = c.x; s.cam[1] = c.y; s.cam[2] = c.z;
+    if (!s.first_person && Ray(eye, c)) s.eye_to_cam_blocked = true;
+    const RE::NiPoint3 dirs[6] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+    for (auto& d : dirs) if (Ray(c, c + d * (float)CLOSE)) ++s.close_hits;
+  }
+  s.done = applied;
+  bool ok = settle.feed(s, applied);
+  auto tmp = DIR / "hand-state.tmp";
+  { std::ofstream out(tmp, std::ios::trunc); out << json(s, ok) << "\n"; }
+  std::error_code ec;
+  fs::rename(tmp, DIR / "hand-state.json", ec);
+}
+
+}  // namespace
+
+SKSEPluginLoad(const SKSE::LoadInterface* skse) {
+  SKSE::Init(skse);
+  std::thread([] {
+    for (;;) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(250));
+      SKSE::GetTaskInterface()->AddTask([] { Tick(); });
+    }
+  }).detach();
+  return true;
+}

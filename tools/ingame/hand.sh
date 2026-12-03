@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One hand action on the play machine's running game and one still back: an agent's check worked by hand.
 #   hand.sh <label> [hand.ps1 args...]    e.g. hand.sh menu -Keys ENTER ; hand.sh gate -Console 'player.getpos x'
-# Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg (never
+# Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg with the
+# game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
 # in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
@@ -15,4 +16,8 @@ n=$(printf '%03d' $(( $(ls "$dir"/*.[pj][np]g 2>/dev/null | wc -l) + 1 )))
 q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
 DESKTOP_JOB=hand "$run" desktop "& C:\\argonia\\infra\\hand.ps1$q"
 "$run" get 'C:/argonia/logs/hand.jpg' "$dir/$n-$label.jpg" >/dev/null
+# the game's state at the still (ArgoniaHandState), written beside it and burnt into its caption strip
+"$run" get 'C:/argonia/logs/hand.json' "$dir/$n-$label.answer" >/dev/null || : > "$dir/$n-$label.answer"
+(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" >&2)
+rm -f "$dir/$n-$label.answer"
 echo "$dir/$n-$label.jpg"

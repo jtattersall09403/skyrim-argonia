@@ -100,6 +100,8 @@ function Build {
     $out = "$Root\out\$Preset"
     if (Test-Path $out) { Remove-Item $out -Recurse -Force }
     Run 'install dist' "cmake --install $Root\build\$Preset --component dist --prefix $out\dist"
+    # the hand check's state plugin, never in the player's build: copied into the game by hand.ps1 -Install
+    Run 'install hand' "cmake --install $Root\build\$Preset --component hand --prefix $out\hand"
   } finally { Pop-Location }
 
   Get-ChildItem $out -Recurse -Filter *.dll | ForEach-Object { Write-Host "dll: $($_.FullName) $($_.Length) bytes sha256 $((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())" }

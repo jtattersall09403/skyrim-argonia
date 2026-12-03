@@ -1,0 +1,125 @@
+// The pure logic of ArgoniaHandState (no engine types): the hand command file, the camera verdict (inside something,
+// pressed against the player's own body), when the game has settled after a move, and the state line as JSON.
+#pragma once
+
+#include <cmath>
+#include <cstdio>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <vector>
+
+namespace argonia::handstate {
+
+// A command, one key=value a line, written by tools/ingame/hand.ps1 (-Cmd): the plugin applies each id once.
+//   id=7  pos=x,y,z  drop=1 (seat the player on the first surface under pos, cast down from pos's z)
+//   angle=ax,az (degrees: x pitch, positive looks down; z heading, 0 north, clockwise)  view=first|third
+struct Command {
+  long id = 0;
+  std::optional<std::vector<double>> pos, angle;
+  bool drop = false;
+  std::string view;
+};
+
+inline std::vector<double> numbers(const std::string& s) {
+  std::vector<double> out;
+  std::stringstream in(s);
+  std::string tok;
+  while (std::getline(in, tok, ',')) {
+    try { out.push_back(std::stod(tok)); } catch (...) { return {}; }
+  }
+  return out;
+}
+
+inline std::optional<Command> parse(const std::string& text) {
+  Command c;
+  std::stringstream in(text);
+  std::string line;
+  while (std::getline(in, line)) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    auto eq = line.find('=');
+    if (eq == std::string::npos) continue;
+    auto k = line.substr(0, eq), v = line.substr(eq + 1);
+    if (k == "id") { try { c.id = std::stol(v); } catch (...) { return std::nullopt; } }
+    else if (k == "pos") { auto n = numbers(v); if (n.size() != 3) return std::nullopt; c.pos = n; }
+    else if (k == "angle") { auto n = numbers(v); if (n.size() != 2) return std::nullopt; c.angle = n; }
+    else if (k == "drop") c.drop = v == "1";
+    else if (k == "view") { if (v != "first" && v != "third") return std::nullopt; c.view = v; }
+  }
+  if (c.id <= 0) return std::nullopt;
+  return c;
+}
+
+// One read of the game, filled by the plugin on the main thread.
+struct Sample {
+  double t = 0;                      // seconds, steady clock
+  double pos[3]{}, angle_x = 0, angle_z = 0;
+  double cam[3]{}, eye[3]{};         // the camera, the player's head
+  bool first_person = false, loading = false, console = false, menu = false, cells_attached = false, has3d = false;
+  bool eye_to_cam_blocked = false;   // a ray from the head to the camera hits something (third person)
+  int close_hits = 0;                // of six short rays out from the camera, how many hit within CLOSE
+  std::string cell, worldspace, weather;
+  double hour = 0;
+  long done = 0;                     // the last command id applied
+};
+
+constexpr double CLOSE = 48.0;       // a ray this short that hits: the camera is walled in on that side
+constexpr int ENCLOSED = 5;          // walled in on this many of six sides: inside an object
+constexpr double PRESSED = 40.0;     // third person, the camera this near the head: the game fades the body out
+
+struct Verdict { bool inside = false, pressed = false; std::string why; };
+
+inline double dist(const double a[3], const double b[3]) {
+  return std::sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
+}
+
+inline Verdict camera(const Sample& s) {
+  Verdict v;
+  if (s.close_hits >= ENCLOSED) { v.inside = true; v.why = "the camera is walled in on " + std::to_string(s.close_hits) + " of 6 sides"; }
+  else if (!s.first_person && s.eye_to_cam_blocked) { v.inside = true; v.why = "something stands between the head and the camera"; }
+  if (!s.first_person && dist(s.cam, s.eye) < PRESSED) {
+    v.pressed = true;
+    v.why += (v.why.empty() ? "" : "; ") + std::string("the camera is pressed against the player's body (it fades out)");
+  }
+  return v;
+}
+
+// Settled: the command applied, no loading screen, every grid cell attached, the player's 3D loaded, and the player
+// still (under a unit's move) for STILL samples in a row.
+constexpr int STILL = 4;
+struct Settle {
+  int still = 0;
+  bool have = false;
+  double last[3]{};
+  bool feed(const Sample& s, long want) {
+    bool moved = !have || dist(last, s.pos) > 1.0;
+    for (int i = 0; i < 3; ++i) last[i] = s.pos[i];
+    have = true;
+    bool ok = s.done >= want && !s.loading && s.cells_attached && s.has3d;
+    still = ok && !moved ? still + 1 : 0;
+    return still >= STILL;
+  }
+};
+
+inline std::string esc(const std::string& s) {
+  std::string o;
+  for (char c : s) { if (c == '"' || c == '\\') o += '\\'; if (static_cast<unsigned char>(c) >= 0x20) o += c; }
+  return o;
+}
+
+inline std::string json(const Sample& s, bool settled) {
+  auto v = camera(s);
+  char b[1024];
+  std::snprintf(b, sizeof b,
+    "{\"pos\":[%.1f,%.1f,%.1f],\"facing\":{\"x\":%.1f,\"z\":%.1f},\"camera\":[%.1f,%.1f,%.1f],\"camera_to_head\":%.1f,"
+    "\"hour\":%.2f,\"first_person\":%s,\"loading\":%s,\"console\":%s,\"menu\":%s,\"cells_attached\":%s,\"settled\":%s,"
+    "\"close_hits\":%d,\"inside\":%s,\"pressed\":%s,\"done\":%ld,",
+    s.pos[0], s.pos[1], s.pos[2], s.angle_x, s.angle_z, s.cam[0], s.cam[1], s.cam[2], dist(s.cam, s.eye), s.hour,
+    s.first_person ? "true" : "false", s.loading ? "true" : "false", s.console ? "true" : "false", s.menu ? "true" : "false",
+    s.cells_attached ? "true" : "false", settled ? "true" : "false", s.close_hits, v.inside ? "true" : "false",
+    v.pressed ? "true" : "false", s.done);
+  return std::string(b) + "\"cell\":\"" + esc(s.cell) + "\",\"worldspace\":\"" + esc(s.worldspace) + "\",\"weather\":\"" +
+         esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\"}";
+}
+
+}  // namespace argonia::handstate
