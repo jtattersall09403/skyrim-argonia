@@ -1304,7 +1304,7 @@ def hand(sc, verb, args, sess) -> list[dict]:
 def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
-                          "grade": False, "width": True, "shoulder": True, "ends": True, "on": True})
+                          "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True})
     if verb == "steps":
         return _steps(sc, pos, o, sess)
     if verb == "place":
@@ -1524,6 +1524,8 @@ def _place(sc, pos, o, sess) -> list[dict]:
            "pos": [round(xyz[0], 2), round(xyz[1], 2), round(z, 2)],
            "rot": [0.0, 0.0, round(math.radians(float(o.get("rot") or 0.0)), 5)], "scale": float(o.get("scale") or 1), "layer": "place",
            "flags": [], "seat": seat, "why": why, "tier": "AGENT_INVENTED"}
+    if o.get("radius") is not None:   # a sound marker heard to this many units (the ref's radius), over its base's own
+        row["radius"] = float(o["radius"])
     from tools.places.light_pairs import light_row   # a light source comes with its light, as the game places it
     lit = light_row(row, f"{row['id']}L", sc.space == "exterior")
     return [{"op": "ref.add", "space": sc.space, "call": "fault", "ref": r} for r in [row] + ([lit] if lit else [])]

@@ -41,7 +41,7 @@ var kinds = new (string code, Func<ISkyrimModGetter, IEnumerable<IMajorRecordGet
     ("TREE", m => m.Trees), ("FLOR", m => m.Florae), ("GRAS", m => m.Grasses), ("MISC", m => m.MiscItems),
     ("BOOK", m => m.Books), ("INGR", m => m.Ingredients), ("ALCH", m => m.Ingestibles), ("KEYM", m => m.Keys),
     ("SCRL", m => m.Scrolls), ("SLGM", m => m.SoulGems), ("WEAP", m => m.Weapons), ("AMMO", m => m.Ammunitions),
-    ("APPA", m => m.AlchemicalApparatuses), ("IDLM", m => m.IdleMarkers), ("ARMO", m => m.Armors),
+    ("APPA", m => m.AlchemicalApparatuses), ("IDLM", m => m.IdleMarkers), ("ARMO", m => m.Armors), ("SOUN", m => m.SoundMarkers),
 };
 var nameErrors = 0;
 // every light base, with or without a model (a bare light has none), the last plugin's version winning: what a
@@ -74,8 +74,8 @@ foreach (var m in mods)
                     IModeledGetter md => md.Model?.File.DataRelativePath.Path,
                     _ => null,
                 };
-                // an idle marker has no model: kept with model null (the studio draws it as a marker glyph)
-                if (string.IsNullOrWhiteSpace(model) && code != "IDLM") continue;
+                // an idle marker or a sound marker has no model: kept with model null (the studio draws a marker glyph)
+                if (string.IsNullOrWhiteSpace(model) && code != "IDLM" && code != "SOUN") continue;
                 model = string.IsNullOrWhiteSpace(model) ? null : model.Replace('\\', '/').ToLowerInvariant();
                 if (model != null && model.StartsWith("meshes/")) model = model[7..];
                 List<int[]>? bounds = null;
@@ -103,6 +103,14 @@ foreach (var m in mods)
                             ["textures"] = ok ? new Dictionary<string, string?> { ["diffuse"] = P(ts!.Diffuse), ["normal"] = P(ts!.NormalOrGloss),
                                 ["glow"] = P(ts!.GlowOrDetailMap), ["env"] = P(ts!.Environment), ["specular"] = P(ts!.BacklightMaskOrSpecular) } : null };
                     }).ToList();
+                // a sound marker: the sound it plays and how far it is heard (its output model's attenuation, in
+                // units: full to min, silent at max), the radius the studio draws round it
+                if (r is ISoundMarkerGetter sm && cache.TryResolve<ISoundDescriptorGetter>(sm.SoundDescriptor.FormKey, out var sd))
+                {
+                    var om = cache.TryResolve<ISoundOutputModelGetter>(sd.OutputModel.FormKey, out var o) ? o : null;
+                    rows[key]["sound"] = new { descriptor = sd.EditorID, output = om?.EditorID,
+                                               min = om?.Attenuation?.MinDistance, max = om?.Attenuation?.MaxDistance };
+                }
                 // a placed water (an activator with a water type, as Skyrim's puddles and King of the Murkmire's Hist
                 // sap): its water's colours, so the studio draws the surface the colour the game shades it
                 if (r is IActivatorGetter act && !act.WaterType.IsNull && cache.TryResolve<IWaterGetter>(act.WaterType.FormKey, out var wt))

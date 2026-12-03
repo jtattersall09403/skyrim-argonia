@@ -1105,7 +1105,7 @@ def drop_unnamed_parents(refs: list[dict], by_our: dict, named: set) -> list[str
 
 def kind_of(r: dict) -> str:
     return {"STAT": "static", "DOOR": "door", "FURN": "furniture", "CONT": "container", "LIGH": "light", "ACTI": "activator",
-            "MSTT": "static", "FLOR": "plant", "TREE": "tree", "IDLM": "marker"}.get(r.get("base_type", ""), "clutter")
+            "MSTT": "static", "FLOR": "plant", "TREE": "tree", "IDLM": "marker", "SOUN": "sound"}.get(r.get("base_type", ""), "clutter")
 
 
 def pair_doors(S: dict) -> list[str]:

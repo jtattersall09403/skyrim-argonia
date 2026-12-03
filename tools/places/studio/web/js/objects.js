@@ -246,13 +246,17 @@ export function drainAll(renderer) {
 
 // A light with no model of its own (the game's light records are invisible): drawn as a small bulb of its own colour
 // when lights are shown (the Select tool, or the Lights toggle), with a faint ring at its radius when it is selected
-// or near the camera; picked like anything else while shown.
-export const isBulb = (base, kind) => kind === 'light' && !base?.model;
+// or near the camera; picked like anything else while shown. A sound marker (a SOUN: a fire's embers, boats lapping)
+// is drawn the same way in its own colour, its ring at the distance it is heard to (the ref's radius, else its
+// output model's silent distance).
+export const isSound = (base, kind) => (kind === 'sound' || base?.type === 'SOUN' || base?.type === 'SoundMarker') && !base?.model;
+export const isBulb = (base, kind) => (kind === 'light' && !base?.model) || isSound(base, kind);
+const SOUND_COLOUR = [120, 230, 170];
 export const BULB = 10;           // the bulb's radius, game units
 export const RING_NEAR = 1500;    // a light this near the camera shows its radius ring
-export const lightRadius = (ref, base) => ref.radius || base?.light?.radius || 0;
+export const lightRadius = (ref, base) => ref.radius || base?.light?.radius || base?.sound?.max || 0;
 export const lightColour = (base) => {
-  const c = colourOf(base?.light?.colour) || [255, 220, 150];
+  const c = isSound(base) ? SOUND_COLOUR : colourOf(base?.light?.colour) || [255, 220, 150];
   return new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
 };
 // a bulb keeps a few pixels across however far the camera stands (BULB units near, a hundredth of the distance far)
@@ -306,7 +310,7 @@ class Group {
     // mist lives in dlc02\dungeons, not effects\)
     this.fx = isEffect(base);
     // a light with no model is a bulb (shown with the lights); any other thing with no model (a marker, a trigger
-    // volume, a sound) has nothing to show: it is neither drawn nor picked, but an idle marker (an IDLM: where a person
+    // volume) has nothing to show: it is neither drawn nor picked, but a sound marker is a bulb and an idle marker (an IDLM: where a person
     // stands to warm hands, browse or look far) is drawn as a small marker box so it can be seen, picked and moved
     this.bulb = isBulb(base, kind) && !ghost;
     // refs with a primitive are a group of their own (setRefs), drawn as their boxes with the helpers

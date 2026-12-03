@@ -34,12 +34,12 @@ ARCHIVES = Path.home() / ".argonia" / "mods"
 MASTERS = ["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm"]
 TYPE_KIND = {"STAT": "static", "MSTT": "static", "DOOR": "door", "CONT": "container", "FURN": "furniture",
              "LIGH": "light", "ACTI": "activator", "TACT": "activator", "TREE": "tree", "FLOR": "plant",
-             "GRAS": "groundcover", "IDLM": "marker"}
+             "GRAS": "groundcover", "IDLM": "marker", "SOUN": "sound"}
 TYPE_WORDS = {"STAT": "static object", "MSTT": "moving static object", "DOOR": "door", "CONT": "container",
               "FURN": "furniture", "LIGH": "light", "ACTI": "activator", "TACT": "talking activator", "TREE": "tree",
               "FLOR": "harvestable plant", "GRAS": "grass ground cover", "MISC": "clutter item", "BOOK": "book",
               "INGR": "ingredient", "ALCH": "potion or food", "KEYM": "key", "SCRL": "scroll", "SLGM": "soul gem",
-              "WEAP": "weapon", "AMMO": "ammunition", "APPA": "alchemy apparatus", "IDLM": "idle marker",
+              "WEAP": "weapon", "AMMO": "ammunition", "APPA": "alchemy apparatus", "IDLM": "idle marker", "SOUN": "sound marker",
               "ARMO": "armour"}
 # Decision 0006: Nordic pieces stay visible in the wide search but are marked. Hold names of Skyrim's
 # architecture sets and cold-climate flora (the flora study's snow/pine/aspen/reach/tundra/volcanic rule).

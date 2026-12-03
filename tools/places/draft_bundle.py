@@ -27,9 +27,9 @@ PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")   # 
 BUNDLES = ROOT / "out" / "places" / "bundles"
 # A bundle ref's kind as the record type the build's room rule reads (tools.places.build.kind_of, inverted)
 BASE_TYPE = {"static": "STAT", "door": "DOOR", "furniture": "FURN", "container": "CONT", "light": "LIGH",
-             "activator": "ACTI", "plant": "FLOR", "tree": "TREE", "marker": "IDLM", "actor": "NPC_"}
+             "activator": "ACTI", "plant": "FLOR", "tree": "TREE", "marker": "IDLM", "sound": "SOUN", "actor": "NPC_"}
 FILES = ("people", "paths", "clear", "land", "walk", "paint", "states")
-TOOL = "tools/places/draft_bundle.py v10"
+TOOL = "tools/places/draft_bundle.py v11"
 def _catalogue_path(root: Path = ROOT) -> Path:
     """This tree's asset catalogue, else the nearest enclosing tree's (a lane's worktree has none of its own, as
     scene.data_out finds the bundles)."""
@@ -283,6 +283,10 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
             cat = cat if cat is not None else catalogue()
             if isinstance((cat.get(bk) or {}).get("water"), dict):
                 bases[bk] = {**bases[bk], "water": cat[bk]["water"]}
+        if bases.get(bk, {}).get("type") in ("SOUN", "SoundMarker") and "sound" not in bases[bk]:   # how far it is heard
+            cat = cat if cat is not None else catalogue()
+            if isinstance((cat.get(bk) or {}).get("sound"), dict):
+                bases[bk] = {**bases[bk], "sound": cat[bk]["sound"]}
     # the model's alternate textures (the catalogue's alt_tex: a named shape drawn with another texture set) as the
     # game will draw them with our plugin (own_bases.alt_tex: a replaced dead Hist's crown takes our clear set), so
     # the studio asks for the base's own variant of its model

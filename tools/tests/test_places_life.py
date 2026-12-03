@@ -156,3 +156,24 @@ def test_warm_hands_is_proposed_by_a_ground_fire_never_a_lantern_flame(monkeypat
     out = life.handwork(got, "outpost")
     assert any("WarmHands" in x and "x.camp" in x for x in out), out
     assert not any("x.lamp" in x for x in out), out
+
+
+def test_point_sounds_are_counted_and_placed_with_their_radius():
+    """A sound marker (a SOUN: embers at a fire) is a placed ref the check counts; `look place --radius` sets how far
+    it is heard."""
+    from tools.places.look import verbs
+    bases = {"s:embers": {"edid": "FXFireEmbers02LP", "type": "SOUN", "kind": "sound"}}
+    P = {"folk": [], "bases": bases, "refs": [{"id": "x.s1", "base": "s:embers", "space": "exterior", "pos": [0, 0, 0]}]}
+    assert life.sound_warnings(P, "camp") == ["point sounds: 1 placed (at least 2 for a camp)"]
+    P["refs"].append({"id": "x.s2", "base": "s:embers", "space": "exterior", "pos": [9, 0, 0]})
+    assert life.sound_warnings(P, "camp") == [] and life.sound_warnings(P, "village")
+
+    class G:
+        def height(self, x, y):
+            return 10.0
+
+    class Sc:
+        refs, pieces, ground, space, place_id = {}, [], G(), "exterior", "x"
+    Sc.bases = dict(bases)
+    (op,) = verbs._hand(Sc(), "place", ["s:embers", "5,5", "--above", "20", "--radius", "600", "--why", "embers at the fire"], {})
+    assert op["ref"]["kind"] == "sound" and op["ref"]["radius"] == 600 and op["ref"]["pos"][2] == 30

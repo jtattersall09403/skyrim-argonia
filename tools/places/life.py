@@ -241,12 +241,29 @@ def floor_faults(P: dict) -> list[str]:
     return bad
 
 
+SOUND_FLOOR = {"camp": 2, "tribal-camp": 2, "outlaw-camp": 2, "outpost": 2}   # point sounds; any other kind 3
+SOUND_KINDS = {"hamlet", "village", "town", "hold-capital", "city", "landing", "mill", "farm", "homestead", "fort"} | set(SOUND_FLOOR)
+
+
+def is_sound(P, r) -> bool:
+    return btype(P, r) in ("SoundMarker", "SOUN")
+
+
+def sound_warnings(P: dict, kind: str | None) -> list[str]:
+    """Point sounds (Skyrim's own sound markers, placed refs): a camp two, a settlement three at the least (Skyrim's
+    towns 3 to 54, its cities 13 to 72); fewer is a warning for the place's dressing."""
+    if kind not in SOUND_KINDS:
+        return []
+    n, want = sum(1 for r in _live(P["refs"]) if is_sound(P, r)), SOUND_FLOOR.get(kind, 3)
+    return [f"point sounds: {n} placed (at least {want} for a {kind})"] if n < want else []
+
+
 def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
     """Every rule's faults for one place, and the warnings."""
     f, w = count_faults(P, kind)
     f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
         + floor_faults(P)
-    return f, w
+    return f, w + sound_warnings(P, kind)
 
 
 # ---------------------------------------------------------------- the tool
