@@ -1,0 +1,682 @@
+{
+ "save_id": "agent-20261203T015933",
+ "place_id": "jal-veesa",
+ "name": "R33: idle markers and seats by hand at the town's fires and the fish-smoker's stall, varied by who works there (warm hands standing, crouched or plain, a brow wipe, cross-legged seats one to three a fire, a browse and a counter lean at the stall)",
+ "at": "2026-12-03T01:59:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK047PLACE",
+    "base": "Skyrim.esm:0E8645",
+    "kind": "static",
+    "pos": [
+     -84590.0,
+     169213.0,
+     352.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.93412
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Mizeera's smoke fire under the fish racks: a crouch to tend the smoke (people-in-places R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK048PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -84628.0,
+     169166.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat on the mud by the smoke fire, where the smoker rests between racks (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK049PLACE",
+    "base": "Skyrim.esm:04240B",
+    "kind": "static",
+    "pos": [
+     -88208.0,
+     172356.0,
+     523.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the mound fire where the fish haulers and the trap-mender warm their hands (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK050PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -88316.0,
+     172487.0,
+     550.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the mound fire for the trap-mender's work in hand (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK051PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -88187.0,
+     172412.0,
+     521.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second seat at the mound fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK052PLACE",
+    "base": "Skyrim.esm:0E8645",
+    "kind": "static",
+    "pos": [
+     -91242.0,
+     172025.0,
+     632.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.93412
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the west fire of the sedge cutters and plaiters: a crouch over it (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK053PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -91427.0,
+     172154.0,
+     630.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a plaiter's seat at the west fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK054PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -91376.0,
+     172013.0,
+     618.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a cutter's seat at the west fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK055PLACE",
+    "base": "Skyrim.esm:04240B",
+    "kind": "static",
+    "pos": [
+     -84750.0,
+     175035.0,
+     524.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the north fire, where the eel-trap setter, the boat-wright and a plaiter gather of an evening (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK056PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -84975.0,
+     174905.0,
+     502.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the north fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK057PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -84748.0,
+     174865.0,
+     541.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the north fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK058PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -84941.0,
+     175095.0,
+     501.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the north fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK059PLACE",
+    "base": "Skyrim.esm:0E8644",
+    "kind": "static",
+    "pos": [
+     -82438.0,
+     172978.0,
+     786.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the east fire: a standing warm on the way between the weir and the town (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK060PLACE",
+    "base": "Skyrim.esm:0B81FA",
+    "kind": "static",
+    "pos": [
+     -82438.0,
+     172708.0,
+     784.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a labourer's pause to wipe the brow by the east fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK061PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -82290.0,
+     172842.0,
+     796.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a seat at the east fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK062PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -87467.0,
+     173018.0,
+     478.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a rope-maker's seat at their fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK063PLACE",
+    "base": "Skyrim.esm:04240B",
+    "kind": "static",
+    "pos": [
+     -87260.0,
+     172513.0,
+     454.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the carriers' fire by the rope store, where loads wait for the Stormhold road (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK064PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -87428.0,
+     172713.0,
+     461.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a carrier's seat at the fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK065PLACE",
+    "base": "Skyrim.esm:0C4EFD",
+    "kind": "furniture",
+    "pos": [
+     -87461.0,
+     172523.0,
+     461.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second carrier's seat at the fire (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK066PLACE",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "static",
+    "pos": [
+     -84388.0,
+     170226.0,
+     399.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a buyer browsing the fish-smoker's stall (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-03T01:59:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK067PLACE",
+    "base": "Skyrim.esm:06CF36",
+    "kind": "furniture",
+    "pos": [
+     -84388.0,
+     170006.0,
+     400.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lean at the fish-smoker's stall's counter, a buyer haggling (R33)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-03T01:59:33Z"
+  }
+ ]
+}
