@@ -54,6 +54,7 @@ def person_rows(place_id: str, places: Path = PLACES) -> list[dict]:
         note = next((n for n in r.get("notes", []) if n.get("aspect") == "backstory"), {})
         out.append({"id": r.get("id"), "name": r.get("name"), "household": r.get("household"), "trade": r.get("trade"),
                     "wealth": r.get("wealth"), "role": r.get("role"), "cast": r.get("cast"),
+                    "age_band": r.get("age_band"),
                     "backstory": note.get("text"),
                     "cites": note.get("cites") or []})
     return out
