@@ -45,3 +45,50 @@ def test_no_base_of_ours_set_to_stay_falls():
     assert unread == [], "a still copy does not resolve"
     assert [f"{r['edid']} {r['model']}" for r in rows if falls.moving(r["model"])] == []
 
+
+SIGN = "clutter/signage/whiterun/signwralchemyshop01.nif"
+
+
+def test_bethesdas_sign_hangs_its_board_on_a_limited_hinge():
+    """The values the swaying copy follows, read from Skyrim's own sign."""
+    held = _held(SIGN)
+    board, bracket = sorted(still.bodies(held), key=lambda b: b.motion)
+    assert (board.layer, board.motion, board.quality, board.mass) == (4, 3, 4, 5.0)
+    assert (bracket.layer, bracket.motion, bracket.mass) == (1, still.FIXED, 0.0)
+    (c,) = still.constraints(held)
+    assert c["type"] == "bhkLimitedHingeConstraint" and c["bodies"] == [board.block, bracket.block]
+    assert [round(x, 4) for x in c["limits"]] == [-1.3963, 1.3963] and round(c["friction"], 3) == 0.01 and c["motor"] == 0
+    assert round(c["b"]["pivot"][1] * still.HAVOK, 1) == 59.8                 # the board's node, on the bracket's end
+
+
+def test_the_swaying_disc_is_hinged_to_a_hidden_fixing():
+    held = _held(DISC)
+    rig = still.rigs()[DISC]
+    copy = still.swaying(held, rig)
+    assert still.falls(copy) == []
+    sign, fixing = sorted(still.bodies(copy), key=lambda b: b.motion)
+    assert (sign.layer, sign.motion, sign.quality, sign.mass) == (4, 3, 4, 5.0)
+    assert (fixing.layer, fixing.motion, fixing.mass) == (1, still.FIXED, 0.0)
+    (c,) = still.constraints(copy)
+    assert c["type"] == "bhkLimitedHingeConstraint" and c["bodies"] == [sign.block, fixing.block]
+    assert c["a"] == c["b"] and [round(x * still.HAVOK, 1) for x in c["a"]["pivot"]] == rig["pivot"]
+    assert c["a"]["axis"] == tuple(rig["axis"]) and c["a"]["perp1"] == tuple(rig["hang"])
+    assert [round(x, 4) for x in c["limits"]] == [-1.3963, 0.0]               # never turns into the wall
+    # what is seen is unchanged; the sign's collision is the hull of what is seen, so it does not reach into the wall
+    from tools.navmesh.nif import Nif, collision
+    from tools.places.assets import nifglb
+    assert [s["name"] for s in nifglb.dump(copy)["shapes"]] == [s["name"] for s in nifglb.dump(held)["shapes"]]
+    n = Nif(copy)
+    assert n.types[0] == "BSFadeNode" and "NiNode" in n.types
+    v = collision(copy).tris.reshape(-1, 3)
+    behind = v[v[:, 2] < rig["pivot"][2] - 1]
+    assert len(behind) and behind[:, 2].max() < rig["pivot"][2] - 7            # only the fixing sits behind the disc
+    assert v[:, 2].min() > rig["pivot"][2] - 14
+
+
+def test_a_swaying_base_places_the_swaying_copy(monkeypatch):
+    key = next(k for k, s in own_bases.SIGNS.items() if "wallhanging01" in s["model"].lower())
+    monkeypatch.setattr(own_bases, "SWAY_BASES", {key})
+    assert own_bases.still_model(DISC, key) == "argonia/sway/" + DISC.lower()
+    assert own_bases.still_model(DISC, "ArgoniaOwn.esp:FFFFFF") == "argonia/still/" + DISC.lower()
+    assert still.sway_bases() == set()                                        # the default: every disc hangs still

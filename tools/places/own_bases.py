@@ -342,12 +342,19 @@ STILL = {m.lower() for m in _STILL_SPEC.get("models", [])}
 # Another plugin's base set to stay whose placed copies are hung inside one another (tools/places/draft/falls.py): every
 # ref of it takes a pack static of ours over its still copy
 STILL_REPLACES: dict[str, str] = _STILL_SPEC.get("replaces", {})
+# a base listed in "sway_bases" places the model's swaying copy instead (hinged to a fixed body as Bethesda's shop
+# signs hang), where the model has one ("sway"); every other base its still copy
+SWAY = {m.lower() for m in _STILL_SPEC.get("sway", {})}
+SWAY_BASES = set(_STILL_SPEC.get("sway_bases", []))
 
 
-def still_model(model: str) -> str:
-    """The model a static of ours places: the held one, or its still copy where the held one's body falls."""
-    m = model.replace("\\", "/")
-    return f"argonia/still/{m.lower()}" if m.lower() in STILL else model
+def still_model(model: str, key: str | None = None) -> str:
+    """The model a static of ours places: the held one, or its still copy where the held one's body falls, or its
+    swaying copy where the base is one of the swaying ones."""
+    m = model.replace("\\", "/").lower()
+    if key in SWAY_BASES and m in SWAY:
+        return f"argonia/sway/{m}"
+    return f"argonia/still/{m}" if m in STILL else model
 
 
 for _t in PACK_STATICS.values():
@@ -386,7 +393,7 @@ if SIGN_FILE.exists():
         _d, _b = _sb["disc"], _sb["banner"]
         for _p in _sb["discs"]:
             TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Face", "diffuse": f"textures/argonia/signs/{_p['id']}.dds", "normal": _d["normal"]}
-            SIGNS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": still_model(_d["model"]), "bounds": _d["bounds"],
+            SIGNS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": still_model(_d["model"], _p["key"]), "bounds": _d["bounds"],
                                 "swaps": [[*_d["shape"], _p["txst"]]],
                                 "about": f"Argonian trade sign, woven disc sign: {_p['name'].split(': ', 1)[1]}; a painted woven reed disc in the Argonian hand, "
                                          f"for Argonian and BM&V towns; hangs as {_d['hang']}"}

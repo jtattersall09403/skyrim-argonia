@@ -33,5 +33,36 @@
   "King of the Murkmire.esp:1655EC": "ArgoniaOwn.esp:00C3DF",
   "King of the Murkmire.esp:1655ED": "ArgoniaOwn.esp:00C3E0",
   "King of the Murkmire.esp:1655EF": "ArgoniaOwn.esp:00C3E1"
- }
+ },
+ "_sway": "A held model listed in \"sway\" also gets a swaying copy (derived folder argonia-sway, meshes/argonia/sway/<held path>): its moving body hinged to a small fixed body as Skyrim's shop signs hang (tools/newart/still.py swaying). The rig is in the model's space and game units: pivot, axis (the hinge line), hang (from the pivot down the sign), wall (from the sign's back into what it hangs on, where the hidden fixing sits), limits (degrees about the axis; the turn towards the wall is left out, so a sign flat on a wall or back to back with its twin swings only outwards). A base of ours listed in \"sway_bases\" places the swaying copy; every other base the still one.",
+ "sway": {
+  "GV_Meshes/ArgonianNest/WallHanging01.nif": {
+   "pivot": [
+    0.0,
+    16.6,
+    27.2
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "hang": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "wall": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limits": [
+    -80.0,
+    0.0
+   ],
+   "radius": 1.0
+  }
+ },
+ "sway_bases": []
 }

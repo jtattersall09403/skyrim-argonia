@@ -16,6 +16,8 @@ Barrel01 and Basket01): the Havok filter's layer at +4 and again at +32, the ine
     bodies(data) -> [Body]            every rigid body with its layer, motion, quality and mass
     falls(data) -> list[Body]         the bodies the game would let fall ([] when the model stays put)
     fixed(data) -> bytes              the same model with every body fixed on the static layer and BSXFlags' Dynamic bit off
+    constraints(data) -> [dict]       every constraint with the bodies it ties (a limited hinge with its frames and limits)
+    swaying(data, rig) -> bytes       the model hung as Bethesda's shop signs hang: its moving body hinged to a fixing
 
 The still copies: a static of ours over a held model whose body falls places `argonia/still/<held path>` instead
 (newworld/sources/own/still_models.json lists the held models; tools/places/own_bases.py `still_model`). Each copy is
@@ -24,8 +26,13 @@ the player's own held model with its bodies fixed, so it is a derived file (deci
 places_deploy.sh sends it to the play machine, where stack.ps1 lays ours/derived-NewWorld/argonia-still over every
 mod. The asset resolvers make a missing copy on first ask.
 
-  python -m tools.newart.still build      make every still copy that is missing or not the held model's fixed copy
-  python -m tools.newart.still check      each copy present and still
+The swaying copies: a held model listed under still_models.json "sway" with its rig also gets
+`argonia/sway/<held path>` (derived folder argonia-sway, sent the same way): its shapes on a child node whose moving
+body (collision the convex hull of what is seen, the board's mass and motion values) hangs on a limited hinge from a
+small fixed capsule hidden behind the pivot. A base of ours listed under "sway_bases" places it; the default is still.
+
+  python -m tools.newart.still build      make every still and swaying copy that is missing or not current
+  python -m tools.newart.still check      each copy present and held (a swaying copy by its hinge)
   python -m tools.newart.still measure    every base of ours whose placed model falls (empty when the list is whole)
 """
 from __future__ import annotations
@@ -83,12 +90,41 @@ def bodies(data: bytes) -> list[Body]:
     return out
 
 
-def falls(data: bytes) -> list[Body]:
-    """The bodies that drop when the cell loads: moving, and not tied by a constraint to a fixed body."""
+def constraints(data: bytes) -> list[dict]:
+    """Every constraint block: its type and the bodies it ties (block numbers); a limited hinge also its frame in each
+    body's space (Havok units: axis, perp1, perp2, pivot), its limits in radians, friction and motor type."""
     n = _nif(data)
+    out = []
+    for i, t in enumerate(n.types):
+        if not t.endswith("Constraint"):
+            continue
+        o = n.offsets[i]
+        k = n.u32(o)
+        c = {"block": i, "type": t, "bodies": [n.i32(o + 4 + 4 * j) for j in range(k)]}
+        if t == "bhkLimitedHingeConstraint":
+            h = o + 4 + 4 * k + 4
+            v = [n.f(h + 16 * j, 3) for j in range(8)]
+            names = ("axis", "perp1", "perp2", "pivot")
+            c |= {"a": dict(zip(names, v[:4])), "b": dict(zip(names, v[4:])), "limits": n.f(h + 128, 2),
+                  "friction": n.f(h + 136), "motor": n.b[h + 140]}
+        out.append(c)
+    return out
+
+
+def falls(data: bytes) -> list[Body]:
+    """The bodies that drop when the cell loads: moving, and tied by no constraint, directly or through other bodies,
+    to a held one (Bethesda's sign board hinged to its fixed bracket stays)."""
     bs = bodies(data)
-    tied = any(t.endswith("Constraint") for t in n.types) and any(b.held for b in bs)
-    return [] if tied else [b for b in bs if not b.held]
+    held = {b.block for b in bs if b.held}
+    ties = [set(c["bodies"]) for c in constraints(data)]
+    grew = True
+    while grew:
+        grew = False
+        for t in ties:
+            if t & held and not t <= held:
+                held |= t
+                grew = True
+    return [b for b in bs if b.block not in held]
 
 
 def fixed(data: bytes) -> bytes:
@@ -99,10 +135,7 @@ def fixed(data: bytes) -> bytes:
     for i, t in enumerate(n.types):
         o = n.offsets[i]
         if t in BODIES:
-            b[o + LAYER] = b[o + LAYER2] = STATIC_LAYER
-            b[o + INERTIA:o + INERTIA + 48] = bytes(48)
-            struct.pack_into("<f", b, o + MASS, 0.0)
-            b[o + MOTION], b[o + SOLVER], b[o + QUALITY] = FIXED, SOLVER_OFF, QUAL_FIXED
+            _fix(b, o)
         elif t == "BSXFlags":
             v = struct.unpack_from("<I", b, o + 4)[0]
             struct.pack_into("<I", b, o + 4, v & ~BSX_DYNAMIC)
@@ -112,35 +145,236 @@ def fixed(data: bytes) -> bytes:
     return out
 
 
+def _fix(b: bytearray, o: int) -> None:
+    b[o + LAYER] = b[o + LAYER2] = STATIC_LAYER
+    b[o + INERTIA:o + INERTIA + 48] = bytes(48)
+    struct.pack_into("<f", b, o + MASS, 0.0)
+    b[o + MOTION], b[o + SOLVER], b[o + QUALITY] = FIXED, SOLVER_OFF, QUAL_FIXED
+
+
+# The swaying copy, hung as Bethesda hangs a shop sign. Measured on Skyrim.esm's SignWRAlchemyShop01 and
+# SignWRBanneredMare01 (MSTT, no record flags, placed unscaled with no reference flags, so no Don't Havok Settle):
+# the bracket is a fixed capsule body on the static layer at the root; the board's moving body sits on a child node
+# (box inertia, clutter layer, mass 5, damping 0.0996 linear and 0.0498 angular, friction 0.3, restitution 0.8,
+# penetration depth 0.034, quality moving) and lists a bhkLimitedHingeConstraint (A the board, B the bracket, the
+# axle along the bracket, the pivot where the board's node sits, limits -80 to +80 degrees, friction 0.01, no motor);
+# BSXFlags 0xCA (Havok, Complex, Dynamic, Articulated).
+HAVOK = 69.99                               # game units per Havok unit (the sign's node at 59.799, its pivot 0.85438)
+BOARD = {"mass": 5.0, "friction": 0.3, "restitution": 0.8, "penetration": 0.034, "motion": (3, 1, 2, 4)}
+BSX_HINGED = 0xCA
+FRICTION, RESTITUTION, PENETRATION, NCON = 200, 208, 220, 244
+TRANSLATION, CENTRE = 52, 164
+HULL_RADIUS = 0.01                          # the hull's skin in Havok units (0.7 game units; the board carries 0.05)
+CAPSULE_MAT = 0x84E226A3                    # the bracket capsule's Havok material
+
+
+def _blocks(data: bytes):
+    """The NIF cut at its block table: [head, types, block type indexes, strings, groups, blocks, footer]."""
+    b = data
+    o0 = b.index(b"\n") + 1
+    o = o0 + 17
+    for _ in range(3):
+        o += 1 + b[o]
+    head = b[:o]
+    nt = struct.unpack_from("<H", b, o)[0]; o += 2
+    types = []
+    for _ in range(nt):
+        k = struct.unpack_from("<I", b, o)[0]; types.append(b[o + 4:o + 4 + k].decode("ascii")); o += 4 + k
+    nb = struct.unpack_from("<I", b, o0 + 9)[0]
+    idx = list(struct.unpack_from(f"<{nb}H", b, o)); o += 2 * nb
+    sizes = struct.unpack_from(f"<{nb}I", b, o); o += 4 * nb
+    ns = struct.unpack_from("<I", b, o)[0]; o += 8
+    strings = []
+    for _ in range(ns):
+        k = struct.unpack_from("<I", b, o)[0]; strings.append(b[o + 4:o + 4 + k]); o += 4 + k
+    ng = struct.unpack_from("<I", b, o)[0]; groups = b[o:o + 4 + 4 * ng]; o += 4 + 4 * ng
+    blocks = []
+    for s in sizes:
+        blocks.append(bytearray(b[o:o + s])); o += s
+    return [head, types, idx, strings, groups, blocks, b[o:]]
+
+
+def _join(head, types, idx, strings, groups, blocks, foot) -> bytes:
+    head = bytearray(head)
+    struct.pack_into("<I", head, head.index(b"\n") + 1 + 9, len(blocks))
+    out = head + struct.pack("<H", len(types))
+    for t in types:
+        out += struct.pack("<I", len(t)) + t.encode("ascii")
+    out += struct.pack(f"<{len(idx)}H", *idx) + struct.pack(f"<{len(blocks)}I", *map(len, blocks))
+    out += struct.pack("<II", len(strings), max(map(len, strings), default=0))
+    for s in strings:
+        out += struct.pack("<I", len(s)) + s
+    return bytes(out + groups + b"".join(blocks) + foot)
+
+
+def _seen_hull(data: bytes):
+    """The convex hull of the model's shown shapes, from their real vertices, as a bhkConvexVerticesShape's vertex and
+    plane lists (Havok units; a plane n.x + w <= 0 inside), with the solid hull's centre and inertia at the board's
+    mass. Coplanar faces share one plane."""
+    import numpy as np
+    from scipy.spatial import ConvexHull
+    from tools.places.assets import nifglb
+    pts = []
+    for s in nifglb.dump(data)["shapes"]:
+        if s.get("hidden") or s.get("skinned"):
+            continue
+        m = np.array(s["m"], float).reshape(3, 4)
+        pts.append(np.asarray(s["P"], float) @ m[:, :3].T + m[:, 3])
+    h = ConvexHull(np.vstack(pts) / HAVOK)
+    verts = h.points[h.vertices]
+    planes = {}
+    for eq in h.equations:                  # unit outward normal and offset: n.x + w <= 0 inside
+        planes.setdefault(tuple(np.round(eq[:3], 3)), eq)
+    out = struct.pack("<I", len(verts)) + b"".join(struct.pack("<4f", *p, 0.0) for p in verts)
+    out += struct.pack("<I", len(planes)) + b"".join(struct.pack("<4f", *eq) for eq in planes.values())
+    # the solid's mass properties from tetrahedra on its triangles (uniform density, the board's mass)
+    o = verts.mean(axis=0)
+    tets = [(o, *h.points[f]) for f in h.simplices]
+    vol = np.array([abs(np.linalg.det(np.array([a - t[0] for a in t[1:]]))) / 6 for t in tets])
+    cen = np.array([np.mean(t, axis=0) for t in tets])
+    centre = (vol[:, None] * cen).sum(0) / vol.sum()
+    cov = np.zeros((3, 3))
+    for v, t in zip(vol, tets):             # the second moment of a tetrahedron: V/20 (sum of v v' + s s')
+        q = np.array(t) - centre
+        cov += v / 20 * (q.T @ q + np.outer(q.sum(0), q.sum(0)))
+    inert = (np.trace(cov) * np.eye(3) - cov) * (BOARD["mass"] / vol.sum())
+    return out, centre, inert
+
+
+def swaying(data: bytes, rig: dict) -> bytes:
+    """The model hung as Bethesda hangs a shop sign: its one moving body moved onto a child node with every child of
+    the root, a small fixed capsule (the fixing, out of sight inside what the sign hangs on) on the root, and a
+    limited hinge tying the two. `rig`, in the model's space and game units: pivot, axis (the hinge line), hang (from
+    the pivot down the sign), wall (from the sign into what it hangs on, where the fixing sits) and limits (degrees of
+    turn about the axis, the sign's swing towards the wall left out)."""
+    import numpy as np
+    parts = _blocks(data)
+    _, types, idx, strings, _, blocks, _ = parts
+    n = _nif(data)
+    mv = [b.block for b in bodies(data) if not b.held]
+    if len(mv) != 1 or constraints(data):
+        raise ValueError(f"a swaying copy needs one moving body and no constraint ({len(mv)} moving)")
+    mb = mv[0]
+    co = next(i for i, t in enumerate(n.types) if t == "bhkCollisionObject" and n.i32(n.offsets[i] + 6) == mb)
+    if n.types[0] not in ("BSFadeNode", "NiNode") or n.i32(n.offsets[co]) != 0:
+        raise ValueError("the moving body is not the root's")
+
+    def tid(t):
+        if t not in types:
+            types.append(t)
+        return types.index(t)
+
+    node, cap, fbody, fco, hinge = range(len(blocks), len(blocks) + 5)
+    root = blocks[0]
+    ne = struct.unpack_from("<I", root, 4)[0]
+    c_at = 4 + 4 + 4 * ne + 4 + 4 + 12 + 36 + 4
+    k_at = c_at + 4
+    nch = struct.unpack_from("<I", root, k_at)[0]
+    kids = struct.unpack_from(f"<{nch}i", root, k_at + 4)
+    struct.pack_into("<i", root, c_at, fco)
+    blocks[0] = root[:k_at] + struct.pack("<Ii", 1, node) + root[k_at + 4 + 4 * nch:]
+    strings.append(b"SwayDisc")
+    nd = struct.pack("<iIiI", len(strings) - 1, 0, -1, 0x0008000E) + bytes(12)
+    nd += struct.pack("<9ff", 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0) + struct.pack("<iI", co, nch)
+    nd += struct.pack(f"<{nch}i", *kids) + struct.pack("<I", 0)
+    struct.pack_into("<i", blocks[co], 0, node)
+    # the fixing: the sign's own body made fixed over a small capsule, before the sign's body is changed
+    fb = bytearray(blocks[mb])
+    _fix(fb, 0)
+    struct.pack_into("<i", fb, 0, cap)
+    fb[TRANSLATION:TRANSLATION + 32] = bytes(28) + struct.pack("<f", 1.0)
+    fb[CENTRE:CENTRE + 16] = bytes(16)
+    struct.pack_into("<I", fb, NCON, 0)
+    # the sign: its collision the convex hull of what is seen (a hung sign's body may not reach into the wall it hangs
+    # on), its mass the board's, its centre and inertia those of that solid hull; the board's motion values; the hinge
+    mbk = blocks[mb]
+    sh = struct.unpack_from("<i", mbk, 0)[0]
+    if n.types[sh] != "bhkConvexVerticesShape":
+        raise ValueError(f"the moving body's shape is a {n.types[sh]}")
+    hull, centre, inert = _seen_hull(data)
+    blocks[sh] = blocks[sh][:4] + struct.pack("<f", HULL_RADIUS) + blocks[sh][8:32] + hull
+    mbk[INERTIA:INERTIA + 48] = np.hstack([inert, np.zeros((3, 1))]).astype("<f4").tobytes()
+    mbk[CENTRE:CENTRE + 16] = struct.pack("<4f", *centre, 0.0)
+    for at, k in ((MASS, "mass"), (FRICTION, "friction"), (RESTITUTION, "restitution"), (PENETRATION, "penetration")):
+        struct.pack_into("<f", mbk, at, BOARD[k])
+    mbk[MOTION:MOTION + 4] = bytes(BOARD["motion"])
+    if struct.unpack_from("<I", mbk, NCON)[0] != 0:
+        raise ValueError("the moving body already lists a constraint")
+    blocks[mb] = mbk[:NCON] + struct.pack("<Ii", 1, hinge) + mbk[NCON + 4:]
+    piv, axis, hang, wall = (np.array(rig[k], float) for k in ("pivot", "axis", "hang", "wall"))
+    r = rig.get("radius", 1.0)
+    p1, p2 = (piv + wall * (r + 8)) / HAVOK, (piv + wall * (r + 11)) / HAVOK
+    cp = struct.pack("<If", CAPSULE_MAT, r / HAVOK) + bytes(8) + struct.pack("<3ff3ff", *p1, r / HAVOK, *p2, r / HAVOK)
+    fc = struct.pack("<iHi", 0, 0x81, fbody)
+    # both frames in the root's space (the swinging node sits at the root), equal: the sign rests hanging straight
+    frame = b"".join(struct.pack("<4f", *v, 0.0) for v in (axis, hang, np.cross(axis, hang), piv / HAVOK))
+    lo, hi = np.radians(rig["limits"])
+    hg = struct.pack("<Iiii", 2, mb, fbody, 1) + frame + frame + struct.pack("<3f", lo, hi, 0.01) + b"\x00"
+    for blk, t in ((nd, "NiNode"), (cp, "bhkCapsuleShape"), (fb, "bhkRigidBody"), (fc, "bhkCollisionObject"),
+                   (hg, "bhkLimitedHingeConstraint")):
+        blocks.append(bytearray(blk))
+        idx.append(tid(t))
+    for i, t in enumerate(n.types):
+        if t == "BSXFlags":
+            struct.pack_into("<I", blocks[i], 4, BSX_HINGED)
+    out = _join(*parts)
+    if falls(out) or len(constraints(out)) != 1:
+        raise ValueError("the swaying copy does not hold")
+    return out
+
+
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "newworld" / "sources" / "own" / "still_models.json"
 FOLDER = "argonia-still"
+SWAY_FOLDER = "argonia-sway"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
 PREFIX = "argonia/still/"
+SWAY_PREFIX = "argonia/sway/"
+
+
+def _list() -> dict:
+    return json.loads(LIST.read_text()) if LIST.exists() else {}
 
 
 def models() -> list[str]:
-    return json.loads(LIST.read_text())["models"] if LIST.exists() else []
+    return _list().get("models", [])
 
 
-def copy_path(model: str, root: Path | None = None) -> Path:
-    return Path(root or DERIVED) / FOLDER / "meshes" / (PREFIX + model.replace("\\", "/").lower())
+def rigs() -> dict[str, dict]:
+    """{held model: rig} for the models that also have a swaying copy (still_models.json "sway")."""
+    return _list().get("sway", {})
+
+
+def sway_bases() -> set[str]:
+    """The bases of ours placed as the swaying copy instead of the still one (still_models.json "sway_bases")."""
+    return set(_list().get("sway_bases", []))
+
+
+def copy_path(model: str, root: Path | None = None, sway: bool = False) -> Path:
+    folder, prefix = (SWAY_FOLDER, SWAY_PREFIX) if sway else (FOLDER, PREFIX)
+    return Path(root or DERIVED) / folder / "meshes" / (prefix + model.replace("\\", "/").lower())
+
+
+def _wanted() -> list[tuple[str, bool]]:
+    return [(m, False) for m in models()] + [(m, True) for m in rigs()]
 
 
 def build(root: Path | None = None) -> dict:
-    """{held model: 'made' | 'kept' | 'missing'}: each still copy made from the held model as the game resolves it."""
+    """{held model (with ' sway' for a swaying copy): 'made' | 'kept' | 'missing'}: each still and swaying copy made
+    from the held model as the game resolves it."""
     from tools.places.assets.resolve import default, norm
-    r = default(); res = {}
-    for m in models():
+    r = default(); res = {}; rg = rigs()
+    for m, sway in _wanted():
+        name = m + (" sway" if sway else "")
         held = r.read(norm(m, "meshes"))
         if held is None:
-            res[m] = "missing"; continue
-        want = fixed(held); f = copy_path(m, root)
+            res[name] = "missing"; continue
+        want = swaying(held, rg[m]) if sway else fixed(held); f = copy_path(m, root, sway)
         if f.exists() and f.read_bytes() == want:
-            res[m] = "kept"; continue
+            res[name] = "kept"; continue
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
         tmp.write_bytes(want); os.replace(tmp, f)
-        res[m] = "made"
+        res[name] = "made"
     return res
 
 
@@ -148,12 +382,12 @@ _ensured: dict = {}
 
 
 def ensure() -> bool:
-    """Build once per process when a still copy is asked for and missing (the asset resolvers call this, so the studio
-    and the navmesh read the model the game places); True when it made something."""
+    """Build once per process when a still or swaying copy is asked for and missing (the asset resolvers call this,
+    so the studio and the navmesh read the model the game places); True when it made something."""
     if _ensured.get("done"):
         return False
     _ensured["done"] = True
-    if all(copy_path(m).exists() for m in models()):
+    if all(copy_path(m, sway=s).exists() for m, s in _wanted()):
         return False
     try:
         return "made" in build().values()
@@ -164,12 +398,15 @@ def ensure() -> bool:
 
 def check(root: Path | None = None) -> list[str]:
     out = []
-    for m in models():
-        f = copy_path(m, root)
+    for m, sway in _wanted():
+        f = copy_path(m, root, sway)
+        kind = "swaying" if sway else "still"
         if not f.exists():
-            out.append(f"{m}: its still copy is missing ({f})")
+            out.append(f"{m}: its {kind} copy is missing ({f})")
         elif falls(f.read_bytes()):
-            out.append(f"{m}: its still copy still carries a falling body")
+            out.append(f"{m}: its {kind} copy carries a falling body")
+        elif sway and [c["type"] for c in constraints(f.read_bytes())] != ["bhkLimitedHingeConstraint"]:
+            out.append(f"{m}: its swaying copy carries no hinge")
     return out
 
 
