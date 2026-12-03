@@ -31,9 +31,11 @@ The plan of the city, one line each: what runs where and why. Laid by hand on th
 - **Market Street** (second street, narrower, painted as a lane): the walks' own trunk from the Xanmeer past the
   Market Cave Square to the Hist Road, kept on the source's course where it climbs the terraces over the rock,
   straightened where nothing in the ground bent it.
-- **The East Causeway** (painted street, 160 wide): from the road hub west over the north-east domes' level ground,
-  over a King of the Murkmire rope bridge across the channel's arm, to Market Street by the Market Cave Square:
-  the only dry way in from the hub that does not climb the east terraces.
+- **The East Causeway** (painted street, 160 wide): from the road hub, carried dry over the ford 50 m outside the
+  city on a timber deck of the landing's pier pieces; in past the Causeway Watch's tower, the first roof a walker
+  reaches, its door on the road; west over the north-east domes' level ground, over a King of the Murkmire rope
+  bridge across the channel's arm, to Market Street by the Market Cave Square: the only dry way in from the hub
+  that does not climb the east terraces.
 
 ## Squares
 

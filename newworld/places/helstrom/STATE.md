@@ -29,6 +29,14 @@
   locks (1 public no lock, shops Adept); story-lane list; draft names, interiors check|alike, draft check.
 - Outdoor work rows for every outdoor trade (lead: no adult wanders 9-17 without work). Day-wander 87/88 now.
 
+## Stone rooms to cure (lead, after the ways in, before more carrying)
+- .11 (LilmothStablemasterHouseInt, 31% arch stone): re-carry as LilmothIronworksOverseerHouse, LilmothBrewmasterHouse
+  or KeebaHouseSnailMinder (unused). 01BlackRoseJail (85% castle stone): say what the record/law gives (jail or the
+  Owing); if a holding place is promised, a root cave (LilmothRoots or HuluxinoagRoots) with all pointers moved, else
+  say what removing it touches. XeechLeelCouncilHouse: strip/swap its one arch-wall stone piece. .7 (shares
+  LilmothLodgingHouse with HR01): new plan (LilmothCogworksBunkhouse, LilmothPusbottomBunkhouse02, or a home plan).
+- The room agent re-planned 25 (LilmothApothecaryHouse) and 42 (LilmothIronworkersBarracksInt): take new rows.
+
 ## Rows owed from lane/helstrom-interiors (merge that branch, rows in the same commit; never `draft add` without them)
 - 30 SithisHut: heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07; drop the 24 in its
   space spec; inner door 4FTGZN9CNQQD20VD0YVSB597XZ; arrival [-128,80,8]; public, no lock, no door name.
