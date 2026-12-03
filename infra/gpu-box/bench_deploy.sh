@@ -140,7 +140,7 @@ else
   else rm -f "$state/bench-world"; fi
   step world
   out=$(DESKTOP_WAIT=600 "$run" desktop '$env:ARGONIA_KEEP = "1"; & C:\argonia\infra\stack.ps1 menu -World NewWorld -Hand -Bench C:\argonia\bench\ArgoniaNWPlaces.esp'"$bw"' -Coc '"$coc" | tr -d '\r')
-  echo "$out" | grep -E "bench:|MAIN-MENU OK|STANDING|survival|data loaded|POPUP|CRASH" || true
+  echo "$out" | grep -E "bench:|MAIN-MENU OK|STANDING|survival|data loaded|POPUP|CRASH|SAVE" || true
   echo "$out" | grep -q "MAIN-MENU OK" || { echo "bench: the game did not reach the main menu" >&2; exit 1; }
   echo "$out" | grep -q "MAIN MENU still standing" && { echo "bench: the start's coc did not take (the game stands at the main menu): run the bench again" >&2; exit 1; }
   echo "$out" | grep -q "SAVE HEADER" || echo "bench: the start made no save in the world (see the start proof's still)" >&2

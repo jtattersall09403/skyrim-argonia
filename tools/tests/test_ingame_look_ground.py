@@ -1,6 +1,5 @@
 """A look with no height stands the player on the place's ground there, never drops them from the sky (a drop from the
 sky into cells not yet loaded fell through the world and killed the player)."""
-from types import SimpleNamespace
 
 from tools.ingame import look
 
