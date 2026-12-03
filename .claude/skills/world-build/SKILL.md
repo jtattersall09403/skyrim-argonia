@@ -324,12 +324,10 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 - The main tree is the one writer of `out/`. A lane in its own worktree changes code and sources, proves them
   with tests on tmp paths and on the small world, and commits on its own branch; the rebuild runs in the main tree
   after the lane has landed.
-- A lane reads the build's outputs through hard links and writes none of them:
-  `cp -al <main tree>/out/newworld out/newworld` in the worktree, made again after each rebuild and removed when
-  the reading is done (`rm -rf out/newworld` there removes the links alone). A hard link is the main tree's own
-  file: a tool that rewrites it in place rewrites the main tree's build, and a rebuild in the main tree changes
-  what the lane reads. So a file a lane's run rewrites is copied first (`cp --remove-destination`), never linked;
-  in a worktree `rebuild.sh run` refuses, no stage tool is run on its default paths, and nothing is driven through
+- A lane reads the build's outputs and writes none of them: its `out/newworld` is a link to the main tree's
+  (`tools/places/outlink.py` lays out a worktree's `out/` on every run), so a file a lane's run would rewrite is
+  copied to a folder of the lane's own first and the tool pointed at the copy (`--out`, `--plugin`); in a worktree
+  `rebuild.sh run` refuses, no stage tool is run on its default paths, and nothing is driven through
   `tools.newworld.rebuild` from Python.
 - A rehearsal, or any run of a tool that can write (the world file's writer, a place build, a move of the origin),
   works on real copies, never links, of everything that tool can write. Its reports and digests are writes too:
@@ -341,7 +339,7 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   write to another folder (`--out`, `--plugin`).
 - A test never reads the tree's `out/`: it builds its own inputs under its tmp path (`tools/tests/conftest.py`
   points every module's `out/` path at a tmp folder). A test that compiles the C# tools builds them into its
-  tree's `build/tests/`, never `out/tools/`: a worktree's `out` may be a link to the main tree's, and `out/tools` is
+  tree's `build/tests/`, never `out/tools/`: a worktree's `out/tools` is a link to the main tree's, and `out/tools` is
   the `tools` stage's own output. That stage keeps its binaries' digests in its record, so binaries another build
   wrote over make it stale and it builds them again before any stage uses them.
 - A lane's scratch is a folder of its own, deleted by name when the lane ends; a shared scratch folder is never

@@ -17,13 +17,10 @@ from tools.places import build as B
 
 
 def out_root(repo: Path = B.ROOT) -> Path:
-    """out/ is untracked; a lane's worktree reads the main checkout's."""
-    if (repo / "out" / "newworld").exists():
-        return repo / "out"
-    parts = repo.parts
-    if ".claude" in parts:
-        return Path(*parts[:parts.index(".claude")]) / "out"
-    return repo / "out"
+    """This tree's own out/ (untracked). A lane's worktree has its own, with the main tree's shared caches linked in
+    and a place it has not built judged by the main tree's check (tools/places/outlink.py)."""
+    from tools.places import outlink
+    return outlink.ensure(repo)
 
 
 def _committed_at(root: Path, d: Path) -> float:
@@ -76,8 +73,9 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
     with the same place files stands as well, so a build from a tree with other files never makes this one stale.
     The line names what changed."""
     import json
-    from tools.places import check as C
-    shard = out / "places/shards" / pid
+    from tools.places import check as C, outlink
+    own = outlink.place_out(out, pid) == out
+    shard = outlink.place_out(out, pid) / "places/shards" / pid
     chk = shard / "check.json"
     if not chk.exists():
         return None, False, f"built check NOT CURRENT: {pid} has no built check; build and check it after the last edit"
@@ -90,7 +88,8 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
     pdir = root / "newworld/places" / pid
     why = C.stamp_stale(stamp, pdir, shard)
     if not why:
-        keep_by_content(shard, report)
+        if own:   # never write into another tree's out/
+            keep_by_content(shard, report)
         return report, True, "built check current: every file the build and the checks read is as it was checked (by content)"
     for kept in sorted((shard / "checks").glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True):
         try:
@@ -108,11 +107,11 @@ def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> boo
     """True when the built check is stale only because code or shared records changed (check.CODE_ONLY): every file of
     the place itself is as it was checked. Such a check is owed a refresh (`python -m tools.places refresh`), not
     failed; the deploy still refuses any check that did not read the exact plugin it sends."""
-    from tools.places import check as C
+    from tools.places import check as C, outlink
     stamp = (report or {}).get("stamp")
     if not stamp:
         return False
-    why = C.stamp_stale(stamp, root / "newworld/places" / pid, out / "places/shards" / pid)
+    why = C.stamp_stale(stamp, root / "newworld/places" / pid, outlink.place_out(out, pid) / "places/shards" / pid)
     return bool(why) and all(w in C.CODE_ONLY for w in why)
 
 

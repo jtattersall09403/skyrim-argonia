@@ -189,8 +189,11 @@ with builds and checks run beside his editing:
 
 - **Every place agent works in its own worktree**, never in the main tree: the main tree is the tree the studio
   serves, and it only ever holds what has landed plus the owner's own saves and session. Each worktree has its own
-  look daemon, session and port and builds its own copy of the C# place builder; it reads and writes the shared
-  `out/` through a link (`out` absent or a link to the main tree's `out/`, never a real directory).
+  look daemon, session and port and builds its own copy of the C# place builder. Its `out/` is its own: its builds,
+  built checks, plugin, maps and navmesh land there and never in the main tree's, and a place it has not built is
+  judged by the main tree's built check; only the heavy caches no tree's files change (converted models and shapes,
+  the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`,
+  laid out on every run). Landing moves the lane's current built places into the main tree's `out/`.
 - **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean.
 - **Land with one command**, `tooling/place_land.sh <worktree>` (it starts the job `place-land.<worktree>`; wait with
   `tooling/job_guard.sh wait`). In one job it rebases the branch on `origin/main`, builds and checks in one pass

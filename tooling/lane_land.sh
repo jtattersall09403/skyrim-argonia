@@ -9,7 +9,8 @@
 #      branch changed; LANE_GATE overrides the command); red refuses. Skipped when a green run of this very tree and
 #      scope is stamped (`tooling/gate.py green`: the rebased tree's content, its base and the built outputs the
 #      stages read, keyed as the gate keys a green run); anything else runs it
-#   4. push to origin/main (main moved meanwhile: back to 2, up to three times)
+#   4. push to origin/main (main moved meanwhile: back to 2, up to three times); then the lane's own current built
+#      place outputs move into the main tree's out/ (python -m tools.places.outlink publish)
 #   5. level the main tree (tooling/level_main.sh --auto): stale leftovers cleared, real work and the owner's edits kept,
 #      fast-forwarded; while a job runs from it (a job that only waits does not count), job_guard levels it at that job's end
 #   6. remove the worktree and delete its branch, once everything in it is on main (tooling/tidy.py's content rule);
@@ -49,24 +50,14 @@ for _ in 1 2 3; do
     git -C "$wt" rebase --abort >/dev/null 2>&1 || true
     die "refused: $branch conflicts with origin/main (rebase undone); rebase it in the lane, then land again"
   fi
-  # The gate reads the shared built outputs (the Atlas page, each place's built check): a worktree
-  # sees them through a link to the main tree's out/, put there for the gate and removed after.
-  linked=""
-  if [ "$wt" != "$main" ] && [ ! -L "$wt/out" ]; then
-    # A lane's own out/ is generated (ignored by git): cleared here so the gate can link the shared one.
-    if [ -e "$wt/out" ]; then
-      git -C "$wt" check-ignore -q out || die "refused: $wt/out is tracked or not ignored; look at it before landing"
-      rm -rf "$wt/out"
-    fi
-    ln -s "$main/out" "$wt/out"; linked=1
-  fi
+  # The gate reads the lane's own out/: the main tree's shared caches linked in, and for a place the lane has
+  # not built the main tree's built check, judged against the lane's files by content (tools/places/outlink.py).
   grc=0
   if [ -z "${LANE_GATE:-}" ] && (cd "$wt" && GATE_PY="$PY" "$PY" tooling/gate.py green --base origin/main); then
     :   # this very tree and scope already ran green: the gate is not paid twice
   else
     (cd "$wt" && ${LANE_GATE:-make check GATE_BASE=origin/main}) || grc=$?
   fi
-  [ -n "$linked" ] && rm -f "$wt/out"
   [ $grc -eq 0 ] || die "refused: the gate is red in $wt; nothing pushed"
   if git -C "$wt" push -q origin HEAD:main 2>/dev/null; then
     landed=1; echo "pushed: origin/main is at $(git -C "$wt" rev-parse --short HEAD)"; break
@@ -75,9 +66,15 @@ for _ in 1 2 3; do
 done
 [ -n "$landed" ] || die "push still refused after three tries; $branch is rebased and kept"
 
+
 # The main tree (the studio serves it) follows: tooling/level_main.sh clears its provably stale leftovers and
 # fast-forwards it; while a job runs from it, job_guard levels it when that job ends. It never fails the landing.
 "$here/level_main.sh" --tree "$main" --auto || true
+
+# origin/main (and, once levelled, the main tree) holds the lane's files: the lane's own built outputs of each place
+# whose built check is current for them (check, plan, draft check, map, navmesh, and the places plugin) move into the
+# main tree's out/, so its built checks stay current for its files. Nothing else of the lane's out/ reaches the main tree's.
+(cd "$wt" && "$PY" -m tools.places.outlink publish "$wt") || echo "lane_land: publishing the lane's built places failed; main's built checks of them are owed a refresh" >&2
 
 if [ "${LANE_KEEP:-0}" = 1 ]; then
   echo "lane_land: kept the worktree $wt (LANE_KEEP=1): its agent still works in it"

@@ -53,7 +53,7 @@ consistent() {
   (cd "$wt" && bash -c "${PLACE_LAND_CONSISTENCY:-$PY -m tools.newworld.consistency --summary}")
 }
 
-# one landing at a time: each builds and checks stale places in the shared out/, and two at once clash there
+# one landing at a time: each builds and checks stale places, then moves them into the main tree's out/
 lock="$HOME/.argonia/state/place-land.lock"
 mkdir -p "$(dirname "$lock")"
 until mkdir "$lock" 2>/dev/null; do
@@ -74,17 +74,14 @@ for round in 1 2 3; do
     git -C "$wt" rebase --abort >/dev/null 2>&1 || true
     die "refused: $(git -C "$wt" branch --show-current) conflicts with origin/main (rebase undone); rebase it in the lane"
   fi
-  # the builds and checks read and write the shared out/ through a link, put there for them and removed after
-  linked=""
-  if [ ! -e "$wt/out" ] && [ ! -L "$wt/out" ]; then ln -s "$main/out" "$wt/out"; linked=1; fi
-  [ -L "$wt/out" ] || die "refused: $wt/out is a real directory; delete it (generated) so the shared out/ is used"
+  # the builds and checks write the lane's own out/ (tools/places/outlink.py); lane_land.sh moves the built places
+  # into the main tree's out/ once the push has made the lane's files main's
   rc=0; todo=$(stale) || rc=$?
   if [ $rc -eq 0 ] && [ -n "$todo" ]; then
     echo "round $round: built checks stale against this worktree's place files: building and checking" $todo
     build $todo || rc=$?
   fi
   [ $rc -eq 0 ] && { consistent || rc=$?; }
-  [ -n "$linked" ] && rm -f "$wt/out"
   [ $rc -eq 0 ] || die "refused: a build, check or the consistency stage failed in $wt (round $round); nothing pushed"
   [ -z "$(git -C "$wt" status --porcelain)" ] || { git -C "$wt" status --short | head -10 >&2
     die "refused: the build or check wrote tracked files in $wt; look at them, commit what is right, land again"; }

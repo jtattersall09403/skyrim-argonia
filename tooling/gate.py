@@ -657,22 +657,20 @@ def summary(plan: Plan, n_tests: int) -> str:
             + " (no changed path reaches them; `make check-all` runs everything)" + note)
 
 
-def _shared_out() -> "Path | None":
-    """In a lane's worktree with no out/ of its own, link the main tree's out/ for the run: tests and stages read
-    the shared built outputs (the stock catalogue, the Atlas page, each place's built check). Returns the link to
-    remove afterwards, or None. A worktree with its own out/ (a lane that builds) is left as it is."""
+def _shared_out() -> None:
+    """A lane's worktree reads and writes its own out/, with the main tree's shared caches linked in and a place it
+    has not built judged by the main tree's built check (tools/places/outlink.py); the gate never links the main
+    tree's out/ whole, so nothing a lane's run writes lands where the main tree's gate reads."""
     from pathlib import Path
-    dotgit = Path(REPO) / ".git"
-    main = None
-    if dotgit.is_file():  # a worktree: .git is a file naming <main>/.git/worktrees/<name>
-        gitdir = Path(dotgit.read_text().split("gitdir:", 1)[-1].strip())
-        if gitdir.parent.name == "worktrees":
-            main = gitdir.parent.parent.parent
-    out = Path(REPO) / "out"
-    if not main or out.exists() or out.is_symlink() or not (main / "out").is_dir():
-        return None
-    out.symlink_to(main / "out")
-    return out
+    _outlink().ensure(Path(REPO))
+    return None
+
+
+def _outlink():
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from tools.places import outlink
+    return outlink
 
 
 def run(plan: Plan, all_tests: list[str]) -> int:
@@ -747,15 +745,17 @@ def green_key(base: str | None, paths: list[str], full_why: str | None, repo: Pa
         return None
     h.update(json.dumps({"paths": sorted(paths), "all": full_why, "py": sys.version,
                          "gate_py": os.path.realpath(os.environ.get("GATE_PY", sys.executable))}).encode())
-    out = repo / "out"
-    for g in OUT_INPUTS:
-        for f in sorted(out.glob(g)):
-            try:
-                st = f.stat()
-                body = f"{st.st_size}:{st.st_mtime_ns}".encode() if st.st_size > BIG else f.read_bytes()
-            except OSError:
-                continue
-            h.update(f"{f.relative_to(out).as_posix()}\0".encode() + hashlib.sha256(body).digest())
+    main = _outlink().main_tree(repo)
+    # a lane's own built outputs, then the main tree's it falls back to for the places it has not built
+    for tag, out in [("", repo / "out")] + ([("main:", main / "out")] if main else []):
+        for g in OUT_INPUTS:
+            for f in sorted(out.glob(g)):
+                try:
+                    st = f.stat()
+                    body = f"{st.st_size}:{st.st_mtime_ns}".encode() if st.st_size > BIG else f.read_bytes()
+                except OSError:
+                    continue
+                h.update(f"{tag}{f.relative_to(out).as_posix()}\0".encode() + hashlib.sha256(body).digest())
     return h.hexdigest()[:32]
 
 

@@ -56,8 +56,8 @@ WORLD_DIR = _world_dir()
 WORLD_ESM = WORLD_DIR / "ArgoniaNewWorld.esm"
 WORLD_NAV = WORLD_DIR / "navmesh"
 TOOL_PROJ = ROOT / "tools" / "ArgoniaPlaces" / "Build"
-# Each checkout (the main tree, a lane's worktree) builds its own copy of the tool: `out` is one shared directory
-# across worktrees, and a tool built from another tree's sources reads and writes another tree's shapes.
+# Each checkout (the main tree, a lane's worktree) builds its own copy of the tool: `out/tools` is shared across
+# worktrees (tools/places/outlink.py), and a tool built from another tree's sources reads and writes another tree's shapes.
 TREE = "main" if (ROOT / ".git").is_dir() else hashlib.sha1(str(ROOT).encode()).hexdigest()[:8]
 TOOL_DIR = ROOT / "out" / "tools" / TREE / "ArgoniaPlacesBuild"
 TOOL = TOOL_DIR / "ArgoniaPlacesBuild.dll"
@@ -2585,7 +2585,9 @@ def shard_homes(pid: str) -> list[Path]:
     """Where a plan of this place may already stand: the places build's own out, the draft check's, and any out
     named in ARGONIA_PLACES_SHARDS_FROM (paths joined by the path separator)."""
     more = [Path(x) for x in os.environ.get("ARGONIA_PLACES_SHARDS_FROM", "").split(os.pathsep) if x]
-    return [OUT, OUT / "draft_check" / pid, *more]
+    from tools.places import outlink
+    main = outlink.main_tree(ROOT)   # a lane's worktree: the main tree's plans, taken only under this tree's key
+    return [OUT, OUT / "draft_check" / pid, *more, *([main / "out" / "places"] if main else [])]
 
 
 def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | None:
@@ -2734,6 +2736,13 @@ def main(argv: list[str]) -> int:
             log(f"  note: {n}")
     if a.plan:
         return 0
+    for pid in variant.game_places(root):
+        # a lane's own out/ holds only the places it built: the others' plans come from the main tree's when they
+        # are of this tree's files (by key), so the plugin holds every place; a place this tree changed and did not
+        # build is left out, never written from a plan of other files
+        if pid not in ids and not (out / "shards" / pid / "plan.json").exists() and (root / pid / "place.json").exists():
+            if shared_shard(pid, root / pid, out, False) is None:
+                shared_shard(pid, root / pid, out, True)
     shards = written_shards(out, variant.game_places(root), stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
