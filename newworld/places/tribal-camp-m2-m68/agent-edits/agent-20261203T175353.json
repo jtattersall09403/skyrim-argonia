@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261203T175353",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Druuz's covered boat moved 4.2 m north along the same creek bank: it lay across the cell line y 126976, where the two cells' walking meshes over its deck came out 1.2 m apart in height and could not be joined (navmesh check, 3 unjoined seam edges); now 1.4 m clear of the line",
+ "at": "2026-12-03T17:53:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK007PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -46868.0,
+     127036.0,
+     51.534
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    }
+   },
+   "after": {
+    "pos": [
+     -46868.0,
+     127456.0,
+     51.534
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "above",
+     "dz": 40.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T17:53:53Z"
+  }
+ ]
+}

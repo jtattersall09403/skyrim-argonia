@@ -12,6 +12,10 @@
            <plugin>/map/LODSettings/ArgoniaBlackMarsh.lod   the 16-byte LOD settings the engine and xLODGen read
                                        (Data\\LODSettings\\<world>.lod; lodsettings.py's format and rule)
            <plugin>/map/teleports.json, teleports.md   the named teleport cells (tools/newworld/teleports.py)
+           <plugin>/map/locations.json one location per built place (place_locations): its name, its kind's
+                                       keywords, its region, its form id and the exterior cells it covers, which
+                                       nwmap apply writes as the place's LCTN, sets on those cells and ties to the
+                                       place's map marker
            <plugin>/map/lodplan.json   which placed bases get LOD and how (tools/newworld/world/lodplan.py)
     python3 -m tools.newworld.world.mapdata expect [--plugin ...]   the terrain LOD files the world needs, per level
     python3 -m tools.newworld.world.mapdata check <listing.txt> [--plugin ...]   expected vs found per level (a
@@ -25,7 +29,9 @@ xLODGen writes and the engine reads.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 import struct
 import sys
 from pathlib import Path
@@ -47,6 +53,78 @@ TAMRIEL_BOX = (70, 55)  # Tamriel's MNAM box NW(-30,15) SE(40,-40), measured in 
 # place kind -> MapMarker type (Mutagen MapMarker.Types; the vanilla icons: city, town, settlement, camp, landmark)
 MARKER_TYPE = {"city": "City", "town": "Town", "village": "Settlement", "hamlet": "Settlement",
                "outpost": "Camp", "belvedere": "Landmark"}
+# A place's location (docs/design/blocks.md, "A place's location") keyed as Skyrim.esm keys its own (measured by
+# ArgoniaPlugin `locationstudy`): WhiterunLocation LocTypeCity + LocTypeHabitation, RiverwoodLocation LocTypeTown +
+# LocTypeHabitation, HalfmoonMillLocation LocTypeSettlement + LocTypeHabitation + LocTypeLumberMill,
+# BleakFallsBarrowLocation LocTypeDungeon + LocTypeClearable. A kind not named here gets none (a landmark, a peak).
+SETTLED = ("LocTypeSettlement", "LocTypeHabitation")
+RUIN = ("LocTypeDungeon", "LocTypeClearable")
+LOC_KEYWORDS = {"city": ("LocTypeCity", "LocTypeHabitation"), "town": ("LocTypeTown", "LocTypeHabitation"),
+                "village": SETTLED, "hamlet": SETTLED, "homestead": SETTLED, "estate": SETTLED, "ferry": SETTLED,
+                "station": SETTLED, "outpost": SETTLED, "tribal-camp": SETTLED, "abandoned-village": RUIN,
+                "farm": (*SETTLED, "LocTypeFarm"), "logging-camp": (*SETTLED, "LocTypeLumberMill"), "mine": ("LocTypeMine",),
+                "imperial-ruin": RUIN, "velothi-ruin": RUIN, "lilmothiit-ruin": RUIN, "kothringi-ruin": RUIN,
+                "ayleid-ruin": RUIN, "sunken-ruin": RUIN, "cave": (*RUIN, "LocSetCave"),
+                "shipwreck": (*RUIN, "LocTypeShipwreck"), "outlaw-camp": (*RUIN, "LocTypeBanditCamp"),
+                "fort": ("LocTypeMilitaryFort", "LocSetMilitaryFort"), "keep": ("LocTypeMilitaryFort",),
+                "prison": ("LocTypeJail",)}
+# what of a built place's exterior rows marks its ground: its buildings, doors and what stands among them, never the
+# trees, plants and rocks its carried ground brings from round about
+PLACE_KINDS = {"building", "door", "static", "clutter", "light", "furniture", "container", "activator", "marker",
+               "other", "sound"}
+LOC_FIRST, LOC_LAST = 0x091000, 0x091FFF   # idspace.py `place-locations`
+
+
+def built_places(places: Path = PLACES) -> list[str]:
+    """The built places: each folder with an exterior (<id>/spaces/exterior/refs.jsonl), never a variant (<id>@..)."""
+    if not places.is_dir():
+        return []
+    return sorted(d.name for d in places.iterdir() if "@" not in d.name and (d / "spaces/exterior/refs.jsonl").exists())
+
+
+def loc_fid(place_id: str, given: set) -> int:
+    """A place location's form id: a slot by the place's id, the next free on a clash (in the order of the ids)."""
+    span = LOC_LAST - LOC_FIRST + 1
+    i = int.from_bytes(hashlib.sha256(place_id.encode()).digest()[:8], "big") % span
+    while LOC_FIRST + i in given:
+        i = (i + 1) % span
+    given.add(LOC_FIRST + i)
+    return LOC_FIRST + i
+
+
+def _d2(p: dict, c: tuple) -> float:
+    x, y = (c[0] + 0.5) * su.CELL_UNITS, (c[1] + 0.5) * su.CELL_UNITS
+    return (p["world_x"] - x) ** 2 + (p["world_y"] - y) ** 2
+
+
+def place_locations(rows: dict, places: Path, markers: list, tele: list, music_cells: dict) -> list[dict]:
+    """One location per built place: named as its record names it, its kind's keywords, its region, and the exterior
+    cells it covers: the cells of its own buildings, doors and what stands among them, its music region's cells
+    (music/place_cells.json), its map marker's and its teleport's cell. A cell two places claim is the nearer one's."""
+    claim: dict[tuple, str] = {}
+    out = []
+    given: set = set()
+    mk = {m["place"]: m for m in markers}
+    tp = {t["id"]: t for t in tele if t.get("kind") == "place"}
+    for pid in built_places(places):
+        p = rows.get(pid)
+        if p is None:
+            continue
+        cells = {(math.floor(r["pos"][0] / su.CELL_UNITS), math.floor(r["pos"][1] / su.CELL_UNITS))
+                 for r in teleports._rows(places / pid / "spaces/exterior/refs.jsonl")
+                 if r.get("pos") and r.get("kind") in PLACE_KINDS}
+        cells |= {tuple(c) for c in music_cells.get(pid, [])}
+        cells |= {tuple(x["cell"]) for x in (mk.get(pid), tp.get(pid)) if x}
+        for c in cells:
+            o = claim.get(c)
+            if o is None or _d2(rows[o], c) > _d2(p, c):
+                claim[c] = pid
+        out.append({"place": pid, "name": p["name"], "kind": p["place_kind_id"], "region": p["region_id"],
+                    "keywords": list(LOC_KEYWORDS.get(p["place_kind_id"], ())), "fid": f"{loc_fid(pid, given):06X}",
+                    "marker": "ANW_MapMarker_" + pid.replace("-", "_") if pid in mk else None})
+    for o in out:
+        o["cells"] = sorted([list(c) for c, q in claim.items() if q == o["place"]])
+    return out
 
 
 def grid(plugin: Path) -> tuple[su.Grid, dict]:
@@ -247,6 +325,11 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
         if t:
             m.update(x=t["x"], y=t["y"], z=t["z"], rot_z=t["rot_z"], cell=list(t["cell"]), arrival=t["arrival"])
     (out / "markers.json").write_text(json.dumps({"build_id": g.build_id, "markers": markers}, indent=1))
+    rows = {json.loads(ln)["id"]: json.loads(ln) for ln in (DB / "place.jsonl").read_text().splitlines() if ln.strip()}
+    mc = REPO / "newworld/sources/music/place_cells.json"
+    music_cells = {k: v["cells"] for k, v in json.loads(mc.read_text())["places"].items()} if mc.exists() else {}
+    locs = place_locations(rows, PLACES, markers, tele["teleports"], music_cells)
+    (out / "locations.json").write_text(json.dumps({"build_id": g.build_id, "locations": locs}, indent=1))
     lodplan.build(plugin)
     return mp
 

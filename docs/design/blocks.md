@@ -298,6 +298,30 @@ ruin pieces (3 twins each: key `0x00B000 + 4 * index + 1..3`); a draft places a 
 weathered. Angle 90, 75 for rubble. One material per static, never changed in play. Owner check: one placed
 `ArgoniaAYLDExtArch01Moss`, `...Silt` and `...Algae` beside the clean arch, seen from above at daylight.
 
+### A place's location
+
+Every built place (a folder of `newworld/places/` with an exterior, never a variant) is one location record in the
+world file, `ANW_Loc_Place_<id>`, as Skyrim.esm gives Riverwood `RiverwoodLocation` (measured by ArgoniaPlugin
+`locationstudy`). Its name is the place record's name; its parent is its region's location (`ANW_Loc_<region>`, as
+Riverwood's is `WhiterunHoldLocation`); its keywords are its kind's (`mapdata.LOC_KEYWORDS`: a city `LocTypeCity` and
+`LocTypeHabitation`, a town `LocTypeTown`, a village or camp `LocTypeSettlement`, each with `LocTypeHabitation`; a ruin
+`LocTypeDungeon` and `LocTypeClearable`). It is set (XLCN) on every exterior cell the place covers: the cells of its own
+buildings, doors and what stands among them, its music region's cells, its map marker's and its teleport's cell; a
+cell two places claim is the nearer one's. Its map marker carries the ref type `MapMarkerRefType` and the location names
+the marker in its static references and as its world location marker, as `RiverwoodLocation` and
+`BleakFallsBarrowLocation` do. Its rooms name it because a room takes the location of the cell its outside door stands
+in (the places plugin, `Write.RoomLocations`). The record lives in the world file because the exterior cells are there
+and the places plugin, whose master it is, can name it; the places plugin cannot hold a record the world's cells name.
+
+Built by `mapdata.place_locations` (the map stage, `map/locations.json`, form ids in idspace's `place-locations`) and
+`NewWorldMap.PlaceLocations` (`nwmap apply`, the esm stage). Proved by `nwmap selftest` (the record, its cell, its
+marker, three applies the same bytes), `test_newworld_place_locations.py`, and the read-back's `location` rows (every
+built place has its location, rightly named, parented and keyed, on each cell it covers). What it makes possible: the
+map, the save list and the journal say the place's name; a quest alias or condition can find a place by its location or
+its keywords (`GetInCurrentLoc`, `LocationHasKeyword`); the "cleared" state of a ruin; a child location per room
+(Bethesda's `RiverwoodSleepingGiantInnLocation`, parent `RiverwoodLocation`, `LocTypeInn`) is the next step when a
+quest or a service needs one room told apart.
+
 ## How record terms map to blocks
 
 The compiler maps every record term to the form's blocks, and refuses each term outside them, in

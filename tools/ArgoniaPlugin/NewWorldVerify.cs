@@ -131,6 +131,7 @@ static class NewWorldVerify
             ["locations"] = mod.Locations.Select(l => new
             {
                 edid = l.EditorID, name = l.Name?.String, parent = l.ParentLocation.IsNull ? null : Ed(l.ParentLocation.FormKey),
+                keywords = (l.Keywords ?? []).Select(k => NewWorldMap.LocKeyword.FirstOrDefault(kv => kv.Value == k.FormKey).Key ?? k.FormKey.ToString()).ToList(),
             }).ToList(),
             ["waters"] = mod.Waters.Select(w => new { edid = w.EditorID }).ToList(),
             ["navi"] = mod.NavigationMeshInfoMaps.Sum(n => n.MapInfos.Count),

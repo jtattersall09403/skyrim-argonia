@@ -68,8 +68,8 @@ fast travel from the map land. Each is designed, built and checked the same way.
     changes outside: the land's music and wind play up to the gate, so the change of music is the gate. A village's
     threshold has its own placed sound within 60 m (Riverwood's mill wheel at 27 m, Falkreath's tavern at 34 m,
     Morthal's boats lapping at 26 to 39 m). Ours: a town's music region begins within one cell (58 m) of every
-    threshold, never hundreds of metres out on the road (its cells drawn by `python -m tools.places music-cells`;
-    check A8), and each threshold has a placed sound of the town's own (water
+    threshold, never hundreds of metres out on the road, and plays in every cell that holds the town's own buildings
+    or doors (its cells drawn by `python -m tools.places music-cells`; check A8), and each threshold has a placed sound of the town's own (water
     at a landing, a brazier, a market, a smithy).
 11. **Water is a road.** Where a place is reached by water, its landing is a way in with its own threshold (a jetty's
     head, a covered landing, a stair up from the water), its route the channel the boat comes up, and its landmark

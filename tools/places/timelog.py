@@ -12,7 +12,13 @@ anyone: the studio, a lead's landing commands and other agents' commands leave a
     file's), matched to the job by its command line; it is not recorded by job_guard itself. The `studio` verb is never logged.
   - phase rows, by the agent:   timelog <place> phase "<name>" [--note "..."]
   - pass rows, by the agent:    timelog <place> pass start|end "<what the lead asked>" (start records id, worktree, branch)
-The log is read by nothing but its report: the build, the handover check, the consistency stage and the gate leave it out.
+The log is read by its report, by the open-pass lookup and by the handover check's phase-marker test; the build, the
+consistency stage and the gate leave it out.
+The log stays small by design: `timelog.jsonl` is the current part; when it reaches PART_MAX bytes the next append closes
+it as `timelog-0001.jsonl`, `timelog-0002.jsonl`... and starts a new current part, so no file nears the no-assets
+guard's 1 MB. Every reader reads the closed parts in order, then the current one (`load`, `load_dir`).
+    python -m tools.places timelog <place|all> roll
+splits a log that is already over the size into parts (idempotent: a log within the size is left as it is).
 
     python -m tools.places timelog <place> report [--md] [--gap 60]
 Logging never fails a command: a read-only log, a missing place or a bad row is passed over.
@@ -54,11 +60,57 @@ def log_path(place: str) -> Path:
     return places_dir() / place / "timelog.jsonl"
 
 
+PART_MAX = 400_000   # bytes: a part is closed once it holds this much (the guard refuses a file over 1,000,000)
+
+
+def is_log_file(name: str) -> bool:
+    """Whether a file name is a part of a time log (the current part or a closed one)."""
+    return name == "timelog.jsonl" or (name.startswith("timelog-") and name.endswith(".jsonl"))
+
+
+def closed_parts(d: Path) -> list[Path]:
+    return sorted(p for p in d.glob("timelog-*.jsonl") if p.stem[8:].isdigit())
+
+
+def _next_part(d: Path) -> Path:
+    ps = closed_parts(d)
+    return d / f"timelog-{(int(ps[-1].stem[8:]) + 1 if ps else 1):04d}.jsonl"
+
+
+def roll(place: str) -> int:
+    """Split the current part into closed parts of at most PART_MAX bytes (whole rows), the last piece staying current.
+    Returns the number of parts closed; a log within the size closes none. The same prefix always gives the same
+    parts, so two worktrees that rolled a shared log agree on its closed parts."""
+    cur = log_path(place)
+    try:
+        if cur.stat().st_size <= PART_MAX:
+            return 0
+        lines = cur.read_bytes().splitlines(keepends=True)
+    except OSError:
+        return 0
+    chunks, now, size = [], [], 0
+    for ln in lines:
+        if now and size + len(ln) > PART_MAX:
+            chunks.append(now)
+            now, size = [], 0
+        now.append(ln)
+        size += len(ln)
+    for c in chunks:
+        _next_part(cur.parent).write_bytes(b"".join(c))
+    cur.write_bytes(b"".join(now))
+    return len(chunks)
+
+
 def append(place: str, row: dict) -> bool:
     """One O_APPEND write of one line: atomic between processes. False when it could not."""
     try:
         if not log_path(place).parent.is_dir():
             return False
+        try:
+            if log_path(place).stat().st_size >= PART_MAX:   # close the full part; the append starts the next
+                log_path(place).rename(_next_part(log_path(place).parent))
+        except OSError:
+            pass
         fd = os.open(log_path(place), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
             os.write(fd, (json.dumps(row, ensure_ascii=False) + "\n").encode())
@@ -161,17 +213,23 @@ def record(argv: list[str], st: dict, rc: int) -> None:
 
 # ---- the report -------------------------------------------------------------------------------------------------
 
-def load(place: str) -> list[dict]:
+def load_dir(d: Path) -> list[dict]:
+    """Every row of the log in a place's folder: the closed parts in order, then the current one."""
     rows = []
-    try:
-        for ln in log_path(place).read_text(encoding="utf-8").splitlines():
-            try:
-                rows.append(json.loads(ln))
-            except ValueError:
-                pass
-    except OSError:
-        pass
+    for f in [*closed_parts(d), d / "timelog.jsonl"]:
+        try:
+            for ln in f.read_text(encoding="utf-8").splitlines():
+                try:
+                    rows.append(json.loads(ln))
+                except ValueError:
+                    pass
+        except OSError:
+            pass
     return rows
+
+
+def load(place: str) -> list[dict]:
+    return load_dir(places_dir() / place)
 
 
 def _t(r: dict) -> float:
@@ -307,16 +365,24 @@ def _branch() -> str:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places timelog", description=__doc__.split("\n\n")[0])
-    ap.add_argument("place")
-    ap.add_argument("what", choices=["phase", "pass", "report"])
+    ap.add_argument("place", help="a place id (roll also takes `all`)")
+    ap.add_argument("what", choices=["phase", "pass", "report", "roll"])
     ap.add_argument("args", nargs="*", help="phase: <name>; pass: start|end <what the lead asked>")
     ap.add_argument("--note", default="")
     ap.add_argument("--md", action="store_true")
     ap.add_argument("--gap", type=float, default=60.0, help="a gap between commands over this many seconds is thinking/reading")
     a = ap.parse_args(argv)
+    if a.what == "roll" and a.place == "all":
+        for d in sorted(places_dir().iterdir()):
+            if d.is_dir() and (d / "timelog.jsonl").exists():
+                print(f"{d.name}: {roll(d.name)} parts closed")
+        return 0
     if not places_dir().joinpath(a.place).is_dir():
         print(f"no place {a.place!r}", file=sys.stderr)
         return 2
+    if a.what == "roll":
+        print(f"{a.place}: {roll(a.place)} parts closed")
+        return 0
     if a.what == "report":
         print(render(a.place, report(load(a.place), a.gap), a.md))
         return 0

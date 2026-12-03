@@ -168,6 +168,7 @@ def test_the_global_overrides_are_the_features_settings_and_replace_the_play_row
 
 
 def test_the_manifest_row_is_newworld_only_and_whole():
+    from tools.newworld import looks
     doc = json.loads(C.MANIFEST.read_text())
     ids = [m["id"] for m in doc["mods"]]
     row = C.manifest_row(doc)
@@ -178,13 +179,15 @@ def test_the_manifest_row_is_newworld_only_and_whole():
     cls = json.loads((A.SRC / "classes.json").read_text())
     ident = json.loads((A.REPO / "newworld/sources/identity/regions.json").read_text())["regions"]
     weathers = [f for f in row["files"] if "/Weathers/" in f["path"]]
-    assert len(weathers) == len(ident) * len(cls["kinds"])       # each region its own weather set (atmosphere.py REGION_BASE)
+    assert len(weathers) == len(ident) * len(cls["kinds"]) * len(looks.LOOKS)   # each region its own weather set in each look
     for f in weathers:
         meta = json.loads(f["text"])["_argonia"]
         rid = next(r for r in ident if A.camel(r) == meta["weather"].split("_")[2])
-        formid = A.REGION_BASE["WTHR"] + ident[rid]["slot"] * 8 + cls["kinds"].index(meta["kind"])   # atmosphere.py's fixed ids
+        look = meta["look"]
+        formid = A.look_ids(look)["WTHR"] + ident[rid]["slot"] * 8 + cls["kinds"].index(meta["kind"])   # atmosphere.py's fixed ids per look
         assert f["path"] == C.weather_file(formid)
-        assert meta["weather"] == f"ANW_W_{A.camel(rid)}_{meta['kind'].capitalize()}"
+        tag = "" if look == looks.DEFAULT else f"_{look}"
+        assert meta["weather"] == f"ANW_W_{A.camel(rid)}_{meta['kind'].capitalize()}{tag}"
         block = json.loads(f["text"])["featureSettings"]["ExponentialHeightFog"]
         assert all(C.in_range(k, v) for k, v in block.items())
 

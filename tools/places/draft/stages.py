@@ -547,11 +547,24 @@ def venue(st: Standing, inn: str | None = None) -> dict | None:
     return {"space": inn, **holds}
 
 
+def given_back(st: Standing, start: dict[str, dict]) -> set[str]:
+    """The people whose rows a hand holds and this stage has changed in more than their day: the hands give each back
+    whole as the hand left it (hands.keep_placed, rest_moved), so the rest plan counts them where they lie now."""
+    from tools.places import hands
+    held = {k for (rel, k) in hands.placed(st.pdir) if rel == "people.jsonl"}
+
+    def rest_of(r):
+        return {k: v for k, v in r.items() if k != "routine"}
+    return {p["id"] for p in st.files["people"]
+            if p["id"] in held and p["id"] in start and rest_of(p) != rest_of(start[p["id"]])}
+
+
 def people_stage(st: Standing, log=print) -> None:
     from tools.places import identities
     from tools.places.draft import people
     from tools.places.draft.run import place_record
     who = identities.read(st.place_id, st.pdir.parent)
+    start = {p["id"]: json.loads(json.dumps(p)) for p in st.files["people"]}   # the rows as the stage found them
     hist = next(iter(((st.place.get("stations") or {}).get("found") or {}).get("shrine") or []), None)
     gives = place_record(st.place_id)[1]
     routes = people.routes_of(st.place_id)
@@ -610,7 +623,7 @@ def people_stage(st: Standing, log=print) -> None:
                                 f"them, less its {v['staff']} own people)" if h else ""))
     days_guard(st, got["set"], inside)
     from tools.places import life                # each a day of their own and a spot of their own (rules 31, 32, 34)
-    retimed = people.stagger(st.files["people"], ages)
+    retimed = people.stagger(st.files["people"], ages, kept=given_back(st, start))
     P = {"place": st.place, "folk": st.files["people"], "bases": st.bases,
          "refs": [dict(r, space=r.get("space") or "exterior") for r in st.ext]}
     moved = people.spread(st.files["people"], life.spots(P))

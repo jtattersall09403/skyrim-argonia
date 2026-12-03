@@ -303,12 +303,12 @@ stale beyond this build. The order keeps every long job on a world file that can
 5. **Each built place the run left stale**, before any LOD is built over it.
    `python3 -m tools.places worldparts <place_id>` says whether the world records under its ground bundle or its
    build moved, and which; a place it calls current needs nothing. With the base fixed, only a world patch in the
-   place's cells, a re-scattered plant or a changed navmesh rule moves them. For a stale one, extract its ground
-   bundle again (`python3 -m tools.places extract --ground <place_id>`, then
-   `python3 -m tools.places ground-check <place_id>`), run the stages the change calls for (the skill
-   `place-change`: `clearance` for plants or a navmesh rule), then its build and check (the skill `place-check`),
-   then `streets` and the build and check again where pieces or doors moved or the `streets` check names a point
-   off the network. Commit the place files a stage changed.
+   place's cells, a re-scattered plant or a changed navmesh rule moves them. Refresh the stale ones together
+   (`python3 -m tools.places refresh <place_id> ...` under the job guard): it extracts each one's ground bundle
+   again and runs its `clearance` stage, then builds and checks them on one plugin (the skill `place-change`, After
+   a world rebuild). `python3 -m tools.places ground-check <place_id>` passes once step 4 has sent the world file.
+   Then `streets` and the refresh again where pieces or doors moved or the `streets` check names a point off the
+   network. Commit the place files a stage changed.
 6. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.
 7. **The whole read-back**, once the other machines are level: `python3 -m tools.newworld.verify` (every group,
    the LOD's, the deploy's and the places' rows included), then `python3 -m tools.newworld.assets_audit` over the

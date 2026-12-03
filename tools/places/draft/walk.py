@@ -1441,6 +1441,18 @@ def to_local(r: dict, x: float, y: float) -> tuple[float, float]:
 _RECT: dict = {}
 
 
+def widest_level(up) -> float:
+    """The height of a piece's widest level of upward faces (n, 3, 3): its deck, where the faces at one height (within
+    check.ON_TOP) cover the most plan area. A walkway whose origin stands off its deck (walkway05.nif's is at its
+    end, past the boards) has no collision over its origin, so its deck is read from its faces, not its origin."""
+    from tools.places import check as C
+    z = up[:, :, 2].mean(axis=1)
+    e1, e2 = up[:, 1, :2] - up[:, 0, :2], up[:, 2, :2] - up[:, 0, :2]
+    area = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2
+    best = max(z, key=lambda h: (float(area[np.abs(z - h) <= C.ON_TOP].sum()), h))
+    return float(round(best, 1))
+
+
 def deck_rect(base: dict) -> tuple[float, tuple[float, float, float, float]] | None:
     """A level walkway piece's deck in its own frame: (its height over the origin, (x0, y0, x1, y1) of the upward
     faces of its collision at that height); None for a piece with no level deck (a flight of steps, a ramp)."""
@@ -1451,7 +1463,11 @@ def deck_rect(base: dict) -> tuple[float, tuple[float, float, float, float]] | N
         got, w, bb = None, geom.walk(base), base.get("bounds")
         if w is not None and bb and not STEPS.search(m):
             up = C._up_faces(m, [*bb[0], *bb[1]])
-            up = up[np.abs(up[:, :, 2] - w).max(axis=1) <= C.ON_TOP] if len(up) else up
+            at = up[np.abs(up[:, :, 2] - w).max(axis=1) <= C.ON_TOP] if len(up) else up
+            if not len(at) and len(up):
+                w = widest_level(up)    # the walk height read off the origin (a piece set out from its end)
+                at = up[np.abs(up[:, :, 2] - w).max(axis=1) <= C.ON_TOP]
+            up = at
             if len(up):
                 lo, hi = up[:, :, :2].min(axis=(0, 1)), up[:, :, :2].max(axis=(0, 1))
                 got = (float(w), (float(lo[0]), float(lo[1]), float(hi[0]), float(hi[1])))

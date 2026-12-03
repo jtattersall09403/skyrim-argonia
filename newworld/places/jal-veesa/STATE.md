@@ -45,6 +45,7 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   threshold on Vaxu-Teel's patrol stop LOOK119 (15-17). Composed inside view: -87534,174403 on the bridge.
   Accepted (streets, approach rows): boardwalk widths (A3 ruling), inside views, east way's far mark = the town.
 
-## Last checks
-- jvkn-build6 2026-12-03 (rebased on main after the third round): 18/18. Lantern posts and their lights are
-  units (lantern.a-f). Nothing open.
+## Last checks (2026-12-03, level with the rebuilt world)
+- lvl-refresh6: 19/19. Bedtimes 21:3, 22:6, 23:6, 0:6 (#118 item 15; the stage knows whole hours only). North
+  road: flight LOOK001STEPS off the landing walk 0M1146's north end, path.add.northroad (dirt) over the road's last
+  40 m to its foot, bench LOOK077 moved off it; road to threshold walks 2086 u (was 3601). Nothing open.

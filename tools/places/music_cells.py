@@ -3,8 +3,9 @@
 Skyrim changes a walled city's music at its gate: the city world plays the town music, the land outside plays the
 land's. Ours are open towns in one world, so the place's music region is drawn to its thresholds: every cell that
 holds a way's threshold, and every cell whose middle lies inside the outline the thresholds draw round the heart.
-Walking in, the music then starts within one cell (58 m) of the threshold, never out on the road. A place with no
-`approaches.json` yet takes the cells that hold its own buildings.
+Walking in, the music then starts within one cell (58 m) of the threshold, never out on the road. Every cell that
+holds one of the place's own buildings or doors is the place's too, whether the outline reaches it or not; a place
+with no `approaches.json` yet has those cells alone.
 
 `python -m tools.places music-cells` writes newworld/sources/music/place_cells.json, which the world file's music
 stage (tools/ArgoniaPlugin/NewWorldMusic.cs) reads in place of the footprint circle.
@@ -20,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "newworld" / "sources" / "music" / "place_cells.json"
 PLACES = ROOT / "newworld" / "places"
 DB = ROOT / "newworld" / "story" / "data" / "db" / "place.jsonl"
-MAPS = ROOT / "out" / "places" / "maps"
 CELL = 4096.0
 KINDS = ("city", "town")
 
@@ -78,25 +78,28 @@ def from_thresholds(approaches: dict) -> list[tuple[int, int]]:
     return sorted(out)
 
 
-def from_buildings(place_map: dict) -> list[tuple[int, int]]:
-    """The cells holding the place's own buildings (its place map's building references)."""
-    return sorted({cell_of(r["pos"][0], r["pos"][1]) for r in place_map.get("refs") or []
-                   if r.get("kind") == "building" and r.get("pos")})
+OWN = ("building", "door")   # the exterior rows that mark a place's own ground for its music
 
 
-def cells_for(pid: str, places: Path = PLACES, maps: Path = MAPS) -> tuple[list, str]:
-    """(cells, what they were drawn from) for one place, or ([], why) when it cannot be drawn."""
+def from_buildings(refs: list[dict]) -> list[tuple[int, int]]:
+    """The cells holding the place's own buildings and doors (its exterior's rows)."""
+    return sorted({cell_of(r["pos"][0], r["pos"][1]) for r in refs if r.get("kind") in OWN and r.get("pos")})
+
+
+def _refs(path: Path) -> list[dict]:
+    return [json.loads(ln) for ln in path.read_text().splitlines() if ln.strip()] if path.exists() else []
+
+
+def cells_for(pid: str, places: Path = PLACES) -> tuple[list, str]:
+    """(cells, what they were drawn from) for one place, or ([], why) when it cannot be drawn: the thresholds'
+    outline and every cell of the place's own buildings and doors."""
     a = places / pid / "approaches.json"
-    if a.exists():
-        cells = from_thresholds(json.loads(a.read_text()))
-        if cells:
-            return cells, "thresholds"
-    m = maps / f"{pid}.json"
-    if m.exists():
-        cells = from_buildings(json.loads(m.read_text()))
-        if cells:
-            return cells, "buildings"
-    return [], "no approaches.json and no place map"
+    thr = from_thresholds(json.loads(a.read_text())) if a.exists() else []
+    own = from_buildings(_refs(places / pid / "spaces/exterior/refs.jsonl"))
+    cells = sorted(set(thr) | set(own))
+    if not cells:
+        return [], "no approaches.json and no building or door"
+    return cells, "+".join(n for n, c in (("thresholds", thr), ("buildings", own)) if c)
 
 
 def built(db: Path = DB, places: Path = PLACES) -> list[str]:

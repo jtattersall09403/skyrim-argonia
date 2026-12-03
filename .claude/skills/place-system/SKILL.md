@@ -127,7 +127,10 @@ order of work above (plan, site, adapt, streets, rooms, routines, story, dressin
 lead's read, `tool fix: <tool>`, waiting on lead) and `timelog <place> pass start|end "<ask>"` around each pass the
 lead sends. `timelog <place> report [--md]` gives wall time by phase and by kind of activity, the ten longest commands,
 builds, full walks and each pass's elapsed time; the drafter's hand-back carries its table, so the lead and the owner
-see where a place's time went. The log is committed with the place and read by nothing else.
+see where a place's time went. The log is committed with the place. It stays small by design: `timelog.jsonl` is the current part, and once it
+holds 400 KB the next row closes it as `timelog-0001.jsonl`, `timelog-0002.jsonl`... (the report reads them all, in
+order). A log already over the size is split by `python -m tools.places timelog <place> roll` (`all` for every place):
+run it in your worktree before you commit the place's files; it is safe to run again.
 
 ## The hand-over bar
 

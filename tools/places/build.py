@@ -311,7 +311,7 @@ def built_files(pdir: Path) -> dict[str, str]:
     out = {}
     for p in sorted(pdir.rglob("*")):
         rel = p.relative_to(pdir)
-        if p.is_file() and p.name not in NOT_BUILT and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
+        if p.is_file() and p.name not in NOT_BUILT and not p.name.startswith("timelog") and not formids_part(p.name) and "edits" not in rel.parts and p.suffix != ".md":
             out[str(rel)] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
@@ -2612,10 +2612,32 @@ def kept_problems(pid: str, shard: Path, keep_going: bool) -> bool:
     return keep_going or not probs
 
 
-def written_shards(out: Path, places: list[str]) -> list[str]:
+def written_shards(out: Path, places: list[str], stands=None) -> list[str]:
     """The plans the plugin is written from: each place of this tree's places that has one. The shards folder is
-    shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out."""
-    return sorted(str(p) for p in (out / "shards").glob("*/plan.json") if p.parent.name in set(places))
+    shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out.
+    `stands(pid, shard)` says whether a plan still reads the world file as it is: a plan of a place this build did not
+    name whose world records moved (a world rebuild re-placed its plants) cannot be written over the new world file,
+    so it is left out and named, and that place's own build brings it back."""
+    got = []
+    for p in sorted((out / "shards").glob("*/plan.json")):
+        pid = p.parent.name
+        if pid not in set(places):
+            continue
+        if stands is not None and not stands(pid, p.parent):
+            log(f"write: {pid} left out: its plan reads world records a rebuild moved; "
+                f"`python -m tools.places worldparts {pid}`, then build it")
+            continue
+        got.append(str(p))
+    return got
+
+
+def world_stands(pid: str, shard: Path) -> bool:
+    """Whether a place's plan stands on the world file's records as they are (its world.json against world_stamp)."""
+    wj = shard / "world.json"
+    if not wj.exists():
+        return False
+    was = json.loads(wj.read_text())
+    return was.get("key") == world_stamp(pid, was["cells"])["key"]
 
 
 def main(argv: list[str]) -> int:
@@ -2695,7 +2717,7 @@ def main(argv: list[str]) -> int:
             log(f"  note: {n}")
     if a.plan:
         return 0
-    shards = written_shards(out, variant.game_places(root))
+    shards = written_shards(out, variant.game_places(root), stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()

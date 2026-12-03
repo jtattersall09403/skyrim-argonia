@@ -204,3 +204,50 @@ def test_a_phase_ends_with_its_pass():
             {"t": "pass", "at": 1030.0, "edge": "end", "what": "b", "pass": "p1000"}]
     rep = timelog.report(rows)
     assert rep["phases"]["waiting on lead"] == 10.0 and rep["phases"]["check"] == 20.0
+
+
+def _row(i):
+    return json.dumps({"t": "cmd", "start": float(i), "end": float(i) + 1, "secs": 1.0, "kind": "other", "verb": "x",
+                       "rc": 0, "depth": 0, "pad": "p" * 60})
+
+
+def test_roll_splits_an_oversize_log_into_parts_and_is_idempotent(pdir, monkeypatch):
+    monkeypatch.setattr(timelog, "PART_MAX", 2000)
+    cur = pdir / "fen/timelog.jsonl"
+    cur.write_text("\n".join(_row(i) for i in range(100)) + "\n")
+    whole = timelog.load("fen")
+    n = timelog.roll("fen")
+    assert n >= 3
+    files = [*timelog.closed_parts(pdir / "fen"), cur]
+    assert all(f.stat().st_size <= 2000 for f in files)
+    assert timelog.load("fen") == whole
+    assert timelog.roll("fen") == 0 and timelog.load("fen") == whole
+    assert [f.name for f in files[:2]] == ["timelog-0001.jsonl", "timelog-0002.jsonl"]
+
+
+def test_append_closes_a_full_part_and_readers_see_all_rows(pdir, monkeypatch):
+    monkeypatch.setattr(timelog, "PART_MAX", 1500)
+    for i in range(60):
+        assert timelog.append("fen", json.loads(_row(i)))
+    assert timelog.closed_parts(pdir / "fen")
+    assert all(f.stat().st_size < 1700 for f in (pdir / "fen").glob("timelog*.jsonl"))
+    assert [r["start"] for r in timelog.load("fen")] == [float(i) for i in range(60)]
+
+
+def test_open_pass_and_handover_read_across_parts(pdir, monkeypatch):
+    monkeypatch.setattr(timelog, "PART_MAX", 1500)
+    open_pass(pdir)
+    for i in range(40):
+        timelog.append("fen", json.loads(_row(i)))
+    assert timelog.closed_parts(pdir / "fen")
+    assert timelog.open_pass("fen")["what"] == "an ask"
+    ok, line = handover.timelog_marked(pdir / "fen")
+    assert not ok and "no phase marked" in line
+    assert timelog.is_log_file("timelog-0003.jsonl") and not timelog.is_log_file("timelog.md")
+
+
+def test_roll_all_cli(pdir, monkeypatch, capsys):
+    monkeypatch.setattr(timelog, "PART_MAX", 2000)
+    (pdir / "fen/timelog.jsonl").write_text("\n".join(_row(i) for i in range(50)) + "\n")
+    assert timelog.main(["all", "roll"]) == 0
+    assert "fen:" in capsys.readouterr().out and timelog.closed_parts(pdir / "fen")

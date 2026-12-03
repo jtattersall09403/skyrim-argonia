@@ -49,8 +49,10 @@ def thing(sc, name: str, piece: bool = False) -> dict:
     return th
 
 
-def decks(sc, rows: list[dict]) -> list[tuple[dict, float, tuple]]:
-    """The deck pieces among rows (floors, platforms, planks: a level walked top): [(row, deck height, own rect)]."""
+def decks(sc, rows: list[dict], named: bool = False) -> list[tuple[dict, float, tuple]]:
+    """The deck pieces among rows (floors, platforms, planks: a level walked top): [(row, deck height, own rect)].
+    `named`: the rows are the thing a hand named to lay steps from, so a carried walk piece (a row with a `walk`
+    height) the source filed as a static is read for its deck as a building is."""
     rows = [r for r in rows if r.get("pos")]
     try:
         got = _walk().decks(rows, sc.bases)
@@ -58,7 +60,7 @@ def decks(sc, rows: list[dict]) -> list[tuple[dict, float, tuple]]:
         got = []
     have = {id(t[0]) for t in got}
     for r in rows:
-        if id(r) not in have and r.get("kind") == "building":
+        if id(r) not in have and (r.get("kind") == "building" or named and r.get("walk") is not None):
             b = sc.bases.get(r["base"]) or {}
             d = platform_top(b)
             if d is None:   # a walkway's own level deck: a flight may leave its end as from any deck
@@ -236,7 +238,7 @@ def deck_of(sc, th, near_xy) -> dict:
         if not sup:
             raise ValueError("no deck where one comes out of that door: name the deck")
         rows = [sc.refs[sup]]
-    ds = decks(sc, rows)
+    ds = decks(sc, rows, named=True)
     if not ds:
         raise ValueError(f"{th['name']} has no deck piece to lay steps from")
     w = _walk()

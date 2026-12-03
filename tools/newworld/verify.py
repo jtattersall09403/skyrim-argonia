@@ -148,8 +148,8 @@ def cover_rows(H: dict, cells: dict) -> list[tuple]:
 
 def region_rows(H: dict, intent: dict | None, plan: dict, main: str | None) -> list[tuple]:
     """The world's REGNs judged by what each worldspace is by design: the mainland holds one REGN per research region
-    (ANW_Region_<id>); an isle holds a copy (ANW_Region_<id>_<isle>, its worldspace) of each research region its cells
-    use, carrying the original's weathers, music, map name and sounds; a city's or town's music region carries sound
+    (ANW_Region_<id>); an isle holds a copy (ANW_Region_<id>_<isle>, its worldspace) of each research region the cells
+    of its scenery box use (its own and the mainland's it shows as scenery), carrying the original's weathers, music, map name and sounds; a city's or town's music region carries sound
     data alone; and each worldspace has exactly one border region, flagged as a border, with no weathers."""
     out = []
     regions = H.get("regions") or []
@@ -158,8 +158,8 @@ def region_rows(H: dict, intent: dict | None, plan: dict, main: str | None) -> l
     want = {rid(k) for k in (intent or {}).get("regions", {})}
     isles = plan.get("isles", []) if plan.get("split", True) else []
     copies = {}   # copy edid -> (original edid, isle edid)
-    for s in isles:
-        x0, y0, x1, y1 = s["box"]
+    for s in isles:   # its own cells and the scenery copies of the mainland's cells around it (NewWorldWorldspaces.cs IsleRegions)
+        x0, y0, x1, y1 = s.get("scenery_box") or s["box"]
         used = {c["region"] for k, c in (intent or {}).get("cells", {}).items() if c.get("region")
                 and x0 <= int(k.split(",")[0]) <= x1 and y0 <= int(k.split(",")[1]) <= y1}
         for u in used:
@@ -168,7 +168,7 @@ def region_rows(H: dict, intent: dict | None, plan: dict, main: str | None) -> l
     have = {r["edid"] for r in regs}
     miss, extra = sorted((want | set(copies)) - have), sorted(have - want - set(copies))
     dup = sorted(e for e, n in Counter(r["edid"] for r in regs).items() if n > 1)
-    out.append(("REGN per research region: the mainland's one each, an isle's copy of each its cells use",
+    out.append(("REGN per research region: the mainland's one each, an isle's copy of each its scenery box uses",
                 f"{len(have & want)}/{len(want)} research, {len(have & set(copies))}/{len(copies)} isle copies",
                 bool(want) and not miss and not extra and not dup,
                 f"missing {miss[:3]}, unplanned {extra[:3]}, twice {dup[:3]}" if miss or extra or dup else
@@ -440,7 +440,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
                     notex[r["from"][0]] += 1
         rep.row("refs", "every model's diffuse textures resolve in the NewWorld profile (alt textures applied)", len(notex), not notex,
                 f"missing e.g. {list(notex)[:4]}; " * bool(notex) + f"warning: {other} non-diffuse slots missing")
-        place_rows(rep, natural, out, plugin)
+        waves, rest = shore_split(natural)
+        shore_row(rep, waves, plugin)
+        place_rows(rep, rest, out, plugin)
 
     @section(rep, "mist", want)
     def _mist():
@@ -484,7 +486,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
     @section(rep, "location", want)
     def _location():
         from tools.newworld.music import readback  # the region's name where the player is told it (walk 2 L29)
-        for req, v, ok, det in readback.location_rows(H, cells):
+        lp = plugin / "map/locations.json"
+        places = json.loads(lp.read_text())["locations"] if lp.exists() else None
+        for req, v, ok, det in readback.location_rows(H, cells, places):
             rep.row("location", req, v, ok, det)
 
     @section(rep, "worldspaces", want)
@@ -652,6 +656,23 @@ def assets() -> Assets:
     if not _ASSETS:
         _ASSETS.append(Assets())
     return _ASSETS[0]
+
+
+SHORE_WAVES = {"AMBWaterCoastWavesLP", "AMBWaterCoastWavesDistantLP"}   # world/shore_sound.py MARKERS' editor ids
+
+
+def shore_split(natural: list[dict]) -> tuple[list[dict], list[dict]]:
+    """The shore's wave markers (sound markers on a meshless SOUN base, not a catalogued thing), and the rest."""
+    waves = [r for r in natural if r["edid"] in SHORE_WAVES and r["sig"] == "SoundMarker"]
+    return waves, [r for r in natural if not (r["edid"] in SHORE_WAVES and r["sig"] == "SoundMarker")]
+
+
+def shore_row(rep: Report, waves: list[dict], plugin: Path) -> None:
+    """The shore's wave markers read back: as many as the shore stage placed (refs/shore/manifest.json)."""
+    man = plugin / "refs/shore/manifest.json"
+    want = jload(man)["refs"] if man.exists() else 0
+    rep.row("refs", "the shore's wave markers: as many as the shore stage placed", f"{len(waves)}/{want}", len(waves) == want,
+            "" if man.exists() else "no refs/shore/manifest.json")
 
 
 def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> None:

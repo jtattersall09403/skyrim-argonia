@@ -12,7 +12,8 @@
 #   4. push to origin/main (main moved meanwhile: back to 2, up to three times)
 #   5. level the main tree (tooling/level_main.sh --auto): stale leftovers cleared, real work and the owner's edits kept,
 #      fast-forwarded; while a job runs from it (a job that only waits does not count), job_guard levels it at that job's end
-#   6. remove the worktree and delete its branch, once everything in it is on main (tooling/tidy.py's content rule)
+#   6. remove the worktree and delete its branch, once everything in it is on main (tooling/tidy.py's content rule);
+#      LANE_KEEP=1 keeps both, for a lane whose agent still has work in that worktree (it is tidied when it next lands)
 # The only way a lane lands; its gate is the scoped one, never a full run (`make check-all WHY=deploy|phase-close` is for a
 # deploy and a phase's close only; owner, 2026-11-21).
 # Never runs stash, reset --hard or a checkout of paths; never touches another lane's worktree.
@@ -78,4 +79,8 @@ done
 # fast-forwards it; while a job runs from it, job_guard levels it when that job ends. It never fails the landing.
 "$here/level_main.sh" --tree "$main" --auto || true
 
-"$PY" "$here/tidy.py" remove "$wt"
+if [ "${LANE_KEEP:-0}" = 1 ]; then
+  echo "lane_land: kept the worktree $wt (LANE_KEEP=1): its agent still works in it"
+else
+  "$PY" "$here/tidy.py" remove "$wt"
+fi
