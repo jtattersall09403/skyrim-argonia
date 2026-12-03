@@ -87,20 +87,25 @@ was seen.
 - **Add**: what the record and stories need that the source lacks: a building and its rooms, a cage, a jar stack, a
   trophy pole, market stalls, a footing rock, a flight of steps (`look steps <deck> <point>`), a single piece (`look
   place <base> <x,y[,z]> [--scale s] --why "<why>"`, `look duplicate <thing> --why "<why>"`). Take additions from the place's own
-  source first, then one other source of the same culture; nothing levelled, no Nordic sign. A thing its source
-  makes of several models (a ship's hull and its masts and rigging) is added as the source sets it: every model at
-  the source's offsets turned with the first, and moved as one after (`draft check` holds them together).
+  source first, then one other source of the same culture; nothing levelled, no Nordic sign. A thing made of several
+  models is added as one unit, whether its source sets it (a ship's hull, masts and rigging: every model at the
+  source's offsets turned with the first) or it is put together here (a weir: its fences, the walk laid along them,
+  what lies on the walk and hangs from it): each piece that rests on another is placed with `--within <the one
+  under it>`, and every piece is given one `unit` (a `ref.move` of its `unit` through `look <place> op`), so it moves
+  as one after, in the look session and in the studio (`draft check` holds them together).
 
 Loose things are placed by relation, never by coordinates: each stands against, on or under what it belongs to,
 seen at eye level. A wood pile against a tent's back or by the fire or chopping block it feeds; a bedroll inside its
 tent or under its fly; reed bundles heaped against the shed or stall where they are loaded, crates and barrels in a
 group against a wall. A heap is made by hand: each piece its own turn, some leaning on or laid over another (`look
 place --within <the one under it>`), never a row at even spacing with one turn, and never alone on open ground or
-in a way. `python -m tools.places interiors <place> check --session` names every loose thing standing alone
-(nothing within about a metre, fewer than three together) and every ruled row of one base; mend each, then look
-again. When a unit moves, its loose things go with it by the same shift and turn, and are looked at again after.
-A hostile's camp, a hide, or anything the story needs unfound is moved or added by `place-story` (Who sees what):
-far from the place's people and out of their sight.
+in a way. Growth hung on or laid over a structure (moss from a walk or a fence, vines, a drying net) is placed the
+same way: a clump or two where the eye falls, at the middle or by a post, each its own size and turn, never repeated
+along the structure's whole length. `python -m tools.places interiors <place> check --session` names every loose
+thing standing alone (nothing within about a metre, fewer than three together) and every ruled row of one base;
+mend each, then look again. When a unit moves, its loose things go with it by the same shift and turn, and are
+looked at again after. A hostile's camp, a hide, or anything the story needs unfound is moved or added by
+`place-story` (Who sees what): far from the place's people and out of their sight.
 
 Every keep, move and addition stands off the world's road and the place's walks (`place-streets`, Walks first):
 what the source pitched on a line our road now takes moves off it as the unit it is; an addition is sited beside a

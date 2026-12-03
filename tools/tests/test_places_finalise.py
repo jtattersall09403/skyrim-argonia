@@ -188,6 +188,18 @@ def test_a_refused_lessons_commit_is_made_again_by_a_rerun_without_the_agent(rep
     assert log.count("place skills: lessons") == 1 and "whole footprint" in (r / "skill/SKILL.md").read_text()
 
 
+def test_a_second_chain_on_the_same_run_is_refused_while_the_first_runs(repo):
+    import fcntl
+    r, agent = repo
+    from tools.places import finalise as fz
+    d = fz.Run(r, "fixture", "s1").dir
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "run.lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        res = run_chain(r, agent)
+    assert res.returncode == 3 and "already running" in res.stdout
+
+
 def test_agent_fails_chain_completes(repo):
     r, agent = repo
     skill = r / "skill/SKILL.md"

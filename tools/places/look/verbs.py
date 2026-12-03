@@ -155,6 +155,12 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         sess["strokes"].append(ops)
         save_session(place, sess)
         res = {"verb": verb, "ops": len(ops), "ids": [op.get("id") or op.get("ref", {}).get("id") for op in ops][:20]}
+        new = [(op.get("ref") or {}) if op.get("op") == "ref.add" else dict(op.get("after") or {}, id=op.get("id"))
+               for op in ops if op.get("op") == "ref.add" or (op.get("after") or {}).get("base")]
+        if new:   # the place's standing rulings each piece added or swapped in breaks or touches, shown at once
+            from tools.places import rulings
+            res["rulings"] = rulings.for_bases(place, [n["base"] for n in new if n.get("base")],
+                                               [n.get("id") or "" for n in new if n.get("base")])
         for op in ops:
             for k in [k for k in op if k.startswith("_") and k != "_dz"]:
                 res[k[1:]] = op.pop(k)

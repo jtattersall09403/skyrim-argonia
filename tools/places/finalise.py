@@ -890,6 +890,14 @@ def main(argv: list[str]) -> int:
             print(f"{i}. {name}: {shlex.join(cmd)}")
         return 0
     run = Run(Path(a.repo), a.place_id, a.save_id, skill=a.skill, deploy=not a.no_deploy)
+    import fcntl
+    run.dir.mkdir(parents=True, exist_ok=True)
+    held = open(run.dir / "run.lock", "w")   # one chain per run: a second would run the lessons agent twice
+    try:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"finalise {run.run_id} is already running; it resumes from where it stops")
+        return 3
     if a.relearn:
         for s in ("learn", "report"):
             (run.dir / f"{s}.done").unlink(missing_ok=True)

@@ -1810,3 +1810,14 @@ hand.
   name Skyrim or Nords. King of the Murkmire's six Argonian voices stay unused: its terms forbid any use.
 - Open for him: whether to ask King of the Murkmire's author for leave to use its voices; whether we may make our
   own Argonian bark voices (that would be new art).
+
+## 2026-12-03: a gate stands in a wall (owner, in session, #118)
+
+On Helstrom's South Gate the owner said: "freestanding gates are pointless right? As in, gates are in walls! The
+reason they exist is to be a way through a wall. But Helstrom doesn't have city walls does it? I guess the other
+thing it could be is like a ceremonial or symbolic arch if the piece is right for that so you should check and
+decide."
+
+The rule for every place: a gate is built only where a real barrier runs from one natural barrier to the next, so
+that nobody can walk round it. A place with no wall gets no gate and no stretch of stockade standing for one. Its
+way in may be marked by a ceremonial or symbolic arch, if the piece fits the people who raised it.

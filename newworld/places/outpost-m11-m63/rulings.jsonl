@@ -1,0 +1,3 @@
+{"id": "guards-are-people", "words": "Reed-Sill Weir's two guards need people: a draft must be complete.", "source": "#80 item 3, 2026-11-19", "touches": ["guard", "npc"], "names": ["Reed-Sill Weir", "Reed-Sill"]}
+{"id": "no-crocodiles-by-the-weir", "words": "No crocodiles or other hostiles at the weir: hostiles are never in or right beside a friendly place.", "source": "#108, 2026-11-30 (third reply)", "touches": ["crocodile", "hostile"]}
+{"id": "his-autosave-applied", "words": "His autosaved studio edits here were applied to the place files as his edits; they stand as his.", "source": "owner-rulings 2026-12-02 (#118, later the same night)", "touches": []}

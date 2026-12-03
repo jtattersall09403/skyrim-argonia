@@ -41,6 +41,12 @@ record or asset content into a place file.
 
 ## The order of work, and which skill to open
 
+The owner's standing rulings about a place are rows of its `rulings.jsonl`, beside those for every place in
+`newworld/places/rulings.jsonl`. Read them with `python -m tools.places rulings <place> [words]` at the start of every
+pass, whatever the brief says, and again before every hand-back. The look verbs that add, duplicate or swap a piece
+answer with the rulings it breaks or touches (`rulings` in the answer): a line marked BREAKS is undone or changed at
+once, never handed back. The draft check and the build's `rulings` check fail on any piece that breaks a machine rule.
+
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger | `place-research` |
@@ -149,6 +155,8 @@ with builds and checks run beside his editing:
    which are his alone.
 10. The place's people are not given lines at hand-over: their general lines are written by the finalise chain's
    `talk` step once the owner finalises (`talk-write`), and quest lines when each quest is built.
+11. The hand-back names each structure added or swapped in the pass and, for each, the rulings rows it was held to
+   (`rulings <place> <its words>`), with how it meets each.
 
 ## Planner sessions: how the lead runs place work
 
