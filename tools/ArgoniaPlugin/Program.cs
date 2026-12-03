@@ -19,6 +19,7 @@ switch (args.FirstOrDefault())
     case "seat": Seat.Run(args[1..]); break;
     case "blockstudy": BlockTestStudy.Run(args[1]); break;
     case "locationstudy": return LocationStudy.Run(args[1..]);
+    case "doornamestudy": return DoorNameStudy.Run(args[1..]);
     case "precedentstudy": PrecedentStudy.Run(args[1]); break;
     case "surface": Surface.Run(args[1..]); break;
     case "asset": File.WriteAllBytes(args[2], new Surface.Assets(args[3..]).Read(args[1]) ?? throw new FileNotFoundException(args[1])); break; // read only, to a scratch path
