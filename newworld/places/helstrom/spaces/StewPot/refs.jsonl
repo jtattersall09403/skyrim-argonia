@@ -2,21 +2,26 @@
 {"id":"King of the Murkmire.esp:01ACA7","src":"King of the Murkmire.esp:01ACA7","removed":true}
 {"id":"King of the Murkmire.esp:01ACA8","edid":null,"base":"King of the Murkmire.esp:0259F8","kind":"static","pos":[6919.485,-3096.312,5839.798],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACA8","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:01ACB6","src":"King of the Murkmire.esp:01ACB6","removed":true}
+{"id":"King of the Murkmire.esp:01ACDB","src":"King of the Murkmire.esp:01ACDB","removed":true}
 {"id":"King of the Murkmire.esp:01ACDC","edid":null,"base":"King of the Murkmire.esp:0157EB","kind":"clutter","pos":[6946.046,-4122.411,5985.135],"rot":[0,0,3.1415925],"scale":1.13,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDC","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:01ACDD","edid":null,"base":"King of the Murkmire.esp:0157E6","kind":"clutter","pos":[6813.99,-4120.411,5963.715],"rot":[0,0,3.1415925],"scale":1.59,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDD","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:01ACDE","edid":null,"base":"King of the Murkmire.esp:0157EA","kind":"clutter","pos":[6895.715,-4120.411,5921.307],"rot":[0,0,3.1415925],"scale":1.33,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01ACDE","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:036052","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7971.936,-3921.137,5839.914],"rot":[0,0,0.7999996],"scale":0.8,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036052","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:036053","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7906.616,-3922.463,5839.798],"rot":[0,0,1.14533],"scale":0.8,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036053","seat":{"mode":"free"}}
-{"id":"King of the Murkmire.esp:036054","edid":null,"base":"King of the Murkmire.esp:1573A2","kind":"static","pos":[7279.275,-4069.197,5925.914],"rot":[1.570798,1.5291964,4.7123904],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036054","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:036054","src":"King of the Murkmire.esp:036054","removed":true}
 {"id":"King of the Murkmire.esp:036055","src":"King of the Murkmire.esp:036055","removed":true}
 {"id":"King of the Murkmire.esp:036056","src":"King of the Murkmire.esp:036056","removed":true}
+{"id":"King of the Murkmire.esp:03605E","src":"King of the Murkmire.esp:03605E","removed":true}
 {"id":"King of the Murkmire.esp:03605F","edid":null,"base":"King of the Murkmire.esp:0157E9","kind":"clutter","pos":[7626.301,-3934.456,5927.589],"rot":[0,0,3.1415925],"scale":1.36,"layer":"place","flags":[],"src":"King of the Murkmire.esp:03605F","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:036060","src":"King of the Murkmire.esp:036060","removed":true}
+{"id":"King of the Murkmire.esp:036061","src":"King of the Murkmire.esp:036061","removed":true}
 {"id":"King of the Murkmire.esp:036063","edid":null,"base":"King of the Murkmire.esp:0C1E5E","kind":"clutter","pos":[7449.531,-3619.193,6082.521],"rot":[0,0,3.1415925],"scale":1.36,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036063","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:036066","edid":null,"base":"King of the Murkmire.esp:0259F7","kind":"static","pos":[5704.584,-3878.346,5840.798],"rot":[0,0,4.712389],"scale":1.85,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036066","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:036067","edid":null,"base":"King of the Murkmire.esp:0259F1","kind":"container","pos":[5970.595,-4098.66,5840.798],"rot":[0,0,1.5707963],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:036067","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:03607D","edid":null,"base":"King of the Murkmire.esp:1573A2","kind":"static","pos":[6490.287,-4106.388,5925.914],"rot":[1.5707963,0.029201103,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:03607D","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:03609A","src":"King of the Murkmire.esp:03609A","removed":true}
 {"id":"King of the Murkmire.esp:03609C","src":"King of the Murkmire.esp:03609C","removed":true}
+{"id":"King of the Murkmire.esp:0360A7","src":"King of the Murkmire.esp:0360A7","removed":true}
 {"id":"King of the Murkmire.esp:0360AA","src":"King of the Murkmire.esp:0360AA","removed":true}
 {"id":"King of the Murkmire.esp:0360AB","edid":null,"base":"Skyrim.esm:0C842B","kind":"clutter","pos":[6916.869,-4004.041,5867.941],"rot":[0,0,4.7831883],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360AB","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360AC","src":"King of the Murkmire.esp:0360AC","removed":true}
@@ -27,7 +32,7 @@
 {"id":"King of the Murkmire.esp:0360B2","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[7277.158,-4040.189,5839.798],"rot":[0,0,1.2000028],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360B2","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360B3","src":"King of the Murkmire.esp:0360B3","removed":true}
 {"id":"King of the Murkmire.esp:0360B4","src":"King of the Murkmire.esp:0360B4","removed":true}
-{"id":"King of the Murkmire.esp:0360BC","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[6188.352,-4110.859,5839.798],"rot":[0,0,2.3831964],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360BC","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:0360BC","src":"King of the Murkmire.esp:0360BC","removed":true}
 {"id":"King of the Murkmire.esp:0360BD","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[6129.347,-4093.847,5839.798],"rot":[0,0,3.9831972],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360BD","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360BE","edid":null,"base":"King of the Murkmire.esp:1573A2","kind":"static","pos":[6150.399,-4120.951,5925.914],"rot":[4.712389,0.21240133,1.570798],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0360BE","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:0360FC","src":"King of the Murkmire.esp:0360FC","removed":true}
@@ -55,7 +60,7 @@
 {"id":"helstrom.RP18155","base":"ccBGSSSE001-Fish.esm:000F78","kind":"clutter","pos":[6683.0,-3418.0,5920.0],"rot":[0.0,0.0,0.61087],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"her cakes, fried and set out on the plate","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP18156","base":"King of the Murkmire.esp:005C43","kind":"clutter","pos":[6690.0,-3378.0,5918.0],"rot":[0.0,0.0,1.22173],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"saltrice flatbread beside the cakes","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP18157","base":"King of the Murkmire.esp:005C43","kind":"clutter","pos":[6676.0,-3368.0,5919.0],"rot":[0.0,0.0,2.44346],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second flatbread, laid crooked on the first","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RP18194","base":"King of the Murkmire.esp:2EAF28","kind":"container","pos":[7765.0,-3870.0,5868.0],"rot":[0.0,0.0,0.34907],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Leeshaa's sack of saltrice by the fire, open for the stew","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RP18194","base":"King of the Murkmire.esp:2EAF28","kind":"container","pos":[7660.0,-3900.0,5868.0],"rot":[0.0,0.0,0.34907],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Leeshaa's sack of saltrice by the fire, open for the stew","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP18195","base":"Skyrim.esm:03199A","kind":"clutter","pos":[7455.0,-3645.0,5910.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"bowls stacked ready for the stew","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP18196","base":"Skyrim.esm:03199A","kind":"clutter","pos":[7455.0,-3645.0,5917.0],"rot":[0.0,0.0,0.69813],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second bowl on the stack","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RP18197","base":"Skyrim.esm:03199A","kind":"clutter","pos":[7455.0,-3645.0,5924.0],"rot":[0.0,0.0,1.309],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a third","tier":"AGENT_INVENTED"}
