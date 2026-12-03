@@ -223,7 +223,7 @@ stages = ["editsvalid"]
 
 # A place's time log (tools/places/timelog.py): appended by every verb, read by its own report only; no stage or test.
 [[rule]]
-globs = ["newworld/places/*/timelog.jsonl"]
+globs = ["newworld/places/*/timelog.jsonl", "newworld/places/*/timelog-*.jsonl"]
 only = true
 stages = []
 

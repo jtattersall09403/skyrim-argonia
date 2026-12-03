@@ -8,6 +8,9 @@ from changed), then one check run checks every named place whose check is not of
 its files, sharing one read of the plugin. A rerun after an interrupt skips what is already current. The heavy steps
 take the machine-wide place lock as the build and check always do; run it under tooling/job_guard.sh.
 
+A place the world moved under since its ground bundle was extracted (a world rebuild) is first brought level: its
+ground bundle extracted again and its clearance stage run, before anything is built.
+
     python -m tools.places refresh                  # every place of the game
     python -m tools.places refresh helstrom jal-veesa
     python -m tools.places refresh --dry-run        # list what is not current, run nothing
@@ -53,6 +56,33 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     return ok, line
 
 
+def ground_behind(pid: str) -> bool:
+    """Whether the world under the place's ground bundle moved since it was extracted (a world rebuild re-placed its
+    plants, patched its cells or restitched its walking mesh), or the bundle names no world records at all."""
+    from tools.places import worldparts as WP
+    st = WP.ground_stamp(pid)
+    return st is None or bool(WP.changed(st))
+
+
+def bring_level(ids: list[str]) -> tuple[int, list[str]]:
+    """The bring-level steps of a place the world moved under (skill place-change, After a world rebuild): its ground
+    bundle extracted again, then the clearance stage, which remakes its own clear rows over the world's new plants
+    and lets go every clear row whose plant the world no longer places. Returns (rc, the places brought level)."""
+    from tools.places import draft, extract
+    done = []
+    for pid in ids:
+        if not ground_behind(pid):
+            continue
+        print(f"refresh {pid}: the world under its ground moved: its ground bundle extracted again, then the "
+              "clearance stage", flush=True)
+        rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid])
+        if rc:
+            print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)
+            return rc, done
+        done.append(pid)
+    return 0, done
+
+
 def deploy_faults(out: Path) -> list[str]:
     """The deploy's rule, unchanged by staleness being owed: each place the plugin's build holds must have a check of
     exactly this plugin (infra/gpu-box/places_deploy.sh refuses otherwise)."""
@@ -77,8 +107,15 @@ def main(argv: list[str]) -> int:
         sha = esp_sha(out)
         for pid in ids:
             ok, why = current(root, out, pid, sha)
-            print(f"{pid}: {'current' if ok else 'to refresh: ' + why}")
+            behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
+            print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + why + behind}")
         return 0
+    rc, levelled = bring_level(ids)
+    if rc:
+        return rc
+    if levelled:
+        print(f"refresh: brought level with the world: {' '.join(levelled)}; commit the place files the clearance "
+              "stage changed", flush=True)
     rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
     if rc:
         print(f"refresh: the build failed (rc {rc}); nothing checked", file=sys.stderr)

@@ -182,3 +182,32 @@ def test_the_hands_guard_refuses_a_move_that_takes_an_hour_from_a_scene():
     b["routine"][0]["start"], b["routine"][0]["hours"] = 22, 9      # to bed at 22: the lodge's 22 and 23 lost
     b["routine"][4]["hours"] = 1
     assert not hands.rest_moved(a, b)
+
+
+def _home_evening(i):
+    """A hand-set scene day whose evening at home runs 20 to midnight: it may lie down at any hour of the night."""
+    p = _scene_day(i, lodge=False)
+    p["routine"][3]["hours"] = 10
+    p["routine"][4]["start"], p["routine"][4]["hours"] = 20, 4
+    return p
+
+
+def test_an_earlier_rest_is_a_longer_one_and_breakfast_falls_from_six():
+    """A hand-set day whose rest moves from midnight to 21 sleeps longer, so its breakfast keeps its hour: never a
+    meal at three in the morning."""
+    p = _home_evening(1)
+    assert dp.shift_rest(p, 21)
+    rest = next(s for s in p["routine"] if s["kind"] == "sleep")
+    meal = next(s for s in p["routine"] if s["kind"] == "eat")
+    assert rest["start"] == 21 and meal["start"] >= dp.BREAKFAST_FROM and _covered(p), p["routine"]
+
+
+def test_a_day_the_hands_give_back_is_counted_where_it_lies():
+    """A day the stage will give back as the hand left it (kept) stays as it is and counts at its hour, so the plan
+    puts no one else in an hour it fills: the cap holds after the hands' guard."""
+    folk = [_home_evening(i) for i in range(12)]
+    kept = {p["id"] for p in folk[:3]}
+    dp.stagger(folk, kept=kept)
+    starts = _starts(folk)
+    assert all(next(s for s in p["routine"] if s["kind"] == "sleep")["start"] == 0 for p in folk[:3])
+    assert max(starts.values()) <= math.ceil(dp.REST_CAP * 12), starts

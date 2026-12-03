@@ -49,6 +49,14 @@ static class NewWorldMap
         var ws = ours.Worldspaces.AddNew(World);
         ws.TopCell = new Cell(ours.GetNextFormKey(), Rel) { Grid = new CellGrid() };
         ws.TopCell.Persistent.Add(new PlacedObject(ours.GetNextFormKey(), Rel) { Base = new FormLinkNullable<IPlaceableObjectGetter>(new FormKey(mk, ids[0])) });
+        // a region's location on two exterior cells; the place's location takes the one its locations.json row names
+        var regionLoc = new Location(ours.GetNextFormKey(), Rel) { EditorID = "ANW_Loc_marsh", Name = "The Marsh" };
+        ours.Locations.Add(regionLoc);
+        var sub = new WorldspaceSubBlock { BlockNumberX = 0, BlockNumberY = 0 };
+        foreach (var x in new[] { 0, 1 })
+            sub.Items.Add(new Cell(ours.GetNextFormKey(), Rel) { Grid = new CellGrid { Point = new P2Int(x, 0) }, Location = new FormLinkNullable<ILocationGetter>(regionLoc.FormKey) });
+        ws.SubCells.Add(new WorldspaceBlock { BlockNumberX = 0, BlockNumberY = 0, Items = { sub } });
+        File.WriteAllText(Path.Combine(map, "locations.json"), """{"locations": [{"place": "a-place", "name": "A Place", "region": "marsh", "fid": "091234", "keywords": ["LocTypeTown", "LocTypeHabitation"], "marker": "ANW_MapMarker_a_place", "cells": [[0, 0]]}]}""");
         var esm = Path.Combine(dir, ours.ModKey.FileName);
         ours.BeginWrite.ToPath(esm).WithLoadOrder([mk, ours.ModKey]).WithDataFolder(data).Write();
         File.WriteAllText(Path.Combine(map, "map.json"), """{"usable": [0, 0], "nw": [-1, 1], "se": [1, -1], "bounds": [-1, -1, 1, 1]}""");
@@ -72,6 +80,24 @@ static class NewWorldMap
             var want = own.Concat(ids.OrderByDescending(i => i).Select(i => $"{i:X}")).ToList();
             if (!got.SequenceEqual(want)) fails.Add($"STAT group order {string.Join(" ", got)}, wanted {string.Join(" ", want)}");
             if (back.Statics.Count(s => s.MajorFlags.HasFlag(Static.MajorFlag.HasTreeLOD)) != ids.Length + 1) fails.Add("Has Tree LOD is not on the four overrides and our tree alone");
+            // the place's location: named, its parent the region's, its kind's keywords, on its cell alone, tied to its marker
+            var pl = back.Locations.FirstOrDefault(l => l.EditorID == "ANW_Loc_Place_a_place");
+            var bws = back.Worldspaces.Single();
+            var marker = bws.TopCell!.Persistent.OfType<IPlacedObjectGetter>().Single(r => r.EditorID == "ANW_MapMarker_a_place");
+            var cellLoc = bws.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).ToDictionary(c => c.Grid!.Point.X, c => c.Location.FormKey);
+            if (pl is null) fails.Add("no place location ANW_Loc_Place_a_place");
+            else
+            {
+                if (pl.FormKey.ID != 0x091234 || pl.Name?.String != "A Place" || pl.ParentLocation.FormKey != regionLoc.FormKey)
+                    fails.Add($"place location {pl.FormKey} '{pl.Name?.String}' parent {pl.ParentLocation.FormKey}, wanted 091234 'A Place' parent the region's");
+                if (!(pl.Keywords ?? []).Select(k => k.FormKey).SequenceEqual([LocKeyword["LocTypeTown"], LocKeyword["LocTypeHabitation"]])) fails.Add("place location keywords are not LocTypeTown, LocTypeHabitation");
+                if (cellLoc[0] != pl.FormKey || cellLoc[1] != regionLoc.FormKey) fails.Add("cell 0,0 does not carry the place's location, or cell 1,0 lost the region's");
+                if (pl.WorldLocationMarkerRef.FormKey != marker.FormKey || pl.LocationRefTypeReferencesStatic?.SingleOrDefault() is not { } row
+                    || row.Ref.FormKey != marker.FormKey || row.LocationRefType.FormKey != MapMarkerRefType || row.Location.FormKey != bws.FormKey)
+                    fails.Add("the place location does not name its map marker (MNAM and a MapMarkerRefType row)");
+                if (!(marker.LocationRefTypes ?? []).Select(k => k.FormKey).SequenceEqual([MapMarkerRefType])) fails.Add("the map marker does not carry MapMarkerRefType");
+            }
+            if (back.Locations.Count != 2) fails.Add($"{back.Locations.Count} locations after three applies, wanted 2");
         }
         foreach (var f in fails) Console.WriteLine("  FAIL " + f);
         Console.WriteLine(fails.Count == 0 ? "nwmap selftest: PASS" : $"nwmap selftest: {fails.Count} FAIL");
@@ -133,12 +159,86 @@ static class NewWorldMap
                 },
             });
         }
+        var nLoc = PlaceLocations(mod, ws, mapDir);
+        Console.WriteLine($"  {nLoc} place locations on their cells, each tied to its map marker");
         var nCoc = Teleports(mod, ws, mapDir);
         var (nFlag, nBill, nRule) = LodPlan(mod, mapDir, data);
         WriteBack(mod, esm, data);
         Console.WriteLine($"nwmap apply: {k} map markers, MNAM NW{ws.MapData.NorthwestCellCoords} SE{ws.MapData.SoutheastCellCoords} usable {ws.MapData.UsableDimensions} cam {ws.MapData.CameraMinHeight}/{ws.MapData.CameraMaxHeight}/{ws.MapData.CameraInitialPitch}");
         Console.WriteLine($"  {nCoc} named teleport cells with a COCMarkerHeading; LOD plan: Has Tree LOD set on {nFlag} statics, {nBill} billboards forced, {nRule} object LOD rules");
         return 0;
+    }
+
+    // A place's location (docs/design/blocks.md, "A place's location"), as Skyrim.esm gives its own (RiverwoodLocation,
+    // measured by `locationstudy`): one LCTN named as the place's record names it, its parent the region's location
+    // (RiverwoodLocation -> WhiterunHoldLocation), the keywords its kind calls for, set (XLCN) on each exterior cell the
+    // place covers; its map marker carries the location ref type MapMarkerRefType and the location lists it in its
+    // static references (LCSR: MapMarkerRefType, the marker, the worldspace, the marker's cell) and as its world
+    // location marker (MNAM, as BleakFallsBarrowLocation names its map marker). A room takes the location of the cell its
+    // outside door stands in (ArgoniaPlaces Write.RoomLocations), so a place's rooms name it too. Inputs: locations.json
+    // (mapdata.py place_locations). Rerunnable: our place locations are replaced, their cells first given back to the
+    // region's location.
+    static readonly FormKey MapMarkerRefType = FormKey.Factory("10F63C:Skyrim.esm");
+    public static readonly Dictionary<string, FormKey> LocKeyword = new()
+    {
+        ["LocTypeCity"] = FormKey.Factory("013168:Skyrim.esm"), ["LocTypeTown"] = FormKey.Factory("013166:Skyrim.esm"),
+        ["LocTypeSettlement"] = FormKey.Factory("013167:Skyrim.esm"), ["LocTypeHabitation"] = FormKey.Factory("039793:Skyrim.esm"),
+        ["LocTypeFarm"] = FormKey.Factory("018EF0:Skyrim.esm"), ["LocTypeLumberMill"] = FormKey.Factory("018EF2:Skyrim.esm"),
+        ["LocTypeMine"] = FormKey.Factory("018EF1:Skyrim.esm"), ["LocTypeDungeon"] = FormKey.Factory("0130DB:Skyrim.esm"),
+        ["LocTypeClearable"] = FormKey.Factory("0F5E80:Skyrim.esm"), ["LocSetCave"] = FormKey.Factory("0130EF:Skyrim.esm"),
+        ["LocTypeShipwreck"] = FormKey.Factory("01929F:Skyrim.esm"), ["LocTypeBanditCamp"] = FormKey.Factory("0130DF:Skyrim.esm"),
+        ["LocTypeMilitaryFort"] = FormKey.Factory("0130E7:Skyrim.esm"), ["LocSetMilitaryFort"] = FormKey.Factory("0130F1:Skyrim.esm"),
+        ["LocTypeJail"] = FormKey.Factory("01CD59:Skyrim.esm"),
+    };
+    const uint IdLocFirst = 0x091000, IdLocLast = 0x091FFF;   // idspace.py `place-locations`
+
+    static int PlaceLocations(SkyrimMod mod, Worldspace ws, string mapDir)
+    {
+        bool Ours(FormKey k) => k.ModKey == mod.ModKey && k.ID >= IdLocFirst && k.ID <= IdLocLast;
+        var parentOf = mod.Locations.Where(l => Ours(l.FormKey)).ToDictionary(l => l.FormKey, l => l.ParentLocation.FormKey);
+        foreach (var c in Cells(ws))
+            if (!c.Location.IsNull && parentOf.TryGetValue(c.Location.FormKey, out var back)) c.Location.SetTo(back);
+        foreach (var k in parentOf.Keys) mod.Locations.Remove(k);
+        var p = Path.Combine(mapDir, "locations.json");
+        if (!File.Exists(p)) return 0;
+        var regionLoc = mod.Locations.Where(l => l.EditorID?.StartsWith("ANW_Loc_") == true).ToDictionary(l => l.EditorID!, l => l.FormKey);
+        var byGrid = Cells(ws).ToDictionary(c => (c.Grid!.Point.X, c.Grid.Point.Y));
+        var markers = (ws.TopCell?.Persistent ?? []).OfType<PlacedObject>().Where(r => r.EditorID != null).ToDictionary(r => r.EditorID!);
+        var n = 0;
+        foreach (var l in Json(p).GetProperty("locations").EnumerateArray())
+        {
+            var pid = l.GetProperty("place").GetString()!;
+            var region = "ANW_Loc_" + l.GetProperty("region").GetString()!.Replace("-", "_");
+            if (!regionLoc.TryGetValue(region, out var parent)) throw new InvalidDataException($"{pid}: its region's location {region} is not in the file");
+            var id = Convert.ToUInt32(l.GetProperty("fid").GetString(), 16);
+            if (id < IdLocFirst || id > IdLocLast) throw new InvalidDataException($"{pid}: location form id {id:X6} outside {IdLocFirst:X6}..{IdLocLast:X6}");
+            var loc = new Location(new FormKey(mod.ModKey, id), Rel)
+            {
+                EditorID = "ANW_Loc_Place_" + pid.Replace("-", "_"),
+                Name = new TranslatedString(Language.English, l.GetProperty("name").GetString()),
+                ParentLocation = new FormLinkNullable<ILocationGetter>(parent),
+                Keywords = l.GetProperty("keywords").EnumerateArray().Select(k => (IFormLinkGetter<IKeywordGetter>)new FormLink<IKeywordGetter>(
+                    LocKeyword.TryGetValue(k.GetString()!, out var kf) ? kf : throw new InvalidDataException($"{pid}: keyword {k} is not known"))).ToExtendedList(),
+            };
+            if (l.TryGetProperty("marker", out var me) && me.GetString() is { } medid)
+            {
+                var m = markers.TryGetValue(medid, out var mr) ? mr : throw new InvalidDataException($"{pid}: its map marker {medid} is not in the file");
+                m.LocationRefTypes = new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>> { new FormLink<ILocationReferenceTypeGetter>(MapMarkerRefType) };
+                loc.LocationRefTypeReferencesStatic = new ExtendedList<LocationRefTypeReference>
+                {
+                    new() { LocationRefType = new FormLink<ILocationReferenceTypeGetter>(MapMarkerRefType), Ref = new FormLink<IPlacedGetter>(m.FormKey),
+                            Location = new FormLink<IComplexLocationGetter>(ws.FormKey),
+                            Grid = new P2Int16((short)Math.Floor(m.Placement!.Position.X / CELL), (short)Math.Floor(m.Placement.Position.Y / CELL)) },
+                };
+                loc.WorldLocationMarkerRef = new FormLinkNullable<IPlacedSimpleGetter>(m.FormKey);
+                loc.WorldLocationRadius = 0;
+            }
+            mod.Locations.Add(loc);
+            foreach (var c in l.GetProperty("cells").EnumerateArray())
+                if (byGrid.TryGetValue((c[0].GetInt32(), c[1].GetInt32()), out var cell)) cell.Location.SetTo(loc.FormKey);
+            n++;
+        }
+        return n;
     }
 
     static void WriteBack(SkyrimMod mod, string esm, string data)

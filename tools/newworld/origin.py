@@ -849,7 +849,7 @@ def box_check(rt: dict, made: bool = True) -> list[str]:
         bases += [rt["out"] / "plugin" / d for d in MADE_DIRS]
     for base in bases:
         for p in sorted(base.rglob("*.json*")) if base is not None and base.exists() else []:
-            if p.resolve() in covered or p.name in UNMOVED or not re.search(r"\.jsonl?$", p.name):
+            if p.resolve() in covered or p.name in UNMOVED or p.name.startswith("timelog-") or not re.search(r"\.jsonl?$", p.name):
                 continue
             if any(str(p).startswith(str(rt["out"] / w)) for w in NAV_WORK) if rt.get("out") else False:
                 continue                    # removed by the move

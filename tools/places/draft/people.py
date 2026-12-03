@@ -957,6 +957,7 @@ REST_START = ((21, 0.15), (22, 0.30), (23, 0.30), (0, 0.25))
 REST_HOURS = ((6, 0.20), (7, 0.25), (8, 0.40), (9, 0.15))
 REST_CAP = 0.25           # at most this share of a place's sleepers start their rest in one hour
 REST_MIN = 6              # a worker sleeps at least this long and eats an hour before opening
+BREAKFAST_FROM = 6        # the earliest hour breakfast falls
 TARGET_CAP = 3            # no more than three people share one wander target (rule 32)
 KEEP_DAY = {"guard", "innkeeper"}
 
@@ -1026,12 +1027,14 @@ def rest_allowed(p: dict, band: str | None = None) -> tuple[int, ...]:
 REST_START_AGE = {"child": ((20, 0.6), (21, 0.4)), "old": ((21, 0.5), (22, 0.5))}
 
 
-def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | None = None) -> dict[str, int]:
+def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | None = None,
+              kept=frozenset()) -> dict[str, int]:
     """{day key: rest start} for every person whose day the stage sets (not a guard's, the innkeeper's): each takes
     the start their hash picks (children and elders, `ages` {id: "child"|"old"}, early: REST_START_AGE; a shared
     bed by its youngest sleeper) unless that hour already holds a quarter of the place's sleepers (`cap`, guards and
     the innkeeper counted where they lie), then the nearest allowed hour with room, so no one hour puts more than a
-    quarter of the place to bed."""
+    quarter of the place to bed. A person in `kept` (a day a hand holds that this stage will give back as the hand
+    left it) is counted where they lie now and given no hour."""
     ages = ages or {}
     fixed: Counter = Counter()
     keys: dict[str, list[dict]] = {}
@@ -1041,7 +1044,7 @@ def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | No
         if s is None:
             continue
         total += 1
-        if p.get("role") in KEEP_DAY:
+        if p.get("role") in KEEP_DAY or p["id"] in kept:
             fixed[s["start"]] += 1
         else:
             keys.setdefault(day_key(p), []).append(p)
@@ -1089,6 +1092,8 @@ def _shifted(p: dict, start: int) -> list[dict] | None:
     after = next((x for x in r if x is not s and x["start"] == (s["start"] + s["hours"]) % 24), None)
     if before is None or after is None:
         return None
+    if after["kind"] == "eat":     # an earlier rest is a longer one: breakfast still falls from BREAKFAST_FROM
+        hours = max(hours, min(REST_HOURS[-1][0], (BREAKFAST_FROM - start) % 24))
     b_hours = (start - before["start"]) % 24
     a_end = (after["start"] + after["hours"]) % 24
     hours = min(hours, (a_end - start) % 24 - 1)     # a later rest is a shorter one, the morning's stop kept
@@ -1247,13 +1252,15 @@ def shift_rest(p: dict, start: int | None = None) -> bool:
     return True
 
 
-def stagger(folk: list[dict], ages: dict[str, str] | None = None) -> list[str]:
+def stagger(folk: list[dict], ages: dict[str, str] | None = None, kept=frozenset()) -> list[str]:
     """Every person's own day (own_day) from the place's rest plan (rest_plan: no more than a quarter of the place to
     bed in one hour); a hand-set day keeps its stops, with its rest moved to the planned hour and a keeper's shop kept
-    open (shift_rest, shop_open). Returns the ids retimed."""
-    plan = rest_plan(folk, ages=ages)
+    open (shift_rest, shop_open); a day in `kept` stays as it is (rest_plan). Returns the ids retimed."""
+    plan = rest_plan(folk, ages=ages, kept=kept)
     out = []
     for p in folk:
+        if p["id"] in kept:
+            continue
         start = plan.get(day_key(p))
         if p.get("routine_hand"):
             if shop_open(p) | shift_rest(p, start):

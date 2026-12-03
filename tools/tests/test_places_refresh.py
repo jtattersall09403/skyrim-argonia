@@ -43,7 +43,30 @@ def fake_tree(tmp_path, monkeypatch, ids=("a", "b")):
     monkeypatch.setattr(B, "main", build)
     monkeypatch.setattr(C, "main", check)
     monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, "current"))
+    monkeypatch.setattr(R, "ground_behind", lambda pid: False)
     return pdir, out, calls
+
+
+def test_a_place_the_world_moved_under_is_brought_level_before_the_build(tmp_path, monkeypatch):
+    """After a world rebuild a place's clear rows may name plants the world no longer places: refresh extracts its
+    ground again and runs the clearance stage first, and only for the places whose ground the world moved."""
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+    from tools.places import draft, extract
+    monkeypatch.setattr(R, "ground_behind", lambda pid: pid == "b")
+    monkeypatch.setattr(extract, "main", lambda argv: calls.append(("extract", argv)) or 0)
+    monkeypatch.setattr(draft, "main", lambda argv: calls.append(("draft", argv)) or 0)
+    assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 0
+    assert calls[:3] == [("extract", ["--ground", "b"]), ("draft", ["clearance", "b"]), ("build", ["a", "b"])]
+
+
+def test_a_failed_bring_level_builds_nothing(tmp_path, monkeypatch):
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+    from tools.places import draft, extract
+    monkeypatch.setattr(R, "ground_behind", lambda pid: True)
+    monkeypatch.setattr(extract, "main", lambda argv: 0)
+    monkeypatch.setattr(draft, "main", lambda argv: 1)
+    assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 1
+    assert calls == []
 
 
 def test_one_build_then_one_check_of_every_place(tmp_path, monkeypatch):

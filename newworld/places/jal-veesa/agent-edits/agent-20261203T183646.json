@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261203T183646",
+ "place_id": "jal-veesa",
+ "name": "a flight (MurkmirePlatformStairs01) from the north end of the landing walk 0M1146 down to the mud where the north road ends: the walk stood 0.8 m over the mud with no step, and the way in went 21 m round through the flower bed",
+ "at": "2026-12-03T18:36:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK001STEPS",
+    "base": "King of the Murkmire.esp:157332",
+    "kind": "building",
+    "pos": [
+     -85210.39,
+     175630.75,
+     519.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.11239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE",
+     "dz": 17.98
+    },
+    "why": "the north road ends at the side of the landing walk, 0.8 m above the mud with no step; a player walked 21 m round through the flower bed to its west end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:36:46Z"
+  }
+ ]
+}

@@ -1928,3 +1928,14 @@ The cause: the still was read whole. Read as six enlarged tiles it showed twelve
 skill ("The cold look") and tooling/lead-guidance.md: every judged still is read tile by tile, with a written list
 of each thing and what it rests on; a room is read from three views; the lists go with the stills at hand-over; the
 lead sends the owner no still it has not read that way; a fault is never excused as a leftover without proof.
+
+## 2026-12-03: agents do the owner's walk checks where they can
+
+The owner, in session: "This agent hand driven walk thing seems to work quite well. Plan to use it to do as many of
+my walk checks as possible as well please. But reflect as it goes along, is it working, is it getting bogged down,
+is it too buggy? If so you can stop it at some point and give me the remaining walk checks to do instead."
+
+- Every open owner walk check is first tried by an agent's hand-driven walk, its stills read by an inspector.
+- The lead judges at each session whether the walks are working (checks settled per hour, tool faults per session,
+  stills that had to be retaken); when they bog down it stops them and posts the remaining checks to the owner.
+- A check only a person can judge (feel, sound balance, taste) still goes to him, said plainly as such.

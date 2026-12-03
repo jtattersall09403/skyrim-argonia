@@ -25,7 +25,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A7 guards       a road's or a water way's threshold into a city or town has a guard's post or a stop on a guard's
                   patrol within GUARD_R (Skyrim's guards patrol out from inside; Riften alone posts one at its gate)
   A8 music       walking in along each way, the place's own music region (music/place_cells.json) begins within
-                  MUSIC_R of the threshold, not out on the road (Skyrim changes a town's music at its gate)
+                  MUSIC_R of the threshold, not out on the road (Skyrim changes a town's music at its gate); a
+                  cell holding the place's own building or door plays it wherever it stands
   A9 gates       a gate is a way through a wall: a way called a gate names the natural barrier its wall reaches on
                   each side (`wall`); a way with no wall has no stockade piece within GATE_R of its threshold
 
@@ -468,9 +469,13 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
     cells = ctx.get("music_cells")
     if kind in ROAD_KINDS and cells:
         from tools.places import music_cells as MC
+        # a cell the outline leaves out but the place's own building or door holds is the place itself: music
+        # there is right wherever it stands, so the start is judged on the outline's cells
+        own = set(MC.from_buildings(ctx.get("refs") or [])) - set(MC.from_thresholds(ctx.get("file") or {}))
+        drawn = [c for c in cells if tuple(c) not in own]
         for w in ways:
             if w.get("threshold") and len(w.get("route") or []) >= 2:
-                at = MC.starts_m(cells, w["route"], w["threshold"])
+                at = MC.starts_m(drawn, w["route"], w["threshold"])
                 if at is None:
                     out.append(f"A8 music: walking in by way {w['id']}, the place's music never starts")
                 elif at > MUSIC_R:

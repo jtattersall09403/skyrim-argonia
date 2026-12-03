@@ -188,9 +188,9 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
 - each city and town plays its piece the way Skyrim's towns inside Tamriel do (WeatherFalkreath,
   AudioExtTundraCity): a region of its own (`ANW_RegionMus_<place>`, 0x0901C0 + k) added to the cells drawn
   for it in `music/place_cells.json` (`python -m tools.places music-cells`: a drafted place's cells hold each way's
-  threshold and the town inside them, from its `approaches.json`, or the cells of its buildings until that exists;
-  so the piece starts within one cell of the threshold, as Skyrim's changes at a city's gate, and the approach check
-  A8 holds it there), else every cell its footprint circle touches, its sound data Override at priority 60 over the region's 50 and carrying the region's ambient list,
+  threshold and the town inside them, from its `approaches.json`, and every cell that holds one of its own buildings
+  or doors; so the piece starts within one cell of the threshold, as Skyrim's changes at a city's gate, plays
+  wherever the place's buildings stand, and the approach check A8 holds the outline's start there), else every cell its footprint circle touches, its sound data Override at priority 60 over the region's 50 and carrying the region's ambient list,
   its music a type of the place's one track (`ANW_MUSPlace_<slot>`) that plays day and night; a piece still `pending`
   is left out until made. The place's type sits at priority 48 with a 6 s fade, one step over the land's exploring
   types (49), as Skyrim's MUSTownTest: a lower number wins, so the place's piece takes over as the player walks in
