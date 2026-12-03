@@ -325,6 +325,19 @@ def sheet(images: list[Image.Image], cols: int, captions: list[str] | None = Non
     return out
 
 
+def legend_tile(size, lines: list[str]) -> Image.Image:
+    """A sheet's slot holding its legend: what the stills show and what they leave out."""
+    w, h = size
+    out = Image.new("RGBA", (w, h), (40, 40, 40, 255))
+    d = ImageDraw.Draw(out)
+    f = font(max(12, round(h / 18)))
+    y = h * 0.12
+    for ln in lines:
+        d.text((w * 0.06, y), ln, fill=(235, 235, 235, 255), font=f)
+        y += h / 12
+    return out
+
+
 def pair(a: Image.Image, b: Image.Image, la: str, lb: str) -> Image.Image:
     out = sheet([a, b], 2)
     d = ImageDraw.Draw(out)

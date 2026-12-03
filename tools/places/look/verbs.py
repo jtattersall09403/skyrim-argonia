@@ -236,7 +236,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "own-light": False,
-                          "no-plants": False, "stations": True})
+                          "no-plants": False, "stations": True, "no-grass": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -376,7 +376,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                 except ValueError as e:
                     why.append(str(e))
                     continue
-                c |= {"grass": bool(o.get("grass")), "space": space}
+                c |= {"grass": bool(o.get("grass")) or (verb == "strip" and not o.get("no-grass")), "space": space}
                 img, r = shot(c, th)
                 rms.append(r["ms"])
                 sco = r.get("score") or {"capture": "good"}
@@ -395,6 +395,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         timing |= {"shot_ms": rms}
         if not tiles:
             raise ValueError("along: no stop on the line had ground to stand on: " + "; ".join(x.get("why", "") for x in caps))
+        if verb == "strip":   # what the sheet does and does not show, in the slot after the last still
+            tiles.append(draw.legend_tile(tiles[0].size, STRIP_LEGEND if not o.get("no-grass") else STRIP_LEGEND_NO_GRASS))
         res = {"cam": None, "img": draw.sheet(tiles, min(3, len(tiles))) if keep else None}
         if not keep:
             png, files = save_panels(_out(place, f"{verb}-{_slug(pos[0])}"), tiles, min(3, len(tiles)))
@@ -986,6 +988,14 @@ def along_plant_fault(why) -> bool:
 STRIP_STATIONS = (300, 150, 60, 20, 0)
 STRIP_INSIDE = 15.0      # metres past the threshold: the first view inside
 STRIP_AHEAD = 40.0       # metres: each station looks this far on along the way
+STRIP_LEGEND = ["Eye-height stills, 1.7 m, along the way in.",
+                "Drawn: the land, every placed piece by its real mesh,",
+                "trees and plants, the grass the land's textures grow",
+                "(its own models, thinned with distance), water.",
+                "Not drawn: daylight and shadow, weather, fog,",
+                "people, animals, sound. Labels name pieces."]
+STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants, water. NOT the grass", "(--no-grass): the ground shows bare.",
+                                            *STRIP_LEGEND[4:]]
 
 
 def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
@@ -1010,7 +1020,12 @@ def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
                     pts = pts[::-1]
                 tail += pts
             return route + tail, thr
-    line = along_line(sc, pos)
+    if all("," in q for q in pos):   # x,y or x,y,z points (z: the walked surface, a navmesh's height, for a bridge or deck)
+        line = [[float(v) for v in q.split(",")[:3]] for q in pos]
+        if len(line) < 2 or len({len(q) for q in line}) > 1:
+            raise ValueError("strip: give two or more points, all x,y or all x,y,z")
+    else:
+        line = along_line(sc, pos)
     return line, float(sum(math.dist(a[:2], b[:2]) for a, b in zip(line, line[1:])))
 
 
@@ -1018,6 +1033,7 @@ def strip_stops(line: list, thr: float, stations: str | None) -> tuple[list[tupl
     """The strip's stands: each station so many metres out from the threshold, the threshold, and the first view
     inside; each looking STRIP_AHEAD on along the line (past its end, straight on)."""
     P = np.asarray([q[:2] for q in line], float)
+    Z = np.asarray([q[2] if len(q) > 2 else np.nan for q in line], float)   # a walked surface's height, where given
     seg = np.hypot(*(P[1:] - P[:-1]).T)
     cum = np.concatenate([[0.0], np.cumsum(seg)])
     L = float(cum[-1])
@@ -1028,7 +1044,10 @@ def strip_stops(line: list, thr: float, stations: str | None) -> tuple[list[tupl
             return (P[-1] + u * (d - L)).tolist()
         d = max(d, 0.0)
         i = min(int(np.searchsorted(cum, d, side="right")) - 1, len(seg) - 1)
-        return (P[i] + (P[i + 1] - P[i]) * ((d - cum[i]) / (seg[i] or 1.0))).tolist()
+        f = (d - cum[i]) / (seg[i] or 1.0)
+        xy = (P[i] + (P[i + 1] - P[i]) * f).tolist()
+        z = Z[i] + (Z[i + 1] - Z[i]) * f
+        return xy + [float(z) + framing.STAND_EYE] if np.isfinite(z) else xy
     ms = [float(v) for v in stations.split(",")] if stations else list(STRIP_STATIONS)
     out, labels = [], []
     for m in ms + [-STRIP_INSIDE]:
@@ -1046,6 +1065,8 @@ def along_tries(st, ahead, ground) -> list:
     d = np.asarray(ahead[:2], float) - np.asarray(st[:2], float)
     u = d / (float(np.linalg.norm(d)) or 1.0)
     on, back = (np.asarray(st[:2]) + u * ALONG_PACE).tolist(), (np.asarray(st[:2]) - u * ALONG_PACE).tolist()
+    if len(st) > 2:   # an eye over a walked surface (a navmesh's height): kept on it a pace on and back
+        return [list(st[:3]), on + [st[2]], back + [st[2]], [st[0], st[1], st[2] - framing.STAND_EYE + ALONG_LOW_EYE]]
     out = [list(st[:2]), on, back]
     h = ground.height(st[0], st[1]) if ground is not None else None
     if h is not None:

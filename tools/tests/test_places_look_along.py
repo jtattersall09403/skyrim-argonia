@@ -78,3 +78,18 @@ def test_strip_stops_skip_a_station_beyond_the_line():
     from tools.places.look import verbs
     stops, labels = verbs.strip_stops([[0.0, 0.0], [0.0, 100 * 70.0]], 100 * 70.0, "300,60,0")
     assert labels == ["60 m out", "threshold", "first view inside"]
+
+
+def test_strip_stands_on_a_walked_surface_when_the_line_carries_heights():
+    from tools.places.look import framing, verbs
+    line = [[0.0, -200 * 70.0, 500.0], [0.0, 0.0, 900.0]]   # a bridge's deck rising to the gate
+    stops, _ = verbs.strip_stops(line, 200 * 70.0, "100,0")
+    assert round(stops[0][0][2]) == round(700.0 + framing.STAND_EYE)
+    tries = verbs.along_tries(stops[0][0], stops[0][1], None)
+    assert all(len(t) == 3 for t in tries) and tries[1][2] == stops[0][0][2]
+
+
+def test_strip_legend_says_what_is_not_drawn():
+    from tools.places.look import draw, verbs
+    assert any("Not drawn" in ln for ln in verbs.STRIP_LEGEND) and any("grass" in ln for ln in verbs.STRIP_LEGEND)
+    assert draw.legend_tile((320, 240), verbs.STRIP_LEGEND).size == (320, 240)
