@@ -26,3 +26,21 @@ test('grass thins with distance instead of stopping: full near, fewer and larger
   assert.ok(GRASS_FAR >= 20000, 'a town viewed from 200 m still has grass');
   assert.equal(ringRadius(1000), 3600); assert.equal(ringRadius(9000), 10800); assert.equal(ringRadius(80000), 16000);
 });
+test('a shot standing far from the studio view grows its grass round where it stands', async () => {
+  const { growCentre, shotPin, PIN_AHEAD, ringRadius } = await import('../js/grass_rules.js');
+  const rig = { target: { x: 10, y: 20 }, dist: 800 };
+  assert.deepEqual(growCentre(rig, [1000, 2000], null), { cx: 1010, cy: 2020, d: 800 });
+  const pin = shotPin([50000, 60000, 120], [50000, 62800, 120]);
+  assert.deepEqual([pin.x, pin.y], [50000, 60000 + PIN_AHEAD]);
+  const c = growCentre(rig, [1000, 2000], pin);
+  assert.equal(c.cx, 50000);
+  assert.ok(ringRadius(c.d) >= PIN_AHEAD + 1000, 'the ring reaches back under the eye');
+});
+test('a quadrant grows its base grass under a road painted over it, and a leading layer its own', async () => {
+  const { growingTextures } = await import('../js/grass_rules.js');
+  const alpha = (v) => new Array(289).fill(v);
+  const q = { base: 'reeds', layers: [{ tex: 'road', alpha: alpha(1) }] };
+  assert.deepEqual(growingTextures(q, 3, 3), ['reeds', 'road']);
+  assert.deepEqual(growingTextures({ base: 'reeds', layers: [{ tex: 'moss', alpha: alpha(0.2) }] }, 0, 0), ['reeds']);
+  assert.deepEqual(growingTextures(null, 0, 0), []);
+});

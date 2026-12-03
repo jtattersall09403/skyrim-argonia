@@ -3,6 +3,7 @@
 // own edit log, and draw one shot from a camera the tool chose (game coordinates, Z up) into a PNG.
 import * as THREE from 'three';
 import { pendingModels, drainAll } from './objects.js';
+import { shotPin } from './grass_rules.js';
 import { cutsCanopy } from './canopy.js';
 import { findState, defaultState } from './states.js';
 
@@ -302,7 +303,12 @@ export function install(studio) {
         : new THREE.PerspectiveCamera(cam.fov || 50, w / h, cam.near ?? 10, cam.far ?? 200000);
       c.up.set(...(cam.up || [0, 0, 1])); c.position.copy(L(cam.pos)); c.lookAt(L(cam.target)); c.updateMatrixWorld(); c.updateProjectionMatrix();
       c.userData.focus = L(cam.target);
-      if (studio.ours.grass) studio.ours.grass.root.visible = !!cam.grass;
+      const grass = studio.ours.grass;
+      if (grass) {   // the grass grown round where this shot stands, not round the studio's view; unpinned after the shot
+        grass.root.visible = !!cam.grass;
+        // an agent's page grows no grass by default (it costs every other shot); a shot that asks for it switches it on
+        if (cam.grass && !cam.ortho) { grass.wasOn = grass.on; grass.on = true; grass.pin = shotPin(cam.pos, cam.target); grass.invalidate(); }
+      }
       // --no-plants: the studio's hide-plants switch for this shot (trees, plants and ground cover neither drawn nor
       // picked), so a street in the forest shows the built town; put back as it was after the shot
       const floraBack = cam.noplants && studio.floraOn?.() ? () => studio.setFlora(true) : null;
@@ -379,6 +385,7 @@ export function install(studio) {
       for (const m of hidden) m.visible = true;
       r.clippingPlanes = []; r.setScissorTest(true);
       floraBack?.();
+      if (grass?.pin) { grass.pin = null; grass.on = grass.wasOn; grass.invalidate(); }
       const info = { calls: r.info.render.calls, triangles: r.info.render.triangles, render_ms: Math.round(tr - tw), png_ms: Math.round(tid - tr), ids_ms: Math.round(tdone - tid) };
       return { png, ms: Math.round(performance.now() - t0), draw_ms: Math.round(performance.now() - tw), waits, census: counts, people: figures.map((f) => f.name), ...info, ...(idp || {}) };
     },

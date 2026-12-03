@@ -40,3 +40,28 @@ export function grassKeep(d) {
 // The ring grown round where the view looks: 50 m close up, out to the view's distance (the town one is looking at),
 // at most 230 m.
 export function ringRadius(dist) { return Math.max(3600, Math.min(16000, dist * 1.2)); }
+
+// Where the grass ring grows: round the studio view's target, or round a pinned point (an agent's shot standing in
+// the ground cover, game coordinates: the eye's ground ahead of it) so a still far from the view still has its grass.
+export function growCentre(rig, origin, pin) {
+  if (pin) return { cx: pin.x, cy: pin.y, d: pin.d };
+  return { cx: rig.target.x + origin[0], cy: rig.target.y + origin[1], d: rig.dist };
+}
+// A shot's pin: the point PIN_AHEAD on from the eye toward what it looks at, viewed from PIN_DIST, so the ring
+// (ringRadius(PIN_DIST)) covers the ground from under the eye to beyond the subject at full density.
+export const PIN_AHEAD = 2000, PIN_DIST = 1500;
+export function shotPin(pos, target) {
+  const dx = target[0] - pos[0], dy = target[1] - pos[1], L = Math.hypot(dx, dy) || 1, a = Math.min(PIN_AHEAD, L);
+  return { x: pos[0] + (dx / L) * a, y: pos[1] + (dy / L) * a, d: PIN_DIST };
+}
+
+// Which land textures grow their grass at a vertex of a quadrant, as the engine does: the quadrant's base grows its
+// grass over the whole quadrant, whatever is painted over it (a road painted over a grassy base is grown over), and an
+// alpha layer grows its grass where it is the heaviest texture at the vertex.
+export function growingTextures(q, row, col) {
+  if (!q) return [];
+  let best = q.base, sum = 0, top = 0;
+  for (const l of q.layers || []) { const a = l.alpha ? l.alpha[row * 17 + col] : 0; sum += a; if (a > top) { top = a; best = l.tex; } }
+  const lead = top > 1 - sum ? best : q.base;
+  return lead === q.base ? [q.base] : [q.base, lead];
+}

@@ -330,7 +330,10 @@ def legend_tile(size, lines: list[str]) -> Image.Image:
     w, h = size
     out = Image.new("RGBA", (w, h), (40, 40, 40, 255))
     d = ImageDraw.Draw(out)
-    f = font(max(12, round(h / 18)))
+    size = max(10, round(h / 18))
+    while size > 10 and max(d.textlength(ln, font=font(size)) for ln in lines) > w * 0.9:   # every line inside the slot
+        size -= 1
+    f = font(size)
     y = h * 0.12
     for ln in lines:
         d.text((w * 0.06, y), ln, fill=(235, 235, 235, 255), font=f)

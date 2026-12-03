@@ -401,7 +401,8 @@ class Group {
     if (this.full) { for (const fm of this.full) { fm.count = nf; fm.visible = nf > 0; } if (nf) sendInstances(this.full[0], nf); }
     if (!this.fullParts && !this.wantModel && nearest < (always || mark ? Infinity : Math.max(near * scale * 1.3, LIGHT.has(this.kind) ? farD : 0)) && this.base?.model) {
       this.wantModel = true; asked++;
-      loadModel(this.base.model, nearest, LIGHT.has(this.kind) ? 1 : 0, this.kind, this.base.water?.shallow || null,
+      // a grass ring pinned to an agent's shot (grass.js) draws the full blades: the light version keeps a few of them
+      loadModel(this.base.model, nearest, LIGHT.has(this.kind) && !this.layer.pin ? 1 : 0, this.kind, this.base.water?.shallow || null,
         this.base.alt_tex?.length ? this.base.key : null).then((parts) => {
         asked = Math.max(0, asked - 1);   // handed over in this same turn: queued below, or marked empty
         // a model that would not load is drawn as its bounds, flagged as a stand-in (the agent view hatches and lists

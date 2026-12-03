@@ -236,7 +236,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "own-light": False,
-                          "no-plants": False, "stations": True, "no-grass": False})
+                          "no-plants": False, "stations": True, "no-grass": False, "no-inside": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -359,7 +359,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     elif verb in ("along", "strip"):   # a street end to end, or a way in station by station, at eye height
         if verb == "strip":
             line, thr = strip_line(sc, place, pos)
-            stops_, labels = strip_stops(line, thr, o.get("stations"))
+            stops_, labels = strip_stops(line, thr, o.get("stations"), inside=not o.get("no-inside"))
         else:
             line = along_line(sc, pos)
             stops_ = along_stops(line, max(1, int(o.get("n", 3))))
@@ -990,12 +990,12 @@ STRIP_INSIDE = 15.0      # metres past the threshold: the first view inside
 STRIP_AHEAD = 40.0       # metres: each station looks this far on along the way
 STRIP_LEGEND = ["Eye-height stills, 1.7 m, along the way in.",
                 "Drawn: the land, every placed piece by its real mesh,",
-                "trees and plants, the grass the land's textures grow",
-                "(its own models, thinned with distance), water.",
+                "trees and plants, and the grass where the land's",
+                "textures grow it, as plain tufts at its real height.",
                 "Not drawn: daylight and shadow, weather, fog,",
                 "people, animals, sound. Labels name pieces."]
-STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants, water. NOT the grass", "(--no-grass): the ground shows bare.",
-                                            *STRIP_LEGEND[4:]]
+STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants. NOT the grass (--no-grass):",
+                                            "the ground shows bare where it grows.", *STRIP_LEGEND[4:]]
 
 
 def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
@@ -1029,7 +1029,7 @@ def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
     return line, float(sum(math.dist(a[:2], b[:2]) for a, b in zip(line, line[1:])))
 
 
-def strip_stops(line: list, thr: float, stations: str | None) -> tuple[list[tuple], list[str]]:
+def strip_stops(line: list, thr: float, stations: str | None, inside: bool = True) -> tuple[list[tuple], list[str]]:
     """The strip's stands: each station so many metres out from the threshold, the threshold, and the first view
     inside; each looking STRIP_AHEAD on along the line (past its end, straight on)."""
     P = np.asarray([q[:2] for q in line], float)
@@ -1050,7 +1050,7 @@ def strip_stops(line: list, thr: float, stations: str | None) -> tuple[list[tupl
         return xy + [float(z) + framing.STAND_EYE] if np.isfinite(z) else xy
     ms = [float(v) for v in stations.split(",")] if stations else list(STRIP_STATIONS)
     out, labels = [], []
-    for m in ms + [-STRIP_INSIDE]:
+    for m in ms + ([-STRIP_INSIDE] if inside else []):   # no inside view where the inside is another space (a city's own world)
         d = thr - m * 70.0
         if d < 0:
             continue
