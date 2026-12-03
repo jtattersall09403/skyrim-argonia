@@ -2163,6 +2163,21 @@
      "helstrom.N77C8SW1KCZADZEZ7N673NHY1G"
     ],
     "why": "the South Gate's west stockade runs into the great rock beside the road and ends in it, so the wall meets the rock with no gap to slip through (seen in the South Gate strip at 20 m out)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.BYTMNX7Q8WSC0HGGRKJYBE21WF",
+     "helstrom.HNZ57ZW8PJPXDEZKGPCPN37D2S"
+    ],
+    "why": "a red lamp hung in the crown of a great tree, as the source hangs it: its fixture sits among the branches"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "helstrom.SOUTHGATEARCH"
+    ],
+    "why": "the South Gate's arch is the gate the road passes under: the road runs through it and only its two legs stand on the edges of the road's painted bed, as a town gate stands across its road (seen in the South Gate strip at 20 m out and at the threshold)"
    }
   ],
   "accepted_faults": [
@@ -2902,7 +2917,8 @@
   "agent-20261203T055202",
   "agent-20261203T055512",
   "agent-20261203T055656",
-  "agent-20261203T060450"
+  "agent-20261203T060450",
+  "agent-20261203T064721"
  ],
  "wholesale": {
   "offset": 180.0,
