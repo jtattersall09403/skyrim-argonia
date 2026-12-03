@@ -219,7 +219,7 @@
    "owing": {
     "work": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",
     "return": "outpost-m6-m66.AK1GWM5MSAQRNZ6SGRY4J1M0NT",
-    "bed": "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG",
+    "bed": "outpost-m6-m66.LOOK039PLACE",
     "stolen": "outpost-m6-m66.BMFRARB74875FFWDVTD53KYAXX",
     "work_at": "the work stop 1 of the place's people share"
    },
@@ -316,7 +316,8 @@
   "agent-20261203T035250",
   "agent-20261203T041036",
   "agent-20261203T043931",
-  "agent-20261203T044312"
+  "agent-20261203T044312",
+  "agent-20261203T050128"
  ],
  "sap": {
   "added": [

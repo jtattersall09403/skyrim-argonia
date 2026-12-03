@@ -162,6 +162,34 @@
      "tribal-camp-m2-m68.HDSGW1N9X25C7KBF85A1849H20"
     ],
     "why": "The second flight of the Xanmeer steps up the longhouse knoll runs along the mossy rock outcrop on its north side and cuts into its foot; from below and from the door (owner 05, 02) the steps read as laid between the rocks, the way a stair is cut through a bank."
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:097696"
+    ],
+    "why": "a sack in the longhouse's carried cellar, scaled small as Dushnikh Yal's own cellar lays it among the barrels; the source's piece at the source's scale, looked at in the cellar (2026-12-03)"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:097694"
+    ],
+    "why": "a sack in the longhouse's carried cellar, scaled small as Dushnikh Yal's own cellar lays it among the barrels; the source's piece at the source's scale, looked at in the cellar (2026-12-03)"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:097E5F"
+    ],
+    "why": "a sack in the longhouse's carried cellar, scaled small as Dushnikh Yal's own cellar lays it among the barrels; the source's piece at the source's scale, looked at in the cellar (2026-12-03)"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "DushnikhYalLonghouse/Skyrim.esm:0EBA3C"
+    ],
+    "why": "a sack in the longhouse's carried cellar, scaled small as Dushnikh Yal's own cellar lays it among the barrels; the source's piece at the source's scale, looked at in the cellar (2026-12-03)"
    }
   ],
   "fit_tilt_kept": [
