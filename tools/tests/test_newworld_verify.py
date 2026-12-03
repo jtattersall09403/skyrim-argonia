@@ -149,6 +149,29 @@ def test_region_rows_catch_a_copy_that_differs_a_missing_copy_and_a_bad_border()
     assert not v.region_rows({"regions": rs}, _intent(), _plan(), "Main")[-1][2]
 
 
+def test_region_rows_plan_a_copy_for_each_region_of_the_isles_scenery_box():
+    # the mainland's sea at 0,0 shows on the isle as scenery: the isle holds its copy, and it is planned, not unplanned
+    plan = _plan(); plan["isles"][0]["scenery_box"] = [-2, -2, 14, 14]
+    rs = _regions() + [_reg("ANW_Region_sea_isle", "Isle")]
+    assert all(r[2] for r in v.region_rows({"regions": rs}, _intent(), plan, "Main"))
+    assert not v.region_rows({"regions": _regions()}, _intent(), plan, "Main")[0][2]   # its copy missing
+    assert not v.region_rows({"regions": rs}, _intent(), _plan(), "Main")[0][2]        # beyond the scenery box: unplanned
+
+
+def test_shore_wave_markers_leave_the_catalogue_rows_and_are_counted(tmp_path):
+    wave = {"edid": "AMBWaterCoastWavesLP", "sig": "SoundMarker", "base": "0DB6E1:Skyrim.esm", "model": ""}
+    tree = {"edid": "TreeX", "sig": "TREE", "base": "1:X.esp", "model": "a.nif"}
+    waves, rest = v.shore_split([wave, tree, dict(wave, sig="STAT")])
+    assert waves == [wave] and len(rest) == 2
+    (tmp_path / "refs/shore").mkdir(parents=True)
+    (tmp_path / "refs/shore/manifest.json").write_text('{"refs": 1}')
+    rows = []
+    rep = type("R", (), {"row": lambda self, *a: rows.append(a)})()
+    v.shore_row(rep, waves, tmp_path)
+    v.shore_row(rep, [], tmp_path)
+    assert rows[0][3] and not rows[1][3]
+
+
 def test_cover_rows_count_every_worldspace_and_scenery_clean():
     clean = {"navm": 0, "actors": 0, "doors": 0, "markers": 0, "persistent": 0}
     H = {"worlds": [{"edid": "Main", "own_cells": 2, "scenery_cells": 1, "scenery_dirty": clean},
