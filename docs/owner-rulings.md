@@ -1798,3 +1798,15 @@ hand.
   NPCs as well... surely we *can* if and when we want to". Researched and built as a face generator.
 - Generated people vary in body as well as face, and the two match: "Not just faces! Matching bodies too. You can
   vary parameters for bodies as well".
+
+## 2026-12-03: voices for Argonians (lead's call while he was away, on his #118 words)
+
+- His words: "Voices for race and sex - only one for each combination? ... That's still going to sound pretty bad."
+- Decided by the lead, for him to overrule: Argonians take from fourteen male and thirteen female voice types of the
+  game that carry a full set of shared lines and read as neutral, dealt across each place by age and standing so
+  that neighbours and households differ; the native Argonian voice stays the most common. The Nord, Khajiit, guard,
+  bandit and haughty-elf voices are never used.
+- The ceiling, said to him: only the two native voices sound Argonian, and one to three in a hundred shared lines
+  name Skyrim or Nords. King of the Murkmire's six Argonian voices stay unused: its terms forbid any use.
+- Open for him: whether to ask King of the Murkmire's author for leave to use its voices; whether we may make our
+  own Argonian bark voices (that would be new art).
