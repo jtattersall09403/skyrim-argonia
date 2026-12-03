@@ -991,8 +991,94 @@ def diff(before: dict[str, str], after: dict[str, str], owns: dict | None = None
     return counts, bad
 
 
-def run(stage: str, place_id: str, places: Path = io.PLACES, bundles: Path = io.BUNDLES, log=print) -> dict:
-    """Run one stage on the standing files of a place. Returns {file: {changed, added, removed}}."""
+OWN_PROOF = ("add", "quests", "streets")   # stages that prove what they made themselves (adds.py) or own their file whole
+GATE_ADDS = ("land.jsonl",)               # a file where a new row beside a kept one would seam: new rows are asked for too
+
+
+def edited(pdir: Path) -> bool:
+    """Whether hands have worked on the place (an agent's look commit or an owner's studio save): then a stage is
+    narrow unless told otherwise. A place no hand has touched (a first draft) takes each stage whole."""
+    pdir = Path(pdir)
+    return any(any((pdir / d).glob("*.json")) for d in ("agent-edits", "edits") if (pdir / d).is_dir())
+
+
+def _lines(rel: str, text: str) -> dict:
+    """{row key: its line} of a jsonl file, keyed as `_rows` keys them."""
+    out = {}
+    for line in text.splitlines():
+        if line.strip():
+            out[next(iter(_rows(rel, line)))] = line
+    return out
+
+
+def narrow(pdir: Path, before: dict[str, str], only: set[str], kept: dict, tag: str, log=print) -> dict[str, list]:
+    """A narrow run over a place hands have worked on: every row that stood before the run and that the stage changed
+    or took out goes back byte for byte, unless its id is named in `only`; new rows stay (in `GATE_ADDS` files they
+    go too, unless named). A room's space.json the stage changed goes back. Each file keeps its bytes when nothing of
+    the stage's is left in it. Returns {file: [the rows it would have changed]} and logs one line per file."""
+    pdir = Path(pdir)
+    after = snapshot(pdir)
+    would: dict[str, list] = {}
+    for rel in sorted(set(before) | set(after)):
+        a, b = before.get(rel), after.get(rel)
+        if a == b or rel == "place.json" or (rel in kept and kept[rel] is None):
+            continue
+        p = pdir / rel
+        hand = set(kept.get(rel) or ())
+        if rel.endswith(".json"):
+            if a is not None and rel.split("/")[-2] not in only:
+                would.setdefault(rel, []).append(rel.split("/")[-2])
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(a, encoding="utf-8")
+            continue
+        la, lb = _lines(rel, a or ""), _lines(rel, b or "")
+        out, off = [], []
+        for k, line in la.items():
+            if k in hand:                     # a hand's write beside the run stands, a removal too
+                if k in lb:
+                    out.append(lb[k])
+                continue
+            if k in lb and lb[k] == line:
+                out.append(line)
+                continue
+            if str(k) in only:
+                if k in lb:
+                    out.append(lb[k])
+                continue
+            off.append(k)
+            out.append(line)
+        for k, line in lb.items():
+            if k in la:
+                continue
+            if rel in GATE_ADDS and str(k) not in only and k not in hand:
+                off.append(k)
+                continue
+            out.append(line)
+        if not off:
+            continue
+        would[rel] = off
+        if a is not None and out == list(la.values()):
+            p.write_text(a, encoding="utf-8")
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("".join(x + "\n" for x in out), encoding="utf-8")
+    if would and before.get("place.json") is not None and after.get("place.json") != before["place.json"]:
+        # the stage's record in place.json speaks of the rows it was not let change: it stays as it stood
+        (pdir / "place.json").write_text(before["place.json"], encoding="utf-8")
+    for rel, ks in would.items():
+        log(f"{tag}: narrow (hands have worked on the place): {len(ks)} standing rows of {rel} left as they stand, "
+            f"which the stage would change: {', '.join(map(str, ks[:6]))}{' ...' if len(ks) > 6 else ''}; "
+            f"name them with --only, or --whole for the whole pass")
+    return would
+
+
+def run(stage: str, place_id: str, places: Path = io.PLACES, bundles: Path = io.BUNDLES, log=print,
+        only: set[str] | None = None, whole: bool | None = None) -> dict:
+    """Run one stage on the standing files of a place. Returns {file: {changed, added, removed}}.
+
+    On a place hands have worked on (`edited`) a stage is narrow by default (`narrow`): it adds what is new and
+    changes or removes a standing row only when `only` names its id; `whole` gives the first-draft pass over every
+    row (a row a hand placed still stands as the hand left it: `hands.keep_placed`)."""
     if stage not in OWNS:
         raise StageError(f"no stage {stage}: one of {', '.join(STAGES)}")
     from tools.places import hands
@@ -1018,6 +1104,8 @@ def run(stage: str, place_id: str, places: Path = io.PLACES, bundles: Path = io.
         raise
     kept = g.settle()
     guard.__exit__(None, None, None)
+    if stage not in OWN_PROOF and not (whole if whole is not None else not edited(pdir)):
+        narrow(pdir, before, set(only or ()), kept, f"draft {stage} {place_id}", log)
     counts, bad = diff(before, snapshot(pdir), OWNS[stage], kept)
     if bad:
         g.revert(before)

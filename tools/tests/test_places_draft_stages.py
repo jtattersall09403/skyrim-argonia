@@ -502,3 +502,27 @@ def test_clearance_lets_go_a_hand_row_whose_plant_is_gone_and_keeps_the_owners(f
     stages.run("clearance", "fx", fx / "places", fx / "bundles", log=said.append)
     assert gone not in rows(p) and his in rows(p)
     assert any("let go" in str(s) and "T.esm:0GONE0" in str(s) for s in said)
+
+
+@pytest.mark.parametrize("stage", ["seating", "pieces", "people", "lights", "stations", "sap"])
+def test_a_stage_on_a_place_hands_worked_on_leaves_standing_rows(fx, stage):
+    """Once a hand has worked on a place (an agent edit or an owner save), a stage is narrow: every standing row it
+    would change or take out stays byte for byte (Helstrom: seating reseated 609 carried rows laid free, pieces put
+    back swaps a hand made, people re-spread 24 routines); `whole` gives the first-draft pass again."""
+    pdir = fx / "places/fx"
+    ep = pdir / "spaces/exterior/refs.jsonl"
+    ext = rows(ep)
+    for r in ext:                                   # every row stirred, as hands leave a place
+        r["seat"] = {"mode": "free", "dz": 0.0}
+        r["pos"] = [r["pos"][0], r["pos"][1], r["pos"][2] + 7.0]
+    _write(ep, ext)
+    (pdir / "agent-edits").mkdir(exist_ok=True)
+    (pdir / "agent-edits/agent-x.json").write_text("{}")
+    before = stages.snapshot(pdir)
+    stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None)
+    after = stages.snapshot(pdir)
+    old, new = stages._lines("x.jsonl", before["spaces/exterior/refs.jsonl"]), stages._lines("x.jsonl", after["spaces/exterior/refs.jsonl"])
+    assert all(new.get(k) == v for k, v in old.items())
+    assert stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}
+    if stage == "seating":
+        assert stages.run(stage, "fx", fx / "places", fx / "bundles", log=lambda *_: None, whole=True)

@@ -202,7 +202,7 @@ def main(argv: list[str]) -> int:
     from tools.places.draft import stages
     from tools.places.seat import reseat_place
     for st in let_go["stages"]:
-        stages.run(st, pid, log=lambda *_: None)
+        stages.run(st, pid, log=lambda *_: None, whole=True)   # the site moved: every row laid again
         print(f"  stage {st}: laid again")
     print(f"  seat: {reseat_place(pid)} refs moved")
     return 0

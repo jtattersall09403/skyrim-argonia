@@ -49,8 +49,9 @@ def ext(fx):
 
 
 def run(fx, stage):
+    """The stage's whole pass (a hand's row stands even in it); the narrow default is tested in the stages' tests."""
     logs = []
-    stages.run(stage, "fx", fx / "places", fx / "bundles", log=logs.append)
+    stages.run(stage, "fx", fx / "places", fx / "bundles", log=logs.append, whole=True)
     return logs
 
 

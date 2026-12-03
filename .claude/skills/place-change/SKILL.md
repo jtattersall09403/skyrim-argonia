@@ -37,6 +37,11 @@ changes (the lead continues it); a change is as narrow as it can be correct.
   Height alone; a nudge of 1, 10 or 50 units is the panel's Move a little.
 - A rule's output is changed by its stage alone: `python3 -m tools.places draft <stage> <place_id>` changes only the
   rows the stage owns, leaves every other row byte for byte and prints the rows changed per file.
+- On a place hands have worked on (any file in `agent-edits/` or `edits/`) a stage is narrow: it adds what is new
+  and leaves every standing row as it stands, naming in one line per file the rows it would have changed. Give
+  `--only <id,id>` to let it change those rows, or `--whole` for the first-draft pass over every row (a row a hand
+  placed still stands as the hand left it). `add` and `quests` prove their own rows and are always narrow; `refresh`
+  runs `clearance` whole, as the world moved under the place. A second run changes nothing.
 
 | Stage | Run it when | Skill |
 |---|---|---|

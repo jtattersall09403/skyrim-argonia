@@ -56,7 +56,7 @@ def test_a_place_the_world_moved_under_is_brought_level_before_the_build(tmp_pat
     monkeypatch.setattr(extract, "main", lambda argv: calls.append(("extract", argv)) or 0)
     monkeypatch.setattr(draft, "main", lambda argv: calls.append(("draft", argv)) or 0)
     assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 0
-    assert calls[:3] == [("extract", ["--ground", "b"]), ("draft", ["clearance", "b"]), ("build", ["a", "b"])]
+    assert calls[:3] == [("extract", ["--ground", "b"]), ("draft", ["clearance", "b", "--whole"]), ("build", ["a", "b"])]
 
 
 def test_a_failed_bring_level_builds_nothing(tmp_path, monkeypatch):

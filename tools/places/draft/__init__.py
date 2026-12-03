@@ -58,12 +58,17 @@ def main(argv: list[str]) -> int:
         ground.apply(stages.Standing(ids[0]), dry=True)
         return 0
     if argv[0] == "join" or argv[0] in stages.STAGES:
-        if len(argv) != 2:
+        # --whole: the first-draft pass over every row; --only <id,...>: the standing rows the stage may change
+        whole = True if "--whole" in argv else None
+        only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv and argv.index("--only") + 1 < len(argv) else None
+        rest = [a for i, a in enumerate(argv) if a not in ("--whole", "--only") and not (i and argv[i - 1] == "--only")]
+        if len(rest) != 2:
             print(USAGE, file=sys.stderr)
             return 2
+        argv = rest
         stage = "streets" if argv[0] == "join" else argv[0]
         try:
-            counts = stages.run(stage, argv[1])
+            counts = stages.run(stage, argv[1], only=only, whole=whole)
         except stages.StageError as e:
             print(str(e), file=sys.stderr)
             return 1
@@ -90,9 +95,9 @@ def main(argv: list[str]) -> int:
         print(f"draft {ids[0]}: whole draft forced: {force or 'no reason given'}")
     counts = draft(ids[0], force=force is not None)
     from tools.places.draft import walk
-    counts["primitives"] = stages.run("primitives", ids[0])  # before the network: a collision box is a solid of it
+    counts["primitives"] = stages.run("primitives", ids[0], whole=True)  # before the network: a collision box is a solid of it
     # joins, rehomed sleepers, streets and patrols laid on the built network; it leaves the files seated and canonical
     counts["network"] = walk.join(ids[0])
-    counts["jail"] = stages.run("jail", ids[0])  # its release point is the arrival the join lays
+    counts["jail"] = stages.run("jail", ids[0], whole=True)  # its release point is the arrival the join lays
     print(json.dumps(counts, indent=1))
     return 0

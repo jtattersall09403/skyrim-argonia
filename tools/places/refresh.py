@@ -75,7 +75,7 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
             continue
         print(f"refresh {pid}: the world under its ground moved: its ground bundle extracted again, then the "
               "clearance stage", flush=True)
-        rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid])
+        rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid, "--whole"])
         if rc:
             print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)
             return rc, done
