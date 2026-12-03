@@ -46,6 +46,6 @@ touch his rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX, 1C08XYCB (bed roll
   Accepted (streets, approach rows): boardwalk widths (A3 ruling), inside views, east way's far mark = the town.
 
 ## Last checks (2026-12-03, level with the rebuilt world)
-- lvl-refresh4: 19/19. Bedtimes 21:3, 22:6, 23:6, 0:6 (#118 item 15). Open: the north road ends at the side of
-  the landing walk 0M1146, 0.8 m up, no step (the walk detours 21 m west through the lupines); `steps` cannot
-  read that walkway's deck (walkway05.nif: deck_rect None), so the flight there waits on that tool.
+- lvl-refresh6: 19/19. Bedtimes 21:3, 22:6, 23:6, 0:6 (#118 item 15; the stage knows whole hours only). North
+  road: flight LOOK001STEPS off the landing walk 0M1146's north end, path.add.northroad (dirt) over the road's last
+  40 m to its foot, bench LOOK077 moved off it; road to threshold walks 2086 u (was 3601). Nothing open.

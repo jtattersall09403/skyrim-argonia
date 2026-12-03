@@ -1,0 +1,178 @@
+{
+ "save_id": "agent-20261203T184713",
+ "place_id": "jal-veesa",
+ "name": "the north road ends at the landing walk and its new flight (the way's blocked_by names them); the bench at the road's end moved 4.4 m south-west off the road, still beside it",
+ "at": "2026-12-03T18:47:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "path.edit",
+   "path": {
+    "id": "jal-veesa.path.add.northroad",
+    "kind": "path",
+    "width": 256.0,
+    "style": "dirt",
+    "from": "the major road from Reed-Sill Weir (350)",
+    "to": "the flight up onto the landing walk (LOOK001STEPS)",
+    "laid": "the world road's own line over its last 40 m, where its dirt gave way to mud and grass, then on from where it ends to the foot of the flight up onto the landing walk, so the road is seen to lead onto the walks (north way in, #118)",
+    "points": [
+     [
+      -87121.9,
+      176719.9
+     ],
+     [
+      -86624.3,
+      176476.2
+     ],
+     [
+      -86124.5,
+      176230.4
+     ],
+     [
+      -85626.9,
+      175984.6
+     ],
+     [
+      -85450.0,
+      175840.0
+     ],
+     [
+      -85300.0,
+      175715.0
+     ]
+    ],
+    "blocked_by": {
+     "jal-veesa.0M11462GXWRVBZRVJ08TVMZBSE": "the road ends at the landing walk: the walk is where it leads",
+     "jal-veesa.LOOK001STEPS": "the road ends at the foot of the flight up onto the landing walk"
+    }
+   },
+   "before": {
+    "id": "jal-veesa.path.add.northroad",
+    "kind": "path",
+    "width": 256.0,
+    "style": "dirt",
+    "from": "the major road from Reed-Sill Weir (350)",
+    "to": "the flight up onto the landing walk (LOOK001STEPS)",
+    "laid": "the world road's own line over its last 40 m, where its dirt gave way to mud and grass, then on from where it ends to the foot of the flight up onto the landing walk, so the road is seen to lead onto the walks (north way in, #118)",
+    "points": [
+     [
+      -87121.9,
+      176719.9
+     ],
+     [
+      -86624.3,
+      176476.2
+     ],
+     [
+      -86124.5,
+      176230.4
+     ],
+     [
+      -85626.9,
+      175984.6
+     ],
+     [
+      -85450.0,
+      175840.0
+     ],
+     [
+      -85300.0,
+      175715.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T18:47:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK077PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85519.0,
+     175813.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85380.0,
+     175982.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T18:47:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK077PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85380.0,
+     175982.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85658.0,
+     175644.0,
+     496.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T18:47:13Z"
+  }
+ ]
+}
