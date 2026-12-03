@@ -31,6 +31,10 @@
   bamboo read as the mud house outside; else mats and hides, or the Keeba plans). Houses losing a household:
   .13 (Chaleeka, Meesha-Rul, Opaxi), .16 (Vexaa, Gojeel-Mur), .14 (Hameel-Jo, Teexu-Ri), .11 (Wahzeel), .6 (Nuxeeka).
 
+- 29 Root Talk House: its inner door 9B6CBWETV7ZYACEKGZNQ8TPD84 is a plain door for now; it becomes a load door
+  again (to exterior helstrom.RPOUTROOTTALKHOUSE, to_pos -70519,66411,200) when that outer door exists.
+- Room names on HR01, HR02, HR03, HR06, HR10 are the Helstrom agent's: keep them.
+
 ## Decisions
 - Facing by trade and framed (lead, 2026-12-03): dado boards, rail on each seam, the trade above; reed over boards.
 - The hide banner (00GV_Banner01) hangs at a slant from its pole: not used as a stretched hide.
