@@ -73,22 +73,10 @@ def swap_of(base_key: str | None) -> list[dict] | None:
                                  if a.get("textures") else None)} for a in alt), key=lambda a: (a["shape"], a["index"] or 0))
 
 
-def drop_emissive(root: Path) -> dict:
-    """Remove each cached model (its GLB and side file) that has an emissive material, so that only those are made
-    again, from the converter as it now stands, when next asked for; every other cached model is kept."""
-    files, models = 0, set()
-    for side in (Path(root) / "mesh").rglob("*.json"):
-        try:
-            m = json.loads(side.read_text())
-        except (OSError, ValueError):
-            continue
-        if not any(x.get("emissive") for x in m.get("materials") or []):
-            continue
-        models.add(m.get("model"))
-        for f in (side, side.with_suffix(".glb")):
-            f.unlink(missing_ok=True)
-        files += 1
-    return {"dropped": files, "models": len(models)}
+def stale(meta: dict) -> bool:
+    """A cached model the converter would now write differently though its key is the same: one with an emissive
+    material written under another EMIT_VERSION (a glow drawn as a flat grey light over a tree's leaves)."""
+    return any(x.get("emissive") for x in meta.get("materials") or []) and meta.get("emit") != _mesh.EMIT_VERSION
 
 
 def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -> dict:
@@ -105,12 +93,12 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
         key = _key((key + f"|swap{_mesh.SWAP_VERSION}:" + json.dumps(swap, sort_keys=True)).encode(), _mesh.VERSION)
     glb = cache.path("mesh", key, f"l{level}.glb" if level < 1 else f"l{level}v{_mesh.LIGHT_VERSION}.glb")
     side = glb.with_suffix(".json")
-    if glb.exists() and side.exists():
+    if glb.exists() and side.exists() and not stale(m := json.loads(side.read_text())):
         cache.touch(glb)
-        return json.loads(side.read_text()) | {"glb": str(glb)}
+        return m | {"glb": str(glb)}
     with cache.lock(key):
-        if glb.exists() and side.exists():
-            return json.loads(side.read_text()) | {"glb": str(glb)}
+        if glb.exists() and side.exists() and not stale(m := json.loads(side.read_text())):
+            return m | {"glb": str(glb)}
         if not found:
             data, meta = _mesh.placeholder(bounds, "not found in the NewWorld profile (no loose file, no archive)")
         else:
