@@ -183,7 +183,8 @@ People of one place look and sound like different people, as a Skyrim village's 
   (the record's texture lighting is set from it), so head and body never part at the neck; the distance counts
   height and build too. A row's `look` pins any choice by hand. The source person gives only body, kit and behaviour data,
   never the face. Each person is also built
-  on a source person of their own: one source person serves one person of a place, while the held sources of that
+  on a source person of their own, a townsperson of the held sources (never a creature on a person's race, such as
+  King of the Murkmire's Bog Blight or a Naga, nor a base that attacks on sight: `draft/people.py` `usable`): one source person serves one person of a place, while the held sources of that
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
   household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
   play machine, laid by the final deploy).
