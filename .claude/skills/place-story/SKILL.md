@@ -93,8 +93,7 @@ deed says, off the place's own ground. A place in `communion_rules.no_communion`
 A `draft.add` row: `space` (a room) or none (outside), `need` (the need's seq), `name` where the player must read
 it (a container), `tier`, `why`; owner, lock, key and contents are a stock row (`place-stock`). Choose a base the
 source or the marsh's mods hold that reads as the thing. A thing shown by several pieces (moss hung from a walk, a
-heap of offal stones, nets on a rack) is one or two clumps at the spot its words name, each piece its own turn and
-height, never a run strung at even spacing along the whole structure it hangs on (`place-adapt`, loose things).
+heap of offal stones) stands at the spot its words name, laid as `place-adapt` lays loose things.
 Point the need's `rests` at it. Outside, it stands on ground that carries its whole footprint; the tools move one
 that does not, and `draft check` fails one with no ground under part of it. A thing set on another names that row's
 id in `on` with `dz`. A map marker a story names is a row on `Skyrim.esm:000010` with `map_marker` (the name the map
