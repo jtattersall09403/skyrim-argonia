@@ -33,8 +33,9 @@ def test_bethesdas_hinged_sign_and_statics_stay():
 
 
 def test_every_disc_sign_places_the_still_copy():
-    discs = [s for s in own_bases.SIGNS.values() if "WallHanging01" in s["model"] or "wallhanging01" in s["model"]]
-    assert discs and all(s["model"] == "argonia/still/" + DISC.lower() for s in discs)
+    discs = {k: s for k, s in own_bases.SIGNS.items() if "wallhanging01" in s["model"].lower()}
+    assert discs and all(s["model"] == ("argonia/sway/" if k in own_bases.SWAY_BASES else "argonia/still/") + DISC.lower()
+                         for k, s in discs.items())
 
 
 def test_no_base_of_ours_set_to_stay_falls():
@@ -91,4 +92,4 @@ def test_a_swaying_base_places_the_swaying_copy(monkeypatch):
     monkeypatch.setattr(own_bases, "SWAY_BASES", {key})
     assert own_bases.still_model(DISC, key) == "argonia/sway/" + DISC.lower()
     assert own_bases.still_model(DISC, "ArgoniaOwn.esp:FFFFFF") == "argonia/still/" + DISC.lower()
-    assert still.sway_bases() == set()                                        # the default: every disc hangs still
+    assert still.sway_bases() == {"ArgoniaOwn.esp:00D214"}                   # the spell-seller's disc, for the comparison
