@@ -980,24 +980,6 @@
     "check": "streets",
     "ids": [
      "A4",
-     "north",
-     "inside"
-    ],
-    "why": "the Hist is seen at the north walk's open stretch, the one composed first view inside (from -87534,174403 on the bridge, the roots and crown over the walk's head; still 052752276-0272); at 15 m the walk is still under the stair's own roof and ferns."
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "A4",
-     "rootworm",
-     "inside"
-    ],
-    "why": "the rootworm way comes in on the same north walk; its composed view of the Hist is the north walk's (from -87534,174403, still 052752276-0272); one composed first view inside is enough (lead ruling A4)."
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "A4",
      "stormhold",
      "inside"
     ],
@@ -2100,7 +2082,8 @@
   "agent-20261203T051636",
   "agent-20261203T052644",
   "agent-20261203T054741",
-  "agent-20261203T060321"
+  "agent-20261203T060321",
+  "agent-20261203T071451"
  ],
  "wholesale": {
   "offset": 470.0,
