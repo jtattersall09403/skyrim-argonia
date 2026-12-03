@@ -721,13 +721,22 @@ def at_thresholds(ways: list[dict], roads: list[dict], thresholds: list) -> None
     """A place with designed ways in (approaches.json) is entered at their thresholds: a road's way in moves to the
     designed threshold that stands on that road (within REACH of its line), the nearest one to where the road first
     passes a structure, so the approach's own dressing outside the gate (an outskirts camp, a ruin by the road) is
-    never read as the town's edge."""
-    pts = {r["id"]: r["pts"] for r in roads}
+    never read as the town's edge. A road with no threshold of its own that ends at a junction with one that has
+    (a side road joining the gate road outside the town) is entered by that road's threshold."""
+    pts = {r["id"]: r["pts"] for r in roads if len(r.get("pts") or []) >= 2}
+
+    def on_road(P):
+        return [t for t in thresholds if min(seg_dist(t, P[q - 1], P[q]) for q in range(1, len(P))) < REACH]
+
+    def joined(P):
+        ends = (P[0], P[-1])
+        return [Q for Q in pts.values() if Q is not P
+                and any(math.hypot(e[0] - f[0], e[1] - f[1]) < 64.0 for e in ends for f in (Q[0], Q[-1]))]
     for w in ways:
         P = pts.get(w.get("road")) or []
         if w.get("kind") != "road" or len(P) < 2:
             continue
-        on = [t for t in thresholds if min(seg_dist(t, P[q - 1], P[q]) for q in range(1, len(P))) < REACH]
+        on = on_road(P) or [t for Q in joined(P) for t in on_road(Q)]
         if on:
             t = min(on, key=lambda t: math.hypot(t[0] - w["at"][0], t[1] - w["at"][1]))
             w["at"] = [r1(t[0]), r1(t[1])]
