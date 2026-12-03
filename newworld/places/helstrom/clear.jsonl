@@ -204,6 +204,7 @@
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-79463.6,64792.7,301.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:643C55"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-79455.8,56548.9,297.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:586E78"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-75157.8,54889.7,279.1],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:555ACD"}
+{"base":"ArgoniaNewWorld.esm:0023B4","pos":[-75129,54538.9,269.9],"by":"agent","why":"it grew inside the South Gate's east stockade (helstrom-approaches way 1)","ref":"ArgoniaNewWorld.esm:294DF6"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-73880.3,53858.3,303.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:68A2AD"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-72959.6,57602.4,283],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:347EE0"}
 {"base":"ArgoniaNewWorld.esm:0023B4","pos":[-72827.3,58689.2,262.5],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:5350B0"}

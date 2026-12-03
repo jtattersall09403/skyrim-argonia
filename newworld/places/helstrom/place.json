@@ -1745,14 +1745,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.BYTMNX7Q8WSC0HGGRKJYBE21WF",
-     "helstrom.HNZ57ZW8PJPXDEZKGPCPN37D2S"
-    ],
-    "why": "a red lamp hung in the crown of a great tree, as the source hangs it: its fixture sits among the branches"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "01Ship/Black Marsh.esm:23D540",
      "helstrom.LOOK582SWAP"
     ],
@@ -2163,6 +2155,14 @@
      "helstrom.LOOK683PLACE"
     ],
     "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SOUTHGATESTOCKADEW2",
+     "helstrom.N77C8SW1KCZADZEZ7N673NHY1G"
+    ],
+    "why": "the South Gate's west stockade runs into the great rock beside the road and ends in it, so the wall meets the rock with no gap to slip through (seen in the South Gate strip at 20 m out)"
    }
   ],
   "accepted_faults": [
