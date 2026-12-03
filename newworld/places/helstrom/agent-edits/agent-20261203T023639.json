@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261203T023639",
+ "place_id": "helstrom",
+ "name": "the arrival 25 m outside the South Gate on road 266, facing the gate",
+ "at": "2026-12-03T02:36:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ARRIVALSOUTHGATE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ARRIVALSOUTHGATE",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -76030.0,
+     54740.0,
+     160.2
+    ],
+    "rot": [
+     0,
+     0,
+     0.0316
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 160.2
+    },
+    "why": "owner #118: the arrival at Helstrom's main entrance, the South Gate, facing north into the city (arrival.json)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T02:36:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.ARRIVALSOUTHGATE",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -76463.0,
+     52896.0,
+     150.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.21101
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the arrival 25 m outside the South Gate on road 266, facing the gate (owner #118; docs/design/places/helstrom-approaches.md, way 1): fast travel and the travel power land here, as Skyrim's cities land a traveller in sight of the gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T02:36:39Z"
+  }
+ ]
+}

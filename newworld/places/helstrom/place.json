@@ -2107,6 +2107,62 @@
      "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR"
     ],
     "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure (SHUTDOOR01, 08)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR19",
+     "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR08",
+     "helstrom.74Z82C6WE1QR64B7X6N7PYS5D2"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR08",
+     "helstrom.C5WWYN4F2Z79097WNBZABE3EVP"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design, looked at with the figure"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SHUTDOOR20",
+     "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9"
+    ],
+    "why": "a shut static door set in the doorway of a house with no room (owner #118: an honest shut shell with no prompt): it stands in its entrance's mouth by design"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.COUNCILENTRANCE",
+     "helstrom.COUNCILHOUSE"
+    ],
+    "why": "the council house is the city's own tower house: its Velothi entrance is set into the tower's wall as every such house of Helstrom's is built, the two meshes joined where the entrance meets the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.COUNCILENTRANCE2",
+     "helstrom.COUNCILHOUSE"
+    ],
+    "why": "the council house's second entrance, for its back door, set into the tower's wall as the first is: the two meshes joined where the entrance meets the wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "01ArgonianHouseinside.13/King of the Murkmire.esp:1C1D1D",
+     "helstrom.LOOK683PLACE"
+    ],
+    "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
    }
   ],
   "accepted_faults": [
@@ -2562,7 +2618,7 @@
  },
  "ground": {
   "bundle": "ground.helstrom",
-  "sha": "cb72b48a62996c3977116f30c4dcec54348bdf1e17875e6001d0e235540ed0ce",
+  "sha": "fda23a7177d4de0967dfb5491932b6e5289d06ebc8f9a7a54e8e39ebc13a8e57",
   "stamp": "5450d013b0bdaa01"
  },
  "source": {
@@ -2822,7 +2878,9 @@
   "agent-20261203T015204",
   "agent-20261203T020359",
   "agent-20261203T020912",
-  "agent-20261203T021005"
+  "agent-20261203T021005",
+  "agent-20261203T023553",
+  "agent-20261203T023639"
  ],
  "wholesale": {
   "offset": 180.0,
