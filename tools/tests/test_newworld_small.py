@@ -170,6 +170,7 @@ def test_the_small_world_writes_the_travel_menu_under_its_own_tree_not_the_track
     monkeypatch.setattr(T, "PROVING_GROUND", T.PROVING_GROUND)
     assert small._spec("src:newworld/sources/travel/menu.json") == "out:newworld-small/travel/menu.json"
     monkeypatch.setattr(T, "DB", T.DB)
+    monkeypatch.setattr(small, "PATCHES", {"PROVING_GROUND": None})      # not the walk checks' or the start's patches: other tests read them
     root = tmp_path / "small"
     small.reroot(root)
     assert T.MENU == root / "travel/menu.json" and T.PROVING_GROUND is None and T.MENU != small.MENU_DIR / "menu.json"
