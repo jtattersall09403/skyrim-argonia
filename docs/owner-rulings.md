@@ -1862,3 +1862,29 @@ He added: the design will touch other things, place records and cosmetic or mino
 (never the story's key shape or functional points; things like where in the city a person is found may change).
 "Thoroughly figure out everything this work touches and do whatever is necessary to leave the whole in a 100%
 consistent state."
+
+## 2026-12-03 (#118, in session): the session ends by a loop of deploy and agent walks, hand-driven
+
+The agent's in-game walk experiment succeeded, so the owner replaced "one build at the end": "1. Get to the point
+where you think you've delivered everything 2. Build & deploy such that everything is in the game on the play
+machine 3. Do the agent hand-driven walks to check it all and record issues/things that are incomplete/not
+delivered fully/etc 4. Loop back to 1. Continue the loop until everything is verifiably delivered (to the extent
+that you and agents can do that - some things may only be possible for me to check, but I think you can also
+include 'feel' and vibe checks)". "Do it as efficiently as possible, e.g. one 'walk' could test multiple things
+... you definitely shouldn't have to shut down the machine or start a new game or whatever for every walk."
+
+On the tick: "keep that up during that loop as well, as I can imagine it could very easily become inefficient or
+low quality by accident so you'll need to be really on it."
+
+On how the walks check: "don't drift into any blind script stuff as part of the checks, we want it to be
+hand-driven by agents throughout, the blind script checks have almost always been useless. Even the things ruling
+about what's visible in a capture, agents can do a lot of that themselves by judging the image."
+
+The rule, for this session's work on #118:
+- An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a
+  capture, on a walk sheet; feel is judged too and marked as the walker's impression.
+- A walk is a route that checks many items in one loaded game; the walker moves and sets the hour by console.
+- No scripted route, no automatic verdict on a capture, no pass computed from state where an eye can look. The
+  console reads only what the eye cannot see (a lock, an owner).
+- Build-time records checks stay a gate on the build and are never evidence of delivery in the game.
+- The play machine is used only when the owner is not streaming.
