@@ -1,0 +1,3087 @@
+{
+ "save_id": "agent-20261203T031817",
+ "place_id": "helstrom",
+ "name": "idle markers at the market stalls, the Xanmeer's braziers and the landing; the arrival-moment and town-scene stops; the porters' stack and the levy's post at the pier head",
+ "at": "2026-12-03T03:18:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLELOOKFAR01",
+    "base": "Skyrim.esm:016C95",
+    "kind": "marker",
+    "pos": [
+     -63496.0,
+     47784.0,
+     158.0
+    ],
+    "rot": [
+     0,
+     0,
+     5.23154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a look-far marker at the end of the jetty, on its walk: a fisher or a porter stands and watches the water, as Skyrim's docks do (rule 33)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE02",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -68750.1,
+     51490.3,
+     178.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.97226
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEWARMHANDS03",
+    "base": "Skyrim.esm:04240B",
+    "kind": "marker",
+    "pos": [
+     -87791.4,
+     89172.6,
+     267.6
+    ],
+    "rot": [
+     0,
+     0,
+     4.76423
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a warm-hands marker by the Xanmeer's brazier, on the plaza's walk: a pilgrim warms their hands at the fire before the climb (rule 33)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE04",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -82351.8,
+     71527.3,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.86995
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE05",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -68301.8,
+     50837.1,
+     174.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.14798
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE06",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -81843.1,
+     71223.1,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.10486
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE07",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -69989.7,
+     51924.3,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEWARMHANDS08",
+    "base": "Skyrim.esm:04240B",
+    "kind": "marker",
+    "pos": [
+     -87478.3,
+     89462.6,
+     267.6
+    ],
+    "rot": [
+     0,
+     0,
+     6.09177
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a warm-hands marker by the Xanmeer's brazier, on the plaza's walk: a pilgrim warms their hands at the fire before the climb (rule 33)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.IDLEBROWSE09",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     -68192.0,
+     51735.3,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.20755
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a browse marker at the market stall, on Market Street's walk before it: a buyer looks over the goods (rule 33)"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68750.1,
+     51490.3,
+     178.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.97226
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68727.1,
+     51480.5,
+     178.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.97226
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE04",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82351.8,
+     71527.3,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.86995
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82327.9,
+     71519.9,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.86995
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE05",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68301.8,
+     50837.1,
+     174.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.14798
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68298.1,
+     50861.9,
+     174.5
+    ],
+    "rot": [
+     0,
+     0,
+     0.14798
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 4,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE06",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81843.1,
+     71223.1,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.10486
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81820.7,
+     71234.3,
+     184.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.10486
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 5,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE07",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -69989.7,
+     51924.3,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -69985.8,
+     51899.6,
+     199.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.98578
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 6,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.IDLEBROWSE09",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68192.0,
+     51735.3,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.20755
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68193.6,
+     51710.4,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.20755
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 7,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK1",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63250.0,
+     47830.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 16,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK2",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63195.0,
+     47862.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 17,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK3",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -63222.0,
+     47846.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 18,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK4",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -63290.0,
+     47800.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.2
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 19,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
+    "name": "Neeshal",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+       "radius": 384
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
+    "name": "Neeshal",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "partner"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 20,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+    "name": "Fuleeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK647SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK647SWAP",
+       "radius": 128
+      },
+      "start": 23,
+      "hours": 6
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 5,
+      "hours": 3
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LOOK001PLACE",
+       "radius": 384
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 2
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+    "name": "Fuleeka",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.16",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.16",
+    "bed": {
+     "space": "01ArgonianHouseinside.16",
+     "ref": "helstrom.LOOK647SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -86550.5,
+      73353.1
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "ref": "helstrom.LOOK647SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 5,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.16",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 21,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS",
+    "name": "Tzalun",
+    "base_from": "Black Marsh North.esp:082C96",
+    "role": "guard",
+    "shift": "day",
+    "home": "LevyPost",
+    "bed": {
+     "space": "LevyPost",
+     "ref": "helstrom.LOOK588SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -65615.9,
+      75087.9
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -65615.9,
+       75087.9
+      ],
+      [
+       -65018.0,
+       74436.0
+      ],
+      [
+       -65068.0,
+       73986.0
+      ],
+      [
+       -71040.0,
+       73996.7
+      ],
+      [
+       -71296.0,
+       74059.6
+      ],
+      [
+       -71808.0,
+       74287.6,
+       226.1
+      ],
+      [
+       -72512.0,
+       74819.6
+      ],
+      [
+       -72832.0,
+       74918.6
+      ],
+      [
+       -73022.8,
+       74891.2
+      ],
+      [
+       -73544.4,
+       74701.0
+      ],
+      [
+       -75200.0,
+       74585.3
+      ],
+      [
+       -75391.5,
+       74499.8
+      ],
+      [
+       -75577.4,
+       74356.8
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -78528.0,
+       74437.1
+      ],
+      [
+       -79360.0,
+       74559.1
+      ],
+      [
+       -80128.0,
+       74969.7
+      ],
+      [
+       -80640.0,
+       75001.1
+      ],
+      [
+       -81524.9,
+       74421.8
+      ],
+      [
+       -81984.0,
+       73792.0
+      ],
+      [
+       -82072.0,
+       73904.0
+      ],
+      [
+       -81984.0,
+       73792.0
+      ],
+      [
+       -81524.9,
+       74421.8
+      ],
+      [
+       -80640.0,
+       75001.1
+      ],
+      [
+       -80128.0,
+       74969.7
+      ],
+      [
+       -79360.0,
+       74559.1
+      ],
+      [
+       -78528.0,
+       74437.1
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75577.4,
+       74356.8
+      ],
+      [
+       -75391.5,
+       74499.8
+      ],
+      [
+       -75200.0,
+       74585.3
+      ],
+      [
+       -73544.4,
+       74701.0
+      ],
+      [
+       -73022.8,
+       74891.2
+      ],
+      [
+       -72832.0,
+       74918.6
+      ],
+      [
+       -72512.0,
+       74819.6
+      ],
+      [
+       -71808.0,
+       74287.6,
+       226.1
+      ],
+      [
+       -71296.0,
+       74059.6
+      ],
+      [
+       -71040.0,
+       73996.7
+      ],
+      [
+       -65068.0,
+       73986.0
+      ],
+      [
+       -65018.0,
+       74436.0
+      ]
+     ]
+    },
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "LevyPost",
+       "ref": "helstrom.LOOK588SWAP",
+       "radius": 128
+      },
+      "start": 22,
+      "hours": 11
+     },
+     {
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -64040.0,
+        48170.0,
+        158.0
+       ],
+       "radius": 128
+      },
+      "start": 9,
+      "hours": 6
+     },
+     {
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65615.9,
+        75087.9
+       ],
+       "radius": 256
+      },
+      "start": 15,
+      "hours": 6
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "LevyPost",
+       "ref": "King of the Murkmire.esp:85F7C6",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 1
+     }
+    ],
+    "household": {
+     "id": "helstrom.household.levy-camp",
+     "relation": "head"
+    }
+   },
+   "before": {
+    "id": "helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS",
+    "name": "Tzalun",
+    "base_from": "Black Marsh North.esp:082C96",
+    "role": "guard",
+    "shift": "day",
+    "home": "LevyPost",
+    "bed": {
+     "space": "LevyPost",
+     "ref": "helstrom.LOOK588SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -65615.9,
+      75087.9
+     ],
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.guard",
+      "rank": 0
+     }
+    ],
+    "patrol": {
+     "points": [
+      [
+       -65615.9,
+       75087.9
+      ],
+      [
+       -65018.0,
+       74436.0
+      ],
+      [
+       -65068.0,
+       73986.0
+      ],
+      [
+       -71040.0,
+       73996.7
+      ],
+      [
+       -71296.0,
+       74059.6
+      ],
+      [
+       -71808.0,
+       74287.6,
+       226.1
+      ],
+      [
+       -72512.0,
+       74819.6
+      ],
+      [
+       -72832.0,
+       74918.6
+      ],
+      [
+       -73022.8,
+       74891.2
+      ],
+      [
+       -73544.4,
+       74701.0
+      ],
+      [
+       -75200.0,
+       74585.3
+      ],
+      [
+       -75391.5,
+       74499.8
+      ],
+      [
+       -75577.4,
+       74356.8
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -78528.0,
+       74437.1
+      ],
+      [
+       -79360.0,
+       74559.1
+      ],
+      [
+       -80128.0,
+       74969.7
+      ],
+      [
+       -80640.0,
+       75001.1
+      ],
+      [
+       -81524.9,
+       74421.8
+      ],
+      [
+       -81984.0,
+       73792.0
+      ],
+      [
+       -82072.0,
+       73904.0
+      ],
+      [
+       -81984.0,
+       73792.0
+      ],
+      [
+       -81524.9,
+       74421.8
+      ],
+      [
+       -80640.0,
+       75001.1
+      ],
+      [
+       -80128.0,
+       74969.7
+      ],
+      [
+       -79360.0,
+       74559.1
+      ],
+      [
+       -78528.0,
+       74437.1
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -77618.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75918.0,
+       73936.0
+      ],
+      [
+       -75577.4,
+       74356.8
+      ],
+      [
+       -75391.5,
+       74499.8
+      ],
+      [
+       -75200.0,
+       74585.3
+      ],
+      [
+       -73544.4,
+       74701.0
+      ],
+      [
+       -73022.8,
+       74891.2
+      ],
+      [
+       -72832.0,
+       74918.6
+      ],
+      [
+       -72512.0,
+       74819.6
+      ],
+      [
+       -71808.0,
+       74287.6,
+       226.1
+      ],
+      [
+       -71296.0,
+       74059.6
+      ],
+      [
+       -71040.0,
+       73996.7
+      ],
+      [
+       -65068.0,
+       73986.0
+      ],
+      [
+       -65018.0,
+       74436.0
+      ]
+     ]
+    },
+    "routine": [
+     {
+      "start": 9,
+      "hours": 12,
+      "kind": "patrol",
+      "at": {
+       "space": "exterior",
+       "pos": [
+        -65615.9,
+        75087.9
+       ],
+       "radius": 256
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "LevyPost",
+       "ref": "King of the Murkmire.esp:85F7C6",
+       "radius": 512
+      }
+     },
+     {
+      "start": 22,
+      "hours": 11,
+      "kind": "sleep",
+      "at": {
+       "space": "LevyPost",
+       "ref": "helstrom.LOOK588SWAP",
+       "radius": 128
+      }
+     }
+    ],
+    "household": {
+     "id": "helstrom.household.levy-camp",
+     "relation": "head"
+    }
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 22,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
+    "name": "Deetsa-Hul",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.7",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.7",
+    "bed": {
+     "space": "01ArgonianHouseinside.7",
+     "ref": "helstrom.LOOK518SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -70959.1,
+      54982.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "ref": "helstrom.LOOK518SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 6
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      },
+      "start": 6,
+      "hours": 1
+     },
+     {
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LANDINGSTACK1",
+       "radius": 384
+      },
+      "start": 7,
+      "hours": 8
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      },
+      "start": 15,
+      "hours": 3
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      },
+      "start": 18,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      },
+      "start": 19,
+      "hours": 5
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
+    "name": "Deetsa-Hul",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.7",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.7",
+    "bed": {
+     "space": "01ArgonianHouseinside.7",
+     "ref": "helstrom.LOOK518SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -70959.1,
+      54982.8
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "ref": "helstrom.LOOK518SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 23,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
+    "name": "Hixee-Ra",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK694SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "HelstromXanmeer",
+     "ref": "helstrom.MKEJBGPS6J4R8DHGQACHWASZF8",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK694SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3",
+       "radius": 256
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      },
+      "start": 11,
+      "hours": 7
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      },
+      "start": 18,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      },
+      "start": 19,
+      "hours": 5
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
+    "name": "Hixee-Ra",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.2",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.2",
+    "bed": {
+     "space": "01ArgonianHouseinside.2",
+     "ref": "helstrom.LOOK694SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "HelstromXanmeer",
+     "ref": "helstrom.MKEJBGPS6J4R8DHGQACHWASZF8",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "ref": "helstrom.LOOK694SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 18,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.2",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 5,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.7",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 24,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
+    "name": "Shuxeeta",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside",
+    "bed": {
+     "space": "01ArgonianHouseinside",
+     "ref": "helstrom.LOOK653PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93014.8,
+      80250.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "ref": "helstrom.LOOK653PLACE",
+       "radius": 128
+      },
+      "start": 22,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      },
+      "start": 6,
+      "hours": 1
+     },
+     {
+      "kind": "work",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.LANDINGSTACK1",
+       "radius": 384
+      },
+      "start": 7,
+      "hours": 8
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      },
+      "start": 15,
+      "hours": 5
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 1
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
+    "name": "Shuxeeta",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "resident",
+    "home": "01ArgonianHouseinside",
+    "bed": {
+     "space": "01ArgonianHouseinside",
+     "ref": "helstrom.LOOK653PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93014.8,
+      80250.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 22,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "ref": "helstrom.LOOK653PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 25,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+    "name": "Ekaneesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 8,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT",
+       "radius": 384
+      },
+      "start": 9,
+      "hours": 2
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+    "name": "Ekaneesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.3",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.3",
+    "bed": {
+     "space": "01ArgonianHouseinside.3",
+     "ref": "helstrom.LOOK510SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -93938.8,
+      76182.4
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "ref": "helstrom.LOOK510SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 11,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.3",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ",
+       "radius": 512
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 26,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
+    "name": "Meeja-Tsoi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.5",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.5",
+    "bed": {
+     "space": "01ArgonianHouseinside.5",
+     "ref": "helstrom.LOOK674PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85366.5,
+      82764.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "ref": "helstrom.LOOK674PLACE",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 7
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      },
+      "start": 7,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+       "radius": 256
+      },
+      "start": 8,
+      "hours": 3
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      },
+      "start": 11,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      },
+      "start": 19,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 4
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
+    "name": "Meeja-Tsoi",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.5",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.5",
+    "bed": {
+     "space": "01ArgonianHouseinside.5",
+     "ref": "helstrom.LOOK674PLACE",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -85366.5,
+      82764.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 9,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "ref": "helstrom.LOOK674PLACE",
+       "radius": 128
+      }
+     },
+     {
+      "start": 9,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 10,
+      "hours": 9,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.5",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01Ship",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 27,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
+    "name": "Ooxa-Leet",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK634SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "HelstromXanmeer",
+     "ref": "helstrom.5X19NV63ZB88EBJBXXXR8W5SGN",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK634SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 7
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 7,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3",
+       "radius": 256
+      },
+      "start": 8,
+      "hours": 3
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 11,
+      "hours": 8
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 19,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 4
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
+    "name": "Ooxa-Leet",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "kin"
+    },
+    "base_from": "Black Marsh.esm:02A1EE",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK634SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "HelstromXanmeer",
+     "ref": "helstrom.5X19NV63ZB88EBJBXXXR8W5SGN",
+     "radius": 256
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 7,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK634SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 9,
+      "hours": 10,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 19,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 20,
+      "hours": 4,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.15",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 28,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+    "name": "Kuxeesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK633SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK633SWAP",
+       "radius": 128
+      },
+      "start": 0,
+      "hours": 6
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 6,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 7,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW",
+       "radius": 256
+      },
+      "start": 8,
+      "hours": 3
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      },
+      "start": 11,
+      "hours": 9
+     },
+     {
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 20,
+      "hours": 1
+     },
+     {
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      },
+      "start": 21,
+      "hours": 3
+     }
+    ]
+   },
+   "before": {
+    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
+    "name": "Kuxeesh",
+    "household": {
+     "id": "helstrom.household.01ArgonianHouseinside.9",
+     "relation": "head"
+    },
+    "base_from": "Black Marsh.esm:00FF4D",
+    "role": "resident",
+    "home": "01ArgonianHouseinside.9",
+    "bed": {
+     "space": "01ArgonianHouseinside.9",
+     "ref": "helstrom.LOOK633SWAP",
+     "radius": 128
+    },
+    "work": {
+     "space": "exterior",
+     "pos": [
+      -74216.2,
+      65751.6
+     ],
+     "radius": 1024
+    },
+    "services": [],
+    "faction_ranks": [
+     {
+      "faction": "helstrom.crime",
+      "rank": 0
+     },
+     {
+      "faction": "helstrom.town",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 0,
+      "hours": 6,
+      "kind": "sleep",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "ref": "helstrom.LOOK633SWAP",
+       "radius": 128
+      }
+     },
+     {
+      "start": 6,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 7,
+      "hours": 13,
+      "kind": "wander",
+      "at": {
+       "space": "exterior",
+       "ref": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z",
+       "radius": 512
+      }
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 3,
+      "kind": "wander",
+      "at": {
+       "space": "01ArgonianHouseinside.9",
+       "radius": 1024
+      }
+     }
+    ]
+   },
+   "call": "fault",
+   "space": "exterior",
+   "n": 29,
+   "stroke": 8,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63250.0,
+     47830.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63295.0,
+     47770.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 9,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63195.0,
+     47862.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63240.0,
+     47802.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 31,
+   "stroke": 10,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63222.0,
+     47846.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63267.0,
+     47786.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 32,
+   "stroke": 11,
+   "at": "2026-12-03T03:18:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63290.0,
+     47800.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.2
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63335.0,
+     47740.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.2
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 33,
+   "stroke": 12,
+   "at": "2026-12-03T03:18:17Z"
+  }
+ ]
+}

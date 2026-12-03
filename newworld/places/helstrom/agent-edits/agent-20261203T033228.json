@@ -1,0 +1,844 @@
+{
+ "save_id": "agent-20261203T033228",
+ "place_id": "helstrom",
+ "name": "point sounds at the landings, the lodge and the Xanmeer's braziers; the porters' stack along the pier; one thing per household at its door",
+ "at": "2026-12-03T03:32:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK1",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63295.0,
+     47770.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK1",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63403.2,
+     47726.2,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK2",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63240.0,
+     47802.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.63
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK2",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63270.8,
+     47655.8,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK3",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK3",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -63267.0,
+     47786.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK3",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -63337.0,
+     47691.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.63028
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK4",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -63335.0,
+     47740.0,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.2
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK4",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -63504.8,
+     47780.2,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.35949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDLANDINGLAP",
+    "base": "Skyrim.esm:0DCE8A",
+    "kind": "marker",
+    "pos": [
+     -63268.0,
+     47600.0,
+     150.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "boats lapping against the city landing's pier, where the raft-masters' boats moor"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDROOTLAP",
+    "base": "Skyrim.esm:0DCE8A",
+    "kind": "marker",
+    "pos": [
+     -68960.0,
+     52936.0,
+     150.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water lapping at the root pool's west lip, where the rootworm surfaces"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDLODGEDOOR",
+    "base": "Skyrim.esm:100F8B",
+    "kind": "marker",
+    "pos": [
+     -62214.5,
+     46619.1,
+     200.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge heard at its door: talk and cups from the hold"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDLODGEHOLD",
+    "base": "Skyrim.esm:100F8E",
+    "kind": "marker",
+    "pos": [
+     5945.0,
+     5656.0,
+     8110.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the boatmen's lodge's hold full of talk, by its cooking pot"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDEMBERS1",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "marker",
+    "pos": [
+     -87981.0,
+     89182.0,
+     330.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers crackling in the brazier at the Xanmeer's foot"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SNDEMBERS2",
+    "base": "Skyrim.esm:0355A4",
+    "kind": "marker",
+    "pos": [
+     -87514.0,
+     89649.0,
+     320.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "embers crackling in the brazier at the Xanmeer's foot"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERS1",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "clutter",
+    "pos": [
+     -74504.7,
+     62954.8,
+     351.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the feather-trappers hang their catch to dry by their door: feathers of the Murkwood birds, sorted in bundles (living towns: one thing per household)"
+   },
+   "n": 15,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH11FEATHERS2",
+    "base": "King of the Murkmire.esp:0C1E5E",
+    "kind": "clutter",
+    "pos": [
+     -74503.6,
+     62999.8,
+     346.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the feather-trappers hang their catch to dry by their door: feathers of the Murkwood birds, sorted in bundles (living towns: one thing per household)"
+   },
+   "n": 16,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH12URN1",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -75166.5,
+     68992.2,
+     212.6
+    ],
+    "rot": [
+     0,
+     0,
+     3.73778
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the jar-makers' sealed jars set out by their door, waiting for the sap-tappers' carriers (living towns: one thing per household)"
+   },
+   "n": 17,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH12URN2",
+    "base": "King of the Murkmire.esp:0A3262",
+    "kind": "clutter",
+    "pos": [
+     -75220.5,
+     68992.6,
+     212.6
+    ],
+    "rot": [
+     0,
+     0,
+     4.43778
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the jar-makers' sealed jars set out by their door, waiting for the sap-tappers' carriers (living towns: one thing per household)"
+   },
+   "n": 18,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH12URN3",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -75197.9,
+     69043.7,
+     212.6
+    ],
+    "rot": [
+     0,
+     0,
+     5.63778
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the jar-makers' sealed jars set out by their door, waiting for the sap-tappers' carriers (living towns: one thing per household)"
+   },
+   "n": 19,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH10FISHRACK",
+    "base": "Skyrim.esm:0A56FD",
+    "kind": "clutter",
+    "pos": [
+     -74083.2,
+     64521.8,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.42514
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the fishers' rack of drying fish and their nets by the door (living towns: one thing per household)"
+   },
+   "n": 20,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH10NETBASKET",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -74086.3,
+     64369.5,
+     168.0
+    ],
+    "rot": [
+     0,
+     0,
+     5.43753
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the fishers' rack of drying fish and their nets by the door (living towns: one thing per household)"
+   },
+   "n": 21,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH14RAFTHULL",
+    "base": "King of the Murkmire.esp:0E8D65",
+    "kind": "clutter",
+    "pos": [
+     -83446.3,
+     73649.6,
+     177.6
+    ],
+    "rot": [
+     0,
+     0,
+     5.70848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the raft-builders' boat on the ground beside their house, its hull being worked (living towns: one thing per household)"
+   },
+   "n": 22,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH16HIDERACK",
+    "base": "King of the Murkmire.esp:0AAE85",
+    "kind": "clutter",
+    "pos": [
+     -86529.4,
+     73094.9,
+     200.1
+    ],
+    "rot": [
+     0,
+     0,
+     3.99624
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the hide-curers' hide stretched on its frame by their door, where they scrape it (living towns: one thing per household; a tanning rack the household works)"
+   },
+   "n": 23,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.HH13EGGBASKET",
+    "base": "Journey to Baan Malur.esp:2E4CF5",
+    "kind": "clutter",
+    "pos": [
+     -79907.1,
+     70197.0,
+     192.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.73786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the egg-tenders' clutch basket by their door, the morning's gathering (living towns: one thing per household)"
+   },
+   "n": 24,
+   "stroke": 3,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HH11FEATHERS1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74504.7,
+     62954.8,
+     351.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74545.5,
+     63000.9,
+     326.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 4,
+   "at": "2026-12-03T03:32:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HH11FEATHERS2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74503.6,
+     62999.8,
+     346.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74553.0,
+     62721.0,
+     326.0
+    ],
+    "rot": [
+     0,
+     0,
+     4.73768
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 5,
+   "at": "2026-12-03T03:32:28Z"
+  }
+ ]
+}
