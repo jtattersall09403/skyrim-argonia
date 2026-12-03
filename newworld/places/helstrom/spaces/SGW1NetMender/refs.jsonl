@@ -1,2 +1,42 @@
 {"id":"helstrom.T90CRW8M84Y3J91K2ZJ17XF2K8","src":"Here There Be Monsters - Curse of Cipactli.esp:056629","removed":true}
-{"id":"helstrom.YVG6VSVD1N3800ZEZ7KRZ8Z5HR","edid":null,"base":"Here There Be Monsters - Curse of Cipactli.esp:029DC6","kind":"door","pos":[-172,100,4],"rot":[0,0,5.2359877],"scale":1,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:029EE5","door":{"to_space":"exterior","to_ref":"helstrom.PHTF1EGF6EXCCZBWPS706G3HR4","to_pos":[-76213.4,55723.1,234.45],"to_rot":[0.0,0.0,4.65344],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.YVG6VSVD1N3800ZEZ7KRZ8Z5HR","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[-172,100,4],"rot":[0,0,5.2359877],"scale":1,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:029EE5","door":{"to_space":"exterior","to_ref":"helstrom.PHTF1EGF6EXCCZBWPS706G3HR4","to_pos":[-76213.4,55723.1,234.45],"to_rot":[0.0,0.0,4.65344],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EE4","src":"Here There Be Monsters - Curse of Cipactli.esp:029EE4","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EE6","src":"Here There Be Monsters - Curse of Cipactli.esp:029EE6","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EE7","src":"Here There Be Monsters - Curse of Cipactli.esp:029EE7","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EE8","src":"Here There Be Monsters - Curse of Cipactli.esp:029EE8","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EE9","src":"Here There Be Monsters - Curse of Cipactli.esp:029EE9","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EEA","src":"Here There Be Monsters - Curse of Cipactli.esp:029EEA","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EEB","src":"Here There Be Monsters - Curse of Cipactli.esp:029EEB","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EEC","src":"Here There Be Monsters - Curse of Cipactli.esp:029EEC","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EED","src":"Here There Be Monsters - Curse of Cipactli.esp:029EED","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EEE","src":"Here There Be Monsters - Curse of Cipactli.esp:029EEE","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EEF","src":"Here There Be Monsters - Curse of Cipactli.esp:029EEF","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF0","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF0","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF1","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF1","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF2","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF2","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF3","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF3","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF4","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF4","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF5","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF5","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF6","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF6","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF7","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF7","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF8","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF8","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EF9","src":"Here There Be Monsters - Curse of Cipactli.esp:029EF9","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EFA","src":"Here There Be Monsters - Curse of Cipactli.esp:029EFA","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EFB","src":"Here There Be Monsters - Curse of Cipactli.esp:029EFB","removed":true}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029EFC","src":"Here There Be Monsters - Curse of Cipactli.esp:029EFC","removed":true}
+{"id":"helstrom.RPSGW1001","base":"King of the Murkmire.esp:0105DC","kind":"building","pos":[46.8,-22.0,17.5],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the room: a mud hut inside, of the mud house outside","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1002","base":"King of the Murkmire.esp:00AF44","kind":"static","pos":[-138.5,68.0,88],"rot":[0.0,0.0,5.23599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the timber frame of the doorway","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1003","base":"King of the Murkmire.esp:0158D7","kind":"static","pos":[-177.6,103.2,124],"rot":[1.5708,4.18879,0.0],"scale":1.1,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"planks closing the doorway behind the door","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1004","base":"Skyrim.esm:035F49","kind":"static","pos":[176.7,-97.0,4],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Mulaxi-Re's smoking fire, banked low under the hood","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1004L","base":"King of the Murkmire.esp:025D3D","kind":"light","pos":[163.6,-113.7,41],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:035F49 gives"}
+{"id":"helstrom.RPSGW1005","base":"Skyrim.esm:0A56FD","kind":"static","pos":[279.0,40.2,4],"rot":[0.0,0.0,3.66519],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a rack of fish smoking beside the fire","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1006","base":"King of the Murkmire.esp:0259DB","kind":"furniture","pos":[-125.1,-199.8,4],"rot":[0.0,0.0,3.66519],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Mulaxi-Re's bed, away from the smoke","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1007","base":"Skyrim.esm:10CD5B","kind":"static","pos":[46.9,278.2,4],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a barrel of fish brought up for smoking","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1008","base":"Skyrim.esm:10CD5B","kind":"static","pos":[106.8,245.9,4],"rot":[0.0,0.0,2.79253],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second barrel of fish","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1009","base":"King of the Murkmire.esp:08EADB","kind":"clutter","pos":[198.8,121.2,4],"rot":[0.0,0.0,2.44346],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a basket of smoked fish ready for the market","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1010","base":"King of the Murkmire.esp:0259F8","kind":"static","pos":[75.7,-211.9,4],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the table where the fish are gutted and split","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1011","base":"ccBGSSSE001-Fish.esm:000F25","kind":"clutter","pos":[72.1,-198.2,67],"rot":[0.0,0.0,2.61799],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a fish split for the rack","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1012","base":"ccBGSSSE001-Fish.esm:000F25","kind":"clutter","pos":[78.7,-236.7,67],"rot":[0.0,0.0,3.31613],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another, waiting its turn","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1013","base":"King of the Murkmire.esp:0259E1","kind":"furniture","pos":[10.8,-174.4,4],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a stool at the gutting table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1014","base":"Skyrim.esm:02D847","kind":"clutter","pos":[109.9,-202.8,67],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the table to work by","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPSGW1014L","base":"Skyrim.esm:0B735D","kind":"light","pos":[109.3,-205.4,50.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 gives"}

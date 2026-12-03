@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261203T190850",
+ "place_id": "helstrom",
+ "name": "the barrel out of the doorway, into the entry's far corner",
+ "at": "2026-12-03T19:08:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "King of the Murkmire.esp:76831E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6946.133,
+     -5269.81,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     5.9831862
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6760.133,
+     -5499.81,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     5.9831862
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T19:08:50Z"
+  }
+ ]
+}
