@@ -7,7 +7,8 @@ row's id, an added row's minted id included) `dz` over that row's origin, carrie
 its building); in a room it stands where `pos` puts it (a room's floor is the source's, so its height is measured off
 the floor-standing piece beside it and given). `walk` is a walkway's deck height where its mesh's top is a rail;
 `stop` marks the thing a travel stop's handler works at (`rootworm-stop` on a root pool); `lock` is the ref's lock
-({level, key, flags}); `name` the name the game shows on looking at it; `need` the story need it meets, by seq;
+({level, key, flags}); `flags` the reference's own flags (`visible_when_distant` on a landmark; a room's door and a
+map marker are persistent besides); `name` the name the game shows on looking at it; `need` the story need it meets, by seq;
 `map_marker` the name a map marker shows on the world map (the row's base is Skyrim's map marker, 000010). Its id is
 minted from its `key` (the first run pins each row its key, so another row added or removed never shifts its id) and its base; `id_base` keeps the id a row was first
 minted from when its base is swapped in place (the ids the stories rest on stay). The whole draft adds them; on a drafted place
@@ -120,13 +121,13 @@ def rows(place_id: str, dec: dict, bases: dict) -> list[tuple[str, dict]]:
                 seat["carrier"] = a["within"]
         row = {"id": ident(place_id, a, k), "base": a["base"], "kind": a.get("kind", "furniture"),
                "pos": [float(a["pos"][0]), float(a["pos"][1]), z], "rot": [0.0, 0.0, float(a.get("rot_z", 0.0))],
-               "scale": float(a.get("scale", 1.0)), "layer": "place", "flags": [], "src": None,
-               "seat": seat, "why": a.get("why", "")}
+               "scale": float(a.get("scale", 1.0)), "layer": "place", "flags": list(a.get("flags") or []),
+               "src": None, "seat": seat, "why": a.get("why", "")}
         row.update({f: a[f] for f in FIELDS if a.get(f) is not None})
         if a.get("map_marker"):
             row["map_marker"] = {"$type": "MapMarker", "Flags": "Visible", "Name": a["map_marker"]}
         if a.get("map_marker") or a.get("room"):
-            row["flags"] = ["persistent"]
+            row["flags"] = sorted(set(row["flags"]) | {"persistent"})
         if seat["mode"] == "ground":
             f = geom.foot(row, bases)
             if f:

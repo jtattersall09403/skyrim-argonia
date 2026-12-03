@@ -81,15 +81,25 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
      stop, or only the town-wide wander spot) is in their own home's room or outdoors, split so the whole place's
      day lands on town-life section 7's "Day indoors" for its kind (a city 73%, a town 63%, a stronghold or camp 64%,
-     a village or farm 40%): the work rooms count first and the tradeless make up the rest. The stage prints the
-     place's share indoors at 13:00 and 21:00 beside the measure.
+     a village or farm 40%): the work rooms count first, elders and children with a room of their own keep the
+     homes (the people source's `age_band` old or child), and the other tradeless make up the rest. The stage
+     prints the place's share indoors at 13:00 and 21:00 beside the measure.
      Nobody's day is spent at the inn.
-   - The late evening (the last wander, from 20) goes first to the inn or lodge for its guests, as Skyrim's inns
-     take theirs (town-life section 10): the kind's share of the adults (`people.INN_GUESTS`: a city 15%, a town
-     26%, a village or anything smaller 50%), never more than the venue takes: half of its seats and standing spots
-     (idle markers), counted from its own pieces round its way in (`stages.venue`), less its own people. A Skyrim
-     inn takes 2 to 9 residents at its busiest hour and is never half full. Guests are chosen by hash, people with a
-     trade twice as likely. Everyone else is at their own home, another household's home or outdoors by the kind's
+   - A trade's hours are its building's: a `draft.add` row naming people in `work_for` (a net frame, a wheel, a
+     vat, a counter, a council bench) takes `work_hours` [open, close] (a close of 24 is midnight), and each person
+     it names works there for those hours, at that thing. A person named by several rows works each for its hours,
+     in order, with their day stop between (an elder at the assembly's bench 9 to 12 and in her own hall 13 to 19).
+     A home's thing to do (a loom, a mending bench, a child's toys) is a `work_for` row in the home with the hours
+     its elder or child keeps there. A trade with no row of its own keeps 8 to 20 at its work stop.
+   - The late evening (the last wander, from 20) goes first to the place's hearths for their guests, as Skyrim's
+     inns take theirs (town-life section 10). The hearths are every room an innkeeper works in and the rooms
+     place.json `draft.hearths` names (an eating house open late). The guests are the kind's share of the adults
+     (`people.INN_GUESTS`: a city 15%, a town 26%, a village or anything smaller 50%), never more than each hearth
+     takes: half of its seats and standing spots (idle markers), counted from its own pieces round its way in
+     (`stages.venues`), less its own people. A Skyrim inn takes 2 to 9 residents at its busiest hour and is never
+     half full. Guests are chosen by hash, people with a trade twice as likely, and each goes to the hearth nearest
+     their home's door that has room, so a city with a hearth in the south and one in the north divides its evenings
+     between them. Everyone else is at their own home, another household's home or outdoors by the kind's
      split (`people.EVENING_REST`; a city by Lilmoth's, where visiting is common). A place with no inn sends nobody
      to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
      (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
@@ -104,7 +114,8 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    - Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
      their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
      is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
-     the person's row so the stage leaves it. Redo one place's days with `python -m tools.places draft people <place>`.
+     the person's row so the stage leaves it, all but its bedtime (below). Redo one place's days with
+     `python -m tools.places draft people <place>`.
    The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
    `{<role>: {space, pos}}`.
 
@@ -114,14 +125,20 @@ Nobody lives the same day as everyone else ([town-life rules 31, 32 and 34](../.
 The `people` stage, after the days above, runs `people.stagger` and `people.spread`; for committed places without a
 stage run, `python -m tools.places.life apply <place>` does the same on `people.jsonl` alone.
 
-- Each person rests from their own hour (22:00 to 2:00, midnight for about six in ten) for their own length (6 to 9
-  hours), and eats breakfast (6 to 8) and dinner (18 to 20) at their own hours, all by a hash of their id. People
-  sharing a bed share their hours. No more than 40% of a place's sleepers share one rest.
-- Trade hours are the trade's, never hashed: a keeper with a shop room is in it from 8 to 20 every day, with no
-  outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival (Unlock On Arrival),
-  so the shop is open whenever its keeper is in.
-- A hand-set day (`routine_hand`) keeps its stops and places; only its rest moves to the person's own hours, and a
-  keeper's outdoor work stop inside shop hours moves into the shop.
+- Each person rests from their own hour (21:00 to midnight, as Skyrim's towns sleep; children 20 or 21, elders 21
+  or 22; a worker whose trade closes at midnight at midnight or 1) for their own length (6 to 9 hours), and eats
+  breakfast (6 to 8) and dinner (18 to 20, before an early bed) at their own hours, all by a hash of their id.
+  People sharing a bed share their hours. No more than a quarter of a place's sleepers lie down in any one hour
+  (`people.rest_plan`): the sleepers with the fewest hours open to them (a hand-set day, a worker who must eat
+  before opening) choose first, and each takes the hour nearest their own that has room.
+- Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
+  opening and after closing, and lies down after closing; a keeper with a shop room is in it for every hour of the
+  trade, with no outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival
+  (Unlock On Arrival), so the shop is open whenever its keeper is in.
+- A hand-set day (`routine_hand`, or a routine a studio or agent save holds) keeps its stops and places; only its
+  rest moves, and only where every hour it spends away from home (a scene's spot, a bench, another room) stays
+  where it was: the hours at home beside the rest give way. A keeper's outdoor work stop inside shop hours moves
+  into the shop.
 - No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-dressing`, never by raising the cap.

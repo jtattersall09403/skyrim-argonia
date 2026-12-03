@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 ROUTES = Path(__file__).resolve().parents[3] / "newworld" / "story" / "data" / "db" / "travel_route.jsonl"
@@ -266,29 +267,47 @@ def spots_of(place_id: str, place: dict) -> dict[str, str]:
     return {a["stop"]: adds.ident(place_id, a, k) for k, a in zip(adds.keys(rows), rows) if a.get("stop")}
 
 
-def work_spots(place_id: str, place: dict) -> dict[str, dict]:
-    """{person name or id: work stop} of the `draft.add` rows that name who works at them (`work_for`): a councillor
-    at a bench of the hall where the council sits, a warden at its door."""
+def work_spots(place_id: str, place: dict) -> dict[str, list[dict]]:
+    """{person name or id: [{"at": work stop, "hours": [open, close] or None}, ...]} of the `draft.add` rows that
+    name who works at them (`work_for`): a councillor at a bench of the hall where the council sits, a warden at its
+    door, a potter at her wheel. A row's `work_hours` [open, close] are the hours its people work there (the
+    building's opening hours; a close of 24 is midnight); a person named by several rows works at each for its hours
+    (an elder at the assembly's bench in the morning and in her own hall after), in order of opening."""
     from tools.places.draft import adds
-    out = {}
+    out: dict[str, list[dict]] = {}
     rows = (place.get("draft") or {}).get("add") or []
     for k, a in zip(adds.keys(rows), rows):
         for who in a.get("work_for") or []:
-            out[who] = {"space": a.get("space") or "exterior", "ref": adds.ident(place_id, a, k),
-                        "radius": 256}
+            hours = [int(a["work_hours"][0]), int(a["work_hours"][1])] if a.get("work_hours") else None
+            out.setdefault(who, []).append({"at": {"space": a.get("space") or "exterior",
+                                                   "ref": adds.ident(place_id, a, k), "radius": 256}, "hours": hours})
+    for ws in out.values():
+        ws.sort(key=lambda w: (w["hours"] or [99])[0])
     return out
 
 
-def work_at(folk: list[dict], spots: dict[str, dict]) -> list[str]:
-    """Each person a `work_for` row names works there: their work stop, and their work or patrol hours and the wander
-    hours of their working day at the old work stop stand there. Returns the people moved."""
+def work_at(folk: list[dict], spots: dict[str, list[dict]]) -> list[str]:
+    """Each person a `work_for` row names works there: their work stop (the first by its hours), with
+    `work_windows` [{hours, at}] when the rows give hours, and their work or patrol hours and the wander hours of
+    their working day at the old work stop stand there. Returns the people moved."""
     out = []
     for p in folk:
-        want = spots.get(p["id"]) or spots.get(p.get("name"))
-        if want is None or p.get("work") == want:
+        got = spots.get(p["id"]) or spots.get(p.get("name"))
+        if isinstance(got, dict):
+            got = [got]
+        if not got:
+            continue
+        got = [g if "at" in g else {"at": g, "hours": None} for g in got]
+        want = got[0]["at"]
+        wins = [{"hours": list(g["hours"]), "at": dict(g["at"])} for g in got if g["hours"]]
+        if p.get("work") == want and (p.get("work_windows") or []) == wins:
             continue
         old = p.get("work")
         p["work"] = dict(want)
+        if wins:
+            p["work_windows"] = wins
+        else:
+            p.pop("work_windows", None)
         for st in p.get("routine") or []:
             at = st.get("at") or {}
             if st.get("kind") in ("work", "patrol") or (st.get("kind") == "wander" and 6 <= st.get("start", 0) < 18
@@ -540,8 +559,11 @@ def venue_cap(holds: dict | None, staff: int) -> int | None:
     return max(0, int((holds["seats"] + holds["idles"]) * VENUE_FILL) - staff)
 
 
-def venue_faults(folk: list[dict], venue: str | None, holds: dict | None) -> list[str]:
-    """A venue sent more people at one hour than it holds (one person to a seat or a standing spot): a fault."""
+def venue_faults(folk: list[dict], venue, holds: dict | None = None) -> list[str]:
+    """A venue sent more people at one hour than it holds (one person to a seat or a standing spot): a fault.
+    `venue` is one space with its `holds`, or {space: holds} for every hearth of the place."""
+    if isinstance(venue, dict):
+        return [b for v, h in venue.items() for b in venue_faults(folk, v, h)]
     if not venue or holds is None:
         return []
     room = holds["seats"] + holds["idles"]
@@ -575,27 +597,44 @@ def has_trade(p: dict) -> bool:
 
 
 def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None, spots: list[dict] | None = None,
-         inside=None, holds: dict | None = None) -> dict:
+         inside=None, holds: dict | None = None, hearths: list[str] | None = None, where=None,
+         ages: dict[str, str] | None = None) -> dict:
     """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-routines rule 8).
-    A person with a trade keeps their day at their work stop. A grown-up with no trade spends the day (their wander
-    from 8) in their own home's room by the measured share of idle hours indoors, else outdoors. The last wander of
-    the day (from 20) goes first to the inn or lodge for its guests: the kind's share of the adults (`INN_GUESTS`),
-    never more than the venue takes (`venue_cap` of `holds`, its seats and standing spots counted from its pieces),
-    chosen by hash weighted towards people with a trade; a place with no inn sends nobody to one. Everyone else
-    goes to their own home (a tent's people to their own bed), another household's home or outdoors by the kind's
-    `EVENING_REST`.
+    A person with a trade keeps their day at their work stop. Elders and children (`ages` {id: "old"|"child"}) with a
+    room of their own keep the home by day (they use its furniture and the markers placed for them); any other
+    grown-up with no trade spends the day (their wander from 8) in their own home's room by the measured share of
+    idle hours indoors, else outdoors. The last wander of the day (from 20) goes first to the place's hearths for
+    their guests: every room an innkeeper works in, and the rooms `hearths` names (an eating house, the place.json
+    `draft.hearths`). The guests are the kind's share of the adults (`INN_GUESTS`), never more than the hearths take
+    (`venue_cap` of each one's `holds`, its seats and standing spots counted from its pieces), chosen by hash weighted
+    towards people with a trade; each goes to the hearth nearest their home's door (`where(space)` -> (x, y)) that
+    still has room, so a city with two hearths divides its evenings between them. A place with no hearth sends nobody
+    to one. Everyone else goes to their own home (a tent's people to their own bed), another household's home or
+    outdoors by the kind's `EVENING_REST`.
     Outdoors is the person's own outdoor work stop when it stands in the place (`inside(spot)`), else one of the
     place's public outdoor `spots` (its fire, pot, shrine, landing), chosen by the person's hash so people spread
     over them; with none given, the stop stays as it is. Each choice is a stable hash of the person's id, one salt per
-    decision. Guards, the innkeeper and a person whose row says `routine_hand` keep theirs.
+    decision. Guards, the innkeeper and a person whose row says `routine_hand` keep theirs. `holds` is {space: holds},
+    or one holds for the only hearth.
     Returns {"set": {id: (day, evening)}, "hand": [ids kept as hand-set], "left": [ids with no day or evening to
-    set]}."""
-    inn = next(((p.get("work") or {}).get("space") for p in folk
-                if p.get("role") == "innkeeper" and (p.get("work") or {}).get("space") not in (None, "exterior")), None)
+    set], "venues": [{space, guests, cap, staff}], "venue": the first of them}."""
+    venues: list[str] = []
+    for p in folk:
+        sp = (p.get("work") or {}).get("space")
+        if p.get("role") == "innkeeper" and sp not in (None, "exterior") and sp not in venues:
+            venues.append(sp)
+    for sp in hearths or []:
+        if sp not in venues:
+            venues.append(sp)
+    inn = venues[0] if venues else None
     if inn is None:
         has_inn = False
     elif has_inn is None:
         has_inn = True
+    if isinstance(holds, dict) and "seats" in holds:
+        holds = {inn: holds}
+    holds = holds or {}
+    ages = ages or {}
     row = measured_kind(kind)
     rest = (EVENING_REST if has_inn else EVENING_NO_VENUE)[row]
     total = float(sum(rest))
@@ -603,7 +642,7 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
 
     def room_of(p):
         h = p.get("home")
-        return h if h not in (None, "exterior", inn) else None
+        return h if h not in (None, "exterior") and h not in venues else None
 
     def home_spot(p):
         if room_of(p):
@@ -626,33 +665,57 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
     def day_stop(p):
         ws = [s for s in p["routine"] if s.get("kind") == "wander" and 6 <= s.get("start", 0) < 18]
         return max(ws, key=lambda s: s["hours"]) if ws else None     # the day's own stop, as own_day keeps it
-    # the tradeless people with a room of their own make up the place's day indoors to the measure: the share of
-    # them indoors is what the rest (work rooms, outdoor trades, hand-set days) leave to reach DAY_INDOORS
+    # the tradeless people with a room of their own make up the place's day indoors to the measure: elders and
+    # children first (they keep the homes), then the rest by hash, as many as the rest of the place (work rooms,
+    # outdoor trades, hand-set days) leaves to reach DAY_INDOORS
     free = [p for p in adults if not p.get("routine_hand") and day_stop(p) is not None and not has_trade(p)
             and room_of(p)]
     fixed_in = sum(1 for p in adults if p not in free and indoor_at(p, 13))
     want = DAY_INDOORS[row] * len(adults) - fixed_in
-    # exactly that many, the first by each person's hash: a small place lands on the measure as a big one does
-    indoors_ids = {p["id"] for p in sorted(free, key=lambda p: _draw("day-indoors", p["id"]))[:max(0, round(want))]}
-    out: dict = {"set": {}, "hand": [], "left": []}
-    # the venue's guests: the kind's share of the adults, no more than the venue takes, chosen by a hash weighted
-    # towards people with a trade (Skyrim's evening drinkers are its smiths, millers and hunters after work)
+    keep = {p["id"] for p in free if ages.get(p["id"]) in ("old", "child")}
+    rest_free = sorted((p for p in free if p["id"] not in keep), key=lambda p: _draw("day-indoors", p["id"]))
+    indoors_ids = keep | {p["id"] for p in rest_free[:max(0, round(want) - len(keep))]}
+    out: dict = {"set": {}, "hand": [], "left": [], "venues": []}
+
     def evening_free(p):
         return not p.get("routine_hand") and evening_stop(p) is not None
-    guests: set = set()
+
+    def hand_at(p):
+        return ((evening_stop(p) or max(p["routine"], key=lambda s: s["start"])).get("at") or {}).get("space")
+    guest_at: dict[str, str] = {}
     if has_inn:
-        staff = sum(1 for p in folk if p.get("role") != "guard"
-                    and (p.get("home") == inn or (p.get("work") or {}).get("space") == inn))
-        want_g = round(INN_GUESTS[row] * len([p for p in adults if p.get("home") != inn]))
-        cap = venue_cap(holds, staff)
-        k = want_g if cap is None else min(want_g, cap)
-        k -= sum(1 for p in adults if p.get("routine_hand")      # a guest set by hand takes a seat of the count
-                 and ((evening_stop(p) or max(p["routine"], key=lambda s: s["start"])).get("at") or {}).get("space") == inn)
-        free_e = [p for p in adults if evening_free(p) and p.get("home") != inn]
+        caps, staff = {}, {}
+        for v in venues:
+            staff[v] = sum(1 for p in folk if p.get("role") != "guard"
+                           and (p.get("home") == v or (p.get("work") or {}).get("space") == v))
+            c = venue_cap(holds.get(v), staff[v])
+            if c is not None:      # a guest set by hand takes a seat of the count
+                c -= sum(1 for p in adults if p.get("routine_hand") and hand_at(p) == v)
+            caps[v] = c
+        want_g = round(INN_GUESTS[row] * len([p for p in adults if p.get("home") not in venues]))
+        want_g -= sum(1 for p in adults if p.get("routine_hand") and hand_at(p) in venues)
+        room_left = {v: (10 ** 6 if caps[v] is None else max(0, caps[v])) for v in venues}
+        free_e = [p for p in adults if evening_free(p) and p.get("home") not in venues]
         free_e.sort(key=lambda p: -(_draw("inn", p["id"]) ** (1.0 / (2.0 if has_trade(p) else 1.0))))
-        guests = {p["id"] for p in free_e[:max(0, k)]}
-        out["venue"] = {"space": inn, "guests": len(guests), "wanted": want_g, "cap": cap, "staff": staff,
-                        "holds": holds}
+
+        def nearest(p):
+            h = room_of(p)
+            q = where(h) if (where and h) else None
+            if q is None:       # no door to measure from: by the person's hash
+                return sorted(venues, key=lambda v: _draw(f"hearth:{v}", p["id"]))
+            return sorted(venues, key=lambda v: math.dist(q, where(v)) if where(v) else 1e12)
+        for p in free_e:
+            if len(guest_at) >= max(0, want_g):
+                break
+            v = next((v for v in nearest(p) if room_left[v] > 0), None)
+            if v is None:
+                break
+            guest_at[p["id"]] = v
+            room_left[v] -= 1
+        for v in venues:
+            out["venues"].append({"space": v, "guests": sum(1 for g in guest_at.values() if g == v),
+                                  "wanted": want_g, "cap": caps[v], "staff": staff[v], "holds": holds.get(v)})
+        out["venue"] = out["venues"][0]
     for p in adults:
         if p.get("routine_hand"):
             out["hand"].append(p["id"])
@@ -668,13 +731,13 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
         last = evening_stop(p)
         if last is not None:
             x, acc, evening = _draw("evening", p["id"]) * total, 0.0, "outdoors"
-            if p["id"] in guests:
+            if p["id"] in guest_at:
                 evening = "inn"
             else:
-                for where, sh in zip(EVENING_WHERE[1:], rest):
+                for where_, sh in zip(EVENING_WHERE[1:], rest):
                     acc += sh
                     if x < acc:
-                        evening = where
+                        evening = where_
                         break
             others = [h for h in homes if h != room]
             if evening == "other-home" and not others:
@@ -682,7 +745,7 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
             if evening == "home" and not home:
                 evening = "outdoors"
             if evening == "inn":
-                last["at"] = {"space": inn, "radius": 1024}
+                last["at"] = {"space": guest_at[p["id"]], "radius": 1024}
             elif evening == "home":
                 last["at"] = dict(home)
             elif evening == "other-home":
@@ -694,10 +757,10 @@ def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None,
         else:
             out["left"].append(p["id"])
     n = len(adults) or 1
+    guests = len(guest_at)
     out["shares"] = {"13": round(sum(indoor_at(p, 13) for p in adults) / n, 2), "measure13": DAY_INDOORS[row],
                      "21": round(sum(indoor_at(p, 21) for p in adults) / n, 2),
-                     "measure21": round((len(guests) + (len(adults) - len(guests)) * sum(rest[:2]) / total)
-                                        / n, 2)}
+                     "measure21": round((guests + (len(adults) - guests) * sum(rest[:2]) / total) / n, 2)}
     return out
 
 
@@ -885,11 +948,15 @@ def fill_to_record(place_id: str, folk: list[dict], ext: list[dict], bases: dict
 
 
 # ---- A day of one's own (town-life.md rules 31 and 32) -------------------------------------------------------------
-# Night rest starts 22:00 to 2:00 (midnight for about six in ten, 22 or 23 for a quarter, 1 or 2 for the rest) and
-# lasts 6 to 9 hours (8 the most); breakfast falls 6 to 8 and dinner 18 to 20. Skyrim breaks a town's step by giving
-# each sleeper their own package and duration (people-in-places.md section 3); we do the same by a hash of the person.
-REST_START = ((0, 0.60), (22, 0.12), (23, 0.13), (1, 0.08), (2, 0.07))
+# Night rest starts 21:00 to midnight as Skyrim's towns sleep (22 to 0 the most; children from 20, a worker whose
+# trade closes at midnight after it) and lasts 6 to 9 hours (8 the most); breakfast falls 6 to 8 and dinner 18 to 20.
+# Skyrim breaks a town's step by giving each sleeper their own package and duration (people-in-places.md section 3);
+# we do the same by a hash of the person, and no more than a quarter of a place's sleepers lie down in any one hour
+# (REST_CAP).
+REST_START = ((21, 0.15), (22, 0.30), (23, 0.30), (0, 0.25))
 REST_HOURS = ((6, 0.20), (7, 0.25), (8, 0.40), (9, 0.15))
+REST_CAP = 0.25           # at most this share of a place's sleepers start their rest in one hour
+REST_MIN = 6              # a worker sleeps at least this long and eats an hour before opening
 TARGET_CAP = 3            # no more than three people share one wander target (rule 32)
 KEEP_DAY = {"guard", "innkeeper"}
 
@@ -922,11 +989,151 @@ def shop_room(p: dict) -> str | None:
     return rooms[0] if rooms else None
 
 
-def own_day(p: dict) -> list[dict] | None:
-    """One person's day retimed (rules 31, 32), its places kept: rest at the bed for their own start and length,
-    breakfast and dinner at their own hours, the day between at their day stop. A person with a trade works it for
-    the trade's fixed hours (SERVICE_HOURS, never shifted by the hash, never broken by an outdoor stop when they keep a
-    room) and eats before and after. Guards, the innkeeper and a hand-set day keep theirs: None."""
+def work_windows(p: dict) -> list[tuple[int, int, dict]]:
+    """A person's working hours as (open, close, stop), in order: their `work_windows` (the building's opening hours,
+    from the `draft.add` rows naming the person in `work_for`, or set on the row by hand); else, for a person of a
+    trade (not a resident) with a work stop in their day, the trade's fixed hours (SERVICE_HOURS) at that stop. A
+    close of 24 is midnight. Empty for a person with no work of their own."""
+    w = p.get("work") or {}
+    own = [x for x in p.get("work_windows") or [] if x.get("hours") and x.get("at")]
+    if own:
+        return sorted(((int(x["hours"][0]), int(x["hours"][1]), dict(x["at"])) for x in own), key=lambda t: t[0])
+    works = [s for s in p.get("routine") or [] if s.get("kind") == "work"]
+    if not works or p.get("role") == "resident":
+        return []
+    room = shop_room(p)
+    at = dict(w or works[-1]["at"]) if not room or w.get("space") == room else {"space": room, "radius": 1024}
+    return [(SERVICE_HOURS[0], SERVICE_HOURS[1], at)]
+
+
+ALL_STARTS = tuple(h for h, _ in REST_START)
+CHILD_STARTS = (20,) + ALL_STARTS       # a child may lie down from 20
+LATE_STARTS = ALL_STARTS + (1,)         # a worker whose trade closes at midnight may lie down at 1
+
+
+def rest_allowed(p: dict, band: str | None = None) -> tuple[int, ...]:
+    """The hours a person may lie down: the night's (21 to midnight; a child's from 20); a worker's leave REST_MIN
+    hours of rest and an hour to eat before opening, and never fall before closing (a trade closing at midnight
+    lies down at midnight or 1)."""
+    win = work_windows(p)
+    if not win:
+        return CHILD_STARTS if band == "child" else ALL_STARTS
+    o, c = win[0][0], win[-1][1]
+    ok = tuple(s for s in (LATE_STARTS if c >= 24 else ALL_STARTS) if REST_MIN <= (o - 1 - s) % 24 <= 12 and (s - c % 24) % 24 < 12)
+    return ok or (c % 24,)
+
+
+REST_START_AGE = {"child": ((20, 0.6), (21, 0.4)), "old": ((21, 0.5), (22, 0.5))}
+
+
+def rest_plan(folk: list[dict], cap: float = REST_CAP, ages: dict[str, str] | None = None) -> dict[str, int]:
+    """{day key: rest start} for every person whose day the stage sets (not a guard's, the innkeeper's): each takes
+    the start their hash picks (children and elders, `ages` {id: "child"|"old"}, early: REST_START_AGE; a shared
+    bed by its youngest sleeper) unless that hour already holds a quarter of the place's sleepers (`cap`, guards and
+    the innkeeper counted where they lie), then the nearest allowed hour with room, so no one hour puts more than a
+    quarter of the place to bed."""
+    ages = ages or {}
+    fixed: Counter = Counter()
+    keys: dict[str, list[dict]] = {}
+    total = 0
+    for p in folk:
+        s = next((s for s in p.get("routine") or [] if s.get("kind") == "sleep"), None)
+        if s is None:
+            continue
+        total += 1
+        if p.get("role") in KEEP_DAY:
+            fixed[s["start"]] += 1
+        else:
+            keys.setdefault(day_key(p), []).append(p)
+    limit = max(2, math.ceil(cap * total))
+    count = Counter(fixed)
+    out: dict[str, int] = {}
+    # each sleeper's hours, nearest their own first; a hand-set day's rest moves only where its stops keep every hour
+    # away from home (rest_fits). The fewest choices choose first, so a hand-set day or a worker takes the hour it
+    # can and the freer days fit round them
+    orders: dict[str, list[int]] = {}
+    for k, ms in keys.items():
+        band = next((b for b in ("child", "old") if any(ages.get(p["id"]) == b for p in ms)), None)
+        allowed = set(CHILD_STARTS) | set(LATE_STARTS)
+        for p in ms:
+            allowed &= set(rest_allowed(p, band))
+        allowed = sorted(allowed) or sorted(rest_allowed(ms[0], band))
+        pref = _pick(REST_START_AGE.get(band) or REST_START, _draw("rest-start", k))
+        order = sorted(allowed, key=lambda h: (min((h - pref) % 24, (pref - h) % 24), _draw(f"rest-alt{h}", k)))
+        if any(p.get("routine_hand") for p in ms):
+            now = next(s["start"] for s in ms[0]["routine"] if s["kind"] == "sleep")
+            order = [h for h in order if all(rest_fits(p, h) for p in ms)] or [now]
+        orders[k] = order
+    for k in sorted(keys, key=lambda k: (len(orders[k]), _draw("rest-start", k))):
+        ms, order = keys[k], orders[k]
+        pick = next((h for h in order if count[h] + len(ms) <= limit), None)
+        if pick is None:           # every hour it may take is full: the least full of them
+            pick = min(order, key=lambda h: (count[h], order.index(h)))
+        count[pick] += len(ms)
+        out[k] = pick
+    return out
+
+
+def _shifted(p: dict, start: int) -> list[dict] | None:
+    """A hand-set day with its rest moved to `start` for the person's own length (the stop before it ending and the
+    stop after it starting with the rest), or None when the move does not fit between them."""
+    r = p.get("routine") or []
+    s = next((x for x in r if x["kind"] == "sleep"), None)
+    if s is None:
+        return None
+    hours = _pick(REST_HOURS, _draw("rest-hours", day_key(p)))
+    win = work_windows(p)
+    if win:
+        hours = min(hours, (win[0][0] - 1 - start) % 24)
+    before = next((x for x in r if x is not s and (x["start"] + x["hours"]) % 24 == s["start"]), None)
+    after = next((x for x in r if x is not s and x["start"] == (s["start"] + s["hours"]) % 24), None)
+    if before is None or after is None:
+        return None
+    b_hours = (start - before["start"]) % 24
+    a_end = (after["start"] + after["hours"]) % 24
+    hours = min(hours, (a_end - start) % 24 - 1)     # a later rest is a shorter one, the morning's stop kept
+    if hours < REST_MIN:
+        return None
+    a_hours = (a_end - (start + hours)) % 24
+    span = (a_end - before["start"]) % 24 or 24
+    if not (0 < b_hours and 0 < a_hours and b_hours + hours + a_hours == span):
+        return None
+    out = [dict(x) for x in r]
+    i = {id(x): k for k, x in enumerate(r)}
+    out[i[id(before)]]["hours"] = b_hours
+    out[i[id(s)]]["start"], out[i[id(s)]]["hours"] = start, hours
+    out[i[id(after)]]["start"], out[i[id(after)]]["hours"] = (start + hours) % 24, a_hours
+    return out
+
+
+def away_kept(old: list[dict], new: list[dict], home: str | None) -> bool:
+    """Whether a routine retimed (`new`) keeps every hour the old one spent away from home at the same stop: a hand's
+    stop at a spot (a scene's meeting place, a work bench, a yard, another room) loses no hour; only hours at home
+    (in the home's room with no spot of its own, or in bed) may go to the rest."""
+    def at_home(s):
+        at = s.get("at") or {}
+        return s["kind"] == "sleep" or (at.get("space") == home and not at.get("ref") and not at.get("pos"))
+    for h in range(24):
+        a = next((s for s in old if (h - s["start"]) % 24 < s["hours"]), None)
+        if a is None or at_home(a):
+            continue
+        b = next((s for s in new if (h - s["start"]) % 24 < s["hours"]), None)
+        if b is None or b["kind"] != a["kind"] or b.get("at") != a.get("at"):
+            return False
+    return True
+
+
+def rest_fits(p: dict, start: int) -> bool:
+    """A hand-set day can lie down at `start`: its rest moved there keeps every hour away from home (away_kept)."""
+    new = _shifted(p, start)
+    return new is not None and away_kept(p.get("routine") or [], new, p.get("home"))
+
+
+def own_day(p: dict, start: int | None = None) -> list[dict] | None:
+    """One person's day retimed (rules 31, 32), its places kept: rest at the bed from `start` (else their own hash's
+    hour) for their own length, breakfast and dinner at their own hours, the day between at their day stop. A person
+    with work (`work_windows`) works each window at its stop, with a wander at their day stop in a gap between two,
+    and eats before and after. Guards, the innkeeper and a hand-set day keep theirs: None."""
     if p.get("role") in KEEP_DAY or p.get("routine_hand") or not p.get("routine"):
         return None
     r = p["routine"]
@@ -936,7 +1143,8 @@ def own_day(p: dict) -> list[dict] | None:
     if "sleep" not in by:
         return None
     key = day_key(p)
-    start = _pick(REST_START, _draw("rest-start", key))
+    if start is None:
+        start = _pick(REST_START, _draw("rest-start", key))
     hours = _pick(REST_HOURS, _draw("rest-hours", key))
     sleep_at = by["sleep"][0]["at"]
     eats = by.get("eat") or []
@@ -946,29 +1154,36 @@ def own_day(p: dict) -> list[dict] | None:
     days_ = [s for s in wanders if 6 <= s["start"] < 18]       # the day's stop is its longest (never the hour up
     day_at = max(days_, key=lambda s: s["hours"])["at"] if days_ else (wanders[0]["at"] if wanders else eat1)  # before breakfast)
     eve_at = next((s["at"] for s in sorted(wanders, key=lambda s: -s["start"]) if s["start"] >= 18), day_at)
-    works = by.get("work") or []
-    if works and p.get("role") != "resident":
-        room = shop_room(p)
-        work_at = dict(p.get("work") or works[-1]["at"]) if not room or (p.get("work") or {}).get("space") == room \
-            else {"space": room, "radius": 1024}
-        o, c = SERVICE_HOURS
-        start = start if start in (22, 23, 0) else 0     # a worker rises in time to eat before opening
+    win = work_windows(p)
+    if win:
+        o, c = win[0][0], win[-1][1]
+        if start not in rest_allowed(p):
+            start = rest_allowed(p)[0]
         hours = min(hours, (o - 1 - start) % 24)
         wake = (start + hours) % 24
         breakfast = max(wake, o - 2 + int(_draw("breakfast", key) * 2))
         out = [{"start": start, "hours": hours, "kind": "sleep", "at": sleep_at}]
         if breakfast > wake:           # up before breakfast: about the home
             out.append({"start": wake, "hours": breakfast - wake, "kind": "wander", "at": eat1})
-        out += [{"start": breakfast, "hours": o - breakfast, "kind": "eat", "at": eat1},
-               {"start": o, "hours": c - o, "kind": "work", "at": work_at},
-               {"start": c, "hours": 1, "kind": "eat", "at": eat2}]
-        eve = (start - c - 1) % 24
-        if eve:
-            out.append({"start": c + 1, "hours": eve, "kind": "wander", "at": eve_at})
+        out.append({"start": breakfast, "hours": o - breakfast, "kind": "eat", "at": eat1})
+        end = o
+        for wo, wc, at in win:
+            if wo > end:               # between two workplaces: about the day's own stop
+                out.append({"start": end, "hours": wo - end, "kind": "wander", "at": day_at})
+            if wc > max(wo, end):
+                out.append({"start": max(wo, end), "hours": wc - max(wo, end), "kind": "work", "at": at})
+            end = max(end, wc)
+        rest = (start - end) % 24
+        if rest:
+            out.append({"start": end % 24, "hours": 1, "kind": "eat", "at": eat2})
+            if rest > 1:
+                out.append({"start": (end + 1) % 24, "hours": rest - 1, "kind": "wander", "at": eve_at})
     else:
         wake = (start + hours) % 24
         breakfast = max(wake, 6 + int(_draw("breakfast", key) * 3))
         dinner = 18 + int(_draw("dinner", key) * 3)
+        if 18 <= start <= dinner:          # an early bed (a child's at 20): dinner the hour before it
+            dinner = start - 1
         out = [{"start": start, "hours": hours, "kind": "sleep", "at": sleep_at}]
         if breakfast > wake:           # up before breakfast: about the home
             out.append({"start": wake, "hours": breakfast - wake, "kind": "wander", "at": eat1})
@@ -990,7 +1205,7 @@ def shop_open(p: dict) -> bool:
     """A keeper with a shop room keeps it for every hour of the trade (rule 34): a work stop outdoors within those
     hours, a hand's or a stage's, becomes a stop in the room. Returns whether it changed."""
     room = shop_room(p) if p.get("role") not in KEEP_DAY | {"resident"} and p.get("services") else None
-    if not room:
+    if not room or p.get("work_windows"):      # a day of set windows keeps each at its own stop
         return False
     o, c = SERVICE_HOURS
     changed = False
@@ -1016,45 +1231,35 @@ def shop_open(p: dict) -> bool:
     return changed
 
 
-def shift_rest(p: dict) -> bool:
-    """A hand-set day keeps its stops and places; only its rest moves to the person's own start and length (rule 31),
-    the stop before it ending and the stop after it starting with the rest. Returns whether it changed."""
+def shift_rest(p: dict, start: int | None = None) -> bool:
+    """A hand-set day keeps its stops and places; only its rest moves to `start` (else the person's own hour) for
+    their own length (rule 31), the stop before it ending and the stop after it starting with the rest. Returns
+    whether it changed. A move that would take an hour from a stop away from home (away_kept) is not made."""
     r = p.get("routine") or []
-    s = next((x for x in r if x["kind"] == "sleep"), None)
-    if s is None or p.get("role") in KEEP_DAY:
+    if not any(x["kind"] == "sleep" for x in r) or p.get("role") in KEEP_DAY:
         return False
-    key = day_key(p)
-    start = _pick(REST_START, _draw("rest-start", key))
-    hours = _pick(REST_HOURS, _draw("rest-hours", key))
-    if p.get("role") != "resident" and p.get("services"):
-        start = start if start in (22, 23, 0) else 0
-        hours = min(hours, (SERVICE_HOURS[0] - 1 - start) % 24)
-    before = next((x for x in r if x is not s and (x["start"] + x["hours"]) % 24 == s["start"]), None)
-    after = next((x for x in r if x is not s and x["start"] == (s["start"] + s["hours"]) % 24), None)
-    if before is None or after is None:
+    if start is None:
+        start = _pick(REST_START, _draw("rest-start", day_key(p)))
+    new = _shifted(p, start)
+    if new is None or new == r or not away_kept(r, new, p.get("home")):
         return False
-    b_hours = (start - before["start"]) % 24
-    a_end = (after["start"] + after["hours"]) % 24
-    a_hours = (a_end - (start + hours)) % 24
-    span = (a_end - before["start"]) % 24 or 24
-    if not (0 < b_hours and 0 < a_hours and b_hours + hours + a_hours == span) \
-            or (start, hours) == (s["start"], s["hours"]):
-        return False
-    before["hours"], s["start"], s["hours"] = b_hours, start, hours
-    after["start"], after["hours"] = (start + hours) % 24, a_hours
+    p["routine"] = new
     return True
 
 
-def stagger(folk: list[dict]) -> list[str]:
-    """Every person's own day (own_day); a hand-set day keeps its stops, with its rest moved to the person's own hours
-    and a keeper's shop kept open (shift_rest, shop_open). Returns the ids retimed."""
+def stagger(folk: list[dict], ages: dict[str, str] | None = None) -> list[str]:
+    """Every person's own day (own_day) from the place's rest plan (rest_plan: no more than a quarter of the place to
+    bed in one hour); a hand-set day keeps its stops, with its rest moved to the planned hour and a keeper's shop kept
+    open (shift_rest, shop_open). Returns the ids retimed."""
+    plan = rest_plan(folk, ages=ages)
     out = []
     for p in folk:
+        start = plan.get(day_key(p))
         if p.get("routine_hand"):
-            if shop_open(p) | shift_rest(p):
+            if shop_open(p) | shift_rest(p, start):
                 out.append(p["id"])
             continue
-        new = own_day(p)
+        new = own_day(p, start)
         if new is not None and new != p["routine"]:
             p["routine"] = new
             out.append(p["id"])

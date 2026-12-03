@@ -1,0 +1,13 @@
+{"id":"helstrom.0EW1HWMNTW424DM4SEHPSSA0VG","src":"King of the Murkmire.esp:8B26EC","removed":true}
+{"id":"helstrom.192YFMX2EB1ETHT4VGTGD0B88G","src":"King of the Murkmire.esp:8B275C","removed":true}
+{"id":"helstrom.1K5DP67958GRVBS6XNJFWF4WXT","src":"King of the Murkmire.esp:8B276C","removed":true}
+{"id":"helstrom.2CKSJD2M9CDY8CC10VVMGGB356","src":"King of the Murkmire.esp:8B276F","removed":true}
+{"id":"helstrom.2FN8EN6E2BYS613AV8Z1JP7VE7","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[6867.0947,-5216.8057,5656.6475],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:8B271D","door":{"to_space":"exterior","to_ref":"helstrom.7GVCZB56TBJC683HT92Z03T7RT","to_pos":[-83925.4,56359.7,188.85],"to_rot":[0.0,0.0,2.75262],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"helstrom.6Z9S9SFZFVYXR9QC0FRAJJGBN1","src":"King of the Murkmire.esp:8B2767","removed":true}
+{"id":"helstrom.C16FP2FDGFSRMZHNAJYK7NKEKV","src":"King of the Murkmire.esp:8B2763","removed":true}
+{"id":"helstrom.CYYB40EYV6NPNRDHDER2BKNT4F","src":"King of the Murkmire.esp:8B275D","removed":true}
+{"id":"helstrom.NR21WCB2EQZXGWPKXJ1MA16QM2","src":"King of the Murkmire.esp:8B2760","removed":true}
+{"id":"helstrom.PCZKYH5E7BWN5CGZS8YZKWCY02","src":"King of the Murkmire.esp:8B275E","removed":true}
+{"id":"helstrom.S6WE3CKKKQ15MB7791TABP3ZFQ","src":"King of the Murkmire.esp:8B275F","removed":true}
+{"id":"helstrom.V0DYPWNMTXQ0M92S2ZGSDWXWPX","src":"King of the Murkmire.esp:8B276D","removed":true}
+{"id":"helstrom.WJE1301X0SFECMAM854G1WWPFX","src":"King of the Murkmire.esp:8B2761","removed":true}

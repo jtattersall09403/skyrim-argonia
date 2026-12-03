@@ -39,7 +39,7 @@ fast travel from the map land. Each is designed, built and checked the same way.
    70 m, the inn at 35 m). Seeing the goal tells the walker where
    they are going; losing it builds the wish to arrive; the first view inside gives it back. Under a canopy the far
    view is short, so ours keep the landmark in sight from at least one station a way names (300, 150 or 60 m out: a
-   cleared sightline, not a clearing) and from the first view inside, 15 m along the first street. (A4.)
+   cleared sightline, not a clearing; at least a fifth of its upper part, since a glimpse through a gap is not a reveal) and from the first view inside, 15 m along the first street. (A4.)
 4. **The road is a made thing all the way to the threshold.** Skyrim's road texture runs to the gate; its last
    stretch is stone, a bridge, a causeway or a drawbridge, never grass. A street is painted, wide enough to read as
    the main way (256 units, about 3.7 m, for a road's way into a town or city), unbroken from threshold to heart.
@@ -122,7 +122,7 @@ world's map marker is placed there (`tools/newworld/world/mapdata.py`), so both 
 | A1 designed | a town with no `approaches.json`; a world road or travel stop that is no way's |
 | A2 arrival | no `arrival.json`; the map marker, the arrival or a stop more than 170 m from every threshold; an arrival outside its threshold not facing it, or one at its threshold facing more than 45 degrees off its first street (an arrival within 30 m of the heart, more than 45 degrees off its landmark) |
 | A3 street | a way with no streets, a break of more than 6 m between them, a first street starting away from the threshold or ending short of the heart, a road's first street narrower than 256, a `trodden` street over unpainted ground |
-| A4 landmark | the way's landmark hidden at eye height, through the real meshes and the canopy, from every station the way names, or from the first view inside (15 m along the first street) |
+| A4 landmark | the way's landmark hidden at eye height (less than a fifth of its upper part in sight), through the real meshes and the canopy, from every station the way names, or from the first view inside (15 m along the first street) |
 | A5 lights | more than 30 m of a way's street with no light within 8 m |
 | A6 signs | a trader, smith, inn or healer by a way's street with no sign or banner within 10 m of its door |
 | A7 guards | a road's or water way's threshold into a city or town with no guard posted within 20 m |

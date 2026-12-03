@@ -14,7 +14,8 @@ out to its threshold, the streets from the threshold to the heart, its landmark 
   A3 street       a way's streets run unbroken from its threshold to the heart, at least STREET_W wide for a road's
                   way into a city or town, and painted (a `trodden` street paints nothing and grass grows on it,
                   unless the world's road paint already lies under it)
-  A4 landmark     the way's landmark is in sight at eye height, through the real meshes and the canopy, from at
+  A4 landmark     the way's landmark is in sight at eye height (SEEN_SHARE of its upper part unoccluded), through
+                  the real meshes and the canopy, from at
                   least one of its stations out (default 300, 150, 60 m: the reveal; Skyrim's cities hide theirs
                   again under the walls) and from the first view inside, 15 m along the first street
   A5 lights       no stretch of a way's streets longer than LIGHT_GAP without a light within LIGHT_REACH of its line
@@ -61,6 +62,8 @@ HEART_R = 30 * M           # within this of the heart a way has reached it (A3),
 JOIN = 6 * M              # two streets of a way meet when their ends are this close
 STATIONS = (300, 150, 60)   # the reveal: the landmark seen from at least one of a way's stations out
 INSIDE = 15 * M             # the first view inside: this far along the first street from the threshold
+SEEN_SHARE = 0.2            # a landmark is in sight when a fifth of its upper part is unoccluded: a glimpse through
+                            # a gap in the canopy is not a reveal
 ROAD_SHARE_PAINTED = 0.6
 SERVICE = re.compile(r"trader|smith|inn|healer|apothecary|merchant", re.I)
 LIGHTISH = re.compile(r"lantern|lamp|brazier|torch|candle|fire", re.I)
@@ -299,16 +302,21 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
 
             def look(x, y):
                 eye = (x, y, F.ground(x, y) + SF.EYE)
-                if F.seen_any(eye, pts):
+                share = F.seen_share(eye, pts)
+                if share >= SEEN_SHARE:
                     return None
-                mid = min(pts, key=lambda q: math.dist(q[:2], (x, y)))
-                blk = F.first_block(eye, mid)
-                if not blk:
-                    return ""
-                who = F.at(int((blk[0] - F.x0) // SF.CELL), int((blk[1] - F.y0) // SF.CELL), blk[2])
-                return (f"; the nearest line to it is first stopped at {round(blk[0])},{round(blk[1])} at "
-                        f"{blk[2] - F.ground(blk[0], blk[1]):.0f} units over the ground"
-                        + (f" by {', '.join(str(w) for w in who)}" if who else " by the land"))
+                said = f"; {share:.0%} of it is in sight (a reveal needs {SEEN_SHARE:.0%})"
+                stops = {}
+                for q in pts:   # what stands in the blocked lines, most lines first: what to clear to open it
+                    blk = F.first_block(eye, q)
+                    if blk:
+                        who = F.at(int((blk[0] - F.x0) // SF.CELL), int((blk[1] - F.y0) // SF.CELL), blk[2])
+                        for w in who or ["the land"]:
+                            stops[str(w)] = stops.get(str(w), 0) + 1
+                if not stops:
+                    return said
+                top = sorted(stops.items(), key=lambda kv: -kv[1])[:4]
+                return said + "; its lines are stopped by " + ", ".join(f"{w} ({n})" for w, n in top)
             far = [(st, SF.along(route, st * M)) for st in stations if st * M <= SF.length(route) + 1]
             if stations and not far:
                 out.append(f"A4 landmark: way {w['id']}'s route is shorter than its stations {list(stations)}")
