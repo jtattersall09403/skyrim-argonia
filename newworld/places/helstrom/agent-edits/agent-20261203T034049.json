@@ -1,0 +1,524 @@
+{
+ "save_id": "agent-20261203T034049",
+ "place_id": "helstrom",
+ "name": "the porters' stack against the pier's south-west edge, long sides along its run, 3.1 m of deck clear; the Owing mat off the walk to the same edge",
+ "at": "2026-12-03T03:40:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK1",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63403.2,
+     47726.2,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK1",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63455.8,
+     47627.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK2",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63270.8,
+     47655.8,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK2",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -63323.4,
+     47556.9,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK3",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK3",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -63337.0,
+     47691.0,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.63028
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK3",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -63389.6,
+     47592.1,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LANDINGSTACK4",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -63504.8,
+     47780.2,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.35949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LANDINGSTACK4",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -63557.4,
+     47681.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the porters' stack of goods on the city landing's pier, beside the walk, where the boats unload and Deetsa-Hul and Shuxeeta carry from 7 to 15 (living towns: the arrival moment at the landing)"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63455.8,
+     47627.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63447.8,
+     47642.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63323.4,
+     47556.9,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63315.4,
+     47571.9,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63389.6,
+     47592.1,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63381.6,
+     47607.1,
+     230.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 4,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LANDINGSTACK4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63557.4,
+     47681.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63549.4,
+     47696.3,
+     182.0
+    ],
+    "rot": [
+     0,
+     0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 5,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63140.0,
+     47657.0,
+     157.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.B9H9Z1FKEZXJTPKEXAYQ5DERQE",
+     "dz": 0.1
+    }
+   },
+   "after": {
+    "pos": [
+     -63152.0,
+     47485.0,
+     157.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.B9H9Z1FKEZXJTPKEXAYQ5DERQE",
+     "dz": 0.1
+    }
+   },
+   "n": 13,
+   "stroke": 6,
+   "at": "2026-12-03T03:40:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TWYXWCW61V4M4D3ANE1F7G33ZB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63152.0,
+     47485.0,
+     157.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.B9H9Z1FKEZXJTPKEXAYQ5DERQE",
+     "dz": 0.1
+    }
+   },
+   "after": {
+    "pos": [
+     -63152.0,
+     47485.0,
+     157.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.05949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.B9H9Z1FKEZXJTPKEXAYQ5DERQE",
+     "dz": 0.1
+    }
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-12-03T03:40:49Z"
+  }
+ ]
+}
