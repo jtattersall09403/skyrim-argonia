@@ -1,0 +1,72 @@
+{
+ "save_id": "agent-20261203T072052",
+ "place_id": "helstrom",
+ "name": "the South Gate's dead glands swapped for living ones",
+ "at": "2026-12-03T07:20:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEGLAND1",
+    "base": "ArgoniaNewWorld.esm:00250F",
+    "kind": "tree",
+    "pos": [
+     -75056.9,
+     54125.8,
+     178
+    ],
+    "rot": [
+     -0.00312,
+     0.00312,
+     2.96128
+    ],
+    "scale": 0.8588,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a living gland of the Hist beside the South Gate, where the world had a dead one: the palisade's east run ends against it, and the city is entered under the Hist's growth"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:20:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEGLAND2",
+    "base": "ArgoniaNewWorld.esm:00250E",
+    "kind": "tree",
+    "pos": [
+     -75018.2,
+     53805.6,
+     457.3
+    ],
+    "rot": [
+     0,
+     0,
+     5.75593
+    ],
+    "scale": 0.5976,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a living gland of the Hist beside the South Gate, where the world had a dead one: the palisade's east run ends against it, and the city is entered under the Hist's growth"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-03T07:20:52Z"
+  }
+ ]
+}

@@ -4,9 +4,9 @@
   2026-12-02 (#118); branch worktree-agent-a27dd905b93ea3da7.
 
 ## Done (committed on the branch, #118)
-- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Way, beds (git log).
+- Earlier rounds: door scale, shut doors, stone swap, banners, skull, arrival at the South Gate, beds (git log).
 - Ways in (approaches.json; town-approaches A1 to A8 all hold):
-  - South Way: an irregular forecourt cleared, framing trees kept, the cypress moved off the line; a wider arch;
+  - South Gate: an irregular forecourt cleared, framing trees kept, the cypress moved off the line; a wider arch;
     stockades, braziers and banners; a toll post worked by Sakka-Zuul (day) and Tuxeel-Ra (night); a lean-to, stumps
     and a fish rack giving the clearing its reason; an outskirts camp about 100 m out. The Hist is seen by the sight
     field from 100 m and 40 m.
