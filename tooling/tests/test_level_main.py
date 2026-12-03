@@ -19,7 +19,7 @@ def env_for(tmp):
     return {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
             "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
             "HOME": str(tmp / "home"), "JOBS_DIR": str(tmp / "home/.argonia/jobs"), "JOB_GUARD_NO_SYSTEMD": "1",
-            "DISK_FLOOR_GB": "0", "LEVEL_MAIN_INBOX": f"{sys.executable} {tmp / 'inbox.py'}"}
+            "DISK_FLOOR_GB": "0", "LEVEL_MAIN_GRACE_S": "0", "LEVEL_MAIN_INBOX": f"{sys.executable} {tmp / 'inbox.py'}"}
 
 
 def g(env, cwd, *args):
@@ -121,6 +121,30 @@ def test_real_work_in_the_way_is_named_nothing_is_lost_and_an_agent_is_told_once
     r = level(env, main, "--auto")
     assert r.returncode == 0, r.stdout + r.stderr
     assert not (tmp / "inbox.py.log").exists()
+
+
+def test_a_collision_a_commit_in_flight_owns_wakes_no_one(scene):
+    """A lane_commit or a finalise commit in the main tree has written its files and not yet committed them: the
+    level is refused as before, but no agent is woken and the state is not marked told; once the grace has passed
+    with the files still there, the next level tells an agent."""
+    env, main, other, tmp = scene
+    commit_in(env, other, {"d.txt": "d2\n"}, "d landed")
+    leftovers(main)
+    jobs = tmp / "home/.argonia/jobs"
+    (jobs / "finalise-p1.cmd").write_text("finalise p1\n")
+    (jobs / "finalise-p1.cwd").write_text(str(main) + "\n")
+    old = time.time() - 3600
+    os.utime(main / "d.txt", (old, old))
+    os.utime(jobs / "finalise-p1.cmd", (old - 10, old - 10))   # the job started before it wrote d.txt and still runs
+    pending = tmp / "home/.argonia/state/agent-wake-pending"
+    r = level({**env, "LEVEL_MAIN_GRACE_S": "300"}, main, "--auto")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert not pending.exists()
+    (jobs / "finalise-p1.rc").write_text("0\n")
+    os.utime(jobs / "finalise-p1.rc", (old + 5, old + 5))   # the job ended long ago: a real collision now
+    r = level({**env, "LEVEL_MAIN_GRACE_S": "300"}, main, "--auto")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "behind" in pending.read_text()
 
 
 def test_report_and_check_change_nothing(scene):
