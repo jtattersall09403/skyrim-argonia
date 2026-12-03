@@ -1,0 +1,107 @@
+{
+ "save_id": "agent-20261203T104012",
+ "place_id": "helstrom",
+ "name": "helstrom (#118): three source cypresses out of the ways' sightlines to the Hist (the South Gate road 40 m out; the East Causeway 50 m out and its first view inside)",
+ "at": "2026-12-03T10:40:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7DK3HWTS3CM9XFT29ZQ09CCBY5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7DK3HWTS3CM9XFT29ZQ09CCBY5",
+    "base": "Black Marsh.esm:1B32DE",
+    "kind": "tree",
+    "pos": [
+     -72197.51,
+     53027.3,
+     -89.11
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.7,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9EB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T10:40:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WQTW0KAPNMHN3WM2692CTPF5YF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WQTW0KAPNMHN3WM2692CTPF5YF",
+    "base": "Black Marsh.esm:1B32DC",
+    "kind": "tree",
+    "pos": [
+     -68152.78,
+     59743.59,
+     149.51
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE9D7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T10:40:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.3FDMKD8JN7FT29YPPV1HFFEKZB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.3FDMKD8JN7FT29YPPV1HFFEKZB",
+    "base": "Black Marsh.esm:1B32DC",
+    "kind": "tree",
+    "pos": [
+     -67900.22,
+     57392.66,
+     -241.58
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEF2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s65"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T10:40:12Z"
+  }
+ ]
+}
