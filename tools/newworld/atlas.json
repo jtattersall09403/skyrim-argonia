@@ -1,5 +1,12 @@
 {
   "url": "https://claude.ai/artifact/SwMRMPndRrXfEKtTuodNsb",
   "published_hash": "1740cead9e2b12c0",
-  "published": "2026-12-03 05:05 UTC"
+  "published": "2026-12-03 05:05 UTC",
+  "owed": {
+    "places": [
+      "outpost-m11-m63"
+    ],
+    "rest": "4b066a6f5ef1f36c",
+    "since": "2026-12-03 05:47 UTC"
+  }
 }
