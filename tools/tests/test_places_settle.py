@@ -165,3 +165,20 @@ def test_a_lantern_on_a_table_stands_and_one_on_its_hook_hangs():
 def test_a_stroke_the_look_cannot_read_is_never_written():
     from tools.places import interiors
     assert "numbered" in interiors.unreadable("helstrom", [[{"op": "ref.move", "id": "x"}]])
+
+
+def test_feathers_in_a_basket_rest_in_it_and_a_feather_bundle_lying_down_is_no_hanging():
+    """The Feather Exchange: feathers laid in an open basket stay in it (a basket bears small things inside it), and
+    a flat bundle of tern feathers lying level is a thing on a surface, not a wall hanging, even beside a wall."""
+    b = 30.0
+    floor_ = [[(-b, -b, 2), (b, -b, 2), (b, b, 2), (-b, b, 2)]]
+    sides = [[(-b, -b, 0), (b, -b, 0), (b, -b, 30), (-b, -b, 30)], [(b, b, 0), (-b, b, 0), (-b, b, 30), (b, b, 30)],
+             [(b, -b, 0), (b, b, 0), (b, b, 30), (b, -b, 30)], [(-b, b, 0), (-b, -b, 0), (-b, -b, 30), (-b, b, 30)]]
+    shape.register("test/st_basket.nif", *_quads(floor_ + sides))
+    shape.register("test/st_feathers.nif", *_solid(12, 6, 1))
+    room = [hall(), piece("basket", "basket", "container", 0, 0, 0, (b, b), 30, "ALPAClutterBasket01"),
+            piece("in", "feathers", "clutter", 0, 0, 8, (12, 6), 1, "DLC2TernFeathers"),
+            piece("lying", "feathers", "clutter", S - 14, 100, 20, (12, 6), 1, "DLC2TernFeathers")]
+    got = settle.settle(room, ["in", "lying"])
+    assert one(got, "in")["on"] == "basket" and one(got, "in")["dz"] == pytest.approx(-6, abs=1.5)
+    assert not one(got, "lying")["left"] and one(got, "lying")["dz"] == pytest.approx(-20, abs=1.5)

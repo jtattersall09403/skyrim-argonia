@@ -142,3 +142,18 @@ def test_the_looks_studio_draws_the_working_tree_not_the_last_commit(tmp_path, m
     root, _ = draft_bundle.committed("p", places, tmp_path / "out" / "bundles")
     assert (root / "p" / "place.json").read_text() == '{"v": 1}'
     assert "PLACES_DRAFT_FROM" in open(daemon.__file__).read()           # the look's studio is started so
+
+
+def test_a_daemon_leaves_when_its_code_changes_so_no_old_warning_outlives_a_landing(tmp_path):
+    """A daemon started before a landing kept answering with the old code (its 'pictures draw what is committed'
+    warning after the warning was gone): it leaves when the look's code on disk changes, and the next call starts it
+    afresh."""
+    (tmp_path / "tools" / "places" / "look").mkdir(parents=True)
+    f = tmp_path / "tools" / "places" / "look" / "daemon.py"
+    f.write_text("a")
+    d = D()
+    d.code = daemon.code_stamp(tmp_path)
+    now = time.time()
+    assert daemon.why_leave(d, now, now, tmp_path) is None
+    f.write_text("changed")
+    assert "code changed" in daemon.why_leave(d, now, now, tmp_path)

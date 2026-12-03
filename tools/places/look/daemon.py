@@ -332,7 +332,21 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
         return "its browser died"
     if d.server is not None and d.server.poll() is not None:
         return "its studio server died"
+    code = getattr(d, "code", None)
+    if code is not None and code_stamp(root) != code:
+        return "its code changed (a landing or a pull): the next call starts it afresh on the new code"
     return None
+
+
+def code_stamp(root: Path = ROOT) -> str:
+    """The look's code as it stands on disk (tools/places and its look, the times and sizes of their modules): a
+    daemon started before a change answers with old code (an old warning, an old rule) until it restarts."""
+    parts = []
+    for d in (root / "tools" / "places", root / "tools" / "places" / "look"):
+        for f in sorted(d.glob("*.py")) if d.is_dir() else []:
+            st = f.stat()
+            parts.append(f"{f.name}:{st.st_size}:{st.st_mtime_ns}")
+    return "|".join(parts)
 
 
 def reap(dry: bool = False) -> list[str]:
@@ -424,6 +438,7 @@ def serve() -> int:
             pass
     PIDF.write_text(str(os.getpid()))
     d = Daemon()
+    d.code = code_stamp()
     d.shared_out = data_out()
     os.environ["PLACES_OUT"] = str(own_out(d.shared_out, LOOK_OUT / "data"))
     signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))

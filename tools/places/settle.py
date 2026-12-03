@@ -83,7 +83,8 @@ def hung_on_wall(p: dict, pieces: list[dict], gap: float = 16.0, stands: list[di
     """A piece set on a wall by design (a mat, a hide, a runner, a pane, a sign, a shelf fixed to a wall): flat (its
     thinnest side under a quarter of its broadest, from its mesh), its broad face upright (the thin side lies level),
     and a wall's upright face (the room's shell or a building piece: surface points facing sideways) within `gap` of
-    that face across its own spread, or nothing within RISE under its foot (`stands`: what could bear it)."""
+    that face across its own spread, or nothing within RISE under its foot. A stick or a bundle (no broad face) and
+    a flat piece lying level are things on a surface, never hangings (`stands`: what could bear it)."""
     import numpy as np
     from tools.places import shape
     S = shape.posed(p)
@@ -94,8 +95,11 @@ def hung_on_wall(p: dict, pieces: list[dict], gap: float = 16.0, stands: list[di
     w, v = np.linalg.eigh(np.cov((P - c).T))
     thin, broad = float(np.sqrt(max(w[0], 0))), float(np.sqrt(max(w[2], 0)))
     a = v[:, 0]
-    if broad <= 0 or thin > broad / 4 or abs(a[2]) > 0.35:
-        return False
+    mid = float(np.sqrt(max(w[1], 0)))
+    if broad <= 0 or thin > broad / 4 or abs(a[2]) > 0.35 or mid < broad / 3:
+        return False   # not a flat upright sheet (a stick or a bundle has no face to set on a wall)
+    if (S.hi[2] - S.lo[2]) < max(S.hi[0] - S.lo[0], S.hi[1] - S.lo[1]) / 2:
+        return False   # lying level: a thing on a surface, not on a wall
     if stands is not None:   # flat and upright with nothing to stand on under its foot: it is hung, not stood
         r = rest(p, stands)
         if r is None or r[0] < -RISE:
@@ -135,7 +139,8 @@ _UP: dict = {}
 
 
 BEAR = re.compile(r"table|shelf|shelves|counter|desk|bar(?:counter)?\b|cupboard|dresser|cabinet|wardrobe|sideboard|"
-                  r"nightstand|chest|crate|barrel|trunk|bench|stand", re.I)
+                  r"nightstand|chest|crate|barrel|trunk|bench|stand|basket|bowl|tub|trough|nest|bucket|pail|tray|platter|plate|"
+                  r"box\b", re.I)
 NEVER_BEAR = re.compile(r"bed|chair|stool|throne|seat|rug|pelt|mat\b|bedroll", re.I)
 
 
@@ -149,7 +154,8 @@ def _bears(q: dict, p: dict) -> bool:
     """Whether q is a surface meant to bear p. The room itself bears anything: its shell, its building and rock
     pieces and a static that is no furnishing (a floor, a platform, a step). A piece of furnishing bears only small
     things (clutter and containers, never furniture: no chair on a table, no bed on a bed), and only when it is made
-    to hold things (BEAR: a table, shelf, counter, desk, cupboard, chest, crate, barrel, bench) and is not a thing
+    to hold things (BEAR: a table, shelf, counter, desk, cupboard, chest, crate, barrel, bench, or an open container
+    holding them inside it: a basket, bowl, tub, trough, nest, bucket, tray) and is not a thing
     to sit or lie on (NEVER_BEAR). A thing merely underneath, a bed under a bed, bears nothing."""
     from tools.places import interiors
     from tools.places.look import capture

@@ -131,6 +131,22 @@ def stand_surface(pieces: list[dict], ground, x: float, y: float) -> tuple[float
     return found[0] if found else (g, None)
 
 
+def floor_under(pieces: list[dict], ground, x: float, y: float, z: float, reach: float = 16.0
+                ) -> tuple[float | None, str | None]:
+    """The floor a person stands on at (x, y) on the level of z: the highest walked surface of a piece's mesh, or the
+    ground, no higher than z + reach. (height, piece id), or (None, None) when nothing is under the point."""
+    best: tuple[float | None, str | None] = (None, None)
+    g = ground.height(x, y) if ground is not None else None
+    if g is not None and g <= z + reach:
+        best = (float(g), None)
+    for p, S in _posed_near(pieces, x, y):
+        for f in ("walk", "walk_low"):
+            w = S.at(x, y, f)
+            if w is not None and w <= z + reach and (best[0] is None or w > best[0]):
+                best = (float(w), p["id"])
+    return best
+
+
 def inside_mesh(pieces: list[dict], pt) -> str | None:
     """The piece whose mesh holds the point (between its underside and its top there, not standing over a walked
     surface of it: a hut's own floor under its roof is room to stand in), else None."""
@@ -148,13 +164,18 @@ def inside_mesh(pieces: list[dict], pt) -> str | None:
 
 def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None,
                  eye_over: bool = False) -> dict:
-    """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface),
-    or at z when given (with `eye_over`, --eye: z is the floor and the eye stands STAND_EYE over it), looking at the
+    """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface);
+    with z, at z; with z and `eye_over` (--eye: z names the floor), STAND_EYE over the floor truly under the point on
+    z's level (floor_under: a split-level room's lower floor when z is over it), else over z, looking at the
     subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
     along that heading instead, as a player standing there faces. Refused (ValueError) inside a piece's mesh."""
     x, y = float(point[0]), float(point[1])
-    if len(point) > 2:
-        eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
+    if len(point) > 2:   # with --eye z names the level (a split-level room): the eye stands over the floor truly there
+        f, fid = floor_under(pieces, ground, x, y, float(point[2])) if eye_over else (None, None)
+        if f is not None:
+            eye, on = [x, y, f + STAND_EYE], fid or "ground"
+        else:
+            eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
     else:
         z, on = stand_surface(pieces, ground, x, y)
         if z is None:

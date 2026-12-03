@@ -77,6 +77,14 @@ def effect(p: dict) -> bool:
     return _effect(p)
 
 
+FIRE_HOLDS_NOT = re.compile(r"fire|brazier|flame|embers|burning", re.I)
+FIRE_CONTACT = 2.0     # a thing on a fire's logs touches them within this: anything higher hangs over the flames
+
+
+def _words(p: dict) -> str:
+    return f"{p.get('edid') or ''} {p.get('model') or ''}"
+
+
 def wall_fixed(p: dict) -> bool:
     words = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
     return any(w in words for w in WALL_WORDS)
@@ -433,6 +441,10 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
             # a plant, a clutter piece or a rock is held only by a surface under its own foot (the rests_on test
             # above) or, hanging, by what its top hangs from: never by a box it merely sits inside (a Hist's, a hut's)
             on.discard(p["id"])
+            # a fire's logs and flames hold nothing up across a gap: a pot over a fire hangs from its own stand,
+            # a tripod or a spit, so a pot whose own geometry stands clear of the flames is held by none of them
+            on = {i for i in on if not (FIRE_HOLDS_NOT.search(_words(B.by[i])) and
+                                        low - float(shape.posed(B.by[i]).hi[2]) > FIRE_CONTACT)}
         afloat = False
         if vessel(p) and hasattr(ground, "water"):   # a boat floats on the water: held when its hull dips into it
             cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2

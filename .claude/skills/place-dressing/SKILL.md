@@ -294,11 +294,12 @@ the table moves, so the large pieces are settled before anything goes on them.
    triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf
    board) and moves the least distance out of a wall or a neighbour, keeping its heading, never through a wall and
    never off its surface. Only a surface meant to bear the piece holds it: the room's floor bears anything; a
-   table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small things, never furniture (no
+   table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small things on it, and an open
+   basket, bowl, tub, trough or nest bears small things in it, never furniture (no
    chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
    cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A pot, cauldron or spit over its fire or stand is left as you set it, and
    the fire is never an obstacle to it; a thing standing on a table rides on it. It leaves alone the room's shell,
-   walls, frames, beams and doors, a thing set on a wall (flat, upright, its face against the wall: a mat, a hide, a
+   walls, frames, beams and doors, a thing set on a wall (flat, upright, its face against the wall; a flat thing lying level is on a surface: a mat, a hide, a
    runner, a net, hung game), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
    fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
    furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
