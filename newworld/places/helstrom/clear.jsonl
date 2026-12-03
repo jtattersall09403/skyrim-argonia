@@ -1358,3 +1358,4 @@
 {"base":"Update.esm:003082","pos":[-83215.1,66156.4,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2679C3"}
 {"base":"Update.esm:003082","pos":[-82178.9,62739.5,173.9],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:2AF019"}
 {"base":"Update.esm:003082","pos":[-81330.9,66316.5,159],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:37D1BB"}
+{"base": "Black Marsh.esm:1B32DC", "pos": [-77652.3, 52367.7, 298.6], "by": "agent", "why": "a great cypress that filled the left half of the South Gate's 60 m view and hid the gate", "ref": "ArgoniaNewWorld.esm:6F46D5"}
