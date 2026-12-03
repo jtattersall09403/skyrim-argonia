@@ -1888,3 +1888,20 @@ The rule, for this session's work on #118:
   console reads only what the eye cannot see (a lock, an owner).
 - Build-time records checks stay a gate on the build and are never evidence of delivery in the game.
 - The play machine is used only when the owner is not streaming.
+
+## 2026-12-03 (#118, in session): the lead missed what was obvious in agents' stills
+
+The lead reported two new Helstrom rooms as reading well. The owner looked at the same stills: "use your judgment
+more effectively on all of these. I mean look at it. There is an outdoor campfire in the middle of an indoor room,
+and a cook pot floating in the air I think? And look at the walls - what are these weird flat green or red
+textures/paint? These are just two small examples of types of things that are immediately obvious to me and that
+you missed. There are likely many others. What can you change in your process or our rules or whatever so that you
+will always notice things that would be obvious to me, including but also far beyond these two sorts of examples?"
+
+The cause: the lead read each still against its brief (is the hearth there, is the counter stocked) and against
+the agent's account, and never read it as a stranger would. The rule, in the place-look skill ("The cold look")
+and in tooling/lead-guidance.md ("Looking at a picture"): a picture is described cold, thing by thing and surface
+by surface, before it is judged against anything; each thing is asked whether it would be here, what holds it up,
+what it is made of, whether it is in use, its scale and its light; an agent's explanation of an oddity is a claim
+to check; a reader that has seen no brief reads every still that stands behind a report; the same for captures
+from the game on the walks.

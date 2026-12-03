@@ -55,6 +55,40 @@ code changes.
 | Why a door or deck is cut off; where the built mesh breaks | `probe --mesh [<a> <b>]`; any view with `--mesh` (doors and street points judged by the build check's own rule) |
 | Anything inside a room | `in <room> <verb> ...` (below) |
 
+## The cold look
+
+Before a picture is judged against its brief, it is read as a stranger would read it, with the brief put away.
+Say in words what is in the picture, thing by thing and surface by surface, as if describing it to someone who
+cannot see it; only then ask whether it is what was wanted. A room can hold everything its brief asked for and
+still be plainly wrong.
+
+Ask of every thing and every surface in view:
+- **Would it be here?** An outdoor campfire of logs and field stones does not burn on a timber floor; a house has
+  a hearth built for it. A market stall does not stand in a bedroom. A thing made for outdoors, for another
+  culture, for another trade or for a ruin is named.
+- **What holds it up, and what does it stand on?** A pot hangs from a hook on a beam or a spit over the fire; a
+  lantern from a bracket; a shelf from a wall. Nothing hangs from the air, and nothing rests a hand's width above
+  or inside its surface.
+- **What is it made of?** Each wall, floor and roof reads as a material (plaster with its stains, wattle, planks,
+  mud). A flat field of one colour is a fault until it is proven to be what the game draws: run `look materials`,
+  and compare with a still of the same room in the source mod's own place. If the game draws it flat too, it is
+  still a fault of the room, to be cured by another plan or by covering.
+- **Is it whole and in use?** A fire that is meant to burn is lit and lights the room; a fire ring that is "off"
+  is a dead prop. A bed has its bedding, a table its settings, a counter its goods.
+- **Is the scale right** against the 1.8 m figure: doors, tables, seats, the room itself.
+- **Where does the light come from?** Every glow has a fixture; every fixture glows.
+- **What is left over from the source** that tells another story, and what is missing that any such room has.
+- **What would the owner say in the first three seconds?** Write that sentence. If it is a complaint, the room is
+  not done.
+
+The same look is how Bethesda's own room of the kind is read: open a vanilla room of the same use (an inn's
+common room, a smith's shop, a temple) and say how it solves the same thing (the fire pit sunk in a stone-edged
+bed in the floor, the pot on an iron arm), then do the same with the pieces held.
+
+A second pair of eyes that has not seen the brief finds what the maker cannot: before a room or a view is handed
+over, a `reader` agent is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
+Its list is answered item by item: cured, or shown to be the viewer and not the place.
+
 ## Working a fault
 
 1. `overview`, `probe --all` and `measure`; the measure table's flags are the fault list to start from. A probe
