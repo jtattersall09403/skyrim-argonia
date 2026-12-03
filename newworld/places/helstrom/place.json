@@ -561,14 +561,14 @@
     "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -74902.26,
-     69078.76
+     -74963.27,
+     69009.7
     ],
-    "rot_z": 5.436,
-    "scale": 0.7199,
+    "rot_z": 0.72361,
+    "scale": 1.0,
     "dz": -146.53,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -585,17 +585,18 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "29",
-    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B"
+    "on": "helstrom.ZKG0JC4H0WD76MF1Z234H4BA3B",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79768.01,
-     70332.51
+     -79797.31,
+     70245.14
     ],
-    "rot_z": 5.03599,
-    "scale": 0.7199,
+    "rot_z": 0.3236,
+    "scale": 1.0,
     "dz": -153.46,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -612,7 +613,8 @@
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
     "key": "30",
-    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5"
+    "on": "helstrom.RS1TJTWT05WDJC8V1G4MPRJRE5",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
@@ -1164,16 +1166,16 @@
     "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81786.18,
-     58090.12
+     -81788.02,
+     58192.5
     ],
-    "rot_z": 1.5528,
+    "rot_z": 3.1236,
     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
     "dz": -120.48,
-    "scale": 0.8,
+    "scale": 1.1,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
@@ -1185,7 +1187,8 @@
      ]
     },
     "why": "the door of building 3 (it stood shut), into the Scale-Groomer's Hut, Paxu-Lei's poor hut: Curse of Cipactli's one-room hut (the city design, #118)",
-    "key": "HR03"
+    "key": "HR03",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
@@ -1234,16 +1237,16 @@
     "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
-    "base": "Black Marsh.esm:1DE5DF",
+    "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84216.94,
-     56245.82
+     -84131.68,
+     56280.77
     ],
-    "rot_z": 2.75262,
+    "rot_z": 4.32342,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
     "dz": -153.0,
-    "scale": 0.7199,
+    "scale": 1.0,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
@@ -1261,7 +1264,8 @@
      }
     },
     "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
-    "key": "HR10"
+    "key": "HR10",
+    "id_base": "Black Marsh.esm:1DE5DF"
    },
    {
     "key": "RPOUTSGE1",
