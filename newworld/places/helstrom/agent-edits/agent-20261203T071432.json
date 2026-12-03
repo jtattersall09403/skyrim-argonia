@@ -1,0 +1,400 @@
+{
+ "save_id": "agent-20261203T071432",
+ "place_id": "helstrom",
+ "name": "the South Gate: palisade back, a Hist root as its arch, the lintel gone",
+ "at": "2026-12-03T07:14:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATELINTEL1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATELINTEL1",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76266.4,
+     54471.0,
+     467.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70251
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Way's lintel: a cypress beam across the tops of the gate's two posts, so the road passes under a timber gate in the city's own wood (owner #118: no stone in Helstrom but the Xanmeer)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATELINTEL2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHGATELINTEL2",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75969.0,
+     54431.6,
+     467.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70251
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Way's lintel: a cypress beam across the tops of the gate's two posts, so the road passes under a timber gate in the city's own wood (owner #118: no stone in Helstrom but the Xanmeer)"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHWAYLINTELBANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHWAYLINTELBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76117.38,
+     54441.96,
+     433.79
+    ],
+    "rot": [
+     5.81219,
+     6.26734,
+     4.68128
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHWAYLINTELROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHWAYLINTELROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76117.7,
+     54451.3,
+     435.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHWAYLINTELTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHWAYLINTELTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76067.19,
+     54445.41,
+     440.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SOUTHWAYLINTELTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SOUTHWAYLINTELTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76167.68,
+     54441.9,
+     440.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67748
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner hung from the South Way's lintel, over the road: entering the ground of the tree-minders who sit in Helstrom's assembly (helstrom-approaches way 1)"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEPALISADEW1",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -76526.8,
+     54656.8,
+     254.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "the South Gate's palisade, a run of cypress stakes either side of the gate, anchored at its outer end (owner #118: the stockade stays, a gate is a way through it)"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEPALISADEW2",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -76881.2,
+     54703.7,
+     256.038
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "the South Gate's palisade, a run of cypress stakes either side of the gate, anchored at its outer end (owner #118: the stockade stays, a gate is a way through it)"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEPALISADEE1",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -75669.2,
+     54543.2,
+     272.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "the South Gate's palisade, a run of cypress stakes either side of the gate, anchored at its outer end (owner #118: the stockade stays, a gate is a way through it)"
+   },
+   "n": 9,
+   "stroke": 7,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEPALISADEE2",
+    "base": "King of the Murkmire.esp:055575",
+    "kind": "building",
+    "pos": [
+     -75314.8,
+     54496.3,
+     279.65
+    ],
+    "rot": [
+     0,
+     0,
+     0.13168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 110.0
+    },
+    "why": "the South Gate's palisade, a run of cypress stakes either side of the gate, anchored at its outer end (owner #118: the stockade stays, a gate is a way through it)"
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SOUTHGATEROOT",
+    "base": "King of the Murkmire.esp:035B3B",
+    "kind": "static",
+    "pos": [
+     -76010.1,
+     54651.3,
+     162.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70248
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    },
+    "why": "the South Gate's arch: a root of the Hist arching over the road where the palisade opens, its legs off the road's bed and the road's whole width under it (owner #118: no stone in Helstrom but the Xanmeer; a better arch for the stockade)"
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-12-03T07:14:32Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SOUTHGATEROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76010.1,
+     54651.3,
+     162.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70248
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76010.1,
+     54651.3,
+     162.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70248
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "ground",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 8,
+   "at": "2026-12-03T07:14:32Z"
+  }
+ ]
+}
