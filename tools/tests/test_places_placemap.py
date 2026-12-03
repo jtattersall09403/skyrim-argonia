@@ -102,3 +102,14 @@ def test_no_road_no_way_in(world):
     d = json.loads((world / "maps" / "tp.json").read_text())
     assert d["ways_in"] == [] and d["roads"] == []
 
+
+def test_a_designed_threshold_on_the_road_is_its_way_in():
+    roads = [{"id": "r1", "pts": [[0.0, 0.0], [10000.0, 0.0]]}]
+    ways = [{"kind": "road", "road": "r1", "at": [2000.0, 0.0]},      # the road first passes a camp outside the gate
+            {"kind": "boat", "at": [5.0, 5.0]}]
+    placemap.at_thresholds(ways, roads, [[7000.0, 300.0], [3000.0, 5000.0]])   # the gate on the road; another off it
+    assert ways[0]["at"] == [7000.0, 300.0] and ways[1]["at"] == [5.0, 5.0]
+    w = [{"kind": "road", "road": "r1", "at": [2000.0, 0.0]}]
+    placemap.at_thresholds(w, roads, [])
+    assert w[0]["at"] == [2000.0, 0.0]
+
