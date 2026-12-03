@@ -253,6 +253,48 @@ def test_worn_skinned_vertices_read_from_the_partition():
     assert any("differ" in x for x in f)
 
 
+def _skinned(nbones=2, palette=(0, 1), vmap=(0, 1, 2), tris=(0, 1, 2), index=0, xs=(0.0, 1.0, 2.0), parts=1):
+    """A skinned SSE mesh read whole: bone nodes, a dismember skin of `parts` partitions, the shape, and a skin
+    partition with one partition (palette, vertex map, triangles and triangles copy, every vertex weighted wholly to
+    bone `index` of the skin's list)."""
+    desc = 7 | (4 << 28) | ((1 | 0x40) << 44)
+    data = b"".join(struct.pack("<4f", x, 0, 0, 0) + struct.pack("<4e", 1, 0, 0, 0) + bytes([index, 0, 0, 0])
+                    for x in xs)
+    nv = len(vmap)
+    skin = ("BSDismemberSkinInstance", struct.pack("<iiiI", -1, nbones + 2, -1, nbones)
+            + struct.pack(f"<{nbones}i", *range(nbones)) + struct.pack("<I", parts) + struct.pack("<HH", 257, 32) * parts)
+    shape = _av(nbones) + b"\0" * 16 + struct.pack("<iii", nbones, -1, -1) + struct.pack("<QHHI", desc, 0, 0, 0)
+    part = struct.pack("<IIIQ", 1, len(data), 28, desc) + data
+    part += struct.pack("<5H", nv, len(tris) // 3, len(palette), 0, 4) + struct.pack(f"<{len(palette)}H", *palette)
+    part += b"\1" + struct.pack(f"<{nv}H", *vmap) + b"\1" + struct.pack(f"<{4 * nv}f", *([1, 0, 0, 0] * nv))
+    part += b"\1" + struct.pack(f"<{len(tris)}H", *tris) + b"\1" + bytes([0, 0, 0, 0] * nv)
+    part += b"\0\0" + struct.pack("<Q", desc) + struct.pack(f"<{len(tris)}H", *tris)
+    names = ["NPC Head [Head]", "NPC L Hand [LHnd]"][:nbones] + ["Robe"]
+    return _nif(names, [_node(i) for i in range(nbones)] + [skin, ("BSTriShape", shape), ("NiSkinPartition", part)])
+
+
+def test_worn_skin_partition_read_whole():
+    assert A.audit_worn(SKEL, {"r_0.nif": _skinned()})[0] == []
+    cases = {"names a bone past": _skinned(palette=(0, 5)), "maps a vertex past": _skinned(vmap=(0, 1, 9)),
+             "triangle past": _skinned(tris=(0, 1, 7)), "outside its palette": _skinned(palette=(1,)),
+             "names 2 partitions": _skinned(parts=2)}
+    for words, bad in cases.items():
+        f = A.audit_worn(SKEL, {"r_0.nif": bad})[0]
+        assert any(words in x for x in f), (words, f)
+    short = _skinned()[:-4]
+    assert A.WornNif(_skinned()).shapes()  # the made-up mesh is read; a cut one is no crash of the audit
+    f, _ = A.audit_worn(SKEL, {"r_0.nif": _skinned(), "r_1.nif": _skinned(xs=(0.0, 1.0, 80.0))})
+    assert any("tear as weight blends" in x for x in f)
+    assert A.audit_worn(SKEL, {"r_0.nif": _skinned(), "r_1.nif": _skinned(xs=(0.5, 1.0, 2.5))})[0] == []
+    assert short
+
+
+def test_worn_proven_bad_mesh_fails():
+    f, _ = A.audit_worn(SKEL, {"meshes\\x\\bad_0.nif": _skinned()}, proven_bad={"x/bad_0.nif": "slabs in game"})
+    assert any("proven unsound in game: slabs in game" in x for x in f)
+    assert any("an-wamasu/2beltedrobe_0.nif" in k for k in A.WORN_PROVEN_BAD)
+
+
 def test_distr_scan(tmp_path):
     (tmp_path / "Argonia_DISTR.ini").write_text("; Guard comment\nOutfit = 0x1|IsGuardFaction\nSpell = 0x2|Bandit\n")
     (tmp_path / "x_KID.ini").write_text("Keyword = K|ANP_Guard,Foo\nKeyword = K|NPCBard\n")

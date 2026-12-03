@@ -2178,7 +2178,8 @@
   {
    "item": "King of the Murkmire.esp:00ADB5",
    "material": "saxhleel",
-   "why": "Masu Skin Robe: marsh leather (Saxhleel or masu skin)"
+   "why": "Masu Skin Robe: marsh leather (Saxhleel or masu skin)",
+   "never": "its male mesh (argonia\\An-Wamasu\\2beltedrobe_0.nif) is unsound in game: its wearer drew huge dark slabs and equipping it crashed in its skin partition (walk of Reed-Sill Weir, Teel-Fen Weir and Jal-Veesa, #118, 2026-12-03); the Masu Skin Leather Cuirass of the same set is worn instead"
   },
   {
    "item": "King of the Murkmire.esp:00ADB6",

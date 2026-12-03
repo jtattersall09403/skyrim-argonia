@@ -223,6 +223,14 @@ WORN_ENVMAP_OK: frozenset[str] = frozenset({
     "armor/naga priest/m/dawnguardbody3m_1.nif",
     "armor/naga savage/f/dx_wh_bra_1.nif",
 })
+# worn meshes the game proved unsound that no reading of the file explains: path (forward slashes, from meshes/) ->
+# what the game showed; a person wearing one fails the worn audit like any other fault
+WORN_PROVEN_BAD: dict[str, str] = {
+    "argonia/an-wamasu/2beltedrobe_0.nif": "the game drew huge dark slabs from its wearer and crashed in its skin "
+    "partition on equip (walk of Reed-Sill Weir, Teel-Fen Weir and Jal-Veesa, 2026-12-03, #118)",
+    "argonia/an-wamasu/2beltedrobe_1.nif": "the _1 half of argonia/an-wamasu/2beltedrobe_0.nif, proven unsound in game",
+}
+MORPH_SPIKE = 30.0  # game units: a vertex the _0 and _1 meshes place further apart than this tears when weight blends
 _PHYS = re.compile(r"hdt|smp|\.xml$|\.hkx$", re.I)
 _PHYS_BLOCKS = ("NiStringExtraData", "BSBehaviorGraphExtraData")
 
@@ -306,13 +314,82 @@ class WornNif:
             for v in range(nv):
                 ok = ok and self._floats_ok(o + v * vsize, 4 if attrs & 0x10 else 3)
         bones = self._bones(skin)
-        unweighted = 0
+        unweighted, skin_faults, pos = 0, [], []
         if not size and bones:
             # a skinned shape of Skyrim SE keeps its vertices in its skin partition, not in the shape
             nv, ok, unweighted = self._partition_verts(skin, len(bones))
+            skin_faults, pos = self._partition_faults(skin, len(bones), desc)
         stype, texs = self._shader(shader)
         return {"name": self.name(i), "verts": nv, "bones": bones, "finite": ok, "stype": stype,
-                "texs": texs, "unweighted": unweighted}
+                "texs": texs, "unweighted": unweighted, "skin_faults": skin_faults, "pos": pos}
+
+    def _partition_faults(self, skin: int, nbones: int, shape_desc: int) -> tuple[list[str], list[tuple]]:
+        """(faults, vertex positions) of a skinned BSTriShape's NiSkinPartition read whole (SSE layout: per partition
+        its counts, bone palette, vertex map, weights, strips, triangles, bone indices, LOD level and global flag,
+        vertex descriptor and the triangles copy that indexes the shared vertex array). Faults: a partition count
+        other than the dismember skin's, a vertex descriptor other than the shape's, a palette bone past the skin's
+        bone list, a vertex map or triangle past the vertex array, a vertex weighted to a bone outside its
+        partition's palette (the vertex array's indices name the skin's bone list), a block that does not end where
+        its size says. A partition block holding only its vertex array is read for nothing more."""
+        b = self.b
+        so = self.offsets[skin]
+        part = struct.unpack_from("<i", b, so + 4)[0]
+        if part < 0 or part >= len(self.types) or self.types[part] != "NiSkinPartition":
+            return [], []
+        p = self.offsets[part]
+        last = part + 1 >= len(self.offsets)    # the last block ends where the footer (its root list) begins
+        end = len(b) if last else self.offsets[part + 1]
+        n, dsize, vsize, desc = struct.unpack_from("<IIIQ", b, p)
+        p += 20
+        if not vsize:
+            return [], []
+        nv, vb, sk = dsize // vsize, p, ((desc >> 28) & 0xF) * 4
+        pos = [struct.unpack_from("<3f", b, vb + v * vsize) for v in range(nv)]
+        p += dsize
+        if p >= end - (8 if last else 0):
+            return [], pos
+        faults = []
+        if desc != shape_desc:
+            faults.append(f"its skin partition's vertex format {desc:#x} is not the shape's {shape_desc:#x}")
+        if self.types[skin] == "BSDismemberSkinInstance":
+            nd = struct.unpack_from("<I", b, so + 16 + 4 * nbones)[0]
+            if nd != n:
+                faults.append(f"its dismember skin names {nd} partitions, its skin partition holds {n}")
+        try:
+            for k in range(n):
+                pnv, nt, npal, ns, nw = struct.unpack_from("<5H", b, p)
+                p += 10
+                pal = struct.unpack_from(f"<{npal}H", b, p)
+                p += 2 * npal
+                vmap = struct.unpack_from(f"<{pnv}H", b, p + 1) if b[p] else tuple(range(pnv))
+                p += 1 + (2 * pnv if b[p] else 0)
+                p += 1 + (4 * pnv * nw if b[p] else 0)
+                p += 2 * ns
+                faces = b[p]
+                p += 1 + (6 * nt if faces and ns == 0 else 2 * ns if faces else 0)
+                p += 1 + (pnv * nw if b[p] else 0)
+                p += 2 + 8   # LOD level, global buffer flag, vertex descriptor
+                tris = struct.unpack_from(f"<{3 * nt}H", b, p)
+                p += 6 * nt
+                if any(x >= nbones for x in pal):
+                    faults.append(f"skin partition {k} names a bone past the skin's {nbones}")
+                if any(x >= nv for x in vmap):
+                    faults.append(f"skin partition {k} maps a vertex past the shape's {nv}")
+                if any(x >= nv for x in tris):
+                    faults.append(f"skin partition {k} has a triangle past the shape's {nv} vertices")
+                pals, stray = set(pal), 0
+                for v in vmap:
+                    if v < nv and desc >> 44 & 0x40:
+                        at = vb + v * vsize + sk
+                        w = struct.unpack_from("<4e", b, at)
+                        stray += any(x > 0 and j not in pals for x, j in zip(w, b[at + 8:at + 12]))
+                if stray:
+                    faults.append(f"skin partition {k} has {stray} vertices weighted to a bone outside its palette")
+        except struct.error:
+            return faults + ["its skin partition is shorter than its counts say"], pos
+        if p != end and not last:
+            faults.append(f"its skin partition ends {p - end:+d} bytes from where its block size says")
+        return faults, pos
 
     def _partition_verts(self, skin: int, nbones: int) -> tuple[int, bool, int]:
         """(vertex count, all positions finite, vertices whose skin weights sum to nothing or name a bone index past
@@ -399,11 +476,15 @@ class WornNif:
 
 def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
                textures_root: Path | None = None,
-               envmap_ok: frozenset[str] = WORN_ENVMAP_OK) -> tuple[list[str], list[str]]:
+               envmap_ok: frozenset[str] = WORN_ENVMAP_OK,
+               proven_bad: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
     """(faults, notes) for worn meshes {label: bytes}: (a) skin bones the skeleton lacks, (b) _0/_1 pairs that
     differ, (c) non-finite floats, (d) human body shapes or textures in a beast race's mesh, (e) textures missing
     under textures_root, (f) a skin or face tint shape in a beast mesh whose diffuse is not the beast's own skin,
-    (g) an env-mapped or eye env-mapped shape in a mesh not in envmap_ok. Notes list each mesh's physics hooks."""
+    (g) an env-mapped or eye env-mapped shape in a mesh not in envmap_ok, (h) a skin partition out of range or
+    inconsistent with its shape (WornNif._partition_faults), (i) a vertex the _0 and _1 meshes place more than
+    MORPH_SPIKE apart, (j) a mesh in proven_bad (default WORN_PROVEN_BAD). Notes list each mesh's physics hooks."""
+    proven_bad = WORN_PROVEN_BAD if proven_bad is None else proven_bad
     skel = {s.lower() for s in WornNif(skeleton).strings}
     faults, notes, read = [], [], {}
     for label, data in sorted(meshes.items()):
@@ -419,10 +500,15 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
                 faults.append(f"{label}: shape {s['name']!r} skins bone {bone!r} the skeleton lacks")
             if not s["finite"]:
                 faults.append(f"{label}: shape {s['name']!r} has a vertex, normal or tangent that is not finite")
+            for f in s.get("skin_faults", []):
+                faults.append(f"{label}: shape {s['name']!r}: {f}")
             if s.get("unweighted"):
                 faults.append(f"{label}: shape {s['name']!r} has {s['unweighted']} vertices weighted to no bone of its "
                               "skin (they fly to the actor's root)")
         key = label.lower().replace("\\", "/")
+        bad = next((why for path, why in proven_bad.items() if key.endswith(path)), None)
+        if bad:
+            faults.append(f"{label}: proven unsound in game: {bad}")
         ok_envs = [e.lower().replace("\\", "/") for e in envmap_ok]
         for s in sh:
             if beast and s["stype"] in (SKIN_TINT, FACE_TINT):
@@ -463,6 +549,12 @@ def audit_worn(skeleton: bytes, meshes: dict[str, bytes], beast: bool = True,
             a, b = read[label], read[key]
             if [(s["verts"], s["bones"]) for s in a] != [(s["verts"], s["bones"]) for s in b]:
                 faults.append(f"{label} / {key}: the _0 and _1 meshes differ in skin bones or vertex counts")
+            else:
+                for sa, sb in zip(a, b):
+                    far = sum(1 for x, y in zip(sa.get("pos", []), sb.get("pos", [])) if math.dist(x, y) > MORPH_SPIKE)
+                    if far:
+                        faults.append(f"{label} / {key}: shape {sa['name']!r} has {far} vertices the _0 and _1 meshes "
+                                      f"place over {MORPH_SPIKE:g} units apart (they tear as weight blends)")
     return faults, notes
 
 
