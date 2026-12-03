@@ -1,2 +1,17 @@
 {"id":"helstrom.YGTSR28WB1RWAWYJ9G59ZV52TF","edid":null,"base":"Here There Be Monsters - Curse of Cipactli.esp:029DC6","kind":"door","pos":[-172,100,4],"rot":[0,0,5.2359877],"scale":1,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:029E47","door":{"to_space":"exterior","to_ref":"helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26","to_pos":[-81796.6,58470.7,425.7],"to_rot":[0.0,0.0,1.5528],"flags":"0"},"seat":{"mode":"free"}}
-{"id":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-80,156,4],"rot":[0,0,5.759587],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","why":"a plain woven basket in place of the native basket that held a levelled list"}
+{"id":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-62,148,4],"rot":[0,0,5.759587],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","why":"a plain woven basket in place of the native basket that held a levelled list, off the wall"}
+{"id":"helstrom.RM029E52","src":"Here There Be Monsters - Curse of Cipactli.esp:029E52","removed":true}
+{"id":"helstrom.RM029E54","src":"Here There Be Monsters - Curse of Cipactli.esp:029E54","removed":true}
+{"id":"helstrom.RM029E4E","src":"Here There Be Monsters - Curse of Cipactli.esp:029E4E","removed":true}
+{"id":"helstrom.RM029E5F","src":"Here There Be Monsters - Curse of Cipactli.esp:029E5F","removed":true}
+{"id":"helstrom.RM029E5B","src":"Here There Be Monsters - Curse of Cipactli.esp:029E5B","removed":true}
+{"id":"helstrom.RM029E60","src":"Here There Be Monsters - Curse of Cipactli.esp:029E60","removed":true}
+{"id":"helstrom.RM029E59","src":"Here There Be Monsters - Curse of Cipactli.esp:029E59","removed":true}
+{"id":"helstrom.RM029E5A","src":"Here There Be Monsters - Curse of Cipactli.esp:029E5A","removed":true}
+{"id":"helstrom.RM029E48","src":"Here There Be Monsters - Curse of Cipactli.esp:029E48","removed":true}
+{"id":"helstrom.RM029E4A","src":"Here There Be Monsters - Curse of Cipactli.esp:029E4A","removed":true}
+{"id":"helstrom.RPHR03001","base":"King of the Murkmire.esp:1AD5D0","kind":"clutter","pos":[97.3,96.8,8],"rot":[0.0,0.0,3.05433],"scale":0.55,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a clay burner at the side, warming the oil for the scales","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR03002","base":"Skyrim.esm:02D847","kind":"clutter","pos":[154.0,-77.4,66],"rot":[0.0,0.0,2.00713],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern on the grooming table, to see a client's scales by","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR03002L","base":"Skyrim.esm:0B735D","kind":"light","pos":[156.6,-76.6,49.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
+{"id":"helstrom.RPHR03003","base":"Journey to Baan Malur.esp:2E4D05","kind":"clutter","pos":[174.2,-62.6,66],"rot":[0.0,0.0,2.00713],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"pots of scale balm and scraping oil on the grooming table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.RPHR03004","base":"Journey to Baan Malur.esp:2E4D05","kind":"clutter","pos":[40.0,68.4,98],"rot":[0.0,0.0,3.57793],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Paxu-Lei's balms in their pots on the shelf, for sale","tier":"AGENT_INVENTED"}
