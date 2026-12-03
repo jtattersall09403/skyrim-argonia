@@ -189,9 +189,17 @@ People of one place look and sound like different people, as a Skyrim village's 
   play machine, laid by the final deploy).
 - Every person's voice is dealt across the place by `tools/places/voices.py`, from vanilla voice types that carry the
   full set of shared lines and read as neutral; the build writes it (`voice_type`). For an Argonian:
-  - age and standing first, from the row's trade, role, wealth and notes: a child the Child type; an elder an Old
-    type, the native voice or Condescending; a guard the native voice, Soldier, Brute or Orc, a captain Commander too;
-    Coward only for the timid or a beggar; Condescending for the wealthy and officials; Drunk only for an inn's regular;
+  - each row first gets an age band (`python -m tools.places.voices age <place>` writes `age_band` and
+    `age_band_why`): a child of the household is a child; a grandparent, the household's elder or a backstory that
+    gives long years is old; a grown child or a row that says young, apprentice or new is young; a head, partner or
+    levy is grown; where nothing says, the row is flagged and left without a band (read as grown) until its
+    backstory or household says;
+  - the plain voices carry the bulk: the native voice, EvenToned, Commoner and YoungEager for the young and grown,
+    the two Old types for the old, Child for a child, Soldier for a guard and Commander for a captain;
+  - a marked voice only where the row gives its reason, and at most 6% of a place's Argonians of a sex each:
+    Shrill for a quarrelsome note, a rival tie or a trade that shouts (a hawker, a boss), Sultry for a singer, server
+    or innkeeper, Condescending for the wealthy and officials, Brute and Orc for heavy work or a guard, SlyCynical for
+    a smuggler or broker, Coward for the timid or a beggar, Drunk for an inn's regular;
   - about a third of a place's Argonians of a sex speak with the native Argonian voice, one per household first; in a
     place of eight or fewer each voice is heard once;
   - the rest go to the least-used allowed type their household lacks, in an order seeded by place and person, so a

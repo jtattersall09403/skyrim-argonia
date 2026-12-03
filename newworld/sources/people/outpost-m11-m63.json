@@ -39,7 +39,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "outpost-m11-m63.01HWZ17E54W9YDV2CPHGS15WJJ",
@@ -68,7 +70,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "outpost-m11-m63.2D8TRNXGV4ZTY70CR2RRSPKDNQ",
@@ -106,7 +110,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
@@ -144,7 +149,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the row: 'young'",
+   "age_band": "young"
   },
   {
    "id": "outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD",
@@ -195,7 +202,9 @@
      "to": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the row: 'young'",
+   "age_band": "young"
   }
  ]
 }

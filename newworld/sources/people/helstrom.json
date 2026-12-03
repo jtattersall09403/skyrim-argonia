@@ -140,7 +140,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.1WMHR9CC0ASZH8S4KYVNRGTYW0",
@@ -170,7 +172,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "helstrom.235848SZ2REAN855Y2BFV3TP49",
@@ -212,7 +215,9 @@
      "to": "helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
@@ -241,7 +246,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
@@ -270,7 +277,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.2XC26VFV49CVC6MMG24SW81Z5N",
@@ -299,7 +308,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
@@ -336,7 +347,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
   },
   {
    "id": "helstrom.4AMYC78958ZTBFVYW3CJSSAYHP",
@@ -363,7 +375,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.4GBW9ZEQ76A1V9ZGQ97EVH2G8Y",
@@ -393,7 +407,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.5R90EQ7W21933RPBYHCSFY327T",
@@ -420,7 +436,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the row: 'youngest'",
+   "age_band": "young"
   },
   {
    "id": "helstrom.61JP2A6CW1AQA3223ZEBEF74XP",
@@ -447,7 +465,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.6E8A5X2P02B4VC5QE4D7CPY62V",
@@ -478,7 +498,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.6K5TAAAS7NZWRCPFSWQ7K7H912",
@@ -508,7 +530,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B",
@@ -558,7 +581,9 @@
      "to": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E",
@@ -586,7 +611,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
@@ -635,7 +662,9 @@
      "to": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.70XB8VD8S4A3J2CHESHXF26B2C",
@@ -670,7 +699,9 @@
      "kind": "works-for"
     }
    ],
-   "cast": "npc.mn.nesh-deeka"
+   "cast": "npc.mn.nesh-deeka",
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.7Z7FD862R24F7SFGXB2226RMJ8",
@@ -697,7 +728,9 @@
       "story/design/quests/lines/chainbreakers-newworld.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G",
@@ -726,7 +759,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS",
@@ -756,7 +791,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the backstory: 'oldest'",
+   "age_band": "old"
   },
   {
    "id": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
@@ -796,7 +833,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.93DEY86JNKQHJMDD6XG2CEMEY6",
@@ -825,7 +864,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA",
@@ -875,7 +916,9 @@
      "to": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
@@ -926,7 +969,9 @@
      "to": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF",
@@ -955,7 +1000,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.AADTD3DNC5VXN4R7TWAZXV034D",
@@ -983,7 +1030,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.AZBB3MKKD7RXK477V5P4Q20373",
@@ -1012,7 +1061,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
   },
   {
    "id": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
@@ -1064,7 +1114,9 @@
      "to": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.BW3NCY7HAY3B814SESJG6NG0ZW",
@@ -1105,7 +1157,9 @@
      "to": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
@@ -1147,7 +1201,9 @@
      "to": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.C2855503QH3SHVRJDJSG1E9MKM",
@@ -1177,7 +1233,9 @@
     }
    ],
    "relations": [],
-   "cast": "npc.mn.cheeval-xu"
+   "cast": "npc.mn.cheeval-xu",
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7",
@@ -1219,7 +1277,9 @@
      "to": "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.CWA9CJ68VPK5676GCNK6NK109T",
@@ -1246,7 +1306,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
@@ -1282,7 +1344,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.FSF6529VRX65YHFS9SDR8JD794",
@@ -1333,7 +1397,9 @@
      "to": "helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK",
      "kind": "owes"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.GB97J7STHRZRTTP72ZHG4RN4BE",
@@ -1362,7 +1428,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.GSD19Y7FZNH25ASYFXRF61NYYT",
@@ -1390,7 +1458,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02",
@@ -1420,7 +1490,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "helstrom.HV5320ZME61ST3NG6ANDRGJSAS",
@@ -1449,7 +1520,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K",
@@ -1478,7 +1551,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0",
@@ -1507,7 +1582,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
@@ -1557,7 +1634,8 @@
      "to": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
   },
   {
    "id": "helstrom.JVCV7101QV5QE2000KQ5RJ8WRY",
@@ -1587,7 +1665,9 @@
     }
    ],
    "relations": [],
-   "cast": "npc.mn.never-writes-twice"
+   "cast": "npc.mn.never-writes-twice",
+   "age_band_why": "the backstory: 'many years'",
+   "age_band": "old"
   },
   {
    "id": "helstrom.K3KEW6JNDH6HQTS3EANF71X664",
@@ -1616,7 +1696,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.K4PGMQRCH4TMQD9YTKRX4889CV",
@@ -1646,7 +1728,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "helstrom.KXGAGQM60ANV7DVJBNTY46FYAN",
@@ -1676,7 +1759,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
@@ -1705,7 +1789,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.P47W625FPEBNNT468NCZNW8Q41",
@@ -1742,7 +1828,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE",
@@ -1771,7 +1859,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.PADKRG87WPNXXSJ0N7W8TWYS51",
@@ -1816,7 +1906,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.QEY7K2WJP4FPXTKFPDZ9CM5BFT",
@@ -1843,7 +1935,9 @@
       "story/design/quests/lines/thieves.md"
      ]
     }
-   ]
+   ],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.QX0K55RYNW76K37N2DWEGSDHEP",
@@ -1872,7 +1966,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW",
@@ -1913,7 +2009,8 @@
      "to": "helstrom.FSF6529VRX65YHFS9SDR8JD794",
      "kind": "owes"
     }
-   ]
+   ],
+   "age_band_why": "nothing in the records says (a cousin with no age in the backstory)"
   },
   {
    "id": "helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS",
@@ -1957,7 +2054,9 @@
      "to": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.T6GST0YXKCQPYBXWZ0JP71REBA",
@@ -1986,7 +2085,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.TQRTJ0F942RQNR31D17MBB4J60",
@@ -2023,7 +2124,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN",
@@ -2076,7 +2179,9 @@
      "to": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK",
@@ -2117,7 +2222,9 @@
      "to": "helstrom.9KTJXVEC98AQMA102H36RAZ4NC",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
@@ -2154,7 +2261,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A",
@@ -2195,7 +2304,9 @@
      "to": "helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8",
      "kind": "owes"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0",
@@ -2225,7 +2336,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
   },
   {
    "id": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR",
@@ -2268,7 +2380,9 @@
      "to": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1",
@@ -2310,7 +2424,9 @@
      "to": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT",
@@ -2344,7 +2460,9 @@
      "to": "helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.79KD1MDRY5KH2ER77056CDDDZK",
@@ -2378,7 +2496,9 @@
      "to": "helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.GXND23X5N514GARXRSWJ4Y7QJ5",
@@ -2428,7 +2548,9 @@
      "to": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA",
@@ -2457,7 +2579,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.VT71KAR18C85YJV38BTMS9WE2X",
@@ -2486,7 +2610,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT",
@@ -2528,7 +2654,9 @@
      "to": "helstrom.VPMG44DPGP6JWZDYSAW9DBG459",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.94S90JY82158FHN5AY5YP5ZZDD",
@@ -2562,7 +2690,9 @@
      "to": "helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.041MSR40K1Q7QSE19P9WVQ8YEK",
@@ -2596,7 +2726,9 @@
      "to": "helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.BHNM413RZTQSZ9GQEBBHED0W6G",
@@ -2625,7 +2757,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.KF9XW7089ABBAK7Q4EFG3DH3QH",
@@ -2654,7 +2788,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.VPMG44DPGP6JWZDYSAW9DBG459",
@@ -2683,7 +2819,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH",
@@ -2725,7 +2863,9 @@
      "to": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.1B0D0R0NB8YGKTRA0FBDG63D36",
@@ -2759,7 +2899,9 @@
      "to": "helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.74BRDR7G71970VP71SNFA60T7F",
@@ -2793,7 +2935,9 @@
      "to": "helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.8MD2K0ANCPP0G310Z34MEHHEBM",
@@ -2835,7 +2979,9 @@
      "to": "helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1",
@@ -2885,7 +3031,9 @@
      "to": "helstrom.NJMSPRDE0S07463DPEQBAYTKY4",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.S0DK76G100XS52WQZDVVYBTVE2",
@@ -2935,7 +3083,9 @@
      "to": "helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
@@ -2989,7 +3139,9 @@
      "to": "helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097",
@@ -3023,7 +3175,9 @@
      "to": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.6DGNFKKQKGPJ1PA3BFWH23PD0W",
@@ -3057,7 +3211,9 @@
      "to": "helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.C96468PJHSE2DMV1HV8BR6P8D1",
@@ -3107,7 +3263,9 @@
      "to": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6",
@@ -3136,7 +3294,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.XJKEWR69HF9X5F38J2NPJ0629N",
@@ -3165,7 +3325,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8",
@@ -3215,7 +3377,9 @@
      "to": "helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.N5M9Z77098EVAF6MHVEAQXHJYN",
@@ -3249,7 +3413,9 @@
      "to": "helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.2291A6BWF2GAS93ES68NRXP33Y",
@@ -3283,7 +3449,9 @@
      "to": "helstrom.N5M9Z77098EVAF6MHVEAQXHJYN",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
@@ -3312,7 +3480,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.QY05QVJ1PT6FY6VJ6Z8NSQH3AZ",
@@ -3341,7 +3511,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD",
@@ -3391,7 +3563,9 @@
      "to": "helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P",
@@ -3433,7 +3607,9 @@
      "to": "helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.RZSPBET53PEZP1V0AFYJPJ6WRW",
@@ -3467,7 +3643,9 @@
      "to": "helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.9KTJXVEC98AQMA102H36RAZ4NC",
@@ -3501,7 +3679,9 @@
      "to": "helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.HD30TDCTDY5CBQWW164SXD9DA4",
@@ -3543,7 +3723,9 @@
      "to": "helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN",
      "kind": "owes"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
@@ -3572,7 +3754,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55",
@@ -3622,7 +3806,9 @@
      "to": "helstrom.27HEYZ8JQ16G29JJ49V6PW551Z",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
@@ -3664,7 +3850,9 @@
      "to": "helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.V5FJWXX6RQPHXWZFAD2SAD3DFP",
@@ -3698,7 +3886,9 @@
      "to": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
@@ -3740,7 +3930,9 @@
      "to": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.D7F5JD4W07GZEZDYM8XD4CW34H",
@@ -3782,7 +3974,9 @@
      "to": "helstrom.2XGAS6151RPSP9V039WAPCAVWE",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX",
@@ -3811,7 +4005,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R",
@@ -3853,7 +4049,9 @@
      "to": "helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   },
   {
    "id": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
@@ -3895,7 +4093,9 @@
      "to": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.Y0P87B6GQ1HGAB4NGKSZPE3JTV",
@@ -3929,7 +4129,9 @@
      "to": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "helstrom.1X5VCA76VVSKZ77C7XSYFY05YG",
@@ -3963,7 +4165,9 @@
      "to": "helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a grandparent (a parent of a parent)",
+   "age_band": "old"
   },
   {
    "id": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
@@ -3992,7 +4196,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.YD6YW29MAAE8H5YPGGTD6JKJ1J",
@@ -4021,7 +4227,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",
@@ -4071,7 +4279,9 @@
      "to": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "a child of the household",
+   "age_band": "child"
   }
  ]
 }

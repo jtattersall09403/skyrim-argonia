@@ -77,7 +77,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK",
@@ -106,7 +108,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
@@ -169,7 +173,9 @@
      "to": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9",
@@ -207,7 +213,9 @@
      "kind": "partner-of"
     }
    ],
-   "cast": "npc.mn.jal-veesa-minder"
+   "cast": "npc.mn.jal-veesa-minder",
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.7SW0XMDB8GZ3TZ40VMXVC6R3FC",
@@ -257,7 +265,9 @@
      "to": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "jal-veesa.S37T4PKC2VTPJP3FE9NVEC8N4C",
@@ -287,7 +297,8 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "nothing in the records says (a sibling with no age in the backstory)"
   },
   {
    "id": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
@@ -335,7 +346,9 @@
      "to": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "the row: 'Apprentice'",
+   "age_band": "young"
   },
   {
    "id": "jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV",
@@ -378,7 +391,9 @@
      "to": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "a parent of a grown child",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q",
@@ -428,7 +443,9 @@
      "to": "jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6",
@@ -462,7 +479,9 @@
      "to": "jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the row: 'apprentice'",
+   "age_band": "young"
   },
   {
    "id": "jal-veesa.MAKJAE10PQDAMQ4CYCTPAX9TWY",
@@ -491,7 +510,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.Y1SNMXM4CBWBVQ318NRP5GPK33",
@@ -525,7 +546,9 @@
      "to": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.66SDMA56E38FGAF0NT42B0GGE7",
@@ -575,7 +598,9 @@
      "to": "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33",
@@ -610,7 +635,9 @@
      "kind": "partner-of"
     }
    ],
-   "cast": "npc.mn.vosh-leera"
+   "cast": "npc.mn.vosh-leera",
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.EKZ821NZRVCMEK7M532SH6978X",
@@ -639,7 +666,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK",
@@ -673,7 +702,9 @@
      "to": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.6TGZWS3BBEKKSY2T3NM2B7GCGJ",
@@ -702,7 +733,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
@@ -737,7 +770,9 @@
      "to": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
      "kind": "partner-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
@@ -787,7 +822,9 @@
      "to": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's partner",
+   "age_band": "grown"
   },
   {
    "id": "jal-veesa.0CAH44F1QYB0TNMHBKDRG21EAZ",
@@ -830,7 +867,9 @@
      "to": "jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC",
      "kind": "owes"
     }
-   ]
+   ],
+   "age_band_why": "a grown child of the household",
+   "age_band": "young"
   },
   {
    "id": "jal-veesa.YVMAKC3EE6DW3J23J5Y51VZA33",
@@ -864,7 +903,9 @@
      "to": "jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK",
      "kind": "parent-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's elder",
+   "age_band": "old"
   },
   {
    "id": "jal-veesa.KQAS45HH44MD7ES41DPSY2BG52",
@@ -893,7 +934,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the household's levy",
+   "age_band": "grown"
   }
  ]
 }

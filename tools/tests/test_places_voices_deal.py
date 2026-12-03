@@ -42,14 +42,35 @@ def test_a_large_place_puts_about_a_third_on_the_native_voice_and_households_dif
 
 
 def test_age_and_standing_choose_the_voice():
-    assert V.allowed(_row(1, trade="child of the cook")) == ["MaleChild"]
-    elder = V.allowed(_row(2, trade="elder of the clan"))
-    assert all(v == "MaleArgonian" or "Old" in v or "Condescending" in v for v in elder)
+    assert V.allowed(_row(1, age_band="child")) == ["MaleChild"]
+    elder = V.allowed(_row(2, age_band="old", trade="weaver"))
+    assert elder == ["MaleArgonian", "MaleOldKindly", "MaleOldGrumpy"]
     guard = V.allowed(_row(3, role="guard", trade="guard of the weir"))
     assert "MaleSoldier" in guard and "MaleCommander" not in guard and "MaleCommoner" not in guard
     assert "MaleCommander" in V.allowed(_row(4, role="guard", trade="captain of the guard"))
     assert "MaleCoward" not in V.allowed(_row(5)) and "MaleCoward" in V.allowed(_row(6, trade="beggar"))
     assert "MaleDrunk" not in V.allowed(_row(7)) and "MaleDrunk" in V.allowed(_row(8, trade="the inn's regular"))
+    plain = V.allowed(_row(9, sex="female", trade="weaver"))
+    assert plain == ["FemaleArgonian", "FemaleEvenToned", "FemaleCommoner", "FemaleYoungEager"]
+    assert "FemaleShrill" in V.allowed(_row(10, sex="female", trade="weaver", relations=[{"to": "p.1", "kind": "rival-of"}]))
+
+
+def test_a_marked_voice_is_capped_and_never_overflow():
+    rows = [_row(i, sex="female", trade="fish hawker") for i in range(50)]
+    got = Counter(V.deal("x", rows).values())
+    assert got["FemaleShrill"] <= 3 and got["FemaleSultry"] == 0
+
+
+def test_the_age_band_comes_from_the_records_and_is_flagged_where_nothing_says():
+    kid = _row(2, household={"id": "h", "role": "child"})
+    grown = _row(3, household={"id": "h", "role": "grown child"}, relations=[{"to": "p.2", "kind": "parent-of"}])
+    gran = _row(4, household={"id": "h", "role": "head"}, relations=[{"to": "p.3", "kind": "parent-of"}])
+    lodger = _row(5, household={"id": "h", "role": "lodger"})
+    rows = {r["id"]: r for r in (kid, grown, gran, lodger)}
+    assert V.age_band(kid, rows)[0] == "child" and V.age_band(gran, rows)[0] == "old"
+    assert V.age_band(lodger, rows)[0] is None
+    old = _row(6, household={"id": "h", "role": "lodger"}, notes=[{"text": "She has cut reed for forty years."}])
+    assert V.age_band(old, rows)[0] == "old"
 
 
 def test_the_check_fails_a_crowded_voice_and_a_household_of_one_voice():

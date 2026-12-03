@@ -65,7 +65,9 @@
      ]
     }
    ],
-   "relations": []
+   "relations": [],
+   "age_band_why": "the row: 'new gang'",
+   "age_band": "young"
   },
   {
    "id": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
@@ -116,7 +118,9 @@
      "to": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the row: 'new gang'",
+   "age_band": "young"
   },
   {
    "id": "outpost-m13-m65.51TE0BP8XX6S4X5G1FTT56DCFF",
@@ -154,7 +158,9 @@
      "to": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
      "kind": "rival-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
@@ -194,7 +200,9 @@
      "kind": "friend-of"
     }
    ],
-   "cast": "npc.mn.hara-jeel"
+   "cast": "npc.mn.hara-jeel",
+   "age_band_why": "the row: 'new gang'",
+   "age_band": "young"
   },
   {
    "id": "outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q",
@@ -236,7 +244,9 @@
      "to": "outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA",
      "kind": "works-for"
     }
-   ]
+   ],
+   "age_band_why": "the backstory: 'more months than any'",
+   "age_band": "old"
   },
   {
    "id": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
@@ -274,7 +284,9 @@
      "to": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   },
   {
    "id": "outpost-m13-m65.NJA6RREMP6W43HAYM7DGSH47Z7",
@@ -312,7 +324,8 @@
      "to": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "nothing in the records says (a lodger with no age in the backstory)"
   },
   {
    "id": "outpost-m13-m65.QH4E65DW0HFDCDBR90E56N5AST",
@@ -358,7 +371,9 @@
      "to": "outpost-m13-m65.NJ9PTT910DCTNXD091G49HKR3K",
      "kind": "friend-of"
     }
-   ]
+   ],
+   "age_band_why": "the household's head",
+   "age_band": "grown"
   }
  ]
 }
