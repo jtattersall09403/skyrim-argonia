@@ -2,12 +2,10 @@
 
 - The Root-Folk's capital, BMV Helstrom carried whole. Built as a city to docs/design/places/helstrom-city.md (#118).
   Branch worktree-agent-a27dd905b93ea3da7. Rooms of mine prefixed HR; the interiors lane's (lane/helstrom-interiors) RP.
-
 ## Done (2026-12-03)
 - Gate rooms carried (49dbbf32c): 1 Pilgrims' Rest (LilmothLodgingHouse), 2 Offering House (LilmothBakeryInt),
   3 Scale-Groomer's Hut (CIPHTBMHutInterior01), 6 Hide House (LilmothCarpenters), 10 Feather Exchange
   (LilmothPlantationStorehouse); source trades stripped (67f8cdc72); doors set as the city's doors stand (0e57790f4).
-
 ## Ways in (done, 2026-12-03): approach passes all four; by eye
 - East: timber causeway (c850b6fec); threshold at the gate head (d79ee8ebe); tower 42 moved to the causeway, seated,
   in built mud and dressed (f3e9ed792, 3b14e453b, 2bdc26db3, 34a9ca50c): the mud TRIAL, lead judges from bench shots.
@@ -24,13 +22,11 @@
   arriving is the room (Stew Pot arrival 7678,-3660 facing west). Glazed facing of older rooms: a third hand.
 - At hand-over: the last-100 m road check at the five small places (note for the lead).
 - Time log over the guard's 1 MB: commit without it until the lead's command (log roll coming).
-
 ## Stone rooms to cure (lead, after the ways in, before more carrying)
 - .11 re-carry (LilmothIronworksOverseerHouse, LilmothBrewmasterHouse or KeebaHouseSnailMinder); 01BlackRoseJail
   (the Tree-Minders' Hall + Urn Case) re-carried as a root cave (LilmothRoots or HuluxinoagRoots), pointers moved,
   room agent told; Council House arch stone piece out; .7 a new plan (LilmothCogworksBunkhouse or a home plan).
 - The room agent re-planned 25 (LilmothApothecaryHouse) and 42 (LilmothIronworkersBarracksInt): take new rows.
-
 ## Rows owed from lane/helstrom-interiors (merge that branch, rows in the same commit; never `draft add` without them)
 - 30 SithisHut: heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior07; drop the 24 in its
   space spec; inner door 4FTGZN9CNQQD20VD0YVSB597XZ; arrival [-128,80,8]; public, no lock, no door name.
@@ -44,7 +40,6 @@
   01ACCD, 01ACCE, 01ACCF, 01ACD2; inner door D3T2XK08A1YBXS93SHW26VPMC3 [7675.0,-3606.9,5835.1]; arrival
   [7677.8,-3659.7,5839.8]; Leeshaa stew pot RP18098; Oomee-Tal lean KotM:01AC29; Bakheel-Ne KotM:01AC3A; guests
   drinking marker 0360C6, wall lean A4C45A; a hearth (draft.hearths), open 7-24.
-
 ## Order after the Gate: Mud Lane (8, 11, 12, 14, 17, 20); Hist Square; RP quarters; whole city (hearths)
 ## Decisions
 - LilmothBakeryInt and LilmothPlantationStorehouse share one shell, furnished apart (allowed, up to three).
