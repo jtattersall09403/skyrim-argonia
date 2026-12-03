@@ -146,14 +146,15 @@ def inside_mesh(pieces: list[dict], pt) -> str | None:
     return None
 
 
-def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None) -> dict:
+def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None,
+                 eye_over: bool = False) -> dict:
     """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface),
-    or at z when given, looking at the subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the
-    game's setangle z) looking level along that heading instead, as a player standing there faces. Refused
-    (ValueError) inside a piece's mesh."""
+    or at z when given (with `eye_over`, --eye: z is the floor and the eye stands STAND_EYE over it), looking at the
+    subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
+    along that heading instead, as a player standing there faces. Refused (ValueError) inside a piece's mesh."""
     x, y = float(point[0]), float(point[1])
     if len(point) > 2:
-        eye, on = [x, y, float(point[2])], "asked"
+        eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
     else:
         z, on = stand_surface(pieces, ground, x, y)
         if z is None:

@@ -107,13 +107,13 @@ def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():
     assert math.isclose(interiors.alike(a, b, da, db)["layout"], 1.0)
 
 
-def test_inside_a_room_its_shell_never_blocks_the_camera_and_views_get_the_fill():
+def test_inside_a_room_its_shell_never_blocks_the_camera_and_views_are_lit_as_the_game_lights_them():
     from tools.places.look import capture, verbs
     shell = piece("shell", "Mound", "static", 0, 0, z=-50, size=(3000, 3000, 600), edid="01mudmound")
     crate = piece("crate", "Crate", "static", 500, 500, size=(200, 200, 200), edid="CrateLarge")
     assert capture.camera_inside([0.0, 0.0, 112.0], [shell], None, room=True) is None
     assert capture.camera_inside([500.0, 500.0, 100.0], [shell, crate], None, room=True)   # a crate still blocks
-    assert verbs.lit_fill(True, {}) and not verbs.lit_fill(True, {"own-light": True})
+    assert not verbs.lit_fill(True, {}) and not verbs.lit_fill(True, {"own-light": True}) and verbs.lit_fill(True, {"lit": True})
     assert not verbs.lit_fill(False, {}) and verbs.lit_fill(False, {"lit": True})
 
 

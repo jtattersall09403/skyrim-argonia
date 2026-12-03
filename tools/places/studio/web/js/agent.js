@@ -389,6 +389,10 @@ export function install(studio) {
       const tw = performance.now();
       r.setPixelRatio(1); r.setSize(w, h, false); r.setScissorTest(false); r.setViewport(0, 0, w, h);
       view.lighting?.beforeDraw();
+      // a light's glowing point (the studio's mark of where a light is) is a helper: a still shows only the light's
+      // effect on what is round it, and the mark only with the helpers
+      const glow = view.lighting?.glow, glowBack = glow && !cam.helpers && glow.visible;
+      if (glowBack) glow.visible = false;
       // --lit: a neutral fill over the place's own light, indoors or out, for judging shape (the viewer's light is not the game's)
       const hemi = view.lighting?.hemi, sun = view.lighting?.sun;
       const keep = cam.fill && hemi ? [hemi.color.clone(), hemi.groundColor.clone(), hemi.intensity] : null;
@@ -409,6 +413,7 @@ export function install(studio) {
       if (fogOff) view.scene.fog = fogOff;
       if (keep) [hemi.color, hemi.groundColor, hemi.intensity] = keep;
       if (keepSun) [sun.color, sun.intensity] = keepSun;
+      if (glowBack) glow.visible = true;
       r.getContext().finish();
       const tr = performance.now();
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;

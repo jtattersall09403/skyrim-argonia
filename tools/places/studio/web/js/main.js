@@ -12,6 +12,7 @@ import { isHelper } from './markers.js';
 import { View, drawState, onRendererEvent } from './view.js';
 import { TerrainMesh, LandTex } from './terrain_mesh.js';
 import { ObjectLayer, releaseModels } from './objects.js';
+import { isLitFire, withFires } from './lights.js';
 import { GrassLayer, DENSITY } from './grass.js';
 import { pathLtexes, roadSetName } from './path_paint.js';
 import { bounds as paintBounds } from './paint_rule.js';
@@ -567,12 +568,14 @@ class Studio {
   lightSource(side) {
     const ours = side === this.ours, sid = side.space, interior = sid !== 'exterior';
     if (ours ? !this.model : !this.srcBundle) return null;
-    const bases = ours ? this.bases : this.srcBases, lights = [];
+    const bases = ours ? this.bases : this.srcBases, placed = [], fires = [];
     for (const r of this.refsOf(side)) {
-      if (r.kind !== 'light') continue;
-      const l = lightOf(r, bases?.get(r.base) || this.srcBases?.get(r.base));
-      if (l) lights.push({ ...l, pos: ours ? this.seated(r).pos : r.pos, id: r.id });
+      const b = bases?.get(r.base) || this.srcBases?.get(r.base), pos = ours ? this.seated(r).pos : r.pos;
+      if (r.kind !== 'light') { if (!r.removed && isLitFire(b)) fires.push({ pos: [pos[0], pos[1], pos[2] + 40], id: r.id }); continue; }
+      const l = lightOf(r, b);
+      if (l) placed.push({ ...l, pos, id: r.id });
     }
+    const lights = withFires(placed, fires);   // a lit fire lights its surroundings, by its own light or a fire's
     const sky = (ours ? this.ground?.spaces.exterior?.info : this.srcBundle?.spaces.exterior?.info)?.sky;
     const night = interior ? lightInside(this.roomInfo(side, sid)) : nightOutside(sky, this.weatherKey());
     const terr = interior ? null : ours ? this.terrain : side.terrain;

@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three-0.170.0/addons/loaders/GLTFLoader.js';
 import { getMesh } from './api.js';
 import { refMatrix } from './xform.js';
-import { colourOf } from './lights.js';
+import { colourOf, isEffect, isLitFire } from './lights.js';
+export { isEffect, isLitFire, FIRE_LIGHT } from './lights.js';
 import { halfExtents, hasPrim, isRound } from './prims.js';
 import { isPlacedWater } from './water_look.js';
 import { WaterSurface } from './water.js';
@@ -30,7 +31,8 @@ const pickSide = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
 
 // Textures inside a model are fetched here, not by the loader: a texture the server lacks (a missing normal map,
 // or one the mod itself never shipped) falls back quietly instead of failing in the console. Normal maps are
-// never fetched: the studio draws every model with one light, plain material (few shader programs, cheap pixels).
+// fetched for the big surfaces a room or a street is made of (NORMAL_KINDS: walls, floors, furniture), at the
+// converter's small size, so plaster, planks and mud show their relief; small things and plants stay plain.
 const WRAP = { 33071: THREE.ClampToEdgeWrapping, 33648: THREE.MirroredRepeatWrapping, 10497: THREE.RepeatWrapping };
 const FLAT = (() => { const t = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); t.needsUpdate = true; t.userData.flat = true; return t; })();
 const texCache = new Map(); // url -> Promise<Texture|null>
@@ -60,6 +62,7 @@ function fetchTexture(url, sampler) {
 }
 // Plants, rocks and small things are many and seen small: their textures are asked for at a quarter of the memory.
 const SMALL_TEX = new Set(['tree', 'plant', 'groundcover', 'rock', 'clutter', 'light', 'marker', 'other']);
+const NORMAL_KINDS = new Set(['building', 'static', 'furniture', 'container', 'door']);
 const sized = (uri, kind) => (SMALL_TEX.has(kind) ? uri.replace(/([?&]size=)(\d+)/, (m, a, n) => a + Math.min(Number(n), 256)) : uri);
 class QuietTextures {
   constructor(parser, kind) { this.parser = parser; this.kind = kind; this.name = 'studio_quiet_textures'; }
@@ -67,7 +70,8 @@ class QuietTextures {
     const json = this.parser.json, def = json.textures[i], img = json.images?.[def.source];
     if (!img?.uri || img.uri.startsWith('data:')) return null;
     const normalOnly = !(json.materials || []).some((m) => m.pbrMetallicRoughness?.baseColorTexture?.index === i || m.emissiveTexture?.index === i);
-    if (normalOnly) return Promise.resolve(FLAT);
+    if (normalOnly && !NORMAL_KINDS.has(this.kind)) return Promise.resolve(FLAT);
+    if (normalOnly) return fetchTexture(img.uri, json.samplers?.[def.sampler]).then((t) => t || FLAT);
     return fetchTexture(sized(img.uri, this.kind), json.samplers?.[def.sampler]).then((t) => {
       if (t) return t;
       const m = new THREE.Texture(); m.userData.missing = img.uri; return m;
@@ -81,9 +85,28 @@ const loaderFor = (kind) => new GLTFLoader().register((parser) => new QuietTextu
 // an instanced mesh, and draws a blended pad's empty rim as a pale ring), both faces where the model wants them.
 // The converter's `look` (the material's extras) says how the game draws the rest: an effect shader unlit in its
 // colour, light added where it blends additively (black is nothing); glass a pale see-through tint; a glow map or
-// an emissive colour drawn as the surface's own light.
+// an emissive colour drawn as the surface's own light. A normal map gives the surface its relief: Skyrim's maps
+// keep green towards the texture's +v (DirectX's way), so the scale is (1, 1) on the screen-space tangents. An
+// environment-mapped surface (lacquer, polished metal, glazed pots) is glossy: a highlight from each light and a
+// soft reflection of a plain room (ENV), so a dark lacquer reads as polished, never as untextured black.
 const matCache = new Map();
-const GLASS = '#d6e4e4', SHEEN = '#2a2a2a';
+const GLASS = '#d6e4e4';
+const NORMAL_SCALE = new THREE.Vector2(1, 1);
+let envCube = null;
+// a room's reflection, plain: a lighter ceiling, mid walls, a dark floor (game z is up; three's cube faces are +x,
+// -x, +y, -y, +z, -z in its own axes, and the studio's scene keeps game axes, so +z is the ceiling)
+function envMap() {
+  if (envCube) return envCube;
+  const face = (top, bottom) => {
+    const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+    const r = g.createLinearGradient(0, 0, 0, 16); r.addColorStop(0, top); r.addColorStop(1, bottom); g.fillStyle = r; g.fillRect(0, 0, 16, 16);
+    return c;
+  };
+  const side = face('#8a8a8a', '#3a3a3a');
+  envCube = new THREE.CubeTexture([side, side, side, side, face('#b0b0b0', '#b0b0b0'), face('#202020', '#202020')]);
+  envCube.colorSpace = THREE.SRGBColorSpace; envCube.needsUpdate = true;
+  return envCube;
+}
 // A placed water (a puddle, King of the Murkmire's Hist sap) is drawn as a liquid by water.js, per group; this plain
 // material, in its water's colour (`tint`, the catalogue's water.shallow), is only what a part is made with first.
 export function plainMaterial(m, kind, tint = null) {
@@ -94,7 +117,9 @@ export function plainMaterial(m, kind, tint = null) {
   const colour = (map || look === 'effect') ? m.color.getHexString() : tint ? tint.map((v) => v.toString(16).padStart(2, '0')).join('') : (KIND_COLOUR[kind] || '#8a8270').replace('#', '');
   const glow = glowMap || (m.emissive && m.emissive.getHex()) ? m.emissive.getHexString() : '';
   const blades = kind === 'groundcover' && cut && !!map;   // grass: cut-out blades kept whole at a distance (below)
-  const key = `${blades}|${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${!!m.userData?.env}`;
+  const nmap = map && !blades && m.normalMap && !m.normalMap.userData.flat && m.normalMap.image ? m.normalMap : null;
+  const env = !!m.userData?.env && look === 'lit';
+  const key = `${blades}|${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${env}|${nmap?.uuid || '-'}`;
   if (!matCache.has(key)) {
     let made;
     if (look === 'glass') {
@@ -109,10 +134,13 @@ export function plainMaterial(m, kind, tint = null) {
         vertexColors: m.vertexColors, name: m.name });
       keepCoverage(made);
     } else {
-      made = new THREE.MeshLambertMaterial({ map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
-        alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name });
+      const o = { map, color: `#${colour}`, side: m.side, vertexColors: m.vertexColors,
+        alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name };
+      if (nmap) Object.assign(o, { normalMap: nmap, normalScale: NORMAL_SCALE });
+      made = env
+        ? new THREE.MeshPhongMaterial({ ...o, specular: '#6a6a6a', shininess: 48, envMap: envMap(), combine: THREE.AddOperation, reflectivity: 0.18 })
+        : new THREE.MeshLambertMaterial(o);
       if (glow) { made.emissive.set(`#${glow}`); made.emissiveMap = glowMap; }
-      else if (m.userData?.env) made.emissive.set(SHEEN);   // a polished or metal surface: its environment's sheen
     }
     made.userData.look = look;
     matCache.set(key, made);
@@ -287,7 +315,7 @@ export const isBulb = (base, kind) => (kind === 'light' && !base?.model) || isSo
 const SOUND_COLOUR = [120, 230, 170];
 export const BULB = 10;           // the bulb's radius, game units
 export const RING_NEAR = 1500;    // a light this near the camera shows its radius ring
-export const lightRadius = (ref, base) => ref.radius || base?.light?.radius || base?.sound?.max || 0;
+export const lightRadius = (ref, base) => (ref.radius > 0 ? ref.radius : 0) || base?.light?.radius || base?.sound?.max || 0;
 export const lightColour = (base) => {
   const c = isSound(base) ? SOUND_COLOUR : colourOf(base?.light?.colour) || [255, 220, 150];
   return new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255);
@@ -296,8 +324,26 @@ export const lightColour = (base) => {
 const bulbScale = (d) => Math.max(1, (d * 0.01) / BULB);
 const bulbGeo = new THREE.SphereGeometry(BULB, 10, 8);
 const ringGeo = new THREE.RingGeometry(0.985, 1, 64);
-// An effect (mist, fog, gas, glow): under effects\, or a model or record Bethesda names fx*.
-export const isEffect = (base) => /^effects[\\/]/i.test(base?.model || '') || /(^|[\\/])fx[^\\/]*\.nif$/i.test(base?.model || '') || /^fx/i.test(base?.edid || '');
+// two crossed sheets, each a flame's shape from a soft-edged gradient, drawn additively (never hides what is behind)
+const flameGeo = (() => {
+  const g = new THREE.BufferGeometry();
+  const P = [-0.5, 0, 0, 0.5, 0, 0, 0.5, 0, 1, -0.5, 0, 1, 0, -0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1];
+  const UV = [0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0];
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); return g;
+})();
+let flameMatC = null;
+function flameMat() {
+  if (flameMatC) return flameMatC;
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d');
+  g.save(); g.translate(32, 112); g.scale(1, 3.2);
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, 30);
+  r.addColorStop(0, 'rgba(255,245,200,1)'); r.addColorStop(0.3, 'rgba(255,190,80,0.95)'); r.addColorStop(0.65, 'rgba(230,100,20,0.55)'); r.addColorStop(1, 'rgba(160,40,0,0)');
+  g.fillStyle = r; g.beginPath(); g.arc(0, 0, 30, 0, Math.PI * 2); g.fill(); g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  flameMatC = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, name: 'flame' });
+  return flameMatC;
+}
 // A ref's primitive (a kept collision box: an invisible wall; a trigger or sound volume) has no model either: drawn
 // with the helpers as a faint box of its real size with its edges outlined a pixel or two wide (or a faint wire
 // sphere), every one of the layer in one instanced mesh, filled only when the layer changes; picked by its box.
@@ -342,6 +388,7 @@ class Group {
     // effects: the game's effect meshes, wherever a mod keeps them (Bethesda names them fx*: Dragonborn's Apocrypha
     // mist lives in dlc02\dungeons, not effects\)
     this.fx = isEffect(base);
+    this.flame = this.fx && !ghost && isLitFire(base);
     // a light with no model is a bulb (shown with the lights); any other thing with no model (a marker, a trigger
     // volume) has nothing to show: it is neither drawn nor picked, but a sound marker is a bulb and an idle marker (an IDLM: where a person
     // stands to warm hands, browse or look far) is drawn as a small marker box so it can be seen, picked and moved
@@ -359,13 +406,17 @@ class Group {
     this.bmin = b[0]; this.bsize = [0, 1, 2].map((i) => Math.max(1, b[1][i] - b[0][i]));
     this.radius = Math.hypot(...this.bsize) / 2;
     boundsM.makeScale(...this.bsize); boundsM.setPosition(...this.bmin); this.boxLocal = boundsM.clone();
+    if (this.flame) {   // a flame half the fire's width (a hand to an arm's length across), a little taller than wide
+      const w = Math.min(64, Math.max(16, Math.min(this.bsize[0], this.bsize[1]) * 0.5));
+      this.flameLocal = new THREE.Matrix4().makeScale(w, w, w * 1.6).setPosition(this.bmin[0] + this.bsize[0] / 2, this.bmin[1] + this.bsize[1] / 2, 0);
+    }
   }
   ensure(n) {
     if (n <= this.cap) return;
     this.cap = Math.max(8, Math.ceil(n * 1.5));
     const mk = (geo, mat) => { const m = new THREE.InstancedMesh(geo, mat, this.cap); m.count = 0; m.frustumCulled = false; m.userData.group = this; this.layer.root.add(m); return m; };
     if (this.box) { this.layer.root.remove(this.box); this.box.dispose(); }
-    this.box = mk(this.kind === 'tree' ? coneGeo : boxGeo, boxMaterial(this.kind, this.ghost));
+    this.box = this.flame ? mk(flameGeo, flameMat()) : mk(this.kind === 'tree' ? coneGeo : boxGeo, boxMaterial(this.kind, this.ghost));
     if (this.fullParts) this.makeFull();
   }
   makeFull() {
@@ -396,6 +447,7 @@ class Group {
   cull(cam, frustum, sphere) {
     // effects (mist, waterfall sheets, glows) are shader tricks of the game's: drawn here they are pale rings
     // and sheets over the land, so they stay unseen (still listed and pickable)
+    if (this.flame) return this.cullFlames(cam, frustum, sphere);
     if (this.fx || this.unseen) { this.box.visible = false; this.box.count = 0; return 0; }
     if (this.prim) { this.box.visible = false; this.box.count = 0; return this.layer.showLights ? this.refs.length : 0; }
     if (this.bulb) { this.box.visible = false; this.box.count = 0; return this.layer.showLights ? this.layer.addBulbs(this, cam, frustum, sphere) : 0; }
@@ -447,6 +499,17 @@ class Group {
       });
     }
     return nf + nb;
+  }
+  cullFlames(cam, frustum, sphere) {
+    let n = 0;
+    for (let i = 0; i < this.refs.length; i++) {
+      const m = this.matrices[i]; tmpV.setFromMatrixPosition(m);
+      if (tmpV.distanceTo(cam.position) > 8000) continue;
+      sphere.center.copy(tmpV); sphere.radius = 200; if (!frustum.intersectsSphere(sphere)) continue;
+      tmpM.multiplyMatrices(m, this.flameLocal); this.box.setMatrixAt(n++, tmpM);
+    }
+    this.box.count = n; this.box.visible = n > 0; if (n) sendInstances(this.box, n);
+    return n;
   }
   standIn(why) {
     const parts = [{ geometry: boxGeo.clone().applyMatrix4(this.boxLocal), material: standInMat }];

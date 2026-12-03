@@ -1,5 +1,20 @@
 import assert from 'node:assert/strict';
-import { colourOf, fixtureOf, isFixture, lightFacts, lightsOf, localOf, poseFor } from '../js/lights.js';
+import { colourOf, fixtureOf, isFixture, lightFacts, lightsOf, localOf, poseFor, isLitFire, withFires, refRadius, FIRE_LIGHT } from '../js/lights.js';
+
+// a lit fire draws a flame and lights its hearth; an "Off" fire, smoke and the fire ring itself do not
+assert.ok(isLitFire({ edid: 'FXfireWithEmbersHeavy', model: 'effects/fxfirewithembers01.nif' }));
+assert.ok(!isLitFire({ edid: 'FXfireWithEmbersOff', model: 'effects/fxfirewithembersoff.nif' }));
+assert.ok(!isLitFire({ edid: 'FXSmokeChimney01', model: 'effects/fxsmokechimney01.nif' }));
+assert.ok(!isLitFire({ edid: 'Firepit01', model: 'clutter/firepit01.nif' }));
+// a fire with its placed light keeps that light alone; a fire with none near lights by a fire's own light
+const withF = withFires([{ pos: [0, 0, 40], radius: 300, fade: 1, colour: [1, 2, 3] }], [{ pos: [100, 0, 40], id: 'a' }, { pos: [2000, 0, 40], id: 'b' }]);
+assert.equal(withF.length, 2);
+assert.deepEqual(withF[1], { ...FIRE_LIGHT, pos: [2000, 0, 40], id: 'b', fire: true });
+// a ref's radius overrides only when above nothing: a negative one keeps the base's edge
+assert.equal(refRadius({ radius: -65.3 }, { radius: 384 }), 384);
+assert.equal(refRadius({ radius: 104 }, { radius: 384 }), 104);
+assert.equal(refRadius({}, {}), 256);
+assert.equal(lightFacts({ radius: -65 }, { light: { radius: 384 } }).radius, 384);
 
 const bases = new Map([
   ['lantern', { edid: 'CandleLanternwithCandle01', model: 'clutter/common/candlelanternwithcandle01.nif' }],
