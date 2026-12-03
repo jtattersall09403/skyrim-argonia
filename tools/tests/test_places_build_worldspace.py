@@ -67,3 +67,17 @@ def test_a_carried_creatures_levelled_death_item_becomes_fixed_loot():
     assert r.returncode == 0, r.stdout + r.stderr
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got == {"fixed": True, "items": ["Places.esp:000900x2"]}
+
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_copied_room_without_sky_loses_both_sky_flags_and_one_with_sky_keeps_them():
+    """Write.Sky: a room whose space says no sky (the default) is written without ShowSky, UseSkyLighting or a sky
+    region, as Skyrim.esm's rooms; one whose space says "sky": true keeps the source's."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "skytest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert "ShowSky" not in got["off"] and "UseSkyLighting" not in got["off"] and "PublicArea" in got["off"]
+    assert got["off_region"] is True
+    assert "ShowSky" in got["on"] and "UseSkyLighting" in got["on"] and got["on_region"] is False
+

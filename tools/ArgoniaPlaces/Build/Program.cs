@@ -33,6 +33,7 @@ return (args.FirstOrDefault()) switch
     "world" => Read.World(args[1], args[2], args[3]),
     "linktest" => Write.LinkTest(),
     "navtest" => Write.NavTest(),
+    "skytest" => Write.SkyTest(),
     "deathtest" => People.DeathTest(),
     "unlockread" => People.UnlockRead(args[1], args[2..]),
     _ => Usage(),

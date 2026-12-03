@@ -999,3 +999,35 @@ def test_a_moves_after_view_is_framed_on_the_thing_where_it_now_is():
     assert got["pos"] == [-80.0, -385.0, 200.0] and got["target"] == [-80.0, -85.0, 50.0] and got["up"] == [0, 0, 1]
     assert got["line"] == [[-80.0, -85.0], [-70.0, -85.0]] and cam["pos"] == [0.0, -300.0, 170.0]
     assert moved_cam(None, [1, 2, 3]) is None
+
+
+def test_a_near_piece_fails_the_capture_only_across_the_frames_centre_or_burying_the_lens():
+    """A piece near the lens fails a capture when it covers the frame's centre (its middle third each way) or, within
+    a short reach, a large share of the frame; furniture and a small room's side walls at the frame's edge pass."""
+    from tools.places.look import capture
+    table = [["s", "furniture", "", 0, 0], ["bed", "furniture", "", 0, 0], ["wall", "static", "", 0, 0],
+             ["leaf", "tree", "", 0, 0]]
+    names = {"bed": {"edid": "Bed01", "kind": "furniture"}, "wall": {"edid": "HallSide", "kind": "static"},
+             "leaf": {"edid": "01tROPICAL2", "kind": "tree"}}
+    base = np.full((30, 30), 1)
+    base[12:18, 12:18] = 16   # the subject at the centre
+    wide = {"total": 36, "in_frame": 36}
+    room = dict(ground_needed=False)
+    bed = base.copy()
+    bed[24:30, 0:6] = 17      # a bed 174 u away in the corner: 4% of the frame
+    assert capture.score(bed, table, 16, {"s"}, wide, names, near={"bed": 174.0}, **room)["capture"] == "good"
+    wall = base.copy()
+    wall[:, 0:6] = 18         # a corridor's side wall 72 u away down the frame's edge: 20%, none in its centre
+    assert capture.score(wall, table, 16, {"s"}, wide, names, near={"wall": 72.0}, **room)["capture"] == "good"
+    across = base.copy()
+    across[:, 13:15] = 18     # the same wall across the frame's centre
+    got = capture.score(across, table, 16, {"s"}, wide, names, near={"wall": 72.0}, **room)
+    assert got["capture"] == "failed" and "HallSide lies 72 u from the lens" in got["why"] and "centre" in got["why"]
+    leaf = base.copy()
+    leaf[0:30, 0:14] = 19     # a leaf at the lens over 45% of the frame, reaching the centre
+    got = capture.score(leaf, table, 16, {"s"}, wide, names, near={"leaf": 0.0}, **room)
+    assert got["capture"] == "failed" and "01tROPICAL2 lies 0 u from the lens" in got["why"]
+    edge = base.copy()
+    edge[:, 0:10] = 19        # a piece 30 u away over a third of the frame, all at its edge: the lens is buried
+    got = capture.score(edge, table, 16, {"s"}, wide, names, near={"leaf": 30.0}, **room)
+    assert got["capture"] == "failed" and "covers 33% of it" in got["why"]
