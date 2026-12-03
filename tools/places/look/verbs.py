@@ -1324,7 +1324,7 @@ def write_agent_save(place: str, strokes: list[list[dict]], why: str, places=Non
     files = edits.load_place(pdir)
     out, left = edits.apply_agent_save(files, save, owner_rows(pdir),
                                        edits.bundle_source(bundles or (data_out() / "bundles")), owner_touches(pdir))
-    edits.write_place(pdir, out)
+    edits.write_place(pdir, out, keep_same=True)
     ad.mkdir(exist_ok=True)
     (ad / f"{sid}.json").write_text(json.dumps(save, indent=1) + "\n")
     got = {"save": str(ad / f"{sid}.json"), "ops": n, "strokes": len({op["stroke"] for op in ops}),
