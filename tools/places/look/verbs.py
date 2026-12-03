@@ -1006,6 +1006,18 @@ STRIP_LEGEND_NO_GRASS = STRIP_LEGEND[:2] + ["trees and plants. NOT the grass (--
                                             "the ground shows bare where it grows.", *STRIP_LEGEND[5:]]
 
 
+def on_water(ground, q: list) -> list:
+    """A route point as a traveller stands on it: over open water, on a boat's deck at the water's surface (x, y, z);
+    on land, as given (x, y), so the stand takes the land's height."""
+    try:
+        wz, lz = ground.water(q[0], q[1]), ground.height(q[0], q[1])
+    except (AttributeError, TypeError):
+        return list(q)
+    if wz is not None and lz is not None and wz > lz + 32:
+        return [q[0], q[1], float(wz) + 40.0]
+    return list(q)
+
+
 def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
     """A way in's line, outside first, and how far along it the threshold stands (units): a way of the place's
     approaches.json by its id (its route, then its streets), else a path row or x,y points ending at the threshold."""
@@ -1018,6 +1030,7 @@ def strip_line(sc, place: str, pos: list[str]) -> tuple[list, float]:
             if len(route) < 2:
                 raise ValueError(f"strip: way {pos[0]} has no route from 300 m out to its threshold")
             thr = float(sum(math.dist(a, b) for a, b in zip(route, route[1:])))
+            route = [on_water(sc.ground, q) for q in route]
             paths = {p["id"]: p for p in sc.files.get("paths") or []}
             tail = []
             for pid in w.get("streets") or []:
