@@ -144,7 +144,10 @@ a card that finds a bench game running closes it first.
 3. For each change after that, `bench_deploy.sh <place> --live [--tree <worktree>]`. The hand plugin moves, turns,
    rescales, deletes, adds and swaps refs in the running game, then takes one still. It prints anything a live change
    cannot show: a new room, a door pair, a record's own fields such as a light's, land, navmesh, people, or a ref added
-   live and changed again. Those need step 2 again (`--reload` keeps the game running when it works; see below).
+   live and changed again. Those need step 2 again. With `--reload` the game keeps running: the player goes out to
+   the test cell qasmoke, the engine reloads the plugin (`fcf`, then `hlp ArgoniaNWPlaces`), and the player enters
+   the cell again. Reloading with one of our cells loaded crashes the game. A reload also restarts the plugin's
+   quests.
 4. In each room, first the cold look from at least three views: the door, the opposite corner, and the hearth or
    counter close up. Read each as if you had never seen the room and say what is literally in it. Read the six
    enlarged tiles saved beside every still (`<still>-t1.jpg` to `-t6.jpg`), because small faults hide at the size of

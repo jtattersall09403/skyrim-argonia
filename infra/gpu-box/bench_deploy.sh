@@ -9,7 +9,10 @@
 #                                                       the plugin swapped and the game started again into CELL (else
 #                                                       the cell the player stands in, else the place's arrival marker);
 #                                                       --reload instead keeps the game running and reloads the plugin
-#                                                       in it (`fcf`, `hlp ArgoniaNWPlaces`, the cell entered again)
+#                                                       in it (`coc qasmoke`, `fcf`, `hlp ArgoniaNWPlaces`, the cell
+#                                                       entered again). The engine's own reload: Papyrus quests of the
+#                                                       plugin are restarted, and a reload with one of the plugin's
+#                                                       cells loaded crashes the game
 #   bench_deploy.sh --restore                           the game closed and the checked plugin laid back
 # Refuses unless `run.sh streaming` says idle or stopped. Leaves the game open for the walker; the machine stays up
 # for the bench session and stops itself when idle. A bench plugin is never the owner's: every `stack.ps1 on` (each of
@@ -37,14 +40,16 @@ game_cell() {   # the cell the player stands in, by editor id, from the last sti
   local j; j=$(ls -t "$HOME"/.argonia/state/ingame-check/*.json 2>/dev/null | head -1) || return 0
   [ -n "$j" ] && "$py" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; c=(s.get("cell") or "").split(" ")[0]; print(c if s.get("inside") else "")' "$j"
 }
-# the console is typed into as the game has it: open (a start leaves it so at the main menu) or closed (hand.ps1
-# -Console opens it itself; a ~ before an open console closes it and the letters reach the game as keys)
-console_open() { "$py" -c 'import json,sys; print(1 if (json.load(open(sys.argv[1])).get("state") or {}).get("console") else "")' "${1%.jpg}.json"; }
-enter_cell() {
-  local s; s=$("$hand" bench-look -Settle "${1:-1}" 2>/dev/null | tail -1)
-  if [ -n "$(console_open "$s")" ]; then "$hand" bench-coc -Type "coc $coc" -Settle 0.5 >/dev/null; "$hand" bench-enter -Keys ENTER -Settle 3 >/dev/null
-  else "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null; fi
+# console lines are typed with the console and every menu closed first, by the state the hand plugin reports (a start
+# leaves the console open at the main menu; a ~ before an open console closes it and the letters reach the game as
+# keys, P opening the Magic menu)
+which_open() { "$py" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("TILDE" if s.get("console") else "TAB" if s.get("menu") and not s.get("loading") else "")' "${1%.jpg}.json"; }
+clear_ui() {
+  local k; k=$(which_open "$("$hand" bench-clear -Settle "${1:-0.5}" 2>/dev/null | tail -1)")
+  for _ in 1 2 3 4; do [ -n "$k" ] || return 0; k=$(which_open "$("$hand" bench-clear -Keys "$k" -Settle 0.8 2>/dev/null | tail -1)"); done
 }
+con() { clear_ui; "$hand" "$1" -Console "$2" -Settle "${3:-1}" >/dev/null; }
+enter_cell() { clear_ui "${1:-0.5}"; "$hand" bench-coc -Console "coc $coc" -Settle 3 >/dev/null; }
 # every still comes with six enlarged tiles beside it; a still of place files that are not a commit's says so on it
 look() {
   local note=""
@@ -84,10 +89,17 @@ esp=out/places/bench/plugin/ArgoniaNWPlaces.esp
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\bench | Out-Null' >/dev/null
 "$run" put "$esp" C:/argonia/bench/ArgoniaNWPlaces.esp >/dev/null; step send
 if [ $mode = reload ]; then
-  "$hand" bench-fcf -Console 'fcf' -Settle 1 >/dev/null
-  "$run" ps 'Copy-Item C:\argonia\bench\ArgoniaNWPlaces.esp "C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\ArgoniaNWPlaces.esp" -Force; Set-Content C:\argonia\stack-state\bench C:\argonia\bench\ArgoniaNWPlaces.esp' >/dev/null
+  # the plugin is reloaded from a vanilla cell: `hlp` with one of its own cells loaded crashes the game (measured twice,
+  # an access violation in the loaded room), from qasmoke it reloads and the room is entered again after
+  con bench-out 'coc qasmoke' 8
+  ok=""
+  for _ in 1 2 3; do   # a cell the game loads can lock the plugin again: fcf once more
+    con bench-fcf 'fcf'
+    "$run" ps 'Copy-Item C:\argonia\bench\ArgoniaNWPlaces.esp "C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\ArgoniaNWPlaces.esp" -Force -EA Stop; Set-Content C:\argonia\stack-state\bench C:\argonia\bench\ArgoniaNWPlaces.esp' >/dev/null 2>&1 && { ok=1; break; }
+  done
+  [ -n "$ok" ] || { echo "bench: the game still holds the plugin after three fcf" >&2; exit 1; }
   step swap
-  "$hand" bench-hlp -Console 'hlp ArgoniaNWPlaces' -Settle 5 >/dev/null; step hlp
+  con bench-hlp 'hlp ArgoniaNWPlaces' 5; step hlp
   enter_cell 1
 else
   "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue' >/dev/null
