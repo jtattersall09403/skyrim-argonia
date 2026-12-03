@@ -1857,3 +1857,8 @@ Opus. I want you to do that overall holistic city design work."
 
 The rule: the lead designs each city's buildings as a whole (function, owner, access by hour, what is worth
 finding inside) before rooms are made; agents gather data and build to the design.
+
+He added: the design will touch other things, place records and cosmetic or minor points of the story among them
+(never the story's key shape or functional points; things like where in the city a person is found may change).
+"Thoroughly figure out everything this work touches and do whatever is necessary to leave the whole in a 100%
+consistent state."
