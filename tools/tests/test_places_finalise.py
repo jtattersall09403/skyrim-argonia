@@ -153,6 +153,28 @@ def test_the_deploy_is_left_to_a_later_one_when_asked(repo, monkeypatch):
     assert res["verbs"]["deploy"]["status"] == "skipped" and not any("places_deploy.sh" in " ".join(c) for c in calls)
 
 
+def test_the_commit_owes_the_places_atlas_page_in_the_same_commit_and_stops_if_the_atlas_was_behind(repo, monkeypatch):
+    """The Atlas draws the place from its committed files, so its page can only be built after the commit; the commit
+    records it owed (atlas_state owe) so the Atlas check passes on main until an agent publishes it."""
+    from tools.places import finalise as fz
+    r, _ = repo
+    (r / "tools/newworld").mkdir(parents=True, exist_ok=True)
+    (r / "tools/newworld/atlas.json").write_text("{}")
+    run = fz.Run(r, "fixture", "s1")
+    calls, made = [], []
+    rc = {"v": 0}
+    monkeypatch.setattr(fz.subprocess, "run", lambda cmd, **k: calls.append(cmd) or subprocess.CompletedProcess(cmd, rc["v"], "Atlas behind", ""))
+    monkeypatch.setattr(run, "commit", lambda msg, paths: made.append(paths) or "abc")
+    monkeypatch.setattr(run, "git", lambda *a: "")
+    assert fz.step_commit(run)["commit"] == "abc"
+    assert any(c[-2:] == ["owe", "fixture"] for c in calls)
+    assert r / "tools/newworld/atlas.json" in made[0]
+    rc["v"] = 1
+    with pytest.raises(RuntimeError, match="behind before"):
+        fz.step_commit(run)
+    assert len(made) == 1
+
+
 def test_agent_fails_chain_completes(repo):
     r, agent = repo
     skill = r / "skill/SKILL.md"

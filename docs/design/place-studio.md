@@ -1502,7 +1502,7 @@ for this), with the date it was drawn, and a line when the owner has studio work
 `unfinalised`), since the map shows committed files only; each row's Open in the studio opens the studio at that spot (`?place=<id>`
 with `&at=x,y`, `&room=<space>` or `&way=<n>`). The Atlas is behind (`tools/newworld/atlas_state.py`) only when a
 committed input changes: a place's committed folder or the map code at HEAD, never the generated maps under out/ or
-uncommitted edits; at each build the maps are drawn afresh from the committed place files. A published Artifact cannot read the studio's
+uncommitted edits, and a place a finalise has recorded as owed does not fail the check until its page is published; at each build the maps are drawn afresh from the committed place files. A published Artifact cannot read the studio's
 signed-in server, so the maps travel with the page.
 Tests: `tools/tests/test_places_placemap.py`.
 
@@ -2038,13 +2038,16 @@ about 70 s. Two costs remain, each a known next step:
    onto the New World card (`infra/gpu-box/places_deploy.sh`, which waits out a live stream; `--no-deploy` leaves it
    to a later deploy); `finalise --plan` prints the order. A failed build or check does not undo the record and
    skips the deploy; the report says what failed and what it means.
-3. **Commit**: one commit of what record and build wrote (the place files, the save, the sources and tables), by
-   `tooling/lane_commit.sh` with its normal gate, which passes because the built check is current at that commit. A
-   refused commit stops the chain here, and a rerun commits again.
-4. **Atlas**: the Atlas draws each place from its committed files (never `edits/`), so the commit moves it behind.
-   The step builds its page again (`tools.newworld.map_page`) and, because publishing takes an agent's artifact
-   tools, asks one through `~/.argonia/state/agent-wake-pending` to publish it to its url and mark it
-   (`atlas_state mark-published`). Owed, never failing.
+3. **Commit**: one commit of what record and build wrote (the place files, the save, the sources and tables) and of
+   `tools/newworld/atlas.json` with the place's Atlas page recorded as owed (`atlas_state owe <place>`), by
+   `tooling/lane_commit.sh` with its normal gate. The gate passes: the built check is current at that commit, and
+   the Atlas check passes while it is behind by owed places alone (anything else behind still fails it, and owing is
+   refused when the Atlas was already behind). A refused commit stops the chain here, and a rerun commits again.
+4. **Atlas**: the Atlas draws each place from its committed files (never `edits/`), so its page is built after the
+   commit (`tools.newworld.map_page`). Publishing takes an agent's artifact tools, so the step asks one through
+   `~/.argonia/state/agent-wake-pending` to publish the changed files to its url, mark it (`atlas_state
+   mark-published`, which clears the owed entry) and commit `atlas.json`. A finalise at night with nobody awake is
+   the same: main stays green and the page waits for the next agent.
 5. **Learn**: a headless agent (`.claude/agents/place-lessons.md`, `claude -p`, capped at $30 and 60 turns) runs
    the skill `place-lessons` on the save's fault ops and rewrites the place sub-skill that owns each fault class (or the map `place-system`) as a clean recipe, which
    the agent writes whole to `out/places/runs/<run_id>/<skill>.SKILL.md` (it reads only `faults.jsonl`, the

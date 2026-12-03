@@ -1,6 +1,7 @@
 """The Atlas freshness check: a changed place name or fast travel fare makes it fail."""
 import shutil
 from pathlib import Path
+import json
 
 from tools.newworld import atlas_state as a
 
@@ -65,3 +66,23 @@ def test_a_committed_save_leaves_the_atlas_current_and_a_place_file_moves_it(tmp
     (pdir / "place.json").write_text('{"x": 1}')
     git("add", "."), git("commit", "-qm", "record")
     assert a.committed_maps(tmp_path) != before
+
+
+def test_an_owed_place_keeps_the_check_passing_until_anything_else_moves(tmp_path: Path):
+    """finalise commits a place's new files with its page owed: main stays green until the page is published."""
+    import subprocess
+    git = lambda *c: subprocess.run(["git", "-C", str(tmp_path), *c], check=True, capture_output=True)  # noqa: E731
+    for pid in ("p1", "p2"):
+        (tmp_path / a.PLACES / pid).mkdir(parents=True)
+        (tmp_path / a.PLACES / pid / "place.json").write_text("{}")
+    git("init", "-q"), git("config", "user.email", "t@t"), git("config", "user.name", "t")
+    git("add", "."), git("commit", "-qm", "init")
+    rec = tmp_path / "atlas.json"
+    rec.write_text(json.dumps({"published_hash": a.sources_hash(tmp_path)}))
+    assert a.owe(["p1"], tmp_path, rec) is None and json.loads(rec.read_text())["owed"]["places"] == ["p1"]
+    (tmp_path / a.PLACES / "p1/place.json").write_text('{"x": 1}')
+    git("add", "."), git("commit", "-qm", "finalise p1")
+    assert a.check(tmp_path, rec) is None                      # behind by the owed place alone
+    (tmp_path / a.PLACES / "p2/place.json").write_text('{"y": 1}')
+    git("add", "."), git("commit", "-qm", "another place")
+    assert a.check(tmp_path, rec) and a.owe(["p1"], tmp_path, rec)   # anything else is behind, and owing is refused

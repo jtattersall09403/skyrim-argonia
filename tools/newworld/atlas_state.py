@@ -1,6 +1,7 @@
 """Whether the published Atlas (the new world's map page) is current with the place records and the fast travel network it shows.
 
     python3 -m tools.newworld.atlas_state check            # exit 1 when the Atlas is behind
+    python3 -m tools.newworld.atlas_state owe PLACE...     # finalise: the page of PLACE is owed, not failing
     python3 -m tools.newworld.atlas_state mark-published --served FILE
         # after publishing every file of out/newworld/map: FILE is the artifact's list_files answer saved as JSON;
         # refused unless the served files are exactly the build's, path by path and sha256 by sha256
@@ -31,16 +32,16 @@ MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js"
 PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
 
 
-def sources_hash(root: Path = ROOT) -> str:
+def sources_hash(root: Path = ROOT, skip=()) -> str:
     h = hashlib.sha256()
     for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
-    h.update(committed_maps(root).encode())
+    h.update(committed_maps(root, skip).encode())
     return h.hexdigest()[:16]
 
 
-def committed_maps(root: Path = ROOT) -> str:
+def committed_maps(root: Path = ROOT, skip=()) -> str:
     """The place maps' committed inputs: the git object id at HEAD of each file of each place's folder and of the
     map code. Never a place's `edits/` folder (the owner's saves and notes, which the studio commits as he works and
     no map draws: the draft's own key leaves it out the same way), the generated maps under out/ nor a working tree's
@@ -56,6 +57,8 @@ def committed_maps(root: Path = ROOT) -> str:
         parts = path.split("/")
         if path.startswith(PLACES + "/") and ("@" in parts[2] or "edits" in parts[3:4]):
             continue   # a variant draft's folder, or the owner's saves and notes
+        if path.startswith(PLACES + "/") and parts[2] in skip:
+            continue   # a place whose page is owed (owe)
         rows.append(f"{meta.split()[2]} {path}")
     rows.sort()
     return "\n".join(rows)
@@ -65,9 +68,31 @@ def record(path: Path = RECORD) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def owed_current(rec: dict, root: Path = ROOT) -> bool:
+    """Behind only by the places a finalise owes: everything else is as it was when they were owed."""
+    o = rec.get("owed") or {}
+    return bool(o.get("places")) and sources_hash(root, o["places"]) == o.get("rest")
+
+
+def owe(places, root: Path = ROOT, path: Path = RECORD) -> str | None:
+    """Record that the Atlas page of these places is owed: a finalise commits a place's new files, builds the page
+    and wakes an agent to publish it; until it is published and marked, the Atlas is behind by these places alone
+    and the check passes (the owed entry names them). Refused when the Atlas is already behind by anything else.
+    mark-published clears it."""
+    msg = check(root, path)
+    if msg:
+        return msg
+    rec = record(path)
+    names = sorted(set((rec.get("owed") or {}).get("places", [])) | set(places))
+    rec["owed"] = {"places": names, "rest": sources_hash(root, names),
+                   "since": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+    path.write_text(json.dumps(rec, indent=2) + "\n")
+    return None
+
+
 def check(root: Path = ROOT, path: Path = RECORD) -> str | None:
     rec, now = record(path), sources_hash(root)
-    if rec.get("published_hash") == now:
+    if rec.get("published_hash") == now or owed_current(rec, root):
         return None
     return (f"Atlas behind: the place records are at {now}, the published page at {rec.get('published_hash')}. "
             f"Rebuild and republish it ({rec.get('url', 'no url recorded')}): "
@@ -96,7 +121,12 @@ def main(argv: list[str]) -> int:
     cmd = argv[0] if argv else "check"
     if cmd == "check":
         msg = check()
-        print(msg or "Atlas current")
+        owed = (record().get("owed") or {}).get("places") if not msg and record().get("published_hash") != sources_hash() else None
+        print(msg or (f"Atlas owed: the page of {', '.join(owed)} is built and waits to be published" if owed else "Atlas current"))
+        return 1 if msg else 0
+    if cmd == "owe":
+        msg = owe(argv[1:])
+        print(msg or f"owed {' '.join(argv[1:])}")
         return 1 if msg else 0
     if cmd == "mark-published":
         if len(argv) != 3 or argv[1] != "--served":
@@ -108,6 +138,7 @@ def main(argv: list[str]) -> int:
             print("\n".join(bad[:20]))
             return 1
         rec = record()
+        rec.pop("owed", None)
         rec["published_hash"] = sources_hash()
         rec["published"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         RECORD.write_text(json.dumps(rec, indent=2) + "\n")

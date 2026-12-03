@@ -274,10 +274,18 @@ def step_build(run: Run, skip: bool) -> dict:
 
 def step_commit(run: Run) -> dict:
     """One commit of what record and build wrote (the place files, the save, the sources and tables), made after the
-    build so the built check is current and the normal gate passes. A refused commit stops the chain here; a rerun
+    build so the built check is current, with the place's Atlas page recorded as owed (atlas_state owe) so the Atlas
+    check passes too: the normal gate passes. A refused commit stops the chain here; a rerun
     commits again."""
     rec = run.done("record") or {}
     paths = [run.repo / p for p in rec.get("paths") or [rel(run, run.place)]]
+    atlas = run.repo / "tools/newworld/atlas.json"
+    if atlas.exists():   # the place's page is owed in the same commit, so the Atlas check passes until it is published
+        o = subprocess.run([PY, "-m", "tools.newworld.atlas_state", "owe", run.place_id], cwd=run.repo,
+                           capture_output=True, text=True)
+        if o.returncode != 0:
+            raise RuntimeError("the Atlas was behind before this finalise: " + o.stdout.strip()[:300])
+        paths.append(atlas)
     sha = run.commit(f"{run.place_id}: the owner's edits recorded (save {run.save_id}, finalised), built and checked",
                      [p for p in paths if p.exists() or run.git("ls-files", "--", rel(run, p))])
     crash_point("commit")
@@ -290,18 +298,19 @@ WAKE = Path.home() / ".argonia/state/agent-wake-pending"
 
 
 def step_atlas(run: Run) -> dict:
-    """The Atlas draws each place from its committed files, so the commit moved it behind: its page is built again
-    here; publishing it to its url takes an agent's artifact tools, so the step asks one (state/agent-wake-pending)
-    to publish every file of out/newworld/map and mark it (tools/newworld/atlas_state.py). Owed, never failing."""
+    """The Atlas draws each place from its committed files, so its page is built after the commit; publishing it to
+    its url takes an agent's artifact tools, so the step asks one (state/agent-wake-pending) to publish every changed
+    file of out/newworld/map and mark it (tools/newworld/atlas_state.py), which clears the owed entry. Main stays
+    green meanwhile: the commit recorded the place as owed."""
     if not (run.repo / "tools/newworld/atlas_state.py").exists():
         return {"status": "not available yet"}
     chk = subprocess.run([PY, "-m", "tools.newworld.atlas_state", "check"], cwd=run.repo, capture_output=True, text=True)
-    if chk.returncode == 0:
+    if chk.stdout.startswith("Atlas current"):
         return {"status": "current"}
     r = subprocess.run([PY, "-m", "tools.newworld.map_page"], cwd=run.repo, capture_output=True, text=True)
     with open(run.dir / "run.log", "a") as f:
         f.write((r.stdout + r.stderr)[-4000:] + "\n")
-    ask = (f"finalise {run.run_id}: the Atlas is behind after the commit of {run.place_id}; its page is built in "
+    ask = (f"finalise {run.run_id}: the Atlas page of {run.place_id} is owed after its commit; its page is built in "
            "out/newworld/map: publish every changed file of it to the Atlas url, save the artifact's list_files answer and run "
            "`python3 -m tools.newworld.atlas_state mark-published --served <that file>`, then commit tools/newworld/atlas.json")
     if os.environ.get("FINALISE_PLAIN_COMMIT") != "1":   # a test repo wakes no agent
