@@ -1,0 +1,15 @@
+{
+ "about": "Ashgate Landing's dress before the people lane's cut and recast, reduced to its shape: three of four people under the full-head hood Skyrim.esm:0209A5 and two in one set of clothes.",
+ "full_head": "Skyrim.esm:0209A5",
+ "npcs": [
+  {"fk": "a", "id": "outpost-m13-m65.A", "name": "Cutter One", "outfit": "o1"},
+  {"fk": "b", "id": "outpost-m13-m65.B", "name": "Cutter Two", "outfit": "o1"},
+  {"fk": "c", "id": "outpost-m13-m65.C", "name": "Cutter Three", "outfit": "o2"},
+  {"fk": "d", "id": "outpost-m13-m65.D", "name": "Cook", "outfit": "o3"}
+ ],
+ "outfits": {
+  "o1": ["Skyrim.esm:0209A5", "Skyrim.esm:0209A6"],
+  "o2": ["Skyrim.esm:0209A5", "Skyrim.esm:01BE1A"],
+  "o3": ["Skyrim.esm:01BE1B"]
+ }
+}

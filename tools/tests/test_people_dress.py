@@ -104,7 +104,14 @@ def test_full_head_is_head_and_hair_slots_together():
     assert f("hat") and not f("circlet") and not f("boots") and not f("x")
 
 
-def test_ashgate_as_built_fails_both_checks():
+def test_the_faulty_ashgate_dress_fails_both_checks():
+    fx = json.loads((REPO / "tools/tests/data/ashgate_dress_faulty.json").read_text())
+    d = {n["fk"]: {"face_from": n["fk"], "outfit_items": fx["outfits"][n["outfit"]]} for n in fx["npcs"]}
+    found = F.dress_findings({"id": "ashgate", "npcs": fx["npcs"]}, d, lambda k: k == fx["full_head"])
+    assert {c for c, *_ in found} == {"same_dress", "hidden_face"}
+
+
+def test_ashgate_as_built_passes_both_checks():
     shard = REPO / "out/places/shards/outpost-m13-m65/plan.json"
     dump = next(iter(sorted((REPO / "out/places/cache").glob("dump*"))), None) if (REPO / "out/places/cache").exists() else None
     if not shard.exists() or dump is None:
@@ -114,7 +121,7 @@ def test_ashgate_as_built_fails_both_checks():
     npcs = plan["people"]["npcs"]
     d = {n["fk"]: {"face_from": n["fk"], "outfit_items": outfits.get(n.get("outfit"))} for n in npcs}
     same = F.dress_findings({"id": "ashgate", "npcs": npcs}, d, lambda k: k == "Skyrim.esm:0209A5")
-    assert {c for c, *_ in same} == {"same_dress", "hidden_face"}
+    assert not {c for c, *_ in same} & {"same_dress", "hidden_face"}
 
 
 def test_a_copied_armour_puts_its_beast_addon_first():

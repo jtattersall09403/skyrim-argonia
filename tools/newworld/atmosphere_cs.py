@@ -151,9 +151,9 @@ def built_places() -> dict[str, tuple[float, float, float]]:
     """Every built place of the new world (newworld/places/<id>/place.json with a fit): its anchor and the reach of
     its ground and ways in, in units."""
     out = {}
-    for f in sorted(PLACES.glob("*/place.json")):
-        if "@" in f.parent.name:
-            continue
+    from tools.places import variant
+    for pid in variant.game_places(PLACES):
+        f = PLACES / pid / "place.json"
         d = json.loads(f.read_text())
         a = (d.get("fit") or {}).get("anchor")
         if a:
